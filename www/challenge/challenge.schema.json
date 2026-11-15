@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wechall.net/schema/challenge.schema.json",
+  "title": "WCChallenge definition",
+  "description": "Static challenge configuration consumed by www/challenge/WCChallenge.php.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "score", "solution"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Optional stable challenge identifier."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Challenge title and database lookup title."
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Challenge difficulty/score from 1 to 10."
+    },
+    "url": {
+      "type": "string",
+      "description": "Optional legacy/display URL."
+    },
+    "creators": {
+      "type": "array",
+      "description": "WeChall usernames of the challenge authors.",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "tags": {
+      "type": "array",
+      "description": "Topical challenge labels, for example Coding, Crypto, PHP, Web, or Stegano.",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "solution": {
+      "$ref": "#/$defs/solution",
+      "description": "Use type callback for a dynamic or custom checker implemented as the solution callback passed to WCChallenge::run()."
+    },
+    "placeholders": {
+      "type": "object",
+      "description": "Static replacement values for translation placeholders. Uppercase constants such as GWF_WEB_ROOT are expanded inside values. The runtime also provides username for the current user unless overridden.",
+      "additionalProperties": {
+        "type": ["string", "number", "boolean"]
+      }
+    },
+    "placeholder": {
+      "type": "object",
+      "description": "Default attributes for {image:filename} image macros.",
+      "properties": {
+        "image_width": {"type": "integer", "minimum": 1},
+        "image_height": {"type": "integer", "minimum": 1},
+        "image_title": {"type": "string"},
+        "image_alt": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "source_code": {
+      "type": "object",
+      "description": "Named source files. Use ?highlight=<name> to render a file and ?show=source to display the default source as text. Unknown highlight names fall back to source for legacy URLs such as ?highlight=christmas.",
+      "additionalProperties": {
+        "oneOf": [
+          {"type": "string", "minLength": 1},
+          {
+            "type": "object",
+            "required": ["file"],
+            "properties": {
+              "file": {"type": "string", "minLength": 1},
+              "title": {"type": "string"},
+              "language": {"type": "string"},
+              "direct": {"type": "boolean"},
+              "highlight": {"type": "boolean", "description": "Offer highlighted source (default true). False makes this a raw-only source."},
+              "root": {"enum": ["challenge", "core"], "description": "Source directory boundary (default challenge). Core sources use a path relative to the repository core directory."}
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "source_default": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Named source entry highlighted automatically on the initial page load. The entry must exist and allow highlighting. Explicit show/highlight requests take precedence; source_box still controls visibility."
+    },
+    "translations": {
+      "type": "object",
+      "description": "Locale mappings or relative YAML translation file paths.",
+      "additionalProperties": {
+        "oneOf": [
+          {"type": "string"},
+          {
+            "type": "object",
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "input_maxlength": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "auto_check": {
+      "type": "boolean",
+      "description": "Enable automatic solution checking for standard POST fields (default true). Explicit request/check callbacks and crypto_check still run. Independent of solution_box."
+    },
+    "crypto_check": {
+      "type": "object",
+      "description": "Use WC_CryptoChall with the seed loaded by solution. The generated session answer is available as {crypto_solution} and as the fifth render callback argument.",
+      "properties": {
+        "letters_only": {"type": "boolean", "default": false},
+        "lowercase": {"type": "boolean", "default": false},
+        "uppercase_answer": {"type": "boolean", "default": false, "description": "Uppercase the submitted answer before checking it."},
+        "length": {"type": "integer", "minimum": 1, "default": 12},
+        "salt": {"type": ["string", "null"], "default": null}
+      },
+      "additionalProperties": false
+    },
+    "check_output": {
+      "type": "string",
+      "enum": ["before_info", "render"],
+      "description": "Where request/check/automatic-check output is displayed. Defaults to before_info. With render, output is captured and passed as the fourth render callback argument; a render callback is required. Checking still runs before the information box."
+    },
+    "info_box": {
+      "type": "boolean"
+    },
+    "source_buttons": {
+      "type": "boolean",
+      "description": "Show source links. Requested highlighted source remains available when disabled."
+    },
+    "source_box": {
+      "type": "boolean",
+      "description": "Show the central source box, including links and requested highlights. Disable for custom source layouts; raw source requests remain available."
+    },
+    "solution_box": {
+      "type": "boolean"
+    },
+    "copyright_footer": {
+      "type": "boolean",
+      "description": "Show the challenge copyright footer. Disable only when the legacy entry did not display one."
+    },
+    "warchall_ads": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {"required": ["crypto_check"]},
+      "then": {
+        "properties": {
+          "solution": {
+            "type": "object",
+            "properties": {"type": {"not": {"const": "callback"}}}
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "solution": {
+      "description": "Use type callback with a PHP solution callback passed to WCChallenge::run() for dynamic or custom validation.",
+      "oneOf": [
+        {"const": false},
+        {
+          "type": "string",
+          "description": "Inline solution value. New challenges should use a local require solution."
+        },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": {
+              "enum": ["plaintext", "global", "hash", "file", "require", "callback"]
+            },
+            "value": {
+              "type": ["string", "number", "boolean"]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "algorithm": {
+              "type": "string",
+              "description": "PHP hash algorithm, for example md5 or sha256."
+            },
+            "extract": {
+              "oneOf": [
+                {"type": ["string", "integer"]},
+                {"type": "array", "items": {"type": ["string", "integer"]}}
+              ]
+            },
+            "case_sensitive": {
+              "type": "boolean"
+            },
+            "no_spaces": {
+              "type": "boolean",
+              "description": "Remove spaces from submitted answers before checking."
+            },
+            "hashed_password": {
+              "type": "boolean",
+              "description": "Apply the repeated-hash password checking mode."
+            }
+          },
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {"properties": {"type": {"const": "plaintext"}}},
+              "then": {"required": ["value"]}
+            },
+            {
+              "if": {"properties": {"type": {"enum": ["file", "require"]}}},
+              "then": {"required": ["path"]}
+            },
+            {
+              "if": {"properties": {"type": {"const": "hash"}}},
+              "then": {
+                "anyOf": [
+                  {"required": ["value"]},
+                  {"required": ["path"]}
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
