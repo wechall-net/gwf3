@@ -1,0 +1,342 @@
+# WeChall Challenge definition template
+# Copy this file to a challenge directory as challenge.yaml.
+# The corresponding JSON Schema is challenge.schema.json.
+#
+# YAML values are static challenge metadata and configuration.
+
+# Required. The public challenge name. Must not change after installation.
+title: My Challenge
+
+# Optional identifier. Currently unused. Identifier is the title. Dots are commonly used for grouped challenges.
+id: example.my_challenge
+
+# Required. Difficulty/score from 1 (easy) to 10 (hard).
+score: 1
+
+# Optional. WeChall usernames of the challenge authors.
+creators: [wechall_username]
+
+# Optional. Use one or more topical labels. Existing labels include:
+# Coding, Crypto, Encoding, Exploit, Forensics, Fun, HTTP, Image, Linux,
+# Logic, Math, Network, PHP, Programming, Python, Regex, Research, Reverse,
+# SQL, Stegano, Training, Web, Windows, XSS.
+tags: [Coding]
+
+# Optional link associated with the challenge. Otherwise auto-generated.
+# url: challenge/example/my_challenge/index.php
+
+# Required. The usual solution is a local PHP file returning the answer.
+solution:
+  type: require
+  path: solution.php
+
+  # extract: flag       # key returned by solution.php
+  # extract: [1]        # numeric index returned by solution.php
+  # case_sensitive: false
+  # no_spaces: true     # remove all spaces before checking the answer
+  # hashed_password: true # apply the legacy repeated-hash password check
+
+# Use false when the answer is checked by challenge-specific logic or changes
+# per session. Other supported types are global, hash, and file.
+# For a dynamic solution or custom validation, use:
+# solution:
+#   type: callback
+# and pass a `solution` callable in the callback map to WCChallenge::run().
+# It returns the expected answer string or a result such as:
+# array('solved' => true), array('error' => $message), or
+# array('continue' => true). Echo any custom HTML before returning.
+# 'solution' => function($chall, $answer) { return get_dynamic_solution($chall); }
+
+# Declare crypto_check to use WC_CryptoChall with the seed loaded by solution.
+# Its generated session-specific answer is available as {crypto_solution}.
+# solution:
+#   type: require
+#   path: secret.php
+# crypto_check:
+#   letters_only: true
+#   lowercase: true
+#   uppercase_answer: false  # uppercase submitted input first
+#   length: 12
+#   salt: null
+# For a private/non-file seed, pass a crypto_seed callback. It returns the raw
+# seed consumed by crypto_check; the callback receives the active challenge.
+# 'crypto_seed' => function($chall) { return load_private_crypto_seed(); }
+
+# Optional static values used by {name} placeholders in translations.
+# Values are escaped as text by default. Use `name_html` only for trusted HTML;
+# it supplies the value for `{name}` without escaping.
+placeholders:
+  download: challenge.zip
+  related_challenge: '{GWF_WEB_ROOT}challenge/example/related/index.php'
+# Reference optional static or dynamic content e.g. within info_html with {name}.
+# Dynamic placeholder callbacks and factories passed to WCChallenge::run()
+# follow the same escaping rule: values under ordinary keys are escaped as
+# text. Name a callback key `name_html` only when its return value is trusted
+# HTML; it supplies `{name}` without escaping. Factories return a map and use
+# the same `_html` suffix for any trusted HTML values.
+
+# Optional input and layout controls.
+# auto_check: true           # check standard POST submissions automatically
+#                            # false leaves request/check callbacks and crypto_check active
+# check_output: before_info  # print request/check results before the info box (default)
+# check_output: render       # print captured output immediately before render
+# input_maxlength: 32        # maximum number of characters accepted
+# info_box: true             # show the information box
+# solution_box: true         # show the answer form
+# solution_form:             # optional solution-box form controls
+#   method: post              # post (default) or get
+#   action: index.php         # optional explicit form action
+#   field: answer             # answer (default) or a custom answer field
+#   value: ''                 # optional initial value for the field
+#   submit_field: solve       # solve (default)
+#   csrf: true                # false disables GWF_Form CSRF token handling
+#   validate_answer: true     # false permits blank values for action-style forms
+#   maxlength: 32             # optional solution field maxlength
+#   answer_label: th_solution # translation key; defaults to global label
+#   submit_label: btn_solve   # translation key; defaults to global label
+#                            # independent of auto_check
+# copyright_footer: true     # show the challenge copyright footer
+# warchall_ads: false        # show the Warchall advertisement block
+
+# Optional custom boxes are rendered in this order:
+# information, source, boxes, credits. Each entry names a custom box and uses
+# <name>_title and <name>_content translation keys:
+# boxes: [extra]
+# translations:
+#   en:
+#     extra_title: Extra information
+#     extra_content_html: '<p>Additional content.</p>'
+
+# Use {image:picture.png} inside *_html translations for local images. The
+# root `placeholders` can set default image attributes; `image_title` and
+# `image_alt` translation keys can provide localized title/alt values.
+# placeholders:
+#   image_width: 320
+#   image_height: 200
+
+# Optional source files. `?show=source` displays the source entry as plain text;
+# `?highlight=source` or `?highlight=<name>` renders it in a separate source box.
+source_code:
+  source:
+    file: public_source.php
+    title: public_source.php
+    language: php
+    raw_source: true
+
+    # highlight: false # raw-only source, without a syntax-highlight action
+    # root: core       # explicitly publish a file relative to core/, not this challenge
+
+# source_buttons: true       # show source links; highlights also work when false
+# source_box: true           # show the central source box; false permits custom layouts
+#                            # raw source requests remain available when false
+# source_default: source     # show this named source immediately, without a click
+#                            # explicit show/highlight requests take precedence
+
+# English is the fallback language. A locale can either contain a mapping of
+# translation keys or point to a YAML file relative to this challenge directory.
+# Use *_html when the value intentionally contains HTML.
+# PHP translation APIs:
+#   $chall->trans('message', array('name' => $name))
+#     Returns HTML-safe output. Ordinary arguments and YAML placeholders are
+#     escaped as text. Use a *_html translation key or a named *_html argument
+#     only for trusted HTML. YAML placeholders are inherited automatically.
+#   $chall->trans('message', array('content_html' => $trustedHtml), true)
+#     The optional third argument expands {image:file.png} in the translation
+#     template and trusted HTML values. Ordinary arguments are never scanned.
+#   $chall->transText('subject', array('name' => $name))
+#     Returns plain, unescaped text for mail subjects and other non-HTML output.
+#     It does not expand {image:...}, {user:...}, or {site:...} macros. If only
+#     an *_html translation exists, tags are stripped and entities decoded.
+# Placeholder lookup order:
+#   1. Explicit arguments passed to trans()/transText() override root
+#      `placeholders`; an explicit *_html argument wins over its plain argument.
+#   2. If neither supplies the name, translations are used as fallback.
+#      `trans()` prefers name_html, then name; `transText()` prefers name,
+#      then reduces name_html to text.
+#   3. Within root placeholders, *_html supplies trusted content for the base
+#      name and takes precedence over a plain placeholder with the same name.
+# A root placeholder may refer to a translation key, which is inserted once;
+# longer translation chains are not recursively resolved. In trans(), image
+# macros in the template require the third argument `true`; page-rendered
+# translations enable them automatically. Macros inside ordinary arguments
+# are never expanded.
+# Use base translation keys in API calls; *_html is selected internally by
+# trans() when present. Do not decode trans() output to get plain text.
+translations:
+  en:
+    title: My Challenge
+    info_html: |
+      Explain the challenge here.
+      Static placeholders such as {download} are replaced at runtime.
+    # credits_html: |
+    #   Challenge author and acknowledgements.
+    # Structured values can be consumed from callbacks using $chall->trans().
+    # winner: [Correct!, Well done!]
+
+  # de:
+  #   title: Meine Challenge
+  #   info_html: |
+  #     Deutsche Beschreibung.
+_comment: |
+  OVERVIEW
+  ========
+  Put static challenge metadata, text, placeholders, and layout in this file.
+  Put request-specific logic in index.php and pass callbacks to WCChallenge::run().
+
+  WCChallenge::run(__DIR__, $placeholders, $callbacks);
+
+  Call WCChallenge::load(__DIR__) first when request-local values should be
+  computed before run() and used as static placeholders. load() initializes the
+  page header, handles raw source requests, and returns the active WC_Challenge.
+  run() loads the challenge automatically when load() was not called explicitly.
+  The active definition and generated crypto answer are available as
+  WCChallenge::$definition and WCChallenge::$cryptoSolution.
+
+  The optional fourth argument overrides view flags for alternate entry points.
+  For example: array('info_box' => false, 'source_box' => false).
+
+  PLACEHOLDER FACTORY
+  ===================
+  Pass a callable as the second argument to calculate related values once per
+  request. It runs after the GWF header is loaded and returns a placeholder map.
+  The factory receives $chall and the initial placeholder map.
+
+  WCChallenge::run(__DIR__, function($chall, $placeholders) {
+      return array('message' => build_message($chall));
+  }, $callbacks);
+
+  A callback assigned to one placeholder receives the active challenge and
+  placeholder map, in that order. Use $chall->trans('key') to read translations.
+  After explicitly calling WCChallenge::load(__DIR__), callbacks can use
+  WCChallenge::get() without capturing the challenge in a `use` clause.
+
+  REQUEST CALLBACK
+  ================
+  'request' runs on every request before automatic answer checking.
+  Arguments: $chall and $answer.
+  $answer is a string for a valid POST answer field; otherwise it is null.
+  Use request for GET answers, reset actions, and custom POST fields.
+
+  Return null if this callback did not handle the request. Any non-null return
+  claims the request and suppresses automatic answer checking. Echo custom
+  output directly; return array('handled' => true) when it should stop checking.
+
+  Supported return values:
+    null                       Continue normal request handling.
+    true                       Mark the challenge solved.
+    false                      Show the generic wrong-answer error.
+    array('solved' => true)    Mark the challenge solved.
+    array('error' => $message) Show a challenge error.
+    array('handled' => true)   Claim the request without additional output.
+
+  Echoing from request writes output immediately at the request phase, before
+  intro boxes. With check_output: render, output is buffered until before render.
+  Return null to leave the request unclaimed and allow normal answer checking.
+  Any non-null return claims it.
+
+  BEFORE-CHECK CALLBACK
+  ====================
+  'before_check' preprocesses a valid answer before the custom check, dynamic
+  solution callback, or standard solution checker runs.
+  Arguments: $answer, $chall, and $definition.
+  Return the transformed answer string. Return null to leave it unchanged.
+  This callback does not handle or stop the submission; use request for that.
+
+  CHECK CALLBACK
+  ===============
+  'check' replaces the standard solution checker and performs the check itself.
+  It runs for a submitted string answer, including an empty string, and receives
+  $answer, $chall, and $definition.
+
+  Supported return values:
+    true                       Mark the challenge solved.
+    false                      Show the generic wrong-answer error.
+    array('solved' => true)    Mark the challenge solved.
+    array('error' => $message) Show a challenge error.
+    array('handled' => true)   Finish handling without additional output.
+    null                       Finish without a result.
+
+  Echo custom output directly. A check callback's return value is the check
+  result; use before_check for answer transformations. Use request for custom
+  fields or GET actions that do not use a configured solution_form.
+
+  SOLUTION CALLBACK
+  =================
+  Set solution.type to callback and pass a 'solution' callable in $callbacks.
+  It runs for a string POST answer after the usual answer-block checks.
+  Arguments: $chall, $answer, and $user.
+  $user is false for a guest.
+
+  Return a string as the expected answer. WCChallenge compares it and records
+  the solve. Supported custom results:
+    null                       Stop without solving or displaying an error.
+    true                       Mark the challenge solved.
+    false                      Show the generic wrong-answer error.
+    array('solved' => true)    Mark the challenge solved.
+    array('solved' => true, 'success' => $message)
+                               Show the success message, then mark solved.
+    array('continue' => true) Do not solve; any echoed output remains visible.
+    array('solution' => $text, 'case_sensitive' => false)
+                               Compare this expected answer instead.
+    array('solution' => $text, 'error' => $wrong, 'success' => $success)
+                               Customize wrong-answer and success messages.
+    array('error' => $message) Show an error without checking an answer.
+
+  RENDER CALLBACK
+  ===============
+  'render' runs after request/check processing and the intro boxes.
+  Arguments: $chall.
+  Echo HTML directly or return an HTML string. Returned strings are echoed.
+  Return null when the callback only uses echo.
+
+  With 'check_output: render', captured output is printed immediately before the
+  render callback.
+  The generated crypto answer is available as WCChallenge::$cryptoSolution.
+
+  CRYPTO SEED CALLBACK
+  ====================
+  When crypto_check uses a seed that cannot be loaded from solution, pass a
+  crypto_seed callback. It receives $chall and returns the raw seed. The seed
+  remains private in PHP while solution checking and crypto_solution generation
+  are handled by WCChallenge.
+
+  REQUEST-LOCAL SETUP BEFORE run()
+  ================================
+  Use WCChallenge::load() when request-specific setup or an alternate endpoint
+  must be handled before the normal challenge request/check/render flow. load()
+  initializes the challenge and handles configured source requests. It returns
+  the active WC_Challenge, or false when source handling has already ended the
+  request. Perform challenge-specific setup, return/exit for alternate routes,
+  then call WCChallenge::run(); run() reuses the loaded challenge.
+
+  Example: serve an alternate download endpoint before rendering the challenge:
+
+  require_once dirname(__DIR__).'/WCChallenge.php';
+  if (isset($_GET['download']) && $_GET['download'] === 'file') {
+      define('NO_HEADER_PLEASE', true);
+  }
+  $chall = WCChallenge::load(__DIR__);
+  if ($chall === false) {
+      return;
+  }
+  if (isset($_GET['download']) && $_GET['download'] === 'file') {
+      header('Content-Type: text/plain');
+      echo get_challenge_download();
+      exit;
+  }
+  WCChallenge::run(__DIR__, $placeholders, $callbacks);
+
+  html_head.php is included by load(). Define NO_HEADER_PLEASE before calling
+  load() when an alternate route must not emit the normal page header. Keep endpoint-specific output
+  and request state in the entry point; use request for ordinary challenge
+  submissions handled by the WCChallenge lifecycle.
+
+  BEFORE_HEADER CALLBACK
+  ======================
+  before_header runs after load() but before html_head.php
+
+  SECRETS AND SOURCE
+  ==================
+  Private constants and named functions belong in secrets.php. Including that
+  file must only declare them; it must not process requests or perform I/O.
+  Never publish secrets.php or list it under source_code.

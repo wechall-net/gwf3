@@ -49,6 +49,11 @@ if (isset($_GET['ajax'])) {
 	return;
 }
 
+if (class_exists('WCChallenge', false)) {  // some challenges require PHP 5 - ignore them!
+	require_once __DIR__ . '/WCChallenge.php';
+	WCChallenge::runBefore();
+}
+
 # HTML Header
 //echo GWF_Website::getPagehead();
 if (!defined('NO_HEADER_PLEASE')) {
