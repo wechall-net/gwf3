@@ -38,8 +38,46 @@ ul, ol { list-style: none; }
 .cf:after { clear: both }
 .cf { zoom: 1 }
 
+.wc_challenge_image {
+	margin: 0.75em 0;
+	text-align: center;
+}
+.wc_challenge_image img {
+	border: 1px solid #888;
+}
 
 /* Buttons */
+.wc_source_files {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6em;
+	margin: 0.75em 0;
+	list-style: none;
+}
+.wc_source_file {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.75em;
+}
+.wc_source_file .gwf_button {
+	margin: 0;
+	max-width: 100%;
+}
+.wc_source_file .gwf_button span {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+.wc_source_file .wc_source_raw {
+	font-size: 0.85em;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+.wc_source_file a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
 .gwf_button span, .gwf_pm_icon {
 	background-repeat: no-repeat;
 	display: inline-block;
