@@ -1,0 +1,72 @@
+id: training.crypto.simplesub1
+title: 'Training: Crypto - Substitution I'
+score: 2
+creators: [Gizmore]
+tags: [Crypto, Training]
+solution:
+  type: require
+  path: secret.php
+crypto_check:
+  letters_only: true
+  lowercase: true
+translations:
+  de:
+    title: Crypto - Einfache Substitution I
+    info_html: |-
+      Oje, ich wette du hast die zwei Caesar-Chiffren knacken können ...<br/>
+      Dieses ist etwas schwerer.
+      Obwohl eine einfache <a href="http://de.wikipedia.org/wiki/Substitution_%28Kryptographie%29">Substitution</a> einfach zu knacken ist...<br/>
+      Die Zeichen sind wieder einmal begrenzt auf A-Z... aber ich glaube,
+      dass ich auch eine 256 Zeichen-Variante erstellen kann.<br/><br/>
+      Viel Spass!
+    plaintext: |-
+      Beim allmaechtigen Gott.
+      Du kannst das lesen!
+      Ich bin beeindruckt.
+      Sehr gut gemacht.
+      Deine persoenliche Loesung lautet wie folgt: {solution}.
+      Diese Aufgabe war doch nicht wirklich schwer, oder?
+  en:
+    title: Crypto - Simple Substitution I
+    info_html: |-
+      Oh dear, I guess you have cracked the two caesar cryptos...<br/>
+      This one is more difficult.
+      Although a <a href="http://en.wikipedia.org/wiki/Substitution_cipher#Simple_substitution">simple substitution</a> is easily cracked...<br/>
+      Again the characters are limited to A-Z...
+      But I think I can come up with a 256 version again.<br/><br/>
+      Enjoy!
+    plaintext: |-
+      By the almighty god you can read this, my friend.
+      I am impressed.
+      Very well done.
+      Your solution key is: {solution}.
+      This little challenge was not too hard, was it?
+  fr:
+    title: Crypto - Simple Substitution I
+    info_html: |-
+      Oh là là, Je suppose que vous avez déjà craqué deux crypto de Caesar...<br/>
+      Celui-ci est plus difficile.
+      Bien qu'une <a href="http://fr.wikipedia.org/wiki/Chiffrement_par_substitution#Les_chiffrements_par_substitution_monoalphab.C3.A9tique">simple substitution</a> est facilement crackable...<br/>
+      Encore que les caractères sont limités de A-Z...
+      Mais je pense que je peux encore faire une version à 256.<br/><br/>
+      Enjoy!
+    plaintext: |-
+      Par Dieu tout puissant tu peux lire ceci, mon ami.
+      Tu es impressionant.
+      Bon travail vraiment. voici la solution que tu recherche: {solution}.
+      Ce petit challenge ne fut pas trop difficile non ?
+  it:
+    title: Crypto - Sostituzione semplice I
+    info_html: |-
+      Bene, immagino che tu abbia risolto i due cifrari di Cesare...<br/>
+      Il prossimo bersaglio è più difficile.
+      Anche se un <a href="http://it.wikipedia.org/wiki/Cifrario_a_sostituzione#Sostituzione_semplice">cifrario a sostituzione semplice</a> è facilmente attaccabile...<br/>
+      Ancora una volta, i caratteri sono limitati ad A-Z...
+      Ma penso di poter progettare una versione a 256 caratteri.<br/><br/>
+      Buon divertimento!
+    plaintext: |-
+      Grazie a dio puoi leggere questo, amico mio.
+      Sono impressionato.
+      Gran bel lavoro.
+      La tua soluzione: {solution}.
+      Questa piccola sfida non era poi tanto difficile, no?
