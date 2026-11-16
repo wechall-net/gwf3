@@ -1,0 +1,83 @@
+id: trivia
+title: Trivia
+score: 4
+url: challenge/trivia/index.php
+creators: [Z, Gizmore]
+tags: [Fun]
+solution: false
+info_box: false
+solution_box: true
+solution_form:
+  field: answer
+  submit_field: cmd
+  csrf: false
+  validate_answer: false
+  answer_label: answer_label
+  submit_label: answer_submit
+translations:
+  de:
+    msg_solved_html: |-
+      Heureka, du hast es gelöst!<br/>
+      Aber... du bist garnicht eingeloggt.<br/>
+      Naja... ich gebe dir den magischen Cheatcode: {cheatcode}.
+    box_title: Frage {question_number}
+    box_info_html: |-
+      Zeitlimit: {timeout} Sekunden<br/>
+      Kategorie: {category}<br/>
+      Frage: {question}<br/>
+      <br/>
+      Tip: {hint}
+    err_timeout: Die Zeit ist abgelaufen.
+    err_answer_missing: Du musst eine Antwort senden.
+    err_no_question: Dir wurde noch keine Frage gestellt..
+    looser: [Viel Glück bei der nächsten Frage., Du musst dieses Spiel nicht spielen., Du enttäuscht mich., Deine Oma kann
+        das besser., 'Hahaha, Dummkopf!', 'Machst du immer soviele Rechtschreibfehler?', Das hätte ich auch nicht gewusst.,
+      Eliza hat das beim ersten Versuch geschafft., Erzähl das deinem Frisör.]
+    winner: [Richtig, Jap, Gut gemacht, 'Das ist zu leicht, oder?', Gib Gas!, Nur noch ein paar Fragen..., "Richtig.\nJetzt\
+        \ etwas schneller!", 'Yeah, Kinderkram!', "Hahaha.\nOk, du wirst langsam warm, oder?"]
+  en:
+    answer_label: Answer
+    answer_submit: Answer
+    msg_solved_html: |-
+      Gosh, You did it!<br/>
+      You solved the challenge.<br/>
+      but... you are not logged in.<br/>
+      Well...I'll give you the magic pass: {cheatcode}.
+    box_title: Question {question_number}
+    box_info_html: |-
+      Time Limit: {timeout} seconds.<br/>
+      Category: {category}.<br/>
+      Question:<br/>
+      {question}<br/>
+      <br/>
+      Hint: {hint}
+    err_timeout: Your time has run out.
+    err_answer_missing: You need to submit an answer.
+    err_no_question: You have not been asked a question, yet.
+    looser: [Better luck next time!, You don't need to play this game., You disappoint me., Your grandma could do better.,
+      'Hahaha, dumbass.', 'Do you always have that much typos?', I wouldn't have known this either., Eliza did solve it on
+        the first go., Tell me more about that.]
+    winner: [Good., Yeah!, Well done., 'Easy, isn''t it?', Push it!, Getting closer..., 'Yes, now a bit faster!', 'Yeah, piece
+        of cake!', 'Hahaha, you are doing quite well.']
+  it:
+    msg_solved_html: |-
+      Wow, ce l'hai fatto!<br/>
+      Hai risolto la sfida.<br/>
+      Ma... non sei loggato.<br/>
+      Beh...Ti darò la password magica: {cheatcode}.
+    box_title: Domanda {question_number}
+    box_info_html: |-
+      Tempo limite: {timeout} secondi.<br/>
+      Categoria: {category}.<br/>
+      Domanda:<br/>
+      {question}<br/>
+      <br/>
+      Aiuto: {hint}
+    err_timeout: Tempo scaduto.
+    err_answer_missing: Devi inviare una risposta.
+    err_no_question: Non ti è ancora stata fatta una domanda.
+    looser: [Buona fortuna per la prossima volta!, Non sai come si gioca a questo gioco., 'Mi deludi, figliolo.', Tua nonna
+        farebbe meglio., 'Hahaha, stupido.', 'Fai sempre così tanti errori?', Non avrei saputo risolverla io stesso..., Eliza
+        l'ha risolta al primo colpo., Dimmi di più.]
+    winner: [Bene., Yeah!, Ben fatto., 'Facile, no?', Grande!, Sempre più vicino..., 'Si, ora un pò più veloce!', 'Si, una
+        passeggiata!', 'Hahaha, stai facendo abbastanza bene.']
