@@ -1,0 +1,22 @@
+id: Mawekl.what_is_your_name
+title: What is your Name?
+score: 7
+creators: [Mawekl]
+tags: [Exploit, PHP, Coding, PHP5]
+solution: false
+placeholders:
+  url: who.php
+source_code:
+  source:
+    file: who.php
+    title: who.php
+    raw_source: true
+translations:
+  en:
+    title: What is your Name?
+    info_html: |-
+      {user:Mawekl} is challenging you.
+      The code might look safe, but <a href="{url}" title="&quot;What is your Name&quot; Challenge">it´s a trap!</a><br/>
+      <i style="color: #eee;">The ob_start makes it only harder.
+      Oh and visit {site:ST}.</i><br/>
+      Happy Challenging!
