@@ -1,0 +1,34 @@
+title: 'Training: Warchall - 7 Tropical Fruits'
+score: 7
+creators: [tropic]
+tags: [Realistic, Linux, Shell]
+solution:
+  type: require
+  path: solution.php
+warchall_ads: true
+source_code:
+  source:
+    file: level7.c
+    title: tropic7.c
+    language: c
+    direct: true
+placeholders:
+  url: '{GWF_WEB_ROOT}challenge/warchall/begins/index.php'
+  source_url: index.php?highlight=christmas
+translations:
+  en:
+    title: Warchall - Seven Tropical Fruits
+    info_html: |-
+      This is level 7 on the <a href="{url}">warchall box</a>.<br/>
+      You can find the vulnerable binary + sourcecode in &quot;/home/level/07_tropical_fruits/&quot;.<br/>
+      Your mission is to exploit it, circumvent the ASLR protection and read a file in the name of the executable.<br/>
+      <br/>
+      Good Luck!
+  it:
+    title: Warchall - Seven Tropical Fruits
+    info_html: |-
+      Questo è il livello 7 della <a href="{url}">warchall box</a>.<br/>
+      Puoi trovare il file binario ed il sorgente in &quot;/home/level/07_tropical_fruits/&quot;.<br/>
+      La tua missione è di sfruttarlo, aggirando la protezione ASLR, e leggere un file nel nome dell'eseguibile.<br/>
+      <br/>
+      Buona fortuna!
