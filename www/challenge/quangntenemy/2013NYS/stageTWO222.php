@@ -20,14 +20,15 @@ if (!$user = GWF_User::getStaticOrGuest()) {
 	die('oops');
 }
 
-if (isset($_POST['answer'])) {
+$answer = Common::getPostString('answer', false);
+if ($answer !== false) {
 	$chall->setVar('chall_solution', WC_Challenge::hashSolution($SOLUTION, true));
-	$chall->onCheckSolution();
+	$chall->onCheckSolution($answer);
 }
 
 if (Common::getGetString('santa') === 'clause.json') {
 	if ('' === ($rec = $user->getValidMail())) {
-		echo GWF_HTML::error('Happy Holidays', $chall->lang('err_no_mail'), false);
+		echo GWF_HTML::error('Happy Holidays', $chall->trans('err_no_mail'), false);
 	} else {
 		$mail = new GWF_Mail();
 		$mail->setSender($bot->getValidMail());
@@ -35,11 +36,11 @@ if (Common::getGetString('santa') === 'clause.json') {
 		$mail->setReceiver($user->getValidMail());
 		$mail->setReceiverName($user->getVar('user_name'));
 		$mail->setupGPG($bot);
-		$mail->setSubject($chall->lang('p2_subj'));
-		$mail->setBody($chall->lang('p2_body', array($SOLUTION)));
+		$mail->setSubject($chall->transText('p2_subj'));
+		$mail->setBody($chall->trans('p2_body', array('solution' => $SOLUTION)));
 		$mail->addAttachment('0xdeadc0de.asc', $key2, 'application/octet-stream', false);
 		$mail->sendAsHTML();
-		echo GWF_HTML::message('Happy Holidays', $chall->lang('msg_mail_sent', array($user->getValidMail())), false);
+		echo GWF_HTML::message('Happy Holidays', $chall->trans('msg_mail_sent', array('email' => $user->getValidMail())), false);
 	}
 }
 
@@ -47,7 +48,7 @@ echo GWF_Website::getDefaultOutput();
 
 $self = GWF_User::getStaticOrGuest()->displayUsername();
 $href = "?santa=clause.json";
-echo GWF_Box::box($chall->lang('info2', array($self, $href)), $chall->lang('title2'));
+echo GWF_Box::box($chall->trans('info2', array('username' => $self, 'url' => $href)), $chall->trans('title2'));
 
 formSolutionbox($chall);
 
