@@ -1,0 +1,77 @@
+id: blind_light
+title: Blinded by the light
+score: 5
+creators: [gizmore]
+tags: [MySQL, Exploit]
+solution: false
+auto_check: false
+solution_box: true
+check_output: render
+solution_form:
+  field: thehash
+  submit_field: mybutton
+  csrf: false
+  validate_answer: false
+  answer_label: th_thehash
+  submit_label: btn_submit
+placeholders:
+  reset_url: index.php?reset=me
+  easter_egg_html: '<span style="color: #eee;">4970342d42344c5657636c3d763f68637461772f6f632e627574756f792e7777772f2f3a70747468</span>'
+source_code:
+  source:
+    file: vuln.php
+    title: vuln.php
+    raw_source: true
+translations:
+  en:
+    title: Blinded by the light
+    info_html: |-
+      Your mission is to extract an md5 password hash out of a database.<br/>
+      Your limit for this blind sql injection are {attempts} queries.<br/>
+      To restart the challenge, you are allowed to <a href="{reset_url}">execute a reset</a>.<br/>
+      <br/>
+      {easter_egg}<br/>
+      Good luck!
+    msg_reset: Your password has been scrambled for security reasons.
+    msg_logged_in: |-
+      Welcome back, user.
+      You would now be logged in after {username} attempts.
+    err_login: |-
+      Your password is wrong, user.
+      This was your {attempts}. attempt!
+    err_attempt: |-
+      We are sorry but it took you {timeout} attempts to retrieve the hash.
+      The limit is {attempts}.
+    err_wrong: |-
+      Your answer is wrong.
+      This was your {answer}. attempt!
+    th_injection: Password
+    th_thehash: Solution
+    btn_inject: Inject
+    btn_submit: Enter
+  it:
+    title: Blinded by the light
+    info_html: |-
+      La tua missione è di estrarre la password, una hash md5, dal database.<br/>
+      Il tuo limite per questa Blind SQL Injection è di {attempts} query.<br/>
+      Per far ripartire la sfida, sei autorizzato ad <a href="{reset_url}">eseguire un reset</a>.<br/>
+      <br/>
+      {easter_egg}<br/>
+      Buona fortuna!
+    msg_reset: La tua password è stata cambiata per ragioni di sicurezza.
+    msg_logged_in: |-
+      Bentornato, utente.
+      Hai effettuato il login dopo {username} tentativi errati.
+    err_login: |-
+      La tua password è errata, utente.
+      Questo è stato il tuo tentativo sbagliato numero {attempts}!
+    err_attempt: |-
+      Siamo spiacenti ma hai impiegato {timeout} tentativi per recuperare l'hash.
+      Il limite è {attempts}.
+    err_wrong: |-
+      La risposta è sbagliata.
+      Questo era il tuo {answer}° tentativo!
+    th_injection: Password
+    th_thehash: Soluzione
+    btn_inject: Inietta
+    btn_submit: Invio
