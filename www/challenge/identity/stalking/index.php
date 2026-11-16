@@ -1,53 +1,72 @@
 <?php
-include 'stalking_solution.php';
-chdir('../../../');
-define('GWF_PAGE_TITLE', 'Stalking');
-require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
-	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 10, 'challenge/identity/stalking/index.php', false);
-}
-$chall->showHeader();
+require_once dirname(__DIR__, 2) . '/WCChallenge.php';
+require_once __DIR__ . '/somework.and.some.bravery.php';
 
-# That would be you!
-$user = GWF_User::getStaticOrGuest();
-
-# Get prerequisite challenge
-if (false === ($identity = WC_Challenge::getByTitle('Identity'))) {
-	echo GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
-}
-
-# Did not solve prerequisite yet?
-elseif (!WC_ChallSolved::hasSolved($user->getID(), $identity->getID())) {
-	$ida = sprintf('<a href="%s">%s</a>', htmlspecialchars($identity->hrefChallenge()), htmlspecialchars($identity->getName()));
-	echo GWF_HTML::error($chall->lang('title'), $chall->lang('err_identity', array($ida)));
-} else { # We can submit answers
-	# Did we get an anwer at all?
-	if ('' !== ($answer = Common::getPostString('answer', ''))) {
-		# Bruteforcing answers?
-		if (false !== ($error = $chall->isAnswerBlocked($user))) {
-			echo $error;
-		}
-
-		# Is the answer correct? (nah!)
-		elseif (false !== ($error = stalking_check_answer($chall, $answer))) {
-			echo GWF_HTML::error($chall->lang('title'), $error);
-		}
-
-		# Yes, it is correct. The impossible has happened
-		else {
-			echo GWF_HTML::message($chall->lang('title'), $chall->lang('msg_correct'));
-			$chall->onChallengeSolved($user->getID());
-		}
+# CompanyName,FirstNameOfAnyCoworker,NameOfLittleBrother,NameOfRealLove,FavoriteBand
+function stalking_check_answer(WC_Challenge $chall, $answer)
+{
+	$answer = mb_strtolower($answer); // To Lower
+	$answer = str_replace(' ', '', $answer); // No Spaces
+	$sections = explode(',', $answer);
+	$sc = count($sections);
+	if ($sc !== 4) {
+		return $chall->trans('err_sections', array('count' => $sc));
 	}
 
-	# Always show InfoBox
-	echo GWF_Box::box($chall->lang('info'), $chall->lang('title'));
+	list($company, $coworker, $brother, $band) = $sections;
 
-	require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
-	echo formSolutionbox($chall);
+	if (stalking_company($company) && stalking_coworker($coworker) && stalking_brother($brother) && stalking_band($band)) {
+		return false;
+	} else {
+		return $chall->trans('err_wrong');
+	}
 }
 
-# That would be me!
-echo $chall->copyrightFooter();
-require_once('challenge/html_foot.php');
+WCChallenge::run(__DIR__, array(), array(
+	'request' => function($chall, $answer) {
+		if ($answer === null) {
+			return null;
+		}
+		$user = GWF_User::getStaticOrGuest();
+		$identity = WC_Challenge::getByTitle('Identity');
+		if (false === $identity || !WC_ChallSolved::hasSolved($user->getID(), $identity->getID())) {
+			return array('handled' => true);
+		}
+		return null;
+	},
+	'solution' => function($chall, $answer) {
+		if ($answer === '') {
+			return array('continue' => true);
+		}
+		$user = GWF_User::getStaticOrGuest();
+
+		# Get prerequisite challenge
+		if (false === ($identity = WC_Challenge::getByTitle('Identity'))
+			|| !WC_ChallSolved::hasSolved($user->getID(), $identity->getID())) {
+			return array('continue' => true);
+		}
+		if (false !== ($error = stalking_check_answer($chall, $answer))) {
+			return array('error' => $error);
+		}
+		return array('solved' => true, 'success' => $chall->trans('msg_correct'));
+	},
+	'render' => function($chall) {
+		# That would be you!
+		$user = GWF_User::getStaticOrGuest();
+
+		# Get prerequisite challenge
+		if (false === ($identity = WC_Challenge::getByTitle('Identity'))) {
+			echo GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
+		}
+
+		# Did not solve prerequisite yet?
+		elseif (!WC_ChallSolved::hasSolved($user->getID(), $identity->getID())) {
+			$ida = sprintf('<a href="%s">%s</a>', htmlspecialchars($identity->hrefChallenge()), htmlspecialchars($identity->getName()));
+			echo GWF_HTML::error($chall->trans('title'), $chall->trans('err_identity', array('challenge_html' => $ida)));
+		} else {
+			# That would be me!
+			echo GWF_Box::box($chall->trans('info'), $chall->trans('title'));
+			formSolutionbox($chall);
+		}
+	},
+));

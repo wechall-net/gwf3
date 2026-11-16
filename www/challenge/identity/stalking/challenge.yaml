@@ -1,0 +1,30 @@
+id: identity.stalking
+title: Stalking
+score: 7
+creators: [gizmore]
+tags: [Realistic, Research]
+solution:
+  type: callback
+info_box: false
+solution_box: false
+translations:
+  en:
+    title: Stalking
+    info_html: |-
+      We got another mission for you:<br/>
+      Tell us everything about {user:gizmore}!<br/>
+      <br/>
+      The solution is CompanyName,FirstNameOfAnyCoworker,FirstNameOfLittleBrother,FavoriteBand.<br/>
+      The last two accept multiple solutions.<br/>
+      <br/>
+      Example: <i>CocaCola,Adam,Martin,Metallica</i><br/>
+      <br/>
+      We await your success!
+    err_identity: Please solve the {challenge} challenge first.
+    err_sections: There are 4 answers to be given, but you provided {count}.
+    err_wrong: |-
+      One or more answers are wrong.
+      Try smarter not harder.
+    msg_correct: |-
+      Impossible.
+      Welcome to the family!
