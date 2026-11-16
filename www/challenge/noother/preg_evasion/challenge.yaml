@@ -1,0 +1,57 @@
+id: noother.preg_evasion
+title: Preg Evasion
+score: 5
+creators: [noother]
+tags: [Exploit, PHP]
+solution: false
+solution_box: true
+solution_form:
+  field: text
+  submit_field: hackit
+  validate_answer: false
+  answer_label: th_text
+  submit_label: btn_hackit
+  title: ft_the_form
+source_code:
+  source:
+    file: index.php
+    title: preg_evasion
+translations:
+  de:
+    title: Preg Evasion
+    info_html: |-
+      Deine Aufgabe ist es die preg_match() Funktion auszutricksen.<br/>
+      Viel Glück!<br/>
+      <br/>
+      Bitte senden Sie uns etwas Text für unsere persönliche Datensammlung über Sie.
+    evil: 'Bösartige Eingabe erkannt: {evil_text}.'
+    lovely: Diese Eingabe sieht gut aus!
+    ft_the_form: Ihr Formular
+    btn_hackit: Ihr Knopf
+    th_text: Ihr Text
+    noote: Bitte senden Sie uns etwas Text für unsere persönliche Datensammlung über Sie.
+  en:
+    title: Preg Evasion
+    info_html: |-
+      Your mission is to trick the preg_match() function.<br/><br/>
+      Good luck!<br/><br/>
+      Please send us some text for our personal data collection about you.
+    evil: 'Evil text detected: {evil_text}.'
+    lovely: This text looks lovely!
+    ft_the_form: Your form
+    btn_hackit: Your button
+    th_text: Your text
+    noote: Please send us some text for our personal data collection about you.
+  it:
+    title: Preg Evasion
+    info_html: |-
+      La tua missione è quella di ingannare la funzione preg_match().<br/>
+      Buona fortuna!<br/>
+      <br/>
+      Inviaci del testo per la nostra raccolta dati personali su di te.
+    evil: 'Testo maligno individuato: {evil_text}.'
+    lovely: Questo testo è perfetto!
+    ft_the_form: Il tuo form
+    btn_hackit: Il tuo bottone
+    th_text: Il tuo test
+    noote: Inviaci del testo per la nostra raccolta dati personali su di te.
