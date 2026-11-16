@@ -1,0 +1,26 @@
+id: dog.blackjack
+title: Blackjack
+score: 2
+creators: [gizmore]
+tags: [Fun, Logic]
+solution: false
+placeholders:
+  url: https://chappy.chappy-bot.net/connect.overview.html?_lang=en
+translations:
+  en:
+    title: Blackjack
+    info_html: |-
+      The chatbots are back!<br/>
+      <br/>
+      Beside {user:noother}'s Nimda3, which always good for a game of Zork or Dice,<br/>
+      i made a new chat system, in python, multi network capable.<br/>
+      You can play blackjack via HTTP, IRC, Discord or Telegram.
+      More Connectors coming.<br/>
+      <br/>
+      I am sure you can <a href="{url}">figure it out</a>.<br/>
+      <br/>
+      Get rich or die trying!<br/>
+      - {user:gizmore}
+    msg_right: Yay... now what do you buy from all that money?
+    err_wrong: The computer says no!
+    err_token: This token is already used.
