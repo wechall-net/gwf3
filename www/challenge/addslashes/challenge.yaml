@@ -1,0 +1,30 @@
+title: Addslashes
+score: 4
+solution: false
+auto_check: false
+solution_box: false
+source_code:
+  source:
+    file: addslashes.include
+    direct: true
+translations:
+  de:
+    info_html: |-
+      Deine Aufgabe ist es, sich als Admin einzuloggen.<br/><br/>
+      Viel Erfolg.<br/>
+  en:
+    info_html: |-
+      Your mission is to login as Admin.<br/><br/>
+      Good Luck.<br/>
+  fi:
+    info_html: |-
+      Tehtäväsi on kirjautua Järjestelmävalvojana.<br/><br/>
+      Onnea matkaan.<br/>
+  fr:
+    info_html: |-
+      Votre mission est de vous loger en Admin.<br/><br/>
+      Bonne chance.<br/>
+  it:
+    info_html: |-
+      La tua missione è quella di accedere come Admin.<br/><br/>
+      Buona fortuna.<br/>
