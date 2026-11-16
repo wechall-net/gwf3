@@ -1,0 +1,30 @@
+title: Choose your Path
+score: 4
+creators: [Mart, Gizmore]
+tags: [Linux, Exploit]
+solution:
+  type: require
+  path: solution.php
+warchall_ads: true
+placeholders:
+  url: '{GWF_WEB_ROOT}challenge/warchall/begins/index.php'
+  level_path: <i>/home/level/10/</i>
+source_code:
+  source:
+    file: charp.c
+    title: choose_your_path.c
+    language: c
+    direct: true
+translations:
+  en:
+    title: Choose your Path
+    info_html: |-
+      This is the level10 mini challenge found in {level_path} on the <a href="{url}">warchall box</a>.<br/>
+      <br/>
+      Proudly presented by {user:Mart} and the warchall staff.
+  it:
+    title: Scegli il tuo Percorso
+    info_html: |-
+      Questo è il livello 10 della mini sfida che si trova in {level_path} sulla <a href="{url}">warchall box</a>.<br/>
+      <br/>
+      Presentata, con orgoglio, da {user:Mart} e lo staff della warchall.
