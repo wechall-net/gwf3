@@ -1,0 +1,33 @@
+title: Choose your Path II
+score: 4
+creators: [Mart, Gizmore]
+tags: [Linux, Exploit]
+solution:
+  type: require
+  path: solution.php
+warchall_ads: true
+placeholders:
+  url: '{GWF_WEB_ROOT}challenge/warchall/begins/index.php'
+  level_path: <i>/home/level/11/</i>
+  source_url: index.php?highlight=christmas
+source_code:
+  source:
+    file: charp2.c
+    title: choose_your_path2.c
+    language: c
+    direct: true
+translations:
+  en:
+    title: Choose your Path II
+    info_html: |-
+      This is the level11 mini challenge found in {level_path} on the <a href="{url}">warchall box</a>.<br/>
+      The sequel to Choose your Path.<br/>
+      <br/>
+      Proudly presented by {user:Mart} and the warchall staff.
+  it:
+    title: Scegli il tuo Percorso II
+    info_html: |-
+      Questo è il livello 11 della mini sfida che si trova in {level_path} sulla <a href="{url}">warchall box</a>.<br/>
+      Il seguito di Scegli il tuo Percorso.<br/>
+      <br/>
+      Presentata, con orgoglio, da {user:Mart} e lo staff della warchall.
