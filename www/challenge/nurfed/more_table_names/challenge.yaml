@@ -1,0 +1,49 @@
+id: nurfed.more_table_names
+title: Table Names II
+score: 6
+url: challenge/nurfed/more_table_names/index.php
+creators: [nurfed]
+tags: [MySQL, Exploit]
+solution:
+  type: require
+  path: secret.php
+  extract: [flag]
+placeholders:
+  vulnerable: challenge.php
+source_code:
+  source:
+    file: challenge.php
+    title: challenge.php
+translations:
+  en:
+    title: Your mission...
+    info_html: |-
+      Is to find out the database and table name used in this sql injection challenge.<br/>
+      This time, We have blocked a few keywords!<br/><br/>
+      <a href="{vulnerable}">Click here to access the vulnerable script</a>.<br/><br/>
+      We already created a fake account:<br/>
+      Username: test<br/>
+      Password: test<br/><br/>
+      As solution enter the database and table name separated with an underscore,
+      like &quot;databasename_tablename&quot;.<br/>
+    mission_t: Your mission...
+    mission_i: |-
+      Is to find out the database and table name used in this sql injection challenge.<br/>
+      This time, We have blocked a few keywords!<br/><br/>
+      <a href="{vulnerable}">Click here to access the vulnerable script</a>.<br/><br/>
+      We already created a fake account:<br/>
+      Username: test<br/>
+      Password: test<br/><br/>
+      As solution enter the database and table name separated with an underscore,
+      like &quot;databasename_tablename&quot;.<br/>
+    on_login_fail: Unknown user or password.
+    username: Username
+    password: Password
+    login: Login
+    on_logged_in: |-
+      Welcome back {username}<br/><br/>
+      Your personal welcome message is: {message}<br/><br/>
+      This ensures you are not on a fake evil phising site.
+    on_match: |-
+      Aborting...
+      Illegal keyword found!
