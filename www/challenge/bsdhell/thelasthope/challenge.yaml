@@ -1,0 +1,85 @@
+title: The Last Hope
+score: 5
+creators: [bsdhell]
+tags: [Linux, Cracking]
+solution: false
+placeholders:
+  binary: bsd_thelasthope.elf
+translations:
+  de:
+    title: Die letzte Hoffnung
+    info_html: |-
+      Wir sind auf der Spur von Terroristen, die ein VPN für kriminelle Aktivitäten nutzen.<br/>
+      Leider sind alle ihre VPN-Server verschlüsselt und mitgeloggt wird natürlich auch nichts.<br/>
+      Wir haben beschlossen,
+      den Computer von einem Ihrer Admins zu beschlagnahmen,
+      aber leider gibt auch dieser nicht viele Informationen preis.<br/>
+      Das einzige,
+      was interessant aussieht,
+      ist <a href="{binary}">eine ausführbare Datei</a> auf einer der Boxen,
+      welche ein Passwort enthält.<br/>
+      <br/>
+      Unsere letzte Hoffnung ist, dass dieses Passwort auch für das VPN verwendet wird :(
+    msg_literal: |-
+      Sehr gut gemacht, die Lösung ist Benutzer_Passwort!
+      Einfach oder?
+    err_literal: 'Warnung: Sarkasmus erkannt: Junge, willst du mich veräppeln? (Tölpel Nr. {count})'
+  en:
+    title: The Last Hope
+    info_html: |-
+      We got a track of terrorists using a VPN to do criminal activity.<br/>
+      Sadly their VPN servers are all encrypted, and they do not log anything.<br/>
+      We decided to confiscate the computers from one of their admins,
+      but sadly there is not much information on these either.<br/>
+      The only thing that looks interesting on one of the boxes is <a href="{binary}">an executeable</a>, that contains a hardcoded password.<br/>
+      <br/>
+      Our last hope is that this password is also used on their VPN :(
+    msg_literal: |-
+      Very well done, the solution is of course username_password!
+      Easy eh?
+    err_literal: 'Warning: Sarcasm detected: Dude, are you kidding me? (Dolt Nr. {count})'
+  fi:
+    title: Viimeinen toivo
+    info_html: |-
+      Saimme vihiä terroristeistä, jotka käyttävät VPN:nää rikollisiin tarkoituksiin.<br/>
+      Valitettavasti heidän VPN serverinsä ovat koodattuja, eivätkä ne jätä logia.<br/>
+      Päätimme takavarikoida tietokoneen yhdeltä järjestelmävalvojista,
+      mutta valitettavasti niissäkään ei ole paljoa tietoa.<br/>
+      Ainut mikä näyttää kiinnostavalta yhdessä laatikoista,
+      on <a href="{binary}">EXE-tiedosto</a>, joka sisältää kovakoodatun salasanan.<br/>
+      <br/>
+      Viimeinen toivomme on, että salasana on käytössä myös heidän VPN:ssään :(
+    msg_literal: |-
+      Oikein hyvin tehty, ratkaisu on tietysti käyttäjätunnus_salasana!
+      Easy eh?
+    err_literal: 'Varoitus: Sarkasmia havaittavissa: Oletko tosissasi!? (Dolt Nr. {count})'
+  fr:
+    title: Le dernier espoir
+    info_html: |-
+      Nous faisons façe à des terroristes qui utilisent un VPN pour leurs activités criminelles.<br/>
+      Malheureusement, leurs serveurs VPN sont tous chiffrés, et il ne tracent rien.<br/>
+      Nous avons décidé de confisquer les ordinateurs d'un de leurs admins,
+      mais malheureusement il ne contiennent pas beaucoup d'informations.<br/>
+      La seule chose qui semble intéressante dans l'une des machine est <a href="{binary}">un exécutable</a>, qui contient un mot de passe surchiffré.<br/>
+      <br/>
+      <!-- Translation by grimmjowbo -->
+      Notre dernier espoir est que ce mot de passe soit ausi utilisé dans leur VPN :(
+    msg_literal: |-
+      Très bien, la solution est bien sûr user_password !
+      Facile hein ?
+    err_literal: 'Avertissement (sarcasme détecté) : mec, tu te moques de moi ? (Dolt N°{count})'
+  it:
+    title: L'ultima speranza
+    info_html: |-
+      Abbiamo ottenuto una traccia di alcuni terroristi che stanno utilizzando una VPN per effettuare della attività criminose.<br/>
+      Sfortunatamente i suoi server VPN sono tutti criptati e non tengono nessun log.<br/>
+      Abbiamo deciso di confiscare i computer di uno degli admin ma sfortunatamente non ci sono molte informazioni sui computer.<br/>
+      L'unica cosa che sembra interessante è <a href="{binary}">un eseguibile</a>, che contiene una password.<br/>
+      <br/>
+      La nostra ultima speranza è che la stessa password sia utilizzata per la loro VPN :(
+    msg_literal: |-
+      Ben fatto, la soluzione è ovviamente username_password!
+      Facile, no?
+    err_literal: |-
+      Attenzione: Sarcasmo rilevato!
+      Amico, mi prendi in giro? (Idiota Nr. {count})
