@@ -1,22 +1,6 @@
 <?php
-chdir('../../../');
-define('GWF_PAGE_TITLE', 'PHP 0818');
-require_once('challenge/html_head.php');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
-	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/noother/php0818/index.php', false);
-}
-$chall->showHeader();
-# ------ 8< ------ 8< ------ 8< ------ 8< ------ #
-if (isset($_POST['answer']))
-{
-	if (noother_says_correct(Common::getPostString('number')))
-	{
-		$chall->onChallengeSolved(GWF_Session::getUserID());
-	} else
-	{
-		echo GWF_HTML::error('PHP 0818', $chall->lang('err_wrong'), false);
-	}
-}
+require_once dirname(__DIR__, 2) . '/WCChallenge.php';
+
 function noother_says_correct($number)
 {
 	$one = ord('1');
@@ -36,16 +20,18 @@ function noother_says_correct($number)
 	# Allow the magic number ...
 	return $number == "3735929054";
 }
-# ------ 8< ------ 8< ------ 8< ------ 8< ------ #
-?>
-<div class="box box_c">
-	<form action="php0818.php" method="post" enctype="application/x-www-form-urlencoded">
-		<div><?php echo $chall->lang('your_magic_number'); ?>: <input type="text" name="number" value="" size="10" /></div>
-		<div><input type="submit" name="answer" value="<?php echo $chall->lang('btn_submit'); ?>" /></div>
-	</form>
-</div>
-<?php
-# Foo-Tah!
-echo $chall->copyrightFooter();
-require_once('challenge/html_foot.php');
-?>
+
+WCChallenge::run(__DIR__, array(), array(
+	'check' => function($answer, $chall) {
+		if (noother_says_correct(Common::getPostString('number'))) {
+			return true;
+		}
+		return array('response' => GWF_HTML::error('PHP 0818', $chall->trans('err_wrong'), false));
+	},
+	'render' => function($chall) {
+		echo '<div class="box box_c"><form action="php0818.php" method="post" enctype="application/x-www-form-urlencoded">';
+		echo '<div>' . $chall->trans('your_magic_number') . ': <input type="text" name="number" value="" size="10" /></div>';
+		echo '<div><input type="submit" name="answer" value="' . $chall->trans('btn_submit') . '" /></div>';
+		echo '</form></div>';
+	},
+));
