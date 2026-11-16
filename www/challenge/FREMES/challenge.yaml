@@ -1,0 +1,49 @@
+id: FREMES
+title: Fremes
+score: 6
+creators: [Gizmore]
+tags: [Stegano]
+solution: false
+placeholders:
+  bit_count: 128
+  url: fremes.php
+translations:
+  de:
+    title: Fremen
+    info_html: |-
+      Wir haben erfolgreich die FREMEN Gruppe unterwandert und können <a href="{url}">Ihre Nachrichten mitlesen</a>.<br/>
+      Unsere Steganographieexperten vermuten Sie tauschen {bit_count} Bit Schlüssel mit einer bislang unbekannten Methode aus.<br/>
+      Deine Aufgabe ist es an einen geheimen Schlüssel zu gelangen, so dass wir weiteres Material entschlüsseln können.<br/>
+      <br/>
+      Als Lösung, sende den kompletten {bit_count} Bit Schlüssel als Hexadezimalzahl.
+      Besipiel: 0xdb213449933ddf9ba2d41b8224a43292.<br/>
+      Hinweis: Der Geheimschlüssel ist an deine <b>Session</b> gebunden.<br/>
+      Gruß an {user:XcrackX} für die Inspiration.
+      Sei weiter so fleissig!
+    err_try_html: Bitte rufe zuerst <a href="fremes.php">fremes.php</a> auf.
+  en:
+    title: Fremes
+    info_html: |-
+      We have eavesdropped the FREMES group and can <a href="{url}">intercept their messages</a>.<br/>
+      Our steganography experts say that they are interchanging {bit_count} Bit Keys via an unknown method.<br/>
+      Your job is to extract a shared key, so we can decrypt their material.<br/>
+      <br/>
+      Please submit the whole {bit_count} bit Key in hexadecimal format, example 0xdb213449933ddf9ba2d41b8224a43292.<br/>
+      Note: The secret key is bound to your <b>session</b>.<br/>
+      Shouts go out to {user:XcrackX}, for inspiration.
+      Keep up your good work :)
+    err_try_html: Please access <a href="fremes.php">fremes.php</a> first.
+  it:
+    title: Fremes
+    info_html: |-
+      Hai spiato il gruppo FREMES e puoi <a href="{url}">intercettare i loro messaggi</a>.<br/>
+      Il nostro team di esperti in steganografia dice che si stanno cambiando Chiavi da {bit_count} Bit tramite un metodo sconosciuto.<br/>
+      Il tuo compito è quello di estrarre la chiave condivisa, cosa da poter decrittare i loro segreti.<br/>
+      <br/>
+      Per favore,
+      invia l'intera chiave a {bit_count} bit in formato esadecimale,
+      ad esempio: 0xdb213449933ddf9ba2d41b8224a43292.<br/>
+      Nota: La chiave segreta è legata alla tua <b>sessione</b>.<br/>
+      Un ringraziamento a {user:XcrackX}, per l'ispirazione.
+      Continua così :)
+    err_try_html: Per favore, accedi a <a href="fremes.php">fremes.php</a> prima di tentare di risolvere la sfida.
