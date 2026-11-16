@@ -1,39 +1,15 @@
 <?php
-chdir('../../../../');
-define('GWF_PAGE_TITLE', 'Training: Bacon Returns');
-require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH . 'module/WeChall/WC_CryptoChall.php';
-require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
-	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/training/encodings/bacon2/index.php', false);
-}
-$chall->showHeader();
+require_once dirname(__DIR__, 3) . '/WCChallenge.php';
+WCChallenge::run(__DIR__, array(), array(
+	'render' => function($chall) {
+		$hidden = bacon2_prepare_hidden($chall, WCChallenge::$cryptoSolution);
+		echo GWF_Box::box(bacon2_encode($chall, $hidden), $chall->trans('msg_title'));
+	},
+));
 
-if (isset($_POST['answer']) && is_string($_POST['answer'])) {
-	$_POST['answer'] = strtoupper($_POST['answer']);
-}
-$SOLUTION = require_once 'challenge/training/encodings/bacon2/secret.php';
-WC_CryptoChall::checkSolution($chall, $SOLUTION, true, false);
-
-$href1 = GWF_WEB_ROOT . 'challenge/training/encodings/bacon/index.php';
-
-echo GWF_Box::box($chall->lang('info', array($href1)), $chall->lang('title'));
-
-$hidden = bacon2_prepare_hidden($chall);
-
-echo GWF_Box::box(bacon2_encode($chall, $hidden), $chall->lang('msg_title'));
-
-formSolutionbox($chall);
-
-echo $chall->copyrightFooter();
-require_once('challenge/html_foot.php');
-
-function bacon2_prepare_hidden(WC_Challenge $chall)
+function bacon2_prepare_hidden(WC_Challenge $chall, $solution)
 {
-	global $SOLUTION;
-
-	$solution = WC_CryptoChall::generateSolution($SOLUTION, true, false);
-	$hidden = $chall->lang('hidden', array($solution));
+	$hidden = $chall->trans('hidden', array('solution' => $solution));
 	$hidden = str_replace(' ', 'X', $hidden);
 	$hidden = strtoupper($hidden); #.'XX';
 	return $hidden;
@@ -54,7 +30,7 @@ function bacon2_to_stream($hidden)
 function bacon2_encode(WC_Challenge $chall, $hidden)
 {
 	$back = '';
-	$message = strtolower($chall->lang('message'));
+	$message = strtolower($chall->trans('message'));
 	$mlen = strlen($message);
 	$hiddenstream = bacon2_to_stream($hidden);
 	$slen = strlen($hiddenstream);
@@ -63,7 +39,7 @@ function bacon2_encode(WC_Challenge $chall, $hidden)
 
 	while ($si < $slen) {
 		if ($pos >= $mlen) {
-			return GWF_HTML::error('Bacon2', $chall->lang('err_carrier'), false);
+			return GWF_HTML::error('Bacon2', $chall->trans('err_carrier'), false);
 		}
 
 		# current char in carrier
@@ -121,4 +97,3 @@ function bacon2_encode(WC_Challenge $chall, $hidden)
 
 	return $back;
 }
-?>
