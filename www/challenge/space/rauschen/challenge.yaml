@@ -1,0 +1,72 @@
+id: space.rauschen
+title: Rauschen
+score: 2
+creators: [space]
+tags: [Stegano, Special]
+placeholder:
+  image_alt: rauschen.png
+solution:
+  type: require
+  path: solution.php
+  case_sensitive: false
+translations:
+  en:
+    title: Rauschen
+    info_html: |-
+      Your older brother grew up in the 90'ies... he showed you a picture with a hidden solution,
+      but it looks like rauschen.<br/>
+      {image:rauschen.png}
+  de:
+    title: Rauschen
+    info_html: |-
+      Dein älterer Bruder ist in den 90ern aufgewachsen... er zeigte dir ein Bild mit einer versteckten Lösung,
+      aber es sieht aus wie Rauschen.
+      <br/>
+      {image:rauschen.png}
+  es:
+    title: Ruido
+    info_html: |-
+      Tu hermano mayor creció en los años 90... te mostró una imagen con una solución oculta, pero parece ruido.<br/>
+      {image:rauschen.png}
+  fi:
+    title: Kohina
+    info_html: |-
+      Vanhempi veljesi kasvoi 90-luvulla... hän näytti sinulle kuvan,
+      jossa on piilotettu ratkaisu,
+      mutta se näyttää kohinalta.
+      <br/>
+      {image:rauschen.png}
+  fr:
+    title: Bruit
+    info_html: |-
+      Ton grand frère a grandi dans les années 90... il t'a montré une image avec une solution cachée,
+      mais cela ressemble à du bruit.
+      <br/>
+      {image:rauschen.png}
+  hu:
+    title: Zaj
+    info_html: |-
+      A bátyád a 90-es években nőtt fel... mutatott neked egy képet rejtett megoldással, de úgy néz ki, mint zaj.<br/>
+      {image:rauschen.png}
+  it:
+    title: Rumore
+    info_html: |-
+      Tuo fratello maggiore è cresciuto negli anni '90... ti ha mostrato un'immagine con una soluzione nascosta,
+      ma sembra rumore.
+      <br/>
+      {image:rauschen.png}
+  pl:
+    title: Szum
+    info_html: |-
+      Twój starszy brat dorastał w latach 90... pokazał ci obraz z ukrytym rozwiązaniem, ale wygląda jak szum.<br/>
+      {image:rauschen.png}
+  ru:
+    title: Шум
+    info_html: |-
+      Твой старший брат вырос в 90-х... он показал тебе изображение со скрытым решением, но оно выглядит как шум.<br/>
+      {image:rauschen.png}
+  tr:
+    title: Gürültü
+    info_html: |-
+      Ağabeyin 90'larda büyüdü... sana gizli bir çözüm içeren bir resim gösterdi, ama gürültü gibi görünüyor.<br/>
+      {image:rauschen.png}
