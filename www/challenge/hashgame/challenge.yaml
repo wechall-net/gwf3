@@ -1,0 +1,57 @@
+id: hashgame
+title: WC Hashing Game
+score: 5
+creators: [Gizmore]
+tags: [Cracking]
+solution: false
+source_code:
+  wc3:
+    file: hg_wc3.php
+    title: hg_wc3.php
+  wc4:
+    file: hg_wc4.php
+    title: hg_wc4.php
+placeholders:
+  url: index.php?list=wc3
+  timeout: index.php?list=wc4
+translations:
+  en:
+    title: WeChall Hashing Game
+    info_html: |-
+      Welcome to the WeChall Hashing Game.<br/>
+      Your mission is to crack 2 lists of hahes.<br/>
+      The <a href="{url}">first list</a> is using the WC3 hashing algorithm, which uses some fixed salt md5.<br/>
+      The <a href="{timeout}">second list</a> is using the WC4 hashing algorithm, which uses salted sha1.<br/><br/>
+      The solution is the 2 longest plaintexts of each list, concatenated with a comma.<br/>
+      Example solution: wordfrom1,wordfrom1,wordfrom2,wordfrom2.<br/><br/>
+      The goal of this challenge is to demonstrate the advantage of the new algo over the old.<br/>
+      Note: All passwords are lowercase and real english words from a dictionary.<br/>
+      Some thanks go to {user:Z}, for encouraging me to change WC4 hashing algorithms.<br/><br/>
+      Happy cracking!
+    tt_list_wc3_html: List of WC3 hashes. (<a href="{url}">WC3 Algo</a>)
+    tt_list_wc4_html: List of WC4 hashes. (<a href="{url}">WC4 Algo</a>)
+    err_answer_count: You have to submit 4 words, but you have submitted {answer}.
+    err_some_good: |-
+      You got {solution} of 4 words correctly.
+      Try again!
+    err_answer_count_high: I will only use 4 of your {answer} words.
+  it:
+    title: Gioco dell'hashing di WeChall
+    info_html: |-
+      Benvenuto al gioco dell'hashing di WeChall.<br/>
+      La tua missione è crackare due liste di hash.<br/>
+      La <a href="{url}">prima lista</a> utilizza l'algoritmo di hashing WC3, che utilizza un algoritmo MD5 con una SALT fissa.<br/>
+      La <a href="{timeout}">seconda lista</a> utilizza l'algoritmo di hashing WC4, che utilizza un algoritmo SHA-1 con SALT.<br/><br/>
+      La soluzione è data dalle due parole più lunghe di ogni lista, concatenate con una virgola.<br/>
+      Esempio soluzione: parolada1,parolada1,parolada2,parolada2.<br/><br/>
+      Lo scopo di questa sfida è quello di dimostrare il vantaggio del nuovo algoritmo su quello vecchio.<br/>
+      Nota: Tutte le password sono in minuscolo e sono vere parole inglesi da un dizionario.<br/>
+      Grazie a {user:Z}, per avermi incoraggiato a cambiare l'algoritmo di hashing.<br/><br/>
+      Buon cracking!
+    tt_list_wc3_html: Lista delle hash WC3. (<a href="{url}">WC3 Algo</a>)
+    tt_list_wc4_html: Lista delle hash WC4. (<a href="{url}">WC4 Algo</a>)
+    err_answer_count: Dovevi inviare 4 parole, ma ne hai inviate {answer}.
+    err_some_good: |-
+      Hai indovinato {solution} di 4 parole correttamente.
+      Prova ancora!
+    err_answer_count_high: Userò solo le prime 4 parole delle {answer} inviate.
