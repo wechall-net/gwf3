@@ -1,0 +1,116 @@
+id: livinskull.smile
+title: Smile
+score: 5
+creators: [livinskull, Gizmore]
+tags: [Exploit, PHP, PHP5]
+solution:
+  type: callback
+source_code:
+  smile:
+    file: smile.php
+    raw_source: true
+  livin_smile:
+    file: LIVIN_Smile.php
+    raw_source: true
+placeholders:
+  form_url: smile.php
+translations:
+  de:
+    title: Smile!
+    info_html: |-
+      Wir arbeiten hart an einem besseren WeChall und bitten Dich um Hilfe.<br/>
+      Im besonderen benötigen wir neue Smileys im BB_Decoder.<br/>
+      Wir haben ein kleines <a href="{form_url}">Web-Formular</a> programmiert um diese einzusenden.<br/><br/>
+      Wär echt dufte wenn Du uns ein paar Smileys und Ersetzungsregeln zukommen lassen könntest, wa!<br/>
+    ft_add: Einen Smiley hinzufügen
+    btn_add: Regel hinzufügen
+    th_pattern: Smiley Pattern
+    tt_pattern: 'Beispiel Patterns: /:\\)/ or /:o/i'
+    th_filename: Smiley Bild
+    tt_filename: 'Beispiel Dateiname: /challenge/livinskull/smile/smiles/lol.jpg'
+    th_upload: Smiley hochladen
+    btn_upload: Hochladen
+    test_input: Smiley Test Eingabe
+    test_output: Smiley Test Ausgabe
+    test_input_msg: Das ist ein Test
+    all_smileys_input: Alle Smileys Test Eingabe
+    all_smileys_output: Alle Smileys Test Ausgabe
+    err_test: Deine Smiley Regel hat den Test nicht bestanden :(
+    err_pattern: |-
+      Deine Pattern sieht ungültig aus.
+      Versuch sie in // Delimiter zu packen.
+    err_no_image: Bitte nur Bilder hochladen.
+    err_path: Deine Regel hat kein gültiges Smiley und wurde nicht hinzugefügt.
+    err_xss: Dein Smiley enthält gefährliche Eingabe.
+    err_ascii: Bitte verwende nur 7-Bit Ascii Zeichen.
+    msg_rule_added: |-
+      Vielen Dank!
+      Eine neue Regel wurde hinzugefügt.
+    msg_uploaded: |-
+      Vielen Dank!
+      Ein neues Smiley Bild wurde hochgeladen.
+      Nutze diese Ersetzungsregel in deiner Pattern: {replacement}
+  en:
+    title: Smile!
+    info_html: |-
+      We are working hard on a better WeChall, and ask for your help.<br/>
+      In particular we want new smileys being added to the bb_decoder.<br/>
+      To add cool smileys, we have coded up a <a href="{form_url}">small form</a> to submit them.<br/><br/>
+      Would be cool if you could add a few smileys and replacing rules for us!<br/>
+    ft_add: Add a smiley
+    btn_add: Add rule
+    th_pattern: Smiley pattern
+    tt_pattern: 'Example patterns: /:\\)/ or /:o/i'
+    th_filename: Smiley image
+    tt_filename: 'Example filename: /challenge/livinskull/smile/smiles/lol.jpg'
+    th_upload: Upload smiley
+    btn_upload: Upload
+    test_input: Smiley sample input
+    test_output: Smiley sample output
+    test_input_msg: This is a test
+    all_smileys_input: All smileys sample input
+    all_smileys_output: All smileys sample output
+    err_test: Your smiley rule did not pass the test :(
+    err_pattern: |-
+      Your pattern looks invalid.
+      Please wrap then into // delimiters.
+    err_no_image: Please upload images only.
+    err_path: Your rule has no valid smiley image, and thus did not get added.
+    err_xss: Your smiley path seems to contain dangerous input.
+    err_ascii: Make sure your input contains only 7-bit ascii characters.
+    msg_rule_added: Thank you for adding another smiley rule!
+    msg_uploaded: |-
+      Thank you for uploading a smiley.
+      Use this as replacement for your patterns: {replacement}
+  it:
+    title: Sorridi!
+    info_html: |-
+      Stiamo lavorando alacremente per fornire un WeChall migliore e chiediamo il tuo aiuto.<br/>
+      In particolare, vogliamo aggiungere nuovi smile al bb_decoder.<br/>
+      Per aggiungere degli smiley abbiamo scritto un <a href="{form_url}">piccolo form</a> per inviarli.<br/><br/>
+      Sarebbe bello se potessi aggiungere qualche smiley e regole di sostituzione per noi!<br/>
+    ft_add: Aggiungi smiley
+    btn_add: Aggiungi regola
+    th_pattern: Pattern dello Smiley
+    tt_pattern: 'Pattern di esempio: /:\\)/ or /:o/i'
+    th_filename: Immagine Smiley
+    tt_filename: 'Esempio di nome file: /challenge/livinskull/smile/smiles/lol.jpg'
+    th_upload: Carica Smiley
+    btn_upload: Carica
+    test_input: Esempio input smiley
+    test_output: Esempio output smiley
+    test_input_msg: Questo è un test
+    all_smileys_input: Tutti gli esempi input smiley
+    all_smileys_output: Tutti gli esempi output smiley
+    err_test: La tua regola smiley non ha passato il test :(
+    err_pattern: |-
+      Il pattern sembra invalido.
+      Per favore, inseriscilo tra i delimitatori //.
+    err_no_image: Carica solo immagini, per favore.
+    err_path: La tua regola non ha immagini valide, per cui non è stata caricata.
+    err_xss: Il percorso del tuo smiley sembra contenere degli input pericolosi.
+    err_ascii: Assicurati che il tuo input contiene solo caratteri ASCII a 7 bit.
+    msg_rule_added: Grazie per aver aggiunto un altra regola smiley!
+    msg_uploaded: |-
+      Grazie per aver aggiunto uno smiley.
+      Usa questo rimpiazzo per i tuoi pattern: {replacement}
