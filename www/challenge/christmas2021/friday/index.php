@@ -1,34 +1,17 @@
 <?php
-require 'form.php';
-chdir('../../../');
-define('GWF_PAGE_TITLE', '2021 Christmas Friday');
-require_once('challenge/html_head.php');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
-	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/christmas2021/friday/index.php', false);
-}
-$chall->showHeader();
+require_once dirname(__DIR__, 2) . '/WCChallenge.php';
+WCChallenge::run(__DIR__, array(), array(
+	'render' => function($chall) {
+		require __DIR__ . '/form.php';
 
-$accepted = 'HTTP/1.1 202 BunnyAccepted';
-
-echo "<!-- BEGIN OF CHALLENGE -->\n";
-echo GWF_Box::box($chall->lang('info', array($accepted)), $chall->lang('title'));
-echo "<!-- END OF CHALLENGE -->\n";
-
-$form = new Black_Friday_Form();
-
-if (isset($_POST['satisfy'])) {
-	$url = Common::getPostString('url');
-	if ($form->execute($url, $accepted)) {
-		$chall->onChallengeSolved();
-	} else {
-		echo GWF_HTML::error('Friday', $chall->lang('err_friday'));
-	}
-}
-
-echo GWF_Website::getDefaultOutput();
-
-echo $form->form()->templateY('Black Friday');
-
-echo $chall->copyrightFooter();
-
-require_once('challenge/html_foot.php');
+		$form = new Black_Friday_Form();
+		if (isset($_POST['satisfy'])) {
+			if ($form->execute(Common::getPostString('url'), 'HTTP/1.1 202 BunnyAccepted')) {
+				$chall->onChallengeSolved();
+			} else {
+				echo GWF_HTML::error('Friday', $chall->trans('err_friday'));
+			}
+		}
+		echo $form->form()->templateY('Black Friday');
+	},
+));
