@@ -1,35 +1,16 @@
 <?php
-chdir("../../../../");
-define('GWF_PAGE_TITLE', 'Training: Crypto - Digraphs');
-require_once("challenge/html_head.php");
-require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
-require_once GWF_CORE_PATH . 'module/WeChall/WC_CryptoChall.php';
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
-	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 1, 'challenge/training/crypto/digraph/index.php');
-}
-$chall->showHeader();
+require_once dirname(__DIR__, 3) . '/WCChallenge.php';
+WCChallenge::run(__DIR__, array(), array(
+	'render' => function($chall) {
+		echo GWF_Box::box(crypto_dig1_ciphertext($chall, WCChallenge::$cryptoSolution));
+	},
+));
 
-$SOLUTION = require_once 'challenge/training/crypto/digraph/secret.php';
-WC_CryptoChall::checkSolution($chall, $SOLUTION, true, true);
-
-echo GWF_Box::box($chall->lang('info'), $chall->lang('title'));
-
-echo GWF_Box::box(crypto_dig1_ciphertext($chall));
-
-formSolutionbox($chall);
-
-echo $chall->copyrightFooter();
-require_once("challenge/html_foot.php");
-?>
-<?php
-function crypto_dig1_ciphertext(WC_Challenge $chall)
+function crypto_dig1_ciphertext(WC_Challenge $chall, $solution)
 {
-	global $SOLUTION;
+	WC_CryptoChall::checkPlaintext($chall->trans('plaintext'), true);
 
-	WC_CryptoChall::checkPlaintext($chall->lang('plaintext'), true);
-
-	$solution = WC_CryptoChall::generateSolution($SOLUTION, true,  true);
-	$pt = $chall->lang('plaintext', array($solution));
+	$pt = $chall->trans('plaintext', array('solution' => $solution));
 	$ct = crypto_dig1_encrypt($pt);
 	return $ct;
 }
@@ -64,4 +45,3 @@ function crypto_dig1_map(array &$map, $c)
 	}
 	return $map;
 }
-?>
