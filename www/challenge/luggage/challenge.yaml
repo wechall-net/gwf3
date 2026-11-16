@@ -1,0 +1,138 @@
+id: luggage
+title: Luggage
+score: 3
+creators: [MagicToast]
+tags: [Encoding, Cracking, Math]
+solution:
+  type: callback
+  case_sensitive: false
+source_code:
+  source:
+    file: qr_codes.include
+    title: collectedSamples.json
+    language: javascript
+    raw_source: false
+translations:
+  de:
+    title: Gepäck
+    info_html: |-
+      Hallo {username}<br/>
+      <br/>
+      Immer wenn ich unterwegs bin, finde ich die Schließfächer an Flughäfen absolut unverzichtbar.<br>
+      Sie bieten eine sichere und unkomplizierte Möglichkeit,
+      meine Taschen zu verstauen,
+      sodass ich frei erkunden kann,
+      ohne zusätzliches Gewicht.<br/>
+      Was ich wirklich schätze, ist der moderne Komfort, den sie bieten.
+      Jedes Schließfach gibt einen QR-Code aus, der das schnelle und einfache Abrufen meiner Sachen ermöglicht.
+      Es ist wie Magie!<br/><br/>
+      Aber hier ist das <b>Problem</b>:<br/>
+      Ich habe irgendwie meinen QR-Code verloren!<br/>
+      Jetzt stecke ich in einer Zwickmühle.
+      Kannst du mir möglicherweise helfen, mein Schließfach zu knacken?<br/>
+      In einem verzweifelten Versuch,
+      mein Schließfach zu öffnen,
+      habe ich in der Nähe befindliche Mülleimer durchwühlt und alle weggeworfenen QR-Codes gesammelt und entschlüsselt.<br/>
+      Vielleicht könnte einer davon der Schlüssel sein, um mein Gepäck zurückzuholen.<br/>
+      Soweit ich mich erinnere, habe ich meine Sachen um {time} in Schließfach {locker} Reihe {row} abgeschlossen.<br/><br/>
+      Viel Glück!
+    expandButton: + Codes anzeigen
+    collapseButton: '- Codes verbergen'
+    err_wrong: Nein, das hat diesmal nicht funktioniert.
+    err_sessid: Du hast noch keine Sitzung auf wechall.net, bitte aktualisiere diese Seite.
+    sucess_msg: |-
+      Du hast es geschafft!
+      Du hast das Schließfach geknackt!
+      Vielen Dank.
+      Ich kann jetzt endlich nach Hause gehen.
+  en:
+    title: Luggage
+    info_html: |-
+      Hello {username}, <br/>
+      <br/>
+      Whenever I'm on the move, I find the lockers at airports absolutely indispensable.<br/>
+      They offer a secure and hassle-free way to stash my bags, freeing me up to explore without any extra weight.<br/>
+      What I really appreciate is the modern convenience they provide.<br/>
+      Each locker dispenses a QR code that allows for swift and easy retrieval of my belongings.
+      It's like magic!<br/>
+      <br/>
+      But here's the <b>problem</b>:<br/>
+      I've somehow managed to lose my QR code!<br/>
+      Now, I'm in a bit of a bind.
+      Could you possibly help me crack open my locker?<br/>
+      In a desperate attempt to open my locker,
+      I've been rummaging through bins nearby,
+      collecting and decoding any discarded QR codes I could find.<br/>
+      Perhaps one of these could be the key to reclaiming my luggage.<br/>
+      From what I remember, I locked my belongings at {time} in locker {locker} row {row}.<br/><br/>
+      Good Luck!
+    expandButton: + Show codes
+    collapseButton: '- Hide codes'
+    err_wrong: Nope that did not work this time.
+    err_sessid: You have no session on wechall.net yet, please refresh this page.
+    sucess_msg: |-
+      You did it!
+      You have cracked the locker!
+      Thank you so much.
+      I can finally go home now.
+  fr:
+    title: Bagages
+    info_html: |-
+      Bonjour {username}, <br/>
+      <br/>
+      À chaque fois que je suis en déplacement, je trouve les casiers d’aéroport absolument indispensables.<br/>
+      Ils offrent un moyen sûr et sans tracas pour ranger mes sacs,
+      me permettant d’explorer librement sans poids supplémentaire.<br/>
+      Ce que j’apprécie vraiment, c’est la commodité moderne qu’ils procurent.
+      Chaque casier délivre un code QR qui permet de récupérer facilement et rapidement mes affaires.
+      C’est comme par magie!<br/>
+      <br/>
+      Mais voilà le <b>problème</b>:<br/>
+      j’ai d’une manière ou d’une autre perdu mon code QR!<br/>
+      Maintenant, je suis dans une impasse.
+      Pourrais-tu m’aider à ouvrir mon casier?<br/>
+      Dans un effort désespéré pour ouvrir mon casier,
+      j’ai fouillé dans les poubelles à proximité, collectant et décodant tous les codes QR jetés que j’ai pu trouver.<br/>
+      Peut-être que l’un d’eux pourrait être la clé pour récupérer mes bagages.<br/>
+      <br/>
+      D’après ce que je me souviens, j’ai verrouillé mes affaires à {time} dans le casier {locker}, rangée {row}.<br/><br/>
+      Bonne chance!
+    expandButton: + Afficher les codes
+    collapseButton: '- Cacher les codes'
+    err_wrong: Non, ça n’a pas fonctionné cette fois.
+    err_sessid: Tu n’as pas encore de session sur wechall.net, veuillez rafraîchir cette page.
+    sucess_msg: |-
+      Tu as réussi !
+      Tu as ouvert le casier !
+      Merci beaucoup.
+      Je peux enfin rentrer chez moi.
+  it:
+    title: Bagaglio
+    info_html: |-
+      Ciao {username},<br/>
+      <br/>
+      Ogni volta che sono in viaggio, trovo i depositi bagagli negli aeroporti assolutamente indispensabili.<br/>
+      Offrono un modo sicuro e senza problemi per depositare le mie borse, liberandomi per esplorare senza peso extra.<br/>
+      Quello che apprezzo veramente è la comodità moderna che forniscono.
+      Ogni armadietto emette un codice QR che permette il recupero rapido e facile dei miei beni. È come magia!<br/>
+      <br/>
+      Ma ecco il <b>problema</b>:<br/>
+      Ho perso in qualche modo il mio codice QR!<br/>
+      Ora sono in un bel guaio.
+      Potresti aiutarmi ad aprire il mio armadietto?<br/>
+      Nel disperato tentativo di aprire il mio armadietto,
+      ho rovistato nei cestini vicini,
+      raccogliendo e decodificando tutti i codici QR scartati che ho trovato.<br/>
+      Forse uno di questi potrebbe essere la chiave per recuperare il mio bagaglio.<br/>
+      ¸
+       Per quanto ricordo, ho bloccato i miei oggetti a {time} nell'armadietto {locker}, fila {row}.<br/><br/>
+      Buona fortuna
+    expandButton: + Mostra codici
+    collapseButton: '- Nascondi codici'
+    err_wrong: No, questa volta non ha funzionato.
+    err_sessid: Non hai ancora una sessione su wechall.net, per favore aggiorna questa pagina.
+    sucess_msg: |-
+      Ce l’hai fatta!
+      Hai aperto l’armadietto!
+      Grazie mille.
+      Ora posso finalmente tornare a casa.
