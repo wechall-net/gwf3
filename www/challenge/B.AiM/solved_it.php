@@ -25,7 +25,7 @@ if (isset($_POST['btn']))
 	}
 }
 
-echo $form->templateY($chall->lang('form_title'));
+echo $form->templateY($chall->trans('form_title'));
 
 echo $chall->copyrightFooter();
 require_once('challenge/html_foot.php'); # output start of website

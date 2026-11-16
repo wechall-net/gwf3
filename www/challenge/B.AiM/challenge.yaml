@@ -1,0 +1,84 @@
+title: B.AiM
+score: 6
+creators: [BAIM, Gizmore]
+tags: [Cracking, Windows, Realistic]
+solution: false
+placeholders:
+  unlock: solved_it.php
+  download: /download/22/B_AiM_uncracked_zip
+  application: http://baim.gizmore.org
+translations:
+  de:
+    title: B.AiM
+    info_html: |-
+      {user:BAIM} und {user:gizmore} präsentieren: Das realistische B.AiM Crackit Challenge.<br/>
+      Deine Aufgabe ist leicht erklärt.
+      Du musst eine <a href="{application}">echte Anwendung</a> knacken.<br/>
+      Um dies zu tun,
+      registriere Dich auf der Webseite,
+      lade die Demo herunter und ändere sie so ab,
+      dass keine Internetverbindung oder key.dat mehr benötigt wird.<br/><br/>
+      Bitte sende deine &quot;Fixed.exe&quot; an {baim_email} mit einer CC an {gizmore_email}.
+      Titel: BAiM cracked by {username}<br/><br/>
+      Viel Erfolg!
+    form_title: Einen Benutzer als gelöst markieren
+    err_password: Das Super-Geheime-Passwort ist falsch!
+    info_unlock: Um einen benutzer als gelöst zu markieren, <a href="{unlock}">Klicke hier</a>.
+    btn_submit: Absenden
+    new_info_html: |-
+      Leider wurde die Webseite vom Netz genommen.
+      Du kannst eine Kopie bei <a href="{download}">den Downloads</a> herunterladen.
+  en:
+    title: B.AiM
+    info_html: |-
+      {user:BAIM} and {user:gizmore} proudly present: The B.AiM realistic cracking challenge.<br/>
+      Your mission is easily explained.
+      Your job is to crack a <a href="{application}">real application</a>.<br/>
+      To do so,
+      register at the website,
+      download the demo and fix it to make it work without internet connection and key.dat.<br/><br/>
+      Please send the fixed exe to {baim_email} with a CC to {gizmore_email}.
+      Title: BAiM cracked by {username}<br/><br/>
+      Good Luck!
+    form_title: Mark a user as solved
+    err_password: The uber-secret-password is invalid
+    info_unlock: To mark users as a solver, please <a href="{unlock}">click here</a>.
+    btn_submit: Submit
+    new_info_html: |-
+      Sadly the website was taken down.
+      You can download a copy from <a href="{download}">the download section</a>.
+  fr:
+    title: B.AiM
+    info_html: |-
+      {user:BAIM} et {user:gizmore} sont heureux de vous présenter: Le challenge de cracking réaliste B.AIM.<br/>
+      Votre mission est claire : cracker une <a href="{application}">application réelle</a>.<br/>
+      Pour ceci,
+      enregistrez-vous sur le site web,
+      téléchargez la démo et réparez-là pour la faire fonctionner sans connexion internet et sans clé.<br/>
+      Veuillez envoyer l'exe "réparé" à {baim_email} et {gizmore_email}.<br/><br/>
+      Bonne chance!
+      <!--Translation by grimmjowbo -->
+    form_title: Mark a user as solved
+    err_password: The uber-secret-password is invalid
+    info_unlock: To mark users as a solver, please <a href="{unlock}">click here</a>.
+    btn_submit: Submit
+    new_info_html: |-
+      Sadly the website was taken down.
+      You can download a copy from <a href="{download}">the download section</a>.
+  it:
+    title: B.AiM
+    info_html: |-
+      {user:BAIM} e {user:gizmore} sono orgogliosi di presentare: la sfida realistica di cracking B.AiM.<br/>
+      La tua missione è semplice: crackare una <a href="{application}">vera applicazione</a>.<br/>
+      Per far ciò, registrati al sito,
+      scarica la demo e modificala per farla funzionare senza connessione internet e senza il file key.dat.<br/><br/>
+      Per favore, invia l'exe modificato a {baim_email} e in copia carbone a {gizmore_email}.
+      Titolo: BAiM cracked by {username}<br/><br/>
+      Buona fortuna!
+    form_title: Imposta utente come solutore
+    err_password: La password super-segreta è invalida
+    info_unlock: Per impostare un utente come solutore, <a href="{unlock}">clicca qui</a>.
+    btn_submit: Invia
+    new_info_html: |-
+      Sadly the website was taken down.
+      You can download a copy from <a href="{download}">the download section</a>.
