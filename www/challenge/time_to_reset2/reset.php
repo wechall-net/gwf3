@@ -35,7 +35,7 @@ if (isset($_POST['reset'])) {
 
 echo GWF_Website::getDefaultOutput();
 
-echo $form->templateY($chall->lang('ft_reset'), GWF_WEB_ROOT . 'challenge/time_to_reset2/reset.php');
+echo $form->templateY($chall->trans('ft_reset'), GWF_WEB_ROOT . 'challenge/time_to_reset2/reset.php');
 
 # Print Challenge Footer
 echo $chall->copyrightFooter();
@@ -76,7 +76,7 @@ function ttr2_request(WC_Challenge $chall, GWF_Form $form)
 		ttr2_mail_me($chall, $email, $token);
 	}
 
-	return GWF_HTML::message($chall->lang('title'), $chall->lang('msg_mail_sent'));
+	return GWF_HTML::message($chall->trans('title'), $chall->trans('msg_mail_sent'));
 }
 
 function ttr2_mail_me(WC_Challenge $chall, $email, $token)
@@ -84,9 +84,8 @@ function ttr2_mail_me(WC_Challenge $chall, $email, $token)
 	$mail = new GWF_Mail();
 	$mail->setSender(GWF_BOT_EMAIL);
 	$mail->setReceiver($email);
-	$mail->setSubject($chall->lang('mail_subj'));
-	$mail->setBody($chall->lang('mail_body', array($token)));
+	$mail->setSubject($chall->transText('mail_subj'));
+	$mail->setBody($chall->trans('mail_body', array('reset_token' => $token)));
 	$mail->sendAsHTML('gizmore@wechall.net'); # cc me for testing purposes
 }
 ?>
-
