@@ -1,0 +1,50 @@
+id: training.crypto.caesar
+title: 'Training: Crypto - Caesar I'
+score: 1
+creators: [Gizmore]
+tags: [Crypto, Training]
+solution:
+  type: require
+  path: secret.php
+crypto_check:
+  letters_only: true
+  lowercase: true
+boxes: [ciphertext]
+translations:
+  de:
+    title: Crypto - Caesar I
+    info_html: |-
+      Wie auf vielen Challengeseiten existieren Cryptos für Anfänger.
+      Meistens beginnt die Aufgabe mit dem guten alten <a href="http://de.wikipedia.org/wiki/Caesar-Verschlüsselung">Caesar Chiffre</a>.<br/>
+      Ich begrüße dich zu den Trainings-Aufgaben im Stil von WeChall :)<br/><br/>
+      Viel Spaß!
+    plaintext: Der schnelle braune Fuchs springt mit einem Satz ueber den faulen Hund von Caesar und deine einzigartige Loesung
+      lautet {solution}.
+  en:
+    title: Crypto - Caesar I
+    info_html: |-
+      As on most challenge sites,
+      there are some beginner cryptos,
+      and often you get started with the good old <a href="http://en.wikipedia.org/wiki/Caesar_cipher">caesar cipher</a>.<br/>
+      I welcome you to the WeChall style of these training challenges :)<br/><br/>
+      Enjoy!
+    plaintext: The quick brown fox jumps over the lazy dog of caesar and your unique solution is {solution}.
+  fr:
+    title: Crypto - Caesar I
+    info_html: |-
+      Comme sur la plupart des sites de challenges,
+      il y a des challenges de crypto pour débutant,
+      et souvent  vous démarrez avec le bon vieux <a href="http://en.wikipedia.org/wiki/Caesar_cipher">cryptage caesar</a>.<br/>
+      Bienvenue &agrave; vous sur le style de ces challenges d'entra&icirc;nement de WeChall :)<br/><br/>
+      Enjoy!
+    plaintext: Salut ici snake je vous dis le mot pour passer le gros chien du fameux cesar {solution}.
+  it:
+    title: Crypto - Cesare I
+    info_html: |-
+      Come su tutti i siti di sfide,
+      ci sono dei crittogrammi per principianti e,
+      spesso,
+      il buon vecchio <a href="http://it.wikipedia.org/wiki/Cifrario_di_Cesare">cifrario di Cesare</a> compare nelle prime sfide.<br/>
+      Vi do il benvenuto alle sfide istruttive di WeChall :)<br/><br/>
+      Buon divertimento!
+    plaintext: The quick brown fox jumps over the lazy dog di Cesare ed ecco la tua soluzione personalizzata {solution}.
