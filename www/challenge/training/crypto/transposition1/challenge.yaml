@@ -1,0 +1,53 @@
+id: training.crypto.transposition1
+title: 'Training: Crypto - Transposition I'
+score: 2
+creators: [Gizmore]
+tags: [Crypto, Training]
+solution:
+  type: require
+  path: secret.php
+crypto_check:
+  letters_only: true
+  lowercase: true
+translations:
+  de:
+    title: Crypto - Transposition I
+    info_html: |-
+      Es scheint als ob du die einfache Substitution bereits beherrscht.<br/>
+      Aus eigener Erfahrung kann ich sagen das <a href="http://de.wikipedia.org/wiki/Transposition_%28Kryptographie%29">Transpositionen</a> schwieriger zu knacken sind.<br/>
+      Bei dieser Übung solltest Du aber keine Probleme haben an den Klartext zu kommen.
+    plaintext: |-
+      Wundervoll, du darfst passieren.
+      Du kannst die Nachricht viel besser lesen wenn alle Buchstaben in der richtigen Reihenfolge sind.
+      Ich denke Du willst nunmehr das Passwort wissen: {solution}.
+  en:
+    title: Crypto - Transposition I
+    info_html: |-
+      It seems that the simple substitution ciphers are too easy for you.<br/>
+      From my own experience I can tell that <a href="http://en.wikipedia.org/wiki/Transposition_cipher">transposition ciphers</a> are more difficult to attack.<br/>
+      However, in this training challenge you should have not much problems to reveal the plaintext.
+    plaintext: |-
+      Wonderful.
+      You can read the message way better when the letters are in correct order.
+      I think you would like to see your password now: {solution}.
+  fr:
+    title: Crypto - Transposition I
+    info_html: |-
+      Il semble que les chiffres de substitution simples sont trop faciles pour vous.<br/>
+      De ma propre expérience,
+      je peux dire que les <a href="http://fr.wikipedia.org/wiki/Chiffrement_par_transposition">chiffrements par transposition</a> sont plus difficiles à attaquer.<br/>
+      Toutefois, dans ce challenge d'entrainement, vous ne devriez pas avoir de problème pour révéler le texte en clair.
+    plaintext: |-
+      Magnifique.
+      Vous lisez plus facilement quand toutes les lettres sont dans le bon ordre.
+      Je pense que vous aimeriez avoir votre mot de passe maintenant: {solution}.
+  it:
+    title: Crypto - Transposition I
+    info_html: |-
+      Sembra che i cifrari a sostituzione siano troppo semplici per te.<br/>
+      Dalla mia esperienza personale posso dirti che <a href="http://it.wikipedia.org/wiki/Cifrario_a_trasposizione">i cifrari a trasposizione</a> sono più difficile da attaccare.<br/>
+      Comunque, in questa sfida di allenamento non dovresti avere problemi nel recuperare il testo originale.
+    plaintext: |-
+      Eccezionale.
+      Puoi leggere il messaggio facilmente quando le lettere sono nel giusto ordine.
+      Penso che ti farebbe piacere avere la tua soluzione ora: {solution}.
