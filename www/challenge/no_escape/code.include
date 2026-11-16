@@ -122,7 +122,7 @@ function noesc_displayVotes(WC_Challenge $chall)
 {
 	$votes = noesc_getVotes();
 	echo '<table>';
-	echo sprintf('<tr><th>%s</th><th>%s</th><th>%s!</th></tr>', $chall->lang('th_name'), $chall->lang('th_count'), $chall->lang('th_vote'));
+	echo sprintf('<tr><th>%s</th><th>%s</th><th>%s!</th></tr>', $chall->trans('th_name'), $chall->trans('th_count'), $chall->trans('th_vote'));
 	$maxwho = '';
 	$max = 0;
 	$maxcount = 0;
@@ -140,7 +140,7 @@ function noesc_displayVotes(WC_Challenge $chall)
 			elseif ($count === $max) {
 				$maxcount++;
 			}
-			$button = GWF_Button::generic($chall->lang('btn_vote', array($who)), "index.php?vote_for=$who");
+			$button = GWF_Button::generic($chall->trans('btn_vote', array('candidate' => $who)), "index.php?vote_for=$who");
 			echo sprintf('<tr><td>%s</td><td class="gwf_num">%s</td><td>%s</td></tr>', $who, $count, $button);
 		}
 	} 
@@ -148,7 +148,7 @@ function noesc_displayVotes(WC_Challenge $chall)
 
 	// Print best candidate.	
 	if ($maxcount === 1) {
-		echo GWF_Box::box($chall->lang('info_best', array(htmlspecialchars($maxwho))));
+		echo GWF_Box::box($chall->trans('info_best', array('candidate' => htmlspecialchars($maxwho))));
 	}
 }
 
