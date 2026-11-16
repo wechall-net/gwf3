@@ -1,0 +1,26 @@
+id: space.rubikcube
+title: Rubik's Cube
+score: 3
+creators: [space]
+tags: [Fun, Logic, Coding]
+solution: false
+translations:
+  en:
+    title: Rubik's Cube
+    info_html: '{user:space} wonders if {user:alucardo} can solve the famous rubik cube!<br/>{cube}Make sure to login before solving ;-)<br/>'
+    moves: This was your {moves} move.
+    level1: Can you solve the famous rubik cube?
+    level2_moves: |-
+      It seems you dlosed in solving it in {moves} moves.
+      I will reset your cube, please try again!
+    level2: |-
+      Wow impressive, you solved the last cube!
+      But can you also solve this cube with {moves} moves?
+    level3: |-
+      If you can also solve this special cube you win the challenge.
+      Can you?
+    level3_solved: |-
+      Wow, you solved the special cube.
+      I dont want to get on your nurfes but can you solve it again?
+    congrats: Congratulations, you solved the challenge.
+    credits_html: Thanks go out to Diego Ferreiro Val, the inventor of <a href="https://github.com/diervo/html5rubik" rel="noreferrer nofollow">the underlying HTML 5 Rubik library</a>.

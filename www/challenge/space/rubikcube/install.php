@@ -1,18 +1,10 @@
 <?php
-
-chdir('../../../');
-require_once('challenge/html_head.php');
-define('GWF_PAGE_TITLE', "Rubik's Cube");
-$title = GWF_PAGE_TITLE;
-html_head("Install: $title");
-if (!GWF_User::isAdminS()) {
-	return htmlSendToLogin('Better be admin!');
-}
-$solution = false;
-$score = 3;
-$url = 'challenge/space/rubikcube/index.php';
-$creators = 'space';
-$tags = 'Fun,Logic,Coding';
+require_once dirname(__DIR__, 2) . '/WCChallenge.php';
+WCChallenge::install(__DIR__, function() {
+	if (false === rubikInstall()) {
+		die('DB Error!');
+	}
+});
 
 function rubikInstall()
 {
@@ -26,11 +18,3 @@ function rubikInstall()
 		") ENGINE=myISAM";
 	return $db->queryWrite($query);
 }
-
-if (false === rubikInstall()) {
-	die('DB Error!');
-}
-
-WC_Challenge::installChallenge($title, $solution, $score, $url, $creators, $tags, true);
-
-require_once('challenge/html_foot.php');
