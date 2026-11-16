@@ -1,0 +1,21 @@
+id: quangntenemy.2020_Christmas_Special
+title: 2020 Christmas Special
+score: 5
+creators: [quangntenemy, gizmore]
+tags: [Special, Crypto, Stegano]
+solution:
+  type: require
+  path: password.php
+translations:
+  en:
+    title: 2020 Christmas Special
+    image_title: wechall-newyear.png
+    image_alt: wechall-newyear.png
+    info_html: |-
+      Xmas is near.
+      But an evil force is still lurking in the shadows.<br/>
+      Brave challengers, we need your help.
+      Defeat him and recover the stolen gifts!<br/><br/>
+      {image:wechall-newyear.png}<br/>
+      We wish you a Merry Christmas and a Happy New Year!<br/><br/>
+      {user:quangntenemy} and {user:gizmore}<br/>
