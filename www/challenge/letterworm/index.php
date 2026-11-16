@@ -1,62 +1,45 @@
 <?php
-chdir("../../");
-define('GWF_PAGE_TITLE', 'Letterworm');
-require_once 'challenge/html_head.php';
+require_once dirname(__DIR__) . '/WCChallenge.php';
 
-if (false === ($chall = WC_Challenge::getByTitle("Letterworm"))) {
-	$chall = WC_Challenge::dummyChallenge('Letterworm');
-}
-
-$chall->showHeader();
-
-$solved = false;
-if (isset($_GET["solution"])) {
-	$solved = checkSolution($chall);
-}
-if ($solved === true) {
-	$chall->onChallengeSolved(GWF_Session::getUserID());
-}
-
-htmlTitleBox($chall->lang('title'), $chall->lang('info'));
-
-?>
-<div class="box box_c">
-<iframe src='generate.php' scrolling='auto' style="margin: 10px; padding: 5px; height: 320px;"></iframe>
-<form action='index.php' method='get'>
-<input type="text" name="solution" value="" />
-<input type="submit" name="submit" value="Submit" />
-</form>
-</div>
-
-<?php
-echo $chall->copyrightFooter();
-require_once("challenge/html_foot.php");
-
-function checkSolution(WC_Challenge $chall)
+function letterwormCheckSolution($answer, WC_Challenge $chall)
 {
-	//	if (!User::isLoggedIn()) {
-	//		return htmlDisplayError("You need to login to submit a solution.");
-	//	}
-
 	if (false === ($correct = GWF_Session::getOrDefault('lw_solution'))) {
-		return htmlDisplayError($chall->lang('err_no_req'));
+		echo GWF_HTML::error('WeChall', $chall->trans('err_no_req'));
+		return null;
 	}
-
-	$answer = Common::getGet('solution');
 
 	$maxtime = 4.5;
 	$timediff = microtime(true) - GWF_Session::getOrDefault('lw_timeout', 0);
 	if ($answer !== $correct) {
 		GWF_Session::remove('lw_timeout');
 		GWF_Session::remove('lw_solution');
-		$danswer = htmlspecialchars($answer, ENT_QUOTES);
-		return htmlDisplayError($chall->lang('err_wrong', array($danswer, $correct, $timediff, $maxtime)));
+		echo GWF_HTML::error('WeChall', $chall->trans('err_wrong', array(
+			'answer' => $answer,
+			'solution' => $correct,
+			'elapsed' => $timediff,
+			'timeout' => $maxtime,
+		)));
+		return null;
 	}
 
 	if ($timediff >= $maxtime) {
-		return htmlDisplayError($chall->lang('err_slow', array($maxtime, $timediff)));
+		echo GWF_HTML::error('WeChall', $chall->trans('err_slow', array('timeout' => $maxtime, 'elapsed' => $timediff)));
+		return null;
 	}
 
-	return htmlDisplayMessage($chall->lang('msg_correct', array($timediff)));
+	echo GWF_HTML::message('WeChall', $chall->trans('msg_correct', array('elapsed' => $timediff)));
+	return true;
 }
-?>
+
+WCChallenge::run(__DIR__, array(), array(
+	'check' => function($answer, $chall) {
+		return letterwormCheckSolution($answer, $chall);
+	},
+	'render' => function() {
+		?>
+<div class="box box_c">
+<iframe src="generate.php" scrolling="auto" style="margin: 10px; padding: 5px; height: 320px;"></iframe>
+</div>
+        <?php
+	},
+));
