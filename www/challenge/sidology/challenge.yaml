@@ -1,0 +1,45 @@
+id: sidology
+title: Sidology
+score: 5
+url: challenge/sidology/index.php
+creators: [Gizmore]
+tags: []
+solution: false
+check_output: render
+copyright_footer: false
+placeholders:
+  url: sidchall.zip
+translations:
+  de:
+    title: Sidology
+    info_html: |-
+      Da du ein recht guter Hacker bist, solltest du keine Probleme haben an Informationen zu gelangen.<br/>
+      Sag mir bitte die Namen der Spiele, von denen ich leider nur die <a href="{url}">.sid Dateien</a> habe.
+    credits_html: |-
+      &copy; Alle großartigen Komponisten welche die Stücke erstellt haben.
+      Leider musst du das selbst herausfinden.
+    err_wrong: |-
+      Falsch.
+      Du hast {correct_titles} Titel richtig genannt.
+  en:
+    title: Sidology
+    info_html: |-
+      As you are a quite a good hacker you should have no problem to gather information.<br/>
+      So please tell me the name of these games, where I only have the <a href="{url}">.sid files</a> from.
+    credits_html: |-
+      &copy; All the great composers who did the tunes.
+      Sadly you need to find out the information by yourself.
+    err_wrong: |-
+      Wrong.
+      You got {correct_titles} titles correct.
+  it:
+    title: Sidologia
+    info_html: |-
+      Siccome tu sei un promettente hacker non dovresti avere problemi ad ottenere delle informazioni.<br/>
+      Quindi dimmi, per favore, i titoli di questi 3 giochi, di cui ho solo i <a href="{url}">file .sid</a>.
+    credits_html: |-
+      &copy; A tutti i compositori che hanno scritto le melodie.
+      Sfortunatamente devi trovare questa informazione da solo.
+    err_wrong: |-
+      Sbagliato.
+      Hai indovinato {correct_titles} titoli.

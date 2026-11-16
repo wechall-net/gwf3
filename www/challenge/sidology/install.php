@@ -1,18 +1,10 @@
 <?php
-chdir("../../");
-require_once("challenge/html_head.php");
-html_head("Install Sidology");
-if (!GWF_User::isAdminS()) {
-	return htmlSendToLogin("Better be admin !");
-}
-
-$title = "Sidology";
-$solution = false;
-$score = 5;
-$url = "challenge/sidology/index.php";
-$creators = "Gizmore";
-
-htmlDisplayError(ChallengeTable::addChallenge($title, $solution, $score, $url, $creators));
-
-require_once("challenge/html_foot.php");
+require_once dirname(__DIR__) . '/WCChallenge.php';
+WCChallenge::install(__DIR__, function() {
+	if (!class_exists('ChallengeTable')) {
+		throw new RuntimeException('Sidology ChallengeTable is not available');
+	}
+	htmlDisplayError(ChallengeTable::addChallenge('Sidology', false, 5, 'challenge/sidology/index.php', 'Gizmore'));
+	return array('skip_install' => true);
+});
 ?>
