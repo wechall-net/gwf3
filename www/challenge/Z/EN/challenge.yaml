@@ -1,0 +1,23 @@
+id: Z.EN
+title: Zen
+score: 5
+creators: [Gizmore]
+tags: [Special, Crypto]
+solution:
+  type: require
+  path: secret.php
+crypto_check:
+  letters_only: true
+  lowercase: true
+placeholders:
+  numbers: ''
+translations:
+  en:
+    title: Zen
+    subtitle: The Book
+    info_html: |-
+      Hello Hacker,<br/>
+      <br/>
+      I got crazy again and published the anonymous zen master book :)<br/>
+      <br/>
+      Good luck finding it!<!-- {numbers} --><br/>
