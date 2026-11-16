@@ -1,0 +1,46 @@
+id: training.encodings.url
+title: 'Encodings: URL'
+score: 1
+creators: [Gizmore]
+tags: [Training, Encoding]
+solution: false
+crypto_check:
+  letters_only: true
+  lowercase: true
+translations:
+  de:
+    title: Kodierung - URL Kodierung
+    info_html: |-
+      Deine Aufgabe ist dieses zu dekodieren:<br/>
+      <br/>
+      {encoded_message}
+    message: |-
+      Juhu!
+      Deine URL lautet {url} Gut gemacht!
+  en:
+    title: Encodings - URL encode
+    info_html: |-
+      Your task is to decode the following:<br/>
+      <br/>
+      {encoded_message}
+    message: |-
+      Yippeh!
+      Your URL is {url} Very well done!
+  fr:
+    title: Encodings - URL encode
+    info_html: |-
+      Votre tâche est de décoder ce qui suit:<br/>
+      <br/>
+      {encoded_message}
+    message: |-
+      Youppi!
+      Votre URL est {url} Bien joué!
+  it:
+    title: Codifiche - Codifica URL
+    info_html: |-
+      Il tuo compito è di decodificare il messaggio seguente:<br/>
+      <br/>
+      {encoded_message}
+    message: |-
+      Yippeh!
+      Il tuo URL è {url} Ben fatto!
