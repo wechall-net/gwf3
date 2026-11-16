@@ -1,0 +1,78 @@
+id: time_to_reset
+title: Time to Reset
+score: 5
+creators: [Gizmore]
+tags: [Exploit, Coding, PHP]
+solution: false
+source_code:
+  source:
+    file: index.php
+    title: TimeToReset
+    raw_source: true
+translations:
+  de:
+    title: Zeit für einen Reset
+    info_html: |-
+      Ich hab' meine Todo Liste überflogen und ein neues Challenge erstellt.<br/>
+      In diesem Challenge musst Du das "Password-Reset-Token" für den Benutzer admin@wechall.net übermitteln.<br/>
+      Bitte beachte das Deine Token an Deine Session gebunden sind.<br/>
+      <p style="color:#eefeef" id="hint">The hint above is enough.</p>
+      Viel Erfolg!<br/>
+    err_email: Deine EMail ist ungültig.
+    ft_reset: Ein Reset Token anfordern
+    th_email: Ihre EMail
+    btn_reset: Zurücksetzen
+    mail_subj: 'TTR: Passwort zurücksetzen'
+    mail_body: |-
+      Sehr geehrter Nutzer,
+
+      Sie haben ein Passwort-Zurücksetz-Zeichen angefordert, und es lautet: {password}
+
+      Applaus!
+      Lamb3
+    msg_mail_sent: Wir haben Ihnen wahrscheinlich eine EMail gesendet.
+    msg_reset_own: Juhu, Du hast irgendwie das Token für {solution} herausbekommen!
+  en:
+    title: Time to Reset
+    info_html: |-
+      I randomly browsed my todo and coded a challenge.<br/>
+      In this challenge you have to submit the password reset token for the user admin@wechall.net<br/>
+      Please note that your tokens are bound to your session.<br/>
+      <p style="color:#eefeef" id="hint">The hint above is enough.</p>
+      Good Luck!<br/>
+    err_email: Your email looks invalid.
+    ft_reset: Request a Password reset
+    th_email: Your email
+    btn_reset: Reset
+    mail_subj: 'TTR: Reset the password'
+    mail_body: |-
+      Dear User,
+
+      You requested a password reset token, and it is: {password}
+
+      Cheers!
+      Lamb3
+    msg_mail_sent: We probably have sent an email to you.
+    msg_reset_own: Woho, you have somehow gathered the reset token for {solution}!
+  fr:
+    title: Il est temps de Reset
+    info_html: |-
+      J'ai parcouru ma todo-liste et codé un challenge.<br/>
+      Dans ce challenge, vous devez soumettre le jeton de reset de mot de passe pour l'utilisateur admin@wechall.net<br/>
+      Notez que votre jeton est lié à votre session.<br/>
+      <p style="color:#eefeef" id="hint">L'indice ci-dessus est suffisant.</p>
+      Bonne chance !<br/>
+    err_email: Votre email semble invalide.
+    ft_reset: Demander un reset de mot de passe
+    th_email: Votre email
+    btn_reset: Reset
+    mail_subj: 'TTR : Reset le mot de passe'
+    mail_body: |-
+      Cher Utilisateur,
+
+      Vous avez demandé un jeton de reset de mot de passe, celui-ci est : {password}
+
+      Bye !
+      Lamb3
+    msg_mail_sent: Nous vous avons probablement envoyé un email.
+    msg_reset_own: Waw, vous avez réussi à récupérer le jeton de reset de {solution} !
