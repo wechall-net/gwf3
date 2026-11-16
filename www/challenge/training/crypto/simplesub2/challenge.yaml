@@ -1,0 +1,38 @@
+id: training.crypto.simplesub2
+title: 'Training: Crypto - Substitution II'
+score: 3
+creators: [Gizmore]
+tags: [Crypto, Training]
+solution:
+  type: require
+  path: secret.php
+crypto_check:
+  letters_only: true
+  lowercase: true
+translations:
+  en:
+    title: Crypto - Simple Substitution II
+    info_html: |-
+      I have created an advanced version of the simple substitution cipher.<br/>
+      It can now use chars in range from 0-255, but that should not stop you.<br/>
+      The ciphertext is in the language of this text, and uses correct punctuation and case-sensitivity.
+    plaintext: |-
+      Congratulations.
+      This one was harder, but you got it.
+      Very well done fellow hacker.
+      The problem with this cipher is that the key is pretty long.
+      I will come up with a better encryption sheme any soon.
+      Your solution is: {solution}.
+  it:
+    title: Crypto - Sostituzione semplice II
+    info_html: |-
+      Ho creato una versione avanzata del primo cifrario a sostituzione.<br/>
+      Ora può utilizzare i caratteri nell'intervallo 0-255; ma questo non dovrebbe fermarti.<br/>
+      Il testo cifrato è in italiano, utilizza le maiuscolo ove necessario e rispetta la corretta punteggiatura.
+    plaintext: |-
+      Congratulazioni.
+      Questo era abbastanza difficile ma ce l'hai fatta.
+      Ben fatto, compagno hacker.
+      Il problema di questa tipologia di cifrari risiede nella chiave, abbastanza lunga.
+      Penso di inventare una tipologia di crittatura migliore presto.
+      La tua soluzione: {solution}.
