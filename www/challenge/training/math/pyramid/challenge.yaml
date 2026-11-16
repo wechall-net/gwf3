@@ -1,0 +1,113 @@
+id: training.math.pyramid
+title: 'Training: Math Pyramid'
+score: 2
+creators: [Gizmore]
+tags: [Math, Training]
+solution: false
+solution_box: false
+placeholders:
+  evalmath_author_html: <b>Miles Kaufmann</b>
+  diagram: '{image:pyramid.png}'
+  image_title: pyramid.png
+  image_alt: pyramid.png
+translations:
+  de:
+    title: Mathe - Mathe Pyramide
+    info_html: |-
+      Das ist das erste Mathematik Rätsel auf WeChall.<br/>
+      Du musst uns die kürzeste Formel ({solution} oder weniger Zeichen) für eine geometrische Funktion liefern.<br/>
+      Und die Geschichte geht so:<br/><br/>
+      Pharao {user:momo} möchte eine <b>quadratische Pyramide</b>, in der alle Kanten die gleiche Länge 'a' haben.<br/>
+      Bitte nenne uns eine Formel die das Volumen für eine beliebige Seitenlänge ausgibt.<br/>
+      Deine Mitarbeiter haben bereits eine Zeichnung angefertigt wie die Pyramide von Vorne aussieht:<br/>
+      {diagram}<br/><br/>
+      Beispiel Formel: a^3/3*sqrt(a*a)<br/>
+      Schreibweisen: sqrt(), a^2, etc.<br/><br/>
+      Viel Spass!<br/><br/>
+      Vielen Dank an {user:momo} für die Idee,
+      {user:Jinx} für's testen,
+      {user:paipai} für eine Kopie der EvalMath und {evalmath_author} für das Erstellen der EvalMath Bibliothek.
+    th_formula: Deine Formel
+    btn_go: Dem Pharao zeigen
+    msg_formula: Benutze '{formula}' als Formel...
+    err_wrong: |-
+      Teste ob f({input}) = {calculated} entspricht. f({input}) = {expected} ...
+      Falsch!
+    msg_correct: |-
+      Teste ob f({input}) = {calculated} entspricht. f({input}) = {expected} ...
+      Richtig!
+    err_too_long: Deine Formel ist {length} Zeichen lang und das überschreitet die maximale Länge von {max_length}.
+    msg_new_record: Du hast den Rekord von {max_length} Zeichen gebrochen und ihn auf {length} gesetzt!
+    err_formula: Deine Formel '{formula}' scheint fehlerhaft.
+  en:
+    title: Math - Math Pyramid
+    info_html: |-
+      This is the first release of a math challenge.<br/>
+      You have to come up with the shortest solution ({solution} chars or less) for a geometric function.<br/>
+      And the story goes like:<br/><br/>
+      Pharao {user:momo} wants a <b>square-based pyramid</b>, where all the eight edges are of the same length 'a'.<br/>
+      Please support him with a formula to calculate the volume for a given side length.<br/>
+      Your co-workers already drew a sketch how the pyramid looks like from front-view:<br/>
+      {diagram}<br/><br/>
+      Example Formula: a^3/3*sqrt(a*a)<br/>
+      Notation Hints: sqrt(), a^2, etc.<br/><br/>
+      Enjoy!<br/><br/>
+      Thanks go out to {user:momo} for the idea,
+      {user:Jinx} for testing,
+      {user:paipai} for a copy of EvalMath and {evalmath_author} for writing the EvalMath class.
+    th_formula: Your formula
+    btn_go: Show to Momo
+    msg_formula: Using '{formula}' as formula...
+    err_wrong: Testing f({input}) = {calculated} equals correct f({input}) = {expected} ... wrong!
+    msg_correct: Testing f({input}) = {calculated} equals correct f({input}) = {expected} ... passed!
+    err_too_long: Your formula is {length} chars in length and exceeds the maxlen of {max_length}.
+    msg_new_record: You broke the record of {max_length} chars and set it to {length}!
+    err_formula: Your formula '{formula}' looks invalid.
+  fr:
+    title: Math - Math Pyramid
+    info_html: |-
+      Ceci est la première parution d'un challenge de mathématiques.<br/>
+      Vous avez à trouver la solution la plus courte ({solution} caractères ou moins) pour la fonction géométrique.<br/>
+      Et l'histoire est la suivante:<br/><br/>
+      Pharao {user:momo} veut une <b>pyramide à base carrée</b>, où les huit bords sont de même longueur 'a'.<br/>
+      Aidez-le avec une formule pour calculer le volume pour une longueur de côté donné.<br/>
+      Vos collègues ont déjà dessiné un croquis de la pyramide vue de face:<br/>
+      {diagram}<br/><br/>
+      Exemple de formule: a^3/3*sqrt(a*a)<br/>
+      Indice de Notation: sqrt(), a^2, etc.<br/><br/>
+      Enjoy!<br/><br/>
+      Merci à {user:momo} pour l'idée,
+      {user:Jinx} pour les tests,
+      {user:paipai} pour une copie d'EvalMath et {evalmath_author} pour l'écriture de la class EvalMath.
+    th_formula: Votre formule
+    btn_go: Montrer à Momo
+    msg_formula: Utilisation de '{formula}' comme formule...
+    err_wrong: Test de f({input}) = {calculated} équivalent à ({input}) = {expected} ... faux!
+    msg_correct: Test de f({input}) = {calculated} équivalent à f({input}) = {expected} ... correct!
+    err_too_long: Votre formule a {length} caractères de longueur et dépasse la longueur maximale authorisée de {max_length}.
+    msg_new_record: Vous avez cassé le record de {max_length} caractères et vous l'avais placé à {length}!
+    err_formula: Votre formule '{formula}' semble invalide.
+  it:
+    title: Matematica - Piramide matematica
+    info_html: |-
+      Questa è la prima sfida matematica del sito.<br/>
+      Devi trovare una soluzione breve (massimo {solution} caratteri) per una funzione geometrica.<br/>
+      Ecco la nostra storia:<br/><br/>
+      Il faraone {user:momo} vuole una <b>piramide a base quadrata</b>, dove tutti i vertici abbiano la stessa lunghezza 'a'.<br/>
+      Quello che serve è una formula che calcoli il volume della piramide per una data lunghezza del vertice.<br/>
+      I tuoi colleghi hanno già disegnato uno schizzo della piramide vista di fronte:<br/>
+      {diagram}<br/><br/>
+      Esempio formula: a^3/3*sqrt(a*a)<br/>
+      Aiuto per la notazione: sqrt(), a^2, etc.<br/><br/>
+      Buon divertimento!<br/><br/>
+      Grazie a {user:momo} per l'idea,
+      {user:Jinx} per il testing,
+      {user:paipai} per una copia di EvalMath e {evalmath_author} per aver scritto la classe EvalMath.
+    th_formula: La tua formula
+    btn_go: Mostra a Momo
+    msg_formula: Utilizzo '{formula}' come formula...
+    err_wrong: Controllo che f({input}) = {calculated} sia uguale al risultato corretto f({input}) = {expected} ... wrong!
+    msg_correct: Controllo che f({input}) = {calculated} sia uguale al risultato corretto f({input}) = {expected} ... passato!
+    err_too_long: La tua formula è lunga {length} caratteri ed eccede la lunghezza massima {max_length}.
+    msg_new_record: Hai rotto il recordo di {max_length} caratteri ed ora il nuovo record è {length}!
+    err_formula: La formula '{formula}' sembra invalida.
