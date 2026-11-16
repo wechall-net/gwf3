@@ -1,0 +1,22 @@
+id: training.net.ports
+title: 'Training: Net Ports'
+score: 4
+creators: [Gizmore]
+tags: [HTTP, Coding]
+solution: false
+solution_box: false
+placeholders:
+  port: 42
+translations:
+  en:
+    title: 'Training: IP Ports'
+    info_html: |-
+      Hello {username},<br/>
+      <br/>
+      Welcome to another training challenge.<br/>
+      <br/>
+      Simply connect here with remote-port <b>{port}</b>.<br/>
+      Your current remote-port is <i>{current_port}</i>.<br/>
+      <br/>
+      Good Luck!<br/>
+      {user:gizmore}
