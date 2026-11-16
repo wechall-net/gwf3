@@ -1,0 +1,105 @@
+id: dloser.disclosures
+title: Disclosures
+score: 7
+creators: [gizmore, dloser]
+tags: [Exploit]
+solution: false
+source_code:
+  source:
+    file: www/home.php
+    title: home.php
+  login:
+    file: www/login.php
+    title: login.php
+  admin:
+    file: www/admin.php
+    title: admin.php
+  register:
+    file: www/register.php
+    title: register.php
+  profile:
+    file: www/profile.php
+    title: profile.php
+  user:
+    file: www/user.php
+    title: user.php
+  lib:
+    file: www/lib.php
+    title: lib.php
+  db:
+    file: www/db.php
+    title: db.php
+  config:
+    file: www/config.php
+    title: config.php
+  viewer:
+    file: www/viewer.php
+    title: viewer.php
+  quirks:
+    file: www/challenge_quirks.php
+    title: challenge_quirks.php
+  header:
+    file: www/header.php
+    title: header.php
+  footer:
+    file: www/footer.php
+    title: footer.php
+  menu:
+    file: www/menu.php
+    title: menu.php
+  profile_form:
+    file: www/profile_form.php
+    title: profile_form.php
+  register_form:
+    file: www/register_form.php
+    title: register_form.php
+  challs:
+    file: www/challs.php
+    title: challs.php
+  ranking:
+    file: www/ranking.php
+    title: ranking.php
+  tutorials:
+    file: www/tutorials.php
+    title: tutorials.php
+  level1:
+    file: www/level1.php
+    title: level1.php
+  level2:
+    file: www/level2.php
+    title: level2.php
+placeholders:
+  home_url: www/home.php
+  viewer_url: www/viewer.php?f=home.php
+translations:
+  de:
+    title: Disclosure
+    hacker: Hacker
+    info_html: |-
+      Hallo {username},<br/>
+      <br/>
+      Wir arbeiten an einer neuen Challenge Seite, allerdings gab es bereits den ersten Einbruch in das System.<br/>
+      {user:dloser} hat es geschafft sich als Admin einzuloggen,
+      und wir haben absolut keine Idee wie er das geschafft haben könnte.<br/>
+      <br/>
+      Kannst Du für uns über die <a href="{home_url}">Minihack</a> Webseite schauen und nach der Lücke ausschau halten?<br/>
+      <br/>
+      Ich habe dir ein Script geschrieben mit dem Du dir die Quelltexte aller Dateien ansehen kannst: <a href="{viewer_url}">viewer.php</a>.<br/>
+      <br/>
+      Viel Glück!<br/>
+      {user:gizmore}<br/>
+  en:
+    title: Disclosure
+    hacker: hacker
+    info_html: |-
+      Hello {username},<br/>
+      <br/>
+      We are working on a new challenge site, but there already has been the first security incident.<br/>
+      {user:dloser} managed to login as Admin and we have absolutely no idea how.<br/>
+      <br/>
+      Can you take a look at <a href="{home_url}">Minihack</a> for us please?<br/>
+      <br/>
+      I have added you a <a href="{viewer_url}">viewer.php</a> script which will show you the sourcecode of any file.<br/>
+      <br/>
+      Good Luck!<br/>
+      {user:gizmore}<br/>
