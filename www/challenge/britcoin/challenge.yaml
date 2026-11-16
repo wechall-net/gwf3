@@ -1,0 +1,42 @@
+id: britcoin
+title: Britcoin
+score: 3
+creators: [Gizmore]
+tags: [Coding]
+solution:
+  type: callback
+placeholders:
+  url: /challenge/britcoin/britcoinspecs.grfc
+translations:
+  en:
+    title: Britcoin
+    subtitle: Input, Computation, Output
+    hint: Your initial block data differs when you change your language -.-
+    err_nonce_fmt: |-
+      Invalid nonce.
+      It has to be 32 chars uppercase HEX.
+    msg_nice_nonce: Nice Nonce, but difficulty not matched.
+    info_html: |-
+      {user:gizmore}, {user:sabretooth} and {user:dloser} lost all their money they had invested into cryptocurrencies.<br/>
+      In a rush, {user:dloser} asks {user:gizmore} to create their own cryptocoin.<br/>
+      <br/>
+      But before we even start we wonder about the underlying cryptographic prove of work algorithm.<br/>
+      <br/>
+      Your job is to hash a hash with a nonce to produce a valid prove of work,
+      according to the <a href="{url}">specs</a><br/>
+      .
+      <br/>
+      Before i forget; This is your session´s initial Block data:<br/>
+      {initial_block}
+      <br/>
+      And this is the computed nonce zero for comparison:<br/>
+      <b>{nonce_zero}</b><br/>
+      <br/>
+      Your pow hash has to start with {pow_prefix}.<br/>
+      Your nonce is your answer, uppercase 32 hex digits.<br/>
+      <br/>
+      Good luck!<br/>
+      {user:gizmore}
+    payload_html: '{"initial_trust":null,"transactions":[{"from":null,"to":"@@participant@@","amt":1,"note":"Mining success"},
+      {"from":null,"to":"livinskull","amt":1},{"from":null,"to":"sabretooth","amt":1},{"from":"livinskull","to":"sabretooth","amt":0.000000001,"note":"Fraction
+      check"}]}'
