@@ -1,0 +1,186 @@
+id: training.regex
+title: 'Training: Regex'
+score: 2
+creators: [Gizmore]
+tags: [Training, Regex]
+solution: false
+translations:
+  en:
+    title: Regex Training Challenge (Level {level})
+    info_html: '{info}'
+    err_wrong: Your answer is wrong, or there is a shorter solution to the problem.
+    err_no_match: Your pattern would not match &quot;{sample}&quot;.
+    err_matching: Your pattern would match &quot;{sample}&quot;, but it should not match it.
+    err_capturing: |-
+      Your pattern would capture a string, but this is not wanted.
+      Please use a non capturing group.
+    err_not_capturing: Your pattern does not capture the wanted string correctly.
+    err_too_long: Your pattern is longer than the reference solution with {solution} chars.
+    msg_next_level: Correct, let`s see if you can come up with a pattern for the next problem.
+    msg_solved: |-
+      Well done, this is enough for a very first lesson of regular expressions.
+      Mission accomplished.
+    info_1_html: |-
+      Your objective in this challenge is to learn the regex syntax.<br/>
+      Regular Expressions are a powerful tool in your way to master programming,
+      so you should be able to solve this challenge,
+      at least!<br/>
+      The solution to every task is always the shortest regular expression pattern possible.<br/>
+      Also note that you have to submit delimiters in the patterns too.
+      Example pattern: <b>/joe/i</b>.
+      The delimiter has to be <b>/</b><br/>
+      <br/>
+      Your first lesson is easy: submit the regular expression the matches an empty string, and only an empty string.<br/>
+    info_2_html: |-
+      Easy enough.
+      Your next task is to submit a regular expression that matches only the string 'wechall' without quotes.
+    info_3_html: |-
+      Ok, matching static strings is not the main goal of regular expressions.<br/>
+      Your next task is to submit an expression that matches valid filenames for certain images.<br/>
+      Your pattern shall match all images with the name wechall.ext or wechall4.ext and a valid image extension.<br/>
+      Valid image extensions are .jpg, .gif, .tiff, .bmp and .png.<br/>
+      Here are some examples for valid filenames: wechall4.tiff, wechall.png, wechall4.jpg, wechall.bmp
+    info_4_html: |-
+      It is nice that we have valid images now, but could you please capture the filename, without extension, too?<br/>
+      As an example: wechall4.jpg should capture/return wechall4 in your pattern now.
+    info_5_html: |-
+      You are doing well.
+      Your next task is to match all valid http and https URLs, but only roughly.<br/>
+      An example for a valid url is https://abc.de or http://abc.foobar/blub<br/>
+      Hint: There is one char you can surely exclude from the pattern.
+  fi:
+    title: Regex harjoitus haaste (Taso {level})
+    info_html: '{info}'
+    err_wrong: Sinun vastauksesi on väärä, tai kysymykseen löytyy lyhyempikin ratkaisu.
+    err_no_match: Sinun kaavasi ei vastaa&quot;{sample}&quot;a.
+    err_matching: Sinun kaavasi vastaa&quot;{sample}&quot;, Vaikkasen ei kuuluisi vastata sitä.
+    err_capturing: |-
+      Sinun kaavasi kyllä kaappasi jonon, mutta sitä ei tässä tilanteessa kaivattu.
+      Käytä kaappaamatonta koodiryhmää.
+    err_not_capturing: Sinun kaavasi ei vangitse haluttua merkkijonoa oikein.
+    err_too_long: Sinun kaavasi on pidempi kuin suositeltu ratkaisu, {solution}:llä merkillä.
+    msg_next_level: Oikein, katsotaan löydätkö oikean ratkaisun myös seuraavaan ongelmaan.
+    msg_solved: |-
+      Hyvin tehty, tämä riittää hyvin ensimmäiseksi oppitunniksi säännöllisiä lausekkeita.
+      Tehtävä suoritettu.
+    info_1_html: |-
+      Sinun tavoitteesi tässä haasteessa on oppia regex syntaksi.<br/>
+      Regular Expression:it ovat tehokas väline matkalla ohjelmoinnin hallitsemiseen,
+      joten sinun pitäisi pystyä ratkaisemaanovat tehokas väline matkalla master ohjelmointi,
+      joten sinun pitäisi pystyä ratkaisemaan tämän haasteen ainakin tämän haasteen!<br/>
+      Ratkaisu jokaiseen tehtävään on aina lyhin mahdollinen Regular Expression kaava.<br/>
+      Huomaa myös, että sinulla on esittää erottimia ja kuvioita myös.
+      Esimerkki Kaava: <b>/joe/i</b>.
+      Erottimen täytyy olla: <b>/</b><br/>
+      <br/>
+      Ensimmäinen oppitunti on helppoa: lähetä säännöllinen lauseke vastaa tyhjää merkkijonoa, ja vain tyhjä merkkijono.<br/>
+    info_2_html: |-
+      Helppo riitä.
+      Seuraava tehtävä on antaa säännöllinen lauseke, joka vastaa vain merkkijonon 'wechall' ilman lainausmerkkejä.
+    info_3_html: |-
+      Ok, yhteensovitus staattinen merkkijonoja ei päätavoite säännöllisiä lausekkeita.<br/>
+      Seuraava tehtävä on esittää lauseke, joka vastaa voimassa filenames tietynlaisia kuvia.<br/>
+      Teidän malli on ottelun kaikki kuvat nimi wechall.ext tai wechall4.ext ja kelvollinen kuva laajennus.<br/>
+      Voimmassa olevat tiedoston päätteet are .jpg, .gif, .tiff, .bmp and .png.<br/>
+      Tässä muutamia esimerkkejä voimassaolevista tiedostonimistä: wechall4.tiff, wechall.png, wechall4.jpg, wechall.bmp
+    info_4_html: |-
+      On mukavaa, että meillä on voimassa kuvia nyt, mutta voisitko kaapata tiedostonimi myös ilman laajennusta?<br/>
+      Esimerkiksi: wechall4.jpg pitäisi kaapata/palauttaa wechall4 sinun malli nyt.
+    info_5_html: |-
+      Olet hyvin.
+      Seuraava tehtävä on vastata kaikkiin voimassa http ja https URL, mutta vain karkeasti.<br/>
+      Esimerkki kelvollinen URL-osoite on https://abc.de tai http://abc.foobar/blub<br/>
+      Vihje: On yksi char voit varmasti jättää pois kaavastasi.
+  fr:
+    title: Regex Training Challenge (Level {level})
+    info_html: '{info}'
+    err_wrong: Votre réponse est fausse, ou bien il y a une réponse plus courte au problème.
+    err_no_match: Votre pattern ne correspondrait pas &quot;{sample}&quot;.
+    err_matching: Votre pattern correspondrait à &quot;{sample}&quot;, mais il ne devrait pas correspondre à ça.
+    err_capturing: |-
+      Votre pattern capturerait une chaîne, mais ce n'est pas demandé.
+      Please use a non capturing group.
+    err_not_capturing: Votre pattern ne capture pas la chaîne recherchée corectement.
+    err_too_long: 'Votre pattern est plus long que la solution de référence: {solution} caractères.'
+    msg_next_level: |-
+      Correcte.
+      Allons voir si vous pouvez monter avec un pattern pour le problème suivant.
+    msg_solved: |-
+      Bien joué, c'est assez pour une toute première leçon sur les expressions régulières.
+      Mission accomplie.
+    info_1_html: |-
+      Votre objectif dans ce challenge is d'apprendre la syntaxe des regex.<br/>
+      Les expressions régulières sont des outils puissants dans votre voie de maître de la programmation,
+      donc vous vous serez capable de résoudre ce challenge,
+      pour finir!<br/>
+      La solution à toutes les tâches est toujours le pattern d'expression régulière le plus court possible.<br/>
+      Notez aussi que vous devez soumettre aussi le délimiteur dans les paterns.
+      Exemple d'un pattern: <b>/joe/i</b>.
+      Le délimiteur doit être <b>/</b><br/>
+      <br/>
+      Votre première leçon est simple: submit the regular expression the matches an empty string,
+      et seulement une chaîne vide.<br/>
+    info_2_html: |-
+      Assez simple.
+      Votre tâche suivante est de soumettre une expression régulière qui sera seulement égale à la chaîne 'wechall' sans les guillemets.
+    info_3_html: |-
+      Ok, la correspondance entre les chaînes n'est pas le but principal des expressions régulières.<br/>
+      Votre tâche suivante est de soumettre un expression qui contient un nom de fichier valide pour les images.<br/>
+      Votre pattern doit correspondre à toutes les images avec le nom wechall.ext ou wechall4.ext et une extension d'image valide.<br/>
+      Les extensions d'images valides sont .jpg, .gif, .tiff, .bmp and .png.<br/>
+      Voici quelques exemples de noms de fichiers valides: wechall4.tiff, wechall.png, wechall4.jpg, wechall.bmp
+    info_4_html: |-
+      C'est bien d'avoir des images valides désormais.
+      Mais pouvez-vous aussi capturer le nom du fichier sans l'extension?<br/>
+      Pour exemple: wechall4.jpg doit maintenant capturer/retourner wechall4 dans votre pattern.
+    info_5_html: |-
+      Vous le faites bien!
+      Votre tâche suivante est de faire correspondre toutes les URLs valides http et https, mais uniquement brutes.<br/>
+      Un exemple pour une URL valide is https://abc.de ou http://abc.foobar/blub<br/>
+      Conseil: Il y a un caractère que vous pouvez exclure à coup sûr du pattern.
+  it:
+    title: Addestramento Regex (Livello {level})
+    info_html: '{info}'
+    err_wrong: La tua risposta è sbagliata o esiste una soluzione più corta al problema.
+    err_no_match: Il tuo pattern non identifica &quot;{sample}&quot;.
+    err_matching: Il tuo pattern identifica &quot;{sample}&quot;, ma non dovrebbe.
+    err_capturing: |-
+      Il tuo pattern catturerebbe una stringa ma questo non è necessario.
+      Utilizza un gruppo non catturante.
+    err_not_capturing: Il tuo pattern non cattura la stringa voluta correttamente.
+    err_too_long: Il tuo pattern è più lungo della soluzione di riferimento con {solution} caratteri.
+    msg_next_level: Corretto, vediamo se riesci a trovare un pattern per il prossimo problema.
+    msg_solved: |-
+      Ben fatto, questo è abbastanza per la primissima lezione sulle Espressioni Regolari.
+      Missione compiuta.
+    info_1_html: |-
+      Il tuo obiettivo in questa sfida è di imparare ad utilizzare le Espressioni Regolari.<br/>
+      Le Espressioni Regolari sono un potente strumento per aiutarti a perfezionare le tue capacità di programmazione,
+      per cui dovresti essere in grado di risolvere questa sfida,
+      perlomeno!<br/>
+      La soluzione ad ogni compito è l'espressione regolare più corta possibile.<br/>
+      Ricorda che devi inserire anche dei delimitatori del pattern.
+      Esempio pattern: <b>/joe/i</b>.
+      Il separatore deve essere <b>/</b><br/>
+      .
+      <br/>
+      La tua prima lezione è semplice: invia una espressione regolare che identifichi solo e soltanto una stringa vuota.<br/>
+    info_2_html: |-
+      Molto semplice.
+      Il tuo prossimo compito è di inviare una espressione regolare che identifichi solo la stringa "wechall" senza virgolette.
+    info_3_html: |-
+      Ok, identificare stringhe statiche non è lo scopo per cui le Espressioni Regolari sono state ideate.<br/>
+      Il tuo prossimo compito è di inviare una espressione che identifichi dei nomi di file validi per certe immagini.<br/>
+      Il tuo pattern deve identificare tutte le immagini con nome wechall.ext o wechall4.ext e una valida estensione per immagini.<br/>
+      Le estensioni per immagini valide sono .jpg, .gif, .tiff, .bmp e .png.<br/>
+      Ecco alcuni esempi di nomi di file validi: wechall4.tiff, wechall.png, wechall4.jpg, wechall.bmp
+    info_4_html: |-
+      Adesso che possiamo cattuarare immagini valide,
+      potresti catturare il nome del file,
+      senza estensione? Sarebbe veramente utile.<br/>
+      Ad esempio: il pattern, applicato su wechall4.jpg, dovrebbe catturare e ritornare wechall4.
+    info_5_html: |-
+      Stai facendo bene.
+      Il tuo prossimo compito è di identificare URL http e https validi.<br/>
+      Un esempio di url valido è https://abc.de o http://abc.foobar/blub<br/>
+      Aiuto: C'è un carattere che puoi sicuramente escludere dal tuo pattern.
