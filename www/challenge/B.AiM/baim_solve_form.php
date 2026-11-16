@@ -11,7 +11,7 @@ final class WC_BaimForms
 	public function validate_username($m, $v) { return GWF_User::getByName($v) !== false ? false : GWF_HTML::lang('ERR_UNKNOWN_USER'); }
 	public function validate_password($m, $v) {
 		$PASSWORD = require_once __DIR__ . '/solution.php';
-		return $v === $PASSWORD ? false : $this->chall->lang('err_password');
+		return $v === $PASSWORD ? false : $this->chall->trans('err_password');
 	}
 	public static function hasPermission()
 	{
@@ -28,7 +28,7 @@ final class WC_BaimForms
 		if (!self::hasPermission()) {
 			$data['password'] = array(GWF_Form::STRING, '', $module->lang('th_password'));
 		}
-		$data['btn'] = array(GWF_Form::SUBMIT, $this->chall->lang('btn_submit'));
+		$data['btn'] = array(GWF_Form::SUBMIT, $this->chall->trans('btn_submit'));
 		return new GWF_Form($this, $data);
 	}
 
