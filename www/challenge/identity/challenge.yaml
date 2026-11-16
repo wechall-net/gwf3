@@ -1,0 +1,40 @@
+title: Identity
+score: 2
+creators: [gizmore]
+tags: [Realistic, Research]
+solution:
+  type: require
+  path: solution.php
+info_box: false
+solution_box: false
+translations:
+  en:
+    title: Identity
+    info_html: |-
+      We got a mission from a contactor:<br/>
+      Find out who is {user:gizmore}!<br/>
+      <br/>
+      The solution is Firstname,Lastname,Street,House,ZIP,City separated by commas.<br/>
+      Example: Maria,Mustermann,Musterstraße,14,12345,Musterstadt<br/>
+      <span style="color:#eee">We suppose it might be a good start to know that the domain gizmore.org and the servers are owned by gizmore himself.</span><br/>
+      We await your success!
+    err_login: |-
+      This challenge is about identities.
+      Without being logged in, you don't have one, so please login.
+    err_score: It seems like your account has only {count} points, but to accept this mission, you need at least {count}.
+    err_home_phone_html: It seems like you try to enter the mobile phone number, but we need the <b>home</b> phone number.
+  it:
+    title: Identità
+    info_html: |-
+      Abbiamo una missione da un cliente:<br/>
+      Trova che è {user:gizmore}!<br/>
+      <br/>
+      La soluzione è: Nome,Cognome,Via,N°Civico,CAP,Città separati da virgole.<br/>
+      Esempio: Maria,Mustermann,Musterstraße,14,12345,Musterstadt<br/>
+      <span style="color:#eee">Pensiamo che sia un buon punto di partenza sapere che il dominio gizmore.org e i server sono di proprietà di gizmore stesso.</span><br/>
+      Aspettiamo il tuo successo!
+    err_login: |-
+      Questa sfida è basata sulle identità.
+      Se non sei identificato come utente non ne hai una, quindi ti preghiamo di accedere con il tuo account.
+    err_score: Sembra che il tuo account abbia solo {count} punti, ma per accettare la missione ne sono necessari almeno {count}.
+    err_home_phone_html: Sembra che tu abbia inserito un numero di cellulare, ma a noi serve il <b>numero di casa</b>.
