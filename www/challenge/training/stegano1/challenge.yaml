@@ -1,0 +1,31 @@
+id: training.stegano1
+title: 'Training: Stegano I'
+score: 1
+solution:
+  type: require
+  path: solution.php
+placeholder:
+  image_width: 64
+  image_height: 64
+translations:
+  en:
+    title: 'Training: Stegano I'
+    info_html: |-
+      This is the most basic image stegano I can think of.<br/>
+      {image:stegano1.bmp}
+  de:
+    info_html: |-
+      Das ist das einfachste Bild-Stegano das mir einfällt...<br/>
+      {image:stegano1.bmp}
+  fi:
+    info_html: |-
+      Tämä on mielestäni helpoin mahdollinen kuva-stegano jonka voin vain kuvitella olevan olemassa.<br/>
+      {image:stegano1.bmp}
+  fr:
+    info_html: |-
+      C'est la méthode de stéganographie la plus basique à laquelle j'ai pensé.<br/>
+      {image:stegano1.bmp}
+  it:
+    info_html: |-
+      Questa è la più semplice sfida steganografica a cui possa pensare.<br/>
+      {image:stegano1.bmp}
