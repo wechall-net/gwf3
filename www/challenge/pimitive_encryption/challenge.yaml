@@ -1,0 +1,37 @@
+id: pimitive_encryption
+title: Pimitive Encryption
+score: 3
+solution: false
+placeholders:
+  zip: pimitive.zip
+translations:
+  en:
+    title: Pimitive Encryption
+    info_html: |-
+      This challenge was planned to get released on net-force, but it seems to take ages to get it released there.<br/>
+      So I decided to put it online on wechall.<br/>
+      Thanks go out to {user:Jander} for testing the challenge!<br/><br/>
+      And here is your mission:<br/><br/>
+      Oh look,
+      a file encrypted with a <a href="http://en.wikipedia.org/wiki/One-time_pad">one time pad</a> <a href="http://en.wikipedia.org/wiki/Exclusive_or">xor cipher</a>.<br/>
+      I am sure you can figure out the key in a logical manner.<br/><br/>
+      <pre style="font-family:monospace"><b>Original File Type</b>: <a href="http://en.wikipedia.org/wiki/ZIP_%%28file_format%%29">ZIP Archive</a> (MAGIC DWORD 0x504B0304)
+      <b>Type of Encryption</b>: XOR One-Time-Pad
+      </pre><br/>
+      <a href="{zip}" title="The encrypted file">download the encrypted file</a><br/><br/>
+      Enjoy!
+  it:
+    title: Crittazione Pimitiva
+    info_html: |-
+      Questa sfida doveva essere pubblicata su net-force ma ci vogliono anni per vederla pubblicata.<br/>
+      Quindi ho deciso di inserirla tra le sfide di WeChall.<br/>
+      Grazie a {user:Jander} per aver testato la sfida!<br/><br/>
+      Ed ecco la tua missione:<br/><br/>
+      Oh,
+      guarda: un file criptato con un <a href="http://it.wikipedia.org/wiki/Disgiunzione_esclusiva">cifrario xor</a> <a href="http://it.wikipedia.org/wiki/Cifrario_di_Vernam">one time pad</a>.<br/>
+      Sono sicuro che puoi indovinare quale è la chiave in maniera logica.<br/><br/>
+      <pre style="font-family:monospace"><b>File originaleType</b>: <a href="http://it.wikipedia.org/wiki/ZIP_%%28formato_di_file%%29">Archivio ZIP</a> (MAGIC DWORD 0x504B0304)
+      <b>Tipo di crittatura</b>: One-Time-Pad XOR
+      </pre><br/>
+      <a href="{zip}" title="Il File criptato">Scarica il file criptato</a><br/><br/>
+      Buon divertimento!
