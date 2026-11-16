@@ -1,0 +1,73 @@
+id: lettergrid
+title: Lettergrid
+score: 5
+creators: [Gizmore]
+tags: [Coding]
+solution: false
+solution_box: true
+solution_form:
+  method: get
+  action: index.php
+  field: solution
+  submit_field: cmd
+  csrf: false
+  answer_label: solution_answer_label
+  submit_label: solution_submit_label
+translations:
+  de:
+    title: Buchstabengitter
+    info_html: |-
+      Kannst du die versteckten Wörter rechtzeitig finden ({time}s)?<br/>
+      Ordne deine Lösung nach den Positionen der Anfangsbuchstaben.<br/>
+      Kein Wort kommt mehrmals vor.
+      Alle Wörter haben eine Mindestlänge von 6 Buchstaben.<br/>
+    err_no_req: Es wurde kein Gitter von dir angefordert.
+    err_wrong_html: |-
+      Deine Lösung ist falsch: {answer}<br/>
+      Richtig gewesen wäre: {solution}<br/>
+      Zeit benötigt: {elapsed}.
+      Zeitlimit: {timeout} Sekunden.
+    err_slow_html: |-
+      Die Zeit ist abgelaufen.<br/>
+      Das Limit sind {timeout} Sekunden und du hast {elapsed} gebraucht.
+    msg_correct: Richtig nach {elapsed} Sekunden.
+    solution_answer_label: Lösung
+    solution_submit_label: Submit Answer
+  en:
+    title: Lettergrid
+    info_html: |-
+      Can you find the hidden words in time ({time}s)?<br/>
+      Order your solution by the positions of the starting letters.<br/>
+      No word appears twice in the same grid.
+      All words have a minimum length of 6 characters.<br/>
+    err_no_req: No grid has been requested by you.
+    err_wrong_html: |-
+      Your solution is wrong: {answer}<br/>
+      Correct would have been: {solution}<br/>
+      Time taken: {elapsed}.
+      Time limit: {timeout} seconds.
+    err_slow_html: |-
+      You ran out of time.<br/>
+      The limit is {timeout} seconds and you needed {elapsed}.
+    msg_correct: Correct after {elapsed} seconds.
+    solution_answer_label: Solution
+    solution_submit_label: Submit Answer
+  it:
+    title: Lettergrid
+    info_html: |-
+      Puoi trovare le parole nascoste in tempo ({time}s)?<br/>
+      Ordina le parole trovate in base alla posizione della prima lettera della parola ed inviale separate da virgole.<br/>
+      Nessuna parola appare due volte nella stessa griglia.
+      Tutte le parole hanno lunghezza minima di 6 caratteri.<br/>
+    err_no_req: Devi prima richeidere una griglia e poi inviare la soluzione.
+    err_wrong_html: |-
+      La tua soluzione è sbagliata: {answer}<br/>
+      La risposta corretta sarebbe stata: {solution}<br/>
+      Tempo impiegato: {elapsed}.
+      Tempo limite: {timeout} secondi.
+    err_slow_html: |-
+      Ci hai messo troppo tempo.<br/>
+      Il tempo limite è {timeout} secondi e tu ci hai messo {elapsed}.
+    msg_correct: Corretto, dopo {elapsed} secondi.
+    solution_answer_label: Soluzione
+    solution_submit_label: Submit Answer
