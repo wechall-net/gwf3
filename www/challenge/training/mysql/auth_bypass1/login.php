@@ -42,12 +42,12 @@ function auth1_onLogin(WC_Challenge $chall, $username, $password)
 	$query = "SELECT * FROM users WHERE username='$username' AND password='$password'";
 
 	if (false === ($result = $db->queryFirst($query))) {
-		echo GWF_HTML::error('Auth1', $chall->lang('err_unknown'), false); # Unknown user
+		echo GWF_HTML::error('Auth1', $chall->trans('err_unknown'), false); # Unknown user
 		return false;
 	}
 
 	# Welcome back!
-	echo GWF_HTML::message('Auth1', $chall->lang('msg_welcome_back', array(htmlspecialchars($result['username']))), false);
+	echo GWF_HTML::message('Auth1', $chall->trans('msg_welcome_back', array('username' => $result['username'])), false);
 
 	# Challenge solved?
 	if (strtolower($result['username']) === 'admin') {
@@ -57,19 +57,24 @@ function auth1_onLogin(WC_Challenge $chall, $username, $password)
 	return true;
 }
 ?>
+<div class="box">
+<div class="box_t"><?php echo $chall->trans('login_title'); ?></div>
+<div class="box_c">
 <form action="index.php" method="post">
 <table>
 <tr>
-	<td><?php echo $chall->lang('username'); ?>:</td>
+	<td><?php echo $chall->trans('username'); ?>:</td>
 	<td><input type="text" name="username" value="" /></td>
 </tr>
 <tr>
-	<td><?php echo $chall->lang('password'); ?>:</td>
+	<td><?php echo $chall->trans('password'); ?>:</td>
 	<td><input type="password" name="password" value="" /></td>
 </tr>
 <tr>
 	<td></td>
-	<td><input type="submit" name="login" value="<?php echo $chall->lang('btn_login'); ?>" /></td>
+	<td><input type="submit" name="login" value="<?php echo $chall->trans('btn_login'); ?>" /></td>
 </tr>
 </table>
 </form>
+</div>
+</div>
