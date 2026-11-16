@@ -1,0 +1,38 @@
+id: connect_the_dots
+title: Connect the Dots
+score: 3
+creators: [galen]
+tags: [Stegano, Training]
+solution:
+  type: require
+  path: solution.php
+translations:
+  en:
+    title: Connect the Dots
+    info_html: |-
+      This is a stegano challenge from {user:galen}.<br/>
+      Can you see the solution?<br/>
+      {image:dots.jpg}
+    image_alt: The Challenge
+    image_title: The Challenge
+  de:
+    info_html: |-
+      Dies ist eine Stegano Challenge von {user:galen}.<br/>
+      Kannst du die Lösung sehen?<br/>
+      {image:dots.jpg}
+    image_alt: Das Challenge
+    image_title: Das Challenge
+  fi:
+    info_html: |-
+      Tämä on stegano haaste {user:galen}.<br/>
+      Näetkö ratkaisua?<br/>
+      {image:dots.jpg}
+    image_alt: Haaste
+    image_title: Haaste
+  it:
+    info_html: |-
+      Questa è una sfida di steganografia ideata da {user:galen}.<br/>
+      Puoi vedere la soluzione?<br/>
+      {image:dots.jpg}
+    image_alt: La sfida
+    image_title: La sfida
