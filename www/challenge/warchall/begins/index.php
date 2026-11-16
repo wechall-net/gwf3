@@ -1,48 +1,15 @@
 <?php
-require_once 'warconfig.php';
-chdir('../../../');
-define('GWF_PAGE_TITLE', 'Training: Warchall - The Beginning');
-require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
-	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 1, 'challenge/warchall/begins/index.php', require_once __DIR__ . '/solution.php');
-}
-$chall->showHeader();
-
-$score = 0;
-
-$chall->onCheckSolution();
-
-echo GWF_Box::box($chall->lang('info'), $chall->lang('title'));
-
-if (false === ($user = GWF_Session::getUser()))
-{
-	echo GWF_HTML::error('Warchall', $chall->lang('err_login'));
-} elseif ($score > ($scre = $user->getLevel()))
-{
-	echo GWF_HTML::error('Warchall', $chall->lang('err_score', array($scre, $score)));
-} else
-{
-	echo warchall1createAccount($chall);
-}
-
-formSolutionbox($chall);
-
-echo $chall->copyrightFooter();
-
-require 'challenge/warchall/ads.php';
-
-require_once('challenge/html_foot.php');
+require_once __DIR__ . '/secrets.php';
+require_once dirname(__DIR__, 2) . '/WCChallenge.php';
 
 final class WCA_FormCreate
 {
 	public function form(WC_Challenge $chall)
 	{
 		$data = array(
-			'password1' => array(GWF_Form::PASSWORD, '', $chall->lang('th_password')),
-			'password2' => array(GWF_Form::PASSWORD, '', $chall->lang('th_password2')),
-			'create' => array(GWF_Form::SUBMIT, $chall->lang('btn_submit')),
+			'password1' => array(GWF_Form::PASSWORD, '', $chall->trans('th_password')),
+			'password2' => array(GWF_Form::PASSWORD, '', $chall->trans('th_password2')),
+			'create' => array(GWF_Form::SUBMIT, $chall->trans('btn_submit')),
 		);
 		return new GWF_Form($this, $data);
 	}
@@ -56,7 +23,7 @@ final class WCA_FormCreate
 	{
 		if (Common::getPostString('password1') !== $arg)
 		{
-			return $chall->lang('err_retype');
+			return $chall->trans('err_retype');
 		}
 		return false;
 	}
@@ -67,8 +34,8 @@ final class WCA_FormSetupMail
 	public function form(WC_Challenge $chall, $warmail)
 	{
 		$data = array(
-			//			'wantmail' => array(GWF_Form::TEXT, $warmail, $chall->lang('th_wantmail')),
-			'setmail' => array(GWF_Form::SUBMIT, $chall->lang('btn_setmail')),
+			//			'wantmail' => array(GWF_Form::TEXT, $warmail, $chall->trans('th_wantmail')),
+			'setmail' => array(GWF_Form::SUBMIT, $chall->trans('btn_setmail')),
 		);
 		return new GWF_Form($this, $data);
 	}
@@ -81,7 +48,7 @@ final class WCA_FormSetupMail
 	//		}
 	//		if (!GWF_Validator::isValidEmail($email, 255))
 	//		{
-	//			return $chall->lang('err_email');
+	//			return $chall->trans('err_email');
 	//		}
 	//		return false;
 	//	}
@@ -96,7 +63,7 @@ function warchall1createAccount(WC_Challenge $chall)
 	$username = strtolower($user->getVar('user_name'));
 	if (!preg_match('/^[a-z][-a-z0-9_]{2,31}$/D', $username))
 	{
-		return $chall->lang('err_unix_username');
+		return $chall->trans('err_unix_username');
 	}
 	$eusername = GDO::escape($username);
 
@@ -141,8 +108,8 @@ function warchall1createAccount(WC_Challenge $chall)
 
 	return
 		$back .
-// 		$form2->templateY($chall->lang('ft_setup_email')).
-		$form->templateY($chall->lang('ft_create_ssh_account'));
+// 		$form2->templateY($chall->trans('ft_setup_email')).
+		$form->templateY($chall->trans('ft_create_ssh_account'));
 }
 
 function warchall1createAccountB(WC_Challenge $chall)
@@ -160,7 +127,7 @@ function warchall1createAccountB(WC_Challenge $chall)
 	// 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 	// 	}
 
-	$url = 'https://warchall.net/admin/create_user.php';
+	$url = WARCHALL_CREATE_USER_URL;
 	$user = GWF_Session::getUser();
 	$postdata = array(
 		'username' => strtolower($user->displayUsername()),
@@ -174,7 +141,7 @@ function warchall1createAccountB(WC_Challenge $chall)
 	$data = @json_decode($response, true);
 	if ($data && ($data['res'] === 0))
 	{
-		return GWF_HTML::message('Let the Warchall begin', $chall->lang('msg_creating_account', array($user->displayUsername(), $_POST['password1'])));
+		return GWF_HTML::message('Let the Warchall begin', $chall->trans('msg_creating_account', array('username' => $user->displayUsername())));
 	} else
 	{
 		return GWF_HTML::error('Warchall setup failed', print_r($data, true));
@@ -189,13 +156,13 @@ function warchall1createEMailB(WC_Challenge $chall, GDO_Database $db2, $eusernam
 	}
 	if ($db2->affectedRows() == 1)
 	{
-		return GWF_HTML::message('Warchall', $chall->lang('msg_nomails'));
+		return GWF_HTML::message('Warchall', $chall->trans('msg_nomails'));
 	}
 
 	$user = GWF_Session::getUser();
 	if ('' === ($email = $user->getValidMail()))
 	{
-		return GWF_HTML::error('Warchall', $chall->lang('err_no_mail'));
+		return GWF_HTML::error('Warchall', $chall->trans('err_no_mail'));
 	}
 	$eemail = GDO::escape($email);
 	if (false === ($db2->queryWrite("REPLACE INTO gwf_audit_mails VALUES('$eusername', '$eemail')")))
@@ -203,5 +170,21 @@ function warchall1createEMailB(WC_Challenge $chall, GDO_Database $db2, $eusernam
 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 	}
 
-	return GWF_HTML::message('Warchall', $chall->lang('msg_mail'));
+	return GWF_HTML::message('Warchall', $chall->trans('msg_mail'));
 }
+
+WCChallenge::run(__DIR__, array(), array(
+	'render' => function($chall) {
+		$score = 0;
+		if (false === ($user = GWF_Session::getUser()))
+		{
+			echo GWF_HTML::error('Warchall', $chall->trans('err_login'));
+		} elseif ($score > ($scre = $user->getLevel()))
+		{
+			echo GWF_HTML::error('Warchall', $chall->trans('err_score', array('score' => $scre, 'required_score' => $score)));
+		} else
+		{
+			echo warchall1createAccount($chall);
+		}
+	},
+));
