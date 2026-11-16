@@ -1,0 +1,52 @@
+id: training.mysql.auth_bypass2
+title: 'Training: MySQL II'
+score: 2
+creators: [Gizmore]
+tags: [MySQL, Exploit, Training]
+solution: false
+source_code:
+  source:
+    file: login.php
+    raw_source: true
+placeholders:
+  challenge_url: '{GWF_WEB_ROOT}challenge/training/mysql/auth_bypass1/index.php'
+translations:
+  en:
+    title: MySQL Authentication Bypass II
+    info_html: |-
+      This one is the same as <a href="{challenge_url}">MySQL1</a>, but you have to come up with a more advanced injection to trick this authentication.<br/>
+      Your mission is again: Login yourself as admin.<br/>
+      Again you are given the sourcecode.<br/><br/>
+      Enjoy!
+    username: Username
+    password: Password
+    btn_login: Login
+    err_unknown: This username is unknown.
+    err_password: Your password is wrong!
+    msg_welcome_back: Welcome back, {username}!
+  fr:
+    title: MySQL Authentication Bypass II
+    info_html: |-
+      Celui-ci est le même que <a href="{challenge_url}">MySQL1</a>, mais vous avez à faire une injection plus avancée pour tromper cette authentification.<br/>
+      Votre mission est encore: Connectez-vous en tant qu'admin.<br/><br/>
+      Enjoy!
+    username: Username
+    password: Password
+    btn_login: Login
+    err_unknown: Ce username est inconnu.
+    err_password: Votre password est incorrect!
+    msg_welcome_back: Bon retour, {username}!
+  it:
+    title: Bypass Autenticazione MySQL - Caso II
+    info_html: |-
+      Questa sfida è uguale a <a href="{challenge_url}">MySQLI</a> ma,
+      questa volta,
+      devi utilizzare un metodo di SQL Injection più elaborato per superare questa autenticazione.<br/>
+      La tua missione è semplice: effettua il login come admin.<br/><br/>
+      Buon divertimento!
+    username: Nome utente
+    password: Password
+    btn_login: Login
+    err_unknown: Il nome utente è sconosciuto.
+    err_password: La password è errata!
+    msg_welcome_back: Bentornato, {username}!
