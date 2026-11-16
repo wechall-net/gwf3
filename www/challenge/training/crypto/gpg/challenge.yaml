@@ -1,0 +1,117 @@
+id: training.crypto.gpg
+title: 'Training: GPG'
+score: 2
+creators: [Gizmore]
+tags: [Crypto, Training]
+solution: false
+solution_box: true
+solution_form:
+  csrf: false
+  validate_answer: false
+crypto_check:
+  letters_only: true
+placeholders:
+  url: '{GWF_WEB_ROOT}account'
+  send_form_html: <form action="index.php" method="post"><button type="submit" name="send" value="1">{btn_send}</button></form>
+translations:
+  de:
+    title: Crypto - GPG
+    info_html: |-
+      Das Ziel dieser Aufgabe ist es GPG Verschlüsselung für deine Emails einzurichten.<br/>
+      Dazu musst du ein Schlüsselpaar auf deinem Rechner generieren,
+      und den öffentlichen Schlüssel auf WeChall hochladen.<br/>
+      Dann sind Deine Emails die Du von WeChall bekommst alle verschlüsselt.<br/>
+      Um GPG uzu aktivieren, begebe Dich zu Deinen <a href="{url}">Konto-Einstellungen</a>.<br/>
+      Wenn Du fertig bist, klicke den Knopf unten um dir eine Email zu senden.<br/>
+      {send_form}
+      <br/>
+      Happy Challenging!
+    btn_send: Sende mir eine Email, bitte.
+    err_login: Du musst Dich einloggen um diese Aufgabe zu lösen!
+    err_server: Dieser Server unterstützt keine PHP-GPG verschlüsselung.
+    err_no_gpg_html: Bitte aktiviere zuerst GPG Verschlüsselung in deinen <a href="{url}">Konto-Einstellungen</a>.
+    mail_s: 'WeChall: GPG Aufgabe'
+    mail_b: |-
+      Hallo {username},
+
+      Ich will Dir nur schnell die Lösung für die GPG Aufgabe mitteilen.
+      Sie lautet: {solution}
+
+      Freundliche Grüße,
+      Der WeChall Bot!
+    msg_mail_sent: Wir haben dir eine verschlüsselte Email an {email} gesendet welche die Lösung enthält.
+  en:
+    title: Crypto - GPG
+    info_html: |-
+      In this challenge your goal is to setup gpg encryption for your emails.<br/>
+      To do so, generate your keypairs locally and store your public key on wechall.<br/>
+      Then all your mails sent by wechall are encrypted.<br/>
+      To enable GPG encryption, please goto <a href="{url}">Your account settings</a>.<br/>
+      When you are done, click the button below to send you a mail.<br/>
+      {send_form}
+      <br/>
+      Happy Challenging!
+    btn_send: Send me encrypted mail please.
+    err_login: You have to login to solve this challenge!
+    err_server: This server does not support GPG encryption in php mails.
+    err_no_gpg_html: Please enable GPG encryption in your <a href="{url}">account settings</a>.
+    mail_s: 'WeChall: GPG Challenge'
+    mail_b: |-
+      Dear {username},
+
+      I just want to tell you the solution to the GPG challenge.
+      It is: {solution}
+
+      Kind Regards,
+      The WeChall Bot!
+    msg_mail_sent: We have sent you an encrypted email to {email} which contains the solution.
+  fr:
+    title: Crypto - GPG
+    info_html: |-
+      Dans ce challenge, votre but est de mettre en place le cryptage GPG pour vos e-mails.<br/>
+      Pour ce faire, générez votre paires de clef localement et stockez votre clef publique sur wechall.<br/>
+      Par la suite, tous les mails envoyés par wechall seront cryptés.<br/>
+      Pour activer le cryptage GPG, aller sur <a href="{url}">Paramètres du compte</a>.<br/>
+      Lorsque vous aurez terminé, cliquez sur le bouton ci-dessous pour vous envoyer un e-mail.<br/>
+      {send_form}
+      <br/>
+      Bon challenge!
+    btn_send: Envoyez-moi un e-mail s'il vous plait.
+    err_login: Vous devez vous connecter pour résoudre ce challenge!
+    err_server: Ce server ne supporte pas le cryptage GPG dans les e-mails php.
+    err_no_gpg_html: Activez le cryptage GPG dans <a href="{url}">Paramètres du compte</a>.
+    mail_s: 'WeChall: Challenge GPG'
+    mail_b: |-
+      Cher {username},
+
+      Je voulais juste vous donner la solution du challenge GPG.
+      Qui est: {solution}
+
+      Cordialement,
+      Le Bot Wechall!
+    msg_mail_sent: Nous vous avons envoyé un e-mail crypté à {email} lequel contient la solution.
+  it:
+    title: Crypto - GPG
+    info_html: |-
+      In questa sfida, il tuo compito è quello di impostare correttamente la crittatura GPG per la tue E-Mail.<br/>
+      Per fare ciò, genera la tua coppia di chiavi localmente e salva la tua chiave pubblica su WeChall.<br/>
+      Una volta fatto ciò, tutte le E-mail inviateti da WeChall saranno crittate.<br/>
+      Per attivare la crittazione GPG, devi semplicemente andare in <a href="{url}">impostazioni account</a>.<br/>
+      Quando hai finito, clicca sul bottone sottostante per inviarti una E-Mail.<br/>
+      {send_form}
+      <br/>
+      Buon divertimento!
+    btn_send: Inviami una E-Mail crittata.
+    err_login: Devi effettuare il login per risolvere questa sfida!
+    err_server: Questo server non supporta la crittazione GPG in E-Mail tramite PHP.
+    err_no_gpg_html: Devi attivare la crittazione GPG nelle tue <a href="{url}">impostazioni account</a>.
+    mail_s: 'WeChall: Sfida GPG'
+    mail_b: |-
+      Dear {username},
+
+      Voglio solo dirti la soluzione alla sfida GPG.
+      E': {solution}
+
+      Cordiali saluti,
+      Il Bot di WeChall!
+    msg_mail_sent: Abbiamo invitato una E-Mail crittata all'indirizzo {email} contenente la soluzione.
