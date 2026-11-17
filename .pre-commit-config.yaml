@@ -12,3 +12,11 @@ repos:
         args:
           - --schemafile
           - www/challenge/challenge.schema.json
+  - repo: local
+    hooks:
+      - id: challenge-yaml-static-validation
+        name: Validate and format challenge YAML
+        entry: python3 tools/format_challenge_yaml.py --check
+        language: system
+        files: ^www/challenge/(?:.*/)?challenge\.yaml$
+        pass_filenames: false
