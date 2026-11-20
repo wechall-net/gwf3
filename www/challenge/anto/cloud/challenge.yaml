@@ -1,0 +1,30 @@
+title: Out of the Cloud
+score: 5
+creators: [anto]
+tags: [Web, Stegano]
+solution:
+  type: require
+  path: solution.php
+placeholders:
+  download: cloud.zip
+translations:
+  de:
+    info_html: |-
+      Unser Computer Spezialist hat uns <a href="{download}">eine Nachricht</a> gesendet.<br/>
+      Diese scheint aber irgendwie verschlüsselt zu sein...
+  en:
+    info_html: |-
+      Our computer science specialist has sent us <a href="{download}">a message</a>.<br/>
+      However it seems that it's a little cryptic...
+  fi:
+    info_html: |-
+      Tietotekniikan ammattilaisemme on lähettänyt <a href="{download}">viestin</a>.<br/>
+      Se vain on hieman kryptinen...
+  fr:
+    info_html: |-
+      Notre ordinateur spécialisé sur la science nous a envoyé <a href="{download}">un message</a>.<br/>
+      Cependant il semble que ce soit un peu crypté...
+  it:
+    info_html: |-
+      I nostri specialisti di computer ci hanno inviato <a href="{download}">un messaggio</a>.<br/>
+      Comunque sembra che sia un tantino criptico...
