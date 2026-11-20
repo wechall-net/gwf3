@@ -1,0 +1,40 @@
+title: Simply Red
+score: 3
+creators: [anto]
+tags: [Image, Stegano]
+solution:
+  type: require
+  path: solution.php
+translations:
+  de:
+    info_html: |-
+      Finde das Lösungswort in mir oder ich muss Dich vernichten.<br/>
+      {image:op.png}
+      <hr/>
+      &quot;Kein Opfer ist zu groß im Dienst der Freiheit.&quot;<br/>
+    image_title: Der Name ist ein Hinweis, oder?
+    image_alt: the challenge
+  en:
+    info_html: |-
+      Find the sentence hidden in me or I'll have to destroy you.<br/>
+      {image:op.png}
+      <hr/>
+      &quot;No sacrifice is too great in the service of freedom.&quot;<br/>
+    image_title: The name is a hint, isn`t it?
+    image_alt: the challenge
+  fi:
+    info_html: |-
+      Etsi minuun piilotettu lause, tai tuhoan sinut.<br/>
+      {image:op.png}
+      <hr/>
+      &quot;Yksikään uhraus ei ole liian iso vapuden palvelussa.&quot;<br/>
+    image_title: Nimi on vihe, eikö olekin?
+    image_alt: Haaste
+  it:
+    info_html: |-
+      Trova la frase nascosta in me o dovrò distruggerti.<br/>
+      {image:op.png}
+      <hr/>
+      &quot;Nessun sacrificio al servizio della libertà è troppo grande.&quot;<br/>
+    image_title: Il nome è un aiuto, non è così?
+    image_alt: the challenge
