@@ -1,0 +1,33 @@
+title: Enlightment
+score: 3
+creators: [anto]
+tags: [Encoding]
+solution:
+  type: require
+  path: solution.php
+translations:
+  de:
+    title: Enlightment
+    info_html: Kannst du das Licht sehen?
+    title2: Enlightment - Part II
+    info2: Dieses mal ist das Licht merkwürdig...
+  en:
+    title: Enlightment
+    info_html: Can you see the light?
+    title2: Enlightment - Part II
+    info2: This time the light is rather weird...
+  fi:
+    title: Enlightment
+    info_html: Näetkö valon?
+    title2: Enlightment - Part II
+    info2: Tälläkertaa valo on melko erikoinen...
+  fr:
+    title: Eclaircissement
+    info_html: Pouvez vous voir la lumière ?
+    title2: Eclaircissement - Partie II
+    info2: Cette fois-ci, la lumière est un peu bizarre...
+  it:
+    title: Illuminazione
+    info_html: Puoi vedere la luce?
+    title2: Illuminazione - Parte II
+    info2: Questa volta la luce è alquanto strana...
