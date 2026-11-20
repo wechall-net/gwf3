@@ -1,0 +1,33 @@
+title: Zebra
+score: 3
+input_maxlength: 14
+creators: [hirsch]
+tags: [Training, Encoding, Stegano]
+solution:
+  type: require
+  path: solution.php
+translations:
+  de:
+    title: Das Zebra
+    info_html: |-
+      Hilfe!
+      Ein Zebra ist aus seinem Gehege ausgebrochen.
+      Wo ist es jetzt?
+    wanted: LEBENDIG GESUCHT!
+    msg_egg: Yes the zebra is {location} You won an internet.
+  en:
+    title: The Zebra
+    info_html: |-
+      Help!
+      A zebra escaped from its enclosure.
+      But where is it now?
+    wanted: WANTED ALIVE!
+    msg_egg: Yes the zebra is {location} You won an internet.
+  it:
+    title: La Zebra
+    info_html: |-
+      Aiuto!
+      Una zebra è scappata dal suo recinto.
+      Ma dove è ora?
+    wanted: RICERCATA VIVA!
+    msg_egg: Si, la zebra è {location} hai vinto un internet.
