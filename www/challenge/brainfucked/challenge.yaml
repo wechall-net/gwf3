@@ -1,0 +1,24 @@
+title: Brainfucked
+score: 5
+creators: [Gizmore]
+tags: [Special]
+solution:
+  type: require
+  path: solution.php
+placeholders:
+  hint: <a href="#" onclick="var f=document.createElement(&quot;script&quot;); f.setAttribute(&quot;type&quot;,&quot;text/javascript&quot;);
+    f.setAttribute(&quot;src&quot;, &quot;sourcecode.php&quot;); document.getElementsByTagName(&quot;head&quot;)[0].appendChild(f);"></a>
+source_code:
+  source:
+    file: sourcecode.php
+    title: sourcecode.php
+    language: javascript
+    highlight: false
+translations:
+  en:
+    title: Brainfucked
+    info_html: |-
+      I found something exciting today, and it was easy to put it into a challenge.<br/>
+      I hope you hate it! >;-)<br/>
+      {hint}<br/>
+      {user:gizmore}<br/>
