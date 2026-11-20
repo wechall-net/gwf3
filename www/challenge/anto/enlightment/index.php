@@ -1,13 +1,10 @@
 <?php
-$solution = require 'solution.php';
-chdir('../../../');
-define('GWF_PAGE_TITLE', 'Enlightment');
-require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
-# TODO: GWF_Website::addCSSInline();
-?>
+require_once dirname(__DIR__, 2) . '/WCChallenge.php';
+WCChallenge::run(__DIR__, array(), array(
+	'render' => function() {
+		?>
 <style type="text/css">
-.anto_code	{
+.anto_code {
 	border-style:solid; border-width:1px; margin:10px; padding:8px;
 	font-family:Courier New,Courier,serif; font-size:8px; text-decoration:none; font-weight:normal;
 }
@@ -16,16 +13,6 @@ require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 	background-color: #222222;
 }
 </style>
-<?php
-if (false === ($chall = WC_Challenge::getByTitle('Enlightment'))) {
-	$chall = WC_Challenge::dummyChallenge('[Enlightment]', 2, 'challenge/anto/enlightment/index.php', $solution);
-}
-$chall->showHeader();
-
-$chall->onCheckSolution();
-
-echo GWF_Box::box($chall->lang('info'), $chall->lang('title'));
-?>
 
 <div class="box box_c">
 <table class="plain_table">
@@ -158,8 +145,5 @@ echo GWF_Box::box($chall->lang('info'), $chall->lang('title'));
 </div>
 
 <?php
-formSolutionbox($chall);
-echo $chall->copyrightFooter();
-
-require_once("challenge/html_foot.php");
-?>
+	},
+));
