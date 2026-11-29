@@ -1,0 +1,153 @@
+title: PHP 0815
+score: 3
+solution: false
+solution_box: true
+solution_form:
+  field: answer
+  submit_field: cmd
+  csrf: false
+  validate_answer: false
+  answer_label: answer_label
+  submit_label: submit_label
+source_box: true
+creators: [Gizmore]
+tags: [PHP, Exploit]
+source_code:
+  source:
+    file: code.php
+    title: code.php
+    raw_source: true
+source_default: source
+placeholders:
+  url: code.php
+translations:
+  de:
+    title: PHP 0815
+    info_html: |-
+      Ich habe <a href="{url}">dieses Script</a> geschrieben, aber es ist anfällig für SQL Injection.<br/>
+      Deine Aufgabe ist es eine fehlerbereinigte Version zu senden.<br/>
+      Die Lösung ist "der Fix/Patch" mit dem geringsten Schreibaufwand,
+      welcher sicherstellt das das Script auch weiterhin funktioniert.<br/>
+      Wenn du denkst, <i>&quot;urldecode()&quot;</i> würde das Script reparieren, gebe es einfach als Lösung ein.<br/>
+      Die Lösung besteht aus allen Zeichen, die du hinzufügen müsstest.
+    08151_html: |-
+      Gute Arbeit.
+      Du hast $show mit nur 2 zeichen zu einem Integer gecasted :).<br/>
+      In lerserlichem Codeder ist (int) intval() oder auch settype() die Richtige Lösung.
+    08152: Korrekt, du hast ein gute und kurze Lösung gefunden, man kann aber auch mit nur 2 Zeichen zu Integer casten!
+    08153: |-
+      Falls du versuchst in_array() zu verändern bist du auf einem guten weg.
+      Leider funktioniert das Script dann nicht mehr :(
+    08154: Das geht auch kürzer!
+    0815_solved_html: |-
+      Gratulation, war nicht allzu schwer, oder?<br/>
+      Deine gelernte Lektion lautet: <b>typecast stuff properly!</b>
+    08155: |-
+      Nette Lösung.
+      Das würde funktionieren, kostet dich aber 6 Zeichen.
+      Das kannst du doch besser!
+    08156: |-
+      Interessante Idee.
+      Das würde tatsächlich funktionieren, aber die kürzeste Lösung ist nur zwei Zeichen lang.
+  en:
+    title: PHP 0815 Challenge
+    answer_label: Patch
+    submit_label: Fix It
+    info_html: |-
+      I have <a href="{url}">this script</a> and its prone to sql injection.<br/>
+      Your mission is to provide me with a fix.<br/>
+      The solution is the fix with the least effort (The shortest way to fix at some logic position), and guarantee the script does still work.<br/>
+      if you think <i>&quot;urldecode()&quot;</i> will fix the script you simply enter it as solution.<br/>
+      The solution has to contain all chars that you need to type.<br/>
+      Feel Free to discuss it in the forums, its kinda training challenge :)
+    08151_html: |-
+      Good job, you typecasted $show to an integer value.
+      The real world solution is (int) or intval() or even settype()
+    08152: 'Correct, You got the official recommended solution, But: You can cast to integer with only 2 chars!'
+    08153: |-
+      If you try to modify in_array() you are on a good track.
+      Sadly it stops the script from working :(
+    08154: You can go shorter!
+    0815_solved_html: |-
+      Congrats, wasn't too hard, was it?<br/>
+      Your lesson learned is to <b>typecast stuff properly!</b>
+    08155: |-
+      Funny solution.
+      It would work but cost you 6 chars.
+      You can do better!
+    08156: |-
+      Interesting idea.
+      It would indeed kinda work, but the shortest solution is only 2 chars.
+  fi:
+    title: PHP 0815 Haaste
+    info_html: |-
+      Minulla on <a href="{url}">tämä skripti</a> ja sen alttiita SQL Injection.<br/>
+      Sinun tehtäväsi on tarjota minulle korjata.<br/>
+      Ratkaisu on vahvistaa vähällä vaivalla (Lyhin tapa korjata jossain logiikka asema), ja taata kirjoitus ei vielä toimi.<br/>
+      Jos luulet<i>&quot;urldecode()&quot;</i> korjaa komentosarjan voit yksinkertaisesti kirjoittaa sen ratkaisu.<br/>
+      Ratkaisu on sisällettävä kaikki merkkiä, että sinun täytyy kirjoittaa.<br/>
+      Vapaasti keskustella foorumeilla, sen kaltaisia koulutus haaste :)
+    08151_html: |-
+      Hyvää työtä, sinun typecastasit $show on kokonaisluku.
+      Reaalimaailman ratkaisu (int) tai intval() tai jopa settype()
+    08152: 'Oikea, Sinulla virallinen suositeltu ratkaisu, mutta: Voit heittää kokonaisluvuksi vain 2 merkkiä!'
+    08153: |-
+      Jos yrität muuttaa in_array () olet hyvä kappale.
+      Valitettavasti se pysähtyy skripti toimimasta :(
+    08154: You can go shorter!
+    0815_solved_html: Onnittelut, Eihän ollutkaan liian vaikeaa, vai oliko?br/>Sinun opetus on<b>jklle totuttu rooli juttuja
+      oikein!</b>
+    08155: |-
+      Hauska ratkaisu.
+      Yuo ratkaisu kyllä toimisi, mutta sen voi tehdä myös 6 merkkiä pienemmällä määrällä.
+      Pystyt kyllä varmasti parempaankin!
+    08156: |-
+      Interesting idea.
+      It would indeed kinda work, but the shortest solution is only 2 chars.
+  it:
+    title: Sfida PHP 0815
+    info_html: |-
+      Ho <a href="{url}">questo script</a> ed è suscettibile di un attacco di SQL injection.<br/>
+      La tua missione è quella di fornirmi una soluzione.<br/>
+      La soluzione che cerco è quella che richiede lo sforzo minimo (il cambiamento più corto in una posizione logica) e garantisce che lo script funzioni ancora.<br/>
+      Se pensi che <i>&quot;urldecode()&quot;</i> aggiusti lo script devi solo inserirlo come soluzione.<br/>
+      La soluzione deve contenere tutti i caratteri che devono essere digitati.<br/>
+      Sentiti libero di discutere nei forum, visto che questa è una sfida educativa :)
+    08151_html: |-
+      Buon lavoro, hai convertito $show ad un intero.
+      La soluzione reale è (int) o intval() o anche settype()
+    08152: 'Corretto, hai ottenuto la soluzione ufficiale e raccomandata ma: puoi convertire ad intero con soli due caratteri!'
+    08153: |-
+      Se cerchi di modificare in_array() sei sulla buona strada.
+      Sfortunatamente, lo script smette di funzionare usandolo :(
+    08154: Puoi usare meno caratteri!
+    0815_solved_html: |-
+      Congratulazioni, non era così difficile, no?<br/>
+      Lezione imparata: converti <b>le variabili in maniera corretta!</b>
+    08155: |-
+      Divertente soluzione.
+      Funzionerebbe ma ti servono 6 caratteri.
+      Puoi fare di meglio!
+    08156: |-
+      Idea interessante.
+      Dovrebbe funzionare senza problemi, ma la soluzione più corta utilizza solo 2 caratteri.
+  pl:
+    title: PHP 0815 skrypt
+    08151_html: |-
+      Good job, you typecasted $show to an integer value.
+      The real world solution is (int) or intval() or even settype()
+    08152: 'Correct, You got the official recommended solution, But: You can cast to integer with only 2 chars!'
+    08153: |-
+      If you try to modify in_array() you are on a good track.
+      Sadly it stops the script from working :(
+    08154: You can go shorter!
+    0815_solved_html: |-
+      Congrats, wasn't too hard, was it?<br/>
+      Your lesson learned is to <b>typecast stuff properly!</b>
+    08155: |-
+      Funny solution.
+      It would work but cost you 6 chars.
+      You can do better!
+    08156: |-
+      Interesting idea.
+      It would indeed kinda work, but the shortest solution is only 2 chars.
