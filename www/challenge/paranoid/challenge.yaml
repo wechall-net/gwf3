@@ -1,0 +1,44 @@
+title: Paranoid
+score: 4
+solution:
+  type: require
+  path: solution.php
+solution_box: false
+check_output: render
+creators: [Gizmore]
+tags: [Stegano]
+translations:
+  de:
+    title: Paranoid
+    info_html: |-
+      <b>W</b>illkommen zu meinem zweiten Ste<i>g</i>ano.<br/>
+      <b>R</b>ichtig schwie<i>r</i>ig ist es nicht.<br/>
+      <b>O</b>bwohl ich schon einige Zeit in die Erstellung investiert ha<i>b</i>e.<br/>
+      <b>N</b>atürlich probiere ich auch den neuen WeChall-Code etwas aus.<br/>
+      <b>G</b>utes <i>Ge</i>lingen!
+  en:
+    title: Paranoid
+    info_html: |-
+      <b>W</b>ith pleasure I present you my second ste<i>g</i>ano.<br/>
+      <b>R</b>ight w<i>r</i>itten from scratch in a paranoid mind.<br/>
+      <b>O</b>r may<i>b</i>e I am just testing my website framework.<br/>
+      <b>N</b>evermind, I hope you enjoy this challen<i>ge</i>.<br/>
+      <b>G</b>ood Luck<br/>
+  fr:
+    title: Paranoid
+    info_html: |-
+      <b>F</b>aut-il dire que c'est avec plaisir que je vous présente mon deuxième challenge de ste<i>g</i>ano?<br/>
+      <b>A</b>h!
+      Il a été éc<i>r</i>it à partir de zéro par un esprit paranoïaque.<br/>
+      <b>U</b>n petit challenge qui me sert à tester le framework de mon site we<i>b</i>.<br/>
+      <b>X</b>(l'école polytechnique), va sûrement m'ouvrir ses portes avec ce challen<i>ge</i>.
+      J'espère que vous l'aimerez.<br/>
+      <!-- Translation by grimm :) -->
+  it:
+    title: Paranoia
+    info_html: |-
+      <b>F</b>inalmente la mia seconda sfida stegano<i>g</i>rafica.<br/>
+      <b>A</b>strusa, poichè sc<i>r</i>itta da una mente paranoica.<br/>
+      <b>L</b>a sfida più difficile, non adatta ai de<i>b</i>oli di cuore.<br/>
+      <b>S</b>pero vivamente che questa sfida sia di vostro <i>g</i>usto.<br/>
+      <b>O</b>vviament<i>e</i>, buona fortuna<br/>
