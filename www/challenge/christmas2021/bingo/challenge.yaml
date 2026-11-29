@@ -1,0 +1,64 @@
+title: 2021 Christmas BiNgO
+score: 2
+solution: false
+auto_check: false
+solution_box: true
+creators: [gizmore]
+tags: [Coding, Math]
+placeholders:
+  video: https://www.youtube.com/watch?v=N3tRFayqVtk
+  bingo_url: BiNgO.php?StOpOvErFlOw=L1ST
+source_buttons: true
+source_code:
+  string_utility.php:
+    file: snippets/string_utility.php
+    title: string_utility.php
+    language: php
+  string_utility2.php:
+    file: snippets/string_utility2.php
+    title: string_utility2.php
+    language: php
+translations:
+  en:
+    title: 2021 Christmas BiNgO
+    info2: |-
+      Choose a snippet.
+      The answer is the runtime in &quot;big O&quot; notation.
+    info_html: |-
+      Not more long, and the easter bunny will get his all-over-yearly nervous breakdown.<br/>
+      Lazer came up with the idea to play kinda crappy boardgame; <a href="{bingo_url}">BiNgO</a><br/>
+      <br/>
+      It pretty much sucks, so can you play for me for a while, while i <a href="{video}">browse the N3t?</a><br/>
+      <br/>
+      I knew you were the best! :)<br/>
+    err_snippet: Unknown christmas code snippet.
+    err_wrong: Don't assume it's flawless :(.
+    err_no_solution: This snippet does not have a solution yet.
+    msg_more: |-
+      You have correctly answered {solved_snippets} of {total_snippets} snippets.
+      Good!
+    snippet: A code snippet
+    snip: Snippet
+    state: state
+  de:
+    title: 2021 Weihnachstbingoabend
+    info2: |-
+      Wähle ein Schnipsel.
+      Die Lösung ist die Laufzeit in &quot;der großen O-Notation&quot;.
+    info_html: |-
+      Nicht mehr lange und der Osterhase bekommt seinen alljährlichen Anfall.<br/>
+      Lazer kam auf die Idee ein Brettspiel zu spielen; <a href="{bingo_url}">BiNgO</a><br/>
+      <br/>
+      Es ist ziemlich schlecht,
+      aber kannst Du eine Weile für mich spielen? Ich surfe derweil im <a href="{video}">N3tz</a>.<br/>
+      <br/>
+      Du bist der Beste! :)<br/>
+    err_snippet: Unbekannter Codeschnipsel.
+    err_wrong: Die offizielle Lösung ist bestimmt falsch :(
+    err_no_solution: Dieser Schnipsel hat noch keiner akzeptierte Lösung.
+    msg_more: |-
+      Du hast {solved_snippets} von {total_snippets} Schnipseln richtig bewertet.
+      Gut!
+    snippet: Ein Codeschnipsel
+    snip: Schnipsel
+    state: Status
