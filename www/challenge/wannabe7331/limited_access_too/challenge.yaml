@@ -1,0 +1,43 @@
+title: Limited Access Too
+score: 2
+solution: false
+auto_check: false
+solution_box: false
+source_buttons: false
+creators: [wannabe7331]
+tags: [Exploit, HTTP]
+source_code:
+  htaccess:
+    file: protected/.htaccess
+    title: .htaccess
+    language: code
+    direct: false
+placeholders:
+  url: '{GWF_WEB_ROOT}challenge/wannabe7331/limited_access/index.php'
+  protected_pages_url: protected/protected.php
+  htaccess_url: index.php?show=htaccess
+translations:
+  en:
+    title: Limited Access Too
+    info_html: |-
+      Haha, thank you so much for your feedback from the <a href="{url}">first challenge</a>.<br/>
+      Especially thanks to a special person who sent in a fixed <a href="{htaccess_url}">.htaccess</a> to secure <a href="{protected_pages_url}">my pages</a>.<br/>
+      The protected/protected.php is now secured :)<br/>
+      <br/>
+      To prove me wrong, please access protected/protected.php again.<br/>
+  fr:
+    title: Limited Access Too
+    info_html: |-
+      Haha, merci beaucoup pour votre réactivité au <a href="{url}">premier challenge</a>.<br/>
+      Remerciements particuliers à une personne qui m'a envoyé un <a href="{htaccess_url}">.htaccess</a> pour sécuriser <a href="{protected_pages_url}">mes pages</a>.<br/>
+      La page protected/protected.php est maintenant sécurisée :)<br/>
+      <br/>
+      Pour me prouver que j'ai tort, accédez de nouveau à protected/protected.php.<br/>
+  it:
+    title: Ancora Accesso Limitato
+    info_html: |-
+      Haha, grazie mille per i tuoi consigli dalla <a href="{url}">prima sfida</a>.<br/>
+      Grazie specialmente alla persona che ha inviato un <a href="{htaccess_url}">.htaccess</a> aggiustato per rendere sicure <a href="{protected_pages_url}">le mie pagine</a>.<br/>
+      Il file protected/protected.php è ora sicuro :)<br/>
+      <br/>
+      Per dimostrarmi il contrario, accedi a protected/protected.php nuovamente.<br/>
