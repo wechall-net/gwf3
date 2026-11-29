@@ -1,0 +1,19 @@
+title: QMine
+score: 5
+solution:
+  type: require
+  path: solution.php
+creators: [quangntenemy]
+tags: [Java, Special]
+translations:
+  en:
+    title: QMine
+    info_html: |-
+      The tiger tamer &quot;{user:quangntenemy}&quot; has created a java challenge for us.<br/>
+      Quangster is known for his java knowledge and i am happy he releases a challenge here :)<br/>
+      Your mission is to find the hidden solution, of course ;)<br/>
+      <br/>
+      Happy Challenging!<br/>
+      {user:quangntenemy} and {user:gizmore}
+    java: Load the applet please so i can download and crack it!
+    err_obvious: You have found the obvious password, but it is not the goal here :P
