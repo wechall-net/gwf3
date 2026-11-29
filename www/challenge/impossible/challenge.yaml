@@ -1,0 +1,76 @@
+title: Impossible n'est pas français
+score: 3
+solution:
+  type: require
+  path: solution.php
+solution_box: false
+creators: [CommComm]
+placeholders:
+  url: index.php?request=new_number&ajax=1
+translations:
+  de:
+    info_html: |-
+      Deine Aufgabe ist es eine Zahl innerhalb von {timeout} Sekunden in seine Primfaktoren zu zerlegen.<br/>
+      <a href="{url}">Klicke hier um eine neue Zahl zu generieren</a>.<br/>
+      Ordne die Primfaktoren vom Kleinsten zum Grössten und sende sie an diese Seite mittels POST und dem Parameter-Namen &quot;solution&quot;
+    ft_solution: Deine Antwort für das {challenge_title} Challenge
+    th_solution: Deine Antwort
+    btn_submit: Absenden
+    wrong: Falsch.&nbsp;
+    err_too_slow: |-
+      Du warst zu langsam.
+      Du hast nur {timeout} Sekunden.
+    err_no_question: Du hast noch kein Produkt zum Faktorisieren angefragt.
+    correctmsg: Richtig gewesen wäre &quot;{solution}&quot;
+  en:
+    info_html: |-
+      Your mission is to factorize a number into its prime factors within {timeout} seconds.<br/>
+      <a href="{url}">Click here to request a new number</a><br/>
+      Order the prime factors from lowest to biggest and send them to this page via POST using the varname &quot;solution&quot;
+    ft_solution: Your answer for the {challenge_title} challenge
+    th_solution: Your answer
+    btn_submit: Send
+    wrong: Wrong.&nbsp;
+    err_too_slow: |-
+      You were too slow.
+      You have only {timeout} seconds.
+    err_no_question: There has been no question asked.
+    correctmsg: Correct would have been &quot;{solution}&quot;
+  fi:
+    info_html: |-
+      Sinun tehtäväsi on jakaa numero sen alkulukuihin {timeout} sekuntin mittaisessa ajassa.<br/>
+      <a href="{url}">Klikkaa tästä, tilataksesi uuden luvun</a><br/>
+      Järjestä alkuluvut pienimmästä suurinpaan ja lähettää ne tälle sivulle postitse käyttäen muuttujan nimeä &quot;ratkaisu&quot;
+    ft_solution: Sinun vastauksesi {challenge_title} haasteeseen
+    th_solution: Sinun vastauksesi
+    btn_submit: Lähetä
+    wrong: Wrong.&nbsp;
+    err_too_slow: Olit liian hidas. sinulla on vain {timeout} seconds.
+    err_no_question: Mitään kysymystä ei kysytty.
+    correctmsg: 'Oikea vastaus olisi ollut: &quot;{solution}&quot;'
+  fr:
+    info_html: |-
+      Votre mission est de factoriser un nombre en ses facteurs premiers en moins de {timeout} secondes.<br/>
+      <a href="{url}">Cliquez ici pour demander un nouveau nombre</a><br/>
+      Triez les facteurs premiers dans l'ordre croissant et envoyez les à cette page via POST avec la variable &quot;solution&quot;
+    ft_solution: Votre réponse pour le challenge {challenge_title}
+    th_solution: Votre réponse
+    btn_submit: Envoyer
+    wrong: Faux.&nbsp;
+    err_too_slow: |-
+      Vous avez été trop lent.
+      Vous avez seulement {timeout} secondes.
+    err_no_question: Aucune question n'a été posée.
+    correctmsg: '&quot;{solution}&quot; aurait été correct'
+  it:
+    info_html: |-
+      La tua missione è fattorizzare questo numero nei suoi fattori primi in {timeout} secondi.<br/>
+      <a href="{url}">Clicca qui per richiedere un nuovo numero</a><br/>
+      Ordina i fattori dal più piccolo al più grande e inviali a questa pagina tramite POST usando come nome della variabile &quot;solution&quot;
+    ft_solution: La tua risposta per la sfida {challenge_title}
+    th_solution: La tua risposta
+    btn_submit: Invia
+    wrong: Sbagliato.&nbsp;
+    err_too_slow: Sei stato troppo lento. hai solo {timeout} secondi.
+    err_no_question: Prima di rispondere devi richiedere un numero.
+    correctmsg: La risposta corretta sarebbe stata &quot;{solution}&quot;
