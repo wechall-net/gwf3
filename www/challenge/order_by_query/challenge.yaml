@@ -1,0 +1,44 @@
+title: Order By Query
+score: 7
+solution:
+  type: require
+  path: solution.php
+creators: [Gizmore]
+tags: [Exploit, PHP, MySQL, Realistic]
+source_code:
+  source:
+    file: orderbyquery.include
+    title: orderbyquery.include
+    direct: true
+placeholders:
+  demo_url: index.php?by=3
+translations:
+  de:
+    title: Beschreibung
+    info_html: |-
+      Deine Aufgabe ist an das Admin-Passwort zu gelangen.
+      Bitte sende den MD5 Hash in Großbuchstaben als Lösung.<br/>
+      <a href="{demo_url}">Klicke hier um das Script in Aktion zu sehen</a>.<br/><br/>
+      Viel Erfolg.<br/>
+  en:
+    title: Description
+    info_html: |-
+      Your mission is to find out the Admins password.
+      Please submit the uppercase md5 hash as solution.<br/>
+      <a href="{demo_url}">Click here to see the script in action</a>.<br/><br/>
+      Good Luck.<br/>
+  fr:
+    title: Description
+    info_html: |-
+      Votre mission est de trouver les mots de passe admins.
+      Veuillez envoyer le hash md5 du pass en majuscule comme solution.<br/>
+      <a href="{demo_url}">Cliquez ici afin de voir le script en action</a>.<br/><br/>
+      Bonne chance.<br/>
+      <!-- Translation by grimmjowbo -->
+  it:
+    title: Descrizione
+    info_html: |-
+      La tua missione è quella di trovare le password degli admin.
+      Invia l'hash md5 in maiuscolo come soluzione.<br/>
+      <a href="{demo_url}">Clicca qui per vedere lo script in azione</a>.<br/><br/>
+      Buona fortuna.<br/>
