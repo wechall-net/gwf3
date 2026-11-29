@@ -1,0 +1,29 @@
+id: world_of_wonders
+title: World of Wonders
+score: 7
+url: challenge/world_of_wonders/index.php
+creators: [Gizmore]
+tags: [Fun, Stegano]
+solution:
+  type: require
+  path: solution.php
+  case_sensitive: false
+  no_spaces: true
+  hashed_password: true
+placeholders:
+  href: https://wanda.gizmore.org
+translations:
+  de:
+    title: World of Wonders
+    info_html: |-
+      Wo wo wo World of Wonders.<br/>
+      Wer diese Worte versteht findet drei Wörter auf der <a href="{href}">Wanda Website</a>.<br/>
+      <br/>
+      {user:gizmore}
+  en:
+    title: World of Wonders
+    info_html: |-
+      Wo wo wo World of Wonders.<br/>
+      Who knows these words finds three words and more on the <a href="{href}">wanda website</a>.<br/>
+      <br/>
+      {user:gizmore}
