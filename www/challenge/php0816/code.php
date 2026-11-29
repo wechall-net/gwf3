@@ -1,27 +1,9 @@
 <?php
-$cwd = getcwd();
-chdir('../../');
-require_once('challenge/html_head.php');
-html_head('PHP0816 Challenge - The Highlighter');
-chdir($cwd);
+require_once dirname(__DIR__) . '/WCChallenge.php';
 
 # globals
 global $highlights;
 $highlights = array();
-
-/**
- * Parse the GET parameters.
- */
-foreach ($_GET as $key => $value)
-{
-	if ($key === 'src') {
-		php0816SetSourceFile($value);
-	} elseif ($key === 'mode') {
-		php0816execute($value);
-	} elseif ($key === 'hl') {
-		php0816addHighlights($value);
-	}
-}
 
 /**
  * Make magic quotes off !
@@ -47,7 +29,7 @@ final class Common
 /**
  * Set the text file to show.
  * Sanitize Get Parameter.
- * Only allow 3 different files by whitelist at the moment.
+ * Only allow 4 different files by whitelist at the moment.
  * TODO: broken ?!? people can see other files ! :(
  * @param $filename string - the filename
  * @return void
@@ -60,6 +42,7 @@ function php0816SetSourceFile($filename)
 		'test.php',
 		'index.php',
 		'code.php',
+		'challenge.yaml',
 	);
 
 	# Sanitize by whitelist
@@ -70,7 +53,7 @@ function php0816SetSourceFile($filename)
 }
 
 /**
- * Add the highlighter keywords. 
+ * Add the highlighter keywords.
  * @param $keyword array of strings - the highlighting keywords
  * @return void
  */
@@ -121,15 +104,39 @@ function php0816Highlighter()
 
 	foreach ($highlights as $highlight)
 	{
-		$stlye = 'color:#CD7F32; background-color:white; padding: 0 8px;';
-		$text = str_replace($highlight, '<b style="' . $stlye . '">' . $highlight . '</b>', $text);
+		$style = 'color:#CD7F32; background-color:white; padding: 0 8px;';
+		$text = str_replace($highlight, '<b style="' . $style . '">' . $highlight . '</b>', $text);
 	}
 
 	echo '<pre>' . $text . '</pre>';
 }
 
-$cwd = getcwd();
-chdir('../../');
-require_once('challenge/html_foot.php');
-chdir($cwd);
+WCChallenge::run(__DIR__, array(), array(
+	'render' => function() {
+		global $highlights;
+		$cwd = getcwd();
+		chdir(__DIR__);
+		try
+		{
+			foreach ($_GET as $key => $value)
+			{
+				if ($key === 'src') {
+					php0816SetSourceFile($value);
+				} elseif ($key === 'mode') {
+					php0816execute($value);
+				} elseif ($key === 'hl') {
+					php0816addHighlights($value);
+				}
+			}
+		} finally
+		{
+			chdir($cwd);
+		}
+	},
+), array(
+	'info_box' => false,
+	'source_box' => false,
+	'solution_box' => false,
+	'render_box' => isset($_GET['mode']) && $_GET['mode'] === 'hl',
+));
 ?>
