@@ -1,0 +1,58 @@
+title: Tracks
+score: 4
+solution: false
+auto_check: false
+solution_box: false
+creators: [Gizmore]
+tags: [HTTP]
+placeholders:
+  url: votes.php
+translations:
+  en:
+    title: Tracks
+    info_html: |-
+      The {user:gizmore} company proudly presents it's new voting system.<br/>
+      Your mission is easy: Vote at least two times.<br/>
+      You can <a href="{url}">try the script here</a>.<br/>
+      <br/>
+      Good luck!<br/>
+      <br/>
+      Note: There is no IP check involved.
+      You should not mess with your WC cookie, as it stores some progress.<br/>
+      <br/>
+      Thanks go out to {user:jjk} and {user:dloser} for testing the chall.
+    err_already_voted: It seems like you have already voted!
+    err_vote_param: Please vote only for valid candidates!
+    err_hacking_attempt: Hacking attempt detected!
+    msg_voted: Vote registered!
+    msg_vote_inited: |-
+      Voting for {candidate}.
+      Please press the vote button again.
+    th_id: ID
+    th_name: Candidate
+    th_votes: Votes
+    th_vote: Vote
+  it:
+    title: Tracks
+    info_html: |-
+      La compagnia Gizmore è fiera di presentare il suo nuovo sistema di voto.<br/>
+      La tua missione è semplice: Vota almeno due volte.<br/>
+      Puoi <a href="{url}">provare lo script qui</a>.<br/>
+      <br/>
+      Buona fortuna!<br/>
+      <br/>
+      Nota: Non c'è nessun controllo IP.
+      Non devi modificare il Cookie di WC, siccome salva i progressi nella sfida.<br/>
+      <br/>
+      Grazie a {user:jjk} e {user:dloser} per aver testato la sfida.
+    err_already_voted: Sembra che tu abbia già votato!
+    err_vote_param: La preghiamo di votare solo per candidati validi!
+    err_hacking_attempt: Tentativo di hacking rilevato!
+    msg_voted: Voto registrato!
+    msg_vote_inited: |-
+      State votando per {candidate}.
+      La preghiamo di premere il bottone del voto ancora.
+    th_id: ID
+    th_name: Candidato
+    th_votes: Voti
+    th_vote: Vota
