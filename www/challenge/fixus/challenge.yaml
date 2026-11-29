@@ -1,0 +1,170 @@
+title: Fix Us
+score: 5
+solution: false
+solution_box: true
+solution_form:
+  field: link
+  submit_field: cmd
+  csrf: false
+  validate_answer: false
+  answer_label: send_to_z
+  submit_label: send_link
+creators: [Z, Gizmore]
+tags: [Exploit, PHP]
+placeholders:
+  login_url: login.php
+  url: forum.php
+translations:
+  de:
+    title: Fix us
+    nav_main: Aufgabe
+    nav_login: Login
+    nav_forum: Geheimes Forum
+    info_html: |-
+      Deine Aufgabe ist es Zugriffsrechte auf die geheimen Lösungs-Foren zu den {user:Z} Challenges zu erhalten.<br/>
+      Dein Plan ist Informationen über die Challenge Lösungen zu ergaunern,
+      um deine Punktzahl auf wechall.net zu erhöhen.<br/>
+      {user:Z} ist naiv, "Erst Klicken, dann Denken", und klickt sofort auf jeden Link den du ihm schickst.<br/>
+      Dein weiterer Plan ist es,
+      {user:Z} einen bösen aber unauffälligen Link zu schicken,
+      und sobald er sich einloggt erhälst du ebenfalls Zugriff auf die Lösung-Boards.<br/>
+      Gizmore hat gute Arbeit geleistet um XSS und CSRF unschädlich zu machen,
+      also musst du einen anderen Weg finden,
+      um dich als {user:Z} auszugeben.<br/>
+      Während du den WeChall Quelltext durchsuchst,
+      findest du ein geheimes Login Panel für die {user:Z} Lösung-Boards...<br/><br/>
+      <a href="{login_url}">Einloggen</a><br/><br/>
+      <a href="{url}">Zum Geheimen Forum</a><br/>
+    send_to_z: Einen Link an Z senden
+    send_link: Send Link To Z
+    err_bad: So funktioniert das nicht!
+    err_screwed: Das funktioniert nicht, jetzt hast du alles kaputt gemacht!!
+    msg_sent: |-
+      Der Link wurde erfolgreich gesendet.
+      Hoffentlich klickt er ihn und muss sich dann einloggen ;D
+    go_back: Gehe zurück zur Aufgabe
+    btn_login: In den Admin-Bereich einloggen
+    hello_html: |-
+      Hallo {username}<br/><br/>
+    hello_z_html: Sie dürfen nun <a href="{url}">das geheime Forum</a> betreten.<br/>
+    hello_other_html: Leider können sie hier nichts machen, da Ihre Rechte nicht ausreichend sind.<br/>
+    pls_login: Bitte {login_url} um auf das geheime Forum zuzugreifen.
+    no_perm_html: |-
+      Deine Rechte sind nicht ausreichend, um dieses Forum zu betreten.<br/>
+      {login_link}
+    solved_html: |-
+      Gut gemacht, Challenge gelöst!<br/>
+      Du hast nun Zugang zu dem Lösungs-Board für dieses Challenge :)
+  en:
+    title: Fixus
+    nav_main: Mission
+    nav_login: Login
+    nav_forum: Secret Forum
+    info_html: |-
+      Your mission is now to maintain access to the solution boards for the {user:Z} challenges.<br/>
+      Your plan is to gather information about the challenge solutions and gain more points on WeChall.net.<br/>
+      Because {user:Z} is a naive, click-before-think guy, he clicks on every link you send him.<br/>
+      Your plan is to send {user:Z} a malicious,
+      but innocent looking link,
+      and once he logs in WeChall,
+      you will be able to login in the credentials of {user:Z} - and read the solution boards as well.<br/>
+      Gizmore did a good job against XSS and CSRF, so you have to find another flaw to log in.<br/>
+      After examining the WeChall source code, you found a hidden login page for the {user:Z} solution boards.<br/><br/>
+      <a href="{login_url}">Goto Login</a><br/><br/>
+      <a href="{url}">Goto Secret Forum</a><br/>
+    send_to_z: Send a link to Z
+    send_link: Send Link To Z
+    err_bad: This won't work!
+    err_screwed: This won't work, you screwed it all up, buddy!!!
+    msg_sent: |-
+      Link Send.
+      Hopefully he will click it and has to login ;D
+    go_back: Go back to the task
+    btn_login: Login To Admin Panel
+    hello_html: |-
+      Hello {username}<br/><br/>
+    hello_z_html: You may now access <a href="{url}">the Forum</a>.<br/>
+    hello_other_html: You may not access anything here since your rights are not sufficient.<br/>
+    pls_login: Please {login_url} to Access the Secret Admin Forum.
+    no_perm_html: |-
+      Your rights are not sufficient to see this board.<br/>
+      {login_link}
+    solved_html: |-
+      Well done.
+      Challenge solved.<br/>
+      You now have access to the solutionboard for this challenge :)
+  fi:
+    title: Fixus
+    info_html: |-
+      Sinun tehtäväsi on nyt säilyttää pääsy solution boardeille {user:Z} haasteisiin. <br/>
+      Sinun on tarkoitus kerätä tietoa haasteen ratkaisuista ja saada enemmän pisteitä "WeChall.net":issä. <br/>
+      Koska {user:Z} on naiivi,
+      "klickaa-ennenkuin-ajattelet" tyyppi,
+      hän napsauttaa jokaisen linkin,
+      joka hänelle lähetetään. <br/>
+      Sinun tehtäväsi on lähettää {user:Z}:lle ilkeitä, mutta viattoman näköisiä linkkejä, ja kun hän kirjautuu sisään WeChall:iin,
+      pystyt kirjautumaan {user:Z}:n valtakirjoihin - ja lue solution boardit samalla. <br/>
+      Gizmore teki hyvää työtä XSS:ää ja CSRF:ää vastaan, joten sinun täytyy löytää toinen puute kirjautuaksesi. <br/>
+      Tutkittuasi WeChall:in lähdekoodia, löysit piilotetun kirjautumissivun {user:Z}:n solution boardeille. <br/><br/>
+      <a Href="{login_url}"> Mene kirjautumissivulle </ a> <br/><br/>
+      <a Href="{url}"> Mene salaiselle foorumille </ a> <br/>
+    Send_to_z: Lähetä linkki Z:lle
+    send_link: Send Link To Z
+    Err_bad: Tämä ei toimi!
+    Err_screwed: Tämä ei toimi, pilasit kaiken!!!
+    Msg_sent: |-
+      Linkki lähetetty.
+      Toivottavasti hän klikkaa sitä ja kirjautuu ;D
+    Go_back: Takaisin tehtävään
+    Btn_login: Kirjaudu Admin Paneelille
+    Hello_html: |-
+      Hei {username}<br/><br/>
+    Hello_z_html: Pääset nyt <a href="{url}"> foorumille </ a>. <br/>
+    Hello_other_html: Et saa käyttää mitään täällä, koska käyttäjäoikeutesi eivät riitä. <br/>
+    Pls_login: Ole {login_url} pääsy Secret Admin foorumin.
+    No_perm_html: |-
+      Oikeutesi eivät riitä näkemään tätä palstaa. <br/>
+      {login_link}
+    Ratkaista_html: |-
+      Hyvin tehty.
+      Haste ratkaistu.<br/>
+      Sinulla on nyt pääsy solutionboard:iin tässä haasteessa :)
+  it:
+    title: Fixus
+    nav_main: Compito
+    nav_login: Login
+    nav_forum: Forum segreto
+    info_html: |-
+      La tua missione è quella di guadagnare l'accesso alla sezione soluzioni del forum per la sfida di {user:Z}.<br/>
+      Il tuo piano è quello di raccogliere informazioni riguardanti le soluzioni delle sfide e guadagnare punti su WeChall.net.<br/>
+      Siccome {user:Z} è un ingenuo, un tipo clicca-poi-pensa, lui clicca su ogni link che gli viene inviato.<br/>
+      Il tuo piano è quello di inviare a {user:Z} un link malizioso,
+      ma a prima vista innocente e,
+      una volta che accede a WeChall,
+      sarai in grado di accedere con le credenziali di {user:Z} e leggere la sezione delle soluzioni.<br/>
+      Gizmore ha fatto un gran bel lavoro contro XSS and CSRF, quindi devi trovare un'altra falla per accedere.<br/>
+      Dopo aver esaminato il codice sorgente di WeChall,
+      hai trovato una pagina segreta per effettuare il login alla sezione delle soluzioni di {user:Z}.<br/><br/>
+      <a href="{login_url}">Vai al Login</a><br/><br/>
+      <a href="{url}">Vai al forum segreto</a><br/>
+    send_to_z: Invia un link a Z
+    send_link: Send Link To Z
+    err_bad: Questo non funzionerà!
+    err_screwed: Questo non funzionerà, hai buttato tutto alle ortiche, bello!!!
+    msg_sent: |-
+      Link inviato a {user:Z}.
+      Si spera che lo clicchi appena effettua il login ;D
+    go_back: Torna al compito
+    btn_login: Effettua Login al pannello Admin
+    hello_html: |-
+      Ciao {username}<br/><br/>
+    hello_z_html: Ora puoi accedere <a href="{url}">al forum</a>.<br/>
+    hello_other_html: Non puoi accedere a niente poichè le tue credenziali non sono sufficienti.<br/>
+    pls_login: Per favore {login_url} per accedere al Forum Segreto dell'Admin.
+    no_perm_html: |-
+      Le tue credenziali non sono sufficienti per visualizzare questa sezione.<br/>
+      {login_link}
+    solved_html: |-
+      Ben fatto.
+      Sfida risolta.<br/>
+      Ora hai accesso alla sezione soluzioni per questa sfida :)
