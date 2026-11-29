@@ -1,0 +1,32 @@
+title: Limited Access
+score: 2
+solution: false
+auto_check: false
+solution_box: false
+source_buttons: false
+creators: [wannabe7331]
+tags: [Exploit, HTTP]
+source_code:
+  htaccess:
+    file: protected/.htaccess
+    title: .htaccess
+    language: code
+    direct: false
+placeholders:
+  url: protected/protected.php
+  htaccess_url: index.php?show=htaccess
+translations:
+  en:
+    title: Limited Access
+    info_html: |-
+      I try to secure <a href="{url}">my pages</a> with <a href="{htaccess_url}">.htaccess</a>.<br/>
+      Am I doing it right?<br/>
+      <br/>
+      To prove me wrong, please access protected/protected.php.<br/>
+  it:
+    title: Accesso limitato
+    info_html: |-
+      Sto cercando di rendere sicure le <a href="{url}">mie pagine</a> con un <a href="{htaccess_url}">.htaccess</a>.<br/>
+      Lo stò facendo correttamente, vero?<br/>
+      <br/>
+      Per dimostrarmi il contrario, accedi al file protected/protected.php.<br/>
