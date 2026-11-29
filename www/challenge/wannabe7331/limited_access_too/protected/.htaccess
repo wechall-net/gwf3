@@ -1,0 +1,12 @@
+AuthUserFile .htpasswd
+AuthGroupFile /dev/null
+AuthName "Authorization Required for the Limited Access Too Challenge"
+AuthType Basic
+<Limit GET POST HEAD PUT DELETE CONNECT OPTIONS PATCH>
+require valid-user
+</Limit>
+# TRACE is not allowed in Limit if TraceEnable is off, so disallow it completely
+# to support both TraceEnable being on and off
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} ^TRACE
+RewriteRule ^ - [F]
