@@ -1,0 +1,68 @@
+title: Table Names
+score: 5
+solution:
+  type: require
+  path: solution.php
+creators: [Gizmore]
+tags: [MySQL, Exploit]
+placeholders:
+  script_url: challenge.php
+translations:
+  de:
+    title: Ihre Mission...
+    username: Benutzername
+    password: Passwort
+    login: Einloggen
+    info_html: |-
+      Ist es, den Datenbank- und Tabellennamen dieser Web Application auszuspähen..<br/>
+      Dieses mal steht ihnen kein Quelltext zur Verfügung, also viel Glück.<br/><br/>
+      <a href="{script_url}">Klicken Sie hier um das verwundbare Script aufzurufen</a>.<br/><br/>
+      Wir haben ein Fake-Konto erstellt:<br/>
+      Benutzer: test<br/>
+      Passwort: test<br/><br/>
+      Als Lösung senden sie uns bitte den Datenbank- und Tabellennamen,
+      durch einen Unterstrich getrennt (dbname_tblname).<br/>
+    on_login_fail: Unbekannter Nutzer oder Passwort.
+    on_logged_in_html: |-
+      Willkommen zurück {username},<br/><br/>
+      Ihre persönliche Willkommensnachricht lautet: {message}<br/><br/>
+      Ihre persönliche Nachricht ist ein Hinweis auf die Authentizität des Absenders (WWW.WeChall.Net)
+  en:
+    title: Your mission...
+    username: Username
+    password: Password
+    login: Login
+    info_html: |-
+      Is to find out the database and table name used in this sql injection challenge.<br/>
+      This time, no sourcecode is given to you, so good luck.<br/><br/>
+      <a href="{script_url}">Click here to access the vulnerable script</a>.<br/><br/>
+      We already created a fake account:<br/>
+      Username: test<br/>
+      Password: test<br/><br/>
+      As solution enter the database and table name separated with an underscore,
+      like &quot;databasename_tablename&quot;.<br/>
+    on_login_fail: Unknown user or password.
+    on_logged_in_html: |-
+      Welcome back {username}<br/><br/>
+      Your personal welcome message is: {message}<br/><br/>
+      This ensures you are not on a fake evil phising site.
+  it:
+    title: La tua missione...
+    username: Nome utente
+    password: Password
+    login: Accedi
+    info_html: |-
+      E' di trovare il nome del database e delle tabelle utilizzare in questa sfida basata su SQL injection.<br/>
+      Questa volta, non ti è dato il codice sorgente, quindi buona fortuna.<br/><br/>
+      <a href="{script_url}">Clicca qui per accedere allo script vulnerabile</a>.<br/><br/>
+      Abbiamo già creato un account fasullo:<br/>
+      Nome utente: test<br/>
+      Password: test<br/><br/>
+      Come soluzione,
+      inserisci il nome del database e della tabella separati da un underscore,
+      e.g. &quot;nomedatabase_nometabella&quot;.<br/>
+    on_login_fail: Nome utente o password sconosciuti.
+    on_logged_in_html: |-
+      bentornato {username}<br/><br/>
+      Il tuo messaggio di benvenuto personale è: {message}<br/><br/>
+      Questo certifica che tu non sia su un sito di phishing fasullo.
