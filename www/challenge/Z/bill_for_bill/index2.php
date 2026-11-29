@@ -17,7 +17,7 @@ if (false === ($chall = WC_Challenge::getByTitle("bill for Bill"))) {
 <body style="background-color: black; color: #00ff00;">
 <?php
 echo '<div>' . PHP_EOL;
-echo $chall->lang('story_1', array('files.zip')) . PHP_EOL;
+echo $chall->trans('story_1', array('url' => 'files.zip')) . PHP_EOL;
 echo '</div>' . PHP_EOL;
 ?>
 
