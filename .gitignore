@@ -1,5 +1,5 @@
 *~
-.*.swp
+.*.sw?
 
 # /
 
@@ -50,156 +50,6 @@
 # /core/module/Dog/dog_plugins/
 /core/module/Dog/dog_plugins/dog_plugin_secret
 
-# /www/challenge/FREMES/
-/www/challenge/FREMES/fremes.php
-
-# /www/challenge/Jinx/chessy/
-
-# /www/challenge/Mawekl/are_you_blind/
-/www/challenge/Mawekl/are_you_blind/installb.php
-/www/challenge/Mawekl/are_you_blind/settings.php
-
-# /www/challenge/Mawekl/light_in_the_darkness/
-/www/challenge/Mawekl/light_in_the_darkness/installb.php
-/www/challenge/Mawekl/light_in_the_darkness/settings.php
-
-# /www/challenge/Mawekl/what_is_your_name/
-/www/challenge/Mawekl/what_is_your_name/solution.php
-
-# /www/challenge/XcrackX/Vermeer/
-
-# /www/challenge/Z/reloaded/
-/www/challenge/Z/reloaded/c0dem30ww.php
-/www/challenge/Z/reloaded/zshellz_answers.php
-
-# /www/challenge/addslashes/
-/www/challenge/addslashes/install.php
-
-# /www/challenge/are_you_serial/
-/www/challenge/are_you_serial/but.not.too.insecure.php
-
-# /www/challenge/blind_light/
-/www/challenge/blind_light/settings.php
-
-# /www/challenge/blind_lighter/
-/www/challenge/blind_lighter/settings.php
-/www/challenge/blind_lighter/installb.php
-
-# /www/challenge/burning_fox/
-/www/challenge/burning_fox/burning_fox_solution.php
-/www/challenge/burning_fox/FirefoxPortable.zip
-/www/challenge/burning_fox/burningfox.zip
-
-# /www/challenge/dloser/disclosures/
-/www/challenge/dloser/disclosures/secrets.php
-
-# /www/challenge/hashgame/
-/www/challenge/hashgame/passwords.php
-
-# /www/challenge/identity/stalking/
-/www/challenge/identity/stalking/somework.and.some.bravery.php
-
-# /www/challenge/illuminati/
-/www/challenge/illuminati/secret.php
-/www/challenge/illuminati/sometimes.ttf
-
-# /www/challenge/inka/
-/www/challenge/inka/3p
-/www/challenge/inka/inka.php
-
-# /www/challenge/interesting/
-/www/challenge/interesting/solution.php
-
-# /www/challenge/lamb/shadowlamb1/
-/www/challenge/lamb/shadowlamb1/secret.php
-
-# /www/challenge/lamb/shadowlamb4/
-/www/challenge/lamb/shadowlamb4/index.php
-
-# /www/challenge/lettergrid/
-/www/challenge/lettergrid/generate.php
-/www/challenge/lettergrid/words.php
-
-# /www/challenge/letterworm/
-/www/challenge/letterworm/73h_vordz.php
-/www/challenge/letterworm/generate.php
-
-# /www/challenge/nurfed/more_table_names/
-/www/challenge/nurfed/more_table_names/secret.php
-
-# /www/challenge/oleg/extractme/
-/www/challenge/oleg/extractme/oleg_solution.php
-/www/challenge/oleg/extractme/oleg__solution.php
-
-# /www/challenge/paranoid/
-/www/challenge/paranoid/index.php
-/www/challenge/paranoid/install.php
-
-# /www/challenge/pimitive_encryption/
-/www/challenge/pimitive_encryption/install.php
-
-# /www/challenge/quangntenemy/2013NYS/
-/www/challenge/quangntenemy/2013NYS/secret.php
-
-# /www/challenge/quangntenemy/QMine/
-/www/challenge/quangntenemy/QMine/index.php
-/www/challenge/quangntenemy/QMine/install.php
-
-# /www/challenge/screwed_signup/
-/www/challenge/screwed_signup/ssqlSolved.php
-
-# /www/challenge/sidology/
-/www/challenge/sidology/index.php
-
-# /www/challenge/snake/
-/www/challenge/snake/CGI_Highscore.php
-
-# /www/challenge/space/pytong/
-/www/challenge/space/pytong/pytong_solution.php
-
-# /www/challenge/subversive/
-/www/challenge/subversive/the_real_solution.php
-
-# /www/challenge/training/php/experience/
-/www/challenge/training/php/experience/.htaccess
-/www/challenge/training/php/experience/blackbox.php
-/www/challenge/training/php/experience/expdb.php
-/www/challenge/training/php/experience/solution.php
-
-# /www/challenge/training/www/ip6/
-/www/challenge/training/www/ip6/solutions.php
-
-# /www/challenge/warchall/begins/
-/www/challenge/warchall/begins/warconfig.php
-
-# /www/challenge/warchall/live_lfi/www/
-/www/challenge/warchall/live_lfi/www/solution.php
-
-# /www/challenge/warchall/live_rce/
-/www/challenge/warchall/live_rce/config.php
-
-# /www/challenge/warchall/live_rce/www/
-/www/challenge/warchall/live_rce/www/solution.php
-
-# /www/challenge/warchall/live_rfi/
-/www/challenge/warchall/live_rfi/solution.php
-
-# /www/challenge/warchall/live_rfi/www/
-/www/challenge/warchall/live_rfi/www/solution.php
-
-# /www/challenge/warchall/nurxxed/www/
-/www/challenge/warchall/nurxxed/www/config.php
-
-# /www/challenge/warchall/ssssh/
-/www/challenge/warchall/ssssh/solution.php
-
-# /www/challenge/warchall/tryouts/
-/www/challenge/warchall/tryouts/tryouts_solution.php
-/www/challenge/warchall/tryouts/tryouts.c
-
-# /www/challenge/railsbin
-/www/challenge/railsbin/railsbin.solution.php
-
 # /www/protected/
 /www/protected/config.php
 
@@ -212,90 +62,72 @@
 
 www/install/.htaccess
 www/tpl/tamagochi/bower_components
-vendor
 
-
-www/challenge/yourself_php/checkit.php
-www/challenge/warchall/live_rfi/www/temp/
-
-
-#### MORE CHALLS ####
+#### CHALLENGES ####
+/www/challenge/**/*[_.]solution.php
+/www/challenge/**/secret.php
+/www/challenge/**/secrets.php
+/www/challenge/**/settings.php
+/www/challenge/**/solution.php
 /www/challenge/AcelOm/
 /www/challenge/DropDaBass/
 /www/challenge/EvilSeed/
+/www/challenge/FREMES/fremes.php
 /www/challenge/FreeArtMan/
 /www/challenge/MD5.SALT/index.php
 /www/challenge/MD5.SALT/install.php
+/www/challenge/Mawekl/what_is_your_name/.htaccess
+/www/challenge/Mawekl/what_is_your_name/php53-wiyn.cgi
 /www/challenge/Z/CCCP/description.txt.unused
-/www/challenge/Z/aaa/l*
-/www/challenge/Z/aaa/m*
-/www/challenge/Z/aaa/n*
-/www/challenge/Z/aaa/o*
-/www/challenge/Z/aaa/p*
-/www/challenge/Z/aaa/q*
-/www/challenge/Z/aaa/r*
-/www/challenge/Z/aaa/s*
-/www/challenge/Z/aaa/t*
-/www/challenge/Z/aaa/u*
-/www/challenge/Z/aaa/v*
-/www/challenge/Z/aaa/w*
-/www/challenge/Z/aaa/x*
-/www/challenge/Z/aaa/y*
-/www/challenge/Z/aaa/z*
-/www/challenge/Z/bill_for_bill/SignIn_elemei/
-/www/challenge/Z/bill_for_bill/check_card.php
-/www/challenge/Z/bill_for_bill/files.zip
-/www/challenge/Z/bill_for_bill/index.php
-/www/challenge/Z/bill_for_bill/index2.php
-/www/challenge/Z/bill_for_bill/install.php
-/www/challenge/Z/bill_for_bill/loggedin.php
-/www/challenge/Z/bill_for_bill/loggedin/
-/www/challenge/Z/bill_for_bill/login.php
-/www/challenge/Z/bill_for_bill/signin.php
-/www/challenge/Z/bill_for_bill/uichangepw.php
-/www/challenge/Z/bill_for_bill/uiresetpw.php
-/www/challenge/Z/bill_for_bill/uiresetpw2.php
-/www/challenge/Z/blackhattale/46987562.asc
-/www/challenge/Z/blackhattale/InsecurID.png
-/www/challenge/Z/blackhattale/f1nal_st8g3.php
-/www/challenge/Z/blackhattale/index.php
-/www/challenge/Z/blackhattale/install.php
-/www/challenge/Z/blackhattale/login.php
-/www/challenge/Z/blackhattale/upload_asc.php
-/www/challenge/Z/blackhattale/wpa_psk.cap
+/www/challenge/Z/aaa/[l-z]*
+/www/challenge/Z/bill_for_bill/S*
+/www/challenge/Z/bill_for_bill/c*
+/www/challenge/Z/bill_for_bill/l*
+/www/challenge/Z/bill_for_bill/s*
+/www/challenge/Z/bill_for_bill/u*
+/www/challenge/Z/blackhattale/4*
+/www/challenge/Z/blackhattale/I*
+/www/challenge/Z/blackhattale/f*
+/www/challenge/Z/blackhattale/l*
+/www/challenge/Z/blackhattale/u*
+/www/challenge/Z/reloaded/c0dem30ww.php
+/www/challenge/Z/reloaded/zshellz_answers.php
 /www/challenge/anto/DropDaBass/*scr*.php
 /www/challenge/anto/FlowOverAstronomy/index.php
-/www/challenge/anto/FlowOverAstronomy/install.php
 /www/challenge/anto/enlightment/Ligh7_Level2.php
 /www/challenge/anto/ly.php
+/www/challenge/are_you_serial/but.not.too.insecure.php
+/www/challenge/burning_fox/FirefoxPortable.zip
+/www/challenge/burning_fox/burning_fox_solution.php
+/www/challenge/burning_fox/burningfox.zip
 /www/challenge/byebypass/
 /www/challenge/can_you_readme/gimme.php
 /www/challenge/can_you_readme/rfc.php
-/www/challenge/crappyshare/_etc_passwd_.txt
-/www/challenge/crappyshare/_proc_self_.txt
-/www/challenge/crappyshare/_s3cr3752_.txt
-/www/challenge/crappyshare/_s3cr375_.txt
-/www/challenge/crappyshare/crappyshare.png
-/www/challenge/crappyshare/crappyshare.psd
-/www/challenge/crappyshare/install.php
-/www/challenge/crappyshare/solution.php
+/www/challenge/crappyshare/*.txt
+/www/challenge/dloser/disclosures/.htaccess
+/www/challenge/dloser/disclosures/php53-level1.cgi
 /www/challenge/fixus/forum.php
 /www/challenge/fixus/index.php
-/www/challenge/fixus/install.php
 /www/challenge/fixus/login.php
 /www/challenge/gizcrypt/index.php
-/www/challenge/gizcrypt/install.php
 /www/challenge/gizmore/ankapaint/
 /www/challenge/guesswork/index.php
-/www/challenge/guesswork/install.php
+/www/challenge/hashgame/passwords.php
 /www/challenge/hsec/
 /www/challenge/htmlspecialchars/common_getget.php
 /www/challenge/htmlspecialchars/common_getpost.php
 /www/challenge/htmlspecialchars/index.php
-/www/challenge/htmlspecialchars/install.php
-/www/challenge/impossible/index.php
-/www/challenge/impossible/install.php
+/www/challenge/identity/stalking/somework.and.some.bravery.php
+/www/challenge/illuminati/sometimes.ttf
 /www/challenge/impossible/pr1mMmezz
+/www/challenge/inka/3p
+/www/challenge/inka/inka.php
+/www/challenge/lettergrid/generate.php
+/www/challenge/lettergrid/words.php
+/www/challenge/letterworm/73h_vordz.php
+/www/challenge/letterworm/generate.php
+/www/challenge/livinskull/smile/.htaccess
+/www/challenge/livinskull/smile/php53-smile.cgi
 /www/challenge/livinskull/smile/pinfo.php.foo
 /www/challenge/livinskull/smile/pinfo.php.gif
 /www/challenge/livinskull/smile/pinfo.phpoo
@@ -303,17 +135,8 @@ www/challenge/warchall/live_rfi/www/temp/
 /www/challenge/morsed/index.php
 /www/challenge/morsed/install.php
 /www/challenge/morsed/morsed.png
-/www/challenge/order_by_query/index.php
-/www/challenge/order_by_query/install.php
-/www/challenge/order_by_query/orderbyquery.include
-/www/challenge/php0815/index.php
-/www/challenge/php0815/install.php
-/www/challenge/php0816/code.php
-/www/challenge/php0816/index.php
-/www/challenge/php0816/install/
-/www/challenge/php0816/solution.php
-/www/challenge/php0816/test.php
-/www/challenge/php0819/
+/www/challenge/noother/php0818/.htaccess
+/www/challenge/noother/php0818/php53-0818.cgi
 /www/challenge/quangcurrency/buy.php
 /www/challenge/quangcurrency/click.php
 /www/challenge/quangcurrency/index.php
@@ -321,42 +144,25 @@ www/challenge/warchall/live_rfi/www/temp/
 /www/challenge/quangcurrency/qcy.php
 /www/challenge/quangcurrency/reset.php
 /www/challenge/quangcurrency/stats.php
-/www/challenge/sudoku1/index.php
-/www/challenge/sudoku1/install.php
-/www/challenge/sudoku1/sudoku1.gif
-/www/challenge/table_names/challenge.php
-/www/challenge/table_names/index.php
-/www/challenge/table_names/install.php
+/www/challenge/snake/CGI_Highscore.php
 /www/challenge/the_crash/create_file.php
 /www/challenge/the_crash/index.php
+/www/challenge/time_to_reset2/.htaccess
+/www/challenge/time_to_reset2/reset_hellooo.php
 /www/challenge/tracks/MySession.php
 /www/challenge/tracks/MyVotes.php
 /www/challenge/tracks/index.php
 /www/challenge/tracks/install.php
 /www/challenge/tracks/votes.php
-/www/challenge/training/programming1/install.php
+/www/challenge/training/php/experience/.htaccess
+/www/challenge/training/php/experience/blackbox.php
+/www/challenge/training/php/experience/expdb.php
 /www/challenge/training/stegano/LSB/temp/
-/www/challenge/trivia/74k37h053/
-/www/challenge/trivia/index.php
-/www/challenge/wannabe7331/limited_access/index.php
-/www/challenge/wannabe7331/limited_access/install.php
-/www/challenge/wannabe7331/limited_access/protected/
-/www/challenge/wannabe7331/limited_access_too/index.php
-/www/challenge/wannabe7331/limited_access_too/install.php
-/www/challenge/wannabe7331/limited_access_too/protected/
-
-/www/challenge/Mawekl/what_is_your_name/.htaccess
-/www/challenge/Mawekl/what_is_your_name/bla.log
-/www/challenge/Mawekl/what_is_your_name/php53-wiyn.cgi
-/www/challenge/dloser/disclosures/.htaccess
-/www/challenge/dloser/disclosures/php53-level1.cgi
-/www/challenge/livinskull/smile/.htaccess
-/www/challenge/livinskull/smile/php53-smile.cgi
-/www/challenge/livinskull/smile/smiles/
-/www/challenge/noother/php0818/.htaccess
-/www/challenge/noother/php0818/php53-0818.cgi
-/www/challenge/time_to_reset2/.htaccess
-/www/challenge/time_to_reset2/reset_hellooo.php
-/www/challenge/warchall/begins/test.php
-
-www/challenge/warchall/choose_your_path3/solution.php
+/www/challenge/training/www/ip6/solutions.php
+/www/challenge/trivia/7*/
+/www/challenge/warchall/begins/warconfig.php
+/www/challenge/warchall/live_rce/config.php
+/www/challenge/warchall/nurxxed/www/config.php
+/www/challenge/warchall/tryouts/tryouts.c
+www/challenge/warchall/live_rfi/www/temp/
+www/challenge/yourself_php/checkit.php
