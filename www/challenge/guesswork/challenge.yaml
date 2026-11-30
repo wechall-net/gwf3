@@ -1,0 +1,106 @@
+title: Guesswork
+score: 3
+solution: false
+solution_box: false
+info_box: false
+creators: [Gizmore]
+tags: [Exploit]
+translations:
+  de:
+    msg_title: Konto Geknackt!1
+    msg_wechall_html: |-
+      Ich muss davon ausgehen das jemand mein Konto geknackt hat!
+      Sind deine Scripts wirklich sicher?!
+    msg_gizmore_html: |-
+      Naja, vllt war dein passwort auch leicht zu raten, oder auf ner anderen Seite geknackt.
+      Wähle kein passwort das mit dir oder der Seite zu tun hat.
+      Änder doch einfach mal dein Passwort
+
+      gizmore
+
+      PS: [b]Wichtige Passwörter niemals mehrfach verwenden![/b]
+      Edit: Ich glaube du bist gar kein echter User,
+      du postest News-Items und so..
+      Oo
+    err_bf: BruteforceSchutz&trade;
+    err_close: oha, nahe dran!
+    err_wrong: Die Benutzer/Passwort Kombination ist unbekannt.
+    msg_congrats_html: |-
+      Gut gemacht, du hast nun Kontrolle über den WeChall Account.<br/>
+      Du darfst damit im Forum oder der Shoutbox Spaß haben.<br/>
+      PM sollte verboten sein, sowie Challenges lösen, grundsätzlich sollte alles ausser Forum und Shoutbox verboten sein.
+      Bei Lücken bitte melden.<br/>
+  en:
+    msg_title: Account Cracked
+    msg_wechall_html: |-
+      I think some people have cracked my wechall account.
+      Do you really think your scripts are safe ?
+    msg_gizmore_html: |-
+      Well,
+      maybe your password was very easy to guess or you reused it on another site?
+      Do not choose passwords that are affiliated with the site and your person etc...
+      You should maybe reset your password?
+
+      gizmore
+
+      PS: [b]Do not re-use important passwords![/b]
+      Edit: I think you are not even a legit user,
+      since you post news items :WEIRD:
+    err_bf: BruteforceProtection&trade;
+    err_close: uhoh.... you are close
+    err_wrong: The user/password combination is unknown.
+    msg_congrats_html: |-
+      Well Done.
+      You now have control over the WeChall account.<br/>
+      Do not abuse it too much, you may have fun in the forums or shoutbox though.<br/>
+      WeChall is a regular user, PM is not allowed.<br/>
+  fr:
+    msg_title: Compte Craqué
+    msg_wechall_html: |-
+      Je pense que certaines personnes ont craqué mon compte wechall.
+      Pensez-vous réellement que vos scripts sont sûrs ?
+    msg_gizmore_html: |-
+      Eh bien,
+      peut-être que votre mot de passe a été très facile à deviner ou que vous le réutilisez d'un autre site ?
+      Ne choisissez pas des mots de passe qui sont affiliés au site et à votre personne etc ...
+      Vous devriez peut-être réinitialiser votre mot de passe ?
+
+      gizmore
+
+      PS: [b]Ne réutilisez pas les mots de passe importants![/b]
+      Edit: Je pense que vous n'êtes même plus un utilisateur légitime,
+      depuis que vous postez de nouveaux élèments :WEIRD:
+    err_bf: BruteforceProtection&trade;
+    err_close: |-
+      héhé....
+      Votre êtes proche
+    err_wrong: Le couple user/password est inconnu.
+    msg_congrats_html: |-
+      Bien joué.
+      Vous avez maintenant le contrôle sur le compte WeChall.<br/>
+      N'en abusez pas trop, cela dit, vous pouvez vous amuser sur les forums ou via la shoutbox.<br/>
+      WeChall est un utilisateur régulier, les PM ne sont pas autorisés.<br/>
+  it:
+    msg_title: Account Crackato
+    msg_wechall_html: |-
+      Credo che alcune persone abbiano crackato il mio account WeChall.
+      Pensi davvero che gli script siano sicuri?
+    msg_gizmore_html: |-
+      Beh,
+      forse la tua password era molto facile da indovinare o l'hai utilizzata su un altro sito?
+      Non scegliere delle password che siano riconducibili al sito o ad informazioni personali...
+      Forse devi resettare la tua password?
+
+      gizmore
+
+      PS: [b]Non riutilizzare le password per account importanti![/b]
+      Modifica: Penso che tu non sia neanche un utente legittimo,
+      visto che posti delle news :WEIRD:
+    err_bf: ProtezioneBruteforce&trade;
+    err_close: Uhoh.... sei vicino
+    err_wrong: La combinazione utente/password è sconosciuta.
+    msg_congrats_html: |-
+      Ben fatto.
+      Ora hai il controllo dell'account WeChall.<br/>
+      Non abusarne, ma puoi divertirti nel forum o nella shoutbox.<br/>
+      WeChall è un utente regolare, ma i PM non sono consentiti.<br/>
