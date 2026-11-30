@@ -1,19 +1,3 @@
 <?php
-$solution = require 'solution.php';
-chdir("../../../");
-define('GWF_PAGE_TITLE', 'LoFi');
-require_once("challenge/html_head.php");
-html_head(GWF_PAGE_TITLE);
-if (!GWF_User::isAdminS()) {
-	return htmlSendToLogin("Better be admin !");
-}
-
-$title = GWF_PAGE_TITLE;
-$score = 2;
-$url = "challenge/guesswork/LoFi/index.php";
-$creators = "Gizmore";
-$tags = 'Special';
-
-echo WC_Challenge::installChallenge($title, $solution, $score, $url, $creators, $tags, true, 0);
-
-require_once("challenge/html_foot.php");
+require_once dirname(__DIR__, 2) . '/WCChallenge.php';
+WCChallenge::install(__DIR__);
