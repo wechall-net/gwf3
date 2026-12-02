@@ -1,0 +1,3 @@
+<FilesMatch "^smile\.php$">
+  SetHandler php56
+</FilesMatch>

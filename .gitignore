@@ -76,8 +76,6 @@ www/tpl/tamagochi/bower_components
 /www/challenge/FreeArtMan/
 /www/challenge/MD5.SALT/index.php
 /www/challenge/MD5.SALT/install.php
-/www/challenge/Mawekl/what_is_your_name/.htaccess
-/www/challenge/Mawekl/what_is_your_name/php53-wiyn.cgi
 /www/challenge/Z/CCCP/description.txt.unused
 /www/challenge/Z/aaa/[l-z]*
 /www/challenge/Z/bill_for_bill/S*
@@ -90,8 +88,8 @@ www/tpl/tamagochi/bower_components
 /www/challenge/Z/blackhattale/f*
 /www/challenge/Z/blackhattale/l*
 /www/challenge/Z/blackhattale/u*
-/www/challenge/Z/reloaded/c0dem30ww.php
-/www/challenge/Z/reloaded/zshellz_answers.php
+/www/challenge/Z/reloaded/c*.php
+/www/challenge/Z/reloaded/z*.php
 /www/challenge/anto/DropDaBass/*scr*.php
 /www/challenge/anto/FlowOverAstronomy/index.php
 /www/challenge/anto/enlightment/Ligh7_Level2.php
@@ -104,7 +102,6 @@ www/tpl/tamagochi/bower_components
 /www/challenge/can_you_readme/gimme.php
 /www/challenge/can_you_readme/rfc.php
 /www/challenge/crappyshare/*.txt
-/www/challenge/dloser/disclosures/.htaccess
 /www/challenge/dloser/disclosures/php53-level1.cgi
 /www/challenge/fixus/forum.php
 /www/challenge/fixus/index.php
@@ -118,7 +115,7 @@ www/tpl/tamagochi/bower_components
 /www/challenge/htmlspecialchars/common_getpost.php
 /www/challenge/htmlspecialchars/index.php
 /www/challenge/identity/stalking/somework.and.some.bravery.php
-/www/challenge/illuminati/sometimes.ttf
+/www/challenge/illuminati/*.ttf
 /www/challenge/impossible/pr1mMmezz
 /www/challenge/inka/3p
 /www/challenge/inka/inka.php
@@ -126,8 +123,6 @@ www/tpl/tamagochi/bower_components
 /www/challenge/lettergrid/words.php
 /www/challenge/letterworm/73h_vordz.php
 /www/challenge/letterworm/generate.php
-/www/challenge/livinskull/smile/.htaccess
-/www/challenge/livinskull/smile/php53-smile.cgi
 /www/challenge/livinskull/smile/pinfo.php.foo
 /www/challenge/livinskull/smile/pinfo.php.gif
 /www/challenge/livinskull/smile/pinfo.phpoo
@@ -135,8 +130,6 @@ www/tpl/tamagochi/bower_components
 /www/challenge/morsed/index.php
 /www/challenge/morsed/install.php
 /www/challenge/morsed/morsed.png
-/www/challenge/noother/php0818/.htaccess
-/www/challenge/noother/php0818/php53-0818.cgi
 /www/challenge/quangcurrency/buy.php
 /www/challenge/quangcurrency/click.php
 /www/challenge/quangcurrency/index.php

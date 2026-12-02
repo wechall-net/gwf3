@@ -1,0 +1,6 @@
+AddHandler cgi-script .cgi
+Options +ExecCGI
+<FilesMatch "^who\.php$">
+  Action php53-wiyn /challenge/Mawekl/what_is_your_name/php53-wiyn.cgi
+  SetHandler php53-wiyn
+</FilesMatch>
