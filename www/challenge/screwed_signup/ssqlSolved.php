@@ -13,6 +13,6 @@ function screwed_signupOnChallengeSolved($uname, $password)
 
 	$chall->onChallengeSolved(GWF_Session::getUserID());
 	
-	return htmlDisplayMessage($chall->lang('note_solved'));
+	return htmlDisplayMessage($chall->trans('note_solved'));
 }
 ?>

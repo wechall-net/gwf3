@@ -1,0 +1,35 @@
+title: Vermeer
+score: 3
+creators: [XcrackX]
+tags: [Logic, Image, Steganos]
+solution: false
+translations:
+  de:
+    title: Vermeer
+    info_html: |-
+      Ein paranoider Freund hat mir folgende Nachricht übermittelt,
+      aber leider hat er in seiner Paranoia vergessen mir den Lösungsweg mitzuteilen.<br/>
+      <span style="color: #def1ed">Wenn Picasso einen Computer gehabt hätte, hätte er gewusst was zu tun ist!</span><br/>
+      Was mache ich nun?<br/>
+    embed: Das hier ist leider nicht die Lösung die du suchst :( Bitte weiter suchen!
+    title_ct: Hier ist die Nachricht
+  en:
+    title: Vermeer
+    info_html: |-
+      A paranoid friend has sent me a message,
+      but in his paranoid mind he forgot to tell me how to decode it.<br/>
+      <span style="color: #def1ed">If Picasso got a computer he would know what to do!</span><br/>
+      What can I do now?<br/>
+    embed: Sadly, this is not the message you are looking for :( Try further!
+    title_ct: Here is the message
+  it:
+    title: Vermeer
+    info_html: |-
+      Un amico paranoico mi ha inviato un messaggio,
+      ma,
+      forse a causa della sua mente paranoica,
+      si è dimenticato di dirmi come decodificarlo.<br/>
+      <span style="color: #def1ed">Se Picasso avesse un computer, saprebbe cosa fare!</span><br/>
+      Cosa posso fare ora?<br/>
+    embed: Sfortunatamente questo non è il messaggio che stiamo cercando :( Prova ancora!
+    title_ct: Ecco il messaggio

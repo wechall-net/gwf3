@@ -70,6 +70,18 @@ final class WC_Challenge extends GDO
 	public function getDate() { return $this->getVar('chall_date'); }
 	public function getScore() { return $this->getVar('chall_score'); }
 	public function getTitle() { return $this->getVar('chall_title'); }
+	public function trans($key, array $args=array())
+	{
+		if (!class_exists('WCChallenge', false) && defined('GWF_WWW_PATH') && is_file(GWF_WWW_PATH.'challenge/WCChallenge.php'))
+		{
+			require_once GWF_WWW_PATH.'challenge/WCChallenge.php';
+		}
+		if (class_exists('WCChallenge', false))
+		{
+			return WCChallenge::trans($this, $key, $args);
+		}
+		return $this->lang($key, $args);
+	}
 	public function getName() { return $this->getTitle(); }
 	public function getVotecount() { return $this->getVar('chall_votecount'); }
 	public function hasTag($tag) { return false !== strpos($this->getVar('chall_tags'),",$tag,"); }
@@ -725,38 +737,133 @@ final class WC_Challenge extends GDO
 	 * @param string $answer
 	 * @return string html
 	 */
-	public function onSolve($user, $answer)
+	public function onSolve($user, $answer, $solutionCallback=NULL, $caseSensitive=NULL)
 	{
-		if (false !== ($error = $this->isAnswerBlocked($user)))
+		if (false !== ($error = $this->isAnswerBlocked($user, $answer)))
 		{
 			echo $error;
 			return false;
 		}
+		$caseInsensitive = $caseSensitive === NULL ? $this->isCaseI() : !$caseSensitive;
+		$callbackError = NULL;
+		$successMessage = NULL;
+		if ($solutionCallback !== NULL)
+		{
+			$result = call_user_func($solutionCallback, $this, $answer, $user);
+			if (is_string($result))
+			{
+				$expectedSolution = $result;
+			}
+			elseif (is_array($result))
+			{
+				if (isset($result['response']))
+				{
+					echo $result['response'];
+				}
+				if (!empty($result['solved']))
+				{
+					if (isset($result['success']) && $result['success'] !== '')
+					{
+						echo GWF_HTML::message($this->trans('title'), $result['success']);
+					}
+					return $this->onChallengeSolved($user === false ? 0 : $user->getID());
+				}
+				if (!empty($result['continue']))
+				{
+					return false;
+				}
+				if (!array_key_exists('solution', $result) || !is_string($result['solution']))
+				{
+					return $this->solutionError(isset($result['error']) ? $result['error'] : NULL);
+				}
+				$expectedSolution = $result['solution'];
+				$callbackError = isset($result['error']) ? $result['error'] : NULL;
+				$successMessage = isset($result['success']) ? $result['success'] : NULL;
+				if (array_key_exists('case_sensitive', $result))
+				{
+					$caseInsensitive = !$result['case_sensitive'];
+				}
+			}
+			elseif ($result === true)
+			{
+				return $this->onChallengeSolved($user === false ? 0 : $user->getID());
+			}
+			elseif ($result === false)
+			{
+				return $this->solutionError();
+			}
+			else
+			{
+				return false;
+			}
+
+			if ($this->isSpacesRemoved())
+			{
+				$expectedSolution = str_replace(' ', '', $expectedSolution);
+			}
+			if ($this->isHashedPassword())
+			{
+				if ($caseInsensitive)
+				{
+					$expectedSolution = mb_strtolower($expectedSolution);
+				}
+				for ($i = 0; $i < 313370612; $i++)
+				{
+					$expectedSolution = mb_strtolower(sha1($expectedSolution));
+				}
+			}
+			$this->setVar('chall_solution', self::hashSolution($expectedSolution, $caseInsensitive));
+		}
+		if ($this->isSpacesRemoved()) {
+			$answer = str_replace(' ', '', $answer);
+		}
 		
 		if ($this->isHashedPassword()) {
-			if ($this->isCaseI()) {
+			if ($caseInsensitive) {
 				$answer = mb_strtolower($answer);
-			}
-			if ($this->isSpacesRemoved()) {
-				$answer = str_replace(' ', '');
 			}
 			for ($i = 0; $i < 313370612; $i++) {
 				$answer = mb_strtolower(sha1($answer));
 			}
 		}
 		
-		if (self::hashSolution($answer, $this->isCaseI()) !== $this->getVar('chall_solution'))
+		if (self::hashSolution($answer, $caseInsensitive) !== $this->getVar('chall_solution'))
 		{
-			echo WC_HTML::error('err_wrong');
-			return false;
+			return $this->solutionError($callbackError);
 		}
-		
+		if ($successMessage !== NULL && $successMessage !== '')
+		{
+			echo GWF_HTML::message($this->trans('title'), $successMessage);
+		}
 		return $this->onChallengeSolved($user === false ? 0 : $user->getID());
 	}
-	
-	public function isAnswerBlocked($user)
+
+	private function solutionError($message=NULL)
 	{
-		if (!Common::getPostString('answer'))
+		if (!is_string($message) || $message === '')
+		{
+			$message = $this->trans('err_wrong');
+		}
+		if (!is_string($message) || $message === '')
+		{
+			$message = WC_HTML::lang('err_wrong');
+		}
+		$title = $this->trans('title');
+		if (!is_string($title) || $title === '')
+		{
+			$title = $this->getTitle();
+		}
+		echo GWF_HTML::error($title, $message);
+		return false;
+	}
+	
+	public function isAnswerBlocked($user, $answer=false)
+	{
+		if ($answer === false)
+		{
+			$answer = Common::getPostString('answer', '');
+		}
+		if (!$answer)
 		{
 			return false;
 		}
@@ -1097,16 +1204,19 @@ final class WC_Challenge extends GDO
 		return $score >= 1 && $score <= 10;
 	}
 	
-	public function onCheckSolution($answer=true)
+	public function onCheckSolution($answer=true, $solutionCallback=NULL, $caseSensitive=NULL)
 	{
-		if (!is_string($answer))
+		if ($answer === true || $answer === false)
 		{
 			if (false === ($answer = Common::getPostString('answer', false)))
 			{
 				return false;
 			}
 		}
-
-		$this->onSolve(GWF_Session::getUser(), $answer);
+		if (!is_string($answer))
+		{
+			return false;
+		}
+		return $this->onSolve(GWF_Session::getUser(), $answer, $solutionCallback, $caseSensitive);
 	}
 }

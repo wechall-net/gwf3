@@ -1,0 +1,56 @@
+title: Morsed
+score: 6
+solution:
+  type: require
+  path: solution.php
+creators: [Gizmore]
+tags: [Stegano]
+placeholder:
+  image_width: 320
+  image_height: 200
+translations:
+  de:
+    title: Gemorst
+    info_html: |-
+      Dies ist mein erstes kleines Challenge, ich hoffe ihr mögt es.<br/>
+      Es sollte &quot;straight forward&quot; sein, und keine weiteren Hints benötigen.<br/>
+      Zusätzlicher Tip: Es handelt sich um 3 Morse encodierte Nachrichten mit drei unterschiedlichen Techniken.<br/>
+      {image:morsed.png}
+    image_title: Morsed
+    image_alt: Das Challenge
+  en:
+    title: Morsed
+    info_html: |-
+      This is my first little challenge, I hope you enjoy it.<br/>
+      It should be straight forward and no further hints needed.<br/>
+      Additional Hint: It`s only morse encoded using three different techniques.<br/>
+      {image:morsed.png}
+    image_title: Morsed
+    image_alt: The Challenge
+  fi:
+    title: Morse
+    info_html: |-
+      Tämä on minun ensimmäinen pieni haasteeni, toivottavasti nautit siitä.<br/>
+      Sen pitäisi olla yksinkertainen, eikä enempää vinkkejä mielestäni tarvita.<br/>
+      Lisä Vinkki: Se on vain morse, joka on koodattu käyttämällä kolmea eri tekniikkaa.<br/>
+      {image:morsed.png}
+    image_title: Morse
+    image_alt: Haaste
+  fr:
+    title: Morsed
+    info_html: |-
+      C'est mon premier petit challenge, j'espère que vous l'aimerez.<br/>
+      Cela devrait être linéaire et ne nécessite pas d'indices supplémentaires.<br/>
+      Indice additionnel: C'est seulement du morse encodé en utilisant trois techniques différentes<!-- Translation by grimmjowbo -->.<br/>
+      {image:morsed.png}
+    image_title: Morsed
+    image_alt: Le Challenge
+  it:
+    title: Morsed
+    info_html: |-
+      Questa è la mia prima piccola sfida, spero vi piaccia.<br/>
+      Dovrebbe essere abbastanza semplice e non servono ulteriori aiuti.<br/>
+      Aiuto aggiuntivo: E' solo codice morse codificato con tre tecniche differenti.<br/>
+      {image:morsed.png}
+    image_title: Morsed
+    image_alt: La sfida

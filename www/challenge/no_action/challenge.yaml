@@ -1,0 +1,22 @@
+id: no_action
+title: No Action
+score: 1
+url: challenge/no_action/index.php
+creators: [gizmore]
+tags: [Coding, HTTP]
+solution:
+  type: require
+  path: secret.php
+translations:
+  en:
+    title: No Action
+    info_html: |-
+      Hello {username},<br/>
+      <br/>
+      In this challenge you will find a little form, but where does it sends it's data too?!<br/>
+      <br/>
+      Good Luck!<br/>
+      - {user:gizmore}
+      <!-- THE FORM: <form action="?"> -->
+    challenge_post_content_html: '<!-- THE FORM: <form action="?"> -->'
+    err_wrong: Your coworker was right!

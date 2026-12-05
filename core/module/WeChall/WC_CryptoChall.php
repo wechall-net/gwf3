@@ -36,14 +36,20 @@ final class WC_CryptoChall
 		return substr($md5, 2, $length);
 	}
 	
-	public static function checkSolution(WC_Challenge $chall, $random, $letters_only=false, $lowercase=false, $length=12, $salt=NULL)
+	public static function checkSolution(WC_Challenge $chall, $random, $letters_only=false, $lowercase=false, $length=12, $salt=NULL, $answer=false, $generatedSolution=NULL)
 	{
-		if (false === ($answer = Common::getPostString('answer', false)))
+		if ($answer === false)
+		{
+			$answer = Common::getPostString('answer', false);
+		}
+		if (!is_string($answer))
 		{
 			return;
 		}
 		
-		$solution = self::generateSolution($random, $letters_only, $lowercase, $length, $salt);
+		$solution = $generatedSolution === NULL
+			? self::generateSolution($random, $letters_only, $lowercase, $length, $salt)
+			: $generatedSolution;
 		
 		if ($lowercase)
 		{

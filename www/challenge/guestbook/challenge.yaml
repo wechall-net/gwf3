@@ -1,0 +1,50 @@
+title: The Guestbook
+score: 4
+solution:
+  type: require
+  path: solution.php
+creators: [Gizmore]
+tags: [Exploit, PHP, MySQL]
+source_code:
+  source:
+    file: gbook.include
+    title: gbook.php.inc
+    direct: true
+translations:
+  de:
+    title: Das Gästebuch
+    info_html: |-
+      Diese mal musst du ein kleines Gästebuch infiltrieren, um an das Admin-Passwort zu gelangen.<br/>
+      Zur Zeit kann man sich noch nicht bei diesem Challenge registrieren oder anmelden,
+      aber ein Admin Konto existiert bereits.<br/>
+      Die Lösung ist das Admin-Passwort, bitte Groß- und Kleinschreibung beachten.<br/><br/>
+      Notiz: Jede Session hat ein eigenes Gästebuch zum ausprobieren.
+      Allerdings können findige Hacker die Datenbank manipulieren und auslesen.
+      Bitte lösche dein Gästebuch wenn du fertig bist, damit Niemand deine Einträge auslesen kann.
+  en:
+    title: The Guestbook
+    info_html: |-
+      This time you have to exploit a small guestbook to retrieve the admin password.<br/>
+      Currently there is no way to register or login to the guestbook tables, but an admin account already exists.<br/>
+      The solution is the Admin password, case sensitive.<br/><br/>
+      Note: Every session gets it own guestbook to play with.
+      However you should clear your guestbook when you are done, as your entries can be read by skilled players.
+  fr:
+    title: Le livre d'or
+    info_html: |-
+      Cette fois-ci vous devez exploiter une faille dans un petit livre d'or afin de retrouver le mot de passe admin.<br/>
+      Actuellement,
+      il n'est pas possible de s'enregistrer ou de se connecter aux tables du livres d'or mais un compte admin existe déja.<br/>
+      La solution est le mot de passe admin, sensible à la casse.<br/><br/>
+      Note: Chaque session a son propre livre d'or pour jouer avec.
+      Néanmoins vous devriez supprimer votre livre d'or quand vous aurez fini ou vos entrées pourront être lues par des joueurs expérimentés.<!-- Translation by grimmjowbo -->
+  it:
+    title: Il Guestbook
+    info_html: |-
+      Questo volta devi sfruttare un piccolo guestbook per recuperare la password dell'admin.<br/>
+      Al momento, non c'è alcun modo di registrarsi o effettuare il login al guestbook, ma esiste già un account admin.<br/>
+      La soluzione è la password dell'admin, che è case-sensitive.<br/><br/>
+      Nota: Ogni sessione utilizza il proprio guestbook per la sfida.
+      Tuttavia,
+      dovresti ripulire il tuo guestbook quando hai risolto la sfida,
+      siccome i tuoi messaggi possono essere letti da utenti particolarmente abili.

@@ -1,0 +1,29 @@
+id: MD5.BROKEN
+title: MD5 Broken
+score: 4
+creators: [gizmore]
+tags: [Cracking, Coding]
+solution:
+  type: callback
+  case_sensitive: false
+translations:
+  en:
+    title: MD5 Broken
+    info_html: |-
+      Hello {username},<br/>
+      <br/>
+      We found an md5 hash, but from every byte a random nibble is missing.<br/>
+      Can you still crack it?<br/>
+      <br/>
+      The hash is {hash} and bound to your session.<br/>
+      <br/>
+      Tip: The plaintext is 7 lowercase letters.<br/>
+      <br/>
+      Good Luck!<br/>
+      - {user:gizmore}
+    success_msg: |-
+      Correct!
+      I hope you have used levensthein distance.
+    err_wrong: |-
+      Nu-oh!
+      Zou Broke
