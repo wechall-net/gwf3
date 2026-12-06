@@ -51,7 +51,7 @@ final class Dog_IRCWS implements IWebSocketServerObserver, Dog_IRC, GWF_WSI
 		if ($pid == -1)
 		{
 		}
-		else if ($pid)
+		elseif ($pid)
 		{
 			$this->server = $server;
 			self::$PARENT_PID = $pid;

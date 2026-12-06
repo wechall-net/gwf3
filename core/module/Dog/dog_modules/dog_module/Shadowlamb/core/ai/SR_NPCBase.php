@@ -138,7 +138,7 @@ abstract class SR_NPCBase extends SR_Player
 		{
 			$race = $mods['race'];
 		}
-		else if (isset($data['race']))
+		elseif (isset($data['race']))
 		{
 			$race = $data['race'];
 		}

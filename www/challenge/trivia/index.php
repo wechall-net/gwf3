@@ -266,7 +266,7 @@ class Trivia {
 		if ($answer == TRIVIA_CHEATCODE) {
 			$qnum = TRIVIA_NUM_QUESTIONS + 1;
 		}
-		else if (in_array($answer, $solution, true)) {
+		elseif (in_array($answer, $solution, true)) {
 			htmlDisplayMessage(self::getCongratMsg($chall));
 			$qnum++;
 		}

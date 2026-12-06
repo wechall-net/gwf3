@@ -165,7 +165,7 @@ final class GWF_Prime
 		{
 			return $lo;
 		}
-		else if (($lo < $hi) || ($hi > $lo))
+		elseif (($lo < $hi) || ($hi > $lo))
 		{
 			# Swappish Sanity
 			$t = $lo; $lo = $hi; $hi = $t;

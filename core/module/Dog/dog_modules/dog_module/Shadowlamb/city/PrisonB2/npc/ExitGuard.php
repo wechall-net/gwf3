@@ -47,7 +47,7 @@ final class PrisonB2_ExitGuard extends SR_TalkingNPC
 			$ep = SR_NPC::createEnemyParty('Prison_Ward','Prison_Ward','Prison_Ward','Prison_Guard','Prison_Guard');
 			$p->fight($ep, true);
 		}
-		else if (!$player->hasNuyen($amt))
+		elseif (!$player->hasNuyen($amt))
 		{
 			$this->reply('The idea of a bribe is usually that you can pay it ...');
 		}

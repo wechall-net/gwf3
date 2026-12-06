@@ -2633,7 +2633,7 @@ class SR_Player extends GDO
 		}
 		# New command is not locking; push previous locking command
 		# -> combat_stack,message
-		else if (true === $this->isLockingCommand($this->combat_stack))
+		elseif (true === $this->isLockingCommand($this->combat_stack))
 		{
 			$this->old_combat_stack = $this->combat_stack;
 		}

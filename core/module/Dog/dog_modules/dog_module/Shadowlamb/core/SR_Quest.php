@@ -227,18 +227,18 @@ class SR_Quest extends GDO
 		{
 			return Shadowrun4::lang('qu_done');
 // 			return 'done';
-		} else if ($this->isAccepted($player))
+		} elseif ($this->isAccepted($player))
 		{
 			return Shadowrun4::lang('qu_open');
-		} else if ($this->isDeclined($player))
+		} elseif ($this->isDeclined($player))
 		{
 			return Shadowrun4::lang('qu_deny');
 // 			return 'deny';
-		} else if ($this->isFailed($player))
+		} elseif ($this->isFailed($player))
 		{
 			return Shadowrun4::lang('qu_abort');
 // 			return 'fail';
-		} else if ($this->isAborted($player))
+		} elseif ($this->isAborted($player))
 		{
 			return Shadowrun4::lang('qu_fail');
 // 			return 'abort';

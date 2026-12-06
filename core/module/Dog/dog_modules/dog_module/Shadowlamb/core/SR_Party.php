@@ -706,7 +706,7 @@ final class SR_Party extends GDO
 					$this->getEnemyParty()->onFightDone();
 				}
 				$this->deleteParty();
-			} else if ($was_leader)
+			} elseif ($was_leader)
 			{
 				$first_human = NULL;
 				$human_is_leader = true;
@@ -716,7 +716,7 @@ final class SR_Party extends GDO
 					{
 						$first_human = $player;
 						break;
-					} else if ($human_is_leader)
+					} elseif ($human_is_leader)
 					{
 						$human_is_leader = false;
 					}

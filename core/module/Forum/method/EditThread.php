@@ -97,7 +97,7 @@ final class Forum_EditThread extends GWF_Method
 //			var_dump($bid);
 			return $this->onMove($t, GWF_ForumBoard::getBoard($bid));
 		}
-		else if ($t->getID() !== ($tid = $form->getVar('merge'))) {
+		elseif ($t->getID() !== ($tid = $form->getVar('merge'))) {
 			return $this->onMerge($t, GWF_ForumThread::getThread($tid));
 		}
 

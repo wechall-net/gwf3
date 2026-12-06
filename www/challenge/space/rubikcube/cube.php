@@ -246,7 +246,7 @@ final class Cube
 //				$cube[$i] .= sprintf(' %2s ', $i);
 				$cube[$i] .= "\x1b[0m";
 			}
-		} else if ($html) {
+		} elseif ($html) {
 			$cube = array();
 			for ($i=0; $i<strlen($cubes); $i++) {
 				$bg = array(
