@@ -19,4 +19,3 @@ echo "\n<!-- https://www.youtube.com/watch?v=DfN_ZMmiLQw -->\n";
 echo $chall->copyrightFooter();
 
 require_once('challenge/html_foot.php');
-

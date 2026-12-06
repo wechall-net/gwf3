@@ -40,4 +40,3 @@ final class GWF_YouTube
 		return $data;
 	}
 }
-

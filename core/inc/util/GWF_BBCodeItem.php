@@ -546,4 +546,3 @@ final class GWF_BBCodeItem
 	}
 */
 }
-

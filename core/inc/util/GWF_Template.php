@@ -167,4 +167,3 @@ final class GWF_Template
 		return false;
 	}
 }
-

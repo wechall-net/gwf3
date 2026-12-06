@@ -6,4 +6,3 @@ class SR_AI_common_sense extends SR_AIExtension
 		$npc->ai_say_message('I´m alive! - Shark rule!');
 	}
 }
-

@@ -253,4 +253,3 @@ Repository
 		return $matches[2];
 	}
 }
-

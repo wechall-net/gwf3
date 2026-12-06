@@ -223,4 +223,3 @@ class GWF_HTTPSock {
 		}
 	}
 }
-

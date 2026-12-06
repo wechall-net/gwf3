@@ -197,4 +197,3 @@ final class GWF_LangTrans
 		return true;
 	}
 }
-

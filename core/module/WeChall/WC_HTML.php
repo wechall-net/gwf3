@@ -861,4 +861,3 @@ final class WC_HTML
 		return GWF_Template::templatePHPMain('mobile_footer.php', $tVars);
 	}
 }
-

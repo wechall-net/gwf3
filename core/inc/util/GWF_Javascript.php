@@ -136,4 +136,3 @@ final class GWF_Javascript
 		}
 	}
 }
-

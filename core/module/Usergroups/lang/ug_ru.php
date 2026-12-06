@@ -167,4 +167,3 @@ $lang = array(
 	# v2.08 (Quickjoin)
 	'btn_join' => 'Вступить',
 );
-

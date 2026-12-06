@@ -18,4 +18,3 @@ $tags = 'Warchall,Exploit';
 WC_Challenge::installChallenge($title, $solution, $score, $url, $creators, $tags, true);
 
 require_once("challenge/html_foot.php");
-

@@ -164,4 +164,3 @@ final class GWF_HTML
 		return preg_replace('/< *br *\/? *>/i', $nl, $s);
 	}
 }
-

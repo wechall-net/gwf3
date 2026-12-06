@@ -110,4 +110,3 @@ final class GWF_Country extends GDO
 		return self::$COUNTRY_NAMES->lang($this->getVar('country_id'));
 	}
 }
-

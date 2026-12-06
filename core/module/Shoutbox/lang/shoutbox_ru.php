@@ -56,4 +56,3 @@ $lang = array(
 	'cfg_sb_guest_captcha' => 'Капча для гостей',
 	'cfg_sb_member_captcha' => 'Капча для пользователей',
 );
-

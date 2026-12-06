@@ -125,4 +125,3 @@ $lang = array(
 		'С уважением,'.PHP_EOL.
 		'Команда '.GWF_SITENAME.'!',
 );
-

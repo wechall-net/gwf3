@@ -494,4 +494,3 @@ if (!function_exists('inet_pton'))
 		return false;
 	}
 }
-

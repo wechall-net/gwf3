@@ -141,4 +141,3 @@ final class GWF_HTAccess
 		return true;
 	}
 }
-

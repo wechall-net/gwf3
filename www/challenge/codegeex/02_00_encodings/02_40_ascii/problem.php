@@ -5,4 +5,3 @@ $numbers = array_map(function($char) {
 	return (string) ord($char);
 }, str_split($text));
 return implode(' ', $numbers);
-
