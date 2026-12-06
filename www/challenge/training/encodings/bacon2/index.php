@@ -118,7 +118,7 @@ function bacon2_encode(WC_Challenge $chall, $hidden)
 //		else {
 //			$back .= $curr;
 //		}
-//		
+//
 //		$pos++;
 //	}
 

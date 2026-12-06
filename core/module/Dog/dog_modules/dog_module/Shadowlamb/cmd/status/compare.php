@@ -184,7 +184,7 @@ final class Shadowcmd_compare extends Shadowcmd
 			{
 // 				$titles[] = Shadowfunc::longModifierToShort($v);
 				$titles[] = Shadowfunc::shortcutVariable($player, $v);
-				$item1V = ($item1ModA&&array_key_exists($v,$item1ModA))?$item1ModA[$v]:false; 
+				$item1V = ($item1ModA&&array_key_exists($v,$item1ModA))?$item1ModA[$v]:false;
 				$item2V = ($item2ModA&&array_key_exists($v,$item2ModA))?$item2ModA[$v]:false;
 
 				if($item1V && $item2V && ($item1V == $item2V))
@@ -214,7 +214,7 @@ final class Shadowcmd_compare extends Shadowcmd
 // 			$keys = array_unique(array_merge(array_keys($item1ModB?$item1ModB:array()), array_keys($item2ModB?$item2ModB:array())));
 // 			foreach($keys as $k => $v){
 // 				$titles[] = Shadowfunc::longModifierToShort($v);
-// 				$item1V = ($item1ModB&&array_key_exists($v,$item1ModB))?$item1ModB[$v]:false; 
+// 				$item1V = ($item1ModB&&array_key_exists($v,$item1ModB))?$item1ModB[$v]:false;
 // 				$item2V = ($item2ModB&&array_key_exists($v,$item2ModB))?$item2ModB[$v]:false;
 
 // 				if($item1V && $item2V && ($item1V == $item2V))

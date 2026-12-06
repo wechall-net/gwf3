@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'The Last Hope',
-	'info' => 
+	'info' =>
 		'We got a track of terrorists using a VPN to do criminal activity.<br/>'.PHP_EOL.
 		'Sadly their VPN servers are all encrypted, and they do not log anything.<br/>'.PHP_EOL.
 		'We decided to confiscate the computers from one of their admins, but sadly there is not much information on these either.<br/>'.PHP_EOL.

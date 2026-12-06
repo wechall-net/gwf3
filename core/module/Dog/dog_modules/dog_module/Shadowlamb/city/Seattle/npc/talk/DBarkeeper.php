@@ -53,10 +53,10 @@ final class Seattle_DBarkeeper extends SR_TalkingNPC
 			case 'blackmarket': #$msg = 'I don\'t talk about illegal stuff. Order a drink and enjoy the evening please.'; break;
 			case 'renraku': #$msg = 'One of our guests keeps telling weird stories about Renraku, but I doubt the facts. Maybe you like to talk to the elve over there.'; break;
 			case 'magic': #$msg = 'My drinks are magic :) You should try the "Disconnector". It is really explosive'; break;
-			case 'malois': #$msg = 'Yeah, i think i have seen that elve lately. Why?'; break; 
+			case 'malois': #$msg = 'Yeah, i think i have seen that elve lately. Why?'; break;
 				return $this->rply($word);
 
-			case 'yes': 
+			case 'yes':
 				if ($player->hasTemp(self::TEMP_WORD))
 				{
 					$this->rply('accept');
@@ -78,7 +78,7 @@ final class Seattle_DBarkeeper extends SR_TalkingNPC
 // 				$msg = 'Oh, ok.';
 // 				break;
 
-			default: 
+			default:
 				return $this->rply('default');
 				#$msg = 'Good evening. Welcome to the Deckers.'; break;
 		}

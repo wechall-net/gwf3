@@ -21,10 +21,10 @@ $lang = array(
 		'<br/>'.PHP_EOL.
 		'Ensimmäinen oppitunti on helppoa: lähetä säännöllinen lauseke vastaa tyhjää merkkijonoa, ja vain tyhjä merkkijono.<br/>',
 
-	'info_2' => 
+	'info_2' =>
 		'Helppo riitä. Seuraava tehtävä on antaa säännöllinen lauseke, joka vastaa vain merkkijonon \'wechall\' ilman lainausmerkkejä.',
 
-	'info_3' => 
+	'info_3' =>
 		'Ok, yhteensovitus staattinen merkkijonoja ei päätavoite säännöllisiä lausekkeita.<br/>'.PHP_EOL.
 		'Seuraava tehtävä on esittää lauseke, joka vastaa voimassa filenames tietynlaisia kuvia.<br/>'.PHP_EOL.
 		'Teidän malli on ottelun kaikki kuvat nimi wechall.ext tai wechall4.ext ja kelvollinen kuva laajennus.<br/>'.PHP_EOL.
@@ -35,7 +35,7 @@ $lang = array(
 		'On mukavaa, että meillä on voimassa kuvia nyt, mutta voisitko kaapata tiedostonimi myös ilman laajennusta?<br/>'.PHP_EOL.
 		'Esimerkiksi: wechall4.jpg pitäisi kaapata/palauttaa wechall4 sinun malli nyt.',
 
-	'info_5' => 
+	'info_5' =>
 		'Olet hyvin. Seuraava tehtävä on vastata kaikkiin voimassa http ja https URL, mutta vain karkeasti.<br/>'.PHP_EOL.
 		'Esimerkki kelvollinen URL-osoite on https://abc.de tai http://abc.foobar/blub<br/>'.PHP_EOL.
 		'Vihje: On yksi char voit varmasti jättää pois kaavastasi.',

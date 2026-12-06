@@ -41,7 +41,7 @@ final class WeChall_RankingCountry extends GWF_Method
 		$not_deleted = "`user_options`&2=0";
 		$country_condition = "$not_deleted AND `user_countryid` = `country_id` AND $hide_ranking";
 		$ranked_condition = "$country_condition $desc";
-		$query = 
+		$query =
 			"SELECT ".
 			"`c`.`country_id`, ".
 			"`c`.`country_name` AS `countryname`, ".
@@ -69,7 +69,7 @@ final class WeChall_RankingCountry extends GWF_Method
 		}
 
 		$tVars = array(
-			'highlight_country' => $this->getHighlightCountry(), 
+			'highlight_country' => $this->getHighlightCountry(),
 			'data' => $result,
 			'sort_url' => GWF_WEB_ROOT.'country_ranking/by/%BY%/%DIR%/page-1',
 		);

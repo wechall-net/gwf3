@@ -26,15 +26,15 @@ final class Payment_StaffOrder extends GWF_Method
 
 	private function templateOrder(GWF_Order $order)
 	{
-		$form_exec = $this->getFormExec($order); 
-		$form_edit = $this->getFormEdit($order); 
+		$form_exec = $this->getFormExec($order);
+		$form_edit = $this->getFormEdit($order);
 
 		$oid = $order->getID();
 
 		$module2 = $order->getOrderModule();
 		$module2->onInclude();
 		$module2->onLoadLanguage();
-		$gdo = $order->getOrderData(); 
+		$gdo = $order->getOrderData();
 
 		$tVars = array(
 			'order' => $order,

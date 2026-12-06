@@ -2,7 +2,7 @@
 $lang = array(
 	'page_title' => 'YaBfDbg',
 	'meta_tags' => 'GTK, El mejor depurador de Brainfuck, Gizmore, Breakpoints, Yet Another Brainfuck Debugger',
-	'info_box_1' => 
+	'info_box_1' =>
 		'Este es aún otro depurador para Brainfuck (Yet Another Brainfuck Debugger) escrito en gtkmm.<br/>'.
 		'No sé exactamente como instalarlo. Puedes darme retroalimentación en alguna parte!<br/>'.
 		'Necesitarás al menos gtk+ instalado para correrlo, y gtkmm para compilarlo.<br/>'.

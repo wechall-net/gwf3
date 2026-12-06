@@ -19,5 +19,5 @@ $lang = array(
 	'bye' => 'I gotta go!',
 
 	'one_more' => 'Now you told %d/%d citizens about the Redmond Temple.',
-);		
+);
 ?>

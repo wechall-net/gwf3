@@ -1,7 +1,7 @@
 <?php
 final class Seattle_Blacksmith extends SR_Blacksmith
 {
-	const REWARD_RUNES = 'Se_BlSm_ReRu'; 
+	const REWARD_RUNES = 'Se_BlSm_ReRu';
 
 	public function getNPCS(SR_Player $player) { return array('talk' => 'Seattle_BlackDwarf'); }
 	public function getFoundPercentage() { return 18.00; }

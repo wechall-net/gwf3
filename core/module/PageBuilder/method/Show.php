@@ -33,14 +33,14 @@ final class PageBuilder_Show extends GWF_Method
 		# Page exists?
 		if (false === ($page = GWF_Page::getByID(Common::getGetString('pageid'))))
 		{
-			header($_SERVER['SERVER_PROTOCOL']." 404 Not Found"); 
+			header($_SERVER['SERVER_PROTOCOL']." 404 Not Found");
 			return $this->module->error('err_404');
 		}
 
 		# Have permission to see?
 		if (!$this->checkPermission($page))
 		{
-			header($_SERVER['SERVER_PROTOCOL']." 403 Forbidden"); 
+			header($_SERVER['SERVER_PROTOCOL']." 403 Forbidden");
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
 
@@ -81,7 +81,7 @@ final class PageBuilder_Show extends GWF_Method
 		$gids = explode(',', $groups);
 		foreach ($gids as $i => $gid)
 		{
-			if ($user->isInGroupID($gid)) 
+			if ($user->isInGroupID($gid))
 			{
 				return true;
 			}

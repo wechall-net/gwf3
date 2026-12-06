@@ -4,7 +4,7 @@ $lang = array(
 	'pt_scorefaq' => '[WeChall] Scoring faq',
 	'mt_scorefaq' => 'WeChall Scoring FAQ Explained.',
 	'scoring_faqt' => 'Scoring on WeChall',
-	'scoring_faq' => 
+	'scoring_faq' =>
 		'This page describes the scoring on WeChall.<br/>'.
 		'<br/>'.
 		'Currently, each site has a certain score that depends on three factors:<br/>'.

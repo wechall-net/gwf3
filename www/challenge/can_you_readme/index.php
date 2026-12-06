@@ -42,7 +42,7 @@ function checkSolution(WC_Challenge $chall)
 	}
 
 	$timediff = microtime(true) - GWF_Session::get('cyrm_timeout');
-	$taken = sprintf('%.03fs', $timediff);	
+	$taken = sprintf('%.03fs', $timediff);
 	if ($correct !== ($answer = Common::getGetString('solution', '')))
 	{
 		return htmlDisplayError($chall->lang('err_wrong', array(htmlspecialchars($answer, ENT_QUOTES), $correct, $taken)));

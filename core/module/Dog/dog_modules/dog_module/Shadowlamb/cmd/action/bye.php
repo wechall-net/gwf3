@@ -29,7 +29,7 @@ final class Shadowcmd_bye extends Shadowcmd
 		{
 			return true;
 		}
-		else 
+		else
 		{
 			return false;
 		}

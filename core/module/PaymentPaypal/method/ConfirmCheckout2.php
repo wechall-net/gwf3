@@ -37,7 +37,7 @@ final class PaymentPaypal_ConfirmCheckout2 extends GWF_Method
 		$order->saveVar('order_email', $resArray["EMAIL"]);
 
 		$nvpstr = '&TOKEN='.$token.'&PAYERID='.$payerID.'&PAYMENTACTION='.$paymentType.'&AMT='.$paymentAmount.'&CURRENCYCODE='.$currCodeType.'&IPADDRESS='.$serverName ;
-		$nvpstr .= "&ITEMAMT=".$paymentAmount."&L_QTY0=1"."&L_NAME0=".urlencode($order->getOrderDescrAdmin())."&L_AMT0=".$paymentAmount;	
+		$nvpstr .= "&ITEMAMT=".$paymentAmount."&L_QTY0=1"."&L_NAME0=".urlencode($order->getOrderDescrAdmin())."&L_AMT0=".$paymentAmount;
 		 /* Make the call to PayPal to finalize payment
 	    	If an error occurred, show the resulting errors
 	    */

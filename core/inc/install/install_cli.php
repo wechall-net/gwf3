@@ -14,7 +14,7 @@ if (PHP_SAPI !== 'cli')
 
 # GWF_PATH
 chdir('../../../');
-require_once 'gwf3.class.php'; 
+require_once 'gwf3.class.php';
 
 if(!defined('GWF_CONFIG_PATH'))
 {

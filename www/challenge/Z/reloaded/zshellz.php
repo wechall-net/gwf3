@@ -301,17 +301,17 @@ function zreloadCheckInput($shellid, $input, array $answers)
 //		echo $answer.'<br/>';
 //		echo '<hr/>';
 
-//		EVIL!	
+//		EVIL!
 //		if ($level === 7  || $level ===8)
 //		{
 //			$input =strtolower($input);
 //		}
-//		
+//
 		if ($input === $answer)
 		{
 			return true;
 		}
-	}	
+	}
 
 	foreach ($answers as $answer)
 	{

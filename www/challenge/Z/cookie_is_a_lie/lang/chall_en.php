@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	'index_info' => 
+	'index_info' =>
 		'You, Chell want to destroy GLaDOS. For this mission you have to steal the cookie from GLaDOS in order to get access to the mainframe in the Enrichment Center. If you can access the mainframe, you can shutdown GLaDOS and you will be rescued.<br/>'.
 		'<br/>'.
 		'You have found a source code for a web application, which is vulnerable to sql-injection and xss attacks. This web application runs on the <a href="%1$s">mainframe (accessible only from the internal network).</a> <a href="%2$s"> Here you can download the source code.</a><br/>'.

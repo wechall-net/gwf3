@@ -31,7 +31,7 @@ $lang = array(
 	'btn_preview_html' => 'Previsualizar versión HTML',
 	'preview_info' => 'Puede previsualizar boletines aquí:<br/>%s y %s.',
 
-	# Show 
+	# Show
 	'unknown_user' => 'Usuario desconocido',
 	'title_no_news' => ' ---- ',
 	'msg_no_news' => 'Todavía no hay noticias en esta categoría.',
@@ -115,7 +115,7 @@ $lang = array(
 	'err_unsign' => 'Ocurrió un error.',
 	'sign_info_login' => 'No esta identificado, así que no podemos confirmar si ya está suscrito al boletín.',
 	'sign_info_html' => 'Ya está suscrito al boletín en formato html simple.',
-	'sign_info_text' => 'Ya está suscrito al boletín en formato texto plano.',		
+	'sign_info_text' => 'Ya está suscrito al boletín en formato texto plano.',
 
 	# V2.03 (News + Forum)
 	'cfg_news_in_forum' => 'Publicar noticias en el foro',

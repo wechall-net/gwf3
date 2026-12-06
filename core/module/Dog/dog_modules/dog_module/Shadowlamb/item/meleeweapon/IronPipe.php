@@ -9,7 +9,7 @@ final class Item_IronPipe extends SR_MeleeWeapon
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 6.0, 
+			'attack' => 6.0,
 			'min_dmg' => 0.0,
 			'max_dmg' => 7.0
 		);

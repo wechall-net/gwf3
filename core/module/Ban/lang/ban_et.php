@@ -5,7 +5,7 @@ $lang = array(
 	'fi_add_ban' => 'Hoiata kasutajat või eemalda ta. Et bännida, tee linnuke "Ban" kasti ja samuti vali kas alaline ban või eluaegne.',
 
 	# Table Headers
-	'th_user_name' => 'Kasutajanimi',		
+	'th_user_name' => 'Kasutajanimi',
 	'th_ban_msg' => 'Sõnum',
 	'th_ban_ends' => 'Eluaegne',
 	'th_ban_perm' => 'Alaline',

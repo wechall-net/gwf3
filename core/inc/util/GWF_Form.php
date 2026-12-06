@@ -185,7 +185,7 @@ class GWF_Form
 		}
 
 //		var_dump($back);
-//		
+//
 //		if(str_repeat('0', $len) === $back) {
 //			return '';
 //		}
@@ -456,7 +456,7 @@ class GWF_Form
 
 	public static function end()
 	{
-		return 
+		return
 			'</form>'.PHP_EOL.
 			'</div>'.PHP_EOL;
 	}

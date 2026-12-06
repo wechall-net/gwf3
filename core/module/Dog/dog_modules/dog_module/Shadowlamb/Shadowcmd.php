@@ -246,7 +246,7 @@ class Shadowcmd
 // 			}
 // 			else
 // 			{
-				$commands = array_map(array(__CLASS__, 'boldify'), $commands);				
+				$commands = array_map(array(__CLASS__, 'boldify'), $commands);
 // 			}
 		}
 

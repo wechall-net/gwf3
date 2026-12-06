@@ -136,20 +136,20 @@ final class GWF_Category extends GWF_Tree
 //			$value = false;
 //		} else {
 //			$value = (int) $value;
-//		} 
-//		
+//		}
+//
 //		if (false === ($cats = self::getAllCategoriesCached('catid', 'DESC'))) {
 //			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 //		}
-//		
+//
 //		$back = sprintf('<select name="%s">', $key);
-//		
+//
 //		$sel = $value === false ? ' selected="selected"' : '';
 //		$back .= sprintf('<option value="0"%s>%s</option>', $sel, GWF_HTML::lang('sel_category'));
-//		
-//		
+//
+//
 //		$langid = GWF_Language::getCurrentID();
-//		
+//
 //		foreach ($cats as $cat)
 //		{
 //			$catid = $cat->getID();
@@ -157,7 +157,7 @@ final class GWF_Category extends GWF_Tree
 //			$sel = $value === $catid ? ' selected="selected"' : '';
 //			$back .= sprintf('<option value="%s"%s>%s</option>', $catid, $sel, $text);
 //		}
-//		
+//
 //		$back .= '</select>';
 //		return $back;
 //	}

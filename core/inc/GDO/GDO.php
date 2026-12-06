@@ -86,7 +86,7 @@ abstract class GDO
 	const VARCHAR  = 0x10000000;  # 3rd parameter is number of chars.
 	const BLOB     = 0x20000000;  # No 3rd parameter.
 	const ENUM     = 0x40000000;  # 3rd parameter is an array of options.
-//	const MSB_BROKEN = 0x80000000;# This bit does not work on 32 bit systems. 
+//	const MSB_BROKEN = 0x80000000;# This bit does not work on 32 bit systems.
 
 	const MESSAGE  = 0x04041001;
 //	const RES_02   = 0x00000002;  # Reserved for GWF5
@@ -131,13 +131,13 @@ abstract class GDO
 	#########################
 	### GDO default value ###
 	#########################
-	const NULL = true; 
+	const NULL = true;
 	const NOT_NULL = false;
 
 	####################
 	### Result Types ###
 	####################
-	const ARRAY_N = 1; # numeric 
+	const ARRAY_N = 1; # numeric
 	const ARRAY_A = 2; # associative
 	const ARRAY_O = 3; # object
 
@@ -176,7 +176,7 @@ abstract class GDO
 	public function getID() { return $this->getVar($this->getAutoColName()); }
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { die('Please override GDO::getTableName() for '.$this->getClassName().PHP_EOL); }
-	public function getOptionsName() { return 'options'; } 
+	public function getOptionsName() { return 'options'; }
 	public function getColumnDefines() { return array(); }
 
 	#######################
@@ -931,7 +931,7 @@ abstract class GDO
 	 */
 	public function countRows($where='', $joins=NULL, $groupby='')
 	{
-		$field = $groupby === '' ? '1' : 'DISTINCT(`'.self::escapeIdentifier($groupby).'`)'; 
+		$field = $groupby === '' ? '1' : 'DISTINCT(`'.self::escapeIdentifier($groupby).'`)';
 		if (false === ($result = $this->selectFirst("COUNT($field)", $where, '', $joins, self::ARRAY_N)))
 		{
 			return false;

@@ -11,7 +11,7 @@ final class Item_SirenePike extends SR_MeleeWeapon
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 14.5, 
+			'attack' => 14.5,
 			'min_dmg' => 5.5,
 			'max_dmg' => 21.5,
 		);

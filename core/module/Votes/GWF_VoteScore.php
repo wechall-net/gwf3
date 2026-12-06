@@ -7,7 +7,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 	#################
 	const DATE_LEN = GWF_Date::LEN_SECOND;
 	const ENABLED = 0x01;
-	const GUEST_VOTES = 0x02; 
+	const GUEST_VOTES = 0x02;
 	const SHOW_RESULT_ALWAYS = 0x10;
 	const SHOW_RESULT_VOTED = 0x20;
 	const SHOW_RESULT_NEVER = 0x40;
@@ -63,12 +63,12 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 //	{
 //		return array();
 //	}
-//	
+//
 //	public function getEditableActions(GWF_User $user)
 //	{
 //		return array('edit', 'delete', 'recalc');
 //	}
-//	
+//
 
 	####################
 	### GDO_Sortable ###
@@ -94,7 +94,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 //			'vs_count',
 //		);
 //	}
-//	
+//
 //	public function getDisplayableFields(GWF_User $user) { return array(); }
 //	public function displayColumn(GWF_Module $module, GWF_User $user, $field)
 //	{
@@ -104,7 +104,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 //				return GWF_Button::edit($this->getEditHREF(), $this->getID());
 //			case 'vs_name':
 //				return GWF_Button::show($this->display('vs_name'), $this->getOverviewHREF());
-//			case 'vs_date': 
+//			case 'vs_date':
 //			case 'vs_expire_date':
 //				return GWF_Time::displayDate(field);
 ////			case 'vs_options&'.self::ENABLED:
@@ -113,7 +113,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 ////			case 'vs_options&&1&'.self::SHOW_RESULT_ALWAYS:
 ////			case 'vs_options&&1&'.self::SHOW_RESULT_VOTED:
 ////			case 'vs_options&&1&'.self::SHOW_RESULT_NEVER:
-//				
+//
 //			case 'vs_min':
 //			case 'vs_max':
 //			case 'vs_avg':
@@ -273,7 +273,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 	{
 		if ($negative !== -1 && $negative !== 1) {
 			return false;
-		} 
+		}
 
 		$newCount = $this->getVar('vs_count') + $negative;
 		$newSum = $this->getVar('vs_sum') + ($row->getScore() * $negative);

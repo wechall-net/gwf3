@@ -12,7 +12,7 @@ final class WeChall_LinkedSites extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 
+		return
 			'RewriteRule ^linked_sites$ index.php?mo=WeChall&me=LinkedSites'.PHP_EOL.
 			'RewriteRule ^link_site/(\d+)/[^/]+/to/(\d+)/as/([^/]+)/([^/]+)$ index.php?mo=WeChall&me=LinkedSites&site=$1&userid=$2&onsitename=$3&link=$4'.PHP_EOL;
 	}

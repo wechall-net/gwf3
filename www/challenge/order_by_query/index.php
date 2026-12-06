@@ -16,7 +16,7 @@ GWF_Debug::setMailOnError(false);
 # Mission
 //$src_link = sprintf('<a href="orderbyquery.include">source of the view scripts</a> also as <a href="index.php?highlight=christmas">highlighted version</a>');
 //htmlTitleBox(
-//'Description', 
+//'Description',
 //'Your mission is to find out the Admins password. Please submit the md5 hash as solution.<br/>'.
 //'You are given the '.$src_link.'.<br/>'.
 //'<a href="index.php?by=3">Click here to see the script in action</a>.<br/>'.

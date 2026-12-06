@@ -104,7 +104,7 @@ $lang = array(
 
 	# Welcome PM
 	'wpm_title' => 'Mirë se vini në '.GWF_SITENAME,
-	'wpm_message' => 
+	'wpm_message' =>
 		'Hallo %s'.PHP_EOL.
 		PHP_EOL.
 		'Mirë se vini në '.GWF_SITENAME.''.PHP_EOL.

@@ -5,7 +5,7 @@ $lang = array(
 	'wc_license' =>
 		array(
 			'General' => 'Este documento describe <i>Acuerdos y Licencias</i> del sitio <i>WeChall</i>, el cual será referenciado de ahora en adelante como el <i>sitio</i>. Además encontrará los <i>Términos de uso</i> y algunas notas sobre su <i>Privacidad</i>.',
-			'Licencia del código fuente' => 
+			'Licencia del código fuente' =>
 				'El código fuente de este sitio es propiedad de su autor, Gizmore et dloser.<br/>'.
 				'WeChall está basado en <a href="%s">GWF3</a>, en el cuál también se debe respetar los derechos de autor de la esencia del sitio.<br/>'.
 //				'WeChall4 is a GWF2 module, compatible with the GPL license. GWF2 core is available under a BSD like license.<br/>'.
@@ -26,7 +26,7 @@ $lang = array(
 				'<i>Hacer trampa</i>, por ejemplo, enlazar cuentas de otros sitios, las cuales no son suyas.<br/>'.
 				'<i>Estropear los retos de WeChall</i>: <b>No está permitido</b> publicar soluciones o paso a paso de nuestros retos. Sin embargo puede discutir las soluciones de los retos en un foro de soluciones especial. <b>No está tampoco permitido</b> copiar retos sin permiso. Tampoco <b>está permitido</b> negociar o publicar soluciones de otros sitios de retos.<br/>'.
 				'<i>Estropear otros retos</i>: <b>No está permitido</b> estropear o discutir retos de otros sitios acá, al menos que exista un foro especial para ese sitio, o se indique lo contrario.<br/>',
-			'Términos de Privacidad' => 
+			'Términos de Privacidad' =>
 				'<i>Privacidad de su correo electrónico</i><br/>'.
 				'No daremos su(s) correo(s) a otra organización o compañía.<br/>'.
 				'<i>Privacidad de su contraseña</i><br/>'.
@@ -36,7 +36,7 @@ $lang = array(
 			'Mensajes Privados (MP)' =>
 				'Los mensajes privados actualmente ocurren en los registros, y por lo tanto pueden ser leídos por el administrador del sitio.<br/>'.
 				'Si usted necesita enviar contenido realmente privado a cualquier otro miembro, sugerimos que use otro medio de comunicación.',
-			'Contenido enlazado' => 
+			'Contenido enlazado' =>
 				'WeChall no es responsable por cualquier contenido enlazado desde este sitio.<br/>',
 			'Extended Privacy Explaination' =>
 				'<i>Data Collection</i><br/>'.

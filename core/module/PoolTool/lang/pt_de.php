@@ -24,7 +24,7 @@ $lang = array(
 	'mt_about' => 'PoolTool, About, Playray, Billard, Pool, Cheaten, Zielhilfe, Tool, Stoss, Berechnung, Stoss-Berechnung, Java',
 	'md_about' => 'PoolTool ist ein Billard Stoss Berechnungs Werkzeug, für Playray; Open-Source und in java ist es ein vertrauenswürdiges Programm für den neugierigen Anwender.',
 
-	'about' => 
+	'about' =>
 		'PoolTool ist ein Billiard Hilfe,- Schummelprogramm, programmiert von <em>theAnswer</em> und <em>Gizmore</em>, um euch beim <a href="http://www.playray.de">PlayRay</a> Billard zur Seite zu stehen. Es benutzt reines <a href="http://www.java.com/de/download/manual.jsp">Java</a> und sollte ab der Version 5 laufen. Wir haben dieses Programm ausschliesslich zu Lernzwecken geschrieben und <b>wir spielen damit nicht gegen andere Menschen</b>.<br/>'.
 		'<br/>'.
 		'Schummeln, oder <a href="http://de.wikipedia.org/wiki/Cheat">cheaten</a>, verdirbt den Spaß am Spiel, und das auf lange Sicht für <b>beide</b> Spieler. Nutze es also nur zu Demonstrations und Lernzwecken.<br/>'.
@@ -70,7 +70,7 @@ $lang = array(
 		'3. Öffne eine Kommandoeingabe/cmd/shell (mittels Ausführen->"cmd").<br/>'.
 		'&nbsp;&nbsp;&nbsp;Wechsel in das Verzeichnis wo sich PoolTool*.jar befindet.<br/>'.
 		'&nbsp;&nbsp;&nbsp;führe folgenden Java-Befehl aus: <b>java -jar PoolTool*</b><br/>',
-	'tut_4' => 
+	'tut_4' =>
 		'Und nun zur Bedienung:<br/><br/>'.
 		'PoolTool arbeitet durch das erstellen von <b>screenshots</b>. Es liest die Position der Bälle ein, und kann dadurch Stösse berechnen. Um einen Screenshot zu machen musst du auf <b>Load Table</b> clicken. Einige Dinge müssen auf deinem Bildschirm sichtbar sein, damit PoolTool das Spielfeld und die Kugeln erkennt; <b>Die obere linke des Applets muss sichtbar sein, und die Kugeln die es erfassen soll.</b>',
 	'tut_5' =>

@@ -1,4 +1,4 @@
-<?php 
+<?php
 final class VersionServer_Purchase extends GWF_Method
 {
 	public function isLoginRequired() { return true; }

@@ -74,7 +74,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 	private function getForm($userid)
 	{
 		$data = array(
-			'favsite' => array(GWF_Form::SELECT, $this->getSelect($userid), $this->module->lang('th_sel_favsite')), 
+			'favsite' => array(GWF_Form::SELECT, $this->getSelect($userid), $this->module->lang('th_sel_favsite')),
 			'add_fav' => array(GWF_Form::SUBMIT, $this->module->lang('btn_add_favsite')),
 		);
 		return new GWF_Form($this, $data);

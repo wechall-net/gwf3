@@ -1,23 +1,23 @@
 <?php
 # CPU
 #  arithmetic registers
-# eax = 5 
+# eax = 5
 # ecx = 0
 # edx = 15
 #  constrol flow registers
 # eip = LOOP: # instruction pointer
 # esp = 0x400000 # stack pointer
 #  single bit flags
-# C0 = CARRY flag - set to 1 on overflow or underflow ADD EAX 12 
+# C0 = CARRY flag - set to 1 on overflow or underflow ADD EAX 12
 
 # MOV EAX, 5
 # CALL traditionalLoop == PUSH EIP on Stack, MOV EIP, &#memoy address
-# PUSH EAX    # echo arg1 
+# PUSH EAX    # echo arg1
 # MOV  EAX, 1 # syscall 1 == echo
 # INT  80     # do syscall
 function traditionalLoop(int $n)
 {
-	$sum = 0; # 80004f: XOR EDX,EDX (start:)  0x8x: 
+	$sum = 0; # 80004f: XOR EDX,EDX (start:)  0x8x:
 	# MOV ECX, EAX
 	for ($i = $n; $i!=0; $i--)
 	{

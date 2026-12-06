@@ -28,7 +28,7 @@ $lang = array(
 
 	# The email (beware %s is twice. It`s an email. thats correct!)
 	'mail_subj' => GWF_SITENAME.': Cambia password',
-	'mail_body' => 
+	'mail_body' =>
 		'Caro %1$s,<br/>'.PHP_EOL.
 		'<br/>'.PHP_EOL.
 		'Lei ha richiesto una nuova password su '.GWF_SITENAME.'.<br/>'.PHP_EOL.

@@ -29,11 +29,11 @@ final class GWF_Navigations extends GDO
 	public function getPID() { return $this->getVar('navis_pid'); }
 	public function getName() { return $this->getVar('navis_name'); }
 	public function getCount() { return $this->getVar('navis_count'); }
-//	private function getGroups() 
+//	private function getGroups()
 //	{
 //		$gids = explode(',', $this->getVar('navi_gid'));
 //		foreach ($gids as $i => $gid) {
-//			if ($gid === '' || $gid === '0') 
+//			if ($gid === '' || $gid === '0')
 //			{
 //				unset($gids[$i]);
 //			}

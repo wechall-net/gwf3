@@ -398,7 +398,7 @@ abstract class SR_NPCBase extends SR_Player
 			$player = $player->getParty()->getKiller($player);
 
 			$items = array_merge(
-				Shadowfunc::randLoot($player, (int)$this->getBase('level'), $this->getNPCHighChanceDrops()), 
+				Shadowfunc::randLoot($player, (int)$this->getBase('level'), $this->getNPCHighChanceDrops()),
 				$this->generateNPCLoot($player)
 			);
 			$player->giveItems($items, 'looting '.$this->getName());

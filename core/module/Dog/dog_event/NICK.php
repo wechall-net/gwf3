@@ -6,7 +6,7 @@ if (false === ($new_user = Dog::getOrCreateUserByName(Dog::argv(0))))
 	Dog::suppressModules();
 	return Dog_Log::critical('Cannot create user!');
 }
-# Copy channels with privs 
+# Copy channels with privs
 if ($old_user)
 {
 	$old_uid = $old_user->getID();

@@ -41,7 +41,7 @@ $lang = array(
 	'th_enabled' => 'Aktiv?',
 	'th_top_answ' => 'Top Antwort(en)',
 
-	'th_vm_gid' => 'Auf eine Benutzergruppe beschränken',		
+	'th_vm_gid' => 'Auf eine Benutzergruppe beschränken',
 	'th_vm_level' => 'Auf einen Benutzerlevel beschränken',
 
 	'ft_edit' => 'Umfrage bearbeiten',

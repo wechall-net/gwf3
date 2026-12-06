@@ -68,7 +68,7 @@ final class Module_Links extends GWF_Module
 						return false;
 					}
 					break;
-				default: 
+				default:
 					var_dump(sprintf('Error: Module_Links::saveModuleVar(%s, %s): ', $key, $value));
 					break;
 			}

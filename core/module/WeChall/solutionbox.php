@@ -5,7 +5,7 @@ function formSolutionbox(WC_Challenge $chall)
 
 	$form = formSolutionboxForm($chall);
 
-	echo 
+	echo
 		'<div id="wc_solutionbox">'.PHP_EOL.
 		$form->templateX(WC_HTML::lang('ft_solution', array($chall->display('chall_title')))).
 		'</div>'.PHP_EOL;

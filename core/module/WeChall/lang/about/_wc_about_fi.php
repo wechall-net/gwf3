@@ -20,7 +20,7 @@ $lang = array(
 			'<p>Tavoitteena on tehdä maailmanlaajuisen ranking haastajan.</p>'.
 			'<p>Lisäksi haluamme antaa yleiskatsauksen suosituimmista haaste sivustoja, ja kannustaa haastajat kokeilla niitä.</p>'.
 			'<p>Rinnalla että, WeChall on minun koodaus leikkipaikka:)</p>',
-		'Kender' => 
+		'Kender' =>
 			'<p>No, minulla oli tämä palvelin datakeskuksen, joka ei tee paljon .. :)</p>'.
 			'<p>Ja kuten monet, olen ollut ajatuksia luoda rajat haaste-sivuston tilastot sivusto. </p>'.
 			'<p>Toivon, että voimme saada enemmän ihmisiä nauttimaan pelissä haaste sivustoja, ja antaa lähtökohdan tutustua muihin sivustoihin kuin itse olet jo pelata.</p>',

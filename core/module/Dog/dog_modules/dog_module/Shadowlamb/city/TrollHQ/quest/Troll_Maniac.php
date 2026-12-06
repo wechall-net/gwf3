@@ -98,7 +98,7 @@ final class Quest_Troll_Maniac extends SR_Quest
 			$player->message($this->lang('reward5'));
 // 			$player->message('Your character is now allowed to learn magic and spells.');
 		}
-		else 
+		else
 		{
 			$player->message($this->lang('reward5'));
 // 			$player->message('The shamane mumbles some magic spells and raises your base value for magic by 1.');

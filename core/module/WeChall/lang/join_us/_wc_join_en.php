@@ -211,7 +211,7 @@ $lang = array(
 		'By the way, there is no need to display the results to your users, you may discard the output and simply don\'t show it. For example you can use an image with hidden display and size 1x1 when using the image method.',
 
 	'join_6t' => '[OPTIONAL] Pipsqueek-IRC-Bot Interaction',
-	'join_6b' => 
+	'join_6b' =>
 		'A script that returns userstatus in form of a single text line. We use this bot on irc.idlemonkeys.net<br/>'.
 		'The content type has to be text/plain and the output has to be a single line, not exceeding 192 characters.<br/>'.
 		'The script has to be like yourscript.foo?username=%%USERNAME%%. Note that the GET parameter username can not be chosen freely.<br/>'.

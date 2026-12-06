@@ -15,20 +15,20 @@ $lang = array(
 	'err_login2' => 'Falsches Passwort. Sie haben noch %s Versuche bevor das Konto für %s blockiert wird.',
 	'err_blocked' => 'Bitte warten sie %s bevor sie es erneut versuchen.',
 
-	'welcome' => 
+	'welcome' =>
 		'Willkommen auf '.GWF_SITENAME.', %s.<br/><br/>'.
 		'Wir hoffen, dass Sie unsere Seite mögen und Spaß beim Browsen haben.<br/>'.
-		'Falls Sie Fragen haben, zögern Sie nicht, uns zu kontaktieren.', 
+		'Falls Sie Fragen haben, zögern Sie nicht, uns zu kontaktieren.',
 
-	'welcome_back' => 
+	'welcome_back' =>
 		'Willkommen zurück auf '.GWF_SITENAME.', %s.<br/><br/>'.
-		'Ihre letzte Aktivität war am %s von dieser IP-Addresse: %s.', 
+		'Ihre letzte Aktivität war am %s von dieser IP-Addresse: %s.',
 
 	'logout_info' => 'Sie sind nun ausgeloggt.',
 
 	# Admin Config
-	'cfg_captcha' => 'Captcha benutzen?',	
-	'cfg_max_tries' => 'Max Versuche in',	
+	'cfg_captcha' => 'Captcha benutzen?',
+	'cfg_max_tries' => 'Max Versuche in',
 	'cfg_try_exceed' => 'dieser Zeitspanne',
 
 	'info_no_cookie' => 'Ihr Browser unterstützt keine cookies, oder erlaubt diese nicht. Zum einloggen werden diese aber benötigt.',

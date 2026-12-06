@@ -19,5 +19,5 @@ $lang = array(
 	'bye' => 'Devo andare!',
 
 	'one_more' => 'Sei riuscito ad informare %d/%d cittadini a proposito del Tempio di Redmond.',
-);		
+);
 ?>

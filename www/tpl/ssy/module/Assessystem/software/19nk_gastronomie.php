@@ -6,7 +6,7 @@
 <span class="t" style="">
 <span class="ssy800v_R ssy_st_out3">
 	<span class="ssy_small_softbox">
-	<?php 
+	<?php
 	$keys = $tLang->lang('soft_nachk3_k');
 	$index = (int)Common::getGet('index', 0);
 	$index = Common::clamp($index, 0, count($keys)-1);

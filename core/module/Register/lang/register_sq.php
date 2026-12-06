@@ -29,7 +29,7 @@ $lang = array(
 	'msg_registered' => 'Ju faleminderit per regjistrimin tuaj.',
 
 	'regmail_subject' => GWF_SITENAME.': Aplikim',
-	'regmail_body' => 
+	'regmail_body' =>
 		'Përshëndetje %s<br/>'.
 		'<br/>'.
 		'Ju faleminderit per regjistrimin tuaj ne '.GWF_SITENAME.'.<br/>'.
@@ -44,7 +44,7 @@ $lang = array(
 
 	'err_tos' => 'Ju duhet të bien dakord me termat e përdorimit.',
 
-	'regmail_ptbody' => 
+	'regmail_ptbody' =>
 		'Këtu përsëri fjalëkalimin tuaj:<br/><b>'.
 		'Emri i përdoruesit: %s<br/>'.
 		'Fjalëkalim: %s<br/>'.
@@ -55,7 +55,7 @@ $lang = array(
 		'<br/>',
 
 	### Admin Config ###
-	'cfg_auto_login' => 'Auto-login pas aktivizimi?',	
+	'cfg_auto_login' => 'Auto-login pas aktivizimi?',
 	'cfg_captcha' => 'Captcha Përdorimi?',
 	'cfg_country_select' => 'Vendet zgjedhjes?',
 	'cfg_email_activation' => 'Aktivizimi Përdorimi Email?', ## Deutsche Version ist hier falsch!
@@ -73,7 +73,7 @@ $lang = array(
 	'th_token' => 'Kod',
 	'th_timestamp' => 'Data e regjistrimit',
 	'th_ip' => 'IP e identifikimit',
-	'tt_username' => 'Emri i përdoruesit duhet të fillojë me një letër.'.PHP_EOL.'Ai duhet të përmbajë vetëm numrat, dhe _ Letra. Gjatësia e lejuara: 3 - %s Shenjë.', 
+	'tt_username' => 'Emri i përdoruesit duhet të fillojë me një letër.'.PHP_EOL.'Ai duhet të përmbajë vetëm numrat, dhe _ Letra. Gjatësia e lejuara: 3 - %s Shenjë.',
 	'tt_email' => 'Një email vlefshme është e nevojshme për aplikimin.',
 
 	'info_no_cookie' => 'Shfletuesi juaj nuk e përkrah cookie-t, ose nuk është i lejuar ato. Për të kyçeni këto janë të nevojshme, megjithatë.',

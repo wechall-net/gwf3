@@ -116,7 +116,7 @@ final class Forum_EditPost extends GWF_Method
 		$tVars = array(
 			'thread' => GWF_ForumThread::fakeThread($user, $title),
 			'posts' => array(GWF_ForumPost::fakePost($user, $title, $message, $options, 0, 0, GWF_Time::getDate(GWF_Date::LEN_SECOND), true)),
-			'pagemenu' => '', 
+			'pagemenu' => '',
 			'actions' => false,
 			'title' => false,
 			'reply' => true,

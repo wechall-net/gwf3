@@ -51,7 +51,7 @@
 		}
 ?>
 	</div>
-<?php 
+<?php
 //echo GWF_Table::rowEnd();
 //echo GWF_Table::rowStartB(false);
 
@@ -131,7 +131,7 @@ if ($actions) {
 
 		<?php $edit_by = GWF_HTML::div($post->displayEditBy($tVars['module']), 'gwf_post_edited'); ?>
 		<?php
-		$action_div = ''; 
+		$action_div = '';
 		if ($actions) {
 			$buttons = '';
 			if ($tVars['reply']) {
@@ -143,7 +143,7 @@ if ($actions) {
 				$buttons .= GWF_Button::generic($tLang->lang('btn_add_attach'), $post->hrefAddAttach());
 			}
 			$action_div = GWF_HTML::div($buttons, 'gwf_buttons');
-		} 
+		}
 
 		echo GWF_HTML::div($edit_by.$action_div, 'gwf_post_foot');
 		?>

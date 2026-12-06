@@ -6,7 +6,7 @@
  */
 class GWF_NaviInstall
 {
-	public static function onInstall(Module_Navigation $module, $dropTable) 
+	public static function onInstall(Module_Navigation $module, $dropTable)
 	{
 		return GWF_ModuleLoader::installVars($module, array(
 			'lockedPM' => array(false, 'bool'),

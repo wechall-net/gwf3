@@ -8,8 +8,8 @@ $lang = array(
 	'th_username' => 'Felhasználói neved',
 	'th_email' => 'E-mail címed',
 	'th_demo' => 'Földrajzi beállítások - csak egyszer változtathatod meg %s belül.',
-	'th_countryid' => 'Ország',	
-	'th_langid' => 'Elsődleges nyelv',	
+	'th_countryid' => 'Ország',
+	'th_langid' => 'Elsődleges nyelv',
 	'th_langid2' => 'Másodlagos nyelv',
 	'th_birthdate' => 'Születésnapod',
 	'th_gender' => 'Nemed',
@@ -68,7 +68,7 @@ $lang = array(
 # --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
 	'chmaila_subj' => GWF_SITENAME.': Változtass e-mail címet',
-	'chmaila_body' => 
+	'chmaila_body' =>
 		'Kedves %s,'.PHP_EOL.
 		PHP_EOL.
 		'Kezdeményezted az e-mail címed változtatását a(z) '.GWF_SITENAME.' oldalon.'.PHP_EOL.
@@ -82,7 +82,7 @@ $lang = array(
 
 	# CHANGE MAIL B
 	'chmailb_subj' => GWF_SITENAME.': E-mail cím megerősítése',
-	'chmailb_body' => 
+	'chmailb_body' =>
 		'Kedves %s,'.PHP_EOL.
 		PHP_EOL.
 		'Ahhoz, hogy et az e-mail címet használhasd elsődleges címként, vissza kell igazolnod úgy, hogy meglátogatod az alábbi URl-t:'.PHP_EOL.
@@ -111,7 +111,7 @@ $lang = array(
 		'Üdvözlettel'.PHP_EOL.
 		GWF_SITENAME.' csapata',
 
-	# New Flags 
+	# New Flags
 	'th_allow_email' => 'Mások is küldhetnek neked e-mailt',
 	'msg_allow_email_on' => 'Így már mások is tudnak e-mailt küldeni neked anélkül, hogy felfednéd a valós e-mail címedet.',
 	'msg_allow_email_off' => 'E-mail kontakt kikapcsolva.',
@@ -223,7 +223,7 @@ WeChall csapata',
 	'tt_alert_ips' => 'Sends you an email when ´your´ IP changes. (recommended)',
 	'msg_alert_ips_on' => 'Security Alert Email will be sent when your IP changes. Recording needs to be enabled.',
 	'msg_alert_ips_off' => 'IP changes are now ignored.',
-	#	
+	#
 	'th_alert_isps' => 'Alert on ISP change',
 	'tt_alert_isps' => 'Sends you an email when your ISP / hostname changes. (not recommended)',
 	'msg_alert_isps_on' => 'Security Alert Email will be sent when your hostname changes significantly. Recording needs to be enabled.',

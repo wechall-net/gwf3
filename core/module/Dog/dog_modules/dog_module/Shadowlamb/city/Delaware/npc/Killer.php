@@ -33,7 +33,7 @@ final class Delaware_Killer extends SR_NPC
 			'base_hp' => rand(14, 18),
 		);
 	}
-//	
+//
 //	public function getNPCLoot(SR_Player $player)
 //	{
 //		$quest = SR_Quest::getQuest($player, 'Seattle_GJohnson1');

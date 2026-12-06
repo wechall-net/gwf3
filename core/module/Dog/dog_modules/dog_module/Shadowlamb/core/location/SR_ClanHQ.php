@@ -309,7 +309,7 @@ abstract class SR_ClanHQ extends SR_Location
 			case 'buywealth': return $this->onBuyWealth($player, $clan, $args);
 			case 'buystorage': return $this->onBuyStorage($player, $clan, $args);
 			case 'buymembers': return $this->onBuyMembers($player, $clan, $args);
-			case 'slogan': return $this->onSetSlogan($player, $clan, $args); 
+			case 'slogan': return $this->onSetSlogan($player, $clan, $args);
 			default:
 				$player->message(Shadowhelp::getHelp($player, 'clan_manage'));
 				return false;

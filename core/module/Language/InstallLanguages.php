@@ -65,7 +65,7 @@ final class InstallLanguages
 			if (false === $lang->saveOption($s, true)) {
 				GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__), true, true);
 			}
-		}	
+		}
 		return '';
 	}
 }

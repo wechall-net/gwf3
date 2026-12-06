@@ -24,7 +24,7 @@ final class Shadowcmd_give extends Shadowcmd
 			$player->msg('1061');
 // 			$player->message('Funny. You give something to yourself. Problem?');
 			return false;
-		}			
+		}
 
 		return self::giveItem($player, $target, $args[1], (isset($args[2])?intval($args[2],10):1) );
 	}

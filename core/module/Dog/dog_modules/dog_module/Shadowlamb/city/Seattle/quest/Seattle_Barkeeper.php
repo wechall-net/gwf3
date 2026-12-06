@@ -1,7 +1,7 @@
 <?php
 final class Quest_Seattle_Barkeeper extends SR_Quest
 {
-	public function getNeededAmount() { return 20; } 
+	public function getNeededAmount() { return 20; }
 
 // 	public function getQuestName() { return 'TheParty'; }
 // 	public function getQuestDescription() { return sprintf('Invite %s/%s Citizens to the Deckers party, then return to the pub and talk with the barkeeper.', $this->getAmount(), $this->getNeededAmount()); }

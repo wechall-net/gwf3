@@ -64,7 +64,7 @@ function blightVuln(WC_Challenge $chall, $password, $attempt)
 	$db = blightDB();
 	$sessid = GWF_Session::getSessSID();
 	$query = "SELECT 1 FROM (SELECT password FROM blight WHERE sessid=$sessid) b WHERE password='$password'";
-	return $db->queryFirst($query) ? 
+	return $db->queryFirst($query) ?
 		$chall->lang('mawekl_blinds_you', array($attempt)) :
 		$chall->lang('mawekl_blinds_you', array($attempt)) ;
 }

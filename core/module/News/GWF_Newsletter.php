@@ -70,7 +70,7 @@ final class GWF_Newsletter extends GDO
 		return $this->saveVar('nl_mailed_ids', $this->getVar('nl_mailed_ids').intval($newsid).':');
 	}
 
-	### 
+	###
 /*	public function getNewsletterRow($user)
 	{
 		if (false === ($nl = self::table(__CLASS__)->getRow($user))) {
@@ -114,10 +114,10 @@ final class GWF_Newsletter extends GDO
 		switch ((int) $type)
 		{
 			case self::WANT_HTML:
-			case self::WANT_TEXT: 
+			case self::WANT_TEXT:
 				return false;
 			case 0:
-			default: 
+			default:
 				return $module->lang('err_type');
 		}
 	}

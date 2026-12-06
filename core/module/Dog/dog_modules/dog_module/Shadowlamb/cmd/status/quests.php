@@ -28,7 +28,7 @@ final class Shadowcmd_quests extends Shadowcmd
 		{
 			case 'miss': case 'missing':
 				return self::displayMissing($player, $quests, $args);
-			case 'open': 
+			case 'open':
 			case 'deny':
 			case 'done':
 			case 'fail':

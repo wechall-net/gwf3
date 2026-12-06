@@ -91,7 +91,7 @@ final class WeChall_GraphSite extends GWF_Method
 		}
 
 		$dateformat = "M.y";
-		$datemargin = strlen(date($dateformat)) * 11; 
+		$datemargin = strlen(date($dateformat)) * 11;
 
 		//define the graph
 		$graph = new Graph($this->module->cfgGraphWidth(), $this->module->cfgGraphHeight());

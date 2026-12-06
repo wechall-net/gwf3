@@ -21,7 +21,7 @@ $lang = array(
 			'<p>L\'objectif est de créer un classement général pour les challengers.</p>'.
 			'<p>Nous souhaitons aussi donner un aperçu des sites de challenges populaires, et encourager les challengers à les essayer.<p><p>'.
 			'<p>Derrière tout ça, WeChall est "my coding playground" :)</p>',
-		'Kender' => 
+		'Kender' =>
 			'<p>Bon, j\'avais ce serveur dans un datacenter qui ne faisait pas grand chose.. :)</p>'.
 			'<p>Et simplement comme de nombreuses personnes, j\'avais pensé à créer un site de statistiques inter-sites-de-challenges.</p>'.
 			'<p>J\'espère que nous pourrons entraîner d\'autres personnes à apprécier les sites de challenges, et fournir un point de départ pour les personnes n\'ayant jamais essayé.</p>',

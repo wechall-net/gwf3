@@ -75,11 +75,11 @@ final class GWF_IP6
 
 		switch ($type)
 		{
-			case self::INT_32: return $is4 ? self::ip4ToInt32($ip) : 0; 
-			case self::UINT_32: return $is4 ? self::ip4ToUInt32($ip) : 0; 
-			case self::HASH_32_1: return $is4 ? self::ip4ToInt32($ip) : self::ip6ToInt32($ip); 
-			case self::HASH_32_2: return $is4 ? self::ip4ToInt32Hash($ip, true) : self::ip6ToInt32Hash($ip, true); 
-			case self::HASH_32_3: return $is4 ? self::ip4ToInt32Hash($ip, false) : self::ip6ToInt32Hash($ip, false); 
+			case self::INT_32: return $is4 ? self::ip4ToInt32($ip) : 0;
+			case self::UINT_32: return $is4 ? self::ip4ToUInt32($ip) : 0;
+			case self::HASH_32_1: return $is4 ? self::ip4ToInt32($ip) : self::ip6ToInt32($ip);
+			case self::HASH_32_2: return $is4 ? self::ip4ToInt32Hash($ip, true) : self::ip6ToInt32Hash($ip, true);
+			case self::HASH_32_3: return $is4 ? self::ip4ToInt32Hash($ip, false) : self::ip6ToInt32Hash($ip, false);
 			case self::HASH_64: return $is4 ? self::ip4ToInt64Hash($ip) : self::ip6ToInt64Hash($ip);
 			case self::HEX_32_128: return $is4 ? self::ip4ToHex128($ip, true) : self::ip6ToHex128($ip, true);
 			case self::HEX_128: return $is4 ? self::ip4ToHex128($ip, false) : self::ip6ToHex128($ip, false);
@@ -194,8 +194,8 @@ final class GWF_IP6
 			case self::INT_32:
 			case self::HASH_32_1:
 			case self::HASH_32_2:
-			case self::HASH_32_3: 
-			case self::BIN_128: 
+			case self::HASH_32_3:
+			case self::BIN_128:
 //				return GDO::CHAR|GDO::ASCII|GDO::CASE_S|$gdo_flags;
 				return GDO::CHAR|GDO::BINARY|$gdo_flags;
 
@@ -209,7 +209,7 @@ final class GWF_IP6
 				return GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|$gdo_flags;
 
 			case self::UA_HASH:
-				return GDO::TOKEN|$gdo_flags; 
+				return GDO::TOKEN|$gdo_flags;
 
 			default: echo GWF_HTML::err('ERR_PARAMETER', array(__FILE__, __LINE__, 'type')); return false;
 		}

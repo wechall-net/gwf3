@@ -49,7 +49,7 @@ final class Slaytags_EditSong extends GWF_Method
 		return new GWF_Form($this, $data);
 	}
 
-// 	private function 
+// 	private function
 
 	private function onEdit(Slay_Song $song)
 	{

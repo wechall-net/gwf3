@@ -9,7 +9,7 @@ $plugin = Dog::getPlugin();
 
 // $plugin->reply(implode(' ', $plugin->argv()));
 // $user = Dog::getUser();
-// if ($user->isLoggedIn() && ($user->getName() === 'gizmore')) 
+// if ($user->isLoggedIn() && ($user->getName() === 'gizmore'))
 // {
 // 	exec(implode(' ', $plugin->argv()), $output);
 // 	foreach ($output as $line)

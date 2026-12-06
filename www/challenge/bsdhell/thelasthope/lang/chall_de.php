@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'Die letzte Hoffnung',
-	'info' => 
+	'info' =>
 		'Wir sind auf der Spur von Terroristen, die ein VPN für kriminelle Aktivitäten nutzen.<br/>'.PHP_EOL.
 		'Leider sind alle ihre VPN-Server verschlüsselt und mitgeloggt wird natürlich auch nichts.<br/>'.PHP_EOL.
 		'Wir haben beschlossen, den Computer von einem Ihrer Admins zu beschlagnahmen, aber leider gibt auch dieser nicht viele Informationen preis.<br/>'.PHP_EOL.

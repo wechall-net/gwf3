@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'Deine Aufgabe...',
-	'info' => 
+	'info' =>
 		'Ist diese Zeile Code zu reparieren, welche eine XSS Schwachstelle enthält:'.PHP_EOL.
 		'[code=PHP title=htmlspecialchars.php]%1$s[/code]'.PHP_EOL.
 		'[url=%2$s]Common::getPost[/url] gibt nur einen string aus den [url=%3$s]$_POST Variablen[/url] zurück, und wendet [url=%4$s]stripslashes()[/url] darauf an, falls [url=%5$s]magic_quotes_gpc()[/url] aktiviert ist.'.PHP_EOL.

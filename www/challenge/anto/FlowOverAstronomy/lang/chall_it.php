@@ -11,7 +11,7 @@ $lang = array(
 		'Per esempio, il charset esadecimale maiuscolo è 0123456789ABCDEF. I vari charset differenziano maiuscole e minuscole.<br/>'.
 		'Base N significa che la base usa i primi N caratteri del charset.<br/>',
 
-	'problem' => 
+	'problem' =>
 		'Charset: %1$s<br/> '.
 		'Base dell\'input: %2$s<br/>'.
 		'Base della soluzione: %3$s<br/>'.

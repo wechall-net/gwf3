@@ -11,7 +11,7 @@ final class Amerindian extends SR_City
 //		$this->onEventWallet($party);
 //		return false;
 //	}
-//	
+//
 //	public function onEventWallet(SR_Party $party)
 //	{
 //		foreach ($party->getMembers() as $member)

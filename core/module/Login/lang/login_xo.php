@@ -16,20 +16,20 @@ $lang = array(
 	'err_login2' => 'あなたは間違った秘密を入力しました。アカウントが%s時間ブロックされる前に、あなたは今%s回の試行を持っています。',
 	'err_blocked' => '%s分に再度データを転送することができます。',
 
-	'welcome' => 
+	'welcome' =>
 		'%s こんにちは。'.GWF_JP_SITENAME.'にようこそ<br/><br/>'.
 		'Wir hoffen, dass Sie unsere Seite mögen und Spaß beim Browsen haben.<br/>'.
-		'Falls Sie Fragen haben, zögern Sie nicht, uns zu kontaktieren.', 
+		'Falls Sie Fragen haben, zögern Sie nicht, uns zu kontaktieren.',
 
-	'welcome_back' => 
+	'welcome_back' =>
 		'Willkommen zurück auf '.GWF_SITENAME.', %s.<br/><br/>'.
-		'Ihre letzte Aktivität war am %s von dieser IP-Addresse: %s.', 
+		'Ihre letzte Aktivität war am %s von dieser IP-Addresse: %s.',
 
 	'logout_info' => 'Sie sind nun ausgeloggt.',
 
 	# Admin Config
-	'cfg_captcha' => 'Captcha benutzen?',	
-	'cfg_max_tries' => 'Max Versuche in',	
+	'cfg_captcha' => 'Captcha benutzen?',
+	'cfg_max_tries' => 'Max Versuche in',
 	'cfg_try_exceed' => 'dieser Zeitspanne',
 
 	'info_no_cookie' => 'Ihr Browser unterstützt keine cookies, oder erlaubt diese nicht. Zum einloggen werden diese aber benötigt.',

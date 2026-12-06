@@ -10,7 +10,7 @@ final class Item_Hellebard extends SR_Axe
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 5.0, 
+			'attack' => 5.0,
 			'min_dmg' => 3.0,
 			'max_dmg' => 14.0,
 		);

@@ -52,7 +52,7 @@ abstract class SR_Location
 	public function isExitAllowedParty(SR_Party $party) { foreach ($party->getMembers() as $m) { if (!($this->isExitAllowed($m))) return false; } return true; }
 	public function getLeaderCommands(SR_Player $player) { return $this->isExitAllowedParty($player->getParty()) ? array('hunt','exit','goto','explore') : array(); }
 	public function getOpenHour() { return 0; }
-	public function getOpenMin() { return 0; } 
+	public function getOpenMin() { return 0; }
 	public function getOpenHours() { return 24; }
 	public function getOpenMins() { return 0; }
 	public function checkOpenTimes(SR_Player $player)

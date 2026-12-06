@@ -81,8 +81,8 @@ $lang = array(
 	'th_postcount' => 'Üzenetek',
 	'th_title' => 'Cím',
 	'th_message' => 'Üzenet',
-	'th_descr' => 'Leírás',	
-	'th_thread_allowed' => 'Beszélgetések engedélyezve',	
+	'th_descr' => 'Leírás',
+	'th_thread_allowed' => 'Beszélgetések engedélyezve',
 	'th_locked' => 'Zárolva',
 	'th_smileys' => 'Szmájlik tiltása',
 	'th_bbcode' => 'BBcode tiltása',
@@ -136,8 +136,8 @@ $lang = array(
 	'subscr_all' => 'Összes beszélgetés',
 
 	# Config
-	'cfg_guest_posts' => 'Vendég üzenetek engedélyezése',	
-	'cfg_max_descr_len' => 'Maximális leírás hosszúság',	
+	'cfg_guest_posts' => 'Vendég üzenetek engedélyezése',
+	'cfg_max_descr_len' => 'Maximális leírás hosszúság',
 	'cfg_max_message_len' => 'Maximális üzenet hosszúság',
 	'cfg_max_sig_len' => 'Maximális aláírás hosszúság',
 	'cfg_max_title_len' => 'Maximális cím hosszúság',
@@ -151,11 +151,11 @@ $lang = array(
 	'cfg_mod_sender' => 'Moderáló e-mail küldő',
 	'cfg_mod_receiver' => 'Moderáló e-mail fogadó',
 	'cfg_unread' => 'Olvasatlan beszélgetések engedélyezése',
-	'cfg_gtranslate' => 'Google fordító engedélyezése',	
+	'cfg_gtranslate' => 'Google fordító engedélyezése',
 	'cfg_thanks' => 'Köszönetek engedélyezése',
 	'cfg_uploads' => 'Feltöltések engedélyezése',
 	'cfg_votes' => 'Szavazás engedélyezése',
-	'cfg_mail_microsleep' => 'EMail Microalvás :/ .. ???',	
+	'cfg_mail_microsleep' => 'EMail Microalvás :/ .. ???',
 	'cfg_subscr_sender' => 'EMail előfizetés küldő',
 
 	# show_thread.php
@@ -198,7 +198,7 @@ $lang = array(
 
 	# New Post EMail
 	'submail_subj' => GWF_SITENAME.': Új üzenet: "%s" by %s in %s',
-	'submail_body' => 
+	'submail_body' =>
 		'Kedves %s'.PHP_EOL.
 		PHP_EOL.
 		'%s darab új üzenet van a '.GWF_SITENAME.' fórumában'.PHP_EOL.

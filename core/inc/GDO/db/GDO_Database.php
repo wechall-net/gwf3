@@ -14,7 +14,7 @@ abstract class GDO_Database
 	#############
 	### Debug ###
 	#############
-	const DEBUG = 0; # very verbose log 
+	const DEBUG = 0; # very verbose log
 	const DEBUG_PATH = 'db_query';
 
 	protected $queries_writes = 0;
@@ -54,7 +54,7 @@ abstract class GDO_Database
 	public abstract function disconnect();
 	public abstract function setCharset($charset);
 	public abstract function useDatabase($db);
-	public abstract function setupConnection(); 
+	public abstract function setupConnection();
 
 	public abstract function transactionStart();
 	public abstract function transactionEnd();
@@ -171,7 +171,7 @@ abstract class GDO_Database
 		{
 			return false;
 		}
-		$this->free($result); 
+		$this->free($result);
 		return $row;
 	}
 

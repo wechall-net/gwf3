@@ -162,7 +162,7 @@ foreach ($tVars['threads'] as $t) { $t instanceof GWF_ForumThread;
 		<td class="gwf_num"><a href="<?php echo $href_lp; ?>"><?php echo $t->getVar('thread_votes_up'); ?></a></td>
 		<td class="gwf_num"><a href="<?php echo $href_lp; ?>"><?php echo $t->getVar('thread_viewcount'); ?></a></td>
 <?php echo GWF_Table::rowEnd(); } ?>
-<?php 
+<?php
 echo GWF_Table::end();
 echo $tVars['pagemenu_threads'];
 }

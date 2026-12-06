@@ -102,7 +102,7 @@ $lang = array(
 
 	# Welcome PM
 	'wpm_title' => 'Bienvenido/a a '.GWF_SITENAME,
-	'wpm_message' => 
+	'wpm_message' =>
 		'Estimado/a %s'.PHP_EOL.
 		PHP_EOL.
 		'Bienvenido/a a '.GWF_SITENAME.''.PHP_EOL.
@@ -158,7 +158,7 @@ $lang = array(
 	'btn_new_folder' => 'Nueva carpeta',
 
     # v2.02
-	'msg_mail_sent' => 'Un correo ha sido enviado a %s con su mensaje original.',		
+	'msg_mail_sent' => 'Un correo ha sido enviado a %s con su mensaje original.',
 
 	# v2.03 SEO
 	'pt_pm' => 'PM ',

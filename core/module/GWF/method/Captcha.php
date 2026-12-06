@@ -13,7 +13,7 @@ class GWF_Captcha extends GWF_Method
 			'RewriteRule ^Captcha/([^/]+)$ index.php?mo=GWF&me=Captcha&chars=$1'.PHP_EOL;
 	}
 
-	public function execute() 
+	public function execute()
 	{
 		# Don't store this url.
 		GWF3::setConfig('store_last_url', false);

@@ -42,7 +42,7 @@ final class Module_WeChall extends GWF_Module
 	public function cfgChallTags() { return GWF_Settings::getSetting('WC_CHALL_CLOUD', ''); }
 	public function cfgMaxSitenameLen() { return $this->getModuleVar('wc_sitename_len', 32); }
 	public function cfgJPGraphDir() { return $this->getModuleVar('wc_jpgraph', '/data/tools/code/JPGraph/jpgraph-3.0.7/src/'); }
-	public function cfgGraphWidth() { return $this->getModuleVar('wc_graph_w', 640); } 
+	public function cfgGraphWidth() { return $this->getModuleVar('wc_graph_w', 640); }
 	public function cfgGraphHeight() { return $this->getModuleVar('wc_graph_h', 480); }
 	public function cfgLastPlayersTime() { return $this->getModuleVar('wc_lpt', GWF_Time::ONE_DAY*14); }
 	public function cfgWarboxURL() { return $this->getModuleVar('wc_warbox_url', 'warbox.wechall.net'); }
@@ -64,7 +64,7 @@ final class Module_WeChall extends GWF_Module
 	##################
 	### GWF_Module ###
 	##################
-//	public function getDependencies() { return array('Forum'=>1.00, 'Votes'=>1.00); } 
+//	public function getDependencies() { return array('Forum'=>1.00, 'Votes'=>1.00); }
 	public function getAdminSectionURL() { return $this->getMethodURL('Admin'); }
 	public function getDefaultPriority() { return 60; } # 50 is default
 	public function getVersion() { return 5.07; }
@@ -644,7 +644,7 @@ final class Module_WeChall extends GWF_Module
 //		$sites = GWF_TABLE_PREFIX.'wc_site';
 ////		$time = GWF_Time::getTimeWeekStart();
 //		$today = GWF_Time::getDate(GWF_Date::LEN_DAY);
-//		$query = 
+//		$query =
 //			"SELECT user_name, site_name, regat_solved ".
 //			"FROM $regat ".
 //			"LEFT JOIN $users ON user_id=regat_uid ".

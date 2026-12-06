@@ -1,4 +1,4 @@
-<?php 
+<?php
 require_once 'Dog_Includes.php';
 /**
  * Dog log wrapper.

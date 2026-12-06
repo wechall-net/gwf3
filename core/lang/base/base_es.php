@@ -76,7 +76,7 @@ $lang = array(
 	'ago_s' => 'hace %s segundos',
 	'ago_m' => 'hace %s minutos',
 	'ago_h' => 'hace %s horas',
-	'ago_d' => 'hace %s días', 
+	'ago_d' => 'hace %s días',
 
 	###
 	### TODO: GWF_DateFormat, is problematic, because en != en [us/gb]
@@ -105,12 +105,12 @@ $lang = array(
 	),
 
 	# GWF_Form
-	'th_captcha1' => '<a href="http://es.wikipedia.org/wiki/Captcha">Captcha</a>', # Click en la imagen para recargar.', 
+	'th_captcha1' => '<a href="http://es.wikipedia.org/wiki/Captcha">Captcha</a>', # Click en la imagen para recargar.',
 	'th_captcha2' => 'Escriba las 5 letras de la imagen Captcha',
 	'tt_password' => 'Las contraseñas deben tener al menos 8 carácteres de longitud.',
 	'tt_captcha1' => 'Clic en la imagen Captcha para obtener una nueva.',
 	'tt_captcha2' => 'Redigite la imagen para probar que es humano.',
-	# GWF_Category 
+	# GWF_Category
 	'no_category' => 'Todas las categorías',
 	'sel_category' => 'Seleccione categoría',
 	# GWF_Language
@@ -126,9 +126,9 @@ $lang = array(
 	'gender_no_gender' => 'Sexo desconocido',
 	# GWF_User#avatar
 	'alt_avatar' => 'Ávatar de %s',
-	# GWF_Group 
+	# GWF_Group
 	'sel_group' => 'Seleccione grupo de usuario',
-	# Date select 
+	# Date select
 	'sel_year' => 'Seleccione año',
 	'sel_month' => 'Seleccione mes',
 	'sel_day' => 'Seleccione día',

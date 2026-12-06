@@ -10,7 +10,7 @@ final class Item_Pike extends SR_MeleeWeapon
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 6.0, 
+			'attack' => 6.0,
 			'min_dmg' => 3.5,
 			'max_dmg' => 7.0,
 		);

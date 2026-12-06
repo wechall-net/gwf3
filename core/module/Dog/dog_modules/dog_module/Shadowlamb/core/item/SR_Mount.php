@@ -2,7 +2,7 @@
 abstract class SR_Mount extends SR_Equipment
 {
 	# Times to hijack a mount, if time elapsed we roll a dice.
-	const HIJACK_TIME_MIN = 140; 
+	const HIJACK_TIME_MIN = 140;
 	const HIJACK_TIME_MAX = 900;
 	const HIJACK_TIME_MAXLVL = 50; # And the level is a percentage in between like 1/50*900.
 	const HIJACK_TIME_BONUS = 20; # - 20 sec rand.
@@ -24,7 +24,7 @@ abstract class SR_Mount extends SR_Equipment
 		}
 		$mods = $this->getItemModifiersA($owner);
 		return isset($mods['transport']) ? $mods['transport'] * 1000 : 0;
-	} 
+	}
 	public function getMountPassengers() { return 1; }  # How much passengers for reducing goto timer
 
 	# Lock level against lockpickers
@@ -124,7 +124,7 @@ abstract class SR_Mount extends SR_Equipment
 			$weight = $this->calcMountWeight($player);
 			return sprintf('%s/%s', Shadowfunc::displayWeight($weight), Shadowfunc::displayWeight($max));
 		}
-		else 
+		else
 		{
 			return sprintf('%s', Shadowfunc::displayWeight($max));
 		}

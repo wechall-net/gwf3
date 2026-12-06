@@ -3,7 +3,7 @@
 <span class="t" style="">
 <span class="ssy800v_R ssy_st_out3">
 	<span class="ssy_small_softbox">
-	<?php 
+	<?php
 /*	foreach ($tLang->lang('soft_1_3') as $txt)
 	{
 		echo sprintf('<a href="#">%s</a>', $txt);

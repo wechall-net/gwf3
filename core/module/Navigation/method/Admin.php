@@ -9,7 +9,7 @@ class Navigation_Admin extends GWF_Method
 
 	public function getUserGroups() { return array('admin', 'staff'); }
 
-	public function getHTAccess() 
+	public function getHTAccess()
 	{
 		$back  = 'RewriteRule ^navigation/admin/?$ index.php?mo=Navigation&me=Admin'.PHP_EOL;
 		$back .= 'RewriteRule ^navigation/admin/(?:new|add)/?$ index.php?mo=Navigation&me=Edit&action=new'.PHP_EOL;

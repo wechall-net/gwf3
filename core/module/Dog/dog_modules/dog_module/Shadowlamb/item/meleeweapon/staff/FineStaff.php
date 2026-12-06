@@ -10,7 +10,7 @@ final class Item_FineStaff extends SR_MeleeWeapon
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 7.5, 
+			'attack' => 7.5,
 			'min_dmg' => 1.0,
 			'max_dmg' => 9.0,
 			'max_mp' => 9.0,

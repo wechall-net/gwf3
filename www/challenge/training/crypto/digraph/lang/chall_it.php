@@ -9,7 +9,7 @@ $lang = array(
 		'<br/>'.PHP_EOL.
 		'Buona fortuna!',
 
-	'plaintext' => 
+	'plaintext' =>
 		'Congratulazioni. Hai decrittato questo messaggio con successo. Tutt\'altro che difficile, no? Bene, buon lavoro. Qualcosa mi dice che ti serve questa stringa: %1$s.',
 );
 ?>           

@@ -22,11 +22,11 @@ final class Payment_Staff extends GWF_Method
 
 	private function getTable()
 	{
-		$orders = GDO::table('GWF_Order'); 
+		$orders = GDO::table('GWF_Order');
 		$paid = GWF_Order::PAID;
 		$exec = GWF_Order::PROCESSED;
 		$o = Common::getGet('o') !== false;
-		$op = $o ? '!=' : '='; 
+		$op = $o ? '!=' : '=';
 		$op2 = $o ? 'AND' : 'OR';
 		$conditions = "(order_status$op'$paid' $op2 order_status$op'$exec')";
 		$bit = $o ? 'o' : 't';

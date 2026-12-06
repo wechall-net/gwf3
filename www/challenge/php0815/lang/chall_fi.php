@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'PHP 0815 Haaste',
-	'info' => 
+	'info' =>
 		'Minulla on <a href="%1$s">tämä skripti</a> ja sen alttiita SQL Injection.<br/>Sinun tehtäväsi on tarjota minulle korjata.<br/>'.
 		'Ratkaisu on vahvistaa vähällä vaivalla (Lyhin tapa korjata jossain logiikka asema), ja taata kirjoitus ei vielä toimi.<br/>'.
 		'Jos luulet<i>&quot;urldecode()&quot;</i> korjaa komentosarjan voit yksinkertaisesti kirjoittaa sen ratkaisu.<br/>'.

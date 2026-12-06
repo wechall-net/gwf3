@@ -34,6 +34,6 @@ echo GWF_Table::start();
 <?php echo GWF_Table::rowEnd(); ?>
 <?php } ?>
 <?php echo GWF_Table::end(); ?>
-<?php 
+<?php
 echo $tVars['page_menu'];
 ?>

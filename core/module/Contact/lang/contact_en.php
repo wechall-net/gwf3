@@ -14,7 +14,7 @@ $lang = array(
 	'btn_contact' => 'Send us Mail',
 
 	'mail_subj' => GWF_SITENAME.': New Contact Mail',
-	'mail_body' => 
+	'mail_body' =>
 		'A new Email has been sent by the contact form.<br/>'.PHP_EOL.
 		'From: %s<br/>'.PHP_EOL.
 		'Message:<br/>'.PHP_EOL.
@@ -27,7 +27,7 @@ $lang = array(
 	'err_message' => 'Your message is too short or too long.',
 
 	# Admin Config
-	'cfg_captcha' => 'Use Captcha',	
+	'cfg_captcha' => 'Use Captcha',
 	'cfg_email' => 'Send Messages to (email)',
 	'cfg_icq' => 'ICQ Contact data',
 	'cfg_skype' => 'Skype contact data',
@@ -40,7 +40,7 @@ $lang = array(
 	'err_no_mail' => 'This user does not want to receive email.',
 	'msg_mailed' => 'An email has been sent to %s.',
 	'mail_subj_mail' => GWF_SITENAME.': EMail from %s',
-	'mail_subj_body' => 
+	'mail_subj_body' =>
 		'Hello %s'.PHP_EOL.
 		PHP_EOL.
 		'There has been an email sent to you from %s by the '.GWF_SITENAME.' website:'.PHP_EOL.

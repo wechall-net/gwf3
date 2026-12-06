@@ -23,5 +23,5 @@ final class Quest_Redmond_AresDwarf_I extends SR_Quest
 			$quest2->onSolveDuo($player);
 		}
 	}
-} 
+}
 ?>

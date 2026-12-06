@@ -1,6 +1,6 @@
 <p><?php echo $tLang->lang('pi_trashcan'); ?></p>
 <?php echo $tVars['pagemenu']; ?>
-<?php 
+<?php
 $headers = array(
 	array($tLang->lang('th_pm_options&1'), 'options&1', 'DESC'),
 	array($tLang->lang('th_pm_date'), 'pm_date', 'DESC'),

@@ -35,7 +35,7 @@ if (isset($login))
 		$chall->onChallengeSolved(GWF_Session::getUserID());
 	}
 }
-else 
+else
 {
 ?>
 <form action="globals.php" method="post">

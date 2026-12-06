@@ -59,7 +59,7 @@ final class GWF_LangSelect
 	public static function validate_langid($langid, $allow_zero=false, $bitmask=self::TYPE_ALL)
 	{
 		return self::isValidLanguage($langid, $allow_zero, $bitmask) ? false : GWF_HTML::lang('ERR_UNKNOWN_LANGUAGE');
-	}	
+	}
 
 	public static function isValidLanguage($langid, $allow_zero=false, $bitmask=self::TYPE_ALL)
 	{

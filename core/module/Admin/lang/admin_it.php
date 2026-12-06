@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	# Admin Config
-	'cfg_users_per_page' => 'Utenti per Pagina',	
+	'cfg_users_per_page' => 'Utenti per Pagina',
 	'cfg_super_hash' => 'Password extra per il modulo Admin',
 	'cfg_super_time' => 'Tempo per cui la password extra resta valida',
 

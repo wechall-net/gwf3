@@ -5,7 +5,7 @@ $lang = array(
 	'fi_add_ban' => 'Advertir o vetar a un usuario. Para vetar, marque la casilla vetar, y elija veto permanente o la fecha de finalización.',
 
 	# Table Headers
-	'th_user_name' => 'Nombre de usuario',		
+	'th_user_name' => 'Nombre de usuario',
 	'th_ban_msg' => 'Mensaje',
 	'th_ban_ends' => 'Finalización',
 	'th_ban_perm' => 'Permanente',

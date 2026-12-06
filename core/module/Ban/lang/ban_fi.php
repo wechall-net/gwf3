@@ -5,7 +5,7 @@ $lang = array(
 	'fi_add_ban' => ' Anna käyttäjälle Varoitus tai kielto. Jotta voit antaa kiellon, laita ruksi laatikkoon, voit myös valita pysyvän tai tiettyyn ajankohtaan loppuvan kiellon.',
 
 	# Table Headers
-	'th_user_name' => 'Käyttäjänimi',		
+	'th_user_name' => 'Käyttäjänimi',
 	'th_ban_msg' => 'Viesti',
 	'th_ban_ends' => 'Loppuu',
 	'th_ban_perm' => 'Pysyvä',

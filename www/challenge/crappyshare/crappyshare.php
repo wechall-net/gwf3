@@ -137,7 +137,7 @@
 				<div id="box_top"></div>
 				<div id="box_mid">
 					<div id="box_content">
-					<?php 
+					<?php
 					# File Upload
 					if (isset($_FILES['file']) && is_array($_FILES['file']) && $_FILES['file']['size'] > 0)
 					{

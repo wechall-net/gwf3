@@ -93,7 +93,7 @@ final class GWF_WeChallInstall
 		{
 			if (is_dir($path) && is_writable($path)) {
 				continue;
-			}			
+			}
 			if (false === mkdir($path, GWF_CHMOD)) {
 				return GWF_HTML::err('ERR_WRITE_FILE', array($path));
 			}

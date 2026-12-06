@@ -52,7 +52,7 @@ final class Spell_vulcano extends SR_OffensiveSpell
 			echo "!! Vulcano hits=$hits, Distance=$d";
 
 			$min = 1.00 + $level*1.0; # Min damage is quite low
-			$max = $min + $level + $hits*1.2; # The max damage is min + hits 
+			$max = $min + $level + $hits*1.2; # The max damage is min + hits
 
 			$dmg = Shadowfunc::diceFloat($min, $max);
 			$dmg /= ($d/SR_Party::X_COORD_INC)*1.20; # Apply area reduction

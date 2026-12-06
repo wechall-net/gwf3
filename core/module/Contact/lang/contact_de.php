@@ -14,7 +14,7 @@ $lang = array(
 	'btn_contact' => 'Absenden',
 
 	'mail_subj' => GWF_SITENAME.': Neue Kontakt Nachricht',
-	'mail_body' => 
+	'mail_body' =>
 		'Eine neue E-Mail wurde durch das Kontakt-Formular gesendet.<br/>'.PHP_EOL.
 		'Sender: %s<br/>'.PHP_EOL.
 		'Nachricht:<br/>'.PHP_EOL.
@@ -40,7 +40,7 @@ $lang = array(
 	'err_no_mail' => 'Dieser Benutzer möchte keine E-Mails empfangen.',
 	'msg_mailed' => 'Eine E-Mail wurde an %s gesendet.',
 	'mail_subj_mail' => GWF_SITENAME.': E-Mail von %s',
-	'mail_subj_body' => 
+	'mail_subj_body' =>
 		'Hallo %s'.PHP_EOL.
 		PHP_EOL.
 		'Ihnen wurde eine E-Mail von %s über die '.GWF_SITENAME.' Webseite zugesandt:'.PHP_EOL.

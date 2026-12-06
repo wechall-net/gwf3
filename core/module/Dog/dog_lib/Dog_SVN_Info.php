@@ -25,8 +25,8 @@ function dog_svn_info($key, $repo, $user='', $pass='', $displayurl='', $channels
 	foreach ($svnlog as $entry)
 	{
 		$msg = sprintf('[%s] New revision %s by %s: %s',
-				$keyshort, 
-				$entry['version-name'], 
+				$keyshort,
+				$entry['version-name'],
 				$entry['creator-displayname'],
 				html_entity_decode($entry['comment'])
 			);

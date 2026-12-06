@@ -16,7 +16,7 @@ final class Item_AlchemicPotion extends SR_Usable
 		$alc = $player->get('alchemy');
 
 		# 10 - 80 percent randomness
-		$randomness = (100 - ($wi + $alc*2 + $in + $ma)); 
+		$randomness = (100 - ($wi + $alc*2 + $in + $ma));
 		$randomness = Common::clamp($randomness, 10, 80);
 		$randomness = Shadowfunc::diceFloat(10, $randomness) * 0.01;
 

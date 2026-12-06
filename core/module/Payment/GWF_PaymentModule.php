@@ -39,8 +39,8 @@ abstract class GWF_PaymentModule extends GWF_Module
 //		}
 //		self::registerPaymentModule($this);
 //	}
-//	
-//	
+//
+//
 //	public function onRequest()
 //	{
 //		require_once 'GWF_Order.php';

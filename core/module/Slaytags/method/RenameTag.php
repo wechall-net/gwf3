@@ -65,7 +65,7 @@ final class Slaytags_RenameTag extends GWF_Method
 		}
 
 		return false;
-	} 
+	}
 
 	public function validate_tag_new($m, $arg)
 	{

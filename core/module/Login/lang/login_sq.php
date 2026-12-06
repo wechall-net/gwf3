@@ -14,20 +14,20 @@ $lang = array(
 	'err_login2' => 'Falsches Passwort. Keni %s Përpjekjet para llogari për %s do të bllokohet.',
 	'err_blocked' => 'Ju lutem prisni %s përpara se të provoni përsëri.',
 
-	'welcome' => 
+	'welcome' =>
 		'Mirë se vini në'.GWF_SITENAME.', %s.<br/><br/>'.
 		'Ne shpresojmë që ju si faqen tonë dhe të argëtohen ndërsa në shfletim.<br/>'.
-		'Nëse keni pyetje, ju lutem mos hezitoni të na kontaktoni.', 
+		'Nëse keni pyetje, ju lutem mos hezitoni të na kontaktoni.',
 
-	'welcome_back' => 
+	'welcome_back' =>
 		'Mirë se vini përsëri në'.GWF_SITENAME.', %s.<br/><br/>'.
-		'Aktiviteti i saj e fundit ishte më %s nga kjo IP Address: %s.', 
+		'Aktiviteti i saj e fundit ishte më %s nga kjo IP Address: %s.',
 
 	'logout_info' => 'Ju tani janë jashtë.',
 
 	# Admin Config
-	'cfg_captcha' => 'përdorim Captcha?',	
-	'cfg_max_tries' => 'gjykimet maximale ne',	
+	'cfg_captcha' => 'përdorim Captcha?',
+	'cfg_max_tries' => 'gjykimet maximale ne',
 	'cfg_try_exceed' => 'kësaj kohe',
 
 	'info_no_cookie' => 'Shfletuesi juaj nuk e përkrah cookie-t, ose nuk është i lejuar ato. Për të kyçeni këto janë të nevojshme, megjithatë.',

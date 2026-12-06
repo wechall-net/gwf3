@@ -64,7 +64,7 @@ final class GWF_Random
 		# Take 4 bytes and unpack to a signed int
 		$n = unpack('L', substr($BUFFER, 0, 4));
 		# thx to dloser we convert to unsigned on 32 bit arch
-		$n = PHP_INT_SIZE === 4 ? $n[1] + 2147483648 : $n[1]; 
+		$n = PHP_INT_SIZE === 4 ? $n[1] + 2147483648 : $n[1];
 
 		# Eat from random buffer
 		$BUFFER = substr($BUFFER, 4);

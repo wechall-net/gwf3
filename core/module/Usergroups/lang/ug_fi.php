@@ -11,7 +11,7 @@ $lang = array(
 	'mt_avatars' => GWF_SITENAME.', Avatari, Galleria',
 	'md_avatars' => 'Käyttäjän avatari galleria '.GWF_SITENAME,
 
-	# Table Headers 
+	# Table Headers
 	'th_name' => 'Ryhmän nimi',
 	'th_join' => 'Kuinka liityn',
 	'th_view' => 'Näkyvyys',
@@ -99,10 +99,10 @@ $lang = array(
 	# V2.01 finish + your groups
 	'cfg_ug_menu' => 'Näytä valikossa',
 	'cfg_ug_submenu' => 'Näytä pikkuvalikossa',
-	'cfg_ug_ax' => 'Num avatareja x-axis',	
-	'cfg_ug_ay' => 'Num avatareja y-axis',	
-	'cfg_ug_grp_per_usr' => 'Max ryhmiä per käyttäjä',	
-	'cfg_ug_ipp' => 'Tietoa per sivu',	
+	'cfg_ug_ax' => 'Num avatareja x-axis',
+	'cfg_ug_ay' => 'Num avatareja y-axis',
+	'cfg_ug_grp_per_usr' => 'Max ryhmiä per käyttäjä',
+	'cfg_ug_ipp' => 'Tietoa per sivu',
 	'cfg_ug_lvl_per_grp' => 'Taso ryhmä',
 	'cfg_ug_submenugroup' => 'Nimi alivalikolle',
 
@@ -158,7 +158,7 @@ $lang = array(
 	'th_skype' => 'Skype',
 	'th_yahoo' => 'Yahoo',
 	'th_aim' => 'AIM',
-	'th_language' => 'Language',			
+	'th_language' => 'Language',
 	'th_hasmail' => 'EMail',
 	'th_haswww' => 'Website',
 	'th_gender' => 'Gender',

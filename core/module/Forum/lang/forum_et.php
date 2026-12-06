@@ -82,8 +82,8 @@ $lang = array(
 	'th_postcount' => 'Postitused',
 	'th_title' => 'Pealkiri',
 	'th_message' => 'Sõnum',
-	'th_descr' => 'Kirjeldus',	
-	'th_thread_allowed' => 'Teemad lubatud',	
+	'th_descr' => 'Kirjeldus',
+	'th_thread_allowed' => 'Teemad lubatud',
 	'th_locked' => 'Lukus',
 	'th_smileys' => 'Keela smailid',
 	'th_bbcode' => 'Keela BBCode',
@@ -137,8 +137,8 @@ $lang = array(
 	'subscr_all' => 'Kõik teemad',
 
 	# Config
-	'cfg_guest_posts' => 'Luba külalistel postitada',	
-	'cfg_max_descr_len' => 'Suurim kirjelduse pikkus',	
+	'cfg_guest_posts' => 'Luba külalistel postitada',
+	'cfg_max_descr_len' => 'Suurim kirjelduse pikkus',
 	'cfg_max_message_len' => 'Suurim sõnumi pikkus',
 	'cfg_max_sig_len' => 'Suurim signatuuri pikkus',
 	'cfg_max_title_len' => 'Suurim pealkirja pikkus',
@@ -152,11 +152,11 @@ $lang = array(
 	'cfg_mod_sender' => 'Moderaatori e-maili saatja',
 	'cfg_mod_receiver' => 'Moderaatori e-maili saaja',
 	'cfg_unread' => 'Luba lugemata teemad',
-	'cfg_gtranslate' => 'Luba Google Translate',	
+	'cfg_gtranslate' => 'Luba Google Translate',
 	'cfg_thanks' => 'Luba tänamine',
 	'cfg_uploads' => 'Luba üleslaadimine',
 	'cfg_votes' => 'Luba hääletamine',
-	'cfg_mail_microsleep' => 'EMail Microsleep :/ .. ???',	
+	'cfg_mail_microsleep' => 'EMail Microsleep :/ .. ???',
 	'cfg_subscr_sender' => 'E-maili liitumise saatja',
 
 	# show_thread.php
@@ -199,7 +199,7 @@ $lang = array(
 
 	# New Post EMail
 	'submail_subj' => GWF_SITENAME.': Uus postitus: "%s" by %s in %s',
-	'submail_body' => 
+	'submail_body' =>
 		'Lugupeetud %s'.PHP_EOL.
 		PHP_EOL.
 		'On %s uut postitust '.GWF_SITENAME.' foorumis'.PHP_EOL.

@@ -1,4 +1,4 @@
-<?php # 
+<?php #
 $lang = array(
 	'en' => array(
 		'help' => 'Usage: %CMD% <decimal numbers separated by space>. Convert decimal numbers to utf8 text. See also hex2utf.',

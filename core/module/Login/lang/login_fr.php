@@ -16,20 +16,20 @@ $lang = array(
 	'err_login2' => 'Mauvais Password. Il vous reste %s essais avant d\'être bloqué pour %s.',
 	'err_blocked' => 'Merci d\'attendre %s avant une nouvelle tentative.',
 
-	'welcome' => 
+	'welcome' =>
 		'Bienvenue sur '.GWF_SITENAME.', %s.<br/><br/>'.
 		'Nous espérons que vous appréciez notre site et que vous vous amusez en naviguant.<br/>'.
 		'Si vous avez des questions, n\'hésitez pas à nous contacter!',
 
-	'welcome_back' => 
+	'welcome_back' =>
 		'Bon retour sur '.GWF_SITENAME.', %s.<br/><br/>'.
 		'Votre dernière activité était le %s avec l\'IP: %s.',
 
 	'logout_info' => 'Vous êtes à présent déconnecté.',
 
 	# Admin Config
-	'cfg_captcha' => 'Utiliser un Captcha?',	
-	'cfg_max_tries' => 'Maximum tentatives Login',	
+	'cfg_captcha' => 'Utiliser un Captcha?',
+	'cfg_max_tries' => 'Maximum tentatives Login',
 	'cfg_try_exceed' => 'pendant cette Durée',
 
 	'info_no_cookie' => 'Votre Naviguateur ne supporte pas les cookies ou ne les accepte pas pour '.GWF_SITENAME.', mais les cookies sont nécessaires pour la connexion.',

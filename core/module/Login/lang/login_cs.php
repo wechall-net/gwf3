@@ -15,20 +15,20 @@ $lang = array(
 	'err_login2' => 'Špatné heslo. Máš ještě %s pokusů, potom ti bude zablokovaný přístup na %s.',
 	'err_blocked' => 'Před dalším pokusem je potřeba počkat %s.',
 
-	'welcome' => 
+	'welcome' =>
 		'Vítej na '.GWF_SITENAME.', %s.<br/><br/>'.
 		'Doufáme, že se ti naše stránky líbí a užíváš si jejich prohlížení.<br/>'.
 		'Pokud máš nějaké otázky, neváhej nás kontaktovat!',
 
-	'welcome_back' => 
+	'welcome_back' =>
 		'Vítej zpátky na '.GWF_SITENAME.', %s.<br/><br/>'.
 		'Tvoje poslední aktivita byla %s z této IP: %s.',
 
 	'logout_info' => 'Nyní jsi odhlášený.',
 
 	# Admin Config
-	'cfg_captcha' => 'Use Captcha?',	
-	'cfg_max_tries' => 'Maximum Login Tries',	
+	'cfg_captcha' => 'Use Captcha?',
+	'cfg_max_tries' => 'Maximum Login Tries',
 	'cfg_try_exceed' => 'within this Duration',
 
 	'info_no_cookie' => 'Tvůj prohlížeč nepodporuje cookies nebo nejsou povoleny pro '.GWF_SITENAME.', cookies jsou potřeba pro přihlášení.',

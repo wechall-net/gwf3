@@ -41,7 +41,7 @@ $lang = array(
 	'th_enabled' => 'Käytössä?',
 	'th_top_answ' => 'Parhaat vastaukset',
 
-	'th_vm_gid' => 'Rajaa ryhmälle',		
+	'th_vm_gid' => 'Rajaa ryhmälle',
 	'th_vm_level' => 'Rajaa tason perusteella',
 
 	'ft_edit' => 'Muokkaa äänestystäsi',

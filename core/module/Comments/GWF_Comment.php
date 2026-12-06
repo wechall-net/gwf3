@@ -17,7 +17,7 @@ final class GWF_Comment extends GDO
 	{
 		return array(
 			'cmt_id' => array(GDO::AUTO_INCREMENT), # comment id
-			'cmt_pid' => array(GDO::UINT, GDO::NULL), # parent comment 
+			'cmt_pid' => array(GDO::UINT, GDO::NULL), # parent comment
 			'cmt_cid' => array(GDO::UINT, GDO::NOT_NULL), # comments id
 
 			'cmt_uid' => array(GDO::OBJECT, GDO::NULL, array('GWF_User', 'cmt_uid', 'user_id')), # poster

@@ -90,7 +90,7 @@ final class Forum_EditAttach extends GWF_Method
 		{
 			if (false !== ($error = $this->unReUpload($file, $this->attach))) {
 				return $error;
-			} 
+			}
 			$prepend = $this->module->message('msg_reupload');
 		}
 

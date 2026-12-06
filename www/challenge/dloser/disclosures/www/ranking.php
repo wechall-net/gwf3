@@ -34,7 +34,7 @@ while ($user = $table->fetch($result, GDO::ARRAY_O))
 	echo GWF_Table::column($user->display('lastname'));
 	echo GWF_Table::column($user->displayRegdate(), 'gwf_date');
 	echo GWF_Table::rowEnd();
-} 
+}
 echo GWF_Table::end();
 echo $pagemenu;
 ?>

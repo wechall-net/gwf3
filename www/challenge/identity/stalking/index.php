@@ -26,7 +26,7 @@ else if (!WC_ChallSolved::hasSolved($user->getID(), $identity->getID()))
 	echo GWF_HTML::error($chall->lang('title'), $chall->lang('err_identity', [$ida]));
 }
 
-else # We can submit answers 
+else # We can submit answers
 {
 	# Did we get an anwer at all?
 	if ('' !== ($answer = Common::getPostString('answer', '')))

@@ -8,7 +8,7 @@ final class GWF_Security extends GWF_Method
 		$back = '';
 		if (false === $m->cfgAllRequests())
 		{
-			$back .= 
+			$back .=
 			'# Secure Limits'.PHP_EOL.
 			'<LimitExcept GET HEAD POST>'.PHP_EOL.
 			'  Deny from all'.PHP_EOL.

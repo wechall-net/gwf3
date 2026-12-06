@@ -20,7 +20,7 @@ $lang = array(
 			'<p>Az oldal célja, hogy egy globális ranglistát adjon a rejtvényfejtõ hacker palántáknak.</p>'.
 			'<p>Ezen kívül áttekintést adunk a népszerûbb "challenge" oldalakról, és biztatjuk a felhasználókat, hogy minél többet próbáljanak ki.</p>'.
 			'<p>Mindezek mellett, a WeChall az én kis kódolós játszóterem :)</p>',
-		'Kender' => 
+		'Kender' =>
 			'<p>Mit is mondjak, volt egy szerverem egy adatközpontban, ami nem sok mindent csinált... :)</p>'.
 			'<p>És mint ahogy mások is, nekem az a gondolatom támadt, hogy kellene csinálni egy, a "challenge" oldalakat átívelõ statisztikai oldalt.</p>'.
 			'<p>Remélem ezzel több embert tudunk rávenni, hogy örömmel oldjanak meg ilyen rejtvényeket, és egy jó kiindulási pont lehet további oldalakra, amelyeken egyenlõre nem játszol.</p>',

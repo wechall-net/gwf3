@@ -9,7 +9,7 @@ final class Harbor_Depot1 extends SR_SearchRoom
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
 
-	public function isLocked() { return true; } 
+	public function isLocked() { return true; }
 	public function getLockLevel() { return 0.0; } # 0.0-10.0
 
 	public function getSearchMaxAttemps() { return 1; }

@@ -24,7 +24,7 @@ final class GWF_Website
 	private static $_javascript_inline = '';
 	private static $_javascript_onload = '';
 
-	const NONE=0, SCREEN=1, TTY=2, TV=3, PROJECTION=4, HANDHELP=5, _PRINT=6, BRAILLE=7, AURAL=8, ALL=9; 
+	const NONE=0, SCREEN=1, TTY=2, TV=3, PROJECTION=4, HANDHELP=5, _PRINT=6, BRAILLE=7, AURAL=8, ALL=9;
 	private static $_media = array('', 'screen','tty','tv','projection','handheld','print','braille','aural','all');
 
 	public static function init()

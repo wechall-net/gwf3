@@ -46,7 +46,7 @@ if($news['newst_message'] !== NULL)
 				$more .= '<br/>'.$c->displayReplyForm();
 			}
 		}
-	} 
+	}
 	?>
 
 	<article class="gwf_newsbox_message"><?php echo GWF_Message::display($news['newst_message']) . $more; ?></article>

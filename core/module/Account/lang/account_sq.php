@@ -8,8 +8,8 @@ $lang = array(
 	'th_username' => 'Emri juaj',
 	'th_email' => 'Kontakt Email',
 	'th_demo' => 'Demografike Options - Kjo mund të ndryshojë vetëm një herë në çdo %1 herë.',
-	'th_countryid' => 'Vend',	
-	'th_langid' => 'Gjuha amtare',	
+	'th_countryid' => 'Vend',
+	'th_langid' => 'Gjuha amtare',
 	'th_langid2' => '1. Gjuhë e huaj',
 	'th_birthdate' => 'Data juaj e lindjes',
 	'th_gender' => 'Seksi juaj',
@@ -68,7 +68,7 @@ $lang = array(
 # --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
 	'chmaila_subj' => GWF_SITENAME.': Ndrysho Email',
-	'chmaila_body' => 
+	'chmaila_body' =>
 		'Të nderuar %s,'.PHP_EOL.
 		PHP_EOL.
 		'Ju keni kerkuar te adresën e tyre '.GWF_SITENAME.' ndryshim.'.PHP_EOL.
@@ -82,7 +82,7 @@ $lang = array(
 
 	# CHANGE MAIL B
 	'chmailb_subj' => GWF_SITENAME.': Konfirmo Email',
-	'chmailb_body' => 
+	'chmailb_body' =>
 		'Të nderuar %s,'.PHP_EOL.
 		PHP_EOL.
 		'Për të përdorur këtë adresë email-it si kontakt i tyre, ata ende duhet të konfirmojë këtë duke vizituar lidhjen e mëposhtme:'.PHP_EOL.
@@ -111,7 +111,7 @@ $lang = array(
 		'Te mire'.PHP_EOL.
 		''.GWF_SITENAME.' Teami',
 
-	# New Flags 
+	# New Flags
 	'th_allow_email' => 'Të tjerë të lejojë që ata të dërgoni një email',
 	'msg_allow_email_on' => 'Ju tani mund të dërgohet një email përmes kësaj faqe interneti pa zbuluar adresën e tyre.',
 	'msg_allow_email_off' => 'Email këtë kontakt ka qenë i paaftë për llogarinë tuaj.',
@@ -227,7 +227,7 @@ $lang = array(
 	'tt_alert_ips' => 'Sends you an email when ´your´ IP changes. (recommended)',
 	'msg_alert_ips_on' => 'Security Alert Email will be sent when your IP changes. Recording needs to be enabled.',
 	'msg_alert_ips_off' => 'IP changes are now ignored.',
-	#	
+	#
 	'th_alert_isps' => 'Alert on ISP change',
 	'tt_alert_isps' => 'Sends you an email when your ISP / hostname changes. (not recommended)',
 	'msg_alert_isps_on' => 'Security Alert Email will be sent when your hostname changes significantly. Recording needs to be enabled.',

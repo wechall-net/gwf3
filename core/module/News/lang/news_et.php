@@ -50,7 +50,7 @@ $lang = array(
 	'btn_preview_html' => 'HTML versioon',
 	'preview_info' => 'Võid näha uudistelehtede eelvaateid siit:<br/>%s and %s.',
 
-	# Show 
+	# Show
 	'unknown_user' => 'Tundmatu kasutaja',
 	'title_no_news' => '----',
 	'msg_no_news' => 'Selles kategoorias pole veel uudiseid.',

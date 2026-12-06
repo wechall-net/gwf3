@@ -2,8 +2,8 @@
 $lang = array(
 	'msg_sent_mail' => 'Hemos enviado un email a %s. Por favor, siga las instrucciones que contiene.',
 	'err_not_found' => 'Usuario no encontrado. Por favor, introduzca su email o nombre de usuario.',
-	'err_not_same_user' => 'Usuario no encontrado. Por favor, introduzca su email o nombre de usuario.', 
-# same message! no spoiled connection from uname=>email 
+	'err_not_same_user' => 'Usuario no encontrado. Por favor, introduzca su email o nombre de usuario.',
+# same message! no spoiled connection from uname=>email
 	'err_no_mail' => 'Lo sentimos, pero no tiene un email vinculado a su cuenta. :(',
 	'err_pass_retype' => 'Las contraseñas no coinciden.',
     'err_no_token' => 'No se pudo encontrar su solicitud.',
@@ -22,7 +22,7 @@ $lang = array(
 	'th_password2' => 'Repetir contraseña',
 	# The email
 	'mail_subj' => GWF_SITENAME.': Cambiar contraseña',
-	'mail_body' => 
+	'mail_body' =>
 		'Estimado/a %1$s,'.PHP_EOL.
 		''.PHP_EOL.
 		'Usted pidió un cambio de contraseña en '.GWF_SITENAME.'.'.PHP_EOL.

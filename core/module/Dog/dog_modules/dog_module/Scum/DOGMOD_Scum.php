@@ -268,7 +268,7 @@ final class DOGMOD_Scum extends Dog_Module
 		if (0 < ($wait = $game->getAbortTime($this->getResetTime())))
 		{
 			return $this->errorAbortTimeout($wait);
-		} 
+		}
 
 		$game->resetGame();
 

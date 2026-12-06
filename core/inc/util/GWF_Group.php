@@ -29,7 +29,7 @@ final class GWF_Group extends GDO
 
 	public function getTableName() { return GWF_TABLE_PREFIX.'group'; }
 	public function getClassName() { return __CLASS__; }
-	public function getOptionsName() { return 'group_options'; } 
+	public function getOptionsName() { return 'group_options'; }
 	public function getColumnDefines()
 	{
 		return array(

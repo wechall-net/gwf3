@@ -213,7 +213,7 @@ final class DOGMOD_Warfare extends Dog_Module
 		if (count($this->to_scan_ip) === 0) {
 			$this->changeStatus(0);
 			return;
-		} 
+		}
 		$this->changeStatus(1);
 		$ip = array_pop($this->to_scan_ip);
 		$host = array_pop($this->to_scan_host);

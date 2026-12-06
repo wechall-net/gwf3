@@ -30,7 +30,7 @@ final class GWF_ForumBoard extends GDO
 			'board_gid' => array(GDO::INT|GDO::UNSIGNED, 0), // Group ID
 
 			'board_pos' => array(GDO::UINT, GDO::NULL), // Position/order
-			'board_options' => array(GDO::UINT, 0), 
+			'board_options' => array(GDO::UINT, 0),
 
 			'board_title' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, true),
 			'board_descr' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, true),
@@ -233,7 +233,7 @@ final class GWF_ForumBoard extends GDO
 			'board_gid' => $groupid,
 
 			'board_pos' => $pos,
-			'board_options' => $options, 
+			'board_options' => $options,
 
 			'board_title' => $title,
 			'board_descr' => $descr,
@@ -416,7 +416,7 @@ final class GWF_ForumBoard extends GDO
 	 * @param int $threadcount
 	 * @param int $postcount
 	 * @return true|false
-	 */ 
+	 */
 	public function adjustCounters($threadcount, $postcount)
 	{
 		$threadcount = (int) $threadcount;
@@ -434,7 +434,7 @@ final class GWF_ForumBoard extends GDO
 				if (false === $current->increase('board_postcount', $postcount)) {
 					return false;
 				}
-			}			
+			}
 			$current = $current->getParent();
 		}
 		return true;

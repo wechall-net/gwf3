@@ -52,8 +52,8 @@ final class PageBuilder_Search extends GWF_Method
 				}
 			}
 		}
-		$published = 'page_options&'.(GWF_Page::ENABLED|GWF_Page::LOCKED).'='.GWF_Page::ENABLED; 
-		$permquery = '1'; # TODO: Check group permissions! 
+		$published = 'page_options&'.(GWF_Page::ENABLED|GWF_Page::LOCKED).'='.GWF_Page::ENABLED;
+		$permquery = '1'; # TODO: Check group permissions!
 		$where = "({$permquery}) AND ({$where}) AND ({$published}) AND ({$languaged})";
 
 		# Setup pagemenu
@@ -74,7 +74,7 @@ final class PageBuilder_Search extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-		# Setup page array		
+		# Setup page array
 		$pages = array();
 		$languages = GWF_Language::getSupported();
 		foreach ($pageids as $otherid)

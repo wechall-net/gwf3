@@ -177,12 +177,12 @@ final class WeChall_GraphUser extends GWF_Method
 		{
 			$ydata[0] = -$highestValue;
 			$ydata2[0] = -$highestValue;
-		}		
+		}
 
 //		$this->max_rank = $highestValue;
 
 		$dateformat = "M.y";
-		$datemargin = strlen(date($dateformat)) * 11; 
+		$datemargin = strlen(date($dateformat)) * 11;
 
 		//define the graph
 		$graph = new Graph($this->module->cfgGraphWidth(), $this->module->cfgGraphHeight());

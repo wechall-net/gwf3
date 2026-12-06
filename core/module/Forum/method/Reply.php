@@ -186,7 +186,7 @@ final class Forum_Reply extends GWF_Method
 		$tVars = array(
 			'thread' => GWF_ForumThread::fakeThread($user, $title),
 			'posts' => array(GWF_ForumPost::fakePost($user, $title, $message, $options, 0, 0, true, true)),
-			'pagemenu' => '', 
+			'pagemenu' => '',
 			'actions' => false,
 			'title' => false,
 			'reply' => true,

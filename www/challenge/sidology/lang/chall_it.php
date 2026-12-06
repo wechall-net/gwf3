@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'Sidologia',
-	'info' => 
+	'info' =>
 		'Siccome tu sei un promettente hacker non dovresti avere problemi ad ottenere delle informazioni.<br/>'.
 		'Quindi dimmi, per favore, i titoli di questi 3 giochi, di cui ho solo i <a href="%1$s">file .sid</a>.',
 

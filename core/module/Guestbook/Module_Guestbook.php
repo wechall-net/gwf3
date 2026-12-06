@@ -40,7 +40,7 @@ final class Module_Guestbook extends GWF_Module
 //			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 //		}
 //		return '';
-//	}	
+//	}
 
 	###########
 	### API ###

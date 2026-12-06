@@ -14,7 +14,7 @@ $lang = array(
 	'pi_helpdesk' => 'Welcome to the helpdesk. Feel free to create new tickets and get them resolved.',
 
 	'pt_new_ticket' => 'Helpdesk - Create a new ticket',
-	'pi_new_ticket' => 'Please try to support us with as much relevant data as possible. What was the expected result? What did you try?', 
+	'pi_new_ticket' => 'Please try to support us with as much relevant data as possible. What was the expected result? What did you try?',
 
 	'pt_faq' => 'Frequently asked questions',
 	'pi_faq' => 'Browse frequently asked questions that have been generated from the helpdesk tickets.',
@@ -28,7 +28,7 @@ $lang = array(
 	'btn_new_ticket' => 'New Ticket',
 	'btn_my_tickets' => 'My Tickets',
 	'btn_staffdesk' => 'Staff Area',
-	'btn_work' => 'Claim Ticket', 
+	'btn_work' => 'Claim Ticket',
 	'btn_faq' => 'Allow',
 	'btn_nofaq' => 'Disallow',
 	'btn_close' => 'Close ticket as solved',

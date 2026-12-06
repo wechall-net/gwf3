@@ -21,7 +21,7 @@ final class BAIM
 	private static function menuNews(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'News';
-		$sel = $sel ? ' class="menu_sel"' : ''; 
+		$sel = $sel ? ' class="menu_sel"' : '';
 		$href = GWF_WEB_ROOT.'news';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_news'));
 	}
@@ -29,7 +29,7 @@ final class BAIM
 	private static function menuDownload(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Download';
-		$sel = $sel ? ' class="menu_sel"' : ''; 
+		$sel = $sel ? ' class="menu_sel"' : '';
 		$href = GWF_WEB_ROOT.'downloads';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_dl'));
 	}
@@ -37,7 +37,7 @@ final class BAIM
 	private static function menuLinks(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Links';
-		$sel = $sel ? ' class="menu_sel"' : ''; 
+		$sel = $sel ? ' class="menu_sel"' : '';
 		$href = GWF_WEB_ROOT.'links';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_links'));
 	}
@@ -45,7 +45,7 @@ final class BAIM
 	private static function menuGuestbook(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Guestbook';
-		$sel = $sel ? ' class="menu_sel"' : ''; 
+		$sel = $sel ? ' class="menu_sel"' : '';
 		$href = GWF_WEB_ROOT.'guestbook';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_gb'));
 	}
@@ -71,7 +71,7 @@ final class BAIM
 	private static function menuRegister(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Register';
-		$sel = $sel ? ' class="menu_sel"' : ''; 
+		$sel = $sel ? ' class="menu_sel"' : '';
 		$href = GWF_WEB_ROOT.'register';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_register'));
 	}
@@ -79,7 +79,7 @@ final class BAIM
 	private static function menuLogin(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Login';
-		$sel = $sel ? ' class="menu_sel"' : ''; 
+		$sel = $sel ? ' class="menu_sel"' : '';
 		$href = GWF_WEB_ROOT.'login';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_login'));
 	}
@@ -87,7 +87,7 @@ final class BAIM
 	private static function menuLogout(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Logout';
-		$sel = $sel ? ' class="menu_sel"' : ''; 
+		$sel = $sel ? ' class="menu_sel"' : '';
 		$href = GWF_WEB_ROOT.'logout';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_logout'));
 	}
@@ -95,7 +95,7 @@ final class BAIM
 	private static function menuAdmin(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Download';
-		$sel = $sel ? ' class="menu_sel"' : ''; 
+		$sel = $sel ? ' class="menu_sel"' : '';
 		$href = GWF_WEB_ROOT.'nanny';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_admin'));
 	}
@@ -103,7 +103,7 @@ final class BAIM
 	private static function menuForum(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Forum';
-		$sel = $sel ? ' class="menu_sel"' : ''; 
+		$sel = $sel ? ' class="menu_sel"' : '';
 		$href = GWF_WEB_ROOT.'forum';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_forum').self::menuForumAppend($module));
 	}
@@ -131,7 +131,7 @@ final class BAIM
 	private static function menuChat(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Chat';
-		$sel = $sel ? ' class="menu_sel"' : ''; 
+		$sel = $sel ? ' class="menu_sel"' : '';
 		$href = GWF_WEB_ROOT.'irc_chat';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_chat'));
 	}
@@ -143,7 +143,7 @@ final class BAIM
 			return '';
 		}
 		$sel = Common::getGet('mo') === 'PM';
-		$sel = $sel ? ' class="menu_sel"' : ''; 
+		$sel = $sel ? ' class="menu_sel"' : '';
 		$href = GWF_WEB_ROOT.'pm';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_pm').self::menuPMAppend($module));
 	}
@@ -166,7 +166,7 @@ final class BAIM
 	private static function menuAccount(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Account';
-		$sel = $sel ? ' class="menu_sel"' : ''; 
+		$sel = $sel ? ' class="menu_sel"' : '';
 		$href = GWF_WEB_ROOT.'account';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_account'));
 	}

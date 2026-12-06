@@ -10,7 +10,7 @@ final class Item_Ninjato extends SR_NinjaWeapon
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 12.5, 
+			'attack' => 12.5,
 			'min_dmg' => 3.5,
 			'max_dmg' => 14.5,
 		);

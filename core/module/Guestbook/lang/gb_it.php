@@ -77,7 +77,7 @@ $lang = array(
 	# v2.01 fixes and mail
 	'cfg_gb_level' => 'Livello minimo per la creazione del Guestbook',
 	'mails_signed' => GWF_SITENAME.': Firma sul Guestbook',
-	'mailb_signed' => 
+	'mailb_signed' =>
 		'Caro %s'.PHP_EOL.
 		PHP_EOL.
 		'Il guestbook di %s è stato firmato da %s (%s)'.PHP_EOL.
@@ -90,7 +90,7 @@ $lang = array(
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'E-Mail necesssaria per firmare?',
 	'mails2_signed' => GWF_SITENAME.':  Firma sul Guestbook',
-	'mailb2_signed' => 
+	'mailb2_signed' =>
 		'Caro %s'.PHP_EOL.
 		PHP_EOL.
 		'Il guestbook di %s è stato firmato da %s (%s)'.PHP_EOL.

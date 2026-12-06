@@ -29,7 +29,7 @@ $lang = array(
 	'msg_registered' => 'Kiitos rekisteröitymisestä.',
 
 	'regmail_subject' => 'Rekisteröinti sivustolla '.GWF_SITENAME,
-	'regmail_body' => 
+	'regmail_body' =>
 		'Tervehdys, %s<br/>'.
 		'<br/>'.
 		'Kiitos rekisteröitymisestäsi sivustolle '.GWF_SITENAME.'.<br/>'.
@@ -43,7 +43,7 @@ $lang = array(
 		GWF_SITENAME.'-tiimi.',
 	'err_tos' => 'Sinun täytyy hyväksyä Loppukäyttäjänä lisenssisopimus (EULA).',
 
-	'regmail_ptbody' => 
+	'regmail_ptbody' =>
 		'Kirjautumistietosi ovat:<br/><b>'.
 		'Käyttäjänimi: %s<br/>'.
 		'Salasana: %s<br/>'.
@@ -53,7 +53,7 @@ $lang = array(
 		'<br/>',
 
 	### Admin Config ###
-	'cfg_auto_login' => 'Automaattinen sisäänkirjautuminen aktivoinnin jälkeen',	
+	'cfg_auto_login' => 'Automaattinen sisäänkirjautuminen aktivoinnin jälkeen',
 	'cfg_captcha' => 'Captchan käyttö rekisteröidyttäessä',
 	'cfg_country_select' => 'Näytä maavalikko',
 	'cfg_email_activation' => 'Sähköpostirekisteröinti',
@@ -71,7 +71,7 @@ $lang = array(
 	'th_token' => 'Koodi',
 	'th_timestamp' => 'Rekisteröintiaika',
 	'th_ip' => 'Rekisteröinnin IP-osoite',
-	'tt_username' => 'Käyttäjänimen tulee alkaa kirjaimella.'.PHP_EOL.'Se saa sisältää ainoastaan kirjaimia, numeroita ja alaviivoja. Pituuden tulee olla 3 - %s merkkiä.', 
+	'tt_username' => 'Käyttäjänimen tulee alkaa kirjaimella.'.PHP_EOL.'Se saa sisältää ainoastaan kirjaimia, numeroita ja alaviivoja. Pituuden tulee olla 3 - %s merkkiä.',
 	'tt_email' => 'Voimassaoleva sähköpostiosoite vaaditaan rekisteröintiin.',
 
 	'info_no_cookie' => 'Selaimesi ei tue keksejä (Cookies) tai ei salli niitä sivustolla '.GWF_SITENAME.', mutta keksejä tarvitaan sisäänkirjautumiseen.',

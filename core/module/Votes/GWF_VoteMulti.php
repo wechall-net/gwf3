@@ -32,7 +32,7 @@ final class GWF_VoteMulti extends GDO
 	{
 		return array(
 			'vm_id' => array(GDO::AUTO_INCREMENT),
-			'vm_uid' => array(GDO::UINT|GDO::INDEX), 
+			'vm_uid' => array(GDO::UINT|GDO::INDEX),
 
 			'vm_gid' => array(GDO::UINT|GDO::INDEX),
 			'vm_level' => array(GDO::UINT|GDO::INDEX),

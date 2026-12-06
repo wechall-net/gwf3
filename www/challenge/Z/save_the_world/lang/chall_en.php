@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	'info' => 
+	'info' =>
 		'It is year 2018, the world war III is upcoming between USA and China. You<br/>'.
 		'are a secret agent working for the USA. The USA IGA (Information Gathering<br/>'.
 		'Agency) gathered three RSA enciphered messages. All messages were originated<br/>'.

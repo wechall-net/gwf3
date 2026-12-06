@@ -63,7 +63,7 @@ final class GWF_LinksTagMap extends GDO
 //		$links = self::table('GWF_Links')->getTableName();
 
 //		return $map
-//		
+//
 //		if (false !== ($result = $db->queryAll("SELECT lt_name, COUNT(*) lt_count, link_score FROM $map LEFT JOIN $tags ON lt_id=ltm_ltid LEFT JOIN $links ON link_id=ltm_lid WHERE $conditions GROUP BY ltm_ltid ORDER BY lt_name ASC ")))
 //		{
 //			foreach ($result as $row)

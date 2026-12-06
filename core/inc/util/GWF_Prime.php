@@ -121,7 +121,7 @@ final class GWF_Prime
 	# 93     UniCUntBears \.0./
 	# 94     ProTrackers |,|
 	# 95     Audaciouists d(-.-)b
-	# 96     TheGifted 🎂 
+	# 96     TheGifted 🎂
 	# 97     SevenSeas777OGH
 	# 98     BuddahOnTours
 	# 99     ThePriceMixers

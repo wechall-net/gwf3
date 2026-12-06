@@ -134,7 +134,7 @@ final class News_Edit extends GWF_Method
 		}
 
 		$news = GWF_News::preview(
-			GWF_Time::getDate(GWF_Date::LEN_SECOND), 
+			GWF_Time::getDate(GWF_Date::LEN_SECOND),
 			$form->getVar('catid'),
 			GWF_Session::getUserID(),
 			$form->getVar('langid'),

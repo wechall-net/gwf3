@@ -250,7 +250,7 @@ abstract class Dog_Module
 	public function isDisabled(Dog_Server $server, $channel)
 	{
 		$defs = $this->isServerDefaultEnabled()?'0':'1';
-		$defc = $this->isChannelDefaultEnabled()?'0':'1';		
+		$defc = $this->isChannelDefaultEnabled()?'0':'1';
 		$mod = $this->getName();
 		return
 			Dog_Conf_Mod::isDisabled($mod, '0') ||
@@ -286,7 +286,7 @@ abstract class Dog_Module
 	public function execute($trigger)
 	{
 		call_user_func(array($this, $this->getFunc($trigger)));
-	}	
+	}
 
 	##############
 	### Config ###

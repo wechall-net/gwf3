@@ -39,7 +39,7 @@ final class OrkHQ_FatOrk extends SR_NPC
 	{
 		if (rand(1, 10) <= 5) {
 			return array('Bacon');
-		} 
+		}
 		return array();
 	}
 }

@@ -3,7 +3,7 @@ class Item_Scanner_v1 extends SR_Usable
 {
 	public function getItemDescription() { return 'Will scan a target for stats.'; }
 	public function getItemPrice() { return 600; }
-	public function getItemUsetime() { return 55; } 
+	public function getItemUsetime() { return 55; }
 	public function getItemWeight() { return 450; }
 	public function isItemFriendly() { return true; }
 	public function isItemOffensive() { return true; }

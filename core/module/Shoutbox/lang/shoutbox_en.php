@@ -28,7 +28,7 @@ $lang = array(
 	'btn_shout' => 'Shout!',
 
 	# Admin config
-	'cfg_sb_guests' => 'Allow guest posts',	
+	'cfg_sb_guests' => 'Allow guest posts',
 	'cfg_sb_ipp' => 'Items per history',
 	'cfg_sb_ippbox' => 'Items per inline box',
 	'cfg_sb_maxlen' => 'Max. message length',

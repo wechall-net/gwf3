@@ -537,7 +537,7 @@ abstract class SR_City
 //		$possible = array();
 //		$total = 0;
 //		$total_sqkm = $sqkm * 3; // total slots in city
-//		
+//
 //		foreach (Shadowrun4::getParties() as $ep)
 //		{
 //			if ( ($ep->isMoving()) && ($p->getCity() === $ep->getCity()) && ($ep->getID() !== $p->getID()) )
@@ -547,19 +547,19 @@ abstract class SR_City
 //				$possible[] = array($ep, 1);
 //			}
 //		}
-//		
+//
 ////		$chance_none = $sqkm * 30 - count($possible);
 ////		$chance_none = Common::clamp($chance_none, 50);
-//		
+//
 //		$chance_none = $total_sqkm - count($possible);
 //		$chance_none = Common::clamp($chance_none, round($sqkm*2.5)); // at least N empty slots
-//		
+//
 //		if (false === ($ep = Shadowfunc::randomData($possible, $total, $chance_none))) {
 //			return false;
 //		}
-//		
+//
 //		$p->talk($ep, true);
-//		
+//
 //		return true;
 	}
 
@@ -589,7 +589,7 @@ abstract class SR_City
 
 		$npcs = array();
 		$x = 200; // 200% chance nothing
-		do 
+		do
 		{
 			$contact = false;
 

@@ -24,7 +24,7 @@ $lang = array(
 	'mt_about' => 'PoolTool, PoolTool, Playray, Piljard, Pool, Petmine, Sihtimine, Abivahend, Löömine, Kalkuleerimine, Löögi kalkuleerimine, Java',
 	'md_about' => 'Pooltool on abivahend Playray piljardi jaoks; Open-Source ja tehtud Java, see on usaldatud abivahend uudishimulike jaoks.',
 
-	'about' => 
+	'about' =>
 		'Pooltool on abivahend/petmisprogramm piljardi jaoks, kodeeritud <em>theAnswer</em> ja <em>Gizmore</em> poolt, et aidata teid <a href="http://playray.com">PlayRay</a>. See on kirjutatud <a href="http://www.java.com/en/download/manual.jsp">Java</a> ja töötab alates Java 5. versioonist. Me koostasime selle programmi ainult teaduslikel põhjustel ja <b> me ei kasuta seda teiste inimeste vastu</b>.<br/>'.
 		'<br/>'.
 		'<a href="http://en.wikipedia.org/wiki/Cheating_in_online_games">Sohitegemine</a> rikub kogu mängimise lõbu mõlemi mängija jaoks. Palun kasutage seda vaid demonstratiivsetel või teaduslikel eesmärkidel.<br/>'.
@@ -69,7 +69,7 @@ $lang = array(
 		'3. Ava cmd aken. (Selle jaoks mine Start->Run ja kirjuta cmd<br/>'.
 		'&nbsp;&nbsp;&nbsp;Muuda praegune kaust PoolTooli asukohta.<br/>'.
 		'&nbsp;&nbsp;&nbsp;Kasuta seda käsklust: <b>java -jar PoolTool*</b><br/>',
-	'tut_4' => 
+	'tut_4' =>
 		'Nüüd keskendume kasutamisele:<br/><br/>'.
 		'PoolTool töötab tehes <b>screenshotte</b>. See leiab pallide asukohad, ja suudab arvutada löögisuunda selle infoga. Et teha screenshot, sa pead vajutama b>Load Table</b>. Mõned asjad peavad olema nähtaval, et PoolTool leiaks laua ja pallid. <b>Ülemine vasak nurk peab olema nähtav ning samuti ka kuulid</b>.',
 	'tut_5' =>

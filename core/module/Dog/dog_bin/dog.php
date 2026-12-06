@@ -49,7 +49,7 @@ gdo_db();
 require_once 'Dog.php';
 Dog::setUnixUsername(GWF3::getConfig('unix_user'));
 
-# Dog installer 
+# Dog installer
 if (isset($argv[2]) && $argv[2] === 'install')
 {
 	require_once 'mini_install.php';

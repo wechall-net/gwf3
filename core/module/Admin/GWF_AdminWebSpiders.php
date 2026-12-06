@@ -65,7 +65,7 @@ final class GWF_AdminWebSpiders
 				$ips = array();
 				echo "SWITCHING TO NEXT BOT: $line<br/>";
 			}
-			else 
+			else
 			{
 				$ips[] = $line;
 			}

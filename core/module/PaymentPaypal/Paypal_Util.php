@@ -25,7 +25,7 @@ final class Paypal_Util
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER,1);
 		curl_setopt($ch, CURLOPT_POST, 1);
 	    //if USE_PROXY constant set to TRUE in Constants.php, then only proxy will be enabled.
-	   //Set proxy name to PROXY_HOST and port number to PROXY_PORT in constants.php 
+	   //Set proxy name to PROXY_HOST and port number to PROXY_PORT in constants.php
 		if(PAYPAL_USE_PROXY) {
 			curl_setopt ($ch, CURLOPT_PROXY, PAYPAL_PROXY_HOST.":".PAYPAL_PROXY_PORT);
 		}
@@ -90,7 +90,7 @@ final class Paypal_Util
 		{
 			$errorCode    = $resArray["L_ERRORCODE".$count];
 			$shortMessage = $resArray["L_SHORTMESSAGE".$count];
-			$longMessage  = $resArray["L_LONGMESSAGE".$count]; 
+			$longMessage  = $resArray["L_LONGMESSAGE".$count];
 			$count++;
 
 			$back .= "$errorCode: $shortMessage<br>".
