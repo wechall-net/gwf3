@@ -13,7 +13,7 @@ final class DOGMOD_News extends Dog_Module
 	private $runlevel = 0; # 0-Idle 1-Timeout 2-fetch 3-parse 4-display 5-display-idle
 	private $user = NULL;
 	private $origin = '';
-	private $displaycount = 0;  
+	private $displaycount = 0;
 	private $socket = NULL;
 	private $received = '';
 	private $queue = NULL;
@@ -404,7 +404,7 @@ final class DOGMOD_News extends Dog_Module
 
 		switch (self::GLOBAL_BEHAVIOUR)
 		{
-			case 0: $server->reply($this->origin, $message); break; 
+			case 0: $server->reply($this->origin, $message); break;
 			case 1: Lamb::instance()->globalMessage($message); break;
 			case 2: Lamb::instance()->superGlobalMessage($message); break;
 			default: break;

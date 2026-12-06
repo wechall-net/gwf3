@@ -49,7 +49,7 @@ final class GWF_Validator
 
 	public static function isValidUsername($name, $maxlength=28, $minlength=3, $allowChars='')
 	{
-		//this one returns true is the username starts with at least 1 [a-zA-Z0-9] and ends with a single [a-zA-Z\_ 0-9]  
+		//this one returns true is the username starts with at least 1 [a-zA-Z0-9] and ends with a single [a-zA-Z\_ 0-9]
 		//return preg_match('/^([a-zA-Z0-9])+([a-zA-Z\_ 0-9])$/' , $name);
 		// this one is more simple
 		$len = GWF_String::strlen($name);
@@ -88,7 +88,7 @@ final class GWF_Validator
 //		if (stripos($url, "https://") === 0) {
 //			return $url;
 //		}
-//		
+//
 //		if (stripos($url, "http://") !== 0) {
 //			$url = "http://".$url;
 //		}
@@ -261,7 +261,7 @@ final class GWF_Validator
 
 	public static function validateInt($m, $key, $arg, $min='0', $max="2000000000", $unset=true)
 	{
-		$_POST[$key] = $arg = trim($arg); 
+		$_POST[$key] = $arg = trim($arg);
 		$len = strlen($arg);
 		for($i = 0; $i < $len; $i++)
 		{

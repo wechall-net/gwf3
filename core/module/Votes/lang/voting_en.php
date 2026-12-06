@@ -41,7 +41,7 @@ $lang = array(
 	'th_enabled' => 'Enabled?',
 	'th_top_answ' => 'Top Answer(s)',
 
-	'th_vm_gid' => 'Restrict to group',		
+	'th_vm_gid' => 'Restrict to group',
 	'th_vm_level' => 'Restrict by level',
 
 	'ft_edit' => 'Edit your poll',

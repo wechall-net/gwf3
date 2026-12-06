@@ -73,7 +73,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		{
 			return self::parseSudoDestroyed($module, $row2);
 		}
-		elseif (Common::startsWith($row2, 'st')) # started stopped (original sudosh2) 
+		elseif (Common::startsWith($row2, 'st')) # started stopped (original sudosh2)
 		{
 			return true; # skip
 		}

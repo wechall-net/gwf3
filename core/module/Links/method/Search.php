@@ -4,7 +4,7 @@ final class Links_Search extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 
+		return
 			'RewriteRule ^link/search$ index.php?mo=Links&me=Search'.PHP_EOL.
 			'RewriteRule ^link/search/([^/]+)$ index.php?mo=Links&me=Search&term=$1'.PHP_EOL;
 	}

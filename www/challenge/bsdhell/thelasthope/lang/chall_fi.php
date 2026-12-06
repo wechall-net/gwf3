@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'Viimeinen toivo',
-	'info' => 
+	'info' =>
 		'Saimme vihiä terroristeistä, jotka käyttävät VPN:nää rikollisiin tarkoituksiin.<br/>'.PHP_EOL.
 		'Valitettavasti heidän VPN serverinsä ovat koodattuja, eivätkä ne jätä logia.<br/>'.PHP_EOL.
 		'Päätimme takavarikoida tietokoneen yhdeltä järjestelmävalvojista, mutta valitettavasti niissäkään ei ole paljoa tietoa.<br/>'.PHP_EOL.

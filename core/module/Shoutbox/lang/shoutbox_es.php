@@ -28,7 +28,7 @@ $lang = array(
 	'btn_shout' => 'Shout!',
 
 	# Admin config
-	'cfg_sb_guests' => 'Postes de la invitado',	
+	'cfg_sb_guests' => 'Postes de la invitado',
 	'cfg_sb_ipp' => 'Propia historia',
 	'cfg_sb_ippbox' => 'Objetos por línea',
 	'cfg_sb_maxlen' => 'Max. mensaje de longitud',

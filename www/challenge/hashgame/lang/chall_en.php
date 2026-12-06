@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'WeChall Hashing Game',
-	'info' => 
+	'info' =>
 		'Welcome to the WeChall Hashing Game.<br/>'.
 		'Your mission is to crack 2 lists of hahes.<br/>'.
 		'The <a href="%1$s">first list</a> is using the <a href="%2$s">WC3 hashing algorithm</a>, which uses some fixed salt md5.<br/>'.

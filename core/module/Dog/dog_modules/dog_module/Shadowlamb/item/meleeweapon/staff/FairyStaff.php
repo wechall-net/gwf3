@@ -10,7 +10,7 @@ final class Item_FairyStaff extends SR_MagicWeapon
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 6.0, 
+			'attack' => 6.0,
 			'min_dmg' => 0.0,
 			'max_dmg' => 2.0,
 			'max_mp' => 5.0,

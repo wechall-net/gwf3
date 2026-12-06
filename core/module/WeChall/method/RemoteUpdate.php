@@ -7,7 +7,7 @@ final class WeChall_RemoteUpdate extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 
+		return
 			'RewriteCond %{QUERY_STRING} (.*)'.PHP_EOL.
 			'RewriteRule ^remoteupdate.php$ index.php?mo=WeChall&me=RemoteUpdate&%1'.PHP_EOL;
 	}

@@ -753,9 +753,9 @@ final class Shadowrun4
 				{
 					self::removeParty(self::$parties[$id]);
 				}
-				else 
+				else
 				{
-					self::$parties[$id] instanceof SR_Party; 
+					self::$parties[$id] instanceof SR_Party;
 					self::$parties[$id]->timer(self::$sr_timestamp);
 				}
 			}
@@ -770,7 +770,7 @@ final class Shadowrun4
 // 		if (false === ($result = $table->select('*'))) {
 // 			return;
 // 		}
-// 		while (false !== ($row = $table->fetch($result, GDO::ARRAY_A))) 
+// 		while (false !== ($row = $table->fetch($result, GDO::ARRAY_A)))
 // 		{
 // 			if (false !== ($player = self::getPlayerByPID($row['lit_pid'])))
 // 			{

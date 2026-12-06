@@ -112,7 +112,7 @@ final class Slaytags_MergeTags extends GWF_Method
 		}
 
 		return false;
-	} 
+	}
 
 	public function validate_tag_new($m, $arg)
 	{

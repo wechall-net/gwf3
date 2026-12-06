@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'Morsed',
-	'info' => 
+	'info' =>
 		'This is my first little challenge, I hope you enjoy it.<br/>'.
 		'It should be straight forward and no further hints needed.<br/>'.
 		'Additional Hint: It`s only morse encoded using three different techniques.<br/>'.

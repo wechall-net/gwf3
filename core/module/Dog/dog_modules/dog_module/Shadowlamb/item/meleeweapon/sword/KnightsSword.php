@@ -10,7 +10,7 @@ final class Item_KnightsSword extends SR_Sword
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 9.5, 
+			'attack' => 9.5,
 			'min_dmg' => 3.5,
 			'max_dmg' => 14.5,
 		);

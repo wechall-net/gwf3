@@ -6,7 +6,7 @@ ini_set('zlib.output_compression', 0);
 //ini_set('implicit_flush', 1);
 #ob_implicit_flush();
 
-require_once 'gwf3.class.php'; 
+require_once 'gwf3.class.php';
 GWF3::onLoadConfig(GWF_CONFIG_PATH);
 
 # Get the modules.

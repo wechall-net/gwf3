@@ -9,7 +9,7 @@ final class Item_ShortSword extends SR_Sword
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 6.0, 
+			'attack' => 6.0,
 			'min_dmg' => 2.0,
 			'max_dmg' => 8.0,
 		);

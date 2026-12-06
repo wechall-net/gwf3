@@ -47,7 +47,7 @@ $lang = array(
 	'btn_preview_html' => 'HTML-versio',
 	'preview_info' => 'Voit katsella uutiskirjeen esikatselua täällä:<br/>%s ja %s.',
 
-	# Show 
+	# Show
 	'unknown_user' => 'Tuntematon käyttäjä',
 	'title_no_news' => '----',
 	'msg_no_news' => 'Ei uutisia tässä kategoriassa.',

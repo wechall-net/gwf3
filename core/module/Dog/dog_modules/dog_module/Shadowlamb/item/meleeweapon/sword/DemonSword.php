@@ -10,7 +10,7 @@ final class Item_DemonSword extends SR_Sword
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 11.5, 
+			'attack' => 11.5,
 			'min_dmg' => 4.5,
 			'max_dmg' => 17.5,
 		);

@@ -83,8 +83,8 @@ $lang = array(
 	'th_postcount' => 'Nachrichten',
 	'th_title' => 'Titel',
 	'th_message' => 'Nachricht',
-	'th_descr' => 'Beschreibung',	
-	'th_thread_allowed' => 'Themen erlaubt',	
+	'th_descr' => 'Beschreibung',
+	'th_thread_allowed' => 'Themen erlaubt',
 	'th_locked' => 'Geschlossen',
 	'th_smileys' => 'Smileys Deaktivieren',
 	'th_bbcode' => 'BBCode Deaktivieren',
@@ -138,8 +138,8 @@ $lang = array(
 	'subscr_all' => 'Alle Themen',
 
 	# Config
-	'cfg_guest_posts' => 'Gast Nachrichten erlauben',	
-	'cfg_max_descr_len' => 'Maximale Länge für Beschreibungen',	
+	'cfg_guest_posts' => 'Gast Nachrichten erlauben',
+	'cfg_max_descr_len' => 'Maximale Länge für Beschreibungen',
 	'cfg_max_message_len' => 'Maximale Länge für Nachrichten',
 	'cfg_max_sig_len' => 'Maximale Länge für Signaturen',
 	'cfg_max_title_len' => 'Maximale Länge für Titel',
@@ -153,11 +153,11 @@ $lang = array(
 	'cfg_mod_sender' => 'EMail Sender für Moderation',
 	'cfg_mod_receiver' => 'Mail Empfänger für Moderation',
 	'cfg_unread' => 'Ungelesene Themen aktiviert?',
-	'cfg_gtranslate' => 'Google/Übersetzer aktiviert?',	
+	'cfg_gtranslate' => 'Google/Übersetzer aktiviert?',
 	'cfg_thanks' => 'Danke-Schön aktiviert?',
 	'cfg_uploads' => 'Uploads aktiviert?',
 	'cfg_votes' => 'Voting aktiviert?',
-	'cfg_mail_microsleep' => 'Pause zwischen den E-Mails (in ms)',	
+	'cfg_mail_microsleep' => 'Pause zwischen den E-Mails (in ms)',
 	'cfg_subscr_sender' => 'EMail Sender für Abonnierte Themen',
 
 	# show_thread.php
@@ -200,7 +200,7 @@ $lang = array(
 
 	# New Post EMail
 	'submail_subj' => GWF_SITENAME.': Neuer Forum-Post: "%s" von %s in %s',
-	'submail_body' => 
+	'submail_body' =>
 		'Hallo %s'.PHP_EOL.
 		PHP_EOL.
 		'Es gibt %s neue Nachricht(en) im '.GWF_SITENAME.' Forum'.PHP_EOL.

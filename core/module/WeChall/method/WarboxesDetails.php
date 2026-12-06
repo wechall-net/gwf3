@@ -49,5 +49,5 @@ final class WeChall_WarboxesDetails extends GWF_Method
 		);
 		return $this->module->templatePHP('warboxes_details.php', $tVars);
 	}
-}	
+}
 ?>

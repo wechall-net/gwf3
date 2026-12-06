@@ -12,7 +12,7 @@ final class GWF_Navigation extends GDO
 	public function getOptionsName() { return 'navi_options'; }
 	public function getColumnDefines()
 	{
-		require_once GWF_CORE_PATH.'module/PageBuilder/GWF_Page.php';		
+		require_once GWF_CORE_PATH.'module/PageBuilder/GWF_Page.php';
 		return array(
 			'navi_id' => array(GDO::AUTO_INCREMENT),
 			'navi_nid' => array(GDO::UINT, GDO::NOT_NULL), # => navis_id

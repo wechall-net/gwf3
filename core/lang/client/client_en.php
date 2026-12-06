@@ -4,7 +4,7 @@ $lang = array(
 	'unknown' => 'Unknown',
 
 	# German ISP's
-	'alicedsl.de' => 'Alice', 
+	'alicedsl.de' => 'Alice',
 	'aol.com' => 'AOL',
 	'einsundeins.de' => '1&1',
 	'pools.arcor-ip.net' => 'Arcor',

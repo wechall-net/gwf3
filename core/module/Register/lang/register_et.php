@@ -30,7 +30,7 @@ $lang = array(
 	'msg_registered' => 'Aitäh, et registreerusite.',
 
 	'regmail_subject' => 'Registreeri '.GWF_SITENAME,
-	'regmail_body' => 
+	'regmail_body' =>
 		'Tere %s<br/>'.
 		'<br/>'.
 		'Täname registreerimast '.GWF_SITENAME.'.<br/>'.
@@ -44,7 +44,7 @@ $lang = array(
 		'The '.GWF_SITENAME.' Meeskond.',
 	'err_tos' => 'Te peate nõustuma EULA-ga.',
 
-	'regmail_ptbody' => 
+	'regmail_ptbody' =>
 		'Teie sisselogimisandmed on:<br/><b>'.
 		'kasutajanimi: %s<br/>'.
 		'Salasõna: %s<br/>'.
@@ -54,7 +54,7 @@ $lang = array(
 		'<br/>',
 
 	### Admin Config ###
-	'cfg_auto_login' => 'Automaatne sisselogimine pärast aktiveerimist',	
+	'cfg_auto_login' => 'Automaatne sisselogimine pärast aktiveerimist',
 	'cfg_captcha' => 'Captcha registreerimiseks',
 	'cfg_country_select' => 'Näita riigivalikut',
 	'cfg_email_activation' => 'E-maili registreerimine',
@@ -72,7 +72,7 @@ $lang = array(
 	'th_token' => 'Märk',
 	'th_timestamp' => 'Registreerimise aeg',
 	'th_ip' => 'Registreerimise IP',
-	'tt_username' => 'Kasutajanimi peab algama tähega.'.PHP_EOL.'See võib sisaldada ainult tähti, numbreid ning alljooni. Pikkus peab olema 3-%s tähte.', 
+	'tt_username' => 'Kasutajanimi peab algama tähega.'.PHP_EOL.'See võib sisaldada ainult tähti, numbreid ning alljooni. Pikkus peab olema 3-%s tähte.',
 	'tt_email' => 'Registreerimiseks on vaja tõest e-maili.',
 
 	'info_no_cookie' => 'Teie brauser ei toeta küpsiseid või ei ole need lubatud '.GWF_SITENAME.' jaoks, kuid küpsised peavad olema sisselogimiseks lubatud.',

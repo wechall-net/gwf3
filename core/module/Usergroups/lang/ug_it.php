@@ -11,7 +11,7 @@ $lang = array(
 	'mt_avatars' => GWF_SITENAME.', Avatar, Galleria',
 	'md_avatars' => 'Galleria avatar dell\'utente su '.GWF_SITENAME,
 
-	# Table Headers 
+	# Table Headers
 	'th_name' => 'Nome del gruppo',
 	'th_join' => 'Come unirsi',
 	'th_view' => 'Visibilità',
@@ -99,10 +99,10 @@ $lang = array(
 	# V2.01 finish + your groups
 	'cfg_ug_menu' => 'Mostra nel menù',
 	'cfg_ug_submenu' => 'Mostra nel sottomenù',
-	'cfg_ug_ax' => 'Numero di avatar per riga',	
-	'cfg_ug_ay' => 'Numero di avatar per colonna',	
-	'cfg_ug_grp_per_usr' => 'Numero massimo gruppo per utente',	
-	'cfg_ug_ipp' => 'Elementi per pagina',	
+	'cfg_ug_ax' => 'Numero di avatar per riga',
+	'cfg_ug_ay' => 'Numero di avatar per colonna',
+	'cfg_ug_grp_per_usr' => 'Numero massimo gruppo per utente',
+	'cfg_ug_ipp' => 'Elementi per pagina',
 	'cfg_ug_lvl_per_grp' => 'Livello per unirsi al gruppo',
 	'cfg_ug_submenugroup' => 'Nome del sottomenù',
 
@@ -158,7 +158,7 @@ $lang = array(
 	'th_skype' => 'Skype ',
 	'th_yahoo' => 'Yahoo ',
 	'th_aim' => 'AIM ',
-	'th_language' => 'Lingua',			
+	'th_language' => 'Lingua',
 	'th_hasmail' => 'E-Mail',
 	'th_haswww' => 'Sito Web',
 	'th_gender' => 'Sesso',

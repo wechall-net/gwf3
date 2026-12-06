@@ -60,7 +60,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 	public function getID() { return $this->getVar('post_pid'); }
 	public function getGroupID() { return $this->getVar('post_gid'); }
 	public function getThreadID() { return $this->getVar('post_tid'); }
-	public function isBBCodeEnabled() { return !$this->isOptionEnabled(self::DISABLE_BB); } 
+	public function isBBCodeEnabled() { return !$this->isOptionEnabled(self::DISABLE_BB); }
 	public function isSmileyEnabled() { return !$this->isOptionEnabled(self::DISABLE_SMILE); }
 	public function isInModeration() { return $this->isOptionEnabled(self::IN_MODERATION); }
 	public function isDeleted() { return $this->isOptionEnabled(self::DELETED); }

@@ -47,7 +47,7 @@ final class Seattle_Arena extends SR_Location
 		# No more fights:
 		if ($n > count($enemies))
 		{
-// 			$player->message("Sorry. You fought all the enemies here. Try #fight <player> then :P");		
+// 			$player->message("Sorry. You fought all the enemies here. Try #fight <player> then :P");
 			$player->msg('1098');
 			return false;
 		}

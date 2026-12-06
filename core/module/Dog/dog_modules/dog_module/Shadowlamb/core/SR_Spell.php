@@ -52,7 +52,7 @@ abstract class SR_Spell
 	#############
 	private $name;
 	public function __construct($name) { $this->name = $name; }
-	public function getName() { return $this->name; }	
+	public function getName() { return $this->name; }
 	public function getLevel(SR_Player $player) { return $player->getSpellLevel($this->getName()); }
 	public function getBaseLevel(SR_Player $player) { return $player->getSpellBaseLevel($this->getName()); }
 	public function getEffectiveLevel(SR_Player $player) { return $this->getLevel($player); }
@@ -246,7 +246,7 @@ abstract class SR_Spell
 		if (false === $this->isPotionMode())
 		{
 			$player->healMP(-$need);
-		}		
+		}
 
 		if ($this->mode === self::MODE_BREW)
 		{

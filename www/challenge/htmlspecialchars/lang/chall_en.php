@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'Your mission...',
-	'info' => 
+	'info' =>
 		'Is to exploit this line of code, which is vulnerable to XSS:'.PHP_EOL.
 		'[code=PHP title=htmlspecialchars.php]%1$s[/code]'.PHP_EOL.
 		'[url=%2$s]Common::getPost[/url] only fetches a string from the [url=%3$s]$_POST variables[/url] and applies [url=%4$s]stripslashes()[/url], in case [url=%5$s]magic_quotes_gpc()[/url] are enabled.'.PHP_EOL.

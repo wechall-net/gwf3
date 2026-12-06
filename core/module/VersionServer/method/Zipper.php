@@ -4,7 +4,7 @@ final class VersionServer_Zipper extends GWF_Method
 	public function getUserGroups() { return GWF_Group::ADMIN; }
 	public function getHTAccess()
 	{
-		return 
+		return
 			'RewriteRule ^zipper/?$ index.php?mo=VersionServer&me=Zipper'.PHP_EOL;
 	}
 
@@ -36,7 +36,7 @@ final class VersionServer_Zipper extends GWF_Method
 
 	public static $tempdirs = array(
 		'www/applet',
-		'www/dbimg/avatar', 'www/dbimg/content', 'www/dbimg/forum_attach', 'www/dbimg/gpg', 
+		'www/dbimg/avatar', 'www/dbimg/content', 'www/dbimg/forum_attach', 'www/dbimg/gpg',
 		'www/temp',
 		'www/protected/logs', 'www/protected/db_backups', 'www/protected/db_backups_old', 'www/protected/rawlog', 'www/protected/zipped',
 		'extra/temp/offer', 'extra/temp/upload', 'extra/temp/gpg',

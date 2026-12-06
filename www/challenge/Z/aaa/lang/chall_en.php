@@ -15,7 +15,7 @@ $lang = array(
 		'<br/>'.
 		'The plan is great, but maybe not everything goes as planned...<br/>'.
 		'<br/><br/>'.
-		'Your first task is to hijack the communication between Anderson\'s and SoftMicro\'s network.<br/>'.   
+		'Your first task is to hijack the communication between Anderson\'s and SoftMicro\'s network.<br/>'.
 		'<br/>'.
 		'Here is the information you have already gathered:<br/>'.
 		'The SoftMicro\'s network is 207.46.197.0  <br/>'.
@@ -39,9 +39,9 @@ $lang = array(
 		'Your next task is to create two different binaries, whose md5sum is the same.<br/>'.
 		'The first binary must be sent to Anderson for software analysis, and the second has to be sent to VSA in the next part of your mission.<br/>'.
 		'<br/>'.
-		'The first good program has to print<br/>'. 
+		'The first good program has to print<br/>'.
 		'<i>"Hello VSA employee"</i><br/>'.
-		'and your second, evil one has to print<br/>'. 
+		'and your second, evil one has to print<br/>'.
 		'<i>"I am a super VIRUS, game over."</i><br/>'.
 		'<br/><br/>'.
 		'This script verifies if the two different binaries are doing as specified, and if the md5sum is equal for them.<br/>'.

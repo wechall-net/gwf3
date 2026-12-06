@@ -244,8 +244,8 @@ $lang = array(
 	'th_site_irc' => 'IRC Contact',
 	'th_site_url' => 'Site URL',
 	'th_site_url_mail' => 'Mail URL Template',
-	'th_site_url_score' => 'Score URL Template',	
-	'th_site_url_profile' => 'Profile URL Template',		
+	'th_site_url_score' => 'Score URL Template',
+	'th_site_url_profile' => 'Profile URL Template',
 	'th_site_new_logo' => 'New Logo',
 	'th_onsite_name' => 'Username',
 	'th_email' => 'EMail',
@@ -429,7 +429,7 @@ $lang = array(
 
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': Link Account to %s',
-	'mail_link_body' => 
+	'mail_link_body' =>
 		'Hello %s'.PHP_EOL.
 		PHP_EOL.
 		'It appears you try to link your %s account to '.GWF_SITENAME.'.'.PHP_EOL.
@@ -443,7 +443,7 @@ $lang = array(
 		'The WeChall Script',
 
 	# Admin config
-	'cfg_wc_basescore' => 'WeChall`s own basescore',	
+	'cfg_wc_basescore' => 'WeChall`s own basescore',
 	'cfg_wc_graph_w' => 'Global Graph Width',
 	'cfg_wc_graph_h' => 'Global Graph Height',
 	'cfg_wc_ipp' => 'Items per page',
@@ -456,7 +456,7 @@ $lang = array(
 	'cfg_wc_uid' => 'WeChall-User UserID',
 	'cfg_wc_jpgraph' => 'JPGraph Include Dir',
 	'cfg_wc_lpt' => 'Latest Players Time',
-	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',	
+	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',
 
 	'pt_sitefav' => 'Your favorite challenge sites',
 	'pi_sitefav' => 'Here you can select your favorite sites, which will appear as quickjump in the header, as well as in your profile.',
@@ -477,7 +477,7 @@ $lang = array(
 
 	# Join Box
 	'sites_join_t' => 'How to add other sites to WeChall',
-	'sites_join_b' => 
+	'sites_join_b' =>
 		'If you are a challenge site administrator, please read <a href="%s">join.php</a>.<br/>'.
 		'If you want your favorite site to get added you can try to contact their admins.<br/>'.
 		'Please do not post about WeChall in their public forums, instead write them an email or pm.',
@@ -485,7 +485,7 @@ $lang = array(
 	# V4.01 (more stuff)
 	'menu_groups' => 'Groups',
 	'btn_site_masters' => 'Site Masters',
-	'cfg_wc_active_time' => 'Active User Time (Sidebar)', 
+	'cfg_wc_active_time' => 'Active User Time (Sidebar)',
 
 	# v4.02 (Freeze)
 	'err_frozen' => 'Your account is frozen. You are not allowed to unlink sites.',
@@ -538,7 +538,7 @@ $lang = array(
 	'btn_close' => 'Close',
 	'btn_guestbook' => 'Guestbook',
 
-	# v4.04 
+	# v4.04
 	'err_site_down' => '%s is currently down.',
 
 	# v4.05 (Private History)

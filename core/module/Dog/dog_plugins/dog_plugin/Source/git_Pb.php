@@ -44,7 +44,7 @@ if (!(function_exists('dog_git_helper4')))
 			}
 		}
 
-		else 
+		else
 		{
 			if (strpos($fullpath, $search) !== false)
 			{

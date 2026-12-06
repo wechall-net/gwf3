@@ -68,7 +68,7 @@ final class Forum_IRC extends GWF_Method
 			$back .= '::';
 			$back .= $locked === '1' ? $unknown : $thread->getVar('thread_title');
 			$back .= PHP_EOL;
-		}	
+		}
 		return $back;
 	}
 
@@ -90,7 +90,7 @@ final class Forum_IRC extends GWF_Method
 			return $username;
 		}
 
-		# Should not get here (race condition) but works as a fallback. 
+		# Should not get here (race condition) but works as a fallback.
 		return $thread->getVar('thread_lastposter');
 	}
 }

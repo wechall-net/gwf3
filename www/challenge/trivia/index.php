@@ -6,10 +6,10 @@ require_once("challenge/html_head.php");
 /*
  * Session usage: 
  */
-//$_ZESSION["trivia_question"]; Question number 
-//$_ZESSION["trivia_question_hashes"]; Already answered questions 
+//$_ZESSION["trivia_question"]; Question number
+//$_ZESSION["trivia_question_hashes"]; Already answered questions
 //$_ZESSION["trivia_solution"];
-//$_ZESSION["trivia_timeout"]; 
+//$_ZESSION["trivia_timeout"];
 /*
  * Show header
  */
@@ -27,7 +27,7 @@ Trivia::init();
  * Check solution
  */
 switch (Common::getPost("cmd")) {
-	case "Answer": 
+	case "Answer":
 		if (false === (Trivia::checkAnswer($chall, Common::getPost("answer")))) {
 			echo Trivia::getNextQuestion($chall);
 		}
@@ -203,7 +203,7 @@ class Trivia {
 //			var_dump($word);
 			$len = strlen($word);
 //			var_dump($len);
-			$nRevealed = intval($len / 4); 
+			$nRevealed = intval($len / 4);
 			$word = substr($word, 0, $nRevealed);
 //			var_dump($word);
 //			var_dump($nRevealed);

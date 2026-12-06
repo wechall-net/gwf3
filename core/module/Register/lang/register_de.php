@@ -29,7 +29,7 @@ $lang = array(
 	'msg_registered' => 'Vielen Dank für ihre Registrierung.',
 
 	'regmail_subject' => GWF_SITENAME.': Anmeldung',
-	'regmail_body' => 
+	'regmail_body' =>
 		'Hallo %s<br/>'.
 		'<br/>'.
 		'Vielen Dank für ihre Registrierung auf '.GWF_SITENAME.'.<br/>'.
@@ -44,7 +44,7 @@ $lang = array(
 
 	'err_tos' => 'Sie müssen den Nutzungsbedingungen zustimmen.',
 
-	'regmail_ptbody' => 
+	'regmail_ptbody' =>
 		'Hier nochmals Ihre Zugangsdaten:<br/><b>'.
 		'Nickname: %s<br/>'.
 		'Passwort: %s<br/>'.
@@ -55,7 +55,7 @@ $lang = array(
 		'<br/>',
 
 	### Admin Config ###
-	'cfg_auto_login' => 'Auto-Login nach Aktivierung?',	
+	'cfg_auto_login' => 'Auto-Login nach Aktivierung?',
 	'cfg_captcha' => 'Captcha Benutzen?',
 	'cfg_country_select' => 'Länderwahl anzeigen?',
 	'cfg_email_activation' => 'EMail Aktivierung Benutzen?',
@@ -73,7 +73,7 @@ $lang = array(
 	'th_token' => 'Code',
 	'th_timestamp' => 'Anmelde-Datum',
 	'th_ip' => 'Anmelde IP',
-	'tt_username' => 'Der Nickname muss mit einem Buchstaben beginnen.'.PHP_EOL.'Er darf nur Zahlen, Buchtstaben und _ enthalten. Erlaubte Länge: 3 - %s Zeichen.', 
+	'tt_username' => 'Der Nickname muss mit einem Buchstaben beginnen.'.PHP_EOL.'Er darf nur Zahlen, Buchtstaben und _ enthalten. Erlaubte Länge: 3 - %s Zeichen.',
 	'tt_email' => 'Eine gültige EMail ist für die Anmeldung erforderlich.',
 
 	'info_no_cookie' => 'Ihr Browser unterstützt keine cookies, oder erlaubt diese nicht. Zum einloggen werden diese aber benötigt.',

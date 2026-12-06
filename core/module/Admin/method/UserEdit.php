@@ -74,7 +74,7 @@ final class Admin_UserEdit extends GWF_Method
 
 	##################
 	### Validators ###
-	##################	
+	##################
 	public function validate_username(Module_Admin $module, $arg)
 	{
 		$_POST['username'] = $arg = trim($arg);
@@ -225,7 +225,7 @@ final class Admin_UserEdit extends GWF_Method
 			return array();
 		}
 
-		unset($_POST['password']); 
+		unset($_POST['password']);
 
 		if (false === $user->saveVar('user_password' , GWF_Password::hashPasswordS($newpass))) {
 			GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__), true, true);
@@ -236,6 +236,6 @@ final class Admin_UserEdit extends GWF_Method
 
 		return array($this->module->lang('msg_userpass_changed', array( $user->displayUsername(), GWF_HTML::display($newpass))));
 	}
-} 
+}
 
 ?>

@@ -248,7 +248,7 @@ final class GWF_BBCodeItem
 			$after = '</div>';
 			return $pre.$geshi->parse_code().$after;
 		}
-	}	
+	}
 
 	############
 	### Tags ###

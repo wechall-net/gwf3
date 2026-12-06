@@ -123,7 +123,7 @@ function php0816Highlighter()
 
 	foreach ($highlights as $highlight)
 	{
-		$stlye = 'color:#CD7F32; background-color:white; padding: 0 8px;'; 
+		$stlye = 'color:#CD7F32; background-color:white; padding: 0 8px;';
 		$text = str_replace($highlight, '<b style="'.$stlye.'">'.$highlight.'</b>', $text);
 	}
 

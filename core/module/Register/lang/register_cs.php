@@ -29,7 +29,7 @@ $lang = array(
 	'msg_registered' => 'Děkujeme za registraci.',
 
 	'regmail_subject' => 'Registrace na '.GWF_SITENAME,
-	'regmail_body' => 
+	'regmail_body' =>
 		'Ahoj %s<br/>'.
 		'<br/>'.
 		'Děkujeme za registraci na '.GWF_SITENAME.'.<br/>'.
@@ -43,7 +43,7 @@ $lang = array(
 		GWF_SITENAME.' Team.',
 	'err_tos' => 'Je nutné souhlasit s EULA.',
 
-	'regmail_ptbody' => 
+	'regmail_ptbody' =>
 		'Údaje pro přihlášení:<br/><b>'.
 		'Uživatelské jméno: %s<br/>'.
 		'Heslo: %s<br/>'.
@@ -53,7 +53,7 @@ $lang = array(
 		'<br/>',
 
 	### Admin Config ###
-	'cfg_auto_login' => 'AutoLogin after Activation',	
+	'cfg_auto_login' => 'AutoLogin after Activation',
 	'cfg_captcha' => 'Captcha for Register',
 	'cfg_country_select' => 'Show country select',
 	'cfg_email_activation' => 'Email registration',
@@ -71,7 +71,7 @@ $lang = array(
 	'th_token' => 'Token',
 	'th_timestamp' => 'Čas registrace',
 	'th_ip' => 'Reg IP',
-	'tt_username' => 'Uživatelské jméno musí začínat písmenem.'.PHP_EOL.'Může obsahovat jen písmena, číslice a podtržítko. Délka musí být 3 - %s znaků.', 
+	'tt_username' => 'Uživatelské jméno musí začínat písmenem.'.PHP_EOL.'Může obsahovat jen písmena, číslice a podtržítko. Délka musí být 3 - %s znaků.',
 	'tt_email' => 'Pro registraci je vyžadován platný email.',
 
 	'info_no_cookie' => 'Tvůj prohlížeč nepodporuje cookies nebo nejsou povoleny pro '.GWF_SITENAME.', cookies jsou potřeba pro přihlášení.',

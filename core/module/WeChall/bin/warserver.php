@@ -347,7 +347,7 @@ function warscore_find_warboxes($socket, $box_ip, &$boxes)
 	}
 
 	warscore_debug("GOT N BOXES: ".count($boxes));
-} 
+}
 
 function warscore_verify_user_and_token($socket, $username, $token, &$gwf_user)
 {

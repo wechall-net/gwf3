@@ -5,7 +5,7 @@ $lang = array(
 	'fi_add_ban' => 'Give a user a warning or ban. To give a ban, checkmark the Ban checkbox, also choose either permanent or end-date.',
 
 	# Table Headers
-	'th_user_name' => 'Username',		
+	'th_user_name' => 'Username',
 	'th_ban_msg' => 'Message',
 	'th_ban_ends' => 'Ends',
 	'th_ban_perm' => 'Permanent',

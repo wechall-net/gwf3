@@ -19,7 +19,7 @@ $lang = array(
 		'Als ich anfing, wusste ich wie man mit einem Computer arbeitet, das war aber auch alles.<br/>'.
 		'In rund 5 Jahren suchte ich das Internet nach verschiedenen Arten von Challengeseiten ab.<br/>'.
 		'Ich spielte auf vielen Seiten, habe viele Challenges gelöst und lerne noch immer neue (und interessante) Sachen dazu.<br/>'.
-		'<br/>'. 
+		'<br/>'.
 		'Ich fand auch ein IRC-Netzwerk, wo die meisten der größeren Challengeseiten einen eigenen IRC-Chanel betreiben.<br/>'.
 		'Oftmals existiert in diesen Channels ein Bot, mit dem sich das Ranking eines Users auf einer Challengeseite abfragen lässt.<br/>'.
 		'Ab und an sind die Bildschirme voll von diesen Anfragen. Das ist der Grund, warum ich angefangen habe, diese Seite zu coden.<br/>'.
@@ -30,13 +30,13 @@ $lang = array(
 		'Die Challengeseiten lassen sich über eine einfache Drop-Down-Liste auswählen.<br/>'.
 		'Seine Profilseite wird daraufhin einen Eintrag für diese Challengeseite mit dem entsprechenden Usernamen, sowie einigen weiteren Informationen über sein Ranking enthalten.<br/>'.
 		'Dies gibt einen direkten und kompletten Überblick über einen User.<br/>'.
-		'<br/>'. 
+		'<br/>'.
 		'Verzeiht mir, wenn nicht jede Seite aufgeführt ist.<br/>'.
 		'Es gibt eine Menge Challengeseiten und vermutlich eine Menge, die ich nicht kenne.<br/>'.
 		'Ich versuche jedoch, eine komplette Liste von Challengeseiten zu erstellen und werde ebenfalls Programmcode an Seitenbetreiber zur Verfügung stellen, sodass diese hier ebenfalls aufgeführt werden können.<br/>'.
-		'<br/>'. 
+		'<br/>'.
 		'Mit freundlichen Grüßen,<br/>'.
-		'Inferno', 
+		'Inferno',
 	'Gizmore' =>
 		'Das Ziel ist es ein Globales Ranking für Challenger zu erstellen.<br/>'.
 		'Auch möchten wir eine Übersicht der aktiven und populären Seiten anbieten, und Spieler motivieren diese auszuprobieren.<br/>'.

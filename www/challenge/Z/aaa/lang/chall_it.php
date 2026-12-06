@@ -15,7 +15,7 @@ $lang = array(
 		'<br/>'.
 		'Il piano è geniale, ma forse non tutto va come hai pianificato...<br/>'.
 		'<br/><br/>'.
-		'Il tuo primo compito è quello di dirottare la comunicazione tra il network di Anderson e quello di SoftMicro.<br/>'.   
+		'Il tuo primo compito è quello di dirottare la comunicazione tra il network di Anderson e quello di SoftMicro.<br/>'.
 		'<br/>'.
 		'Ecco le informazioni che hai già recuperato:<br/>'.
 		'Il network di SoftMicro è 207.46.197.0 <br/>'.
@@ -39,9 +39,9 @@ $lang = array(
 		'Il tuo compito è quello di creare due file binari differenti, la cui md5sum è la stessa.<br/>'.
 		'Il primo file binario dovrà essere inviato ad Anderson per l\'analisi del software mentre il secondo dovrà essere inviato a VSA nella prossima parte della tua missione.<br/>'.
 		'<br/>'.
-		'Il primo programma deve scrivere a video<br/>'. 
+		'Il primo programma deve scrivere a video<br/>'.
 		'<i>"Hello VSA employee"</i><br/>'.
-		'ed il secondo, quello maligno, dovrà scrivere<br/>'. 
+		'ed il secondo, quello maligno, dovrà scrivere<br/>'.
 		'<i>"I am a super VIRUS, game over."</i><br/>'.
 		'<br/><br/>'.
 		'Lo script verifica se i due binari fanno quello che è richiesto, e se la loro md5sum è uguale.<br/>'.

@@ -21,7 +21,7 @@ final class WeChall_API_UserBanner extends GWF_Method
 	# S best sites
 
 	# U username
-	# R regdate      
+	# R regdate
 	# T totalscore
 	# G global rank
 	# C country rank

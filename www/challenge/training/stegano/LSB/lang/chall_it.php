@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'LSB - Il bit meno significativo',
-	'info' => 
+	'info' =>
 		'Questo è un trucchetto molto semplice, ma nondimeno impressionante.<br/>'.
 		'Puoi vedere la soluzione nascosta?<br/>'.
 		'<br/>'.

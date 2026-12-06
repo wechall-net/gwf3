@@ -40,7 +40,7 @@ final class Seattle_DElve2 extends SR_TalkingNPC
 				else
 				{
 					$this->rply('renraku4');
-				}				
+				}
 // 				$this->reply("I hope we will soon find out what happened in their {$b}experiments{$b}!");
 				return true;
 		}

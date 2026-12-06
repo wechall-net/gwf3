@@ -13,7 +13,7 @@ $lang = array(
 		'As solution enter the database and table name separated with an underscore, like &quot;databasename_tablename&quot;.<br/>',
 
 	'on_login_fail' => 'Unknown user or password.',
-	'on_logged_in' => 
+	'on_logged_in' =>
 		'Welcome back %1$s<br/><br/>'.
 		'Your personal welcome message is: %2$s<br/><br/>'.
 		'This ensures you are not on a fake evil phising site.',

@@ -28,7 +28,7 @@ $lang = array(
 
 	# The email
 	'mail_subj' => GWF_SITENAME.': Muuda parooli',
-	'mail_body' => 
+	'mail_body' =>
 		'Dear %1$s,<br/>'.PHP_EOL.
 		'<br/>'.PHP_EOL.
 		'Sa avaldasid soovi oma parooli muuta '.GWF_SITENAME.'.<br/>'.PHP_EOL.

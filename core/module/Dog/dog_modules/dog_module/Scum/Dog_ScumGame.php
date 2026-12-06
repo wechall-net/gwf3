@@ -20,8 +20,8 @@ final class Dog_ScumGame
 	private $current_cards = array(); # The cards on table.
 	private $players = array();       # The players.
 	private $pc_start = 0;            # The playercount at start.
-	private $cards   = array();       # The players cards arrays. 
-	private $icards  = array();       # The players initial cards arrays. 
+	private $cards   = array();       # The players cards arrays.
+	private $icards  = array();       # The players initial cards arrays.
 	private $winners = array();       # The winning order.
 	private $cmdtime = 0;             # Last command time
 

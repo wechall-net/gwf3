@@ -39,7 +39,7 @@ final class Chicago_Alchemist_NPC extends SR_TalkingNPC
 
 			case 'negotiation': return $this->reply('Negotiate negotiate .... all want to negotiate ... my prices are fair.');
 
-			case 'hello': 
+			case 'hello':
 			default:
 				return $this->reply("Hello my name is Newton, your alchemic milestone :)");
 		}

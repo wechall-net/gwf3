@@ -69,11 +69,11 @@ final class Item_Flashbang extends SR_Grenade
 //		$ep = $party->getEnemyParty();
 //		$mc = $party->getMemberCount();
 //		$firearms = $player->get('firearms');
-//		
+//
 //		$atk = 15;
 //		$mindmg = 1;
 //		$maxdmg = 4;
-//		
+//
 //		$loot_xp = array();
 //		$loot_ny = array();
 //		foreach ($party->getMembers() as $member)
@@ -81,14 +81,14 @@ final class Item_Flashbang extends SR_Grenade
 //			$loot_xp[$member->getName()] = 0;
 //			$loot_ny[$member->getName()] = 0;
 //		}
-//		
-//		
+//
+//
 //		$out = '';
 //		$out_ep = '';
-//		
+//
 //		$inaccuracy = rand(2,4) - ($firearms?1:0);
 //		$targets = self::computeDistances($target, $inaccuracy);
-//		
+//
 //		foreach ($targets as $data)
 //		{
 //			list($pid, $d) = $data;
@@ -103,22 +103,22 @@ final class Item_Flashbang extends SR_Grenade
 //			$hits = Common::clamp($hits, 0);
 //			echo "Dicing... DIST: $d, ATK: $a, DEF: $def. Hits: $hits\n";
 ////			$hits -= $arm;
-//			
+//
 //			if ($hits <= 0) {
 //				continue;
 //			}
-//			
+//
 //			$dmg = round($mindmg + ($hits*0.1), 2);
 //			$dmg = Common::clamp($dmg, $mindmg, $maxdmg);
 //			$dmg -= $arm;
-//			
+//
 //			if ($dmg <= 0) {
 //				continue;
 //			}
-//			
+//
 //			$target->dealDamage($dmg);
-//			
-//			$type = $target->isDead() ? 'kills' : 'hits'; 
+//
+//			$type = $target->isDead() ? 'kills' : 'hits';
 //			$out .= sprintf(', %s %s with %s', $type, $target->getName(), $dmg);
 //			$out_ep .= sprintf(', %s %s with %s(%s/%s)', $type, $target->getName(), $dmg, $target->getHP(), $target->getMaxHP());
 //
@@ -135,7 +135,7 @@ final class Item_Flashbang extends SR_Grenade
 //					$leveldiff = ($target->getBase('level')+1) / ($member->getBase('level')+1);
 //					$lxp *= $leveldiff;
 //					$lxp = round(Common::clamp($lxp, 0.01), 2);
-//					
+//
 //					$loot_xp[$member->getName()] += $lxp;
 //					$loot_ny[$member->getName()] += $nuyen/$mc;
 //				}
@@ -149,13 +149,13 @@ final class Item_Flashbang extends SR_Grenade
 //				}
 //			}
 //		} # foreach targets
-//		
+//
 //		if ($out === '') {
 //			return;
 //		}
-//		
+//
 //		$out = substr($out, 2);
-//		
+//
 //		# Give the loot:
 //		$out = $player->getName().$out.'.';
 //		foreach ($party->getMembers() as $member)
@@ -170,11 +170,11 @@ final class Item_Flashbang extends SR_Grenade
 //			}
 //			$member->message($out.$lootout);
 //		}
-//		
+//
 //		$out_ep = substr($out_ep, 2);
 //		$ep = $party->getEnemyParty();
 //		$ep->message($player, $out_ep);
-//		
+//
 //		foreach ($ep->getMembers() as $target)
 //		{
 //			if ($target->isDead())
@@ -182,7 +182,7 @@ final class Item_Flashbang extends SR_Grenade
 //				$target->gotKilledBy($player);
 //			}
 //		}
-//		
+//
 //		if ($ep->getMemberCount() === 0) {
 //			$party->onFightDone();
 //		}

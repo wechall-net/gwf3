@@ -82,8 +82,8 @@ $lang = array(
 	'th_postcount' => 'Mensajes',
 	'th_title' => 'Título',
 	'th_message' => 'Mensaje',
-	'th_descr' => 'Descripción',	
-	'th_thread_allowed' => 'Temas permitidos',	
+	'th_descr' => 'Descripción',
+	'th_thread_allowed' => 'Temas permitidos',
 	'th_locked' => 'Bloqueado',
 	'th_smileys' => 'Deshabilitar smileys',
 	'th_bbcode' => 'Deshabilitar BBCode',
@@ -137,8 +137,8 @@ $lang = array(
 	'subscr_all' => 'Todos los temas',
 
 	# Config
-	'cfg_guest_posts' => 'Permitir mensajes a invitados',	
-	'cfg_max_descr_len' => 'Longitud máxima de la descripción',	
+	'cfg_guest_posts' => 'Permitir mensajes a invitados',
+	'cfg_max_descr_len' => 'Longitud máxima de la descripción',
 	'cfg_max_message_len' => 'Longitud máxima del mensaje',
 	'cfg_max_sig_len' => 'Longitud máxima de la firma',
 	'cfg_max_title_len' => 'Longitud máxima del título',
@@ -152,11 +152,11 @@ $lang = array(
 	'cfg_mod_sender' => 'Enviar email al moderar',
 	'cfg_mod_receiver' => 'Recibir email para moderar',
 	'cfg_unread' => 'Activar temas como no leídos',
-	'cfg_gtranslate' => 'Activar traductor de Google',	
+	'cfg_gtranslate' => 'Activar traductor de Google',
 	'cfg_thanks' => 'Activar agradecimientos',
 	'cfg_uploads' => 'Activar subidas',
 	'cfg_votes' => 'Activar votos',
-	'cfg_mail_microsleep' => 'EMail Microsleep :/ .. ???',	
+	'cfg_mail_microsleep' => 'EMail Microsleep :/ .. ???',
 	'cfg_subscr_sender' => 'Enviar email al suscribir',
 
 	# show_thread.php
@@ -199,7 +199,7 @@ $lang = array(
 
 	# New Post EMail
 	'submail_subj' => GWF_SITENAME.': Nuevo mensaje: "%s" by %s in %s',
-	'submail_body' => 
+	'submail_body' =>
 		'Estimado/a %s'.PHP_EOL.
 		PHP_EOL.
 		'Hay %s nuevo(s) mensaje(s) en el foro de '.GWF_SITENAME.''.PHP_EOL.
@@ -259,7 +259,7 @@ $lang = array(
 	'th_thread_viewcount' => 'Vistas',
 	'th_unread_again' => 'Marcar como no leído de nuevo',
 	'cfg_doublepost' => 'Permitir entradas dobles/seguidas para un usuario',
-	'cfg_watch_timeout' => 'Marcar tiempo de visionado de tema en N segundos',             
+	'cfg_watch_timeout' => 'Marcar tiempo de visionado de tema en N segundos',
 	'th_hidden' => 'Está escondido',
 	'th_guest_view' => 'Es visible por anónimo',
 	'pt_history' => 'historia del foro - Página %s / %s',

@@ -1,5 +1,5 @@
 <?php
-$is_admin = GWF_User::isAdminS(); 
+$is_admin = GWF_User::isAdminS();
 $wc = Module_WeChall::instance();
 
 echo $tVars['page_menu'];

@@ -10,7 +10,7 @@ final class Item_DemonAxe extends SR_Axe
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 11.0, 
+			'attack' => 11.0,
 			'min_dmg' => 4.5,
 			'max_dmg' => 19.0,
 		);

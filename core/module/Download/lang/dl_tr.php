@@ -68,7 +68,7 @@ $lang = array (
 	'cfg_dl_minvote' => 'Min. votescore',
 
 	# Sipariş
-	'order_title' => 'İndir %s (Simgesi: %s için token)', 
+	'order_title' => 'İndir %s (Simgesi: %s için token)',
 	'order_descr' => '%s işareti download satın aldı. Geçerli %s için. Simgesi: %s',
 	'msg_purchased' => 'Ödemeniz alındı ve bir indirme token eklenmiştir. Your token<br/>\'%s\' ve %s için geçerlidir.<br/><b>Yaz olduğu sen at '.GWF_SITENAME.'</b><br/>sadece <a href="%s">hiçbir hesabınız varsa aşağıya simge</a> bu linki izleyin.',
 

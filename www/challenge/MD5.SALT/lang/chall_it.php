@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'MD5.SALT ',
-	'info' => 
+	'info' =>
 		'La tua missione è quella di accedere come Admin.<br/>'.
 		'L\'applicazione è vulnerabile a SQL Injection, ma il processo di iscrizione sembra un pò &quot;strano&quot;.<br/>'.
 		'Sono sicuto che potrai accedere come Admin in qualche modo.<br/>'.

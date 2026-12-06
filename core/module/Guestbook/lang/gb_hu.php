@@ -77,7 +77,7 @@ $lang = array(
 	# v2.01 fixes and mail
 	'cfg_gb_level' => 'Minimum szint a vendégkönyv szerkesztéséhez',
 	'mails_signed' => GWF_SITENAME.': Vendégkönyv aláírva',
-	'mailb_signed' => 
+	'mailb_signed' =>
 		'Kedves %s'.PHP_EOL.
 		PHP_EOL.
 		'A %s vendégkönyvet aláírta: %s (%s)'.PHP_EOL.
@@ -90,7 +90,7 @@ $lang = array(
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'E-mail küldése új bejegyzés esetén?',
 	'mails2_signed' => GWF_SITENAME.': Vendégkönyv aláírva',
-	'mailb2_signed' => 
+	'mailb2_signed' =>
 		'Kedves %s'.PHP_EOL.
 		PHP_EOL.
 		'A %s vendégkönyv alá lett írva %s (%s)'.PHP_EOL.

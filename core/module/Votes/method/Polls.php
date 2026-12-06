@@ -1,5 +1,5 @@
 <?php
-final class Votes_Polls extends GWF_Method 
+final class Votes_Polls extends GWF_Method
 {
 	public function getHTAccess()
 	{

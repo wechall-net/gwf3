@@ -10,7 +10,7 @@ final class Item_OldAxe extends SR_Axe
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 3.0, 
+			'attack' => 3.0,
 			'min_dmg' => 4.5,
 			'max_dmg' => 12.0,
 		);

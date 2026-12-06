@@ -1,4 +1,4 @@
-<?php # :irc.gizmore.org 319 Dog gizmore :~#wechall ~#shadowlamb ~#sr 
+<?php # :irc.gizmore.org 319 Dog gizmore :~#wechall ~#shadowlamb ~#sr
 # WHOIS CHANNELS / PERMS
 $msg = Dog::getIRCMsg();
 if (false === ($user = Dog::getOrCreateUserByName($msg->getArg(1))))

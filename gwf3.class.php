@@ -10,7 +10,7 @@ define('GWF_CORE_VERSION', '3.04-2012.Jul.01');
  * @since 01.07.2011
  * @todo better design handling
  */
-class GWF3 
+class GWF3
 {
 	private static $DESIGN = 'default';
 	private static $MODULE, $page, $user;
@@ -142,7 +142,7 @@ class GWF3
 			$this->onStartSession($config['blocking']);
 		}
 
-		if (true === $config['website_init']) 
+		if (true === $config['website_init'])
 		{
 			$db = gdo_db();
 			GWF_Website::init();
@@ -158,7 +158,7 @@ class GWF3
 			$this->onStartLogging($config['no_session']);
 		}
 
-		if (true === $config['autoload_modules']) 
+		if (true === $config['autoload_modules'])
 		{
 			$this->onAutoloadModules();
 		}
@@ -168,7 +168,7 @@ class GWF3
 			GWF_Template::addMainTvars(array('user' => (self::$user = GWF_User::getStaticOrGuest())));
 		}
 
-		if (true === $config['load_module']) 
+		if (true === $config['load_module'])
 		{
 			$this->onLoadModule();
 		}
@@ -195,7 +195,7 @@ class GWF3
 	 * commits the session if allowed
 	 * @return NULL
 	 */
-	public function __destruct() 
+	public function __destruct()
 	{
 		# Commit Session
 		if (!self::getConfig('no_session'))
@@ -230,7 +230,7 @@ class GWF3
 		# Require the util/Common.php
 		require_once 'core/inc/util/Common.php';
 
-//		$path = dirname(__FILE__).'/';		
+//		$path = dirname(__FILE__).'/';
 //		if (true === GWF_ServerInfo::isWindows()) // replace by original code!?
 //		{
 //			$path = str_replace('\\', '/', $path); # Windows patch
@@ -276,7 +276,7 @@ class GWF3
 	 * @deprecated
 	 * @param string $config
 	 */
-	public static function onLoadConfig($config='protected/config.php') 
+	public static function onLoadConfig($config='protected/config.php')
 	{
 		# Get the config
 		if (false === defined('GWF_HAVE_CONFIG'))
@@ -332,7 +332,7 @@ class GWF3
 	 * define the GWF_WEB_ROOT
 	 * @return NULL
 	 */
-	public static function onDefineWebRoot() 
+	public static function onDefineWebRoot()
 	{
 		# Web Root
 		$root = GWF_WEB_ROOT_NO_LANG;
@@ -415,9 +415,9 @@ class GWF3
 	{
 		# Load the module
 		$db = gdo_db();
-		if (false === (self::$MODULE = GWF_Module::loadModuleDB($_GET['mo']))) 
+		if (false === (self::$MODULE = GWF_Module::loadModuleDB($_GET['mo'])))
 		{
-			if (false === (self::$MODULE = GWF_Module::loadModuleDB(GWF_DEFAULT_MODULE))) 
+			if (false === (self::$MODULE = GWF_Module::loadModuleDB(GWF_DEFAULT_MODULE)))
 			{
 				self::logDie('No module found.');
 			}
@@ -451,7 +451,7 @@ class GWF3
 	 * @param type $store_last_url
 	 * @return GWF3 
 	 */
-	public function onSessionCommit($store_last_url=true) 
+	public function onSessionCommit($store_last_url=true)
 	{
 		# Commit the session
 		if (false !== ($user = GWF_Session::getUser()))
@@ -491,7 +491,7 @@ class GWF3
 	 * Display the template head
 	 * @return string
 	 */
-	public static function onDisplayHead() 
+	public static function onDisplayHead()
 	{
 		return GWF_Website::getPagehead();
 	}

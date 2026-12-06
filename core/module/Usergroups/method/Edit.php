@@ -425,7 +425,7 @@ final class Usergroups_Edit extends GWF_Method
 
 		if ($group->getFounderID() !== GWF_Session::getUserID()) {
 			return GWF_HTML::err('ERR_NO_PERMISSION').$this->templateEdit($group);
-		} 
+		}
 
 		$acl = GDO::table('GWF_UserGroup');
 		if (false === $acl->deleteWhere('ug_groupid='.$group->getVar('group_id'))) {

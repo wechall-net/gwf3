@@ -5,7 +5,7 @@ $lang = array(
 	'fi_add_ban' => 'Figyelmeztetni vagy bannolni egy felhasználót. A bannoláshoz jelöld ki a Ban jelölőnégyzetet, és válassz hogy végleges vagy egy adott időpontig.',
 
 	# Table Headers
-	'th_user_name' => 'Felhasználói név',		
+	'th_user_name' => 'Felhasználói név',
 	'th_ban_msg' => 'Üzenet',
 	'th_ban_ends' => 'Vége',
 	'th_ban_perm' => 'Végleges',

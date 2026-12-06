@@ -26,7 +26,7 @@ $lang = array(
 
 	### After (prompts?) ###
 	'after_1' => '  ', # none
-	'after_2' => 
+	'after_2' =>
 		'Starting nmap V. 2.54BETA25'.PHP_EOL.
 		'Insufficient responses for TCP sequencing (3), OS detection may be less accurate'.PHP_EOL.
 		'Interesting ports on 10.2.2.2:'.PHP_EOL.
@@ -48,7 +48,7 @@ $lang = array(
 	'after_7' => 'Welcome to MSSQL. We put the screws in your database! ',
 	'after_8' => 'Added user trinity. ',
 	'after_9' => 'Added user trinity to group administrators ',
-	'after_10' => 'Port Forward 1 done. ',		
+	'after_10' => 'Port Forward 1 done. ',
 	'after_11' => 'Port Forward 2 done. ',
 	'after_12' => 'Password: ',
 	'after_13' => 'OWNED ',

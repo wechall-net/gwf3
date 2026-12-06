@@ -48,7 +48,7 @@ final class PB_Uploader
 			return $back;
 		}
 
-		# Copy the file	
+		# Copy the file
 		$path = 'dbimg/content/'.$name;
 		$epath = htmlspecialchars($path);
 		if (Common::isFile($path))
@@ -62,7 +62,7 @@ final class PB_Uploader
 		}
 
 		# Is bbcode mode?
-		$bbcode = (Common::getPostInt('type', 0) & (GWF_Page::HTML|GWF_Page::SMARTY)) === 0; 
+		$bbcode = (Common::getPostInt('type', 0) & (GWF_Page::HTML|GWF_Page::SMARTY)) === 0;
 
 		# Append to page content as image or anchor.
 		$_POST['content'] .= self::fileToContent($name, $path, $bbcode);

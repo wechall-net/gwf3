@@ -58,7 +58,7 @@ Das es Playray erwischt hat war also reiner Zufall. Ich selber kannte die Seite 
 		"Auf manchen System kann es passieren das sich die Bälle nur noch sehr langsam bewegen bzw. das Spiel ruckelt. Das ist ein bekanntes Problem diverser Java Versionen und kein Fehler von B.AiM! Eine Lösung wäre eine andere Version von Java zu installieren.\r\n\r\n".
 		"Dieses Programm ist 100%% Virenfrei! Falls dein AV-Scanner Alarm schlägt handelt es sich um einen Fehlalarm!\r\n\r\n".
 		"Falls du jedoch B.AiM aus einer anderen Quelle bezogen hast, solltest du jedoch vorsichtig sein.\r\n\r\n".
-		"Viel Spaß mit B.AiM\r\n". 
+		"Viel Spaß mit B.AiM\r\n".
 		"- der Author -\r\n\r\n\r\n".
 		"Falls ein Problem auftritt, sende uns eine EMail an support@baim.gizmore.org, wir werden versuchen alle Probleme schnellstmöglich zu lösen.\r\n".
 		"Falls du deinen Computer wechselst kannst du deine Kopie erneut unter Konto->Freischalten freischalten.\r\n\r\n".

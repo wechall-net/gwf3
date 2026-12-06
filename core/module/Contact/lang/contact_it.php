@@ -14,7 +14,7 @@ $lang = array(
 	'btn_contact' => 'Invia E-Mail',
 
 	'mail_subj' => GWF_SITENAME.': Nuovo messaggio di contatto',
-	'mail_body' => 
+	'mail_body' =>
 		'È stata inviata una nuova E-Mail tramite il form di contatto.<br/>'.PHP_EOL.
 		'Invia: %s<br/>'.PHP_EOL.
 		'Messaggio:<br/>'.PHP_EOL.
@@ -27,7 +27,7 @@ $lang = array(
 	'err_message' => 'Il messaggio è troppo lungo o troppo corto.',
 
 	# Admin Config
-	'cfg_captcha' => 'Usa Captcha',	
+	'cfg_captcha' => 'Usa Captcha',
 	'cfg_email' => 'Invia i messaggi a (E-Mail)',
 	'cfg_icq' => 'Contatto ICQ',
 	'cfg_skype' => 'Contatto Skype',
@@ -40,7 +40,7 @@ $lang = array(
 	'err_no_mail' => 'Questo utente non vuole ricevere E-Mail.',
 	'msg_mailed' => 'Una E-Mail è stata inviata a %s.',
 	'mail_subj_mail' => GWF_SITENAME.': E-Mail da %s',
-	'mail_subj_body' => 
+	'mail_subj_body' =>
 		'Salve %s'.PHP_EOL.
 		PHP_EOL.
 		'Le è stata inviata una E-Mail da %s tramite il sito '.GWF_SITENAME.PHP_EOL.

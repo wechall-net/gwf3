@@ -136,7 +136,7 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 		{
 			echo "BMI:{$bmi}}n";
 			return sprintf(' Your height (%dcm), compared with your weight(%s) does not match nicely.', $height, Shadowfunc::displayWeight($mass));
-		} 
+		}
 		$offp = 0.50;
 		$offn = 0.20;
 		$b = $player->getRaceBaseVar('bmi') * 1000;

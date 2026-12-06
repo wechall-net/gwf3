@@ -86,7 +86,7 @@ class WC_Site extends WC_SiteBase
 			'site_usercount' => array(GDO::INT, 0),
 			'site_linkcount' => array(GDO::UINT, 0),
 
-			'site_visit_in' => array(GDO::UINT, 0), # How many visitors go that site 
+			'site_visit_in' => array(GDO::UINT, 0), # How many visitors go that site
 			'site_visit_out' => array(GDO::UINT, 0), # How many visitors come from that site
 			'site_options' => array(GDO::UINT|GDO::INDEX, 0),
 
@@ -384,14 +384,14 @@ class WC_Site extends WC_SiteBase
 	{
 		$bits = $this->getTagBits();
 		$sid = $this->getVar('site_id');
-		$activeQuery = $active_only ? "site_status='up' OR site_status='down'" : '1'; 
+		$activeQuery = $active_only ? "site_status='up' OR site_status='down'" : '1';
 		return self::table(__CLASS__)->selectObjects('*', "site_tagbits&$bits AND site_id!=$sid AND ($activeQuery)", "site_joindate ASC");
 	}
 
 	public static function getSimilarSitesS($bits, $active_only=false)
 	{
 		$bits = (int) $bits;
-		$activeQuery = $active_only ? "site_status='up' OR site_status='down'" : '1'; 
+		$activeQuery = $active_only ? "site_status='up' OR site_status='down'" : '1';
 		return self::table(__CLASS__)->selectObjects('*', "site_tagbits&$bits AND ($activeQuery)", "site_joindate ASC");
 	}
 
@@ -991,7 +991,7 @@ class WC_Site extends WC_SiteBase
 
 	// 		if ($this->isWarBox())
 // 		{
-		# New default site, handles warbox, warflags, and the reference implementation of old scorescript.	
+		# New default site, handles warbox, warflags, and the reference implementation of old scorescript.
 		require_once GWF_CORE_PATH.'module/WeChall/sites/warbox/WCSite_WARBOX.php';
 		return new WCSite_WARBOX($this->getGDOData());
 // 		}

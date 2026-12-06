@@ -174,7 +174,7 @@ final class SR_Party extends GDO
 					return true;
 				}
 			}
-		}		
+		}
 		return false;
 	}
 
@@ -235,9 +235,9 @@ final class SR_Party extends GDO
 			case 'talk': case 'fight': case 'hijack':
 			case 'explore': case 'goto': case 'inside':  case 'outside': case 'sleep':
 				return $this->getTarget($last);
-			case 'hunt':  
+			case 'hunt':
 				return $this->getHuntTargetCity($last);
-			case 'hijack':  
+			case 'hijack':
 				return $this->getHijackTargetCity($last);
 			case 'travel':
 				return Common::substrUntil($this->getLastTarget(), '_', false);
@@ -1819,7 +1819,7 @@ final class SR_Party extends GDO
 			default:
 			case self::LOOT_KILL: return $player;
 		}
-	}	
+	}
 	private function getKillerCycle(SR_Player $player)
 	{
 		$this->loot_cycle++;

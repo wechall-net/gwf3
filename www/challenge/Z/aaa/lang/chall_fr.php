@@ -15,7 +15,7 @@ $lang = array(
 		'<br/>'.
 		'Le plan est bon, mais peut-être que tout ne se déroulera pas comme prévu.<br/>'.
 		'<br/><br/>'.
-		'Votre tâche première est de détourner la communication entre le réseau d\'Anderson et de Softmicro.<br/>'.   
+		'Votre tâche première est de détourner la communication entre le réseau d\'Anderson et de Softmicro.<br/>'.
 		'<br/>'.
 		'Ici sont les informations que vous avez déjà recueillies:<br/>'.
 		'Le réseau de SoftMicro est 207.46.197.0  <br/>'.
@@ -40,9 +40,9 @@ $lang = array(
 		'Votre tâche suivante est de créer deux éxecutables, pour lesquels les md5sum sont identiques.<br/>'.
 		'Le premier exécutable doit être envoyé à Anderson pour l\'analyse du logiciel et le second doit être envoyé à la VSA dans la deuxième partie de votre mission.<br/>'.
 		'<br/>'.
-		'Le premier program doit afficher<br/>'. 
+		'Le premier program doit afficher<br/>'.
 		'<i>"Hello VSA employee"</i><br/>'.
-		'Et votre second programme, le mephistophélique, doit afficher<br/>'. 
+		'Et votre second programme, le mephistophélique, doit afficher<br/>'.
 		'<i>"I am a super VIRUS, game over."</i><br/>'.
 		'<br/><br/>'.
 		'Ce script vérifié si les deux exécutables différents font comme prévu, et si le md5sum est égal pour eux.<br/>'.

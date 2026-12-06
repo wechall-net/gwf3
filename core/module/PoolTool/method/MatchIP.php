@@ -26,7 +26,7 @@ final class PoolTool_MatchIP extends GWF_Method
 			'matches' => $matches,
 		);
 		return $this->module->templatePHP('matcher.php', $tVars);
-	}	
+	}
 
 	private function getForm()
 	{

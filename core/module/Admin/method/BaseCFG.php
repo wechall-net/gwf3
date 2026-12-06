@@ -23,7 +23,7 @@ final class Admin_BaseCFG extends GWF_Method
 	###########
 	### GPG ###
 	###########
-	private $gpg_fingerprint = false; 
+	private $gpg_fingerprint = false;
 	public function validate_gpg_paste(Module_Admin $module, $arg)
 	{
 		if (false === ($this->gpg_fingerprint = GWF_PublicKey::grabFingerprint($arg))) {

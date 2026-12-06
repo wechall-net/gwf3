@@ -13,7 +13,7 @@ $lang = array(
 		'Come soluzione, inserisci il nome del database e della tabella separati da un underscore, e.g. &quot;nomedatabase_nometabella&quot;.<br/>',
 
 	'on_login_fail' => 'Nome utente o password sconosciuti.',
-	'on_logged_in' => 
+	'on_logged_in' =>
 		'bentornato %1$s<br/><br/>'.
 		'Il tuo messaggio di benvenuto personale è: %2$s<br/><br/>'.
 		'Questo certifica che tu non sia su un sito di phishing fasullo.',

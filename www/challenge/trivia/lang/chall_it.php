@@ -1,13 +1,13 @@
 <?php
 $lang = array(
-	'msg_solved' => 
+	'msg_solved' =>
 		'Wow, ce l\'hai fatto!<br/>'.
 		'Hai risolto la sfida.<br/>'.
 		'Ma... non sei loggato.<br/>'.
 		'Beh...Ti darò la password magica: %s.',
 
 	'box_title' => 'Domanda %s',
-	'box_info' => 
+	'box_info' =>
 		'Tempo limite: %s secondi.<br/>'.PHP_EOL.
 		'Categoria: %s.<br/>'.PHP_EOL.
 		'Domanda:<br/>'.PHP_EOL.

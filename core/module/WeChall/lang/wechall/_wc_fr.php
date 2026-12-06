@@ -247,8 +247,8 @@ $lang = array(
 	'th_site_irc' => 'Contact IRC',
 	'th_site_url' => 'URL du Site',
 	'th_site_url_mail' => 'Modèle d\'URL de Mail',
-	'th_site_url_score' => 'Modèle d\'URL des Points',	
-	'th_site_url_profile' => 'Modèle d\'URL de Profil',		
+	'th_site_url_score' => 'Modèle d\'URL des Points',
+	'th_site_url_profile' => 'Modèle d\'URL de Profil',
 	'th_site_new_logo' => 'Nouveau Logo',
 	'th_onsite_name' => 'Nom d\'utilisateur',
 	'th_email' => 'EMail',
@@ -430,7 +430,7 @@ $lang = array(
 
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': Rattacher le compte à %s',
-	'mail_link_body' => 
+	'mail_link_body' =>
 		'Bonjour %s'.PHP_EOL.
 		PHP_EOL.
 		'Il semblerait que vous essayez de relier votre compte %s à '.GWF_SITENAME.'.'.PHP_EOL.
@@ -444,7 +444,7 @@ $lang = array(
 		'Le Script WeChall',
 
 	# Admin config
-	'cfg_wc_basescore' => 'Score de base de WeChall même',	
+	'cfg_wc_basescore' => 'Score de base de WeChall même',
 	'cfg_wc_graph_w' => 'Largeur du Graphe Général',
 	'cfg_wc_graph_h' => 'Hauteur du Graphe Général',
 	'cfg_wc_ipp' => 'Items par page',
@@ -457,7 +457,7 @@ $lang = array(
 	'cfg_wc_uid' => 'ID de la Table des utilisateurs de WeChall',
 	'cfg_wc_jpgraph' => 'Dossier d\'Inclusion de JpGraph',
 	'cfg_wc_lpt' => 'Dernière fois des joueurs',
-	'cfg_wc_sitemas_dur' => 'Durée des News sur les Site masters',	
+	'cfg_wc_sitemas_dur' => 'Durée des News sur les Site masters',
 
 	'pt_sitefav' => 'Vos sites de challenges préférés',
 	'pi_sitefav' => 'Vous pouvez ici sélectionner vos sites favoris, qui apparaîtront en accès rapide dans l\'en-tête du site, ainsi que dans votre profil.',
@@ -478,7 +478,7 @@ $lang = array(
 
 	# Join Box
 	'sites_join_t' => 'Comment ajouter d\'autres sites à WeChall',
-	'sites_join_b' => 
+	'sites_join_b' =>
 		'Si vous êtes administrateur d\'un site de challenges, merci de lire <a href="%s">join.php</a>.<br/>'.
 		'Si vous voulez que votre site favori soit ajouté vous pouvez tenter de contacter ses administrateurs.<br/>'.
 		'Merci de ne pas poster à propos de WeChall dans leurs forums publiques, rédigez leur plutôt un email ou un message privé.',
@@ -486,7 +486,7 @@ $lang = array(
 	# V4.01 (more stuff)
 	'menu_groups' => 'Groupes',
 	'btn_site_masters' => 'Site Masters',
-	'cfg_wc_active_time' => 'Active User Time (Sidebar)', 
+	'cfg_wc_active_time' => 'Active User Time (Sidebar)',
 
 	# v4.02 (Freeze)
 	'err_frozen' => 'Votre compte est bloqué. Vous n\'êtes pas autorisé à vous dé-linker des sites.',
@@ -525,7 +525,7 @@ $lang = array(
 	'pt_sites_5' => 'Tous les Sites sur '.GWF_SITENAME,
 	'pt_sites_5_tagged' => 'Sites avec %s challenges sur '.GWF_SITENAME,
 	'th_site_country_detail' => 'Pays d\'origine des Sites',
-	'site_detail_uinfo' => '%s a un score de %s/%s sur %s (%s%%). Classé %s au sein de '.GWF_SITENAME.', avec comme score %s points.', 
+	'site_detail_uinfo' => '%s a un score de %s/%s sur %s (%s%%). Classé %s au sein de '.GWF_SITENAME.', avec comme score %s points.',
 
 	# v4.03
 	'ft_signup' => 'S\'enregistrer',
@@ -539,7 +539,7 @@ $lang = array(
 	'btn_close' => 'Fermer',
 	'btn_guestbook' => 'Livre d\'or',
 
-	# v4.04 
+	# v4.04
 	'err_site_down' => '%s est actuellement down.',
 
 	# v4.05 (Private History)

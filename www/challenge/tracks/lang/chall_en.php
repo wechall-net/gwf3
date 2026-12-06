@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'Tracks',
-	'info' => 
+	'info' =>
 		'The gizmore company proudly presents it\'s new voting system.<br/>'.PHP_EOL.
 		'Your mission is easy: Vote at least two times.<br/>'.PHP_EOL.
 		'You can <a href="%1$s">try the script here</a>.<br/>'.PHP_EOL.

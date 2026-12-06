@@ -85,7 +85,7 @@ abstract class SR_Bazar extends SR_Location
 		{
 			return $this->onViewAllShops($player, 1);
 		}
-		elseif ( ($count === 1) && (is_numeric($args[0])) ) 
+		elseif ( ($count === 1) && (is_numeric($args[0])) )
 		{
 			return $this->onViewAllShops($player, intval($args[0]));
 		}
@@ -555,7 +555,7 @@ abstract class SR_Bazar extends SR_Location
 		{
 			$player->message('Database Error 5!');
 			return false;
-		} 
+		}
 
 //		if (false === $shop->increase('sr4bs_itemcount', -$amt))
 //		{

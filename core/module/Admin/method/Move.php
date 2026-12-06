@@ -55,7 +55,7 @@ final class Admin_Move extends GWF_Method
 		{
 			if ($order['first'] === false) {
 				$order['first'] = $m;
-			}	
+			}
 
 			$prev = $curr;
 			$curr = $m;

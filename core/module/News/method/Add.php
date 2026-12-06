@@ -108,7 +108,7 @@ final class News_Add extends GWF_Method
 		$options = GWF_News::HIDDEN;
 
 		if (false === ($news = GWF_News::newNews(
-			GWF_Time::getDate(GWF_NEWS_DATE_LEN), 
+			GWF_Time::getDate(GWF_NEWS_DATE_LEN),
 			$form->getVar('catid'),
 			GWF_Session::getUserID(),
 			$langid,
@@ -136,7 +136,7 @@ final class News_Add extends GWF_Method
 		}
 
 		$news = GWF_News::preview(
-			GWF_Time::getDate(GWF_Date::LEN_SECOND), 
+			GWF_Time::getDate(GWF_Date::LEN_SECOND),
 			$form->getVar('catid'),
 			GWF_Session::getUserID(),
 			$form->getVar('langid'),
@@ -161,10 +161,10 @@ final class News_Add extends GWF_Method
 //		else {
 //			$username = $this->module->lang('nl_anrede', array( $user->getName()));
 //		}
-//		
+//
 //		if (false === ($))
 //		$lin
-//		
+//
 //		return $this->module->lang('newsletter_wrap', array( $msg));
 //	}
 

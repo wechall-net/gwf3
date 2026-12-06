@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	'info' => 
+	'info' =>
 		'<div>Your mission is to move the stack from the left peg to the right peg. The rules are well known:</div>'.PHP_EOL.
 		'<br/>'.PHP_EOL.
 		'<ul style="margin-left:30px; list-style: circle;">'.PHP_EOL.

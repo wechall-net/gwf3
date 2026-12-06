@@ -33,7 +33,7 @@ final class Seattle_DElve extends SR_TalkingNPC
 					return $this->rply('thx');
 // 					$msg = 'Thank you again for you help!';
 				}
-				else 
+				else
 				{
 					return $this->rply('ren2');
 // 					$msg = 'Please hurry and bring me the cards. I really need them quick.';

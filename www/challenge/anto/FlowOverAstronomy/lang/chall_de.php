@@ -11,7 +11,7 @@ $lang = array(
 		'Der normale Hexadezimal Zeichensatz ist z.B. 0123456789ABCDEF. Die hier verwendeten charsets sind case-sensitive.<br/>'.
 		'Basis N bedeuted das die ersten N Zeichen des Zeichensatzes benutzt werden.<br/>',
 
-	'problem' => 
+	'problem' =>
 		'Zeichensatz: %1$s<br/>'.
 		'Eingangs Basis: %2$s<br/>'.
 		'Lösungs Basis: %3$s<br/>'.

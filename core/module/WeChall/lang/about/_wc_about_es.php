@@ -20,7 +20,7 @@ $lang = array(
 			'<p>El objetivo es hacer una clasificación global para los retadores.</p>'.
 			'<p>También nos gustaría dar una visión general de los sitios de retos populares, y animar a los retadores a probarlos.</p>'.
 			'<p>Además de eso, WeChall es mi parque de codificación :)</p>',
-		'Kender' => 
+		'Kender' =>
 			'<p>Bueno, tenía este servidor en un datacenter sin hacer mucho... :)</p>'.
 			'<p>Y justo como muchas personas, pensaba acerca de crear un sitio con estadísticas de sitios de retos de forma cruzada.</p>'.
 			'<p>Espero que podamos llegar a más personas para que puedan disfrutar de los sitios de retos, y proveer un punto de partida para descrubrir otros sitios diferentes a los que ya juega.</p>',

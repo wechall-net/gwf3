@@ -30,18 +30,18 @@ final class GWF_ForumCronjob extends GWF_Cronjob
 //			self::autoPublishPosts($module, $cut);
 //		}
 //	}
-//	
+//
 //	private static function autoPublishThreads(Module_Forum $module, $cut)
 //	{
 //		self::log('Publishing Threads that are in the Moderation queue for too long.');
-//		
+//
 //		$threads = new GWF_ForumThread(false);
 //		$in_mod = GWF_ForumThread::IN_MODERATION;
 //		if (false === ($threads = $threads->select("thread_options&$in_mod AND thread_firstdate<'$cut'"))) {
 //			self::error(GWF_HTML::lang('ERR_DATABASE', __FILE__, __LINE__));
 //			return false;
 //		}
-//		
+//
 //		if (count($threads) > 0)
 //		{
 //			$fails = $wins = 0;
@@ -69,7 +69,7 @@ final class GWF_ForumCronjob extends GWF_Cronjob
 //			return false;
 //		}
 //		if(count($posts) > 0)
-//		{ 
+//		{
 //			$fails = $wins = 0;
 //			foreach ($posts as $post)
 //			{
@@ -83,7 +83,7 @@ final class GWF_ForumCronjob extends GWF_Cronjob
 //			}
 //			self::log(sprintf('Published %d posts. %d failed. %d success.', $fails+$wins, $fails, $wins));
 //		}
-//		
+//
 //	}
 
 	###########################

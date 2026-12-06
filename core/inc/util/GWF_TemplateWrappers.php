@@ -28,7 +28,7 @@ final class GWF_SmartyFile
 		}
 		return call_user_func($name, $args);
 	}
-} 
+}
 GWF_SmartyFile::init();
 
 /**

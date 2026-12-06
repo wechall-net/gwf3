@@ -15,20 +15,20 @@ $lang = array(
 	'err_login2' => 'Wrong Password. You now have %s tries left until you are blocked for %s.',
 	'err_blocked' => 'Please wait %s until you try again.',
 
-	'welcome' => 
+	'welcome' =>
 		'Welcome to '.GWF_SITENAME.', %s.<br/><br/>'.
 		'We hope you like our site and have fun while browsing.<br/>'.
 		'In case you have questions, do not hesitate to contact us!',
 
-	'welcome_back' => 
+	'welcome_back' =>
 		'Welcome back to '.GWF_SITENAME.', %s.<br/><br/>'.
 		'Your last activity was %s from this IP: %s.',
 
 	'logout_info' => 'You are now logged out.',
 
 	# Admin Config
-	'cfg_captcha' => 'Use Captcha?',	
-	'cfg_max_tries' => 'Maximum Login Tries',	
+	'cfg_captcha' => 'Use Captcha?',
+	'cfg_max_tries' => 'Maximum Login Tries',
 	'cfg_try_exceed' => 'within this Duration',
 
 	'info_no_cookie' => 'Your Browser does not support cookies or does not allow them for '.GWF_SITENAME.', but cookies are required for login.',

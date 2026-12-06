@@ -168,11 +168,11 @@ final class Language_Checker extends GWF_Method
 		}
 	}
 
-	# If you find a lang directory, call this method on it to see if it contains the english file: 
+	# If you find a lang directory, call this method on it to see if it contains the english file:
 	# if it doesn't, insert the path into the english missing files
 	private function locateBaseFile($path)
 	{
-		$dir = dir($path);		
+		$dir = dir($path);
 
 		while (false !== ($entry = $dir->read()))
 		{
@@ -207,7 +207,7 @@ final class Language_Checker extends GWF_Method
 			$lang1 = false;
 		}
 		# Include english language file
-		else 
+		else
 		{
 			# TODO: try{} to catch syntax errors?!
 			include $path1;
@@ -222,7 +222,7 @@ final class Language_Checker extends GWF_Method
 		}
 
 		# same paths?
-		if ($path1 === $path2) 
+		if ($path1 === $path2)
 		{
 			$lang2 = false;
 		}
@@ -238,7 +238,7 @@ final class Language_Checker extends GWF_Method
 			$lang2 = false;
 		}
 		# include other-ISO file
-		else 
+		else
 		{
 			include $path2;
 			if (!isset($lang))

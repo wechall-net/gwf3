@@ -40,7 +40,7 @@ $lang = array(
 	'_dragon' => '_DR',
 
 	# Gender
-	'gender' => 'genere', 
+	'gender' => 'genere',
 	'male' => 'maschio',
 	'female' => 'femmina',
 
@@ -95,7 +95,7 @@ $lang = array(
 	'pistols'=>'pistole',
 	'shotguns'=>'fucili_a_pompa',
 	'smgs'=>'smg',
-	'hmgs'=>'hmg', 
+	'hmgs'=>'hmg',
 	'computers'=>'computer',
 	'electronics'=>'elettronica',
 	'biotech'=>'biotecno',
@@ -129,9 +129,9 @@ $lang = array(
 	'shield'=>'scudo',
 	'weapon'=>'arma',
 	'mount'=>'mezzo',
-	'belt' => 'Cintura', 
-	'gloves' => 'Guanti', 
-	'piercing' => 'Piercing', 
+	'belt' => 'Cintura',
+	'gloves' => 'Guanti',
+	'piercing' => 'Piercing',
 
 	# Words
 	'renraku' => 'renraku',

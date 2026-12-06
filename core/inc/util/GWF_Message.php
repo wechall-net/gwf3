@@ -137,33 +137,33 @@ class GWF_Message {
 	 * return a form input field, containing the message + the editing bar
 	*/
 //	public function getFormInputB($fieldname="message", $textAreaClass="") {
-//		
+//
 //		$class = $textAreaClass == "" ? "" : "class=\"$textAreaClass\"";
-//		
+//
 //		$back = self::getBBReplaceBar();
-//		
+//
 //		$back .= '<div class="message_input">';
 //		$back .= '<textarea '.$class.' name="'.$fieldname.'" id="bb_message" rows="20" cols="20">';
 //		$back .= $this->message;
 //		$back .= '</textarea>';
 //		$back .= '</div>';
 //		$back .= "\n";
-//		
+//
 //		return $back;
-//		
+//
 //	}
 
 	/*
 	 * Get a replacement javascript bar, to aid in editing
 	 */
 //	public function getBBReplaceBar() {
-//		
+//
 //		require_once("script/bbreplace.php");
-//		
+//
 //		$userscore = User::isLoggedIn() ? $_SESSION["user"]->getVar("totalscore") : 0;
-//		
+//
 //		$back = '<div class="bb_replace_bar">';
-//		
+//
 //		foreach (self::$bbReplaceNew as $code => $data) {
 //
 //			$score = $data["score"];
@@ -185,11 +185,11 @@ class GWF_Message {
 //			$back .= "</div>";
 //
 //		}
-//		
+//
 //		$back .= "</div>\n";
-//		
+//
 //		return $back;
-//		
+//
 //	}
 
 //	private static $parser = false;

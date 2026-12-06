@@ -10,7 +10,7 @@ final class Item_ElvenStaff extends SR_MeleeWeapon
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 5.0, 
+			'attack' => 5.0,
 			'min_dmg' => 1.5,
 			'max_dmg' => 6.0,
 			'max_mp' => 3.0,

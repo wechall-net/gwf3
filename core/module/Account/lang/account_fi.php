@@ -8,8 +8,8 @@ $lang = array(
 	'th_username' => 'Käyttäjänimesi',
 	'th_email' => 'E-mail yhteydenotoille',
 	'th_demo' => 'Väestörakenne Asetukset - Voit vaihtaa näitä vain kerran %s.',
-	'th_countryid' => 'Maa',	
-	'th_langid' => 'Ensisijainen Kieli',	
+	'th_countryid' => 'Maa',
+	'th_langid' => 'Ensisijainen Kieli',
 	'th_langid2' => 'Toissijainen Kieli',
 	'th_birthdate' => 'Syntymäaikasi',
 	'th_gender' => 'Sukupuolesi',
@@ -68,7 +68,7 @@ $lang = array(
 # --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
 	'chmaila_subj' => GWF_SITENAME.': Muuta sähköpostin',
-	'chmaila_body' => 
+	'chmaila_body' =>
 		'Hyvä %s,'.PHP_EOL.
 		PHP_EOL.
 		'Olet pyytänyt muuttamaan sähköpostisi '.GWF_SITENAME.'.'.PHP_EOL.
@@ -82,7 +82,7 @@ $lang = array(
 
 	# CHANGE MAIL B
 	'chmailb_subj' => GWF_SITENAME.': Vahvista sähköpostiosoitteesi',
-	'chmailb_body' => 
+	'chmailb_body' =>
 		'Hyvä %s,'.PHP_EOL.
 		PHP_EOL.
 		'Voit käyttää tätä sähköpostiosoite apusi osoitteen sinun on vahvistettava sen käymällä linkki alla:'.PHP_EOL.
@@ -111,7 +111,7 @@ $lang = array(
 		'Tervehdys'.PHP_EOL.
 		GWF_SITENAME.' Henkilöstö',
 
-	# New Flags 
+	# New Flags
 	'th_allow_email' => 'Sallin ihmisten lähettää sähköpostia',
 	'msg_allow_email_on' => 'Ihmiset voivat nyt lähettää sinulle sähköpostia pilaamatta sähköpostiosoittettasi.',
 	'msg_allow_email_off' => 'Sähköpostitse tavoittaminen otettu pois.',
@@ -228,7 +228,7 @@ $lang = array(
 	'tt_alert_ips' => 'Sends you an email when ´your´ IP changes. (recommended)',
 	'msg_alert_ips_on' => 'Security Alert Email will be sent when your IP changes. Recording needs to be enabled.',
 	'msg_alert_ips_off' => 'IP changes are now ignored.',
-	#	
+	#
 	'th_alert_isps' => 'Alert on ISP change',
 	'tt_alert_isps' => 'Sends you an email when your ISP / hostname changes. (not recommended)',
 	'msg_alert_isps_on' => 'Security Alert Email will be sent when your hostname changes significantly. Recording needs to be enabled.',

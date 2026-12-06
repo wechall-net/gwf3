@@ -6,7 +6,7 @@ final class News_Preview extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 
+		return
 			'RewriteRule ^newsletter/preview/text$ index.php?mo=News&me=Preview&mode=text'.PHP_EOL.
 			'RewriteRule ^newsletter/preview/html$ index.php?mo=News&me=Preview&mode=html'.PHP_EOL;
 	}

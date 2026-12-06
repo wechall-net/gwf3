@@ -8,7 +8,7 @@ final class WeChall_RankingActive extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 
+		return
 			'RewriteRule ^ranking_active$ index.php?mo=WeChall&me=RankingActive'.PHP_EOL.
 			'RewriteRule ^ranking_active/player/([^/]+)$ index.php?mo=WeChall&me=RankingActive&username=$1'.PHP_EOL.
 			'RewriteRule ^ranking_active/page-(\d+)/?$ index.php?mo=WeChall&me=RankingActive&page=$1'.PHP_EOL;
@@ -158,7 +158,7 @@ final class WeChall_RankingActive extends GWF_Method
 				$current->setVar('ss_'.$sid, $sols[$i]);
 			}
 			$back[] = $current;
-		}			
+		}
 
 		$db->free($result);
 		return $back;

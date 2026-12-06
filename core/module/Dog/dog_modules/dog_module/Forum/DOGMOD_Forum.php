@@ -30,7 +30,7 @@ final class DOGMOD_Forum extends Dog_Module
 			return $this->showHelp('+board');
 		}
 
-		if (false !== ($board = self::getBoard($argv[0]))) 
+		if (false !== ($board = self::getBoard($argv[0])))
 		{
 			$board->saveOption(Dog_Forum::DELETED, false);
 			return $this->rply('err_known', array($board->displayName()));

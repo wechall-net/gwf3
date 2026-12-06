@@ -4,7 +4,7 @@ $lang = array(
 	'pt_scorefaq' => '[WeChall] FAQ sul punteggio',
 	'mt_scorefaq' => 'FAQ sul calcolo del punteggio di WeChall.',
 	'scoring_faqt' => 'Calcolo del punteggio su WeChall',
-	'scoring_faq' => 
+	'scoring_faq' =>
 		'Questa painga descrive le modalità di calcolo del punteggio su WeChall.<br/>'.
 		'<br/>'.
 		'Al momento, ogni sito ha un certo punteggio che dipende da tre fattori:<br/>'.

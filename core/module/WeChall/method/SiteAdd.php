@@ -69,7 +69,7 @@ final class WeChall_SiteAdd extends GWF_Method
 			'site_vote_fun' => 0,
 			'site_challcount' => 0,
 			'site_usercount' => 0,
-			'site_visit_in' => 0, 
+			'site_visit_in' => 0,
 			'site_visit_out' => 0,
 			'site_options' => 0,
 			'site_boardid' => 0,

@@ -41,7 +41,7 @@ $lang = array(
 	'th_enabled' => 'Attivato?',
 	'th_top_answ' => 'Risposta più frequente',
 
-	'th_vm_gid' => 'Restringi al gruppo',		
+	'th_vm_gid' => 'Restringi al gruppo',
 	'th_vm_level' => 'Livello minimo per partecipare',
 
 	'ft_edit' => 'Modifica il sondaggio',

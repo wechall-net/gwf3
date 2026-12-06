@@ -45,7 +45,7 @@ final class Module_ITMB extends GWF_Module
 //			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 //		}
 //		return '';
-//	}	
+//	}
 	public function onStartup()
 	{
 		self::$instance = $this;

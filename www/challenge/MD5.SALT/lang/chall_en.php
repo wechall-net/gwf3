@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'MD5.SALT',
-	'info' => 
+	'info' =>
 		'Your mission is to login as Admin.<br/>'.
 		'The application is vulnerable to sql injection, but the signup process seems a bit &quot;weird&quot;.<br/>'.
 		'I am sure you can login as Admin somehow.<br/>'.

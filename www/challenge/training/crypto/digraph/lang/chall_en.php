@@ -9,7 +9,7 @@ $lang = array(
 		'<br/>'.PHP_EOL.
 		'Good luck!',
 	# ASCII only (obvious)
-	'plaintext' => 
+	'plaintext' =>
 		'Congratulations. You decrypted this message successfully. Was not too difficult either, was it? Well, good job. Enter this keyword as solution: %1$s.',
 );
 ?>           

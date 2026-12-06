@@ -9,8 +9,8 @@ $lang = array(
 	'th_username' => 'Ihr Nickname',
 	'th_email' => 'Kontakt EMail',
 	'th_demo' => 'Demographische Optionen - Diese können Sie nur einmal alle %s ändern.',
-	'th_countryid' => 'Land',	
-	'th_langid' => 'Muttersprache',	
+	'th_countryid' => 'Land',
+	'th_langid' => 'Muttersprache',
 	'th_langid2' => '1. Fremdsprache',
 	'th_birthdate' => 'Ihr Geburtsdatum',
 	'th_gender' => 'Ihr Geschlecht',
@@ -69,7 +69,7 @@ $lang = array(
 # --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
 	'chmaila_subj' => GWF_SITENAME.': EMail ändern',
-	'chmaila_body' => 
+	'chmaila_body' =>
 		'Liebe/Lieber %s,'.PHP_EOL.
 		PHP_EOL.
 		'Sie haben angefragt Ihre EMail auf '.GWF_SITENAME.' zu ändern.'.PHP_EOL.
@@ -83,7 +83,7 @@ $lang = array(
 
 	# CHANGE MAIL B
 	'chmailb_subj' => GWF_SITENAME.': EMail bestätigen',
-	'chmailb_body' => 
+	'chmailb_body' =>
 		'Liebe/Lieber %s,'.PHP_EOL.
 		PHP_EOL.
 		'Um diese EMail als ihre Kontakt-Adresse zu verwenden, müssen Sie dies noch bestätigen indem Sie den folgenden Link aufrufen:'.PHP_EOL.
@@ -112,7 +112,7 @@ $lang = array(
 		'Freundliche Grüße'.PHP_EOL.
 		'Das '.GWF_SITENAME.' Team',
 
-	# New Flags 
+	# New Flags
 	'th_allow_email' => 'Anderen Erlauben ihnen eine EMail zu senden',
 	'msg_allow_email_on' => 'Ihnen kann nun über diese Webseite eine EMail gesendet werden, ohne ihre Adresse zu offenbaren.',
 	'msg_allow_email_off' => 'EMail Kontakt wurde für Ihr Konto deaktiviert.',
@@ -230,7 +230,7 @@ $lang = array(
 	'tt_alert_ips' => 'Sendet eine Email wenn sich Ihre IP geändert hat. (empfohlen)',
 	'msg_alert_ips_on' => 'Sicherheitshinweise werden nun bei einem IP Wechsel gesendet.',
 	'msg_alert_ips_off' => 'IP Wechsel werden nun ignoriert.',
-	#	
+	#
 	'th_alert_isps' => 'Alert on ISP change',
 	'tt_alert_isps' => 'Sendet eine Email wenn sich Ihr Provider geändert hat. (nicht empfohlen)',
 	'msg_alert_isps_on' => 'Sicherheitshinweise werden nun bei einem Providerwechsel gesendet.',

@@ -11,7 +11,7 @@ $lang = array(
 	'mt_avatars' => GWF_SITENAME.', Аватар, Галерея',
 	'md_avatars' => 'Галерея аватаров пользователей на '.GWF_SITENAME,
 
-	# Table Headers 
+	# Table Headers
 	'th_name' => 'Название группы',
 	'th_join' => 'Как вступить',
 	'th_view' => 'Видимость',
@@ -99,10 +99,10 @@ $lang = array(
 	# V2.01 finish + your groups
 	'cfg_ug_menu' => 'Показывать в меню',
 	'cfg_ug_submenu' => 'Показывать в подменю',
-	'cfg_ug_ax' => 'Количество аватаров по оси X',	
-	'cfg_ug_ay' => 'Количество аватаров по оси Y',	
-	'cfg_ug_grp_per_usr' => 'Макс. групп на пользователя',	
-	'cfg_ug_ipp' => 'Элементов на страницу',	
+	'cfg_ug_ax' => 'Количество аватаров по оси X',
+	'cfg_ug_ay' => 'Количество аватаров по оси Y',
+	'cfg_ug_grp_per_usr' => 'Макс. групп на пользователя',
+	'cfg_ug_ipp' => 'Элементов на страницу',
 	'cfg_ug_lvl_per_grp' => 'Уровень на группу',
 	'cfg_ug_submenugroup' => 'Название подменю',
 
@@ -158,7 +158,7 @@ $lang = array(
 	'th_skype' => 'Skype',
 	'th_yahoo' => 'Yahoo',
 	'th_aim' => 'AIM',
-	'th_language' => 'Язык',			
+	'th_language' => 'Язык',
 	'th_hasmail' => 'Email',
 	'th_haswww' => 'Веб-сайт',
 	'th_gender' => 'Пол',

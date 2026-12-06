@@ -84,7 +84,7 @@ final class DOGMOD_AutoJoin extends Dog_Module
 				{
 					return Dog::rply('err_channel');
 				}
-				else 
+				else
 				{
 					return $this->showStatus($channel);
 				}

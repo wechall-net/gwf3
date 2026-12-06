@@ -11,7 +11,7 @@ class Navigation_Edit extends GWF_Method
 
 	public function getUserGroups() { return array('admin', 'staff'); }
 
-	public function getHTAccess() 
+	public function getHTAccess()
 	{
 		$back  = 'RewriteRule ^navigation/edit/([0-9]+)(?:/([A-Za-z\s]*))?$ index.php?mo=Navigation&me=Edit&nid=$1'.PHP_EOL;
 		$back .= 'RewriteRule ^navigation/edit/([0-9]+)/(new|delete|hide|show|up|down)/([0-9]+)$ index.php?mo=Navigation&me=Edit&nid=$1&action=$2&id=$3'.PHP_EOL;
@@ -60,7 +60,7 @@ class Navigation_Edit extends GWF_Method
 	}
 
 	public function onDelete($nid) { return GWF_Navigations::deleteNavigation($nid); }
-	public function onHide($id) 
+	public function onHide($id)
 	{
 		if(false === ($navigation = GWF_Navigation::getByID($id)))
 		{

@@ -400,7 +400,7 @@ final class Module_Chat extends GWF_Module
 		}
 
 		return $page;
-	}	
+	}
 
 	private function getJoinMessages($cmd, array $chatonline)
 	{

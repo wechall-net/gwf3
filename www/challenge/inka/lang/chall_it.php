@@ -4,7 +4,7 @@ $lang = array(
 	'info' =>
 		'In un futuro remoto, degli archeologi hanno trovato uno strano dipinti su un muro:<br/>'.PHP_EOL.
 		'<br/>'.PHP_EOL.
-		'Solo, I\'m a soloist on a solo list<br/>'.PHP_EOL. 
+		'Solo, I\'m a soloist on a solo list<br/>'.PHP_EOL.
 		'All live, never on a floppy disk<br/>'.PHP_EOL.
 		'Inka, inka, bottle of ink<br/>'.PHP_EOL.
 		'Paintings of rebellion<br/>'.PHP_EOL.

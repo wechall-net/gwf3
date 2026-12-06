@@ -7,7 +7,7 @@ final class Module_News extends GWF_Module
 	 * Session varname for newsletter preview
 	 * @var string
 	 */
-	const SESS_NEWSLETTER = 'GWF_NEWSLETTER_PREVIEW'; 
+	const SESS_NEWSLETTER = 'GWF_NEWSLETTER_PREVIEW';
 
 	#################
 	### Overrides ###
@@ -89,7 +89,7 @@ final class Module_News extends GWF_Module
 //		} else {
 //			$append = sprintf('[%d]', $count);
 //		}
-//		
+//
 //		GWF_TopMenu::addMenu('news', GWF_WEB_ROOT.'news', $append, $this->isSelected());
 //	}
 

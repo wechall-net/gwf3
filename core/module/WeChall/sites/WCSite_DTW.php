@@ -13,7 +13,7 @@ final class WCSite_DTW extends WC_Site
 
 		$onsitescore = intval($stats[2]);
 		$score = intval($stats[1]);
-		$rankname = $stats[0]; 
+		$rankname = $stats[0];
 		$usercount = 39500;
 		$challcount = 102; #intval($stats[3]);
 

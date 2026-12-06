@@ -65,6 +65,6 @@ echo '</div>'.PHP_EOL;
 //echo sprintf('<div class="gwf_buttons">').PHP_EOL;
 //if ($order->isCreated())
 //{
-//	echo GWF_Button::generic($tLang->lang('btn_mark_paid'), $tVars['href_paid']);	
+//	echo GWF_Button::generic($tLang->lang('btn_mark_paid'), $tVars['href_paid']);
 //}
 //echo '</div>'.PHP_EOL;

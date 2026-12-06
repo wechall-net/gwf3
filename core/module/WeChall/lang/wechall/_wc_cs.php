@@ -245,8 +245,8 @@ $lang = array(
 	'th_site_irc' => 'IRC Kontakt',
 	'th_site_url' => 'URL stránky',
 	'th_site_url_mail' => 'Mail URL Template',
-	'th_site_url_score' => 'Score URL Template',	
-	'th_site_url_profile' => 'Profile URL Template',		
+	'th_site_url_score' => 'Score URL Template',
+	'th_site_url_profile' => 'Profile URL Template',
 	'th_site_new_logo' => 'Nové Logo',
 	'th_onsite_name' => 'Uživatelské jméno',
 	'th_email' => 'EMail',
@@ -428,7 +428,7 @@ $lang = array(
 
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': Připojení účtu k %s',
-	'mail_link_body' => 
+	'mail_link_body' =>
 		'Ahoj %s'.PHP_EOL.
 		PHP_EOL.
 		'Zdá se že jsi připojil svůj účet %s k '.GWF_SITENAME.'.'.PHP_EOL.
@@ -442,7 +442,7 @@ $lang = array(
 		'The WeChall Script',
 
 	# Admin config
-	'cfg_wc_basescore' => 'WeChall`s own basescore',	
+	'cfg_wc_basescore' => 'WeChall`s own basescore',
 	'cfg_wc_graph_w' => 'Global Graph Width',
 	'cfg_wc_graph_h' => 'Global Graph Height',
 	'cfg_wc_ipp' => 'Items per page',
@@ -455,7 +455,7 @@ $lang = array(
 	'cfg_wc_uid' => 'WeChall-User UserID',
 	'cfg_wc_jpgraph' => 'JPGraph Include Dir',
 	'cfg_wc_lpt' => 'Latest Players Time',
-	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',	
+	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',
 
 	'pt_sitefav' => 'Tvoje oblíbené stránky s hádankami',
 	'pi_sitefav' => 'Zde si můžeš vybrat své oblíbené stránky, pro které se bude zobrazovat možnost rychlého přístupu v hlavičce, a také ve svém profilu',
@@ -476,7 +476,7 @@ $lang = array(
 
 	# Join Box
 	'sites_join_t' => 'Jak přidat další stránku na WeChall',
-	'sites_join_b' => 
+	'sites_join_b' =>
 		'Pokud jsi administrátor stránky s hádankami, prosím, čti <a href="%s">join.php</a>.<br/>'.
 		'Pokud chceš, aby se tvoje oblíbená stránka připojila, tak zkus kontaktovat její administrátory.<br/>'.
 		'Prosím nepište o WeChall na jejich veřejném fóru, raději napište email nebo pm.',
@@ -484,7 +484,7 @@ $lang = array(
 	# V4.01 (more stuff)
 	'menu_groups' => 'Skupiny',
 	'btn_site_masters' => 'Site Masters',
-	'cfg_wc_active_time' => 'Active User Time (Sidebar)', 
+	'cfg_wc_active_time' => 'Active User Time (Sidebar)',
 
 	# v4.02 (Freeze)
 	'err_frozen' => 'Tvůj účet je zmrazný. Není možné odpojit stránky.',
@@ -537,7 +537,7 @@ $lang = array(
 	'btn_close' => 'Zavři',
 	'btn_guestbook' => 'Kniha hostů',
 
-	# v4.04 
+	# v4.04
 	'err_site_down' => '%s je mimo provoz.',
 
 	# v4.05 (Private History)

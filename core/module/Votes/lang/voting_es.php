@@ -41,7 +41,7 @@ $lang = array(
 	'th_enabled' => '¿Habilitado?',
 	'th_top_answ' => 'Respuesta superior(s)',
 
-	'th_vm_gid' => 'Limitar a los grupos',		
+	'th_vm_gid' => 'Limitar a los grupos',
 	'th_vm_level' => 'Restringir por nivel',
 
 	'ft_edit' => 'Edite usted encuesta',

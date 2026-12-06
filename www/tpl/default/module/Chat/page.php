@@ -113,7 +113,7 @@ foreach ($tVars['online'] as $online)
 $onlinelist = GWF_Javascript::toJavascriptArray($convert);
 ?>
 
-<?php 
+<?php
 if (GWF_Browser::isGecko())
 {
 	$script_html = 'window.onload = function() { ';

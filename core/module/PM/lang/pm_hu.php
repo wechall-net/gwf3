@@ -102,7 +102,7 @@ $lang = array(
 
 	# Welcome PM
 	'wpm_title' => 'Üdvözlünk a(z) '.GWF_SITENAME.' oldalán',
-	'wpm_message' => 
+	'wpm_message' =>
 		'Kedves %s'.PHP_EOL.
 		PHP_EOL.
 		'Üdvözlünk a(z) '.GWF_SITENAME.' oldalán.'.PHP_EOL.

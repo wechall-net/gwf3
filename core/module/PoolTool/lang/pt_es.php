@@ -24,7 +24,7 @@ $lang = array(
 	'mt_about' => 'PoolTool, About, PoolTool, Playray, Billard, Pool, Cheating, Aiming, Tool, Toss, Calculation, Toss calculation, Java',
 	'md_about' => 'PoolTool is a toss calculation tool, for playray; Open-Source and in Java, it is a trusted tool for the curious.',
 
-	'about' => 
+	'about' =>
 		'PoolTool es engañando/programa de ayuda en el billar, codificada por <em>theAnswer</em> y <em>Gizmore</em>, para ayudar a usted en el Pool <a href="http://playray.com">PlayRay</a>. Está escrito de manera clara <a href="http://www.java.com/en/download/manual.jsp">Java</a> y debería funcionar con la versión de Java 5. Creamos el programa sólo a razones científicas, y <b>nosotros no lo uso para otras personas.</b>.<br/>'.
 		'<br/>'.
 		'<a href="http://en.wikipedia.org/wiki/Cheating_in_online_games">Engaño</a> viola todos los jugadores juegan por el placer de ambos. Por favor, use sólo para fines demostrativos o educativos.<br/>'.
@@ -69,7 +69,7 @@ $lang = array(
 		'3. Abrir cmd ventana. (Para ello, vaya a Inicio-> Ejecutar y escribir cmd<br/>'.
 		'&nbsp;&nbsp;&nbsp;Cambie el directorio de trabajo actual a PoolTool\'s ubicación.<br/>'.
 		'&nbsp;&nbsp;&nbsp;Ejecutar este comando: <b>java -jar PoolTool*</b><br/>',
-	'tut_4' => 
+	'tut_4' =>
 		'Ahora vamos a centrar en el uso:<br/><br/>'.
 		'PoolTool funciona creando <b>screenshots</b>. Analiza las posiciones Bolas, y puede calcular lanza con esta información. Para tomar una captura de pantalla tiene que pulsar<b>Load Table</b>. Algunas cosas tienen que ser visibles, para hacer PoolTool reconocen la mesa y pelotas. <b>La esquina superior izquierda del applet tiene que ser visible, así como las bolas para escanear</b>.',
 	'tut_5' =>

@@ -17,11 +17,11 @@ final class VersionServer_Upgrade extends GWF_Method
 //		if (false !== ($client_token = Common::getGet('sync_token'))) {
 //			return $this->onSyncToken($client_token);
 //		}
-//		
+//
 //		if (false !== ($client_token = Common::getGet('get_file_list'))) {
 //			return $this->getTotalHash($client_token);
 //		}
-//		
+//
 //		if (false !== Common::getGet('update_versions')) {
 //			return $this->templateVersions();
 //		}
@@ -79,7 +79,7 @@ final class VersionServer_Upgrade extends GWF_Method
 		$manifestName = sprintf('extra/temp/upgrade_manifest_%s_%s.gwf_manifest', $this->client->getVar('vsc_uid'), $this->datestamp);
 		if (false === ($fhManifest = fopen($manifestName, 'w'))) {
 			return GWF_HTML::err('ERR_WRITE_FILE', array( $manifestName));
-		} 
+		}
 
 		# Create ZIP
 		$archive = new GWF_ZipArchive();

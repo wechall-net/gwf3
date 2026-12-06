@@ -20,7 +20,7 @@ final class Chicago_Hotelier extends SR_TalkingNPC
 			case 'invite': return $this->reply('I am not into parties anymore.');
 			case 'malois': return $this->reply('The girl here is asking for that guy ... ya why?');
 
-			case 'hello': 
+			case 'hello':
 			case 'yes':
 			case 'no':
 			case 'negotiation':

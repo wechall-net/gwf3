@@ -50,7 +50,7 @@ else # Or autoconfig
 ######################
 ### Security check ###
 ######################
-if (!GWF_IP6::isLocal()) 
+if (!GWF_IP6::isLocal())
 {
 	if ($_SERVER['REMOTE_ADDR'] !== $worker_ip)
 	{

@@ -310,7 +310,7 @@ final class Admin_Module extends GWF_Method
 		$moduleid = $this->mod->getID();
 		$errors = $messages = array();
 		$vars = GWF_ModuleLoader::getModuleVars($moduleid);
-		foreach ($vars as $row) 
+		foreach ($vars as $row)
 		{
 			$key = $row['mv_key'];
 			$mvkey = 'mv_'.$key;

@@ -28,7 +28,7 @@ $lang = array(
 	'btn_shout' => 'Shouten!',
 
 	# Admin config
-	'cfg_sb_guests' => 'Gast Nachrichten erlauben',	
+	'cfg_sb_guests' => 'Gast Nachrichten erlauben',
 	'cfg_sb_ipp' => 'Nachrichten pro History Seite',
 	'cfg_sb_ippbox' => 'Nachrichten pro Inline-Box',
 	'cfg_sb_maxlen' => 'Maximale Länge der Nachrichten',

@@ -9,7 +9,7 @@ final class Item_Mace extends SR_MeleeWeapon
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 5.5, 
+			'attack' => 5.5,
 			'min_dmg' => 1.0,
 			'max_dmg' => 10.0,
 		);

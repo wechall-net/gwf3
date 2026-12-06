@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'Stegano 169',
-	'info' => 
+	'info' =>
 		'Ein Paranoider Freund hat mir folgende Nachricht übermittelt,'.PHP_EOL.
 		'aber leider hat er in seiner Paranoia vergessen mir den Lösungsweg mitzuteilen.<br/>'.PHP_EOL.
 		'%1$s<br/>'.PHP_EOL.

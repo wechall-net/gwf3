@@ -5,7 +5,7 @@
 <span class="ssy_bg800" style="padding: 2px;"> -->
 <span class="ib" style="margin-top: 40px;">
 	<span class="fl ssy_leftlinks">
-<?php 
+<?php
 $i = 0;
 foreach ($tVars['thanks'] as $t)
 {

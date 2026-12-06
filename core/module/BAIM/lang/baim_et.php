@@ -57,7 +57,7 @@ Põhjusel, et Playray sai valitud oli puhas õnnetus. Ma ei teadnud, kohapeal en
 		" Mõnes süsteemis võib see juhtunud, et mäng aeglustub ja pallid liiguvad aeglaselt. See on tuntud probleem mõnede Java versioonid ja ei ole viga põhjustatud B. AIM! See peaks aitama installige uusim Java Runtime Environment.\r\n\r\n".
 		"Programm on viirusevaba!".
 		"Kui said selle mujalt, ole ettevaatlik.\r\n\r\n".
-		"Kivi kotti B.AiM\r\n". 
+		"Kivi kotti B.AiM\r\n".
 		"- Autor -\r\n\r\n\r\n".
 		"Kui tekib probleeme, saada meile e-mail, me püüame aidata support@baim.gizmore.org.\r\n".
 		"Vahetades arvutit saad oma koopia lunastada veebilehelt Kasutaja-Lunasta alt.\r\n\r\n".

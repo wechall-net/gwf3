@@ -132,7 +132,7 @@ final class WeChall_RankingTag extends GWF_Method
 		$db = gdo_db();
 		$users = GWF_TABLE_PREFIX.'user';
 		$regat = GWF_TABLE_PREFIX.'wc_regat';
-		$query = 
+		$query =
 			"SELECT user_id, user_name, user_level, user_countryid, B.sum, regat_sid, regat_score, regat_solved ".
 			"FROM $regat AS A ".
 			"JOIN (SELECT regat_uid, SUM(regat_score) AS sum FROM $regat WHERE regat_tagbits&$bit GROUP BY regat_uid ORDER BY sum DESC, regat_uid ASC LIMIT $from, $ipp) AS B ON A.regat_uid = B.regat_uid ".

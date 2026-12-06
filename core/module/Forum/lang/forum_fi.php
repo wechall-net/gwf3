@@ -81,8 +81,8 @@ $lang = array(
 	'th_postcount' => 'Viestit',
 	'th_title' => 'Otsikko',
 	'th_message' => 'Viesti',
-	'th_descr' => 'Kuvaus',	
-	'th_thread_allowed' => 'Aiheet sallittu',	
+	'th_descr' => 'Kuvaus',
+	'th_thread_allowed' => 'Aiheet sallittu',
 	'th_locked' => 'Lukittu',
 	'th_smileys' => 'Älä käytä hymiöitä',
 	'th_bbcode' => 'Älä käytä BB-koodia',
@@ -136,8 +136,8 @@ $lang = array(
 	'subscr_all' => 'Kaikki aiheet',
 
 	# Config
-	'cfg_guest_posts' => 'Salli vieraiden viestit',	
-	'cfg_max_descr_len' => 'Kuvauksen enimmäispituus',	
+	'cfg_guest_posts' => 'Salli vieraiden viestit',
+	'cfg_max_descr_len' => 'Kuvauksen enimmäispituus',
 	'cfg_max_message_len' => 'Viestin enimmäispituus',
 	'cfg_max_sig_len' => 'Allekirjoituksen enimmäispituus',
 	'cfg_max_title_len' => 'Otsikon enimmäispituus',
@@ -151,7 +151,7 @@ $lang = array(
 	'cfg_mod_sender' => 'Moderointisähköpostin lähettäjä',
 	'cfg_mod_receiver' => 'Moderointisähköpostin vastaanottaja',
 	'cfg_unread' => 'Aktivoi lukemattomat aiheet',
-	'cfg_gtranslate' => 'Aktivoi Google Translate',	
+	'cfg_gtranslate' => 'Aktivoi Google Translate',
 	'cfg_thanks' => 'Aktivoi kiitokset',
 	'cfg_uploads' => 'Aktivoi tiedostojen lähettäminen',
 	'cfg_votes' => 'Aktivoi äänestäminen',
@@ -198,7 +198,7 @@ $lang = array(
 
 	# New Post EMail
 	'submail_subj' => GWF_SITENAME.': Uusi viesti: "%s" by %s in %s',
-	'submail_body' => 
+	'submail_body' =>
 		'Hyvä %s'.PHP_EOL.
 		PHP_EOL.
 		GWF_SITENAME.' Forums, Sivulla on %s uutta viestiä'.PHP_EOL.

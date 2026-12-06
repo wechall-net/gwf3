@@ -145,7 +145,7 @@ final class GWF_LinksValidator
 	### Language ###
 	################
 
-	public static function vaildate_language (Module_Links $module, $arg) 
+	public static function vaildate_language (Module_Links $module, $arg)
 	{
 		return GWF_LangSelect::validate_langid($arg,false,GWF_LangSelect::TYPE_SUPPORTED);
 	}

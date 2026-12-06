@@ -4,7 +4,7 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 	###########
 	### GDO ###
 	###########
-	public function getClassName() { return __CLASS__; }	
+	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'vs_client_order'; }
 	public function getColumnDefines()
 	{

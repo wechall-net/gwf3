@@ -37,7 +37,7 @@ final class Shadowfunc
 			case SR_Party::ACTION_OUTSIDE:
 				if ($pa->getLocation($a) === $pb->getLocation($a)) {
 					return true;
-				} 
+				}
 				break;
 
 			case SR_Party::ACTION_TALK:
@@ -312,7 +312,7 @@ final class Shadowfunc
 	public static function diceHits($mindmg, $arm, $atk, $def, SR_Player $player, SR_Player $target)
 	{
 		$ep = $target->getParty();
-		if ($player->isHuman()) # Human attacks ... 
+		if ($player->isHuman()) # Human attacks ...
 		{
 			if ($target->isHuman()) # Human attacks Human
 			{
@@ -348,7 +348,7 @@ final class Shadowfunc
 
 // 		return Shadowfunc::dicePool(round($chances), round($def)+1, round(sqrt($def)));
 		return Shadowfunc::dicePoolB($chances, $def);
-	}	
+	}
 
 	#################
 	### Shortcuts ###
@@ -437,7 +437,7 @@ final class Shadowfunc
 // 				round($player->getNuyen(), 2),
 // 				$player->displayWeight(), $player->displayMaxWeight(),
 // 			));
-// 		}	
+// 		}
 // 		else
 // 		{
 // 			return Shadowrun4::lang('5015', array(
@@ -842,7 +842,7 @@ final class Shadowfunc
 
 	public static function displayWeight($weight)
 	{
-		return $weight > 1000 ? 
+		return $weight > 1000 ?
 			Shadowrun4::lang('kg', array(round($weight/1000, 2))) :
 			Shadowrun4::lang('g', array(round($weight)));
 	}
@@ -1188,7 +1188,7 @@ final class Shadowfunc
 	{
 		$x1 = $player->getX();
 		$y1 = $player->getY();
-		$x2 = $target->getX(); 
+		$x2 = $target->getX();
 		$y2 = $target->getY();
 		return self::calcDistanceB($x1, $y1, $x2, $y2);
 	}
@@ -1275,7 +1275,7 @@ final class Shadowfunc
 				}
 				$p->givePartyXP($pxp);
 			}
-			else 
+			else
 			{
 				$out[$target->getID()] = array($target, $dmg, false);
 // 				$out .= Shadowrun4::lang('hits1', array($target->getName(), $dmg));

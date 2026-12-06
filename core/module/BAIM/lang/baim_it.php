@@ -58,7 +58,7 @@ Ho scelto Playray in maniera casuale. Non conoscevo quel sito prima.',
 		"Su alcuni sistemi può capitare che il gioco rallenti e le palle si muovano lentamente. Questo è un problema noto su alcune versioni Java e on un bug causato da B.AiM! Installare l\'ultima versione del JRE (Java Runtime Environment) dovrebbe aiutare.\r\n\r\n".
 		"Il programma non contiene alcun malware! In caso in cui l\'antivirus generasse un allarme, l\'antivus si sbaglia!".
 		"Nel caso in cui tu abbia recuperato B.AiM da un\'altro sito, dovresti essere cauto.\r\n\r\n".
-		"Buon diventimento con B.AiM\r\n". 
+		"Buon diventimento con B.AiM\r\n".
 		"- L\'autore -\r\n\r\n\r\n".
 		"Se hai qualche problema, invia una E-Mail a support@baim.gizmore.org, cercheremo di aiutarti quanto prima possibile.\r\n".
 		"Se cambi computer, puoi sbloccare la tua copia sul sito web tramite Account->Unlock.\r\n\r\n".

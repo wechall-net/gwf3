@@ -47,7 +47,7 @@ final class Forum_EditThread extends GWF_Method
 			'closed' => array(GWF_Form::CHECKBOX, $t->isClosed(), $this->module->lang('th_closed')),
 			'guest_view' => array(GWF_Form::CHECKBOX, $t->isGuestView(), $this->module->lang('th_guest_view')),
 			'invisible' => array(GWF_Form::CHECKBOX, $t->isInvisible(), $this->module->lang('th_invisble')),
-			'title' => array(GWF_Form::STRING, $t->getVar('thread_title'), $this->module->lang('th_title')), 
+			'title' => array(GWF_Form::STRING, $t->getVar('thread_title'), $this->module->lang('th_title')),
 			'merge' => array(GWF_Form::SELECT, $t->getMergeSelect('merge'), $this->module->lang('th_merge')),
 //			'move' => array(GWF_Form::GDO, $t->getBoardID(), $this->module->lang('th_board'), 0, 'GWF_ForumBoard'),
 			'move' => array(GWF_Form::SELECT, GWF_ForumBoardSelect::single('move', $t->getBoardID()), $this->module->lang('th_board')),

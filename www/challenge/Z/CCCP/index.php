@@ -14,7 +14,7 @@ $chall->onCheckSolution();
 
 if (Common::getGet('highlight')) {
 	cccp_highlight_source();
-} 
+}
 
 else {
 	# Print Mission

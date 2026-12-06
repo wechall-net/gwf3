@@ -244,8 +244,8 @@ $lang = array(
 	'th_site_irc' => 'IRC kapcsolat',
 	'th_site_url' => 'Oldal URL',
 	'th_site_url_mail' => 'Mail URL Sablon',
-	'th_site_url_score' => 'Pontszám URL sablon',	
-	'th_site_url_profile' => 'Profil URL sablon',		
+	'th_site_url_score' => 'Pontszám URL sablon',
+	'th_site_url_profile' => 'Profil URL sablon',
 	'th_site_new_logo' => 'új Logo',
 	'th_onsite_name' => 'Felhasználói név',
 	'th_email' => 'EMail',
@@ -427,7 +427,7 @@ $lang = array(
 
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': profil kapcsolása %s',
-	'mail_link_body' => 
+	'mail_link_body' =>
 		'Hello %s'.PHP_EOL.
 		PHP_EOL.
 		'Úgy tűnik, hogy megpróbáltad hozzákapcsolni a %s profilodat a '.GWF_SITENAME.'.'.PHP_EOL.
@@ -441,7 +441,7 @@ $lang = array(
 		'WeChall Script',
 
 	# Admin config
-	'cfg_wc_basescore' => 'WeChall`s own basescore',	
+	'cfg_wc_basescore' => 'WeChall`s own basescore',
 	'cfg_wc_graph_w' => 'Global Graph Width',
 	'cfg_wc_graph_h' => 'Global Graph Height',
 	'cfg_wc_ipp' => 'Items per page',
@@ -454,7 +454,7 @@ $lang = array(
 	'cfg_wc_uid' => 'WeChall-User UserID',
 	'cfg_wc_jpgraph' => 'JPGraph Include Dir',
 	'cfg_wc_lpt' => 'Latest Players Time',
-	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',	
+	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',
 
 	'pt_sitefav' => 'Kedvenc oldalaid',
 	'pi_sitefav' => 'Itt tudod a kedvenc oldalaidat kiválasztani, amire gyorsugrás gomb is létrtejön.',
@@ -475,7 +475,7 @@ $lang = array(
 
 	# Join Box
 	'sites_join_t' => 'Hogyan lehet oldalt a WeChall-hoz adni?',
-	'sites_join_b' => 
+	'sites_join_b' =>
 		'If you are a challenge site administrator, please read <a href="%s">join.php</a>.<br/>'.
 		'If you want your favorite site to get added you can try to contact their admins.<br/>'.
 		'Please do not post about WeChall in their public forums, instead write them an email or pm.',
@@ -483,7 +483,7 @@ $lang = array(
 	# V4.01 (more stuff)
 	'menu_groups' => 'Csoportok',
 	'btn_site_masters' => 'Oldal adminok',
-	'cfg_wc_active_time' => 'Aktív felhasználói idő (Oldalsáv)', 
+	'cfg_wc_active_time' => 'Aktív felhasználói idő (Oldalsáv)',
 
 	# v4.02 (Freeze)
 	'err_frozen' => 'A profilod be lett fagyasztva. Nem lehet oldalakat lecsatolni a profilodról',
@@ -536,7 +536,7 @@ $lang = array(
 	'btn_close' => 'Bezár',
 	'btn_guestbook' => 'Vendégkönyv',
 
-	# v4.04 
+	# v4.04
 	'err_site_down' => '%s jelenleg nem működik.',
 
 	# v4.05 (Private History)

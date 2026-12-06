@@ -41,7 +41,7 @@ $lang = array(
 	'th_enabled' => 'Lubatud?',
 	'th_top_answ' => 'Enim vastuseid',
 
-	'th_vm_gid' => 'Piira grupi järgi',		
+	'th_vm_gid' => 'Piira grupi järgi',
 	'th_vm_level' => 'Piira taseme järgi',
 
 	'ft_edit' => 'Muuda oma polli',

@@ -6,7 +6,7 @@ $lang = array(
 	'meta_tags' => 'Melanie Gobbo, Sopran, Oper, „Sternstunden der UFA-Filmmusik“, „Operetten-Rendevous mit dem Charme Wiener Melodien“, „That`s Glamour!“',
 	'meta_descr' => 'The official homepage of Melanie Gobbo.',
 
-	'name' => 'Melanie Gobbo', 
+	'name' => 'Melanie Gobbo',
 	'foto' => 'Photo of Melanie Gobbo',
 
 	'th_date' => 'Date',

@@ -40,7 +40,7 @@ final class Chicago_Sniper extends SR_NPC
 // 		return array();
 // 	}
 
-//	
+//
 //	public function getNPCLoot(SR_Player $player)
 //	{
 //		$quest = SR_Quest::getQuest($player, 'Seattle_GJohnson1');

@@ -46,10 +46,10 @@ GWF_Website::addCSS(GWF_WEB_ROOT.'tpl/install/css/install.css');
 GWF_Website::addCSS(GWF_WEB_ROOT.'tpl/install/css/design.css');
 GWF_Website::setPageTitle('GWF Install Wizard');
 $tVars = array(
-	'gwfpath'=> GWF_PATH, 
-	'gwfwebpath' => GWF_WWW_PATH, 
-	'step' => GWF_STEP, 
-	'il' => $il, 
+	'gwfpath'=> GWF_PATH,
+	'gwfwebpath' => GWF_WWW_PATH,
+	'step' => GWF_STEP,
+	'il' => $il,
 	'steps' => 12,
 	'timings' => GWF_DebugInfo::getTimings(),
 );
@@ -74,7 +74,7 @@ else switch(GWF_STEP)
 	case '3': $page = GWF_InstallWizard::wizard_3(); break; # Install CoreDB
 	case '4': $page = GWF_InstallWizard::wizard_4(); break; # Choose Language
 	case '4_1': $page = GWF_InstallWizard::wizard_4_1(); break; # Install Language
-	case '4_2': $page = GWF_InstallWizard::wizard_4_2(); break; # Install Language+IP2C 
+	case '4_2': $page = GWF_InstallWizard::wizard_4_2(); break; # Install Language+IP2C
 	case '5': $page = GWF_InstallWizard::wizard_5(); break; # Choose UA
 	case '5_1': $page = GWF_InstallWizard::wizard_5_1(); break; # Install UA
 	case '5_2': $page = GWF_InstallWizard::wizard_5_2(); break; # Skip UA

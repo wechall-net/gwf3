@@ -5,7 +5,7 @@ $lang = array(
 	'fi_add_ban' => 'Dai un avvertimento ad un utente oppure vietagli l\'accesso al sito (ban). Per eseguire un ban, contrassegna la casella Ban e scegli la durata: permanente o a tempo.',
 
 	# Table Headers
-	'th_user_name' => 'Nome utente',		
+	'th_user_name' => 'Nome utente',
 	'th_ban_msg' => 'messaggio',
 	'th_ban_ends' => 'Finisce il',
 	'th_ban_perm' => 'Permanente',

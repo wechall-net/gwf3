@@ -32,7 +32,7 @@ final class Admin_Groups extends GWF_Method
 //		if (false !== ($error = $this->sanitize())) {
 //			return $error;
 //		}
-//		
+//
 		return $this->module->templateNav().$this->templateGroups();
 	}
 

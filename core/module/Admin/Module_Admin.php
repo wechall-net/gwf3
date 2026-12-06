@@ -101,7 +101,7 @@ final class Module_Admin extends GWF_Module
 				'priority' => $module->getPriority(),
 				'module' => $module,
 				'sort_url' => self::getSortURL($orderby, $orderdir),
-				'edit_url' => self::getEditURL($name), 
+				'edit_url' => self::getEditURL($name),
 				'admin_url' => $module->getAdminSectionURL(),
 				'install_url' => self::getInstallURL($name),
 				'up_url' => $this->getMoveUpURL($name),
@@ -117,7 +117,7 @@ final class Module_Admin extends GWF_Module
 
 	############
 	### URLs ###
-	############ 
+	############
 	public static function getEditURL($modulename) { return sprintf('%s%s/configure/%s', GWF_WEB_ROOT, self::ADMIN_URL_NAME, $modulename); }
 	public static function getInstallURL($modulename) { return sprintf('%s%s/install/%s', GWF_WEB_ROOT, self::ADMIN_URL_NAME, $modulename); }
 	public static function getInstallAllURL() { return sprintf('%s%s/install_all', GWF_WEB_ROOT, self::ADMIN_URL_NAME); }

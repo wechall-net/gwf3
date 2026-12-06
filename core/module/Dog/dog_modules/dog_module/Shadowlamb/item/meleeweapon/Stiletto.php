@@ -10,7 +10,7 @@ final class Item_Stiletto extends SR_MeleeWeapon
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 2.1, 
+			'attack' => 2.1,
 			'min_dmg' => 2.0,
 			'max_dmg' => 6.5,
 		);

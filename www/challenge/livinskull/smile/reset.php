@@ -29,7 +29,7 @@ function LVSM_refresh()
 		{
 			$rule = '/:'.preg_quote($matches[1]).':/';
 			$path = '/challenge/livinskull/smile/smiles/'.$file;
-			$path = sprintf('<img src="%s" />', htmlspecialchars($path)); 
+			$path = sprintf('<img src="%s" />', htmlspecialchars($path));
 			LIVIN_Smile::onAddSmiley($rule, $path);
 		}
 	}

@@ -67,7 +67,7 @@ final class Helpdesk_Ticket extends GWF_Method
 		return $back.$this->templateTicket($ticket);
 	}
 
-	public function validate_message(Module_Helpdesk $m, $arg) { return $m->validate_message($arg); } 
+	public function validate_message(Module_Helpdesk $m, $arg) { return $m->validate_message($arg); }
 
 	private function templateTicketReply(GWF_HelpdeskTicket $ticket)
 	{

@@ -29,7 +29,7 @@ final class PM_FolderAction extends GWF_Method
 		# Permission
 		$folderid = (int) $folderid;
 		if ( (false === ($folder = GWF_PMFolder::getByID($folderid)))
-			|| ($folder->getVar('pmf_uid') !== $this->user->getID()) ) 
+			|| ($folder->getVar('pmf_uid') !== $this->user->getID()) )
 		{
 			return $this->module->error('err_folder_perm');
 		}

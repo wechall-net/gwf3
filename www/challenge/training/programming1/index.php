@@ -37,7 +37,7 @@ elseif (is_string($solved)) {
 
 ?>
 
-<?php 
+<?php
 $sol_url = Common::getAbsoluteURL($chall->getVar('chall_url')).'?answer=the_message';
 echo GWF_Box::box($chall->lang('info', array('index.php?action=request', $sol_url, TIMELIMIT )));
 ?>
@@ -80,7 +80,7 @@ function prog2CheckResult(WC_Challenge $chall)
 		$back .= $chall->lang('msg_correct');
 	}
 
-	$timeNeeded = microtime(true) - $startTime; 
+	$timeNeeded = microtime(true) - $startTime;
 	if ($timeNeeded > TIMELIMIT) {
 		return $back.$chall->lang('err_timeout', array(sprintf('%.02f', $timeNeeded), TIMELIMIT));
 	}

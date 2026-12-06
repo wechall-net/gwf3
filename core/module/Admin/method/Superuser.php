@@ -9,9 +9,9 @@ final class Admin_Superuser extends GWF_Method
 // 	# TODO: Check what Superuser page does.
 //	# XXX: This method is superuser authentication. The SetPass to set superuser has been moved to a new method SetPass now.
 // 	public function getPageMenuLinks()
-// 	{ 
+// 	{
 // 		return array(
-// 				array( 
+// 				array(
 // 						'page_url' => 'index.php?mo=Admin&me=Superuser',
 // 						'page_title' => 'Superuser page',
 // 						'page_meta_desc' => 'Change superuser password',
@@ -31,7 +31,7 @@ final class Admin_Superuser extends GWF_Method
 // 			return $nav.$this->templateSetup();
 // 		}
 
-		# Prompt & Login		
+		# Prompt & Login
 		if (Common::getPost('login') !== false)
 		{
 			return $this->onLogin();

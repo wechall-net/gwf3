@@ -5,7 +5,7 @@ $lang = array(
 	'wc_license' =>
 		array(
 		'General' => 'Ce document décrit <i>les Accords et la License</i> du site <i>WeChall</i>, qui pourra plus loin être considéré comme <i>le site</i>. Vous trouverez aussi les <i>Termes d\'Utilisation</i> et quelques notes à propos de votre <i>Confidentialié</i> sur cette page.',
-		'Sourcecode license' => 
+		'Sourcecode license' =>
 			'Le code source de ce site est la propriété de son auteur, Gizmore et dloser.<br/>'.
 			'WeChall est basé sur <a href="%s">GWF3</a>, alors vous devez aussi respecter ses copyrights particuliers.<br/>'.
 			'Il est en accès libre pour tout le monde <a href="%s">ici</a> (<a href="%s">changelog</a>) et peut être réutilisé partiellement, mais pas dans le même <i>objectif</i>.<br/>'.
@@ -25,7 +25,7 @@ $lang = array(
 			'<i>Tricher</i>, par exemple lier des comptes d\'autres sites de challenges qui ne sont pas les votres.<br/>'.
 			'<i>Spoiler les Challenges de WeChall</i>: Vous n\'êtes <b>pas autorisé</b> à poster les solutions ou les méthodes de résolution de nos épreuves. De plus vous pouvez discuter des solutions aux challengers de wechall dans une catégorie spéciale de forums. Vous n\'êtes <b>pas autorisé</b> à copier les épreuves sans permission préalable. Il n\'est <b>pas non plus autorisé</b> d\'échanger ou poster des solutions sur d\'autres sites.<br/>'.
 			'<i>Spoil des autres Challenges</i>Vous n\'êtes <b>pas autorisé</b> à spoiler les épreuves des autres sites de challenges ici, à moins qu\'il n\'y ait un forum spécial pour le site, sauf indication contraire.<br />',
-		'Privacy Terms' => 
+		'Privacy Terms' =>
 			'<i>Confidentialité des EMails</i><br/>'.
 			'Nous ne révélerons pas vos emails à une quelconque organisation ou société.<br/>'.
 			'<i>Confidentialité des Mots de Passe</i><br/>'.
@@ -35,7 +35,7 @@ $lang = array(
 		'Private Messages (PM)' =>
 			'Les Messages Privés sont actuellement gardés dans les logs, et ainsi peuvent être lus par les administrateurs de ce site.<br/>'.
 			'Si vous avez besoin d\'envoyer des messages réellement privées à un membre, nous vous suggerons d\'utiliser un autre moyen de communication.',
-		'Linked Content' => 
+		'Linked Content' =>
 			'WeChall n\'est responsable pour aucun contenu pointé par un lien hébergé sur le site.<br/>',
 		'Extended Privacy Explaination' =>
 			'<i>Data Collection</i><br/>'.

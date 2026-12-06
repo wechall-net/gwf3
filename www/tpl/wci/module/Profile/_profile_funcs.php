@@ -13,7 +13,7 @@ function wcProfileFavSites($userid)
 	if (count($sites) === 0) {
 		return '';
 	}
-	$back = 
+	$back =
 		gwfProfileRow('<hr/>').
 		sprintf('<tr><th colspan="2">%s</th></tr>', WC_HTML::lang('th_favsites'));
 

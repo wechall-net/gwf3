@@ -33,7 +33,7 @@ final class GWF_Hook
 	const REM_FROM_GROUP = 'rem_usr_grp'; # args: groupid, groupname
 
 	const EARN = 'earn';                  # args: type, credits
-	const DOWNLOAD = 'download';          # args: download 
+	const DOWNLOAD = 'download';          # args: download
 	const VOTED_POLL = 'voted_poll';      # args: vsid, score
 	const VOTED_SCORE = 'voted_score';    # args: vmid, score
 

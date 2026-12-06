@@ -4,7 +4,7 @@ $lang = array(
 	'pt_scorefaq' => '[WeChall] Punkteverteilung',
 	'mt_scorefaq' => 'Erklärung der Punkteverteilung auf WeChall',
 	'scoring_faqt' => 'Punkteverteilung auf WeChall',
-	'scoring_faq' => 
+	'scoring_faq' =>
 
 		'Diese Seite beschreibt die Punkteverteilung auf WeChall.<br/>'.
 		'<br/>'.

@@ -49,7 +49,7 @@ $lang = array(
 	'btn_preview_html' => 'The HTML Version',
 	'preview_info' => 'You can access the previews of the newsletter here:<br/>%s and %s.',
 
-	# Show 
+	# Show
 	'unknown_user' => 'Unknown User',
 	'title_no_news' => '----',
 	'msg_no_news' => 'There are no news in this category yet.',

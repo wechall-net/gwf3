@@ -19,7 +19,7 @@ final class GWF_Fancy extends GWF_Method
 		if (true === $this->module->cfgFancyIndex())
 		{
 			# TODO: can we check if AllowOverride is on? <-- THIS!
-			# TODO: This check does not seem to work on WC5 server. 
+			# TODO: This check does not seem to work on WC5 server.
 			##### ?! (ONLY APACHE ANYWAY) ?! #####
 // 			if (!GWF_ServerInfo::isApache()) return '';
 
@@ -28,7 +28,7 @@ final class GWF_Fancy extends GWF_Method
 			$ret .= 'AddType text/html .php'.PHP_EOL; # Needed for fancy. No idea why.
 			$ret .= 'IndexOptions FancyIndexing'.PHP_EOL.
 				'IndexOptions'.
-				' NameWidth='.$this->module->cfgNameWidth(). 
+				' NameWidth='.$this->module->cfgNameWidth().
 				' DescriptionWidth='.$this->module->cfgDescriptionWidth().
 				' IconHeight='.$this->module->cfgIconHeight().
 				' IconWidth='.$this->module->cfgIconWidth().PHP_EOL;
@@ -56,11 +56,11 @@ final class GWF_Fancy extends GWF_Method
 	{
 		switch(substr(Common::getGetString('fancy'), 0, 4))
 		{
-			case 'head': 
+			case 'head':
 				GWF_Website::addCSS(sprintf('/tpl/%s/css/fancy.css', GWF3::getDesign()));
 				return GWF3::onDisplayHead();
 
-			case 'foot': 
+			case 'foot':
 				return GWF3::onDisplayFoot();
 
 			default:

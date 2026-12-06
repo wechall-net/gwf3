@@ -34,7 +34,7 @@ final class Login_Welcome extends GWF_Method
 		{
 			$fails = $this->module->lang('err_failures', array( $fails));
 		}
-		else 
+		else
 		{
 			$fails = '';
 		}

@@ -27,18 +27,18 @@ final class GWF_UsergroupsInstall
 //			return '';
 //		}
 //		$mod_forum->onInclude();
-//		
+//
 //		if (false !== ($board = GWF_ForumBoard::getByTitle('Usergroups'))) {
-//			$module->saveModuleVar('ug_bid', $board->getID());			
+//			$module->saveModuleVar('ug_bid', $board->getID());
 //		}
-//		
+//
 //		$options = GWF_ForumBoard::GUEST_VIEW;
-//		
+//
 //		if (false === ($board = GWF_ForumBoard::createBoard('Usergroups', 'Usergroup Forum Boards', 1, $options, 0))) {
 //			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 //		}
 //
-//		$module->saveModuleVar('ug_bid', $board->getID());			
+//		$module->saveModuleVar('ug_bid', $board->getID());
 //		return '';
 //	}
 }

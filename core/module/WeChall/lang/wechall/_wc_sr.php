@@ -245,8 +245,8 @@ $lang = array(
 	'th_site_irc' => 'IRC Контакт',
 	'th_site_url' => 'Сајт адреса',
 	'th_site_url_mail' => 'Мејл URL Template',
-	'th_site_url_score' => 'Резултат URL Template',	
-	'th_site_url_profile' => 'Профил URL Template',		
+	'th_site_url_score' => 'Резултат URL Template',
+	'th_site_url_profile' => 'Профил URL Template',
 	'th_site_new_logo' => 'Нови Лого',
 	'th_onsite_name' => 'Корисничко Име',
 	'th_email' => 'И-Мејл',
@@ -428,7 +428,7 @@ $lang = array(
 
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': Повежи Налог са %s',
-	'mail_link_body' => 
+	'mail_link_body' =>
 		'Поздрав %s'.PHP_EOL.
 		PHP_EOL.
 		'Хоћете да повежете ваш %s налог са '.GWF_SITENAME.'.'.PHP_EOL.
@@ -442,7 +442,7 @@ $lang = array(
 		'The WeChall Script',
 
 	# Admin config
-	'cfg_wc_basescore' => 'WeChall`s own basescore',	
+	'cfg_wc_basescore' => 'WeChall`s own basescore',
 	'cfg_wc_graph_w' => 'Global Graph Width',
 	'cfg_wc_graph_h' => 'Global Graph Height',
 	'cfg_wc_ipp' => 'Items per page',
@@ -455,7 +455,7 @@ $lang = array(
 	'cfg_wc_uid' => 'WeChall-User UserID',
 	'cfg_wc_jpgraph' => 'JPGraph Include Dir',
 	'cfg_wc_lpt' => 'Latest Players Time',
-	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',	
+	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',
 
 	'pt_sitefav' => 'Ваши омиљени challenge сајтови',
 	'pi_sitefav' => 'Овде можете изабрати омиљене сајтове, који се појављују као брзи линк у заглављу, као и у вашем профилу.',
@@ -476,7 +476,7 @@ $lang = array(
 
 	# Join Box
 	'sites_join_t' => 'Како додати друге сајтове на WeChall',
-	'sites_join_b' => 
+	'sites_join_b' =>
 		'Ако сте администратор неког challenge сајта, молимо вас да прочитате <a href="%s">join.php</a>.<br/>'.
 		'Ако желите да ваш омиљени сајт буде додат, можете покушати контактирати његовог администратора.<br/>'.
 		'Молимо вас да не остављате поруке о WeChall-у на јавним форумима, уместо тога им пишите на мејл или пошаљите приватну поруку(pm).',
@@ -484,7 +484,7 @@ $lang = array(
 	# V4.01 (more stuff)
 	'menu_groups' => 'Групе',
 	'btn_site_masters' => 'Сајт Експерти',
-	'cfg_wc_active_time' => 'Активно време корисника (Sidebar)', 
+	'cfg_wc_active_time' => 'Активно време корисника (Sidebar)',
 
 	# v4.02 (Freeze)
 	'err_frozen' => 'Ваш налог је замрзнут. Није вам дозвољено да уклоните повезане сајтове.',
@@ -537,7 +537,7 @@ $lang = array(
 	'btn_close' => 'Затвори',
 	'btn_guestbook' => 'Guestbook',
 
-	# v4.04 
+	# v4.04
 	'err_site_down' => '%s тренутно не ради.',
 
 	# v4.05 (Private History)
