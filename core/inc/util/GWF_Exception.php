@@ -19,8 +19,7 @@ final class GWF_Exception extends Exception
 		if (false === is_array($message))
 		{
 			$this->msg[] = $message;
-		}
-		else
+		} else
 		{
 			$this->appendMessage($message);
 			$message = $message[0];
@@ -55,8 +54,7 @@ final class GWF_Exception extends Exception
 		if ($this->isError())
 		{
 			return GWF_HTML::error($title, (array)$this->msg);
-		}
-		else
+		} else
 		{
 			return GWF_HTML::message($title, (array)$this->msg);
 		}

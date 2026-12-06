@@ -62,8 +62,7 @@ foreach ($tVars['data'] as $flag)
 	if ('' === ($url = $flag->getVar('wf_url')))
 	{
 		echo GWF_Table::column($flag->display('wf_title'), $class);
-	}
-	else
+	} else
 	{
 		echo GWF_Table::column(GWF_HTML::anchor($url, $flag->getVar('wf_title'), NULL, $class));
 	}
@@ -79,12 +78,10 @@ foreach ($tVars['data'] as $flag)
 		if (!$flag->isWarflag())
 		{
 			echo GWF_Table::column('--ssh--only--');
-		}
-		elseif ($solved)
+		} elseif ($solved)
 		{
 			echo GWF_Table::column('Well Done');
-		}
-		else
+		} else
 		{
 			echo GWF_Table::column(solving_form($tVars, $flag));
 		}

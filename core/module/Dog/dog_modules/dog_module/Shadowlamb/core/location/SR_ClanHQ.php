@@ -123,8 +123,7 @@ abstract class SR_ClanHQ extends SR_Location
 				SR_ClanRequests::clearRequests($player);
 			}
 			return $clan->sendRequest($player);
-		}
-		else
+		} else
 		{
 			return $clan->join($player);
 		}
@@ -705,8 +704,7 @@ abstract class SR_ClanHQ extends SR_Location
 				$player->message('DB ERROR 2');
 				return false;
 			}
-		}
-		else
+		} else
 		{
 			$items = $player->getInvItems($itemname, $amt);
 			if (count($items) !== $amt)
@@ -734,9 +732,7 @@ abstract class SR_ClanHQ extends SR_Location
 				if (false === $this->putIntoBank($player, $clan, $itemname, 1, $weight))
 				{
 					$player->message('DB ERROR 3');
-				}
-
-				elseif (false === $item2->deleteItem($player))
+				} elseif (false === $item2->deleteItem($player))
 				{
 					$player->message('DB ERROR 33');
 				}
@@ -826,8 +822,7 @@ abstract class SR_ClanHQ extends SR_Location
 				$player->message('DB ERROR 3');
 				return false;
 			}
-		}
-		else
+		} else
 		{
 			$items = array();
 			for ($i = 0; $i < $amt; $i++)
@@ -911,8 +906,7 @@ abstract class SR_ClanHQ extends SR_Location
 				return false;
 			}
 			$switch = 'disabled';
-		}
-		else
+		} else
 		{
 			if (false === $clan->saveOption($bit, true))
 			{
@@ -945,13 +939,11 @@ abstract class SR_ClanHQ extends SR_Location
 		if ((count($args) === 1) && (Common::isNumeric($args[0])))
 		{
 			return $this->onViewPage($clan, $player, (int)$args[0]);
-		}
-		elseif (count($args) <= 2)
+		} elseif (count($args) <= 2)
 		{
 			$page = isset($args[1]) ? (int)$args[1] : 1;
 			return $this->onViewItems($clan, $player, $args[0], $page);
-		}
-		else
+		} else
 		{
 			$player->message(Shadowhelp::getHelp($player, 'clan_view'));
 			return false;

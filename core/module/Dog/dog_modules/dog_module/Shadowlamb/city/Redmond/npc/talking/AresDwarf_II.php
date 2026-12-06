@@ -32,12 +32,10 @@ final class Redmond_AresDwarf_II extends SR_TalkingNPC
 		{
 			if ($has2 || $done2) {
 				$this->checkQuest2($player, $quest2);
-			}
-			elseif ($player->hasTemp('Redmond_AresDwarf_II_sr')) {
+			} elseif ($player->hasTemp('Redmond_AresDwarf_II_sr')) {
 				$this->rply('confirm');
 // 				$this->reply('Do you accept the quest, chummer?');
-			}
-			else {
+			} else {
 				$this->rply('descr1');
 				$this->rply('descr2');
 				$this->rply('descr3', array($num));
@@ -46,18 +44,14 @@ final class Redmond_AresDwarf_II extends SR_TalkingNPC
 // 				$this->reply("It is payback time! Bring me $num Cyberpunk Scalps and I will happliy reward you. What do you say?");
 				$player->setTemp('Redmond_AresDwarf_II_sr', true);
 			}
-		}
-
-		else
+		} else
 		{
 			if ($has2 === true) {
 				$this->checkQuest2($player, $quest2);
-			}
-			elseif ($word === 'yes' || $word === 'no') {
+			} elseif ($word === 'yes' || $word === 'no') {
 				$this->rply('default2');
 // 				$this->reply('We have the finest weapons and utilities. Low prices and high damage =)');
-			}
-			else {
+			} else {
 				$this->rply('default1');
 // 				$this->reply("Hello my friend, are you interested in our fine armoury?");
 			}
@@ -80,8 +74,7 @@ final class Redmond_AresDwarf_II extends SR_TalkingNPC
 		if ($have >= $need)
 		{
 			$quest2->onSolve($player);
-		}
-		else
+		} else
 		{
 			$this->rply('more', array($need-$have));
 // 			$this->reply(sprintf('Could you please bring me %d more scalps?', $need));

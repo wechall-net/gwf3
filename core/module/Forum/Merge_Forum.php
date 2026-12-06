@@ -48,8 +48,7 @@ final class Merge_Forum
 				echo "BID $bid_from => $oldbid\n";
 				$table_to->update("board_postcount = board_postcount + {$row['board_postcount']}", "board_bid = $oldbid");
 				$table_to->update("board_threadcount = board_threadcount + {$row['board_threadcount']}", "board_bid = $oldbid");
-			}
-			else
+			} else
 			{
 				if ($row['board_pid'] > 0) // Skip the root if it could not get merged
 				{
@@ -61,8 +60,7 @@ final class Merge_Forum
 					$newbid = $db_to->insertID();
 					$db_offsets[$classname][$bid_from] = $newbid;
 					echo "BID $bid_from => $newbid\n";
-				}
-				else // Merge root counts.
+				} else // Merge root counts.
 				{
 					$db_offsets[$classname][$bid_from] = $oldbid;
 					echo "BID $bid_from => $oldbid\n";

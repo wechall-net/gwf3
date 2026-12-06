@@ -77,11 +77,9 @@ final class PasswordForgot_Form extends GWF_Method
 		# pick the user and send him mail
 		if ($user1 !== false && $user2 !== false) {
 			$user = $user1;
-		}
-		elseif ($user1 !== false) {
+		} elseif ($user1 !== false) {
 			$user = $user1;
-		}
-		elseif ($user2 !== false) {
+		} elseif ($user2 !== false) {
 			$user = $user2;
 		}
 		return $this->sendMail($user);

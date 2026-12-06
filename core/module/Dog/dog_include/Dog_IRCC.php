@@ -157,8 +157,7 @@ final class Dog_IRCC implements Dog_IRC
 			if (!$this->sendQueueB())
 			{
 				break;
-			}
-			else
+			} else
 			{
 				$sent++;
 			}
@@ -260,9 +259,7 @@ final class Dog_IRCC implements Dog_IRC
 				$m = substr($message, $i, $j-$i/*-1*/);
 				$i = $j+1;
 				$this->send($prefix.$m);
-			}
-
-			else
+			} else
 			{
 				$this->send($prefix.substr($message, $i));
 				$i = $len;

@@ -36,8 +36,7 @@ final class Seattle_DElve2 extends SR_TalkingNPC
 					$this->rply('renraku3');
 // 					$this->reply("Almost none of the victims remember anything. Some of them got serious brain damage, or even died.");
 					$quest1->onSolve($player);
-				}
-				else
+				} else
 				{
 					$this->rply('renraku4');
 				}

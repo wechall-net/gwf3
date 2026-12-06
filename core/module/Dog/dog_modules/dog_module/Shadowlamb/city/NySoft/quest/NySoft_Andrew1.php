@@ -24,8 +24,7 @@ final class Quest_NySoft_Andrew1 extends SR_Quest
 		{
 			$npc->reply('Well done chummer... take this little reward...');
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply(sprintf('Yes, we still need at least %d IDCards.', $need-$have_after));
 		}

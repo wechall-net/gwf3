@@ -9,14 +9,11 @@ final class Shadowcmd_gms extends Shadowcmd
 			return false;
 		}
 		if (false !== ($npc = Shadowrun4::getPlayerByShortName($args[0]))) {
-		}
-		elseif ($npc === -1) {
+		} elseif ($npc === -1) {
 			$bot->reply('The playername is ambigious.');
 			return false;
-		}
-		elseif (false !== ($npc = Shadowrun4::getPlayerByPID($args[0]))) {
-		}
-		else {
+		} elseif (false !== ($npc = Shadowrun4::getPlayerByPID($args[0]))) {
+		} else {
 			$bot->reply('The player '.$args[0].' is not in memory.');
 			return false;
 		}

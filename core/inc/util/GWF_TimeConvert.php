@@ -53,8 +53,7 @@ final class GWF_TimeConvert
 			$unit = substr($d, -1);
 			if (is_numeric($unit)) {
 				$unit = 's';
-			}
-			else {
+			} else {
 				$d = substr($d, 0, -1);
 			}
 			$d = intval($d);

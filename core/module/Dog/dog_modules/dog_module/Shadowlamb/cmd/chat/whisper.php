@@ -27,13 +27,11 @@ final class Shadowcmd_whisper extends Shadowcmd
 		{
 			return $player->msg('1017');
 // 			return $player->message('The player is unknown or not in memory.');
-		}
-		elseif ($result === -1)
+		} elseif ($result === -1)
 		{
 			return $player->msg('1018');
 // 			return $player->message('The player name is ambigous. Try the {server} version.');
-		}
-		else
+		} else
 		{
 			return self::onWhisper($player, $result, $message);
 		}

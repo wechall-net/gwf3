@@ -30,8 +30,7 @@ Session::init('temper', GWF_DOMAIN, 60*60*24*7);
 if (!Session::instance())
 {
 	$err = 'Please refresh the page to get a real cookie.';
-}
-elseif (@$_POST['login'])
+} elseif (@$_POST['login'])
 {
 	if (@$_POST['password'] === 'user' and @$_POST['username'] === 'user')
 	{
@@ -40,13 +39,11 @@ elseif (@$_POST['login'])
 		Session::set('language', 'en');
 		Session::set('lock_ip', (!!@$_POST['lock_ip']) ? $_SERVER['REMOTE_ADDR'] : false);
 		$msg = 'Welcome back, ' . Session::get('username') . '!';
-	}
-	else
+	} else
 	{
 		$err = 'Username / Password does not exist.';
 	}
-}
-elseif (@$_POST['logout'])
+} elseif (@$_POST['logout'])
 {
 	Session::reset();
 }

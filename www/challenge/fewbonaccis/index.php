@@ -21,8 +21,7 @@ if (isset($_POST['try']))
 	if (trying())
 	{
 		$chall->onChallengeSolved();
-	}
-	else
+	} else
 	{
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_wrong'));
 	}

@@ -24,13 +24,11 @@ foreach ($tVars['flags'] as $flag)
 	{
 		echo GWF_Table::column('');
 		echo GWF_Table::column('');
-	}
-	elseif ($solved)
+	} elseif ($solved)
 	{
 		echo GWF_Table::column('SOLVED!');
 		echo GWF_Table::column('');
-	}
-	else
+	} else
 	{
 		echo GWF_Table::column(sprintf('<input type="text" name="password[%s]" value="">', $flag->getID()));
 		echo GWF_Table::column(sprintf('<input type="submit" name="button[%s]" value="CHECK">', $flag->getID()));

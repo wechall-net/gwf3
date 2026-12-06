@@ -25,8 +25,7 @@ final class Forest_OldGraveyard extends SR_Location
 		if ($attempt === $needAtt)
 		{
 			$this->onFoundRing($player);
-		}
-		else
+		} else
 		{
 			$this->onRandomCombat($player);
 		}

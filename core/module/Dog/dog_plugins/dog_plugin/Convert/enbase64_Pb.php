@@ -15,9 +15,7 @@ $plugin = Dog::getPlugin();
 if ('' === ($message = $plugin->msg()))
 {
 	$plugin->showHelp();
-}
-
-else
+} else
 {
 	$plugin->rply('encoded', array(base64_encode($message)));
 }

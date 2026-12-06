@@ -49,8 +49,7 @@ final class Shadowcmd_drop extends Shadowcmd
 				$player->msg('5110', array($amt, $dname));
 // 				$player->message(sprintf('You are about to drop %d %s. Retype to confirm.', $amt, $iname));
 				return true;
-			}
-			else
+			} else
 			{
 				unset(self::$CONFIRM[$pid]);
 			}
@@ -78,9 +77,7 @@ final class Shadowcmd_drop extends Shadowcmd
 			}
 
 			$dropped = $amt;
-		}
-
-		else
+		} else
 		{
 			$items = $player->getInvItems($iname, $amt);
 			foreach ($items as $item2)

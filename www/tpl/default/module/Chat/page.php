@@ -121,8 +121,7 @@ if (GWF_Browser::isGecko())
 	$script_html.= sprintf('gwfchatInitPub(%s);'.PHP_EOL, $jsaPub);
 	$script_html.= sprintf('gwfchatInitPriv(%s);'.PHP_EOL, $jsaPriv);
 	$script_html.= '};';
-}
-else
+} else
 {
 	$script_html = 'window.onload = function() { ';
 	$script_html.= sprintf('gwfchatInitLaggy(%d, %d, "%s", %d, %s, %d);'.PHP_EOL, $tVars['maxmsg_pub'], $tVars['maxmsg_priv'], $tVars['nickname'], $tVars['peaktime'], $onlinelist, $tVars['lagtime']);

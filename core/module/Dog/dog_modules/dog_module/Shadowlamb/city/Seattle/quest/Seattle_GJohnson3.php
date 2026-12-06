@@ -42,8 +42,7 @@ final class Quest_Seattle_GJohnson3 extends SR_Quest
 			$player->giveXP(self::REWARD_XP);
 			$this->onSolve($player);
 			return true;
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more'));
 // 			$npc->reply(sprintf('Better deliver the package chummer.'));

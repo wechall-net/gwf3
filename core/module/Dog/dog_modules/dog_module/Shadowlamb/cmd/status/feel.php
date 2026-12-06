@@ -8,16 +8,14 @@ final class Shadowcmd_feel extends Shadowcmd
 		if ($argc === 0)
 		{
 			self::messagePartyFeelings($player);
-		}
-		elseif ($argc === 1)
+		} elseif ($argc === 1)
 		{
 			if ($args[0] === '2')
 			{
 				self::DEBUGresetFeelings($player);
 			}
 			self::messagePlayerFeelings($player);
-		}
-		else
+		} else
 		{
 			return self::showHelp($player);
 		}

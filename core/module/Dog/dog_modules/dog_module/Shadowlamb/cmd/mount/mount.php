@@ -127,8 +127,7 @@ final class Shadowcmd_mount extends Shadowcmd
 // 				$bot->reply(sprintf('You have not that much %s.', $item->getItemName()));
 				return false;
 			}
-		}
-		else
+		} else
 		{
 			$items2 = $player->getInvItems($item->getItemName(), $amt);
 			if (count($items2) < $amt)

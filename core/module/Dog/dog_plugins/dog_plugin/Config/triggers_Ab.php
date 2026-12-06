@@ -27,30 +27,24 @@ if ($argc === 0)
 		if (NULL !== ($t = $chan->getTriggers()))
 		{
 			$plugin->rply('chan', array($t));
-		}
-		elseif (NULL !== ($t = $serv->getTriggers()))
+		} elseif (NULL !== ($t = $serv->getTriggers()))
 		{
 			$plugin->rply('chan_by_serv', array($t));
-		}
-		else
+		} else
 		{
 			$plugin->rply('chan_by_bot', array(Dog_Init::getTriggers()));
 		}
-	}
-	else
+	} else
 	{
 		if (NULL !== ($t = $serv->getTriggers()))
 		{
 			$plugin->rply('serv', array($t));
-		}
-		else
+		} else
 		{
 			$plugin->rply('serv_by_bot', array(Dog_Init::getTriggers()));
 		}
 	}
-}
-
-elseif ($argc === 1)
+} elseif ($argc === 1)
 {
 	if ($chan !== false)
 	{
@@ -58,33 +52,27 @@ elseif ($argc === 1)
 		{
 			$chan->saveVar('chan_triggers', NULL);
 			$plugin->rply('chan_to_default');
-		}
-		else
+		} else
 		{
 			$chan->saveVar('chan_triggers', $argv[0]);
 			$plugin->rply('chan_to', array($argv[0]));
 		}
-	}
-	else
+	} else
 	{
 		if (!Dog::hasPermission($serv, false, $user, 'i'))
 		{
 			Dog::noPermission('i');
-		}
-		elseif ($argv[0] === 'default')
+		} elseif ($argv[0] === 'default')
 		{
 			$serv->saveVar('serv_triggers', NULL);
 			$plugin->rply('serv_to_default');
-		}
-		else
+		} else
 		{
 			$serv->saveVar('serv_triggers', $argv[0]);
 			$plugin->rply('serv_to', array($argv[0]));
 		}
 	}
-}
-
-else
+} else
 {
 	$plugin->showHelp();
 }

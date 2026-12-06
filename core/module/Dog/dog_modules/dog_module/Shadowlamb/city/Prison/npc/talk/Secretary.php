@@ -55,8 +55,7 @@ final class Prison_Secretary extends SR_TalkingNPC
 			$player->setTemp(self::TEMP_VIS, 1);
 			$player->giveKnowledge('places', 'Prison_VisitorsRoom');
 			return $this->reply("Alright Mr. Peltzer, please goto the visitors room, we will call for your brother any minute.");
-		}
-		else
+		} else
 		{
 			$b = chr(2);
 			return $this->reply("Oh ... only family members may visit imprisoners ... unless you have a {$b}fakeid{$b} ^^ just kidding.");

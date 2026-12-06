@@ -18,8 +18,7 @@ function checkChallenge(WC_Challenge $chall)
 	if ($json['level'] >= 5)
 	{
 		echo $chall->onChallengeSolved($user->getID());
-	}
-	else
+	} else
 	{
 		printf("<div class=gwf_box><pre>API Result From %s:\n%s</pre></div>\n", htmlspecialchars($url), htmlspecialchars($response));
 	}

@@ -25,15 +25,13 @@ if (isset($_POST['answer']))
 	if (false !== ($error = $chall->isAnswerBlocked(GWF_User::getStaticOrGuest())))
 	{
 		echo $error;
-	}
-	else
+	} else
 	{
 		$solution = md5($sid.$secret.$sid.$secret.$sid);
 		if (strtolower((string)$_POST['answer']) === strtolower($solution))
 		{
 			$chall->onChallengeSolved();
-		}
-		else
+		} else
 		{
 			echo GWF_HTML::error('Gid Gud', $chall->lang('err_wrong'));
 		}

@@ -19,8 +19,7 @@ final class Quest_Seattle_Temple extends SR_Quest
 			$player->message($this->lang('thx4'));
 // 			$player->message('You have learned the bunny spell, which allows you to flee from combats.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply($this->lang('more'));
 // 			return $npc->reply('You still have not enough bad karma.');

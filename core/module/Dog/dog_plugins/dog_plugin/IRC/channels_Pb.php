@@ -14,12 +14,10 @@ $argc = count($argv);
 if ($argc === 0)
 {
 	$server = Dog::getServer();
-}
-elseif ($argc !== 1)
+} elseif ($argc !== 1)
 {
 	return $plugin->showHelp();
-}
-else
+} else
 {
 	if (false === ($server = Dog::getServerByArg($argv[0])))
 	{

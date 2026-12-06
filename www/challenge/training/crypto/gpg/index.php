@@ -64,8 +64,7 @@ function wccgpg_doit(WC_Challenge $chall, $user)
 
 	if (false === $mail->sendToUser($user)) {
 		echo GWF_HTML::err('ERR_MAIL_SENT');
-	}
-	else {
+	} else {
 		echo GWF_HTML::message('GPG', $chall->lang('msg_mail_sent', array(htmlspecialchars($receiver))));
 	}
 }

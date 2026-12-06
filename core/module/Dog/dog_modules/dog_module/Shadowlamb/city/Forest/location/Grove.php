@@ -28,12 +28,10 @@ final class Forest_Grove extends SR_SearchRoom
 		if ($rand < 20)
 		{
 			$this->onBanshee($player);
-		}
-		elseif ($rand < 98)
+		} elseif ($rand < 98)
 		{
 			$this->onDirt($player);
-		}
-		else
+		} else
 		{
 			$this->onRing($player);
 		}
@@ -71,8 +69,7 @@ final class Forest_Grove extends SR_SearchRoom
 		if ('1' === SR_PlayerVar::getVal($player, self::KEY_RING, '0'))
 		{
 			$this->onDirt($player);
-		}
-		else
+		} else
 		{
 			$this->partyMessage($player, 'dig3', array($player->getName()));
 			SR_PlayerVar::setVal($player, self::KEY_RING, '1');

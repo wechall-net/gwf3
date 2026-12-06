@@ -57,8 +57,7 @@ while (false !== ($row = $db->fetchAssoc($result)))
 		if ($create)
 		{
 			system(GWF_PATH.'core/module/Audit/ruth/adduser.sh'." {$uid} {$username} {$crypt_pass}");
-		}
-		else
+		} else
 		{
 			system("/usr/sbin/usermod -p {$crypt_pass} {$username}");
 		}

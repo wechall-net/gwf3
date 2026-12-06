@@ -47,8 +47,7 @@ class Shadowcmd_ban extends Shadowcmd
 		{
 			$p->ban($target);
 // 			$bot->reply(sprintf('%s has been banned from the party.', $target->getName()));
-		}
-		else
+		} else
 		{
 			$p->unban($target);
 // 			$bot->reply(sprintf('%s may now join your party again.', $target->getName()));

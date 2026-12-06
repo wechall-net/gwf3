@@ -95,8 +95,7 @@ final class VersionServer_Zipper extends GWF_Method
 	{
 		if ($this->archiveName === false) {
 			return sprintf('www/protected/zipped/%s_%s.zip', GWF_Time::getDate(GWF_Date::LEN_SECOND), implode(',', $this->style));
-		}
-		else {
+		} else {
 			return $this->archiveName;
 		}
 	}
@@ -378,9 +377,7 @@ final class VersionServer_Zipper extends GWF_Method
 			## TODO: REMOVE ME (Skip sensitive file)
 			elseif ($entry==='Convert.php') {
 				continue;
-			}
-
-			elseif ($this->isFileWanted($entry)) { # Add a file.
+			} elseif ($this->isFileWanted($entry)) { # Add a file.
 				if (false === $archive->addFile($fullpath)) {
 					GWF_Log::logCritical('Can not add file: '.$fullpath);
 					$dir->close();

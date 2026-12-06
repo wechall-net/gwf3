@@ -19,8 +19,7 @@ $rand = GWF_Random::rand();
 if ($rand === $predicted)
 {
 	$plugin->rply('good');
-}
-else
+} else
 {
 	$plugin->rply('wrong', array($predicted, $rand));
 }

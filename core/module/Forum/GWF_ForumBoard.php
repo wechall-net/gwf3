@@ -278,8 +278,7 @@ final class GWF_ForumBoard extends GDO
 		if ('0' === ($uid = GWF_Session::getUserID()))
 		{
 			return 'board_gid=0 and board_options&'.self::GUEST_VIEW.$visible;
-		}
-		else
+		} else
 		{
 			$grp = GWF_TABLE_PREFIX.'usergroup';
 			$invisible = GWF_User::isInGroupS('moderator') ? '0' : self::INVISIBLE;

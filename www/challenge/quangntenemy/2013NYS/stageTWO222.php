@@ -34,9 +34,7 @@ if (Common::getGetString('santa') === 'clause.json')
 	if ('' === ($rec = $user->getValidMail()))
 	{
 		echo GWF_HTML::error('Happy Holidays', $chall->lang('err_no_mail'), false);
-	}
-
-	else
+	} else
 	{
 		$mail = new GWF_Mail();
 		$mail->setSender($bot->getValidMail());

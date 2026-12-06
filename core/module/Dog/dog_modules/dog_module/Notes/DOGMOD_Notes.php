@@ -36,8 +36,7 @@ final class DOGMOD_Notes extends Dog_Module
 		if ($count == 1)
 		{
 			$user->sendPRIVMSG($this->lang('note1'));
-		}
-		else
+		} else
 		{
 			$user->sendPRIVMSG($this->lang('note2'));
 		}

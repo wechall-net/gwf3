@@ -110,8 +110,7 @@ final class GWF_NewsCronjob extends GWF_Cronjob
 			if (!$success) {
 				self::error("Can not send email to $receive_mail.");
 				return;
-			}
-			else {
+			} else {
 				$rec->setBeenMailed($newsid);
 			}
 

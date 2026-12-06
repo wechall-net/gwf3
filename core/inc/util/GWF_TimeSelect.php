@@ -10,8 +10,7 @@ final class GWF_TimeSelect
 		if ($selected === true)
 		{
 			$selected = sprintf('%02d%02d', Common::getPostInt($name1), Common::getPostInt($name2));
-		}
-		else
+		} else
 		{
 			$selected = sprintf('%04d', $selected);
 		}

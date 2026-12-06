@@ -183,8 +183,7 @@ final class WC_RegAt extends GDO
 			{
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
-		}
-		elseif (defined('WECHALL_CAESUM_PATCH'))
+		} elseif (defined('WECHALL_CAESUM_PATCH'))
 		{
 			# Ceasum Patch
 			$challcount = $site->getVar('site_challcount');
@@ -193,8 +192,7 @@ final class WC_RegAt extends GDO
 			{
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
-		}
-		else
+		} else
 		{
 			# Original Code
 			if (false === $regats->update("regat_solved=regat_onsitescore/$maxscore, regat_score=(regat_onsitescore/$maxscore)*(regat_onsitescore/$maxscore)*$sitescore ", "regat_sid=$siteid"))
@@ -403,8 +401,7 @@ final class WC_RegAt extends GDO
 		if (count($regats) === 1) {
 			$regat = $regats[0];
 			return GWF_User::getByID($regat->getVar('regat_uid'));
-		}
-		else {
+		} else {
 			return false;
 		}
 	}

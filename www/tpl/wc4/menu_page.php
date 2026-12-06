@@ -5,11 +5,9 @@ foreach ($tVars["pagelinks"] as $id => $link)
 {
 	if ($link === false) {
 		echo "...";
-	}
-	elseif ($link === '') {
+	} elseif ($link === '') {
 		echo "<a class=\"gwf_pagemenu_sel\" $link>$id</a>";
-	}
-	else {
+	} else {
 		echo "<a $link>$id</a>";
 	}
 }

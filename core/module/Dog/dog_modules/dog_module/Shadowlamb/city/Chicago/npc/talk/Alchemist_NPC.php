@@ -59,8 +59,7 @@ final class Chicago_Alchemist_NPC extends SR_TalkingNPC
 		{
 			$this->reply('Ugah sent you to bring me scrolls?! ... Do you have some?');
 			$player->setTemp(self::TMP_SCROLL, 1);
-		}
-		else
+		} else
 		{
 			$this->reply('So? Do you have some scrolls?');
 		}
@@ -72,8 +71,7 @@ final class Chicago_Alchemist_NPC extends SR_TalkingNPC
 		if ($tmp === 0)
 		{
 			$this->reply('Yes? Yes what!');
-		}
-		else
+		} else
 		{
 			$this->onGiveScrolls($player);
 			$player->unsetTemp(self::TMP_SCROLL);
@@ -86,8 +84,7 @@ final class Chicago_Alchemist_NPC extends SR_TalkingNPC
 		if ($tmp === 0)
 		{
 			$this->reply('No, i get it.');
-		}
-		else
+		} else
 		{
 			$this->onCheckNo($player);
 		}
@@ -105,8 +102,7 @@ final class Chicago_Alchemist_NPC extends SR_TalkingNPC
 		{
 			$this->reply(sprintf('Thanks buddy, you now have given me %s scrolls iirc :)', $have_after));
 			SR_PlayerVar::setVal($player, self::SCRL_COUNT, $have_after);
-		}
-		else
+		} else
 		{
 			$this->reply('Hey, you don´t have a scroll.');
 		}
@@ -122,8 +118,7 @@ final class Chicago_Alchemist_NPC extends SR_TalkingNPC
 		if ($have > $need)
 		{
 			$this->onTellSecret($player);
-		}
-		else
+		} else
 		{
 			$this->reply('Ok ok... then not, chummer.');
 		}

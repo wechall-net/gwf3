@@ -19,12 +19,10 @@ echo GWF_Box::box($chall->lang('info'), $chall->lang('title'));
 if (false === ($user = GWF_Session::getUser()))
 {
 	echo GWF_HTML::error('Warchall', $chall->lang('err_login'));
-}
-elseif ($score > ($scre = $user->getLevel()))
+} elseif ($score > ($scre = $user->getLevel()))
 {
 	echo GWF_HTML::error('Warchall', $chall->lang('err_score', [$scre, $score]));
-}
-else
+} else
 {
 	echo warchall1createAccount($chall);
 }
@@ -177,8 +175,7 @@ function warchall1createAccountB(WC_Challenge $chall)
 	if ($data && ($data['res'] === 0))
 	{
 		return GWF_HTML::message('Let the Warchall begin', $chall->lang('msg_creating_account', [$user->displayUsername(), $_POST['password1']]));
-	}
-	else
+	} else
 	{
 		return GWF_HTML::error('Warchall setup failed', print_r($data, true));
 	}

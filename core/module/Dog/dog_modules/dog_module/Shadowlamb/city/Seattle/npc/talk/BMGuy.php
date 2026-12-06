@@ -46,8 +46,7 @@ final class Seattle_BMGuy extends SR_TalkingNPC
 // 					$this->reply('Well ... Give him that from me:');
 					SR_NPC::createEnemyParty('Seattle_BMGuy')->fight($player->getParty(), true);
 					return true;
-				}
-				else
+				} else
 				{
 					return $this->rply('sr');
 // 					return $this->reply('Yeah, I have heard from you. I have nothing todo though.');
@@ -98,17 +97,14 @@ final class Seattle_BMGuy extends SR_TalkingNPC
 					$player->setTemp($tmp2, 1);
 					return $this->rply('buy1');
 // 					return $this->reply('LOL ok ... who you are gonna be today?');
-				}
-
-				elseif ($player->hasTemp($tmp3))
+				} elseif ($player->hasTemp($tmp3))
 				{
 					$player->unsetTemp($tmp3);
 					if ($is_poor)
 					{
 						return $this->rply('poor');
 // 						return $this->reply('Are you kidding me ... you didn\'t get the money!');
-					}
-					else
+					} else
 					{
 						$player->giveNuyen(-$price);
 						$player->setConst('MALOIS_ID', 1);

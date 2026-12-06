@@ -15,14 +15,10 @@ $plugin = Dog::getPlugin();
 if ('' === ($message = $plugin->msg()))
 {
 	$plugin->showHelp();
-}
-
-elseif (false == ($utf8 = base64_decode($message)))
+} elseif (false == ($utf8 = base64_decode($message)))
 {
 	$plugin->rply('no_b64');
-}
-
-else
+} else
 {
 	$plugin->rply('decoded', array($utf8));
 }

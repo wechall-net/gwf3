@@ -50,8 +50,7 @@ final class Shadowcron
 					if ($player->isHuman())
 					{
 						printf("WARNING: %s has not party!!\n", $player->getName());
-					}
-					else
+					} else
 					{
 						$player->delete();
 					}

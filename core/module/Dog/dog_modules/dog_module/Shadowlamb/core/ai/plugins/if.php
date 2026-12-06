@@ -16,8 +16,7 @@ final class ShadowAI_if extends SR_AICMD
 		if (self::evaluateExpression($args[0]))
 		{
 			return self::evaluateExpression($args[1]);
-		}
-		else
+		} else
 		{
 			return self::evaluateExpression($args[2]);
 		}

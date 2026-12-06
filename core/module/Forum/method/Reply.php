@@ -58,11 +58,9 @@ final class Forum_Reply extends GWF_Method
 //				return $this->module->error('err_post');
 			}
 			$this->replyThread = true;
-		}
-		elseif (false === ($this->post = $this->module->getCurrentPost())) {
+		} elseif (false === ($this->post = $this->module->getCurrentPost())) {
 			return $this->module->error('err_post');
-		}
-		else {
+		} else {
 			if (false === ($this->thread = $this->post->getThread())) {
 				return $this->module->error('err_post');
 			}
@@ -245,8 +243,7 @@ final class Forum_Reply extends GWF_Method
 			$this->module->cachePostcount();
 
 			return $this->module->message('msg_posted', array($post->getThread()->getLastPageHREF()));
-		}
-		else
+		} else
 		{
 			GWF_ForumSubscription::sendModeratePost($this->module, $post);
 			return $this->module->message('msg_posted_mod', array($this->thread->getLastPageHREF()));

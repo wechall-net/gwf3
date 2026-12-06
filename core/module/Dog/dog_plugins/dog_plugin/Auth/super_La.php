@@ -44,19 +44,16 @@ if ($argc === 1)
 		Dog_PrivServer::grantAll($server, $user);
 		Dog_PrivChannel::grantAllToAll($server, $user);
 		$plugin->rply('super', array($user->displayName(), $server->displayName()));
-	}
-	elseif ($argv[0] === $server->getConf('ircoppass'))
+	} elseif ($argv[0] === $server->getConf('ircoppass'))
 	{
 		Dog_PrivServer::grantIrcop($server, $user);
 		Dog_PrivChannel::grantAllToAll($server, $user, Dog_IRCPriv::allBitsButOwner());
 		$plugin->rply('super', array($user->displayName(), $server->displayName()));
-	}
-	else
+	} else
 	{
 		$plugin->rply('wrong');
 	}
-}
-else
+} else
 {
 	$plugin->showHelp();
 }

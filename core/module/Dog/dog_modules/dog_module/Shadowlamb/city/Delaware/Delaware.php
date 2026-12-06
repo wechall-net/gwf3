@@ -28,8 +28,7 @@ final class Delaware extends SR_City
 		if (($player->getNuyen() > 200) && ($player->hasKnowledge('places', 'Delaware_Hotel')))
 		{
 			return 'Delaware_Hotel';
-		}
-		else
+		} else
 		{
 			return Shadowrun4::getCity('Seattle')->getRespawnLocation($player);
 		}

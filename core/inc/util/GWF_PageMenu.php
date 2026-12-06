@@ -62,8 +62,7 @@ final class GWF_PageMenu
 		$start = $page - $npm;
 		if ($start > 2) {
 			$pages[2] = false;
-		}
-		elseif ($start < 1) {
+		} elseif ($start < 1) {
 			$start = 1;
 		}
 		for ($i = $start; $i < $page; $i++)

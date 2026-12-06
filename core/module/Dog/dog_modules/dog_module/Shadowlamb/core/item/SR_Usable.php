@@ -30,8 +30,7 @@ abstract class SR_Usable extends SR_Item
 		{
 			$busy = $player->busy($this->getItemUsetime());
 			$busymsg = $player->lang('busy', array($busy));#sprintf(' %ds busy.', $busy);
-		}
-		else
+		} else
 		{
 			$busymsg = '';
 		}

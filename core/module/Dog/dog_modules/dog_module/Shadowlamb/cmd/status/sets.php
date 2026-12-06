@@ -15,9 +15,7 @@ final class Shadowcmd_sets extends Shadowcmd
 		if ((count($args) === 1) && (Common::isNumeric($args[0])))
 		{
 			return self::displaySets($player, (int)$args[0]);
-		}
-
-		elseif (count($args) === 1)
+		} elseif (count($args) === 1)
 		{
 			return self::displaySet($player, $args[0]);
 		}
@@ -91,14 +89,12 @@ final class Shadowcmd_sets extends Shadowcmd
 					$i = "\X02\X033";
 					$i2 = "\X02\X03";
 					$itename = shadowlang::displayItemNameS($itemname);
-				}
-				elseif (false === ($item = $player->getItemByName($itemname, false)))
+				} elseif (false === ($item = $player->getItemByName($itemname, false)))
 				{
 					 $i = "\X02\X0315";
 					 $i2 = "\X02\X03";
 					 $itename = shadowlang::displayItemNameS($itemname);
-				}
-				else
+				} else
 				{
 					$i = $i2 = '';
 					$itemname = $item->displayName($player);

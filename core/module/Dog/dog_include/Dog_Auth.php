@@ -60,8 +60,7 @@ final class Dog_Auth
 			if ($server->isBNC())
 			{
 				return $conn->send('PASS '.$pass);
-			}
-			else
+			} else
 			{
 				return $conn->send("PRIVMSG NickServ :IDENTIFY $pass");
 			}

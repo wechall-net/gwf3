@@ -60,8 +60,7 @@ final class Quest_Troll_Maniac extends SR_Quest
 // 			$npc->reply('We thank you very much. Please come with me.');
 			$this->onTrollReward($npc, $player);
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more'));
 // 			$npc->reply('We need more shield for the army');
@@ -97,8 +96,7 @@ final class Quest_Troll_Maniac extends SR_Quest
 // 			$player->message('The shamane touches your head: "Your mind is now clear from anything. You can focus yourself from now on."');
 			$player->message($this->lang('reward5'));
 // 			$player->message('Your character is now allowed to learn magic and spells.');
-		}
-		else
+		} else
 		{
 			$player->message($this->lang('reward5'));
 // 			$player->message('The shamane mumbles some magic spells and raises your base value for magic by 1.');

@@ -369,8 +369,7 @@ final class WC_Challenge extends GDO
 				if ($verbose) {
 					echo GWF_HTML::error('WC_Chall_Install', 'Unknown creator for challenge: '.htmlspecialchars($c));
 				}
-			}
-			else {
+			} else {
 				$back[] = $user;
 			}
 		}
@@ -561,8 +560,7 @@ final class WC_Challenge extends GDO
 				))) {
 					echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 					$success = false;
-				}
-				else {
+				} else {
 					$this->saveVar('chall_board', $board->getID());
 				}
 			}
@@ -576,8 +574,7 @@ final class WC_Challenge extends GDO
 					))) {
 					echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 					$success = false;
-				}
-				else {
+				} else {
 					$this->saveVar('chall_sboard', $board->getID());
 				}
 			}
@@ -601,8 +598,7 @@ final class WC_Challenge extends GDO
 				echo GWF_HTML::error('WC_Chall_Install', 'No Creator for challenge');
 			}
 			return true;
-		}
-		else
+		} else
 		{
 			$create_by_cache = ',';
 			$create_by_cacheN = ',';

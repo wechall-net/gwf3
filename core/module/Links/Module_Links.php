@@ -178,8 +178,7 @@ final class Module_Links extends GWF_Module
 			$data = $user->getUserData();
 			$mark = isset($data[self::USERDATA_MARK]) ? $data[self::USERDATA_MARK] : $user->getVar('user_regdate');
 			return "(link_date>'$mark') AND (link_readby NOT LIKE '%:$uid:%')";
-		}
-		else
+		} else
 		{
 			$cut = GWF_Time::getDate(GWF_Date::LEN_SECOND, time() - $this->cfgGuestUnreadTime());
 			return "link_date>'$cut'";
@@ -193,11 +192,9 @@ final class Module_Links extends GWF_Module
 		$private = 0x10;
 		if (!is_object($user) || !$user->isLoggedIn()) { # Guest
 			return "link_score=0 AND link_gid=0 AND (link_options&$private=0) AND (link_options&$member=0) AND (link_options&$mod=0)";
-		}
-		elseif ($user->isStaff()) {
+		} elseif ($user->isStaff()) {
 			return "1";
-		}
-		else { # Member
+		} else { # Member
 			$ug = GWF_TABLE_PREFIX.'usergroup';
 			$level = $user->getVar('user_level');
 			$uid = $user->getID();

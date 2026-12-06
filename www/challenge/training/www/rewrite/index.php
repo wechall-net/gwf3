@@ -36,11 +36,9 @@ function www_rewrite_go(WC_Challenge $chall, $url)
 	$url .= $n1.'_mul_'.$n2.'.html';
 	if (false === ($response = GWF_HTTP::getFromURL($url))) {
 		echo GWF_HTML::error('WWW Rewrite', $chall->lang('err_file_not_found'));
-	}
-	elseif ($response !== $solution) {
+	} elseif ($response !== $solution) {
 		echo GWF_HTML::error('WWW Rewrite', $chall->lang('err_wrong', array(htmlspecialchars($response), htmlspecialchars($solution), strlen($response), strlen($solution))));
-	}
-	else {
+	} else {
 		$chall->onChallengeSolved(GWF_Session::getUserID());
 	}
 }

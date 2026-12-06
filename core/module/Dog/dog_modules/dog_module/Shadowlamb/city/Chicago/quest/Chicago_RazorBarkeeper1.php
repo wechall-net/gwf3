@@ -13,8 +13,7 @@ final class Quest_Chicago_RazorBarkeeper1 extends SR_Quest
 		{
 			$npc->reply('Dude i was just kidding ... well ... here you are -.-');
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply('Dude i was just kidding -.-');
 		}
@@ -42,8 +41,7 @@ final class Quest_Chicago_RazorBarkeeper1 extends SR_Quest
 				if ((count($args) === 0) || ($args[0] !== 'SURE'))
 				{
 					$player->message("Use \X02#talk no SURE\X02 to decline this quest forever.");
-				}
-				else
+				} else
 				{
 					$this->decline($player);
 				}

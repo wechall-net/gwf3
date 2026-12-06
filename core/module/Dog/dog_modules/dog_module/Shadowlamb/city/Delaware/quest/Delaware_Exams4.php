@@ -25,8 +25,7 @@ final class Quest_Delaware_Exams4 extends SR_Quest
 			$this->onSolve($player);
 			$npc->reply($this->lang('thx2'));
 // 			$npc->reply("Now. If you just goto my friend in the Seattle library and fetch me a pot of fluid Auris ...");
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more'));
 // 			$npc->reply(sprintf('I need an amulet for my experiments. Amulets are still best for protection against magic damage.', $need-$have));

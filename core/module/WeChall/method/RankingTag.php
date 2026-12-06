@@ -25,8 +25,7 @@ final class WeChall_RankingTag extends GWF_Method
 		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteCats.php';
 		if (false === ($cat = WC_SiteCats::getCatForBit(Common::getPost('category')))) {
 			$location = GWF_WEB_ROOT.'category_ranking';
-		}
-		else {
+		} else {
 			$location = GWF_WEB_ROOT.'category_ranking/'.urlencode($cat);
 		}
 		header('Location: '.$location);
@@ -80,14 +79,12 @@ final class WeChall_RankingTag extends GWF_Method
 		if ((false !== ($user = GWF_Session::getUser())) && (!$user->isWebspider()) && !$user->isOptionEnabled(0x10000000)) {
 			if (false !== ($page = Common::getGet('page'))) {
 				$hlrank = (($page-1)*$ipp) + 1;
-			}
-			else {
+			} else {
 //				$page = Common::getGet('page', 1);
 				$hlrank = $this->calcRank($user, $bit);
 				$page = GWF_PageMenu::getPageForPos($hlrank, $ipp);
 			}
-		}
-		else {
+		} else {
 			$page = Common::getGet('page', 1);
 			$hlrank = 1;
 		}

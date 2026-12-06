@@ -49,9 +49,7 @@ final class GWF_Image
 // 			# Y Scale
 // 			$scale_y = $scale_x;
 			$scale_y = $scale_x;
-		}
-
-		else
+		} else
 		{
 			# Y Scale
 // 			if ($height < $min_height) {

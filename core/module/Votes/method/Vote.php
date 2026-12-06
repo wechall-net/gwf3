@@ -55,11 +55,9 @@ final class Votes_Vote extends GWF_Method
 	{
 		if (false === ($user = GWF_Session::getUser())) {
 			return $this->onGuestVote();
-		}
-		elseif ($user->isWebspider()) {
+		} elseif ($user->isWebspider()) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
-		}
-		else {
+		} else {
 			return $this->onUserVote($user);
 		}
 	}
@@ -77,8 +75,7 @@ final class Votes_Vote extends GWF_Method
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			}
 			return $this->onVoted(false);
-		}
-		else
+		} else
 		{
 			if ($vsr->isUserVote()) {
 				return $this->module->message('err_vote_ip');

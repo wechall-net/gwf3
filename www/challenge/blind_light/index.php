@@ -19,8 +19,7 @@ if (Common::getGetString('reset') === 'me')
 {
 	blightReset();
 	echo GWF_HTML::message(GWF_PAGE_TITLE, $chall->lang('msg_reset'));
-}
-elseif (isset($_POST['mybutton']))
+} elseif (isset($_POST['mybutton']))
 {
 	blightInit();
 	$answer = Common::getPostString('thehash');
@@ -32,19 +31,16 @@ elseif (isset($_POST['mybutton']))
 		if ($attempt > (BLIGHT_ATTEMPS+1))
 		{
 			echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_attempt', array($attempt, (BLIGHT_ATTEMPS+1))));
-		}
-		else
+		} else
 		{
 			$chall->onChallengeSolved(GWF_Session::getUserID());
 		}
 		blightReset();
-	}
-	else
+	} else
 	{
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_wrong', array($attempt)));
 	}
-}
-elseif (isset($_POST['inject']))
+} elseif (isset($_POST['inject']))
 {
 	blightInit();
 	$password = Common::getPostString('injection');
@@ -54,8 +50,7 @@ elseif (isset($_POST['inject']))
 	if ($success)
 	{
 		echo GWF_HTML::message(GWF_PAGE_TITLE, $chall->lang('msg_logged_in', array($attempt)));
-	}
-	else
+	} else
 	{
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_login', array($attempt)));
 	}

@@ -19,16 +19,13 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		if (false === ($fh = @fopen($filename, 'r+')))
 		{
 			echo GWF_HTML::err('ERR_FILE_NOT_FOUND', array($filename));
-		}
-		elseif (false === ($fh2 = @fopen($filename2, 'a')))
+		} elseif (false === ($fh2 = @fopen($filename2, 'a')))
 		{
 			echo GWF_HTML::err('ERR_FILE_NOT_FOUND', array($filename));
-		}
-		elseif (false === flock($fh, LOCK_EX))
+		} elseif (false === flock($fh, LOCK_EX))
 		{
 			self::error('Cannot flock '.$filename);
-		}
-		else
+		} else
 		{
 			self::parseSudoshB($module, $fh, $fh);
 		}
@@ -68,20 +65,16 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		elseif (Common::startsWith($row2, 'created')) # livinsh
 		{
 			return self::parseSudoCreated($module, $row2);
-		}
-		elseif (Common::startsWith($row2, 'destroyed')) # livinsh
+		} elseif (Common::startsWith($row2, 'destroyed')) # livinsh
 		{
 			return self::parseSudoDestroyed($module, $row2);
-		}
-		elseif (Common::startsWith($row2, 'st')) # started stopped (original sudosh2)
+		} elseif (Common::startsWith($row2, 'st')) # started stopped (original sudosh2)
 		{
 			return true; # skip
-		}
-		elseif (false === ($id = Common::substrUntil($row2, ':', false)))
+		} elseif (false === ($id = Common::substrUntil($row2, ':', false)))
 		{
 			return self::error('Invalid line: '.$row);
-		}
-		elseif (false === ($row2 = Common::substrFrom($row2, ':', false)))
+		} elseif (false === ($row2 = Common::substrFrom($row2, ':', false)))
 		{
 			return self::error('Invalid line: '.$row);
 		}
@@ -245,13 +238,11 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		{
 			$gid2 = GWF_Group::getByName('sysmin')->getID();
 			$where = "(ug_groupid={$gid1} OR ug_groupid={$gid2})";
-		}
-		elseif ($mode === 1)
+		} elseif ($mode === 1)
 		{
 			$gid3 = GWF_Group::getByName('live')->getID();
 			$where = "(ug_groupid={$gid3})";
-		}
-		else
+		} else
 		{
 			$where = "(ug_groupid={$gid1})";
 		}

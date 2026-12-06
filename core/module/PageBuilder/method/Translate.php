@@ -35,8 +35,7 @@ final class PageBuilder_Translate extends GWF_Method
 			if (false === $this->module->cfgLockedPosting())
 			{
 				return GWF_HTML::err('ERR_NO_PERMISSION');
-			}
-			else
+			} else
 			{
 				$this->locked_mode = true;
 			}
@@ -46,9 +45,7 @@ final class PageBuilder_Translate extends GWF_Method
 		if (isset($_POST['translate']))
 		{
 			$back .= $this->onTranslate($this->page);
-		}
-
-		elseif (isset($_POST['upload']))
+		} elseif (isset($_POST['upload']))
 		{
 			require_once GWF_CORE_PATH.'module/PageBuilder/PB_Uploader.php';
 			$back .= PB_Uploader::onUpload($this->module);

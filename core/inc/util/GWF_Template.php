@@ -74,8 +74,7 @@ final class GWF_Template
 			}
 		}
 
-		try { return $smarty->fetch($path2); }
-		catch (SmartyException $e)
+		try { return $smarty->fetch($path2); } catch (SmartyException $e)
 		{
 			$msg = $e->getMessage();
 			if (GWF_DEBUG_EMAIL & 2)
@@ -159,8 +158,7 @@ final class GWF_Template
 		if(true === $smarty->templateExists($path1 = str_replace('%DESIGN%', self::getDesign(), $path)))
 		{
 			return $path1;
-		}
-		elseif(true === $smarty->templateExists($path1 = str_replace('%DESIGN%', 'default', $path)))
+		} elseif(true === $smarty->templateExists($path1 = str_replace('%DESIGN%', 'default', $path)))
 		{
 			return $path1;
 		}

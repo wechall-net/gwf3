@@ -309,8 +309,7 @@ final class WC_HTML
 				{
 					$multi = $count > 1 ? "(x{$count})" : '';
 					$text .= sprintf(', <a href="%s" title="%s">%s%s</a>', $user->getProfileHREF(), $module->lang('a_title', array($user->getVar('user_level'))), $user->displayUsername(), $multi);
-				}
-				else
+				} else
 				{
 					$more = self::onlineMoreAnchor($module);
 					break;
@@ -521,11 +520,9 @@ final class WC_HTML
 		$private = 0x10;
 		if (!is_object($user)) { # Guest
 			return "link_score=0 AND link_gid=0 AND (link_options&$private=0) AND (link_options&$member=0) AND (link_options&$mod=0)";
-		}
-		elseif ($user->isStaff()) {
+		} elseif ($user->isStaff()) {
 			return "1";
-		}
-		else { # Member
+		} else { # Member
 			$ug = GWF_TABLE_PREFIX.'usergroup';
 			$level = $user->getVar('user_level');
 			$uid = $user->getID();
@@ -542,8 +539,7 @@ final class WC_HTML
 			$data = $user->getUserData();
 			$mark = isset($data['gwf_links_readmark']) ? $data['gwf_links_readmark'] : $user->getVar('user_regdate');
 			return "(link_date>'$mark') AND (link_readby NOT LIKE '%:$uid:%')";# AND (link_date>'$regdate')";
-		}
-		else
+		} else
 		{
 			$time = 60*60*24;
 			$cut = GWF_Time::getDate(GWF_Date::LEN_SECOND, time() - $time);
@@ -594,8 +590,7 @@ final class WC_HTML
 		if (false !== ($user = GWF_Session::getUser()))
 		{
 			$count = self::getUnreadThreadCount($user);
-		}
-		else
+		} else
 		{
 			$count = 0;
 		}
@@ -719,8 +714,7 @@ final class WC_HTML
 			return
 				'<li><a href="'.GWF_WEB_ROOT.'logout">'.$module->lang('menu_logout').'</a></li>'.
 				'<li><a class="profile_logout" href="/profile/'.$user->urlencode('user_name').'">['.$user->displayUsername().']</a></li>';
-		}
-		else
+		} else
 		{
 			$sel = Common::getGet('mo') === 'Register' ? ' class="wc_menu_sel"' : '';
 			return '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'register">'.$module->lang('menu_register').'</a></li>';

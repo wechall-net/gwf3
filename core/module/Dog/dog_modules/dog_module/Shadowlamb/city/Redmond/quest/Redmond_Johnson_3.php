@@ -18,8 +18,7 @@ final class Quest_Redmond_Johnson_3 extends SR_Quest
 		if ($npc instanceof Seattle_Hotelier)
 		{
 			return $this->checkQuestHotelier($npc, $player);
-		}
-		else
+		} else
 		{
 			return $this->checkQuestJohnson($npc, $player);
 		}

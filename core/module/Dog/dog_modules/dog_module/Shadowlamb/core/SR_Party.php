@@ -487,8 +487,7 @@ final class SR_Party extends GDO
 				$this->onPartyArrivedLeftEvents($location, array('outside'), '5281');
 				# %2$s just entered the %1$s.
 				$this->onPartyArrivedLeftEvents($location, array('inside'), '5280');
-			}
-			elseif ($action === self::ACTION_OUTSIDE)
+			} elseif ($action === self::ACTION_OUTSIDE)
 			{
 				#% 2$s is now outside of the %1$s.
 				$this->onPartyArrivedLeftEvents($location, array('outside'), '5284');
@@ -511,14 +510,12 @@ final class SR_Party extends GDO
 				{
 					# %2$s left the %1$s.
 					$this->onPartyArrivedLeftEvents($old_location, array('inside', 'outside'), '5300');
-				}
-				else
+				} else
 				{
 					# %2$s left the %1$s and went away.
 					$this->onPartyArrivedLeftEvents($old_location, array('inside', 'outside'), '5283');
 				}
-			}
-			elseif ($old_action === self::ACTION_OUTSIDE)
+			} elseif ($old_action === self::ACTION_OUTSIDE)
 			{
 				# %2$s left the %1$s and went away.
 				$this->onPartyArrivedLeftEvents($old_location, array('outside'), '5283');
@@ -847,8 +844,7 @@ final class SR_Party extends GDO
 		if ($party->getAction() === self::ACTION_DELETE)
 		{
 			$party->cloneAction($this);
-		}
-		elseif ($this->getAction() === self::ACTION_DELETE)
+		} elseif ($this->getAction() === self::ACTION_DELETE)
 		{
 			$this->cloneAction($party);
 		}
@@ -947,13 +943,11 @@ final class SR_Party extends GDO
 		{
 			$this->max_dist = $location->getAreaSize();
 // 			printf("SR_Party::setupMaxDist() with location %s = %s.\n", $location->getName(), $this->max_dist);
-		}
-		elseif (false !== ($city = $this->getCityClass()))
+		} elseif (false !== ($city = $this->getCityClass()))
 		{
 			$this->max_dist = $city->getAreaSize();
 // 			printf("SR_Party::setupMaxDist() with city %s = %s.\n", $city->getName(), $this->max_dist);
-		}
-		else
+		} else
 		{
 			$this->max_dist = 15.0;
 // 			printf("SR_Party::setupMaxDist() with default%s.\n", $this->max_dist);
@@ -1502,8 +1496,7 @@ final class SR_Party extends GDO
 				{
 					return $player->lang('pa_outside1', array($this->getLocation()));
 // 					return sprintf("{$b}outside{$b} of %s.", $this->getLocation());
-				}
-				else
+				} else
 				{
 					return $player->lang('pa_outside2', array($this->getLocation()));
 // 					return sprintf("somewhere inside %s.", $this->getLocation());
@@ -1640,8 +1633,7 @@ final class SR_Party extends GDO
 	{
 		if (false === ($ep = $this->getEnemyParty())) {
 			$this->popAction(true);
-		}
-		else
+		} else
 		{
 			$this->timestamp = time();
 			foreach ($this->members as $player)
@@ -1687,8 +1679,7 @@ final class SR_Party extends GDO
 			$this->setContactEta(rand(15,25));
 			$this->recomputeEnums();
 			$this->reloadAfterFight();
-		}
-		else
+		} else
 		{
 			$this->deleteParty();
 		}
@@ -1792,8 +1783,7 @@ final class SR_Party extends GDO
 		if (false === ($city = $this->getCityClass()))
 		{
 			$this->popAction(true);
-		}
-		else
+		} else
 		{
 			$city->onHijack($this, $done);
 		}

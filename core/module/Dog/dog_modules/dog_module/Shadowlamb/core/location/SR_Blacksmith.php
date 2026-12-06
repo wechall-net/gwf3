@@ -103,8 +103,7 @@ abstract class SR_Blacksmith extends SR_Store
 				$bot->reply(sprintf('You plan to clean your %s. Please retype to confirm.', $itemname));
 				self::$CLEAN_CONFIRM[$pid] = $args[0];
 				return false;
-			}
-			else
+			} else
 			{
 				unset(self::$CLEAN_CONFIRM[$pid]);
 			}
@@ -206,8 +205,7 @@ abstract class SR_Blacksmith extends SR_Store
 				$bot->reply(sprintf('You plan to break your %s into rune(s). Please retype to confirm.', $ditemname));
 				self::$BREAK_CONFIRM[$uid] = $args[0];
 				return false;
-			}
-			else
+			} else
 			{
 				unset(self::$BREAK_CONFIRM[$uid]);
 			}
@@ -256,8 +254,7 @@ abstract class SR_Blacksmith extends SR_Store
 			$bot->rply('5209', array($p, $ditemname, substr($runestr, 2)));
 // 			$bot->reply(sprintf('You pay %s and break the %s into %s.', $p, $itemname, substr($runestr, 2)));
 			$player->giveItems($runes);
-		}
-		else
+		} else
 		{
 			$bot->rply('5210', array($p, $ditemname));
 // 			$bot->reply(sprintf('You pay %s but breaking the %s into runes failed.', $p, $itemname));
@@ -418,8 +415,7 @@ abstract class SR_Blacksmith extends SR_Store
 				$item->delete();
 				$bot->rply('5213', array($item->displayFullName($player), $rune->displayFullName($player)));
 // 				$bot->reply(sprintf('The upgrade horrible failed and the item and the rune is lost. The smith is very sorry and you don`t need to pay any money.'));
-			}
-			else
+			} else
 			{
 				$price_f = $this->calcUpgradePrice($player, 0);
 				$player->pay($price_f);
@@ -427,8 +423,7 @@ abstract class SR_Blacksmith extends SR_Store
 				$bot->rply('5214', array($dpf, $rune->displayFullName($player)));
 // 				$bot->reply(sprintf('The upgrade failed and the rune is lost. You only need to pay %s for the work.', $dpf));
 			}
-		}
-		else
+		} else
 		{
 			$player->pay($price_u);
 
@@ -474,8 +469,7 @@ abstract class SR_Blacksmith extends SR_Store
 // 				$player->message('This rune can only be applied to mounts.');
 				return false;
 			}
-		}
-		else
+		} else
 		{
 			if (!$item->isItemStattable())
 			{

@@ -47,8 +47,7 @@ abstract class SR_Weapon extends SR_Equipment
 		if ($this instanceof SR_Bow)
 		{
 			$d2 /= 4;
-		}
-		elseif ($this instanceof SR_MeleeWeapon)
+		} elseif ($this instanceof SR_MeleeWeapon)
 		{
 			$d2 = 0;
 		}
@@ -89,8 +88,7 @@ abstract class SR_Weapon extends SR_Equipment
 			$damage += Shadowfunc::diceFloat(1.0, $hits*0.1+1.0, 1);
 			$crit = 1;
 			$bold = "\X02";
-		}
-		else
+		} else
 		{
 			$crit = false;
 			$bold = '';

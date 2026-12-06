@@ -19,8 +19,7 @@ if (isset($_POST['answer']))
 	if (!isset($response['status']))
 	{
 		echo GWF_HTML::error('Eigentor', $response[0]);
-	}
-	else
+	} else
 	{
 		switch ($response['status'])
 		{

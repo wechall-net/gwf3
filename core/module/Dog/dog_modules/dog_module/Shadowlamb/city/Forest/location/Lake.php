@@ -29,14 +29,12 @@ final class Forest_Lake extends SR_SearchRoom
 		{
 			$this->partyMessage($player, 'grab_twice');
 			return true;
-		}
-		elseif (rand(0,3) === 3)
+		} elseif (rand(0,3) === 3)
 		{
 			$player->getParty()->setTemp('FORLAKGRB', 1);
 			$this->partyMessage($player, 'grab2', array($player->getName()));
 			$this->onSparkleItem($player);
-		}
-		else
+		} else
 		{
 			$this->partyMessage($player, 'grab1', array($player->getName()));
 		}

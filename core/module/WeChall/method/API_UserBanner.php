@@ -84,8 +84,7 @@ final class WeChall_API_UserBanner extends GWF_Method
 			if ($file[0] === '.')
 			{
 				unset($files[$i]);
-			}
-			else
+			} else
 			{
 				$files[$i] = substr($file, 0, -4);
 			}
@@ -125,8 +124,7 @@ final class WeChall_API_UserBanner extends GWF_Method
 		if ($pos === 2)
 		{
 			$this->box_logo->x = $this->box_stats->getX2() + 1 - $w;
-		}
-		else
+		} else
 		{
 			$this->box_stats->x += $w;
 		}
@@ -169,8 +167,7 @@ final class WeChall_API_UserBanner extends GWF_Method
 		if ($pos === 2)
 		{
 			$this->box_avatar->x = $this->box_stats->getX2() + 1 - $w;
-		}
-		else
+		} else
 		{
 			$this->box_avatar->x = $this->box_stats->x;
 			$this->box_stats->x += $w;

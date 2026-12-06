@@ -12,8 +12,7 @@ elseif (in_array($show, $whitelist))
 	$query = "SELECT 1 FROM `table` WHERE `id`=$show";
 	echo 'Query: '.htmlspecialchars($query, ENT_QUOTES).'<br/>';
 	die('SHOWING NUMBER '.htmlspecialchars($show, ENT_QUOTES));
-}
-else # Not in whitelist !
+} else # Not in whitelist !
 {
 	die('HACKER NONONO');
 }

@@ -85,8 +85,7 @@ final class WeChall_Challs extends GWF_Method
 		if (!$all)
 		{
 			$conditions .= " AND chall_score > 0";
-		}
-		else
+		} else
 		{
 			$filter_prefix = 'all_';
 		}
@@ -132,12 +131,10 @@ final class WeChall_Challs extends GWF_Method
 		if ($for_userid != 0)
 		{
 			return $module->lang('tt_challs_for', array($dtag, GWF_User::getByIDOrGuest($for_userid)->displayUsername()));
-		}
-		elseif ($from_userid != 0)
+		} elseif ($from_userid != 0)
 		{
 			return $module->lang('tt_challs_from', array($challcount, $dtag, GWF_User::getByIDOrGuest($from_userid)->displayUsername()));
-		}
-		else
+		} else
 		{
 			return $module->lang('tt_challs', array($dtag));
 		}
@@ -154,14 +151,12 @@ final class WeChall_Challs extends GWF_Method
 			$for_username = $for_user->displayUsername();
 			GWF_Website::setMetaTags($this->module->lang('mt_challs_for', array($dtag, $for_username)), false);
 			GWF_Website::setMetaDescr($this->module->lang('md_challs_for', array($dtag, $for_username)), false);
-		}
-		elseif ($from_userid != 0) {
+		} elseif ($from_userid != 0) {
 			$from_user = GWF_User::getByIDOrGuest($from_userid);
 			$from_username = $from_user->displayUsername();
 			GWF_Website::setMetaTags($this->module->lang('mt_challs_from', array($dtag, $from_username)), false);
 			GWF_Website::setMetaDescr($this->module->lang('md_challs_from', array($dtag, $from_username)), false);
-		}
-		else {
+		} else {
 			GWF_Website::setMetaTags($this->module->lang('mt_challs', array($dtag, GWF_HTML::display($tag))), false);
 			GWF_Website::setMetaDescr($this->module->lang('md_challs', array($dtag, GWF_HTML::display($tag))), false);
 		}

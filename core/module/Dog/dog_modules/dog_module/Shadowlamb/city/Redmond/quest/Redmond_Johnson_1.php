@@ -15,8 +15,7 @@ final class Quest_Redmond_Johnson_1 extends SR_Quest
 		if ($need <= 0)
 		{
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more', array($amt, $max, $need)));
 // 			$npc->reply(sprintf('My informants told me you killed %d of %d lamers so far. Now go and kill %d more, chummer.', $amt, $max, $need));

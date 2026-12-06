@@ -228,8 +228,7 @@ abstract class SR_City
 			if ($name === $arg)
 			{
 				return $location;
-			}
-			elseif (strpos($name, $arg) !== false)
+			} elseif (strpos($name, $arg) !== false)
 			{
 				$back[] = $location;
 			}
@@ -290,8 +289,7 @@ abstract class SR_City
 		if ($done === true)
 		{
 			$this->onExplored($party);
-		}
-		else
+		} else
 		{
 			$this->cityMovement($party);
 		}
@@ -302,8 +300,7 @@ abstract class SR_City
 		if ($done === true)
 		{
 			$this->onWentTo($party);
-		}
-		else
+		} else
 		{
 			$this->cityMovement($party);
 		}
@@ -314,8 +311,7 @@ abstract class SR_City
 		if ($done === true)
 		{
 			$this->onHunted($party);
-		}
-		elseif (!$this->hasLostHuntTarget($party))
+		} elseif (!$this->hasLostHuntTarget($party))
 		{
 			$this->cityMovement($party);
 		}
@@ -349,18 +345,15 @@ abstract class SR_City
 		if (false === ($target = $party->getHuntTarget()))
 		{
 			# Fail
-		}
-		elseif ($target->getParty()->getCity() !== $party->getCity())
+		} elseif ($target->getParty()->getCity() !== $party->getCity())
 		{
 			$party->ntice('5025', array($target->getName(), $party->getCity()));
 // 			$party->notice(sprintf('%s has left %s.', $target->getName(), $party->getCity()));
-		}
-		elseif ($target->getPartyID() === $party->getID())
+		} elseif ($target->getPartyID() === $party->getID())
 		{
 			$party->ntice('5026', array($target->getName()));
 // 			$party->notice(sprintf('%s is in your party now.', $target->getName()));
-		}
-		else
+		} else
 		{
 			return false;
 		}
@@ -397,14 +390,12 @@ abstract class SR_City
 			$party->ntice('5027', array($cityname));
 // 			$party->notice(sprintf('You explored %s again, but it seems you know every single corner of it.', $cityname));
 			$party->pushAction(SR_Party::ACTION_OUTSIDE, $cityname, 0);
-		}
-		elseif (false === ($l = Shadowfunc::randomData($possible, $total, 500)))
+		} elseif (false === ($l = Shadowfunc::randomData($possible, $total, 500)))
 		{
 			$party->ntice('5028', array($cityname));
 // 			$party->notice(sprintf('You explored %s again, but could not find anything new.', $cityname));
 			$party->pushAction(SR_Party::ACTION_OUTSIDE, $cityname, 0);
-		}
-		else
+		} else
 		{
 			$l instanceof SR_Location;
 			$n = $l->getName();
@@ -604,8 +595,7 @@ abstract class SR_City
 			{
 				break;
 			}
-		}
-		while ($contact === true);
+		} while ($contact === true);
 
 		if (count($npcs) === 0) {
 			return false;
@@ -614,8 +604,7 @@ abstract class SR_City
 		$ep = SR_NPC::createEnemyParty($npcs);
 		if ($friendly === true) {
 			$party->talk($ep, true);
-		}
-		else {
+		} else {
 			$party->fight($ep, true);
 		}
 

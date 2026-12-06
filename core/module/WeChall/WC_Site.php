@@ -522,8 +522,7 @@ class WC_Site extends WC_SiteBase
 		{
 			$glow = ' border: 3px groove #FE0;';
 			$size -= 6;
-		}
-		else {
+		} else {
 			$glow = '';
 		}
 
@@ -658,17 +657,13 @@ class WC_Site extends WC_SiteBase
 	{
 		if (!$this->insert()) {
 			$back = GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-		}
-		elseif (!self::onCreateVotes()) {
+		} elseif (!self::onCreateVotes()) {
 			$back = GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-		}
-		elseif (!self::onCreateBoard()) {
+		} elseif (!self::onCreateBoard()) {
 			$back = GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-		}
-		elseif (!GWF_ForumBoard::init(true, true) || !self::onCreateThread($module)) {
+		} elseif (!GWF_ForumBoard::init(true, true) || !self::onCreateThread($module)) {
 			$back = GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-		}
-		else {
+		} else {
 			return true;
 		}
 		return false;
@@ -680,16 +675,14 @@ class WC_Site extends WC_SiteBase
 
 		if (false === ($votes = Module_Votes::installVoteScoreTable('site_dif_'.$sid, 1, 5, false, false, GWF_VoteScore::SHOW_RESULT_ALWAYS))) {
 			return false;
-		}
-		else {
+		} else {
 			$this->saveVar('site_vote_dif', $votes->getID());
 			$this->setVar('site_vote_dif', $votes);
 		}
 
 		if (false === ($votes = Module_Votes::installVoteScoreTable('site_fun_'.$sid, 1, 5, false, false, GWF_VoteScore::SHOW_RESULT_ALWAYS))) {
 			return false;
-		}
-		else {
+		} else {
 			$this->saveVar('site_vote_fun', $votes->getID());
 			$this->setVar('site_vote_fun', $votes);
 		}
@@ -981,8 +974,7 @@ class WC_Site extends WC_SiteBase
 				{
 					echo GWF_HTML::err('ERR_CLASS_NOT_FOUND', array($classname));
 					return false;
-				}
-				else
+				} else
 				{
 					return new $classname($this->getGDOData());
 				}
@@ -1055,8 +1047,7 @@ class WC_Site extends WC_SiteBase
 		{
 			// score, rank, challssolved, maxscore, usercount, challcount
 			$stats = array(0, -1, 0, 0, -1, 0);
-		}
-		else
+		} else
 		{
 			list($url, $response) = $site->requestScore(
 				$this->getVar('site_url'),
@@ -1168,8 +1159,7 @@ class WC_Site extends WC_SiteBase
 		if ($max <= 0)
 		{
 			$solved = $old_solved = 0;
-		}
-		else {
+		} else {
 			$solved = $new_score / $max;
 			$old_solved = $old_score / $max;
 		}
@@ -1200,8 +1190,7 @@ class WC_Site extends WC_SiteBase
 		if ($solved >= 1.0)
 		{
 			WC_SiteMaster::markSiteMaster($user->getID(), $this->getID());
-		}
-		elseif ($old_solved >= 1.0)
+		} elseif ($old_solved >= 1.0)
 		{
 			WC_SiteMaster::unmarkSiteMaster($user->getID(), $this->getID(), $solved);
 		}
@@ -1249,13 +1238,11 @@ class WC_Site extends WC_SiteBase
 		if ($onlink && $new_score==0)
 		{
 			return sprintf('linked an account to %s.', $sitename);
-		}
-		elseif ($onlink)
+		} elseif ($onlink)
 		{
 			$percent = $maxscore == 0 ? 0 : $new_score / $maxscore * 100;
 			return sprintf('linked an account to %s with %.02f%% solved (+%d points).', $sitename, $percent, $scoregain);
-		}
-		else
+		} else
 		{
 			$gain = $new_score - $old_score;
 			$dir = $gain > 0 ? 'gained' : 'lost';
@@ -1273,8 +1260,7 @@ class WC_Site extends WC_SiteBase
 		if (0 >= ($max = $this->getVar('site_maxscore')))
 		{
 			$avg = 0;
-		}
-		else
+		} else
 		{
 			$sid = $this->getVar('site_id');
 			$avg = GDO::table('WC_RegAt')->selectVar('IFNULL(AVG(regat_onsitescore),0)', "regat_sid=$sid AND regat_onsitescore>0");
@@ -1300,9 +1286,7 @@ class WC_Site extends WC_SiteBase
 			{
 // 				WC_RegAt::calcTotalscores()
 			}
-		}
-
-		else
+		} else
 		{
 			$basescore = $this->getBasescore();
 			$average = Common::clamp($this->getAverage(), 0, 1);
@@ -1394,8 +1378,7 @@ class WC_Site extends WC_SiteBase
 			if ($challcount == 0)
 			{
 				$solved = 0;
-			}
-			else
+			} else
 			{
 				$solved = Common::pow($solved, (1+($powarg/$challcount)));
 			}

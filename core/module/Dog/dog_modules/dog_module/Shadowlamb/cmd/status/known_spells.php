@@ -10,13 +10,11 @@ final class Shadowcmd_known_spells extends Shadowcmd
 			{
 				$player->msg('1023'); # You don't have this knowledge.
 				return false;
-			}
-			else
+			} else
 			{
 				return Shadowhelp::getHelp($player, $spell->getName());
 			}
-		}
-		else
+		} else
 		{
 			return $player->message(Shadowfunc::getSpells($player, '5054'));
 		}

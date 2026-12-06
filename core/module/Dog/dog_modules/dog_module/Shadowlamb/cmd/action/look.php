@@ -51,8 +51,7 @@ final class Shadowcmd_look extends Shadowcmd
 		if ($command_mode)
 		{
 			$player->msg('5121', array(ltrim($back, ',; ')));
-		}
-		else
+		} else
 		{
 			$player->msg('5121', array(ltrim($back, ',; ')));
 		}

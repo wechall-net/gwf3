@@ -23,9 +23,7 @@ if ($argc === 0)
 	{
 		return $plugin->showHelp();
 	}
-}
-
-elseif ($argc === 1)
+} elseif ($argc === 1)
 {
 	if (false === ($channel = Dog::getOrLoadChannelByArg($argv[0])))
 	{
@@ -38,9 +36,7 @@ elseif ($argc === 1)
 			return Dog::noPermission('i');
 		}
 	}
-}
-
-else
+} else
 {
 	return $plugin->showHelp();
 }

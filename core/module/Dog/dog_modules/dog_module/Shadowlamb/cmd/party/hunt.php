@@ -27,8 +27,7 @@ final class Shadowcmd_hunt extends Shadowcmd
 			$player->msg('1017');
 // 			$bot->reply('This player is not in memory.');
 			return false;
-		}
-		elseif ($target === -1)
+		} elseif ($target === -1)
 		{
 			$player->msg('1018');
 // 			$bot->reply('The player name is ambigous. Try the {server} version.');

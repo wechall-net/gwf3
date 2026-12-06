@@ -241,11 +241,9 @@ final class GWF_IP6
 	{
 		if (isset($_SERVER['HTTP_VIA'])) {
 			return 'VIA '.$_SERVER['HTTP_VIA'];
-		}
-		elseif (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+		} elseif (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
 			return 'X_FF '.$_SERVER['HTTP_X_FORWARDED_FOR'];
-		}
-		else {
+		} else {
 			return false;
 		}
 	}
@@ -362,8 +360,7 @@ final class GWF_IP6
 			$first = substr($hash, 0, 1);
 			$first |= 0x80;
 			return chr($first).substr($hash, 1, 3);
-		}
-		else
+		} else
 		{
 			$last = substr($hash, 3, 1);
 			$last |= 0x01;
@@ -431,8 +428,7 @@ final class GWF_IP6
 		if ((ord($data[0]) & 0x80) === 0x80)
 		{
 			return sprintf('UNKNOWN::IPv6::MD5::31bit'); #, self::bin2dec($data)&0x7fffffff);
-		}
-		else
+		} else
 		{
 			return sprintf('%d|%d.%d.%d.%d', ord($data[0]), ord($data[0])|0x80, ord($data[1]), ord($data[2]), ord($data[3]));
 		}
@@ -443,8 +439,7 @@ final class GWF_IP6
 		if ((ord($data[3]) & 0x01))
 		{
 			return sprintf('UNKNOWN::IPv6::MD5::31bit');
-		}
-		else
+		} else
 		{
 			return sprintf('%d|%d.%d.%d.%d', ord($data[1]), ord($data[0]), ord($data[1]), ord($data[2]), ord($data[3])|0x01);
 		}

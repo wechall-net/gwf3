@@ -110,8 +110,7 @@ class GWF_Module extends GDO
 			if(Common::isDir(dirname($branchfile)))
 			{
 				$path3 = $branchfile;
-			}
-			else
+			} else
 			{
 				# No branch
 				$path3 = sprintf('%smodule/%s/%s', GWF_CORE_PATH, $mod, $path);
@@ -191,8 +190,7 @@ class GWF_Module extends GDO
 			{
 				return false;
 			}
-		}
-		else
+		} else
 		{
 			$module = self::$MODULES[$modulename];
 		}
@@ -263,8 +261,7 @@ class GWF_Module extends GDO
 			if (false === Common::isFile(GWF_WWW_PATH.$path))
 			{
 				return false;
-			}
-			else
+			} else
 			{
 				$pre = GWF_WWW_PATH;
 			}
@@ -348,8 +345,7 @@ class GWF_Module extends GDO
 //				# TODO: HTTP Response code
 //			}
 			return $back;
-		}
-		catch (Exception $e)
+		} catch (Exception $e)
 		{
 			# TODO: does this makes sense... PHP Errors aren't exceptions?
 		}
@@ -416,8 +412,7 @@ class GWF_Module extends GDO
 		{
 			$_POST = $post;
 			$_REQUEST = $post;
-		}
-		elseif (is_array($get))
+		} elseif (is_array($get))
 		{
 			$_GET = $get;
 			$_REQUEST = $get;

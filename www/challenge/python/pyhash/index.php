@@ -16,8 +16,7 @@ if (isset($_POST['answer']))
 	if ($_POST['answer'] == $secret[0])
 	{
 		echo GWF_HTML::error($chall->getTitle(), $chall->lang('err_too_easy'));
-	}
-	else
+	} else
 	{
 		$chall->onCheckSolution();
 	}

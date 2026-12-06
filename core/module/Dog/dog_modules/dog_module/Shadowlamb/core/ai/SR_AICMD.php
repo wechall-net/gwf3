@@ -20,8 +20,7 @@ class SR_AICMD
 			if ($player->isHuman())
 			{
 				return;
-			}
-			else
+			} else
 			{
 				$ai = self::DEFAULT_COMBAT_AI;
 			}
@@ -54,13 +53,11 @@ class SR_AICMD
 //						$data[] = array($command, $chance);
 						$decisions[$command] = $prefer;
 					}
-				}
-				else
+				} else
 				{
 					Dog_Log::debug(sprintf('%s has an invalid AI method: %s.', $player->getName(), $funcname));
 				}
-			}
-			else
+			} else
 			{
 				Dog_Log::debug(sprintf('PREG MATCH FAILED: %s.', $func));
 			}

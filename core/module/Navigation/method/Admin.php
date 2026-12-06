@@ -34,13 +34,11 @@ class Navigation_Admin extends GWF_Method
 			{
 				# couldnt delete the navi! does it exists?
 				$back = $this->module->error('err_delete', $name);
-			}
-			else
+			} else
 			{
 				$back = $this->module->message('succ_delete', $name);
 			}
-		}
-		elseif ('copy' === $action)
+		} elseif ('copy' === $action)
 		{
 			$back = $this->onCopy();
 		}
@@ -68,8 +66,7 @@ class Navigation_Admin extends GWF_Method
 			if(false === $this->onDelete($nid))
 			{
 				$back .= $this->module->error('err_delete', $name);
-			}
-			else
+			} else
 			{
 				$back .= $this->module->message('succ_delete', $name);
 			}

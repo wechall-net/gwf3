@@ -22,8 +22,7 @@ final class Quest_Chicago_OwlJohnsonBackup extends SR_Quest
 		{
 			$npc->reply('Impressive, you are of great value for the movement.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply(sprintf('Sup chipper?', $need-$have));
 		}

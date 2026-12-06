@@ -299,8 +299,7 @@ final class SR_Install
 				{
 // 					printf("%s: Unknown Key %s\n", __METHOD__, $key);
 					$out .= sprintf("'%s' => '%s',", $key, str_replace("'", '\\\'', $trans));
-				}
-				else
+				} else
 				{
 // 					printf("%s: Old Key %s\n", __METHOD__, $key);
 					$out .= sprintf("'%s' => '%s',", $key, str_replace("'", '\\\'', $trans));
@@ -311,8 +310,7 @@ final class SR_Install
 				if ($key === ($trans = $langfile->langISO($iso, $key)))
 				{
 					$out .= sprintf("'%s' => '%s',", $key, str_replace("'", '\\\'', $item->getItemDescription()));
-				}
-				else
+				} else
 				{
 					$out .= sprintf("'%s' => '%s',", $key, str_replace("'", '\\\'', $trans));
 				}

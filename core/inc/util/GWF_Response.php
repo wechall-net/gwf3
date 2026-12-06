@@ -202,8 +202,7 @@ final class GWF_Response
 		# Authenticate
 		if (false !== false) {
 			# TODO: implement HTTP Authentification mechanisms
-		}
-		else {
+		} else {
 			$this->user = GWF_Session::getUser();
 		}
 
@@ -279,12 +278,10 @@ final class GWF_Response
 		{
 			# backwards compatibility
 			$back = $method->execute($this->METHOD, $format, $tthis);
-		}
-		catch (GWF_Exception $e)
+		} catch (GWF_Exception $e)
 		{
 			# TODO
-		}
-		catch (Exception $e)
+		} catch (Exception $e)
 		{
 			$this->status = self::INTERNAL_SERVER_ERROR;
 			# TODO: GWF_Error, GWF_Debug (if config)
@@ -359,8 +356,7 @@ final class GWF_Response
 		{
 			# Redirection
 			GWF_HTTPHeader::redirect($status, $this->getRedirect());
-		}
-		else
+		} else
 		{
 			GWF_HTTPHeader::statuscode($status);
 			if ($status >= 200 && $status < 300)

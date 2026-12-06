@@ -19,8 +19,7 @@ if (isset($_POST['btn']))
 {
 	if (false !== ($error = $form->validate($module))) {
 		echo $error;
-	}
-	else {
+	} else {
 		$forms->executeFormAdmin($module);
 	}
 }

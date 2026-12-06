@@ -107,8 +107,7 @@ abstract class SR_QuestMultiItem extends SR_Quest
 		{
 			$this->onQuestMISolved($npc, $player); # Callback
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$this->onQuestMIMore($npc, $player); # Callback
 		}

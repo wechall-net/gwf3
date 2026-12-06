@@ -123,8 +123,7 @@ final class GWF_InstallWizard
 		if (true === ($b = GWF_File::isWriteable('protected/config.php')))
 		{
 			define('GWF_WIZARD_COULD_WRITE_CFG_FILE', true);
-		}
-		else
+		} else
 		{
 			self::$red++;
 		}
@@ -327,8 +326,7 @@ final class GWF_InstallWizard
 		if (false === ($core = GWF_InstallFunctions::core(false, $success)))
 		{
 			return $core.GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__), true);
-		}
-		else
+		} else
 		{
 			$back .= $core;
 		}

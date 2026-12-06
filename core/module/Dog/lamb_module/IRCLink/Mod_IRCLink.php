@@ -22,8 +22,7 @@ final class DOGMOD_IRCLink extends Dog_Module
 			if ($link === '')
 			{
 				unset($links[$i]);
-			}
-			elseif ('' !== $this->checkLinkChain($link))
+			} elseif ('' !== $this->checkLinkChain($link))
 			{
 				unset($links[$i]);
 //				echo "Removed Link from memory: $link";
@@ -96,8 +95,7 @@ final class DOGMOD_IRCLink extends Dog_Module
 		if ($message === 'truncate') {
 			$this->links = array();
 			$msg = "All links have been deleted.";
-		}
-		else {
+		} else {
 			$msg = "All inactive links have been deleted. Try to add truncate to flush all links.";
 		}
 		$this->links_saved = implode(';', $this->links);

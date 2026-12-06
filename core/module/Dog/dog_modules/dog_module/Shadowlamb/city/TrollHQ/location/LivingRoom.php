@@ -12,8 +12,7 @@ final class TrollHQ_LivingRoom extends SR_SearchRoom
 		{
 			return $this->lang($player, 'enter1');
 // 			return "You enter the room. There is a lonely tv, turned up loud, but nobody is in there.";
-		}
-		else
+		} else
 		{
 			return $this->lang($player, 'enter2', array($c));
 // 			return "You enter the room. You see {$c} Trolls playing cards.";

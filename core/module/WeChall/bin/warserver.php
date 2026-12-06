@@ -212,15 +212,13 @@ function warscore_function($socket, $pid)
 			{
 				$client_addr = inet_ntop(substr($data, 0, 4)) . ':';
 				$client_addr .= unpack('nport', substr($data, 8, 2))['port'];
-			}
-			elseif ($family === 0x21)
+			} elseif ($family === 0x21)
 			{
 				$client_addr = inet_ntop(substr($data, 0, 16)) . ':';
 				$client_addr .= unpack('nport', substr($data, 32, 2))['port'];
 			}
 		}
-	}
-	else
+	} else
 	{
 		$client_addr = stream_socket_get_name($socket, true);
 	}
@@ -416,8 +414,7 @@ function warscore_identd($socket, WC_Warbox $box, GWF_User $user, $identd_ip, $i
 			if (preg_match("/^ *$client_port *, *4141 *: *USERID *: *UNIX *:(.*)$/", $in, $matches))
 			{
 				warscore_ident_success($socket, $box, $user, trim($matches[1]));
-			}
-			else
+			} else
 			{
 				socket_close($socket2);
 				warscore_error($socket, 'Invalid response from identd: '.$in);
@@ -450,8 +447,7 @@ function warscore_levelup($socket, WC_Warbox $box, GWF_User $user, $level)
 	if ($box->isMultisolve())
 	{
 		$changed = warscore_levelup_multi($socket, $box, $user, $level);
-	}
-	else
+	} else
 	{
 		$changed = warscore_levelup_single($socket, $box, $user, $level);
 	}
@@ -464,8 +460,7 @@ function warscore_levelup($socket, WC_Warbox $box, GWF_User $user, $level)
 			WC_WarToken::deleteWarToken($user);
 		}
 		warscore_update($socket, $box, $user, $level);
-	}
-	else
+	} else
 	{
 		warscore_nochange($socket, $box, $user, $level);
 	}
@@ -606,12 +601,10 @@ while(true)
 	if ($pid == -1)
 	{
 		warscore_die('fork failed');
-	}
-	elseif ($pid) # Parent
+	} elseif ($pid) # Parent
 	{
 		# noop
-	}
-	else # Child
+	} else # Child
 	{
 		warscore_function($client_socket, $pid);
 		warscore_die('bad child'); # bad child; shouldn't get here

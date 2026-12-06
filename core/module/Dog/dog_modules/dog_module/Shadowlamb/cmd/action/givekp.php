@@ -28,8 +28,7 @@ class Shadowcmd_givekp extends Shadowcmd
 			}
 			$place = $args[1];
 			$targets = array($target);
-		}
-		else
+		} else
 		{
 			$place = $args[0];
 			$targets = $player->getParty()->getMembers();

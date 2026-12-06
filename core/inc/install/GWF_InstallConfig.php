@@ -109,8 +109,7 @@ final class GWF_InstallConfig
 		if (method_exists(__CLASS__, $method_name))
 		{
 			return call_user_func(array(__CLASS__, $method_name), $value);
-		}
-		else {
+		} else {
 			return false;
 		}
 	}
@@ -196,8 +195,7 @@ final class GWF_InstallConfig
 		{
 			$domain = 'localhost';
 			$self = '/';
-		}
-		else
+		} else
 		{
 			$domain = $_SERVER['HTTP_HOST'];
 			$self = substr($_SERVER['REQUEST_URI'], 0, strrpos($_SERVER['REQUEST_URI'], '/install/')+1);
@@ -314,11 +312,9 @@ final class GWF_InstallConfig
 		$value = constant($varname);
 		if (is_bool($value)) {
 			return self::getBoolValue($value);
-		}
-		elseif (self::$vars[$varname][self::TYPE] === 'int8') {
+		} elseif (self::$vars[$varname][self::TYPE] === 'int8') {
 			return '0'.decoct($value);
-		}
-		else {
+		} else {
 			return (string)$value;
 		}
 	}

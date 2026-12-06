@@ -15,8 +15,7 @@ final class Quest_Redmond_Temple extends SR_Quest
 			$npc->reply($this->lang('well_done'));
 // 			$npc->reply('I see you have done a great job. Well done!');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more', array($this->getAmount(), $this->getNeededAmount())));
 // 			$npc->reply(sprintf('I see you have told %d/%d citizens about the temple. Do some more work please.', $this->getAmount(), $this->getNeededAmount()));

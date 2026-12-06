@@ -75,8 +75,7 @@ final class GWF_Hook
 			if (false !== ($hooks = GWF_Settings::getSetting('gwf3_hooks', false)))
 			{
 				self::$HOOKS = unserialize($hooks);
-			}
-			else
+			} else
 			{
 				self::$HOOKS = array();
 			}
@@ -159,13 +158,11 @@ final class GWF_Hook
 			{
 				return get_class($cb[0]).'->'.$cb[1];
 //				return $cb[0]->getClassName().'->'.$cb[1];
-			}
-			else
+			} else
 			{
 				return $cb[0].'::'.$cb[1];
 			}
-		}
-		else
+		} else
 		{
 			return (string)$cb;
 		}

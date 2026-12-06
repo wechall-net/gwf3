@@ -21,8 +21,7 @@ final class Quest_Seattle_Barkeeper extends SR_Quest
 		if ($have >= $need)
 		{
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('friday'));
 // 			$npc->reply('Please invite more guests. The party is on friday. Which rockband should I take?');

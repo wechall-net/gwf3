@@ -65,12 +65,10 @@ final class Dog_ForumAbbo
 		if (strpos(','.$this->exclusive.',', ','.$bid.',') !== false)
 		{
 			return false;
-		}
-		elseif ($this->groupids == 0)
+		} elseif ($this->groupids == 0)
 		{
 			return true;
-		}
-		else
+		} else
 		{
 			return strpos(','.$this->groupids.',', ','.$bid.',') !== false;
 		}

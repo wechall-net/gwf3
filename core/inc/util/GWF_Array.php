@@ -78,8 +78,7 @@ final class GWF_Array
 		$cnt = count($array);
 		if ($cnt <= 0) {
 			return '';
-		}
-		elseif ($cnt === 1) {
+		} elseif ($cnt === 1) {
 			return array_pop($array);
 		}
 		if ($and === NULL) { $and = GWF_HTML::lang('and'); }
@@ -101,12 +100,10 @@ final class GWF_Array
 			if ($key === $key1)
 			{
 				$back[$key2] = $array[$key2];
-			}
-			elseif ($key === $key2)
+			} elseif ($key === $key2)
 			{
 				$back[$key1] = $array[$key1];
-			}
-			else
+			} else
 			{
 				$back[$key] = $value;
 			}

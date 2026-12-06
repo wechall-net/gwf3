@@ -25,8 +25,7 @@ if (isset($_POST['solve']))
 	if ($solved)
 	{
 		$chall->onChallengeSolved();
-	}
-	else
+	} else
 	{
 		echo WC_HTML::error('err_wrong');
 	}

@@ -14,8 +14,7 @@ final class Renraku04_Elevator extends Renraku_Elevator
 			if (false === ($item = $member->getInvItemByName('ID4Card')))
 			{
 				$errors .= sprintf(', %s', $member->getName());
-			}
-			else
+			} else
 			{
 				$member->message($this->lang($member, 'usecard', array($item->getAmount())));
 // 				$member->message(sprintf('You use one of your %d ID4 cards...', $item->getAmount()));

@@ -72,12 +72,10 @@ final class WeChall_API_History extends GWF_Method
 		if (in_array(Common::getGet('masterkey'), self::$masterKeys))
 		{
 			$max_limit = PHP_INT_MAX;
-		}
-		elseif (($this->user === false) && ($this->site === false))
+		} elseif (($this->user === false) && ($this->site === false))
 		{
 			$max_limit = self::MAX_LIMIT_ALL;
-		}
-		else
+		} else
 		{
 			$max_limit = self::MAX_LIMIT_SINGLE;
 		}

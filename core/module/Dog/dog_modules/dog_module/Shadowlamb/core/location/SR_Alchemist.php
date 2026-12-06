@@ -36,8 +36,7 @@ abstract class SR_Alchemist extends SR_Store
 			{
 				return $recipes[$arg-1];
 			}
-		}
-		else
+		} else
 		{
 			$arg = strtolower($arg);
 			foreach ($recipes as $recipe)
@@ -84,12 +83,10 @@ abstract class SR_Alchemist extends SR_Store
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'recipes'));
 			return false;
-		}
-		elseif (count($args) === 0)
+		} elseif (count($args) === 0)
 		{
 			return $this->showAllRecipes($player);
-		}
-		else
+		} else
 		{
 			return $this->showRecipe($player, $args[0]);
 		}

@@ -33,8 +33,7 @@ class Item_Holostick extends Item_Credstick
 		if ($player->isFighting())
 		{
 			$player->message($message);
-		}
-		else
+		} else
 		{
 			Shadowrap::instance($player)->reply($message);
 		}

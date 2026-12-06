@@ -226,13 +226,11 @@ abstract class SR_Hospital extends SR_Store
 		{
 			$price = $this->getAttributePrice($field);
 			$section = 'attribute';
-		}
-		elseif (true === in_array($field, SR_Player::$SKILL))
+		} elseif (true === in_array($field, SR_Player::$SKILL))
 		{
 			$price = $this->getSkillPrice($field);
 			$section = 'skill';
-		}
-		elseif (Shadowfunc::isSpell($field))
+		} elseif (Shadowfunc::isSpell($field))
 		{
 			if ($player->getSpellBaseLevel($field) === -1)
 			{
@@ -242,23 +240,19 @@ abstract class SR_Hospital extends SR_Store
 
 			$price = $this->getSpellPrice($field);
 			$section = 'spell';
-		}
-		elseif (true === in_array($field, SR_Player::$KNOWLEDGE))
+		} elseif (true === in_array($field, SR_Player::$KNOWLEDGE))
 		{
 			$price = $this->getKnowledgePrice($field);
 			$section = 'knowledge';
-		}
-		elseif (($field === 'male') || ($field === 'female'))
+		} elseif (($field === 'male') || ($field === 'female'))
 		{
 			$price = $this->getGenderPrice($field);
 			$section = 'gender';
-		}
-		elseif (true === in_array($field, array_keys(SR_Player::$RACE)))
+		} elseif (true === in_array($field, array_keys(SR_Player::$RACE)))
 		{
 			$price = $this->getRacePrice($field);
 			$section = 'race';
-		}
-		else
+		} else
 		{
 			$player->msg('1176', array($field)); # You cannot do surgery on your %s.
 			return false;

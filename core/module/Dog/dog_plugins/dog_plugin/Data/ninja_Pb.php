@@ -15,8 +15,7 @@ $argc = $plugin->argc();
 if ($argc == 0)
 {
 	$id = GWF_Random::rand(1, $max);
-}
-else
+} else
 {
 	$id = (int)$plugin->argv(0);
 }

@@ -38,8 +38,7 @@ final class Quest_Delaware_MCJohnson1 extends SR_Quest
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply('You are doing a good job, chummer.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$nh = Common::clamp(self::KILLS_NEEDED-$kh, 0);
 			$ng = Common::clamp(self::KILLS_NEEDED-$kg, 0);
@@ -106,8 +105,7 @@ final class Quest_Delaware_MCJohnson1 extends SR_Quest
 			return $npc->reply($this->lang('correct'));
 // 			$npc->reply('Correct. Do you accept the job?');
 // 			return true;
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('math'));
 // 			$npc->reply('Lol just sum some values chummer?');

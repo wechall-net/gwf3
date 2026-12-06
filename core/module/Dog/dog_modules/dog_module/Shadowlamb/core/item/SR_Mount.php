@@ -123,8 +123,7 @@ abstract class SR_Mount extends SR_Equipment
 		{
 			$weight = $this->calcMountWeight($player);
 			return sprintf('%s/%s', Shadowfunc::displayWeight($weight), Shadowfunc::displayWeight($max));
-		}
-		else
+		} else
 		{
 			return sprintf('%s', Shadowfunc::displayWeight($max));
 		}
@@ -218,8 +217,7 @@ abstract class SR_Mount extends SR_Equipment
 		if ($atk >= $def)
 		{
 			$this->onHijacked($player); # Success!
-		}
-		else
+		} else
 		{
 			if ($this->onHijackPolizia($player))
 			{

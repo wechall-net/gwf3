@@ -23,8 +23,7 @@ if (isset($_POST['satisfy']))
 	if ($form->execute($url, $accepted))
 	{
 		$chall->onChallengeSolved();
-	}
-	else
+	} else
 	{
 		echo GWF_HTML::error('Friday', $chall->lang('err_friday'));
 	}

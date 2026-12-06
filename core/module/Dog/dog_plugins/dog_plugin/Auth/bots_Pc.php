@@ -28,8 +28,7 @@ $count = count($names);
 if ($count === 0)
 {
 	$plugin->rply('nobots');
-}
-else
+} else
 {
 	$plugin->rply('bots', array($count, GWF_Array::implodeHuman($names)));
 }

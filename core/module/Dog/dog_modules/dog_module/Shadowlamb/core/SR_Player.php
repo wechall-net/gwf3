@@ -307,8 +307,7 @@ class SR_Player extends GDO
 			{
 				$quest instanceof SR_Quest;
 				$def = strtolower($quest->getQuestName());
-			}
-			else
+			} else
 			{
 				$def = 'default';
 			}
@@ -492,8 +491,7 @@ class SR_Player extends GDO
 		if (NULL !== ($classname = $result['sr4pl_classname']))
 		{
 			$player = new $classname($result);
-		}
-		else
+		} else
 		{
 			$player = new self($result);
 // 			if ($result['sr4pl_uid'] !== NULL)
@@ -592,8 +590,7 @@ class SR_Player extends GDO
 		if (NULL === ($s = $this->getVar('sr4pl_const_vars')))
 		{
 			$this->sr4_const_vars = array();
-		}
-		else
+		} else
 		{
 			$this->sr4_const_vars = unserialize($s);
 		}
@@ -771,20 +768,16 @@ class SR_Player extends GDO
 
 		if (($channel = Dog::getChannel()) !== false) {
 			$server->sendPRIVMSG($channel->getName(), $message);
-		}
-		elseif ($this->isOptionEnabled(self::SILENCE))
+		} elseif ($this->isOptionEnabled(self::SILENCE))
 		{
 			# silence ...
-		}
-		elseif ($server->getUserByName($username) === false)
+		} elseif ($server->getUserByName($username) === false)
 		{
 			$this->onMessageTell($message);
-		}
-		elseif ($this->isOptionEnabled(self::PRIVMSG))
+		} elseif ($this->isOptionEnabled(self::PRIVMSG))
 		{
 			$server->sendPRIVMSG($username, $message);
-		}
-		else
+		} else
 		{
 			$server->sendNOTICE($username, $message);
 		}
@@ -858,8 +851,7 @@ class SR_Player extends GDO
 		if ($singleplayer)
 		{
 			$new_party->savePartyLevel($newlevel);
-		}
-		else
+		} else
 		{
 			$party->savePartyLevel($newlevel);
 		}
@@ -933,8 +925,7 @@ class SR_Player extends GDO
 		if ($this->isLocked())
 		{
 			$this->modifyLevelLocked();
-		}
-		else
+		} else
 		{
 			$this->modifyLevelInventory();
 		}
@@ -970,8 +961,7 @@ class SR_Player extends GDO
 				if (!isset($max[$type]))
 				{
 					$max[$type] = $lev;
-				}
-				else
+				} else
 				{
 					$max[$type] = max(array($max[$type], $lev));
 				}
@@ -1072,8 +1062,7 @@ class SR_Player extends GDO
 				 $this->get('magic') * $this->get('mp_per_magic') +
 				 $this->get('base_mp') + self::BASE_MP + # Race bonus
 				 ($this->get('casting')+1) * $this->get('mp_per_casting');
-		}
-		else
+		} else
 		{
 			$basehp = self::BASE_HP_NPC;
 			$this->applyModifiers($this->getNPCModifiersB());
@@ -1150,8 +1139,7 @@ class SR_Player extends GDO
 			if ($effect->isOver()) {
 				unset($this->sr4_effects[$i]);
 				$changed = true;
-			}
-			else {
+			} else {
 				$this->applyModifiers($effect->getModifiers($this));
 			}
 		}
@@ -1173,8 +1161,7 @@ class SR_Player extends GDO
 			if ($effect->isOver()) {
 				unset($this->sr4_effects[$i]);
 				$changed = true;
-			}
-			else {
+			} else {
 				$this->applyModifiers($effect->getModifiers($this));
 			}
 		}
@@ -1195,18 +1182,15 @@ class SR_Player extends GDO
 			if ($key === 'hp')
 			{
 				$this->healHP($value);
-			}
-			elseif ($key === 'mp')
+			} elseif ($key === 'mp')
 			{
 				$this->healMP($value);
-			}
-			else
+			} else
 			{
 				if (@$value[0] === '*')
 				{
 					$this->sr4_data_modified[$key] *= substr($value, 1);
-				}
-				else
+				} else
 				{
 					$this->sr4_data_modified[$key] += $value;
 				}
@@ -1277,8 +1261,7 @@ class SR_Player extends GDO
 		if (isset($data[$spellname]))
 		{
 			$data[$spellname] += $by;
-		}
-		else
+		} else
 		{
 			$data[$spellname] = 0;
 		}
@@ -1325,8 +1308,7 @@ class SR_Player extends GDO
 		if (is_numeric($arg))
 		{
 			return $this->getSpellByEnum(intval($arg, 10));
-		}
-		else
+		} else
 		{
 			return $this->getSpellByName($arg);
 		}
@@ -1464,8 +1446,7 @@ class SR_Player extends GDO
 			if ($this->isFighting())
 			{
 				$this->msg('5203', array($item->getName(), $busy));
-			}
-			else
+			} else
 			{
 				$this->msg('5204', array($item->getName()));
 			}
@@ -1533,8 +1514,7 @@ class SR_Player extends GDO
 		if ($effect->getMode() === SR_Effect::MODE_ONCE_EXTEND)
 		{
 			$this->extendEffect($effect);
-		}
-		else
+		} else
 		{
 			$this->sr4_effects[] = $effect;
 		}
@@ -1568,8 +1548,7 @@ class SR_Player extends GDO
 		if (count($this->sr4_effects) === 0)
 		{
 			return $this->saveVar('sr4pl_effects', NULL);
-		}
-		else
+		} else
 		{
 			return $this->saveVar('sr4pl_effects', serialize($this->sr4_effects));
 		}
@@ -1594,9 +1573,7 @@ class SR_Player extends GDO
 				unset($this->sr4_effects[$i]);
 				$modified = true;
 				$changed = true;
-			}
-
-			elseif ($effect->getMode() === SR_Effect::MODE_REPEAT)
+			} elseif ($effect->getMode() === SR_Effect::MODE_REPEAT)
 			{
 				$modified = true;
 			}
@@ -1698,8 +1675,7 @@ class SR_Player extends GDO
 			if ($this->hasEquipment($itemname))
 			{
 				return $this->getEquipment($itemname);
-			}
-			elseif ($itemname === 'weapon')
+			} elseif ($itemname === 'weapon')
 			{
 				return Item_Fists::staticFists();
 			}
@@ -2027,8 +2003,7 @@ class SR_Player extends GDO
 		if ($from === '')
 		{
 			return $this->msg('5273', array($givelist));
-		}
-		else
+		} else
 		{
 			$this->msg('5274', array($givelist, $from));
 		}
@@ -2064,8 +2039,7 @@ class SR_Player extends GDO
 			if (!isset($have[$name]))
 			{
 				$have[$name] = array($item, $amt);
-			}
-			else
+			} else
 			{
 				$have[$name][1] += $amt;
 			}
@@ -2096,16 +2070,13 @@ class SR_Player extends GDO
 		if ($this->sr4_inventory->contains($item))
 		{
 			$this->sr4_inventory->itemAmountChanged($item, $amount_change);
-		}
-		elseif ($this->sr4_mount_inv->contains($item))
+		} elseif ($this->sr4_mount_inv->contains($item))
 		{
 			$this->sr4_mount_inv->itemAmountChanged($item, $amount_change);
-		}
-		elseif ($this->sr4_bank->contains($item))
+		} elseif ($this->sr4_bank->contains($item))
 		{
 			$this->sr4_bank->itemAmountChanged($item, $amount_change);
-		}
-		else
+		} else
 		{
 			return false;
 		}
@@ -2305,8 +2276,7 @@ class SR_Player extends GDO
 			{
 				return false;
 			}
-		}
-		elseif (!$this->hasKnowledge($field, $arg))
+		} elseif (!$this->hasKnowledge($field, $arg))
 		{
 			return false;
 		}
@@ -2746,8 +2716,7 @@ class SR_Player extends GDO
 		if ($killer->isHuman())
 		{
 			$this->gotKilledByHuman($killer);
-		}
-		else
+		} else
 		{
 			$this->gotKilledByNPC($killer);
 		}

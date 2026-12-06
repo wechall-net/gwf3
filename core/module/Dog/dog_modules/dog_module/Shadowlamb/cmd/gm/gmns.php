@@ -38,24 +38,21 @@ final class Shadowcmd_gmns extends Shadowcmd
 				return false;
 			}
 			return $player->message(sprintf('Banned %s from shouting.', $target->getName()));
-		}
-		elseif (strtolower($arg) === 'off')
+		} elseif (strtolower($arg) === 'off')
 		{
 			if (false === SR_NoShout::setShout($pid))
 			{
 				return false;
 			}
 			return $player->message(sprintf('Allowed %s to shout again.', $target->getName()));
-		}
-		elseif (0 < ($seconds = GWF_TimeConvert::humanToSeconds($arg)))
+		} elseif (0 < ($seconds = GWF_TimeConvert::humanToSeconds($arg)))
 		{
 			if (false === SR_NoShout::setNoShout($pid, $seconds))
 			{
 				return false;
 			}
 			return $player->message(sprintf('Banned %s from shouting for %s.', $target->getName(), GWF_TimeConvert::humanDuration($seconds)));
-		}
-		else
+		} else
 		{
 			$player->message(Shadowhelp::getHelp($player, 'gmns'));
 			return false;

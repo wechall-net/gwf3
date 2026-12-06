@@ -17,13 +17,11 @@ if ((false === ($user = GWF_Session::getUser())) ||
 	 (!WC_ChallSolved::hasSolved($user->getID(), $guesswork->getID())))
 {
 	echo GWF_HTML::error($chall->getTitle(), $chall->lang('err_guesswork', [$hrefGuesswork]));
-}
-else
+} else
 {
 	if (false === ($mod_forum = GWF_Module::loadModuleDB('Forum', true, true))) {
 		echo GWF_HTML::err('ERR_MODULE_MISSING', 'Forum');
-	}
-	else {
+	} else {
 		$chall->onCheckSolution();
 
 		$msg1 = $chall->lang('msg_wechall');

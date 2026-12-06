@@ -15,8 +15,7 @@ class Item_Scanner_v1 extends SR_Usable
 		if ($p->isFighting())
 		{
 			return $this->getOffensiveTarget($player, $arg);
-		}
-		else
+		} else
 		{
 			return $this->getFriendlyTarget($player, $arg);
 		}
@@ -41,8 +40,7 @@ class Item_Scanner_v1 extends SR_Usable
 		{
 			$player->message($message);
 			$player->message($message2);
-		}
-		else
+		} else
 		{
 			Shadowrap::instance($player)->reply($message);
 			Shadowrap::instance($player)->reply($message2);

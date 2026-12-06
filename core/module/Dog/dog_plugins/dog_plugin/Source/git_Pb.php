@@ -42,9 +42,7 @@ if (!(function_exists('dog_git_helper4')))
 					$__DOG_GIT_RESULTS[] = Common::substrFrom($fullpath, GWF_PATH);
 				}
 			}
-		}
-
-		else
+		} else
 		{
 			if (strpos($fullpath, $search) !== false)
 			{

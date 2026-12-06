@@ -42,8 +42,7 @@ final class GWF_CountrySelect
 					$success = false;
 					break;
 				}
-			}
-			elseif (false === self::getByID($cid))
+			} elseif (false === self::getByID($cid))
 			{
 				$success = false;
 				break;

@@ -14,9 +14,7 @@ $chall->onCheckSolution();
 
 if (Common::getGet('highlight')) {
 	cccp_highlight_source();
-}
-
-else {
+} else {
 	# Print Mission
 	echo GWF_Box::box($chall->lang('index_info'), $chall->lang('index_title'));
 }

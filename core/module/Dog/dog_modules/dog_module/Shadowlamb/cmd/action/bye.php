@@ -24,12 +24,10 @@ final class Shadowcmd_bye extends Shadowcmd
 		{
 			self::$BYEBYE[$key] = $p->getID();
 			return false;
-		}
-		elseif ($bye == $ep->getID())
+		} elseif ($bye == $ep->getID())
 		{
 			return true;
-		}
-		else
+		} else
 		{
 			return false;
 		}

@@ -50,8 +50,7 @@ final class Dog_IRCWS implements IWebSocketServerObserver, Dog_IRC, GWF_WSI
 		$pid = pcntl_fork();
 		if ($pid == -1)
 		{
-		}
-		elseif ($pid)
+		} elseif ($pid)
 		{
 			$this->server = $server;
 			self::$PARENT_PID = $pid;
@@ -62,8 +61,7 @@ final class Dog_IRCWS implements IWebSocketServerObserver, Dog_IRC, GWF_WSI
 			$this->connected = true;
 			gdo_db();
 			return true;
-		}
-		else
+		} else
 		{
 			$this->server = $server;
 			// we are the child
@@ -241,12 +239,10 @@ final class Dog_IRCWS implements IWebSocketServerObserver, Dog_IRC, GWF_WSI
 		if (Common::startsWith($message, 'XLIN'))
 		{
 			$this->onLogin($user, $message);
-		}
-		elseif (false !== ($dog_user = $this->isLoggedIn($user)))
+		} elseif (false !== ($dog_user = $this->isLoggedIn($user)))
 		{
 			$this->addToQueue($user, $dog_user, $message);
-		}
-		else
+		} else
 		{
 			$this->say("XLIN4");
 		}

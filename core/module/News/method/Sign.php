@@ -35,8 +35,7 @@ final class News_Sign extends GWF_Method
 			$email = $user->getValidMail();
 			$type = 0;
 			$langid = GWF_Language::getCurrentID();
-		}
-		else
+		} else
 		{
 			$email = $row->getEMail();
 			$type = $row->getType();

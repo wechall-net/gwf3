@@ -77,13 +77,11 @@ final class WC_SiteDescr extends GDO
 			if ($result[0][0] === $browser_lid)
 			{
 				return $result[0][1];
-			}
-			else
+			} else
 			{
 				return $result[1][1];
 			}
-		}
-		else
+		} else
 		{
 			return $result[0][1];
 		}

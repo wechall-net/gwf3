@@ -93,8 +93,7 @@ final class WC_CodegeexChallenge
 				throw new Exception("CGX challenge has no valid Title in README.md: $title");
 			}
 			return substr($title, 2);
-		}
-		finally
+		} finally
 		{
 			if (isset($fh))
 			{
@@ -194,8 +193,7 @@ final class WC_CodegeexChallenge
 		if (is_file($path))
 		{
 			$text = include $path;
-		}
-		else
+		} else
 		{
 			$text = $chall->lang('info');
 		}
@@ -277,8 +275,7 @@ final class WC_CodegeexChallenge
 			{
 				$c = $this->getChallenge();
 				$c->onChallengeSolved();
-			}
-			else
+			} else
 			{
 				die('Invalid solver token. This incident is being reported! ;=)'); # hehe
 			}
@@ -310,8 +307,7 @@ allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; pic
 allowfullscreen>
 </iframe>
 EOF;
-		}
-		else
+		} else
 		{
 			$t = WC_HTML::lang('click_to_expand');
 			$url = $this->challenge->getHREF() . "?video={$key}#video_{$key}";

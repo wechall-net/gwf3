@@ -43,8 +43,7 @@ final class Heart_Beat extends GWF_Method
 			if (isset($u_count[$uid]))
 			{
 				$u_count[$uid]++;
-			}
-			else
+			} else
 			{
 				$u_count[$uid] = 1;
 				$u_users[$uid] = $user->displayProfileLink();

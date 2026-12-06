@@ -76,8 +76,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 		if ($p->isTalking())
 		{
 			$p->notice($message);
-		}
-		else
+		} else
 		{
 			$player->message($message);
 		}
@@ -98,8 +97,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 		if (true === $p->isTalking())
 		{
 			return $this->partyRply($key, $args);
-		}
-		else
+		} else
 		{
 			$message = $player->lang('5085', array($this->getName(), Shadowlang::langNPC($this, $player, $key, $args)));
 			return $player->message($message);
@@ -163,8 +161,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 				if (false === ($target = Shadowrun4::loadPlayerByName($args[0])))
 				{
 					$this->reply("This player is unknown. Try #ttj <nickname{serverid}>.");
-				}
-				else
+				} else
 				{
 					$this->reply(SR_Bounty::displayBountyPlayer($target));
 				}
@@ -253,12 +250,10 @@ abstract class SR_TalkingNPC extends SR_NPC
 					if ($has === true)
 					{
 						$q->checkQuest($this, $player);
-					}
-					elseif ($t === true)
+					} elseif ($t === true)
 					{
 						$q->onNPCQuestTalk($this, $player, 'confirm', $args);
-					}
-					else
+					} else
 					{
 						if ($q->onNPCQuestTalk($this, $player, $word, $args))
 						{

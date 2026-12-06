@@ -25,8 +25,7 @@ if (Dog::hasPermission($serv, false, $user, 'a'))
 	if (false !== ($channel = Dog::getChannelByArg($arg)))
 	{
 		return $channel->sendPRIVMSG($message);
-	}
-	elseif (false !== ($tuser = Dog::getUserByArg($arg)))
+	} elseif (false !== ($tuser = Dog::getUserByArg($arg)))
 	{
 		return $tuser->sendPRIVMSG($message);
 	}
@@ -38,8 +37,7 @@ elseif (DOG::hasPermission($serv, false, $user, 's'))
 	if (false !== ($channel = $serv->getChannelByName($arg)))
 	{
 		return $channel->sendPRIVMSG($message);
-	}
-	elseif (false !== ($tuser = $serv->getUserByName($arg)))
+	} elseif (false !== ($tuser = $serv->getUserByName($arg)))
 	{
 		return $tuser->sendPRIVMSG($message);
 	}
@@ -59,8 +57,7 @@ if   ((false !== ($channel = Dog::getChannelByArg($arg)))
 	 ||(false !== ($tuser = Dog::getUserByArg($arg))))
 {
 	return Dog::noPermission('a');
-}
-else
+} else
 {
 	return Dog::rply('err_target');
 }

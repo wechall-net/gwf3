@@ -100,8 +100,7 @@ function crackcha_answer(WC_Challenge $chall)
 			Module_WeChall::includeForums();
 			$chall->onChallengeSolved(GWF_Session::getUserID());
 		}
-	}
-	else
+	} else
 	{
 		echo $chall->lang('msg_failed', array($answer, $solution));
 	}

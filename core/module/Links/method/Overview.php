@@ -101,8 +101,7 @@ final class Links_Overview extends GWF_Method
 
 		if ($this->module->cfgShowPermitted()) {
 			$conditions = "($tag_query)";
-		}
-		else {
+		} else {
 			$perm_query = $this->module->getPermQuery($this->user);
 			$mod_query = $links->getModQuery($this->user);
 			$member_query = $links->getMemberQuery($this->user);
@@ -133,8 +132,7 @@ final class Links_Overview extends GWF_Method
 			GWF_Website::setPageTitle($this->module->lang('pt_links'));
 			GWF_Website::setMetaTags($this->module->lang('mt_links'));
 			GWF_Website::setMetaDescr($this->module->lang('md_links'));
-		}
-		else {
+		} else {
 			$dtag = GWF_HTML::display($this->tag);
 			$tag_title = $this->module->lang('pt_linksec', array( $dtag));
 			GWF_Website::setPageTitle($this->module->lang('pt_linksec', array( $dtag)));

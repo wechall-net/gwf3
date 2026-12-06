@@ -95,22 +95,18 @@ final class Login_Form extends GWF_Method
 			} else {
 				return $this->module->error('err_login').$this->form();
 			}
-		}
-		elseif (true !== ($error = $this->checkBruteforce($user, $isAjax))) {
+		} elseif (true !== ($error = $this->checkBruteforce($user, $isAjax))) {
 			if ($isAjax) {
 				return $error;
 			} else {
 				return $error.$this->form();
 			}
-		}
-		elseif (false === GWF_Hook::call(GWF_HOOK::LOGIN_PRE, $user, array($password, ''))) {
+		} elseif (false === GWF_Hook::call(GWF_HOOK::LOGIN_PRE, $user, array($password, ''))) {
 			return ''; #GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__));
-		}
-		elseif (false === (GWF_Password::checkPasswordS($password, $user->getVar('user_password')))) {
+		} elseif (false === (GWF_Password::checkPasswordS($password, $user->getVar('user_password')))) {
 			if ($isAjax) {
 				return $this->onLoginFailed($user, $isAjax);
-			}
-			else {
+			} else {
 				return $this->onLoginFailed($user, $isAjax).$this->form();
 			}
 		}
@@ -172,8 +168,7 @@ final class Login_Form extends GWF_Method
 		if ($isAjax)
 		{
 			return sprintf('1:%s', GWF_Session::getSessID());
-		}
-		else
+		} else
 		{
 			GWF_Session::set('GWF_LOGIN_BACK', $last_url);
 

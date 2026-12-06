@@ -31,46 +31,36 @@ $plen = $plugin->getConf('passlen');
 if ($argc === 0)
 {
 	$plugin->showHelp();
-}
-
-elseif ($argc === 1)
+} elseif ($argc === 1)
 {
 	if ($user->isRegistered())
 	{
 		return $plugin->rply('already');
-	}
-	elseif (strlen($argv[0]) < $plen)
+	} elseif (strlen($argv[0]) < $plen)
 	{
 		$plugin->rply('pasweak', array($plen));
-	}
-	else
+	} else
 	{
 		$user->saveVar('user_pass', GWF_Password::hashPasswordS($plugin->argv(0)));
 // 		Dog_ModuleGWF::executeHook('register', $user);
 		$user->setLoggedIn();
 		return $plugin->rply('success');
 	}
-}
-
-elseif ($argc === 2)
+} elseif ($argc === 2)
 {
 	if (!GWF_Password::checkPasswordS($argv[0], $user->getPass()))
 	{
 		return $plugin->rply('failed');
-	}
-	elseif (strlen($argv[1]) < $plen)
+	} elseif (strlen($argv[1]) < $plen)
 	{
 		$plugin->rply('pasweak', array($plen));
-	}
-	else
+	} else
 	{
 		$user->saveVar('user_pass', GWF_Password::hashPasswordS($argv[1]));
 		$user->setLoggedIn();
 		return $plugin->rply('changed');
 	}
-}
-
-else
+} else
 {
 	$plugin->showHelp();
 }

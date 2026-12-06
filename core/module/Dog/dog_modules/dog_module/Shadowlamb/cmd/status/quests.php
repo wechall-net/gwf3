@@ -62,20 +62,16 @@ final class Shadowcmd_quests extends Shadowcmd
 			if ($quest->isInQuest($player) === true)
 			{
 				$open++;
-			}
-			elseif ($quest->isDone($player) === true)
+			} elseif ($quest->isDone($player) === true)
 			{
 				$done++;
-			}
-			elseif ($quest->isDeclined($player) === true)
+			} elseif ($quest->isDeclined($player) === true)
 			{
 				$declined++;
-			}
-			elseif ($quest->isFailed($player) === true)
+			} elseif ($quest->isFailed($player) === true)
 			{
 				$failed++;
-			}
-			else
+			} else
 			{
 				$unknown++;
 			}
@@ -156,8 +152,7 @@ final class Shadowcmd_quests extends Shadowcmd
 			if (is_numeric($args[1]))
 			{
 				$page = (int)$args[1];
-			}
-			else
+			} else
 			{
 				$city = self::getCitySection($args[1]);
 			}
@@ -203,8 +198,7 @@ final class Shadowcmd_quests extends Shadowcmd
 		{
 			$id = key($quests);
 			return self::onDisplayQuest($player, $quests[$id], $id);
-		}
-		else
+		} else
 		{
 			if (($page < 1) || ($page > $nPages))
 			{
@@ -261,8 +255,7 @@ final class Shadowcmd_quests extends Shadowcmd
 				if (stripos($quest->getQuestName(), $args[0]) !== false)
 				{
 					$filtered[$i] = $quest;
-				}
-				elseif (stripos($quest->getQuestDescription(), $args[0]) !== false)
+				} elseif (stripos($quest->getQuestDescription(), $args[0]) !== false)
 				{
 					$filtered[$i] = $quest;
 				}

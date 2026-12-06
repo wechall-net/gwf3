@@ -31,21 +31,18 @@ if ($argc === 0)
 	}
 
 	$plugin->rply('servers', array($active, $total, substr($out, 2)));
-}
-elseif ($argc === 1)
+} elseif ($argc === 1)
 {
 	if (false === ($server = Dog::getServerByArg($argv[0])))
 	{
 		Dog::rply('err_server');
-	}
-	else
+	} else
 	{
 		$url = $server->isSSL() ? 'ircs://' : 'irc://';
 		$url .= $server->getURL();
 		$plugin->rply('server', array($server->displayLongName(), $server->getThrottle(), $server->getTimeout(), $server->getRetries(), $url));
 	}
-}
-else
+} else
 {
 	$plugin->showHelp();
 }

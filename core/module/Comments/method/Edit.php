@@ -15,8 +15,7 @@ final class Comments_Edit extends GWF_Method
 		if (isset($_POST['editcmt']))
 		{
 			$back = $this->onEditComment();
-		}
-		elseif (isset($_POST['editcmts']))
+		} elseif (isset($_POST['editcmts']))
 		{
 			$back = $this->onEditComments();
 		}

@@ -51,8 +51,7 @@ final class GWF_DateSelect
 				$def = Common::getPost($aKey, substr($default, 0, 4));
 				if ($less_selects === true) {
 					$selects['y'] = self::getFormInput($aKey, self::STRING, $def, 4);
-				}
-				else {
+				} else {
 					$selects['y'] = self::getYearInput($aKey, $def, $minyear, $maxyear);
 				}
 		}
@@ -79,12 +78,10 @@ final class GWF_DateSelect
 					$back .= $selects[$c];
 					$taken[] = $c;
 				}
-			}
-			elseif ($less_selects === true)
+			} elseif ($less_selects === true)
 			{
 				$back .= " $c ";
-			}
-			else
+			} else
 			{
 				$back .= ' ';
 			}

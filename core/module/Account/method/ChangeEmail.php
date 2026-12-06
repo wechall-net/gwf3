@@ -22,8 +22,7 @@ final class Account_ChangeEmail extends GWF_Method
 		if ($module->cfgUseEmail() && $user->hasValidMail())
 		{
 			return self::sendEmail($module, $user, $newMail);
-		}
-		else
+		} else
 		{
 			return self::sendEmailB($module, $user->getID(), $newMail);
 		}

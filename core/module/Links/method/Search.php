@@ -85,8 +85,7 @@ final class Links_Search extends GWF_Method
 		if ($adv === true)
 		{
 			return $this->onAdvSearch($form);
-		}
-		else
+		} else
 		{
 			return $this->onQuickSearch($_REQUEST['term']);
 		}

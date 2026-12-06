@@ -21,8 +21,7 @@ echo GWF_Box::box($chall->lang('descr', array($username, $hint)));
 if (!($db = gdo_db_instance(EXP_DB_HOST, EXP_DB_USER, EXP_DB_PASS, EXP_DB_NAME)))
 {
 	echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-}
-else
+} else
 {
 	require 'blackbox.php';
 	formSolutionbox($chall);

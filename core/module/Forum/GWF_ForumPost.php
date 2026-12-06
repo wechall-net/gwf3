@@ -177,8 +177,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 		if ('0' === ($uid = GWF_Session::getUserID()))
 		{
 			return 'post_gid=0 AND post_options&8=0 AND post_options&'.self::GUEST_VIEW;
-		}
-		else
+		} else
 		{
 			$grp = GWF_TABLE_PREFIX.'usergroup';
 			return "post_options&8=0 AND ((post_gid=0) OR (SELECT 1 FROM $grp WHERE ug_userid=$uid AND ug_groupid=post_gid))";
@@ -443,8 +442,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 			if ($thread->getPostCount() === '0')
 			{
 				$thread->deleteThread();
-			}
-			else
+			} else
 			{
 				$thread->updateLastPost();
 			}
@@ -585,8 +583,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 		if ($this->hasVotedUp($userid))
 		{
 			return true;
-		}
-		elseif ($this->hasVotedDown($userid))
+		} elseif ($this->hasVotedDown($userid))
 		{
 			$this->countDownVote($userid, -1);
 			$this->unsetVoted('post_voted_down', $userid);
@@ -603,8 +600,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 		if ($this->hasVotedDown($userid))
 		{
 			return true;
-		}
-		elseif ($this->hasVotedUp($userid))
+		} elseif ($this->hasVotedUp($userid))
 		{
 			$this->countUpVote($userid, -1);
 			$this->unsetVoted('post_voted_up', $userid);

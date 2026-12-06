@@ -56,8 +56,7 @@ final class Quest_Seattle_GJohnson4 extends SR_Quest
 			$player->giveXP(self::REWARD_XP);
 			$this->onSolve($player);
 			return true;
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more', array($have, $need, $need-$have)));
 // 			$npc->reply(sprintf('You brought me %s of %s ElectronicParts. Please bring %s more.', $have, $need, $need-$have));

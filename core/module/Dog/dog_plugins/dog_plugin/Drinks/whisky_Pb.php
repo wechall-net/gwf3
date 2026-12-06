@@ -20,8 +20,7 @@ $args = $plugin->argv();
 if ((count($args) === 1) && ($args[0] != '') && ($args[0] != $unam))
 {
 	$plugin->rplyAction('give2', array($unam, $args[0]));
-}
-else
+} else
 {
 	$plugin->rplyAction('give1', array($unam));
 }

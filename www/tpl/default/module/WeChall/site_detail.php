@@ -60,8 +60,7 @@ if ($user !== false) {
 		echo WC_HTML::tableRowForm($tLang->lang('th_site_challcount'), $site->getChallcount());
 		echo WC_HTML::tableRowForm($tLang->lang('th_site_linkcount'), $site->getLinkCount());
 		echo WC_HTML::tableRowForm($tLang->lang('th_site_avg'), $site->displayAvg());
-	}
-	else
+	} else
 	{
 		echo WC_HTML::tableRowForm($tLang->lang('btn_warboxes'), $warboxes);
 	}

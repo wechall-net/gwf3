@@ -9,20 +9,16 @@ final class Profile_POISWhitelist extends GWF_Method
 		if (isset($_POST['add']))
 		{
 			$back .= $this->onAdd();
-		}
-		elseif (isset($_POST['delete']))
+		} elseif (isset($_POST['delete']))
 		{
 			$back .= $this->onDelete();
-		}
-		elseif (isset($_POST['clear_white']))
+		} elseif (isset($_POST['clear_white']))
 		{
 			$back .= $this->onClear(true, false);
-		}
-		elseif (isset($_POST['clear_pois']))
+		} elseif (isset($_POST['clear_pois']))
 		{
 			$back .= $this->onClear(false, true);
-		}
-		elseif (isset($_POST['save_settings']))
+		} elseif (isset($_POST['save_settings']))
 		{
 			$back .= $this->onSaveSettings();
 		}

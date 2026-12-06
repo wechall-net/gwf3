@@ -27,36 +27,31 @@ final class Helpdesk_Ticket extends GWF_Method
 
 		if (Common::getGetString('faq') === '1') {
 			$back .= $this->onFaq($ticket, true);
-		}
-		elseif (Common::getGetString('faq') === '0') {
+		} elseif (Common::getGetString('faq') === '0') {
 			$back .= $this->onFaq($ticket, false);
 		}
 
 		if (Common::getGetString('infaq') === '1') {
 			$back .= $this->onInFaq($ticket, true);
-		}
-		elseif (Common::getGetString('infaq') === '0') {
+		} elseif (Common::getGetString('infaq') === '0') {
 			$back .= $this->onInFaq($ticket, false);
 		}
 
 		if (Common::getGetString('msgfaq') === '1') {
 			$back .= $this->onMsgFAQ($ticket, true);
-		}
-		elseif (Common::getGetString('msgfaq') === '0') {
+		} elseif (Common::getGetString('msgfaq') === '0') {
 			$back .= $this->onMsgFAQ($ticket, false);
 		}
 
 		if (Common::getGetString('solve') === '1') {
 			$back .= $this->onSolve($ticket, 'solved');
-		}
-		elseif (Common::getGetString('solve') === '0') {
+		} elseif (Common::getGetString('solve') === '0') {
 			$back .= $this->onSolve($ticket, 'unsolved');
 		}
 
 		if (isset($_GET['raise'])) {
 			$back .= $this->onRaisePrio($ticket, 1);
-		}
-		elseif (isset($_GET['lower'])) {
+		} elseif (isset($_GET['lower'])) {
 			$back .= $this->onRaisePrio($ticket, -1);
 		}
 
@@ -223,8 +218,7 @@ final class Helpdesk_Ticket extends GWF_Method
 			if ($old+$add > 20) {
 				return $this->module->error('err_priority', array(0, 20));
 			}
-		}
-		else
+		} else
 		{
 			if ($old+$add < 0) {
 				return $this->module->error('err_priority', array(0, 20));
@@ -239,8 +233,7 @@ final class Helpdesk_Ticket extends GWF_Method
 
 		if ($add > 0) {
 			return $this->module->message('msg_raised', array($add));
-		}
-		else {
+		} else {
 			return $this->module->message('msg_lowered', array(-$add));
 		}
 	}
@@ -312,8 +305,7 @@ final class Helpdesk_Ticket extends GWF_Method
 					$this->sendReplyMailUser($ticket, $message, $user);
 				}
 			}
-		}
-		else
+		} else
 		{
 			$user = $ticket->getWorker();
 			if ('' !== ($rec = $user->getValidMail()))

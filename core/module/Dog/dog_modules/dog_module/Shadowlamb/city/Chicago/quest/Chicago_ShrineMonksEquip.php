@@ -60,8 +60,7 @@ final class Quest_Chicago_ShrineMonksEquip extends SR_Quest
 			$npc->reply('I will teach you a real skill, which increases your magic attacks.');
 			$player->increaseField('spellatk', 1);
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply('I see your mission is not completed yet.');
 		}

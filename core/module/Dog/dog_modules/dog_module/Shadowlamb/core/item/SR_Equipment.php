@@ -73,22 +73,19 @@ abstract class SR_Equipment extends SR_Usable
 			if ($unequipped !== NULL)
 			{
 				$player->msg('5267', array($unam, $fnam, $type, $busy));
-			}
-			else
+			} else
 			{
 				$player->msg('5268', array($fnam, $type, $busy));
 			}
 
 			# Additional combat announce
 			$this->announceEquipChange($player, $unam, $fnam, $type, $busy);
-		}
-		else
+		} else
 		{
 			if ($unequipped !== NULL)
 			{
 				$player->msg('5269', array($unam, $fnam, $type));
-			}
-			else
+			} else
 			{
 				$player->msg('5270', array($fnam, $type));
 			}
@@ -115,8 +112,7 @@ abstract class SR_Equipment extends SR_Usable
 			$args = array($pnam, $unam, $fnam, $type, $busy);
 			$p->ntice('5271', $args, $player);
 			$ep->ntice('5271', $args);
-		}
-		else
+		} else
 		{
 			$args = array($pnam, $fnam, $type, $busy);
 			$p->ntice('5272', $args, $player);

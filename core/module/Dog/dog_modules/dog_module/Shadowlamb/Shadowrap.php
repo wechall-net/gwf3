@@ -73,8 +73,7 @@ final class Shadowrap
 				if(!array_key_exists($k,$maxWidths))
 				{
 					$maxWidths[$k] = $vlen;
-				}
-				else
+				} else
 				{
 					$maxWidths[$k] = max($maxWidths[$k],$vlen);
 				}

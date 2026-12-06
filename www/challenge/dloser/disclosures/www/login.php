@@ -16,12 +16,10 @@ if (isset($_GET['login']))
 	{
 		# Prevent bruteforcing here, password has to be entered in challenge index.php
 		dldc_error("The administrator account got disabled for security reasons.");
-	}
-	elseif (dldc_login($username, Common::getGetString('password')))
+	} elseif (dldc_login($username, Common::getGetString('password')))
 	{
 		dldc_message("Welcome back {$username}, you are now authenticated with the service.");
-	}
-	else
+	} else
 	{
 		dldc_error("Wrong username or password.");
 	}

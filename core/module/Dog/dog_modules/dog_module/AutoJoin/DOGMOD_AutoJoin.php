@@ -79,12 +79,10 @@ final class DOGMOD_AutoJoin extends Dog_Module
 					} else {
 						return $this->setEnabled($server, $channel, $user, Dog_Var::parseValue('b', $argv[0]));
 					}
-				}
-				elseif (false === ($channel = Dog::getOrLoadChannelByArg($argv[0])))
+				} elseif (false === ($channel = Dog::getOrLoadChannelByArg($argv[0])))
 				{
 					return Dog::rply('err_channel');
-				}
-				else
+				} else
 				{
 					return $this->showStatus($channel);
 				}

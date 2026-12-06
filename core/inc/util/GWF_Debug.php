@@ -171,12 +171,10 @@ final class GWF_Debug
 		if (PHP_SAPI === 'cli')
 		{
 			file_put_contents('php://stderr', self::backtrace($message, false).PHP_EOL);
-		}
-		elseif (GWF_USER_STACKTRACE)
+		} elseif (GWF_USER_STACKTRACE)
 		{
 			echo self::backtrace($message, $is_html).PHP_EOL;
-		}
-		else
+		} else
 		{
 			echo $message.PHP_EOL;
 		}
@@ -221,8 +219,7 @@ final class GWF_Debug
 			{
 				GWF_Log::logCritical($e->getMessage());
 			}
-		}
-		catch (Exception $null) { unset($null); }
+		} catch (Exception $null) { unset($null); }
 
 		# TODO: die / return ?
 	}

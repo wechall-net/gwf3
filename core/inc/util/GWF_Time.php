@@ -140,8 +140,7 @@ final class GWF_Time
 					$weekday = '???';
 					$replace['l'] = '?';
 					$replace['D'] = '?';
-				}
-				else
+				} else
 				{
 					$replace['d'] = sprintf('%02d', $day);
 					$replace['j'] = $day;
@@ -284,8 +283,7 @@ final class GWF_Time
 		if ($length === NULL)
 		{
 			$length = strlen($date);
-		}
-		else
+		} else
 		{
 			if (!preg_match('/^\d{'.$length.'}$/D', $date))
 			{

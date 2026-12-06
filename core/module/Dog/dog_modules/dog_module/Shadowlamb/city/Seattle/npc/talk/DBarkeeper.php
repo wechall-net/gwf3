@@ -26,14 +26,12 @@ final class Seattle_DBarkeeper extends SR_TalkingNPC
 				{
 					return $this->rply('thx');
 // 					$msg = 'Thank you again for your help. The party will surely be great!';
-				}
-				elseif ($quest->isInQuest($player))
+				} elseif ($quest->isInQuest($player))
 				{
 					return true;
 // 					return $this->rply('more');
 // 					$msg = 'Please invite more citizens to our party!';
-				}
-				elseif (!$player->hasTemp(self::TEMP_WORD))
+				} elseif (!$player->hasTemp(self::TEMP_WORD))
 				{
 					$this->rply('sr1');
 // 					$this->reply('Haha, a runner... Everybody keeps asking me for jobs. Well... I have a job for you!');
@@ -42,8 +40,7 @@ final class Seattle_DBarkeeper extends SR_TalkingNPC
 					$player->giveKnowledge('words', 'invite');
 					$player->setTemp(self::TEMP_WORD, 1);
 					return true;
-				}
-				else
+				} else
 				{
 					return $this->rply('sr3');
 // 					$msg = 'What do you say, chummer?';
@@ -64,8 +61,7 @@ final class Seattle_DBarkeeper extends SR_TalkingNPC
 // 					$msg = 'Just use "#say invite" when you meet citizens on the street. Thank you in advance!';
 					$player->unsetTemp(self::TEMP_WORD);
 					return true;
-				}
-				else
+				} else
 				{
 					return $this->rply('yes');
 // 					$msg = 'Yeah, totally!';

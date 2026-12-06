@@ -23,8 +23,7 @@ final class Quest_Chicago_BlackSmith1 extends SR_Quest
 		{
 			$npc->reply('Excellent. I will from now on break items for free for you!');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply(sprintf('Don\'t ask why, but i need %d more Ninja Sword(s).', $need-$have));
 		}

@@ -17,26 +17,22 @@ final class Shadowcmd_running_mode extends Shadowcmd
 		{
 			$player->msg('5075');
 // 			$bot->reply('You are already playing running mode. Nice!');
-		}
-		elseif (count($args) === 0)
+		} elseif (count($args) === 0)
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'rm'));
 			$player->msg('5076', array('#rm '.self::WORD));
 // 			$bot->reply('Type "#rm '.self::WORD.' to confirm.');
-		}
-		elseif ((count($args) !== 1) || ($args[0] !== self::WORD))
+		} elseif ((count($args) !== 1) || ($args[0] !== self::WORD))
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'rm'));
-		}
-		elseif ($player->getBase('level') > $player->getBase('karma'))
+		} elseif ($player->getBase('level') > $player->getBase('karma'))
 		{
 			$player->msg('1197', array($player->getBase('level'), $player->getBase('karma')));
 // 			self::reply($player, "You need %s karma to switch to running mode, but you only have %s.");
 // 			self::rply($player, '1034');
 // 			$bot->reply('You cannot switch to running mode when you passed level 2.');
 			return false;
-		}
-		else
+		} else
 		{
 			$player->alterField('karma', -$player->getBase('level')); # cost karma
 			$player->saveOption(SR_Player::RUNNING_MODE, true); # set to running mode

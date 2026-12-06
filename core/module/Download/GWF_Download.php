@@ -180,11 +180,9 @@ final class GWF_Download extends GDO implements GWF_Orderable #implements GDO_Se
 	{
 		if ($user === false) {
 			return false;
-		}
-		elseif ($user->isAdmin()) {
+		} elseif ($user->isAdmin()) {
 			return true;
-		}
-		else {
+		} else {
 			return $this->getUserID() === $user->getID();
 		}
 	}

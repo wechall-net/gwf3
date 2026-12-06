@@ -90,8 +90,7 @@ final class Links_Staff extends GWF_Method
 			if (false === $link->setVotesEnabled(true)) {
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			}
-		}
-		else {
+		} else {
 			if (false !== ($error = $link->deleteLink($this->module))) {
 				return $error;
 			}

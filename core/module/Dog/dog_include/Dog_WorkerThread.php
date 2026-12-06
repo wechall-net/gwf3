@@ -76,8 +76,7 @@ final class Dog_WorkerThread
 		{
 			echo "ERROR: Dog_WorkerThread::setReplyHandler() - Invalid callback\nCALLBACK:".GWF_Callback::printCallback($callback)."\n";
 			return false;
-		}
-		else
+		} else
 		{
 			$this->replyhdlr = $callback;
 			return true;
@@ -89,8 +88,7 @@ final class Dog_WorkerThread
 		if (function_exists('pcntl_fork') && function_exists('msg_get_queue'))
 		{
 			return $this->fork();
-		}
-		else
+		} else
 		{
 			echo "WARNING: Dog_WorkerThread::init() - No 'pcntl_fork' or no 'msg_get_queue'!\n";
 			echo "WARNING: FALLBACK TO SYNCHRONOUS WORKERS :(\n";
@@ -108,13 +106,11 @@ final class Dog_WorkerThread
 		if (-1 === ($this->pid = pcntl_fork()))
 		{
 			return false;
-		}
-		elseif ($this->pid)
+		} elseif ($this->pid)
 		{
 			$this->forked = true;
 			return true;
-		}
-		else
+		} else
 		{
 			$this->forked = true;
 			$this->setupChild();
@@ -144,8 +140,7 @@ final class Dog_WorkerThread
 					if ($msgtype === self::REPLY)
 					{
 						$this->sendReply($message);
-					}
-					else
+					} else
 					{
 						$this->executeResult($this->getResult($message));
 					}
@@ -175,8 +170,7 @@ final class Dog_WorkerThread
 		{
 			Dog::setScope($result[self::RES_SCOPE]);
 			call_user_func_array($callback, $result[self::RES_CALLARGS]);
-		}
-		else
+		} else
 		{
 			echo "Dog_WorkerThread::executeResult() - Invalid callback: ".GWF_Callback::printCallback($callback)."\n";
 		}
@@ -213,25 +207,17 @@ final class Dog_WorkerThread
 		if (!GWF_Callback::isCallback($callback, true, true))
 		{
 			echo "Dog_WorkerThread::async() - Invalid Callback!\n";
-		}
-
-		elseif (!in_array($type, self::$TYPES, true))
+		} elseif (!in_array($type, self::$TYPES, true))
 		{
 			echo "Dog_WorkerThread::async() - Unknown Type: $type\n";
-		}
-
-		elseif (!is_array($args))
+		} elseif (!is_array($args))
 		{
 			echo "Dog_WorkerThread::async() - Args is not an array\n";
-		}
-
-		elseif (!$this->forked)
+		} elseif (!$this->forked)
 		{
 			# Fallback to synchronous
 			return $this->sync($type, $message, $callback, $args, $includes);
-		}
-
-		else
+		} else
 		{
 			return $this->queue($type, Dog::getScope(), $message, $callback, $args, $includes);
 		}
@@ -311,8 +297,7 @@ final class Dog_WorkerThread
 		{
 			GWF_Log::logMessage('Worker: '.$message);
 			msg_send($this->queue_out, self::REPLY, array($this->currcallb, $message));
-		}
-		else
+		} else
 		{
 			Dog::reply($message);
 		}
@@ -366,16 +351,13 @@ final class Dog_WorkerThread
 		if ((!is_array($message)) || (count($message) !== 2))
 		{
 			GWF_Log::logCritical("Dog_WorkerThread::msg_type_call() - The message from queue is not array(func, args)");
-		}
-		elseif (!GWF_Callback::isCallback($message[0]))
+		} elseif (!GWF_Callback::isCallback($message[0]))
 		{
 			GWF_Log::logCritical("Dog_WorkerThread::msg_type_call() - message[0] is not a valid callback");
-		}
-		elseif (!is_array($message[1]))
+		} elseif (!is_array($message[1]))
 		{
 			GWF_Log::logCritical("Dog_WorkerThread::msg_type_call() - message[1] is not an args array");
-		}
-		else
+		} else
 		{
 // 			printf("msg_type_call: %s\n%s", print_r($message[0]), print_r($message[1]));
 			return call_user_func_array($message[0], $message[1]);

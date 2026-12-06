@@ -16,15 +16,13 @@ echo GWF_Website::getDefaultOutput();
 if ($error = $chall->isAnswerBlocked(GWF_User::getStaticOrGuest()))
 {
 	echo $error;
-}
-else
+} else
 {
 	$answer = Common::getPostString('answer');
 	if ($solver($chall, $answer))
 	{
 		$chall->onChallengeSolved();
-	}
-	elseif ($answer)
+	} elseif ($answer)
 	{
 		echo Module_WeChall::instance()->error('err_wrong');
 	}

@@ -18,8 +18,7 @@ final class Quest_Delaware_MCJohnson3 extends SR_Quest
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply("You did a great job again. Thank you. Very well done.");
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply($this->lang('more', array($this->getNeededAmount()-$have)));
 // 			return $npc->reply(sprintf('We still need %d more CopCaps.', $this->getNeededAmount()-$have));

@@ -15,8 +15,7 @@ final class TrollHQ_Bathroom extends SR_SearchRoom
 		{
 			return $this->lang($player, 'enter1');
 // 			return "You enter the bathroom. Two female Orks are dying their hair.";
-		}
-		else
+		} else
 		{
 			return $this->lang($player, 'enter2');
 // 			return "You enter the bathroom. It's empty beside the washing utilities.";

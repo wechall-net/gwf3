@@ -23,8 +23,7 @@ final class Quest_Chicago_OwlBarkeeper1 extends SR_Quest
 		{
 			$npc->reply('Great ... here is your money chummer.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply(sprintf('I still want %d cans of coke.', $need-$have));
 		}

@@ -32,8 +32,7 @@ final class GWF_Website
 		if(isset($_GET['plain']) || isset($_GET['ajax']))
 		{
 			self::plaintext();
-		}
-		else
+		} else
 		{
 			header('Content-Type: text/html; charset=UTF-8');
 		}
@@ -134,8 +133,7 @@ final class GWF_Website
 					{
 						$querystring .= sprintf('%s[%s]=&s&', $k, is_int($vk) ? '' : urlencode($vk), urlencode($vv));
 					}
-				}
-				else
+				} else
 				{
 					$querystring .= sprintf('%s=%s&', $k, urlencode($v));
 				}

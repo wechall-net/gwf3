@@ -55,20 +55,15 @@ final class HangmanGame {
 				$this->CONFIG['solution_allowed_everytime'] = false;
 			}
 			$this->onStartGame(Dog::getChannel()->getLangISO());
-		}
-
-		elseif ($message === '')
+		} elseif ($message === '')
 		{
 			$this->sendOutput('The game has already started');
-		}
-
-		else
+		} else
 		{
 			 if (GWF_String::strlen($message) !== 1)
 			 {
 				$this->trySolution($user, $message);
-			 }
-			 else
+			 } else
 			 {
 				$this->tryChar($user, $message);
 			 }
@@ -116,8 +111,7 @@ final class HangmanGame {
 			if (in_array($solchar, DOGMOD_Hangman::$PUNCTUATION, true))
 			{
 				$this->grid .= $solchar;
-			}
-			else
+			} else
 			{
 				$this->grid .= $this->CONFIG['placeholder'];
 			}
@@ -196,8 +190,7 @@ final class HangmanGame {
 
 			if (mb_strtolower($chr, 'utf8') === $char) {
 				$newgrid .= mb_substr($this->solution, $i, 1, 'utf8');
-			}
-			else {
+			} else {
 				$newgrid .= mb_substr($this->grid, $i, 1, 'utf8');
 			}
 		}

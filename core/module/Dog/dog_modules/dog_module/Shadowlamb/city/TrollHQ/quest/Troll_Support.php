@@ -16,8 +16,7 @@ final class Quest_Troll_Support extends SR_Quest
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply('Thanks! You are consider friend now.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more'));
 // 			$npc->reply('You too weak?');

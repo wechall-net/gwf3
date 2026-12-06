@@ -152,8 +152,7 @@ final class GWF_VoteMulti extends GDO
 			$uid = $user->getID();
 			$lvl = $user->getLevel();
 			return " (vm_level<=$lvl AND (vm_gid=0 OR (SELECT 1 FROM $ug WHERE ug_groupid=vm_gid AND ug_userid=$uid)))";
-		}
-		else
+		} else
 		{
 			return "vm_level=0 AND vm_gid=0";
 		}
@@ -178,9 +177,7 @@ final class GWF_VoteMulti extends GDO
 			}
 
 			return true;
-		}
-
-		else
+		} else
 		{
 			return $this->isOptionEnabled(self::GUEST_VOTES);
 		}
@@ -250,8 +247,7 @@ final class GWF_VoteMulti extends GDO
 		{
 			$uid = 0;
 			$uname = '_x_guest';
-		}
-		else
+		} else
 		{
 			$uid = $user->getVar('user_id');
 			$uname = '_y_'.$user->getVar('user_name');
@@ -262,8 +258,7 @@ final class GWF_VoteMulti extends GDO
 		} else {
 			if (1 === preg_match('/^_(?:x|y)_.+_(\\d+)$/D', $name, $matches)) {
 				$count = $matches[1]+1;
-			}
-			else {
+			} else {
 				$count = 1;
 			}
 		}
@@ -366,8 +361,7 @@ final class GWF_VoteMulti extends GDO
 		if ($user === false)
 		{
 			return $this->onVoteGuest(GWF_IP6::getIP(GWF_IP_QUICK), $chosen);
-		}
-		else
+		} else
 		{
 			return $this->onVoteUser($user, $chosen);
 		}
@@ -395,8 +389,7 @@ final class GWF_VoteMulti extends GDO
 					return false;
 				}
 			}
-		}
-		elseif (count($chosen) > 0)
+		} elseif (count($chosen) > 0)
 		{
 			$row = new GWF_VoteMultiRow(array(
 				'vmr_vmid' => $pid,
@@ -468,8 +461,7 @@ final class GWF_VoteMulti extends GDO
 			if (false === $this->onApply($chosen)) {
 				return false;
 			}
-		}
-		else
+		} else
 		{
 			$row = new GWF_VoteMultiRow(array(
 				'vmr_vmid' => $pid,

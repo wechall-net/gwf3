@@ -63,8 +63,7 @@ final class WC_Warbox extends GDO
 		if ('' === ($external_url = $this->getVar('wb_weburl')))
 		{
 			return $this->hrefFlags();
-		}
-		else
+		} else
 		{
 			return $external_url;
 		}
@@ -184,8 +183,7 @@ final class WC_Warbox extends GDO
 				if ($flag->isWarflag())
 				{
 					$flg++;
-				}
-				else
+				} else
 				{
 					$ssh++;
 				}

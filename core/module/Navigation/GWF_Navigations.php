@@ -127,8 +127,7 @@ final class GWF_Navigations extends GDO
 		{
 			$nid = $navi;
 			$navis = self::getByID($nid);
-		}
-		else
+		} else
 		{
 			$navis = self::getByName($navi);
 			$nid = $navis->getID();

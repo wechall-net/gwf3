@@ -29,8 +29,7 @@ final class Comments_Reply extends GWF_Method
 		{
 			$data['username'] = array(GWF_Form::STRING, '', $this->module->lang('th_username'));
 			$data['email'] = array(GWF_Form::STRING, '', $this->module->lang('th_email'));
-		}
-		else
+		} else
 		{
 			$data['email'] = array(GWF_Form::STRING, $user->getValidMail(), $this->module->lang('th_email'));
 		}
@@ -96,8 +95,7 @@ final class Comments_Reply extends GWF_Method
 		if ($this->module->cfgModerated())
 		{
 			return $this->onSendModerateMail($user, $comment);
-		}
-		else
+		} else
 		{
 			if (false === $comment->onVisible(true))
 			{

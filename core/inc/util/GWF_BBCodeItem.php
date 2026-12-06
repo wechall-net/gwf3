@@ -30,8 +30,7 @@ final class GWF_BBCodeItem
 		if ($this->childs === NULL)
 		{
 			$this->childs = array($child);
-		}
-		else
+		} else
 		{
 			$this->childs[] = $child;
 		}
@@ -53,12 +52,10 @@ final class GWF_BBCodeItem
 		if ($this->parent === NULL)
 		{
 			return NULL;
-		}
-		elseif ($this->tag === $tag)
+		} elseif ($this->tag === $tag)
 		{
 			return $this->parent;
-		}
-		else
+		} else
 		{
 			return $this->parent->close($tag);
 		}
@@ -72,12 +69,10 @@ final class GWF_BBCodeItem
 		if ($this->tag !== NULL)
 		{
 			return $this->renderTag($htmlspecial, $nl2br, $raw);
-		}
-		elseif ($this->childs !== NULL)
+		} elseif ($this->childs !== NULL)
 		{
 			return $this->renderChilds($htmlspecial, $nl2br, $raw);
-		}
-		else
+		} else
 		{
 			return $this->renderText($htmlspecial, $nl2br, $raw);
 		}
@@ -99,8 +94,7 @@ final class GWF_BBCodeItem
 		if (method_exists($this, $method_name))
 		{
 			return call_user_func(array($this, $method_name), $htmlspecial, $nl2br, $raw);
-		}
-		else
+		} else
 		{
 			return $this->fulltag.$this->renderChilds($htmlspecial, $nl2br, $raw);
 		}
@@ -213,8 +207,7 @@ final class GWF_BBCodeItem
 			$pre .= '<code>';
 			$after = '</code></div>';
 			return $pre.$this->renderChilds($htmlspecial, $nl2br, true).$after;
-		}
-		else
+		} else
 		{
 			require_once GWF_GESHI_PATH;
 			$source = $this->renderChilds(false, false, true);
@@ -317,8 +310,7 @@ final class GWF_BBCodeItem
 		if (isset($the_color))
 		{
 			return sprintf('<span style="color: #%s;">%s</span>', $the_color, $text);
-		}
-		else
+		} else
 		{
 			return $text;
 		}
@@ -340,8 +332,7 @@ final class GWF_BBCodeItem
 		if (isset($the_size))
 		{
 			return sprintf('<span style="font-size: %spx;">%s</span>', $the_size, $text);
-		}
-		else
+		} else
 		{
 			return $text;
 		}
@@ -354,8 +345,7 @@ final class GWF_BBCodeItem
 		if (GWF_User::getStaticOrGuest()->getLevel() <= $score)
 		{
 			return GWF_HTML::lang('err_bb_level', array($score));
-		}
-		else
+		} else
 		{
 			return $this->renderChilds($htmlspecial, $nl2br, $raw);
 		}
@@ -367,8 +357,7 @@ final class GWF_BBCodeItem
 		{
 			$href = $this->params['url'];
 			$text = $this->renderChilds($htmlspecial, $nl2br, $raw);
-		}
-		else
+		} else
 		{
 			$href = $text = $this->renderChilds(false, false, false);
 			$text = htmlspecialchars($text);
@@ -397,12 +386,10 @@ final class GWF_BBCodeItem
 		if (isset($this->params['code']))
 		{
 			$lang = $this->params['code'];
-		}
-		elseif (isset($this->params['lang']))
+		} elseif (isset($this->params['lang']))
 		{
 			$lang = $this->params['lang'];
-		}
-		else
+		} else
 		{
 			$lang = 'Plaintext';
 		}
@@ -422,8 +409,7 @@ final class GWF_BBCodeItem
 		if (isset($this->params['date']))
 		{
 			$date = GWF_Time::displayDate($this->params['date']);
-		}
-		else
+		} else
 		{
 			$date = '';
 		}
@@ -433,8 +419,7 @@ final class GWF_BBCodeItem
 		if (isset($this->params['quote']))
 		{
 			$username = $this->params['quote'];
-		}
-		elseif (isset($this->params['from']))
+		} elseif (isset($this->params['from']))
 		{
 			$username = $this->params['from'];
 		}
@@ -480,12 +465,10 @@ final class GWF_BBCodeItem
 		if (isset($_SERVER['REDIRECT_QUERY_STRING']))
 		{
 			$href_no_js = $_SERVER['REDIRECT_QUERY_STRING'];
-		}
-		elseif (isset($_SERVER['QUERY_STRING']))
+		} elseif (isset($_SERVER['QUERY_STRING']))
 		{
 			$href_no_js = $_SERVER['QUERY_STRING'];
-		}
-		else
+		} else
 		{
 			return $this->renderChilds($htmlspecial, $nl2br, $raw);
 		}

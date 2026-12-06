@@ -45,8 +45,7 @@ final class GWF_ChatOnline extends GDO
 				'chaton_timeaccess' => $time,
 			));
 			$row->replace();
-		}
-		else {
+		} else {
 			if ($row->getVar('chaton_timeleft') > 0) # He has left before
 			{
 				$row->saveVars(array(
@@ -54,8 +53,7 @@ final class GWF_ChatOnline extends GDO
 					'chaton_timeaccess' => $time,
 					'chaton_timeleft' => 0,
 				));
-			}
-			elseif ($row->getVar('chaton_name') !== $nick)
+			} elseif ($row->getVar('chaton_name') !== $nick)
 			{
 				$row->saveVars(array(
 //					'chaton_sessid' => 'x'.$sessid, # GWF_Random::randomKey(rand(1, 15)), # High entropy, but never a sessid
@@ -68,8 +66,7 @@ final class GWF_ChatOnline extends GDO
 					'chaton_timeaccess' => $time,
 				));
 				$row->replace();
-			}
-			else
+			} else
 			{
 				$row->saveVars(array(
 					'chaton_timeaccess' => $time,

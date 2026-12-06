@@ -46,8 +46,7 @@ final class Vegas_Citizen extends SR_HireNPC
 				{
 					$this->rply('job_male');
 					$player->giveKnowledge('words', 'Hire');
-				}
-				else
+				} else
 				{
 					$this->rply('job_female');
 				}
@@ -70,13 +69,11 @@ final class Vegas_Citizen extends SR_HireNPC
 				if ($player->getParty()->hasHireling())
 				{
 					$this->rply('two_hirelings');
-				}
-				elseif (($this->hasTemp($key))  || (rand(0, 32)>($ch+$re)))
+				} elseif (($this->hasTemp($key))  || (rand(0, 32)>($ch+$re)))
 				{
 					$this->rply('not_skilled');
 					$this->setTemp($key, 1);
-				}
-				else
+				} else
 				{
 					$this->rply('lets_go');
 					$time = 400 + $ch*40 + $re*20;

@@ -20,8 +20,7 @@ final class Hideout_Room2 extends SR_Location
 			$this->partyMessage($player, 'wakeup');
 // 			$party->notice('You wake the three lamers kindly... As they realize what`s happening they attack.');
 			SR_NPC::createEnemyParty('Redmond_Lamer','Redmond_Pinkhead','Redmond_Lamer')->fight($party, true);
-		}
-		else
+		} else
 		{
 			$player->message($this->lang($player, 'no_wake'));
 // 			$player->message("There are no lamers to wake.");

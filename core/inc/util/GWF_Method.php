@@ -59,8 +59,7 @@ abstract class GWF_Method
 			{
 				return GWF_Response(GWF_Response::NOT_MODIFIED);
 			}
-		}
-		elseif (false !== ($etag = GWF_HTTPHeader::getHeader('E-Tag', false)))
+		} elseif (false !== ($etag = GWF_HTTPHeader::getHeader('E-Tag', false)))
 		{
 			if ($this->getETag() === $etag)
 			{

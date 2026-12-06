@@ -18,8 +18,7 @@ if  ((false !== ($channel = Dog::getChannel()))
 	&& (!strcasecmp($channel->getName(), '#revolutionelite')))
 {
 	$scapegoat = 'sabretooth';
-}
-else
+} else
 {
 	$scapegoat = $goats[$rand_keys[rand(0, count($goats) - 1)]];
 }

@@ -23,16 +23,14 @@ foreach($o as $i => $opt)
 	if ($reveal) {
 		$count = $p->displayVotecount($user, $i);
 		$format = '%.02f';
-	}
-	else {
+	} else {
 		$count = '???';
 		$format = '%s';
 	}
 
 	if (($total == 0) || ($count === '???')) {
 		$percent2 = 0;
-	}
-	else {
+	} else {
 		$percent2 = round($count/$total*100);
 	}
 	$percent = ($count === '???' || $count == 0)  ? 0 : round($count/$total*$tVars['pixels']);

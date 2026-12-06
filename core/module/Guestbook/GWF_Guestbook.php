@@ -117,8 +117,7 @@ final class GWF_Guestbook extends GDO
 	{
 		if ($user !== false) {
 			return true;
-		}
-		else {
+		} else {
 			return $this->isGuestViewable();
 		}
 	}

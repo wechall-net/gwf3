@@ -27,18 +27,15 @@ final class Quest_Redmond_Johnson_2 extends SR_Quest
 		if (isset($data['J']) && isset($data['H']))
 		{
 			$this->onSolve($player);
-		}
-		elseif (isset($data['J']))
+		} elseif (isset($data['J']))
 		{
 			$npc->reply($this->lang('missH'));
 // 			$npc->reply('Now only the BikerHelmet is missing. Please bring it to me, too');
-		}
-		elseif (isset($data['H']))
+		} elseif (isset($data['H']))
 		{
 			$npc->reply($this->lang('missJ'));
 // 			$npc->reply('Now only the BikerJacket is missing. Please bring it to me, too');
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('missB'));
 // 			$npc->reply('I need a BikerJacket and a BikerHelmet. Please bring me those items.');

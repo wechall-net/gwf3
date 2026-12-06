@@ -90,8 +90,7 @@ class SR_Inventory
 			{
 				$grouped[$name][0] += $item->getAmount();
 				$grouped[$name][1][$item->getID()] = $item;
-			}
-			else
+			} else
 			{
 				$grouped[$name] = array($item->getAmount(), array($item->getID() => $item));
 			}
@@ -114,8 +113,7 @@ class SR_Inventory
 		{
 			$this->cached_grouped[$name][0] += $item->getAmount();
 			$this->cached_grouped[$name][1][$id] = $item;
-		}
-		else
+		} else
 		{
 			$this->cached_grouped[$name] = array($item->getAmount(), array($id => $item));
 		}
@@ -697,8 +695,7 @@ class SR_Inventory
 				$new_inv[$item2->getID()] = $item2;
 				$last_microtime = $item1->getMicrotime();
 				$item2->saveMicrotime($last_microtime);
-			}
-			elseif ($current_index == $index2)
+			} elseif ($current_index == $index2)
 			{
 				# make sure microtimes of $items_to_move are after $item2 in $new_inv
 				$old_microtime = $item1->getMicrotime();
@@ -719,8 +716,7 @@ class SR_Inventory
 
 				# make sure items after these have proper microtimes
 				$update_microtime = true;
-			}
-			else
+			} else
 			{
 				if ($index1 < $current_index && $current_index < $index2 && $item->getItemName() === $item_name1) # item like $item1 that needs to be moved
 				{

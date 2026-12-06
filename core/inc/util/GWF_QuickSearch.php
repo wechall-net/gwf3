@@ -178,8 +178,7 @@ final class GWF_QuickSearch
 							$back[] = $item;
 							$cur = '';
 						}
-					}
-					else
+					} else
 					{
 						$cur .= ' ';
 					}

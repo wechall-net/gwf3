@@ -39,8 +39,7 @@ abstract class SR_NPC extends SR_NPCBase
 		if (is_string($args))
 		{
 			$cmd .= $args;
-		}
-		elseif (is_array($args))
+		} elseif (is_array($args))
 		{
 			$cmd .= implode(' ', $args);
 		}
@@ -374,11 +373,9 @@ abstract class SR_NPC extends SR_NPCBase
 				{
 					continue;
 				}
-			}
-			elseif ($item instanceof SR_MeleeWeapon)
+			} elseif ($item instanceof SR_MeleeWeapon)
 			{
-			}
-			else
+			} else
 			{
 				continue;
 			}

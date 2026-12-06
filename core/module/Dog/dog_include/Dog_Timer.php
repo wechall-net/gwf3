@@ -101,15 +101,13 @@ final class Dog_Timer
 			{
 				call_user_func($this->func, $this->args);
 			}
-		}
-		elseif (($this->func[0] !== '/') && ($this->func[1] !== ':'))
+		} elseif (($this->func[0] !== '/') && ($this->func[1] !== ':'))
 		{
 			if (function_exists($this->func))
 			{
 				call_user_func($this->func, $this->args);
 			}
-		}
-		else
+		} else
 		{
 			$args = $this->args;
 			include $this->func;

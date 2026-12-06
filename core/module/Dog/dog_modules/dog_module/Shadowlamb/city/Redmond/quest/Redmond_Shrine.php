@@ -13,8 +13,7 @@ final class Quest_Redmond_Shrine extends SR_Quest
 		if ($have >= $need)
 		{
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$player->message($this->lang('more', array($need-$have)));
 // 			$player->message(sprintf('Hello my friend. Please bring us %d more WoodNunchaku.', $need-$have));
@@ -33,8 +32,7 @@ final class Quest_Redmond_Shrine extends SR_Quest
 			$player->message($this->lang('nyward', array(300)));
 			$player->giveNuyenEvent(300);
 // 			$player->message('You received a donation of 300 nuyen.');
-		}
-		else
+		} else
 		{
 			$player->message($this->lang('reward1'));
 // 			$player->message('The monk says: "I will now teach you a real skill, the skill of seeing the invisible and finding the hidden paths."');
