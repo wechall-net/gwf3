@@ -11,7 +11,7 @@ final class WeChall_API_Site extends GWF_Method
 		if (false === ($sitename = Common::getGet('sitename'))) {
 			die($this->showAllSites());
 		}
-		if ( (false === ($site = WC_Site::getByName($sitename))) && (false === ($site = WC_Site::getByClassName($sitename))) ) {
+		if ((false === ($site = WC_Site::getByName($sitename))) && (false === ($site = WC_Site::getByClassName($sitename)))) {
 			die($this->module->lang('err_site'));
 		}
 		die($this->showSite($site));

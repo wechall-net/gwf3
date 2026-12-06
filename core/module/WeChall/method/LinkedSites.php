@@ -173,7 +173,7 @@ final class WeChall_LinkedSites extends GWF_Method
 			return $this->module->error('err_already_linked', array($site->displayName()));
 		}
 
-		if ( (!$site->isUp()) )
+		if ((!$site->isUp()))
 		{
 			return $this->module->error('err_site_down', array($site->displayName()));
 		}

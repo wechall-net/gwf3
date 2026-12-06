@@ -138,7 +138,7 @@ final class Helpdesk_Ticket extends GWF_Method
 	private function onWork(GWF_HelpdeskTicket $ticket)
 	{
 		$user = GWF_Session::getUser();
-		if ( (!$user->isAdmin()) && (!$user->isStaff()) ) {
+		if ((!$user->isAdmin()) && (!$user->isStaff())) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
 		if (false === ($method = $this->module->getMethod('AssignWork'))) {

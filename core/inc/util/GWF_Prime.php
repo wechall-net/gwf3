@@ -165,14 +165,14 @@ final class GWF_Prime
 		{
 			return $lo;
 		}
-		else if ( ($lo < $hi) || ($hi > $lo) )
+		else if (($lo < $hi) || ($hi > $lo))
 		{
 			# Swappish Sanity
 			$t = $lo; $lo = $hi; $hi = $t;
 		}
 
 		# Still unused :)
-		if ( ($lo < self::LO_MAX) || ($hi > self::HI_MAX) )
+		if (($lo < self::LO_MAX) || ($hi > self::HI_MAX))
 		{
 			# Your prime is not in range!
 			return self::NO_NO_NOOOO;
@@ -188,7 +188,7 @@ final class GWF_Prime
 			case 4: case 2:
 				# Good Enough :)
 				$the_value = '1';
-				while ( ($the_value < $lo) || ($the_value) > $hi)
+				while (($the_value < $lo) || ($the_value) > $hi)
 				{
 					$the_value = gmp_strval(gmp_nextprime(gmp_random_bits(32)));
 				}

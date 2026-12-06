@@ -40,7 +40,7 @@ elseif (preg_match('#<strong>([^<]+)</strong><br>([^<]+)<p align="center">#', $r
 # <strong>Makke</strong><br>I am a Database<br>From <b>It's Binary, Baby!</b><center><a href="http://www.c64audio.com/productInfo.php?cat=BINBABE" target="_new" border="0"><img src="/images/albums/Makke_-_Its_Binary_Baby.jpg" border="0"></a></center>
 #<p align="center"><small>Requested by <b><i>gizmore</i></b> <br></small>
 elseif ((preg_match('#<strong>([^<]+)</strong><br>([^<]+)<br>#', $result, $matches))
-	 && (preg_match('#<small>Requested by <b><i>([^<]+)</i></b> <br></small>#', $result, $matches2)) )
+	 && (preg_match('#<small>Requested by <b><i>([^<]+)</i></b> <br></small>#', $result, $matches2)))
 {
 	$plugin->rply('np', array(
 		utf8_encode(html_entity_decode($matches[1], ENT_QUOTES)),

@@ -60,8 +60,8 @@ final class GWF_Session extends GDO
 	############
 	public static function start($blocking=true)
 	{
-		if ( (false === ($cookie = Common::getCookieString(GWF_SESS_NAME)))
-		  || (false === self::reload($cookie, $blocking)) )
+		if ((false === ($cookie = Common::getCookieString(GWF_SESS_NAME)))
+		  || (false === self::reload($cookie, $blocking)))
 		{
 			return self::create();
 		}
@@ -101,7 +101,7 @@ final class GWF_Session extends GDO
 
 		# Check UID
 		$user = $session->getVar('sess_user');
-		if ( ($user->getID() !== NULL) && ($user->getID() !== $split[1]) )
+		if (($user->getID() !== NULL) && ($user->getID() !== $split[1]))
 		{
 			return false;
 		}
@@ -121,7 +121,7 @@ final class GWF_Session extends GDO
 		}
 
 		# Lock the session if blocking.
-		if ( ($blocking) && (!$session->lock('GWF_SESS_'.$session->getVar('sess_id'))) )
+		if (($blocking) && (!$session->lock('GWF_SESS_'.$session->getVar('sess_id'))))
 		{
 			self::initFakeSession();
 			die('Your session is still executing another page. You may delete your cookie to create a new session.');
@@ -291,7 +291,7 @@ final class GWF_Session extends GDO
 		}
 
 		# Save new last url
-		if ( $store_last_url && (false === isset($_GET['ajax'])) )
+		if ($store_last_url && (false === isset($_GET['ajax'])))
 		{
 			$lasturl = self::getCurrentURL();
 			if (strlen($lasturl) < 256)

@@ -34,7 +34,7 @@ final class Module_Comments extends GWF_Module
 			return $this->lang('err_comments');
 		}
 
-		if ( ($check_enabled) && (!$comments->isEnabled()) )
+		if (($check_enabled) && (!$comments->isEnabled()))
 		{
 			return $this->lang('err_disabled');
 		}

@@ -61,7 +61,7 @@ final class GWF_LangTrans
 		return (is_array($back) && array_key_exists($key, $back))
 			? $this->replaceArgs($back[$key], $args)
 			# FIXME: htmlspecialchars could break something
-			: $back.'['.$key.']' . ( is_array($args) ? '('.htmlspecialchars(implode(',', $args)).')' : '' );
+			: $back.'['.$key.']' . (is_array($args) ? '('.htmlspecialchars(implode(',', $args)).')' : '');
 	}
 
 	/**

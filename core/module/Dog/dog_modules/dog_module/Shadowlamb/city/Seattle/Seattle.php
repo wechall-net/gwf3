@@ -18,7 +18,7 @@ final class Seattle extends SR_City
 
 	public function getRespawnLocation(SR_Player $player)
 	{
-		if ( ($player->getNuyen() > 100) && ($player->hasKnowledge('places', 'Seattle_Hotel')) )
+		if (($player->getNuyen() > 100) && ($player->hasKnowledge('places', 'Seattle_Hotel')))
 		{
 			return 'Seattle_Hotel';
 		}

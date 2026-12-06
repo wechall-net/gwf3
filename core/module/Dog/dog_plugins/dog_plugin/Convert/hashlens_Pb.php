@@ -8,7 +8,7 @@ $lang = array(
 );
 
 $plugin = Dog::getPlugin();
-if ( ('' === ($message = $plugin->msg())) || ($plugin->argc() !== 1) )
+if (('' === ($message = $plugin->msg())) || ($plugin->argc() !== 1))
 {
 	return $plugin->showHelp();
 }

@@ -76,7 +76,7 @@ final class GWF_ForumOptions extends GDO
 	 */
 	public static function getUserOptions($user, $return_guest=false)
 	{
-		if ( ($user === false) || ('0' === ($userid = $user->getID())) || (false === ($row = self::getUserOptionsByID($userid))) ) {
+		if (($user === false) || ('0' === ($userid = $user->getID())) || (false === ($row = self::getUserOptionsByID($userid)))) {
 			return $return_guest ? self::getGuestUserOptions() : false;
 		}
 		return $row;

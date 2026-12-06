@@ -70,7 +70,7 @@ final class Shadowcmd_goto extends Shadowcmd
 			}
 		}
 
-		if ( ($party->getAction() === SR_Party::ACTION_GOTO) && ($party->getTarget() === $tlc) )
+		if (($party->getAction() === SR_Party::ACTION_GOTO) && ($party->getTarget() === $tlc))
 		{
 			$player->msg('5127', array($tlc, $party->displayETA()));
 // 			$bot->reply(sprintf('You are already going to %s. ETA: %s.', $tlc, $party->displayETA()));

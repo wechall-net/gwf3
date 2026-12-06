@@ -497,7 +497,7 @@ final class GWF_InstallWizard
 		{
 			$module instanceof GWF_Module;
 			$name = $module->getName();
-			if ( (!isset($names[$name])) && (!$module->isCoreModule()) )
+			if ((!isset($names[$name])) && (!$module->isCoreModule()))
 			{
 				unset($modules[$id]);
 			}
@@ -543,7 +543,7 @@ final class GWF_InstallWizard
 
 		$back = self::wizard_h2('8');
 
-		if ( (false !== GWF_ModuleLoader::reinstallHTAccess()) && (false !== GWF_HTAccess::installCountryRewrites()) )
+		if ((false !== GWF_ModuleLoader::reinstallHTAccess()) && (false !== GWF_HTAccess::installCountryRewrites()))
 		{
 			return self::wizard_message('msg_htaccess').self::wizard_btn('9');
 		}

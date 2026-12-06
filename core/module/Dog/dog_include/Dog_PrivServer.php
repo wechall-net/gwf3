@@ -35,7 +35,7 @@ final class Dog_PrivServer extends GDO
 	public static function getPermbits(Dog_Server $server, Dog_User $user, $needlogin=true)
 	{
 		$bits = $user->isRegistered() ? Dog_IRCPriv::REGBIT : 0;
-		if ( ($needlogin) && (!$user->isLoggedIn()) )
+		if (($needlogin) && (!$user->isLoggedIn()))
 		{
 			return $bits;
 		}

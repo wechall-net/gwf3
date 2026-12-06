@@ -147,8 +147,8 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 
 	public function on_repo_purge_Pb()
 	{
-		if ( (!($repo = Dog_Repo::getByName($name))) ||
-		     (!($repo->canWrite(Dog::getUser()))) )
+		if ((!($repo = Dog_Repo::getByName($name))) ||
+		     (!($repo->canWrite(Dog::getUser()))))
 		{
 			return $this->error('err_repo');
 		}

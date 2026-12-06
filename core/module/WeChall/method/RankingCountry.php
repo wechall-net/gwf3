@@ -149,7 +149,7 @@ final class WeChall_RankingCountry extends GWF_Method
 	private function getSinglePageRank($cid, $ipp, $user)
 	{
 		# Guest or not your country
-		if ( ($user === false) || ($user->getCountryID() !== $cid) )
+		if (($user === false) || ($user->getCountryID() !== $cid))
 		{
 			return array(Common::getGet('page', 1), 1);
 		}

@@ -12,7 +12,7 @@ final class Shadowcmd_sets extends Shadowcmd
 			$args = array(1);
 		}
 
-		if ( (count($args) === 1) && (Common::isNumeric($args[0])) )
+		if ((count($args) === 1) && (Common::isNumeric($args[0])))
 		{
 			return self::displaySets($player, (int)$args[0]);
 		}
@@ -31,7 +31,7 @@ final class Shadowcmd_sets extends Shadowcmd
 		$nItems = count($sets);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
-		if ( ($page < 1) || ($page > $nPages) )
+		if (($page < 1) || ($page > $nPages))
 		{
 			return $player->msg('1009');
 		}
@@ -52,7 +52,7 @@ final class Shadowcmd_sets extends Shadowcmd
 
 	private static function displaySet(SR_Player $player, $substr)
 	{
-		if ( (false === ($set = SR_SetItems::getSetByName($substr)))
+		if ((false === ($set = SR_SetItems::getSetByName($substr)))
 		   && (false === ($set = SR_SetItems::getSetForItem($substr)))
 		)
 		{

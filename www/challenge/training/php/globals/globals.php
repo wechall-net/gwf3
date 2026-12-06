@@ -14,7 +14,7 @@ GWF_Debug::setMailOnError(false);
 foreach ($_GET as $k => $v) { $$k = $v; }
 
 # Send request?
-if (isset($_POST['password']) && isset($_POST['username']) && is_string($_POST['password']) && is_string($_POST['username']) )
+if (isset($_POST['password']) && isset($_POST['username']) && is_string($_POST['password']) && is_string($_POST['username']))
 {
 	$uname = GDO::escape($_POST['username']);
 	$pass = md5($_POST['password']);

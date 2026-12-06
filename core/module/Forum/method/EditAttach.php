@@ -86,7 +86,7 @@ final class Forum_EditAttach extends GWF_Method
 		$prepend = '';
 
 		# Re-Upload
-		if ( (false !== ($file = $form->getVar('file'))) & ($file['size'] !== 0) )
+		if ((false !== ($file = $form->getVar('file'))) & ($file['size'] !== 0))
 		{
 			if (false !== ($error = $this->unReUpload($file, $this->attach))) {
 				return $error;

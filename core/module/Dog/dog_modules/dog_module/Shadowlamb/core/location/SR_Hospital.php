@@ -248,7 +248,7 @@ abstract class SR_Hospital extends SR_Store
 			$price = $this->getKnowledgePrice($field);
 			$section = 'knowledge';
 		}
-		elseif ( ($field === 'male') || ($field === 'female') )
+		elseif (($field === 'male') || ($field === 'female'))
 		{
 			$price = $this->getGenderPrice($field);
 			$section = 'gender';
@@ -412,7 +412,7 @@ abstract class SR_Hospital extends SR_Store
 	private function getSectionFromNumber($index)
 	{
 		$index = (int)$index;
-		if ( ($index < 1) || ($index > count(self::$SECTIONS)) )
+		if (($index < 1) || ($index > count(self::$SECTIONS)))
 		{
 			return false;
 		}

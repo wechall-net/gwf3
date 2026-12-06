@@ -177,9 +177,9 @@ abstract class Dog_Module
 		foreach ($this->getTriggers() as $trigger => $func)
 		{
 			$privabc = $this->cutPrivABC($func);
-			if  ( (Dog::hasPermission($serv, $chan, $user, $privabc[0], $privabc[1]))
+			if  ((Dog::hasPermission($serv, $chan, $user, $privabc[0], $privabc[1]))
 					&&($this->isEnabled($serv, $chan))
-					&&($this->isTriggerEnabled($serv, $chan, $trigger)) )
+					&&($this->isTriggerEnabled($serv, $chan, $trigger)))
 			{
 				if (!in_array($trigger, $back))
 				{
@@ -217,8 +217,8 @@ abstract class Dog_Module
 		foreach (self::$MODULES as $module)
 		{
 			$module instanceof Dog_Module;
-			if (  (!strcasecmp($module->getName(), $mod_name))
-				||(!strcasecmp($module->displayName(), $mod_name)) )
+			if ((!strcasecmp($module->getName(), $mod_name))
+				||(!strcasecmp($module->displayName(), $mod_name)))
 			{
 				return $module;
 			}
@@ -274,9 +274,9 @@ abstract class Dog_Module
 		$mod = $this->getName();
 		$sid = $server->getID();
 
-		if  (  (!$this->isEnabled($server, $channel))
+		if  ((!$this->isEnabled($server, $channel))
 				|| Dog_Conf_Mod_Serv::isTriggerDisabled($mod, $sid, $trigger, '0')
-				|| ( ($channel !== false) && Dog_Conf_Mod_Chan::isTriggerDisabled($mod, $channel->getID(), $trigger, $this->getDefDis($trigger))) )
+				|| (($channel !== false) && Dog_Conf_Mod_Chan::isTriggerDisabled($mod, $channel->getID(), $trigger, $this->getDefDis($trigger))))
 		{
 			return false;
 		}

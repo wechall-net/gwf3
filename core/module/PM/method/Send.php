@@ -69,7 +69,7 @@ final class PM_Send extends GWF_Method
 
 		if (false !== ($uname = Common::getGet('to')))
 		{
-			if ( (false === ($this->rec = GWF_User::getByName($uname))) || ($this->rec->isDeleted()))
+			if ((false === ($this->rec = GWF_User::getByName($uname))) || ($this->rec->isDeleted()))
 			{
 				return GWF_HTML::err('ERR_UNKNOWN_USER');
 			}
@@ -141,7 +141,7 @@ final class PM_Send extends GWF_Method
 	private $rec = false;
 	private function create()
 	{
-		if ( (false === ($this->rec = GWF_User::getByName(Common::getPost('username')))) && (false === ($this->rec = GWF_User::getByName(Common::getPost('username_sel')))) ) {
+		if ((false === ($this->rec = GWF_User::getByName(Common::getPost('username')))) && (false === ($this->rec = GWF_User::getByName(Common::getPost('username_sel'))))) {
 			return GWF_HTML::err('ERR_UNKNOWN_USER').$this->module->requestMethodB('Overview');
 		}
 		GWF_Website::redirect(GWF_WEB_ROOT.'pm/send/to/'.$this->rec->urlencode('user_name'));

@@ -47,7 +47,7 @@ final class News_ShowComments extends GWF_Method
 
 		$where = "cmt_cid={$cid}";
 
-		if ( GWF_User::isInGroupS('moderator') )
+		if (GWF_User::isInGroupS('moderator'))
 		{
 			$flag_mask = GWF_Comment::DELETED;
 			$wanted_flags = 0;

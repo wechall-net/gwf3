@@ -33,7 +33,7 @@ foreach ($tVars['data'] as $row)
 	echo GWF_Table::rowStart();
 	echo sprintf('<td>%s</td>', $row->getSite()->displayName()).PHP_EOL;
 	echo sprintf('<td class="gwf_num">%s</td>', $row->displayPercent());
-	echo sprintf('<td class="gwf_date">%s</td>', ($priv === true ? $unknown : $row->displayDate()) );
+	echo sprintf('<td class="gwf_date">%s</td>', ($priv === true ? $unknown : $row->displayDate()));
 	echo sprintf('<td>%s</td>', $row->displayComment());
 	echo GWF_Table::rowEnd();
 }

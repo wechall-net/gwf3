@@ -221,7 +221,7 @@ final class SR_Party extends GDO
 	public function getLocation($action=NULL)
 	{
 		$a = $this->getAction();
-		if ( ($action !== NULL) && ($action !== $a) )
+		if (($action !== NULL) && ($action !== $a))
 		{
 			return false;
 		}
@@ -366,16 +366,16 @@ final class SR_Party extends GDO
 		}
 
 		# Event stuff
-		if ( ($with_events) && ($this->isHuman()) )
+		if (($with_events) && ($this->isHuman()))
 		{
 			# Announce reaching a location.
-			if ( ($action === self::ACTION_INSIDE) || ($action === self::ACTION_OUTSIDE) )
+			if (($action === self::ACTION_INSIDE) || ($action === self::ACTION_OUTSIDE))
 			{
 				$this->onPartyArrived($old_action);
 			}
 
 			# Announce leaving a location.
-			if ( ($old_action === self::ACTION_INSIDE) || ($old_action === self::ACTION_OUTSIDE) )
+			if (($old_action === self::ACTION_INSIDE) || ($old_action === self::ACTION_OUTSIDE))
 			{
 				$this->onPartyLeft($old_location, $old_action);
 			}
@@ -398,7 +398,7 @@ final class SR_Party extends GDO
 			$this->sendCommandDiffs($old_cmds, $new_cmds);
 
 			# Auto Look
-			if ( ($action === self::ACTION_INSIDE) || ($action === self::ACTION_OUTSIDE) )
+			if (($action === self::ACTION_INSIDE) || ($action === self::ACTION_OUTSIDE))
 			{
 				$this->sendAutoLook();
 			}
@@ -462,7 +462,7 @@ final class SR_Party extends GDO
 		foreach ($this->members as $member)
 		{
 			$member instanceof SR_Player;
-			if ($member->isHuman() && (!$member->isOptionEnabled(SR_Player::NO_AUTO_LOOK)) )
+			if ($member->isHuman() && (!$member->isOptionEnabled(SR_Player::NO_AUTO_LOOK)))
 			{
 				Shadowcmd_look::executeLook($member, false);
 			}
@@ -502,7 +502,7 @@ final class SR_Party extends GDO
 	 */
 	public function onPartyLeft($old_location, $old_action='delete')
 	{
-		if ( ($old_location !== false) && (!$this->isSleeping()) )
+		if (($old_location !== false) && (!$this->isSleeping()))
 		{
 			$old_location->onLeaveLocation($this);
 			if ($old_action === self::ACTION_INSIDE)
@@ -535,7 +535,7 @@ final class SR_Party extends GDO
 		{
 			$p instanceof SR_Party;
 
-			if ( ($p->getID() === $this->getID()) || (!in_array($p->getAction(), $actions, true)) || ($p->getLocation() !== $loc) )
+			if (($p->getID() === $this->getID()) || (!in_array($p->getAction(), $actions, true)) || ($p->getLocation() !== $loc))
 			{
 				continue;
 			}
@@ -591,7 +591,7 @@ final class SR_Party extends GDO
 
 		# Auto Look
 		$action = $this->getAction();
-		if ( ($action === self::ACTION_INSIDE) || ($action === self::ACTION_OUTSIDE) )
+		if (($action === self::ACTION_INSIDE) || ($action === self::ACTION_OUTSIDE))
 		{
 			$this->sendAutoLook();
 		}
@@ -701,7 +701,7 @@ final class SR_Party extends GDO
 
 			if ($this->getMemberCount() === 0)
 			{
-				if ( $this->isFighting() )
+				if ($this->isFighting())
 				{
 					$this->getEnemyParty()->onFightDone();
 				}
@@ -1585,7 +1585,7 @@ final class SR_Party extends GDO
 		foreach ($this->members as $player)
 		{
 			$player instanceof SR_Player;
-			if ( (!$player->hasFullHPMP()) || ($player->isSleepy()) )
+			if ((!$player->hasFullHPMP()) || ($player->isSleepy()))
 			{
 				return true;
 			}
@@ -1649,14 +1649,14 @@ final class SR_Party extends GDO
 				$player instanceof SR_Player;
 
 				# Make sure player hasn't left because of something like #cast bunny.
-				if ( $player->getParty() !== $this )
+				if ($player->getParty() !== $this)
 				{
 					continue;
 				}
 
 				Shadowcmd::$CURRENT_PLAYER = $player;
 
-				if ( $player->combatTimer() )
+				if ($player->combatTimer())
 				{
 					# No more enemies! \o/
 					break;
@@ -1950,7 +1950,7 @@ final class SR_Party extends GDO
 		 * second fastest etc.
 		 */
 		$critical = -1;
-		while ( $mc > 0 )
+		while ($mc > 0)
 		{
 			$mc -= $mounts[++$critical]->getMountPassengers();
 		}

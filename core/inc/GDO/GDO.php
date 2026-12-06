@@ -253,7 +253,7 @@ abstract class GDO
 // 			$this->auto_col = false;
 			foreach ($this->getColumnDefcache() as $c => $d)
 			{
-				if ( ($d[0]&self::AUTO_INCREMENT) === self::AUTO_INCREMENT)
+				if (($d[0]&self::AUTO_INCREMENT) === self::AUTO_INCREMENT)
 				{
 					return $c; #$this->auto_col = $c;
 // 					break;
@@ -272,7 +272,7 @@ abstract class GDO
 			$back = array();
 			foreach ($this->getColumnDefcache() as $c => $d)
 			{
-				if ( ($d[0]&self::PRIMARY_KEY) === self::PRIMARY_KEY)
+				if (($d[0]&self::PRIMARY_KEY) === self::PRIMARY_KEY)
 				{
 // 					$this->primary_keys[] = $c;
 					$back[] = $c;
@@ -313,7 +313,7 @@ abstract class GDO
 	{
 		$db = self::$CURRENT_DB;
 		$tablename = $this->getTableName();
-		if ( ($drop) && (false === $db->dropTable($tablename)) )
+		if (($drop) && (false === $db->dropTable($tablename)))
 		{
 			return false;
 		}
@@ -397,7 +397,7 @@ abstract class GDO
 
 	public function getWhitelistedBy($by, $default=false, $nested=true, array &$whitelist=NULL)
 	{
-		if ( ($whitelist !== NULL) && (self::getWhitelistedByS($by, $whitelist, 0) !== 0) )
+		if (($whitelist !== NULL) && (self::getWhitelistedByS($by, $whitelist, 0) !== 0))
 		{
 			return $by;
 		}
@@ -410,7 +410,7 @@ abstract class GDO
 			{
 				return $by;
 			}
-			elseif ( ($nested === true) && ( (($d[0] & self::OBJECT) === self::OBJECT) || (($d[0] & self::JOIN) === self::JOIN) ) )
+			elseif (($nested === true) && ((($d[0] & self::OBJECT) === self::OBJECT) || (($d[0] & self::JOIN) === self::JOIN)))
 			{
 				if (false !== self::table($d[2][0])->getWhitelistedBy($byp))
 				{
@@ -966,7 +966,7 @@ abstract class GDO
 	{
 		$values = func_get_args();
 		$keys = $this->getPrimaryKeys();
-		if ( (count($keys) !== count($values)) || (count($keys) < 1) )
+		if ((count($keys) !== count($values)) || (count($keys) < 1))
 		{
 			return false;
 		}
@@ -1001,7 +1001,7 @@ abstract class GDO
 		$joins = array();
 		foreach ($this->getColumnDefcache() as $c => $d)
 		{
-			if ( ($d[0]&self::OBJECT) === self::OBJECT )
+			if (($d[0]&self::OBJECT) === self::OBJECT)
 			{
 				$joins[] = $c;
 			}

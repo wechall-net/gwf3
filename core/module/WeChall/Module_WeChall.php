@@ -744,7 +744,7 @@ final class Module_WeChall extends GWF_Module
 			return false;
 		}
 
-		if ( (isset($data['WC_NO_XSS_PASS'])) && ($override_pass === $data['WC_NO_XSS_PASS']) ) {
+		if ((isset($data['WC_NO_XSS_PASS'])) && ($override_pass === $data['WC_NO_XSS_PASS'])) {
 			return false;
 		}
 

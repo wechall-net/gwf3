@@ -12,7 +12,7 @@ final class Shadowcmd_say extends Shadowcmd
 		$ep = $p->getEnemyParty();
 		$pname = $player->getName();
 
-		if ($p->isTalking() && ($ep !== false) )
+		if ($p->isTalking() && ($ep !== false))
 		{
 			$p->ntice('5085', array($pname, $message));
 			$ep->ntice('5085', array($pname, $message));

@@ -32,7 +32,7 @@ abstract class SR_Alchemist extends SR_Store
 		$recipes = $this->getRecipesB($player);
 		if (Common::isNumeric($arg))
 		{
-			if ( ($arg > 0) && ($arg <= count($recipes)) )
+			if (($arg > 0) && ($arg <= count($recipes)))
 			{
 				return $recipes[$arg-1];
 			}

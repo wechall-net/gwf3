@@ -143,7 +143,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 		foreach ($this->getNPCQuests($player) as $name)
 		{
 			$quest = SR_Quest::getQuest($player, $name);
-			if  ( (!$quest->isDone($player)) && (!$quest->isFailed($player)) && (!$quest->isDeclined($player)) )
+			if  ((!$quest->isDone($player)) && (!$quest->isFailed($player)) && (!$quest->isDeclined($player)))
 			{
 				return $quest;
 			}
@@ -248,7 +248,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 
 			default:
 
-				if ( (true === in_array($word, $q->getQuestTriggers(), true)) || ($word === $q->getTrigger()) )
+				if ((true === in_array($word, $q->getQuestTriggers(), true)) || ($word === $q->getTrigger()))
 				{
 					if ($has === true)
 					{

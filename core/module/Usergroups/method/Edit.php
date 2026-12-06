@@ -30,7 +30,7 @@ final class Usergroups_Edit extends GWF_Method
 
 		$ugo = $user->getUserGroupOptions($group->getID());
 //		var_dump($ugo);
-		if ( ($ugo&(GWF_UserGroup::LEADER|GWF_UserGroup::CO_LEADER)) === 0 ) {
+		if (($ugo&(GWF_UserGroup::LEADER|GWF_UserGroup::CO_LEADER)) === 0) {
 			return $this->module->error('err_unk_group');
 		}
 

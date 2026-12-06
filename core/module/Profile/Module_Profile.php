@@ -35,7 +35,7 @@ final class Module_Profile extends GWF_Module
 		$level = GWF_User::getStaticOrGuest()->getLevel();
 		$minpnts = $this->cfgMinPntPOIsAdd();
 		$allowed = 0;
-		if ( ($level >= $minpnts) && (0 < ($ppp = $this->cfgPntPOIs())) )
+		if (($level >= $minpnts) && (0 < ($ppp = $this->cfgPntPOIs())))
 		{
 			$level -= $minpnts;
 			$allowed = intval($level/$ppp);

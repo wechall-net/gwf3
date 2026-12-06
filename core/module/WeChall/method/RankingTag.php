@@ -77,7 +77,7 @@ final class WeChall_RankingTag extends GWF_Method
 
 	private function getPageNum($ipp, $bit)
 	{
-		if ( (false !== ($user = GWF_Session::getUser())) && (!$user->isWebspider()) && !$user->isOptionEnabled(0x10000000)) {
+		if ((false !== ($user = GWF_Session::getUser())) && (!$user->isWebspider()) && !$user->isOptionEnabled(0x10000000)) {
 			if (false !== ($page = Common::getGet('page'))) {
 				$hlrank = (($page-1)*$ipp) + 1;
 			}

@@ -20,7 +20,7 @@ echo GWF_Box::box($chall->lang('info', array($code, $a2, $a3, $a4, $a5)), $chall
 
 $which = Common::getGetString('which', '');
 
-if ( (strpos($which, '/') !== false) )
+if ((strpos($which, '/') !== false))
 {
 	echo GWF_HTML::error('PHP 0817', $chall->lang('err_security'));
 }

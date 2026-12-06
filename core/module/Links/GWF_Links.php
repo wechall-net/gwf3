@@ -464,7 +464,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 	{
 		if (is_object($user) && $this->hasRead($user))
 		{
-			return $this->saveVar('link_readby', str_replace(sprintf(':%s:', $user->getVar('user_id')), ':', $this->getVar('link_readby')) );
+			return $this->saveVar('link_readby', str_replace(sprintf(':%s:', $user->getVar('user_id')), ':', $this->getVar('link_readby')));
 		}
 		return true;
 	}

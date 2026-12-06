@@ -173,7 +173,7 @@ final class Shadowcmd_quests extends Shadowcmd
 
 			$i++;
 
-			if ( ($city !== false) && ($city !== $quest->getCityName()) )
+			if (($city !== false) && ($city !== $quest->getCityName()))
 			{
 				continue;
 			}
@@ -199,14 +199,14 @@ final class Shadowcmd_quests extends Shadowcmd
 		{
 			return $player->msg($errcode); # There are no quests here.
 		}
-		if ( (count($quests) === 1) && ($player->getLangISO() !== 'bot') )
+		if ((count($quests) === 1) && ($player->getLangISO() !== 'bot'))
 		{
 			$id = key($quests);
 			return self::onDisplayQuest($player, $quests[$id], $id);
 		}
 		else
 		{
-			if ( ($page < 1) || ($page > $nPages) )
+			if (($page < 1) || ($page > $nPages))
 			{
 				return $player->message(Shadowrun4::lang($errcode));
 			}
@@ -237,7 +237,7 @@ final class Shadowcmd_quests extends Shadowcmd
 	private static function onDisplayQuestByNum(SR_Player $player, array $quests, array $args)
 	{
 		$id = (int)$args[0];
-		if ( ($id < 1) || ($id > count($quests)) )
+		if (($id < 1) || ($id > count($quests)))
 		{
 			$player->msg('1010');
 // 			$player->message(sprintf('Unknown quest ID'));
@@ -256,7 +256,7 @@ final class Shadowcmd_quests extends Shadowcmd
 		{
 			$quest instanceof SR_Quest;
 
-			if ( ($quest->isAccepted($player)) || ($quest->isDone($player)) || ($quest->isDeclined($player)) )
+			if (($quest->isAccepted($player)) || ($quest->isDone($player)) || ($quest->isDeclined($player)))
 			{
 				if (stripos($quest->getQuestName(), $args[0]) !== false)
 				{

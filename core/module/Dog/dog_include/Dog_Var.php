@@ -174,7 +174,7 @@ final class Dog_Var
 				return $back;
 			}
 
-			if ( ('' !== ($e1 = $csv[$i++])) || ('' !== ($e1 = $csv[$i++])) )
+			if (('' !== ($e1 = $csv[$i++])) || ('' !== ($e1 = $csv[$i++])))
 			{
 				Dog_Log::critical('Invalid ####conf format. There have to be three consecutive comma to separate vars.');
 				return $back;
@@ -258,8 +258,8 @@ final class Dog_Var
 		foreach ($vars as $var)
 		{
 			$var instanceof Dog_Var;
-			if  ( (!strcasecmp($varname, $var->getName()))
-				&&($var->inScope($scope)) )
+			if  ((!strcasecmp($varname, $var->getName()))
+				&&($var->inScope($scope)))
 			{
 				return $var;
 			}

@@ -95,7 +95,7 @@ function math_pyramid_check(WC_Challenge $chall, $formula, $maxlen, $precision=4
 	}
 
 	require_once GWF_CORE_PATH.'module/WeChall/WC_MathChall.php';
-	if ( ($chall->getID() > 0) && ($correct === count($tests)) ) {
+	if (($chall->getID() > 0) && ($correct === count($tests))) {
 		if (false === WC_MathChall::insertSolution($chall->getID(), GWF_Session::getUserID(), $formula)) {
 			$back .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		} else {
@@ -110,7 +110,7 @@ function math_pyramid_check(WC_Challenge $chall, $formula, $maxlen, $precision=4
 
 	echo $back;
 
-	if ( ($correct === count($tests)) && ($len <= $maxlen) ) {
+	if (($correct === count($tests)) && ($len <= $maxlen)) {
 		if ($len < $maxlen) {
 			echo GWF_HTML::message('Math Pyramid', $chall->lang('msg_new_record', array($len, $maxlen)), false);
 			GWF_Settings::setSetting('WC_MATH_PYRAMID', $len);

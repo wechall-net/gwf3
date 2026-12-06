@@ -75,7 +75,7 @@ final class Paypal_Util
 			$keyval = substr($nvpstr,$initial,$keypos);
 			$valval = substr($nvpstr,$keypos+1,$valuepos-$keypos-1);
 			//decoding the respose
-			$nvpArray[urldecode($keyval)] = urldecode( $valval);
+			$nvpArray[urldecode($keyval)] = urldecode($valval);
 			$nvpstr = substr($nvpstr,$valuepos+1,strlen($nvpstr));
 	     }
 

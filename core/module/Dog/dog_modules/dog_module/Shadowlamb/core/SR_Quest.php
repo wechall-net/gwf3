@@ -223,22 +223,22 @@ class SR_Quest extends GDO
 
 	public function getStatusString(SR_Player $player)
 	{
-		if ( $this->isDone($player) )
+		if ($this->isDone($player))
 		{
 			return Shadowrun4::lang('qu_done');
 // 			return 'done';
-		} else if ( $this->isAccepted($player) )
+		} else if ($this->isAccepted($player))
 		{
 			return Shadowrun4::lang('qu_open');
-		} else if ( $this->isDeclined($player) )
+		} else if ($this->isDeclined($player))
 		{
 			return Shadowrun4::lang('qu_deny');
 // 			return 'deny';
-		} else if ( $this->isFailed($player) )
+		} else if ($this->isFailed($player))
 		{
 			return Shadowrun4::lang('qu_abort');
 // 			return 'fail';
-		} else if ( $this->isAborted($player) )
+		} else if ($this->isAborted($player))
 		{
 			return Shadowrun4::lang('qu_fail');
 // 			return 'abort';
@@ -404,12 +404,12 @@ class SR_Quest extends GDO
 	public static function optionsToString($opts)
 	{
 		$a = array();
-		if ( $opts & self::ACCEPTED ) { $a[] = 'ACCEPTED'; }
-		if ( $opts & self::REJECTED ) { $a[] = 'REJECTED'; }
-		if ( $opts & self::DONE ) { $a[] = 'DONE'; }
-		if ( $opts & self::FAILED ) { $a[] = 'FAILED'; }
-		if ( $opts & self::ABORTED ) { $a[] = 'ABORTED'; }
-		if ( $opts & self::PARTY_QUEST ) { $a[] = 'PARTY_QUEST'; }
+		if ($opts & self::ACCEPTED) { $a[] = 'ACCEPTED'; }
+		if ($opts & self::REJECTED) { $a[] = 'REJECTED'; }
+		if ($opts & self::DONE) { $a[] = 'DONE'; }
+		if ($opts & self::FAILED) { $a[] = 'FAILED'; }
+		if ($opts & self::ABORTED) { $a[] = 'ABORTED'; }
+		if ($opts & self::PARTY_QUEST) { $a[] = 'PARTY_QUEST'; }
 		return implode('|',$a);
 	}
 

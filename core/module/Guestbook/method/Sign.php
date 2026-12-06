@@ -160,7 +160,7 @@ final class Guestbook_Sign extends GWF_Method
 		$mail->setSender(GWF_BOT_EMAIL);
 
 		$owner = $gb->getUser();
-		if ( ($owner===false) || ('' === ($rec = $owner->getValidMail())) ) {
+		if (($owner===false) || ('' === ($rec = $owner->getValidMail()))) {
 			$rec = GWF_ADMIN_EMAIL;
 			$cc = GWF_STAFF_EMAILS;
 			$recname = 'Staff';
@@ -194,7 +194,7 @@ final class Guestbook_Sign extends GWF_Method
 		$mail->setSender(GWF_BOT_EMAIL);
 
 		$owner = $gb->getUser();
-		if ( ($owner===false) || ('' === ($rec = $owner->getValidMail())) ) {
+		if (($owner===false) || ('' === ($rec = $owner->getValidMail()))) {
 			$rec = GWF_ADMIN_EMAIL;
 			$cc = GWF_STAFF_EMAILS;
 			$recname = 'Staff';

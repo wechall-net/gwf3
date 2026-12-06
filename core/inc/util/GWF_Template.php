@@ -156,11 +156,11 @@ final class GWF_Template
 	public static function getPathSmarty($path)
 	{
 		$smarty = self::getSmarty();
-		if(true === $smarty->templateExists( $path1 = str_replace('%DESIGN%', self::getDesign(), $path) ))
+		if(true === $smarty->templateExists($path1 = str_replace('%DESIGN%', self::getDesign(), $path)))
 		{
 			return $path1;
 		}
-		elseif(true === $smarty->templateExists( $path1 = str_replace('%DESIGN%', 'default', $path) ))
+		elseif(true === $smarty->templateExists($path1 = str_replace('%DESIGN%', 'default', $path)))
 		{
 			return $path1;
 		}

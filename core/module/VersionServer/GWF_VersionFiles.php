@@ -144,7 +144,7 @@ final class GWF_VersionFiles extends GDO
 		return true;
 	}
 
-	public static function hash( $string)
+	public static function hash($string)
 	{
 		return
 			substr(GWF_Password::md5($string), 0, 16).

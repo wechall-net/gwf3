@@ -71,7 +71,7 @@ final class Vegas_Citizen extends SR_HireNPC
 				{
 					$this->rply('two_hirelings');
 				}
-				elseif ( ($this->hasTemp($key))  || (rand(0, 32)>($ch+$re)) )
+				elseif (($this->hasTemp($key))  || (rand(0, 32)>($ch+$re)))
 				{
 					$this->rply('not_skilled');
 					$this->setTemp($key, 1);

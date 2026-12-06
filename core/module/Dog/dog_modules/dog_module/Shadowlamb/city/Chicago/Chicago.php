@@ -31,7 +31,7 @@ final class Chicago extends SR_City
 
 	public function getRespawnLocation(SR_Player $player)
 	{
-		if ( ($player->getNuyen() > 300) && ($player->hasKnowledge('places', 'Chicago_Hotel')) )
+		if (($player->getNuyen() > 300) && ($player->hasKnowledge('places', 'Chicago_Hotel')))
 		{
 			return 'Chicago_Hotel';
 		}

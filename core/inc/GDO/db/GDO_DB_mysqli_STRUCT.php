@@ -53,7 +53,7 @@ final class GDO_DB_mysqli_STRUCT
 			{
 				$pks[] = "`{$c}`";
 			}
-			elseif ( ($d[0] & GDO::AUTO_INCREMENT) === GDO::AUTO_INCREMENT )
+			elseif (($d[0] & GDO::AUTO_INCREMENT) === GDO::AUTO_INCREMENT)
 			{
 				$have_auto = true;
 				$pks[] = "`{$c}`";
@@ -90,7 +90,7 @@ final class GDO_DB_mysqli_STRUCT
 		$unique = $type & GDO::UNIQUE ? ' UNIQUE' : '';
 		$unsigned = '';
 		$charset = '';
-		$default = self::getDefaultDefine( (isset($define[1]) ? $define[1] : true) );
+		$default = self::getDefaultDefine((isset($define[1]) ? $define[1] : true));
 
 		if ($type & GDO::INT)
 		{
@@ -105,7 +105,7 @@ final class GDO_DB_mysqli_STRUCT
 			}
 			$def = self::getDecimalDefine($define[2]);
 		}
-		elseif ( ($type & GDO::CHAR) || ($type & GDO::VARCHAR) )
+		elseif (($type & GDO::CHAR) || ($type & GDO::VARCHAR))
 		{
 			if (!isset($define[2]) || $define[2] < 1)
 			{
@@ -128,7 +128,7 @@ final class GDO_DB_mysqli_STRUCT
 		}
 		elseif ($type&GDO::TEXT)
 		{
-			if ( (false === ($charset = self::getCharsetDefine($type))) )
+			if ((false === ($charset = self::getCharsetDefine($type))))
 			{
 				die(sprintf(__FILE__.' : Table `%s` has no charset for column `%s`', $tablename, $columname).PHP_EOL);
 			}

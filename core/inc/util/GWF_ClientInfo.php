@@ -146,11 +146,11 @@ final class GWF_ClientInfo
 	public static function getDetails($string, array $context, $default='unknown')
 	{
 		# string could be false
-		if( !$string ) return $default;
+		if(!$string) return $default;
 
 		foreach($context as $substr)
 		{
-			if(stristr( strtolower($string), strtolower($substr) ))
+			if(stristr(strtolower($string), strtolower($substr)))
 			{
 				return $substr;
 			}
@@ -235,11 +235,11 @@ final class GWF_ClientInfo
 	public static function image($name, $path='client/', $check=true)
 	{
 		$path = sprintf('img/%s/%s.png', GWF_ICON_SET, $path . self::validateImgPath($name));
-		return ( !$check || is_file(GWF_WWW_PATH.$path) ) ? sprintf('<img src="%s" title="%s" alt="%s" class="gwf_icon">', GWF_WEB_ROOT.$path, self::lang($name), self::lang($name)) : '';
+		return (!$check || is_file(GWF_WWW_PATH.$path)) ? sprintf('<img src="%s" title="%s" alt="%s" class="gwf_icon">', GWF_WEB_ROOT.$path, self::lang($name), self::lang($name)) : '';
 	}
-	public static function imgBrowser($path='client/') { return self::image( self::getBrowser(), $path ); }
-	public static function imgOperatingSystem($path='client/') { return self::image( self::getOperatingSystem(), $path ); }
-	public static function imgProvider($path='client/') { return self::image( self::getProvider(), $path ); }
+	public static function imgBrowser($path='client/') { return self::image(self::getBrowser(), $path); }
+	public static function imgOperatingSystem($path='client/') { return self::image(self::getOperatingSystem(), $path); }
+	public static function imgProvider($path='client/') { return self::image(self::getProvider(), $path); }
 	public static function imgCountry() { return GWF_Country::displayFlagS(self::getCountryID()); }
 	public static function imgCountryByIP() { return GWF_Country::displayFlagS(self::getCountryIDbyIP()); }
 

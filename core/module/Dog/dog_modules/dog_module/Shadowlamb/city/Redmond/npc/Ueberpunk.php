@@ -42,7 +42,7 @@ final class Redmond_Ueberpunk extends SR_NPC
 
 		# Free head
 		$quest = SR_Quest::getQuest($player, 'Redmond_Ueberpunk');
-		if ( ($quest->isInQuest($player)) && (false === $player->getInvItemByName('UeberpunkHead')) )
+		if (($quest->isInQuest($player)) && (false === $player->getInvItemByName('UeberpunkHead')))
 		{
 			$back[] = 'UeberpunkHead';
 		}

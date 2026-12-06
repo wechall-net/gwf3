@@ -175,7 +175,7 @@ class GWF3
 
 		if (true === defined('GWF_WEBSITE_DOWN'))
 		{
-			die( $this->onDisplayPage(GWF_WEBSITE_DOWN) );
+			die($this->onDisplayPage(GWF_WEBSITE_DOWN));
 		}
 
 		return $this;
@@ -203,7 +203,7 @@ class GWF3
 			$this->onSessionCommit(self::getConfig('store_last_url'));
 		}
 
-		if ( self::getConfig('load_module') && self::$MODULE && self::$MODULE->isEnabled() )
+		if (self::getConfig('load_module') && self::$MODULE && self::$MODULE->isEnabled())
 		{
 			$db = gdo_db();
 			GWF_CachedCounter::persist();

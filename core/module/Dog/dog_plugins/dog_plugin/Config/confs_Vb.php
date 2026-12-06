@@ -20,8 +20,8 @@ if ($argc === 1)
 		echo 'AAA';
 		$plug->showConfigVarNames('s');
 	}
-	if (  (false !== ($mod = Dog_Module::getModuleWithPermsByTrigger($serv, $chan, $user, $name)))
-		||(false !== ($mod = Dog_Module::getByName($name))) )
+	if ((false !== ($mod = Dog_Module::getModuleWithPermsByTrigger($serv, $chan, $user, $name)))
+		||(false !== ($mod = Dog_Module::getByName($name))))
 	{
 		$mod->showConfigVarNames('s');
 	}
@@ -33,8 +33,8 @@ elseif ($argc === 2)
 	{
 		$plug->showConfigVar('s', $argv[1]);
 	}
-	if (  (false !== ($mod = Dog_Module::getModuleWithPermsByTrigger($serv, $chan, $user, $name)))
-			||(false !== ($mod = Dog_Module::getByName($name))) )
+	if ((false !== ($mod = Dog_Module::getModuleWithPermsByTrigger($serv, $chan, $user, $name)))
+			||(false !== ($mod = Dog_Module::getByName($name))))
 	{
 		$mod->showConfigVar('s', $argv[1]);
 	}
@@ -46,8 +46,8 @@ elseif ($argc === 3)
 	{
 		$plug->setConfigVar('s', $argv[1], $argv[2]);
 	}
-	if (  (false !== ($mod = Dog_Module::getModuleWithPermsByTrigger($serv, $chan, $user, $name)))
-			||(false !== ($mod = Dog_Module::getByName($name))) )
+	if ((false !== ($mod = Dog_Module::getModuleWithPermsByTrigger($serv, $chan, $user, $name)))
+			||(false !== ($mod = Dog_Module::getByName($name))))
 	{
 		$mod->setConfigVar('s', $argv[1], $argv[2]);
 	}

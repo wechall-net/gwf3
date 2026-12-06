@@ -88,7 +88,7 @@ final class PageBuilder_Search extends GWF_Method
 // 				echo "$pagelang<br/>";
 
 				# English 2nd choice
-				if ( ($pagelang === '1') && ($title === '') )
+				if (($pagelang === '1') && ($title === ''))
 				{
 					$title = $data['page_title'];
 				}

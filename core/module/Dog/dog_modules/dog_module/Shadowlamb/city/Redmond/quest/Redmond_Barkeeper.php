@@ -42,7 +42,7 @@ final class Quest_Redmond_Barkeeper extends SR_Quest
 		$have_b = $this->giveQuesties($player, $npc, 'Booze', $have_b, self::NEED_BOOZE);
 		$data = array('S'=>$have_s,'L'=>$have_l,'B'=>$have_b);
 		$this->saveQuestData($data);
-		if ( ($have_s >= self::NEED_SMALL_BEER) && ($have_l >= self::NEED_LARGE_BEER) && ($have_b >= self::NEED_BOOZE))
+		if (($have_s >= self::NEED_SMALL_BEER) && ($have_l >= self::NEED_LARGE_BEER) && ($have_b >= self::NEED_BOOZE))
 		{
 			$this->onSolve($player);
 		}

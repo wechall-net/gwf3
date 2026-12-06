@@ -69,7 +69,7 @@ final class DOGMOD_Forum extends Dog_Module
 	{
 		$argv = $this->argv();
 		$argc = count($argv);
-		if ( ($argc === 0) || ($argc > 3) )
+		if (($argc === 0) || ($argc > 3))
 		{
 			return $this->showHelp('linkboard');
 		}
@@ -146,9 +146,9 @@ final class DOGMOD_Forum extends Dog_Module
 
 		foreach (self::$CACHE as $board)
 		{
-			if (   (stripos($board->getURL(), $arg) !== false)
+			if ((stripos($board->getURL(), $arg) !== false)
 				|| (stripos($arg, $board->getTLD()) !== false)
-				|| (GWF_HTTP::getDomain($arg) === $board->getTLD()) )
+				|| (GWF_HTTP::getDomain($arg) === $board->getTLD()))
 			{
 				return $board;
 			}

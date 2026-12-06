@@ -256,7 +256,7 @@ class SR_Inventory
 	public function getItemByInventoryIndex($index)
 	{
 		$index = (int)$index; // XXX should be called with int
-		if ( $index < 0 || count($this->inventory) <= $index )
+		if ($index < 0 || count($this->inventory) <= $index)
 		{
 			return false;
 		}
@@ -271,7 +271,7 @@ class SR_Inventory
 		$this->cacheGroupedItems(); // make sure it's available
 
 		$index = (int)$index; // XXX should be called with int
-		if ( $index < 0 || count($this->cached_grouped) <= $index )
+		if ($index < 0 || count($this->cached_grouped) <= $index)
 		{
 			return false;
 		}
@@ -311,8 +311,8 @@ class SR_Inventory
 			foreach ($this->cached_grouped as $item_name => &$group)
 			{
 				$item = reset($group[1]);
-				if (   (false !== stripos($item_name, $pattern))
-					|| (false !== stripos(Shadowlang::itemNameForSearch($item, $iso), $pattern)) )
+				if ((false !== stripos($item_name, $pattern))
+					|| (false !== stripos(Shadowlang::itemNameForSearch($item, $iso), $pattern)))
 				{
 					if ($start <= $num_items && $num_items < $end)
 					{
@@ -349,7 +349,7 @@ class SR_Inventory
 
 		if ($first)
 		{
-			foreach ( $this->inventory as $item )
+			foreach ($this->inventory as $item)
 			{
 				if ($item->getItemName() === $item_name)
 				{
@@ -415,8 +415,8 @@ class SR_Inventory
 		$iso = $requesting_player->getLangISO();
 		for ($item = end($this->inventory); false !== $item; $item = prev($this->inventory))
 		{
-			if (   (!strcasecmp($item->getItemName(), $name))
-				|| (!strcasecmp(Shadowlang::itemNameForSearch($item, $iso), $name)) )
+			if ((!strcasecmp($item->getItemName(), $name))
+				|| (!strcasecmp(Shadowlang::itemNameForSearch($item, $iso), $name)))
 			{
 				return $item;
 			}
@@ -456,8 +456,8 @@ class SR_Inventory
 		$iso = $requesting_player->getLangISO();
 		for ($item = end($this->inventory); false !== $item; $item = prev($this->inventory))
 		{
-			if (   (false !== stripos($item->getItemName(), $substr))
-				|| (false !== stripos(Shadowlang::itemNameForSearch($item, $iso), $substr)) )
+			if ((false !== stripos($item->getItemName(), $substr))
+				|| (false !== stripos(Shadowlang::itemNameForSearch($item, $iso), $substr)))
 			{
 				if ($found_item !== false)
 				{
@@ -730,7 +730,7 @@ class SR_Inventory
 					if ($update_microtime)
 					{
 						$this_microtime = $item->getMicrotime();
-						if ( $this_microtime <= $last_microtime ) # need to update microtime?
+						if ($this_microtime <= $last_microtime) # need to update microtime?
 						{
 							$item->saveMicrotime($last_microtime + 0.001);
 						} else { # done fixing microtimes

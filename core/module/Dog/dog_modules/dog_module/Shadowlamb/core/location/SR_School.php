@@ -75,7 +75,7 @@ abstract class SR_School extends SR_Store
 
 		if (Common::isNumeric($arg))
 		{
-			if ( ($arg < 1) || ($arg > count($fields)) )
+			if (($arg < 1) || ($arg > count($fields)))
 			{
 				return false;
 			}

@@ -70,7 +70,7 @@ foreach ($tVars['links'] as $link)
 		{
 			echo '<td></td>';
 		}
-		if ( ($wv) && ($user !== false) )
+		if (($wv) && ($user !== false))
 		{
 			echo '<td></td><td></td>';
 		}

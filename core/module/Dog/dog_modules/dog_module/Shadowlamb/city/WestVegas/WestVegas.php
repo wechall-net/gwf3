@@ -22,7 +22,7 @@ final class WestVegas extends SR_City
 
 	public function getRespawnLocation(SR_Player $player)
 	{
-		if ( ($player->getNuyen() > 200) && ($player->hasKnowledge('places', 'Vegas_Hotel')) )
+		if (($player->getNuyen() > 200) && ($player->hasKnowledge('places', 'Vegas_Hotel')))
 		{
 			return 'Vegas_Hotel';
 		}

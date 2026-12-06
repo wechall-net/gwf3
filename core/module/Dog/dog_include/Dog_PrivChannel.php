@@ -30,7 +30,7 @@ final class Dog_PrivChannel extends GDO
 	public static function getPermbits(Dog_Channel $channel, Dog_User $user, $needlogin=true)
 	{
 		$bits = $user->isRegistered() ? Dog_IRCPriv::REGBIT : 0;
-		if ( ($needlogin) && (!$user->isLoggedIn()) )
+		if (($needlogin) && (!$user->isLoggedIn()))
 		{
 			return $bits;
 		}

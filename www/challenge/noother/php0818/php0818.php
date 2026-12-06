@@ -27,7 +27,7 @@ function noother_says_correct($number)
 	{
 		# Disallow all the digits!
 		$digit = ord($number[$i]);
-		if ( ($digit >= $one) && ($digit <= $nine) )
+		if (($digit >= $one) && ($digit <= $nine))
 		{
 			# Aha, digit not allowed!
 			return false;

@@ -29,7 +29,7 @@ if ('' !== ($v = $p->display('prof_firstname'))) {
 if ('' !== ($v = $p->display('prof_lastname'))) {
 	echo gwfProfileRow($tLang->lang('th_lastname'), $v);
 }
-if (($u->isOptionEnabled(GWF_User::SHOW_BIRTHDAY)) && ('00000000' !== ($v = $u->getVar('user_birthdate'))) ) {
+if (($u->isOptionEnabled(GWF_User::SHOW_BIRTHDAY)) && ('00000000' !== ($v = $u->getVar('user_birthdate')))) {
 	echo gwfProfileRow($tLang->lang('th_age'), GWF_Time::displayAge($v));
 	echo gwfProfileRow($tLang->lang('th_birthdate'), GWF_Time::displayDate($v));
 }

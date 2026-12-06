@@ -531,7 +531,7 @@ class WC_Site extends WC_SiteBase
 			$pad = '';
 		} else {
 			$size = $size - ($size%2);
-			$padsize = intval( ($pad - $size) / 2 );
+			$padsize = intval(($pad - $size) / 2);
 			if ($glow !== '') {
 				$padsize -= 3;
 			}
@@ -591,7 +591,7 @@ class WC_Site extends WC_SiteBase
 	 */
 	public function displayLogoUNT($username, $solved, $min=2, $max=32, $pad=false, $text='Hello World!')
 	{
-		$size = round( (($max-$min)*$solved)+$min );
+		$size = round((($max-$min)*$solved)+$min);
 		return $this->displayLogo($size, $text, $solved>=1.0, $pad===false?false:$max, $username);
 	}
 
@@ -1110,7 +1110,7 @@ class WC_Site extends WC_SiteBase
 		}
 
 		// if onlink is false and we have a 0 score, do not update further.
-		if ( ($new_score != $regat->getOnsiteScore()) || ($onlink === true && $new_score==0 ) ) {
+		if (($new_score != $regat->getOnsiteScore()) || ($onlink === true && $new_score==0)) {
 			// do update events...
 			return $site->onUpdateUserB($user, $regat, $new_score, $recalc_scores, $onlink, $challs_solved, $before);
 		}

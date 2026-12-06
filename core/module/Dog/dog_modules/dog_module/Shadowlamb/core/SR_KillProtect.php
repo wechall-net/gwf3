@@ -48,7 +48,7 @@ final class SR_KillProtect extends GDO
 	 */
 	private static function isKillProtectedB(SR_Player $killer, SR_Player $victim)
 	{
-		if ( (true === $killer->isNPC()) || (true === $victim->isNPC()) )
+		if ((true === $killer->isNPC()) || (true === $victim->isNPC()))
 		{
 			return false;
 		}

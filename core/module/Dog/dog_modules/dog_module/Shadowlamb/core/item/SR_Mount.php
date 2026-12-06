@@ -119,7 +119,7 @@ abstract class SR_Mount extends SR_Equipment
 
 		$player = $this->getOwner();
 
-		if ( ($player !== false) && ($this->isEquipped($player)) )
+		if (($player !== false) && ($this->isEquipped($player)))
 		{
 			$weight = $this->calcMountWeight($player);
 			return sprintf('%s/%s', Shadowfunc::displayWeight($weight), Shadowfunc::displayWeight($max));

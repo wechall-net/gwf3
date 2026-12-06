@@ -83,7 +83,7 @@ final class Shadowcleanup
 			return true;
 		}
 
-		if ( $party->isIdle() || $party->isDeleting() )
+		if ($party->isIdle() || $party->isDeleting())
 		{
 			echo "Deleted idle NPC party!\n";
 			$party->deleteParty();

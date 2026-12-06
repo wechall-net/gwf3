@@ -55,8 +55,8 @@ else
 }
 
 # Errors
-if   ( (false !== ($channel = Dog::getChannelByArg($arg)))
-	 ||(false !== ($tuser = Dog::getUserByArg($arg))) )
+if   ((false !== ($channel = Dog::getChannelByArg($arg)))
+	 ||(false !== ($tuser = Dog::getUserByArg($arg))))
 {
 	return Dog::noPermission('a');
 }

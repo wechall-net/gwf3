@@ -164,12 +164,12 @@ abstract class SR_Elevator extends SR_Entrance
 
 	private function getElevatorNFromArg(SR_Player $player, $arg)
 	{
-		if ( ($arg[0]==='E') || ($arg[0]==='e') || ($arg==='0') )
+		if (($arg[0]==='E') || ($arg[0]==='e') || ($arg==='0'))
 		{
 			return 0;
 		}
 		$multi = 1;
-		if ( ($arg[0]==='C') || ($arg[0]==='c') || ($arg[0]==='-') )
+		if (($arg[0]==='C') || ($arg[0]==='c') || ($arg[0]==='-'))
 		{
 			$arg = substr($arg, 1);
 			$multi = -1;

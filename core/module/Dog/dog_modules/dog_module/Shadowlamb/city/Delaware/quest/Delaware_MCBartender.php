@@ -33,7 +33,7 @@ final class Quest_Delaware_MCBartender extends SR_Quest
 		$data['S'] = $this->giveQuesties($player, $npc, 'SparklingWine', $data['S'], self::NEED_SPARK);
 		$this->saveQuestData($data);
 
-		if ( ($data['S'] >= self::NEED_SPARK) && ($data['A'] >= self::NEED_ALCO) )
+		if (($data['S'] >= self::NEED_SPARK) && ($data['A'] >= self::NEED_ALCO))
 		{
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply('Thank you chummer.');

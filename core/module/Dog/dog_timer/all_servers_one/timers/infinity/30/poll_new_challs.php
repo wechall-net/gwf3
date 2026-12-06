@@ -27,7 +27,7 @@ foreach ($lines as $line)
 
 	$old = GWF_Settings::getSetting($setname, false);
 
-	if ( ($old != $challs) && ($old !== false) )
+	if (($old != $challs) && ($old !== false))
 	{
 		$amt = $challs - $old;
 		if (abs($amt) > 1) {

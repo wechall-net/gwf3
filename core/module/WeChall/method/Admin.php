@@ -201,7 +201,7 @@ final class WeChall_Admin extends GWF_Method
 	}
 	public function validate_percent(Module_WeChall $module, $arg)
 	{
-		if ( (!Common::isNumeric($arg, true)) || ($arg < 0) || ($arg > 100) )
+		if ((!Common::isNumeric($arg, true)) || ($arg < 0) || ($arg > 100))
 		{
 			return $module->lang('err_percent');
 		}

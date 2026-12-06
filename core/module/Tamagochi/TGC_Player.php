@@ -227,7 +227,7 @@ final class TGC_Player extends GDO
 	###################
 	public function isNearMe(TGC_Player $player)
 	{
-		if ( ($player == $this) || (!$this->hasPosition()) || (!$player->hasPosition()) ) {
+		if (($player == $this) || (!$this->hasPosition()) || (!$player->hasPosition())) {
 			return false;
 		}
 		return TGC_Logic::arePlayersNearEachOther($this, $player);

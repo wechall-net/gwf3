@@ -368,7 +368,7 @@ final class Account_Form extends GWF_Method
 	public function validate_email_fmt(Module_Account $module, $arg)
 	{
 		$v = (int)$arg;
-		if (!is_numeric($arg) || ($v !== GWF_User::EMAIL_TEXT && $v !== GWF_User::EMAIL_HTML) ) {
+		if (!is_numeric($arg) || ($v !== GWF_User::EMAIL_TEXT && $v !== GWF_User::EMAIL_HTML)) {
 			return $this->module->lang('err_email_fmt');
 		}
 		return false;

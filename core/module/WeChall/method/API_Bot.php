@@ -120,7 +120,7 @@ final class WeChall_API_Bot extends GWF_Method
 		}
 
 		else {
-			die( "The user doesn't exist at https://www.wechall.net" );
+			die("The user doesn't exist at https://www.wechall.net");
 		}
 
 //		if (false !== ($error = $this->module->isExcludedFromAPI($user))) {
@@ -293,7 +293,7 @@ final class WeChall_API_Bot extends GWF_Method
 
 	private function rawOnSiteStats($sitename, $onsitename)
 	{
-		if ( (false === ($site = WC_Site::getByName($sitename))) && (false === ($site = WC_Site::getByClassName($sitename))) ) {
+		if ((false === ($site = WC_Site::getByName($sitename))) && (false === ($site = WC_Site::getByClassName($sitename)))) {
 			return $this->module->lang('err_site');
 		}
 
