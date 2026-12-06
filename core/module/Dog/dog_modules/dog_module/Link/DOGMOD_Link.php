@@ -34,7 +34,7 @@ final class DOGMOD_Link extends Dog_Module
 
 	public function collectorEnabled($collector='collect')
 	{
-		if (Dog::getUser()===false) return false;
+		if (Dog::getUser()===false) { return false; }
 		$user = $this->getCollectConf($collector.'_user', 'u');
 		$chan = $this->getCollectConf($collector.'_chan', 'c');
 		$serv = $this->getCollectConf($collector.'_serv', 's');

@@ -44,7 +44,7 @@ final class Common
 	## CONSTANTS ##
 	###############
 	public static function getConst($var, $default=false) { return defined($var) ? constant($var) : $default; }
-	public static function defineConst($var, $val) { if (!defined($var)) define($var, $val); return $val; }
+	public static function defineConst($var, $val) { if (!defined($var)) { define($var, $val); } return $val; }
 
 	###########
 	## DEBUG ##

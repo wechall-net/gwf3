@@ -43,7 +43,7 @@ class GWF_HTTPSock {
 	}
 
 	public function set($setting, $value) {
-		if(!isset($this->settings[$setting])) return false;
+		if(!isset($this->settings[$setting])) { return false; }
 		$this->settings[$setting] = $value;
 	}
 
@@ -70,8 +70,8 @@ class GWF_HTTPSock {
 	}
 
 	private function _connect() {
-		if($this->ip === false) $this->ip = gethostbyname($this->host);
-		if($this->socket) fclose($this->socket);
+		if($this->ip === false) { $this->ip = gethostbyname($this->host); }
+		if($this->socket) { fclose($this->socket); }
 		$this->socket = @fsockopen($this->ip, $this->port);
 		if(!$this->socket) {
 			if($this->settings['unstable-connection']) {
@@ -105,7 +105,7 @@ class GWF_HTTPSock {
 			$header.= $cookie_string."\r\n";
 		}
 
-		if($this->userAgent) $header.= "User-Agent: ".$this->userAgent."\r\n";
+		if($this->userAgent) { $header.= "User-Agent: ".$this->userAgent."\r\n"; }
 
 		$header.= "Connection: Keep-Alive\r\n";
 
@@ -176,7 +176,7 @@ class GWF_HTTPSock {
 				$header['status']	  = $arr[2];
 			} else {
 				$tmp = explode(': ', $line, 2);
-				if(!isset($tmp[1])) $tmp[1] = '';
+				if(!isset($tmp[1])) { $tmp[1] = ''; }
 				if($tmp[0] == 'Set-Cookie') {
 					preg_match('#^(.+?)=(.+?)(:?;|$)#', $tmp[1], $arr);
 					$header['cookies'][$arr[1]] = $arr[2];

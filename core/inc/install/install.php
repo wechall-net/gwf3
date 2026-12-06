@@ -67,7 +67,7 @@ elseif (false !== (Common::getPost('write_config'))) {
 elseif (false !== (Common::getPost('install_modules'))) {
 	$page = GWF_InstallWizard::wizard_6_1();
 }
-else switch(GWF_STEP)
+else { switch(GWF_STEP)
 {
 	case '1': $page = GWF_InstallWizard::wizard_1(); break; # Create Config
 	case '2': $page = GWF_InstallWizard::wizard_2(); break; # Init Install
@@ -88,7 +88,7 @@ else switch(GWF_STEP)
 
 	default:
 	case '0': $page = GWF_InstallWizard::wizard_0(); break; # List Status
-}
+} }
 
 # Display page
 echo $gwf->onDisplayPage($page);

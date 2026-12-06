@@ -13,7 +13,7 @@ echo $tVars['page_menu'];
 
 echo '<div class="cb"></div>'.PHP_EOL;
 
-foreach ($tVars['news'] as $news)
+foreach ($tVars['news'] as $news) {
 if($news['newst_message'] !== NULL)
 {
 ?>
@@ -64,7 +64,7 @@ if($news['newst_message'] !== NULL)
 </div>
 <hr>
 <?php
-}
+} }
 echo $tVars['page_menu']; ?>
 </div>
 

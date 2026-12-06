@@ -57,7 +57,7 @@ final class GWF_HTML
 	{
 		$messages = (array)$messages;
 
-		if (count($messages) === 0) return '';
+		if (count($messages) === 0) { return ''; }
 
 		if ($log === true)
 		{
@@ -67,7 +67,7 @@ final class GWF_HTML
 	}
 	public static function displayErrors($errors)
 	{
-		if(count($errors) === 0) return '';
+		if(count($errors) === 0) { return ''; }
 
 		if (isset($_GET['ajax']))
 		{
@@ -89,7 +89,7 @@ final class GWF_HTML
 	public static function message($title, $message, $log=true) { return self::messageA($title, array($message), $log); }
 	public static function messageA($title, array $messages, $log=true)
 	{
-		if (count($messages) === 0) return '';
+		if (count($messages) === 0) { return ''; }
 
 		if ($log === true)
 		{
@@ -99,7 +99,7 @@ final class GWF_HTML
 	}
 	public static function displayMessages($messages)
 	{
-		if(count($messages) === 0) return '';
+		if(count($messages) === 0) { return ''; }
 
 		if (Common::getGet('ajax') !== false)
 		{

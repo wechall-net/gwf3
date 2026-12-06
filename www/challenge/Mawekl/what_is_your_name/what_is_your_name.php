@@ -14,10 +14,10 @@ session_start();
 $password = 'challenge/Mawekl/what_is_your_name/solution.php';
 if(isset($_SESSION['whoami']))
 {
-	if($_SESSION['whoami'] === 'Mawekl')
-		echo 'Welcome Mawekl! Password is '.$password;
-	else
-		echo 'STRANGER! GO AWAY!';
+	if($_SESSION['whoami'] === 'Mawekl') {
+		echo 'Welcome Mawekl! Password is '.$password; }
+	else {
+		echo 'STRANGER! GO AWAY!'; }
 }
 elseif(isset($_GET['who']))
 {

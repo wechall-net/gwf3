@@ -1,6 +1,6 @@
 <?php $faux = SSYHTML::$wantRightPanel === true ? ' class="ssy_fauxed"' : ''; ?>
 <body>
-<div id="ssy_wrap"<?php if (SSYHTML::$wantFooter) { echo ' style="margin-bottom: -30px;"'; }?> class="ssy1600h<?php if (SSYHTML::$wantRightPanel) echo '_faux'; ?>">
+<div id="ssy_wrap"<?php if (SSYHTML::$wantFooter) { echo ' style="margin-bottom: -30px;"'; }?> class="ssy1600h<?php if (SSYHTML::$wantRightPanel) { echo '_faux'; } ?>">
 <?php if (SSYHTML::$wantRightPanel) { ?>
 	<div id="ssy_right">
 		<?php echo SSYHTML::getRosePlain(); ?>

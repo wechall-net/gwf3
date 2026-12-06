@@ -212,11 +212,11 @@ final class Shadowfunc
 				(strtolower($target->getShortName()) === $n) # Exact Shortname (Moe)
 				||
 				(($shortcuts) && (strpos($name, $arg)!==false)) # Pattern match (izmo)
-			)
+			) {
 			if (strpos($name, $n) !== false)
 			{
 				$candidates[] = $target;
-			}
+			} }
 		}
 
 		switch (count($candidates))
