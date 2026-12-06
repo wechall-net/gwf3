@@ -2,19 +2,19 @@
 final class Quest_Seattle_BD2 extends SR_Quest
 {
 	const REWARD_RUNES = 3;
-	
+
 	public function getNeededAmount() { return 20; }
-	
+
 // 	public function getQuestName() { return 'PoorSmith2'; }
 // 	public function getQuestDescription() { return sprintf('Bring %s/%s Runes to the Seattle Blacksmith.', $this->getAmount(), $this->getNeededAmount()); }
 	public function getQuestDescription() { return $this->lang('descr', array($this->getAmount(), $this->getNeededAmount())); }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have = $this->getAmount();
 		$need = $this->getNeededAmount();
 		$give = 0;
-		
+
 		foreach ($player->getInventory()->getItemsByClass('SR_Rune', $need-$have) as $item)
 		{
 			$player->deleteFromInventory($item);
@@ -24,15 +24,15 @@ final class Quest_Seattle_BD2 extends SR_Quest
 				break;
 			}
 		}
-		
+
 		if ($give > 0)
 		{
 			$this->increase('sr4qu_amount', $give);
 			$player->message($this->lang('gave', array($give, $npc->getName())));
 // 			$player->message(sprintf('You gave %s %s to %s.', $give, 'Runes', $npc->getName()));
 		}
-		
-		
+
+
 		if ($have >= $need)
 		{
 			$npc->reply($this->lang('thanks1'));
@@ -48,7 +48,7 @@ final class Quest_Seattle_BD2 extends SR_Quest
 // 			$npc->reply(sprintf('You gave me %s of %s Runes... Give me a few more and I will reward you greatly :)', $have, $need));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)

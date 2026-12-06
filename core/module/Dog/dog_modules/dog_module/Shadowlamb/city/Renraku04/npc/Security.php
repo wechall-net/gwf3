@@ -14,7 +14,7 @@ final class Renraku04_Security extends SR_NPC
 			'legs' => 'KevlarLegs',
 		);
 	}
-	
+
 	public function getNPCInventory()
 	{
 		return array('Ammo_11mm', 'Ammo_11mm', 'Ammo_11mm', 'Ammo_11mm', 'Ammo_11mm', 'Stimpatch', 'Knife', 'Flashbang');
@@ -24,7 +24,7 @@ final class Renraku04_Security extends SR_NPC
 	{
 		return array('DermalPlates','WiredReflexes');
 	}
-	
+
 	public function getNPCModifiers()
 	{
 		return array(

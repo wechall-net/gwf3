@@ -31,7 +31,7 @@ $lang = array(
 	# Messages
 	'msg_paid' => 'Kiitos maksustasi. Ostotapahtumasi on käsitelty onnistuneesti',
 	'msg_executed' => 'Ostos on käsitelty manuaalisesti.',
-	
+
 	# Buttons
 	'btn_show_cart' => 'Mene ostoskoriisi',
 	'btn_add_to_cart' => 'Lisää ostoskoriisi',

@@ -17,7 +17,7 @@ final class Chicago_GrayPriest extends SR_NPC
 	}
 
 	public function getNPCInventory() { return array('FirstAid'); }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -35,7 +35,7 @@ final class Chicago_GrayPriest extends SR_NPC
 			'base_mp' => rand(30, 40),
 		);
 	}
-	
+
 	public function getNPCSpells()
 	{
 		return array(

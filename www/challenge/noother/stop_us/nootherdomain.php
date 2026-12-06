@@ -81,11 +81,11 @@ if (Common::getGetString('purchase') === 'domain')
 		if (noothtable::getMoney($sid) >= $price)
 		{
 			nooth_message('Balance ok!');
-	
+
 			# TODO: Do checks more checks!
 			nooth_message('Checking availability of your domain ...');
 			nooth_message('Domain is available ...');
-			
+
 			# +1 domain
 			if (false === noothtable::purchaseDomain($sid))
 			{
@@ -93,15 +93,15 @@ if (Common::getGetString('purchase') === 'domain')
 			}
 			nooth_message('Purchasing ...');
 			nooth_message('Domain purchased.');
-			
+
 			# -$10.00
 			nooth_message('Reducing your balance ...');
 			noothtable::reduceMoney($sid, $price);
 			nooth_message('Thank you for your purchase!');
-	
+
 			# Done!
 			nooth_message('Purchased!');
-			
+
 			# Something weird? Oo
 			if (noothtable::getFundings($sid) < noothtable::getDomains($sid))
 			{

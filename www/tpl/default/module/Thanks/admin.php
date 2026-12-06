@@ -19,7 +19,7 @@ foreach ($tVars['thanks'] as $thx)
 {
 	$thx instanceof GWF_Thanks;
 	$href = $thx->getEditHREF();
-	
+
 	echo GWF_Table::rowStart();
 	echo GWF_Table::column($thx->getPosition());
 	echo GWF_Table::column(sprintf('<a href="%s">%s</a>', $href, $thx->displayCat()));
@@ -30,7 +30,7 @@ foreach ($tVars['thanks'] as $thx)
 	echo GWF_Table::column(sprintf('<a href="%s">%s</a>', $href, $thx->display('thx_firstname')));
 	echo GWF_Table::column(sprintf('<a href="%s">%s</a>', $href, $thx->display('thx_lastname')));
 	echo GWF_Table::rowEnd();
-	
+
 }
 echo GWF_Table::end();
 

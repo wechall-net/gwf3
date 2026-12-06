@@ -2,7 +2,7 @@
 final class SR_Tell extends GDO
 {
 	const MAX_MSGS = 5;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -16,7 +16,7 @@ final class SR_Tell extends GDO
 			'sr4tl_msg' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
 		);
 	}
-	
+
 	public static function onTell(SR_Player $player)
 	{
 		$pid = $player->getID();
@@ -26,23 +26,23 @@ final class SR_Tell extends GDO
 		{
 			return false;
 		}
-		
+
 		foreach (array_reverse($result) as $row)
 		{
 			$player->msg('5019', array($row[1]));
 // 			$player->message('OldMessage: '.$row[1]);
 		}
-		
+
 		return $table->deleteWhere($where);
 	}
-	
+
 	public static function tell($pid, $msg)
 	{
 // 		print('TELL: '.$msg.PHP_EOL);
 
 		$pid = (int)$pid;
 		$table = self::table(__CLASS__);
-		
+
 		if (false === $table->insertAssoc(array(
 			'sr4tl_pid' => $pid,
 			'sr4tl_time' => Shadowrun4::getTime(),
@@ -51,11 +51,11 @@ final class SR_Tell extends GDO
 		{
 			return false;
 		}
-		
+
 		$where = "sr4tl_pid={$pid}";
-		
+
 		$rows = $table->countRows($where);
-		
+
 		if ($rows > self::MAX_MSGS)
 		{
 // @todo: This is currently broken Oo

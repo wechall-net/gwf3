@@ -46,7 +46,7 @@ $lang = array(
 	'msg_adult_off' => 'Su cuenta ahora no puede ver contenido para adultos.',
 	'msg_online_on' => 'Su estado en línea ahora no es visible.',
 	'msg_online_off' => 'Su estado en línea ahora es visible.',
-	
+
 	# Admin Config
 	'cfg_avatar_max_x' => 'Anchura máxima del ávatar',
 	'cfg_avatar_max_y' => 'Altura máxima del ávatar',
@@ -84,7 +84,7 @@ $lang = array(
 	PHP_EOL.
 	'Atentamente'.PHP_EOL.
 	'El personal de '.GWF_SITENAME.'', 
-	
+
 	# CHANGE DEMO 
 	'chdemo_subj' => GWF_SITENAME.': Cambio de configuración demográfica',
 	'chdemo_body' => 
@@ -113,7 +113,7 @@ $lang = array(
 	'th_show_obday' => 'Mostrar cumpleaños de otros',
 	'msg_show_obday_on' => 'Ahora podrá ver cumpleaños de otros usuarios.',
 	'msg_show_obday_off' => 'Ignorar los cumpleaños de otros usuarios.',
-		
+
 	# v2.02 Account Deletion
 	'pt_accrm' => 'Borrar su cuenta',
 	'mt_accrm' => 'Borrar su cuenta en '.GWF_SITENAME,
@@ -166,7 +166,7 @@ Para ello, sigue el siguiente enlace:
 %s
 Saludos 
 El personal de '.GWF_SITENAME,
-		
+
 	# 204
 	'th_change_pw' => '<a href="%s">Cambia tu contraseña</a>',
 	'err_gpg_raw' => 'WeChall solo soporta  el formato ASCII para tu clave pública GPG.',

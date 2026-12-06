@@ -14,6 +14,6 @@ $lang = array(
 		'It seems like we need to reinstall the box, unless you can access this page with the correct constraints.<br/>'.PHP_EOL.
 		'<br/>'.PHP_EOL.
 		'Good Luck!',
-		
+
 );
 ?>

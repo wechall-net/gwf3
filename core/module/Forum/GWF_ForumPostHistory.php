@@ -19,7 +19,7 @@ final class GWF_ForumPostHistory extends GDO
 			'fph_options' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	############################
 	### Push Post to History ###
 	############################
@@ -35,7 +35,7 @@ final class GWF_ForumPostHistory extends GDO
 		));
 		return $history->insert();
 	}
-	
+
 }
 
 ?>

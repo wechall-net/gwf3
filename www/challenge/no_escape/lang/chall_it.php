@@ -8,7 +8,7 @@ $lang = array(
 		'Ti viene ancora fornito il <a href="%1$s">codice sorgente</a>, anche in <a href="%2$s">versione evidenziata</a>.<br/>'.
 		'<br/>'.
 		'Buona fortuna!',
-	
+
 	'th_name' => 'Candidato',
 	'th_count' => 'Conto voti',
 	'th_vote' => 'Vota!',

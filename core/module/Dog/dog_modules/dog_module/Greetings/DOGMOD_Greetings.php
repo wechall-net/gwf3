@@ -11,14 +11,14 @@ final class DOGMOD_Greetings extends Dog_Module
 		$user = Dog::getUser();
 		$server = Dog::getServer();
 		$channel = Dog::getChannel();
-		
+
 		if (!$channel) # should not happen
 		{
 		    return; # should not happen
 		}
-		
+
 		$cid = $channel->getID();
-		
+
 		if (  (Dog::isItself())
 			||(Dog_Greeting::hasBeenGreeted($user->getID(), $cid))
 			||(false === ($greeting = Dog_GreetMsg::getGreetMsg($server, $channel))) 
@@ -26,9 +26,9 @@ final class DOGMOD_Greetings extends Dog_Module
 		{
 			return;
 		}
-		
+
 		$message = $greeting->getVar('dgm_msg');
-		
+
 		switch ($greeting->getGreetMode())
 		{
 			case Dog_GreetMsg::MODE_CHAN:
@@ -44,16 +44,16 @@ final class DOGMOD_Greetings extends Dog_Module
 				Dog_Log::error('Invalid type of greeting in '.__FILE__.' line '.__LINE__.'!');
 				return;
 		}
-		
+
 		Dog_Greeting::markGreeted($user->getID(), $cid);
 	}
 
-	
+
 	public function on_ADDgreet_Sc()
 	{
 		$message = $this->msgarg();
 		$channel = Dog::getChannel();
-		
+
 		if (false === Dog_GreetMSG::setGreetMsg(Dog::getServer(), Dog::getChannel(), $message))
 		{
 			Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
@@ -63,11 +63,11 @@ final class DOGMOD_Greetings extends Dog_Module
 			$this->rply('set', array($channel->displayLongName(), $message));
 		}
 	}
-	
+
 	public function on_REMOVEgreet_Sc()
 	{
 		$channel = Dog::getChannel();
-		
+
 		if (false === ($msg = Dog_GreetMSG::getGreetMsg(Dog::getServer(), $channel)))
 		{
 			Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
@@ -85,7 +85,7 @@ final class DOGMOD_Greetings extends Dog_Module
 	public function on_greet_Pc()
 	{
 		$channel = Dog::getChannel();
-		
+
 		if (false === ($msg = Dog_GreetMsg::getGreetMsg(Dog::getServer(), $channel)))
 		{
 			$this->rply('none', array($channel->displayLongName()));
@@ -99,19 +99,19 @@ final class DOGMOD_Greetings extends Dog_Module
 			$this->rply('disabled', array($channel->displayLongName(), $msg->getVar('dgm_msg')));
 		}
 	}
-	
+
 	public function on_greetmode_Sc()
 	{
 		$channel = Dog::getChannel();
-		
+
 		if (false === ($msg = Dog_GreetMSG::getGreetMsg(Dog::getServer(), $channel)))
 		{
 			return Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$argv = $this->argv();
 		$argc = count($argv);
-		
+
 		if ($argc === 0)
 		{
 			$this->showGreetMode($channel, $msg);
@@ -125,7 +125,7 @@ final class DOGMOD_Greetings extends Dog_Module
 			$this->showHelp('greetmode');
 		}
 	}
-	
+
 	private function showGreetMode(Dog_Channel $channel, Dog_GreetMsg $msg)
 	{
 		$c = $channel->displayLongName();
@@ -137,7 +137,7 @@ final class DOGMOD_Greetings extends Dog_Module
 			default: Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 	}
-	
+
 	private function setGreetMode(Dog_Channel $channel, Dog_GreetMsg $msg, $mode)
 	{
 		switch ($mode)
@@ -148,14 +148,14 @@ final class DOGMOD_Greetings extends Dog_Module
 			default: return $this->showHelp('greetmode');
 		}
 	}
-	
+
 	private function setGreetModeB(Dog_Channel $channel, Dog_GreetMsg $msg, $char, $bit)
 	{
 		$msg->saveOption(Dog_GreetMsg::MODES, false);
 		$msg->saveOption($bit);
 		$this->rply('change_to_'.$char, array($channel->displayLongName()));
 	}
-	
+
 	public function on_greet_again_Fc()
 	{
 		$channel = Dog::getChannel();

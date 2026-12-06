@@ -16,11 +16,11 @@ $lang = array(
 	'err_htaccess' => 'Non è stato possibile scrivere il file .htaccess.',
 	'err_copy' => 'Non è stato possibile copiare %s.',
 	'err_clear_smarty' => 'Non è stato possibile ripulire la cache smarty.',
-		
+
 	'msg_copy' => 'La copia di %s è avvenuta con successo.',
 	'msg_copy_untouched' => 'La tua copia di %s non è stato toccata.',
 	'msg_htaccess' => 'Il file .htaccess è stato scritto con successo.',
-	
+
 	'pt_wizard' => 'GWF - Installazione guidata',
 	'mt_wizard' => 'GWF,Installazione,Guidata',
 	'md_wizard' => 'Installazione guidata di GWFv4. Non dovresti vedermi ;)',
@@ -45,7 +45,7 @@ $lang = array(
 
 	'title_long' => 'Framework per Siti Web di Space &amp; Gizmore',
 	'title_step' => 'Installazione guidata - Passo %d',
-	
+
 	'wizard' => 'Installazione guidata',
 	'step' => 'Passo %s',
 	'yes' => 'si',
@@ -115,6 +115,6 @@ $lang = array(
 
 	'step_12' => 'Proteggi la cartella di installazione',
 	'step_12_0' => 'La tua cartella di installazione dovrebbe essere protetta, rispondendo con errori 404 ad ogni richiesta.',
-	
+
 	'msg_all_done' => 'Congratulazioni, la tua installazione è completa!<br/>Grazie per aver scelto GWF3<br/>Speriamo che sia di tuo gradimento.<br/><br/>gizmore e spaceone',
 );

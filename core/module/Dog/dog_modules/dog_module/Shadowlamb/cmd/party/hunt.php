@@ -5,13 +5,13 @@ final class Shadowcmd_hunt extends Shadowcmd
 	{
 		$bot = Shadowrap::instance($player);
 		$p = $player->getParty();
-		
+
 		if (count($args) !== 1)
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'hunt'));
 			return false;
 		}
-		
+
 		if (false === self::checkLeader($player))
 		{
 			return false;
@@ -20,7 +20,7 @@ final class Shadowcmd_hunt extends Shadowcmd
 		{
 			return false;
 		}
-		
+
 		$target = Shadowrun4::getPlayerByShortName($args[0]);
 		if ($target === false)
 		{
@@ -35,7 +35,7 @@ final class Shadowcmd_hunt extends Shadowcmd
 			return false;
 		}
 		$name = $target->getName();
-		
+
 		$p = $player->getParty();
 		$ep = $target->getParty();
 		if ($p->getID() === $ep->getID())
@@ -44,14 +44,14 @@ final class Shadowcmd_hunt extends Shadowcmd
 // 			$bot->reply('You cannot hunt own party members.');
 			return false;
 		}
-		
+
 		if ($p->getCity() !== $ep->getCity())
 		{
 			$player->msg('1084', array($name, $p->getCity(), $name, $ep->getCity()));
 // 			$bot->reply(sprintf('You cannot hunt %s because you are in %s and %s is in %s.', $name, $p->getCity(), $name, $ep->getCity()));
 			return false;
 		}
-		
+
 		$city = $p->getCityClass();
 		$eta = round($city->getExploreETA($p) * 1.2);
 		$p->pushAction(SR_Party::ACTION_HUNT, $target->getName().' in '.$city->getName(), $eta);

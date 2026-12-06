@@ -6,12 +6,12 @@
 final class WeChall_ChallNewsRead extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function execute()
 	{
 		return $this->onMarkRead();
 	}
-	
+
 	private function onMarkRead()
 	{
 		$user = GWF_Session::getUser();

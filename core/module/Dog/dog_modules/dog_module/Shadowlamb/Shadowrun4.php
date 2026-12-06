@@ -17,7 +17,7 @@ final class Shadowrun4
 	const TICKLEN = 1.0; # 1.0 real second == 1 gametick
 	const SECONDS_PER_TICK = 1; # N game second per gametick (you may want to raise during development, only full int)
 	public static $CITIES = array('Redmond', 'Seattle', 'Delaware', 'Chicago', 'Vegas', 'WestVegas');
-	
+
 	################
 	### Language ###
 	################
@@ -36,7 +36,7 @@ final class Shadowrun4
 	{
 		return array_key_exists($key, DOGMOD_Shadowlamb::instance()->getLang()->getTrans('en'));
 	}
-	
+
 	####################
 	### Game Masters ###
 	####################
@@ -56,17 +56,17 @@ final class Shadowrun4
 				self::$GMS = array();
 			}
 		}
-		
+
 		if (false === ($user = $player->getUser()))
 		{
 			return false;
 		}
-		
+
 		if (!$user->isLoggedIn())
 		{
 			return false;
 		}
-		
+
 		return in_array($player->getName(), self::$GMS, true);
 	}
 
@@ -76,17 +76,17 @@ final class Shadowrun4
 	private static $cities = array();
 	private static $parties = array();
 	private static $players = array();
-	
+
 	public static function getCities() { return self::$cities; }
 	public static function getParties() { return self::$parties; }
 	public static function getPlayers() { return self::$players; }
 	public static function getCityCount() { return count(self::$cities); }
-	
+
 	/**
 	 * @return SR_Player
 	 */
 	public static function getCurrentPlayer() { return Shadowcmd::$CURRENT_PLAYER; }
-	
+
 	/**
 	 * @return SR_Player
 	 */
@@ -103,7 +103,7 @@ final class Shadowrun4
 		}
 		return $DUMMY;
 	}
-	
+
 	public static function getHumanPlayers()
 	{
 		$humans = array();
@@ -116,7 +116,7 @@ final class Shadowrun4
 		}
 		return $humans;
 	}
-	
+
 	/**
 	 * @param string $name
 	 * @return SR_Dungeon
@@ -130,7 +130,7 @@ final class Shadowrun4
 		}
 		return self::$cities[$name];
 	}
-	
+
 	/**
 	 * Get a city by ID.
 	 * @param int $id
@@ -143,7 +143,7 @@ final class Shadowrun4
 		$back = array_pop($back);
 		return $back === NULL ? false : $back;
 	}
-	
+
 	/**
 	 * @return SR_City
 	 */
@@ -151,25 +151,25 @@ final class Shadowrun4
 	{
 		$back = array();
 		$name = strtolower($name);
-		
+
 		foreach (self::$cities as $cn => $city)
 		{
 			$city instanceof SR_City;
-			
+
 			if ($name === $cn)
 			{
 				return $city;
 			}
-			
+
 			if (strpos($cn, $name) !== false)
 			{
 				$back[] = $city;
 			}
 		}
-		
+
 		return count($back) === 1 ? $back[0] : false;
 	}
-	
+
 	public static function addParty(SR_Party $party)
 	{
 		$pid = $party->getID();
@@ -179,7 +179,7 @@ final class Shadowrun4
 			self::$parties[$pid] = $party;
 		}
 	}
-	
+
 	public static function getLocationByTarget($target)
 	{
 		if (false === ($city = self::getCity(Common::substrUntil($target, '_'))))
@@ -188,7 +188,7 @@ final class Shadowrun4
 		}
 		return $city->getLocation(Common::substrFrom($target, '_', ''));
 	}
-	
+
 	/**
 	 * Get or reload a party from/into memory.
 	 * @param int $partyid
@@ -200,7 +200,7 @@ final class Shadowrun4
 		{
 			return false;
 		}
-		
+
 		if (false === isset(self::$parties[$partyid]))
 		{
 			if (false === ($party = SR_Party::getByID($partyid, $events)))
@@ -211,7 +211,7 @@ final class Shadowrun4
 		}
 		return self::$parties[$partyid];
 	}
-	
+
 	/**
 	 * Remove a party from memory.
 	 * @param SR_Party $party
@@ -225,7 +225,7 @@ final class Shadowrun4
 		}
 		unset(self::$parties[$partyid]);
 	}
-	
+
 	/**
 	 * Remove a human player from memory.
 	 * @param SR_Player $player
@@ -234,7 +234,7 @@ final class Shadowrun4
 	{
 		unset(self::$players[$player->getID()]);
 	}
-	
+
 	/**
 	 * Add a player to memory.
 	 * @param SR_Player $player
@@ -243,7 +243,7 @@ final class Shadowrun4
 	{
 		self::$players[$player->getID()] = $player;
 	}
-	
+
 	/**
 	 * Get or load a player.
 	 * @param int $playerid
@@ -289,7 +289,7 @@ final class Shadowrun4
 		}
 		return false;
 	}
-	
+
 	/**
 	 * Get a player by full name, including {server}.
 	 * @param string $name
@@ -308,7 +308,7 @@ final class Shadowrun4
 		}
 		return false;
 	}
-	
+
 	/**
 	 * Load a player by name. Usually this username{serverid}
 	 * @param string $username
@@ -321,7 +321,7 @@ final class Shadowrun4
 		}
 		return $player;
 	}
-	
+
 	/**
 	 * Get a player By Shortname from memory. Returns false when not found. Returns -1 when ambigious.
 	 * @param string $name
@@ -346,7 +346,7 @@ final class Shadowrun4
 			default: return -1;
 		}
 	}
-	
+
 	/**
 	 * @param Dog_User $user
 	 * @return SR_Player
@@ -368,7 +368,7 @@ final class Shadowrun4
 				}
 			}
 		}
-		
+
 		if (false === ($player = SR_Player::getByUID($user->getID())))
 		{
 			if ($create === false)
@@ -380,14 +380,14 @@ final class Shadowrun4
 				return false;
 			}
 		}
-		
+
 // 		$player->setVar('sr4pl_uid', $user);
-		
+
 		self::addPlayer($player);
-		
+
 		return $player;
 	}
-	
+
 	/**
 	 * Get an NPC by name.
 	 * @param string $name
@@ -409,7 +409,7 @@ final class Shadowrun4
 		}
 		return $npc;
 	}
-	
+
 	/**
 	 * Get an NPC by shortcut.
 	 * @param string $name
@@ -427,12 +427,12 @@ final class Shadowrun4
 				$npc instanceof SR_NPC;
 				$npc->setChatPartner($player);
 				$classname = $npc->getNPCClassName();
-				
+
 				if ($name === $classname)
 				{
 					return $npc;
 				}
-				
+
 				elseif ( (stripos($classname, $name) !== false)
 				   ||(stripos($npc->getName(), $name) !== false) )
 				{
@@ -444,7 +444,7 @@ final class Shadowrun4
 		}
 		return count($candidates) === 1 ? array_pop($candidates) : false;
 	}
-	
+
 	/**
 	 * Get all NPCs.
 	 * @return array
@@ -459,7 +459,7 @@ final class Shadowrun4
 		}
 		return $npcs;
 	}
-	
+
 	############
 	### Init ###
 	############
@@ -467,13 +467,13 @@ final class Shadowrun4
 	public static function init()
 	{
 		Dog_Log::debug(__METHOD__);
-		
+
 		static $inited = false;
 		if ($inited === false)
 		{
 			$inited = true;
 			Shadowlang::onLoadLanguage();
-			
+
 			Shadowrap::init();
 			self::$sr_timestamp = GWF_CachedCounter::getCount('SR4_TIME');
 			$path = self::getShadowDir();
@@ -492,16 +492,16 @@ final class Shadowrun4
 			SR_Player::init();
 // 			require_once DOG_PATH.'Lamb_IRCFrom.php';
 // 			require_once DOG_PATH.'Lamb_IRCTo.php';
-			
+
 			if (defined('SL4_REALS'))
 			{
 				self::initRealNPCs();
 			}
-			
+
 			Shadowcleanup::cleanup();
 		}
 	}
-	
+
 	public static function initTimers()
 	{
 		echo "Shadowrun4::initTimers()\n";
@@ -516,7 +516,7 @@ final class Shadowrun4
 		Dog_Timer::addTimer(array(__CLASS__, 'shadowTimerRefreshMP'), NULL, SR_Player::MP_REFRESH_TIMER);
 		Dog_Timer::addTimer(array(__CLASS__, 'shadowTimer'), NULL, self::TICKLEN, false);
 	}
-	
+
 	public static function getShadowDir() { return DOG_PATH.'dog_modules/dog_module/Shadowlamb/'; }
 	public static function initCmds($dir='') { GWF_File::filewalker($dir.'cmd', array(__CLASS__, 'includeFile')); }
 	public static function initCore($dir='') { GWF_File::filewalker($dir.'core', array(__CLASS__, 'includeFile')); }
@@ -544,7 +544,7 @@ final class Shadowrun4
 		$db->free($result);
 		return true;
 	}
-	
+
 	/**
 	 * Init all cities in chronological order.
 	 * @param string $dir
@@ -564,13 +564,13 @@ final class Shadowrun4
 		{
 			GWF_File::filewalker($dir.'city', false, array(__CLASS__, 'initCityBase'), false, $city);
 		}
-		
+
 		# And the rest for backwards compatible
 // 		Dog_Log::debug('Init remaining / new areas...');
 		GWF_File::filewalker($dir.'city', false, array(__CLASS__, 'initCityBase'), false, NULL);
 	}
-	
-	
+
+
 	public static function initCityBase($entry, $fullpath, $cityname)
 	{
 		# Already inited
@@ -578,20 +578,20 @@ final class Shadowrun4
 		{
 			return;
 		}
-		
+
 		# Init later
 		if ( (is_string($cityname)) && (strpos($entry, $cityname) !== 0) )
 		{
 			return;
 		}
-		
+
 		# Announce loading
 // 		Dog_Log::debug(sprintf('Shadowrun4::initCityBase(%s)', $entry));
 		require_once "{$fullpath}/{$entry}.php";
 		self::$cities[strtolower($entry)] = new $entry($entry);
 		self::$cities[strtolower($entry)]->onLoadLanguage();
 	}
-	
+
 	public static function initCityNPCs()
 	{
 		foreach (self::$cities as $city)
@@ -604,17 +604,17 @@ final class Shadowrun4
 			}
 		}
 	}
-	
+
 	private static function initRealNPCs()
 	{
 		foreach (self::$cities as $city)
 		{
 			$city instanceof SR_City;
-			
+
 			foreach ($city->getLocations() as $location)
 			{
 				$location instanceof SR_Location;
-				
+
 				foreach ($location->getRealNPCS() as $classname)
 				{
 					if (false === ($npc = SR_Player::getRealNPCByName($classname)))
@@ -623,7 +623,7 @@ final class Shadowrun4
 					}
 
 					$party = $npc->getParty(false);
-					
+
 					if (!$party->isAtLocation() && !$party->isMoving())
 					{
 						$party->saveVars(array(
@@ -637,18 +637,18 @@ final class Shadowrun4
 					}
 
 					$npc = $party->getLeader();
-					
+
 					self::addPlayer($npc);
 					self::addParty($party);
-					
+
 					$party->setTimestamp(time()+GWF_Time::ONE_MONTH);
 				}
 			}
-			
+
 		}
 	}
-	
-	
+
+
 	public static function initCityLocations()
 	{
 		foreach (self::$cities as $city)
@@ -662,7 +662,7 @@ final class Shadowrun4
 		}
 		self::validateCityLocations();
 	}
-	
+
 	public static function validateCityLocations()
 	{
 		foreach (self::$cities as $city)
@@ -671,7 +671,7 @@ final class Shadowrun4
 			$city->validateLocations();
 		}
 	}
-	
+
 	public static function initCityQuests()
 	{
 		foreach (self::$cities as $city)
@@ -684,7 +684,7 @@ final class Shadowrun4
 			}
 		}
 	}
-	
+
 	###############
 	### Trigger ###
 	###############
@@ -700,18 +700,18 @@ final class Shadowrun4
 			# You need to login to play.
 			return Dog::reply( DOGMOD_Shadowlamb::instance()->lang('0001'));
 		}
-		
+
 		if (false === ($player = self::getPlayerForUser($user)))
 		{
 			return Dog::reply('Can not get Player for user '.$user->getName().'.');
 		}
-		
+
 		SR_Tell::onTell($player);
-		
+
 		# Do it!
 		Shadowcmd::onTrigger($player, $msg);
 	}
-	
+
 	public static function onQuit(Dog_Server $server, Dog_User $user, $message)
 	{
 		if (false === ($player = self::getPlayerByUID($user->getID())))
@@ -723,7 +723,7 @@ final class Shadowrun4
 		# %s just quit his irc server.
 		$p->ntice('5000', array($player->displayNameNB()), $player);
 	}
-	
+
 	#############
 	### Timer ###
 	#############
@@ -735,15 +735,15 @@ final class Shadowrun4
 	{
 		# 1 second over in the Shadowlamb world.
 		self::$sr_timestamp = GWF_Counter::getAndCount('SR4_TIME', self::SECONDS_PER_TICK);
-	
+
 		# Execute Web Commands
 // 		self::shadowTimerWebcommands();
-		
+
 		if (defined('SL4_REALS'))
 		{
 			self::shadowTimerRealNPCs();
 		}
-		
+
 		# All parties:
 		$partyids = array_keys(self::$parties);
 		shuffle($partyids); # Shuffle which party goes first to have evenly distributed winners in race conditions.
@@ -763,7 +763,7 @@ final class Shadowrun4
 				}
 			}
 		}
-		
+
 		# Next tick in one second pls.
 		Dog_Timer::addTimer(array(__CLASS__, 'shadowTimer'), NULL, self::TICKLEN, false);
 	}
@@ -802,7 +802,7 @@ final class Shadowrun4
 			$player->refreshMPTimer();
 		}
 	}
-	
+
 	public static function shadowTimerHunger()
 	{
 		foreach (self::$players as $player)
@@ -814,7 +814,7 @@ final class Shadowrun4
 			}
 		}
 	}
-	
+
 	public static function shadowTimerItems()
 	{
 		foreach (self::$players as $player)
@@ -826,7 +826,7 @@ final class Shadowrun4
 			}
 		}
 	}
-	
+
 	public static function callRealNPCFunc($function_name, array $args=array())
 	{
 		foreach (self::$players as $player)
@@ -837,7 +837,7 @@ final class Shadowrun4
 			}
 		}
 	}
-	
+
 	public static function shadowTimerRealNPCs()
 	{
 		self::callRealNPCFunc('tick');

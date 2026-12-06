@@ -12,7 +12,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 	const SHOW_RESULT_VOTED = 0x20;
 	const SHOW_RESULT_NEVER = 0x40;
 	const IRREVERSIBLE = 0x100;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -27,7 +27,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 			'vs_date' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, self::DATE_LEN),
 			'vs_expire_date' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, self::DATE_LEN),
 			'vs_options' => array(GDO::UINT, 0),
-			
+
 			'vs_min' => array(GDO::INT, GDO::NOT_NULL),
 			'vs_max' => array(GDO::INT, GDO::NOT_NULL),
 			'vs_avg' => array(GDO::DECIMAL, GDO::NULL, array('4', '4')),
@@ -36,7 +36,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 		);
 	}
 //	public function __toString() { return $this->display('vs_name'); }
-	
+
 	####################
 	### GDO_Editable ###
 	####################
@@ -58,7 +58,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 //			'vs_count',
 //		);
 //	}
-	
+
 //	public function getEditableFormData(GWF_User $user)
 //	{
 //		return array();
@@ -69,7 +69,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 //		return array('edit', 'delete', 'recalc');
 //	}
 //	
-	
+
 	####################
 	### GDO_Sortable ###
 	####################
@@ -124,10 +124,10 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 //				return $field;
 //		}
 //	}
-	
+
 	public function getEditHREF() { return GWF_WEB_ROOT.sprintf('index.php?mo=Votes&me=Staff&editvs=%s', $this->getID()); }
 	public function getShowHREF() { return GWF_WEB_ROOT.sprintf('index.php?mo=Votes&me=Staff&showvs=%s', $this->getID()); }
-	
+
 	##################
 	### Convinient ###
 	##################
@@ -149,7 +149,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 		}
 		return $vsed < GWF_Time::getDate(self::DATE_LEN);
 	}
-	
+
 	public function getAvgPercent()
 	{
 		$avg = $this->getAvg();
@@ -159,8 +159,8 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 		$avg -= $min;
 		return $max == 0 ? 0 : $avg / $max * 100;
 	}
-	
-	
+
+
 	######################
 	### Static Getters ###
 	######################
@@ -173,7 +173,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 	{
 		return self::table(__CLASS__)->getRow($votescore_id);
 	}
-	
+
 	/**
 	 * Get a votescore by name.
 	 * @param string $name
@@ -183,7 +183,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 	{
 		return self::table(__CLASS__)->selectFirstObject('*', "vs_name='".self::escape($name)."'");
 	}
-	
+
 	################
 	### Creation ###
 	################
@@ -204,23 +204,23 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 		} else {
 			$expire_time = ($expire_time > 0) ? $expire_time + time() : 0;
 		}
-		
+
 		$min = (int) $min;
 		$max = (int) $max;
-		
+
 		if ($max === $min)
 		{
 			GWF_Log::logCritical('NOTHING TO VOTE! (MIN==MAX=='.$min.')');
 			return false;
 		}
-		
+
 		if (false !== ($vs = self::getByName($name))) {
 			if (false === $vs->resetVotes($min, $max, $expire_time, $options)) {
 				return false;
 			}
 			return $vs;
 		}
-		
+
 		return new self(array(
 			'vs_name' => $name,
 			'vs_date' => GWF_Time::getDate(self::DATE_LEN),
@@ -233,14 +233,14 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 			'vs_sum' => 0,
 		));
 	}
-	
+
 	public function resetVotes($min, $max, $expire_time, $options)
 	{
 		$id = $this->getVar('vs_id');
 		if (false === GDO::table('GWF_VoteScoreRow')->deleteWhere("vsr_vsid=$id")) {
 			return false;
 		}
-		
+
 		return $this->saveVars(array(
 			'vs_expire_date' => $expire_time <= 0 ? '' : GWF_Time::getDate(self::DATE_LEN, $expire_time),
 			'vs_options' => $options,
@@ -251,7 +251,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 			'vs_sum' => 0,
 		));
 	}
-	
+
 	public function resetVotesSameSettings()
 	{
 		if ('' === ($expire_time = $this->getVar('vs_expire_date'))) {
@@ -266,7 +266,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 	{
 		return ($this->getVar('vs_min') + $this->getVar('vs_max')) / 2;
 	}
-	
+
 	################
 	### Rollback ###
 	################
@@ -275,7 +275,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 		if ($negative !== -1 && $negative !== 1) {
 			return false;
 		} 
-		
+
 		$newCount = $this->getVar('vs_count') + $negative;
 		$newSum = $this->getVar('vs_sum') + ($row->getScore() * $negative);
 		$newAvg = ($newCount === 0) ? ($this->getInitialAvg()) : ($newSum / $newCount);
@@ -285,7 +285,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 			'vs_avg' => $newAvg,
 		));
 	}
-	
+
 	public function revertVote(GWF_VoteScoreRow $row, $ip, $userid)
 	{
 //		echo '<div>REVERT VOTE!</div>';
@@ -293,7 +293,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 //			echo GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__));
 			return false;
 		}
-		
+
 		$vsid = $this->getID();
 //		$ip = (int) $ip;
 		if ($ip === 0) {
@@ -304,7 +304,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 			return $row->deleteWhere("vsr_vsid=$vsid AND vsr_ip='$ip'");
 		}
 	}
-	
+
 	############
 	### Vote ###
 	############
@@ -312,7 +312,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 	{
 		return $this->onUserVote($score, 0, $ip);
 	}
-	
+
 	public function onUserVote($score, $userid, $ip)
 	{
 		$vsr = new GWF_VoteScoreRow(array(
@@ -327,7 +327,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 		}
 		return $this->countVote($vsr, 1);
 	}
-	
+
 	public function hasVoted($user)
 	{
 		if ($user === false) {
@@ -336,17 +336,17 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 			return $this->hasVotedUser($user);
 		}
 	}
-	
+
 	private function hasVotedGuest()
 	{
 		return GWF_VoteScoreRow::getByIP($this->getID(), GWF_IP6::getIP(GWF_IP_QUICK)) !== false;
 	}
-	
+
 	private function hasVotedUser(GWF_User $user)
 	{
 		return GWF_VoteScoreRow::getByUID($this->getID(), $user->getID()) !== false;
 	}
-	
+
 	/**
 	 * Vote and revert votes safely. Return false or error msg.
 	 * @param int $score
@@ -388,7 +388,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 
 		return false; # No error
 	}
-	
+
 	###############
 	### Display ###
 	###############
@@ -400,12 +400,12 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 		$module instanceof Module_Votes;
 		return $module->templateVoteScore($this);
 	}
-	
+
 	public function displayPercent()
 	{
 		return sprintf('%.02f%%', $this->getAvgPercent());
 	}
-	
+
 	#############
 	### HREFs ###
 	#############
@@ -418,7 +418,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 	{
 		return sprintf('%svotes/button/%s/%s/of/%s.png', GWF_WEB_ROOT, $size, $score, $this->getVar('vs_max'));
 	}
-	
+
 	############
 	### Ajax ###
 	############
@@ -428,7 +428,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 		$vsid = $this->getVar('vs_id');
 		return "gwfVoteScore($vsid, $score); return false;";
 	}
-	
+
 	##############
 	### Delete ###
 	##############
@@ -441,10 +441,10 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 		if (false === GDO::table('GWF_VoteScoreRow')->deleteWhere('vsr_vsid='.$this->getID())) {
 			return false;
 		}
-		
+
 		return $this->delete();
 	}
-	
+
 	/**
 	 * Refresh the votescore from votescorerows.
 	 */

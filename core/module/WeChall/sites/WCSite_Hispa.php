@@ -11,11 +11,11 @@ class WCSite_Hispa extends WC_Site
 		$challs = $stats[1];
 		$done = $stats[0];
 		#$usercount = $stats[2];
-		
+
 		if ($challs == 0) {# || $usercount == 0) {
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		return array($done, -1, $done, $challs, 0, $challs);
 	}
 }

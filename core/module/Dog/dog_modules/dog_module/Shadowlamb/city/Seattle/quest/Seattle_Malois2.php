@@ -2,18 +2,18 @@
 final class Quest_Seattle_Malois2 extends SR_Quest
 {
 	const REWARD_XP = 4;
-	
+
 	public function getNeededAmount() { return 2000; }
-	
+
 // 	public function getQuestName() { return 'HelpMalois'; }
 // 	public function getQuestDescription() { return sprintf('Help Malois and give him %s.', $this->displayNuyen()); }
 	public function getQuestDescription() { return $this->lang('descr', array($this->displayNuyen())); }
-	
+
 	public function displayNuyen()
 	{
 		return Shadowfunc::displayNuyen($this->getNeededAmount());
 	}
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if ($this->isDone($player))
@@ -39,7 +39,7 @@ final class Quest_Seattle_Malois2 extends SR_Quest
 			return true;
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)

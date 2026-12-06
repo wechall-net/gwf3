@@ -9,7 +9,7 @@ function Upgrade_Profile_1_01(Module_Profile $module)
 	}
 
 	echo GWF_HTML::message('Profile', '[+] Profile IRC', false);
-	
+
 	return '';
 }
 ?>

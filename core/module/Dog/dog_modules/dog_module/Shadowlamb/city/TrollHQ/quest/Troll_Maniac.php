@@ -5,7 +5,7 @@ final class Quest_Troll_Maniac extends SR_Quest
 	const NEED_LARGE = 3;
 	const NEED_ELVEN = 2;
 	const NEED_KEVLAR = 1;
-	
+
 // 	public function getQuestName() { return 'TrollManiac'; }
 	public function getRewardXP() { return 6; }
 	public function getRewardNuyen() { return 1200; }
@@ -23,8 +23,8 @@ final class Quest_Troll_Maniac extends SR_Quest
 // 				$data['S'], self::NEED_SMALL, $data['L'], self::NEED_LARGE, $data['E'], self::NEED_ELVEN, $data['K'], self::NEED_KEVLAR
 // 			);
 	}
-	
-	
+
+
 	private function getTrollManiacData()
 	{
 		$data = $this->getQuestData();
@@ -34,11 +34,11 @@ final class Quest_Troll_Maniac extends SR_Quest
 		if (!isset($data['K'])) { $data['K'] = 0; }
 		return $data;
 	}
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$data = $this->getTrollManiacData();
-		
+
 		$have_small = $this->giveQuesties($player, $npc, 'SmallShield', $data['S'], self::NEED_SMALL);
 		$have_large = $this->giveQuesties($player, $npc, 'LargeShield', $data['L'], self::NEED_LARGE);
 		$have_elven = $this->giveQuesties($player, $npc, 'ElvenShield', $data['E'], self::NEED_ELVEN);
@@ -50,7 +50,7 @@ final class Quest_Troll_Maniac extends SR_Quest
 		$data['K'] = $have_kevlar;
 
 		$this->saveQuestData($data);
-		
+
 		if ( 
 			($have_small>=self::NEED_SMALL) &&
 			($have_large>=self::NEED_LARGE) &&
@@ -69,12 +69,12 @@ final class Quest_Troll_Maniac extends SR_Quest
 		}
 		return false;
 	}
-	
+
 	private function onTrollReward(SR_NPC $npc, SR_Player $player)
 	{
 		$max = $player->isRunner() ? Shadowcmd_lvlup::MAX_VAL_ATTRIBUTE_RUNNER : Shadowcmd_lvlup::MAX_VAL_ATTRIBUTE;
 		$base = $player->getBase('magic');
-		
+
 		if ($base >= $max)
 		{
 			$ny = 5000;
@@ -82,12 +82,12 @@ final class Quest_Troll_Maniac extends SR_Quest
 			return $player->message($this->lang('reward_ny', array($ny)));
 // 			return $player->message('Larry hands you another 5000 nuyen!');
 		}
-		
+
 		$player->message($this->lang('reward1'));
 // 		$player->message('Larry leads you to a shamane: "This is our shamane, Srando, he can help you."');
-		
+
 		$race = $player->getRace();
-		
+
 		if ( ($race === 'Ork') || ($race === 'Troll') )
 		{
 			$player->message($this->lang('reward2', array($race)));
@@ -104,13 +104,13 @@ final class Quest_Troll_Maniac extends SR_Quest
 			$player->message($this->lang('reward5'));
 // 			$player->message('The shamane mumbles some magic spells and raises your base value for magic by 1.');
 		}
-		
+
 		$player->alterField('magic', 1);
 		$player->modify();
-		
+
 		return true;
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$dp = $this->displayRewardNuyen();

@@ -3,15 +3,15 @@
 final class Admin_Modules extends GWF_Method
 {
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function getHTAccess()
 	{
 		return
 			sprintf('RewriteRule ^%s$ index.php?mo=Admin&me=Modules&by=module_name&dir=ASC'.PHP_EOL, Module_Admin::ADMIN_URL_NAME).
 			sprintf('RewriteRule ^%s/modules/by/([a-z_]+)/(DESC|ASC)$ index.php?mo=Admin&me=Modules&by=$1&dir=$2'.PHP_EOL, Module_Admin::ADMIN_URL_NAME);
-			
+
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -22,12 +22,12 @@ final class Admin_Modules extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		return $this->module->templateNav().$this->templateModules();
 	}
-	
+
 	private function templateModules()
 	{
 		$gdo = GDO::table('GWF_Module');
@@ -44,7 +44,7 @@ final class Admin_Modules extends GWF_Method
 			array($this->module->lang('th_adv')),
 		);
 		$modules = $this->module->getAllModules($by, $dir);
-		
+
 		# Need install?
 		$install_all = '';
 		foreach ($modules as $name => $d) {
@@ -56,17 +56,17 @@ final class Admin_Modules extends GWF_Method
 				break;
 			}
 		}
-		
+
 		$tVars = array(
 			'modules' => $modules,
 			'install_all' => $install_all,
 			'tablehead' => GWF_Table::displayHeaders1($headers, Module_Admin::getSortURL('%BY%', '%DIR%'), 'module_name', 'ASC'),
-		
+
 			'install' => $this->module->lang('btn_install'),
 			'configure' => $this->module->lang('btn_config'),
 			'adminsect' => $this->module->lang('btn_admin_section'),
 		);
-		
+
 		return $this->module->template('modules.tpl', $tVars);
 	}
 }

@@ -14,9 +14,9 @@ final class Harbor_DepotGuard extends SR_NPC
 			'boots' => 'Boots',
 		);
 	}
-	
+
 	public function getNPCInventory() { return array('Knife','Ammo_7mm','Ammo_7mm','Ammo_7mm','Ammo_7mm'); }
-	
+
 	public function getNPCModifiers() {
 		return array(
 			'race' => 'human',

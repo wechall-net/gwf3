@@ -30,7 +30,7 @@ final class WeChall_Tools extends GWF_Method
 		{
 			return $this->module->template("tools/list.tpl");
 		}
-		
+
 		$whitelist = array(
 			'jpk', 'yabfdbg', 'jcs', 'jdictac', 'wordpat',
 			'wordlists',
@@ -40,22 +40,22 @@ final class WeChall_Tools extends GWF_Method
 		if (!in_array($file, $whitelist, true)) {
 			return GWF_HTML::err('ERR_PARAMETER', array(__FILE__, __LINE__, 'file'));
 		}
-		
+
 		# Counter Box
 		$count = GWF_Counter::getAndCount($file, 1);
 		$box = GWF_Box::box($this->module->lang('pi_viewcount', array($count)));
-		
+
 		# Translations
 		$langpath = $this->module->getDir().'/lang/'.$file;#.'/'.$file;
 		$trans = new GWF_LangTrans($langpath);
 		GWF_Website::setPageTitle($trans->lang('page_title'));
 		GWF_Website::setMetaTags($trans->lang('meta_tags'));
-		
+
 		$tVars = array(
 			'lang2' => $trans,
 		);
-		
-		
+
+
 		return $this->module->templatePHP("tools/$file/$file.php", $tVars).$box;
 	}
 }

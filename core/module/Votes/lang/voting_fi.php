@@ -62,7 +62,7 @@ $lang = array(
 	'err_no_options' => 'Unohdit asettaa vaihtoehdon äänestyksellesi.',
 	'err_no_multi' => 'Voit valita vain yhden asetuksen.',
 	'err_poll_off' => 'Tämä äänestys on tällä hetkellä pois pääktä.',
-	
+
 	'msg_poll_edit' => 'Äänestystäsi on onnistuneesti muokattu.',
 	'msg_mvote_added' => 'Äänestyksesi on onnistuneesti lisätty.',
 

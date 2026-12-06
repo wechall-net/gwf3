@@ -7,12 +7,12 @@ final class PageBuilder_Moderate extends GWF_Method
 		{
 			return $this->module->error('err_page');
 		}
-		
+
 		if ($page->getHashcode() !== Common::getGetString('token'))
 		{
 			return $this->module->error('err_token');
 		}
-		
+
 		switch (Common::getGetString('action'))
 		{
 			case 'unlock':
@@ -25,7 +25,7 @@ final class PageBuilder_Moderate extends GWF_Method
 				return GWF_HTML::err('ERR_PARAMETER', array(__FILE__, __LINE__, 'action'));
 		}
 	}
-	
+
 	##############
 	### Enable ###
 	##############
@@ -36,23 +36,23 @@ final class PageBuilder_Moderate extends GWF_Method
 		{
 			return GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 		}
-		
+
 		# Push to history
 		if (false === GWF_PageHistory::push($page))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		# Save flag
 		if (false === $page->saveOption(GWF_Page::LOCKED, false))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		# Yay!
 		return $this->module->message('msg_enabled', htmlspecialchars($page->hrefShow()));
 	}
-	
+
 	##############
 	### Delete ###
 	##############
@@ -70,15 +70,15 @@ final class PageBuilder_Moderate extends GWF_Method
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
-		
+
 		if (false === $this->onDeleteCleanup())
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_deleted_all');
 	}
-	
+
 	public function onDelete(GWF_Page $page, $do_cleanup=true)
 	{
 		# History is per page basis, and can be deleted easily.
@@ -86,13 +86,13 @@ final class PageBuilder_Moderate extends GWF_Method
 		{
 			return GWF_Error::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		# 
 		if (false === GWF_PageTagMap::onDelete($page))
 		{
 			return GWF_Error::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		# Last of them?
 		$num_trans = $page->selectVar('COUNT(*)', "page_otherid={$oid}");
 		if ($num_trans === 1)
@@ -110,12 +110,12 @@ final class PageBuilder_Moderate extends GWF_Method
 				return GWF_Error::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
-		
+
 		if (false === $page->delete())
 		{
 			return GWF_Error::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		if ($do_cleanup)
 		{
 			if (false === $this->onDeleteCleanup())
@@ -123,11 +123,11 @@ final class PageBuilder_Moderate extends GWF_Method
 				return GWF_Error::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
-		
+
 		GWF_Website::addDefaultOutput($this->module->message('msg_deleted'));
 		return true;
 	}
-	
+
 	private function onDeleteCleanup()
 	{
 		return GWF_PageTags::cleanupTags();
@@ -147,11 +147,11 @@ final class PageBuilder_Moderate extends GWF_Method
 		}
 		return $page->update("page_otherid=$nextid", "page_otherid={$oid}");
 	}
-	
+
 	# Accept an edit
 // 	public function onAccept(GWF_Page $page)
 // 	{
-		
+
 // 	}
 
 	#######################
@@ -164,24 +164,24 @@ final class PageBuilder_Moderate extends GWF_Method
 			$this->sendModMail($userid, $page);
 		}
 	}
-	
+
 	private function sendModMail($userid, GWF_Page $page)
 	{
 		if (false === ($user = GWF_User::getByID($userid)))
 		{
 			return false;
 		}
-		
+
 		if ('' === ($email = $user->getValidMail()))
 		{
 			return false;
 		}
-		
+
 		$mail = new GWF_Mail();
 		$mail->setSender(GWF_BOT_EMAIL);
 		$mail->setReceiver($email);
 		$mail->setSubject($this->module->lang('subj_mod'));
-		
+
 		# Collect data
 		$token = $page->getHashcode();
 		$pid = $page->getID();
@@ -201,7 +201,7 @@ final class PageBuilder_Moderate extends GWF_Method
 		)));
 		return $mail->sendToUser($user);
 	}
-	
+
 	private function getAuthorIDs()
 	{
 		$back = array();
@@ -213,7 +213,7 @@ final class PageBuilder_Moderate extends GWF_Method
 		{
 			$groups = array('admin');
 		}
-		
+
 		foreach ($groups as $group)
 		{
 			$group = GDO::escape($group);

@@ -4,10 +4,10 @@ abstract class SR_City
 	private $name = '';
 	private $npcs = array();
 	private $locations = array();
-	
+
 	public abstract function getArriveText(SR_Player $player);
 	public abstract function getMinLevel();
-	
+
 	public function __construct($name) { $this->name = $name; }
 	public function getName() { return $this->name; }
 	public function getNPCs() { return $this->npcs; }
@@ -22,7 +22,7 @@ abstract class SR_City
 	public function getExploreTime() { return $this->getSquareKM() * 45; }
 	public function getExploreETA(SR_Party $party) { return $this->calcETA($party, $this->getExploreTime()); }
 	public function getAreaSize() { return 99999.9; }
-	
+
 	############
 	### Lang ###
 	############
@@ -40,7 +40,7 @@ abstract class SR_City
 	{
 		return $this->lang->langISO($player->getLangISO(), $key, $args);
 	}
-	
+
 	private function calcETA(SR_Party $party, $eta=60, $tpq=1.0, $mintime=5, $randtime=10)
 	{
 		if (!$this->isDungeon())
@@ -55,7 +55,7 @@ abstract class SR_City
 		$eta = Common::clamp(round($eta), $mintime);
 		return $eta;
 	}
-	
+
 	public function initNPCS($filename, $fullpath)
 	{
 		$name = substr($filename, 0, -4);
@@ -68,7 +68,7 @@ abstract class SR_City
 		$this->npcs[$classname] = $npc;
 		$this->checkNPC($npc);
 	}
-	
+
 	private function checkNPC(SR_NPC $npc)
 	{
 // 		$this->checkNPCLang($npc);
@@ -85,7 +85,7 @@ abstract class SR_City
 			$npc->langNPC('default');
 		}
 	}
-	
+
 	private function checkNPCEquipment(SR_NPC $npc)
 	{
 		foreach ($npc->getNPCEquipment() as $key => $value)
@@ -95,32 +95,32 @@ abstract class SR_City
 		$this->checkNPCEquipmentB($npc, NULL, $npc->getNPCInventory());
 		$this->checkNPCEquipmentB($npc, NULL, $npc->getNPCCyberware());
 	}
-	
+
 	private function checkNPCEquipmentB(SR_NPC $npc, $key=NULL, $items=null)
 	{
 		if ($items === '')
 		{
 			return;
 		}
-		
+
 		foreach (GWF_Array::arrify($items) as $iname)
 		{
 			if (false === ($item = SR_Item::createByName($iname, true, false)))
 			{
 				die(sprintf('The NPC %s has an invalid item: %s.', get_class($npc), $iname));
 			}
-			
+
 			if ( ($key !== NULL) && ($item->getItemType() !== $key) )
 			{
 				die(sprintf('The NPC %s has %s item in wrong slot %s: %s.', get_class($npc), $item->getItemType(), $key, $iname));
 			}
 		}
 	}
-	
+
 	private function checkNPCStats(SR_NPC $npc)
 	{
 		$mods = $npc->getNPCModifiers();
-		
+
 		foreach ($mods as $key => $value)
 		{
 			if (!$this->checkNPCStat($key))
@@ -129,7 +129,7 @@ abstract class SR_City
 			}
 		}
 	}
-	
+
 	private function checkNPCStat($key)
 	{
 		$specials = array('nuyen', 'base_hp', 'base_mp', 'race', 'gender', 'distance');
@@ -141,10 +141,10 @@ abstract class SR_City
 		{
 			return true;
 		}
-		
+
 		return false;
 	}
-	
+
 	private function checkNPCSpells(SR_NPC $npc)
 	{
 		foreach ($npc->getNPCSpells() as $spell => $level)
@@ -155,7 +155,7 @@ abstract class SR_City
 			}
 		}
 	}
-	
+
 	public function initLocations($filename, $fullpath)
 	{
 		$name = substr($filename, 0, -4);
@@ -176,7 +176,7 @@ abstract class SR_City
 			$location->checkLocation();
 		}
 	}
-		
+
 	public function onInit()
 	{
 		foreach ($this->getImportNPCS() as $classname)
@@ -188,12 +188,12 @@ abstract class SR_City
 			$this->npcs[$classname] = $npc;
 		}
 	}
-	
+
 	public function initQuests($filename, $fullpath)
 	{
 		SR_Quest::includeQuest($filename, $fullpath, $this->getName());
 	}
-	
+
 	/**
 	 * Get a location in this city by Full_Name
 	 * @param $name
@@ -204,7 +204,7 @@ abstract class SR_City
 		$name = str_replace(strtolower($this->getName()).'_', '', strtolower($name));
 		return isset($this->locations[$name]) ? $this->locations[$name] : false;
 	}
-	
+
 	/**
 	 * Get a location in this city by abbreviation.
 	 * @param $arg
@@ -215,7 +215,7 @@ abstract class SR_City
 		$candidates = $this->getLocationsByAbbrev($arg);
 		return count($candidates) === 1 ? $candidates[0] : false;
 	}
-	
+
 	public function getLocationsByAbbrev($arg)
 	{
 		$arg = strtolower($arg);
@@ -224,7 +224,7 @@ abstract class SR_City
 		{
 			$location instanceof SR_Location;
 			$name = strtolower($location->getName());
-			
+
 			if ($name === $arg)
 			{
 				return $location;
@@ -236,7 +236,7 @@ abstract class SR_City
 		}
 		return $back;
 	}
-	
+
 	/**
 	 * Get an NPC class from this city.
 	 * @param string $name
@@ -246,7 +246,7 @@ abstract class SR_City
 	{
 		return isset($this->npcs[$name]) ? $this->npcs[$name] : false;
 	}
-	
+
 	#############
 	### Timer ###
 	#############
@@ -259,7 +259,7 @@ abstract class SR_City
 // 			$location->onEnter($party->getLeader());
 // 		}
 	}
-	
+
 	public function onCityEnter(SR_Party $party)
 	{
 		foreach ($this->locations as $location)
@@ -267,7 +267,7 @@ abstract class SR_City
 			$location instanceof SR_Location;
 			$location->onCityEnter($party);
 		}
-		
+
 		foreach ($party->getMembers() as $member)
 		{
 			$member instanceof SR_Player;
@@ -275,7 +275,7 @@ abstract class SR_City
 			$member->msg('5257', array($this->getName(), $text));
 		}
 	}
-	
+
 	public function onCityExit(SR_Party $party)
 	{
 		foreach ($this->locations as $location)
@@ -284,7 +284,7 @@ abstract class SR_City
 			$location->onCityExit($party);
 		}
 	}
-	
+
 	public function onExplore(SR_Party $party, $done)
 	{
 		if ($done === true)
@@ -296,7 +296,7 @@ abstract class SR_City
 			$this->cityMovement($party);
 		}
 	}
-	
+
 	public function onGoto(SR_Party $party, $done)
 	{
 		if ($done === true)
@@ -308,7 +308,7 @@ abstract class SR_City
 			$this->cityMovement($party);
 		}
 	}
-	
+
 	public function onHunt(SR_Party $party, $done)
 	{
 		if ($done === true)
@@ -320,7 +320,7 @@ abstract class SR_City
 			$this->cityMovement($party);
 		}
 	}
-	
+
 	public function onHijack(SR_Party $party, $done)
 	{
 		# Still have valid target?
@@ -334,7 +334,7 @@ abstract class SR_City
 			$party->pushAction('outside', $party->getLocation());
 			return false;
 		}
-		
+
 		# Time over?
 		if ($done)
 		{
@@ -343,7 +343,7 @@ abstract class SR_City
 			return true;
 		}
 	}
-	
+
 	private function hasLostHuntTarget(SR_Party $party)
 	{
 		if (false === ($target = $party->getHuntTarget()))
@@ -364,12 +364,12 @@ abstract class SR_City
 		{
 			return false;
 		}
-		
+
 		# Fail
 		$this->onLostHuntTarget($party);
 		return true;
 	}
-	
+
 	private function onExplored(SR_Party $party)
 	{
 		$cityname = $this->getName();
@@ -384,14 +384,14 @@ abstract class SR_City
 				continue;
 			}
 			$perc = round($l->getFoundPercentage()*100);
-			
+
 			if ($perc > 0)
 			{
 				$total += $perc;
 				$possible[] = array($l, $perc);
 			}
 		}
-		
+
 		if (count($possible) === 0)
 		{
 			$party->ntice('5027', array($cityname));
@@ -416,7 +416,7 @@ abstract class SR_City
 			$party->pushAction(SR_Party::ACTION_OUTSIDE, $n);
 		}
 	}
-	
+
 	private function onWentTo(SR_Party $party)
 	{
 		$target = $party->getTarget();
@@ -428,7 +428,7 @@ abstract class SR_City
 			$location->onEnter($party->getLeader());
 		}
 	}
-	
+
 	private function onLostHuntTarget(SR_Party $party)
 	{
 		$loc = $party->getCity();
@@ -436,7 +436,7 @@ abstract class SR_City
 // 		$party->notice(sprintf('You have lost your target and continue in the streets of %s.', $loc));
 		$party->pushAction(SR_Party::ACTION_OUTSIDE, $loc);
 	}
-	
+
 	private function onHunted(SR_Party $party)
 	{
 		if (false === ($target = $party->getHuntTarget()))
@@ -444,7 +444,7 @@ abstract class SR_City
 			$this->onLostHuntTarget($party);
 			return;
 		}
-		
+
 		$ep = $target->getParty();
 		switch ($ep->getAction())
 		{
@@ -466,20 +466,20 @@ abstract class SR_City
 				$party->pushAction(SR_Party::ACTION_OUTSIDE, $loc);
 				$party->talk($ep, true);
 				break;
-				
+
 			case SR_Party::ACTION_TALK:
 			case SR_Party::ACTION_FIGHT:
 				$party->setETA(rand(10, 30));
 				$party->setContactEta(rand(5, 20));
 				break;
-			
+
 			case SR_Party::ACTION_DELETE:
 			case SR_Party::ACTION_TRAVEL:
 				$this->onLostHuntTarget($party);
 				break;
 		}
 	}
-	
+
 	/**
 	 * Dice City Movement.
 	 * @param SR_Party $party
@@ -491,31 +491,31 @@ abstract class SR_City
 		{
 			return false;
 		}
-		
+
 		$b = false;
-		
+
 		switch (rand(1, 6))
 		{
 			case 1:
 				$b = $this->partyContact($party);
 				break;
-				
+
 			case 2:
 				$b = $this->enemyContact($party, false);
 				break;
-			
+
 			case 3:
 				$b = $this->enemyContact($party, true);
 				break;
-				
+
 			case 4:
 				$b = $this->onEvents($party);
 				break;
 		}
-		
+
 		return $b;
 	}
-	
+
 	private function partyContact(SR_Party $p)
 	{
 		if (rand(0, 60) > 0) # 0 ok, 1-4 fail
@@ -562,7 +562,7 @@ abstract class SR_City
 //		
 //		return true;
 	}
-	
+
 	private function enemyContact(SR_Party $party, $friendly=false)
 	{
 		$dice = $friendly ? 18 : 8;
@@ -572,7 +572,7 @@ abstract class SR_City
 		}
 		$mc = $party->getMemberCount();
 		$level = $party->getMax('level', true);
-		
+
 		$possible = array();
 		$total = 0;
 		foreach ($this->npcs as $npc)
@@ -586,27 +586,27 @@ abstract class SR_City
 				$possible[] = array($npc->getNPCClassName(), $percent);
 			}
 		}
-		
+
 		$npcs = array();
 		$x = 200; // 200% chance nothing
 		do 
 		{
 			$contact = false;
-			
+
 			if (false !== ($npc = Shadowfunc::randomData($possible, $total, $x*100)))
 			{
 				$contact = true;
 				$npcs[] = $npc;
 				$x += 120 - Common::clamp($mc*10, 0, 50);
 			}
-			
+
 			if (count($npcs) >= ($this->maxEnemies($party)))
 			{
 				break;
 			}
 		}
 		while ($contact === true);
-		
+
 		if (count($npcs) === 0) {
 			return false;
 		}
@@ -618,10 +618,10 @@ abstract class SR_City
 		else {
 			$party->fight($ep, true);
 		}
-		
+
 		return true;
 	}
-	
+
 	private function maxEnemies(SR_Party $party)
 	{
 		$mc = $party->getMemberCount();

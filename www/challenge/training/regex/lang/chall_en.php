@@ -11,7 +11,7 @@ $lang = array(
 
 	'msg_next_level' => 'Correct, let`s see if you can come up with a pattern for the next problem.',
 	'msg_solved' => 'Well done, this is enough for a very first lesson of regular expressions. Mission accomplished.',
-	
+
 	# Levels
 	'info_1' =>
 		'Your objective in this challenge is to learn the regex syntax.<br/>'.PHP_EOL.

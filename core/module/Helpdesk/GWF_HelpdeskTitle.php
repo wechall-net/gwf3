@@ -9,7 +9,7 @@ final class GWF_HelpdeskTitle
 	{
 		return GWF_Module::getModule('Helpdesk')->lang('titles');
 	}
-	
+
 	public static function select($name, $selected)
 	{
 		$data = array();
@@ -19,8 +19,8 @@ final class GWF_HelpdeskTitle
 		}
 		return GWF_Select::display($name, $data, $selected);
 	}
-	
-	
+
+
 	public static function validate_title(Module_Helpdesk $m, $arg)
 	{
 		if ($arg === '0') {
@@ -35,7 +35,7 @@ final class GWF_HelpdeskTitle
 		}
 		return false;
 	}
-	
+
 	public static function validate_other(Module_Helpdesk $m, $arg)
 	{
 		$len = GWF_String::strlen($arg);

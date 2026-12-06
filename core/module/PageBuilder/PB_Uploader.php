@@ -15,9 +15,9 @@ final class PB_Uploader
 		{
 			return GWF_HTML::err('ERR_MISSING_UPLOAD');
 		}
-		
+
 		$back = '';
-		
+
 		# TODO: There are more unsafe languages!
 		# But we want to keep the file extension.
 		# Not really a big deal, unless you have malicious admin users.
@@ -47,7 +47,7 @@ final class PB_Uploader
 			$back .= $module->error('err_file_name');
 			return $back;
 		}
-		
+
 		# Copy the file	
 		$path = 'dbimg/content/'.$name;
 		$epath = htmlspecialchars($path);
@@ -55,21 +55,21 @@ final class PB_Uploader
 		{
 			return $back.$module->error('err_upload_exists');
 		}
-		
+
 		if (false === GWF_Upload::moveTo($file, $path))
 		{
 			return $back.GWF_HTML::err('ERR_WRITE_FILE', array($epath));
 		}
-		
+
 		# Is bbcode mode?
 		$bbcode = (Common::getPostInt('type', 0) & (GWF_Page::HTML|GWF_Page::SMARTY)) === 0; 
-		
+
 		# Append to page content as image or anchor.
 		$_POST['content'] .= self::fileToContent($name, $path, $bbcode);
-		
+
 		return $module->message('msg_file_upped', array($epath));
 	}
-	
+
 	/**
 	 * Append the new uploaded file to the content.
 	 * @param string $name
@@ -88,7 +88,7 @@ final class PB_Uploader
 		}
 		return self::fileToAnchor($name, $path, $bbcode);
 	}
-	
+
 	private static function fileToIMG($name, $path, $bbcode)
 	{
 		if ($bbcode)
@@ -99,7 +99,7 @@ final class PB_Uploader
 		$ename = htmlspecialchars($name);
 		return sprintf('<img src="%s%s" title="%s" alt="Image %s" />', GWF_WEB_ROOT, $epath, $ename, $ename);
 	}
-	
+
 	private static function fileToAnchor($name, $path, $bbcode)
 	{
 		if ($bbcode)

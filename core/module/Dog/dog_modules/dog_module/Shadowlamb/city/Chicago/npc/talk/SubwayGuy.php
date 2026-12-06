@@ -5,7 +5,7 @@
 final class Chicago_SubwayGuy extends SR_TalkingNPC
 {
 	public function getName() { return 'The passenger'; }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2);

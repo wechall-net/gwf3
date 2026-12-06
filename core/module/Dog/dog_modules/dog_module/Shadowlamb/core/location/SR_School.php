@@ -2,7 +2,7 @@
 abstract class SR_School extends SR_Store
 {
 	public function getAbstractClassName() { return __CLASS__; }
-	
+
 	/**
 	 * Get the courses for a school. array(array(field, price))
 	 * @param SR_Player $player
@@ -12,7 +12,7 @@ abstract class SR_School extends SR_Store
 	public function displayName(SR_Player $player) { return Shadowrun4::langPlayer($player, 'ln_school'); }
 	public function getStoreItems(SR_Player $player) { return array(); }
 	public function hasStoreItems(SR_Player $player) { return count($this->getStoreItems($player)) > 0; }
-	
+
 	public function getCommands(SR_Player $player)
 	{
 		if ($this->hasStoreItems($player))
@@ -24,12 +24,12 @@ abstract class SR_School extends SR_Store
 			return array('learn', 'courses');
 		}
 	}
-	
+
 // 	public function getHelpText(SR_Player $player)
 // 	{
 // 		return $player->lang('hlp_school').parent::getHelpText($player);
 // 	}
-	
+
 	public function on_courses(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
@@ -58,7 +58,7 @@ abstract class SR_School extends SR_Store
 			$this->on_courses($player, array());
 			return false;
 		}
-		
+
 		if (false !== ($data = $this->getFieldData($player, $args[0])))
 		{
 			$price = Shadowfunc::calcBuyPrice($data[1], $player);
@@ -68,22 +68,22 @@ abstract class SR_School extends SR_Store
 		$this->on_courses($player, array());
 		return false;
 	}
-	
+
 	private function getFieldData(SR_Player $player, $arg)
 	{
 		$fields = $this->getFields($player);
-		
+
 		if (Common::isNumeric($arg))
 		{
 			if ( ($arg < 1) || ($arg > count($fields)) )
 			{
 				return false;
 			}
-			
+
 			$back = array_slice($fields, $arg-1, 1);
 			return $back[0];
 		}
-		
+
 		foreach ($fields as $data)
 		{
 			if ($arg === $data[0])
@@ -91,15 +91,15 @@ abstract class SR_School extends SR_Store
 				return $data;
 			}
 		}
-		
+
 		return false;
 	}
-	
+
 	private function onLearn(SR_Player $player, $field, $price)
 	{
 		$have = false;
 		$type = 'skill';
-		
+
 		if (false !== ($spell = SR_Spell::getSpell($field)))
 		{
 			$type = 'spell';
@@ -112,8 +112,8 @@ abstract class SR_School extends SR_Store
 		{
 			$have = true;
 		}
-		
-		
+
+
 		if ($type !== 'spell')
 		{
 			if ($player->getBase($field) < -1)
@@ -123,15 +123,15 @@ abstract class SR_School extends SR_Store
 				return false;
 			}
 		}
-		
-		
+
+
 		if ($have === true)
 		{
 			$player->msg('1146', array($field));
 // 			$player->message(sprintf('You already learned the %s %s.', $type, $field));
 			return false;
 		}
-		
+
 		if ($type === 'spell')
 		{
 			if (false !== ($error = $spell->checkRequirements($player)))
@@ -141,7 +141,7 @@ abstract class SR_School extends SR_Store
 				return false;
 			}
 		}
-		
+
 		$dp = Shadowfunc::displayNuyen($price);
 		if (false === $player->pay($price))
 		{
@@ -149,7 +149,7 @@ abstract class SR_School extends SR_Store
 // 			$player->message(sprintf('It cost %s to learn the %s %s, but you only have %s.', $dp, $type, $field, $player->displayNuyen()));
 			return false;
 		}
-		
+
 		if ($type === 'spell') {
 			$player->levelupSpell($field, 1);
 		} elseif ($type === 'skill') {
@@ -158,9 +158,9 @@ abstract class SR_School extends SR_Store
 			$player->message('Database error!');
 			return Dog_Log::error(sprintf('Learned field "%s" is neither a skill nor a spell!', $field));
 		}
-	
+
 // 		$player->modify();
-		
+
 		$player->msg('5184', array($dp, $field));
 // 		$player->message(sprintf('You pay %s and learned the %s %s.', $dp, $type, $field));
 		return true;

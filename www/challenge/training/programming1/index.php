@@ -60,18 +60,18 @@ function prog2CheckResult(WC_Challenge $chall)
 	if (false === ($user = GWF_Session::getUser())) {
 		die($chall->lang('err_login'));
 	}
-	
+
 	if (false === ($answer = Common::getGet('answer'))) {
 		die($chall->lang('err_no_answer'));
 	}
 
 	$solution = GWF_Session::getOrDefault('prog2_solution', false);
 	$startTime = GWF_Session::getOrDefault('prog2_timeout', false);
-	
+
 	if ($solution === false || $startTime === false) {
 		die($chall->lang('err_no_request'));
 	}
-	
+
 	$back = "";
 	if (trim($answer) !== $solution) {
 		$back .= $chall->lang('err_wrong', array(htmlspecialchars($answer, ENT_QUOTES), $solution));
@@ -79,7 +79,7 @@ function prog2CheckResult(WC_Challenge $chall)
 	else {
 		$back .= $chall->lang('msg_correct');
 	}
-	
+
 	$timeNeeded = microtime(true) - $startTime; 
 	if ($timeNeeded > TIMELIMIT) {
 		return $back.$chall->lang('err_timeout', array(sprintf('%.02f', $timeNeeded), TIMELIMIT));

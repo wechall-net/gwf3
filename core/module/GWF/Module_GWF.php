@@ -28,13 +28,13 @@ final class Module_GWF extends GWF_Module
 	public function cfgScanHTMLTitles() { return $this->getModuleVarBool('ScanHTMLTitles','1'); }
 	public function cfgSuppressDescription() { return $this->getModuleVarBool('SuppressDescription', '1'); }
 	public function cfgSuppressRules() { return $this->getModuleVarBool('SuppressRules', '1'); }
-	
+
 	# Error Config
 	public function cfgLog() { return $this->filterCodeVar('log', '403,404'); }
 	public function cfgMail() { return $this->filterCodeVar('mail', '403,404'); }
 	public function cfgBlacklist() { return $this->getModuleVar('blacklist', 'me=ShowError;favicon.ico[^$]'); }
 	private function filterCodeVar($var, $default) { return str_replace(' ', '', $this->getModuleVar($var, $default)); }
-	
+
 	# Captcha Config
 	public function cfgCaptchaBG() { $bgcolor = $this->getModuleVar('CaptchaBGColor', 'FFFFFF'); return false === self::validate_CaptchaColor($bgcolor) ? 'FFFFFF' : $bgcolor;; }
 	public function cfgCaptchaFont()
@@ -48,7 +48,7 @@ final class Module_GWF extends GWF_Module
 
 	# Security Config
 	public function cfgAllRequests() { return $this->getModuleVarBool('allow_all_requests', false); }
-	
+
 	public static function validate_CaptchaColor($color) { return preg_match('/^[a-f0-9A-F]{6}$/D', $color) ? $color : false; }
 	public static function validate_CaptchaFont(array $paths)
 	{

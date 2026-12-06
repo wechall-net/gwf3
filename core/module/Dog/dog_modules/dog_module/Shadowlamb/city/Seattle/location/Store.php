@@ -3,9 +3,9 @@ final class Seattle_Store extends SR_Store
 {
 // 	public function getFoundText(SR_Player $player) { return 'You find a small Store. There are no employees as all transactions are done by slot machines.'; }
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
-	
+
 	public function getFoundPercentage() { return 50.00; }
-	
+
 	public function getNPCS(SR_Player $player)
 	{
 		if ($this->isMaloisHere($player))
@@ -14,7 +14,7 @@ final class Seattle_Store extends SR_Store
 		}
 		return parent::getNPCS($player);
 	}
-	
+
 	private function isMaloisHere(SR_Player $player)
 	{
 		$quest = SR_Quest::getQuest($player, 'Seattle_IDS');
@@ -29,7 +29,7 @@ final class Seattle_Store extends SR_Store
 		}
 		return true;
 	}
-	
+
 	public function getEnterText(SR_Player $player)
 	{
 		if ($this->isMaloisHere($player))
@@ -43,7 +43,7 @@ final class Seattle_Store extends SR_Store
 // 			return 'You enter the Seattle Store. No people or employees are around.';
 		}
 	}
-	
+
 	public function getHelpText(SR_Player $player)
 	{
 		if ($this->isMaloisHere($player))
@@ -56,7 +56,7 @@ final class Seattle_Store extends SR_Store
 			return parent::getHelpText($player);
 		}
 	}
-	
+
 	public function getStoreItems(SR_Player $player)
 	{
 		return array(

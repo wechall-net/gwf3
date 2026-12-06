@@ -48,10 +48,10 @@ final class GWF_Fancy extends GWF_Method
 				'HeaderName /index.php?mo=GWF&me=Fancy&fancy=head&%{QUERY_STRING}'.PHP_EOL.
 				'ReadmeName /index.php?mo=GWF&me=Fancy&fancy=foot'.PHP_EOL;
 		}
-		
+
 		return $ret.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		switch(substr(Common::getGetString('fancy'), 0, 4))
@@ -59,10 +59,10 @@ final class GWF_Fancy extends GWF_Method
 			case 'head': 
 				GWF_Website::addCSS(sprintf('/tpl/%s/css/fancy.css', GWF3::getDesign()));
 				return GWF3::onDisplayHead();
-				
+
 			case 'foot': 
 				return GWF3::onDisplayFoot();
-				
+
 			default:
 				return GWF_HTML::err('ERR_PARAMETER', array(__FILE__, __LINE__, 'fancy'));
 		}

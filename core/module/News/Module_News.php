@@ -8,7 +8,7 @@ final class Module_News extends GWF_Module
 	 * @var string
 	 */
 	const SESS_NEWSLETTER = 'GWF_NEWSLETTER_PREVIEW'; 
-	
+
 	#################
 	### Overrides ###
 	#################
@@ -17,7 +17,7 @@ final class Module_News extends GWF_Module
 	public function onLoadLanguage() { return $this->loadLanguage('lang/news'); }
 	public function onCronjob() { require_once 'GWF_NewsCronjob.php'; GWF_NewsCronjob::onCronjob($this); }
 	public function getDependencies() { return array('Category' => 1.0, ); }
-	
+
 	private static $instance;
 	/**
 	 * @return Module_News
@@ -26,7 +26,7 @@ final class Module_News extends GWF_Module
 	{
 		return self::$instance;# GWF_Module::getModule('News');
 	}
-	
+
 	##################
 	### GWF_Module ###
 	##################
@@ -37,7 +37,7 @@ final class Module_News extends GWF_Module
 		require_once GWF_CORE_PATH.'module/Category/GWF_CategoryTranslation.php';
 		parent::onInclude();
 	}
-	
+
 	public function onInstall($dropTable)
 	{
 		return
@@ -62,26 +62,26 @@ final class Module_News extends GWF_Module
 	public function cfgFeedItemcount() { return $this->getModuleVarInt('news_per_feed', 6); }
 	public function cfgAllowComments() { return $this->getModuleVarBool('news_comments', '1'); }
 //	public function cfgNewsInForum() { return ( (GWF_Module::getModule('Forum')!==false) && ($this->getModuleVar('news_in_forum', '0')) ); }
-	
+
 	public function onStartup()
 	{
 		self::$instance = $this;
 //		$this->isMethodSelected('Show');
 //		GWF_Hook::add(GWF_Hook::SHOW_COMMENT_ITEM, self::hookShowCommentItem());
 	}
-	
+
 	public function execute($methodname)
 	{
 		GWF_Website::addFeed(GWF_WEB_ROOT.'news/feed', $this->lang('rss_title'));
 		return parent::execute($methodname);
 	}
-	
+
 	public function onAddHooks()
 	{
 		GWF_Hook::add(GWF_Hook::INSTALL_MODULE, array(__CLASS__, 'onHookInstallModule'));
 		GWF_Hook::add(GWF_Hook::CHANGE_MAIL, array(__CLASS__, 'onHookChangeMail'));
 	}
-	
+
 //	public function onAddMenu()
 //	{
 //		if ('0' === ($count = $this->getNewsCount())) {
@@ -92,7 +92,7 @@ final class Module_News extends GWF_Module
 //		
 //		GWF_TopMenu::addMenu('news', GWF_WEB_ROOT.'news', $append, $this->isSelected());
 //	}
-	
+
 	/**
 	 * a hook that checks if we still have forum after a module install.
 	 * @param GWF_User $user
@@ -113,10 +113,10 @@ final class Module_News extends GWF_Module
 			// Reinstall news in forum.
 			return $this->onReinstallForumNews();
 		}
-		
+
 		return '';
 	}
-	
+
 	public function onHookChangeMail(GWF_User $user, array $args)
 	{
 		if (false === GWF_Newsletter::onHookChangeMail($args[0], $args[1]))
@@ -125,7 +125,7 @@ final class Module_News extends GWF_Module
 		}
 		return '';
 	}
-	
+
 	/**
 	 * Reinstall all news in forum.
 	 * @return string
@@ -141,7 +141,7 @@ final class Module_News extends GWF_Module
 		// Rebuild forum news
 		return $news_edit->rebuildAllThreads($this, $this->cfgNewsInForum());
 	}
-	
+
 	##################
 	### News Count ###
 	##################
@@ -159,12 +159,12 @@ final class Module_News extends GWF_Module
 		}
 		return $count;
 	}
-	
+
 	private function getNewsCountB(GWF_User $user)
 	{
 		return '0';
 	}
-	
+
 	######################
 	### INLINE DISPLAY ###
 	######################
@@ -181,16 +181,16 @@ final class Module_News extends GWF_Module
 		else {
 			$amount = Common::clamp($amount, 1);
 		}
-		
+
 		# Display Template
 		return self::displayBoxB(GWF_News::getNews($amount, $catid, 1, $orderby, $orderdir));
 	}
-	
+
 	public static function displayItem(GWF_News $news)
 	{
 		return self::displayBoxB(array($news));
 	}
-	
+
 	public static function displayBoxB(array $news)
 	{
 		if (false === ($module = self::getNewsModule()))
@@ -203,7 +203,7 @@ final class Module_News extends GWF_Module
 		);
 		return $module->template('box.tpl', $tVars);
 	}
-	
+
 	###############
 	### Preview ###
 	###############
@@ -211,12 +211,12 @@ final class Module_News extends GWF_Module
 	{
 		return self::displayBoxB(array($news));
 	}
-	
+
 	public static function savePreview(GWF_News $news)
 	{
 		GWF_Session::set(self::SESS_NEWSLETTER, serialize($news));
 	}
-	
+
 	public static function getSavedPreview()
 	{
 		if (false === ($news = GWF_Session::getOrDefault(self::SESS_NEWSLETTER, false))) {
@@ -224,7 +224,7 @@ final class Module_News extends GWF_Module
 		}
 		return unserialize($news);
 	}
-	
+
 	public static function cleanupPreview()
 	{
 		GWF_Session::remove(self::SESS_NEWSLETTER);
@@ -235,7 +235,7 @@ final class Module_News extends GWF_Module
 	############
 	public function hrefAddNews() { return GWF_WEB_ROOT.'news/add'; }
 	public function hrefSignNewsletter() { return GWF_WEB_ROOT.'newsletter/subscribe'; }
-	
+
 	##################
 	### Permission ###
 	##################

@@ -8,7 +8,7 @@ $chan = Dog::setupChannel();
 
 if (!($user instanceof Dog_User))
 {
-	
+
 }
 elseif (Dog::isItself())
 {

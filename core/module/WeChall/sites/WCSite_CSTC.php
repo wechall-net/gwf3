@@ -10,17 +10,17 @@ class WCSite_CSTC extends WC_Site
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		$onsitescore = intval($stats[0]);
 		$maxscore = intval($stats[1]);
 		$challcount = $maxscore;
 		$usercount = intval($stats[2]);
-		
+
 		if ($maxscore === 0 || $challcount === 0 || $usercount === 0)
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		return array($onsitescore, -1, $onsitescore, $maxscore, $usercount, $challcount);
 	}
 }

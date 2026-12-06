@@ -4,9 +4,9 @@ final class Slay_TagSelect
 	public static function singleSelect($name='searchtag', $selected=true)
 	{
 		$selected = $selected === true ? Common::getRequestString($name, '0') : (string)$selected;
-		
+
 		$data = array(array('0', 'Tagfilter'));
-		
+
 		$table = GDO::table('Slay_Tag');
 		if (false !== ($result = $table->select('st_id, st_name', '', 'st_name ASC')))
 		{
@@ -16,7 +16,7 @@ final class Slay_TagSelect
 			}
 			$table->free($result);
 		}
-		
+
 		return GWF_Select::display($name, $data, $selected);
 	}
 

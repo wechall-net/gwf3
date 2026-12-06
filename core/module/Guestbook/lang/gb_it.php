@@ -87,7 +87,7 @@ $lang = array(
 		PHP_EOL.
 		'Può mostrare automaticamente questa voce visitando il link:'.PHP_EOL.
 		'%s'.PHP_EOL,
-		
+
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'E-Mail necesssaria per firmare?',
 	'mails2_signed' => GWF_SITENAME.':  Firma sul Guestbook',
@@ -97,7 +97,7 @@ $lang = array(
 		'Il guestbook di %s è stato firmato da %s (%s)'.PHP_EOL.
 		'Messaggio:'.PHP_EOL.
 		'%s'.PHP_EOL,
-		
+
 	# v2.03 (Delete entry)
 	'btn_del_entry' => 'Cancella voce',
 	'msg_e_deleted' => 'La voce è stata cancellata.',
@@ -107,7 +107,7 @@ $lang = array(
 	'cfg_gb_nesting' => 'Autorizza nidificazione?',
 	'cfg_gb_submenu' => 'Mostra nel sotto-menù?',
 	'err_locked' => 'Questo Guestbook è temporaneamente bloccato.',
-	
+
 	# v2.05 (showmail)
 	'th_opt_showmail' => 'Mostra E-Mail al pubblico?',
 );

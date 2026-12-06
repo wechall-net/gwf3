@@ -48,7 +48,7 @@ function foolsdayRequestChallenge()
 	{
 		$question = bcmul($question, $prime);
 	}
-	
+
 	return $question;
 }
 
@@ -83,11 +83,11 @@ function foolsdayCheckChallenge(WC_Challenge $chall)
 	$answer = Common::getPost('solution');
 	$correct = GWF_Session::get('foolsday_answer');
 	$correctmsg = $chall->lang('correctmsg', array($correct));
-	
+
 	if (time() > GWF_Session::getOrDefault('foolsday_timestamp', time())) {
 		htmlDisplayError($chall->lang('err_too_slow', array(FOOLSDAY_TIMEOUT)));
 		return htmlDisplayError($correctmsg);
-		
+
 	}
 	if ($answer !== $correct) {
 		return htmlDisplayError($chall->lang('wrong').$correctmsg);

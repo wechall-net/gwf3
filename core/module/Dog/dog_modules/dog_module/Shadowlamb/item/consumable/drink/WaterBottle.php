@@ -5,11 +5,11 @@ final class Item_WaterBottle extends SR_Potion
 	public function getItemWeight() { return 450; }
 	public function getItemPrice() { return 28.95; }
 	public function getLitres() { return 400; }
-	
+
 	public function onConsume(SR_Player $player)
 	{
 		$player->message('You feel refreshed.');
 	}
-	
+
 }
 ?>

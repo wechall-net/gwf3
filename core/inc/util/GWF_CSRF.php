@@ -11,7 +11,7 @@ final class GWF_CSRF
 	const TOKEN_NAME = 'gwf3_csrf'; # session and input name
 	const TOKEN_ENTROPY = 8; # number of random chars
 	const MAX_TOKENS = 63;
-	
+
 	/**
 	 * Get HTML for hidden form input.
 	 * @param $userdata
@@ -22,7 +22,7 @@ final class GWF_CSRF
 		$token = self::generateToken($userdata);
 		return '<input type="hidden" name="'.self::TOKEN_NAME.'" value="'.$token.'"/>';
 	}
-	
+
 	/**
 	 * Generate a new token in session.
 	 * Returns tokenid. the session is an array of tokenid => userdata
@@ -35,23 +35,23 @@ final class GWF_CSRF
 //		{
 //			return "disabled";
 //		}
-		
+
 		if (!GWF_Session::exists(self::TOKEN_NAME))
 		{
 			GWF_Session::set(self::TOKEN_NAME, array());
 		}
-		
+
 		$a = &GWF_Session::get(self::TOKEN_NAME);
-		
+
 		$token = GWF_Random::randomKey(self::TOKEN_ENTROPY);
-		
+
 		$a[$token] = array(time(), $userdata);
-		
+
 		self::cleanupOldTokens();
-		
+
 		return $token;
 	}
-	
+
 	private static function cleanupOldTokens()
 	{
 		$tokens = GWF_Session::get(self::TOKEN_NAME);
@@ -127,7 +127,7 @@ final class GWF_CSRF
 		} else {
 			$array =& $_GET;
 		}
-		
+
 		if (count($array) > 0)
 		{
 			if (!isset($array[self::TOKEN_NAME]) || (!is_string($array[self::TOKEN_NAME])))

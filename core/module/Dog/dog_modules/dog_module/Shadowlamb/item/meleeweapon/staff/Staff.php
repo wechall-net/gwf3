@@ -16,6 +16,6 @@ final class Item_Staff extends SR_MeleeWeapon
 			'intelligence' => 0.5,
 		);
 	}
-	
+
 }
 ?>

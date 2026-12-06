@@ -18,7 +18,7 @@ final class WC5Lamb_Solution extends GDO
 		$hash = substr(md5(md5($playername).LAMB_PASSWORD2), 2, 16);
 		return sprintf('%s!%s!wisdom', $playername, $hash);
 	}
-	
+
 	/**
 	 * Validate a code.
 	 * Mark code as used ticket.
@@ -38,21 +38,21 @@ final class WC5Lamb_Solution extends GDO
 		{
 			return -1;
 		}
-		
+
 		$solution = self::getSolution1($playername);
 		if ($code !== $solution)
 		{
 			return 0;
 		}
-		
+
 		$table = GDO::table(__CLASS__);
-		
+
 		$epname = GDO::escape($playername);
 		if (false !== ($row = $table->selectFirst('1', "csl_player='$epname' AND csl_cnum=1")))
 		{
 			return -2;
 		}
-		
+
 		if ($uid > 0)
 		{
 			if (false === $table->insertAssoc(array(
@@ -64,10 +64,10 @@ final class WC5Lamb_Solution extends GDO
 				return -3;
 			}
 		}
-		
+
 		return 1;
 	}
-	
+
 	public static function getSolution2($playername)
 	{
 		$hash = substr(md5(md5(md5($playername).LAMB_PASSWORD2)), 3, 16);
@@ -80,21 +80,21 @@ final class WC5Lamb_Solution extends GDO
 		{
 			return -1;
 		}
-		
+
 		$solution = self::getSolution2($playername);
 		if ($code !== $solution)
 		{
 			return 0;
 		}
-		
+
 		$table = GDO::table(__CLASS__);
-		
+
 		$epname = GDO::escape($playername);
 		if (false !== ($row = $table->selectFirst('1', "csl_player='$epname' AND csl_cnum=2")))
 		{
 			return -2;
 		}
-		
+
 		if (false === $table->insertAssoc(array(
 			'csl_player' => $playername,
 			'csl_cnum' => 2,
@@ -103,7 +103,7 @@ final class WC5Lamb_Solution extends GDO
 		{
 			return -3;
 		}
-		
+
 		return 1;
 	}
 
@@ -113,7 +113,7 @@ final class WC5Lamb_Solution extends GDO
 		$hash = substr(md5(LAMB_PASSWORD2.md5($pname).LAMB_PASSWORD2), 2, 16);
 		return sprintf('%s!%s!gunda', $pname, $hash);
 	}
-	
+
 	public static function validateSolution3($code)
 	{
 		$code = strtolower($code);
@@ -121,21 +121,21 @@ final class WC5Lamb_Solution extends GDO
 		{
 			return -1;
 		}
-		
+
 		$solution = self::getSolution3($playername);
 		if ($code !== $solution)
 		{
 			return 0;
 		}
-		
+
 		$table = GDO::table(__CLASS__);
-		
+
 		$epname = GDO::escape($playername);
 		if (false !== ($row = $table->selectFirst('1', "csl_player='$epname' AND csl_cnum=3")))
 		{
 			return -2;
 		}
-		
+
 		if (false === $table->insertAssoc(array(
 			'csl_player' => $playername,
 			'csl_cnum' => 3,
@@ -144,7 +144,7 @@ final class WC5Lamb_Solution extends GDO
 		{
 			return -3;
 		}
-		
+
 		return 1;
 	}
 }

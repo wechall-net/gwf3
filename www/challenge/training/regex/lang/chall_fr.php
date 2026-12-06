@@ -12,7 +12,7 @@ $lang = array(
 
 	'msg_next_level' => 'Correcte. Allons voir si vous pouvez monter avec un pattern pour le problème suivant.',
 	'msg_solved' => 'Bien joué, c\'est assez pour une toute première leçon sur les expressions régulières. Mission accomplie.',
-	
+
 	# Levels
 	'info_1' =>
 		'Votre objectif dans ce challenge is d\'apprendre la syntaxe des regex.<br/>'.PHP_EOL.

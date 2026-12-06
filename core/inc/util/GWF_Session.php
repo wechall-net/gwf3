@@ -6,14 +6,14 @@
 final class GWF_Session extends GDO
 {
 	const SESS_ENTROPY = 16;
-	
+
 	/**
 	 * @var GWF_Session
 	 */
 	private static $SESSION = NULL;
 	private static $USER = false;
 	private static $SESSDATA;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -33,9 +33,9 @@ final class GWF_Session extends GDO
 			'user' => array(GDO::JOIN, 0, array('GWF_User', 'sess_user', 'user_id')),
 		);
 	}
-	
+
  	public function isOnline() { return $this->getVar('sess_time') > (time() - GWF_ONLINE_TIMEOUT); }
-	
+
 	public static function gdoDefine($flags=0) { return array(GDO::TOKEN|$flags, GDO::NOT_NULL, self::SESS_ENTROPY); }
 
 	/**
@@ -67,7 +67,7 @@ final class GWF_Session extends GDO
 		}
 		return true;
 	}
-	
+
 	public static function initFakeSession()
 	{
 		self::$SESSDATA = array();
@@ -82,7 +82,7 @@ final class GWF_Session extends GDO
 			'sessioncount' => 1,
 		));
 	}
-	
+
 	private static function reload($cookie, $blocking)
 	{
 		$split = explode('-', $cookie);
@@ -92,26 +92,26 @@ final class GWF_Session extends GDO
 			return false;
 		}
 		$id = (int)$split[0];
-		
+
 		# Load session from DB
 		if (false === ($session = GDO::table(__CLASS__)->selectFirstObject('*', 'sess_id='.$id)))
 		{
 			return false;
 		}
-		
+
 		# Check UID
 		$user = $session->getVar('sess_user');
 		if ( ($user->getID() !== NULL) && ($user->getID() !== $split[1]) )
 		{
 			return false;
 		}
-		
+
 		# Check SESSID
 		if ($session->getVar('sess_sid') !== $split[2])
 		{
 			return false;
 		}
-		
+
 		if (NULL !== ($ip = $session->getVar('sess_ip')))
 		{
 			if (GWF_IP6::getIP(GWF_IP_EXACT) !== $ip)
@@ -119,28 +119,28 @@ final class GWF_Session extends GDO
 				return false;
 			}
 		}
-		
+
 		# Lock the session if blocking.
 		if ( ($blocking) && (!$session->lock('GWF_SESS_'.$session->getVar('sess_id'))) )
 		{
 			self::initFakeSession();
 			die('Your session is still executing another page. You may delete your cookie to create a new session.');
 		}
-		
+
 		$session->setVar('sess_time', time()-1);
-		
+
 		self::$SESSION = $session;
-		
+
 		self::$SESSDATA = self::reloadSessData($session->getVar('sess_data'));
-		
+
 		if ($user->getID() > 0)
 		{
 			self::$USER = $user;
 		}
-		
+
 		return true;
 	}
-	
+
 	private static function reloadSessData($data)
 	{
 		return $data === NULL ? array() : unserialize($data);
@@ -152,11 +152,11 @@ final class GWF_Session extends GDO
 // 		{
 // 			return self::createSpider($spider);
 // 		}
-		
+
 //		return self::createByETag();
 		return self::createSession();
 	}
-	
+
 //	private static function createByETag()
 //	{
 //		# Reload by ETag
@@ -171,11 +171,11 @@ final class GWF_Session extends GDO
 //		
 //		return self::createSession(true);
 //	}
-	
+
 	private static function createSession($create_etag=false)
 	{
 		$sessid = GWF_Random::randomKey(self::SESS_ENTROPY);
-		
+
 		$session = new self(array(
 			'sess_id' => 0,
 			'sess_sid' => $sessid,
@@ -189,24 +189,24 @@ final class GWF_Session extends GDO
 		{
 			return false;
 		}
-		
+
 		self::$SESSION = $session;
-		
+
 //		if ($create_etag)
 //		{
 //			self::setETag($session->getVar('sess_id'), 0, $sessid);
 //		}
-		
+
 		self::setCookies($session->getVar('sess_id'), 0, $sessid);
-		
+
 		return true;
 	}
-	
+
 //	private static function setETag($id, $uid, $sessid)
 //	{
 //		header('Etag: '.sprintf('W/%s-%s-%s', $id, $uid, $sessid));
 //	}
-	
+
 	private static function createSpider($spiderid)
 	{
 		$table = self::table(__CLASS__);
@@ -225,17 +225,17 @@ final class GWF_Session extends GDO
 				return false;
 			}
 		}
-		
+
 		$spider = GWF_User::getByID($spiderid);
 //		$session->setVar('sess_user', $spider);
 		self::$USER = $spider;
 		self::$SESSION = $session;
 		self::$SESSDATA = array();
 //		self::setCookies($session->getVar('sess_id'), $spiderid, $spiderid);
-		
+
 		return true;
 	}
-	
+
 	public static function getDomain()
 	{
 	    return GWF_DOMAIN;
@@ -248,7 +248,7 @@ final class GWF_Session extends GDO
 // 			return '.'.GWF_DOMAIN;
 // 		}
 	}
-	
+
 	private static function setCookies($id, $uid, $sessid)
 	{
 		if (isset($_SERVER['REMOTE_ADDR']))
@@ -259,7 +259,7 @@ final class GWF_Session extends GDO
 			setcookie(GWF_SESS_NAME, "$id-$uid-$sessid", time()+GWF_SESS_LIFETIME, GWF_WEB_ROOT_NO_LANG, self::getDomain(), $secure, true);
 		}
 	}
-	
+
 	public static function getCookieValue()
 	{
 		$id = self::getSessSID();
@@ -267,7 +267,7 @@ final class GWF_Session extends GDO
 		$sid = self::getSessID();
 		return $id."-".$uid.'-'.$sid;
 	}
-	
+
 	##############
 	### Commit ###
 	##############
@@ -281,15 +281,15 @@ final class GWF_Session extends GDO
 		{
 			return false;
 		}
-		
+
 		$data = array();
-		
+
 		# Save new sess last activity time
 		if (self::$SESSION->getInt('sess_time') < time())
 		{
 			$data['sess_time'] = time();
 		}
-		
+
 		# Save new last url
 		if ( $store_last_url && (false === isset($_GET['ajax'])) )
 		{
@@ -299,18 +299,18 @@ final class GWF_Session extends GDO
 				$data['sess_lasturl'] = $lasturl;
 			}
 		}
-		
+
 		# Save new session data
 		$serialized = serialize(self::$SESSDATA);
 		if ($serialized !== self::$SESSION->getVar('sess_data'))
 		{
 			$data['sess_data'] = $serialized;
 		}
-		
+
 		# Save it
 		return count($data) === 0 ? true : self::$SESSION->saveVars($data);
 	}
-	
+
 	#############
 	### Login ###
 	#############
@@ -327,13 +327,13 @@ final class GWF_Session extends GDO
 		{
 			$cut_id = $result[0];
 		}
-		
+
 		if (false === self::$SESSION->deleteWhere("sess_user=$userid AND sess_id<$cut_id"))
 		{
 			GWF_HTML::err(ERR_DATABASE, array(__FILE__, __LINE__));
 			return false;
 		}
-		
+
 		# Update session 
 		if (!self::$SESSION->saveVars(array(
 			'sess_user' => $userid,
@@ -343,7 +343,7 @@ final class GWF_Session extends GDO
 			return false;
 		}
 		self::$SESSION->setVar('sess_user', $user);
-		
+
 		# Set cookies
 		self::setCookies(self::$SESSION->getVar('sess_id'), $userid, self::$SESSION->getVar('sess_sid'));
 		self::$USER = $user;
@@ -351,43 +351,43 @@ final class GWF_Session extends GDO
 		# Call hooks
 		return $with_hooks ? GWF_Hook::call(GWF_Hook::LOGIN, $user) : true;
 	}
-	
+
 	public static function onLogout()
 	{
 		if (self::$USER === false)
 		{
 			return true;
 		}
-		
+
 		GWF_Hook::call(GWF_HOOK::LOGOUT, self::$USER);
-		
+
 		if (self::$USER->isWebspider())
 		{
 			self::$USER = false;
 			return self::createSession();
 		}
-		
+
 		# Mark the session to be recreated as human
 //		if (self::$USER->isWebspider())
 //		{
 //			self::create();
 //			self::setCookies($id, $uid, $sessid)$webspider_killer = true;
 //		}
-		
+
 		self::$USER = false;
-		
+
 		if (false === self::$SESSION->saveVars(array(
 			'sess_user' => 0,
 			'sess_ip' => null, # thx dloser
 		))) {
 			return false;
 		}
-		
+
 		self::$SESSION->setVar('sess_user', GWF_Guest::getGuest());
-		
+
 		return true;
 	}
-	
+
 	public static function getOnlineSessions()
 	{
 		$cut = time() - GWF_ONLINE_TIMEOUT;

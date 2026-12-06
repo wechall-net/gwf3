@@ -20,7 +20,7 @@ $lang = array(
 	'cfg_link_vote_max' => 'Maksimum hääletusskoor',
 	'cfg_link_vote_min' => 'Miinimum hääletusskoor',
 	'cfg_link_guests_unread' => 'Lingi kestvus salvestub külalistele uuena',
-	
+
 	# Info`s
 //	'pi_links' => '',
 	'info_tag' => 'Täpsusta vähemalt ühte märksõna. Eralda märksõnad komaga. Proovi kasutada olemasolevaid märksõnu:',
@@ -132,12 +132,12 @@ $lang = array(
 		PHP_EOL.
 		'Parimate soovidega,'.PHP_EOL.
 		'The '.GWF_SITENAME.' Script'.PHP_EOL,
-		
+
 	# v2.01 (SEO)
 	'pt_search' => 'Search links',
 	'md_search' => 'Search links on the '.GWF_SITENAME.' website.',
 	'mt_search' => 'Search,'.GWF_SITENAME.',Links',
-		
+
 	# v2.02 (permitted)
 	'permtext_in_mod' => 'This link is in moderation',
 	'permtext_score' => 'You need a userlevel of %s to see this link',

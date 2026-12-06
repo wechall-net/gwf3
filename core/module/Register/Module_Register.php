@@ -12,7 +12,7 @@ final class Module_Register extends GWF_Module
 	public function onCronjob() { require_once 'GWF_RegisterCronjob.php'; GWF_RegisterCronjob::onCronjob($this); }
 	public function onLoadLanguage() { return $this->loadLanguage('lang/register'); }
 	public function getClasses() { return array('GWF_UserActivation'); }
-	
+
 	public function onInstall($dropTable)
 	{
 		return GWF_ModuleLoader::installVars($this, array(
@@ -47,7 +47,7 @@ final class Module_Register extends GWF_Module
 	public function cfgHrefTos() { return $this->getModuleVar('reg_toslink', GWF_WEB_ROOT.'tos'); }
 	public function cfgDetectCountry() { return $this->getModuleVarBool('reg_detect_country', '1'); }
 //	public function cfgModerated() { return $this->getModuleVarBool('signup_moderation', '0'); }
-	
+
 	public function hasIPActivatedRecently()
 	{
 		$duration = $this->getIPTimeout();

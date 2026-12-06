@@ -24,26 +24,26 @@ final class Guestbook_Show extends GWF_Method
 		# SEO
 		GWF_Website::setPageTitle($gb->displayTitle());
 		GWF_Website::setMetaTags($gb->displayDescr());
-		
+
 		# Permission
 		if (!$gb->canView(GWF_Session::getUser())) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		return $this->templateShow($gb);
 	}
 
 	public function templateShow(GWF_Guestbook $gb)
 	{
 		$nested = $gb->isNestingAllowed();
-		
+
 		if ($nested) {
 			return $this->templateNested($gb);
 		}
-		
+
 		$user = GWF_Session::getUser();
 		$can_moderate = $gb->canModerate($user);
-		
+
 		$gbid = $gb->getID();
 		$mod = GWF_GuestbookMSG::IN_MODERATION;
 		$conditions = "gbm_gbid=$gbid";
@@ -51,13 +51,13 @@ final class Guestbook_Show extends GWF_Method
 
 //		$orderby = $nested ? 'gbm_replyto ASC, gbm_date ASC' : 'gbm_date ASC';
 		$orderby = 'gbm_date ASC';
-		
+
 		$msgs = GDO::table('GWF_GuestbookMSG');
 		$ipp = $this->module->cfgItemsPerPage();
 		$nItems = $msgs->countRows($conditions);
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(intval(Common::getGet('page', $nPages)), 1, $nPages);
-		
+
 		$gbid_app = $gbid === 1 ? '' : '/'.$gbid; # append
 
 		// TODO tVAR cleanup ?
@@ -73,10 +73,10 @@ final class Guestbook_Show extends GWF_Method
 			'allow_email' => $this->module->cfgAllowEMail(),
 			'btn_edit' => $can_moderate ? GWF_Button::options(GWF_WEB_ROOT.'guestbook/edit/'.$gbid, $this->module->lang('btn_edit_gb')) : '',
 		);
-		
+
 		$filename = 'show.tpl';
 //		$filename = $nested ? 'show_nested.php' : 'show.php';
-		
+
 		return $this->module->template($filename, $tVars);
 	}
 
@@ -96,7 +96,7 @@ final class Guestbook_Show extends GWF_Method
 		$gbid_app = $gbid === 1 ? '' : '/'.$gbid; # append
 		$orderby = 'gbm_date ASC';
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		
+
 		$tVars = array(
 			'gb' => $gb,
 			'entries' => $this->getNestedEntries($gb, $msgs, $conditions, $ipp, $from),
@@ -105,10 +105,10 @@ final class Guestbook_Show extends GWF_Method
 			'href_moderate' => GWF_WEB_ROOT.'guestbook/edit/'.$gbid,
 			'can_moderate' => $can_moderate, 
 		);
-		
+
 		return $this->module->templatePHP('show_nested.php', $tVars);
 	}
-	
+
 	private function getNestedEntries(GWF_Guestbook $gb, GWF_GuestbookMSG $msgs, $conditions, $ipp, $from)
 	{
 		$entries = $msgs->selectObjects('*', $conditions, 'gbm_date ASC', $ipp, $from);

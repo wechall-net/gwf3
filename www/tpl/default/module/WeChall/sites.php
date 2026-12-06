@@ -50,7 +50,7 @@ foreach ($tVars['sites'] as $site)
 	printf('<td class="gwf_num">%s</td>', $site->displayDif());
 	printf('<td class="gwf_num">%s</td>', $site->displayFun());
 	$desc = Common::stripMessage($tVars['descrs'][$site->getID()], 120);
-	
+
 	printf('<td><a href="%s">%s</a></td>', $site->hrefDetail(), $desc);
 	echo GWF_Table::rowEnd();
 }

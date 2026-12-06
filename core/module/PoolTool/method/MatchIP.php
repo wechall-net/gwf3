@@ -3,21 +3,21 @@ final class PoolTool_MatchIP extends GWF_Method
 {
 //	public function isLoginRequired() { return true; }
 //	public function getUserGroups() { return array('league'); }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^pray\.php$ index.php?mo=PoolTool&me=MatchIP'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if (false !== (Common::getPost('match'))) {
 			return $this->onMatch();
 		}
-		
+
 		return $this->templateMatcher();
 	}
-	
+
 	private function templateMatcher($matches = array())
 	{
 		$form = $this->getForm();
@@ -39,7 +39,7 @@ final class PoolTool_MatchIP extends GWF_Method
 		if (!(isset($_POST['datey']))) {
 			$_POST['datey'] = date('Y');
 		}
-		
+
 		$data = array(
 			'pass' => array(GWF_Form::PASSWORD, '', $this->module->lang('th_pass')),
 			'date' => array(GWF_Form::DATE, '', $this->module->lang('th_day'), GWF_Date::LEN_DAY),
@@ -50,7 +50,7 @@ final class PoolTool_MatchIP extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function getHourSelect($name)
 	{
 		$selected = (int) Common::getPost($name, 0);
@@ -61,26 +61,26 @@ final class PoolTool_MatchIP extends GWF_Method
 		}
 		return GWF_Select::display($name, $data, $selected);
 	}
-	
+
 	private function onMatch()
 	{
 		$form = $this->getForm();
 		if (false !== ($errors = $form->validate($this->module))) {
 			return $errors.$this->templateMatcher();
 		}
-		
+
 		$date = $form->getVar('date');
 		$datea = $date.$form->getVar('hour_a');
 		$dateb = $date.$form->getVar('hour_b');
-		
+
 		$check = $this->parseIPs($form->getVar('ips'));
-		
+
 		if (false === ($ips = GDO::table('PT_IP')->selectColumn("ptip_ip", "ptip_time BETWEEN '$datea' AND '$dateb'"))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		$matches = array();
-		
+
 		foreach ($check as $ip)
 		{
 			foreach ($ips as $ip2)
@@ -91,10 +91,10 @@ final class PoolTool_MatchIP extends GWF_Method
 				}
 			}
 		}
-		
+
 		return $this->templateMatcher($matches);
 	}
-	
+
 	private function parseIPs($ips)
 	{
 		$ips = str_replace(',', ' ', $ips);
@@ -102,7 +102,7 @@ final class PoolTool_MatchIP extends GWF_Method
 		{
 			return array();
 		}
-		
+
 		$back = array();
 		foreach ($matches[1] as $match)
 		{
@@ -111,11 +111,11 @@ final class PoolTool_MatchIP extends GWF_Method
 			{
 				$back[] = $ip;
 			}
-			
+
 		}
 		return $back;
 	}
-	
+
 	public function validate_pass(Module_PoolTool $m, $arg) { return $arg === $m->cfgPass() ? false : $m->lang('err_pass'); }
 	public function validate_date(Module_PoolTool $m, $arg) { return GWF_Validator::validateDate($m, 'date', $arg, GWF_Date::LEN_DAY, false, true); }
 	public function validate_ips(Module_PoolTool $m, $arg) { return false; }
@@ -127,7 +127,7 @@ final class PoolTool_MatchIP extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	public function validate_hour_b(Module_PoolTool $m, $arg)
 	{
 		$_POST['hour_b'] = $arg = (int) $arg;

@@ -115,7 +115,7 @@ final class Admin_Superuser extends GWF_Method
 // 		$key = $newpass === '' ? 'msg_pass_cleared' : 'msg_pass_set';
 // 		return $this->module->message($key, array($plain));
 // 	}
-	
+
 }
 
 ?>

@@ -13,13 +13,13 @@ final class SR_NoShout extends GDO
 			'sr4ns_ends' => array(GDO::UINT, GDO::NOT_NULL),
 		);
 	}
-	
+
 	public static function setShout($pid)
 	{
 		$pid = (int)$pid;
 		return self::table(__CLASS__)->deleteWhere("sr4ns_pid=$pid");
 	}
-	
+
 	public static function setNoShout($pid, $seconds=-1)
 	{
 		$ends = $seconds < 0 ? 0 : Shadowrun4::getTime() + $seconds;
@@ -28,7 +28,7 @@ final class SR_NoShout extends GDO
 			'sr4ns_ends' => $ends,
 		), true);
 	}
-	
+
 	public static function isNoShout($pid)
 	{
 		$pid = (int)$pid;

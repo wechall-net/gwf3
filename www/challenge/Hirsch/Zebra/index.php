@@ -43,7 +43,7 @@ function hirsch_zebra_egg(WC_Challenge $chall)
 		'lol' => 'laughing.',
 		'internet' => 'an internet. You won a Zebra ... and ... ',
 	);
-	
+
 	if ('' !== ($answer = Common::getPostString('answer')))
 	{
 		$answer = strtolower($answer);

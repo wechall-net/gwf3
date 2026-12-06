@@ -7,12 +7,12 @@ final class Dog_User extends GDO
 	const COLORS = 0x200;
 	const ACTIONS = 0x400;
 	const NOTICES = 0x800;
-	
+
 	const DEFAULT_OPTIONS = 0xF00;
-	
+
 	private $logged_in = false;
 	private $last_msg = 0.0; // microtime of last triggered command
-	
+
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'dog_users'; }
 	public function getOptionsName() { return 'user_options'; }
@@ -37,7 +37,7 @@ final class Dog_User extends GDO
 	public function setBoldState() { GWF_IRCUtil::setColorsEnabled($this->isBoldEnabled()); }
 	public function setColorState() { GWF_IRCUtil::setColorsEnabled($this->isColorEnabled()); }
 	public function resetUIStates() { GWF_IRCUtil::setEnabled(); }
-		
+
 	public function getID() { return $this->getVar('user_id'); }
 	public function getSID() { return $this->getVar('user_sid'); }
 	public function getGUID() { return $this->getVar('user_guid'); }
@@ -51,12 +51,12 @@ final class Dog_User extends GDO
 	public function isRegistered() { return $this->getPass() !== NULL; }
 	public function displayLang() { return GWF_Language::displayNameByISO($this->getLangISO()); }
 	public function sendAction($message) { $this->getServer()->sendAction($this->getName(), $message); }
-	
-	
+
+
 	public function sendCTCP($message) { $this->getServer()->sendCTCP($this->getName(), $message); }
 	public function sendNOTICE($message) { $this->getServer()->sendNOTICE($this->getName(), $message); }
 	public function sendPRIVMSG($message) { $this->getServer()->sendPRIVMSG($this->getName(), $message); }
-	
+
 	public function isFlooding($update=true)
 	{
 		if (Dog::$FAKING_MESSAGE)
@@ -84,12 +84,12 @@ final class Dog_User extends GDO
 		$function_trigger = $bool ? 'login' : 'logout';
 		Dog_ModuleGWF::executeHook($function_trigger, $this);
 	}
-	
+
 	/**
 	 * @return Dog_Server
 	 */
 	public function getServer() { return Dog::getServerByID($this->getSID()); }
-	
+
 	/**
 	 * Check OWNER.php for this user.
 	 */
@@ -98,7 +98,7 @@ final class Dog_User extends GDO
 		$hosters = include('OWNER.php');
 		return in_array($this->getFullName(), $hosters, true);
 	}
-	
+
 	/**
 	 * @param int $id
 	 * @return Dog_User
@@ -116,11 +116,11 @@ final class Dog_User extends GDO
 	public static function getForServer($sid, $username)
 	{
 		$username = preg_replace('/[\x7f-\xff]/', '', $username);
-		
+
 		$where = sprintf('user_sid=\'%s\' AND user_name=\'%s\'', self::escape($sid), self::escape(Common::substrUntil($username, '!')));
 		return self::table(__CLASS__)->selectFirstObject('*', $where);
 	}
-	
+
 	/**
 	 * Get a user by long name notation, either foo!4 for server 4 or just foo for current server.
 	 * @param string $name
@@ -131,7 +131,7 @@ final class Dog_User extends GDO
 		$sid = Common::substrFrom($name, '!', Dog::getServer()->getID());
 		return self::getForServer($sid, Common::substrUntil($name, '!', $name));
 	}
-	
+
 	/**
 	 * @param int $sid
 	 * @param string $name

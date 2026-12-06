@@ -12,20 +12,20 @@ final class Shadowcmd_fight extends Shadowcmd
 				$player->message('Cannot get enemy party! (tell gizmore)');
 				return false;
 			}
-			
+
 			if (false === self::checkKillProtection($player, $ep))
 			{
 				return false;
 			}
-			
+
 			$p->popAction();
 			$ep->popAction();
-			
+
 			$p->fight($ep, true);
-			
+
 			return true;
 		}
-		
+
 		if ( ($a === SR_Party::ACTION_INSIDE) || ($a === SR_Party::ACTION_OUTSIDE) )
 		{
 			$bot = Shadowrap::instance($player);
@@ -45,20 +45,20 @@ final class Shadowcmd_fight extends Shadowcmd
 				$player->message('Cannot get enemy party! (tell gizmore)');
 				return false;
 			}
-			
+
 			if (false === self::checkKillProtection($player, $ep))
 			{
 				return false;
 			}
-			
+
 			$p->fight($ep, true);
-			
+
 			return true;
 		}
-		
+
 		return false;
 	}
-	
+
 	private static function checkKillProtection(SR_Player $player, SR_Party $ep)
 	{
 		$p = $player->getParty();
@@ -68,12 +68,12 @@ final class Shadowcmd_fight extends Shadowcmd
 		{
 			return false;
 		}
-		
+
 		if (SR_KillProtect::isKillProtectedPartyLevel($p, $ep, $player, true))
 		{
 			return false;
 		}
-		
+
 		if (false !== ($time = SR_KillProtect::isKillProtectedParty($p, $ep)))
 		{
 			$wait = GWF_Time::humanDuration($time-Shadowrun4::getTime());
@@ -83,7 +83,7 @@ final class Shadowcmd_fight extends Shadowcmd
 		}
 
 		SR_BadKarma::onFight($player, $ep);
-		
+
 		return true;
 	}
 }

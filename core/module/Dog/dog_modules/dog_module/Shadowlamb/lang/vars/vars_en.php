@@ -15,7 +15,7 @@ $lang = array(
 	'thirsty' => 'thirsty',
 	'poisoned' => 'poisoned',
 	'weight' => 'weight',
-		
+
 	# Combat stats
 	'mxhp'=>'max_hp',
 	'mxmp'=>'max_mp',
@@ -32,7 +32,7 @@ $lang = array(
 	'lock'=>'lock',
 	'tran'=>'transport',
 	'tune'=>'tuneup',
-	
+
 	# Attributes
 	'bo'=>'body',
 	'ma'=>'magic',
@@ -91,7 +91,7 @@ $lang = array(
 	'redmond' => 'redmond',
 	'seattle' => 'seattle',
 	'delaware' => 'delaware',
-	
+
 	# Compare stuff
 	'Typ' => 'Type',
 	'Dmg' => 'Damage',

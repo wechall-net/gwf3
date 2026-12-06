@@ -47,6 +47,6 @@ final class Vegas_Ninja extends SR_NPC
 // 	{
 // 		return array();
 // 	}
-	
+
 }
 ?>

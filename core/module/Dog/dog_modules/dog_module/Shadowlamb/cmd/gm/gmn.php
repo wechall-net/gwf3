@@ -12,9 +12,9 @@ final class Shadowcmd_gmn extends Shadowcmd
 			Shadowrap::instance($player)->reply(Shadowhelp::getHelp($player, 'gmn'));
 			return false;
 		}
-		
+
 		$message = "\X02[Shadowlamb]\X02 ".implode(' ', $args);
-		
+
 		foreach (Shadowrun4::getPlayers() as $player)
 		{
 			$player instanceof SR_Player;

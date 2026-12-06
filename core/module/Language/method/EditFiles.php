@@ -2,24 +2,24 @@
 final class Language_EditFiles extends GWF_Method
 {
 	private $files = array();
-	
+
 	public function isLoginRequired() { return true; }
-	
+
 	public function execute()
 	{
 		if (false !== ($filename = Common::getGetString('filename', false)))
 		{
 			return $this->templateFile($filename);
 		}
-		
+
 		if (false !== Common::getPost('save_file'))
 		{
 			return $this->onSaveFile();
 		}
-		
+
 		return $this->templateFiles();
 	}
-	
+
 	/**
 	 * Gather the files, recursively
 	 * @return unknown_type
@@ -35,17 +35,17 @@ final class Language_EditFiles extends GWF_Method
 		{
 			return false;
 		}
-		
+
 		if (1 !== preg_match('/_([a-z]{2})\.php/', $fullpath, $matches))
 		{
 			return false;
 		}
-		
+
 		$iso = $matches[1];
 		return array($fullpath, $this->isBranched($fullpath), GWF_LangFile::getByPath($fullpath, true), $iso, basename($fullpath));
 	}
-	
-	
+
+
 	private function gatherFilesRec($path)
 	{
 		if (false === ($dir = dir($path)))
@@ -53,14 +53,14 @@ final class Language_EditFiles extends GWF_Method
 			echo GWF_HTML::err('ERR_FILE_NOT_FOUND', array( $path));
 			return false;
 		}
-		
+
 		while (false !== ($entry = $dir->read()))
 		{
 			if (Common::startsWith($entry, '.'))
 			{
 				continue;
 			}
-			
+
 			$fullpath = $path.'/'.$entry;
 			if (is_dir($fullpath))
 			{
@@ -76,20 +76,20 @@ final class Language_EditFiles extends GWF_Method
 //				echo "SKIP ".$fullpath;
 			}
 		}
-		
+
 		return true;
 	}
-	
+
 	private function isBranched($fullpath)
 	{
 		$filename = basename($fullpath);
 		return is_file($fullpath.'../'.$filename);
 	}
-	
+
 	private function templateFiles()
 	{
 		$this->gatherFiles();
-		
+
 		$tVars = array(
 			'files' => $this->files,
 			'href_checker' => $this->module->getMethodURL('Checker'),
@@ -104,10 +104,10 @@ final class Language_EditFiles extends GWF_Method
 		{
 			return GWF_HTML::err('ERR_FILE_NOT_FOUND', array(GWF_HTML::display($filename)));
 		}
-		
+
 		$fileclass = GWF_LangFile::getByPath($file[0]);
 		$form = $this->getFileForm($file);
-		
+
 		$tVars = array(
 			'file' => $file,
 			'class' => $fileclass,

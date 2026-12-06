@@ -17,7 +17,7 @@ final class DOGMOD_IRCStats extends Dog_Module
 			'dis_software' => $argv[2],
 		));
 	}
-	
+
 	public function event_254()
 	{
 		$stats = Dog_IRCStats::getOrCreateByServer(Dog::getServer());

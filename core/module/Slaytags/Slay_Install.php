@@ -8,7 +8,7 @@ final class Slay_Install
 		)).
 		self::defaultTags($module, $dropTables);
 	}
-	
+
 	private static function defaultTags(Module_Slaytags $module, $dropTables)
 	{
 		$tags = array(

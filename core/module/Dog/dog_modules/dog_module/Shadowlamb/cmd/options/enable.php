@@ -4,13 +4,13 @@ class Shadowcmd_enable extends Shadowcmd
 	public static function execute(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
-		
+
 		if (count($args) !== 1)
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'enable'));
 			return false;
 		}
-		
+
 		switch (strtolower($args[0]))
 		{
 			case 'help': return self::onEnable($player, SR_Player::HELP, true, $player->lang('opt_help')); break;
@@ -30,7 +30,7 @@ class Shadowcmd_enable extends Shadowcmd
 	{
 		$text = $bool === true ? 'enabled' : 'disabled';
 		$text = $player->lang($text);
-		
+
 		$old = $player->isOptionEnabled($bit);
 		if ($bool === $old)
 		{
@@ -47,7 +47,7 @@ class Shadowcmd_enable extends Shadowcmd
 		$player->modify();
 		return true;
 	}
-	
+
 	protected static function onToggleMessageType(SR_Player $player, $msgtype)
 	{
 		static $typetext = array(

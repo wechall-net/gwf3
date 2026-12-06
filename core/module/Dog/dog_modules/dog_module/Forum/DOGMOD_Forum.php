@@ -8,7 +8,7 @@ final class DOGMOD_Forum extends Dog_Module
 	public static function refreshCache() { self::$CACHE = Dog_Forum::getCache(); }
 	public function onInit() { self::refreshCache(); }
 	public function onInitTimers() { Dog_Timer::addTimer(array($this, 'onTimer'), NULL, 60); }
-	
+
 	public function getOptions()
 	{
 		return array(
@@ -17,14 +17,14 @@ final class DOGMOD_Forum extends Dog_Module
 			'boards' => 'c,a,x,""',   # channel admin script empty - which boards are linked
 		);
 	}
-	
+
 	public function configAbbos() { return Dog_Conf_Mod_Chan::getConf($this->getName(), Dog::getChannel()->getID(), 'boards', ''); }
 	public function configSetAbbos($s) { return Dog_Conf_Mod_Chan::setConf($this->getName(), Dog::getChannel()->getID(), 'boards', $s); }
 	public function on_ADDboard_Xb()
 	{
 		$argv = $this->argv();
 		$argc = count($argv);
-		
+
 		if ($argc !== 2)
 		{
 			return $this->showHelp('+board');
@@ -35,36 +35,36 @@ final class DOGMOD_Forum extends Dog_Module
 			$board->saveOption(Dog_Forum::DELETED, false);
 			return $this->rply('err_known', array($board->displayName()));
 		}
-		
+
 		if (false === ($board = Dog_Forum::testBoard($argv[0], $argv[1])))
 		{
 			return $this->rply('err_response', array($argv[1]));
 		}
-		
+
 		$board->insert();
 		self::refreshCache();
 		$this->rply('msg_added', array($board->displayName()));
 	}
-	
+
 	public function on_REMOVEboard_Xb()
 	{
 		$argv = $this->argv();
 		$argc = count($argv);
-		
+
 		if ($argc !== 1)
 		{
 			return $this->showHelp('-board');
 		}
-		
+
 		if (false === ($board = self::getBoard($argv[0])))
 		{
 			return $this->rply('err_board');
 		}
-		
+
 		$board->saveOption(Dog_Forum::DELETED, true);
 		return $this->rply('msg_disabled', array($board->displayName()));
 	}
-	
+
 	public function on_linkboard_Ac()
 	{
 		$argv = $this->argv();
@@ -73,24 +73,24 @@ final class DOGMOD_Forum extends Dog_Module
 		{
 			return $this->showHelp('linkboard');
 		}
-		
+
 		if (false === ($board = self::getBoard($argv[0])))
 		{
 			return $this->rply('err_board');
 		}
-		
+
 		$bids = isset($argv[1]) ? $argv[1] : '0';
 		$excl = isset($argv[2]) ? $argv[2] : '';
-		
+
 		$abbo = new Dog_ForumAbbo("{$board->getID()}:{$bids}:{$excl}");
-		
+
 		$abbos = Dog_ForumAbbo::explodeAbbos($this->configAbbos());
-		
+
 		if (Dog_ForumAbbo::containsAbbo($abbos, $abbo))
 		{
 			return $this->rply('err_already_linked', array($board->displayName()));
 		}
-		
+
 		$abbos[] = $abbo;
 		$this->saveAbbos($abbos);
 		$this->rply('msg_linked', array($board->displayName()));
@@ -104,7 +104,7 @@ final class DOGMOD_Forum extends Dog_Module
 		{
 			return $this->showHelp('unlinkboard');
 		}
-		
+
 		if (false === ($board = self::getBoard($argv[0])))
 		{
 			return $this->rply('err_board');
@@ -126,12 +126,12 @@ final class DOGMOD_Forum extends Dog_Module
 		$this->saveAbbos($abbos);
 		$this->rply('msg_unlinked', array($board->displayName()));
 	}
-	
+
 	private function saveAbbos(array $abbos)
 	{
 		return $this->configSetAbbos(Dog_ForumAbbo::implodeAbbos($abbos));
 	}
-	
+
 	public function getBoard($arg)
 	{
 		$results = array();
@@ -143,8 +143,8 @@ final class DOGMOD_Forum extends Dog_Module
 				return $board;
 			}
 		}
-		
-		
+
+
 		foreach (self::$CACHE as $board)
 		{
 			if (   (stripos($board->getURL(), $arg) !== false)
@@ -156,8 +156,8 @@ final class DOGMOD_Forum extends Dog_Module
 		}
 		return false;
 	}
-	
-	
+
+
 	public function onTimer()
 	{
 		foreach (self::$CACHE as $board)
@@ -168,7 +168,7 @@ final class DOGMOD_Forum extends Dog_Module
 			}
 		} 
 	}
-	
+
 	private function onBoardTimer(Dog_Forum $board)
 	{
 		if (false === ($entries = $board->fetchNewEntries(10)))
@@ -176,14 +176,14 @@ final class DOGMOD_Forum extends Dog_Module
 // 		    $board->saveOption(Dog_Forum::DELETED, true);
 			return Dog_Log::warn('Forum Board Activities corrupt!');
 		}
-		
+
 		if (count($entries) > 0)
 		{		
 			foreach (Dog::getServers() as $server)
 			{
 				$this->onBoardServerTimer($entries, $board, $server);
 			}
-			
+
 			$board->updateDatestamp(array_pop($entries));
 		}
 	}
@@ -219,7 +219,7 @@ final class DOGMOD_Forum extends Dog_Module
 			}
 		}
 	}
-	
+
 	private function sendAbbo(Dog_Forum $board, Dog_Channel $channel, Dog_ForumEntry $entry)
 	{
 		$channel->sendPRIVMSG($this->lang('msg_entry', array($board->getTitle(), $entry->getUserName(), $entry->getTitle(), $entry->getURL())));

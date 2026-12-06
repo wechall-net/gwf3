@@ -13,7 +13,7 @@ final class Dog_PG extends GDO
 			'lpg_time' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
 		);
 	}
-	
+
 	public static function onKick(Dog_Server $server, Dog_Channel $channel, Dog_User $user, $message)
 	{
 		echo "PG: $message\n";
@@ -34,7 +34,7 @@ final class Dog_PG extends GDO
 		if ($count < DOGMOD_PG::BAN_COUNT) {
 			return;
 		}
-		
+
 		echo "!!! BAN HIM NOW !!!\n";
 	}
 }

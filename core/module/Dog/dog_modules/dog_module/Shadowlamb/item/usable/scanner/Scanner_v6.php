@@ -6,7 +6,7 @@ class Item_Scanner_v6 extends Item_Scanner_v5
 	public function getItemPrice() { return 3000; }
 	public function getItemUsetime() { return 12; } 
 	public function getItemWeight() { return 350; }
-	
+
 	public function onItemUse(SR_Player $player, array $args)
 	{
 		if (false === ($target = $this->getScannerTarget($player, $args)))

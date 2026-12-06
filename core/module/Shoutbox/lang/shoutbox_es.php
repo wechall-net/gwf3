@@ -13,7 +13,7 @@ $lang = array(
 	'err_flood_time' => 'Por favor, espere antes de gritar de nuevo.',
 	'err_flood_limit' => 'Ha superado usted límite de mensajes al día.',
 	'err_message' => 'Usted mensaje tiene que ser entre %s y el %s caracteres de largo.',
-	
+
 	# Messages
 	'msg_shouted' => 'Grito con éxito.<br/>Go back to <a href="%s">%s</a>.',
 	'msg_deleted' => 'Un mensaje ha sido borrado.',

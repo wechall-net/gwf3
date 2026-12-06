@@ -13,7 +13,7 @@ final class Module_ITMB extends GWF_Module
 	{
 		return self::$instance;
 	}
-	
+
 	public function getVersion() { return 1.00; }
 	public function getDefaultPriority() { return 64; }
 // 	public function getClasses() { return array('GWF_Guestbook', 'GWF_GuestbookMSG'); }
@@ -54,7 +54,7 @@ final class Module_ITMB extends GWF_Module
 			GWF_CachedCounter::getAndCount($clickPath);
 		}
 	}
-	
+
 	private function getClickCounterPath()
 	{
 		if (isset($_GET['mo']))
@@ -66,5 +66,5 @@ final class Module_ITMB extends GWF_Module
 		}
 		return null;
 	}
-	
+
 }

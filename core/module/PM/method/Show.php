@@ -3,7 +3,7 @@
 final class PM_Show extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function getHTAccess()
 	{
 		return
@@ -11,26 +11,26 @@ final class PM_Show extends GWF_Method
 			'RewriteRule ^pm/show/(\d+)/[^/]+/([^/]+)$ index.php?mo=PM&me=Show&pmid=$1&term=$2'.PHP_EOL.
 			'RewriteRule ^pm/show_translated/(\d+)/[^/]+$ index.php?mo=PM&me=Show&pmid=$1&translate=please'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if (false !== ($error = $this->sanitize())) {
 			return $error;
 		}
-		
+
 		GWF_Website::addJavascript(Common::getProtocol().'://www.google.com/jsapi');
 		GWF_Website::addJavascriptInline('google.load("language", "1");');
-		
+
 		GWF_Website::setPageTitle($this->pm->display('pm_title'));
-		
+
 		return $this->templateShow(Common::getGet('translate')!==false);
 	}
-	
+
 	/**
 	 * @var GWF_PM
 	 */
 	private $pm;
-	
+
 	private function sanitize()
 	{
 		if (false === ($this->pm = GWF_PM::getByID(Common::getGet('pmid')))) {
@@ -39,26 +39,26 @@ final class PM_Show extends GWF_Method
 		if (false === ($this->pm->canRead(GWF_Session::getUser()))) {
 			return $this->module->error('err_perm_read');
 		}
-		
+
 //		$this->term = Common::getGet('term', '');
-		
+
 		return false;
 	}
 
 	private function templateShow($translate)
 	{
 		$pm = $this->pm;
-		
+
 		$pm->markRead(GWF_Session::getUser());
-		
-		
+
+
 		$sender = $this->module->lang('th_pm_from').'&nbsp;'.$pm->getSender()->displayProfileLink();
 		$receiver = $this->module->lang('th_pm_to').'&nbsp;'.$pm->getReceiver()->displayProfileLink();
-		
+
 		if ('' === ($translated = $this->getTranslated($translate))) {
 			$translated = $pm->displayMessage();
 		}
-		
+
 		$tVars = array(
 			'pm' => $this->pm,
 			'actions' => true,
@@ -74,7 +74,7 @@ final class PM_Show extends GWF_Method
 		);
 		return $this->module->template('show.tpl', $tVars);
 	}
-	
+
 	private function getButtons(GWF_PM $pm)
 	{
 		$transid = 'pm_trans_'.$pm->getID();
@@ -85,7 +85,7 @@ final class PM_Show extends GWF_Method
 				$buttons .= GWF_Button::prev($prev->getDisplayHREF(), $this->module->lang('btn_prev'));
 			}
 		}
-		
+
 		if (!$pm->hasDeleted($u)) {
 			$buttons .= GWF_Button::delete($pm->getDeleteHREF($u->getID()), $this->module->lang('btn_delete'));
 		}
@@ -101,9 +101,9 @@ final class PM_Show extends GWF_Method
 		}
 		$u2 = $pm->getOtherUser($u);
 		$buttons .= GWF_Button::ignore($pm->getIgnoreHREF($pm->getOtherUser($u)), $this->module->lang('btn_ignore', array( $u2->display('user_name'))));
-		
+
 		$buttons .= GWF_Button::translate($pm->getTranslateHREF(), $this->module->lang('btn_translate'), '', 'gwfGoogleTrans(\''.$transid.'\'); return false;');
-		
+
 		if (false !== ($nexts = $pm->getReplyToNext())) {
 			foreach ($nexts as $next) {
 				$buttons .= GWF_Button::next($next->getDisplayHREF(), $this->module->lang('btn_next'));
@@ -111,21 +111,21 @@ final class PM_Show extends GWF_Method
 		}
 		return $buttons;
 	}
-	
+
 	private function getTranslated($translate)
 	{
 		if ($translate === false) {
 			return '';
 		}
-		
+
 		$text = $this->pm->displayMessage();
 		if (false !== ($back = GWF_GTranslate::translate($text, 'auto', GWF_Language::getCurrentISO()))) {
 			return $back;
 		}
-		
+
 		return '';
 	}
-	
+
 }
 
 ?>

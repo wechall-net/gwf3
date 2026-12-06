@@ -25,9 +25,9 @@ require_once("challenge/html_foot.php");
 function crypto_sub1_ciphertext(WC_Challenge $chall)
 {
 	global $SOLUTION;
-	
+
 	WC_CryptoChall::checkPlaintext(strtolower($chall->lang('plaintext')), true, true);
-	
+
 	$solution = WC_CryptoChall::generateSolution($SOLUTION, true);
 //	var_dump($solution);
 	$chars1 = array('A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z');
@@ -40,13 +40,13 @@ function crypto_sub1_ciphertext(WC_Challenge $chall)
 	{
 		$map[$chars1[$i]] = $chars2[$i];
 	}
-	
+
 	$pt = $chall->lang('plaintext', array($solution));
 	$pt = strtoupper($pt);
 	$pt = preg_replace('/[^A-Z ]/', '', $pt);
-	
+
 	$ct = crypto_sub1_encrypt($pt, $map);
-	
+
 	return $ct;
 }
 

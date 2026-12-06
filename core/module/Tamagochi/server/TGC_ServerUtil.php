@@ -27,12 +27,12 @@ final class TGC_ServerUtil
 		TGC_Global::addPlayer($player);
 		return $player;
 	}
-	
+
 	public static function getPlayerForName($name)
 	{
 		return isset(TGC_Global::$PLAYERS[$name]) ? TGC_Global::$PLAYERS[$name] : false;
 	}
-	
+
 	public static function getPlayerForConnection($conn)
 	{
 		foreach (TGC_Global::$PLAYERS as $name => $player)

@@ -26,9 +26,9 @@ final class Module_Chat extends GWF_Module
 //			}
 //		}
 //	}
-	
+
 	public function getClasses() { return array('GWF_ChatValidator','GWF_ChatMsg','GWF_ChatOnline'); }
-	
+
 	public function onInstall($dropTable)
 	{
 		return GWF_ModuleLoader::installVars($this, array(
@@ -70,13 +70,13 @@ final class Module_Chat extends GWF_Module
 	public function cfgMibbitServer() { return $this->getModuleVar('mibbit_server', 'irc.idlemonkeys.net'); }
 	public function cfgMibbitChannel() { return $this->getModuleVar('mibbit_channel', '#wechall'); }
 	public function cfgMibbitSSL() { return $this->getModuleVarBool('mibbit_ssl', '1'); }
-	
+
 	#https://embed.mibbit.com/?server=storm.psych0tik.net%3A%2B6697&channel=%23hbh&forcePrompt=true
 	public function cfgMibbitURL()
 	{
 		return self::getMibbitURL2($this->cfgMibbitServer(), $this->cfgMibbitPort(), $this->cfgMibbitChannel(), $this->cfgMibbitSSL());
 	}
-	
+
 	public static function getMibbitURL($url)
 	{
 		if (1 !== preg_match('/^(ircs?):\/\/([^\\/:#]+):?(\\d+)?\/?(#.+)?$/D', $url, $matches)) {
@@ -88,7 +88,7 @@ final class Module_Chat extends GWF_Module
 		$port = self::filterPort($port, $ssl);
 		return self::getMibbitURL2($matches[2], $port, $channel, $ssl);
 	}
-	
+
 	private static function filterPort($port, $is_ssl)
 	{
 		if ($port === '') {
@@ -98,7 +98,7 @@ final class Module_Chat extends GWF_Module
 			return intval($port);
 		}
 	}
-	
+
 	public static function getMibbitURL2($server, $port, $channel, $ssl)
 	{
 		return sprintf('http%s://embed.mibbit.com/?server=%s%%3A%s%d&channel=%s&noServerNotices=true&noServerMotd=true&nick=%s&forcePrompt=true',
@@ -110,17 +110,17 @@ final class Module_Chat extends GWF_Module
 			urlencode(self::getMibbitNickname())
 		);
 	}
-	
+
 	private static function getMibbitNickname()
 	{
 		if (false !== ($user = GWF_Session::getUser()))
 		{
 			return $user->getVar('user_name');
 		}
-		
+
 		return GWF_SITENAME.'_'.GWF_Random::randomKey(8, '0123456789');
 	}
-	
+
 	public function cfgGWFChat() { return $this->getModuleVar('gwf_chat', true); } //Bug ?!
 	public function cfgIRCURL()
 	{
@@ -147,17 +147,17 @@ final class Module_Chat extends GWF_Module
 		}
 		return GWF_Session::getOrDefault(self::$SESS_NICKNAME, false);
 	}
-	
+
 	public function setGuestNick($nick)
 	{
 		GWF_Session::set(self::$SESS_NICKNAME, $nick);
 	}
-	
+
 	public function getGuestPrefixed($nick)
 	{
 		return sprintf('%s%s', self::$GUEST_PREFIX, $nick);
 	}
-	
+
 	/**
 	 * Check if user is a guest. If so check if he may post into public channels.
 	 * @return boolean
@@ -190,7 +190,7 @@ final class Module_Chat extends GWF_Module
 //		$append = '';
 //		GWF_TopMenu::addMenu('chat', '/chat', $append, $this->isMethodSelected('Page'));
 //	}
-	
+
 	###############################
 	### Execute a chat function ###
 	###############################
@@ -198,7 +198,7 @@ final class Module_Chat extends GWF_Module
 //	{
 //		return parent::onRequest().GWF_ChatOnline::onRequest($this);
 //	}
-	
+
 	####################
 	### Get Messages ###
 	####################
@@ -222,7 +222,7 @@ final class Module_Chat extends GWF_Module
 		if (false === ($nick = $this->getNickname())) {
 			return array();
 		}
-		
+
 		$cut = time() - $this->getOnlineTime();
 		$min = $this->getPrivmsgPerPage();
 		$msgs = new GWF_ChatMsg(false);
@@ -240,7 +240,7 @@ final class Module_Chat extends GWF_Module
 	{
 		return GWF_ChatOnline::getOnlineUsers();
 	}
-	
+
 	##########################
 	### Guest name taken ? ###
 	##########################
@@ -250,7 +250,7 @@ final class Module_Chat extends GWF_Module
 		$name = $chaton->escape($guestname);
 		return $chaton->selectFirst("chatmsg_from='$name'") !== false;
 	}
-	
+
 	#######################
 	### Validate Target ###
 	#######################
@@ -264,7 +264,7 @@ final class Module_Chat extends GWF_Module
 		}
 		return GWF_User::getByName($target) !== false;
 	}
-	
+
 	public function targetValid($target)
 	{
 		if ($target === $this->getNickname()) {
@@ -272,7 +272,7 @@ final class Module_Chat extends GWF_Module
 		}
 		return true;
 	}
-	
+
 	###############
 	### History ###
 	###############
@@ -315,7 +315,7 @@ final class Module_Chat extends GWF_Module
 		}
 		return $condition;
 	}
-	
+
 	/**
 	 * Count available messages for the history.
 	 * @param $channel
@@ -327,7 +327,7 @@ final class Module_Chat extends GWF_Module
 		$condition = $this->getHistoryCondition($channel);
 		return $msgs->countRows($condition);
 	}
-	
+
 	public function getFriends()
 	{
 		if (false === ($nick = $this->getNickname())) {
@@ -340,7 +340,7 @@ final class Module_Chat extends GWF_Module
 		$all = $to + $from;
 		return $all;
 	}
-	
+
 	public function getHistoryMessages($channel, $page)
 	{
 		$msgs = new GWF_ChatMsg(false);
@@ -350,17 +350,17 @@ final class Module_Chat extends GWF_Module
 		$conditions = $this->getHistoryCondition($channel);
 		return $msgs->selectAll('*', $conditions, 'chatmsg_time ASC', NULL, $ipp, $from, GDO::ARRAY_O);
 	}
-	
+
 	#####################
 	### AJAX Protocol ###
 	#####################
 	public function getAjaxUpdates(array &$times)
 	{
 		$msgtable = GDO::table('GWF_ChatMsg');
-		
+
 		$page = '';
 		$now = time();
-			
+
 		# Get Kick Messages
 		$kicked = GWF_ChatOnline::getKicked($times[0]);
 		if (count($kicked) > 0)
@@ -376,7 +376,7 @@ final class Module_Chat extends GWF_Module
 			$page .= $this->getJoinMessages('+', $joined);
 			$times[1] = $now;
 		}
-		
+
 		# Get Public Channel Messages
 		$last = $times[2];
 		$pubmsg = $msgtable->selectAll('*', "chatmsg_to='' AND chatmsg_time>$last", 'chatmsg_time ASC');
@@ -385,7 +385,7 @@ final class Module_Chat extends GWF_Module
 			$page .= $this->getMessages($pubmsg, false);
 			$times[2] = $now;
 		}
-		
+
 		# Get Private Messages
 		if (false !== ($nick = $this->getNickname()))
 		{
@@ -398,7 +398,7 @@ final class Module_Chat extends GWF_Module
 				$times[3] = $now;
 			}
 		}
-		
+
 		return $page;
 	}	
 
@@ -411,7 +411,7 @@ final class Module_Chat extends GWF_Module
 		}
 		return $back;
 	}
-	
+
 	private function getMessages(array $msgs, $privmsg)
 	{
 		$back = '';
@@ -424,7 +424,7 @@ final class Module_Chat extends GWF_Module
 		}
 		return $back;
 	}
-	
+
 	#############
 	### Boxed ###
 	#############
@@ -438,7 +438,7 @@ final class Module_Chat extends GWF_Module
 		);
 		return $this->templatePHP('boxed.php', $tVars);
 	}
-	
+
 	private function getFormBoxed()
 	{
 		$data = array();

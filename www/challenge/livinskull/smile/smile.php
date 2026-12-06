@@ -22,12 +22,12 @@ define('LIVINSKULL_SMILEY_SOLUTION', LIVIN_Smile::getSolution());
 class LivinForm
 {
 	private $chall;
-	
+
 	public function __construct(WC_Challenge $chall)
 	{
 		$this->chall = $chall;
 	}
-	
+
 	# Sanitize pattern a bit
 	public function validate_pattern($m, $arg)
 	{
@@ -41,13 +41,13 @@ class LivinForm
 		}
 		return false;
 	}
-	
+
 	# Always valid
 	public function validate_filename($m, $arg)
 	{
 		return false;
 	}
-	
+
 	public function getForm(WC_Challenge $chall)
 	{
 		$data = array(
@@ -59,7 +59,7 @@ class LivinForm
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function getRandomFilename()
 	{
 		$directory = 'challenge/livinskull/smile/smiles';
@@ -82,7 +82,7 @@ class LivinForm
 		$file = $dir[array_rand($dir)];
 		return "<img src=\"/$directory/$file\" />";
 	}
-	
+
 	public function onUpload(WC_Challenge $chall)
 	{
 		$module = Module_WeChall::instance();
@@ -91,17 +91,17 @@ class LivinForm
 		{
 			return GWF_HTML::error('Smile', array($chall->lang('err_no_image')));
 		}
-		
+
 		if (!GWF_Upload::isImageFile($file))
 		{
 			return GWF_HTML::error('Smile', array($chall->lang('err_no_image')));
 		}
-		
+
 		if (false === GWF_Upload::resizeImage($file, 64, 64, 16, 16))
 		{
 			return GWF_HTML::error('Smile', array($chall->lang('err_no_image')));
 		}
-		
+
 		$whitelist = array(
 			'.jpg',
 			'.jpeg',
@@ -118,36 +118,36 @@ class LivinForm
 				break;
 			}
 		}
-		
+
 		if (strpos($filename, '.php') !== false)
 		{
 			$allowed = false;
 		}
-		
+
 		if (!preg_match('/^[\x00-\x7f]+$/D', $filename))
 		{
 			return GWF_HTML::error('Smile Path', array($chall->lang('err_ascii')));
 		}
-		
-		
+
+
 		if (!$allowed)
 		{
 			return GWF_HTML::error('Smile', array($chall->lang('err_no_image')));
 		}
-		
+
 		$fullpath = "challenge/livinskull/smile/smiles/{$filename}";
 		$efp = htmlspecialchars($fullpath);
 		if (false === ($file = GWF_Upload::moveTo($file, $fullpath)))
 		{
 			return GWF_HTML::err('ERR_WRITE_FILE', array($efp));
 		}
-		
+
 		$efp = htmlspecialchars($fullpath);
 		$rule = htmlspecialchars("<img src=\"/{$efp}\" />");
-		
+
 		return GWF_HTML::message('Smile', $chall->lang('msg_uploaded', array($rule)));
 	}
-	
+
 	public function onAdd(WC_Challenge $chall)
 	{
 		$module = Module_WeChall::instance();
@@ -156,10 +156,10 @@ class LivinForm
 		{
 			return $error;
 		}
-		
+
 		$pattern = $form->getVar('pattern');
 		$path = $form->getVar('filename');
-		
+
 // 		if (!preg_match('/^[\x00-\x7f]+$/D', $pattern))
 // 		{
 // 			return GWF_HTML::error('Smile Pattern', array($chall->lang('err_ascii')));
@@ -169,13 +169,13 @@ class LivinForm
 		{
 			return GWF_HTML::error('Smile Path', array($chall->lang('err_ascii')));
 		}
-		
+
 		# Show a sample output for the new smiley :)
 		if (!LIVIN_Smile::testSmiley($chall, $pattern, $path))
 		{
 			return GWF_HTML::error('Smile', array($chall->lang('err_test')));
 		}
-		
+
 		# If it looks valid we even add it globally :)
 		if (!LIVIN_Smile::looksHarmless($path))
 		{

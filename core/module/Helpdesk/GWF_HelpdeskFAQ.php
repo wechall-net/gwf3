@@ -19,7 +19,7 @@ final class GWF_HelpdeskFAQ extends GDO
 			'hdf_langid' => array(GDO::UINT|GDO::INDEX, 0),
 		);
 	}
-	
+
 	public static function getByID($id) { return self::table(__CLASS__)->getRow($id); }
 	public static function getByTID($tid) { return self::table(__CLASS__)->getBy('hdf_tid', $tid); }
 }

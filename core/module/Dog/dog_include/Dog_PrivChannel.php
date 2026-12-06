@@ -11,22 +11,22 @@ final class Dog_PrivChannel extends GDO
 			'priv_privs' => array(GDO::UINT, GDO::NOT_NULL),
 		);
 	}
-	
+
 	public static function displayPrivs(Dog_Channel $channel, Dog_User $user)
 	{
 		return Dog_IRCPriv::displayBits(self::getPermbits($channel, $user));
 	}
-	
+
 	public static function hasPermChar(Dog_Channel $channel, Dog_User $user, $char, $needlogin=true)
 	{
 		return self::hasPermBits($channel, $user, Dog_IRCPriv::charToBit($char), $needlogin);
 	}
-	
+
 	public static function hasPermBits(Dog_Channel $channel, Dog_User $user, $bits, $needlogin=true)
 	{
 		return (self::getPermbits($channel, $user, $needlogin) & $bits) >= $bits;
 	}
-	
+
 	public static function getPermbits(Dog_Channel $channel, Dog_User $user, $needlogin=true)
 	{
 		$bits = $user->isRegistered() ? Dog_IRCPriv::REGBIT : 0;
@@ -47,7 +47,7 @@ final class Dog_PrivChannel extends GDO
 			# Cache
 			$user->setVar("dcp_$cid", $bits);
 		}
-		
+
 		return $bits;
 	}
 
@@ -60,12 +60,12 @@ final class Dog_PrivChannel extends GDO
 			'priv_privs' => $bits,
 		));
 	}
-	
+
 	public static function flushPermcache(Dog_Channel $channel, Dog_User $user)
 	{
 		$user->unsetVar("dcp_{$channel->getID()}");
 	}
-	
+
 	/**
 	 * Grant a user all privileges on a server.
 	 * @param int $sid

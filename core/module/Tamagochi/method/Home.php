@@ -5,13 +5,13 @@ final class Tamagochi_Home extends GWF_Method
 	{
 		return 'RewriteRule ^tgc-game/?$ index.php?mo=Tamagochi&me=Home'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 // 		GWF_Website::addJavascript($this->googleMapsPath());
 		return $this->templateHome();
 	}
-	
+
 	private function templateHome()
 	{
 		$tVars = array(
@@ -24,7 +24,7 @@ final class Tamagochi_Home extends GWF_Method
 		);
 		return $this->module->templatePHP('home.php', $tVars);
 	}
-	
+
 	private function getWSSURl()
 	{
 		return GWF_DOMAIN === 'giz.org' ? $this->module->cfgWebsocketUrl() : $this->module->cfgWebsocketTLSUrl();
@@ -35,10 +35,10 @@ final class Tamagochi_Home extends GWF_Method
 		$api_key = $this->module->cfgMapsApiKey();
 		return $api_key === '' ? '' : '&key='.$api_key;
 	}
-	
+
 	private function googleMapsPath()
 	{
 		return Common::getProtocol().'s://maps.googleapis.com/maps/api/js?sensor=true'.$this->googleAPIKey();
 	}
-	
+
 }

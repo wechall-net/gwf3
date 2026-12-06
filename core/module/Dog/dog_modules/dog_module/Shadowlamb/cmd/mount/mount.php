@@ -8,7 +8,7 @@ final class Shadowcmd_mount extends Shadowcmd
  		{
  			$args = array('1');
  		}
-		
+
 		switch ($args[0])
 		{
 //			case 'load': return self::on_load($player, $args);
@@ -16,7 +16,7 @@ final class Shadowcmd_mount extends Shadowcmd
 			case 'push': return self::on_push($player, $args);
 			case 'pop': return self::on_pop($player, $args);
 			case 'clean': return self::on_clean($player, $args);
-			
+
 			default:
 				$inventory = $player->getMountInv();
 				$text = array(
@@ -36,7 +36,7 @@ final class Shadowcmd_mount extends Shadowcmd
 	{
 		return $player->message(Shadowhelp::getHelp($player, 'mount'));
 	}
-	
+
 	/**
 	 * Check if player is in dungeon or combat.
 	 * Send errors and deny push/pop/clean.
@@ -184,7 +184,7 @@ final class Shadowcmd_mount extends Shadowcmd
 // 		$message = sprintf('You stored %d of your %s in your %s.', $stored, $itemname, $mount->getName());
 // 		return $player->message($message);
 	}
-	
+
 	/**
 	 * Pop an item from your mount.
 	 * @param SR_Player $player
@@ -315,7 +315,7 @@ final class Shadowcmd_mount extends Shadowcmd
 
 // 		return $bot->reply($reply);
 	}
-	
+
 	private static function on_clean(SR_Player $player, array $args)
 	{	
 		if (self::inCombatOrDungeon($player))

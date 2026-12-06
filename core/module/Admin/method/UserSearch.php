@@ -4,19 +4,19 @@ final class Admin_UserSearch extends GWF_Method
 {
 	const DEFAULT_BY = 'user_regdate';
 	const DEFAULT_DIR = 'DESC';
-	
+
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function execute()
 	{
 		$nav = $this->module->templateNav();
-		
+
 		if (false !== Common::getPost('search') || false !== Common::getGet('term')) {
 			return $nav.$this->onSearch();
 		}
 		return $nav.$this->templateSearch();
 	}
-	
+
 	public function getForm()
 	{
 		$data = array(
@@ -25,7 +25,7 @@ final class Admin_UserSearch extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function templateSearch()
 	{
 		$form = $this->getForm();
@@ -42,7 +42,7 @@ final class Admin_UserSearch extends GWF_Method
 		);
 		return $this->module->templatePHP('user_search.php', $tVars);
 	}
-	
+
 	public function validate_term(Module_Admin $module, $arg)
 	{
 		$arg = trim(Common::getRequest('term', ''));
@@ -53,35 +53,35 @@ final class Admin_UserSearch extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	public function onSearch()
 	{
 		$form = $this->getForm();
 //		if (false !== ($error = $form->validate($this->module))) {
 //			return $error.$this->templateSearch();
 //		}
-		
+
 		$users = GDO::table('GWF_User');
-		
+
 		$term = Common::getRequest('term');
-		
+
 		if (false !== ($error = $this->validate_term($this->module, $term))) {
 			return $error;
 		}
-		
+
 		$fields = array('user_name', 'user_email');
-		
+
 		$by = Common::getGet('by', self::DEFAULT_BY);
 		$dir = Common::getGet('dir', self::DEFAULT_DIR);
 		$orderby = $users->getMultiOrderby($by, $dir);
-		
+
 		if (false === ($conditions = GWF_QuickSearch::getQuickSearchConditions($users, $fields, $term)))
 		{
 			$conditions = '0';
 		}
-		
+
 		$hits = $users->countRows($conditions);
-		
+
 		$ipp = $this->module->cfgUsersPerPage();
 		$nPages = GWF_PageMenu::getPagecount($ipp, $hits);
 		$page = Common::clamp((int)Common::getGet('page', 1), 1, $nPages);
@@ -97,7 +97,7 @@ final class Admin_UserSearch extends GWF_Method
 			'sort_url' => GWF_WEB_ROOT.'index.php?mo=Admin&me=UserSearch&term='.urlencode($term).'&by=%BY%&dir=%DIR%&page=1',
 		);
 		return $this->module->templatePHP('user_search.php', $tVars);
-		
+
 	}
 }
 

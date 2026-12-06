@@ -7,7 +7,7 @@ final class Quest_Delaware_BS3 extends SR_Quest
 	public function getNeededAmount() { return 8; }
 // 	public function getQuestDescription() { return sprintf('Bring %d/%d Runes to the Delaware Blacksmith.', $this->getAmount(), $this->getNeededAmount()); }
 	public function getQuestDescription() { return $this->lang('descr', array($this->getAmount(), $this->getNeededAmount())); }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have_before = $this->getAmount();
@@ -41,7 +41,7 @@ final class Quest_Delaware_BS3 extends SR_Quest
 // 			return $npc->reply(sprintf("Please bring me %d more Runes. Thank you.", $need-$have_after));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();

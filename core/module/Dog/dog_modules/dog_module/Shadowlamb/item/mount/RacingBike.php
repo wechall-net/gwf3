@@ -4,7 +4,7 @@ class Item_RacingBike extends Item_Bike
 {
 	public function getItemDescription() { return 'A cheap but solid bicycle.'; }
 	public function getItemPrice() { return 1295.00; }
-	
+
 // 	public function getMountWeight() { return 1500; }
 	public function getMountPassengers() { return 1; }
 // 	public function getMountLockLevel() { return 1; }

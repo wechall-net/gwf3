@@ -7,7 +7,7 @@ final class Delaware_Hospital extends SR_Hospital
 	{
 		$back = array();
 		$rep = $player->get('reputation');
-		
+
 		$back[] = array('Headcomputer');
 		$back[] = array('SmartGoggles');
 		$back[] = array('Cybermuscles');
@@ -18,7 +18,7 @@ final class Delaware_Hospital extends SR_Hospital
 		$back[] = array('WiredReflexes');
 		if ($rep >= 2) $back[] = array('WiredReflexesV2');
 		$back[] = array('Sporn');
-		
+
 		return $back;
 	}
 }

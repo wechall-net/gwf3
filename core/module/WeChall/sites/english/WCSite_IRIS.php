@@ -18,12 +18,12 @@ class WCSite_IRIS extends WC_Site
 		$challsolve = intval($stats[3], 10);
 		$challcount = intval($stats[4], 10);
 		$usercount = intval($stats[5], 10);
-		
+
 		if ($maxscore === 0 || $challcount === 0 || $usercount === 0)
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		return array($onsitescore, -1, $challsolve, $maxscore, $usercount, $challcount);
 	}
 }

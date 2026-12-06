@@ -12,7 +12,7 @@ final class WC_SiteDescr extends GDO
 			'site_desc_txt' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
 		);
 	}
-	
+
 	public static function getAllDescr()
 	{
 		$browser_lid = GWF_Language::getCurrentID();
@@ -20,7 +20,7 @@ final class WC_SiteDescr extends GDO
 		$descr = GWF_TABLE_PREFIX.'wc_site_descr';
 		$db = gdo_db();
 		$back = array();
-		
+
 		$query = "SELECT site_id, site_desc_txt FROM $sites JOIN $descr ON site_desc_sid=site_id WHERE site_desc_lid=$browser_lid";
 		if (false === ($result = $db->queryRead($query))) {
 			return array();
@@ -30,7 +30,7 @@ final class WC_SiteDescr extends GDO
 			$back[(int)$row[0]] = $row[1];
 		}
 		$db->free($result);
-		
+
 		$query = "SELECT site_id, site_desc_txt FROM $sites JOIN $descr ON site_desc_sid=site_id WHERE site_desc_lid=site_descr_lid";
 		if (false === ($result = $db->queryRead($query))) {
 			return array();
@@ -43,16 +43,16 @@ final class WC_SiteDescr extends GDO
 			}
 		}
 		$db->free($result);
-		
+
 		return $back;
 	}
-	
+
 	public static function getDescriptions($siteid)
 	{
 		$siteid = (int)$siteid;
 		return GDO::table(__CLASS__)->selectMatrix2D('site_desc_lid', 'site_desc_txt', 'site_desc_sid='.$siteid);
 	}
-	
+
 	public static function getDescription($siteid)
 	{
 		$siteid = (int)$siteid;
@@ -61,7 +61,7 @@ final class WC_SiteDescr extends GDO
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 //		$sites = GWF_TABLE_PREFIX.'wc_site';
 //		$descr = GWF_TABLE_PREFIX.'wc_site_descr';
 //		$db = gdo_db();
@@ -88,7 +88,7 @@ final class WC_SiteDescr extends GDO
 			return $result[0][1];
 		}
 	}
-	
+
 	public static function insertDescr($siteid, $langid, $descr)
 	{
 		return self::table(__CLASS__)->insertAssoc(array(
@@ -97,7 +97,7 @@ final class WC_SiteDescr extends GDO
 			'site_desc_txt' => $descr,
 		), true);
 	}
-	
+
 	public static function deleteDescr($siteid, $langid)
 	{
 		$siteid = (int)$siteid;
@@ -108,6 +108,6 @@ final class WC_SiteDescr extends GDO
 		}
 		return $table->affectedRows() === 1;
 	}
-	
+
 }
 ?>

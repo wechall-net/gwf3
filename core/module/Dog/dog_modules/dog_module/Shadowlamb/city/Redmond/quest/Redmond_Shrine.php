@@ -9,7 +9,7 @@ final class Quest_Redmond_Shrine extends SR_Quest
 		$need = $this->getNeededAmount();
 		$have = $this->getAmount();
 		$have = $this->giveQuesties($player, $npc, 'WoodNunchaku', $have, $need, true);
-		
+
 		if ($have >= $need)
 		{
 			$this->onSolve($player);
@@ -20,12 +20,12 @@ final class Quest_Redmond_Shrine extends SR_Quest
 // 			$player->message(sprintf('Hello my friend. Please bring us %d more WoodNunchaku.', $need-$have));
 		}
 	}
-	
+
 	public function onQuestSolve(SR_Player $player)
 	{
 		$player->message($this->lang('impressed'));
 // 		$player->message("The monk smiles. I am very impressed my $son. May the spirit of Buddah guide your path...");
-		
+
 		if ($player->hasSkill('searching'))
 		{
 			$player->message($this->lang('strong'));

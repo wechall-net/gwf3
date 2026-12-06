@@ -98,11 +98,11 @@ $lang = array(
 		'Von: %s (%s)'.PHP_EOL.
 		'Nachricht:'.PHP_EOL.
 		'%s'.PHP_EOL,
-		
+
 	# v2.03 (Delete entry)
 	'btn_del_entry' => 'Eintrag Löschen',
 	'msg_e_deleted' => 'Der Eintrag wurde gelöscht.',
-		
+
 	# v2.04 (finish)
 	'cfg_gb_menu' => 'Im Menu anzeigen?',
 	'cfg_gb_nesting' => 'Nesting erlauben?',
@@ -111,7 +111,7 @@ $lang = array(
 
 	# v2.05 (showmail)
 	'th_opt_showmail' => 'EMail öffentlich anzeigen?',
-		
+
 );
 
 ?>

@@ -9,14 +9,14 @@ final class Forest_ZombieBear extends SR_NPC
 		$quest = SR_Quest::getQuest($player, 'Seattle_Ranger');
 		return $quest->getAmount() > 0 ? 70 : 0;
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
 			'weapon' => 'Claws',
 		);
 	}
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -32,7 +32,7 @@ final class Forest_ZombieBear extends SR_NPC
 			'base_hp' => rand(80, 120),
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$quest = SR_Quest::getQuest($player, 'Seattle_Ranger');
@@ -41,7 +41,7 @@ final class Forest_ZombieBear extends SR_NPC
 		{
 			$quest->increaseAmount(1);
 		}
-		
+
 		return array();
 	}
 }

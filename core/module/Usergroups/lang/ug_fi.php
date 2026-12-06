@@ -96,8 +96,8 @@ $lang = array(
 		'Hyväksyäksesi tämän klikkaa linkkiä alempana:'.PHP_EOL.
 		PHP_EOL.
 		'%s',
-		
-		
+
+
 	# V2.01 finish + your groups
 	'cfg_ug_menu' => 'Näytä valikossa',
 	'cfg_ug_submenu' => 'Näytä pikkuvalikossa',
@@ -110,10 +110,10 @@ $lang = array(
 
 	# V2.02 finish2
 	'btn_groups' => 'Käyttäjäryhmät',
-		
+
 	# V2.03 finish3
 	'btn_users' => 'Käyttäjät',
-		
+
 	# v2.04
 	'invite_title' => 'Kutsu %s',
 	'invite_message' =>
@@ -123,7 +123,7 @@ $lang = array(
 		'Liittyäksesi ryhmään vieraile sivulla: %s'.PHP_EOL.
 		PHP_EOL.
 		'Jos et halua liittyä ryhmään niin voit tehdä jotain muuta järkevää josta en minä tiiä: %s',
-		
+
 	# v2.05 (Jinx Edition)
 	'err_not_in_group' => 'Käyttäjä %s ei ole ryhmässä.',
 	'btn_unco' => 'Co-johtaja',
@@ -149,7 +149,7 @@ $lang = array(
 	'tt_del_groupname' => 'Please type the name of the group to confirm.',
 	'btn_del_group' => 'Yes, I want to delete the usergroup %s!',
 	'msg_del_group' => 'The usergroup %s has been deleted. %s permissions have been revoked.',
-		
+
 	# v2.07 (Adv Search)
 	'btn_adv_search' => 'Advanced Search',
 	'ft_search_adv' => 'Advanced Usersearch',

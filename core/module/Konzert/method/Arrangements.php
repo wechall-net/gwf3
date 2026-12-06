@@ -5,19 +5,19 @@ final class Konzert_Arrangements extends GWF_Method
 	{
 		return 'RewriteRule ^arrangements.html$ index.php?mo=Konzert&me=Arrangements'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		$this->module->setNextHREF(GWF_WEB_ROOT.'konzerttermine.html');
 		return $this->templateArrangements();
 	}
-	
+
 	private function templateArrangements()
 	{
 		$l = new GWF_LangTrans($this->module->getModuleFilePath('lang/arrangements'));
-		
+
 		GWF_Website::setPageTitle($l->lang('page_title'));
-		
+
 		$tVars = array(
 			'title' => $l->lang('title'),
 			'h1' => $l->lang('h1'),

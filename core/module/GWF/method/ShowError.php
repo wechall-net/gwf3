@@ -12,15 +12,15 @@ final class GWF_ShowError extends GWF_Method
 	{
 		return 'RewriteRule ^error/(.*?)$ index.php?mo=GWF&me=ShowError&code=$1'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		# Do not remember this "non 200" page
 		GWF3::setConfig('store_last_url', false);
-		
+
 		return $this->templateError();
 	}
-	
+
 	private function templateError()
 	{
 		$module = $this->module;
@@ -36,7 +36,7 @@ final class GWF_ShowError extends GWF_Method
 		}
 
 		@header($_SERVER['SERVER_PROTOCOL'].' '.$code.' '.$codes[$code]);
-		
+
 		# Generate template
 		$tVars = array(
 			'code' => $code,
@@ -70,7 +70,7 @@ final class GWF_ShowError extends GWF_Method
 
 		return $template;
 	}
-	
+
 	public static function errorMail($subject, $body)
 	{
 		return GWF_Mail::sendDebugMail(': HTTP Error '.$subject, $body);

@@ -32,12 +32,12 @@ require_once('challenge/html_foot.php');
 function bacon_prepare_hidden(WC_Challenge $chall)
 {
 	global $SOLUTION;
-	
+
 	$solution = WC_CryptoChall::generateSolution($SOLUTION, true, false);
 	$hidden = $chall->lang('hidden', array($solution));
 	$hidden = str_replace(' ', 'X', $hidden);
 	$hidden = strtoupper($hidden).'XX';
-	
+
 	return $hidden;
 }
 
@@ -61,7 +61,7 @@ function bacon_check_messages(WC_Challenge $chall, $hidden)
 	$chars = bacon_count_chars($hidden);
 	$bits = $chars * 5;
 	$avail = bacon_count_chars($chall->lang('message'));
-	
+
 	if ($bits > $avail) {
 		echo GWF_HTML::error('Bacon', "The carrier message is too short: Need $bits bits and have only $avail available.", false);
 		return false;
@@ -80,7 +80,7 @@ function bacon_encode(WC_Challenge $chall, $hidden)
 		$c = ord($hidden[$i]);
 		$bin = decbin($c-$a);
 		$bin = sprintf('%05d', $bin);
-		
+
 		for ($j = 0; $j < 5; $j++)
 		{
 			$pos = bacon_next_pos($message, $pos);
@@ -89,16 +89,16 @@ function bacon_encode(WC_Challenge $chall, $hidden)
 			}
 		}
 	}
-	
+
 	$pos++;
-	
+
 	$len = strlen($message);
 	while ($pos < $len)
 	{
 		$message[$pos] = strtoupper($message[$pos]);
 		$pos += 2;
 	}
-	
+
 	return $message;
 }
 

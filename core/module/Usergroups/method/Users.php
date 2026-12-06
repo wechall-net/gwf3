@@ -15,12 +15,12 @@ final class Usergroups_Users extends GWF_Method
 //			'RewriteRule ^users/by/page-(\d+)$ index.php?mo=Usergroups&me=Users&page=$1'.PHP_EOL.
 //			'RewriteRule ^users/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Usergroups&me=Users&by=$1&dir=$2&page=$3'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		return $this->templateUsers();
 	}
-	
+
 	public function templateUsers()
 	{
 		$letter = Common::getGet('with', 'All');
@@ -42,7 +42,7 @@ final class Usergroups_Users extends GWF_Method
 		);
 		return $this->module->templatePHP('users.php', $tVars);
 	}
-	
+
 	private function getConditions($letter)
 	{
 		$del = GWF_User::DELETED;

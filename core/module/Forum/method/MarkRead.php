@@ -6,7 +6,7 @@
 final class Forum_MarkRead extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -17,20 +17,20 @@ final class Forum_MarkRead extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		$user = GWF_Session::getUser();
-		
+
 		$cnt = GWF_ForumThread::getUnreadThreadCount($user);
-		
+
 		// Save stamp
 		$data = $user->getUserData();
 		$data[GWF_ForumThread::STAMP_NAME] = GWF_Time::getDate(GWF_Date::LEN_SECOND);
 		if (false === $user->saveUserData($data)) {
 			return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
 		}
-		
+
 		// Clean thread table
 		$threads = GDO::table('GWF_ForumThread');
 		$uid = $user->getVar('user_id');
@@ -39,7 +39,7 @@ final class Forum_MarkRead extends GWF_Method
 		}
 
 // 		$cnt = $threads->affectedRows(); # As we mark all read it's easier to assume it works :D
-		
+
 		return $this->module->message('msg_mark_aread', array($cnt));
 	}
 }

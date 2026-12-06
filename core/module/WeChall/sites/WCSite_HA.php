@@ -8,7 +8,7 @@ class WCSite_HA extends WC_Site
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 	 	# rank:challssolved:challcount:usercount
 		$rank = intval($stats[0]);
 		$onsitescore = intval($stats[1]);
@@ -16,12 +16,12 @@ class WCSite_HA extends WC_Site
 		$challssolved = $onsitescore;
 		$challcount = $maxscore;
 		$usercount = intval($stats[3]);
-		
+
 		if ($maxscore === 0 || $challcount === 0 || $usercount === 0)
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		return array($onsitescore, $rank, $challssolved, $maxscore, $usercount, $challcount);
 	}
 }

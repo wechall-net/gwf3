@@ -2,18 +2,18 @@
 final class Quest_Seattle_Library3 extends SR_Quest
 {
 	public function getNeededAmount() { return 2; }
-	
+
 // 	public function getQuestName() { return 'Studies3Finals'; }
 // 	public function getQuestDescription() { return sprintf('Bring %s/%s ElvenStaffs to the gnome in the Seattle Library', $this->getAmount(), $this->getNeededAmount()); }
 	public function getQuestDescription() { return $this->lang('descr', array($this->getAmount(), $this->getNeededAmount())); }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have = $this->getAmount();
 		$need = $this->getNeededAmount();
 		$have = $this->giveQuesties($player, $npc, 'ElvenStaff', $have, $need);
 		$this->saveVar('sr4qu_amount', $have);
-		
+
 		if ($have >= $need)
 		{
 			$npc->reply($this->lang('thx1'));
@@ -29,7 +29,7 @@ final class Quest_Seattle_Library3 extends SR_Quest
 			$player->levelupSpell('teleport');
 			return $this->onSolve($player);
 		}
-		
+
 		else
 		{
 			$npc->reply($this->lang('more', array($have, $need)));
@@ -37,6 +37,6 @@ final class Quest_Seattle_Library3 extends SR_Quest
 			return false;
 		}
 	}
-	
+
 }
 ?>

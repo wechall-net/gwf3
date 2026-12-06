@@ -20,7 +20,7 @@ $lang = array(
 		'Another credits go to some 3rd party lib ... but I can\'t tell which one...<br/>'.PHP_EOL.
 		'%s<br/>'.PHP_EOL.
 		'Good luck!',
-	
+
 	'err_no_question' => 'You are out of questions!',
 	'err_wrong' => 'You are wrong, wrong, wrong! Correct would have been: %s',
 	'err_slow' => 'You are slow, slow, slow! You took %.02fs but your limit is %.02f.',

@@ -108,7 +108,7 @@ $lang = array(
 		array('Pühapäev','Esmaspäev','Teisipäev','Kolmapäev','Neljapäev','Reede','Laupäev'),
 		array(4=>'Y', 6=>'M Y', 8=>'D, M j, Y', 10=>'M d, Y - H:00', 12=>'M d, Y - H:i', 14=>'M d, Y - H:i:s'),
 	),
-	
+
 	# GWF_Form
 	'th_captcha1' => '<a href="http://en.wikipedia.org/wiki/Captcha">Captcha</a>', #<br/>Vajuta pildil, et värskendada',
 	'th_captcha2' => 'Kirjuta need 5 tähte Captcha pildilt.',

@@ -17,7 +17,7 @@ $lang = array(
 	'msg_logged_in' => 'Welcome back, user. You would now be logged in after %s attempts.',
 	'msg_consec_success' => 'Wow, you were able to retrieve the correct hash within the constraints. You need %s more consecutive success to solve the challenge.',
 	'msg_old_pass' => 'We are sorry to hear you give up that quickly. To help you a bit here is your last hash: %s.',
-		
+
 	'err_too_slow' => 'You were too slow in this round. You can go faster.',
 	'err_login' => 'Your password is wrong, user. This was your %s. attempt!',
 	'err_attempt' => 'We are sorry but it took you %s attempts to retrieve the hash. The limit is %s.',

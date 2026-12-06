@@ -62,7 +62,7 @@ $lang = array(
 	'err_no_options' => 'You forgot to specify an option for your poll.',
 	'err_no_multi' => 'You may only choose one option.',
 	'err_poll_off' => 'This poll is currently disabled.',
-	
+
 	'msg_poll_edit' => 'Your poll has been edited successfully.',
 	'msg_mvote_added' => 'Your poll has been added successfully.',
 

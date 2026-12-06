@@ -29,10 +29,10 @@ function traditionalLoop(int $n)
 		            # DEC ECX
 		# Jumper:   # JMP LOOP: # (7f f8)
 	}
-	
+
 	# below16:
-	
-	
+
+
 	# MOV EAX, EDX
 	# RET
 	return $sum;
@@ -45,7 +45,7 @@ echo traditionalLoop(0x80_00_00_00); # X: 5s
 function traditionalMemcmp(string $a, string $b)
 {
 #    return $a === $b; # memcmp(a, b) == 0;
-    
+
     # func in C:
     $len = strlen($a);
 	for ($i = 0; $i < $len; $i++) # 2 if

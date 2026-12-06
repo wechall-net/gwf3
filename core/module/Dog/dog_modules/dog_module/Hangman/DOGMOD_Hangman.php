@@ -10,7 +10,7 @@ require_once 'HangmanGame.php';
 final class DOGMOD_Hangman extends Dog_Module
 {
 	private $instances = array();
-	
+
 	public static $PUNCTUATION = array(' ', '.', ',', '!', '?', '-');
 
 	public function getOptions()
@@ -26,9 +26,9 @@ final class DOGMOD_Hangman extends Dog_Module
 	public function on_ADDhang_Pc()
 	{
 		$hang_word = trim($this->msgarg());
-		
+
 		$iso = Dog::getChannel()->getLangISO();
-		
+
 		if (GWF_String::strlen($hang_word) < 6 || GWF_String::strlen($hang_word) > 100)
 		{
 			return $this->rply('err_wordlen', array(6, 100));
@@ -50,20 +50,20 @@ final class DOGMOD_Hangman extends Dog_Module
 		{
 			return Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$this->rply('msg_added', array($hang_word, $word->getID()));
 	}
 
 	public function on_REMOVEhang_Hb()
 	{
 		$hang_word = $this->msgarg();
-		
+
 		if (  (false === ($word = Hangman_Words::getByWord($hang_word)))
 			&&(false === ($word = Hangman_Words::getByID($hang_word))) )
 		{
 			return $this->rply('err_word');
 		}
-		
+
 		$id = $word->getID();
 
 		if (false === $word->delete())
@@ -77,7 +77,7 @@ final class DOGMOD_Hangman extends Dog_Module
 	public function on_hang_Pc()
 	{
 		$channel = Dog::getChannel();
-		
+
 		if (false === isset($this->instances[$channel->getID()]))
 		{
 			$config = array(

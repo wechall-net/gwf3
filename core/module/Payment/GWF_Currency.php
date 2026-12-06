@@ -18,12 +18,12 @@ final class GWF_Currency extends GDO
 			'curr_digits' => array(GDO::TINYINT, 2),
 		);
 	}
-	
+
 	public static function getISOs()
 	{
 		return self::table(__CLASS__)->selectColumn('curr_iso');
 	}
-	
+
 	/**
 	 * @param string $iso
 	 * @return GWF_Currency
@@ -32,12 +32,12 @@ final class GWF_Currency extends GDO
 	{
 		return self::table(__CLASS__)->selectFirstObject('*', 'curr_iso=\''.self::escape($iso).'\'');
 	}
-	
+
 	public function getSymbol()
 	{
 		return $this->getVar('curr_char');
 	}
-	
+
 	public function displayValue($value, $with_symbol=true)
 	{
 		return sprintf('%s%.0'.$this->getVar('curr_digits').'f', $with_symbol ? $this->getSymbol().'' : '', $value);

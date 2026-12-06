@@ -152,7 +152,7 @@ final class GWF_Validator
 			}
 			return $m->lang('err_'.$key, array($min, $max)); // FIXME: {gizmore} if lang is not loaded it will ends up in FATAL
 		}
-		
+
 		if ($reduced_ascii_only)
 		{
 			if (!preg_match('/^[-a-z0-9_]*$/iD', $arg))
@@ -160,7 +160,7 @@ final class GWF_Validator
 				return $m->lang('err_'.$key, array($min, $max));
 			}
 		}
-		
+
 		return false;
 	}
 

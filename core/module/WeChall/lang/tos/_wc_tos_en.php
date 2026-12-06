@@ -32,7 +32,7 @@ $lang = array(
 				'Your password is stored as an obfuscated and salted SHA1 hash, and is censored in the WeChall logs.<br/>'.
 				'Though we don\'t know the plaintext of your password, in theory it would be possible to crack the hashes if someone gained access to the database and the secret salt.<br/>'.
 				'Thus we encourage you to not use your WeChall password on another site, and choose a password that is strong enough to not get cracked.<br/>',
-				
+
 			'Private Messages (PM)' =>
 				'Private messages currently occur in the logs, and thus can be read by administrators of this site.<br/>'.
 				'If you need to send really private stuff to some member, we suggest to use another way of communication.',

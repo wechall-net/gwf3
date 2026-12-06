@@ -26,7 +26,7 @@ final class PageBuilder_Links extends GWF_Method
 		}
 		return $back;
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -37,12 +37,12 @@ final class PageBuilder_Links extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		$back = '';
 		$write = false;
-		
+
 		if(true === isset($_GET['delete']))
 		{
 			$write = true;
@@ -63,7 +63,7 @@ final class PageBuilder_Links extends GWF_Method
 				{
 					$url = substr($url, 1);
 				}
-				
+
 				if(true === GWF_PB_Rewrites::matchURL(Common::substrUntil(GWF_PB_Rewrites::replaceRewriteURL($url), '/')))
 				{
 					$back .= $this->module->error('err_url_exists');
@@ -79,12 +79,12 @@ final class PageBuilder_Links extends GWF_Method
 				$back .= $this->module->error('err_parame');
 			}
 		}
-		
+
 		if(true === $write && false === $this->module->writeHTA())
 		{
 				$back .= $this->module->error('err_htaccess_writing');
 		}
-		
+
 		return $back.$this->templateLinks();
 	}
 
@@ -95,7 +95,7 @@ final class PageBuilder_Links extends GWF_Method
 			'href' => array(GWF_Form::STRING, '', 'HREF: '),
 			'add' => array(GWF_Form::SUBMIT, $this->module->lang('btn_add_link'), ''),
 		);
-		
+
 		return new GWF_Form($this, $data);
 	}
 
@@ -105,9 +105,9 @@ final class PageBuilder_Links extends GWF_Method
 		{
 			$links = array();
 		}
-		
+
 		$tVars = array('links' => $links, 'form' => $this->formLinks());
-		
+
 		return $this->module->template($this->_tpl, $tVars);
 	}
 }

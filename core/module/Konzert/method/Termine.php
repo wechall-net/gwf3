@@ -4,39 +4,39 @@ final class Konzert_Termine extends GWF_Method
 	const DEFAULT_BY = 'kt_date';
 	const DEFAULT_DIR = 'ASC';
 	const IPP = 5;
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^konzerttermine.html$ index.php?mo=Konzert&me=Termine'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		GWF_Website::addJavascriptOnload('konzertInitTermine();');
-		
+
 		$this->module->setNextHREF(GWF_WEB_ROOT.'ensemble.html');
-		
+
 		return $this->templateTermine();
 	}
-	
+
 	private function templateTermine()
 	{
 		$l = new GWF_LangTrans($this->module->getModuleFilePath('lang/termine'));
 		GWF_Website::setPageTitle($l->lang('page_title'));
-		
+
 		$termine = GDO::table('Konzert_Termin');
-		
+
 		$where = 'kt_options&1';
-		
+
 		$by = Common::getGetString('by', self::DEFAULT_BY);
 		$dir = Common::getGetString('dir', self::DEFAULT_DIR);
 		$orderby = $termine->getMultiOrderby($by, $dir);
-		
+
 		$nItems = $termine->countRows($where);
 		$nPages = GWF_PageMenu::getPagecount(self::IPP, $nItems);
 		$page = Common::clamp(Common::getGetInt('page'), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, self::IPP);
-		
+
 		$tVars = array(
 			'l' => $l,
 			'href_admin' => $this->module->getMethodURL('AdminTermine'),

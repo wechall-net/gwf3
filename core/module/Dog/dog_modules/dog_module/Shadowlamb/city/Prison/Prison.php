@@ -5,7 +5,7 @@ final class Prison extends SR_Dungeon
 	public function getArriveText(SR_Player $player) { return 'You enter the prison.'; }
 	public function getImportNPCS() { return array('Seattle_BlackOp'); }
 	public function getRespawnLocation(SR_Player $player) { return 'Prison_Block1'; }
-	
+
 	public function onCityEnter(SR_Party $party)
 	{
 		$party->giveKnowledge('places', 'Prison_Registry');
@@ -16,11 +16,11 @@ final class Prison extends SR_Dungeon
 		$party->notice('You can see the registry from here.');
 		parent::onCityEnter($party);
 	}
-	
+
 	public function onCityExit(SR_Party $party)
 	{
 		parent::onCityExit($party);
-		
+
 		if (false !== ($malois = $party->getNPCMemberByClassname('PrisonB2_Malois')))
 		{
 			$party->notice(sprintf('Malois says: "Thank you so very much ... I will have to be careful now ... I guess i cannot even go shopping in the Chicago_Store now."'));

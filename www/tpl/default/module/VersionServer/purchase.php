@@ -8,7 +8,7 @@ if ($tVars['client'] !== false)
 	echo '<p>'.$tLang->lang('info_purchased', array( htmlspecialchars($client->hrefZipper()), $token)).'</p>'.PHP_EOL;
 
 	$server_url = trim(Common::getAbsoluteURL('', true), ' /');
-	
+
 	echo GWF_Table::start();
 	echo GWF_Table::rowStart();
 	echo sprintf('<td>%s</td><td>%s</td>', $tLang->lang('vccfg_server'), $server_url);
@@ -47,11 +47,11 @@ foreach ($tVars['modules'] as $module)
 	}
 	$strMethods = substr($strMethods, 2);
 	// methods enumerated
-	
+
 	echo GWF_Table::rowStart();
 
 	$price = $module->getPrice();
-	
+
 	if ($client !== false)
 	{
 		$checked = $client->ownsModule($module->getVar('module_name'));
@@ -60,7 +60,7 @@ foreach ($tVars['modules'] as $module)
 	{
 		$checked = isset($_POST['purchase']) ? isset($_POST['mod'][$module->getName()]) : $module->getPrice() == 0;
 	}
-	
+
 	echo sprintf('<td>%s</td>', GWF_Form::checkbox(sprintf('mod[%s]', $module->getName()), $checked));
 	echo sprintf('<td>%s</td>', $module->display('module_name'));
 	echo sprintf('<td>%s</td>', Module_Payment::displayPrice($price));
@@ -94,7 +94,7 @@ foreach ($tVars['designs'] as $design => $price)
 	echo sprintf('<td>%s</td>', $design);
 	echo sprintf('<td>%s</td>', Module_Payment::displayPrice($price));
 	echo GWF_Table::rowEnd();
-	
+
 }
 
 echo GWF_Table::end();

@@ -4,7 +4,7 @@ final class Chicago_CyberGoblin extends SR_NPC
 	public function getNPCLevel() { return 23; }
 	public function getNPCPlayerName() { return 'Goblin'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 80.00; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -16,16 +16,16 @@ final class Chicago_CyberGoblin extends SR_NPC
 			'shield' => 'SmallShield',
 		);
 	}
-	
+
 	public function getNPCCyberware()
 	{
 		return array(
 			'DermalPlates',
 		);
 	}
-	
+
 	public function getNPCInventory() { return array('Ammo_11mm', 'Ammo_11mm', 'Ammo_11mm', 'Ammo_11mm', 'Ammo_11mm', 'Stimpatch'); }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -43,7 +43,7 @@ final class Chicago_CyberGoblin extends SR_NPC
 			'base_hp' => rand(24, 34),
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$quest = SR_Quest::getQuest($player, 'Chicago_ShrineMonksRevenge');

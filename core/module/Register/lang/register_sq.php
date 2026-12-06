@@ -14,7 +14,7 @@ $lang = array(
 	'th_register' => 'Regjistër',
 
 	'btn_register' => 'Regjistër',
-	
+
 	'err_register' => 'Ka ndodhur një gabim gjatë regjistrimit.',
 	'err_name_invalid' => 'Emri i përdoruesit juaj është i pavlefshëm.',
 	'err_name_taken' => 'Emri i përdoruesit e zgjedhur është marrë tashmë.',

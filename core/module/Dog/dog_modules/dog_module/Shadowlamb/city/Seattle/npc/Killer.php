@@ -16,7 +16,7 @@ final class Seattle_Killer extends SR_NPC
 	}
 
 	public function getNPCInventory() { return array('Ammo_11mm', 'Ammo_11mm', 'Ammo_11mm', 'Ammo_11mm', 'Knife'); }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -33,7 +33,7 @@ final class Seattle_Killer extends SR_NPC
 			'base_hp' => rand(4, 8),
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$quest = SR_Quest::getQuest($player, 'Seattle_GJohnson1');

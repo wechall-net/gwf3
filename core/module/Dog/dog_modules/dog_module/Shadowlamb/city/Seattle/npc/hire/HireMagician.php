@@ -5,7 +5,7 @@ final class Seattle_HireMagician extends SR_HireNPC
 	public function getNPCLevel() { return 8; }
 	public function getNPCPlayerName() { return Shadowfunc::getRandomName($this); }
 	public function canNPCMeet(SR_Party $party) { return false; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -30,7 +30,7 @@ final class Seattle_HireMagician extends SR_HireNPC
 			'wisdom' => rand(2, 4),
 		);
 	}
-	
+
 	public function getNPCSpells()
 	{
 		return array(
@@ -39,25 +39,25 @@ final class Seattle_HireMagician extends SR_HireNPC
 //			'freeze' => 2,
 		);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$price = 800 - Common::clamp($player->get('negotiation'), 0, 10) * 10;
 		$time = 1000 * $player->get('charisma') * 60;
-		
+
 		$b = chr(2);
 		switch ($word)
 		{
 			case 'shadowrun':
 				return $this->reply("I am one of the best runners you can get. Wanna hire?");
-				
+
 			case 'yes':
 				return $this->reply("Yes, {$b}hire{$b} me and i'll aid you in combat.");
 			case 'no':
 				return $this->reply("I am good with magic, but not with reading minds.");
 			case 'hire':
 				return $this->onHire($player, $price, $time);
-				
+
 			default: $msg = "Hello chummer, need a partner?"; break;
 		}
 		$this->reply($msg);

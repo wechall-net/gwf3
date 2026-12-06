@@ -5,9 +5,9 @@ final class Language_Bundle extends GWF_Method
 	 * @var GWF_Language
 	 */
 	private $target = false;
-	
+
 	private $missing_bits = array();
-	
+
 	public function execute()
 	{
 		error_reporting(0);
@@ -17,10 +17,10 @@ final class Language_Bundle extends GWF_Method
 		elseif (false !== Common::getPost('missing')) {
 			return $this->onCreateMissing().$this->templateBundle();
 		}
-		
+
 		return $this->templateBundle();
 	}
-	
+
 	private function templateBundle()
 	{
 		$form = $this->getForm();
@@ -40,7 +40,7 @@ final class Language_Bundle extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function getLanguageFiles($iso)
 	{
 		$files = array();
@@ -49,13 +49,13 @@ final class Language_Bundle extends GWF_Method
 		$this->getLanguageFilesR($iso, 'modules', $files);
 		return $files;
 	}
-	
+
 	private function getLanguageFilesR($iso, $path, array &$files)
 	{
 		if (false === ($dir = dir($path))) {
 			return;
 		}
-		
+
 		while (false !== ($entry = $dir->read()))
 		{
 			$fullpath = $path.'/'.$entry;
@@ -68,23 +68,23 @@ final class Language_Bundle extends GWF_Method
 				$files[] = $fullpath;
 			}
 		}
-		
+
 		$dir->close();
 	}
-	
+
 	public function validate_target(Module_Language $m, $arg)
 	{
 		if (isset($_POST['all_targets'])) {
 			return false;
 		}
-		
+
 		if (false === ($this->target = GWF_Language::getByID($arg))) {
 			return GWF_HTML::lang('ERR_UNKNOWN_LANGUAGE');
 		}
-		
+
 		return false;
 	}
-	
+
 	private function getTargets()
 	{
 		if (isset($_POST['all_targets'])) {
@@ -92,7 +92,7 @@ final class Language_Bundle extends GWF_Method
 		}
 		return array($this->target->getISO());
 	}
-	
+
 	private function getAllISO()
 	{
 		if (isset($_POST['all_targets'])) {
@@ -111,7 +111,7 @@ final class Language_Bundle extends GWF_Method
 		$iso = $this->getAllISO();
 		return sprintf('protected/zipped/language_%s_%s.zip', $type, $iso);
 	}
-	
+
 	###############
 	### Missing ###
 	###############
@@ -121,7 +121,7 @@ final class Language_Bundle extends GWF_Method
 		if (false !== ($errors = $form->validate($this->module))) {
 			return $errors;
 		}
-		
+
 		# No ZIP?
 		if (!class_exists('ZipArchive', false)) {
 			return $this->module->error('err_no_zip');
@@ -133,47 +133,47 @@ final class Language_Bundle extends GWF_Method
 		if (false === ($archive->open($archivename, ZipArchive::CREATE))) {
 			return $this->module->error('err_zip', __FILE__, __LINE__);
 		}
-		
+
 		$files = $this->getLanguageFiles('en');
 		$targets = $this->getTargets();
-		
+
 		foreach ($targets as $target)
 		{
 //			var_dump($target);
 			$this->missing_bits = array();
-			
+
 			foreach ($files as $file)
 			{
 //				var_dump($file);
-				
+
 				$otherfile = $this->getLangFilename($file, $target);
 				if (!file_exists($otherfile))
 				{
 //					var_dump($otherfile);
 					$archive->addFile($file, $otherfile);
 				}
-				
+
 				elseif ($otherfile !== $file)
 				{
 					$this->missingBits($file, $otherfile);
 				}
 			}
-			
+
 			$this->exportMissingBits($archive, $target);
 		}
-		
+
 		if (false === $archive->close()) {
 			return $this->module->error('err_zip', __FILE__, __LINE__);
 		}
-		
+
 		return $this->module->message('msg_bundled', array($archivename, $archive->getTotalFilesCounter()));
 	}
-	
+
 	private function getLangFilename($filename, $iso)
 	{
 		return preg_replace('/^(.*_)([a-z]{2})\.php$/', '$1'.$iso.'.php', $filename);
 	}
-	
+
 	####################
 	### Missing Bits ###
 	####################
@@ -181,10 +181,10 @@ final class Language_Bundle extends GWF_Method
 	{
 		include $file;
 		$lang_en = $lang;
-		
+
 		include $otherfile;
 		$lang2 = $lang;
-		
+
 		foreach ($lang_en as $key => $value)
 		{
 			if (is_array($value)) {
@@ -192,7 +192,7 @@ final class Language_Bundle extends GWF_Method
 			} else {
 				$valueE2 = $value;
 			}
-			
+
 			if (isset($lang2[$key])) {
 				$valueO = $lang2[$key];
 				if (is_array($valueO)) {
@@ -202,13 +202,13 @@ final class Language_Bundle extends GWF_Method
 			else {
 				$valueO = $valueE2;
 			}
-			
+
 			if ($valueO === $valueE2) {
 				$this->addMissingBit($file, $key, $value);
 			}
 		}
 	}
-	
+
 	private function addMissingBit($file, $key, $value)
 	{
 		if (!isset($this->missing_bits[$file])) {
@@ -216,7 +216,7 @@ final class Language_Bundle extends GWF_Method
 		}
 		$this->missing_bits[$file][$key] = $value;
 	}
-	
+
 	private function exportMissingBits(GWF_ZipArchive $archive, $target)
 	{
 		$contents = '';
@@ -233,14 +233,14 @@ final class Language_Bundle extends GWF_Method
 //		$archive->addFile('/tmp/'.$filename, $filename);
 //		unlink('/tmp/'.$filename);
 	}
-	
+
 	private function exportMissingBitsB($filename, array $data)
 	{
 		$t = "\t";
 		$back = '########'.PHP_EOL;
 		$back .= '### '.$filename.PHP_EOL;
 		$back .= '########'.PHP_EOL.PHP_EOL;
-		
+
 		foreach ($data as $key => $value)
 		{
 			if (is_array($value))
@@ -259,10 +259,10 @@ final class Language_Bundle extends GWF_Method
 				$back .= $t.sprintf('\'%s\' => \'%s\',', $key, $value).PHP_EOL;
 			}
 		}
-		
+
 		return $back;
 	}
-	
+
 	##############
 	### Bundle ###
 	##############
@@ -276,7 +276,7 @@ final class Language_Bundle extends GWF_Method
 		if (!class_exists('ZipArchive', false)) {
 			return $this->module->error('err_no_zip');
 		}
-		
+
 		$back = '';
 		$targets = $this->getTargets();
 		foreach ($targets as $target)
@@ -285,7 +285,7 @@ final class Language_Bundle extends GWF_Method
 		}
 		return $back;
 	}
-	
+
 	private function onBundleTarget($target)
 	{
 		# Create ZIP
@@ -294,19 +294,19 @@ final class Language_Bundle extends GWF_Method
 		if (false === ($archive->open($archivename, ZipArchive::CREATE))) {
 			return $this->module->error('err_zip', __FILE__, __LINE__);
 		}
-		
+
 		$files = $this->getLanguageFiles($target);
 		foreach ($files as $file)
 		{
 			$archive->addFile($file);
 		}
-		
+
 		if (false === $archive->close()) {
 			return $this->module->error('err_zip', __FILE__, __LINE__);
 		}
-		
+
 		return $this->module->message('msg_bundled', array($archivename, $archive->getTotalFilesCounter()));
 	}
-	
+
 }
 ?>

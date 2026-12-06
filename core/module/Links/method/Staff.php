@@ -7,7 +7,7 @@ final class Links_Staff extends GWF_Method
 {
 	const DEFAULT_BY = 'link_id';
 	const DEFAULT_DIR = 'DESC';
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -18,7 +18,7 @@ final class Links_Staff extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		if (false !== ($lid = Common::getGet('approve'))) {
@@ -27,18 +27,18 @@ final class Links_Staff extends GWF_Method
 		if (false !== ($lid = Common::getGet('disapprove'))) {
 			return $this->onApprove($lid, false);
 		}
-		
+
 		if (!GWF_User::isStaffS()) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		if (false !== ($error = $this->sanitize())) {
 			return $error;
 		}
-		
+
 		return $this->overview();
 	}
-	
+
 	private function sanitize()
 	{
 		$links = GDO::table('GWF_Links');
@@ -57,7 +57,7 @@ final class Links_Staff extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function overview()
 	{
 		$tVars = array(
@@ -65,21 +65,21 @@ final class Links_Staff extends GWF_Method
 		);
 		return $this->module->templatePHP('staff.php', $tVars);
 	}
-	
+
 	private function onApprove($lid, $approve)
 	{
 		if (false === ($link = GWF_Links::getByID($lid))) {
 			return $this->module->error('err_link');
 		}
-		
+
 		if (!$link->isInModeration()) {
 			return $this->module->error('err_approved');
 		}
-		
+
 		if ($link->getToken() !== Common::getGet('token')) {
 			return $this->module->error('err_token');
 		}
-		
+
 		if ($approve) {
 			if (false !== ($error = $link->insertTags($this->module))) {
 				return $error;
@@ -96,7 +96,7 @@ final class Links_Staff extends GWF_Method
 				return $error;
 			}
 		}
-		
+
 		return $this->module->message($approve ? 'msg_approved' : 'msg_deleted');
 	}
 }

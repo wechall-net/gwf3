@@ -18,32 +18,32 @@ final class GWF_VoteMultiRow extends GDO
 			'vmr_vm' => array(GDO::JOIN, NULL, array('GWF_VoteMulti', 'vmr_vmid', 'vm_id')),
 		);
 	}
-	
+
 	public function getChoicesArray()
 	{
 		return explode(':', $this->getVar('vmr_choices'));
 	}
-	
+
 	public static function getVoteRowUser($pollid, $userid)
 	{
 		$pollid = (int)$pollid;
 		$userid = (int)$userid;
 		return self::table(__CLASS__)->selectFirstObject('*', "vmr_vmid=$pollid AND vmr_uid=$userid");
 	}
-	
+
 	public static function getVoteRowGuest($pollid, $ip)
 	{
 		$pollid = (int) $pollid;
 		$ip = self::escape($ip);
 		return self::table(__CLASS__)->selectFirstObject('*', "vmr_vmid=$pollid AND vmr_ip='$ip'");
 	}
-	
+
 	public function hasVotedOption($n)
 	{
 		$choices = $this->getChoicesArray();
 		return in_array("$n", $choices, true);
 	}
-	
+
 	public static function hasVotedUser($pollid, $userid)
 	{
 		return self::getVoteRowUser($pollid, $userid) !== false;

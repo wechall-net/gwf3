@@ -23,7 +23,7 @@ final class GWF_Navigation extends GDO
 			'navi_vars' => array(GDO::JOIN, GDO::NULL, array('GWF_NaviPage', 'navi_pbid', 'page_id')), # page vars without PB e.g. for PageMenu
 		);
 	}
-	
+
 	public function getID() { return $this->getVar('navi_id'); }
 	public function getNID() { return $this->getVar('navi_nid'); }
 	public function getPBID() { return $this->getVar('navi_pbid'); }
@@ -41,7 +41,7 @@ final class GWF_Navigation extends GDO
 	public function displayTitle() { return $this->display('page_title'); }
 	public function displayURL() { return $this->display('page_url'); }
 	public function displayDescr() { return $this->display('page_meta_desc'); }
-	
+
 	/**
 	 * Get the parent navigations for this navigation.
 	 * @return GWF_Navigations
@@ -60,7 +60,7 @@ final class GWF_Navigation extends GDO
 		$cols = 't.*, page_id, page_url, page_title, page_lang, page_cat, page_meta_desc, page_views, page_groups, page_options';
 
 		$pb = GWF_Navigations::getByID($nid)->isnotPB() ? 'navi_vars' : 'navi_pbvars';
-		
+
 		return self::table(__CLASS__)->selectAll($cols, "navi_nid={$nid}", 'navi_position', array($pb), '-1', '-1', GDO::ARRAY_O);
 	}
 	/**

@@ -223,7 +223,7 @@ $lang = array(
 		PHP_EOL.
 		'Üdvözlettel'.PHP_EOL.
 		'A '.GWF_SITENAME.' csapata'.PHP_EOL,
-		
+
 	'submail_body_part' =>  # that`s the %s above
 		'Küldő: %s'.PHP_EOL.
 		'Cím: %s'.PHP_EOL.
@@ -232,18 +232,18 @@ $lang = array(
 		PHP_EOL.
 		'<hr/>'.PHP_EOL.
 		PHP_EOL,
-		
+
 	# v2.01
 	'last_seen' => 'Utoljára it járt: %s',
 
 	# v2.02
 	'btn_mark_read' => 'Jelöld mind olvasottnak',
 	'msg_mark_aread' => 'Jelöld az összes beszélgetést olvasottnak.',
-		
+
 	# v2.03 (Merge)
 	'msg_merged' => 'A beszélgetések egyesítve lettek.',
 	'th_viewcount' => 'Nézetek',
-		
+
 	# v2.04 (Polls)
 	'ft_add_poll' => 'Szavazásaid hozzárendelése',
 	'btn_assign' => 'Hozzárendel',
@@ -254,7 +254,7 @@ $lang = array(
 	'th_thread_pollid' => 'A szavazásod',
 	'pi_poll_add' => 'Itt tudsz szavazást hozzáadni a beszélhetéshez, vagy új szavazást indítani.<br/>A szavazás elkészítése után itt kell hozzárendelni a szavazást a beszélgetéshez.',
 	'sel_poll' => 'Szavazás kiválasztása',
-		
+
 	# v2.05 (refinish)
 	'th_hidden' => 'Rejtett?',
 	'th_thread_viewcount' => 'Nézetek',
@@ -264,15 +264,15 @@ $lang = array(
 	'th_guest_view' => 'Látható a vendég?',
 	'pt_history' => 'Fórum történet - Oldal %s / %s',
 	'btn_unread' => 'Új beszélgetések',
-		
+
 	# v2.06 (Admin Area)
 	'th_approve' => 'Jóváhagy',
 	'th_delete' => 'Töröl',
-		
+
 	# v2.07 rerefinish
 	'btn_pm' => 'Azonnali üzenet',
 	'permalink' => 'kapcsolás',
-		
+
 	# v2.08 (attachment)
 	'cfg_postcount' => 'Üzenetek száma',
 	'msg_attach_added' => 'A csatolmányod sikeresen fel lett töltve. <a href="%s">Kattints ide, hogy visszatérj az üzenetedhez.</a>',
@@ -312,7 +312,7 @@ $lang = array(
 	# v3.00 fixes 12
 	'info_hidden_attach_guest' => 'You need to login to see an attachment.',
 	'msg_cleanup' => 'I have deleted %s threads and %s posts that have been in moderation.',
-		
+
 	# v1.05 (subscriptions)
 	'submode' => 'Your global subscription mode is set to: &quot;%s&quot;.',
 	'submode_all' => 'The whole board',

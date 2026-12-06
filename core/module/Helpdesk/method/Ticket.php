@@ -2,7 +2,7 @@
 final class Helpdesk_Ticket extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function execute()
 	{
 		if (false === ($ticket = GWF_HelpdeskTicket::getByID(Common::getGet('ticket')))) {
@@ -11,64 +11,64 @@ final class Helpdesk_Ticket extends GWF_Method
 		if (!$ticket->hasPermission(GWF_Session::getUser())) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		$back = '';
-		
+
 		## Post
 		if (isset($_POST['reply'])) {
 			$back .= $this->onReply($ticket);
 		}
-		
+
 		## Get
-		
+
 		if (isset($_GET['work'])) {
 			$back .= $this->onWork($ticket);
 		}
-		
+
 		if (Common::getGetString('faq') === '1') {
 			$back .= $this->onFaq($ticket, true);
 		}
 		elseif (Common::getGetString('faq') === '0') {
 			$back .= $this->onFaq($ticket, false);
 		}
-		
+
 		if (Common::getGetString('infaq') === '1') {
 			$back .= $this->onInFaq($ticket, true);
 		}
 		elseif (Common::getGetString('infaq') === '0') {
 			$back .= $this->onInFaq($ticket, false);
 		}
-		
+
 		if (Common::getGetString('msgfaq') === '1') {
 			$back .= $this->onMsgFAQ($ticket, true);
 		}
 		elseif (Common::getGetString('msgfaq') === '0') {
 			$back .= $this->onMsgFAQ($ticket, false);
 		}
-		
+
 		if (Common::getGetString('solve') === '1') {
 			$back .= $this->onSolve($ticket, 'solved');
 		}
 		elseif (Common::getGetString('solve') === '0') {
 			$back .= $this->onSolve($ticket, 'unsolved');
 		}
-		
+
 		if (isset($_GET['raise'])) {
 			$back .= $this->onRaisePrio($ticket, 1);
 		}
 		elseif (isset($_GET['lower'])) {
 			$back .= $this->onRaisePrio($ticket, -1);
 		}
-		
+
 		if (isset($_GET['reply'])) {
 			return $back.$this->templateTicketReply($ticket);
 		}
-		
+
 		return $back.$this->templateTicket($ticket);
 	}
-	
+
 	public function validate_message(Module_Helpdesk $m, $arg) { return $m->validate_message($arg); } 
-	
+
 	private function templateTicketReply(GWF_HelpdeskTicket $ticket)
 	{
 		$back = '';
@@ -77,23 +77,23 @@ final class Helpdesk_Ticket extends GWF_Method
 				$back .= $this->onWork($ticket);
 			}
 		}
-		
+
 		$form = $this->formReply($ticket);
 		return $back.$this->templateTicket($ticket, $form->templateY($this->module->lang('ft_reply')));
 	}
-	
+
 	private function templateTicket(GWF_HelpdeskTicket $ticket, $form='')
 	{
 		$tid = $ticket->getID();
-		
+
 		if (false === $this->markRead($ticket)) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$tVars = array(
 			'ticket' => $ticket,
 			'messages' => GDO::table('GWF_HelpdeskMsg')->selectObjects('*', "hdm_tid=$tid", 'hdm_date ASC'),
-		
+
 			'href_raise_prio' => $this->getMethodHREF("&ticket=$tid&raise=1"),
 			'href_lower_prio' => $this->getMethodHREF("&ticket=$tid&lower=1"),
 			'href_reply' => $this->getMethodHREF("&ticket=$tid&reply=now"),
@@ -103,7 +103,7 @@ final class Helpdesk_Ticket extends GWF_Method
 			'href_faq' => $this->getMethodHREF("&ticket=$tid&faq=1"),
 			'href_nofaq' => $this->getMethodHREF("&ticket=$tid&faq=0"),
 			'href_infaq' => $this->getMethodHREF("&ticket=$tid&infaq=1"),
-		
+
 			'href_noinfaq' => $this->getMethodHREF("&ticket=$tid&infaq=0"),
 			'creator' => $ticket->getCreator(),
 			'worker' => $ticket->getWorker(),
@@ -113,7 +113,7 @@ final class Helpdesk_Ticket extends GWF_Method
 		);
 		return $this->module->template('ticket.tpl', $tVars);
 	}
-	
+
 	private function markRead(GWF_HelpdeskTicket $ticket)
 	{
 		$read = GWF_HelpdeskMsg::READ;
@@ -125,7 +125,7 @@ final class Helpdesk_Ticket extends GWF_Method
 		$this->markTicketRead($ticket, true);
 		return true;
 	}
-	
+
 	private function formReply()
 	{
 		$data = array(
@@ -134,7 +134,7 @@ final class Helpdesk_Ticket extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function onWork(GWF_HelpdeskTicket $ticket)
 	{
 		$user = GWF_Session::getUser();
@@ -144,46 +144,46 @@ final class Helpdesk_Ticket extends GWF_Method
 		if (false === ($method = $this->module->getMethod('AssignWork'))) {
 			return GWF_HTML::err('ERR_METHOD_MISSING', array('AssignWork'));
 		}
-		
+
 		if ($ticket->getWorker() !== false) {
 			return $this->module->error('err_two_workers');
 		}
-		
+
 		return $method->onAssign($ticket, $user);
 	}
-	
+
 	private function onFaq(GWF_HelpdeskTicket $ticket, $bool)
 	{
 		if (GWF_Session::getUserID() !== $ticket->getCreatorID()) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		if (false === $ticket->saveOption(GWF_HelpdeskTicket::ALLOW_FAQ, $bool)) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$key = $bool ? 'msg_faq' : 'msg_nofaq';
 		return $this->module->message($key);
 	}
-	
+
 	private function onInFaq(GWF_HelpdeskTicket $ticket, $bool)
 	{
 		if (!GWF_User::isAdminS()) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		if (!$ticket->isFAQ()) {
 			return $this->module->error('err_no_faq');
 		}
-		
+
 		if (false === $ticket->saveOption(GWF_HelpdeskTicket::VISIBLE_FAQ, $bool)) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$key = $bool ? 'msg_infaq' : 'msg_noinfaq';
 		return $this->module->message($key);
 	}
-	
+
 	private function onMsgFAQ(GWF_HelpdeskTicket $ticket, $bool)
 	{
 		$tid = $ticket->getID();
@@ -191,15 +191,15 @@ final class Helpdesk_Ticket extends GWF_Method
 		if (false === ($message = GDO::table('GWF_HelpdeskMsg')->selectFirstObject('*', "hdm_tid=$tid AND hdm_id=$mid"))) {
 			return $this->module->error('err_tmsg');
 		}
-		
+
 		if (false === $message->saveOption(GWF_HelpdeskMsg::FAQ, $bool)) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$key = $bool ? 'msg_mfaq_1' : 'msg_mfaq_0';
 		return $this->module->message($key);
 	}
-	
+
 	private function onSolve(GWF_HelpdeskTicket $ticket, $status)
 	{
 		if (false === $ticket->saveVar('hdt_status', $status)) {
@@ -207,18 +207,18 @@ final class Helpdesk_Ticket extends GWF_Method
 		}
 		return $this->module->message('msg_solve_'.$status);
 	}
-	
-	
+
+
 	private function onRaisePrio(GWF_HelpdeskTicket $ticket, $add=1)
 	{
 		$add = (int) $add;
-		
+
 		if ($add === 0) {
 			return '';
 		}
-		
+
 		$old = $ticket->getPriority();
-		
+
 		if ($add > 0)
 		{
 			if ($old+$add > 20) {
@@ -231,9 +231,9 @@ final class Helpdesk_Ticket extends GWF_Method
 				return $this->module->error('err_priority', array(0, 20));
 			}
 		}
-		
+
 		$old += $add;
-		
+
 		if (false === $ticket->increase('hdt_priority', $add)) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
@@ -245,16 +245,16 @@ final class Helpdesk_Ticket extends GWF_Method
 			return $this->module->message('msg_lowered', array(-$add));
 		}
 	}
-	
+
 	private function onReply(GWF_HelpdeskTicket $ticket)
 	{
 		$form = $this->formReply();
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error;
 		}
-		
+
 		$options = 0;
-		
+
 		$message = new GWF_HelpdeskMsg(array(
 			'hdm_id' => 0,
 			'hdm_tid' => $ticket->getID(),
@@ -263,20 +263,20 @@ final class Helpdesk_Ticket extends GWF_Method
 			'hdm_message' => $form->getVar('message'),
 			'hdm_options' => $options,
 		));
-		
+
 		if (false === $message->insert()) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$this->markTicketUnread($ticket, false);
-		
+
 		$this->sendReplyMail($ticket, $message);
-		
+
 		unset($_GET['reply']);
-		
+
 		return $this->module->message('msg_replied');
 	}
-	
+
 	private function markTicketRead(GWF_HelpdeskTicket $ticket, $bool)
 	{
 		$bit = 0;
@@ -288,7 +288,7 @@ final class Helpdesk_Ticket extends GWF_Method
 		}
 		$ticket->saveOption($bit, $bool);
 	}
-	
+
 	private function markTicketUnread(GWF_HelpdeskTicket $ticket, $bool)
 	{
 		$bit = 0;
@@ -300,7 +300,7 @@ final class Helpdesk_Ticket extends GWF_Method
 		}
 		$ticket->saveOption($bit, $bool);
 	}
-	
+
 	private function sendReplyMail(GWF_HelpdeskTicket $ticket, GWF_HelpdeskMsg $message)
 	{
 		if (GWF_Session::getUserID() == $ticket->getWorkerID())
@@ -335,7 +335,7 @@ final class Helpdesk_Ticket extends GWF_Method
 		$mail->setBody($this->module->langUser($user, 'body_nmu', array($user->displayUsername(), $ticket->getWorker()->displayUsername(), $message->displayMessage(), $link_solved, $link_read)));
 		$mail->sendToUser($user);
 	}
-	
+
 	private function sendReplyMailStaff(GWF_HelpdeskTicket $ticket, GWF_HelpdeskMsg $message, GWF_User $user)
 	{
 		$mail = new GWF_Mail();

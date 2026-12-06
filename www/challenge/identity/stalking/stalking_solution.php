@@ -11,9 +11,9 @@ function stalking_check_answer(WC_Challenge $chall, $answer)
 	{
 		return $chall->lang('err_sections', array($sc));
 	}
-	
+
 	list($company, $coworker, $brother, $band) = $sections;
-	
+
 	if (stalking_company($company) && stalking_coworker($coworker) && stalking_brother($brother) && stalking_band($band))
 	{
 		return false;

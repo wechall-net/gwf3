@@ -656,7 +656,7 @@ $lang = array(
 	'msg_rem_favcat' => 'La categoria \'%s\' è stata rimossa dalle tua categorie preferite.',
 	'err_site_status' => 'Lo stato del sito è invalido.',
 	'menu_download' => 'Downloads ',
-	
+
 	# WC5 (monnino fixes)
 	'th_site_color' => 'Colore del Sito',
 	'th_onsitename' => 'Nome utente sul sito',
@@ -769,7 +769,7 @@ Kind Regards,<br/>
 The WeChall Team<br/>
 ',
 	'msg_alert_mails_sent' => 'We have sent %s mails to the site admins.',
-	
+
 	# 5.13 Codinggeex
 	'draft' => 'Bozza CGX#%s',
 	'vid' => 'Video',

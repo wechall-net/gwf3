@@ -11,7 +11,7 @@ final class Konzert_Proben extends GWF_Method
 		$this->module->setNextHREF(GWF_WEB_ROOT.'exklusiv.html');
 		return $this->templateProben();
 	}
-	
+
 	private function templateProben()
 	{
 		$l = new GWF_LangTrans($this->module->getModuleFilePath('lang/hoehrproben'));
@@ -21,6 +21,6 @@ final class Konzert_Proben extends GWF_Method
 		);
 		return $this->module->template('proben.tpl', $tVars);
 	}
-	
+
 }
 ?>

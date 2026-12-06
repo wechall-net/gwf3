@@ -14,6 +14,6 @@ $lang = array(
 	'th_username' => 'Benutzer',
 	'th_password' => 'Passwort',
 	'btn_send' => 'Einloggen', 
-	
+
 );
 ?>

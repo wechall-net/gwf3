@@ -2,7 +2,7 @@
 final class Shadowcmd_drop extends Shadowcmd
 {
 	private static $CONFIRM = array();
-	
+
 	public static function execute(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);

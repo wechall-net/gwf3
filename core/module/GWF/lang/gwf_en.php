@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	
+
 	'cfg_FancyIndex' => 'Enable Fancy Index?',
 //	'cfg_NameWidth' => '',
 //	'cfg_DescrWidth' => '',
@@ -14,7 +14,7 @@ $lang = array(
 	'cfg_ScanHTMLTitles' => 'Fancy ScanHTMLTitles?',
 	'cfg_SuppressDescription' => 'Fancy SuppressDescription?',
 	'cfg_SuppressRules' => 'Fancy SuppressRules?',
-		
+
 //	'cfg_log_404' => '',
 //	'cfg_mail_404' => '',
 	'cfg_CaptchaBGColor' => 'Captcha BG Color',
@@ -22,7 +22,7 @@ $lang = array(
 //	'cfg_CaptchaWidth' => '',
 //	'cfg_CaptchaHeight' => '',
 	'cfg_allow_all_requests' => 'Allow all types of HTTP requests? (not recommended)',
-	
+
 	'tt_FancyIndex' => 'Enable Apache Fancy Indexing?',
 //	'tt_NameWidth' => '',
 //	'tt_DescrWidth' => '',

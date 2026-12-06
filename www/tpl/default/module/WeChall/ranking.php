@@ -42,7 +42,7 @@ foreach ($tVars['userdata'] as $user)
 		$samerank = $rank;
 		$samescore = $score;
 	}
-	
+
 	$style = $samerank === $highlight_rank ? WC_HTML::styleSelected() : '';
 	echo GWF_Table::rowStart(true, '', 'rank_'.$rank, $style);
 	echo sprintf('<td>%s</td>', $samerank).PHP_EOL;
@@ -59,7 +59,7 @@ foreach ($tVars['userdata'] as $user)
 		}
 		echo sprintf('<td class="gwf_num">%s</td>', $anchor).PHP_EOL;
 	}
-	
+
 	echo GWF_Table::rowEnd();
 	$rank++;
 }

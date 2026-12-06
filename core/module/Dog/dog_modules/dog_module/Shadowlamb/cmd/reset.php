@@ -23,14 +23,14 @@ final class Shadowcmd_reset extends Shadowcmd
 		{
 			$player->msg('5246'); # This will completely delete your character. Type "#reset i_am_sure" to confirm.
 		}
-		
+
 		return true;
 	}
-	
+
 	private static function deletePlayer(SR_Player $player)
 	{
 		$epname = GDO::escape($player->getName());
-		
+
 		if (false === GDO::table('SR_BazarShop')->deleteWhere("sr4bs_pname='$epname'"))
 		{
 			return false;

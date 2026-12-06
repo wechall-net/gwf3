@@ -15,6 +15,6 @@ final class Item_Flail extends SR_MeleeWeapon
 			'max_dmg' => 19.0,
 		);
 	}
-	
+
 }
 ?>

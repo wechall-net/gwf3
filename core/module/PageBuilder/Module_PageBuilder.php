@@ -18,18 +18,18 @@ final class Module_PageBuilder extends GWF_Module
 	public function getAdminSectionURL() { return $this->getMethodURL('Admin'); }
 	public function onLoadLanguage() { return $this->loadLanguage('lang/pagebuilder'); }
 	public function getDefaultPriority() { return 60; }
-	
+
 	public function cfgCommentsPerPage() { return $this->getModuleVarInt('ipp', '10'); }
 	public function cfgHomePage() { return $this->getModuleVarInt('home_page', '0'); }
 	public function cfgAuthors() { return $this->getModuleVarString('authors', 'admin,moderator,publisher'); }
 	public function cfgAuthorLevel() { return $this->getModuleVarInt('author_level', 0); }
 	public function cfgLockedPosting() { return $this->getModuleVarBool('locked_posting', '0'); }
-	
+
 	public function setHomePage($pageid) { return $this->saveModuleVar('home_page', $pageid); }
-	
+
 	public function writeHTA() { return GWF_ModuleLoader::reinstallHTAccess(); }
 	public function getContentPath() { return GWF_WWW_PATH.'dbimg/content'; }
-	
+
 	#############
 	### Hooks ###
 	#############
@@ -38,20 +38,20 @@ final class Module_PageBuilder extends GWF_Module
 		GWF_Hook::add(GWF_Hook::DELETE_USER, array(__CLASS__, 'hookDeleteUser'));
 		GWF_Hook::add(GWF_Hook::CHANGE_UNAME, array(__CLASS__, 'hookRenameUser'));
 	}
-	
+
 	public function hookDeleteUser(GWF_User $user, array $args)
 	{
 		$this->onInclude();
 		return GWF_Page::hookDeleteUser($user);
 	}
-	
+
 	public function hookRenameUser(GWF_User $user, array $args)
 	{
 		$this->onInclude();
 		return GWF_Page::hookRenameUser($user, $args[0]);
 	}
-	
-	
+
+
 	/**
 	 * Check if user is an author.
 	 * @param GWF_User $user
@@ -64,13 +64,13 @@ final class Module_PageBuilder extends GWF_Module
 		{
 			return true;
 		}
-		
+
 		# Check author level
 		if ($this->cfgAuthorLevel() > $user->getLevel())
 		{
 			return false; # Nope
 		}
-		
+
 		# Check author groupnames
 		foreach (preg_split('/[,;]+/', $authors) as $groupname)
 		{
@@ -79,12 +79,12 @@ final class Module_PageBuilder extends GWF_Module
 				return true;
 			}
 		}
-		
+
 		# Nope
 		return false;
 	}
-	
-	
+
+
 	/**
 	 * Check if an URL is valid for a page. Optionally check for duplicate URLs too.
 	 * @param string $url
@@ -104,12 +104,12 @@ final class Module_PageBuilder extends GWF_Module
 
 		# Sanitize URL
 		$_POST[$key] = $url = ltrim(trim($url), '/');
-		
+
 		# Just some length check
 		return GWF_Validator::validateString($this, $key, $url, 4, 255, false);
 	}
-	
-	
+
+
 	/**
 	 * Send moderation mail for a fresh page.
 	 * @param GWF_Page $page

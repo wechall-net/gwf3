@@ -8,7 +8,7 @@ final class Prison_Ward extends SR_NPC
 	{
 		$this->getNPCCityClass()->isAlert($party) ? 300 : 0;
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -18,7 +18,7 @@ final class Prison_Ward extends SR_NPC
 			'boots' => 'CopBoots',
 		);
 	}
-	
+
 	public function getNPCInventory() { return array('Stimpatch','Ammo_9mm','Ammo_9mm','Ammo_9mm','Ammo_9mm'); }
 	public function getNPCModifiers() {
 		return array(

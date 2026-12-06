@@ -2,12 +2,12 @@
 final class Helpdesk_Helpdesk extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^helpdesk/?$ index.php?mo=Helpdesk&me=Helpdesk'.PHP_EOL;
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -18,12 +18,12 @@ final class Helpdesk_Helpdesk extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		return $this->templateHelpdesk();
 	}
-	
+
 	private function templateHelpdesk()
 	{
 		$tVars = array(
@@ -36,7 +36,7 @@ final class Helpdesk_Helpdesk extends GWF_Method
 		);
 		return $this->module->template('helpdesk.tpl', $tVars);
 	}
-	
+
 	private function getTicketCount()
 	{
 		$uid = GWF_Session::getUserID();

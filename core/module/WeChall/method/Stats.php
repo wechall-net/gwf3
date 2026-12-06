@@ -5,7 +5,7 @@ final class WeChall_Stats extends GWF_Method
 	private $user2;
 	private $sel;
 	private $months = 0;
-	
+
 	public function getHTAccess()
 	{
 		return
@@ -13,11 +13,11 @@ final class WeChall_Stats extends GWF_Method
 			'RewriteRule ^stats/([^/]+)$ index.php?mo=WeChall&me=Stats&user1=$1'.PHP_EOL.
 			'RewriteRule ^stats/([^/]+)/vs/([^/]+)$ index.php?mo=WeChall&me=Stats&user1=$1&user2=$2'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
-		
+
 		if (false !== Common::getPost('clear')) {
 			return $this->onClear();
 		}
@@ -30,10 +30,10 @@ final class WeChall_Stats extends GWF_Method
 		if (false !== Common::getPost('displaynone')) {
 			return $this->onDisplayAll(false);
 		}
-		
+
 		return $this->templateStats();
 	}
-	
+
 	private function setPageTitles()
 	{
 		if ($this->user1 === false) {
@@ -42,8 +42,8 @@ final class WeChall_Stats extends GWF_Method
 			GWF_Website::setMetaDescr($this->module->lang('md_stats', array('Unknown')));
 			return;
 		}
-		
-		
+
+
 		$name1 = $this->user1->displayUsername();
 		$name2 = $this->user2 === false ? '' : $this->user2->displayUsername();
 		if ($name2 === '')
@@ -76,17 +76,17 @@ final class WeChall_Stats extends GWF_Method
 				GWF_HTML::err('ERR_UNKNOWN_USER', NULL, true, true);
 			}
 		}
-		
+
 		if (false === ($this->user2 = GWF_User::getByName(Common::getGet('user2', 0)))) {
 			if (false === ($this->user2 = GWF_User::getByName(Common::getPost('wc_stat_user2', 0)))) {
 				$score2 = 0;
 			}
 		}
-		
+
 		if ($this->user2 !== false) {
 			$score2 = $this->user2->getLevel();
 		}
-		
+
 		if ($this->user1 !== false) {
 			$score1 = $this->user1->getLevel();
 		}
@@ -94,13 +94,13 @@ final class WeChall_Stats extends GWF_Method
 //		if ($score1 <= 0 && $score2 <= 0) {
 //			return $this->module->error('err_graph_empty');
 //		}
-		
+
 		$sel = Common::getRequest('site', false);
 		if (is_array($sel) && count($sel)===0) {
 			$sel = false;
 		}
 //		var_dump($sel);
-		
+
 		if ($sel === false) {
 			$sel = $this->getSelDefault(false);
 		}
@@ -122,21 +122,21 @@ final class WeChall_Stats extends GWF_Method
 			}
 			$sel = $sel2;
 		}
-		
+
 		$this->sel = $sel;
-		
+
 //		var_dump($sel);
-		
+
 		return false;
 	}
-	
+
 	private function getSelDefault($all=false)
 	{
 		$back = array();
 		if ($this->user1 === false) {
 			return $back;
 		}
-		
+
 		$uid = $this->user1->getVar('user_id');
 		$limit = $all === false ? 5 : -1;
 		$sites = WC_Site::table('WC_RegAt')->selectColumn('regat_sid', "regat_uid=$uid", 'regat_solved DESC', NULL, $limit);
@@ -146,25 +146,25 @@ final class WeChall_Stats extends GWF_Method
 		}
 		return $back;
 	}
-	
+
 	private function templateStats()
 	{
 		if (false !== ($errors = $this->validate())) {
 			return $errors;
 		}
 		$this->setPageTitles();
-		
+
 		GWF_Website::addJavascriptOnload('wcjsStatsJQuery();');
 		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/jquery-ui-1.8.5.custom.min.js');
 		GWF_Website::addCSS(GWF_WEB_ROOT.'tpl/wc4/css/ui-lightness/jquery-ui-1.8.5.custom.css');
-		
+
 		if ($this->user1 === false) {
 			$form_action = GWF_WEB_ROOT.'stats';
 		} else {
 			$form_action = GWF_WEB_ROOT.'stats/'.$this->user1->urlencode('user_name');
 		}
-		
-		
+
+
 		$tVars = array(
 			'user1' => $this->user1,
 			'user2' => $this->user2,
@@ -177,10 +177,10 @@ final class WeChall_Stats extends GWF_Method
 			'zoom' => isset($_POST['zoom']),
 			'months' => $this->months===0?'':$this->months,
 		);
-		
+
 		return $this->module->templatePHP('stats.php', $tVars);
 	}
-	
+
 	private function getSites()
 	{
 		$sitesLow = $sitesMed = $sitesHigh = $sitesNull = $sitesVersus = $sitesHave = array();
@@ -190,7 +190,7 @@ final class WeChall_Stats extends GWF_Method
 			if (false === ($regats1 = WC_RegAt::getRegats($this->user1->getID()))) {
 				return false;
 			}
-			
+
 			foreach ($regats1 as $r)
 			{
 				$r instanceof WC_RegAt;
@@ -207,7 +207,7 @@ final class WeChall_Stats extends GWF_Method
 				$sitesHave[] = $siteid; ##->getVar('regat_sid');
 			}
 		}
-		
+
 		if ($this->user2 !== false)
 		{
 			if (false !== ($regats2 = WC_RegAt::getRegats($this->user2->getID())))
@@ -227,7 +227,7 @@ final class WeChall_Stats extends GWF_Method
 				}
 			}
 		}
-		
+
 		return array(
 			'high' => $sitesHigh,
 			'med' => $sitesMed,
@@ -236,7 +236,7 @@ final class WeChall_Stats extends GWF_Method
 			'vs' => $sitesVersus,
 		);
 	}
-	
+
 	private function getImgSrc()
 	{
 		if ($this->user1 === false) {
@@ -264,7 +264,7 @@ final class WeChall_Stats extends GWF_Method
 		return GWF_WEB_ROOT.sprintf('wechall.stats%s.%04d.%02d.%02d.%s.%s%s.%s%s.jpg', $months, $y, $m, $d, $options, $site_encode, $res, $this->user1->urlencode('user_name'), $vs);
 		return sprintf('#'); #wechall.stats.%04d.%02d.%02d.'');
 	}
-	
+
 	private function getVsEncode()
 	{
 		if (false === ($this->user2)) {
@@ -274,38 +274,38 @@ final class WeChall_Stats extends GWF_Method
 			return sprintf('.vs.%s', $this->user2->urlencode('user_name'));
 		}
 	}
-	
+
 	private function getSiteEncode()
 	{
 		return implode(',', array_keys($this->sel));
 //		var_dump('SITE_ENCODE');
 //		var_dump($_POST);
 	}
-	
+
 	private function getImgTitle()
 	{
 		return 'STUB TITLE';
 	}
-	
+
 
 	private function getVersus()
 	{
 		if ('' === ($username = trim(Common::getPost('username', '')))) {
 			return false;
 		}
-		
+
 		if (false === ($user = GWF_User::getByName($username))) {
 			return false;
 		}
-		
+
 		return $user;
 	}
-	
+
 	private function getMonths()
 	{
 		return Common::clamp(intval(Common::getPost('months', 0)), 0, 1024);
 	}
-	
+
 	private function onDisplay()
 	{
 //		var_dump($_POST);
@@ -313,18 +313,18 @@ final class WeChall_Stats extends GWF_Method
 		if (!(isset($_REQUEST['site']))) {
 			$_REQUEST['site'] = array();
 		}
-		
+
 		$this->months = $this->getMonths();
-		
+
 		return $this->templateStats();
 	}
-	
+
 	private function onClear()
 	{
 		$_REQUEST['site'] = array();
 		return $this->onDisplay();
 	}
-	
+
 	private function onDisplayAll($bool)
 	{
 		if ($bool === true) {
@@ -334,7 +334,7 @@ final class WeChall_Stats extends GWF_Method
 		}
 		return $this->onDisplay();
 	}
-	
+
 }
 
 ?>

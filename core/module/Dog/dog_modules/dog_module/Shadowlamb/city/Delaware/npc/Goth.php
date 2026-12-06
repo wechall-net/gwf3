@@ -5,7 +5,7 @@ final class Delaware_Goth extends SR_NPC
 	public function getNPCPlayerName() { return 'Goth'; }
 	public function canNPCMeet(SR_Party $party) { return true; }
 	public function getNPCMeetPercent(SR_Party $party) { return 38.00; }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -22,12 +22,12 @@ final class Delaware_Goth extends SR_NPC
 			'base_mp' => rand(5, 10),
 		);
 	}
-	
+
 	public function getNPCSpells()
 	{
 		return array('firebolt'=>1);
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -39,7 +39,7 @@ final class Delaware_Goth extends SR_NPC
 			'legs' => array('Trousers','Shorts'),
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		SR_Quest::getQuest($player, 'Delaware_MCGuest21')->onKill($player);

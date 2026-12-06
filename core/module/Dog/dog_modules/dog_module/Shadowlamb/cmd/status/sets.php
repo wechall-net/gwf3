@@ -11,22 +11,22 @@ final class Shadowcmd_sets extends Shadowcmd
 		{
 			$args = array(1);
 		}
-		
+
 		if ( (count($args) === 1) && (Common::isNumeric($args[0])) )
 		{
 			return self::displaySets($player, (int)$args[0]);
 		}
-		
+
 		elseif (count($args) === 1)
 		{
 			return self::displaySet($player, $args[0]);
 		}
 	}
-	
+
 	private static function displaySets(SR_Player $player, $page)
 	{
 		$ipp = 10;
-		
+
 		$sets = SR_SetItems::getSetNames();
 		$nItems = count($sets);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
@@ -36,7 +36,7 @@ final class Shadowcmd_sets extends Shadowcmd
 			return $player->msg('1009');
 		}
 		$sets = array_slice($sets, $from, $ipp);
-		
+
 		$n = GWF_PageMenu::getFrom($page, $ipp);
 		$out = '';
 		$format = Shadowrun4::lang('fmt_list');
@@ -46,7 +46,7 @@ final class Shadowcmd_sets extends Shadowcmd
 			$n++;
 		}
 		$out = trim($out, ',; ');
-		
+
 		return $player->msg('5295', array($page, $nPages, $out));
 	}
 
@@ -58,10 +58,10 @@ final class Shadowcmd_sets extends Shadowcmd
 		{
 			return $player->msg('1189');
 		}
-		
+
 		$modifiers = SR_SetItems::getModifiersForSet($set);
 		$items = SR_SetItems::getItemsForSet($set);
-		
+
 		$modstr = '';
 		$format = ', %s:%s';
 		$i = $i2 = '';
@@ -75,7 +75,7 @@ final class Shadowcmd_sets extends Shadowcmd
 			$modstr .= sprintf($format, $key, $value);
 		}
 		$modstr = $i.trim($modstr, ',; ').$i2;
-		
+
 		$itemstr = '';
 		$format = ', %s%s%s';
 		foreach ($items as $items2)
@@ -109,7 +109,7 @@ final class Shadowcmd_sets extends Shadowcmd
 		}
 		$itemstr = str_replace('(, ', ', (', $itemstr);
 		$itemstr = trim($itemstr, ',; ');
-		
+
 		return $player->msg('5296', array($set, $itemstr, $modstr));
 	}
 }

@@ -1,5 +1,5 @@
 <?php
- 
+
 $lang = array(
 
 	# Errors
@@ -225,7 +225,7 @@ $lang = array(
 		PHP_EOL.
 		'Hochachtungsvoll,'.PHP_EOL.
 		'Das '.GWF_SITENAME.' Team'.PHP_EOL,
-		
+
 	'submail_body_part' =>  # that`s the %s above
 		'Von: %s'.PHP_EOL.
 		'Titel: %s'.PHP_EOL.
@@ -234,7 +234,7 @@ $lang = array(
 		PHP_EOL.
 		'<hr/>'.PHP_EOL.
 		PHP_EOL,
-		
+
 	# v2.01 (last seen)
 	'last_seen' => 'Zuletzt gesehen am: %s',
 
@@ -256,7 +256,7 @@ $lang = array(
 	'th_thread_pollid' => 'Ihre Umfrage',
 	'pi_poll_add' => 'Hier können Sie Ihrem Thema eine Umfrage zuweisen, oder eine neue Umfrage erstellen.<br/>Nachdem Sie eine Umfrage erstellt haben, können Sie diese hier zuweisen.',
 	'sel_poll' => 'Wählen Sie eine Umfrage',
-		
+
 	# v2.05 (refinish)
 	'th_hidden' => 'Versteckt?',
 	'th_thread_viewcount' => 'Aufrufe',
@@ -266,15 +266,15 @@ $lang = array(
 	'th_guest_view' => 'Für Gäste sichtbar?',
 	'pt_history' => 'Ältere Themen im Forum - Seite %s / %s',
 	'btn_unread' => 'Neue Themen',
-		
+
 	# v2.06 (Admin Area)
 	'th_approve' => 'Anzeigen',
 	'th_delete' => 'Löschen',
-		
+
 	# v2.07 rerefinish
 	'btn_pm' => 'PN',
 	'permalink' => 'Link',
-		
+
 	# v2.08 (attachment)
 	'cfg_postcount' => 'Nachrichten Zähler',
 	'msg_attach_added' => 'Ihr Anhang wurde hochgeladen. <a href="%s">Klicken Sie hier um zu Ihrer Nachricht zurückzugelangen.</a>',
@@ -301,20 +301,20 @@ $lang = array(
 	'lang_root_descr' => 'Nicht englische Boards',
 	'md_board' => GWF_SITENAME.' Forum. %s',
 	'mt_board' => GWF_SITENAME.', Forum, Gäste Nachrichten, Alternative, Forum, Software',
-		
+
 	# v2.10 subscribers
 	'subscribers' => '%s haben dieses Thema abonniert und erhalten EMails bei einer neuen Nachricht.',
 	'th_hide_subscr' => 'Abonnements verstecken?',
-		
+
 	# v2.11 fixes11
 	'txt_lastpost' => 'Den letzten Beitrag anzeigen',
 	'err_thank_self' => 'Sie können sich für eigene Beiträge nicht bedanken.',
 	'err_vote_self' => 'Sie können Ihre eigenen Beiträge nicht bewerten.',
-	
+
 	# v3.00 fixes 12
 	'info_hidden_attach_guest' => 'You need to login to see an attachment.',
 	'msg_cleanup' => 'I have deleted %s threads and %s posts that have been in moderation.',
-		
+
 	# v1.05 (subscriptions)
 	'submode' => 'Your global subscription mode is set to: &quot;%s&quot;.',
 	'submode_all' => 'The whole board',
@@ -325,7 +325,7 @@ $lang = array(
 	'btn_subscriptions' => 'Manage Subscriptions',
 	'msg_subscrboard' => 'You have manually subscribed to this board and receive email on new posts.<br/>Click <a href="%s">here to return to the board</a>.',
 	'msg_unsubscrboard' => 'You have unsubscribed from this board and do not receive emails for it anymore.<br/>Click <a href="%s">here to return to your subscription overview</a>.',
-	
+
 	# v1.06 (Post limits)
 	'err_post_timeout' => 'You have just recently posted. Please wait %s.',
 	'err_post_level' => 'You need a minimum userlevel of %s to post.',

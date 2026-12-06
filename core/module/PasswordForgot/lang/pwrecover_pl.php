@@ -12,7 +12,7 @@ $lang = array(
 
 	'pt_request' => 'Prośba o zmianę hasła',
 	'pt_change' => 'Zmień hasło',
-	
+
 	'info_request' => 'Tutaj możesz poprosić o nowe hasło dla Swojego konta.<br/>Wpisz nazwę Swojego użytkownika <b>lub</b> adres e-mail. Na Twojego e-maila przeslemy dalsze instrukcje.',
 	'info_change' => 'Możesz już używać nowego hasła, %s.',
 

@@ -9,7 +9,7 @@ $lang = array(
 	'pt_guest' => GWF_SITENAME.' PW Gościa',
 	'pi_guest' => 'Na '.GWF_SITENAME.' istnieje możliwość wysłania prywatnej wiadomości będąc niezalogowanym, jednak nie otrzymasz wiadomości zwrotnej. Taki wariant wysyłania wiadomości pozwala na szybkie zgłaszanie błędów..',
 	'pi_trashcan' => 'To jest Twój PW-Kosz, nie musisz trwale usuwać wiadomości, ale możesz przechowywać je tutaj.',
-	
+
 	# Buttons
 	'btn_ignore' => 'Umieść %s na liście do zignorowania',
 	'btn_ignore2' => 'Ignoruj',
@@ -79,7 +79,7 @@ $lang = array(
 
 	# Tooltips
 	'tt_pmo_auto_folder' => 'Jeśli pojedynczy użytkownik wyśle do Ciebie taką ilość prywatnych wiadomości, zostaną one automatycznie umieszczone w folderze.',
-	
+
 	# Table Headers
 	'th_pmo_options&1' => 'Wyślij do mnie e-maila, gdy pojawią się nowe PW',
 	'th_pmo_options&2' => 'Pozwól wysyłać gościom PW do mnie',
@@ -109,7 +109,7 @@ $lang = array(
 		'Witamy na '.GWF_SITENAME.''.PHP_EOL.
 		PHP_EOL.
 		'Mamy nadzieję, że polubisz tą stronę i znajdziesz tu masę rozrywki.'.PHP_EOL,
-		
+
 	# New PM Email
 	'mail_subj' => GWF_SITENAME.': Nowe PW od %s',
 	'mail_body' =>
@@ -153,24 +153,24 @@ $lang = array(
 	'cfg_pm_re' => 'Dopisać tytuł',
 	'cfg_pm_limit_timeout' => 'Czasowy limit dla PM',
 	'cfg_pm_fname_len' => 'Maksymalna długość nazwy dla folderu',
-	
+
 	# v2.01
 	'err_ignore_admin' => 'Nie możesz umieścić Administratora na liście do ignorowania.',
 	'btn_new_folder' => 'Nowy Folder',
-		
+
 	# v2.02
 	'msg_mail_sent' => 'E-mail, zawierający Twoją oryginalną wiadomość został wysłany do %s .',
-		
+
 	# v2.03 SEO
 	'pt_pm' => 'PM',
-		
+
 	# v2.04 fixes
 	'ft_new_folder' => 'Create a new folder',
 
 	# v2.05 (prev+next)
 	'btn_prev' => 'Previous message',
 	'btn_next' => 'Next message',
-		
+
 	# v2.06 (icon titles+bots)
 	'gwf_pm_deleted' => 'The other user deleted this pm.',
 	'gwf_pm_read' => 'The other user has read your pm.',

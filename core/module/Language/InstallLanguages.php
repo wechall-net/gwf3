@@ -11,22 +11,22 @@ final class InstallLanguages
 		self::installSupported($module, $dropTables).
 		self::installGoogleHasIt($module, $dropTables);
 	}
-	
+
 	private static function installDataFile($module, $dropTables)
 	{
 		require_once '../core/inc/install/GWF_InstallFunctions.php';
 		return GWF_InstallFunctions::createLanguage(true, true, false, false);
 	}
-	
+
 	private static function installSupported(Module_Language $module, $dropTables)
 	{
 		$back = '';
 		$s = GWF_Language::SUPPORTED;
-		
+
 		if (false === GDO::table('GWF_Language')->update("lang_options=lang_options-$s", "lang_options&$s")) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		$supported = explode(';', GWF_SUPPORTED_LANGS);
 		foreach ($supported as $iso)
 		{

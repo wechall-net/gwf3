@@ -40,11 +40,11 @@ class PC_RenrakuBOX3 extends SR_Computer
 final class Renraku_Room1 extends SR_SearchRoom
 {
 	public function getComputers() { return array('RenrakuBOX1','RenrakuBOX2','RenrakuBOX3'); }
-	
+
 	public function isSearchable() { return true; }
 	public function getSearchLevel() { return 5; }
 	public function getSearchMaxAttemps() { return 1; }
-	
+
 	public function getFoundPercentage() { return 50; }
 
 // 	public function getFoundText(SR_Player $player) { return 'You find a room with several computers. Nobody is around.'; }

@@ -16,7 +16,7 @@ $lang = array(
 	'th_register' => 'Enregistrer',
 
 	'btn_register' => 'Enregistrer',
-	
+
 
 	'err_register' => 'Une erreur s\'est produite pendant la procédure d\'enregistrement.',
 	'err_name_invalid' => 'Votre choix de pseudo est invalide.',
@@ -27,7 +27,7 @@ $lang = array(
 	'err_email_invalid' => 'Votre email est invalide.',
 	'err_email_taken' => 'Votre email est déjà pris.',
 	'err_activate' => 'Une erreur s\'est produit pendant l\'activation. Did you click the activation link twice?',
-		
+
 	'msg_activated' => 'Votre compte est maintenant activé. Merci d\'essayer de vous connecter.',
 	'msg_registered' => 'Merci de vous êtes enregistré.',
 

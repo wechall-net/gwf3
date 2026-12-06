@@ -14,5 +14,5 @@ final class Item_TankTop extends SR_Armor
 			'charisma' => 0.5,
 		);
 	}
-	
+
 }

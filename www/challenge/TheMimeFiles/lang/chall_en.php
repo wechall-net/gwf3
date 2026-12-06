@@ -17,5 +17,5 @@ Can you help me to find the vulnerability?<br/>
 To help you out you can peek at the source again on <a href="%s">github</a>.
 <br/>
  - gizmore<br/><br/>Shouts go out to the wechall admins; dloser, tehron and livinskull :)',
-    
+
 );

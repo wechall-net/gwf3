@@ -13,7 +13,7 @@ final class noothtable extends GDO
 			'timestamp' => array(GDO::UINT, GDO::NOT_NULL),
 		);
 	}
-	
+
 	public static function initNoothworks($sid)
 	{
 		if (false === self::table(__CLASS__)->selectVar('1', "sid={$sid}"))
@@ -28,7 +28,7 @@ final class noothtable extends GDO
 		}
 		return true;
 	}
-	
+
 	public static function increaseMoney($sid, $money=10)
 	{
 		$sid = (int)$sid;
@@ -36,7 +36,7 @@ final class noothtable extends GDO
 		$time = time();
 		return self::table(__CLASS__)->update("money=money+{$money}, fundings=fundings+1", "sid={$sid}");
 	}
-	
+
 	public static function getMoney($sid)
 	{
 		$sid = (int)$sid;
@@ -60,14 +60,14 @@ final class noothtable extends GDO
 		$sid = (int)$sid;
 		return self::table(__CLASS__)->selectVar('timestamp', "sid={$sid}");
 	}
-	
+
 	public static function checkTimeout($sid, $time)
 	{
 		$elapsed = time() - self::getTimestamp($sid);
 		self::table(__CLASS__)->update("timestamp=".time(), "sid={$sid}");
 		return 45 - $elapsed;
 	}
-	
+
 	public static function purchaseDomain($sid, $price=10)
 	{
 		$sid = (int)$sid;

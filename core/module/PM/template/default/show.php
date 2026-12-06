@@ -45,7 +45,7 @@ if ($box !== '') {
 	
 <?php if ($a) {
 		$buttons = '';
-	
+
 		if (false !== ($prevs = $pm->getReplyToPrev())) {
 			foreach ($prevs as $prev) {
 				$buttons .= GWF_Button::prev($prev->getDisplayHREF(), $tLang->lang('btn_prev'));
@@ -54,7 +54,7 @@ if ($box !== '') {
 		else {
 //			$buttons .= GWF_Button::prev('#', $tLang->lang('btn_prev'));
 		}
-	
+
 		if (!$pm->hasDeleted($u)) {
 			$buttons .= GWF_Button::delete($pm->getDeleteHREF($u->getID()), $tLang->lang('btn_delete'));
 		}
@@ -70,9 +70,9 @@ if ($box !== '') {
 		}
 		$u2 = $pm->getOtherUser($u);
 		$buttons .= GWF_Button::ignore($pm->getIgnoreHREF($pm->getOtherUser($u)), $tLang->lang('btn_ignore', array( $u2->display('user_name'))));
-		
+
 		$buttons .= GWF_Button::translate($pm->getTranslateHREF(), $tLang->lang('btn_translate'), '', 'gwfGoogleTrans(\''.$transid.'\'); return false;');
-		
+
 		if (false !== ($nexts = $pm->getReplyToNext())) {
 			foreach ($nexts as $next) {
 				$buttons .= GWF_Button::next($next->getDisplayHREF(), $tLang->lang('btn_next'));
@@ -81,7 +81,7 @@ if ($box !== '') {
 		else {
 //			$buttons .= GWF_Button::next('#', $tLang->lang('btn_next'));
 		}
-		
+
 
 		echo GWF_HTML::div($buttons, 'gwf_pm_foot');
 } ?>

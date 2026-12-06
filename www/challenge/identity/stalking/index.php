@@ -36,13 +36,13 @@ else # We can submit answers
 		{
 			echo $error;
 		}
-			
+
 		# Is the answer correct? (nah!)
 		elseif (false !== ($error = stalking_check_answer($chall, $answer)))
 		{
 			echo GWF_HTML::error($chall->lang('title'), $error);
 		}
-		
+
 		# Yes, it is correct. The impossible has happened
 		else
 		{
@@ -50,10 +50,10 @@ else # We can submit answers
 			$chall->onChallengeSolved($user->getID());
 		}
 	}
-	
+
 	# Always show InfoBox
 	echo GWF_Box::box($chall->lang('info'), $chall->lang('title'));
-	
+
 	require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
 	echo formSolutionbox($chall);
 }

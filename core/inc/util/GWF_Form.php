@@ -63,7 +63,7 @@ class GWF_Form
 	private $validator;
 	private $form_data;
 	private $csrf_bit;
-	
+
 	private static $SUBMITTED = false;
 
 	/**
@@ -101,13 +101,13 @@ class GWF_Form
 		{
 			case self::VALIDATOR:
 				return false;
-				
+
 			case self::FILE: case self::FILE_OPT:
 				return $this->getFile($key, $default);
-	
+
 			case self::DATE: case self::DATE_FUTURE:
 				return $this->getDate($key, $this->form_data[$key][4], $_POST);
-	
+
 			case self::TIME:
 				return sprintf('%02s%02s', Common::getPostString($key.'h', '00'), Common::getPostString($key.'i', '00'));
 
@@ -131,13 +131,13 @@ class GWF_Form
 		{
 			case self::VALIDATOR:
 				return false;
-				
+
 			case self::FILE: case self::FILE_OPT:
 				return $default;
-	
+
 			case self::DATE: case self::DATE_FUTURE:
 				return $this->getDate($key, $this->form_data[$key][4], $_GET);
-	
+
 			case self::TIME:
 				return sprintf('%02s%02s', Common::getGetString($key.'h', '00'), Common::getGetString($key.'i', '00'));
 

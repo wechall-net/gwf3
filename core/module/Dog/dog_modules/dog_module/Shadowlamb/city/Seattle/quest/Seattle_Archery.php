@@ -6,14 +6,14 @@ final class Quest_Seattle_Archery extends SR_Quest
 	public function getQuestDescription() { return $this->lang('descr', array($this->getAmount(), $this->getNeededAmount())); }
 
 	public function getNeededAmount() { return 20; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if (!$this->isInQuest($player))
 		{
 			return false;
 		}
-		
+
 		if ($this->getAmount() >= $this->getNeededAmount())
 		{
 			$npc->reply($this->lang('thanks'));

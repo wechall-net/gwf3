@@ -2,22 +2,22 @@
 final class Konzert_EditTermin extends GWF_Method
 {
 	public function getUserGroups() { return array('admin','staff'); }
-	
+
 	public function execute()
 	{
 		if (false === ($termin = Konzert_Termin::getByID(Common::getGetString('ktid'))))
 		{
 			return $this->module->error('err_termin');
 		}
-		
+
 		if (isset($_POST['edit']))
 		{
 			return $this->onEdit($termin).$this->templateEdit($termin);
 		}
-		
+
 		return $this->templateEdit($termin);
 	}
-	
+
 	private function templateEdit(Konzert_Termin $termin)
 	{
 		$form = $this->formEdit($termin);
@@ -26,7 +26,7 @@ final class Konzert_EditTermin extends GWF_Method
 		);
 		return $this->module->template('at_edit.tpl', $tVars);
 	}
-	
+
 	private function formEdit(Konzert_Termin $termin)
 	{
 		$data = array();
@@ -40,14 +40,14 @@ final class Konzert_EditTermin extends GWF_Method
 		$data['edit'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_edit'));
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function validate_date($m, $arg) { return GWF_Validator::validateDate($m, 'date', $arg, GWF_Date::LEN_DAY, false); }
 	public function validate_time($m, $arg) { return GWF_Validator::validateTime($m, 'time', $arg, false, true); }
 	public function validate_prog($m, $arg) { return GWF_Validator::validateString($m, 'prog', $arg, 2, 128); }
 	public function validate_city($m, $arg) { return GWF_Validator::validateString($m, 'city', $arg, 2, 63); }
 	public function validate_location($m, $arg) { return GWF_Validator::validateString($m, 'location', $arg, 2, 128); }
 	public function validate_tickets($m, $arg) { return GWF_Validator::validateString($m, 'tickets', $arg, 2, 128); }
-	
+
 	private function onEdit(Konzert_Termin $termin)
 	{
 		$form = $this->formEdit($termin);
@@ -55,10 +55,10 @@ final class Konzert_EditTermin extends GWF_Method
 		{
 			return $error;
 		}
-		
+
 		$options = 0;
 		$options |= isset($_POST['enabled']) ? Konzert_Termin::ENABLED : 0;
-		
+
 		if (false === $termin->saveVars(array(
 			'kt_date' => $form->getVar('date'),
 			'kt_time' => $form->getVar('time'),
@@ -71,7 +71,7 @@ final class Konzert_EditTermin extends GWF_Method
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_t_edited');
 	}
 }

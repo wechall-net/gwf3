@@ -38,7 +38,7 @@ final class GWF_Array
 		}
 		return implode($glue, $retVal);
 	}
-	
+
 	/**
 	 * Get a paginated slice from an array.
 	 * @param array $array
@@ -54,7 +54,7 @@ final class GWF_Array
 		}
 		return array_slice($array, $from, $ipp);
 	}
-	
+
 	/**
 	 * Make a single item array of the arg if no an array.
 	 * @param mixed $array
@@ -64,7 +64,7 @@ final class GWF_Array
 	{
 		return is_array($array) ? $array : array($array);
 	}
-	
+
 	/**
 	 * Implode an array like humans would do:
 	 * Example: 1, 2, 3 and last
@@ -113,7 +113,7 @@ final class GWF_Array
 		}
 		return $back;
 	}
-	
+
 	public static function getCaseI($array, $key)
 	{
 		$key = strtolower($key);

@@ -4,7 +4,7 @@ final class Forest_Sirene extends SR_NPC
 	public function getNPCLevel() { return 30; }
 	public function getNPCPlayerName() { return 'Sirene'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 0.00; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -16,7 +16,7 @@ final class Forest_Sirene extends SR_NPC
 // 			'shield' => 'DemonShield',
 		);
 	}
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -35,7 +35,7 @@ final class Forest_Sirene extends SR_NPC
 			'wisdom' => rand(6, 8),
 		);
 	}
-	
+
 	public function getNPCSpells()
 	{
 		return array(
@@ -43,7 +43,7 @@ final class Forest_Sirene extends SR_NPC
 			'poison_dart' => 5,
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		return array();

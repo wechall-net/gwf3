@@ -6,7 +6,7 @@ final class Language_Set extends GWF_Method
 	{
 		return 'RewriteRule ^lang-to-([a-z]{2})/?$ index.php?mo=Language&me=Set&iso=$1'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if (false !== ($iso = Common::getGet('iso')))
@@ -18,7 +18,7 @@ final class Language_Set extends GWF_Method
 		die();
 //		header(sprintf('Location: %s', GWF_Website::getRedirectURL()));
 	}
-	
+
 }
 
 ?>

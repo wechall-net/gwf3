@@ -13,7 +13,7 @@ $lang = array(
 	'err_flood_time' => 'Please wait %s before you shout again.',
 	'err_flood_limit' => 'You have exceeded your limit of %s messages per day.',
 	'err_message' => 'Your message has to be between %s to %s characters long.',
-	
+
 	# Messages
 	'msg_shouted' => 'Your shoutbox entry has been added.<br/>Go back to <a href="%s">%s</a>.',
 	'msg_deleted' => 'One message has been deleted.',
@@ -51,7 +51,7 @@ $lang = array(
 		''.PHP_EOL.
 		'Regards'.PHP_EOL.
 		'The GWF3 script',
-	
+
 	#monnino fixes
 	'cfg_sb_guest_captcha' => 'Captcha for Guests',
 	'cfg_sb_member_captcha' => 'Captcha for Members',

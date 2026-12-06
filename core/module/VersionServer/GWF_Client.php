@@ -40,8 +40,8 @@ final class GWF_Client extends GDO
 //		$token = self::escape($token);
 //		return self::table(__CLASS__)->selectFirst("vsc_token='$token'");
 	}
-	
-	
+
+
 	/**
 	 * Get a client by userid, or create new client.
 	 * @param int $userid
@@ -52,14 +52,14 @@ final class GWF_Client extends GDO
 		if ($userid <= 0) {
 			return false;
 		}
-		
+
 		if (false !== ($client = self::getByID($userid))) {
 			return $client;
 		}
-		
+
 		return self::newClient($userid);
 	}
-	
+
 	private static function newClient($userid)
 	{
 		$client = new self(array(
@@ -73,7 +73,7 @@ final class GWF_Client extends GDO
 		}
 		return $client;
 	}
-	
+
 	private static function generateToken()
 	{
 		do
@@ -81,15 +81,15 @@ final class GWF_Client extends GDO
 			$token = GWF_Random::randomKey(self::TOKEN_LEN);
 		}
 		while (false !== self::getByToken($token));
-		
+
 		return $token;
 	}
-	
+
 	#############
 	### HREFs ###
 	#############
 	public function hrefZipper() { return GWF_WEB_ROOT.'index.php?mo=VersionServer&me=Purchase&zipper=true'; }
-	
+
 	###########################
 	### Modules and Designs ###
 	###########################
@@ -97,12 +97,12 @@ final class GWF_Client extends GDO
 	{
 		return explode(',', $this->getVar('vsc_modules'));
 	}
-	
+
 	public function getDesignNames()
 	{
 		return explode(',', $this->getVar('vsc_designs'));
 	}
-	
+
 	public function getModules()
 	{
 		$mods = GWF_Module::loadModulesFS();
@@ -116,7 +116,7 @@ final class GWF_Client extends GDO
 		}
 		return $back;
 	}
-	
+
 	public function ownsModule($modulename)
 	{
 		if ($modulename === '') {
@@ -126,7 +126,7 @@ final class GWF_Client extends GDO
 			return in_array($modulename, $this->getModuleNames(), true);
 		}
 	}
-	
+
 	public function ownsDesign($designname)
 	{
 		if ($designname === '' || $designname === 'default') {
@@ -135,7 +135,7 @@ final class GWF_Client extends GDO
 			return in_array($designname, $this->getDesignNames(), true);
 		}
 	}
-	
+
 	public function mergeModules(array $modules)
 	{
 		$have = $this->getModuleNames();
@@ -146,7 +146,7 @@ final class GWF_Client extends GDO
 				$have[] = $modname;
 			}
 		}
-		
+
 		foreach ($have as $id => $modname)
 		{
 			if ($modname === ''){
@@ -156,7 +156,7 @@ final class GWF_Client extends GDO
 		sort($have);
 		return $this->saveVar('vsc_modules', implode(',', $have));
 	}
-	
+
 	public function mergeDesigns(array $designs)
 	{
 		$have = $this->getDesignNames();
@@ -167,7 +167,7 @@ final class GWF_Client extends GDO
 				$have[] = $designame;
 			}
 		}
-		
+
 		foreach ($have as $id => $designame)
 		{
 			if ($designame === ''){
@@ -177,8 +177,8 @@ final class GWF_Client extends GDO
 		sort($have);
 		return $this->saveVar('vsc_designs', implode(',', $have));
 	}
-	
-	
+
+
 }
 
 ?>

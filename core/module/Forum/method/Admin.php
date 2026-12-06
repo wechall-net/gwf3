@@ -9,14 +9,14 @@ final class Forum_Admin extends GWF_Method
 {
 	const DEFAULT_BY = 'post_date';
 	const DEFAULT_DIR = 'DESC';
-	
+
 	public function getUserGroups() { return array(GWF_Group::ADMIN, GWF_Group::STAFF); }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^forum/admin$ index.php?mo=Forum&me=Admin'.PHP_EOL;
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -27,7 +27,7 @@ final class Forum_Admin extends GWF_Method
 			),
 		);
 	}
-	
+
 	public function execute()
 	{
 		if (false !== Common::getGet('fixcounters'))
@@ -40,7 +40,7 @@ final class Forum_Admin extends GWF_Method
 		}
 		return $this->templateAdmin();
 	}
-	
+
 	private function templateAdmin()
 	{
 		$posts = GDO::table('GWF_ForumPost');
@@ -54,7 +54,7 @@ final class Forum_Admin extends GWF_Method
 		$mby = Common::getGet('mby', self::DEFAULT_BY);
 		$mdir = Common::getGet('mdir', self::DEFAULT_DIR);
 		$morderby = $posts->getMultiOrderby($mby, $mdir);
-		
+
 		$tVars = array(
 			# In Moderation
 			'posts_mod' => $posts->selectObjects('*', $mconditions, $morderby, $ipp, GWF_PageMenu::getFrom($mpage, $ipp)),
@@ -66,7 +66,7 @@ final class Forum_Admin extends GWF_Method
 		);
 		return $this->module->templatePHP('admin.php', $tVars);
 	}
-	
+
 	private function onCleanup()
 	{
 		$threads = GDO::table('GWF_ForumThread');
@@ -76,7 +76,7 @@ final class Forum_Admin extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 		$dt = $threads->affectedRows();
-		
+
 		$posts = GDO::table('GWF_ForumPost');
 		$mod = GWF_ForumPost::IN_MODERATION;
 		if (false === $posts->deleteWhere("post_options&$mod"))
@@ -84,12 +84,12 @@ final class Forum_Admin extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 		$dp = $posts->affectedRows();
-		
+
 		return $this->module->message('msg_cleanup', array($dt, $dp));
 	}
 
 	private function onFixCounters()
 	{
-		
+
 	}
 }

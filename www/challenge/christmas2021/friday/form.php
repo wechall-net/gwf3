@@ -9,7 +9,7 @@ final class Black_Friday_Form
 		$data['satisfy'] = array(GWF_Form::SUBMIT, 'satisfy');
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function execute($url, $accepted)
 	{
 		$response = self::post($url);
@@ -34,13 +34,13 @@ final class Black_Friday_Form
 		{
 			return false;
 		}
-		
+
 		$ch = curl_init();
-		
+
 		curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTP|CURLPROTO_HTTPS);
-		
+
 		curl_setopt($ch, CURLOPT_COOKIEFILE, "");
-		
+
 		curl_setopt($ch, CURLOPT_URL, $url);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		if (isset($parts['scheme']) && ($parts['scheme'] === 'https'))
@@ -52,7 +52,7 @@ final class Black_Friday_Form
 		curl_setopt($ch, CURLOPT_HEADER, true);
 		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'BUNNY');
 		curl_setopt($ch, CURLOPT_USERAGENT, GWF_HTTP::USERAGENT);
-		
+
 		if (false === ($received = curl_exec($ch)))
 		{
 			echo GWF_HTML::error('GWF_HTTP', curl_errno($ch).' - '.curl_error($ch));

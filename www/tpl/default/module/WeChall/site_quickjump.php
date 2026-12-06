@@ -35,7 +35,7 @@ foreach ($tVars['sites'] as $site)
 //		}
 //		$types[$type][] = $site;
 //	}
-	
+
 	foreach ($site->getTagArray() as $tag)
 	{
 		if ($tag === '') {
@@ -47,7 +47,7 @@ foreach ($tVars['sites'] as $site)
 			$cats[$tag][] = $site;
 		}
 	}
-	
+
 //	$types['all'][] = $site;
 }
 
@@ -169,14 +169,14 @@ echo '</div>'.PHP_EOL;
 # Output 1 select
 function wcSiteQJSel($text, $sites, $mode, $nqj)
 {
-	
+
 	echo '<select name="quickjumps['.$nqj.']" onchange="wcSiteQuickqump(this, \''.$mode.'\', 1);">'.PHP_EOL;
 	echo '<option value="0">'.$text.'</option>';
 
 	foreach ($sites as $site)
 	{
 		$site instanceof WC_Site;
-	
+
 // 		switch ($mode)
 // 		{
 // 			case 'detail':
@@ -189,7 +189,7 @@ function wcSiteQJSel($text, $sites, $mode, $nqj)
 // 				$href = $site->hrefHistory();
 // 				break;
 // 		}
-		
+
 		echo sprintf('<option value="%s">%s</option>', $site->getVar('site_id'), $site->displayName()).PHP_EOL;
 	}
 	echo '</select>'.PHP_EOL;

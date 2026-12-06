@@ -79,7 +79,7 @@ $lang = array(
 		PHP_EOL.
 		'Te mire'.PHP_EOL.
 		''.GWF_SITENAME.' Teami',
-				
+
 	# CHANGE MAIL B
 	'chmailb_subj' => GWF_SITENAME.': Konfirmo Email',
 	'chmailb_body' => 
@@ -90,7 +90,7 @@ $lang = array(
 		PHP_EOL.
 		'Te mire'.PHP_EOL.
 		GWF_SITENAME.' Teami',
-		
+
 	# CHANGE DEMO
 	'chdemo_subj' => GWF_SITENAME.': Cilësimet e demografike',
 	'chdemo_body' =>
@@ -115,11 +115,11 @@ $lang = array(
 	'th_allow_email' => 'Të tjerë të lejojë që ata të dërgoni një email',
 	'msg_allow_email_on' => 'Ju tani mund të dërgohet një email përmes kësaj faqe interneti pa zbuluar adresën e tyre.',
 	'msg_allow_email_off' => 'Email këtë kontakt ka qenë i paaftë për llogarinë tuaj.',
-		
+
 	'th_show_bday' => 'tregojnë juaj ditëlindjen?',
 	'msg_show_bday_on' => 'ditëlindjen e juaj tani do të anëtarëve njoftoi se do të donte.',
 	'msg_show_bday_off' => 'ditëlindjen e juaj është e fshehur tani.',
-		
+
 	'th_show_obday' => 'ditëlindje të tjera',
 	'msg_show_obday_on' => 'Ju do të informohen për ditëlindje nga tani e tutje.',
 	'msg_show_obday_off' => 'Ata tani janë jo më shumë të informuar për ditëlindje.',
@@ -146,7 +146,7 @@ $lang = array(
 		''.PHP_EOL.
 		'Perdoruesi %s ka fshirë vetëm llogarinë e tij.',
 
-		
+
 	# v2.03 Email Options
 	'th_email_fmt' => 'Preferred EMail Format',
 	'email_fmt_text' => 'Plain Text',

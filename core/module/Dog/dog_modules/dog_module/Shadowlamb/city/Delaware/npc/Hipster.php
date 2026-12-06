@@ -5,7 +5,7 @@ final class Delaware_Hipster extends SR_NPC
 	public function getNPCPlayerName() { return 'Hipster'; }
 	public function canNPCMeet(SR_Party $party) { return true; }
 	public function getNPCMeetPercent(SR_Party $party) { return 60.00; }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -20,7 +20,7 @@ final class Delaware_Hipster extends SR_NPC
 			'nuyen' => rand(25, 65),
 		);
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -32,14 +32,14 @@ final class Delaware_Hipster extends SR_NPC
 			'legs' => array('Trousers','Shorts'),
 		);
 	}
-	
+
 	public function getNPCInventory()
 	{
 		return array(
 			'Coke'
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		SR_Quest::getQuest($player, 'Delaware_MCGuest12')->onKill($player);

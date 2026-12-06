@@ -25,6 +25,6 @@ $lang = array(
 	# Solved!
 	'note_solved' => 'Veramente ben fatto.<br/>Il tuo account è stato cancellato per evitare che qualcuno risolva la sfida per caso tramite il tuo account.',
 
-	
+
 );
 ?>

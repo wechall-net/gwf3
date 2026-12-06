@@ -15,7 +15,7 @@ final class Chicago_Army extends SR_NPC
 			'shield' => 'KevlarShield',
 		);
 	}
-	
+
 	public function getNPCCyberware()
 	{
 		return array(
@@ -26,7 +26,7 @@ final class Chicago_Army extends SR_NPC
 	}
 
 	public function getNPCInventory() { return array('Ammo_5mm', 'Ammo_5mm', 'Ammo_5mm', 'Ammo_5mm', 'Ammo_5mm', 'Knife', 'Stimpatch'); }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(

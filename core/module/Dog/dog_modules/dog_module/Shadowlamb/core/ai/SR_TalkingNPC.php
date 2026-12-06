@@ -11,7 +11,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 // 	public function getName() { return $this->langNPC('name'); }
 	public function isNPCFriendly(SR_Party $party) { return true; }
 	public function canNPCMeet(SR_Party $party) { return false; }
-	
+
 	############
 	### Lang ###
 	############
@@ -19,17 +19,17 @@ abstract class SR_TalkingNPC extends SR_NPC
 	{
 		return Shadowlang::getLangNPC($this);
 	}
-	
+
 	public function langNPCB($player, $key, $args=NULL)
 	{
 		return Shadowlang::langNPC($this, $player, $key, $args);
 	}
-	
+
 	public function langNPC($key, $args=NULL)
 	{
 		return $this->langNPCB($this->chat_partner, $key, $args);
 	}
-	
+
 	################
 	### NPC Talk ###
 	################
@@ -42,32 +42,32 @@ abstract class SR_TalkingNPC extends SR_NPC
 			$word = array_shift($args);
 			return $this->onNPCWhisper($player, $word, $args);
 		}
-		
+
 		if ($key === '')
 		{
-			
+
 		}
 	}
-	
+
 	public function onNPCGive(SR_Player $player, SR_Item $item) {}
-	
+
 	public function onNPCWhisper(SR_Player $player, $word, $args) { return $this->onNPCTalk($player, $word, $args); }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		if (true === $this->onNPCQuestTalk($player, $word, $args))
 		{
 			return true;
 		}
-		
+
 		if (Shadowlang::hasLangNPC($this, $player, $word))
 		{
 			return $this->rply($word, $args);
 		}
-		
+
 		return $this->rply('default', $args);
 	}
-	
+
 	public function reply($message)
 	{
 		$b = chr(2);
@@ -84,7 +84,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 		}
 		return true;
 	}
-	
+
 	/**
 	 * Multi lang version of NPC->reply.
 	 * @param string $key
@@ -106,7 +106,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 			return $player->message($message);
 		}
 	}
-	
+
 	public function partyRply($key, $args=NULL)
 	{
 		$player = $this->chat_partner;
@@ -117,7 +117,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 			$member->message($message);
 		}
 	}
-	
+
 	public function bye()
 	{
 		$player = $this->chat_partner;
@@ -130,7 +130,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 		}
 		return true;
 	}
-	
+
 	##############
 	### Quests ###
 	##############
@@ -138,7 +138,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 	 * Get quests triggered with helper functions.
 	 */
 	public function getNPCQuests(SR_Player $player) { return array(); }
-	
+
 	public function getNPCQuest(SR_Player $player)
 	{
 		foreach ($this->getNPCQuests($player) as $name)
@@ -151,7 +151,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 		}
 		return false;
 	}
-	
+
 	public function onNPCBountyTalk(SR_Player $player, $word, array $args)
 	{
 		switch (count($args))
@@ -159,7 +159,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 			case 0:
 				$this->reply("Yes. Try #ttj bounty <player{server}> to see the bounty for a player. Try #ttj bounty <player{server}> <nuyen> to raise the bounty for a player.");
 				return true;
-			
+
 			case 1:
 				if (false === ($target = Shadowrun4::loadPlayerByName($args[0])))
 				{
@@ -170,15 +170,15 @@ abstract class SR_TalkingNPC extends SR_NPC
 					$this->reply(SR_Bounty::displayBountyPlayer($target));
 				}
 				return true;
-				
+
 			case 2:
-				
+
 				if (false === ($target = Shadowrun4::loadPlayerByName($args[0])))
 				{
 					$this->reply("This player is unknown. Try #ttj <nickname{serverid}>.");
 					return true;
 				}
-				
+
 				$nuyen = (int)$args[1];
 				$min_nuyen = SR_Bounty::getMinNuyen($target);
 				if ($nuyen < $min_nuyen)
@@ -186,33 +186,33 @@ abstract class SR_TalkingNPC extends SR_NPC
 					$this->reply(sprintf('The minimum bounty for %s is %s.', $target->getName(), Shadowfunc::displayNuyen($min_nuyen)));
 					return true;
 				}
-				
+
 				if (false === ($player->pay($nuyen)))
 				{
 					$this->reply(sprintf("You don't seem to have %s.", Shadowfunc::displayNuyen($nuyen)));
 					return false;
 				}
-				
+
 				if (false === SR_Bounty::insertBounty($player, $target, $nuyen))
 				{
 					$this->reply(sprintf('Database error in %s line %s.', __FILE__, __LINE__));
 					return false;
 				}
-				
+
 				$bounty = Shadowfunc::displayNuyen($nuyen);
 				$total = Shadowfunc::displayNuyen($target->getBase('bounty'));
-				
+
 				$target->message(sprintf("\x02%s put a bounty on you: +%s = %s!\x02", $player->getName(), $bounty, $total));
 				$this->reply(sprintf('You put a bounty of %s on %s. This is valid for %s. Total bounty for this chummer is %s now.', $bounty, $target->getName(), GWF_TimeConvert::humanDuration(SR_Bounty::TIMEOUT), $total));
-				
+
 				return true;
-				
+
 			default:
 				return false;
 		}
 	}
-	
-	
+
+
 	public function onNPCQuestTalk(SR_Player $player, $word, array $args=NULL)
 	{
 		if (false === ($q = $this->getNPCQuest($player)))
@@ -220,13 +220,13 @@ abstract class SR_TalkingNPC extends SR_NPC
 // 			Dog_Log::debug('No more auto-quests.');
 			return false;
 		}
-		
+
 		$q instanceof SR_Quest;
-		
+
 		$key = $q->getTempKey();
 		$has = $q->isInQuest($player);
 		$t = $player->hasTemp($key);
-		
+
 		switch ($word)
 		{
 			case 'yes':
@@ -238,7 +238,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 					return true;
 				}
 				return false;
-				
+
 			case 'no':
 				if ($t === true)
 				{
@@ -247,9 +247,9 @@ abstract class SR_TalkingNPC extends SR_NPC
 					return true;
 				}
 				return false;
-				
+
 			default:
-				
+
 				if ( (true === in_array($word, $q->getQuestTriggers(), true)) || ($word === $q->getTrigger()) )
 				{
 					if ($has === true)
@@ -269,7 +269,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 					}
 					return true;
 				}
-				
+
 				if (true === in_array($word, $q->getTriggers(), true))
 				{
 					$q->onNPCQuestTalk($this, $player, $word, $args);
@@ -278,7 +278,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 				return false;
 		}
 	}
-	
+
 	public function onByeChat(SR_Player $player)
 	{
 		$p = $this->getParty();
@@ -289,12 +289,12 @@ abstract class SR_TalkingNPC extends SR_NPC
 		$ep->setContactEta(rand(10, 20));
 		return true;
 	}
-	
+
 	public function giveQuesties(SR_Player $player, $itemname, $have, $need)
 	{
 		$left = $need - $have;
 		$give = 0;
-		
+
 		while ($left > 0)
 		{
 			if (false === ($item = $player->getInvItem($itemname)))
@@ -307,12 +307,12 @@ abstract class SR_TalkingNPC extends SR_NPC
 			$left -= $possible;
 			$have += $possible;
 		}
-		
+
 		if ($give > 0)
 		{
 			$player->msg('5239', array($give, $itemname, $this->getName()));
 		}
-		
+
 		return $have;
 	}
 }

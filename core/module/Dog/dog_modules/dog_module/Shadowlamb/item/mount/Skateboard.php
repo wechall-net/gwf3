@@ -6,7 +6,7 @@ final class Item_Skateboard extends Item_Backpack
 	public function getItemPrice() { return 225.00; }
 	public function getItemLevel() { return 4; }
 	public function getItemDropChance() { return 30.0; }
-	
+
 // 	public function getMountWeight() { return 0; }
 	public function getMountPassengers() { return 1; }
 // 	public function getMountLockLevel() { return 0; }

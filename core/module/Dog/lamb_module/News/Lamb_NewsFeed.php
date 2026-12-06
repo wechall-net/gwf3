@@ -12,7 +12,7 @@ final class Dog_NewsFeed extends GDO
 	const RSS_09 = 0x10;
 	const RSS_20 = 0x20;
 	const RSS_VERSIONS = 0x30;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -29,7 +29,7 @@ final class Dog_NewsFeed extends GDO
 			'lnf_lastdate' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 		);
 	}
-	
+
 	##################
 	### Convinient ###
 	##################
@@ -37,7 +37,7 @@ final class Dog_NewsFeed extends GDO
 	{
 		return $this->isOptionEnabled(self::DELETED);
 	}
-	
+
 	public function saveRSSVersion($version_bit)
 	{
 		if (false === $this->saveOption(self::RSS_VERSIONS, false)) {
@@ -45,7 +45,7 @@ final class Dog_NewsFeed extends GDO
 		}
 		return $this->saveOption($version_bit, true);
 	}
-	
+
 	##############
 	### Static ###
 	##############
@@ -57,7 +57,7 @@ final class Dog_NewsFeed extends GDO
 	{
 		return self::table(__CLASS__)->getRow($id);
 	}
-	
+
 	/**
 	 * @param $url
 	 * @return Dog_NewsFeed
@@ -67,12 +67,12 @@ final class Dog_NewsFeed extends GDO
 		$url = self::escape($url);
 		return self::table(__CLASS__)->selectFirstObject('*', "lnf_url='$url'");
 	}
-	
+
 	public static function getWorkingFeeds()
 	{
 		return self::table(__CLASS__)->selectObjects('*', "lnf_options&0x01=0");
 	}
-	
+
 	##############
 	### Delete ###
 	##############
@@ -80,7 +80,7 @@ final class Dog_NewsFeed extends GDO
 	{
 		return $this->saveOption(self::DELETED, true);
 	}
-	
+
 	public function onUnDelete()
 	{
 		return $this->saveOption(self::DELETED, false);

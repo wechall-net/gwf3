@@ -16,11 +16,11 @@ final class DOGMOD_Scum extends Dog_Module
 			'reset_time' => 'c,s,i,337',
 		);
 	}
-	
+
 	public function getResetTime() { return $this->getConfig('reset_time', 'c'); }
 	public function getMaxPlayers() { return $this->getConfig('max_players', 'c'); }
-	
-	
+
+
 	################
 	### Commands ###
 	################
@@ -32,10 +32,10 @@ final class DOGMOD_Scum extends Dog_Module
 		}
 		$user = Dog::getUser();
 		$msg = $this->msgarg();
-		
+
 		$command = Common::substrUntil($msg, ' ', $msg);
 		$message = Common::substrFrom($msg, ' ', '');
-		
+
 		switch ($command)
 		{
 			case '':
@@ -54,7 +54,7 @@ final class DOGMOD_Scum extends Dog_Module
 		}
 		return Dog::reply($out);
 	}
-	
+
 	##############
 	### Errors ###
 	##############
@@ -71,7 +71,7 @@ final class DOGMOD_Scum extends Dog_Module
 	private function errorAbortTimeout($wait) { return sprintf('Please wait %d seconds until you can abort the game.', $wait); }
 	private function errorUser() { return 'This user is unknown.'; }
 	private function errorNotPlayed() { return 'This user did not play scum yet.'; }
-	
+
 	##############
 	### Helper ###
 	##############
@@ -79,7 +79,7 @@ final class DOGMOD_Scum extends Dog_Module
 	{
 		return Dog::getChannel()->getID();
 	}
-	
+
 	/**
 	 * @param Dog_Server $server
 	 * @return Dog_ScumGame
@@ -93,7 +93,7 @@ final class DOGMOD_Scum extends Dog_Module
 		}
 		return $this->games[$slot];
 	}
-	
+
 	############
 	### Help ###
 	############
@@ -102,7 +102,7 @@ final class DOGMOD_Scum extends Dog_Module
 		$topic = $this->hasTrans('help_'.$topic) ? $topic : 'about';
 		return $this->getHelp($topic);
 	}
-	
+
 	############
 	### Init ###
 	############
@@ -112,15 +112,15 @@ final class DOGMOD_Scum extends Dog_Module
 		{
 			return $this->errorSlot();
 		}
-		
+
 		if (!isset($this->games[$slot]))
 		{
 			$this->games[$slot] = new Dog_ScumGame(Dog::getChannel());
 		}
-		
+
 		$game = $this->games[$slot];
 		$game instanceof Dog_ScumGame;
-		
+
 		if ($game->isInited())
 		{
 			return $this->errorInited();
@@ -129,11 +129,11 @@ final class DOGMOD_Scum extends Dog_Module
 		{
 			return $this->errorRunning();
 		}
-		
+
 		$game->init();
-		
+
 		$game->join($user);
-		
+
 		return $this->lang('msg_inited', array($this->getMaxPlayers()-1, Dog::getTrigger()));
 	}
 
@@ -146,24 +146,24 @@ final class DOGMOD_Scum extends Dog_Module
 		{
 			return $this->errorSlot();
 		}
-		
+
 		if ($game->isRunning())
 		{
 			return $this->errorRunning();
 		}
-		
+
 		if ($game->isInGame($user))
 		{
 			return $this->errorAlreadyInGame();
 		}
-		
+
 		if ($game->getPlayerCountStart() >= $this->getMaxPlayers())
 		{
 			return $this->errorGameFull();
 		}
-		
+
 		$game->join($user);
-		
+
 		$message = sprintf('%s joined the scum.', $user->getVar('user_name'));
 		if ($game->getPlayerCountStart() === $this->getMaxPlayers())
 		{
@@ -171,7 +171,7 @@ final class DOGMOD_Scum extends Dog_Module
 		}
 		return $message;
 	}
-	
+
 	#############
 	### Start ###
 	#############
@@ -181,27 +181,27 @@ final class DOGMOD_Scum extends Dog_Module
 		{
 			return $this->errorSlot();
 		}
-		
+
 		if ($game->isRunning())
 		{
 			return $this->errorRunning();
 		}
-		
+
 		if ($game->getPlayerCountLeft() < 2)
 		{
 			return $this->errorLowPlayers();
 		}
-		
+
 		if (!$game->isInGame($user))
 		{
 			return $this->errorNotInGame();
 		}
-		
+
 		$game->start();
-		
+
 		return sprintf('The scum has started with %s (%d players). %s`s turn.', $game->displayPlayers(), $game->getPlayerCountStart(), $game->getCurrentPlayerName());
 	}
-	
+
 	#############
 	### Cards ###
 	#############
@@ -211,7 +211,7 @@ final class DOGMOD_Scum extends Dog_Module
 		{
 			return $this->errorSlot();
 		}
-		
+
 		if (!$game->isRunning())
 		{
 			return $this->errorNotRunning();
@@ -219,7 +219,7 @@ final class DOGMOD_Scum extends Dog_Module
 
 		$user->sendNOTICE($this->lang('your_cards', array($game->displayCards($user))));
 	}
-	
+
 	###################
 	### Turn / Deck ###
 	###################
@@ -229,14 +229,14 @@ final class DOGMOD_Scum extends Dog_Module
 		{
 			return $this->errorSlot();
 		}
-		
+
 		if (!$game->isRunning())
 		{
 			return $this->errorNotRunning();
 		}
-		
+
 		$name = $game->getCurrentPlayerName();
-		
+
 		if ('' === ($cards = implode(', ', $game->getCurrentCards())))
 		{
 			$cot = '';
@@ -247,10 +247,10 @@ final class DOGMOD_Scum extends Dog_Module
 			$cot = ' Cards on Table: '.$cards.'.';
 			$turn = sprintf(' It`s %s`s turn.', $name);
 		}
-		
+
 		return sprintf('Playing with %d of %d players (%d cards).%s%s', $game->getPlayerCountStart(), $game->getPlayerCountLeft(), $game->getDeckSize(), $cot, $turn); 
 	}
-	
+
 	#############
 	### Abort ###
 	#############
@@ -260,22 +260,22 @@ final class DOGMOD_Scum extends Dog_Module
 		{
 			return $this->errorSlot();
 		}
-		
+
 		if (!$game->isInited())
 		{
 			return $this->errorNotInited();
 		}
-		
+
 		if (0 < ($wait = $game->getAbortTime($this->getResetTime())))
 		{
 			return $this->errorAbortTimeout($wait);
 		} 
-		
+
 		$game->resetGame();
-		
+
 		return $this->lang('msg_aborted');
 	}
-	
+
 	############
 	### Play ###
 	############
@@ -283,29 +283,29 @@ final class DOGMOD_Scum extends Dog_Module
 	{
 		return $this->scumPlay($user, '', true);
 	}
-	
+
 	private function scumPlay(Dog_User $user, $message, $pass=false)
 	{
 		if (false === ($game = $this->getGame()))
 		{
 			return $this->errorSlot();
 		}
-		
+
 		if (!$game->isRunning())
 		{
 			return $this->errorNotRunning();
 		}
-		
+
 		if (!$game->isInGame($user))
 		{
 			return $this->errorNotInGame();
 		}
-		
+
 		if ($game->getCurrentPlayerName() !== $user->getName())
 		{
 			return $this->errorNotYourTurn($game->getCurrentPlayerName(), implode(', ', $game->getCurrentCards()));
 		}
-		
+
 		if ($pass === true)
 		{
 			$game->pass($user);
@@ -316,7 +316,7 @@ final class DOGMOD_Scum extends Dog_Module
 		}
 		return '';
 	}
-	
+
 	#############
 	### Stats ###
 	#############
@@ -329,15 +329,15 @@ final class DOGMOD_Scum extends Dog_Module
 				return $this->errorUser();
 			}
 		}
-		
+
 		if (false === ($row = Dog_ScumStats::getStatsRow($user->getID())))
 		{
 			return $this->errorNotPlayed();
 		}
-		
+
 		return $this->lang('msg_stats', array($user->displayName(), $row->getGames(), $row->getWon(), $row->getScore()));
 	}
-	
+
 	############
 	### Top5 ###
 	############
@@ -347,7 +347,7 @@ final class DOGMOD_Scum extends Dog_Module
 		{
 			return 'Try score|won|games or a username.';
 		}
-		
+
 		switch ($section)
 		{
 			case 'games':
@@ -358,51 +358,51 @@ final class DOGMOD_Scum extends Dog_Module
 				return $this->scumTop5Player($user, $section);
 		}
 	}
-	
+
 	private function scumTop5Section(Dog_User $user, $section)
 	{
 		$section = 'scums_'.$section;
-		
+
 		$back = '';
 		$table = GDO::table('Dog_ScumStats');
 		$entries = $table->selectAll('*', "", "$section DESC", array('user'), 5, -1, GDO::ARRAY_A);
-		
+
 		foreach ($entries as $entry)
 		{
 			$back .= sprintf(', %s!%s(%s)', $entry[$section], $entry['user_name'], $entry['user_sid']);
 		}
-		
+
 		if ($back === '')
 		{
 			return 'NO DATA YET!';
 		}
-		
+
 		$back = 'Scum Top5 '.$section.': '.substr($back, 2);
 
 		return $back;
 	}
-	
+
 	private function scumTop5Player(Dog_User $user, $username)
 	{
 		if (false === ($user = Dog::getUserByArg($username)))
 		{
 			return 'Ùnknown User';
 		}
-		
+
 		$table = GDO::table('Dog_ScumStats');
-		
+
 		if (false === ($entry = $table->selectFirst('*', "scums_userid={$user->getID()}")))
 		{
 			return 'NO DATA FOR PLAYER YET!';
 		}
-		
+
 		$sid = $user->getSID();
 		$username = $user->getName();
 		$games = $entry['scums_games'];
 		$won = $entry['scums_won'];
 		$score = $entry['scums_score'];
 		$rank = $table->selectVar('COUNT(*)', "scums_score>{$score}") + 1;
-		
+
 		if (false === ($before = $table->selectFirst('*', "scums_score>{$score}", "scums_score ASC")))
 		{
 			return sprintf(
@@ -410,13 +410,13 @@ final class DOGMOD_Scum extends Dog_Module
 				$username, $sid, $games, $won, $score, $rank
 			);
 		}
-		
+
 		$scoreB = $before['scums_score'];
-		
+
 		return sprintf(
 			'%s!%s has played %s games, won %s and scores %s points at rank %s. %s points needed for rankup.',
 			$username, $sid, $games, $won, $score, $rank, $scoreB - $score + 1
-				
+
 		);
 	}
 }

@@ -3,7 +3,7 @@ final class PM_Search extends GWF_Method
 {
 	# Quicksearch Fields
 	private static $fields = array('pm_title', 'pm_message'); #, 'T_A.user_name', 'T_B.user_name');
-	
+
 	# Need Login
 	public function isLoginRequired() { return true; }
 
@@ -27,14 +27,14 @@ final class PM_Search extends GWF_Method
 		if (false !== ($term = Common::getRequest('term'))) {
 			return $this->onQuickSearch($term);
 		}
-		
+
 		if (false !== ($term = Common::getPost('search'))) {
 			return $this->templateAdvSearch(true);
 		}
-		
+
 		return $this->templateAdvSearch();
 	}
-	
+
 //	public function sanitize()
 //	{
 //		return false;
@@ -50,7 +50,7 @@ final class PM_Search extends GWF_Method
 		);
 		return new GWF_Form($this, $data, 'get', 0);
 	}
-	
+
 	private function onQuickSearch($term)
 	{
 		$pms = GDO::table('GWF_PM');
@@ -81,7 +81,7 @@ final class PM_Search extends GWF_Method
 		);
 		return $this->module->templatePHP('search.php', $tVars);
 	}
-	
+
 //	private function templateSearch(array $pms)
 //	{
 //		$tVars = array(
@@ -106,12 +106,12 @@ final class PM_Search extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function onAdvSearch()
 	{
 //		GDO::table('GWF_PM')->searchAdv(GWF_Session::getUser(), $_POST, $orderby, $ipp, GWF_PageMenu::getFrom(Common::get))
 	}
-	
+
 	private function templateAdvSearch($onSearch=false)
 	{
 		$pms = GDO::table('GWF_PM');
@@ -121,7 +121,7 @@ final class PM_Search extends GWF_Method
 			$_POST['T_B.user_name'] = isset($_POST['from']) ? $_POST['from'] : '';
 			$_POST['T_A.user_name'] = isset($_POST['to']) ? $_POST['to'] : '';
 			$conditions = $pms->getAdvSearchConditions(GWF_Session::getUser(), $_POST);
-			
+
 			if ($conditions === '')
 			{
 				$result = array();
@@ -130,7 +130,7 @@ final class PM_Search extends GWF_Method
 			{
 				$conditions = "($conditions) AND (pm_to=$uid OR pm_from=$uid)";
 				$result = $conditions === '' ? array() : $result = $pms->selectObjects('*', $conditions, 'pm_date DESC');
-	
+
 				$_POST['to'] = '';
 				$_POST['from'] = '';
 				$_POST['pm_title'] = '';

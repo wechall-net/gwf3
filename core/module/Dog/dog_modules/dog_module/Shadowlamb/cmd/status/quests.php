@@ -21,9 +21,9 @@ final class Shadowcmd_quests extends Shadowcmd
 		{
 			$args = array('open');
 		}
-		
+
 		$quests = SR_Quest::getAllQuests($player);
-		
+
 		switch ($args[0])
 		{
 			case 'miss': case 'missing':
@@ -46,7 +46,7 @@ final class Shadowcmd_quests extends Shadowcmd
 				return self::onSearchQuests($player, $quests, $args);
 		}
 	}
-	
+
 	private static function displayStats(SR_Player $player, array $quests)
 	{
 		$done = 0;
@@ -55,7 +55,7 @@ final class Shadowcmd_quests extends Shadowcmd
 		$failed = 0;
 		$declined = 0;
 		$unknown = $total - count($quests);
-		
+
 		foreach ($quests as $quest)
 		{
 			$quest instanceof SR_Quest;
@@ -80,36 +80,36 @@ final class Shadowcmd_quests extends Shadowcmd
 				$unknown++;
 			}
 		}
-		
+
 		$message = Shadowrun4::lang('5010', array(
 			$open, $done, $declined, $failed, $unknown, $total
 		));
-		
+
 // 		$message = sprintf(
 // 			'Quest stats: %d open, %d accomplished, %d rejected, %d failed, %d unknown from a total of %d.',
 // 			$open, $done, $declined, $failed, $unknown, $total
 // 		);
-		
+
 		$player->message($message);
 	}
-	
+
 	private static function displayCityStats(SR_Player $player)
 	{
 		$all = SR_Quest::getQuests();
-		
+
 		$by_city = array();
 		foreach ($all as $quest)
 		{
 			$quest instanceof SR_Quest;
 			$q2 = SR_Quest::getQuest($player, $quest->getVar('sr4qu_name'));
-			
+
 			$cityname = $quest->getCityName();
-			
+
 			if (false === isset($by_city[$cityname]))
 			{
 				$by_city[$cityname] = array(0, 0);
 			}
-			
+
 			if ($q2->isDone($player))
 			{
 				$by_city[$cityname][0]++;
@@ -117,16 +117,16 @@ final class Shadowcmd_quests extends Shadowcmd
 
 			$by_city[$cityname][1]++;
 		}
-		
+
 		$format = Shadowrun4::lang('fmt_cityquests');
-		
+
 		$out = '';
 		foreach ($by_city as $cityname => $data)
 		{
 			list($done, $total) = $data;
 			$out .= sprintf($format, $cityname, round($done/$total*100,1));
 		}
-		
+
 		if ($out === '')
 		{
 			$player->message(Shadowrun4::lang('1010'));
@@ -146,7 +146,7 @@ final class Shadowcmd_quests extends Shadowcmd
 		}
 		return $city->getName();
 	}
-	
+
 	private static function displaySection(SR_Player $player, array $quests, $section, array $args)
 	{
 		$city = false;
@@ -163,22 +163,22 @@ final class Shadowcmd_quests extends Shadowcmd
 			}
 		}
 // 		$page = isset($args[1]) && Common::isNumeric($args[1]) ? ((int)$args[1]) : 1;
-		 
-		
+
+
 // 		$page = isset($args[1]) ? ((int)$args[1]) : 1;
 		$filtered = array();
 		$i = 0;
 		foreach ($quests as $quest)
 		{
 			$quest instanceof SR_Quest;
-			
+
 			$i++;
-			
+
 			if ( ($city !== false) && ($city !== $quest->getCityName()) )
 			{
 				continue;
 			}
-			
+
 			$bitin = SR_Quest::$QUEST_FLAGS[$section][0];
 			$bitot = SR_Quest::$QUEST_FLAGS[$section][1];
 			if (($quest->getOptions() & $bitin) === $bitot)
@@ -188,14 +188,14 @@ final class Shadowcmd_quests extends Shadowcmd
 		}
 		return self::displayMultiple($player, $filtered, $page, $section, '1178');
 	}
-	
+
 	private static function displayMultiple(SR_Player $player, array $quests, $page=1, $section='All', $errcode='1010')
 	{
 		$nQuests = count($quests);
 		$ipp = 10;
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nQuests);
 		$page = (int)$page;
-		
+
 		if (count($quests) === 0)
 		{
 			return $player->msg($errcode); # There are no quests here.
@@ -234,7 +234,7 @@ final class Shadowcmd_quests extends Shadowcmd
 // 			self::reply($player, $message);
 		}
 	}
-	
+
 	private static function onDisplayQuestByNum(SR_Player $player, array $quests, array $args)
 	{
 		$id = (int)$args[0];
@@ -246,17 +246,17 @@ final class Shadowcmd_quests extends Shadowcmd
 		}
 		return self::onDisplayQuest($player, $quests[$id-1], $id);
 	}
-	
+
 	public static function onSearchQuests(SR_Player $player, array $quests, array $args)
 	{
 		$page = isset($args[1]) ? ((int)$args[1]) : 1;
-		
+
 		$i = 1;
 		$filtered = array();
 		foreach ($quests as $quest)
 		{
 			$quest instanceof SR_Quest;
-			
+
 			if ( ($quest->isAccepted($player)) || ($quest->isDone($player)) || ($quest->isDeclined($player)) )
 			{
 				if (stripos($quest->getQuestName(), $args[0]) !== false)
@@ -268,13 +268,13 @@ final class Shadowcmd_quests extends Shadowcmd
 					$filtered[$i] = $quest;
 				}
 			}
-			
+
 			$i++;
 		}
-	
+
 		return self::displayMultiple($player, $filtered, $page, 'Browse');
 	}
-	
+
 	private static function onDisplayQuest(SR_Player $player, SR_Quest $quest, $id)
 	{
 		if ($quest->isUnknown($player))
@@ -303,19 +303,19 @@ final class Shadowcmd_quests extends Shadowcmd
 		{
 			$args[] = $player->getParty()->getCity();
 		}
-		
+
 		if (count($args) !== 2)
 		{
 			return $player->message(Shadowhelp::getHelp($player, 'quests'));
 		}
-		
+
 		if (false === ($city = Shadowrun4::getCityByAbbrev($args[1])))
 		{
 			return $player->message(Shadowhelp::getHelp($player, 'quests'));
 		}
-		
+
 		$cityname = $city->getName();
-		
+
 		$names = array();
 		$all = SR_Quest::getQuests();
 		foreach ($all as $classname => $quest)
@@ -326,15 +326,15 @@ final class Shadowcmd_quests extends Shadowcmd
 			{
 				continue;
 			}
-			
+
 			$q2 = SR_Quest::getQuest($player, $quest->getVar('sr4qu_name'));
-			
+
 			if ($q2->isUnknown($player))
 			{
 				$names[] = Common::substrFrom($classname, '_', $classname);
 			}
 		}
-		
+
 		return $player->msg('5265', array($cityname, GWF_Array::implodeHuman($names)));
 	}
 }

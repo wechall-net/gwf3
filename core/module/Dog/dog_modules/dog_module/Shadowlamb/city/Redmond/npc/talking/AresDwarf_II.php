@@ -8,7 +8,7 @@ final class Redmond_AresDwarf_II extends SR_TalkingNPC
 		$done2 = $quest2->isDone($player);
 		$has2 = $quest2->isInQuest($player);
 		$num = $quest2->getNeededAmount();
-		
+
 		if ($player->hasTemp('Redmond_AresDwarf_II_sr'))
 		{
 			if ($word === 'yes')
@@ -27,7 +27,7 @@ final class Redmond_AresDwarf_II extends SR_TalkingNPC
 				return;
 			}
 		}
-		
+
 		if ($word === 'shadowrun')
 		{
 			if ($has2 || $done2) {
@@ -47,7 +47,7 @@ final class Redmond_AresDwarf_II extends SR_TalkingNPC
 				$player->setTemp('Redmond_AresDwarf_II_sr', true);
 			}
 		}
-		
+
 		else
 		{
 			if ($has2 === true) {
@@ -64,7 +64,7 @@ final class Redmond_AresDwarf_II extends SR_TalkingNPC
 		}
 		return true;
 	}
-	
+
 	private function checkQuest2(SR_Player $player, Quest_Redmond_AresDwarf_II $quest2)
 	{
 		if ($quest2->isDone($player))
@@ -72,11 +72,11 @@ final class Redmond_AresDwarf_II extends SR_TalkingNPC
 			return $this->rply('thx');
 // 			return $this->reply('Thank you for your help.');
 		}
-		
+
 		$have = $quest2->getAmount();
 		$need = $quest2->getNeededAmount();
 		$have = $quest2->giveQuesties($player, $this, 'PunkScalp', $have, $need, true);
-		
+
 		if ($have >= $need)
 		{
 			$quest2->onSolve($player);
@@ -88,6 +88,6 @@ final class Redmond_AresDwarf_II extends SR_TalkingNPC
 		}
 		return true;
 	}
-	
+
 }
 ?>

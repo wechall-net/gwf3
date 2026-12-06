@@ -4,15 +4,15 @@ $lang = array (
 	'pt_list' => 'Download Bölümü',
 	'mt_list' => 'Download Bölümü, Downloads, Exclusive downloads,'. GWF_SITENAME,
 	'md_list' => GWF_SITENAME.'üzerinde özel yüklemeler.',
-	
+
 	# Sayfa Bilgisi
 	'pi_add' => 'en iyi kullanıcı deneyimi için öncelikle dosya upload, o oturum içine saklanan alırsınız. Daha sonra seçenekleri değiştirmez. Maksimum yükleme boyutu <br/>%s olarak ayarlanır.',
-	
+
 	# Formu Başlıklar
 	'ft_add' => 'bir dosya Yükleme',
 	'ft_edit' => 'Düzenle İndir',
 	'ft_token' => 'İndirme simge girin',
-	
+
 	# Hataları
 	'err_file' => 'Bir dosya yüklemek gerekiyor.',
 	'err_filename' => 'Kişisel belirtilen dosya geçersiz. Max uzunluk %s dir. temel ascii karakter kullanmaya çalışın.',
@@ -21,13 +21,13 @@ $lang = array (
 	'err_price' => 'fiyat arasında ve %s - %s olmalıdır.',
 	'err_dlid' => 'download bulunamadı.',
 	'err_token' => 'download token geçersiz senin.',
-	
+
 	# Mesajlar
 	'prompt_download' => 'basın OK dosyasını indirmek için',
 	'msg_uploaded' => 'Dosyanız başarıyla yüklendi var.',
 	'msg_edited' => 'download düzenlenmiş başarılı olmuştur.',
 	'msg_deleted' => 'Dosya başarıyla silindi.',
-	
+
 	# Tablo Başlıkları
 	'th_dl_filename' => 'Dosya',
 	'th_file' => 'Dosya',
@@ -46,7 +46,7 @@ $lang = array (
 	'th_dl_expiretime' => 'Download geçerli %s için mi',
 	'th_paid_download' =>' Bir ödeme bu dosyayı indirmek için gerekli',
 	'th_token' => 'İndir Simgesi',
-	
+
 	# Düğmeler
 	'btn_add' => 'Ekle',
 	'btn_edit' => 'Düzenle',
@@ -54,7 +54,7 @@ $lang = array (
 	'btn_upload' => 'Yükle',
 	'btn_download' => 'İndir',
 	'btn_remove' => 'Kaldır',
-	
+
 	# Admin config
 	'cfg_anon_downld' => 'İzin ortalama indirme',
 	'cfg_anon_upload' => 'İzin konuk yüklenenler',
@@ -66,15 +66,15 @@ $lang = array (
 	'cfg_dl_ipp' => 'sayfa başına Öğeler',
 	'cfg_dl_maxvote' => 'Max. votescore',
 	'cfg_dl_minvote' => 'Min. votescore',
-	
+
 	# Sipariş
 	'order_title' => 'İndir %s (Simgesi: %s için token)', 
 	'order_descr' => '%s işareti download satın aldı. Geçerli %s için. Simgesi: %s',
 	'msg_purchased' => 'Ödemeniz alındı ve bir indirme token eklenmiştir. Your token<br/>\'%s\' ve %s için geçerlidir.<br/><b>Yaz olduğu sen at '.GWF_SITENAME.'</b><br/>sadece <a href="%s">hiçbir hesabınız varsa aşağıya simge</a> bu linki izleyin.',
-	
+
 	# V2.01 (+ col)
 	'th_purchases' => 'Alımlar',
-	
+
 	# V2.02 Geçerlilik + finsih
 	'err_dl_expire' => 'süresi sona 0 saniye ile 5 yıl arasında olması gerekir.',
 	'th_dl_expire' => 'İndir sonra sona eriyor',

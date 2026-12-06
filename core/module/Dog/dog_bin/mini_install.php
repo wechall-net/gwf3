@@ -74,7 +74,7 @@ if (isset($argv[4]) && $argv[4] === 'giz')
 		'serv_triggers' => '.',
 		'serv_options' => Dog_Server::DEFAULT_OPTIONS,
 	));
-	
+
 	GDO::table('Dog_Nick')->insertAssoc(array(
 		'nick_id' => '1',
 		'nick_sid' => '1',

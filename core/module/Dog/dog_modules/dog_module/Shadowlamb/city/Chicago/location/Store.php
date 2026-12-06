@@ -19,7 +19,7 @@ final class Chicago_Store extends SR_Store
 			array('Hourglass', 100.0, 5000000),
 		);
 	}
-	
+
 	public function getEnterText(SR_Player $player)
 	{
 		if ($player->hasConst('RESCUED_MALOIS'))
@@ -28,7 +28,7 @@ final class Chicago_Store extends SR_Store
 		}
 		return 'You enter the Store. No people or employees are around.';
 	}
-	
+
 	public function getNPCS(SR_Player $player)
 	{
 		if ($player->hasConst('RESCUED_MALOIS'))

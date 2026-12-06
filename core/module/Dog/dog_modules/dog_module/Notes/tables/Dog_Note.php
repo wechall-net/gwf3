@@ -4,10 +4,10 @@ final class Dog_Note extends GDO
 	const READ = 0x01;
 	const FROM_DELETED = 0x04;
 	const TO_DELETED = 0x08;
-	
+
 	const LIMIT_AMT = 4;     # 4 within
 	const LIMIT_TIME = 1;#7200; # 2 hours
-	
+
 	###########
 	### GDO ###
 	###########
@@ -25,9 +25,9 @@ final class Dog_Note extends GDO
 			'lnote_options' => array(GDO::UINT|GDO::INDEX, 0),
 		);
 	}
-	
+
 	public function getID() { return $this->getVar('lnote_id'); }
-	
+
 	public static function isWithinLimits($from)
 	{
 		$from = (int)$from;
@@ -35,7 +35,7 @@ final class Dog_Note extends GDO
 		$count = self::table(__CLASS__)->countRows("lnote_from=$from AND lnote_time>$cut");
 		return $count < self::LIMIT_AMT;
 	}
-	
+
 	public static function insertNote($from, $to, $message)
 	{
 		return self::table(__CLASS__)->insertAssoc(array(
@@ -46,13 +46,13 @@ final class Dog_Note extends GDO
 			'lnote_options' => 0,
 		));
 	}
-	
+
 	public static function countUnread($to)
 	{
 		$to = (int)$to;
 		return self::table(__CLASS__)->countRows("lnote_to=$to AND lnote_options&1=0");
 	}
-	
+
 	public static function popNote($to)
 	{
 		if (false === ($msg = self::table(__CLASS__)->selectFirstObject('*', "lnote_to=$to AND lnote_options&1=0", 'lnote_time ASC'))) {
@@ -63,7 +63,7 @@ final class Dog_Note extends GDO
 		}
 		return $msg;
 	}
-	
+
 	private function getUsername($id)
 	{
 		if (false === ($user = Dog_User::getByID($id))) {
@@ -71,7 +71,7 @@ final class Dog_Note extends GDO
 		}
 		return $user->getName();
 	}
-	
+
 	public function displayNote(Dog_Server $server, $viewerid)
 	{
 		$time = $this->getVar('lnote_time');

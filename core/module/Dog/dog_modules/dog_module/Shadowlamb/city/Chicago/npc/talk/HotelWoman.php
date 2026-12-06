@@ -31,11 +31,11 @@ final class Chicago_HotelWoman extends SR_TalkingNPC
 			case 'invite': return $this->reply('I am not intersted in such things.');
 			case 'negotiation': return $this->reply('I don\'t even have money to negotiate.');
 			case 'malois': return $this->reply('Anything new?');
-			
+
 			case 'hello': return $this->reply('Hello ...');
 // 			case 'yes':
 // 			case 'no':
-			
+
 			default:
 				return $this->reply("I don't know anything about {$word}.");
 		}

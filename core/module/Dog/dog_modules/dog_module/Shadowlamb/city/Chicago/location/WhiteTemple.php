@@ -17,7 +17,7 @@ final class Chicago_WhiteTemple extends SR_School
 			array('AlchemicPotion_of_heal:2', 100.0, 3500),
 		);
 	}
-	
+
 	public function getFields(SR_Player $player)
 	{
 		$p = $player->getTemp(Seattle_Shamane::TEMP_PISSED, 0) * 250;
@@ -48,7 +48,7 @@ final class Chicago_WhiteTemple extends SR_School
 //G			array('whirlwind', 9500+$p),
 		);
 	}
-	
+
 	public function onEnter(SR_Player $player)
 	{
 		$c = Shadowrun4::SR_SHORTCUT;

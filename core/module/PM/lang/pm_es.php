@@ -9,7 +9,7 @@ $lang = array(
 	'pt_guest' => GWF_SITENAME.' PM de invitado',
 	'pi_guest' => 'En '.GWF_SITENAME.' es también posible enviar un mensaje privado a alguien sin estar conectado a una cuenta, pero no es posible recibir contestación. Sin embargo, puede ser usado para informar de errores rápidamente.',
 	'pi_trashcan' => 'Esta es su papelera, no puede borrar mensajes completamente, pero puede restaurarlos.',
-	
+
 	# Buttons
 	'btn_ignore' => 'Poner a %s en la Lista de Ignorados',
 	'btn_ignore2' => 'Ignorar',
@@ -79,7 +79,7 @@ $lang = array(
 
 	# Tooltips
 	'tt_pmo_auto_folder' => 'Si un usuario le envía esta cantidad de mensajes, serán archivados en una carpeta propia automáticamente.',
-	
+
 	# Table Headers
 	'th_pmo_options&1' => 'Recibir correo si hay nuevos PMs',
 	'th_pmo_options&2' => 'Permitir a invitados escribirme',
@@ -109,7 +109,7 @@ $lang = array(
 		'Bienvenido/a a '.GWF_SITENAME.''.PHP_EOL.
 		PHP_EOL.
 		'Esperamos que le guste nuestro sitio y disfrute con él.'.PHP_EOL,
-		
+
 	# New PM Email
 	'mail_subj' => GWF_SITENAME.': Nuevo PM de %s',
 	'mail_body' =>
@@ -135,7 +135,7 @@ $lang = array(
 		PHP_EOL.
 		'Atentamente,'.PHP_EOL.
 		'El Robot de '.GWF_SITENAME.''.PHP_EOL,
-		
+
 	# Admin Config
 	'cfg_pm_captcha' => 'Usar Captcha para invitados',
 	'cfg_pm_causes_mail' => 'Enviar email al recibir PM',
@@ -160,7 +160,7 @@ $lang = array(
 
     # v2.02
 	'msg_mail_sent' => 'Un correo ha sido enviado a %s con su mensaje original.',		
-		
+
 	# v2.03 SEO
 	'pt_pm' => 'PM ',
 	# v2.04 fixes

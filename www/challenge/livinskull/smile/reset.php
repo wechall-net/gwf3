@@ -16,13 +16,13 @@ LVSM_refresh();
 function LVSM_refresh()
 {
 	GDO::table('LIVIN_Smile')->truncate();
-	
+
 	if (false === ($dir = scandir('challenge/livinskull/smile/smiles')))
 	{
 		echo GWF_HTML::err(ERR_FILE_NOT_FOUND, 'smileys');
 		return false;
 	}
-	
+
 	foreach ($dir as $file)
 	{
 		if (1 === preg_match('/(.*)\.(?:gif|jpg|png|jpeg)$/', $file, $matches))
@@ -33,7 +33,7 @@ function LVSM_refresh()
 			LIVIN_Smile::onAddSmiley($rule, $path);
 		}
 	}
-	
+
 	return true;
 }
 

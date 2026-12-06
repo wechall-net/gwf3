@@ -7,11 +7,11 @@ final class DOGMOD_Peak extends Dog_Module
 			'peakshow' => 'c,o,b,0', # Channel, Operators, boolean, disabled
 		);
 	}
-	
+
 	private function getPeakshow() { return $this->getConfig('peakshow', 'c'); }
 	private function hasPeakshow() { return $this->getPeakshow() > 0; }
 	private function peekshowstring() { return $this->lang('peakshow_'.$this->getPeakshow()); }
-	
+
 	public function event_353() { $this->checkPeak(); }
 	public function event_JOIN() { $this->checkPeak(); }
 	private function checkPeak()
@@ -36,11 +36,11 @@ final class DOGMOD_Peak extends Dog_Module
     		}
 		}
 	}
-	
+
 	public function on_peak_Lc()
 	{
 		$channel = Dog::getChannel();
-		
+
 		if (false === ($peak = Dog_ChannelPeak::getPeak($channel)))
 		{
 			return Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
@@ -65,7 +65,7 @@ final class DOGMOD_Peak extends Dog_Module
 		$count = $peak->getVar('lcpeak_peak');
 		$chan = $peak->getChannel();
 		$serv = $chan->getServer();
-		
+
 		$args = array($chan->getName(), $serv->displayLongName(), $count, $date, $age);
 		$this->rply('best_peak', $args);
 	}

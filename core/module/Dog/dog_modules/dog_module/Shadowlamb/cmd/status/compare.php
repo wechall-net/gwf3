@@ -18,14 +18,14 @@ final class Shadowcmd_compare extends Shadowcmd
 		}
 
 		$item1 = self::getItem($bot, $player, $args[0]);
-		
+
 		if(!$item1)
 		{
 			$player->msg('1020', array($args[0]));
 // 			$bot->reply('I don`t know what item "'.$args[0].'" is.');
 			return false;
 		}
-		
+
 		if($numArgs > 1)
 		{
 			$item2 = self::getItem($bot, $player, $args[1]);
@@ -44,12 +44,12 @@ final class Shadowcmd_compare extends Shadowcmd
 				return false;
 			}
 		}
-		
+
 		if ($player->getLangISO() === 'bot')
 		{
 // 			return self::replyBotTable(self::getComparisonMatrix($player, $item1, $item2));
 		}
-		
+
 		$bot->replyTable(self::getComparisonMatrix($player, $item1, $item2), '5043');
 		return true;
 	}
@@ -87,12 +87,12 @@ final class Shadowcmd_compare extends Shadowcmd
 			$item1Stuff[] = $b.$item1Lvl.$b;
 			$item2Stuff[] = $item2Lvl;
 		}
-		
+
 // 		$item1ModA = $item1->getItemModifiersA($player);
 // 		$item2ModA = $item2->getItemModifiersA($player);
 		$item1ModA = $item1->getItemModifiers($player);
 		$item2ModA = $item2->getItemModifiers($player);
-		
+
 		if($item1ModA || $item2ModA)
 		{
 			if(array_key_exists('min_dmg', $item1ModA) ||
@@ -159,7 +159,7 @@ final class Shadowcmd_compare extends Shadowcmd
 				{
 					$item2max = $b.$item2max.$b;
 				}
-				
+
 				if($item1min !== '' || $item1max !== '')
 				{
 					$item1Stuff[] = $item1min.'-'.$item1max;
@@ -205,7 +205,7 @@ final class Shadowcmd_compare extends Shadowcmd
 				$item2Stuff[] = $item2V;
 			}
 		}
-		
+
 // 		$item1ModB = $item1->getItemModifiersB();
 // 		$item2ModB = $item2->getItemModifiersB();
 
@@ -230,7 +230,7 @@ final class Shadowcmd_compare extends Shadowcmd
 // 				{
 // 					$item1V = $b.$item1V.$b;
 // 				}
-				
+
 // 				$item1Stuff[] = $item1V;
 // 				$item2Stuff[] = $item2V;
 // 			}
@@ -246,7 +246,7 @@ final class Shadowcmd_compare extends Shadowcmd
 			$samekeys = array_intersect(array_keys($item1Reqs ?: array()), array_keys($item2Reqs ?: array()));
 			$item1V = array();
 			$item2V = array();
-			
+
 			foreach($samekeys as $key)
 			{
 				unset($keys[array_search($key, $keys)]);
@@ -309,7 +309,7 @@ final class Shadowcmd_compare extends Shadowcmd
 		{
 // 			$titles[] = 'Rng';
 			$titles[] = Shadowfunc::shortcutVariable($player, 'Range');
-			
+
 			if($item1Rng == $item2Rng)
 			{
 				$item1Stuff[] = $b.$item1Rng.$b;
@@ -326,7 +326,7 @@ final class Shadowcmd_compare extends Shadowcmd
 				$item2Stuff[] = $item2Rng;
 			}
 		}
-		
+
 // 		$titles[] = 'Wgt';
 		$titles[] = Shadowfunc::shortcutVariable($player, 'Weight');
 		$item1Wgt = $item1->getItemWeight();
@@ -346,7 +346,7 @@ final class Shadowcmd_compare extends Shadowcmd
 			$item1Stuff[] = $b.$item1Wgt.'g'.$b;
 			$item2Stuff[] = $item2Wgt.'g';
 		}
-		
+
 		$titles[] = 'Worth';
 		$item1Prc = $item1->getItemPrice();
 		$item2Prc = $item2->getItemPrice();
@@ -365,7 +365,7 @@ final class Shadowcmd_compare extends Shadowcmd
 			$item1Stuff[] = $b.Shadowfunc::displayNuyen($item1Prc).$b;
 			$item2Stuff[] = Shadowfunc::displayNuyen($item2Prc);
 		}
-		
+
 		return array(Shadowrun4::lang('name') => $titles, '1.'.$item1->displayName($player, false) => $item1Stuff, '2.'.$item2->displayName($player, false) => $item2Stuff);
 	}
 
@@ -391,13 +391,13 @@ final class Shadowcmd_compare extends Shadowcmd
 			{
 				return $item;
 			}
-			
+
 			$location = $player->getParty()->getLocationClass(SR_Party::ACTION_INSIDE);
 			if ($location !== false && $location instanceof SR_Store)
 			{
 				return $location->getStoreItem($player, $itemid);
 			}
-			
+
 			return false;
 		}
 	}

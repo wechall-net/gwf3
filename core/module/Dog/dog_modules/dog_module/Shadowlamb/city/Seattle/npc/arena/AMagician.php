@@ -31,7 +31,7 @@ final class Seattle_AMagician extends SR_NPC
 			'base_mp' => 20,
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$nuyen = 900;

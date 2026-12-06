@@ -5,7 +5,7 @@ class Vegas_Mafiosi extends SR_NPC
 	public function getNPCLevel() { return 29; }
 	public function getNPCPlayerName() { return 'Mafiosi'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 25.00; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(

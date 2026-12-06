@@ -10,9 +10,9 @@ $lang = array(
 
 	'err_limit' => 'You have exceeded your limit of %s messages within %s.',
 	'err_in_chan' => '%s is in this channel... Maybe leave him/her a privmsg.',
-	
+
 	'msg_sent' => 'I have left a message for %s.',
-		
+
 	'note1' => 'Someone left you a note:',
 	'note2' => 'You got multiple notes:',
 );

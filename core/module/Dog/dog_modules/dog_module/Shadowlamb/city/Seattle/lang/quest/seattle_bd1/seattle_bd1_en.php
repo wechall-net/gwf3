@@ -2,7 +2,7 @@
 $lang = array(
 	'title' => 'PoorSmith1',
 	'descr' => 'Bring %s/%s LongSword, %s/%s BroadSword, %s/%s ShortSword to the Seattle Blacksmith.',
-		
+
 	'thanks1' => 'Thank you so much, now I can carry on with my business.',
 	'thanks2' => 'Here, I have saved these items from being plundered.',
 	'more' => 'Please bring me also %s LongSword, %s BroadSword and %s ShortSword.',

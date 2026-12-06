@@ -11,13 +11,13 @@ final class Quest_Chicago_Uni5 extends SR_Quest
 		$have_before = $this->getAmount();
 		$need = $this->getNeededAmount();
 		$have = $this->giveQuesties($player, $npc, 'Bacon', $have_before, $need);
-		
+
 		if ($have > $have_before)
 		{
 			$npc->reply('Thanks chummer.');
 			$this->saveAmount($have);
 		}
-		
+
 		if ($have >= $need)
 		{
 			$npc->reply('Here is your money chummer.');
@@ -28,13 +28,13 @@ final class Quest_Chicago_Uni5 extends SR_Quest
 			return $npc->reply(sprintf('Can you bring %d more bacon?', $need-$have));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();
 // 		$ny = $this->getRewardNuyen();
 // 		$dny = Shadowfunc::displayNuyen($ny);
-		
+
 		switch ($word)
 		{
 			case 'shadowrun':

@@ -8,7 +8,7 @@ final class Quest_Redmond_Punks extends SR_Quest
 	public function getRewardXP() { return 2; }
 	public function getRewardNuyen() { return 400; }
 	public function getRewardItems() { return array('BikerJacket'); }
-	
+
 	public function onKilledPunk(SR_Player $player)
 	{
 		$this->increase('sr4qu_amount', 1);

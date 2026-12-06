@@ -36,29 +36,29 @@ function gdo_db_instance($host, $user, $pass, $database, $type='mysqli', $charse
 	$classname = 'GDO_DB_'.$type;
 	require_once GWF_CORE_PATH.'inc/GDO/db/GDO_Database.php';
 	require_once GWF_CORE_PATH.'inc/GDO/db/'.$classname.'.php';
-	
+
 	$db = new $classname();
-	
+
 	if (false === $db->connect($host, $user, $pass, $database, $charset))
 	{
 		return false;
 	}
-	
+
 	if (false === $db->useDatabase($database))
 	{
 		return false;
 	}
-	
+
 	if (false === $db->setCharset($charset))
 	{
 		return false;
 	}
-	
+
 	if (false === $db->setupConnection())
 	{
 		return false;
 	}
-	
+
 	return $db;
 }
 
@@ -93,7 +93,7 @@ abstract class GDO
 //	const RES_04   = 0x00000004;  # Reserved for GWF5
 //	const RES_08   = 0x00000008;  # Reserved for GWF5
 
-	
+
 	const BINARY   = 0x00010000;
 	const ASCII    = 0x00020000; # TODO: should be obsolete/default and Free3
 	const UTF8     = 0x00040000; # TODO: means to use GDO charset
@@ -103,7 +103,7 @@ abstract class GDO
 	const CASE_S         = 0x00002000;
 	const UNSIGNED       = 0x00004000;
 	const AUTO_INCREMENT = 0x0100C400;
-	
+
 	const INDEX       = 0x00000100;
 	const UNIQUE      = 0x00000200;
 	const PRIMARY_KEY = 0x00000400;
@@ -128,7 +128,7 @@ abstract class GDO
 	const UMEDIUMINT = 0x01204000;
 	const UBIGINT = 0x01404000;
 	const URL = 0x04042000;
-	
+
 	#########################
 	### GDO default value ###
 	#########################
@@ -141,14 +141,14 @@ abstract class GDO
 	const ARRAY_N = 1; # numeric 
 	const ARRAY_A = 2; # associative
 	const ARRAY_O = 3; # object
-	
+
 	# Lengths
 	const URL_LENGTH = 255;
-	
+
 	protected $gdo_data;
 // 	protected $auto_col;
 // 	protected $primary_keys;
-	
+
 	public function __construct($data=NULL) { $this->gdo_data = $data; }
 	public function getGDOData() { return $this->gdo_data; }
 	public function setGDOData($data) { $this->gdo_data = $data; }
@@ -165,12 +165,12 @@ abstract class GDO
 	public function urlencode2($s) { return urlencode(urlencode($this->getVar($s))); }
 	public function urlencodeSEO($var) { return Common::urlencodeSEO($this->gdo_data[$var]); }
 	public function getVarDefault($var, $default) { return isset($this->gdo_data[$var]) ? $this->gdo_data[$var] : $default; }
-	
+
 	#############
 	### Magic ###
 	#############
 	public function __toString() { return $this->getID(); }
-	
+
 	################
 	### Abstract ###
 	################
@@ -179,20 +179,20 @@ abstract class GDO
 	public function getTableName() { die('Please override GDO::getTableName() for '.$this->getClassName().PHP_EOL); }
 	public function getOptionsName() { return 'options'; } 
 	public function getColumnDefines() { return array(); }
-	
+
 	#######################
 	### Default Defines ###
 	#######################
 	public static function getURLDefine($null=self::NULL) { return array(self::URL, $null, self::URL_LENGTH); }
-	
+
 	################
 	### Escaping ###
 	################
 	public static function quote($s) { return sprintf("'%s'", self::escape($s)); }
 	public static function escape($s) { return self::$CURRENT_DB->escape($s); }
 	public static function escapeIdentifier($s) { return self::$CURRENT_DB->escapeIdentifier($s); }
-	
-	
+
+
 	###############
 	### Options ###
 	###############
@@ -223,12 +223,12 @@ abstract class GDO
 	{
 		return self::$CURRENT_DB;
 	}
-	
+
 	###################
 	### Table Cache ###
 	###################
 	private static $GDO_TABLES = array();
-	
+
 	/**
 	 * @param string $classname
 	 * @return GDO
@@ -242,12 +242,12 @@ abstract class GDO
 		}
 		return self::$GDO_TABLES[$classname];
 	}
-	
+
 	public function getColumnDefcache()
 	{
 		return $this->getColumnDefines();
 	}
-	
+
 	public function getAutoColName()
 	{
 // 		if (!isset($this->auto_col))
@@ -265,7 +265,7 @@ abstract class GDO
 // 		}
 // 		return $this->auto_col;
 	}
-	
+
 	public function getPrimaryKeys()
 	{
 // 		if (!isset($this->primary_keys))
@@ -284,7 +284,7 @@ abstract class GDO
 // 		}
 // 		return $this->primary_keys;
 	}
-	
+
 	#######################
 	### Column Creation ###
 	#######################
@@ -293,17 +293,17 @@ abstract class GDO
 		$d = $this->getColumnDefines();
 		return gdo_db()->createColumn($this->getTableName(), $key, $d[$key]);
 	}
-	
+
 	public function changeColumn($old_columnname, $new_columnname, $define)
 	{
 		return gdo_db()->changeColumn($this->getTableName(), $old_columnname, $new_columnname, $define);
 	}
-	
+
 	public function dropColumn($columnname)
 	{
 		return gdo_db()->dropColumn($this->getTableName(), $columnname);
 	}
-	
+
 	######################
 	### Table Creation ###
 	######################
@@ -321,28 +321,28 @@ abstract class GDO
 		}
 		return $db->createTable($tablename, $this->getColumnDefcache());
 	}
-	
+
 	public function dropTable()
 	{
 		return self::$CURRENT_DB->dropTable($this->getTableName());
 	}
-	
+
 	public function tableExists()
 	{
 		return self::$CURRENT_DB->tableExists($this->getTableName());
 	}
-	
+
 	public function truncate()
 	{
 		return self::$CURRENT_DB->truncateTable($this->getTableName());
 	}
-	
+
 	public function enumExists($field, $enum)
 	{
 		$data = $this->getColumnDefines();
 		return isset($data[$field]) ? in_array($enum, $data[$field][2]) : false;
 	}
-	
+
 	#############
 	### Limit ###
 	#############
@@ -370,7 +370,7 @@ abstract class GDO
 			return " LIMIT {$from},{$limit}";
 		}
 	}
-	
+
 	#################
 	### Whitelist ###
 	#################
@@ -391,21 +391,21 @@ abstract class GDO
 			default: return $default;
 		}
 	}
-	
+
 	public static function getWhitelistedByS($by, array $whitelist, $default)
 	{
 		return in_array($by, $whitelist, true) ? $by : $default;
 	}
-	
+
 	public function getWhitelistedBy($by, $default=false, $nested=true, array &$whitelist=NULL)
 	{
 		if ( ($whitelist !== NULL) && (self::getWhitelistedByS($by, $whitelist, 0) !== 0) )
 		{
 			return $by;
 		}
-		
+
 		$byp = $this->getWhitelistedByPrefix($by);
-		
+
 		foreach ($this->getColumnDefcache() as $c => $d)
 		{
 			if ($c === $byp)
@@ -420,10 +420,10 @@ abstract class GDO
 				}
 			}
 		}
-				
+
 		return $default;
 	}
-	
+
 	private function getWhitelistedByPrefix($by)
 	{
 		if (false === ($pre = Common::substrUntil($by, '.', false)))
@@ -437,7 +437,7 @@ abstract class GDO
 		}
 		return $by;
 	}
-	
+
 	public function getMultiOrderby($by, $dir, $nested=true, array &$whitelist=NULL)
 	{
 		# Fix Information Disclosure (thx dloser)
@@ -448,7 +448,7 @@ abstract class GDO
 		}
 
 		$default_order = 'ASC';
-		
+
 		$back = '';
 		$by = explode(',', $by);
 		$dir = explode(',', $dir);
@@ -468,7 +468,7 @@ abstract class GDO
 		}
 		return $back === '' ? '' : substr($back, 1);
 	}
-	
+
 	##############
 	### Select ###
 	##############
@@ -512,7 +512,7 @@ abstract class GDO
 		$this->free($result);
 		return $back;
 	}
-	
+
 	public function selectFirst($columns='*', $where='', $orderby='', $joins=NULL, $r_type=self::ARRAY_A, $from=-1, $groupby='')
 	{
 		if (false === ($result = $this->select($columns, $where, $orderby, $joins, '1', $from, $groupby)))
@@ -523,7 +523,7 @@ abstract class GDO
 		$this->free($result);
 		return $row;
 	}
-	
+
 	public function selectFirstObject($columns='*', $where='', $orderby='', $groupby='', $joins=true)
 	{
 		if ($joins === true)
@@ -532,7 +532,7 @@ abstract class GDO
 		}
 		return $this->selectFirst($columns, $where, $orderby, $joins, self::ARRAY_O, -1, $groupby);
 	}
-	
+
 	/**
 	 * Fetch a row from a result set with a specified type. Type can be a GDO classname too.
 	 * @param resource $result
@@ -550,7 +550,7 @@ abstract class GDO
 			default: return (false === ($row = $db->fetchAssoc($result))) ? false : $this->createObject($row, $r_type);
 		}
 	}
-	
+
 	/**
 	 * Select a single var, the first column, from a result set.
 	 * @param string $column
@@ -567,7 +567,7 @@ abstract class GDO
 		}
 		return $result[0];
 	}
-	
+
 	public function selectColumn($column, $where='', $orderby='', $joins=NULL, $limit=-1, $from=-1, $groupby='')
 	{
 		$db = self::$CURRENT_DB;
@@ -583,7 +583,7 @@ abstract class GDO
 		$db->free($result);
 		return $back;
 	}
-	
+
 	public function selectObjects($columns='*', $where='', $orderby='', $limit=-1, $from=-1, $groupby='')
 	{
 		if (false === ($result = $this->select($columns, $where, $orderby, $this->getAutoJoins(), $limit, $from, $groupby)))
@@ -592,7 +592,7 @@ abstract class GDO
 		}
 		return $this->createObjects($result);
 	}
-	
+
 	private function createObjects($result)
 	{
 		$db = self::$CURRENT_DB;
@@ -604,7 +604,7 @@ abstract class GDO
 		$db->free($result);
 		return $back;
 	}
-	
+
 	############
 	### Free ###
 	############
@@ -612,7 +612,7 @@ abstract class GDO
 	{
 		return self::$CURRENT_DB->free($result);
 	}
-	
+
 	###############
 	### Private ###
 	###############
@@ -629,7 +629,7 @@ abstract class GDO
 					$back .= $this->getJoin($c, $d[2], $type);
 				}
 			}
-			
+
 			// TODO: Merge the loops
 			foreach ($joins as $i => $join)
 			{
@@ -641,7 +641,7 @@ abstract class GDO
 		}
 		return $back;
 	}
-	
+
 	private function object2join(array $valid)
 	{
 		$classname = array_shift($valid);
@@ -656,7 +656,7 @@ abstract class GDO
 		}
 		return $new_valid;
 	}
-	
+
 	private function getJoin($c, $valid, $type='LEFT JOIN')
 	{
 		if (is_array($valid))
@@ -676,7 +676,7 @@ abstract class GDO
 		}
 		return " {$type} `{$tablename}` AS `{$c}` ON {$cond}";
 	}
-	
+
 	public function createObject($row, $classname=true)
 	{
 		$classname = is_string($classname) ? $classname : $this->getClassName();
@@ -703,7 +703,7 @@ abstract class GDO
 		}
 		return $class;
 	}
-	
+
 	private function loadGDOArray($c, array $map, array $joins)
 	{
 		$class = self::table(array_shift($map));
@@ -712,7 +712,7 @@ abstract class GDO
 		$gdo_map = $class->selectArrayMap('*', $where, "`{$key}` ASC", $joins, self::ARRAY_A, -1,-1, $key);
 		$this->setVar($c, $gdo_map);
 	}
-	
+
 	private function getWhereFromArray(array $a)
 	{
 		if (count($a) === 0)
@@ -727,22 +727,22 @@ abstract class GDO
 		}
 		return substr($back, 5);
 	}
-	
+
 	private function getWhere($where)
 	{
 		return $where === '' ? '' : ' WHERE '.$where;
 	}
-	
+
 	private function getOrderBy($orderby)
 	{
 		return $orderby === '' ? '' : ' ORDER BY '.$orderby;
 	}
-	
+
 	private function getGroupBy($groupby)
 	{
 		return $groupby === '' ? '' : ' GROUP BY '.$groupby;
 	}
-	
+
 	/**
 	 * Get a where condition for this object via primary keys and object cache. 
 	 */
@@ -758,7 +758,7 @@ abstract class GDO
 		}
 		return implode(' AND ', $con);
 	}
-	
+
 	##############
 	### Insert ###
 	##############
@@ -770,7 +770,7 @@ abstract class GDO
 	{
 		return $this->replace(false);
 	}
-	
+
 	/**
 	 * Replace this object. Auto assign INSERT ID to object cache.
 	 * Enter description here ...
@@ -788,7 +788,7 @@ abstract class GDO
 		}
 		return true;
 	}
-	
+
 	/**
 	 * Insert a row.
 	 * @param array $data
@@ -809,7 +809,7 @@ abstract class GDO
 		$query = sprintf("%s INTO `{$tablename}` (%s) VALUES (%s)", $type, substr($keys,1), substr($vals,1));
 		return $db->queryWrite($query);
 	}
-	
+
 	##############
 	### Delete ###
 	##############
@@ -821,7 +821,7 @@ abstract class GDO
 	{
 		return $this->deleteWhere($this->getPKWhere());
 	}
-	
+
 	/**
 	 * Delete from this table.
 	 * @param string $where
@@ -844,7 +844,7 @@ abstract class GDO
 		$query = "DELETE t.* FROM `{$tablename}` t".$join.$where.$groupby.$orderby.$limit;
 		return $db->queryWrite($query);
 	}
-	
+
 	############
 	### Save ###
 	############
@@ -860,7 +860,7 @@ abstract class GDO
 		$query = "UPDATE `{$table}` SET {$set} WHERE {$where} LIMIT 1";
 		return self::$CURRENT_DB->queryWrite($query);
 	}
-	
+
 	/**
 	 * Save a single var and update object cache.
 	 * @param string $var
@@ -871,8 +871,8 @@ abstract class GDO
 	{
 		return $this->saveVars(array($var => $value));
 	}
-	
-	
+
+
 	/**
 	 * Save multiple vars and update object cache.
 	 * @param string $var
@@ -921,7 +921,7 @@ abstract class GDO
 		}
 		return true;
 	}
-	
+
 	#############
 	### Count ###
 	#############
@@ -941,22 +941,22 @@ abstract class GDO
 		}
 		return (int)$result[0];
 	}
-	
+
 	public function affectedRows()
 	{
 		return self::$CURRENT_DB->affectedRows();
 	}
-	
+
 	public function numRows($result)
 	{
 		return self::$CURRENT_DB->numRows($result);
 	}
-	
+
 	public function autoIncrement()
 	{
 		return self::$CURRENT_DB->autoIncrement($this->getTableName());
 	}
-	
+
 	##############
 	### GetRow ###
 	##############
@@ -973,17 +973,17 @@ abstract class GDO
 		{
 			return false;
 		}
-		
+
 		$where = '';
 		foreach ($keys as $i => $key)
 		{
 			$where .= sprintf(' AND `%s`=\'%s\'', $key, static::escape($values[$i]));
 		}
 		$where = substr($where, 5);
-		
+
 		return $this->selectFirstObject('*', $where);
 	}
-	
+
 	/**
 	 * Get a row by single key=>value.
 	 * @param string $key
@@ -998,7 +998,7 @@ abstract class GDO
 		$value = self::escape($value);
 		return self::selectFirst('*', "`{$key}`='{$value}'", $orderby, $joins, $r_type);
 	}
-	
+
 	private function getAutoJoins()
 	{
 		$joins = array();
@@ -1011,7 +1011,7 @@ abstract class GDO
 		}
 		return count($joins) === 0 ? NULL : $joins;
 	}
-	
+
 	################
 	### Increase ###
 	################
@@ -1025,7 +1025,7 @@ abstract class GDO
 		$this->setVar($var, $this->getVar($var)+$inc);
 		return true;
 	}
-	
+
 	#################
 	### Array Map ###
 	#################
@@ -1046,22 +1046,22 @@ abstract class GDO
 		{
 			return false;
 		}
-		
+
 		$back = array();
-		
+
 		$r_type2 = $r_type === self::ARRAY_N ? self::ARRAY_N : self::ARRAY_A;
-		
+
 		while (false !== ($row = $this->fetch($result, $r_type2)))
 		{
 			$key = $keyname === NULL ? $row[key($row)] : $row[$keyname];
 			$back[$key] = $r_type === self::ARRAY_O ? $this->createObject($row) : $row;
 		}
-		
+
 		$this->free($result);
-		
+
 		return $back;
 	}
-	
+
 	/**
 	 * Get an associatve array $col1 => $col2.
 	 * @see GDO::selectArrayMap
@@ -1088,7 +1088,7 @@ abstract class GDO
 		$this->free($result);
 		return $back;
 	}
-	
+
 	##############
 	### Random ###
 	##############
@@ -1096,7 +1096,7 @@ abstract class GDO
 	{
 		return $this->selectAll($columns, $where, "RAND()", $joins, $amount, '0', $r_type, $groupby);
 	}
-	
+
 	/**
 	 * Get a hashcode for this row.
 	 * We just append every column that is not a primary key, and calculate the hash from it.
@@ -1127,7 +1127,7 @@ abstract class GDO
 //		var_dump($hash);
 		return substr(md5($hash.GWF_SECRET_SALT), 0, 12);
 	}
-	
+
 	public function lock($string)
 	{
 		return self::$CURRENT_DB->lock($string);

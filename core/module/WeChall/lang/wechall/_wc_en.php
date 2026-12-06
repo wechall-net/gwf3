@@ -29,7 +29,7 @@ $lang = array(
 	'solved_by_text' => 'All people that solved %s, ordered by solving date.',
 	'newsrow_linkt' => 'Todays Account Linking',
 	'newsrow_link' => '%s linked his/her account to %s with %s%% solved.',
-	
+
 	# Quick Update
 	'th_quickupdate' => 'Quick Update',
 
@@ -429,7 +429,7 @@ $lang = array(
 	'chall_help_desc' => 'Help for the %s Challenge',
 	'chall_solution_desc' => 'Solutions for the %s Challenge',
 
-	
+
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': Link Account to %s',
 	'mail_link_body' => 
@@ -444,7 +444,7 @@ $lang = array(
 		PHP_EOL.
 		'Kind Regards,'.PHP_EOL.
 		'The WeChall Script',
-		
+
 	# Admin config
 	'cfg_wc_basescore' => 'WeChall`s own basescore',	
 	'cfg_wc_graph_w' => 'Global Graph Width',
@@ -461,8 +461,8 @@ $lang = array(
 	'cfg_wc_lpt' => 'Latest Players Time',
 	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',	
 
-	
-	
+
+
 	'pt_sitefav' => 'Your favorite challenge sites',
 	'pi_sitefav' => 'Here you can select your favorite sites, which will appear as quickjump in the header, as well as in your profile.',
 	'btn_fav_sites' => 'Favorite Sites',
@@ -471,27 +471,27 @@ $lang = array(
 	'ft_favsites' => 'Add a favorite site',
 	'th_sel_favsite' => 'Select a site',
 	'btn_add_favsite' => 'Add',
-	
+
 	'pt_site_detail' => '%s Details',
 	'mt_site_detail' => '%s, Challenge, Site, Details, Overview, WeChall',
 	'md_site_detail' => 'Details of %s challenge site on WeChall',
-	
+
 	# Statgraph
 	'err_end_date' => 'The End-Date is invalid.',
 	'percentage' => 'Percentage',
-	
+
 	# Join Box
 	'sites_join_t' => 'How to add other sites to WeChall',
 	'sites_join_b' => 
 		'If you are a challenge site administrator, please read <a href="%s">join.php</a>.<br/>'.
 		'If you want your favorite site to get added you can try to contact their admins.<br/>'.
 		'Please do not post about WeChall in their public forums, instead write them an email or pm.',
-		
+
 	# V4.01 (more stuff)
 	'menu_groups' => 'Groups',
 	'btn_site_masters' => 'Site Masters',
 	'cfg_wc_active_time' => 'Active User Time (Sidebar)', 
-	
+
 	# v4.02 (Freeze)
 	'err_frozen' => 'Your account is frozen. You are not allowed to unlink sites.',
 	'err_site_ban' => 'You are officially banned from %s. You may not link it.',
@@ -500,21 +500,21 @@ $lang = array(
 	'btn_unfreeze' => 'Remove',
 	'msg_frozen' => 'The user %s is now marked as banned from %s.',
 	'msg_unfrozen' => 'The user %s got unbanned from %s.',
-	
+
 	# v4.03 (finish)
 	'scorefaq_box' => 'How <a href="%s">scoring</a> works on WeChall',
 	'err_bot_challenge' => 'Bots are not allowed to solve challenges.',
-		
+
 	# v4.04 (fixes+stats)
 	'msg_linkmail_sent' => 'An email has been sent to your onsite email address. Please follow the instructions there to link your account.',
-	
+
 	'pt_stats' => 'Stats for %s',
 	'md_stats' => GWF_SITENAME.' statistics for %s.',
 	'mt_stats' => GWF_SITENAME.', Stats, Statistics, %s, Graphs',
 	'pt_stats2' => 'Stats for %s vs %s',
 	'md_stats2' => GWF_SITENAME.' statistics for %s versus %s.',
 	'mt_stats2' => GWF_SITENAME.', Stats, Statistics, %s, versus, %s, Graphs',
-	
+
 	'stat_high' => 'High ranked',
 	'stat_med' => 'Medium ranked',
 	'stat_low' => 'Low ranked',
@@ -523,14 +523,14 @@ $lang = array(
 	'chk_icons' => 'Icons',
 	'chk_values' => 'Values',
 	'chk_zoom' => 'Zoom',
-	
+
 	# v4.02
 	'btn_all_sites' => 'All Sites',
 	'pt_sites_5' => 'All sites listed on '.GWF_SITENAME,
 	'pt_sites_5_tagged' => 'Sites with %s challenges on '.GWF_SITENAME,
 	'th_site_country_detail' => 'Sites origin country',
 	'site_detail_uinfo' => '%s has a score of %s/%s on %s (%s%%). Rank %s within '.GWF_SITENAME.', scoring %s points.',
-		
+
 	# v4.03
 	'ft_signup' => 'Signup',
 	'th_password' => 'Password',
@@ -539,13 +539,13 @@ $lang = array(
 	'btn_login' => 'Login',
 	'bd_over' => 'Last %s',
 	'bd_soon' => 'Next %s',
-		
+
 	'btn_close' => 'Close',
 	'btn_guestbook' => 'Guestbook',
-		
+
 	# v4.04 
 	'err_site_down' => '%s is currently down.',
-		
+
 	# v4.05 (Private History)
 	'ft_settings' => GWF_SITENAME.' Settings',
 	'btn_set_settings' => 'Save Settings',
@@ -563,37 +563,37 @@ $lang = array(
 	'userhist_ban' => 'Got banned on %s (%s points)',
 	'userhist_unban' => 'Got unbanned from %s',
 	'userhist_unknown' => 'Updated his account on %s',
-	
+
 	# v4.07 (More settings and join us)
 	'tt_no_xss' => 'You can exclude yourself from certain cross-site-requests, done via the WeChall API.',
 	'th_no_xss' => 'Hide from API',
 	'msg_no_xss_0' => 'Your account data is now visible to the WeChall API.',
 	'msg_no_xss_1' => 'Your account data is now hidden from the WeChall API.',
 	'menu_join' => 'Join Us',
-		
+
 	# v4.08 (XSS Pass)
 	'th_xss_pass' => 'API Password',
 	'tt_xss_pass' => 'You can set a password for API calls, so some trusted users can always make use of it.',
 	'msg_xss_pass_0' => 'You removed your private API call password.',
 	'msg_xss_pass_1' => 'Your private API call password has been set.<br/>To protect your account from API calls you have to checkmark the checkbox as well.',
 	'err_api_block' => 'Please wait until you do your next request. If you need to do more requests, please contact us for a masterkey.',
-		
+
 	# v4.09 (onsiterank)
 	'th_site_has_osr' => 'Has OnSiteRank',
 	'btn_site_masters_old' => 'Old Masters',
 	'btn_site_details' => 'Details',
-	
+
 	# v4.10 (hardlink)
 	'msg_hardlinked' => 'The user %s has been linked to %s with onsitename %s.',
 	'err_onsitename_taken' => 'The username %s on %s is already taken by %s.',
-	
+
 	# v4.11
 	'err_solution_block' => 'You have entered too much answers within a short amount of time. Please wait %s until you enter your next answer.',
 
 	'err_link_account_hts' => 'The Username/EMail combination does not seem to exist on %1$s.<br/>On %1$s you need to enable wechall for your account explicitly.<br/><a href="http://www.hackthissite.org/pages/user/affiliate.php">http://www.hackthissite.org/pages/user/affiliate.php</a>',
-		
+
 	'th_spc' => 'SpC',
-		
+
 	# v4.12
 	'msg_wmc_sol_inserted' => 'Your solution of length %s has been inserted into the database.<br/>You may <a href="%s">look up solutions</a> with length >= %1$s now.',
 	'th_length' => 'Length',
@@ -607,7 +607,7 @@ $lang = array(
 	'menu_stats2' => 'Stats',
 	'stat_vs' => 'Versus',
 	'btn_show_stats_none' => 'No Sites',
-		
+
 	# v4.14
 	'ft_favcats' => 'Add a favorite category',
 	'th_sel_favcat' => 'Select a category',
@@ -618,13 +618,13 @@ $lang = array(
 	'th_favcats' => 'Favorite Categories',
 	'btn_site_history' => 'History',
 	'btn_site_rank' => 'Site Ranking',
-		
+
 	# v4.15
 	'err_site_spc' => 'The score per chall is invalid.',
 	'err_site_powarg' => 'The powarg is invalid.',
 	'th_site_spc' => 'Basescore per chall',
 	'th_site_powarg' => 'pow() exponent',
-		
+
 	# v4.16 (multilang descr)
 	'th_is_default' => 'Is default?',
 	'btn_add' => 'Add',
@@ -642,7 +642,7 @@ $lang = array(
 	'msg_add_descr' => 'The description has been added.',
 	'msg_def_descr' => 'The default description has been changed to %s.',
 	'btn_edit_site_descr' => 'Edit Site Descriptions',
-		
+
 	# v4.17 (Hide ranking)
 	'th_hide_rank' => 'Hide your ranks',
 	'tt_hide_rank' => 'Remove yourself from the ranking tables.',
@@ -658,7 +658,7 @@ $lang = array(
 	'msg_rem_favcat' => 'The category \'%s\' got removed from your favorite categories.',
 	'err_site_status' => 'The sites status is invalid.',
 	'menu_download' => 'Downloads',
-		
+
 	#WC5 (monnino fixes)
 	'th_site_color' => 'Site color',
 	'th_onsitename' => 'User OnSiteName',
@@ -671,13 +671,13 @@ $lang = array(
 	'btn_your_stats' => 'Your Stats',
 	'menu_changes' => 'Changes',
 	'btn_helpdesk' => 'Helpdesk',
-		
+
 	# v5.01 (chall filter)
 	'btn_all' => 'All',
 	'btn_open' => 'Open',
 	'th_no_urlencode' => 'No urlencoding',
 	'tt_no_urlencode' => 'Disable urlencoding of parameters. Not recommended!',
-		
+
 	# v5.02 (EPOCH_WARBOX)
 	'btn_warboxes' => 'WarBoxes',
 	'err_warbox_nick' => 'You cannot, and do not need to, choose a different nickname on a Warbox.',
@@ -719,7 +719,7 @@ $lang = array(
 	'err_name' => 'The name hase to be between %s and %s characters in length.',
 	'msg_warbox_added' => 'You have added another Warbox to your site!',
 	'msg_warbox_edited' => 'The Warbox config has been edited.',
-	
+
 	#5.06 wargames
 	'title_warboxes_details' => 'Warboxes on %s',
 	'info_warboxes_details' => 'There are %2$s warboxes available on %1$s. Click on a levels count to see the levels. Click on a players count to inspect the rankings for this box.',
@@ -729,7 +729,7 @@ $lang = array(
 	'info_warflag_solvers' => '%s people solved %s on %4$s. See them here in chronological order.',
 	'title_warbox_players' => 'Ranking for the %2$s box on %3$s',
 	'info_warbox_players' => 'All %s players ranked on %s - %s sorted by score and last activity.',
-		
+
 	#5.07 warflags finish
 	'err_warbox' => 'The warbox is unknown to that site.',
 	'err_warflag' => 'This challenge is unknown or not in the scope.',
@@ -739,11 +739,11 @@ $lang = array(
 
 	#5.09 hackerspace
 	'btn_hackerspace' => 'Hackerspace',
-		
+
 	#5.10 SiteRSS
 	'siterss_title' => 'Recent activity on %s',
 	'siterssi_title' => '%s activity',
-		
+
 	#5.11 ActiveSiteRanking
 	'pi_activerank' => 'This new ranking only sums active sites. It has a reduced functionality at the moment, for example no correct highlighting, and no profile or other pages link here.',
 
@@ -771,7 +771,7 @@ Kind Regards,<br/>
 The WeChall Team<br/>
 ',
 	'msg_alert_mails_sent' => 'We have sent %s mails to the site admins.',
-	
+
 	# 5.13 Codinggeex
 	'draft' => 'Draft CGX#%s',
 	'vid' => 'Video',

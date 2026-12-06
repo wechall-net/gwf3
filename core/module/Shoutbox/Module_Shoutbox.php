@@ -35,13 +35,13 @@ final class Module_Shoutbox extends GWF_Module
 	public function cfgMaxPerDayUser() { return $this->getModuleVarInt('sb_maxdayu', 12); }
 	public function cfgMaxPerDayGuest() { return $this->getModuleVarInt('sb_maxdayg', 6); }
 	public function cfgEMailModeration() { return $this->getModuleVarBool('sb_email_moderation', '1'); }
-	
+
 	############
 	### HREF ###
 	############
 	public function hrefShout() { return $this->getMethodURL('Shout'); }
 	public function hrefHistory() { return $this->getMethodURL('History'); }
-	
+
 	#########################
 	### Static Inline Box ###
 	#########################
@@ -62,10 +62,10 @@ final class Module_Shoutbox extends GWF_Module
 			'msgs' => array_reverse(GDO::table('GWF_Shoutbox')->selectAll('*', '', 'shout_date DESC', array('shout_uid'), $this->cfgIPPBox(), 0, GDO::ARRAY_O)),
 			'captcha' => $this->getCaptcha(),
 		);
-		
+
 		return $this->templatePHP('box.php', $tVars);
 	}
-	
+
 	public function getCaptcha()
 	{
 		if (!$this->cfgCaptcha()) {
@@ -73,6 +73,6 @@ final class Module_Shoutbox extends GWF_Module
 		}
 		return GWF_Form::captcha();
 	}
-	
+
 }
 ?>

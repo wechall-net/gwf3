@@ -28,10 +28,10 @@ final class WC_ChallSolved extends GDO
 			'csolve_tries' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 //	public function isSolved() { return $this->getVar('csolve_date') !== NULL; }
 	public function hasVoted() { return $this->isOptionEnabled(self::VOTED); }
-	
+
 	##################
 	### Static Get ###
 	##################
@@ -44,7 +44,7 @@ final class WC_ChallSolved extends GDO
 	{
 		return self::table(__CLASS__)->countRows("csolve_uid=$userid AND csolve_date!=''");
 	}
-	
+
 	/**
 	 * Get the solved entry for this user/challenge. On first call we store the "1st_look_at" date.
 	 * @param unknown_type $userid
@@ -57,17 +57,17 @@ final class WC_ChallSolved extends GDO
 		{
 			return false;
 		}
-		
+
 		if (false === ($row = GDO::table(__CLASS__)->getRow($userid, $challid)))
 		{
 			return self::createSolvedRow($userid, $challid);
 		}
-		
+
 //		$row->increase('csolve_viewcount');
-		
+
 		return $row;
 	}
-	
+
 	public static function createSolvedRow($userid, $challid)
 	{
 		$back = new self(array(
@@ -99,7 +99,7 @@ final class WC_ChallSolved extends GDO
 		}
 		return $back;
 	}
-	
+
 	public static function hasSolved($userid, $challid)
 	{
 		if (false === ($row = self::getSolvedRow($userid, $challid))) {
@@ -107,8 +107,8 @@ final class WC_ChallSolved extends GDO
 		}
 		return $row->isSolved();
 	}
-	
-	
+
+
 	###################
 	### Convenience ###
 	###################
@@ -123,12 +123,12 @@ final class WC_ChallSolved extends GDO
 	{
 		return $this->getVar('csolve_cid');
 	}
-	
+
 	public function isSolved()
 	{
 		return $this->getVar('csolve_date') !== '';
 	}
-	
+
 	public function markSolved()
 	{
 		$now = GWF_Time::getDate(GWF_Date::LEN_SECOND);
@@ -137,12 +137,12 @@ final class WC_ChallSolved extends GDO
 			'csolve_time_taken' => $this->calcTimeTaken($now),
 		));
 	}
-	
+
 	public function calcTimeTaken($now)
 	{
 		return GWF_Time::getTimestamp($now) - GWF_Time::getTimestamp($this->getVar('csolve_1st_look'));
 	}
-	
+
 	#################
 	### Set Voted ###
 	#################
@@ -153,7 +153,7 @@ final class WC_ChallSolved extends GDO
 		}
 		return $row->saveOption(self::VOTED, $bool);
 	}
-	
+
 	public static function getChallsSolvedForUser(GWF_User $user)
 	{
 		$uid = $user->getID();

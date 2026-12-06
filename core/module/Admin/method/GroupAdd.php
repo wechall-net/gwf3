@@ -2,7 +2,7 @@
 final class Admin_GroupAdd extends GWF_Method
 {
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -13,7 +13,7 @@ final class Admin_GroupAdd extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		if (false !== Common::getPost('add')) {
@@ -21,17 +21,17 @@ final class Admin_GroupAdd extends GWF_Method
 		}
 		return $this->templateAdd();
 	}
-	
+
 	private function templateAdd()
 	{
 		$form = $this->getForm();
-		
+
 		$tVars = array(
 			'form' => $form->templateY($this->module->lang('ft_add_group')),
 		);
 		return $this->module->template('group_add.tpl', $tVars);
 	}
-	
+
 	private function getForm()
 	{
 		$data = array(
@@ -40,7 +40,7 @@ final class Admin_GroupAdd extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function validate_groupname(Module_Admin $m, $arg) { return GWF_Validator::validateClassname($m, 'groupname', $arg, 1, 24, true); }
 	private function onAdd()
 	{
@@ -48,7 +48,7 @@ final class Admin_GroupAdd extends GWF_Method
 		if (false !== ($err = $form->validate($this->module))) {
 			return $err.$this->templateAdd();
 		}
-		
+
 		$group = new GWF_Group(array(
 			'group_id' => 0,
 			'group_name' => $form->getVar('groupname'),
@@ -60,12 +60,12 @@ final class Admin_GroupAdd extends GWF_Method
 			'group_bid' => 0,
 			'group_date' => GWF_Time::getDate(GWF_Date::LEN_SECOND),
 		));
-		
+
 		if (false === ($group->insert()))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateAdd();
 		}
-		
+
 		return $this->module->message('msg_group_added');
 	}
 }

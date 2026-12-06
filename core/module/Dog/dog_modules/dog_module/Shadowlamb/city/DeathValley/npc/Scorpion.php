@@ -40,6 +40,6 @@ final class DeathValley_Scorpion extends SR_NPC
 // 	{
 // 		return array();
 // 	}
-	
+
 }
 ?>

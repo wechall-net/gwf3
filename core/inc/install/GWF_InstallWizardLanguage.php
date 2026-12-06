@@ -10,7 +10,7 @@ final class GWF_InstallWizardLanguage
 	{
 		return self::initB() ? true : GWF_Language::initEnglish();
 	}
-	
+
 	private static function initB()
 	{
 		if (!isset($_SERVER['HTTP_ACCEPT_LANGUAGE']))
@@ -24,11 +24,11 @@ final class GWF_InstallWizardLanguage
 		}
 		return GWF_Language::setCurrentLanguage($lang);
 	}
-	
+
 	private static function getByISO($iso)
 	{
 		require_once GWF_CORE_PATH.'inc/install/data/GWF_LanguageData.php';
-		
+
 		$i = 0;
 		foreach (GWF_LanguageData::getLanguages() as $lang)
 		{

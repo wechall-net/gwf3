@@ -26,7 +26,7 @@ final class GWF_GuestbookInstall
 		if (false !== ($gb = GWF_Guestbook::getByID(1))) {
 			return '';
 		}
-		
+
 		$gb = new GWF_Guestbook(array(
 			'gb_id' => 1,
 			'gb_uid' => 0,
@@ -35,12 +35,12 @@ final class GWF_GuestbookInstall
 			'gb_date' => GWF_Time::getDate(GWF_Date::LEN_SECOND),
 			'gb_options' => GWF_Guestbook::DEFAULT_OPTIONS,
 		));
-		
+
 		if (false === $gb->insert()) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		return '';
 	}
-	
+
 }

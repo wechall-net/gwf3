@@ -7,7 +7,7 @@ $lang = array(
 		'Puedes descargar la versión portable desde esta carpeta, nombre de archivo &quot;burningfox.zip&quot;.<br/>'.
 		'<br/>'.
 		'¡Buena Suerte!',
-		
+
 	'disc_title' => 'Renuncia',
 	'disclaimer' =>
 		'Firefox es una marca de Mozilla y &quot;Open Source&quot;<br/>'.PHP_EOL.

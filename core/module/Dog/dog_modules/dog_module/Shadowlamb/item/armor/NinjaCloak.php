@@ -16,6 +16,6 @@ final class Item_NinjaCloak extends SR_Armor
 			'farm' => 0.2,
 		);
 	}
-	
+
 }
 ?>

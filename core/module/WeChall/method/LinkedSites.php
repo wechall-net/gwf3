@@ -7,26 +7,26 @@
 final class WeChall_LinkedSites extends GWF_Method
 {
 	private $not_linked = array();
-	
+
 	public function isLoginRequired() { return true; }
-	
+
 	public function getHTAccess()
 	{
 		return 
 			'RewriteRule ^linked_sites$ index.php?mo=WeChall&me=LinkedSites'.PHP_EOL.
 			'RewriteRule ^link_site/(\d+)/[^/]+/to/(\d+)/as/([^/]+)/([^/]+)$ index.php?mo=WeChall&me=LinkedSites&site=$1&userid=$2&onsitename=$3&link=$4'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_Freeze.php';
 		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
-		
+
 		if (false !== ($token = Common::getGet('link')))
 		{
 			return $this->onLinkSiteAfterMailPre($token, (int)Common::getGet('site', 0));
 		}
-		
+
 		if (!(GWF_User::isLoggedIn()))
 		{
 			return GWF_HTML::err('ERR_LOGIN_REQUIRED');
@@ -51,7 +51,7 @@ final class WeChall_LinkedSites extends GWF_Method
 		{
 			return $this->onUnLinkSite($array).$this->templateSites();
 		}
-		
+
 		# Update
 		if (false !== ($array = Common::getPost('update')))
 		{
@@ -65,7 +65,7 @@ final class WeChall_LinkedSites extends GWF_Method
 		{
 			return $this->onQuickUpdate($siteid);
 		}
-		
+
 		return $this->templateSites();
 	}
 
@@ -75,16 +75,16 @@ final class WeChall_LinkedSites extends GWF_Method
 	public function templateSites()
 	{
 		$whitelist = array('site_name', 'site_challcount', 'regat_score', 'site_score', 'regat_solved', 'regat_lastdate', 'regat_onsitename', 'regat_challsolved');
-		
+
 		$form_link = $this->getFormLink();
 		$form_all = $this->getFormAll();
-		
+
 		$by = Common::getGet('by', 'site_name');
 		$dir = Common::getGet('dir', 'ASC');
 		$by = GDO::getWhitelistedByS($by, $whitelist, 'site_name');
 		$dir = GDO::getWhitelistedDirS($dir, 'ASC');
 		$orderby = "$by $dir";
-		
+
 		$tVars = array(
 			'form_link' => $form_link === false ? '' : $form_link->templateX($this->module->lang('ft_link_site')),
 			'action' => GWF_WEB_ROOT.'linked_sites',
@@ -95,7 +95,7 @@ final class WeChall_LinkedSites extends GWF_Method
 		);
 		return $this->module->templatePHP('linked_sites.php', $tVars);
 	}
-	
+
 	private function getLinkedSites($userid, $orderby)
 	{
 		return GDO::table('WC_RegAt')->selectAll('*', 'regat_uid='.$userid, $orderby, array('site'));
@@ -108,7 +108,7 @@ final class WeChall_LinkedSites extends GWF_Method
 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			return false;
 		}
-		
+
 		$user = GWF_Session::getUser();
 		$data = array(
 			'siteid' => array(GWF_Form::SELECT, $this->getSelectNotLinked($this->not_linked), $this->module->lang('th_site_name')),
@@ -118,7 +118,7 @@ final class WeChall_LinkedSites extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function getSelectNotLinked(array $sites, $name='siteid')
 	{
 		$data = array(array('0', WC_HTML::lang('th_sel_favsite')));
@@ -136,14 +136,14 @@ final class WeChall_LinkedSites extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	#################
 	### Link Site ###
 	#################
 	public function validate_siteid(Module_WeChall $m, $arg) { return WC_Site::validateSiteID($arg); }
 	public function validate_onsitename(Module_WeChall $m, $arg) { return false; }
 	public function validate_password_email(Module_WeChall $m, $arg) { return GWF_Validator::validateEMail($m, 'password_email', $arg); }
-	
+
 	/**
 	 * Link a site.
 	 * First we check if username/email exists on that site.
@@ -158,31 +158,31 @@ final class WeChall_LinkedSites extends GWF_Method
 		{
 			return $errors;
 		}
-		
+
 		$user = GWF_Session::getUser();
 		$onsitename = Common::getPostString('onsitename', '');
 		$onsitemail = Common::getPostString('password_email', '');
-		
+
 		if (false === ($site = WC_Site::getByID_Class(Common::getPost('siteid'))))
 		{
 			return $this->module->error('err_site');
 		}
-		
+
 		if (false !== WC_RegAt::getRegatRow(GWF_Session::getUserID(), $site->getID()))
 		{
 			return $this->module->error('err_already_linked', array($site->displayName()));
 		}
-		
+
 		if ( (!$site->isUp()) )
 		{
 			return $this->module->error('err_site_down', array($site->displayName()));
 		}
-		
+
 		if (WC_Freeze::isUserFrozenOnSite(GWF_Session::getUserID(), $site->getID()))
 		{
 			return $this->module->error('err_site_ban', array($site->displayName()));
 		}
-		
+
 		if ($site->isNoV1())
 		{
 			if (!$site->isValidWarboxLink($user, $onsitename))
@@ -190,8 +190,8 @@ final class WeChall_LinkedSites extends GWF_Method
 				return $this->module->error('err_warbox_nick');
 			}
 		}
-		
-		
+
+
 		if (false === ($site->isAccountValid($onsitename, $onsitemail)))
 		{
 			$key = $site->getVar('site_classname') === 'HTS' ? 'err_link_account_hts' : 'err_link_account';
@@ -208,7 +208,7 @@ final class WeChall_LinkedSites extends GWF_Method
 				return $this->module->error('err_onsitename_taken', array(htmlspecialchars($onsitename), $site->displayName(), $user->displayUsername()));
 			}
 		}
-		
+
 		if ($onsitemail !== $user->getValidMail() && (!$site->hasNoEmail()))
 		{
 			return $this->onLinkSiteMail($site, $user, $onsitename, $onsitemail);
@@ -218,13 +218,13 @@ final class WeChall_LinkedSites extends GWF_Method
 			return $this->onLinkSiteAfterMail($site, $user, $onsitename);
 		}
 	}
-	
+
 	private function onLinkSiteMail(WC_Site $site, GWF_User $user, $onsitename, $onsitemail)
 	{
 		$userid = $user->getID();
 		$link = Common::getAbsoluteURL(sprintf('link_site/%d/%s/to/%d/as/%s/%s', $site->getID(), $site->urlencode('site_name'), $userid, urlencode($onsitename), $site->getLinkToken($userid, $onsitename)));
 		$link = GWF_HTML::anchor($link, $link);
-		
+
 		$mail = new GWF_Mail();
 		$mail->setSender(GWF_BOT_EMAIL);
 		$mail->setReceiver($onsitemail);
@@ -240,27 +240,27 @@ final class WeChall_LinkedSites extends GWF_Method
 		{
 			return $this->module->error('err_site');
 		}
-		
+
 		if (false === ($user = GWF_User::getByID(Common::getGet('userid'))))
 		{
 			return GWF_HTML::err('ERR_UNKNOWN_USER');
 		}
-		
+
 		if (false !== WC_RegAt::getRegatRow($user->getID(), $site->getID()))
 		{
 			return $this->module->error('err_already_linked', array($site->displayName()));
 		}
-		
+
 		if (false === ($onsitename = Common::getGet('onsitename')))
 		{
 			return GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 		}
-		
+
 		if ($token !== $site->getLinkToken($user->getID(), $onsitename))
 		{
 			return $this->module->error('err_link_token');
 		}
-		
+
 		return $this->onLinkSiteAfterMail($site, $user, $onsitename);
 	}
 
@@ -270,19 +270,19 @@ final class WeChall_LinkedSites extends GWF_Method
 		{
 			return $this->module->error('err_site_ban', array($site->displayName()));
 		}
-		
+
 		if ($site->isUserLinked($user))
 		{
 			return $this->module->error('err_already_linked', array($site->displayName()));
 		}
-		
+
 		$siteid = $site->getVar('site_id');
 		$userid = $user->getVar('user_id');
-		
+
 		if (false !== WC_RegAt::getUserByOnsiteName($onsitename, $siteid)) {
 			return $this->module->error('err_already_linked2', array(GWF_HTML::display($onsitename), $site->displayName()));
 		}
-		
+
 		$options = 0;
 		$options |= $site->isDefaultHidden() ? WC_RegAt::HIDE_SITENAME : 0;
 		$regat = new WC_RegAt(array(
@@ -301,28 +301,28 @@ final class WeChall_LinkedSites extends GWF_Method
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		if (false === ($site->increase('site_linkcount', 1)))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$error = $site->onUpdateUser($user, true, true);
-		
+
 		if (false === ($regat2 = WC_RegAt::getRegatRow($userid, $siteid)))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		require_once GWF_CORE_PATH.'module/WeChall/WC_FirstLink.php';
 		if (false === WC_FirstLink::insertFirstLink($user, $site, $onsitename, $regat2->getOnsiteScore()))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return $error->display($this->module->lang('btn_linked_sites')).$this->module->message('msg_site_linked', array($site->displayName()));
 	}
-	
+
 	###################
 	### Hide / Show ###
 	###################
@@ -332,27 +332,27 @@ final class WeChall_LinkedSites extends GWF_Method
 		{
 			return '';
 		}
-		
+
 		foreach ($array as $siteid => $stub) { break; }
-		
+
 		if (false === ($site = WC_Site::getByID($siteid)))
 		{
 			return $this->module->error('err_site');
 		}
-		
+
 		if (false === ($regat = WC_RegAt::getRegatRow(GWF_Session::getUserID(), $siteid)))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		if (false === $regat->saveOption(WC_RegAt::HIDE_SITENAME, $status > 0))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_hide_sitename_'.$status, array($site->displayName()));
 	}
-	
+
 	##############
 	### Unlink ###
 	##############
@@ -366,50 +366,50 @@ final class WeChall_LinkedSites extends GWF_Method
 		{
 			return '';
 		}
-		
+
 		// TODO: Replace with appropriate PHP function
 		foreach ($array as $siteid => $stub)
 		{
 			break;
 		}
-		
+
 		if (false === ($site = WC_Site::getByID($siteid)))
 		{
 			return $this->module->error('err_site');
 		}
-		
+
 		$user = GWF_Session::getUser();
 		$userid = GWF_Session::getUserID();
 		$old_totalscore = $user->getVar('user_level');
-		
+
 		if (WC_Freeze::isUserFrozen($userid))
 		{
 			return $this->module->error('err_frozen');
 		}
-		
+
 		if (false === ($regat = WC_RegAt::getRegatRow($userid, $site->getID())))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		if (false === WC_RegAt::unlink($userid, $site->getID()))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$site->increase('site_linkcount', -1);
-		
+
 		WC_RegAt::calcTotalscores();# (GWF_Session::getUser());
-		
+
 		$user = GWF_User::getByID($userid);
 		$new_totalscore = $user->getVar('user_level');
-		
+
 		require_once GWF_CORE_PATH.'module/WeChall/WC_HistoryUser2.php';
 		WC_HistoryUser2::insertEntry($user, $site, 'unlink', 0, $regat->getOnsiteScore(), $new_totalscore-$old_totalscore);
-		
+
 		return $this->module->message('msg_site_unlinked', array($site->displayName()));
 	}
-	
+
 	##############
 	### Update ###
 	##############
@@ -421,7 +421,7 @@ final class WeChall_LinkedSites extends GWF_Method
 		}
 		return $this->onUpdateB($site, GWF_Session::getUser());
 	}
-	
+
 	private function onUpdate($array)
 	{
 		if (!is_array($array))
@@ -433,19 +433,19 @@ final class WeChall_LinkedSites extends GWF_Method
 		{
 			return $this->module->error('err_site');
 		}
-				
+
 		return $this->onUpdateB($site, GWF_Session::getUser());
 	}
-	
+
 	private function onUpdateB(WC_Site $site, GWF_User $user)
 	{
 		$back = $this->module->message('msg_updating', array($site->displayName()));
-		
+
 		$result = $site->onUpdateUser($user);
-		
+
 		return $back.$result->display('WeChall');
 	}
-	
+
 	private function onUpdateAll()
 	{
 		$form = $this->getFormAll();
@@ -453,19 +453,19 @@ final class WeChall_LinkedSites extends GWF_Method
 		{
 			return $error;
 		}
-		
+
 		set_time_limit(600);
-		
+
 		$user = GWF_Session::getUser();
 		$regats = WC_RegAt::getRegats(GWF_Session::getUserID());
-		
+
 		$back = '';
 		foreach ($regats as $regat)
 		{
 			$site = $regat->getSite();
 			$back .= $this->onUpdateB($site, $user);
 		}
-		
+
 		return $back;
 	}
 }

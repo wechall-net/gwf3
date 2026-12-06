@@ -2,7 +2,7 @@
 final class Helpdesk_CreateTicket extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -13,18 +13,18 @@ final class Helpdesk_CreateTicket extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		require_once GWF_CORE_PATH.'module/Helpdesk/GWF_HelpdeskTitle.php';
-		
+
 		if (false !== Common::getPost('create')) {
 			return $this->onCreate();
 		}
-		
+
 		return $this->templateCT();
 	}
-	
+
 	private function templateCT()
 	{
 		$form = $this->getForm();
@@ -33,7 +33,7 @@ final class Helpdesk_CreateTicket extends GWF_Method
 		);
 		return $this->module->template('new_ticket.tpl', $tVars);
 	}
-	
+
 	private function getForm()
 	{
 		$data = array(
@@ -46,22 +46,22 @@ final class Helpdesk_CreateTicket extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
     public function validate_title($m, $arg) { return GWF_HelpdeskTitle::validate_title($m, $arg); } 
     public function validate_other($m, $arg) { return false; }
     public function validate_message($m, $arg) { return $m->validate_message($arg); }
-	
+
 	private function onCreate()
 	{
 		$form = $this->getForm();
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error.$this->templateCT();
 		}
-		
+
 		$options = GWF_HelpdeskTicket::USER_READ;
 		$options |= isset($_POST['faq']) ? GWF_HelpdeskTicket::ALLOW_FAQ : 0;
 		$options |= isset($_POST['email']) ? GWF_HelpdeskTicket::EMAIL_ME : 0;
-		
+
 		$ticket = new GWF_HelpdeskTicket(array(
 			'hdt_id' => '0',
 			'hdt_uid' => GWF_Session::getUserID(),
@@ -77,7 +77,7 @@ final class Helpdesk_CreateTicket extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateCT();
 		}
 		$ticket->setVar('hdt_uid', GWF_Session::getUser());
-		
+
 		$message = new GWF_HelpdeskMsg(array(
 			'hdm_id' => '0',
 			'hdm_tid' => $ticket->getID(),
@@ -90,12 +90,12 @@ final class Helpdesk_CreateTicket extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateCT();
 		}
 		$message->setVar('hdm_uid', GWF_Session::getUser());
-		
+
 		$this->onMailTicket($ticket, $message);
-		
+
 		return $this->module->message('msg_created');
 	}
-	
+
 	private function onMailTicket(GWF_HelpdeskTicket $ticket, GWF_HelpdeskMsg $message)
 	{
 		$admin = GWF_Group::ADMIN;
@@ -109,7 +109,7 @@ final class Helpdesk_CreateTicket extends GWF_Method
 			}
 		}
 	}
-	
+
 	private function onMailTicketB(GWF_HelpdeskTicket $ticket, GWF_HelpdeskMsg $message, GWF_User $user)
 	{
 		if ('' === ($rec = $user->getValidMail())) {

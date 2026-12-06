@@ -10,11 +10,11 @@ $lang = array(
 		'Viel Erfolg!<br/>'.PHP_EOL,
 
 	'err_email' => 'Deine EMail ist ungültig.',
-		
+
 	'ft_reset' => 'Ein Reset Token anfordern',
 	'th_email' => 'Ihre EMail',
 	'btn_reset' => 'Zurücksetzen',
-		
+
 	'mail_subj' => 'TTR: Passwort zurücksetzen',
 	'mail_body' =>
 		'Sehr geehrter Nutzer,'.PHP_EOL.
@@ -23,9 +23,9 @@ $lang = array(
 		''.PHP_EOL.
 		'Applaus!'.PHP_EOL.
 		'Lamb3'.PHP_EOL,
-		
+
 	'msg_mail_sent' => 'Wir haben Ihnen wahrscheinlich eine EMail gesendet.',
-		
+
 	'msg_reset_own' => 'Juhu, Du hast irgendwie das Token für %s herausbekommen!',
 );
 ?>

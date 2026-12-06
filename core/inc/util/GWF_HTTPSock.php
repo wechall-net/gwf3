@@ -139,7 +139,7 @@ class GWF_HTTPSock {
 			if($parts['host'] != $this->host) {
 				$this->host = $parts['host'];
 				$this->clearCookies();
-	
+
 				$new_ip = gethostbyname($parts['host']);
 				if($new_ip != $this->ip) {
 					$reconnect = true;
@@ -220,7 +220,7 @@ class GWF_HTTPSock {
 				do {
 					$line = fgets($this->socket);
 				} while($line !== false && $line !== "\r\n");
-	
+
 				return $body;
 			}
 		} else {

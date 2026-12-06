@@ -8,7 +8,7 @@ final class WC_RegAt extends GDO
 	const HIDE_SITENAME = 0x01;
 	const LINKED = 0x02;
 	const UNRANKED = 0x04; # thx sabretooth
-	
+
 	###########
 	### GDO ###
 	###########
@@ -20,7 +20,7 @@ final class WC_RegAt extends GDO
 		return array(
 			'regat_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'regat_sid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			
+
 			'regat_onsitename' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, GDO::NOT_NULL, 63),
 			'regat_onsitescore' => array(GDO::UINT|GDO::INDEX, 0),
 
@@ -29,23 +29,23 @@ final class WC_RegAt extends GDO
 			'regat_options' => array(GDO::UINT|GDO::INDEX, 0),
 			'regat_lastdate' => array(GDO::DATE|GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'regat_linkdate' => array(GDO::DATE|GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_DAY),
-			
+
 			# Cache Scoring v4, these values have been dropped from WC3, or are completely new.
 			# The regat row replaces the langid_totalscore table now.
 			'regat_solved' => array(GDO::DECIMAL, 0, array(1,8)),
 			'regat_score' => array(GDO::UINT|GDO::INDEX, 0),
 			'regat_langid' => array(GDO::UINT|GDO::INDEX, 0),
 			'regat_tagbits' => array(GDO::UINT|GDO::INDEX, 0), # Query all overlapping tags very fast.
-			
+
 			# v4.2
 			'regat_onsiterank' => array(GDO::UINT|GDO::INDEX, 0),
-		
+
 		 	# v5.0
 		 	'site' => array(GDO::JOIN, NULL, array('WC_Site', 'regat_sid', 'site_id')), 
 			'user' => array(GDO::JOIN, NULL, array('GWF_User', 'regat_uid', 'user_id')), 
 		);
 	}
-	
+
 	#####################
 	### Static Getter ###
 	#####################
@@ -57,19 +57,19 @@ final class WC_RegAt extends GDO
 	{
 		return self::table(__CLASS__)->getRow($userid, $siteid);
 	}
-	
+
 	public static function getRegats($userid, $orderby='')
 	{
 		$userid = (int) $userid;
 		return self::table(__CLASS__)->selectObjects('*', "regat_uid=$userid", $orderby);
 	}
-	
+
 	public static function countRegats($userid)
 	{
 		$userid = (int) $userid;
 		return self::table(__CLASS__)->countRows("regat_uid=$userid");
 	}
-	
+
 	/**
 	 * Get a regat row by onsitename.
 	 * @param int $siteid
@@ -82,7 +82,7 @@ final class WC_RegAt extends GDO
 		$onsitename = GDO::escape($onsitename);
 		return self::table(__CLASS__)->selectFirstObject('*', "regat_sid=$siteid AND regat_onsitename='$onsitename'");
 	}
-	
+
 	/**
 	 * Get a user for a site by onsitename.
 	 * @param string $onsitename
@@ -99,7 +99,7 @@ final class WC_RegAt extends GDO
 		}
 		return GWF_User::getByID($userid);
 	}
-	
+
 	##############
 	### Unlink ###
 	##############
@@ -109,13 +109,13 @@ final class WC_RegAt extends GDO
 		$siteid = (int) $siteid;
 		return GDO::table(__CLASS__)->deleteWhere("regat_uid=$userid AND regat_sid=$siteid");
 	}
-	
+
 	public static function unlinkAll($userid)
 	{
 		$userid = (int) $userid;
 		return GDO::table(__CLASS__)->deleteWhere("regat_uid=$userid");
 	}
-	
+
 	###################
 	### Convenience ###
 	###################
@@ -131,7 +131,7 @@ final class WC_RegAt extends GDO
 	 * @return WC_Site
 	 */
 	public function getSite() { return WC_Site::getByID($this->getVar('regat_sid')); }
-	
+
 	###############
 	### Scoring ###
 	###############
@@ -146,12 +146,12 @@ final class WC_RegAt extends GDO
 		$joinbox = "JOIN $warbox ON wf_wbid = wb_id";
 		$joinflag = "JOIN $warflag ON wf_id = wf_wfid";
 		$subquery = "SELECT SUM(wf_score) FROM $warflags $joinflag $joinbox  WHERE wf_uid=regat_uid AND wb_sid=$siteid AND wf_solved_at IS NOT NULL";
-		
+
 		if (false === $regats->update("regat_onsitescore = ($subquery)", "regat_sid=$siteid"))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 	}
 	/**
 	 * Recalculate all scores for one site.
@@ -164,15 +164,15 @@ final class WC_RegAt extends GDO
 		$siteid = $site->getVar('site_id');
 		$maxscore = $site->getVar('site_maxscore');
 		$sitescore = $site->getVar('site_score');
-		
+
 		if (!$maxscore)
 		{
 			return GWF_HTML::error($site->displayName(), "Scores cannot be caclulated due to a zero maxscore");
 		}
-		
+
 		# Clamp to max
 // 		$regats->update("regat_onsitescore={$maxscore}", "regat_onsitescore>{$maxscore} and regat_sid={$siteid}");
-		
+
 		if ($site->isLinear())
 		{
 			if ($site->isNoV1())
@@ -203,10 +203,10 @@ final class WC_RegAt extends GDO
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
-		
+
 		return false;
 	}
-	
+
 	/**
 	 * Calcs the shared rank. Multiple users can share one rank in theory.
 	 * @param GWF_User $user
@@ -217,7 +217,7 @@ final class WC_RegAt extends GDO
 		$score = $user->getInt('user_level');
 		return $user->countRows("user_level>$score AND user_options&0x10000000=0") + 1;
 	}
-	
+
 	/**
 	 * Calcs the exact rank. taking into account how many users with same rank are above him.
 	 * @param GWF_User $user
@@ -231,7 +231,7 @@ final class WC_RegAt extends GDO
 		$rank += $user->countRows("user_level=$score AND user_id<$uid AND user_options&0x10000000=0");
 		return $rank;
 	}
-	
+
 	public static function calcExactSiteRank(GWF_User $user, $siteid)
 	{
 		$userid = $user->getVar('user_id');
@@ -243,8 +243,8 @@ final class WC_RegAt extends GDO
 		}
 		return $table->countRows("(regat_options&4=0) AND (regat_sid=$siteid ) AND ( (regat_solved>$myscore) OR (regat_solved=$myscore AND regat_uid<$userid) )") + 1;
 	}
-	
-	
+
+
 	/**
 	 * Calcs the shared country rank. Multiple users can share one rank in theory. Return -1 on no country.
 	 * @param GWF_User $user
@@ -260,7 +260,7 @@ final class WC_RegAt extends GDO
 		$score = $user->getVar('user_level');
 		return $user->countRows("user_options&0x10000000=0 AND user_options&$deleted=0 AND user_level>$score AND user_countryid=$cid") + 1;
 	}
-	
+
 	public static function calcExactCountryRank(GWF_User $user)
 	{
 		if ('0' === ($cid = $user->getVar('user_countryid')))
@@ -274,13 +274,13 @@ final class WC_RegAt extends GDO
 		$rank += $user->countRows("user_options&0x10000000=0 AND user_options&$deleted=0 AND user_level=$score AND user_countryid=$cid AND user_id<$uid");
 		return $rank;
 	}
-	
+
 	public static function calcTotalscores()
 	{
 		$regat = GWF_TABLE_PREFIX.'wc_regat';
 		return GDO::table('GWF_User')->update("user_level=(SELECT IFNULL(SUM(regat_score), 0) FROM $regat WHERE regat_uid=user_id)");
 	}
-	
+
 	public static function fixPercent(WC_Site $site)
 	{
 		return true;
@@ -292,7 +292,7 @@ final class WC_RegAt extends GDO
 		}
 		return true;
 	}
-	
+
 	public static function fixAllPercents()
 	{
 		$sites = WC_Site::getSites();
@@ -305,7 +305,7 @@ final class WC_RegAt extends GDO
 		}
 		return true;
 	}
-	
+
 	###############
 	### Display ###
 	###############
@@ -313,7 +313,7 @@ final class WC_RegAt extends GDO
 	{
 		return sprintf('%.02f%%', $this->getPercent($maxscore));
 	}
-	
+
 	public function getPercent($maxscore)
 	{
 		if ($maxscore <= 0) {
@@ -334,22 +334,22 @@ final class WC_RegAt extends GDO
 		}
 		return $this->display('regat_onsitename');
 	}
-	
+
 	public function displayOnsiteProfileLink(WC_Site $site)
 	{
 		if ($this->isOnsitenameHidden()) {
 			return '['.GWF_HTML::lang('unknown').']';
 		}
-		
+
 		$onsitename = $this->getVar('regat_onsitename');
 		if (!$site->hasProfileURL()) {
 			return $onsitename;
 		}
-		
+
 		$url = $site->getProfileURL($onsitename);
 		return GWF_HTML::anchor($url, $onsitename);
 	}
-	
+
 	#####################
 	### Site Tag Bits ###
 	#####################
@@ -365,8 +365,8 @@ final class WC_RegAt extends GDO
 		$siteid = $site->getID();
 		return self::table(__CLASS__)->update("regat_tagbits=$bits", "regat_sid=$siteid");
 	}
-	
-	
+
+
 	###################
 	### Get By Rank ###
 	###################
@@ -384,7 +384,7 @@ final class WC_RegAt extends GDO
 			return false;
 		}
 	}
-	
+
 	/**
 	 * Get a user for an exact site rank.
 	 * @param int $siteid
@@ -394,11 +394,11 @@ final class WC_RegAt extends GDO
 	public static function getUserBySiteRank($siteid, $rank)
 	{
 		$siteid = (int)$siteid;
-		
+
 		if (0 >= ($rank = (int)$rank)) {
 			return false;
 		}
-		
+
 		$table = GDO::table('WC_RegAt');
 		if (false === ($regats = $table->selectObjects('*', "regat_sid=$siteid AND regat_options&4=0", 'regat_solved DESC, regat_uid ASC', 1, $rank-1))) {
 			return false;

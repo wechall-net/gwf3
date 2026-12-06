@@ -10,13 +10,13 @@ final class DOGMOD_PG extends Dog_Module
 	const CAPS_LOCK = false;
 	const CAPS_LOCK_RATIO = 0.80;
 	const CAPS_MINLEN = 10;
-	
+
 	const HIGHLIGHT = true;
 	const HIGHLIGHT_MAX = 5;
-	
+
 	const BAN_COUNT = 5;
 	const BAN_TIMEOUT = 86400;
-	
+
 	public function onInstall() { GDO::table('Dog_PG')->createTable(); }
 	public function onNotice(Dog_Server $server, Dog_User $user, $from, $origin, $message) { $this->onPG($server, $user, $from, $origin, $message); }
 	public function onPrivmsg(Dog_Server $server, Dog_User $user, $from, $origin, $message) { $this->onPG($server, $user, $from, $origin, $message); }
@@ -26,13 +26,13 @@ final class DOGMOD_PG extends Dog_Module
 		if ($user->isBot()) {
 			return;
 		}
-		
+
 		if (false === ($channel = $server->getChannel($origin)))
 		{
 //			echo "Unknown channel: $origin\n";
 			return;
 		}
-		
+
 		if (self::CAPS_LOCK === true)
 		{
 			$this->onCapslockFlood($server, $channel, $user, $message);
@@ -42,7 +42,7 @@ final class DOGMOD_PG extends Dog_Module
 			$this->onHighlightFlood($server, $channel, $user, $message);
 		}
 	}
-	
+
 	private function kick(Dog_Server $server, Dog_Channel $channel, Dog_User $user, $message)
 	{
 		Dog_PG::onKick($server, $channel, $user, $message);
@@ -52,11 +52,11 @@ final class DOGMOD_PG extends Dog_Module
 	{
 		$count = 0;
 		$nicknames = preg_split('/ +/', $message);
-		
+
 		$users = array_keys($channel->getUsers());
-		
+
 		$nicknames = array_unique(array_map('strtolower', $nicknames));
-		
+
 		foreach ($nicknames as $nickname)
 		{
 //			echo "checking '$nickname'\n";
@@ -68,9 +68,9 @@ final class DOGMOD_PG extends Dog_Module
 				}
 			}
 		}
-		
+
 //		echo "PGCOUNT: $count\n";
-		
+
 		if ($count >= self::HIGHLIGHT_MAX) {
 			$this->kick($server, $channel, $user, "Do not mass-highlight!");
 		}
@@ -82,7 +82,7 @@ final class DOGMOD_PG extends Dog_Module
 		{
 			return;
 		}
-		
+
 		$lower = 0;
 		$upper = 0;
 		$total = 0;
@@ -104,7 +104,7 @@ final class DOGMOD_PG extends Dog_Module
 			}
 			$total++;
 		}
-		
+
 		$ratio = $upper / $total;
 		if ($ratio >= self::CAPS_LOCK_RATIO)
 		{

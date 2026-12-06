@@ -96,16 +96,16 @@ final class GWF_FormValidator
 			{
 				case GWF_Form::VALIDATOR:
 					break;
-		
+
 				case GWF_Form::SELECT_A:
 					unset($check_sent[$key]);
 					break;
-	
+
 				case GWF_Form::TIME:
 					$check_need[] = $key.'h';
 					$check_need[] = $key.'i';
 					break;
-		
+
 				case GWF_Form::DATE:
 				case GWF_Form::DATE_FUTURE:
 					switch ($data[4])
@@ -120,7 +120,7 @@ final class GWF_FormValidator
 						default: die('Date field is invalid in form!');
 					}
 					break;
-		
+
 				case GWF_Form::SUBMITS:
 				case GWF_Form::SUBMIT_IMGS:
 						foreach (array_keys($data[1]) as $key)
@@ -132,14 +132,14 @@ final class GWF_FormValidator
 
 						}
 					break;
-		
+
 				case GWF_Form::FILE:
 					if (false === GWF_Upload::getFile($key))
 					{
 						$check_need[] = $key;
 					}
 					break;
-		
+
 				case GWF_Form::INT:
 				case GWF_Form::STRING:
 					if (Common::endsWith($key, ']'))
@@ -151,7 +151,7 @@ final class GWF_FormValidator
 						}
 						break;
 					}
-		
+
 				default:
 					$check_need[] = $key;
 					break;

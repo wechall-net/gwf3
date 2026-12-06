@@ -14,12 +14,12 @@ final class DOGMOD_Quote extends Dog_Module
 			'rand_quote_t' => 'c,x,i,0' # channel admin int timestamp (by script)
 		);
 	}
-	
+
 	public function onInitTimers()
 	{
 		Dog_Timer::addTimer(array($this, 'randomQuote'), NULL, 60);
 	}
-	
+
 	public function randomQuote()
 	{
 		foreach (Dog::getServers() as $server)
@@ -28,13 +28,13 @@ final class DOGMOD_Quote extends Dog_Module
 			foreach ($server->getChannels() as $channel)
 			{
 				$channel instanceof Dog_Channel;
-				
+
 				if (  (!$this->isEnabled($server, $channel))
 					||(($minutes = $this->getConfig('rand_quote', 'c')) <= 0) )
 				{
 					continue;
 				}
-				
+
 				$now = time();
 				$seconds = $minutes * 60;
 				$last = (int)$this->getConfig('rand_quote_t', 'c');
@@ -47,13 +47,13 @@ final class DOGMOD_Quote extends Dog_Module
 			}
 		}
 	}
-	
+
 	private function randomQuoteChannel(Dog_Channel $channel)
 	{
 		$message = $this->lang('random_quote', array($this->onDisplay()));
 		$channel->sendPRIVMSG($message);
 	}
-	
+
 	public function on_quote_Pb() { Dog::reply($this->onDisplay($this->msgarg())); }
 	private function onDisplay($message='')
 	{
@@ -61,27 +61,27 @@ final class DOGMOD_Quote extends Dog_Module
 		{
 			return $this->displayQuote(Dog_Quote::getRandomID());
 		}
-		
+
 		if (Common::isNumeric($message))
 		{
 			return $this->displayQuote(intval($message));
 		}
-		
+
 		$ids = Dog_Quote::searchQuotes($message);
 		if (count($ids) === 0)
 		{
 			return sprintf('No quote found with search term "%s"', $message);
 		}
-		
+
 		if (count($ids) === 1)
 		{
 			return $this->displayQuote($ids[0]);
 		}
-		
-		
+
+
 		return sprintf('Matching IDs: %s.', implode(', ', $ids));
 	}
-	
+
 	private function displayQuote($id)
 	{
 		if (false === ($quote = Dog_Quote::getByID($id)))
@@ -99,12 +99,12 @@ final class DOGMOD_Quote extends Dog_Module
 		{
 			return $this->showHelp('+quote');
 		}
-		
+
 		if (false === ($quote = Dog_Quote::insertQuote($username, $message)))
 		{
 			return 'Database Error.';
 		}
-		
+
 		return sprintf('Quote has been added (ID:%d)', $quote->getID());
 	}
 
@@ -133,14 +133,14 @@ final class DOGMOD_Quote extends Dog_Module
 		{
 			return sprintf('Quote with ID(%d) not found.', $id);
 		}
-		
+
 		if (false === $quote->increase('quot_rating', $vote))
 		{
 			return 'Database Error.';
 		}
-		
+
 		GWF_Counter::increaseCount('dog_quotevotes', 1);
-		
+
 		return 'Vote registered.';
 	}
 

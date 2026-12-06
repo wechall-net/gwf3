@@ -3,29 +3,29 @@
 final class PM_Edit extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^pm/edit/(\d+)/? index.php?mo=PM&me=Edit&pmid=$1'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if (false !== ($error = $this->sanitize())) {
 			return $error;
 		}
-		
+
 		if (false !== Common::getPost('edit')) {
 			return $this->onEdit();
 		}
-		
+
 		if (false !== Common::getPost('preview')) {
 			return $this->onPreview();
 		}
-		
+
 		return $this->templateEdit();
 	}
-	
+
 	/**
 	 * @var GWF_PM
 	 */
@@ -44,7 +44,7 @@ final class PM_Edit extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function getForm()
 	{
 		$buttons = array(
@@ -68,7 +68,7 @@ final class PM_Edit extends GWF_Method
 		);
 		return $this->module->template('edit.tpl', $tVars);
 	}
-	
+
 	private function onPreview()
 	{
 		$form = $this->getForm();
@@ -76,7 +76,7 @@ final class PM_Edit extends GWF_Method
 		$preview = $this->templatePreview($form);
 		return $errors.$this->templateEdit($preview);
 	}
-	
+
 	private function templatePreview(GWF_Form $form)
 	{
 		$tVars = array(
@@ -94,26 +94,26 @@ final class PM_Edit extends GWF_Method
 		if (false !== ($errors = $form->validate($this->module))) {
 			return $errors.$this->templateEdit();
 		}
-		
+
 		$data = array(
 			'pm_title' => $form->getVar('title'),
 			'pm_message' => $form->getVar('message'),
 		);
-		
-		
+
+
 		if (false === $this->pm->saveVars($data)) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		if (false !== ($pm2 = $this->pm->getOtherPM())) {
 			if (false === ($pm2->saveVars($data))) {
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			}
 		}
-		
+
 		return $this->module->message('msg_edited').$this->module->requestMethodB('Overview');
 	}
-	
+
 	public function validate_title(Module_PM $module, $arg) { return $this->module->validate_title($arg); }
 	public function validate_message(Module_PM $module, $arg) { return $this->module->validate_message($arg); }
 }

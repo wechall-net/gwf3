@@ -3,7 +3,7 @@ $dirname = $home.'/level/4';
 if (!Common::isDir($dirname))
 {
 	GWF_File::removeDir($dirname);
-	
+
 	$dirname2 = "/root/kwd";
 	@mkdir($dirname2, 0700, true);
 	@chmod($dirname2, 0700);

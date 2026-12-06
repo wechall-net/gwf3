@@ -13,7 +13,7 @@ $lang = array(
 	'pi_history' => GWF_SITENAME.' Chat History',
 	'mt_history' => GWF_SITENAME.', Chat, Javascript, Realtime, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
 	'md_history' => 'Chat History',
-	
+
 	# Buttons
 	'btn_history' => 'Show History',
 
@@ -28,7 +28,7 @@ $lang = array(
 	'err_nick_syntax' => 'Your chosen nickname is invalid.', # we could be more verbose
 	'err_nick_taken' => 'Your chosen nickname is already in use.',
 	'err_nick_tamper' => 'You cannot change your guest nickname on your own',
-	
+
 	# Messages
 	'msg_posted' => 'Your message has been sent.',
 

@@ -7,14 +7,14 @@ final class Usergroups_Accept extends GWF_Method
 		if (false !== ($token = Common::getGet('token'))) {
 			$back = $this->acceptByToken($token);
 		}
-		
+
 		if (!GWF_User::isLoggedIn()) {
 			return GWF_HTML::err('ERR_LOGIN_REQUIRED');
 		}
-		
+
 		return $back;
 	}
-	
+
 	private function acceptByToken($token)
 	{
 		$uid = (int) Common::getGet('uid');
@@ -31,14 +31,14 @@ final class Usergroups_Accept extends GWF_Method
 		if ($token !== $request->getHashcode()) {
 			return GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__));
 		}
-		
+
 		if (false === GWF_UserGroup::addToGroup($uid, $gid))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_joined', array($group->getName()));
-		
+
 	}
 }
 

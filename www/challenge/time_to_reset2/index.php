@@ -54,7 +54,7 @@ function ttr2_submit(WC_Challenge $chall)
 	{
 		return;
 	}
-	
+
 	$sessid = GWF_Session::getSessSID();
 
 	# First check all "custom" solutions
@@ -67,7 +67,7 @@ function ttr2_submit(WC_Challenge $chall)
 			return;
 		}
 	}
-	
+
 	# Now lets check "THE" solution
 	$solution = TTR2_Tokens::getSolution($sessid);
 	$chall->setSolution($solution['ttr_token']);

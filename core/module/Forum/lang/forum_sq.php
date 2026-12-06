@@ -223,7 +223,7 @@ $lang = array(
 		PHP_EOL.
 		'I juaji sinqerisht,'.PHP_EOL.
 		''.GWF_SITENAME.' Teami'.PHP_EOL,
-		
+
 	'submail_body_part' =>  # that`s the %s above
 		'Nga: %s'.PHP_EOL.
 		'Titull: %s'.PHP_EOL.
@@ -232,7 +232,7 @@ $lang = array(
 		PHP_EOL.
 		'<hr/>'.PHP_EOL.
 		PHP_EOL,
-		
+
 	# v2.01 (last seen)
 	'last_seen' => 'E fundit shihet në: %s',
 
@@ -254,7 +254,7 @@ $lang = array(
 	'th_thread_pollid' => 'Anketa juaj',
 	'pi_poll_add' => 'Këtu ju mund të caktoni të subjektit të tyre, një studim, ose të krijoni një anketë e re.<br/>Pasi që ata kanë krijuar një sondazh, ju mund të caktoni tyre këtu.',
 	'sel_poll' => 'Zgjidh një sondazh',
-		
+
 	# v2.05 (refinish)
 	'th_hidden' => 'Fshehur?',
 	'th_thread_viewcount' => 'Pamje',
@@ -264,15 +264,15 @@ $lang = array(
 	'th_guest_view' => 'Për rezultatin e dukshme?',
 	'pt_history' => 'tema të vjetra në këtë forum - Faqe %s / %s',
 	'btn_unread' => 'Temat e reja',
-		
+
 	# v2.06 (Admin Area)
 	'th_approve' => 'Tregoj',
 	'th_delete' => 'Fshij',
-		
+
 	# v2.07 rerefinish
 	'btn_pm' => 'PN',
 	'permalink' => 'Lidhje',
-		
+
 	# v2.08 (attachment)
 	'cfg_postcount' => 'Mesazh akuzë',
 	'msg_attach_added' => 'Shtojcën juaj është ngarkuar. <a href="%s">Kliko këtu për tu kthyer në zurückzugelangen tyre mesazh.</a>',
@@ -299,11 +299,11 @@ $lang = array(
 	'lang_root_descr' => 'Bordet Jo-Anglisht',
 	'md_board' => GWF_SITENAME.' Forum. %s',
 	'mt_board' => GWF_SITENAME.', Forum, Mysafir Lajme, Alternativ, Forum, Program',
-		
+
 	# v2.10 subscribers
 	'subscribers' => '%s janë regjistruar në këtë temë dhe të marrin mesazhe email me një mesazh të ri.',
 	'th_hide_subscr' => 'Abonimet fshih?',
-		
+
 	# v2.11 fixes11
 	'txt_lastpost' => 'Postimi i fundit',
 	'err_thank_self' => 'Ju nuk mund të vlerësojmë kontributet e tyre.',
@@ -312,7 +312,7 @@ $lang = array(
 	# v3.00 fixes 12
 	'info_hidden_attach_guest' => 'You need to login to see an attachment.',
 	'msg_cleanup' => 'I have deleted %s threads and %s posts that have been in moderation.',
-		
+
 	# v1.05 (subscriptions)
 	'submode' => 'Your global subscription mode is set to: &quot;%s&quot;.',
 	'submode_all' => 'The whole board',

@@ -11,11 +11,11 @@ final class GWF_LoginCleared extends GDO
 			'lc_ip' => GWF_IP6::gdoDefine(GWF_IP_EXACT, GDO::NOT_NULL),
 		);
 	}
-	
+
 	public function displayIP() { return GWF_IP6::displayIP($this->getVar('lc_ip'), GWF_IP_EXACT); }
 	public function displayHost() { return gethostbyaddr($this->displayIP()); }
 	public function displayDate() { return GWF_Time::displayDate($this->getVar('lc_date')); }
-	
+
 	public static function updateCleared($userid)
 	{
 		return self::table(__CLASS__)->insertAssoc(array(
@@ -24,7 +24,7 @@ final class GWF_LoginCleared extends GDO
 			'lc_ip' => GWF_IP6::getIP(GWF_IP_EXACT),
 		), true);
 	}
-	
+
 	public static function getCleared($userid)
 	{
 		$userid = (int) $userid;

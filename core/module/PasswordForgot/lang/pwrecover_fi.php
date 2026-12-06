@@ -12,7 +12,7 @@ $lang = array(
 
 	'pt_request' => 'Pyydä uutta salasanaa',
 	'pt_change' => 'Vaihda salasanaasi',
-	
+
 	'info_request' => 'Täällä voit pyytää tunnuksellesi uutta salasanaa.<br/>Anna vain käyttäjätunnuksesi <b>tai</b> tai sähköpostiosoitteesi, ja me lähetämme sähköpostiisi lisäohjeita.',
 	'info_change' => 'Voit nyt antaa uuden salasanan tunnuksellesi %s.',
 

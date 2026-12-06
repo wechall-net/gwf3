@@ -2,47 +2,47 @@
 final class WeChall_Admin extends GWF_Method
 {
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function execute()
 	{
 		if (Common::getGet('recalc') === 'all') {
 			return $this->onRecalcEverything();
 		}
-		
+
 		if (false !== Common::getGet('fix_challs')) {
 			return $this->onFixChalls();
 		}
 		if (false !== Common::getGet('fix_irc')) {
 			return $this->onFixIRC();
 		}
-		
+
 		if (false !== Common::getGet('chall_cache')) {
 			return $this->onCacheChallTags();
 		}
-		
+
 		if (false !== Common::getGet('sitetags')) {
 			return $this->onCacheSiteTags();
 		}
-		
+
 		if (false !== Common::getGet('remote_update')) {
 			return $this->templateRemoteUpdate();
 		}
-		
+
 		if (false !== Common::getPost('remote_update')) {
 			return $this->onRemoteUpdate();
 		}
-		
+
 		if (false !== Common::getPost('hardlink')) {
 			return $this->onHardlink().$this->templateAdmin();
 		}
-		
+
 		if (false !== Common::getGet('condense_graphs')) {
 			return $this->onCondenseGraphs().$this->templateAdmin();
 		}
-		
+
 		return $this->templateAdmin();
 	}
-	
+
 	private function templateAdmin()
 	{
 		$formHardlink = $this->formHardlink();
@@ -62,14 +62,14 @@ final class WeChall_Admin extends GWF_Method
 		);
 		return $this->module->templatePHP('admin.php', $tVars);
 	}
-	
+
 	private function onCacheChallTags()
 	{
 		$this->module->cacheChallTags();
 		return $this->module->message('msg_cached_ctags').
 		$this->templateAdmin();
 	}
-	
+
 	private function onCacheSiteTags()
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteCats.php';
@@ -77,7 +77,7 @@ final class WeChall_Admin extends GWF_Method
 		$this->fixFavCats();
 		return $this->templateAdmin();
 	}
-	
+
 	private function fixFavCats()
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_FavCats.php';
@@ -86,30 +86,30 @@ final class WeChall_Admin extends GWF_Method
 		if (false === $table->deleteWhere("IF((SELECT 1 FROM $cats WHERE sitecat_name=wcfc_cat LIMIT 1), 0, 1)")) {
 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$num_deleted = $table->affectedRows();
 		echo GWF_HTML::message('WC', sprintf('Deleted %d invalid favcat links!', $num_deleted));
 	}
-	
+
 	private function onRecalcEverything()
 	{
 		set_time_limit(600); # 10 minutes should be enough
 		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
-		
+
 		$wc = Module_WeChall::instance();
 		$wc->includeClass('WC_Warflag');
 		$wc->includeClass('WC_Warflags');
-		
+
 		foreach (WC_Warbox::getAllBoxes() as $box)
 		{
 			$box instanceof WC_Warbox;
 			$box->recalcPlayersAndScore();
 			$box->recalcChallcounts();
 		}
-		
+
 		WC_Site::recalcAllSites();
 		WC_RegAt::calcTotalscores();
-		
+
 		return $this->templateAdmin();
 	}
 
@@ -117,13 +117,13 @@ final class WeChall_Admin extends GWF_Method
 	{
 		$table = GDO::table('WC_Challenge');
 		$solved = GWF_TABLE_PREFIX.'wc_chall_solved';
-		
+
 		if (false === ($challs = $table->selectObjects('*')))
 //		if (false === ($challs = $table->selectAll()))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateAdmin();
 		}
-		
+
 		foreach ($challs as $chall)
 		{
 			$chall instanceof WC_Challenge;
@@ -135,14 +135,14 @@ final class WeChall_Admin extends GWF_Method
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateAdmin();
 			}
 		}
-		
+
 		if (false === $table->update("chall_solvecount=(SELECT COUNT(*) FROM $solved WHERE csolve_cid=chall_id AND csolve_date!='')")) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateAdmin();
 		}
-		
+
 		return $this->templateAdmin();
 	}
-	
+
 	private function fixComma($s)
 	{
 		$s = preg_replace('/[: ]/', ',', $s);
@@ -150,7 +150,7 @@ final class WeChall_Admin extends GWF_Method
 		$s = preg_replace('/[,]{2,}/', ',', $s);
 		return ",$s,";
 	}
-	
+
 	private function onFixIRC()
 	{
 		if (false === ($sites = GDO::table('WC_Site')->selectObjects())) {
@@ -163,7 +163,7 @@ final class WeChall_Admin extends GWF_Method
 		}
 		return $this->templateAdmin();
 	}
-	
+
 	private function fixIRC($url)
 	{
 		if ($url === '') {
@@ -174,7 +174,7 @@ final class WeChall_Admin extends GWF_Method
 		}
 		return 'irc://'.$url;
 	}
-	
+
 	################
 	### Hardlink ###
 	################
@@ -207,7 +207,7 @@ final class WeChall_Admin extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	public function validate_site(Module_WeChall $module, $arg)
 	{
 		if (false === ($this->site = WC_Site::getByID($arg)))
@@ -243,13 +243,13 @@ final class WeChall_Admin extends GWF_Method
 			return $error;
 		}
 		$onsitename = Common::getPost('onsitename');
-		
+
 		$site = $this->site;
 		$user = $this->user;
-		
+
 		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
 		require_once GWF_CORE_PATH.'module/WeChall/WC_Freeze.php';
-		
+
 		if (false !== WC_RegAt::getRegatRow($user->getID(), $site->getID())) {
 			return $this->module->error('err_already_linked', array($site->displayName()));
 		}
@@ -264,7 +264,7 @@ final class WeChall_Admin extends GWF_Method
 				return $this->module->error('err_onsitename_taken', array(htmlspecialchars($onsitename), $site->displayName(), $user->displayUsername()));
 			}
 		}
-		
+
 		$entry = new WC_RegAt(array(
 			'regat_uid' => $user->getID(),
 			'regat_sid' => $site->getID(),
@@ -281,20 +281,20 @@ final class WeChall_Admin extends GWF_Method
 			'regat_onsiterank' => 0,
 			'regat_challsolved' => 0,
 		));
-		
+
 		if (false === $entry->insert()) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		if (0 < ($percent = $form->getVar('percent')))
 		{
 			$new_score = round($site->getOnsiteScore() * $percent / 100);
 			$site->onUpdateUserB($user, $entry, $new_score, true, true);
 		}
-		
+
 		return $this->module->message('msg_hardlinked', array($user->displayUsername(), $site->displayName(), GWF_HTML::display($onsitename)));
 	}
-	
+
 	private function onCondenseGraphs()
 	{
 		$this->module->includeClass('WC_GraphCondenser');

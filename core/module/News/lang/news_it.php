@@ -1,7 +1,7 @@
 <?php
 
 $lang = array(
-	
+
 	# Messages
 	'msg_news_added' => 'La novità è stata aggiunta con successo.',
 	'msg_translated' => 'Ha tradotto la notizia \'%s\' in %s. Complimenti.',
@@ -80,7 +80,7 @@ $lang = array(
 	'type_none' => 'Scegli formato',
 	'type_text' => 'Testo semplice',
 	'type_html' => 'HTML semplice',
-		
+
 	# Sign
 	'sign_title' => 'Iscriviti alla Newsletter',
 	'sign_info_login' => 'Non è attualmente connesso, per cui non possiamo verificare se è già iscritto alla Newsletter.',
@@ -90,7 +90,7 @@ $lang = array(
 	'ft_sign' => 'Iscrivi alla Newsletter',
 	'btn_sign' => 'Iscrivi alla Newsletter',
 	'btn_unsign' => 'Rimuovi dalla Newsletter',
-		
+
 	# Edit
 	'ft_edit' => 'Modifica novità (in %s)',
 	'btn_edit' => 'Modifica',
@@ -103,7 +103,7 @@ $lang = array(
 	'ft_add' => 'Aggiungi novità',
 	'btn_add' => 'Aggiungi novità',
 	'btn_preview' => 'Anteprima (!)',
-		
+
 	# Admin Config
 	'cfg_newsletter_guests' => 'Permetti iscrizione alla Newsletter ad utenti non registrati',
 	'cfg_news_per_adminpage' => 'Novità Pagina Admin',
@@ -112,10 +112,10 @@ $lang = array(
 	'cfg_newsletter_mail' => 'Mittente E-Mail Newsletter',
 	'cfg_newsletter_sleep' => 'Attenti N ms dopo invio E-Mail',
 	'cfg_news_per_feed' => 'Novità per Pagina Feed',
-	
+
 	# RSS2 Feed
 	'rss_title' => 'News Feed di'.GWF_SITENAME,
-		
+
 	# V2.03 (News + Forum)
 	'cfg_news_in_forum' => 'Pubblica novità nel forum',
 	'board_lang_descr' => 'Novità in %s',
@@ -123,11 +123,11 @@ $lang = array(
 	'th_hidden' => 'Nascosto',
 	'th_visible' => 'Visibile',
 	'btn_forum' => 'Discuti nel forum',
-		
+
 	# V3.00 (fixes)
 	'rss_img_title' => 'Logo di '.GWF_SITENAME,
 	'cfg_news_comments' => 'Permetti commenti',
-		
+
 	# monnino fixes
 	'btn_news' => 'Novità',
 	'btn_build_forum' => 'Crea Sezione Novità',

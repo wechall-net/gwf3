@@ -6,14 +6,14 @@ abstract class Dog_Module
 	private $triggers = array();
 
 	private $name;
-	
+
 	private $path;
-	
+
 	/**
 	 * @var GWF_LangTrans
 	 */
 	private $lang_;
-	
+
 	public function getName() { return $this->name; }
 	public function displayName() { return $this->getName(); }
 	public function setName($name) { $this->name = $name; }
@@ -66,7 +66,7 @@ abstract class Dog_Module
 	public static function getModule($modname) { return isset(self::$MODULES[$modname]) ? self::$MODULES[$modname] : false; }
 	public static function getModules() { return self::$MODULES; }
 	public static function inited() { return count(self::$MODULES) > 0; }
-	
+
 	public static function createModule($path, $modname)
 	{
 		$classname = 'DOGMOD_'.$modname;
@@ -170,7 +170,7 @@ abstract class Dog_Module
 	public function getPriv($trigger) { return $this->getPrivABCIndex($trigger, 0); }
 	public function getScope($trigger) { return $this->getPrivABCIndex($trigger, 1); }
 	public function getDefDis($trigger) { return Common::endsWith($this->getFunc($trigger), 'x') ? '1' : '0'; }
-	
+
 	public function hasTrigger($trigger) { return isset($this->triggers[$trigger]); }
 	public function getFilteredTriggers($serv, $chan, $user)
 	{
@@ -242,7 +242,7 @@ abstract class Dog_Module
 		}
 		return false;
 	}
-	
+
 	public function isEnabled(Dog_Server $server, $channel)
 	{
 		return !$this->isDisabled($server, $channel);
@@ -263,7 +263,7 @@ abstract class Dog_Module
 	{
 		return Dog::isInScope($serv, $chan, $this->getScope($trigger));
 	}
-	
+
 	public function hasPermissionFor($trigger, Dog_Server $serv, $chan, $user)
 	{
 		$privabc = $this->getPrivABC($trigger);
@@ -283,12 +283,12 @@ abstract class Dog_Module
 		}
 		return true;
 	}
-	
+
 	public function execute($trigger)
 	{
 		call_user_func(array($this, $this->getFunc($trigger)));
 	}	
-	
+
 	##############
 	### Config ###
 	##############
@@ -306,7 +306,7 @@ abstract class Dog_Module
 	{
 		return Dog_Var::getVar($this->getConfigVars(), $varname, $scope)->getValue();
 	}
-	
+
 	public function showConfigVarNames($scope)
 	{
 		Dog::rply('msg_modvars', array($this->getName(), Dog_Var::showVarNames($this->getConfigVars(), $scope)));

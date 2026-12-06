@@ -38,7 +38,7 @@ class DOGMOD_Translate extends Dog_Module
 			}
 		}
 	}
-	
+
 	public function on_translate_Pb()
 	{
 		$msg = $this->msgarg();
@@ -51,7 +51,7 @@ class DOGMOD_Translate extends Dog_Module
 			$this->translate('auto', self::getAutoTargetISO(), $msg);
 		}
 	}
-	
+
 	private static function getAutoTargetISO()
 	{
 		if (false !== ($channel = Dog::getChannel()))
@@ -63,7 +63,7 @@ class DOGMOD_Translate extends Dog_Module
 			return Dog::getUser()->getLangISO();
 		}
 	}
-	
+
 	private function translate($sl, $tl, $message)
 	{
 		if (false === ($translation = self::googleTranslate($message, $sl, $tl, $sl=='auto')))
@@ -83,11 +83,11 @@ class DOGMOD_Translate extends Dog_Module
 	private static function googleTranslate($text, $from='auto', $to='de', $return_source_lang=false)
 	{
 		$url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=$from&tl=$to&dt=t&q=" . urlencode($text);
-		
+
 		$html = GWF_HTTP::getFromURL($url);
 
 		$result = json_decode($html, true);
-		
+
 		if (!($translation = $result[0][0][0]))
 		{
 			echo "GTranslate failed: $url\n";
@@ -95,7 +95,7 @@ class DOGMOD_Translate extends Dog_Module
 			echo $html . "\n";
 			return false;
 		}
-		
+
 		if(!$return_source_lang)
 		{
 			return $translation;

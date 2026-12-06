@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-		
+
 	'title' => '2020 Christmas Special',
 	'info' =>
     'Xmas is near. But an evil force is still lurking in the shadows.<br/>'.PHP_EOL.

@@ -11,7 +11,7 @@ final class WC_WarToken extends GDO
 			'wt_date' => array(GDO::DATE, GDO::NOT_NULL, 14),
 		);
 	}
-	
+
 	public static function genWarToken($uid)
 	{
 		if (false === ($token = self::table(__CLASS__)->getBy('wt_uid', $uid)))
@@ -20,7 +20,7 @@ final class WC_WarToken extends GDO
 		}
 		return $token->getVar('wt_token');
 	}
-	
+
 	private static function _getWarToken($uid)
 	{
 		$token = new self(array(
@@ -40,8 +40,8 @@ final class WC_WarToken extends GDO
 		}
 		return substr($back, 1);
 	}
-	
-	
+
+
 	public static function isValidWarToken(GWF_User $user, $token)
 	{
 		$token = strtoupper($token);
@@ -58,7 +58,7 @@ final class WC_WarToken extends GDO
 		}
 		return true;
 	}
-	
+
 	public static function deleteWarToken(GWF_User $user)
 	{
 		return self::table(__CLASS__)->deleteWhere("wt_uid={$user->getID()}");

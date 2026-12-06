@@ -8,12 +8,12 @@ abstract class Dog_Worker
 		self::reply($message);
 		return false;
 	}
-	
+
 	protected static function reply($message)
 	{
 		return Dog_WorkerThread::$CHILD_INSTANCE->reply($message);
 	}
-	
+
 	protected static function exec($command)
 	{
 		echo "Dog_Worker::exec($command)\n";
@@ -43,16 +43,16 @@ abstract class Dog_Worker
 		{
 			return self::err('ERR_GENERAL', array(__FILE__, __LINE__));
 		}
-		
+
 		while (false !== ($line = fgets($handle, 1024)))
 		{
 			call_user_func($callback, trim($line));
 		}
-		
+
 		pclose($handle);
 		return true;
 	}
-	
+
 	protected static function proc_rw_with_callbacks($command, array $callbacks=array(), $input=null)
 	{
 		$descriptors = array(
@@ -61,7 +61,7 @@ abstract class Dog_Worker
 			2 => array('pipe', 'rw'), // stderr is a pipe that the child will write to
 // 			3 => array("file", "/tmp/error-output.txt", "a"), // stderr is a file to write to
 		);
-		
+
 		if (!is_array($callbacks))
 		{
 			$callbacks = array();
@@ -74,7 +74,7 @@ abstract class Dog_Worker
 		{
 			$callbacks[] = null;
 		}
-		
+
 		# Remove invalids
 		for ($i = 0; $i < 3; $i++)
 		{
@@ -94,16 +94,16 @@ abstract class Dog_Worker
 		{
 			$callbacks[2] = array(__CLASS__, '_proc_err');
 		}
-		
+
 		$pipes = null;
 		if (false === ($proc = proc_open($command, $descriptors, $pipes, null, $_ENV)))
 		{
 			return self::err('ERR_GENERAL', array(__FILE__, __LINE__));
 		}
-		
-		
+
+
 		fclose($pipes[0]);
-		
+
 		$read_output = $read_error = false;
 		$buffer_len  = $prev_buffer_len = 0;
 		$ms          = 10;
@@ -113,7 +113,7 @@ abstract class Dog_Worker
 		$read_error  = true;
 		stream_set_blocking($pipes[1], 0);
 		stream_set_blocking($pipes[2], 0);
-		
+
 		// dual reading of STDOUT and STDERR stops one full pipe blocking the other, because the external script is waiting
 		while ($read_error != false || $read_output != false)
 		{
@@ -135,7 +135,7 @@ abstract class Dog_Worker
 					}
 				}
 			}
-		
+
 			if ($read_error != false)
 			{
 				if(feof($pipes[2]))
@@ -154,7 +154,7 @@ abstract class Dog_Worker
 					}
 				}
 			}
-		
+
 			if ($buffer_len > $prev_buffer_len)
 			{
 				$prev_buffer_len = $buffer_len;
@@ -169,13 +169,13 @@ abstract class Dog_Worker
 				}
 			}
 		}
-		
+
 // 		fclose($pipes[1]);
 // 		fclose($pipes[2]);
-		
+
 		proc_close($proc);
 	}
-	
+
 	public static function _proc_out($message)
 	{
 		GWF_Log::logMessage($message);

@@ -2,7 +2,7 @@
 final class Slay_Song extends GDO
 {
 	private $votes = NULL;
-	
+
 	public static $KEYS = array(
 		'A', 'A♭',
 		'B', 'B♭',
@@ -20,7 +20,7 @@ final class Slay_Song extends GDO
 		'g', 'g♯',
 	);
 	const HAS_DOWNLOAD = 0x01;
-	
+
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'slay_song'; }
 	public function getOptionsName() { return 'ss_options'; }
@@ -31,11 +31,11 @@ final class Slay_Song extends GDO
 			'ss_rko_id' => array(GDO::UINT|GDO::INDEX, 0),
 			'ss_c64_id' => array(GDO::UINT|GDO::INDEX, 0),
 			'ss_slay_id' => array(GDO::UINT|GDO::INDEX, 0),
-		
+
 			'ss_title' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
 			'ss_artist' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
 			'ss_composer' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I), # SID composer
-		
+
 			'ss_lyrics' => array(GDO::INT|GDO::TINY|GDO::UNSIGNED|GDO::INDEX, 0),
 			'ss_taggers' => array(GDO::INT|GDO::MEDIUM|GDO::UNSIGNED|GDO::INDEX, 0),
 			'ss_duration' => array(GDO::INT|GDO::MEDIUM|GDO::UNSIGNED|GDO::INDEX, 0),
@@ -45,10 +45,10 @@ final class Slay_Song extends GDO
 			'ss_tag_cache' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_I),
 			'ss_r64_vote' => array(GDO::INT|GDO::TINY|GDO::INDEX, 0),
 			'ss_sid_path' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-				
+
 			'ss_bpm' => array(GDO::UTINYINT, 0),
 			'ss_key' => array(GDO::ENUM, GDO::NULL, self::$KEYS),
-		
+
 			# JOINS
 			'tags' => array(GDO::JOIN, GDO::NULL, array('Slay_SongTag', 'sst_sid', 'ss_id')),
 			'lyrics' => array(GDO::JOIN, GDO::NULL, array('Slay_Lyrics', 'ssl_sid', 'ss_id')),
@@ -56,7 +56,7 @@ final class Slay_Song extends GDO
 			'searchtag' => array(GDO::JOIN, GDO::NULL, array('Slay_SongTag', 'sst_sid', 'ss_id', 'sst_tid', Common::getGetInt('searchtag', '0'))),
 		);
 	}
-	
+
 	public function isTagged() { return $this->getVar('ss_taggers') > 0; }
 	public function isRKO() { return $this->getVar('ss_rko_id') > 0; }
 	public function isPlaying() { return Slay_PNow::isPlaying($this); }
@@ -74,9 +74,9 @@ final class Slay_Song extends GDO
 		{
 			return false;
 		}
-		
+
 		return htmlspecialchars(sprintf('http://remix.kwed.org/download.php/%d/%s%%20-%%20%s.mp3', $kw_id, $this->urlencode('ss_artist'), $this->urlencode('ss_title')));	
-		
+
 	}
 	public function displayDownloadButton(Module_Slaytags $module)
 	{
@@ -92,10 +92,10 @@ final class Slay_Song extends GDO
 		{
 			return '';
 		}
-		
+
 		return sprintf('');
 	}
-	
+
 	/**
 	 * Get a song by id.
 	 * @param int $id
@@ -105,7 +105,7 @@ final class Slay_Song extends GDO
 	{
 		return self::table(__CLASS__)->getRow($id);
 	}
-	
+
 	/**
 	 * Get a song by slay-id.
 	 * @param int $slay_id
@@ -115,7 +115,7 @@ final class Slay_Song extends GDO
 	{
 		return self::table(__CLASS__)->getBy('ss_slay_id', $slay_id);
 	}
-	
+
 	/**
 	 * Get a song by artist and title.
 	 * @param string $artist
@@ -128,14 +128,14 @@ final class Slay_Song extends GDO
 		$artist = GDO::escape($artist);
 		return self::table(__CLASS__)->selectFirstObject('*', "ss_title='$title' AND ss_artist='$artist'");
 	}
-	
-	
+
+
 	public function getVote($tag)
 	{
 		$this->loadVotes();
 		return isset($this->votes[$tag]) ? $this->votes[$tag]['sst_count'] : 0;
 	}
-	
+
 	public function getVotePercent($tag, $precision=2)
 	{
 		if (0 == ($taggers = $this->getVar('ss_taggers')))
@@ -144,7 +144,7 @@ final class Slay_Song extends GDO
 		}
 		return sprintf('%.0'.$precision.'f', $this->getVote($tag)/$this->getVar('ss_taggers')*100);
 	}
-	
+
 	private function loadVotes()
 	{
 		if (!is_array($this->votes))
@@ -152,26 +152,26 @@ final class Slay_Song extends GDO
 			$this->votes = Slay_SongTag::getVotes($this);
 		}
 	}
-	
+
 	public function computeTags()
 	{
 		$taggers = Slay_TagVote::countTaggers($this);
-		
+
 		if (false === $this->saveVar('ss_taggers', $taggers))
 		{
 			return false;
 		}
-		
+
 		if (false === Slay_SongTag::computeVotes($this, $taggers))
 		{
 			return false;
 		}
-		
+
 		$this->votes = NULL;
-		
+
 		return true;
 	}
-	
+
 	public function updateLyricsCount()
 	{
 		$this->saveVar('ss_lyrics', Slay_Lyrics::getLyricsCount($this));

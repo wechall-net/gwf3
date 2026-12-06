@@ -2,12 +2,12 @@
 final class Forum_Subscriptions extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function execute()
 	{
 		return $this->templateSubscription();
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -18,13 +18,13 @@ final class Forum_Subscriptions extends GWF_Method
 				),
 		);
 	}
-	
+
 	private function templateSubscription()
 	{
 		$tsub = GDO::table('GWF_ForumSubscription');
 		$bsub = GDO::table('GWF_ForumSubscrBoard');
 		$fopt = GWF_ForumOptions::getUserOptionsS();
-		
+
 		$tVars = array(
 			'subscr_intro' => $this->getIntro($fopt),
 			'subscr_intro_boards' => $this->getIntroBoards($bsub),
@@ -34,7 +34,7 @@ final class Forum_Subscriptions extends GWF_Method
 		);
 		return $this->module->template('subscriptions.tpl', $tVars);
 	}
-	
+
 	private function getIntro(GWF_ForumOptions $fopt)
 	{
 		$mode = $fopt->getVar('fopt_subscr');
@@ -76,7 +76,7 @@ final class Forum_Subscriptions extends GWF_Method
 		}
 		return $back;
 	}
-	
+
 	private function getSubscrBoards(GWF_ForumSubscrBoard $bsub)
 	{
 		$root = GWF_WEB_ROOT;

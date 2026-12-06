@@ -17,20 +17,20 @@ final class Dog_Discord implements Dog_IRC
     private $connected = false;
     private $connecting = false;
     private $nick = null;
-    
+
     private $messageQueue = [];
-    
+
     public function __construct(Dog_Server $server)
     {
         $this->server = $server;
         $this->initDiscordIncludes();
     }
-    
+
     private function initDiscordIncludes()
     {
         require_once GWF_DISCORD_PATH . 'autoload.php';
     }
-    
+
     public function disconnect($message)
     {
         if ($this->discord)
@@ -52,7 +52,7 @@ final class Dog_Discord implements Dog_IRC
         }
         return false;
     }
-    
+
     /**
      * Iterate next react loop tick.
      */
@@ -78,7 +78,7 @@ final class Dog_Discord implements Dog_IRC
     {
         $this->sendPRIVMSG($to, "**ACTION**: {$message}");
     }
-    
+
     public function sendNOTICE($to, $message)
     {
         $this->sendPRIVMSG($to, "*NOTE*: {$message}");
@@ -87,7 +87,7 @@ final class Dog_Discord implements Dog_IRC
     public function sendPRIVMSG($to, $message)
     {
         $message = $this->formatMessageDiscord($message);
-        
+
         # Channel message
         if ($to[0] === '#')
         {
@@ -102,7 +102,7 @@ final class Dog_Discord implements Dog_IRC
                 });
             }
         }
-        
+
         # User message
         else
         {
@@ -114,7 +114,7 @@ final class Dog_Discord implements Dog_IRC
             }
         }
     }
-    
+
     /**
      * Convert bold and italic to markdown.
      * Remove IRC colors.
@@ -145,7 +145,7 @@ final class Dog_Discord implements Dog_IRC
     {
         echo "SEND RAW NOT SUPPORTED BY DISCORD!\n";
     }
-    
+
     public function connect(Dog_Server $server, $blocking=0)
     {
         if ($this->connecting)
@@ -153,32 +153,32 @@ final class Dog_Discord implements Dog_IRC
             echo "Already connecting!\n";
             return false;
         }
-        
+
         $this->connecting = true;
-        
+
         $this->nick = Dog_Nick::getNickFor($server, 0);
         $server->setNick($this->nick);
-        
+
         $this->discord = new Discord([
             'token' => $this->nick->getPass(),
             'pmChannels' => true,
             'loadAllMembers' => true,
             'intents' => Intents::getDefaultIntents() | Intents::GUILD_MEMBERS, // Enable the `GUILD_MEMBERS` intent
         ]);
-        
+
         $this->discord->on('ready', [$this, 'ready']);
-        
+
         $this->discord->run();
-        
+
         return true;
     }
-    
+
     public function ready($discord)
     {
         echo "Discord is ready!\n";
 
         $this->connected = true;
-        
+
         $this->discord->on('message', [$this, 'onMessage']);
         $this->discord->on('PRESENCE_UPDATE', [$this, 'onPresenceUpdate']);
 
@@ -187,7 +187,7 @@ final class Dog_Discord implements Dog_IRC
             $this->discord->loop->stop();
         });
     }
-    
+
     /**
      * Load all online users and channels.
      */
@@ -216,7 +216,7 @@ final class Dog_Discord implements Dog_IRC
             count($this->server->getChannels()),
             count($this->server->getUsers()));
     }
-    
+
     /**
      * Preload a user.
      */
@@ -229,7 +229,7 @@ final class Dog_Discord implements Dog_IRC
         $this->server->addUser($user);
         $channel->addUser($user);
     }
-    
+
     /**
      * Message received.
      * Transform into IRC format and put on stack.
@@ -237,14 +237,14 @@ final class Dog_Discord implements Dog_IRC
      */
     public function onMessage($message, $discord)
     {
-        
+
         # Channel message
         if ($message->author->user)
         {
             $userid = $message->author->user->id;
             $username = $message->author->user->username;
             Dog_DiscordUsers::getOrCreateEntry($username, $userid);
-            
+
             $guild_id = $message->author->guild_id;
             $this->discord->guilds->fetch($guild_id)->done(function($guild) use ($message) {
                 /** @var \Discord\Parts\Guild\Guild $guild **/
@@ -290,20 +290,20 @@ final class Dog_Discord implements Dog_IRC
         $guildId = $data->guild_id;
         $userGUID = $data->user->id;
         $username = $data->user->username;
-        
+
         # FIX: Sometimes the username is empty. Why?
         if (!$username)
         {
             return;
         }
-        
+
         # Get user
         Dog_DiscordUsers::getOrCreateEntry($username, $userGUID);
         $user = Dog_User::getOrCreate($this->server->getID(), $username);
-        
+
         # Get channel
         $channel = Dog_DiscordChannels::getDogChannelByGuildId($this->server, $guildId);
-        
+
         # Add/Remove
         if ($data->status === 'online')
         {
@@ -319,8 +319,8 @@ final class Dog_Discord implements Dog_IRC
         }
         elseif ($data->status === 'idle')
         {
-            
+
         }
     }
-    
+
 }

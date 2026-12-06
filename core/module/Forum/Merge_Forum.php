@@ -9,7 +9,7 @@ final class Merge_Forum
 			merge_calc_offset($db_from, $db_to, $db_offsets, $classname);
 		}
 	}
-	
+
 	private static function includeClasses()
 	{
 		$module = GWF_Module::getModule('Forum');
@@ -20,12 +20,12 @@ final class Merge_Forum
 			$module->includeClass($classname);
 		}
 	}
-	
+
 	private static function calcMaps(GDO_Database $db_from, GDO_Database $db_to, array &$db_offsets, $prefix, $prevar)
 	{
 		$classname = 'GWF_ForumBoard';
 		$db_offsets[$classname] = array();
-		
+
 		GDO::setCurrentDB($db_from);
 		$table_from = GDO::table($classname);
 		if (false === ($result = $table_from->select('*', '', 'board_bid ASC')))
@@ -33,7 +33,7 @@ final class Merge_Forum
 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			return false;
 		}
-		
+
 		GDO::setCurrentDB($db_to);
 		$table_to = GDO::table($classname);
 		while (false !== ($row = $table_from->fetch($result, GDO::ARRAY_A)))
@@ -41,7 +41,7 @@ final class Merge_Forum
 			$bid_from = $row['board_bid'];
 			$title_from = $row['board_title'];
 			$etitle_from = GDO::escape($title_from);
-			
+
 			if (false !== ($oldbid = $table_to->selectVar('board_bid', "board_title='$etitle_from'")))
 			{
 				$db_offsets[$classname][$bid_from] = $oldbid;
@@ -74,7 +74,7 @@ final class Merge_Forum
 		$table_from->free($result);
 		return true;
 	}
-	
+
 	private static function fixPIDs(GDO_Database $db_from, GDO_Database $db_to, array &$db_offsets, $prefix, $prevar)
 	{
 		$classname = 'GWF_ForumBoard';
@@ -93,26 +93,26 @@ final class Merge_Forum
 		}
 		$boards->free($result);
 	}
-	
+
 	public static function onMerge(GDO_Database $db_from, GDO_Database $db_to, array &$db_offsets, $prefix, $prevar)
 	{
 		self::includeClasses();
 		self::calcOffsets($db_from, $db_to, $db_offsets, $prefix, $prevar);
 		self::calcMaps($db_from, $db_to, $db_offsets, $prefix, $prevar);
 		self::fixPIDs($db_from, $db_to, $db_offsets, $prefix, $prevar);
-		
+
 		// GWF_ForumAttachment
 		merge_add_offset($db_from, $db_to, 'GWF_ForumAttachment', 'fatt_aid', $db_offsets['GWF_ForumAttachment']);
 		merge_add_offset($db_from, $db_to, 'GWF_ForumAttachment', 'fatt_uid', $db_offsets['GWF_User']);
 		merge_add_offset($db_from, $db_to, 'GWF_ForumAttachment', 'fatt_pid', $db_offsets['GWF_ForumPost']);
 		merge_table($db_from, $db_to, 'GWF_ForumAttachment');
-		
+
 		// GWF_ForumBoard # DONE WITH MAPS AND FIX-PID
-		
+
 		// GWF_ForumOptions
 		merge_add_offset($db_from, $db_to, 'GWF_ForumOptions', 'fopt_uid', $db_offsets['GWF_User']);
 		merge_table($db_from, $db_to, 'GWF_ForumOptions');
-		
+
 		// GWF_ForumPost
 		merge_add_offset($db_from, $db_to, 'GWF_ForumPost', 'post_pid', $db_offsets['GWF_ForumPost']);
 		merge_add_offset($db_from, $db_to, 'GWF_ForumPost', 'post_tid', $db_offsets['GWF_ForumThread']);
@@ -125,7 +125,7 @@ final class Merge_Forum
 		merge_fix_uid_blob($db_from, $db_to, $db_offsets, 'GWF_ForumPost', 'post_voted_up');
 		merge_fix_uid_blob($db_from, $db_to, $db_offsets, 'GWF_ForumPost', 'post_voted_down');
 		merge_table($db_from, $db_to, 'GWF_ForumPost');
-		
+
 		// GWF_ForumPostHistory
 		merge_add_offset($db_from, $db_to, 'GWF_ForumPostHistory', 'fph_id', $db_offsets['GWF_ForumPostHistory']);
 		merge_add_offset($db_from, $db_to, 'GWF_ForumPostHistory', 'fph_pid', $db_offsets['GWF_ForumPost']);
@@ -137,12 +137,12 @@ final class Merge_Forum
 		merge_add_offset($db_from, $db_to, 'GWF_ForumSubscrBoard', 'subscr_uid', $db_offsets['GWF_User']);
 		merge_use_mapping($db_from, $db_to, 'GWF_ForumSubscrBoard', 'subscr_bid', $db_offsets['GWF_ForumBoard']);
 		merge_table($db_from, $db_to, 'GWF_ForumSubscrBoard');
-		
+
 		// GWF_ForumSubscription
 		merge_add_offset($db_from, $db_to, 'GWF_ForumSubscription', 'subscr_uid', $db_offsets['GWF_User']);
 		merge_add_offset($db_from, $db_to, 'GWF_ForumSubscription', 'subscr_tid', $db_offsets['GWF_ForumThread']);
 		merge_table($db_from, $db_to, 'GWF_ForumSubscription');
-		
+
 		// GWF_ForumThread
 		merge_add_offset($db_from, $db_to, 'GWF_ForumThread', 'thread_tid', $db_offsets['GWF_ForumThread']);
 		merge_add_offset($db_from, $db_to, 'GWF_ForumThread', 'thread_uid', $db_offsets['GWF_User']);

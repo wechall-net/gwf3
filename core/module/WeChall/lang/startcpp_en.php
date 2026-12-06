@@ -36,7 +36,7 @@ $lang = array(
 		'For that you create a new project, a <b>Console Application</b>. A console application will pop up a dos box.<br/>'.
 		'Check out the <b>build</b> menu. there you can clean up compiled stuff, as well as compile new.<br/>'.
 		'I suggest you to select <i>Build->Clean</i>, and afterwards <i>Build->Build and Run</i>. The sourcecode should compile without error, and display the string &quot;Hello World!&quot; in a black dos box.',
-	
+
 	'box_5_t' => 'Learning C/++',
 	'box_5_b' =>
 		'If you want to learn C++, it is a good start to begin with reading a book.<br/>'.

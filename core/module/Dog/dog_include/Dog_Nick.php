@@ -2,7 +2,7 @@
 final class Dog_Nick extends GDO
 {
 	private $cycle = 0;
-	
+
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'dog_nicks'; }
 	public function getOptionsName() { return 'nick_options'; }
@@ -19,7 +19,7 @@ final class Dog_Nick extends GDO
 			'nick_options' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	public function getID() { return $this->getVar('nick_id'); }
 	public function getSID() { return $this->getVar('nick_sid'); }
 	public function getNick() { return $this->getVar('nick_name'); }
@@ -33,12 +33,12 @@ final class Dog_Nick extends GDO
 	public function getRealname() { return $this->getVar('nick_realname'); }
 	public function isSaved() { return $this->getID() > 0; }
 	public function isTemp() { return $this->getID() <= 0; }
-	
+
 	/**
 	 * @return Dog_Server
 	 */
 	public function getServer() { return Dog::getServerByID($this->getSID()); }
-	
+
 	public function identify()
 	{
 		if (NULL !== ($pass = $this->getPass()))
@@ -46,7 +46,7 @@ final class Dog_Nick extends GDO
 			$this->getServer()->sendPRIVMSG('NickServ', 'IDENTIFY '.$pass);
 		}
 	}
-	
+
 	/**
 	 * Get nickname data for a server and cycle.
 	 * @param Dog_Server $server
@@ -61,21 +61,21 @@ final class Dog_Nick extends GDO
 		{
 			return false;
 		}
-		
+
 		if (false === ($back = $table->selectFirst('*', $where, 'nick_id ASC', NULL, self::ARRAY_O, $cycle%$nicks)))
 		{
 			return false;
 		}
-		
+
 		$back instanceof Dog_Nick;
-		
+
 		$back->setCycle($cycle/$nicks);
-		
+
 // 		$server->setNick($back);
-		
+
 		return $back;
 	}
-	
+
 	public static function getExistingNick(Dog_Server $server, $nickname)
 	{
 		$nick = self::escape($nickname);

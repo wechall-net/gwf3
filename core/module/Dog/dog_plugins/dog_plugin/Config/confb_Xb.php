@@ -24,7 +24,7 @@ if ($argc === 0)
 		$var instanceof Dog_Var;
 		$out .= sprintf(', %s', $var->getName());
 	}
-	
+
 	return $plugin->rply('avail', array(substr($out, 2)));
 }
 
@@ -38,7 +38,7 @@ elseif ($argc === 1)
 	$vartype = $var->displayType();
 	$vardeft = $var->getDefault();
 	$curvalu = Dog_Conf_Bot::getConf($varname, $vardeft);
-	
+
 	return $plugin->rply('show', array($varname, $vartype, $vardeft, $curvalu));
 }
 
@@ -48,7 +48,7 @@ elseif ($argc === 2)
 	{
 		return Dog::rply('err_unk_var');
 	}
-	
+
 	$varname = $var->getName();
 	$vartype = $var->displayType();
 	$vardeft = $var->getDefault();
@@ -58,9 +58,9 @@ elseif ($argc === 2)
 	{
 		return $plugin->rply('invalid', array($varname, $vartype));
 	}
-	
+
 	Dog_Conf_Bot::setConf($varname, $argv[1]);
-	
+
 	return $plugin->rply('set', array($varname, $argv[1]));
 }
 

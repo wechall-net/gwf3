@@ -4,7 +4,7 @@ $lang = array(
 
 	'pt_login' => 'Login to '.GWF_SITENAME,
 	'title_login' => 'Login',
-	
+
 	'th_username' => 'Username',
 	'th_password' => 'Password',
 	'th_login' => 'Login',
@@ -33,7 +33,7 @@ $lang = array(
 	'cfg_try_exceed' => 'within this Duration',
 
 	'info_no_cookie' => 'Your Browser does not support cookies or does not allow them for '.GWF_SITENAME.', but cookies are required for login.',
-	
+
 	'th_bind_ip' => 'Restrict Session to this IP',
 	'tt_bind_ip' => 'A security measurement to prevent cookie theft.',
 
@@ -67,7 +67,7 @@ $lang = array(
 		'Sincerely,'.
 		PHP_EOL.
 		'The '.GWF_SITENAME.' script',
-	
+
 	# monnino fixes
 	'cfg_send_alerts' => 'Send alerts',
 	'err_already_logged_in' => 'You are already logged in.',

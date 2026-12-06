@@ -12,10 +12,10 @@ final class Module_Payment extends GWF_Module
 	 * @return Module_Payment
 	 */
 	public static function instance() { return self::$instance; }
-	
+
 	# Temp Order
 	const SESS_ORDER = 'GWF_ORDERS';
-	
+
 	##################
 	### GWF_Module ###
 	##################
@@ -47,7 +47,7 @@ final class Module_Payment extends GWF_Module
 //		}
 //		$this->onLoadLanguage();
 	}
-	
+
 	##############
 	### Config ###
 	##############
@@ -59,7 +59,7 @@ final class Module_Payment extends GWF_Module
 	public function cfgGlobalFeeBuy() { return (float)$this->getModuleVar('global_fee_buy', 4.0); }
 	public function cfgGlobalFeeSell() { return (float)$this->getModuleVar('global_fee_sell', 8.0); }
 	public function cfgOrdersPerPage() { return $this->getModuleVarInt('orders_per_page', 50); }
-	
+
 	###################
 	### Convenience ###
 	###################
@@ -70,7 +70,7 @@ final class Module_Payment extends GWF_Module
 		return GWF_Currency::getByISO($currency)->displayValue($price, true);
 	}
 	public static function getShopCurrencyS() { return self::getModule('Payment')->cfgCurrency(); }
-	
+
 	##################
 	### Temp Order ###
 	##################
@@ -79,7 +79,7 @@ final class Module_Payment extends GWF_Module
 		GWF_Session::set(self::SESS_ORDER, serialize($gdos));
 		return false; # no error
 	}
-	
+
 	/**
 	 * Get temp order from session or false.
 	 * @return GWF_Orderable
@@ -96,7 +96,7 @@ final class Module_Payment extends GWF_Module
 	{
 		GWF_Session::remove(self::SESS_ORDER);
 	}
-	
+
 	#####################################
 	### Step 1: Show Shopping Options ###
 	#####################################
@@ -104,7 +104,7 @@ final class Module_Payment extends GWF_Module
 	{
 		return self::getModule('Payment')->displayOrderActions($module, $gdo, $user);
 	}
-	
+
 	public function displayOrderActions(GWF_Module $module, GDO $gdo, GWF_User $user)
 	{
 		if (!($gdo instanceof GWF_Orderable))
@@ -114,15 +114,15 @@ final class Module_Payment extends GWF_Module
 		if (!($gdo->canOrder($user))) {
 			return $this->error('err_can_order');
 		}
-		
+
 		$this->onLoadLanguage();
 		$price = $gdo->getOrderPrice($user);
 		$fee_perc = $this->cfgGlobalFeeBuy();
 		$fee = round($price * $fee_perc / 100, 2);
 		$price_total = $price + $fee;
-		
+
 //		var_dump($price, $fee_perc, $fee, $price_total);
-		
+
 		$tVars = array(
 			'order' => $gdo->displayOrder($module),
 			'price' => self::displayPrice($price),
@@ -134,7 +134,7 @@ final class Module_Payment extends GWF_Module
 		);
 		return $this->templatePHP('order.php', $tVars);
 	}
-	
+
 	public static function displayOrderActionBtns()
 	{
 		return
@@ -142,14 +142,14 @@ final class Module_Payment extends GWF_Module
 			self::tinyForm('on_put_cart', 'img/'.GWF_ICON_SET.'/add.png').
 			self::tinyForm('on_show_cart', 'img/'.GWF_ICON_SET.'/cart.png');
 	}
-	
+
 	public static function tinyform($name, $src, $action=true, $hidden='')
 	{
 		$action = $action===true?GWF_HTML::display($_SERVER['REQUEST_URI']):$action;
 		$inline = ' style="display:inline;" ';
 		return sprintf('<div'.$inline.'><form'.$inline.'action="%s" method="post"><div'.$inline.'>%s<input'.$inline.'type="image" name="%s" src="%s" /></div></form></div>', $action, $hidden, $name, GWF_WEB_ROOT.$src);
 	}
-	
+
 	####################################
 	### Step 2: Show Payment Options ###
 	####################################
@@ -157,7 +157,7 @@ final class Module_Payment extends GWF_Module
 	{
 		return self::getModule('Payment')->displayOrder($module, $gdo, $user);
 	}
-	
+
 	public function displayOrder(GWF_Module $module, GDO $gdo, GWF_User $user)
 	{
 		if (!($gdo instanceof GWF_Orderable))
@@ -167,13 +167,13 @@ final class Module_Payment extends GWF_Module
 		if (!($gdo->canOrder($user))) {
 			return $this->error('err_can_order');
 		}
-		
+
 		$this->onLoadLanguage();
 		$price = $gdo->getOrderPrice($user);
 		$fee_perc = $this->cfgGlobalFeeBuy();
 		$fee = round($price * $fee_perc / 100, 2);
 		$price_total = $price + $fee;
-		
+
 		$tVars = array(
 			'order' => $gdo->displayOrder($module),
 			'price' => self::displayPrice($price),
@@ -185,7 +185,7 @@ final class Module_Payment extends GWF_Module
 		);
 		return $this->templatePHP('order.php', $tVars);
 	}
-	
+
 	#############################
 	### Step 3: Chose Payment ###
 	#############################
@@ -193,7 +193,7 @@ final class Module_Payment extends GWF_Module
 	{
 		return self::getModule('Payment')->displayOrder2($module, $gdo, $user, $sitename);
 	}
-	
+
 	public function displayOrder2(GWF_Module $module, GDO $gdo, GWF_User $user, $sitename)
 	{
 		if (!($gdo instanceof GWF_Orderable))
@@ -203,44 +203,44 @@ final class Module_Payment extends GWF_Module
 		if (!($gdo->canOrder($user))) {
 			return $this->error('err_can_order');
 		}
-		
+
 		if (false === ($paysite = GWF_PaymentModule::getPaymentModule($sitename))) {
 			return $this->error('err_paysite');
 		}
-		
+
 		$paysite->onLoadLanguage();
-		
+
 		$this->onLoadLanguage();
 		$price = $gdo->getOrderPrice($user);
 		$fee_perc = round($this->cfgGlobalFeeBuy() + $paysite->cfgSiteFeeBuy(), 2);
 		$fee = round($price * $fee_perc / 100, 2);
 		$price_total = $price + $fee;
-		
-		
+
+
 		# Insert the order
 		require_once 'GWF_Order.php';
 		if (false === ($order = GWF_Order::insertOrder($module, $gdo, $paysite, $user, $price_total))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
-		
+
+
 		$tVars = array(
 			'order' => $gdo->displayOrder($module),
 			'price' => self::displayPrice($price), # $gdo-> getOrderPrice($user),
-			
+
 			'fee' => self::displayPrice($fee),
 			'has_fee' => $fee > 0,
 			'fee_percent' => sprintf('%0.2f%%', $fee_perc),
 			'price_total' => self::displayPrice($price_total),
 
 			'buttons' => $paysite->displayPaysiteButton($module, $order, $gdo, $user),
-		
+
 			'paymodule_info' => $paysite->lang('paymodule_info2'),
 		);
-		
+
 		return $this->templatePHP('order.php', $tVars);
 	}
-	
+
 	###############################
 	### Step 4: Sent to Paysite ###
 	###############################
@@ -260,7 +260,7 @@ final class Module_Payment extends GWF_Module
 //		}
 //		
 //	}
-	
+
 	################################
 	### Step X: Show order again ###
 	################################
@@ -273,7 +273,7 @@ final class Module_Payment extends GWF_Module
 		if (false === ($paysite = GWF_PaymentModule::getPaymentModule($sitename))) {
 			return $this->error('err_paysite');
 		}
-		
+
 		$paysite->onLoadLanguage();
 		$this->onLoadLanguage();
 		$fee = $order->getOrderFee();
@@ -281,7 +281,7 @@ final class Module_Payment extends GWF_Module
 		$tVars = array(
 			'order' => $gdo->displayOrder($module),
 			'price' => self::displayPrice($order->getOrderPrice()), # $gdo-> getOrderPrice($user),
-			
+
 			'fee' => self::displayPrice($fee),
 			'has_fee' => $fee > 0,
 			'fee_percent' => sprintf('%.02f%%', $fee_perc),
@@ -289,12 +289,12 @@ final class Module_Payment extends GWF_Module
 			'no_info' => true,
 
 			'buttons' => $buttons,
-		
+
 			'paymodule_info' => $paysite->lang('paymodule_info3'),
 		);
 		return $this->templatePHP('order.php', $tVars);
 	}
-	
+
 	##################
 	### On Execute ###
 	##################
@@ -306,30 +306,30 @@ final class Module_Payment extends GWF_Module
 		}
 		return $mod_pay->message('msg_paid');
 	}
-	
+
 	public function onExecuteOrder(GWF_Module $module, GWF_Order $order)
 	{
 //		if (false === $order->saveVar('order_status', GWF_Order::PAID)) {
 //			return $this->logCriticalError($module, $order);
 //		}
-		
+
 		if (false === ($order->execute())) {
 			return $this->logCriticalError($module, $order);
 		}
-		
+
 //		if (false === $order->saveVar('order_status', GWF_Order::PROCESSED)) {
 //			return $this->logCriticalError($module, $order);
 //		}
-		
+
 		return $this->message('msg_paid');
 	}
-	
+
 	public function onPendingOrder(GWF_Module $module, GWF_Order $order)
 	{
 		return $this->message('msg_pending');
 	}
-	
-	
+
+
 	private function logCriticalError(GWF_Module $module, GWF_Order $order)
 	{
 		$message = $this->error('err_crit', $order->getOrderToken());
@@ -337,13 +337,13 @@ final class Module_Payment extends GWF_Module
 		GWF_Website::addDefaultOutput($message);
 		return '';
 	}
-	
+
 	################
 	### Donation ###
 	################
 	public static function displayDonateButton()
 	{
-		
+
 	}
 }
 

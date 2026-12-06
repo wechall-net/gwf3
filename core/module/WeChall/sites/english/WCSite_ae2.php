@@ -26,5 +26,5 @@ class WCSite_ae2 extends WC_Site
 
 // 		return array($onsitescore, -1, $onsitescore, $maxscore, $usercount, $challcount);
 // 	}
-	
+
 }

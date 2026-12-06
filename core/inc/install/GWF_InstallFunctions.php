@@ -53,7 +53,7 @@ final class GWF_InstallFunctions
 			}
 		}
 		$ret .= '<br/>';
-		
+
 		/** Try to set a birthdate **/
 		if (false === GWF_Settings::getSetting('gwf_site_birthday', false))
 		{
@@ -64,7 +64,7 @@ final class GWF_InstallFunctions
 				$success = false;
 			}
 		}
-		
+
 		return $ret;
 	}
 
@@ -76,23 +76,23 @@ final class GWF_InstallFunctions
 		if (false === ($modules = GWF_ModuleLoader::loadModulesFS())) {
 			return GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__), true, true);
 		}
-		
+
 		return self::modules($modules, $dropTables);
 	}
 
 	public static function modules(array $modules, $dropTables=false)
 	{
 		$back = '';
-		
+
 		$modules = GWF_ModuleLoader::sortModules($modules, 'module_priority', 'ASC');
-		
+
 		foreach ($modules as $module)
 		{
 			$back .= sprintf('Installing %s...<br/>', $module->getName());
 			$back .= GWF_ModuleLoader::installModule($module, $dropTables);
 			$module->saveOption(GWF_Module::ENABLED, true); // TODO: gizmore.. check if bug
 		}
-		
+
 		return $back;
 	}
 
@@ -159,21 +159,21 @@ final class GWF_InstallFunctions
 				return false;
 			}
 		}
-		
+
 		$userid = $user->getID();
-		
+
 		if (false === GWF_UserGroup::addToGroup($userid, GWF_Group::getByName(GWF_Group::ADMIN)->getID()))
 		{
 			return false;
 		}
-		
+
 		if (false === GWF_UserGroup::addToGroup($userid, GWF_Group::getByName(GWF_Group::STAFF)->getID()))
 		{
 			return false;
 		}
-		
+
 		$output .= GWF_HTML::message('Install Wizard', sprintf('Added new admin user: %s - Password: [censored]', $username));
-		
+
 		return true;
 	}
 
@@ -190,7 +190,7 @@ final class GWF_InstallFunctions
 	{
 		$success = true;
 		require_once GWF_CORE_PATH.'inc/install/data/GWF_LanguageData.php';
-		
+
 		if ($__ipmap) { # This function takes ages!
 			set_time_limit(0);
 		}
@@ -204,10 +204,10 @@ final class GWF_InstallFunctions
 		if ($__output) {
 			$ret = 'Installing '.count($linguas).' Languages';
 		}//	flush();
-		
+
 		$lang_t = new GWF_Language();
 		$supported = explode(';', GWF_SUPPORTED_LANGS);
-		
+
 		foreach ($linguas as $lang)
 		{
 			$i++;
@@ -239,7 +239,7 @@ final class GWF_InstallFunctions
 
 			$cache[$short] = $i; #langrow['lang_id'];
 		}
-		
+
 
 		# Country and Langmap
 		$countries = GWF_LanguageData::getCountries();
@@ -248,15 +248,15 @@ final class GWF_InstallFunctions
 			$ret .= PHP_EOL;
 			$ret .= 'Installing '.count($countries).' Countries';
 			//	flush();
-					
+
 		}
-		
+
 		foreach ($countries as $cid => $c)
 		{
 			if (count($c) !== 5) {
 				$ret .= GWF_HTML::error('Country error', sprintf('%s has error.', $c[0]), true, true);
 			}
-			
+
 			array_map('trim', $c);
 			list($name, $langs, $region, $tld, $pop) = $c;
 			$tld = strtolower($tld);
@@ -301,7 +301,7 @@ final class GWF_InstallFunctions
 				}
 			}
 		}
-		
+
 		if (!$__ipmap) {
 			return $ret;
 		}
@@ -310,7 +310,7 @@ final class GWF_InstallFunctions
 			$ret .= PHP_EOL;
 			$ret .= 'Installing ip2country'.PHP_EOL;
 		}
-		
+
 		# IP2Country
 		$max = 89323;
 		$now = 0;
@@ -320,7 +320,7 @@ final class GWF_InstallFunctions
 			$ret .= GWF_HTML::err('ERR_FILE_NOT_FOUND', array($filename), true, true);
 			return $ret;
 		}
-		
+
 		$ip2c = new GWF_IP2Country();
 
 		while (false !== ($line = fgetcsv($fp, 2048)))
@@ -333,14 +333,14 @@ final class GWF_InstallFunctions
 
 			list($ipstart, $ipend, $tld, $ccode2, $cname) = $line;
 			$tld = strtolower($tld);
-				
+
 			if (!(isset($cache2[$tld]))) {
 				$ret .= GWF_HTML::error('', 'Unknown TLD: '.$tld, true, true);
 				$ret .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__), true, true);
 				$success = false;
 				continue;
 			}
-			
+
 			if (false === $ip2c->insertAssoc(array(
 				'ip2c_start' => $ipstart,
 				'ip2c_end' => $ipend,
@@ -351,7 +351,7 @@ final class GWF_InstallFunctions
 				$success = false;
 				continue;
 			}
-			
+
 			$now++;
 			if (!($now % 2500)) {
 				$msg = sprintf('%d of %d...', $now, $max);
@@ -430,7 +430,7 @@ final class GWF_InstallFunctions
 				$output .= GWF_InstallWizard::wizard_error('err_copy', array($copied));
 				return false;
 			}
-			
+
 			# Load skeleton.
 			$example = GWF_CORE_PATH.'inc/install/data/'.$file.'.example'.$ext;
 			if (false === ($content = file_get_contents($example)))
@@ -448,7 +448,7 @@ final class GWF_InstallFunctions
 				'%%SALT%%' => escapeshellarg(GWF_Random::randomKey(16)),
 			);
 			$content = str_replace(array_keys($replace), array_values($replace), $content);
-			
+
 			# Write custom file.
 			if (false === file_put_contents($copied, $content))
 			{

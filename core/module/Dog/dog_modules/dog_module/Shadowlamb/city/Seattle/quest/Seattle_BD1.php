@@ -4,7 +4,7 @@ final class Quest_Seattle_BD1 extends SR_Quest
 	const NEED_LONG = 3;
 	const NEED_BROAD = 4;
 	const NEED_SHORT = 5;
-	
+
 // 	public function getQuestName() { return 'PoorSmith1'; }
 // 	public function getQuestDescription() { list($hl,$nl,$hb,$nb,$hs,$ns)=$this->getBDQuestData(); return sprintf('Bring %s/%s LongSword, %s/%s BroadSword, %s/%s ShortSword to the Seattle Blacksmith.', $hl,$nl,$hb,$nb,$hs,$ns); }
 	public function getQuestDescription()
@@ -12,23 +12,23 @@ final class Quest_Seattle_BD1 extends SR_Quest
 		list($hl,$nl,$hb,$nb,$hs,$ns) = $this->getBDQuestData();
 		return $this->lang('descr', array($hl, $nl, $hb, $nb, $hs, $ns));
 	}
-	
+
 	public function getBDQuestData()
 	{
 		$data = $this->getQuestData();
 		return count($data) ? $data : array(0,self::NEED_LONG, 0,self::NEED_BROAD, 0,self::NEED_SHORT);
 	}
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		list($hl,$nl,$hb,$nb,$hs,$ns)=$this->getBDQuestData();
-		
+
 		$hl = $this->giveQuesties($player, $npc, 'LongSword', $hl, $nl);
 		$hb = $this->giveQuesties($player, $npc, 'BroadSword', $hb, $nb);
 		$hs = $this->giveQuesties($player, $npc, 'ShortSword', $hs, $ns);
-		
+
 		$this->saveQuestData(array($hl,$nl,$hb,$nb,$hs,$ns));
-		
+
 		if ( ($hl >= $nl) && ($hb >= $nb) && ($hs >= $ns) )
 		{
 			$npc->reply($this->lang('thanks1'));
@@ -43,10 +43,10 @@ final class Quest_Seattle_BD1 extends SR_Quest
 			$npc->reply($this->lang('more', array(($nl-$hl), ($nb-$hb), ($ns-$hs))));
 // 			$npc->reply(sprintf('Please bring me also %s LongSword, %s BroadSword and %s ShortSword.', ($nl-$hl), ($nb-$hb), ($ns-$hs)));
 		}
-		
+
 		return true;
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)
@@ -63,7 +63,7 @@ final class Quest_Seattle_BD1 extends SR_Quest
 // 				$npc->reply('If you could only organize me some unstatted swords to get back in business, I could only spare a few rare items, though.');
 				$npc->reply($this->lang('shadowrun3', array($npc->getName())));
 // 				$player->message($npc->getName().' looks at you questioning.');
-				
+
 				break;
 			case 'yes':
 				$npc->reply($this->lang($word, array(self::NEED_LONG, self::NEED_BROAD, self::NEED_SHORT)));
@@ -76,7 +76,7 @@ final class Quest_Seattle_BD1 extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function getReward(SR_Player $player)
 	{
 		$possible = array(array('LO_Rune_of_attack:0.3', 'Rune_of_body:0.5'));
@@ -96,15 +96,15 @@ final class Quest_Seattle_BD1 extends SR_Quest
 		{
 			$possible[] = array('ElvenStaff_of_magic:2,max_hp:2');
 		}
-		
+
 		$reward = $possible[array_rand($possible, 1)];
-		
+
 		$back = array();
 		foreach ($reward as $itemname)
 		{
 			$back[] = SR_Item::createByName($itemname);
 		}
-		
+
 		return $back;
 	}
 }

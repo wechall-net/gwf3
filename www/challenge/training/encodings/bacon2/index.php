@@ -31,7 +31,7 @@ require_once('challenge/html_foot.php');
 function bacon2_prepare_hidden(WC_Challenge $chall)
 {
 	global $SOLUTION;
-	
+
 	$solution = WC_CryptoChall::generateSolution($SOLUTION, true, false);
 	$hidden = $chall->lang('hidden', array($solution));
 	$hidden = str_replace(' ', 'X', $hidden);
@@ -61,9 +61,9 @@ function bacon2_encode(WC_Challenge $chall, $hidden)
 	$slen = strlen($hiddenstream);
 	$si = 0;
 	$pos = 0;
-	
-	
-	
+
+
+
 	while ($si < $slen)
 	{
 		if ($pos >= $mlen) {
@@ -98,10 +98,10 @@ function bacon2_encode(WC_Challenge $chall, $hidden)
 		else {
 			$back .= $curr;
 		}
-		
+
 		$pos++;
 	}
-	
+
 	### 010101
 //	$j = 0;
 //	while ($pos < $mlen)
@@ -123,9 +123,9 @@ function bacon2_encode(WC_Challenge $chall, $hidden)
 //		
 //		$pos++;
 //	}
-	
+
 	$back .= substr($message, $pos);
-	
+
 	return $back;
 }
 ?>

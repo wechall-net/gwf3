@@ -6,12 +6,12 @@
 final class WeChall_SiteAdd extends GWF_Method
 {
 	public function getUserGroups() { return array(GWF_Group::ADMIN, GWF_Group::STAFF); }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^site/add$ index.php?mo=WeChall&me=SiteAdd'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if (false !== Common::getPost('add_site')) {
@@ -45,7 +45,7 @@ final class WeChall_SiteAdd extends GWF_Method
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error.$this->templateSiteAdd();
 		}
-		
+
 		$site = new WC_Site(array(
 			'site_status' => 'wanted',
 			'site_name' => $form->getVar('site_name'),
@@ -90,15 +90,15 @@ final class WeChall_SiteAdd extends GWF_Method
 		if (false === $site->onCreateThread($this->module)) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteDescr.php';
 		if (false === WC_SiteDescr::insertDescr($site->getID(), 1, 'Please edit me :)')) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_site_added');
 	}
-	
+
 	##################
 	### Validators ###
 	##################
@@ -114,25 +114,25 @@ final class WeChall_SiteAdd extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	public function validate_site_classname(Module_WeChall $m, $arg)
 	{
 		if (false !== WC_Site::getByClassName($arg)) {
 			return $m->lang('err_classname_dup');
 		}
-		
+
 		$max = $m->cfgMaxSitenameLen();
-		
+
 		if (1 !== preg_match('/^[a-z][a-z0-9_]+$/iD', $arg)) {
 			return $m->lang('err_site_classname', array(1, $max));
 		}
-		
+
 		$len = GWF_String::strlen($arg);
 		if ($len < 1 || $len > $max) {
 			return $m->lang('err_site_classname', array(1, $max));
 		}
 		return false;
-		
+
 	}  
 }
 

@@ -23,14 +23,14 @@ if (!function_exists('fetchFunctionDescription'))
 	function fetchFunctionDescription($func, $language='en') {
 		global $message,$redirects;
 		$notfoundtext = 'Nothing matches your query, try search:';
-		
+
 		Dog_Log::debug('phpmanual: fetching '.$func.' info');
 
 		$res = GWF_HTTP::getFromUrl('http://'.($language!='en'?$language.'.':'').'php.net/'.$func, false, 'LAST_LANG='.$language);
 		if ($res === false) {
 			return 'Timeout on contacting '.($language!='en'?$language.'.':'').'php.net';
 		}
-	
+
 		if (preg_match('/<span class=\"refname\">(.*?)<\/span> &mdash; <span class=\"dc\-title\">(.*?)<\/span>/si', $res, $match)) {
 			$match[2] = str_replace(array("\n", "\r"), ' ', strip_tags($match[2]));
 
@@ -40,7 +40,7 @@ if (!function_exists('fetchFunctionDescription'))
 			$decl = html_entity_decode(str_replace(array("\n", "\r"), ' ', $decl));
 			$decl = str_replace($func, "\x02".$func."\x02", $decl);
 			$output =  $decl.' - '.html_entity_decode($match[2]).' ( http://'.($language!='en'?$language.'.':'').'php.net/'.$func.' )';
-			
+
 		} else {    // if several possibilities
 			$output = '';
 

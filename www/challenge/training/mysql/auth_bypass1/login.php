@@ -36,11 +36,11 @@ function auth1_db()
 function auth1_onLogin(WC_Challenge $chall, $username, $password)
 {
 	$db = auth1_db();
-	
+
 	$password = md5($password);
-	
+
 	$query = "SELECT * FROM users WHERE username='$username' AND password='$password'";
-	
+
 	if (false === ($result = $db->queryFirst($query))) {
 		echo GWF_HTML::error('Auth1', $chall->lang('err_unknown'), false); # Unknown user
 		return false;
@@ -48,12 +48,12 @@ function auth1_onLogin(WC_Challenge $chall, $username, $password)
 
 	# Welcome back!
 	echo GWF_HTML::message('Auth1', $chall->lang('msg_welcome_back', [htmlspecialchars($result['username'])]), false);
-	
+
 	# Challenge solved?
 	if (strtolower($result['username']) === 'admin') {
 		$chall->onChallengeSolved(GWF_Session::getUserID());
 	}
-	
+
 	return true;
 }
 ?>

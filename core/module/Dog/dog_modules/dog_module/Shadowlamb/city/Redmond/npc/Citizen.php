@@ -26,7 +26,7 @@ final class Redmond_Citizen extends SR_HireNPC
 			'base_hp' => rand(6, 12),
 		);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$key = 'ASKED_'.$player->getID();
@@ -41,12 +41,12 @@ final class Redmond_Citizen extends SR_HireNPC
 			case 'no':
 				$this->reply("Sure, you are not a runner... Though you look like a runner to me.");
 				break;
-				
+
 			case 'hire':
-				
+
 				$ch = $player->get('charisma');
 				$re = $player->get('reputation');
-				
+
 				if ($player->getParty()->hasHireling()) {
 					$this->reply('You already have a hireling. So I say no anway.');
 				}
@@ -66,13 +66,13 @@ final class Redmond_Citizen extends SR_HireNPC
 					$this->reply("Ok, let's go!");
 				}
 				break;
-				
+
 			case 'temple':
 				$quest = SR_Quest::getQuest($player, 'Redmond_Temple');
 				$quest instanceof Quest_Redmond_Temple;
 				$quest->onMerchandize($this, $player);
 				break;
-				
+
 			default:
 			case 'hello':
 				$this->reply("Hello chummer. Are you on a {$b}Shadowrun{$b}?");
@@ -80,7 +80,7 @@ final class Redmond_Citizen extends SR_HireNPC
 				$player->giveKnowledge('words', 'No');
 				$player->giveKnowledge('words', 'Shadowrun');
 				break;
-				
+
 			return true;
 		}
 	}

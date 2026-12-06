@@ -15,7 +15,7 @@ final class GWF_PageTagMap extends GDO
 			'ptm_tid' => array(GDO::UINT|GDO::PRIMARY_KEY),
 		);
 	}
-	
+
 	/**
 	 * Delete all tag associations for a page.
 	 * @param GWF_Page $page

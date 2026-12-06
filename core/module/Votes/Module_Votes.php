@@ -41,12 +41,12 @@ final class Module_Votes extends GWF_Module
 	public function cfgMaxOptionLen() { return $this->getModuleVarInt('vote_option_max', 255); }
 	public function cfgPollLevel() { $this->getModuleVarInt('vote_poll_level', 0); }
 	public function cfgPollGroup() { $this->getModuleVar('vote_poll_group', 'moderator'); }
-	
+
 	############
 	### HREF ###
 	############
 	public function hrefOverview() { return GWF_WEB_ROOT.'poll_overview'; }
-	
+
 	#########################
 	### Voting Module API ###
 	#########################
@@ -66,27 +66,27 @@ final class Module_Votes extends GWF_Module
 			echo GWF_HTML::err('ERR_PARAMETER', array( __FILE__, __LINE__, 'max < min'));
 			return false;
 		}
-		
+
 		$options = 0;
 		$options |= $enabled ? GWF_VoteScore::ENABLED : 0;
 		$options |= $allowGuests ? GWF_VoteScore::GUEST_VOTES : 0;
 		$options |= $results;
-		
+
 //		var_dump($options);
-		
+
 		if (false === ($votes = GWF_VoteScore::newVoteScore($name, $min, $max, $expires, $options))) {
 			echo GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			return false;
 		}
-		
+
 		if (false === $votes->replace()) {
 			echo GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			return false;
 		}
-	
+
 		return $votes;
 	}
-	
+
 	public static function templateVoteScoreS($votescore_id)
 	{
 		if (false === ($module = GWF_Module::getModule('Votes'))) {
@@ -107,7 +107,7 @@ final class Module_Votes extends GWF_Module
 		);
 		return $this->templatePHP('votebutton.php', $tVars);
 	}
-	
+
 	################
 	### Poll API ###
 	################
@@ -115,24 +115,24 @@ final class Module_Votes extends GWF_Module
 	{
 		return GWF_WEB_ROOT.'poll/add';
 	}
-	
+
 	public static function mayAddPoll($user)
 	{
 		if (false === ($module = GWF_Module::getModule('Votes'))) {
 			echo GWF_HTML::err('ERR_MODULE_MISSING', array( 'Votes'));
 			return false;
 		}
-		
+
 		if ($user instanceof GWF_User)
 		{
 			if ($user->isAdmin()) {
 				return true;
 			}
-			
+
 			if ($user->getLevel() < $module->cfgPollLevel()) {
 				return false;
 			}
-			
+
 			if ('' !== ($group = $module->cfgPollGroup())) {
 				if (!($user->isInGroupName($group))) {
 					return false;
@@ -142,7 +142,7 @@ final class Module_Votes extends GWF_Module
 		}
 		return false;
 	}
-	
+
 	public static function mayAddGlobalPoll($user)
 	{
 		if ($user instanceof GWF_User)
@@ -157,32 +157,32 @@ final class Module_Votes extends GWF_Module
 		if ('' !== ($error = self::installPollTableB($user, $name, $title, $options, $gid, $level, $is_multi, $guest_votes, $is_public, $result, $reverse))) {
 			return $error;
 		}
-		
+
 		if (false === ($module = GWF_Module::getModule('Votes'))) {
 			return GWF_HTML::err('ERR_MODULE_MISSING', array( 'Votes'));
 		}
-		
+
 		$module->onLoadLanguage();
-		
+
 		return $module->message('msg_mvote_added');
 	}
 	public static function installPollTableB($user, $name, $title, array $options, $gid, $level, $is_multi, $guest_votes, $is_public=false, $result=GWF_VoteMulti::SHOW_RESULT_ALWAYS, $reverse=true)
 	{
-		
+
 		if (false === ($module = GWF_Module::getModule('Votes'))) {
 			return GWF_HTML::err('ERR_MODULE_MISSING', array( 'Votes'));
 		}
-		
+
 		// Poll exists
 		if (false !== ($poll = GWF_VoteMulti::getByName($name))) {
 			return $module->error('err_pollname_taken');
 		}
-		
+
 		// View flag ok
 		if (!GWF_VoteMulti::isValidViewFlag($result)) {
 			return $module->error('err_multiview');
 		}
-		
+
 		$taken = array();
 		$errors = array();
 		foreach ($options as $i => $option)
@@ -197,16 +197,16 @@ final class Module_Votes extends GWF_Module
 				$taken[] = $option;
 			}
 		}
-		
+
 		if (count($taken) === 0) {
 			$errors[] = $module->lang('err_no_options');
 		}
-		
+
 		if (count($errors) > 0) {
 			return GWF_HTML::error('Votes', $errors);
 		}
-		
-		
+
+
 		$flags = 0;
 		$flags |= GWF_VoteMulti::ENABLED;
 		$flags |= $is_multi ? GWF_VoteMulti::MULTIPLE_CHOICE : 0;
@@ -214,7 +214,7 @@ final class Module_Votes extends GWF_Module
 		$flags |= $is_public ? 0 : GWF_VoteMulti::INTERNAL_VOTE;
 		$flags |= $reverse === false ? GWF_VoteMulti::IRREVERSIBLE : 0;
 		$flags |= $result;
-		
+
 		if (false === ($poll = GWF_VoteMulti::fakePoll($name, $title, $user, $flags, $gid, $level))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
@@ -222,9 +222,9 @@ final class Module_Votes extends GWF_Module
 		if (false === $poll->insertPoll($taken)) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		return '';
 	}
-	
+
 }
 ?>

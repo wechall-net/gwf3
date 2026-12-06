@@ -2,11 +2,11 @@
 final class Vegas_Villa extends SR_Location
 {
 	public function getNPCS(SR_Player $player) { return array('Vegas_Salvatore', 'Vegas_Skinner', 'Vegas_Lazer'); }
-	
+
 	public function onEnter(SR_Player $player)
 	{
 		$p = $player->getParty();
-		
+
 		# We know the mafia :)
 		$quest = SR_Quest::getQuest($player, 'HiJack');
 		if ($quest->isAccepted($player))
@@ -25,7 +25,7 @@ final class Vegas_Villa extends SR_Location
 		{
 			return parent::onEnter($player);
 		}
-		
+
 		# Guarded!
 		foreach ($p->getMembers() as $member)
 		{

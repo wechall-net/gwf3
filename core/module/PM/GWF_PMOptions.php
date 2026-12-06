@@ -6,7 +6,7 @@ final class GWF_PMOptions extends GDO
 	###############
 	const EMAIL_ON_PM = 0x01;
 	const ALLOW_GUEST_PM = 0x02;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -25,7 +25,7 @@ final class GWF_PMOptions extends GDO
 		);
 	}
 	public function getID() { return $this->getVar('pmo_uid'); }
-	
+
 	##################
 	### Convinient ###
 	##################
@@ -52,7 +52,7 @@ final class GWF_PMOptions extends GDO
 		}
 		return $row;
 	}
-	
+
 	/**
 	 * @param GWF_User $user
 	 * @return GWF_PMOptions
@@ -66,7 +66,7 @@ final class GWF_PMOptions extends GDO
 		}
 		return $back;
 	}
-	
+
 	private static function createPMOptions(GWF_User $user)
 	{
 		$row = new self(array(

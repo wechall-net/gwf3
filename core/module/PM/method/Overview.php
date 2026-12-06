@@ -16,7 +16,7 @@ final class PM_Overview extends GWF_Method
 			'RewriteRule ^pm/folder/(\d+)/[^/]+/by/([^/]+)/([ADESC,]{0,})/page-([0-9]+)$ index.php?mo=PM&me=Overview&folder=$1&by=$2&dir=$3&page=$4'.PHP_EOL.
 			'RewriteRule ^pm/folders/(\d+)/[^/]+/by/([^/]+)/([ADESC,]{0,})/page-([0-9]+)$ index.php?mo=PM&me=Overview&folder=$1&fby=$2&fdir=$3&fpage=$4'.PHP_EOL;
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -27,21 +27,21 @@ final class PM_Overview extends GWF_Method
 			),
 		);
 	}
-	
+
 	public function execute()
 	{
 		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/module/PM/gwf_pm.js');
-		
+
 		if (false === ($user = GWF_Session::getUser()))
 		{
 			return $this->templateGuests();
 		}
-		
+
 		if (false !== ($error = $this->sanitize()))
 		{
 			return $error;
 		}
-		
+
 		$back = '';
 		if (isset($_POST['newfolder']))
 		{
@@ -55,15 +55,15 @@ final class PM_Overview extends GWF_Method
 		{
 			$back = $this->onMove();
 		}
-		
+
 		return $back.$this->templateOverview();
 	}
-	
+
 	/**
 	 * @var GWF_PMFolder
 	 */
 	private $folder;
-	
+
 	private function sanitize()
 	{
 		if (false === ($this->folder = GWF_PMFolder::getByID(Common::getGet('folder', GWF_PM::INBOX))))
@@ -73,7 +73,7 @@ final class PM_Overview extends GWF_Method
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			}
 		}
-		
+
 		$this->fid = $fid = $this->folder->getID();
 		$uid = GWF_Session::getUserID();
 		$del = GWF_PM::OWNER_DELETED;
@@ -87,31 +87,31 @@ final class PM_Overview extends GWF_Method
 		$this->pms = $pmTable->selectObjects('*', $conditions, $this->orderby, $this->ipp, GWF_PageMenu::getFrom($this->page, $this->ipp));
 		return false;
 	}
-	
+
 	##############
 	### Guests ###
 	##############
 	private function templateGuests()
 	{
 		GWF_Website::setPageTitle($this->module->lang('pt_guest'));
-		
+
 		$tVars = array(
 			'new_pm' => $this->getNewPMFormGuest(),
 		);
 		return $this->module->template('overview_guests.tpl', $tVars);
 	}
-	
+
 	################
 	### Sanitize ###
 	################
 	private function templateOverview()
 	{
 		GWF_Website::setPageTitle($this->module->lang('pt_pm'));
-		
+
 		$fname = $this->folder->urlencodeSEO('pmf_name');
 		$hrefPage = GWF_WEB_ROOT.sprintf('pm/folder/%s/%s/by/%s/%s/page-%%PAGE%%', $this->fid, $fname, urlencode(Common::getGet('by')), urlencode(Common::getGet('dir')));
 		$hrefSort = GWF_WEB_ROOT.'pm/folder/'.$this->fid.'/'.$fname.'/by/%BY%/%DIR%/page-1';
-		
+
 		$tVars = array(
 			'folder' => $this->folder,
 			'folders' => $this->folderTable(),
@@ -132,7 +132,7 @@ final class PM_Overview extends GWF_Method
 	public function folderTable()
 	{
 		$folders = GWF_PMFolder::getFolders(GWF_Session::getUserID());
-		
+
 		$uid = GWF_Session::getUserID();
 		$conditions = "pmf_uid=$uid";
 		$orderby = GDO::table('GWF_PMFolder')->getMultiOrderby(Common::getGet('fby', 'pmf_name'), Common::getGet('fdir'));
@@ -140,7 +140,7 @@ final class PM_Overview extends GWF_Method
 			GWF_PMFolder::getDefaultFolders(),
 			GDO::table('GWF_PMFolder')->selectObjects('*', $conditions, $orderby)
 		);
-		
+
 		$tVars = array(
 			'orderby' => $orderby,
 			'folders' => $folders,
@@ -149,7 +149,7 @@ final class PM_Overview extends GWF_Method
 		);
 		return $this->module->templatePHP('folders.php', $tVars);
 	}
-	
+
 	private function getFormNewFolder()
 	{
 		$data = array(
@@ -158,7 +158,7 @@ final class PM_Overview extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function pmTable()
 	{
 		$uid = GWF_Session::getUserID();
@@ -167,7 +167,7 @@ final class PM_Overview extends GWF_Method
 		$sortURL = GWF_WEB_ROOT.'pm/folder/'.$fid.'/'.$this->folder->urlencodeSEO('pmf_name').'/by/%BY%/%DIR%/page-1';
 		return GWF_Table::displayGDO2($this->module, GDO::table('GWF_PM'), GWF_Session::getUser(), $sortURL, $conditions, $this->module->cfgPMPerPage());
 	}
-	
+
 	private function getNewPMForm()
 	{
 		$data = array(
@@ -208,7 +208,7 @@ final class PM_Overview extends GWF_Method
 		}
 		return $back;
 	}
-	
+
 	private function getUsernamesPPM()
 	{
 		$ppm = GWF_PMOptions::ALLOW_GUEST_PM;
@@ -227,7 +227,7 @@ final class PM_Overview extends GWF_Method
 		$back .= '</select>';
 		return $back;
 	}
-	
+
 	##############
 	### Delete ###
 	##############
@@ -238,7 +238,7 @@ final class PM_Overview extends GWF_Method
 		{
 			return ''; # Nothing to do
 		}
-		
+
 		$user = GWF_Session::getUser();
 		$count = 0;
 		foreach ($ids as $id => $stub)
@@ -257,12 +257,12 @@ final class PM_Overview extends GWF_Method
 			}
 			$count++;
 		}
-		
+
 		$this->sanitize();
-		
+
 		return $this->module->message('msg_deleted', array($count));
 	}
-	
+
 	##################
 	### New Folder ###
 	##################
@@ -274,23 +274,23 @@ final class PM_Overview extends GWF_Method
 		{
 			return $error;
 		}
-		
+
 		$userid = GWF_Session::getUserID();
-		
+
 		$folders = GWF_PMFolder::getFolders($userid);
 		if (count($folders) >= $this->module->cfgMaxFolders())
 		{
 			return $this->module->error('err_max_folders');
 		}
-		
+
 		if (false === ($folder = GWF_PMFolder::insertFolder($userid, $form->getVar('foldername'))))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		return '';
 	}
-	
+
 	############
 	### Move ###
 	############
@@ -301,19 +301,19 @@ final class PM_Overview extends GWF_Method
 		{
 			return '';
 		}
-		
+
 		$user = GWF_Session::getUser();
-		
+
 		if (false === ($folder = GWF_PMFolder::getByID(Common::getPost('folders'))))
 		{
 			return $this->module->error('err_folder');
 		}
-		
+
 		if ($folder->getVar('pmf_uid') !== $user->getID())
 		{
 			return $this->module->error('err_folder');
 		}
-		
+
 		$count = 0;
 		foreach ($ids as $id => $stub)
 		{
@@ -331,7 +331,7 @@ final class PM_Overview extends GWF_Method
 			}
 			$count++;
 		}
-		
+
 		$this->sanitize();
 		return $this->module->message('msg_moved', array($count));
 	}

@@ -16,19 +16,19 @@ final class Dog_IRCStats extends GDO
 	}
 
 	public function getID() { return $this->getVar('dis_sid'); }
-	
+
 	public static function getByServer(Dog_Server $server)
 	{
 		return self::table(__CLASS__)->getRow($server->getID());
 	}
-	
+
 	public static function getOrCreateByServer(Dog_Server $server)
 	{
 		if (false !== ($stats = self::getByServer($server)))
 		{
 			return $stats;
 		}
-		
+
 		$stats = new self(array(
 			'dis_sid' => $server->getID(),
 			'dis_ip' => NULL,
@@ -37,7 +37,7 @@ final class Dog_IRCStats extends GDO
 			'dis_max_chans' => '0',
 			'dis_created_at' => NULL,
 		));
-		
+
 		return $stats->replace() ? $stats : false;
 	}
 }

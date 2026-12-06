@@ -3,12 +3,12 @@
 final class Forum_Unread extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function execute()
 	{
 		return $this->templateUnread();
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -19,7 +19,7 @@ final class Forum_Unread extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function templateUnread()
 	{
 		$by = Common::getGet('by', 'thread_lastdate');

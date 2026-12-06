@@ -8,29 +8,29 @@ final class Shadowcmd_gmns extends Shadowcmd
 			$player->message(Shadowhelp::getHelp($player, 'gmns'));
 			return false;
 		}
-		
+
 		$username = $args[0];
 		$remote = Shadowrun4::getPlayerByShortName($username);
-		
+
 		if ($remote === -1)
 		{
 			$player->message('The username is ambigious.');
 			return false;
 		}
-		
+
 		if ($remote === false)
 		{
 			$player->message('The player is not in memory or unknown.');
 			return false;
 		}
-		
+
 		return self::onGMNS($player, $remote, $args[1]);
 	}
-	
+
 	private static function onGMNS(SR_Player $player, SR_Player $target, $arg)
 	{
 		$pid = $target->getID();
-		
+
 		if (strtolower($arg) === 'on')
 		{
 			if (false === SR_NoShout::setNoShout($pid, -1))

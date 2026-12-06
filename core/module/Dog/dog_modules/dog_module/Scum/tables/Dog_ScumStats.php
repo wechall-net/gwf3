@@ -13,15 +13,15 @@ final class Dog_ScumStats extends GDO
 			'scums_games' => array(GDO::UINT, 0),
 			'scums_won' => array(GDO::UINT, 0),
 			'scums_score' => array(GDO::UINT, 0),
-				
+
 			'user' => array(GDO::JOIN, GDO::NULL, array('Dog_User', 'user_id', 'scums_userid')),
 		);
 	}
-	
+
 	public function getGames() { return $this->getVar('scums_games'); }
 	public function getWon() { return $this->getVar('scums_won'); }
 	public function getScore() { return $this->getVar('scums_score'); }
-		
+
 	/**
 	 * @param int $userid
 	 * @return Dog_ScumStats
@@ -34,12 +34,12 @@ final class Dog_ScumStats extends GDO
 		}
 		return $row;
 	}
-	
+
 	public static function getStatsRow($userid)
 	{
 		return self::table(__CLASS__)->getRow($userid);
 	}
-	
+
 	/**
 	 * @param int $userid
 	 * @return Dog_ScumStats
@@ -57,11 +57,11 @@ final class Dog_ScumStats extends GDO
 		}
 		return $row;
 	}
-	
+
 	public static function updateScumStats(Dog_ScumGame $game)
 	{
 		$server = $game->getServer();
-		
+
 		$won = 1;
 		$score = $game->getPlayerCountStart();
 		foreach ($game->getWinners() as $name)
@@ -72,7 +72,7 @@ final class Dog_ScumStats extends GDO
 				Dog_Log::error('Can not find user '.$name);
 				continue;
 			}
-			
+
 			$userid = $user->getID();
 			if (false === ($row = (self::getOrCreateStatsRow($userid))))
 			{
@@ -82,7 +82,7 @@ final class Dog_ScumStats extends GDO
 			$row->updateRow("scums_games=scums_games+1, scums_won=scums_won+$won, scums_score=scums_score+$score");
 			$won = 0;
 		}
-		
+
 	}
 }
 ?>

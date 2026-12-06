@@ -10,7 +10,7 @@ final class GWF_Comments extends GDO
 	const CAPTCHA_GUESTS = 0x04;
 	const CAPTCHA_MEMBER = 0x08;
 	const DEFAULT_OPTIONS = 5;
-	
+
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'comments'; }
 	public function getOptionsName() { return 'cmts_options'; }
@@ -30,7 +30,7 @@ final class GWF_Comments extends GDO
 	}
 	public function getID() { return $this->getVar('cmts_id'); }
 	public function isEnabled() { return $this->isOptionEnabled(self::ENABLED); }
-	
+
 	############
 	### HREF ###
 	############
@@ -39,7 +39,7 @@ final class GWF_Comments extends GDO
 		$cid = $this->getID();
 		return GWF_WEB_ROOT."comments-{$cid}_page-{$page}.html";
 	}
-	
+
 	##############
 	### Static ###
 	##############
@@ -57,7 +57,7 @@ final class GWF_Comments extends GDO
 		{
 			return $c;
 		}
-		
+
 		$c = new self(array(
 			'cmts_id' => '0',
 			'cmts_key' => $key,
@@ -69,20 +69,20 @@ final class GWF_Comments extends GDO
 			'cmts_down' => 0,
 			'cmts_options' => $options,
 		));
-		
+
 		if (false === $c->replace())
 		{
 			return false;
 		}
-		
+
 		return $c;
 	}
-	
+
 	public static function getComments($key)
 	{
 		return self::table(__CLASS__)->getBy('cmts_key', $key, GDO::ARRAY_O);
 	}
-	
+
 	/**
 	 * Get a comments thread by ID.
 	 * @param int $id
@@ -115,7 +115,7 @@ final class GWF_Comments extends GDO
 //		$module = Module_Comments::instance();
 //		return $module->lang('info_comments', array(htmlspecialchars($href), $this->getVar('cmts_count')));
 	}
-	
+
 	public function displayComments(array $comments, $href=NULL)
 	{
 		$module = Module_Comments::instance();
@@ -126,12 +126,12 @@ final class GWF_Comments extends GDO
 		);
 		return $module->template('_comments.tpl', $tVars);
 	}
-	
+
 	public function canModerate($user)
 	{
 		return $user === false ? false : $user->isStaff();
 	}
-	
+
 	public function displayReplyForm($href=NULL)
 	{
 		$module = Module_Comments::instance();

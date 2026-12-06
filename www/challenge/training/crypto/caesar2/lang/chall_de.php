@@ -11,7 +11,7 @@ $lang = array(
 		'Hinweis: Der Text enthält korrekte Punktuation, Groß/Kleinschreibung und ist in Deutsch. Umlaute wurden durch ae, oe, ue ersetzt.<br/>'.
 		'<br/>'.
 		'Viel Spaß!',
-	
+
 	'plaintext' => 'Gute Arbeit. Du hast jetzt ein weiteres Challenge geloest. Diese Nachricht war immer noch einfach zu knacken, oder nicht? Ein Keyspace von 128 Schluesseln ist einfach zu wenig, also sollte das entschluesseln nicht lange gedauert haben. Deine Loesung lautet %1$s.',
 );
 ?>

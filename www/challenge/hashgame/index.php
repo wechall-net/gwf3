@@ -80,12 +80,12 @@ function hashgame_check_answer(WC_Challenge $chall, $answer, array $list1, array
 		echo GWF_HTML::error('HashGame', $chall->lang('err_answer_count', array(count($answers))), false);
 //		return false;
 	}
-	
+
 	if (count($answers) > 4) {
 		echo GWF_HTML::error('HashGame', $chall->lang('err_answer_count_high', array(count($answers))), false);
 		$answers = array_slice($answers, 0, 4);
 	}
-	
+
 	$correct = 0;
 	foreach ($answers as $word)
 	{
@@ -100,7 +100,7 @@ function hashgame_check_answer(WC_Challenge $chall, $answer, array $list1, array
 			}
 		}
 	}
-	
+
 	if ($correct === 4) {
 		$chall->onChallengeSolved(GWF_Session::getUserID());
 	}

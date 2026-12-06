@@ -15,7 +15,7 @@ final class WC_FirstLink extends GDO
 			'fili_percent' => array(GDO::DECIMAL|GDO::INDEX, GDO::NOT_NULL, array(3,2)),
 		);
 	}
-	
+
 	public static function insertFirstLink(GWF_User $user, WC_Site $site, $onsitename, $onsitescore)
 	{
 		$table = self::table(__CLASS__);
@@ -23,7 +23,7 @@ final class WC_FirstLink extends GDO
 		if (false !== ($table->getRow($onsitename, $siteid))) {
 			return true;
 		}
-		
+
 		$entry = new self(array(
 			'fili_onsitename' => $onsitename,
 			'fili_sid' => $siteid,
@@ -33,9 +33,9 @@ final class WC_FirstLink extends GDO
 			'fili_sitename' => $site->getVar('site_name'),
 			'fili_percent' => $site->getPercent($onsitescore),
 		));
-		
+
 //		echo GWF_HTML::message('DEBUG', 'Insert First Link...');
-		
+
 		return $entry->insert();
 	}
 }

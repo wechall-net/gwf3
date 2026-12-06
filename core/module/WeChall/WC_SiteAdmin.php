@@ -17,7 +17,7 @@ final class WC_SiteAdmin extends GDO
 			'siteadmin_sid' => array(GDO::UINT|GDO::PRIMARY_KEY),
 		);
 	}
-	
+
 	###################
 	### Convenience ###
 	###################
@@ -29,20 +29,20 @@ final class WC_SiteAdmin extends GDO
 	{
 		return $this->getVar('siteadmin_uid');
 	}
-	
+
 	public static function makeSiteAdmin($userid, $siteid)
 	{
 		$entry = new self(array('siteadmin_uid' => $userid,'siteadmin_sid' => $siteid));
 		return $entry->replace();
 	}
-	
+
 	public static function remSiteAdmin($userid, $siteid)
 	{
 		$userid = (int)$userid;
 		$siteid = (int)$siteid;
 		return self::table(__CLASS__)->deleteWhere("siteadmin_uid=$userid AND siteadmin_sid=$siteid");
 	}
-	
+
 	public static function isSiteAdmin($userid, $siteid=null)
 	{
 		if ($siteid)
@@ -54,7 +54,7 @@ final class WC_SiteAdmin extends GDO
 			return !!self::table(__CLASS__)->selectVar("1", "siteadmin_uid=$userid");
 		}
 	}
-	
+
 	public static function getSiteAdmins($siteid)
 	{
 		return self::table(__CLASS__)->selectObjects('*', 'siteadmin_sid='.intval($siteid));

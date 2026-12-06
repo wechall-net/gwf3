@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	
+
 //	'cfg_FancyIndex' => '',
 //	'cfg_NameWidth' => '',
 //	'cfg_DescrWidth' => '',
@@ -21,7 +21,7 @@ $lang = array(
 //	'cfg_CaptchaWidth' => '',
 //	'cfg_CaptchaHeight' => '',
 	'cfg_allow_all_requests' => 'Allow all types of HTTP requests? (not recommended)',
-	
+
 	'tt_FancyIndex' => 'Enable Apache Fancy Indexing?',
 //	'tt_NameWidth' => '',
 //	'tt_DescrWidth' => '',

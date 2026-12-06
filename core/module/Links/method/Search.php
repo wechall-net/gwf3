@@ -8,7 +8,7 @@ final class Links_Search extends GWF_Method
 			'RewriteRule ^link/search$ index.php?mo=Links&me=Search'.PHP_EOL.
 			'RewriteRule ^link/search/([^/]+)$ index.php?mo=Links&me=Search&term=$1'.PHP_EOL;
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -19,7 +19,7 @@ final class Links_Search extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		if (false !== Common::getPost('search_quick')) {
@@ -33,12 +33,12 @@ final class Links_Search extends GWF_Method
 		}
 		return $this->templateSearch(array(), '');
 	}
-	
+
 	private function getFormAdv()
 	{
 		return GWF_FormGDO::getSearchForm($this->module, $this, GDO::table('GWF_Links'), GWF_Session::getUser(), $this->module->lang('ft_search'));
 	}
-	
+
 	private function getFormQuick()
 	{
 		$data = array(
@@ -47,12 +47,12 @@ final class Links_Search extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function templateAdvSearch()
 	{
 		return $this->getFormAdv()->templateY($this->module->lang('ft_search'));
 	}
-	
+
 	public function templateQuickSearch()
 	{
 		$form = $this->getFormQuick();
@@ -61,7 +61,7 @@ final class Links_Search extends GWF_Method
 		);
 		return $this->module->templatePHP('_search.php', $tVars);
 	}
-	
+
 	public function templateSearch(array $matches, $term)
 	{
 		GWF_Website::setPageTitle($this->module->lang('pt_search'));
@@ -75,7 +75,7 @@ final class Links_Search extends GWF_Method
 		);
 		return $this->module->templatePHP('search.php', $tVars);
 	}
-	
+
 	public function onSearch($adv)
 	{
 		$form = $adv ? $this->getFormAdv() : $this->getFormQuick();
@@ -91,7 +91,7 @@ final class Links_Search extends GWF_Method
 			return $this->onQuickSearch($_REQUEST['term']);
 		}
 	}
-	
+
 	private function onQuickSearch($term)
 	{
 		$fields = array('link_href', 'link_descr');
@@ -109,7 +109,7 @@ final class Links_Search extends GWF_Method
 		}
 		return $this->templateSearch($matches, $term);
 	}
-	
+
 	private function onAdvSearch(GWF_Form $form)
 	{
 		$table = GDO::table('GWF_Links');
@@ -128,6 +128,6 @@ final class Links_Search extends GWF_Method
 	public function validate_link_date(Module_Links $m, $arg) { return false; }
 	public function validate_user_name(Module_Links $m, $arg) { return false; }
 	public function validate_vs_avg(Module_Links $m, $arg) { return false; }
-	
-		
+
+
 }

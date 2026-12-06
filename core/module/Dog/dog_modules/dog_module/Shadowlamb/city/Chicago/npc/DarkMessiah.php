@@ -17,7 +17,7 @@ final class Chicago_DarkMessiah extends SR_NPC
 	}
 
 	public function getNPCInventory() { return array('FirstAid', 'Diamond', 'Hematite', 'Quartz'); }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -37,7 +37,7 @@ final class Chicago_DarkMessiah extends SR_NPC
 			'base_mp' => rand(20, 30),
 		);
 	}
-	
+
 	public function getNPCSpells()
 	{
 		return array(

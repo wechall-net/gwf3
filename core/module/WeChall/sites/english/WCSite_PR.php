@@ -4,7 +4,7 @@ class WCSite_PR extends WC_Site
     public function parseStats($result)
     {
         $stats = json_decode($result, JSON_OBJECT_AS_ARRAY);
-        
+
         $username = null;
         $onsitesrank = $stats['userRank'] ?: -1;;
         $onsitescore = $stats['score'];
@@ -12,12 +12,12 @@ class WCSite_PR extends WC_Site
         $usercount = $stats['userCount'] ?: -1;
         $challssolved = $onsitescore;
         $challcount = $maxscore;
-        
+
         if ($maxscore == 0 || $challcount == 0)
         {
             return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
         }
-        
+
         return array($onsitescore, $onsitesrank, $challssolved, $maxscore, $usercount, $challcount);
     }
 }

@@ -87,7 +87,7 @@ $lang = array(
 		PHP_EOL.
 		'Voit automaattisesti näyttää tämän merkinnän vierailemalla osoitteessa:'.PHP_EOL.
 		'%s'.PHP_EOL,
-		
+
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'Sähköposti-ilmoitus uudesta merkinnästä?',
 	'mails2_signed' => GWF_SITENAME.': Vieraskirjaan kirjoitettu',
@@ -97,7 +97,7 @@ $lang = array(
 		'%s vieraskirjaan tehtiin merkintä käyttäjän toimesta: %s (%s)'.PHP_EOL.
 		'Viesti:'.PHP_EOL.
 		'%s'.PHP_EOL,
-		
+
 	# v2.03 (Delete entry)
 	'btn_del_entry' => 'Poista merkintä',
 	'msg_e_deleted' => 'Merkintä poistettu.',

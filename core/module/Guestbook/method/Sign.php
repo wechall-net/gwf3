@@ -14,7 +14,7 @@ final class Guestbook_Sign extends GWF_Method
 		if (false === ($gb = GWF_Guestbook::getByID(Common::getGet('gbid')))) {
 			return $this->module->error('err_gb');
 		}
-		
+
 		if (!$gb->canSign(GWF_Session::getUser(), $this->module->cfgAllowGuest())) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
@@ -33,15 +33,15 @@ final class Guestbook_Sign extends GWF_Method
 			}
 			return $this->templateReply($gb, $gbe);
 		}
-		
+
 
 		if (false !== Common::getPost('sign')) {
 			return $this->onSign($gb);
 		}
-		
+
 		return $this->templateSign($gb);
 	}
-	
+
 	private function templateReply(GWF_Guestbook $gb, GWF_GuestbookMSG $gbe)
 	{
 		$form = $this->getForm($gb, $gbe);
@@ -52,17 +52,17 @@ final class Guestbook_Sign extends GWF_Method
 		);
 		return $this->module->template('sign.tpl', $tVars);
 	}
-	
+
 	private function getForm(GWF_Guestbook $gb, $gbe=false)
 	{
 		$data = array();
-		
+
 		$user = GWF_Session::getUser();
-		
+
 		if ($user === false) {
 			$data['username'] = array(GWF_Form::STRING, '', $this->module->lang('th_gbm_username'));
 		}
-		
+
 		if ($gb->isEMailAllowed() && $this->module->cfgAllowEMail()) {
 			$email = $user === false ? '' : $user->getValidMail();
 			$data['email'] = array(GWF_Form::STRING, $email, $this->module->lang('th_gbm_email'), $this->module->lang('tt_gbm_email'), 32, false);
@@ -71,21 +71,21 @@ final class Guestbook_Sign extends GWF_Method
 		if ($gb->isURLAllowed() && $this->module->cfgAllowURL()) {
 			$data['url'] = array(GWF_Form::STRING, '', $this->module->lang('th_gbm_url'));
 		}
-		
+
 		$msg = $gbe === false ? '' : $gbe->getVar('gbm_message');
-		
+
 		$data['message'] = array(GWF_Form::MESSAGE, $msg, $this->module->lang('th_gbm_message'));
-		
+
 		if ($user === false && $this->module->cfgGuestCaptcha()) {
 			$data['captcha'] = array(GWF_Form::CAPTCHA);
 		}
-		
+
 		$data['showmail'] = array(GWF_Form::CHECKBOX, true, $this->module->lang('th_opt_showmail'));
 		$data['public'] = array(GWF_Form::CHECKBOX, true, $this->module->lang('th_opt_public'));
 		$data['toggle'] = array(GWF_Form::CHECKBOX, true, $this->module->lang('th_opt_toggle'));
-		
+
 		$data['sign'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_sign', array( $gb->displayTitle())));
-		
+
 		return new GWF_Form($this, $data);
 	}
 
@@ -105,11 +105,11 @@ final class Guestbook_Sign extends GWF_Method
 		if (false !== ($errors = $form->validate($this->module))) {
 			return $errors.$this->templateSign($gb);
 		}
-		
+
 		if ($gb->isLocked()) {
 			return $this->module->error('err_locked');
 		}
-		
+
 		if (false === ($user = GWF_Session::getUser())) {
 			$userid = 0;
 			$username = 'G#'.$form->getVar('username');
@@ -118,13 +118,13 @@ final class Guestbook_Sign extends GWF_Method
 			$userid = $user->getVar('user_id');
 			$username = $user->getVar('user_name');
 		}
-		
+
 		$options = 0;
 		$options |= isset($_POST['showmail']) ? GWF_GuestbookMSG::SHOW_EMAIL : 0;
 		$options |= isset($_POST['public']) ? GWF_GuestbookMSG::SHOW_PUBLIC : 0;
 		$options |= isset($_POST['toggle']) ? GWF_GuestbookMSG::ALLOW_PUBLIC_TOGGLE : 0;
 		$options |= $gb->isModerated() ? GWF_GuestbookMSG::IN_MODERATION : 0;
-		
+
 		$gbm = new GWF_GuestbookMSG(array(
 			'gbm_gbid' => $gb->getID(),
 			'gbm_date' => GWF_Time::getDate(GWF_Date::LEN_SECOND),
@@ -140,18 +140,18 @@ final class Guestbook_Sign extends GWF_Method
 		if (false === $gbm->insert()) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateSign($gb);
 		}
-		
+
 		$mod_append = $gb->isModerated() ? '_mod' : '';
-		
+
 		if ($gb->isModerated()) {
 			$this->sendEmailModerate($gb, $gbm);
 		} elseif ($gb->isEMailOnSign()) {
 			$this->sendEmailSign($gb, $gbm);
 		}
-		
+
 		return $this->module->message('msg_signed'.$mod_append).$this->module->requestMethodB('Show');
 	}
-	
+
 	##################
 	### Send EMail ###
 	##################
@@ -159,7 +159,7 @@ final class Guestbook_Sign extends GWF_Method
 	{
 		$mail = new GWF_Mail();
 		$mail->setSender(GWF_BOT_EMAIL);
-		
+
 		$owner = $gb->getUser();
 		if ( ($owner===false) || ('' === ($rec = $owner->getValidMail())) ) {
 			$rec = GWF_ADMIN_EMAIL;
@@ -172,10 +172,10 @@ final class Guestbook_Sign extends GWF_Method
 		}
 		$mail->setReceiver($rec);
 		$mail->setSubject($this->module->langAdmin('mails_signed'));
-		
+
 		$link = Common::getAbsoluteURL('index.php?mo=Guestbook&me=Unlock&set_moderation=0&gbid='.$gb->getID().'&gbmid='.$gbm->getID().'&gbmtoken='.$gbm->getHashcode());
 		$link = GWF_HTML::anchor($link, $link);
-		
+
 		$mail->setBody($this->module->langAdmin('mailb_signed', array($recname, $gb->displayTitle(), $gbm->displayUsername(), $gbm->displayEMail(true), $gbm->display('gbm_message'), $link)));
 
 		if ($owner === false) {
@@ -185,7 +185,7 @@ final class Guestbook_Sign extends GWF_Method
 			$mail->sendToUser($owner);
 		}
 	}
-	
+
 	#########################
 	### Send EMail Member ###
 	#########################
@@ -193,7 +193,7 @@ final class Guestbook_Sign extends GWF_Method
 	{
 		$mail = new GWF_Mail();
 		$mail->setSender(GWF_BOT_EMAIL);
-		
+
 		$owner = $gb->getUser();
 		if ( ($owner===false) || ('' === ($rec = $owner->getValidMail())) ) {
 			$rec = GWF_ADMIN_EMAIL;
@@ -206,9 +206,9 @@ final class Guestbook_Sign extends GWF_Method
 		}
 		$mail->setReceiver($rec);
 		$mail->setSubject($this->module->langAdmin('mails2_signed'));
-		
+
 		$mail->setBody($this->module->langAdmin('mailb2_signed', array($recname, $gb->displayTitle(), $gbm->displayUsername(), $gbm->displayEMail(true), $gbm->display('gbm_message'))));
-		
+
 		if ($owner === false) {
 			$mail->sendAsHTML($cc);
 		}
@@ -216,7 +216,7 @@ final class Guestbook_Sign extends GWF_Method
 			$mail->sendToUser($owner);
 		}
 	}
-	
+
 	##################
 	### Validators ###
 	##################
@@ -239,7 +239,7 @@ final class Guestbook_Sign extends GWF_Method
 		}
 		return GWF_Validator::isValidEmail($arg) ? false :$m->lang('err_gbm_email');
 	}
-	
+
 	public function validate_url(Module_Guestbook $m, $arg)
 	{
 		$arg = $_POST['url'] = trim($arg);
@@ -254,7 +254,7 @@ final class Guestbook_Sign extends GWF_Method
 		}
 		return false; 
 	}
-	
+
 	public function validate_message(Module_Guestbook $m, $arg)
 	{
 		$arg = $_POST['message'] = trim($arg);

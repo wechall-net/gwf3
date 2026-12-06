@@ -66,7 +66,7 @@ $lang = array(
 		'Cordiali saluti,<br/>'.PHP_EOL.
 		PHP_EOL.
 		'Il team di '.GWF_SITENAME,
-	
+
 	#monnino fixes
 	'cfg_send_alerts' => 'Invia avvertimenti',
 	'err_already_logged_in' => 'Ha già effettuato l\'accesso.',

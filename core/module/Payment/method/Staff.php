@@ -6,7 +6,7 @@
 final class Payment_Staff extends GWF_Method
 {
 	public function getUserGroups() { return GWF_Group::STAFF; }
-	
+
 	public function execute()
 	{
 		if (true === isset($_POST['qsearch']))
@@ -15,7 +15,7 @@ final class Payment_Staff extends GWF_Method
 		}
 		return $this->templateStaff();
 	}
-	
+
 	### Search Templates
 	public function templateAdvSearch() { return GWF_FormGDO::getSearchForm($this->module, $this, GDO::table('GWF_Order'), GWF_Session::getUser()); }
 	public function templateQuickSearch() { return GWF_FormGDO::getQuickSearchForm($this->module, $this, GDO::table('GWF_Order'), GWF_Session::getUser()); }
@@ -33,7 +33,7 @@ final class Payment_Staff extends GWF_Method
 		$sortURL = $this->getMethodHref('&'.$bit.'=1&by=%BY%&dir=%DIR%');
 		return GWF_TableGDO::display($this->module, $orders, GWF_Session::getUser(), $sortURL, $conditions, 25, true, array('order_uid'));
 	}
-	
+
 	public function templateStaff()
 	{
 		$tVars = array(
@@ -44,7 +44,7 @@ final class Payment_Staff extends GWF_Method
 		);
 		return $this->module->templatePHP('staff.php', $tVars);
 	}
-	
+
 	private function onQuickSearch()
 	{
 		$tVars = array(
@@ -55,7 +55,7 @@ final class Payment_Staff extends GWF_Method
 		);
 		return $this->module->templatePHP('staff.php', $tVars);
 	}
-	
+
 	private function getQuickSearchTable()
 	{
 		$user = GWF_User::getStaticOrGuest();
@@ -65,13 +65,13 @@ final class Payment_Staff extends GWF_Method
 		$o = Common::getGet('o') !== false;
 		$bit = $o ? 'o' : 't';
 		$sortURL = $this->getMethodHref('&'.$bit.'=1&by=%BY%&dir=%DIR%');
-		
+
 		$fields = $orders->getSearchableFields($user);
-		
+
 		$term = Common::getRequestString('term', '');
-		
+
 // 		var_dump($fields, $term);
-		
+
 		if (false === ($conditions = GWF_QuickSearch::getQuickSearchConditions($orders, $fields, $term)))
 		{
 			$conditions = '0';

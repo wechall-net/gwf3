@@ -8,7 +8,7 @@
 	$index = (int)Common::getGet('index', 0);
 	$index = Common::clamp($index, 0, count($keys)-1);
 	$body = $tLang->lang('neuzrv_body');
-	
+
 	foreach ($keys as $i => $txt)
 	{
 		$href = GWF_WEB_ROOT.'zeitreihenvergleich/gastronomie/'.$i;

@@ -9,17 +9,17 @@ class WCSite_Bl0 extends WC_Site
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		$onsitescore = intval($stats[0]);
 		$maxscore = intval($stats[1]);
 		$challcount = intval($stats[2]);
 		$usercount = intval($stats[3]);
-		
+
 		if ($maxscore === 0 || $challcount === 0 || $usercount === 0)
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		return array($onsitescore, -1, -1, $maxscore, $usercount, $challcount);
 	}
 }

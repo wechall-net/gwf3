@@ -6,43 +6,43 @@ final class Links_Edit extends GWF_Method
 	 * @var GWF_Links
 	 */
 	private $link;
-	
+
 	##############
 	### Method ###
 	##############
 	public function isLoginRequired() { return true; }
-	
+
 	public function execute()
 	{
 		if (false !== ($error = $this->sanitize())) {
 			return $error;
 		}
-		
+
 		if (false !== Common::getPost('edit')) {
 			return $this->onEdit().$this->templateEdit();
 		}
-		
+
 		if (false !== Common::getPost('delete')) {
 			return $this->onDelete();
 		}
-		
+
 		return $this->templateEdit();
 	}
-	
+
 	### Sane
 	private function sanitize()
 	{
 		if (false === ($this->link = GWF_Links::getByID(Common::getGet('lid')))) {
 			return $this->module->error('err_link');
 		}
-		
+
 		if (false === $this->link->mayEdit(GWF_Session::getUser())) {
 			return $this->module->error('err_edit_perm');
 		}
-		
+
 		return false;
 	}
-	
+
 	### Form
 	private function getForm()
 	{
@@ -72,7 +72,7 @@ final class Links_Edit extends GWF_Method
 		$data['delete'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_delete'), '');
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function collectTags()
 	{
 		$back = array();
@@ -83,7 +83,7 @@ final class Links_Edit extends GWF_Method
 		}
 		return implode(', ', $back);
 	}
-	
+
 	### Template
 	private function templateEdit()
 	{
@@ -93,7 +93,7 @@ final class Links_Edit extends GWF_Method
 		);
 		return $this->module->templatePHP('edit.php', $tVars);
 	}
-	
+
 	### Action
 	private function onDelete()
 	{
@@ -102,16 +102,16 @@ final class Links_Edit extends GWF_Method
 		}
 		return $this->module->message('msg_deleted');
 	}
-	
+
 	private function onEdit()
 	{
 		$form = $this->getForm();
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error;
 		}
-		
+
 //		var_dump($_POST);
-		
+
 		$this->link->removeTags();
 
 		$data = array(
@@ -129,9 +129,9 @@ final class Links_Edit extends GWF_Method
 		if (false === $this->link->saveVars($data)) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		$this->link->insertTags($this->module);
-		
+
 		$this->link->saveOption(GWF_Links::UNAFILIATE, isset($_POST['link_options&'.GWF_Links::UNAFILIATE]));
 		$this->link->saveOption(GWF_Links::MEMBER_LINK, isset($_POST['link_options&'.GWF_Links::MEMBER_LINK]));
 		$this->link->saveOption(GWF_Links::ONLY_PRIVATE, isset($_POST['link_options&'.GWF_Links::ONLY_PRIVATE]));
@@ -139,15 +139,15 @@ final class Links_Edit extends GWF_Method
 		if (GWF_User::isStaffS())
 		{
 			$this->link->saveOption(GWF_Links::STICKY, isset($_POST['link_options&'.GWF_Links::STICKY]));
-			
+
 			if (false === $this->link->toggleModeration($this->module, isset($_POST['link_options&'.GWF_Links::IN_MODERATION]))) {
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			}
 		}
-		
+
 		return $this->module->message('msg_edited');
 	}
-	
+
 	##################
 	### Validators ###
 	##################
@@ -157,7 +157,7 @@ final class Links_Edit extends GWF_Method
 	public function validate_link_href(Module_Links $m, $arg) { return GWF_LinksValidator::validate_href($this->module, $arg, false); }
 	public function validate_link_descr(Module_Links $m, $arg) { return GWF_LinksValidator::validate_descr1($this->module, $arg); }
 	public function validate_link_descr2(Module_Links $m, $arg) { return GWF_LinksValidator::validate_descr2($this->module, $arg); }
-		
+
 }
 
 ?>

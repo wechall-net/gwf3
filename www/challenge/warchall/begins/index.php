@@ -45,11 +45,11 @@ final class WCA_FormCreate
 			'password1' => array(GWF_Form::PASSWORD, '', $chall->lang('th_password')),
 			'password2' => array(GWF_Form::PASSWORD, '', $chall->lang('th_password2')),
 			'create' => array(GWF_Form::SUBMIT, $chall->lang('btn_submit')),
-		
+
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function validate_password1($chall, $arg)
 	{
 		return false;
@@ -75,7 +75,7 @@ final class WCA_FormSetupMail
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 //	public function validate_wantmail($chall, $arg)
 //	{
 //		if ($arg === '')
@@ -105,13 +105,13 @@ function warchall1createAccount(WC_Challenge $chall)
 		return $chall->lang('err_unix_username');
 	}
 	$eusername = GDO::escape($username);
-	
+
 	$back = '';
-	
+
 	# Form1
 	$f = new WCA_FormCreate();
 	$form = $f->form($chall);
-	
+
 	# Form2
 // 	$f2 = new WCA_FormSetupMail();
 // 	if (false === ($db2 = gdo_db_instance(WARGIZ_DB_HOST, WARGIZ_DB_USER, WARGIZ_DB_PASS, WARGIZ_DB_DB)))
@@ -133,9 +133,9 @@ function warchall1createAccount(WC_Challenge $chall)
 // 			return $error;
 // 		}
 // 		$back .= warchall1createEMailB($chall, $db2, $eusername);
-		
+
 // 	}
-	
+
 	if (isset($_POST['create']))
 	{
 		if (false !== ($error = $form->validate($chall)))
@@ -144,7 +144,7 @@ function warchall1createAccount(WC_Challenge $chall)
 		}
 		$back .= warchall1createAccountB($chall);
 	}
-	
+
 	return
 		$back.
 // 		$form2->templateY($chall->lang('ft_setup_email')).
@@ -157,7 +157,7 @@ function warchall1createAccountB(WC_Challenge $chall)
 // 	{
 // 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 // 	}
-	
+
 // 	$user = GWF_Session::getUser();
 // 	$username = $db->escape(strtolower($user->getVar('user_name')));
 // 	$pass = $db->escape(@crypt($_POST['password1']));
@@ -165,7 +165,7 @@ function warchall1createAccountB(WC_Challenge $chall)
 // 	{
 // 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 // 	}
-	
+
 	$url = 'https://warchall.net/admin/create_user.php';
 	$user = GWF_Session::getUser();
 	$postdata = array(
@@ -175,7 +175,7 @@ function warchall1createAccountB(WC_Challenge $chall)
 	$headers = array(
 		'Authorization: Basic ' . base64_encode(TEHRONS_API_KEY),
 	);
-	
+
 	$response = GWF_HTTP::post($url, $postdata, false, $headers);
 	$data = @json_decode($response, true);
 	if ($data && ($data['res'] === 0))

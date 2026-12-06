@@ -5,12 +5,12 @@ final class PrisonB3_Exit extends SR_Tower
 	{
 		return "You found the exit to cell block 3.";
 	}
-	
+
 	public function getFoundPercentage()
 	{
 		return 5.00;
 	}
-	
+
 	public function onEnter(SR_Player $player)
 	{
 		return $this->teleportOutside($player, 'Prison_Block3');

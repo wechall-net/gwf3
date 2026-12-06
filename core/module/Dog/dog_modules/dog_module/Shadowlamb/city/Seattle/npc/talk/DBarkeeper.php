@@ -2,7 +2,7 @@
 final class Seattle_DBarkeeper extends SR_TalkingNPC
 {
 	const TEMP_WORD = 'Seattle_Barkeeper_Run';
-	
+
 // 	public function getName() { return 'The barkeeper'; }
 	public function getName() { return $this->langNPC('name'); }
 	public function onNPCTalk(SR_Player $player, $word, array $args)

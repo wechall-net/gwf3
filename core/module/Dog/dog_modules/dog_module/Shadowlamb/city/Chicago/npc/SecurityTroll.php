@@ -16,7 +16,7 @@ final class Chicago_SecurityTroll extends SR_NPC
 	}
 
 	public function getNPCInventory() { return array('Ammo_5mm', 'Ammo_5mm', 'Ammo_5mm', 'Ammo_5mm', 'Ammo_5mm', 'Knife', 'Stimpatch'); }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -33,7 +33,7 @@ final class Chicago_SecurityTroll extends SR_NPC
 			'base_hp' => rand(20, 30),
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		if (0 === rand(0, 4))

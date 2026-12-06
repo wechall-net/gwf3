@@ -18,9 +18,9 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 	const ONLY_PRIVATE = 0x10;
 	const DOWN = 0x20;
 	const DEAD = 0x40;
-	
+
 	const DOWNCOUNT_DEAD = 16;
-	 
+
 	##########
 	## GDO ###
 	##########
@@ -57,7 +57,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 			'link_lang' => array(GDO::UINT|GDO::INDEX, 1),
 		);
 	}
-	
+
 	######################
 	### Static Getters ###
 	######################
@@ -69,7 +69,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 	{
 		return self::table(__CLASS__)->getBy('link_voteid', $vsid, self::ARRAY_O, array('link_voteid'));
 	}
-	
+
 	######################
 	### GDO_Searchable ###
 	######################
@@ -87,7 +87,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 //	{
 //		return array('search_adv');
 //	}
-		
+
 	##################
 	### Convinient ###
 	##################
@@ -104,18 +104,18 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 	public function getVoteID() { if (false === ($vs = $this->getVote())) { return '0'; } else { return $vs->getID(); } }
 	public function getToken() { return parent::getHashcode(); }
 	public function isDown() { return $this->isOptionEnabled(self::DOWN); }
-	
+
 	/**
 	 * @return GWF_VoteScore
 	 */
 	public function getVote() { return $this->getVar('link_voteid'); }
-	
+
 	#############
 	### HREFs ###
 	#############
 	public function hrefModApprove() { return sprintf('index.php?mo=Links&me=Staff&approve=%s&token=%s', $this->getVar('link_id'), $this->getToken()); }
 	public function hrefModDelete() { return sprintf('index.php?mo=Links&me=Staff&disapprove=%s&token=%s', $this->getVar('link_id'), $this->getToken()); }
-	
+
 	######################
 	### Static Getters ###
 	######################
@@ -124,20 +124,20 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 	 * @return GWF_Links
 	 */
 	public static function getByID($id) { return self::table(__CLASS__)->getRow($id); }
-	
+
 	/**
 	 * @param string $href
 	 * @return GWF_Links
 	 */
 	public static function getByHREF($href) { return self::table(__CLASS__)->selectVar('1', "link_href='".self::escape($href)."'"); }
-	
+
 	#############
 	### HREFs ###
 	#############
 	public function hrefEdit() { return GWF_WEB_ROOT.'index.php?mo=Links&me=Edit&lid='.$this->getVar('link_id'); }
 	public function hrefRedirect() { return GWF_WEB_ROOT.'links/redirect/'.$this->getVar('link_id').'/'.$this->urlencode('link_descr'); }
-	
-	
+
+
 	############
 	### Ajax ###
 	############
@@ -145,7 +145,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 	{
 		return 'return gwfLinksRedirect('.$this->getVar('link_id').');';
 	}
-	
+
 	###############
 	### Display ###
 	###############
@@ -153,24 +153,24 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 	{
 		return $this->getVar('link_favcount');
 	}
-	
+
 	public function displayClickCount()
 	{
 		return $this->getVar('link_clicks');
 	}
-	
+
 	public function displayText($class='')
 	{
 		$href = $this->getVar('link_href');
 		if (Common::startsWith($href, '/')) {
 			$href = GWF_WEB_ROOT.substr($href, 1);
 		}
-		
+
 		$class = $class === '' ? '' : ' class="'.$class.'"';
-		
+
 		return sprintf('<a%s href="%s" onclick="%s">%s</a>', $class, GWF_HTML::display($href), $this->getOnClick(), $this->display('link_descr'));
 	}
-	
+
 	public function displayVoteSum()
 	{
 		if (false === ($vote = $this->getVote())) {
@@ -178,7 +178,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		}
 		return sprintf('%d', $vote->getVar('vs_sum'));
 	}
-	
+
 	public function displayVoteCount()
 	{
 		if (false === ($vote = $this->getVote())) {
@@ -186,7 +186,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		}
 		return sprintf('%d', $vote->getVar('vs_count'));
 	}
-	
+
 	public function displayVoteAverage()
 	{
 		if (false === ($vote = $this->getVote())) {
@@ -194,7 +194,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		}
 		return sprintf('%0.2d', $vote->getVar('vs_avg'));
 	}
-	
+
 	public function displayVoteAveragePercent()
 	{
 		if (false === ($vote = $this->getVote())) {
@@ -202,7 +202,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		}
 		return sprintf('%.02f%%', $vote->getAvgPercent());
 	}
-	
+
 	public function displayVoteButtons()
 	{
 		if (false === ($vote = $this->getVote())) {
@@ -210,22 +210,22 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		}
 		return $vote->displayButtons();
 	}
-	
+
 	public function displayFavButton($text)
 	{
 		return GWF_Button::favorite($this->hrefFavorite(true), $text);
 	}
-	
+
 	public function displayUnFavButton($text)
 	{
 		return GWF_Button::thumbsDown($this->hrefFavorite(false), $text);
 	}
-	
+
 	public function hrefFavorite($bool=true)
 	{
 		return GWF_WEB_ROOT.'index.php?mo=Links&me=Favorite&lid='.$this->getVar('link_id').'&'.($bool?'my':'no').'=favorite';
 	}
-	
+
 	################
 	### Creation ###
 	################
@@ -251,7 +251,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		$options |= $unafiliate ? self::UNAFILIATE : 0;
 		$options |= $memberlink ? self::MEMBER_LINK : 0;
 		$options |= $private ? self::ONLY_PRIVATE : 0;
-		
+
 		return new self(array(
 			'link_id' => 0,
 			'link_user' => $user,
@@ -271,7 +271,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 			'link_lang' => $langid,
 		));
 	}
-	
+
 	#############################
 	### Count Links Available ###
 	#############################
@@ -284,7 +284,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		$member_query = $this->getMemberQuery($user);
 		return $links->countRows("( ($perm_query) AND ($tag_query) AND ($mod_query) AND ($member_query) )");
 	}
-	
+
 	####################
 	### Query Helper ###
 	####################
@@ -298,7 +298,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 //		echo "(SELECT 1 FROM $ltm WHERE ltm_lid=link_id AND ltm_tid=$tid)";
 		return "SELECT 1 FROM $ltm WHERE ltm_lid=link_id AND ltm_ltid=$tid";
 	}
-	
+
 	public function getModQuery($user)
 	{
 		if ($user!==false && $user->isStaff()) {
@@ -307,7 +307,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		$mod = self::IN_MODERATION;
 		return "(link_options&$mod=0)";
 	}
-	
+
 	public function getMemberQuery($user)
 	{
 		if (is_object($user)) {
@@ -318,7 +318,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 			return "(link_options&$member=0)";
 		}
 	}
-	
+
 	public function getPrivateQuery($user)
 	{
 		$private = self::ONLY_PRIVATE;
@@ -328,13 +328,13 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		$userid = $user->getID();
 		return "link_options&$private=0 OR link_user=$userid";
 	}
-	
+
 	public function getUnaffQuery($user)
 	{
 		$unaff = self::UNAFILIATE;
 		return "link_options&$unaff=0";
 	}
-	
+
 	###################
 	### Permissions ###
 	###################
@@ -343,18 +343,18 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		if (GWF_User::isAdminS()) {
 			return true;
 		}
-		
+
 		if ($this->isInModeration()) {
 			return false;
 		}
-		
+
 		if (is_object($user)) {
 			return $this->mayUserView($user);
 		} else {
 			return $this->mayGuestView();
 		}
 	}
-	
+
 	public function mayUserView(GWF_User $user)
 	{
 		if ($this->getScore() > $user->getLevel()) {
@@ -365,7 +365,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		}
 		return true;
 	}
-	
+
 	public function mayGuestView()
 	{
 		if ($this->getScore() > 0) {
@@ -379,7 +379,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		}
 		return true;
 	}
-	
+
 	public function mayEdit($user)
 	{
 		if (!(is_object($user))) {
@@ -390,7 +390,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		}
 		return $user->getVar('user_id') === $this->getUser()->getVar('user_id');
 	}
-	
+
 	public static function mayUserAddLink(Module_Links $module, GWF_User $user)
 	{
 		$min_level =  $module->cfgMinScore();
@@ -398,14 +398,14 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 			return $module->lang('err_score_link', array( $level, $min_level));
 		}
 		$score_per_link = $module->cfgScorePerLink();
-		
+
 		$links = self::table(__CLASS__);
 		$uid = $user->getID();
 		$nAdded = $links->countRows("link_user=$uid");
-		
+
 		$score_used = $min_level + $nAdded * $score_per_link;
 		$score_next = $score_used + $score_per_link;
-		
+
 		if ($score_next > $level) {
 			return $module->lang('err_score_link', array( $level, $score_next));
 		}
@@ -451,7 +451,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 			return !GWF_Time::isToday($this->getVar('link_date'));
 		}
 	}
-	
+
 	public function markRead($user)
 	{
 		if (is_object($user) && !$this->hasRead($user))
@@ -460,7 +460,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		}
 		return true;
 	}
-	
+
 	public function markUnread($user)
 	{
 		if (is_object($user) && $this->hasRead($user))
@@ -469,7 +469,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		}
 		return true;
 	}
-	
+
 	##############
 	### Insert ###
 	##############
@@ -479,8 +479,8 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		if (false === ($this->replace())) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
-		
+
+
 		# Insert Tags
 		if (!$in_moderation)
 		{
@@ -488,14 +488,14 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 				return $error;
 			}
 		}
-		
+
 		if (false !== ($error = $this->installVotes($module))) {
 			return $error;
 		}
-		
+
 		return false;
 	}
-	
+
 	public function installVotes(Module_Links $module)
 	{
 		$link_id = $this->getID();
@@ -503,20 +503,20 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		$minvote = $module->cfgVoteMin();
 		$maxvote = $module->cfgVoteMax();
 		$guestvotes = $module->cfgGuestVotes();
-		
+
 		if (false === ($vs = Module_Votes::installVoteScoreTable('link_'.$link_id, $minvote, $maxvote, $guestvotes))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		if (false === $this->saveVar('link_voteid', $vs->getID())) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 
 		$this->setVar('link_voteid', $vs);
-		
+
 		return false;
 	}
-	
+
 	############
 	### Tags ###
 	############
@@ -531,18 +531,18 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 			if (false === GWF_LinksTag::addTag($this, $tag)) {
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			}
-			
+
 			if (false === ($tagc = GWF_LinksTag::getByName($tag))) {
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			}
-			
+
 			if (false === GWF_LinksTagMap::addTag($this->getID(), $tagc->getID())) {
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			}
 		}
 		return false;
 	}
-	
+
 	public function removeTags()
 	{
 		$tags = $this->getTags();
@@ -552,10 +552,10 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 //				return false;
 			}
 		}
-		
+
 		return GWF_LinksTagMap::remTags($this->getID());
 	}
-	
+
 	##############
 	### Delete ###
 	##############
@@ -564,31 +564,31 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		if (false === $this->removeTags()) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		if (false === $this->deleteVoteTable($module)) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		if (false === $this->delete()) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		return false;
 	}
-	
+
 	public function deleteVoteTable(Module_Links $module)
 	{
 		if (false === ($vs = $this->getVote())) {
 			return true;
 		}
-		
+
 		if ($vs->getID() > 0) {
 			return $vs->onDelete();
 		}
-		
+
 		return true;
 	}
-	
+
 	public function setVotesEnabled($bool)
 	{
 		if (false === ($votes = $this->getVote())) {
@@ -596,17 +596,17 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		}
 		return $votes->saveOption(GWF_VoteScore::ENABLED, $bool);
 	}
-	
+
 	public function toggleModeration(Module_Links $module, $bool)
 	{
 		if ($bool === ($old = $this->isInModeration())) {
 			return true; # nothing changed.
 		}
-		
+
 		if (false === $this->setVotesEnabled(!$bool)) {
 			return false;
 		}
-		
+
 		if ($bool === true) # Enable
 		{
 			if (false !== ($error = $this->insertTags($module))) {
@@ -621,7 +621,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		}
 		return $this->saveOption(self::IN_MODERATION, $bool);
 	}
-	
+
 	##################
 	### Popularity ###
 	##################
@@ -633,14 +633,14 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		$avg = $votes->getAvg();
 		$middle = $votes->getMiddle();
 		$votecount = $votes->getCount();
-		
+
 //		$sum = $votes->getSum();
 		$clicks = $this->getVar('link_clicks');
 		$favcount = $this->getVar('link_favcount');
 		$popularity = 0;#round($avg * $clicks + $votecount + $* $avg + $favcount * $max * 2);
 		return $this->saveVar('link_popular', $popularity);
 	}
-	
+
 	#######################
 	### Permission Text ###
 	#######################
@@ -661,24 +661,24 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 				$module->lang('permtext_group', array( '%1%')),
 			);
 		}
-		
+
 		if ($this->isInModeration()) {
 			return $text[0];
 		}
-		
+
 		$score = $user === false ? 0 : $user->getLevel();
-		
+
 		# Check score
 		$need_score = $this->getVar('link_score');
 		if ($score < $need_score) {
 			return str_replace('%1%', $need_score, $text[1]);
 		}
-		
+
 		# Check memberlink
 		if ($user === false && $this->isMemberLink()) {
 			return $text[2];
 		}
-		
+
 		# Check group
 		$need_gid = $this->getGroupID();
 		if ($need_gid > 0)
@@ -687,7 +687,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 				return str_replace('%1%', GWF_Group::getByID($need_gid)->displayName(), $text[3]);
 			}
 		}
-		
+
 		return '';
 	}
 }

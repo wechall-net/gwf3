@@ -19,10 +19,10 @@ final class WeChall_RankingActive extends GWF_Method
 		if (false !== ($username = Common::getGet('username'))) {
 			return $this->templateRankingU($username);
 		}
-		
+
 		return $this->templateRanking(GWF_Session::getUser());
 	}
-	
+
 	private function templateRankingU($username)
 	{
 		if (false === ($user = GWF_User::getByName($username))) {
@@ -30,7 +30,7 @@ final class WeChall_RankingActive extends GWF_Method
 		}
 		return $this->templateRanking($user);
 	}
-	
+
 	private function templateRanking($user)
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
@@ -38,25 +38,25 @@ final class WeChall_RankingActive extends GWF_Method
 		$ipp = $this->module->cfgItemsPerPage();
 		$nItems = $users->countRows("user_level>0");
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
-		
+
 		if (false === ($page = Common::getGet('page'))) {
 			list($page, $rank) = $this->getPageForSession($ipp, $user);
 		} else {
 			$page = Common::clamp(intval($page), 1, $nPages);
 // 			$rank = $user === false || $user->isOptionEnabled(0x10000000) ? 1 : $this->calcExactRank($user);
 		}
-		
+
 //		var_dump($page);
 //		var_dump($rank);
-		
+
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 		$href = GWF_WEB_ROOT.'ranking_active/page-%PAGE%';
-		
+
 		GWF_Website::setPageTitle($this->module->lang('pt_ranking', array($page)));
 		GWF_Website::setMetaTags($this->module->lang('mt_ranking'));
-		
+
 		$userdata = $this->selectUsers($ipp, $from);
-		
+
 		$tVars = array(
 			'rank' => $from+1,
 			'highlight_rank' => 1,
@@ -66,12 +66,12 @@ final class WeChall_RankingActive extends GWF_Method
 		);
 		return $this->module->templatePHP('ranking_active.php', $tVars);
 	}
-	
+
 	private function getSites()
 	{
 		return WC_Site::table('WC_Site')->selectAll('*', "site_status='up'", 'site_id ASC', null, -1, -1, GDO::ARRAY_O);
 	}
-	
+
 	public function getPageForSession($ipp, $user)
 	{
 		if ($user === false || $user->isWebspider() || $user->isOptionEnabled(0x10000000)) {
@@ -83,8 +83,8 @@ final class WeChall_RankingActive extends GWF_Method
 // 		$page = GWF_PageMenu::getPageForPos($rank, $ipp);
 // 		return array($page, $rank);
 	}
-			
-			
+
+
 // 	private function calcScore(GWF_User $user)
 // 	{
 // 		$db = gdo_db();
@@ -97,15 +97,15 @@ final class WeChall_RankingActive extends GWF_Method
 // 		$result = $db->queryFirst($query);
 // 		return $result['sum'];
 // 	}
-	
+
 // 	private function calcExactRank(GWF_User $user)
 // 	{
 // 		$score = $this->calcScore($user);
-		
+
 // 		$db = gdo_db();
 // 		$regat = GDO::table('WC_RegAt')->getTableName();
 // 		$sites = GDO::table('WC_Site')->getTableName();
-		
+
 // 		$query = "SELECT regat_uid, SUM(regat_score) AS sum".
 // 				" FROM $regat AS B".
 // 				" JOIN $sites AS S ON B.regat_sid = S.site_id".
@@ -116,7 +116,7 @@ final class WeChall_RankingActive extends GWF_Method
 // 		$result = $db->queryRead($query);
 // 		return $db->numRows($result) + 1;
 // 	}
-	
+
 	/**
 	 * Select Users For Global Ranking.
 	 * @param int $count
@@ -147,7 +147,7 @@ final class WeChall_RankingActive extends GWF_Method
 		if (false === ($result = $db->queryRead($query))) {
 			return $back;
 		}
-		
+
 		$current = false;
 		while (false !== ($row = $db->fetchAssoc($result)))
 		{
@@ -160,7 +160,7 @@ final class WeChall_RankingActive extends GWF_Method
 			}
 			$back[] = $current;
 		}			
-		
+
 		$db->free($result);
 		return $back;
 	}

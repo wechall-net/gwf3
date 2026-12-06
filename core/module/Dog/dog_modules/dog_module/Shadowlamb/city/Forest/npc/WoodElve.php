@@ -4,7 +4,7 @@ final class Forest_WoodElve extends SR_NPC
 	public function getNPCLevel() { return 25; }
 	public function getNPCPlayerName() { return 'AngryWoodElve'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 12.00; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -18,19 +18,19 @@ final class Forest_WoodElve extends SR_NPC
 			'helmet' => 'ElvenCap',
 		);
 	}
-	
+
 	public function getNPCSpells()
 	{
 		return array(
 			'heal' => 2,
 		);
 	}
-	
+
 	public function getNPCInventory()
 	{
 		return array('100xAmmo_Arrow');
 	}
-	
+
 	public function getNPCModifiers()
 	{
 		return array(

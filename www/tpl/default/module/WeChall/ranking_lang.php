@@ -43,7 +43,7 @@ foreach ($tVars['users'] as $user)
 	echo sprintf('<td>%s</td>', $user->displayCountryFlag());
 	echo sprintf('<td><a href="%s" title="%s">%s</a></td>', $user->getProfileHREF(), $tLang->lang('a_title', array($user->getVar('user_level'), $username)), $user->displayUsername());
 	echo sprintf('<td class="gwf_num">%s</td>', $user->getVar('sum'));
-	
+
 	echo '<td>';
 	foreach ($tVars['sites'] as $site)
 	{
@@ -63,7 +63,7 @@ foreach ($tVars['users'] as $user)
 //		echo $site->displayLogoUN($username, $solved, 2, 32, true);
 	}
 	echo '</td>';
-	
+
 	echo GWF_Table::rowEnd();
 	$rank++;
 }

@@ -22,7 +22,7 @@ final class Language_Checker extends GWF_Method
 			); # array of directories to skip
 
 	public function getUserGroups() { return 'admin'; }
-	
+
 	public function execute()
 	{
 		if (false !== Common::getPost('check'))
@@ -128,7 +128,7 @@ final class Language_Checker extends GWF_Method
 				$message .= $this->error('err_file_warnings', array($path), "err_body", array(implode('<br>'.PHP_EOL, $warn)), false);
 			}
 		}
-		
+
 		return GWF_Debug::shortpath($message);
 	}
 
@@ -168,13 +168,13 @@ final class Language_Checker extends GWF_Method
 
 		}
 	}
-	
+
 	# If you find a lang directory, call this method on it to see if it contains the english file: 
 	# if it doesn't, insert the path into the english missing files
 	private function locateBaseFile($path)
 	{
 		$dir = dir($path);		
-		
+
 		while (false !== ($entry = $dir->read()))
 		{
 			if(Common::endsWith($entry, '_en.php')) # FIXME: as above, replace en with GWF_DEFAULT_LANGUAGE?
@@ -251,11 +251,11 @@ final class Language_Checker extends GWF_Method
 			$lang2 = $lang;
 			unset($lang);
 		}
-		
+
 		# separation between errors/warns related to english files and errors in tranaltion files
 		$errs = array('en' => array(), 'tr' => array());
 		$warn = array('en' => array(), 'tr' => array());
-		
+
 		# Check if there really is a lang to check
 		if (is_array($lang1))
 		{
@@ -268,13 +268,13 @@ final class Language_Checker extends GWF_Method
 					$errs['en'][] = $this->module->lang('err_empty_key', array($key));
 					continue;
 				}
-	
+
 				# other ISO lang file
 				if ($lang2 === false)
 				{
 					continue;
 				}
-	
+
 				# Key exists?
 				if (false === isset($lang2[$key]))
 				{
@@ -292,7 +292,7 @@ final class Language_Checker extends GWF_Method
 				$errs['en'][] = $this->module->lang('err_not_finished', array($path1));
 			}
 		}
-		
+
 		# Check if there really is a lang to check
 		if (is_array($lang2))
 		{
@@ -310,13 +310,13 @@ final class Language_Checker extends GWF_Method
 				}
 			}
 		}
-		
+
 		if($lang2 !== false)
 		{
 			$this->errors['tr'] += count($errs['tr']);
 			$this->warnings['tr'] += count($warn['tr']);
 			$path = GWF_Debug::shortpath(realpath($path2)); # FIXME: duplication errors if two different modulelang locations
-			
+
 			if (count($errs['tr']) > 0)
 			{
 				$this->errErrorMessages[$path] = $errs['tr'];
@@ -326,13 +326,13 @@ final class Language_Checker extends GWF_Method
 				$this->errWarnMessages[$path] = $warn['tr'];
 			}
 		}
-		
+
 		if($lang1 !== false)
 		{
 			$this->errors['en'] += count($errs['en']);
 			$this->warnings['en'] += count($warn['en']);
 			$path = GWF_Debug::shortpath(realpath($path1)); # FIXME: duplication errors if two different modulelang locations
-			
+
 			if (count($errs['en']) > 0)
 			{
 				$this->errErrorMessages[$path] = $errs['en'];
@@ -343,7 +343,7 @@ final class Language_Checker extends GWF_Method
 			}
 		}
 	}
-	
+
 	public function error($title, $targs, $key, $kargs=NULL, $log=true) {
 		return GWF_HTML::error($this->module->lang($title, $targs), $this->module->lang($key, $kargs), $log);
 	}

@@ -5,7 +5,7 @@ final class TrollCellar_CaveTroll extends SR_NPC
 	public function getNPCPlayerName() { return 'CaveTroll'; }
 	public function canNPCMeet(SR_Party $party) { return true; }
 	public function getNPCMeetPercent(SR_Party $party) { return 100.00; }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -19,7 +19,7 @@ final class TrollCellar_CaveTroll extends SR_NPC
 			'nuyen' => rand(25, 70),
 		);
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -38,6 +38,6 @@ final class TrollCellar_CaveTroll extends SR_NPC
 		}
 		return array();
 	}
-	
+
 }
 ?>

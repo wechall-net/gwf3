@@ -136,7 +136,7 @@ class GWF_Module extends GDO
 		header($_SERVER['SERVER_PROTOCOL'].' 401 Dumb Request');
 		die('{error:"'.str_replace('"', '\\"', $error).'"}');
 	}
-	
+
 	################
 	### Template ###
 	################
@@ -152,13 +152,13 @@ class GWF_Module extends GDO
 		$name = $this->getName();
 		return $this->coreTemplatePHP(GWF_WWW_PATH."tpl/%DESIGN%/module/{$name}/{$file}", $tVars);
 	}
-	
+
 	public function coreTemplatePHP($file, $tVars=array()) {
 		$tVars['lang'] = $this->lang;
 		$tVars['module'] = $this;
 		return GWF_Template::templatePHPRaw($file, $tVars);
 	}
-	
+
 
 	##############
 	### Loader ###

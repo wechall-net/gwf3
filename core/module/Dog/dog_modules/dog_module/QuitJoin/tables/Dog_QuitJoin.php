@@ -20,12 +20,12 @@ class Dog_QuitJoin extends GDO
 			'dqj_date_join' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_MILLI),
 		);
 	}
-	
+
 	###################
 	### QUIT / JOIN ###
 	###################
 	protected static $JOIN = array();
-	
+
 	public static function onJoin(Dog_Server $server, Dog_Channel $channel, Dog_User $user)
 	{
 		$uid = $user->getID();
@@ -40,18 +40,18 @@ class Dog_QuitJoin extends GDO
 
 // 		printf("START JOIN [%s][%s] with %s and %s\n", $cid, $uid, GWF_Time::getDateMillis(), microtime(true));
 	}
-	
+
 	private static function stopTheWatch(Dog_User $user, Dog_Channel $channel)
 	{
 		$uid = $user->getID();
 		$cid = $channel->getID();
 		return isset(self::$JOIN[$cid][$uid]) ? self::$JOIN[$cid][$uid] : false;
 	}
-	
+
 	public static function onQuit(DOGMOD_QuitJoin $QUITJOIN, Dog_Server $server, Dog_User $user)
 	{
 		$noteworthy = $QUITJOIN->getConfig('noteworthy', 's');
-		
+
 		foreach ($server->getChannels() as $channel)
 		{
 			$channel instanceof Dog_Channel;
@@ -64,7 +64,7 @@ class Dog_QuitJoin extends GDO
 			}
 		}
 	}
-	
+
 	private static function onQuitChannel(DOGMOD_QuitJoin $QUITJOIN, Dog_Server $server, Dog_Channel $channel, Dog_User $user, $noteworthy)
 	{
 		if (false === ($start = self::stopTheWatch($user, $channel)))
@@ -72,7 +72,7 @@ class Dog_QuitJoin extends GDO
 			echo "No join set in ".__METHOD__.PHP_EOL;
 			return;
 		}
-		
+
 		// Is below 10s or something?
 		$end = microtime(true);
 		$enddate = GWF_Time::getDateMillis($end);
@@ -97,14 +97,14 @@ class Dog_QuitJoin extends GDO
 			}
 			$channel->sendPRIVMSG($QUITJOIN->lang('broke_channel', array($user->displayName(), $channel->displayName(), $dur)));
 		}
-		
+
 		// A personal record \o/
 		elseif (Dog_QuitJoin::isPersonalRecord($user, $dur, $start[0], $enddate))
 		{
 			$channel->sendPRIVMSG($QUITJOIN->lang('broke_personal', array($user->displayName(), $channel->displayName(), $dur)));
 		}
 	}
-	
+
 	################
 	### Personal ###
 	################
@@ -112,7 +112,7 @@ class Dog_QuitJoin extends GDO
 	{
 		return self::table(__CLASS__)->getRow($user->getID());
 	}
-	
+
 	public static function isPersonalRecord(Dog_User $user, $dur, $startdate, $enddate)
 	{
 		if ( (false === ($record = self::getUserRecord($user))) || ($record->getVar('dqj_duration') > $dur) )
@@ -126,10 +126,10 @@ class Dog_QuitJoin extends GDO
 			), true)) {
 				return false;
 			}
-			
+
 			return true;
 		}
-		
+
 		return $dur < $record->getVar('dqj_duration');
 	}
 }

@@ -24,20 +24,20 @@ else
 		echo GWF_HTML::err('ERR_MODULE_MISSING', 'Forum');
 	}
 	else {
-		
+
 		$chall->onCheckSolution();
-		
+
 		$msg1 = $chall->lang('msg_wechall');
-		
+
 		$msg2 = $chall->lang('msg_gizmore', [$hrefMP3]);
-		
+
 		$user1 = GWF_User::getByName('WeChall');
 		$user2 = GWF_User::getByName('Gizmore');
 		$posts = array(
 			GWF_ForumPost::fakePost($user1, $chall->lang('msg_title'), $msg1, 0, 0, 0, '20220430023137', true),
 			GWF_ForumPost::fakePost($user2, 'Re: '.$chall->lang('msg_title'), $msg2, 0, 0, 0, '20220430023142', true),
 		);
-		
+
 		$tVars = array(
 			'thread' => GWF_ForumThread::fakeThread($user1, $chall->lang('msg_title')),
 			'posts' => $posts,

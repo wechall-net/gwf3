@@ -5,6 +5,6 @@ class DOGMOD_GWF_Register extends DOGMOD_GWF
 	{
 		return $this->executeGWFMethod();
 	}
-	
-	
+
+
 }

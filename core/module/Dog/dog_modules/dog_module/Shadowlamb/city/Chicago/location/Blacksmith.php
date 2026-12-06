@@ -7,7 +7,7 @@ final class Chicago_Blacksmith extends SR_Blacksmith
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
 	public function getHelpText(SR_Player $player) { return $this->lang($player, 'help'); }
-	
+
 	public function getStoreItems(SR_Player $player)
 	{
 		return array(
@@ -24,12 +24,12 @@ final class Chicago_Blacksmith extends SR_Blacksmith
 
 	public function getUpgradeFailModifier() { return 2.4; }
 	public function getUpgradeBreakModifier() { return 0.9; }
-	
+
 	public function getBreakPrice(SR_Player $player)
 	{
 		return $player->hasSolvedQuest('Chicago_BlackSmith1') ? 0 : parent::getBreakPrice($player);
 	}
-	
+
 	public function getBreakPercentPrice(SR_Player $player)
 	{
 		return $player->hasSolvedQuest('Chicago_BlackSmith1') ? 0 : parent::getBreakPercentPrice($player);

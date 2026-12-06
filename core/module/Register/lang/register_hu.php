@@ -14,7 +14,7 @@ $lang = array(
 	'th_register' => 'Regisztrálás',
 
 	'btn_register' => 'Regisztrálás',
-	
+
 
 	'err_register' => 'Hiba történt a regisztrálási folyamat közben.',
 	'err_name_invalid' => 'Ez a felhasználói név érvénytelen.',
@@ -25,7 +25,7 @@ $lang = array(
 	'err_email_invalid' => 'Érvénytelen e-mail cím.',
 	'err_email_taken' => 'Ezt az e-mail címet már valaki más használja.',
 	'err_activate' => 'Hiba történt az aktiváció során. Did you click the activation link twice?',
-		
+
 	'msg_activated' => 'Sikeres aktiválás. Próbálj meg belépni.',
 	'msg_registered' => 'Köszönjük, hogy regisztráltálT.',
 

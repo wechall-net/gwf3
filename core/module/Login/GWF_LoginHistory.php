@@ -14,7 +14,7 @@ final class GWF_LoginHistory extends GDO
 			'loghis_ip' => GWF_IP6::gdoDefine(GWF_IP_EXACT, GDO::NOT_NULL),
 		);
 	}
-	
+
 	##############
 	### Static ###
 	##############
@@ -31,7 +31,7 @@ final class GWF_LoginHistory extends GDO
 			'loghis_ip' => GWF_IP6::getIP(GWF_IP_EXACT),
 		), false);
 	}
-	
+
 	/**
 	 * Get the last login.
 	 * @param int $userid
@@ -42,7 +42,7 @@ final class GWF_LoginHistory extends GDO
 		$userid = (int)$userid;
 		return self::table(__CLASS__)->selectFirst('*', "loghis_uid={$userid}", 'loghis_time DESC', NULL, GDO::ARRAY_O, 1);
 	}
-	
+
 	###############
 	### Display ###
 	###############

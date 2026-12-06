@@ -7,7 +7,7 @@ $lang = array(
 	'err_zip' => 'Si è verificato un errore nell\'estensione ZIP nel file %s linea %s.',
 	'err_no_zip' => 'L\'estensione ZIP non è disponibile. E\' necessario ricompilare PHP.',
 	'msg_zipped' => 'Il sito è stato impacchettato: %s; Dimensione %s - %s files.',
-	
+
 	# zipper.php
 	'zipper_intro' => 'Zipper ',
 	'ft_zipper' => 'Seleziona i moduli',
@@ -26,7 +26,7 @@ $lang = array(
 	'info_purchased' => 'ha già acquistato i pacchetti sottostanti. Può <a href="%s">scaricare i suoi pacchetti qui</a>. Il suo token per l\'aggiornamento è <b>%s</b>.<br/>La preghiamo di utilizzare le impostazioni seguenti nella sua configurazione di VersionClient:',
 
 	'ft_purge' => 'Ripulisci da tutti i file',
-	
+
 	'btn_purge' => 'Ripulisci',
 	'btn_purchase' => 'Acquista',
 

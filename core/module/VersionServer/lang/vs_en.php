@@ -7,7 +7,7 @@ $lang = array(
 	'err_zip' => 'An error occurred in the ZIP extension in %s Line %s.',
 	'err_no_zip' => 'The ZIP extension is not available. You need to recompile PHP.',
 	'msg_zipped' => 'The site has been bundled: %s; Size %s - %s files.',
-	
+
 	# zipper.php
 	'zipper_intro' => 'Zipper',
 	'ft_zipper' => 'Select the Modules',
@@ -26,7 +26,7 @@ $lang = array(
 	'info_purchased' => 'You already purchased the packages below. You can <a href="%s">download your bundle here</a>. Your update token is <b>%s</b>.<br/>Please use the following settings in your VersionClient configuration:',
 
 	'ft_purge' => 'Purge all files',
-	
+
 	'btn_purge' => 'Purge',
 	'btn_purchase' => 'Purchase',
 

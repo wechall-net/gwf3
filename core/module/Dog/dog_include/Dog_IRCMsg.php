@@ -21,12 +21,12 @@ final class Dog_IRCMsg
 	public function getArgs() { return $this->args; }
 	public function getArgc() { return count($this->args); }
 	public function getArg($n) { return $this->args[$n]; }
-	
+
 	public function shouldLog()
 	{
 		return strpos($this->raw, '.login') === false && strpos($this->raw, '.register') === false;
 	}
-	
+
 	public function __construct($message, $prefix=null)
 	{
 		$this->raw = $message;
@@ -41,7 +41,7 @@ final class Dog_IRCMsg
 		# https://stackoverflow.com/a/930706
 		$this->prefix = '';
 		$trailing = array();
-		
+
 		if (strlen($message) === 0) {
 			throw new Exception('Bad Message: empty line.');
 		}
@@ -49,7 +49,7 @@ final class Dog_IRCMsg
 		if ($message[0] === ':') {
 			list($this->prefix, $message) = explode(' ', substr($message, 1), 2);
 		}
-		
+
 		if (strstr($message, ' :') !== false) {
 			list($message, $trailing) = explode(' :', $message, 2);
 			$this->args = preg_split("/\s+/", $message);
@@ -60,17 +60,17 @@ final class Dog_IRCMsg
 
 		$this->command = array_shift($this->args);
 	}
-	
+
 	private static function isChannel($target) {
 		return strlen($target) > 0 && in_array($target[0], str_split('#&+!'));
 	}
-	
+
 	private static function stripirc($s) {
 		$s = preg_replace('/\x0f|\x02|\x1d|\x1f\x16/', '', $s);
 		$s = preg_replace('/\x03(?:(?:\d{2})(?:,(?:\d{2}))?)?/', '', $s);
 		return $s;
 	}
-	
+
 	private static function getConsoleColor($ircColor) {
 		switch (intval($ircColor)) {
 			case  0: return 37;
@@ -84,7 +84,7 @@ final class Dog_IRCMsg
 			default: return null;
 		}
 	}
-	
+
 	private static function parseColors($chars, &$idx, &$colors) {
 		$matches = array();
 		$s = '';
@@ -98,12 +98,12 @@ final class Dog_IRCMsg
 			$colors = '';
 			return;
 		}
-		
+
 		$fg = Dog_IRCMsg::getConsoleColor($matches[1]);
 		$bg = null;
 		if (count($matches) == 3) {
 			$bg = Dog_IRCMsg::getConsoleColor($matches[2]);
-			
+
 			if ($fg !== null && $bg !== null) {
 				$bg += 10;
 				$colors = "$fg;$bg";
@@ -113,10 +113,10 @@ final class Dog_IRCMsg
 				$colors = "$fg";
 			}
 		}
-		
+
 		$idx += strlen($matches[0]);
 	}
-	
+
 	private static function irc2ansi($s) {
 		if (version_compare(phpversion(), '7.4.0', '<')) {
 			throw new RuntimeException('PHP >= 7.4 required for fancy output');
@@ -134,7 +134,7 @@ final class Dog_IRCMsg
 		$color = 16;
 		$mode = 0;
 		$colors = '';
-		
+
 		for ($i = 0; $i < count($chars); ++$i) {
 			if (in_array($chars[$i], array("\x0f", "\x02", "\x1d", "\x1f", "\x16", "\x03"))) {
 				switch ($chars[$i]) {
@@ -145,7 +145,7 @@ final class Dog_IRCMsg
 					case "\x16": $mode ^= $reversed; break;
 					case "\x03": $mode ^= $color; break;
 				}
-				
+
 				if ($chars[$i] === "\x03" && $mode & $color) {
 					Dog_IRCMsg::parseColors($chars, $i, $colors);
 				}
@@ -162,28 +162,28 @@ final class Dog_IRCMsg
 				array_push($arr, $chars[$i]);
 			}
 		}
-		
+
 		# be sure to reset on line end
 		array_push($arr, "\x1b[0m");
-		
+
 		$s = implode($arr);
 		return $s;
 	}
-	
+
 	private static function dimmed($s) {
 		return "\x1b[2m{$s}\x1b[0m";
 	}
-	
+
 	public function toConsoleString($fancy) {		
 		if (in_array(strtolower($this->getCommand()), array('privmsg', 'notice')) && $this->getArgc() > 1) {
 			$from = $this->getFrom();
 			$target = $this->getArg(0);
 			$msg = $this->getArg(1);
-			
+
 			if (!Dog_IRCMsg::isChannel($target) && $this->getDirection() == Direction::IN) {
 				$target = $from;
 			}
-			
+
 			$matches = array();
 			if (preg_match('/\x01ACTION (.*)?\x01/i', $msg, $matches) === 1) {
 				$msg = $matches[1];
@@ -202,10 +202,10 @@ final class Dog_IRCMsg
 					$str = Dog_IRCMsg::dimmed($str);
 				}
 			}
-				
+
 			return "$target: $str";
 		}
-		
+
 		$d = $this->getDirection() === Direction::IN ? '<<' : '>>';
 		return "$d {$this->getRaw()}";
 	}

@@ -16,14 +16,14 @@ final class Chicago_DarkElve extends SR_NPC
 			'amulet' => 'Amulet_of_defense:1',
 		);
 	}
-	
+
 	public function getNPCCyberware()
 	{
 		return array(
 			'WiredReflexesV2',
 		);
 	}
-	
+
 	public function getNPCSpells()
 	{
 		return array(
@@ -32,7 +32,7 @@ final class Chicago_DarkElve extends SR_NPC
 	}
 
 	public function getNPCInventory() { return array('Ammo_Arrow', 'Ammo_Arrow', 'Ammo_Arrow', 'Ammo_Arrow', 'NinjaSword', 'Stimpatch'); }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(

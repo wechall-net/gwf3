@@ -2,7 +2,7 @@
 final class SR_BazarShop extends GDO
 {
 	const MAX_SLOGAN_LEN = 148;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -16,13 +16,13 @@ final class SR_BazarShop extends GDO
 			'sr4bs_itemcount' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	public static function fixAllItemCounts()
 	{
 		$items = GWF_TABLE_PREFIX.'sr4_bazar';
 		return self::table(__CLASS__)->update("sr4bs_itemcount = IFNULL( (SELECT SUM(sr4ba_iamt) FROM $items WHERE sr4ba_pname=sr4bs_pname), 0 )");
 	}
-	
+
 	public function fixItemCount()
 	{
 		$epname = self::escape($this->getVar('sr4bs_pname'));
@@ -32,7 +32,7 @@ final class SR_BazarShop extends GDO
 		}
 		return $this->saveVar('sr4bs_itemcount', $count);
 	}
-	
+
 	public function getSlogan()
 	{
 		if ('' === ($slogan = $this->getVar('sr4bs_message')))
@@ -41,7 +41,7 @@ final class SR_BazarShop extends GDO
 		}
 		return $slogan;
 	}
-	
+
 	/**
 	 * Create a shop for a player.
 	 * @param string $pname
@@ -59,7 +59,7 @@ final class SR_BazarShop extends GDO
 			'sr4bs_itemcount' => 0,
 		));
 	}
-	
+
 	/**
 	 * Get a shop by player name.
 	 * @param string $pname
@@ -70,7 +70,7 @@ final class SR_BazarShop extends GDO
 		$pname = GDO::escape($pname);
 		return self::table(__CLASS__)->selectFirstObject('*', "sr4bs_pname='$pname'");
 	}
-	
+
 	/**
 	 * Get the overall shop count.
 	 * @return int
@@ -90,6 +90,6 @@ final class SR_BazarShop extends GDO
 		$count = self::table(__CLASS__)->selectVar('COUNT(*)');
 		return $count < 1 ? '0' : $count;
 	}
-	
+
 }
 ?>

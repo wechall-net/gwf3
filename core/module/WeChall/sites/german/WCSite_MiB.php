@@ -9,19 +9,19 @@ class WCSite_MiB extends WC_Site
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		$rank = intval($stats[0]);
 		$onsitescore = intval($stats[1]);
 		$onsitescore = Common::clamp($onsitescore, 0);
 		$maxscore = intval($stats[2]);
 		$usercount = intval($stats[3]);
 		$challcount = intval($stats[4]);
-		
+
 		if ($maxscore === 0 || $challcount === 0 || $usercount === 0)
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		return array($onsitescore, -1, $onsitescore, $maxscore, $usercount, $challcount);
 	}
 }

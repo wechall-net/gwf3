@@ -19,7 +19,7 @@ foreach ($tVars['forms'] as $form)
 	$form instanceof SSY_Form;
 	$fid = $form->getID();
 	$hrefExport = $tVars['module']->getMethodURL('Staff', '&export='.$fid);
-	
+
 	echo GWF_Table::rowStart();
 	echo GWF_Table::column(GWF_HTML::anchor($hrefExport, $fid));
 	echo GWF_Table::column(GWF_HTML::anchor($hrefExport, $form->displayDate()));

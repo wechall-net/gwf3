@@ -6,7 +6,7 @@ final class Links_Redirect extends GWF_Method
 //	{
 ////		return 'RewriteRule ^links/redirect/([0-9]+)/? index.php?mo=Links&me=Redirect&lid=$1'.PHP_EOL;
 //	}
-	
+
 	public function execute()
 	{
 		if (false === ($link = GWF_Links::getByID(Common::getGet('lid')))) {

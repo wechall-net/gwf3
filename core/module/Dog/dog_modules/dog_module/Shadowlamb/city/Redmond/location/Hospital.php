@@ -2,7 +2,7 @@
 final class Redmond_Hospital extends SR_Hospital
 {
 	public function getHealPrice() { return 50; }
-	
+
 	public function getNPCS(SR_Player $player) { return array('talk' => 'Redmond_Doctor'); }
 	public function getFoundPercentage() { return 85.00; }
 // 	public function getFoundText(SR_Player $player) { return 'You found the local hospital. The sign reads: Renraku Cyberware 20% off.'; }

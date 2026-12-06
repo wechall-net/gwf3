@@ -10,18 +10,18 @@ final class GWF_ForumSubscription extends GDO
 	###########
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'forumsubscr'; }
-	
+
 	public function getColumnDefines()
 	{
 		return array(
 			'subscr_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, true),
 			'subscr_tid' => array(GDO::UINT|GDO::PRIMARY_KEY, true),
 			'subscr_fopts' => array(GDO::OBJECT, GDO::NULL, array('GWF_ForumOptions', 'subscr_uid', 'fopt_uid')),
-		
+
 			'threads' => array(GDO::JOIN, GDO::NULL, array('GWF_ForumThread', 'subscr_tid', 'thread_tid')),
 		);
 	}
-	
+
 	####################
 	### Un/Subscribe ###
 	####################
@@ -33,7 +33,7 @@ final class GWF_ForumSubscription extends GDO
 		));
 		return $sub->replace();
 	}
-	
+
 	public static function unsubscribe($userid, $threadid)
 	{
 		$userid = (int) $userid;
@@ -41,14 +41,14 @@ final class GWF_ForumSubscription extends GDO
 		$table = new self(false);
 		return $table->deleteWhere("subscr_uid=$userid AND subscr_tid=$threadid");
 	}
-	
+
 	public static function unsubscribeAll($userid)
 	{
 		$userid = (int) $userid;
 		$table = new self(false);
 		return $table->deleteWhere("subscr_uid=$userid");
 	}
-	
+
 	##############################
 	### Has Subscribed Manuall ###
 	##############################
@@ -59,7 +59,7 @@ final class GWF_ForumSubscription extends GDO
 		$table = new self(false);
 		return $table->selectFirst('1', "subscr_uid=$userid AND subscr_tid=$threadid") !== false;
 	}
-	
+
 	##########################################
 	### Get All subscriptions for a thread ###
 	##########################################
@@ -79,7 +79,7 @@ final class GWF_ForumSubscription extends GDO
 				self::getSubscriptionsAll($thread, $show_hidden)
 			));
 	}
-	
+
 	private static function filterSubscriptions(GWF_ForumThread $thread, array $users)
 	{
 		foreach ($users as $uid => $user)
@@ -89,7 +89,7 @@ final class GWF_ForumSubscription extends GDO
 				unset($users[$uid]);
 			}
 		}
-		
+
 		if (0 < ($gid = $thread->getGroupID()))
 		{
 			foreach ($users as $uid => $user)
@@ -100,10 +100,10 @@ final class GWF_ForumSubscription extends GDO
 				}
 			}
 		}
-		
+
 		return array_values($users);
 	}
-		
+
 	private static function getSubscrConverted(array $rows)
 	{
 		$back = array();
@@ -116,7 +116,7 @@ final class GWF_ForumSubscription extends GDO
 		}
 		return $back;
 	}
-	
+
 	private static function getSubscriptionsManual(GWF_ForumThread $thread, $show_hidden)
 	{
 		$table = self::table(__CLASS__);
@@ -128,7 +128,7 @@ final class GWF_ForumSubscription extends GDO
 		}
 		return self::getSubscrConverted($rows);
 	}
-	
+
 	private static function getSubscriptionsManualBoard(GWF_ForumThread $thread, $show_hidden)
 	{
 		$back = array();
@@ -143,7 +143,7 @@ final class GWF_ForumSubscription extends GDO
 		}
 		return self::getSubscrConverted($back);
 	}
-	
+
 	private static function getSubscriptionsOwn(GWF_ForumThread $thread, $show_hidden)
 	{
 		$table = new GWF_ForumPost(false);
@@ -156,7 +156,7 @@ final class GWF_ForumSubscription extends GDO
 		}
 		return self::getSubscrConverted($rows);
 	}
-	
+
 	private static function getSubscriptionsAll(GWF_ForumThread $thread, $show_hidden)
 	{
 		$hidden_query = self::getHiddenQuery($show_hidden);
@@ -168,7 +168,7 @@ final class GWF_ForumSubscription extends GDO
 		}
 		return self::getSubscrConverted($rows);
 	}
-	
+
 	private static function getHiddenQuery($show_hidden)
 	{
 		if ($show_hidden === true)
@@ -178,7 +178,7 @@ final class GWF_ForumSubscription extends GDO
 		$bit = GWF_ForumOptions::HIDE_SUBSCR;
 		return "fopt_options&$bit=0";
 	}
-	
+
 	##############
 	### Emails ###
 	##############
@@ -193,7 +193,7 @@ final class GWF_ForumSubscription extends GDO
 		}
 		return substr($back, 2);
 	}
-	
+
 	public static function sendModerateThread(Module_Forum $module, GWF_ForumThread $thread, $message)
 	{
 		$boardtxt = self::getBoardTreeText($thread->getBoard());
@@ -207,7 +207,7 @@ final class GWF_ForumSubscription extends GDO
 
 		return self::sendModMail($module, $boardtxt, $threadtxt, $usertxt, $title, $message, $addtxt, $remtxt);
 	}
-	
+
 	public static function sendModeratePost(Module_Forum $module, GWF_ForumPost $post)
 	{
 		$thread = $post->getThread();
@@ -220,7 +220,7 @@ final class GWF_ForumSubscription extends GDO
 		$token = $post->getToken();
 		$addtxt = Common::getAbsoluteURL('index.php?mo=Forum&me=Moderate&yes_post='.$pid.'&token='.$token);
 		$remtxt = Common::getAbsoluteURL('index.php?mo=Forum&me=Moderate&no_post='.$pid.'&token='.$token);
-		
+
 		return self::sendModMail($module, $boardtxt, $threadtxt, $usertxt, $title, $message, $addtxt, $remtxt);
 	}
 
@@ -230,24 +230,24 @@ final class GWF_ForumSubscription extends GDO
 		{
 			$usertxt = GWF_HTML::lang('guest');
 		}
-		
+
 		$addtxt = GWF_HTML::anchor($addtxt, $addtxt);
 		$remtxt = GWF_HTML::anchor($remtxt, $remtxt);
 //		$showtime = GWF_Time::humanDuration($module->getModerationTime());
 		$showtime = GWF_HTML::langAdmin('never');
-		
+
 		if (false === ($admin_ids = GDO::table('GWF_UserGroup')->selectColumn('ug_userid', "group_name='admin'", '', array('group'))))
 		{
 			return false;
 		}
-		
+
 		foreach ($admin_ids as $userid)
 		{
 			if (false === ($admin = GWF_User::getByID($userid)))
 			{
 				continue;
 			}
-			
+
 			if ('' === ($rec = $admin->getValidMail()))
 			{
 				continue;
@@ -262,14 +262,14 @@ final class GWF_ForumSubscription extends GDO
 		}
 		return true;
 	}
-	
+
 	#########################
 	### Subscription Mail ###
 	#########################
 	public static function sendSubscription(Module_Forum $module, GWF_ForumThread $thread, $posts)
 	{
 		$users = self::getSubscriptions($thread);
-		
+
 		$boardText = self::getBoardTreeText($thread->getBoard());
 		$threadTitle = $thread->display('thread_title');
 		$sender = GWF_BOT_EMAIL;
@@ -286,36 +286,36 @@ final class GWF_ForumSubscription extends GDO
 				PHP_EOL.
 				$post->displayMessage().PHP_EOL.PHP_EOL;
 		}
-		
+
 		foreach ($users as $user)
 		{
 			self::sendSubscriptionB($module, $thread, $user, $last_poster, $msg_block, count($posts), $boardText, $threadTitle, $sender);
 			usleep($module->cfgMailMicrosleep());
 		}
 	}
-	
+
 	private static function sendSubscriptionB(Module_Forum $module, GWF_ForumThread $thread, GWF_User $user, $postername, $msg_block, $msg_count, $boardText, $threadTitle, $sender)
 	{
 		$userid = $user->getID();
 		$username = $user->displayUsername();
-		
+
 		if (false === ($receiver = $user->getValidMail()))
 		{
 			GWF_Log::logCron('[ERROR] User '.$username.' has no valid email.');
 			return false;
 		}
-			
+
 		if (false === ($options = GWF_ForumOptions::getUserOptions($user)))
 		{
 			GWF_Log::logCron('[ERROR] User '.$username.' has no valid forum options.');
 			return;
 		}
-		
+
 		$token = $options->getVar('fopt_token');
-		
+
 		$href = Common::getAbsoluteURL($thread->getLastPageHREF(false), false);
 		$showLink = GWF_HTML::anchor($href, $href);
-		
+
 		$href = Common::getAbsoluteURL($thread->getExternalUnSubscribeHREF($userid, $token, true), false);
 		$unsubLink = GWF_HTML::anchor($href, $href);
 
@@ -327,7 +327,7 @@ final class GWF_ForumSubscription extends GDO
 		$mail->setReceiver($receiver);
 		$mail->setSubject($module->langUser($user, 'submail_subj', array($threadTitle, $postername, $boardText)));
 		$mail->setBody($module->langUser($user, 'submail_body', array($username, $msg_count, $boardText, $threadTitle, $msg_block, $showLink, $unsubLink, $unsubLinkAll)));
-		
+
 		if (false === $mail->sendToUser($user))
 		{
 			GWF_Log::logCron('[ERROR] Can not send mail to '.$username.'; EMail: '.$receiver);

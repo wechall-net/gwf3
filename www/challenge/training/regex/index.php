@@ -20,7 +20,7 @@ if (false !== ($answer = Common::getPost('answer')))
 	$solved = call_user_func($function, $chall, $answer);
 	GWF_Debug::setMailOnError(true);
 	GWF_Debug::setDieOnError(true);
-	
+
 	if ($solved === true)
 	{
 		$level++;
@@ -33,7 +33,7 @@ if (false !== ($answer = Common::getPost('answer')))
 		else {
 			echo GWF_HTML::message('WeChall', $chall->lang('msg_next_level'), false);
 		}
-		
+
 		GWF_Session::set('WCC_T_REGEX', $level);
 	}
 	else
@@ -61,7 +61,7 @@ function train_regex_level_1(WC_Challenge $chall, $answer)
 		echo GWF_HTML::error('WeChall', $chall->lang('err_matching', array('\\n')), false);
 		return false;
 	}
-	
+
 	# Thx ludde!
 	return ($answer === '/^$/D') || ($answer === '/^\z/');
 }
@@ -76,7 +76,7 @@ function train_regex_level_3(WC_Challenge $chall, $answer)
 	$solution = '/^wechall4?\.(?:jpg|gif|tiff|bmp|png)$/';
 	$samples_good = array('wechall.jpg', 'wechall.gif', 'wechall.tiff', 'wechall.bmp', 'wechall.png', 'wechall4.jpg', 'wechall4.gif', 'wechall4.tiff', 'wechall4.bmp', 'wechall4.png');
 	$samples_bad = array('wechall', 'wechall4', 'wechall3.png', 'wechall4.jpf', 'wechallpng', 'wechallxjpg', 'wechall.jpg ', ' wechall.jpg', 'mechall.jpg', 'meechll.jpg', 'wechall44.jpg', 'wecdfss.jpg');
-	
+
 	foreach ($samples_good as $t)
 	{
 		if (!preg_match($answer, $t, $matches))
@@ -90,7 +90,7 @@ function train_regex_level_3(WC_Challenge $chall, $answer)
 			return false;
 		}
 	}
-	
+
 	foreach ($samples_bad as $t)
 	{
 		if (preg_match($answer, $t, $matches))
@@ -99,12 +99,12 @@ function train_regex_level_3(WC_Challenge $chall, $answer)
 			return false;
 		}
 	}
-	
+
 	if (strlen($answer) > strlen($solution)) {
 		echo GWF_HTML::error('WeChall', $chall->lang('err_too_long', array(strlen($solution))), false);
 		return false;
 	}
-	
+
 	return true;
 }
 
@@ -113,7 +113,7 @@ function train_regex_level_4(WC_Challenge $chall, $answer)
 	$solution = '/^(wechall4?)\.(?:jpg|gif|tiff|bmp|png)$/';
 	$samples_good = array('wechall.jpg', 'wechall.gif', 'wechall.tiff', 'wechall.bmp', 'wechall.png', 'wechall4.jpg', 'wechall4.gif', 'wechall4.tiff', 'wechall4.bmp', 'wechall4.png');
 	$samples_bad = array('wechall', 'wechall4', 'wechall3.png', 'wechall4.jpf', 'wechallpng', 'wechallxjpg', 'wechall.jpg ', ' wechall.jpg', 'mechall.jpg', 'meechll.jpg', 'wechall44.jpg', 'wecdfss.jpg');
-	
+
 	foreach ($samples_good as $t)
 	{
 		if (!preg_match($answer, $t, $matches))
@@ -121,16 +121,16 @@ function train_regex_level_4(WC_Challenge $chall, $answer)
 			echo GWF_HTML::error('WeChall', $chall->lang('err_no_match', array($t)), false);
 			return false;
 		}
-		
+
 		$filename = Common::substrUntil($t, '.');
-		
+
 		if ( (count($matches) !== 2) || ($filename !== $matches[1]) )
 		{
 			echo GWF_HTML::error('WeChall', $chall->lang('err_not_capturing'), false);
 			return false;
 		}
 	}
-	
+
 	foreach ($samples_bad as $t)
 	{
 		if (preg_match($answer, $t, $matches))
@@ -139,12 +139,12 @@ function train_regex_level_4(WC_Challenge $chall, $answer)
 			return false;
 		}
 	}
-	
+
 	if (strlen($answer) > strlen($solution)) {
 		echo GWF_HTML::error('WeChall', $chall->lang('err_too_long', array(strlen($solution))), false);
 		return false;
 	}
-	
+
 	return true;
 }
 

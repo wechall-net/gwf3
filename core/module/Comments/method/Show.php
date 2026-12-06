@@ -2,24 +2,24 @@
 final class Comments_Show extends GWF_Method
 {
 	private $comments;
-	
+
 	public function execute()
 	{
 		if (false !== ($error = $this->sanitize()))
 		{
 			return $error;
 		}
-		
+
 		return $this->templateShow();
 	}
-	
+
 	public function sanitize($check_enabled=true)
 	{
 		if ('' === ($cmts_id = Common::getGetString('cmts_id')))
 		{
 			return $this->module->error('err_comments');
 		}
-		
+
 		if (false === ($c = GWF_Comments::getByID($cmts_id)))
 		{
 			return $this->module->error('err_comments');
@@ -32,22 +32,22 @@ final class Comments_Show extends GWF_Method
 				return $this->module->error('err_disabled');
 			}
 		}
-		
+
 		$this->comments = $c;
-		
+
 		return false;
 	}
-	
+
 	public function templateShow($href=NULL)
 	{
 		$nItems = $this->comments->getVar('cmts_count');
 		$nPages = GWF_PageMenu::getPagecount($this->module->cfgIPP(), $nItems);
 		$page = Common::clamp(Common::getGetInt('cpage', 1), 1, $nPages);
-		
+
 		$cid = $this->comments->getID();
 		$visible = GWF_Comment::VISIBLE;
 		$comments = GDO::table('GWF_Comment')->selectObjects('*', "cmt_cid={$cid} AND cmt_options&{$visible}", 'cmt_date ASC');
-		
+
 		$tVars = array(
 			'pagemenu' => GWF_PageMenu::display($page, $nPages, $href),
 			'comments' => $this->comments->displayComments($comments, $href),

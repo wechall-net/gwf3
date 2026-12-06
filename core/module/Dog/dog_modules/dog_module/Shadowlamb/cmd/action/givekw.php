@@ -11,7 +11,7 @@ final class Shadowcmd_givekw extends Shadowcmd_givekp
 			return false;
 		}
 		$argc = count($args);
-		
+
 		if ( ($argc < 1) || ($argc > 2) )
 		{
 			$player->message(Shadowhelp::getHelp($player, 'givekw'));
@@ -38,13 +38,13 @@ final class Shadowcmd_givekw extends Shadowcmd_givekp
 		if (is_numeric($word)) {
 			$word = $player->getKnowledgeByID('words', $word) || $word;
 		}
-		
+
 		if (false === $player->hasKnowledge('words', $word))
 		{
 			$player->msg('1023'); # You don`t have this knowledge.
 			return false;
 		}
-		
+
 		return self::giveKnow($player, $targets, 'words', $args[1]);
 	}
 }

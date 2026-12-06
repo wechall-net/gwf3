@@ -5,7 +5,7 @@ final class Slaytags_History extends GWF_Method
 	{
 		return $this->templateHistory();
 	}
-	
+
 	private function templateHistory()
 	{
 		$table = GDO::table('Slay_PlayHistory');
@@ -15,7 +15,7 @@ final class Slaytags_History extends GWF_Method
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(Common::getGetInt('page'), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		
+
 		$tVars = array(
 			'is_admin' => GWF_User::isStaffS(),
 			'page' => $page,

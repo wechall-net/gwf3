@@ -59,15 +59,15 @@ if (count($tVars['linked']) > 0)
 		} else {
 			echo GWF_Table::column(sprintf('<input type="submit" name="hidename[%s]" value="%s" />', $siteid, $txthide));
 		}
-		
+
 //		if ($regat->isScored()) {
 //			echo GWF_Table::column(sprintf('<input type="submit" name="scored[%s]" value="%s" />', $siteid, $txtscore));
 //		} else {
 //			echo GWF_Table::column(sprintf('<input type="submit" name="unscored[%s]" value="%s" />', $siteid, $txtunscore));
 //		}
-		
+
 		echo sprintf('<td><input type="submit" name="unlink[%s]" value="%s" /></td>', $siteid, $tLang->lang('btn_unlink'));
-		
+
 		echo GWF_Table::rowEnd();
 	}
 	echo GWF_Table::end();

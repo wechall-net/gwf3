@@ -6,10 +6,10 @@ final class Quest_Delaware_DallasJ4 extends SR_Quest
 	public function getRewardXP() { return 2; }
 	public function getRewardNuyen() { return 1000; }
 	public function getNeededAmount() { return 1; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
-		
+
 		$have = $this->getAmount();
 		$need = $this->getNeededAmount();
 		if ($have >= $need)
@@ -24,7 +24,7 @@ final class Quest_Delaware_DallasJ4 extends SR_Quest
 // 			return $npc->reply("Please bring us the data.");
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();
@@ -55,7 +55,7 @@ final class Quest_Delaware_DallasJ4 extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function onGetFile($player)
 	{
 		return $this->saveAmount($this->getNeededAmount());

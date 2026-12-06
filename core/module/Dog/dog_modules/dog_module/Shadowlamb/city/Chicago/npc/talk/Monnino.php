@@ -2,10 +2,10 @@
 final class Chicago_Monnino extends SR_TalkingNPC
 {
 	public function getName() { return 'monnino'; }
-	
+
 	# No quest? :O # XXX
 	public function getNPCQuests(SR_Player $player) { return array(); }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		if (true === self::onNPCQuestTalk($player, $word, $args))

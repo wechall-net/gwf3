@@ -8,7 +8,7 @@ final class NySoft_Grayfox extends SR_TalkingNPC
 		return array(
 		);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2); # bold

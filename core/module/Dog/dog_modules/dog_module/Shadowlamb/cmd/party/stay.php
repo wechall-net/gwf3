@@ -7,6 +7,6 @@
  */
 final class Shadowcmd_stay extends Shadowcmd
 {
-	
+
 }
 ?>

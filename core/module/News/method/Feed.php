@@ -8,7 +8,7 @@ final class News_Feed extends GWF_Method
 			'RewriteRule ^news/feed$ index.php?mo=News&me=Feed'.PHP_EOL.
 			'RewriteRule ^news/feed/([a-zA-Z]{2})$ index.php?mo=News&me=Feed&iso=$1'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 //		$iso = Common::getGet('iso', 'en');
@@ -20,14 +20,14 @@ final class News_Feed extends GWF_Method
 		$lang = GWF_Language::getCurrentLanguage();
 		return $this->templateFeed($lang);
 	}
-	
+
 	private function templateFeed(GWF_Language $lang)
 	{
 		header("Content-Type: application/xml; charset=UTF-8");
-		
-		
+
+
 		$items = $this->getItems($lang);
-		
+
 		if (count($items) > 0)
 		{
 			$rss_date = $items[key($items)]['pub_date'];
@@ -36,7 +36,7 @@ final class News_Feed extends GWF_Method
 		{
 			$rss_date = GWF_Time::rssDate(GWF_Website::getBirthdate());
 		}
-		
+
 		$tVars = array(
 			'items' => $items,
 			'title_link' => Common::getAbsoluteURL('news/feed'),
@@ -52,7 +52,7 @@ final class News_Feed extends GWF_Method
 		echo
 			'<?xml version="1.0" encoding="UTF-8" ?>'.PHP_EOL.
 			$this->module->templatePHP('feed.php', $tVars);
-		
+
 		die();
 	}
 
@@ -64,7 +64,7 @@ final class News_Feed extends GWF_Method
 		foreach ($items as $item)
 		{
 			$item instanceof GWF_News;
-			
+
 			$t = $item->getTranslationB($langid);
 			$back[] = array(
 				'title' => $t['newst_title'],
@@ -75,7 +75,7 @@ final class News_Feed extends GWF_Method
 				'pub_date' => $item->rssDate(),
 			);
 		}
-		
+
 		return $back;	
 	}
 }

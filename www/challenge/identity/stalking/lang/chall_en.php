@@ -11,7 +11,7 @@ $lang = array(
 		'Example: <i>CocaCola,Adam,Martin,Metallica</i><br/>'.PHP_EOL.
 		'<br/>'.PHP_EOL.
 		'We await your success!'.PHP_EOL,
-		
+
 	'err_identity' => 'Please solve the %s challenge first.',
 	'err_sections' => 'There are 4 answers to be given, but you provided %d.',
 	'err_wrong' => 'One or more answers are wrong. Try smarter not harder.',

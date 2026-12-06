@@ -15,6 +15,6 @@ final class Item_ElvenShield extends SR_Shield
 			'intelligence' => 0.5,
 		);
 	}
-	
+
 }
 ?>

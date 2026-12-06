@@ -6,7 +6,7 @@ final class Shadowfunc
 	const BUY_PERCENT_NEGOTIATION = 1.0;
 	const SELL_PERCENT_CHARISMA = 0.6;
 	const SELL_PERCENT_NEGOTIATION = 1.0;
-	
+
 	/**
 	 * Convert a long human{} username to short human name. (strip {server})
 	 * @param string $name
@@ -16,7 +16,7 @@ final class Shadowfunc
 	{
 		return (false !== ($pos = strrpos($name, '{'))) ? substr($name, 0, $pos) : $name;
 	}
-	
+
 	private static function sharesLocation(SR_Player $a, SR_Player $b)
 	{
 		$pa = $a->getParty();
@@ -25,7 +25,7 @@ final class Shadowfunc
 		if ($pa->getID() === $pb->getID()) {
 			return true;
 		}
-		
+
 		# Need same action
 		$a = $pa->getAction();
 		if ($a !== $pb->getAction()) {
@@ -39,7 +39,7 @@ final class Shadowfunc
 					return true;
 				} 
 				break;
-				
+
 			case SR_Party::ACTION_TALK:
 				if (intval($pb->getTarget()) === $pa->getID()) {
 					return true;
@@ -48,7 +48,7 @@ final class Shadowfunc
 		}
 		return false;
 	}
-	
+
 	/**
 	 * @param SR_Player $player
 	 * @param string $name
@@ -59,18 +59,18 @@ final class Shadowfunc
 		if (false === ($back = Shadowrun4::getPlayerByName($name))) {
 			return false;
 		}
-	
+
 		# Same party
 		if ($back->getPartyID() === $player->getPartyID()) {
 			return $back;
 		}
-		
+
 		if (self::sharesLocation($player, $back)) {
 			return $back;
 		}
 		return false;
 	}
-	
+
 	##############
 	### Combat ###
 	##############
@@ -86,20 +86,20 @@ final class Shadowfunc
 		{
 			return $player;
 		}
-		
+
 		# Gather all targets.
 		$targets = self::getPlayersInLocation($player, false);
 		if ($own_members)
 		{
 			$targets = array_merge($targets, $player->getParty()->getMembers());
 		}
-		
+
 		# Do first run with all possible targets.
 		if (false !== ($target = self::getTarget($targets, $arg, false)))
 		{
 			return $target;
 		}
-		
+
 		# Do second run with own members and enum.
 		if ($own_members)
 		{
@@ -108,17 +108,17 @@ final class Shadowfunc
 				return $target;
 			}
 		}
-		
+
 		return false;
 	}
-	
+
 	public static function getPlayersInLocation(SR_Player $player, $own_members=true)
 	{
 		$p = $player->getParty();
 		$a = $p->getAction();
-		
+
 		$back = $own_members ? $p->getMembers() : array();
-		
+
 		switch ($a)
 		{
 			case SR_Party::ACTION_TALK:
@@ -126,8 +126,8 @@ final class Shadowfunc
 				// we can see enemy party
 				$back = array_merge($back, $p->getEnemyParty()->getMembers());
 				break;
-				
-				
+
+
 			case SR_Party::ACTION_INSIDE:
 			case SR_Party::ACTION_OUTSIDE:
 				// we can see other parties
@@ -145,7 +145,7 @@ final class Shadowfunc
 					}
 				}
 				break;
-				
+
 				// we see no other parties
 			case SR_Party::ACTION_DELETE:
 			case SR_Party::ACTION_SLEEP:
@@ -156,10 +156,10 @@ final class Shadowfunc
 			default:
 				break;
 		}
-		
+
 		return $back;
 	}
-	
+
 	/**
 	 * @param SR_Player $player
 	 * @param string $arg
@@ -169,7 +169,7 @@ final class Shadowfunc
 	{
 		return self::getTarget($player->getEnemyParty()->getMembers(), $arg);
 	}
-	
+
 	public static function getTarget(array $players, $arg, $enum=true, $shortcuts=true)
 	{
 		if ($arg === '')
@@ -189,7 +189,7 @@ final class Shadowfunc
 				}
 			}
 		}
-		
+
 		if (strlen($arg) < 3)
 		{
 			$shortcuts = false;
@@ -201,13 +201,13 @@ final class Shadowfunc
 		foreach ($players as $target)
 		{
 			$name = strtolower($target->getName());
-			
+
 			# Exact match
 			if ($name === $arg)
 			{
 				return $target;
 			}
-			
+
 			# Partial match
 			if (
 				(strtolower($target->getShortName()) === $n) # Exact Shortname (Moe)
@@ -219,7 +219,7 @@ final class Shadowfunc
 				$candidates[] = $target;
 			}
 		}
-		
+
 		switch (count($candidates))
 		{
 			case 0:
@@ -230,7 +230,7 @@ final class Shadowfunc
 				return false;
 		}
 	}
-	
+
 	##############
 	### Quests ###
 	##############
@@ -250,7 +250,7 @@ final class Shadowfunc
 		# You have no %s quests.
 		return $back === '' ? $player->lang('1004', array($section)) : substr($back, 2);
 	}
-	
+
 	############
 	### Rand ###
 	############
@@ -262,7 +262,7 @@ final class Shadowfunc
 	{
 		return self::dice(1000000, round($percent*10000));
 	}
-	
+
 	/**
 	 * Dice a float value.
 	 * @param int $min
@@ -279,12 +279,12 @@ final class Shadowfunc
 // 		echo "diceFloat($min, $max) = $back\n";
 		return $back;
 	}
-	
+
 	public static function dice($n, $min)
 	{
 		return rand(1, $n) <= $min;
 	}
-	
+
 	public static function dicePool($dices, $n, $min)
 	{
 		$hits = 0;
@@ -309,7 +309,7 @@ final class Shadowfunc
 		printf("Shadowfunc::dicePoolB(dices=%s, defense=%s) === %s hits\n", $dices, $defense, $hits);
 		return $hits;
 	}
-	
+
 	public static function diceHits($mindmg, $arm, $atk, $def, SR_Player $player, SR_Player $target)
 	{
 		$ep = $target->getParty();
@@ -344,13 +344,13 @@ final class Shadowfunc
 		}
 // 		$chances = (($atk*10 + $mindmg*5) / ($def*5 + $arm*2)) * $oops * 0.65;
 		$chances = (($atk*20 + $mindmg*50) / ($def*5 + $arm*2)) * $oops * 0.70;
-		
+
 // 		echo "OOOOOOOPS: $oops\n";
-		
+
 // 		return Shadowfunc::dicePool(round($chances), round($def)+1, round(sqrt($def)));
 		return Shadowfunc::dicePoolB($chances, $def);
 	}	
-	
+
 	#################
 	### Shortcuts ###
 	#################
@@ -363,7 +363,7 @@ final class Shadowfunc
 		}
 		return true === isset($array[$string]) ? $array[$string] : $string;
 	}
-	
+
 	public static function shortcut($string, array $array)
 	{
 // 		$string = strtolower($string);
@@ -378,7 +378,7 @@ final class Shadowfunc
 		return $key;
 // 		return strtolower($key);
 	}
-	
+
 	##############
 	### Status ###
 	##############
@@ -455,13 +455,13 @@ final class Shadowfunc
 // 			));
 // 		}
 	}
-	
+
 	public static function getKnownPlaces(SR_Player $player, $cityname)
 	{
 		$b = chr(2);
 		$back = '';
 		$kp = $player->getVar('sr4pl_known_places');
-		
+
 		if (!strcasecmp($cityname, $player->getParty()->getCity()))
 		{
 			$i = 1;
@@ -470,7 +470,7 @@ final class Shadowfunc
 		{
 			$i = 0;
 		}
-		
+
 		$cn = $cityname.'_';
 		$len = strlen($cn);
 		foreach (explode(',', $kp) as $p)
@@ -479,7 +479,7 @@ final class Shadowfunc
 			{
 				continue;
 			}
-			
+
 			if (strpos($p, $cn) === 0)
 			{
 				$id = $i === 0 ? '' : "\X02{$i}\X02-";
@@ -492,7 +492,7 @@ final class Shadowfunc
 		}
 		return substr($back, 2);
 	}
-	
+
 	public static function getKnownWords(SR_Player $player)
 	{
 		$i = 1;
@@ -505,17 +505,17 @@ final class Shadowfunc
 		}
 		return $back === '' ? $player->lang('none') : substr($back, 2);
 	}
-	
-	
+
+
 	public static function getPartyStatus(SR_Player $player)
 	{
 		$party = $player->getParty();
 		$mc = $party->getMemberCount();
-		
+
 		$action = $party->displayAction($player);
-		
+
 		$with_distance = $party->isFighting();
-		
+
 		if ($mc === 1)
 		{
 			return $player->lang('5016', array($action));
@@ -531,7 +531,7 @@ final class Shadowfunc
 // 			return sprintf('Your party (%s) is %s', $party->displayMembers($with_distance), $action);
 		}
 	}
-	
+
 	public static function getSkills(SR_Player $player, $key='5006')
 	{
 		$args = array();
@@ -542,7 +542,7 @@ final class Shadowfunc
 		$args[] = self::getStatsArray($player, SR_Player::$SKILL);
 		return Shadowrun4::lang($key, $args);
 	}
-	
+
 	public static function getAttributes(SR_Player $player, $key='5004')
 	{
 		$args = array();
@@ -553,12 +553,12 @@ final class Shadowfunc
 		$args[] = self::getStatsArray($player, SR_Player::$ATTRIBUTE);
 		return Shadowrun4::lang($key, $args);
 	}
-	
+
 	public static function getKnowledge(SR_Player $player)
 	{
 		return self::getStatsArray($player, SR_Player::$KNOWLEDGE);
 	}
-	
+
 	public static function getEquipment(SR_Player $player, $langkey='5048')
 	{
 // 		$b = chr(2);
@@ -572,17 +572,17 @@ final class Shadowfunc
 // 			$back .= sprintf(', %s:%s', "{$b}$key{$b}", $item->getItemName());
 		}
 		$back = ltrim($back, ',; ');
-		
+
 		$args = array();
 		if ($langkey > 5048)
 		{
 			$args[] = $player->getName();
 		}
 		$args[] = $back;
-		
+
 		return Shadowrun4::lang($langkey, $args);
 	}
-	
+
 	/**
 	 * Returns comma list of base(adjusted)
 	 * @param SR_Player $player
@@ -604,18 +604,18 @@ final class Shadowfunc
 		}
 		return $back === '' ? Shadowrun4::lang('none') : ltrim($back, ',; ');
 	}
-	
+
 	public static function getStatsLvlUpArray(SR_Player $player, array $fields, $cost, $max)
 	{
 // 		$b = chr(2);
 		$back = '';
 		$karma = $player->getBase('karma');
 		$nl = array();
-		
+
 		foreach($fields as $aa => $bb) { $nl[$aa] = $player->getBase($bb); }
 
 		asort($nl);
-		
+
 		$format = $player->lang('fmt_lvlup');
 		foreach (array_reverse($nl) as $field => $base)
 		{
@@ -647,11 +647,11 @@ final class Shadowfunc
 				$back .= sprintf($format, $field, ($base+1), $n, $bold, $k, $could);
 // 				$back .= sprintf(', %s:%s(%s)', $field, ($base+1), $n);
 			}
-			
+
 		}
 		return $back === '' ? Shadowrun4::lang('none') : ltrim($back, ',; ');
 	}
-	
+
 	public static function getEffects(SR_Player $player)
 	{
 // 		$b = chr(2);
@@ -660,7 +660,7 @@ final class Shadowfunc
 		{
 			return Shadowrun4::lang('none');
 		}
-		
+
 		$sorted = array();
 		foreach ($e as $effect)
 		{
@@ -679,7 +679,7 @@ final class Shadowfunc
 				}
 			}
 		}
-		
+
 		$t2 = Shadowrun4::getTime();
 		$format = Shadowrun4::lang('fmt_effect');
 		$back = '';
@@ -689,10 +689,10 @@ final class Shadowfunc
 			$back .= sprintf($format, $k, $v, GWF_Time::humanDuration($t-$t2));
 // 			$back .= sprintf(', %s:%s(%s)', $b.$k.$b, $v, GWF_Time::humanDuration($t-$t2));
 		}
-		
+
 		return ltrim($back, ',; ');
 	}
-	
+
 	public static function getSpells(SR_Player $player, $key='5054')
 	{
 		$format = $player->lang('fmt_spells');
@@ -708,13 +708,13 @@ final class Shadowfunc
 // 			$i++;
 		}
 		$back = $back === '' ? Shadowrun4::lang('none') : ltrim($back, ',; ');
-		
+
 		$args = $key === '5054' ? array() : array($player->getName());
 		$args[] = $back;
-		
+
 		return Shadowrun4::lang($key, $args);
 	}
-	
+
 	public static function getItemsSorted(SR_Player $player, array $items, $i=1)
 	{
 // 		$b = chr(2);
@@ -729,7 +729,7 @@ final class Shadowfunc
 		}
 		return $back === '' ? Shadowrun4::lang('none') : substr($back, 2);
 	}
-	
+
 	public static function getCyberware(SR_Player $player, $key='5045', SR_Player $spectator=null)
 	{
 		$i = 1;
@@ -741,14 +741,14 @@ final class Shadowfunc
 			$back .= sprintf($format, $i++, $item->displayName($spectator));
 // 			$back .= sprintf(', %d-:%s', $i++, $item->getItemName());
 		}
-		
+
 		$back = $back === '' ? Shadowrun4::lang('none') : substr($back, 2);
-		
+
 		$args = $key === '5045' ? array() : array($player->getName());
 		$args[] = $back;
 		return Shadowrun4::lang($key, $args);
 	}
-	
+
 	###################
 	### Random Name ###
 	###################
@@ -787,7 +787,7 @@ final class Shadowfunc
 		$r = $rand[$player->getVar('sr4pl_race').'_'.$player->getVar('sr4pl_gender')];
 		return GWF_Random::arrayItem($r);
 	}
-	
+
 	##############
 	### Prices ###
 	##############
@@ -798,15 +798,15 @@ final class Shadowfunc
 //		return round($price*$f, 2);
 		$ch = $player->get('charisma') - 2;
 		$neg = $player->get('negotiation');
-		
+
 		$perc = ($ch * self::BUY_PERCENT_CHARISMA) + ($neg * self::BUY_PERCENT_NEGOTIATION);
 		$perc = Common::clamp($perc, 0, 50);
 		$perc = 100 - $perc;
 		$perc /= 100;
-		
+
 		return round($price*$perc, 2);
 	}
-	
+
 	public static function calcSellPrice($price, SR_Player $player)
 	{
 //		$neg = Common::clamp((int)$player->get('negotiation'), 0, 100);
@@ -819,7 +819,7 @@ final class Shadowfunc
 		$perc /= 100;
 		return round($price*$perc, 2);
 	}
-	
+
 	###############
 	### Display ###
 	###############
@@ -831,7 +831,7 @@ final class Shadowfunc
 	{
 		return self::displayGain($oldmp, $gain, $maxmp, 'MP');
 	}
-	
+
 	public static function displayGain($old, $gain, $max, $unit)
 	{
 		$now = $old + $gain;
@@ -839,35 +839,35 @@ final class Shadowfunc
 		$format = Shadowrun4::lang('fmt_gain');
 		return sprintf($format, $sign, round($gain,2), round($now,2), round($max,2), $unit);
 	}
-	
+
 	public static function displayNuyen($price, $precision=2)
 	{
 		return Shadowrun4::lang('ny', array(sprintf('%.02f', $price)));
 	}
-	
+
 	public static function displayWeight($weight)
 	{
 		return $weight > 1000 ? 
 			Shadowrun4::lang('kg', array(round($weight/1000, 2))) :
 			Shadowrun4::lang('g', array(round($weight)));
 	}
-	
+
 	public static function displayDistance($distance, $precision=1)
 	{
 		$unit = Shadowrun4::lang('m');
 		return sprintf("%.0{$precision}f{$unit}", $distance);
 	}
-	
+
 	public static function displayBusy($seconds)
 	{
 		return Shadowrun4::lang('busy', array(GWF_Time::humanDuration($seconds)));
 	}
-	
+
 	public static function displayETA($seconds)
 	{
 		return Shadowrun4::lang('eta', array(GWF_Time::humanDuration($seconds)));
 	}
-	
+
 	public static function displayASL(SR_Player $player)
 	{
 		$b = chr(2);
@@ -878,7 +878,7 @@ final class Shadowfunc
 		return Shadowrun4::langPlayer($player, 'fmt_asl', array($age, $player->getBase('height'), Shadowfunc::displayWeight($player->getBase('bmi'))));
 // 		return sprintf("{$b}Age{$b}:%d, %dcm %s", $age, $player->getBase('height'), Shadowfunc::displayWeight($player->getBase('bmi')));
 	}
-	
+
 	####################
 	### Requirements ###
 	####################
@@ -918,7 +918,7 @@ final class Shadowfunc
 		return $back === '' ? false : Shadowrun4::lang('1006', array(substr($back, 2)));
 // 		return sprintf('You do not meet the requirements: %s.', substr($back, 2));
 	}
-	
+
 	public static function getRequirements(SR_Player $player, array $requirements)
 	{
 		if (count($requirements) === 0)
@@ -936,7 +936,7 @@ final class Shadowfunc
 		return Shadowrun4::lang('fmt_requires', array(substr($back, 2)));
 // 		return sprintf(" {$b}Requires{$b}: %s.", substr($back, 2));
 	}
-	
+
 	public static function getModifiers(array $modifiers)
 	{
 		if (count($modifiers) === 0)
@@ -951,7 +951,7 @@ final class Shadowfunc
 		}
 		return ltrim($back, ',; ');
 	}
-	
+
 	public static function displayModifiers(SR_Player $player, array $modifiers)
 	{
 		$back = '';
@@ -963,7 +963,7 @@ final class Shadowfunc
 		}
 		return ltrim($back, ',; ');
 	}
-	
+
 	public static function displayModifiersPacked(SR_Player $player, $modifiers)
 	{
 		$back = '';
@@ -978,12 +978,12 @@ final class Shadowfunc
 		}
 		return ltrim($back, ',; ');
 	}
-	
+
 	private static function packField($field)
 	{
 		return self::shortcut($field, Shadowlang::getStatUUIDFile()->getTrans('en'));
 	}
-	
+
 	#############
 	### Drops ###
 	#############
@@ -1002,7 +1002,7 @@ final class Shadowfunc
 		}
 		return $loot;
 	}
-	
+
 	/**
 	 * Get random loot for a player.
 	 * @param SR_Player $player
@@ -1022,10 +1022,10 @@ final class Shadowfunc
 			{
 				continue;
 			}
-			
+
 			# Normalize chance
 			$chance = 100;
-			
+
 			# High chance
 			if (in_array($item->getItemName(), $high_chance))
 			{
@@ -1034,15 +1034,15 @@ final class Shadowfunc
 
 			# Lucky :)
 			$chance = self::randLootLuckChance($player, $item, $level, $chance);
-			
+
 			# Crunch bit
 			$chance /= 10;
-			
+
 			# dropchance = base chance * funky stuff
 			$dc = round($item->getItemDropChance()*$chance);
-			
+
 			# printf("You can loot a %s with %d chance.", $item->getItemName(), $dc);
-			
+
 			$possible[] = array($item->getName(), $dc);
 			$total += $dc;
 		}
@@ -1051,19 +1051,19 @@ final class Shadowfunc
 // 		$chance_none -= ($player->get('luck') / 200);
 		$chance_none -= ($player->getParty()->getPartyLevel() / 200);
 		$chance_none = Common::clamp($chance_none, 1.2);
-		
-		
+
+
 		# Produce loot. Raise chance_none a lot.
 		$back = array();
 		while (false !== ($loot = self::randLootItem($player, $level, $possible, $total, $total*$chance_none)))
 		{
 			$back[] = $loot;
-			
+
 			$chance_none *= $chance_none;
 		}
 		return $back;
 	}
-	
+
 	private static function randLootLuckChance(SR_Player $player, SR_Item $item, $level, $chance)
 	{
 		$level++;
@@ -1072,7 +1072,7 @@ final class Shadowfunc
 		$luck_bonus_wanted = $il / $level;
 		return $chance + /*$luck **/ 2 * Common::pow($chance, $luck_bonus_wanted);  
 	}
-	
+
 
 	/**
 	 * Get a random item with percentages and with a chance of no item. 
@@ -1107,7 +1107,7 @@ final class Shadowfunc
 		}
 		return false;
 	}
-	
+
 	private static function randLootItem(SR_Player $player, $level, array $possible, $total, $chance_none)
 	{
 		if (false === ($data = self::randomData($possible, $total, $chance_none)))
@@ -1116,21 +1116,21 @@ final class Shadowfunc
 		}
 		return self::randLootItemB($player, $level, $data);
 	}
-	
-	
+
+
 	private static function randLootItemB(SR_Player $player, $level, $itemname)
 	{
 		$def = SR_Item::getItem($itemname);
-		
+
 		$item = SR_Item::createByName($itemname, $def->getItemDefaultAmount(), false);
-		
+
 		$item->setRandomDuration();
-		
+
 		if (false === $item->insert())
 		{
 			return false;
 		}
-		
+
 		if ($item instanceof SR_Rune)
 		{
 			self::randLootStatItem($player, $level, $item, array(100.00, 35.00, 15.00));
@@ -1147,7 +1147,7 @@ final class Shadowfunc
 		{
 			self::randLootStatItem($player, $level, $item, array(45.00, 22.00, 12.00));
 		}
-		
+
 		return $item;
 	}
 
@@ -1159,25 +1159,25 @@ final class Shadowfunc
 			{
 				break;
 			}
-			
+
 			if (false === ($modifiers = SR_Rune::randModifier($player, $level)))
 			{
 				break;
 			}
-			
+
 			$item->addModifiers($modifiers, false);
 		}
-		
+
 		if ($i > 0)
 		{
 			$item->updateModifiers();
 		}
 	}
-	
+
 	public static function randomListItem()
 	{
 		$items = array();
-		
+
 		foreach (func_get_args() as $arg)
 		{
 			if (is_array($arg))
@@ -1188,10 +1188,10 @@ final class Shadowfunc
 				$items[] = $arg;
 			}
 		}
-		
+
 		return count($items) === 0 ? false : $items[array_rand($items, 1)];
 	}
-	
+
 	public static function calcDistance(SR_Player $player, SR_Player $target)
 	{
 		$x1 = $player->getX();
@@ -1219,7 +1219,7 @@ final class Shadowfunc
 			return $mod;
 		}
 	}
-	
+
 	/**
 	 * Do damage to multiple targets and announce the kills and damage in a compressed way.
 	 * @param SR_Player $player
@@ -1230,7 +1230,7 @@ final class Shadowfunc
 		$p = $player->getParty();
 		$mc = $p->getMemberCount();
 		$ep = $p->getEnemyParty();
-		
+
 		$loot_xp = array();
 		$loot_ny = array();
 		foreach ($p->getMembers() as $member)
@@ -1238,9 +1238,9 @@ final class Shadowfunc
 			$loot_xp[$member->getID()] = 0;
 			$loot_ny[$member->getID()] = 0;
 		}
-		
+
 		$out = array();
-		
+
 // 		$out = '';
 // 		$out_ep = '';
 		foreach ($damage as $pid => $dmg)
@@ -1248,10 +1248,10 @@ final class Shadowfunc
 			if ($dmg <= 0) {
 				continue; 
 			}
-			
+
 			$target = $ep->getMemberByPID($pid);
 			$target->dealDamage($dmg);
-			
+
 			if (true === $target->isDead())
 			{
 				$xp = $target->isHuman() ? 0 : $target->getLootXP();
@@ -1262,7 +1262,7 @@ final class Shadowfunc
 					$target->resetXP();
 				}
 				$target->giveNuyen(-$nuyen);
-				
+
 // 				$app = Shadowrun4::lang('kills', array($target->getName(), $dmg));
 				$out[$target->getID()] = array($target, $dmg, true);
 // 				$out .= $app;
@@ -1282,7 +1282,7 @@ final class Shadowfunc
 					$loot_ny[$member->getID()] += $nuyen / $mc;
 				}
 				$p->givePartyXP($pxp);
-				
+
 			}
 			else 
 			{
@@ -1294,9 +1294,9 @@ final class Shadowfunc
 			}
 		}
 
-		
+
 		### OUTPUT
-		
+
 		if (count($out) === 0)
 // 		if ($out === '')
 		{
@@ -1304,19 +1304,19 @@ final class Shadowfunc
 // 			$p->notice($failmsg);
 			return;
 		}
-		
+
 		### FRIEND PARTY
-		
+
 // 		$out = substr($out, 2);
 		foreach ($p->getMembers() as $member)
 		{
 			$member instanceof SR_Player;
 			$loot_out = '';
-			
+
 			$ny = $loot_ny[$member->getID()];
 			$xp = $loot_xp[$member->getID()];
 // 			$xp = round($xp, 2);
-			
+
 			if ($ny > 0 || $xp > 0)
 			{
 				$loot_out = $member->lang('loot_nyxp', array(Shadowfunc::displayNuyen($ny), $xp));
@@ -1324,7 +1324,7 @@ final class Shadowfunc
 				$member->giveNuyen($ny);
 				$member->giveXP($xp);
 			}
-			
+
 			$msg = $player->getName();
 			foreach ($out as $pid => $data)
 			{
@@ -1334,18 +1334,18 @@ final class Shadowfunc
 // 				$app = Shadowrun4::lang('kills', array($target->getName(), $dmg));
 				$msg .= $member->lang($key, array($target->getName(), $dmg));
 			}
-			
+
 			$member->message($msg.$loot_out.'.');
 		}
-		
+
 		# ENEMY PARTY
-		
+
 // 		$out_ep = substr($out_ep, 2);
 // 		$ep->message($player, $out_ep.'.');
-		
+
 		foreach ($ep->getMembers() as $member)
 		{
-			
+
 			$msg = '';
 			foreach ($out as $pid => $data)
 			{
@@ -1354,17 +1354,17 @@ final class Shadowfunc
 				$key = true === $is_kill ? 'kills' : 'hits2';
 				$msg .= $member->lang($key, array($target->getName(), $dmg, $target->getHP(), $target->getMaxHP()));
 			}
-			
+
 			$member->message($msg.$loot_out.'.');
-			
+
 			if ($member->isDead())
 			{
 				$member->gotKilledBy($player);
 			}
 		}
-		
+
 	}
-	
+
 	/**
 	 * @deprecated
 	 * @param SR_Player $player
@@ -1375,7 +1375,7 @@ final class Shadowfunc
 		$adj = $player->get('level');
 		return $base == $adj ? "(L\X02{$base}\X02)" : "(L\X02{$base}\X02({$adj}))";
 	}
-	
+
 	public static function displayALevel($level)
 	{
 		return $level <= 0 ? '' : Shadowrun4::lang('lvl', array($level));
@@ -1390,7 +1390,7 @@ final class Shadowfunc
 		{
 			$iname = $item->getItemName();
 			$group_idx = $is_store ? $num_items : $iname;
-			
+
 			if (isset($seen[$group_idx]))
 			{
 				if (isset($grouped_items[$group_idx]))
@@ -1426,7 +1426,7 @@ final class Shadowfunc
 		$back = '';
 		$price = '0';
 		$dprice = '';
-		
+
 		$format = $player->lang('fmt_itemindex');
 
 		$index = $start_index;
@@ -1437,7 +1437,7 @@ final class Shadowfunc
 
 			$item = reset($data[1]);
 			$dname = $item->displayFullName($player);
-			
+
 			if ($is_store)
 			{
 				$price = $item->getStorePrice();
@@ -1450,25 +1450,25 @@ final class Shadowfunc
 
 			$index++;
 		}
-		
+
 		return Shadowrun4::lang('page', array($page, $num_pages, ltrim($back, ',; ')));
 	}
-	
+
 	public static function arrayGet($a, $key, $default)
 	{
 		return array_key_exists($key, $a) ? $a[$key] : $default;
 	}
-	
+
 	public static function genericViewI(SR_Player $player, $items, array $args, $text=array())
 	{
 		return Shadowrap::instance($player)->reply(self::getGenericViewI($player, $items, $args, $text));
 	}
-	
+
 	public static function genericViewS(SR_Player $player, $items, array $args, $text=array())
 	{
 		return Shadowrap::instance($player)->reply(self::getGenericViewS($player, $items, $args, $text));
 	}
-	
+
 	/**
 	 * Generic item view helper function. Populate text-array with response text snippets,
 	 * @param SR_Player $player
@@ -1569,7 +1569,7 @@ final class Shadowfunc
 		return $player->lang($code, array(sprintf('%s%s', self::arrayGet($text, 'prefix', Shadowrun4::lang('items')), $pageStr)));
 // 		return sprintf('%s, %s', self::arrayGet($text, 'prefix', Shadowrun4::lang('items')), $pageStr);
 	}
-	
+
 	public static function shortcutModifier($modifier)
 	{
 		return Shadowfunc::shortcut($modifier, SR_Player::$ALL);
@@ -1580,7 +1580,7 @@ final class Shadowfunc
 	{
 		return (false === ($index = array_search($type, SR_Player::$EQUIPMENT))) ? $type : $index;
 	}
-	
+
 	public static function isSpell($spellname)
 	{
 		foreach (SR_Spell::getSpells() as $spell)
@@ -1593,7 +1593,7 @@ final class Shadowfunc
 		}
 		return false;
 	}
-	
+
 	public static function unshortcutVariable(SR_Player $player, $var)
 	{
 		$lang = Shadowlang::getVarFile();
@@ -1611,7 +1611,7 @@ final class Shadowfunc
 		$lang = Shadowlang::getVariableFile();
 		return self::unshortcut($var, $lang->getTrans($player->getLangISO()));
 	}
-	
+
 	public static function translateVariable(SR_Player $player, $var)
 	{
 		return Shadowlang::langVariable($player, $var);

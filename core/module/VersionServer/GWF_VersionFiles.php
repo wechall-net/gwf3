@@ -2,13 +2,13 @@
 final class GWF_VersionFiles extends GDO
 {
 	const HASH_LEN = 40;
-	
+
 	private static $size_unpacked = 0;
-	
+
 	private static $blacklist = array(
 		'#^core/module/WeChall/method/Convert.php$#D',
 	);
-	
+
 //	private static $whitelist = array(
 //		# WeChall extra whitelist.
 //		# Dir, Module, Design, Path
@@ -17,7 +17,7 @@ final class GWF_VersionFiles extends GDO
 //		array('',     'WeChall', '', 'html_head.php'),
 //		array('',     'WeChall', '', 'remoteupdate.php'),
 //	);
-	
+
 //	private static $indexFiles = array(
 ////		'db_backup.sh',
 //		'gwf_cronjob.php',
@@ -39,7 +39,7 @@ final class GWF_VersionFiles extends GDO
 //		'uas_20091216-01.ini',
 //		'install_lang',
 //	);
-	
+
 	###########
 	### GDO ###
 	###########
@@ -58,14 +58,14 @@ final class GWF_VersionFiles extends GDO
 			'vsf_hash' => array(GDO::TOKEN, GDO::NOT_NULL, self::HASH_LEN),
 		);
 	}
-	
+
 	public static function getByPath($fullpath)
 	{
 		return self::table(__CLASS__)->getBy('vsf_path', self::escape($fullpath));
 //		$fullpath = ;
 //		return self::table(__CLASS__)->selectFirstObject("vsf_path='$fullpath'");
 	}
-	
+
 	private static function isBlacklisted($fullpath)
 	{
 		foreach (self::$blacklist as $regex)
@@ -78,20 +78,20 @@ final class GWF_VersionFiles extends GDO
 		}
 		return false;
 	}
-	
+
 	public static function populateFile($basedir, $fullpath, $modulename=true, $designname=true)
 	{
 		if (self::isBlacklisted($fullpath))
 		{
 			return true;
 		}
-		
+
 		if (false === ($mtimeOld = GWF_Time::getDate(GWF_Date::LEN_SECOND, @filemtime($fullpath))))
 		{
 			echo GWF_HTML::err('ERR_FILE_NOT_FOUND', array($fullpath));
 			return false;
 		}
-		
+
 		# Get modulename
 		if (is_string($modulename)) { // keep
 		}
@@ -102,7 +102,7 @@ final class GWF_VersionFiles extends GDO
 		else {
 			$modulename = '';
 		}
-		
+
 		# Get designname
 		if (is_string($designname)) { // keep
 		}
@@ -111,9 +111,9 @@ final class GWF_VersionFiles extends GDO
 		} else {
 			$designname = '';
 		}
-		
+
 		self::$size_unpacked += filesize($fullpath);
-		
+
 		if (false === ($row = self::getByPath($fullpath)))
 		{
 //			echo GWF_HTML::message('New File Detected', 'New File: '.$fullpath);
@@ -129,7 +129,7 @@ final class GWF_VersionFiles extends GDO
 			));
 			return $row->insert();
 		}
-		
+
 		$mtimeDB = $row->getVar('vsf_date');
 		if ($mtimeOld != $mtimeDB)
 		{
@@ -140,10 +140,10 @@ final class GWF_VersionFiles extends GDO
 				'vsf_size' => filesize($fullpath),
 			));
 		}
-		
+
 		return true;
 	}
-	
+
 	public static function hash( $string)
 	{
 		return
@@ -151,35 +151,35 @@ final class GWF_VersionFiles extends GDO
 			substr(GWF_Password::hashSHA1($string), 0, 16).
 			substr(GWF_Password::hashCRC32($string), 0, 8);
 	}
-	
+
 	public static function getSizeUnpacked()
 	{
 		return self::$size_unpacked;
 	}
-	
+
 	public static function populateAll()
 	{
 		chdir(GWF_PATH);
 		self::$size_unpacked = 0;
-		
+
 		self::populate('extra/font');
 		self::populate('core');
 		self::populate('www/js');
 		self::populate('www/tpl');
 		self::populate('www/img');
-		
+
 		GWF_Module::getModule('VersionServer')->getMethod('Zipper');
-		
+
 		foreach (VersionServer_Zipper::$protected_files as $fullpath)
 		{
 			self::populateFile(GWF_WWW_PATH.'protected', $fullpath);
 		}
-		
+
 // 		foreach (VersionServer_Zipper::$protected_dirs as $fullpath)
 // 		{
 // 			self::populateRec(GWF_WWW_PATH.'protected', $fullpath);
 // 		}
-		
+
 		foreach (VersionServer_Zipper::$rootfiles as $fullpath)
 		{
 			self::populateFile(GWF_PATH, GWF_PATH.$fullpath);
@@ -193,7 +193,7 @@ final class GWF_VersionFiles extends GDO
 
 		chdir(GWF_WWW_PATH);
 	}
-	
+
 	public static function populate($basedir)
 	{
 		self::populateRec($basedir, $basedir);
@@ -204,13 +204,13 @@ final class GWF_VersionFiles extends GDO
 		if (false === ($dir = dir($path))) {
 			return false;
 		}
-		
+
 		while (false !== ($entry = $dir->read()))
 		{
 			if ($entry === '.' || $entry === '..') {
 				continue;
 			}
-			
+
 			$fullpath = $path.'/'.$entry;
 			if (is_dir($fullpath)) {
 				self::populateRec($basedir, $fullpath);
@@ -219,7 +219,7 @@ final class GWF_VersionFiles extends GDO
 			}
 		}
 	}
-	
+
 	public function asManifest($isNew)
 	{
 		return sprintf("%s:%s:%s:%s:%s:%s:%s\n", $isNew?'1':'0', $this->getVar('vsf_dir'), $this->getVar('vsf_module'), $this->getVar('vsf_design'), $this->getVar('vsf_hash'), $this->getVar('vsf_date'), $this->getVar('vsf_path'));

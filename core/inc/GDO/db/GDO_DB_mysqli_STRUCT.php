@@ -8,27 +8,27 @@ final class GDO_DB_mysqli_STRUCT
 		$query = "CREATE TABLE IF NOT EXISTS `$tablename` ($col_def) ENGINE=".GWF_DB_ENGINE;
 		return $db->queryWrite($query);
 	}
-	
+
 	public static function createColumn($tablename, $columname, array $define)
 	{
 		$col_def = self::getColumnDefine($tablename, $columname, $define);
 		$query = "ALTER TABLE `$tablename` ADD COLUMN $col_def";
 		return GDO::getCurrentDB()->queryWrite($query);
 	}
-	
+
 	public static function renameTable($old_tablename, $new_tablename)
 	{
 		$query = "RENAME TABLE `$old_tablename` TO `$new_tablename`";
 		return GDO::getCurrentDB()->queryWrite($query);
 	}
-	
+
 	public static function changeColumn($tablename, $old_columnname, $new_columnname, array $define)
 	{
 		$col_def = self::getColumnDefineB($tablename, $old_columnname, $define);
 #		print ("ALTER TABLE `$tablename` CHANGE COLUMN `$old_columnname` `$new_columnname` $col_def");
 		return GDO::getCurrentDB()->queryWrite("ALTER TABLE `$tablename` CHANGE COLUMN `$old_columnname` `$new_columnname` $col_def");
 	}
-	
+
 	private static function getColumnDefines($tablename, array $defines)
 	{
 		$back = array();
@@ -39,7 +39,7 @@ final class GDO_DB_mysqli_STRUCT
 				$back[] = $def;
 			}
 		}
-		
+
 		# Indexes
 		$pks = array();
 		$have_auto = false;
@@ -59,21 +59,21 @@ final class GDO_DB_mysqli_STRUCT
 				$pks[] = "`{$c}`";
 			}
 		}
-		
+
 		# PK
 		if ($have_auto && count($pks) !== 1)
 		{
 			die(sprintf(__FILE__.' : table `%s` has an auto_increment column but more primary keys!', $tablename).PHP_EOL);
 		}
-		
+
 		if (count($pks) > 0)
 		{
 			$back[] = 'PRIMARY KEY('.implode(',',$pks).')';
 		}
-		
+
 		return implode(', ', $back);
 	}
-	
+
 	private static function getColumnDefine($tablename, $columname, array $define)
 	{
 		if (false === ($define = self::getColumnDefineB($tablename, $columname, $define)))
@@ -82,7 +82,7 @@ final class GDO_DB_mysqli_STRUCT
 		}
 		return "`$columname` $define";
 	}
-	
+
 	private static function getColumnDefineB($tablename, $columname, array $define)
 	{
 		$type = $define[0];
@@ -91,8 +91,8 @@ final class GDO_DB_mysqli_STRUCT
 		$unsigned = '';
 		$charset = '';
 		$default = self::getDefaultDefine( (isset($define[1]) ? $define[1] : true) );
-		
-		
+
+
 		if ($type & GDO::INT)
 		{
 			$def = self::getIntDefine($type);
@@ -112,12 +112,12 @@ final class GDO_DB_mysqli_STRUCT
 			{
 				die(sprintf(__FILE__.' : Table `%s` is missing 3rd parameter in column `%s`', $tablename, $columname).PHP_EOL);
 			}
-			
+
 			if (false === ($charset = self::getCharsetDefine($type)))
 			{
 				die(sprintf(__FILE__.' : Table `%s` has no charset for column `%s`', $tablename, $columname).PHP_EOL);
 			}
-			
+
 			if ($type & GDO::CHAR)
 			{
 				$def = "CHAR($define[2])";
@@ -159,10 +159,10 @@ final class GDO_DB_mysqli_STRUCT
 		{
 			die(sprintf(__FILE__.' : Table `%s` column `%s` has an unknown type: %08x', $tablename, $columname, $type).PHP_EOL);
 		}
-		
+
 		return " $def$unsigned$charset$default$autoinc$unique";
 	}
-	
+
 	private static function getEnumDefine($type, array $enums)
 	{
 		$e = "'".implode("','", $enums)."'";
@@ -173,7 +173,7 @@ final class GDO_DB_mysqli_STRUCT
 	{
 		return $type & GDO::UNSIGNED ? ' UNSIGNED' : '';
 	}
-	
+
 	private static function getIntDefine($type)
 	{
 		if ($type & GDO::TINY) { return 'TINYINT(3)'; }
@@ -181,14 +181,14 @@ final class GDO_DB_mysqli_STRUCT
 		elseif ($type & GDO::BIG) { return 'BIGINT(20)'; }
 		else { return 'INT(10)'; }
 	}
-	
+
 	private static function getDecimalDefine($valid)
 	{
 		$a = $valid[0]+$valid[1];
 		$b = $valid[1];
 		return "DECIMAL($a,$b)";
 	}
-	
+
 	private static function getBlobDefine($type)
 	{
 		return self::getTextBlobSizedDefine($type, 'BLOB');
@@ -198,7 +198,7 @@ final class GDO_DB_mysqli_STRUCT
 	{
 		return self::getTextBlobSizedDefine($type, 'TEXT');
 	}
-	
+
 	private static function getTextBlobSizedDefine($type, $t)
 	{
 		if ($type & GDO::TINY) { return 'TINY'.$t; }
@@ -213,7 +213,7 @@ final class GDO_DB_mysqli_STRUCT
 		elseif ($default === false) { return ' NOT NULL'; }
 		else { return " NOT NULL DEFAULT '$default'"; }
 	}
-	
+
 	private static function getCharsetDefine($type)
 	{
 		if ($type & GDO::BINARY)

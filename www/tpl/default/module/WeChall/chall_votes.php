@@ -10,12 +10,12 @@ $fun = wcChallVotes($chall, 'fun');
 function wcChallVotes(WC_Challenge $chall, $section)
 {
 	$db = gdo_db();
-	
+
 	# Init back;
 	$back = array();
 	for ($i = 0; $i <= 10; $i++) { $back[$i] = array(0, 0); }
 	$back[11] = array(0, 0.0);
-	
+
 	$total = 0;
 	$count = 0;
 	$vsr = GWF_TABLE_PREFIX.'vote_score_row';
@@ -23,11 +23,11 @@ function wcChallVotes(WC_Challenge $chall, $section)
 
 	$query = "SELECT vsr_score, COUNT(vsr_uid) FROM $vsr WHERE vsr_vsid=$vsid GROUP BY(vsr_score) ORDER BY vsr_score ASC";
 //	var_dump($query);
-	
+
 	if (false === ($result = $db->queryRead($query))) {
 		return $back;
 	}
-	
+
 	while (false !== ($row = $db->fetchRow($result)))
 	{
 		$cnt = (int) $row[1];  # 15 people 
@@ -37,7 +37,7 @@ function wcChallVotes(WC_Challenge $chall, $section)
 		$total += $score * $cnt;
 		$count += $cnt;
 	}
-	
+
 	$db->free($result);
 
 	if ($count === 0) {
@@ -47,13 +47,13 @@ function wcChallVotes(WC_Challenge $chall, $section)
 //		$back[$i] = array($back[$i][0], $back[$i][1] / $total * 100);
 		$back[$i] = array($back[$i][0], round($back[$i][0] / $count * 100, 2));
 	}
-	
+
 	if ($count > 0) {
 		$back[11] = array($count, round($total / $count * 10, 2));
 	}
-	
+
 //	var_dump($back);
-	
+
 	return $back;
 }
 

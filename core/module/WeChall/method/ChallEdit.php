@@ -6,7 +6,7 @@
 final class WeChall_ChallEdit extends GWF_Method
 {
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^chall/edit/(\d+)/? index.php?mo=WeChall&me=ChallEdit&cid=$1'.PHP_EOL;
@@ -17,7 +17,7 @@ final class WeChall_ChallEdit extends GWF_Method
 		if (false === ($chall = WC_Challenge::getByID(Common::getGet('cid')))) {
 			return $this->module->error('err_chall');
 		}
-		
+
 		if (false !== (Common::getPost('edit'))) {
 			return $this->onEdit($chall).$this->templateEdit($chall);
 		}
@@ -30,10 +30,10 @@ final class WeChall_ChallEdit extends GWF_Method
 		if (false !== (Common::getPost('solved'))) {
 		    return $this->onMarkSolved($chall);
 		}
-		
+
 		return $this->templateEdit($chall);
 	}
-	
+
 	private function getForm(WC_Challenge $chall)
 	{
 		$buttons = array(
@@ -53,7 +53,7 @@ final class WeChall_ChallEdit extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function getForm2(WC_Challenge $chall)
 	{
 	    $data = array(
@@ -62,7 +62,7 @@ final class WeChall_ChallEdit extends GWF_Method
 	    );
 	    return new GWF_Form($this, $data);
 	}
-	
+
 	private function templateEdit(WC_Challenge $chall)
 	{
 	    $form = $this->getForm($chall);
@@ -83,7 +83,7 @@ final class WeChall_ChallEdit extends GWF_Method
 
 		$msgs = '';
 		$wc = WC_Site::getWeChall();
-		
+
 		# Solution
 		$is_case_i = isset($_POST['case_i']);
 		if ('' !== ($solution = Common::getPostString('solution', '')))
@@ -92,7 +92,7 @@ final class WeChall_ChallEdit extends GWF_Method
 				$msgs .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
-		
+
 		# CASE_I
 		$case_i = WC_Challenge::CHALL_CASE_I;
 		if ($chall->isOptionEnabled($case_i) !== $is_case_i)
@@ -101,7 +101,7 @@ final class WeChall_ChallEdit extends GWF_Method
 				$msgs .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
-		
+
 		# Save score
 		$new_score = $form->getVar('score');
 		$old_score = $chall->getVar('chall_score');
@@ -109,7 +109,7 @@ final class WeChall_ChallEdit extends GWF_Method
 			if (!WC_Challenge::isValidScore($new_score)) {
 				$msgs .= $this->module->error('err_chall_score', array($new_score, WC_Challenge::MIN_SCORE, WC_Challenge::MAX_SCORE));
 			}
-			
+
 			if (false === ($chall->saveVar('chall_score', $new_score))) {
 				$msgs .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
@@ -120,8 +120,8 @@ final class WeChall_ChallEdit extends GWF_Method
 
 			$wc->recalcSite();
 		}
-		
-		
+
+
 		# URL+Title (dangerous)
 		if (false === $chall->saveVars(array(
 			'chall_url' => $form->getVar('url'),
@@ -129,19 +129,19 @@ final class WeChall_ChallEdit extends GWF_Method
 		))) {
 			$msgs .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		# Creator:
 		if (false === $chall->updateCreators($form->getVar('creators'))) {
 			$msgs .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		# Tags:
 		if (false === $chall->saveVar('chall_tags', trim($form->getVar('tags'), ' ,'))) {
 			$msgs .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		Module_WeChall::instance()->cacheChallTags();
-		
+
 		# Done
 		return $msgs.$this->module->message('msg_chall_edited');
 	}
@@ -151,13 +151,13 @@ final class WeChall_ChallEdit extends GWF_Method
 		if (false === $chall->onDelete()) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$wc = WC_Site::getWeChall();
 		$wc->recalcSite();
-		
+
 		return $this->module->message('msg_chall_deleted');
 	}
-	
+
 	private function onMarkSolved(WC_Challenge $chall)
 	{
 	    $form = $this->getForm2($chall);
@@ -166,12 +166,12 @@ final class WeChall_ChallEdit extends GWF_Method
 	    }
 	    $username = $form->getVar('username');
 	    $user = GWF_User::getByName($username);
-	    
+
 	    GWF_Module::loadModuleDB('Forum', true);
 	    $chall->onChallengeSolved($user->getID());
 	    return $this->module->message('msg_chall_mark_solved');
 	}
-	
+
 	##################
 	### Validators ###
 	##################
@@ -195,7 +195,7 @@ final class WeChall_ChallEdit extends GWF_Method
 		}
 		return $back === '' ? false : $m->lang('err_chall_tags', array(substr($back, 2)));
 	}
-	
+
 	public function validate_creators(Module_WeChall $m, $arg)
 	{
 		$creators = explode(',', $arg);
@@ -211,11 +211,11 @@ final class WeChall_ChallEdit extends GWF_Method
 		}
 		return $back === '' ? false : $m->lang('err_chall_creator', array(substr($back, 2)));
 	}
-	
+
 	private function onReset(WC_Challenge $chall)
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_ChallSolved.php';
-		
+
 		# Remove solved
 		$cid = $chall->getID();
 		$solved = GDO::table('WC_ChallSolved');
@@ -224,7 +224,7 @@ final class WeChall_ChallEdit extends GWF_Method
 		}
 		$affected = $solved->affectedRows();
 		$back = GWF_HTML::message('WeChall', "Reset $affected players that have solved it.");
-		
+
 		# Remove from users from groups
 		$gid = $chall->getGID();
 		$usergroup = GDO::table('GWF_UserGroup');
@@ -248,7 +248,7 @@ final class WeChall_ChallEdit extends GWF_Method
 		if (false === $chall->onRecalcVotes()) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		# reset solve count and various vars
 		if (false === $chall->saveVars(array(
 			'chall_solvecount' => 0,

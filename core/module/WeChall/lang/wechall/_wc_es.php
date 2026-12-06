@@ -378,7 +378,7 @@ $lang = array(
     'msg_challs_marked' => 'Las noticias han sido marcadas como leídas.',
     'msg_marked_fav' => '%s está marcado ahora como uno de tus sitios favoritos.',
     'msg_unmarked_fav' => '%s ya no es uno de tus sitios favoritos.',
-    
+
     # Buttons
     'btn_pm' => 'PM  %s',
 //	'btn_email' => 'Enviar correo electrónico a %s',

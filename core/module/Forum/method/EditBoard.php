@@ -6,30 +6,30 @@ final class Forum_EditBoard extends GWF_Method
 	 * @var GWF_ForumBoard
 	 */
 	private $board;
-	
+
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^forum/edit/board/([0-9]+)/[^/]+$ index.php?mo=Forum&me=EditBoard&bid=$1'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if (false !== ($error = $this->sanitize())) {
 			return $error;
 		}
-		
+
 		if (false !== (Common::getPost('delete_board'))) {
 			return $this->onDeleteBoard();
 		}
 		if (false !== (Common::getPost('edit_board'))) {
 			return $this->onEditBoard().$this->templateEditBoard();
 		}
-		
+
 		return $this->templateEditBoard();
 	}
-	
+
 	private function sanitize()
 	{
 		if (false === ($this->board = $this->module->getCurrentBoard())) {
@@ -37,7 +37,7 @@ final class Forum_EditBoard extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function getForm()
 	{
 		$buttons = array(
@@ -54,7 +54,7 @@ final class Forum_EditBoard extends GWF_Method
 			'guests' => array(GWF_Form::CHECKBOX, $this->board->isGuestPostAllowed(), $this->module->lang('th_guests')),
 			'invisible' => array(GWF_Form::CHECKBOX, $this->board->isInvisible(), $this->module->lang('th_invisible')),				
 		);
-		
+
 //		if (!$this->board->isRoot()) {
 //			$data['moveboard'] = array(GWF_Form::SELECT, $this->board->getBoardSelect(), $this->module->lang('th_move_board'), 0, 'GWF_ForumBoard');
 //		} 
@@ -74,11 +74,11 @@ final class Forum_EditBoard extends GWF_Method
 	private function onEditBoard()
 	{
 		$form = $this->getForm();
-		
+
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error;
 		}
-		
+
 		if (!$this->board->isRoot())
 		{
 			$bid = $this->board->getID();
@@ -92,7 +92,7 @@ final class Forum_EditBoard extends GWF_Method
 				}
 			}
 		}
-		
+
 		$this->board->saveVars(array(
 			'board_gid' => $form->getVar('groupid'),
 			'board_title' => $form->getVar('title'),
@@ -108,10 +108,10 @@ final class Forum_EditBoard extends GWF_Method
 		{
 			$this->board->saveOption(GWF_ForumBoard::INVISIBLE, Common::getPost('invisible') !== false);
 		}
-			
+
 		return $this->module->message('msg_edited_board', array($this->board->getShowBoardHREF()));
 	}
-	
+
 	##################
 	### Validators ###
 	##################
@@ -119,7 +119,7 @@ final class Forum_EditBoard extends GWF_Method
 	public function validate_descr(Module_Forum $module, $arg) { return $this->module->validate_descr($arg); }
 	public function validate_groupid(Module_Forum $module, $arg) { return $this->module->validate_groupid($arg); }
 	public function validate_moveboard(Module_Forum $module, $arg) { return $this->module->validate_parentid($arg); }
-	
+
 	##############
 	### Delete ###
 	##############
@@ -128,7 +128,7 @@ final class Forum_EditBoard extends GWF_Method
 		if (false === ($this->board->deleteBoard())) {
 			return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
 		}
-		
+
 		return $this->module->message('msg_board_deleted');
 	}
 }

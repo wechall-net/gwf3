@@ -36,7 +36,7 @@ foreach ($tVars['links'] as $link)
 	$link instanceof GWF_Links;
 	$linkid = $link->getVar('link_id');
 	$style = $link->isInModeration() ? 'background:#fbb;' : '';
-	
+
 //	if ($wv)
 //	{
 		$vote = $link->getVote();
@@ -53,9 +53,9 @@ foreach ($tVars['links'] as $link)
 			$ida = $idc = '';
 		}
 //	}
-	
+
 	echo GWF_Table::rowStart(true, '', '', $style);
-	
+
 	if ($permitted && ('' !== ($perm_text = $link->getPermissionText($module, $user))))
 	{
 		$mayEdit = $wv ? $link->mayEdit($user, $staff) : false;
@@ -84,7 +84,7 @@ foreach ($tVars['links'] as $link)
 	//	echo '<td colspan="2">'.sprintf($link->isInModeration()?'<span style="color:#ff0000">%s</span>':'%s', $link->displayText()).'</td>';
 		echo '<td class="gwf_num">'.$link->displayFavCount().'</td>';
 		echo '<td class="gwf_num">'.$link->displayClickCount().'</td>';
-		
+
 		if ($wv)
 		{
 			echo sprintf('<td class="gwf_num"><span%s>%s</span></td>', $idc, $votecount);
@@ -98,7 +98,7 @@ foreach ($tVars['links'] as $link)
 //			echo '<td class="gwf_num">0</td>';
 //			echo '<td class="gwf_num">50.00%</td>';
 		}
-		
+
 		if ($user !== false && $wv)
 		{
 			echo sprintf('<td class="gwf_tablebutton">%s</td>', $link->displayFavButton($t_fav));
@@ -109,7 +109,7 @@ foreach ($tVars['links'] as $link)
 // 			echo '<td></td><td></td>';
 		}
 	}
-		
+
 	echo GWF_Table::rowEnd();
 }
 echo GWF_Table::end();

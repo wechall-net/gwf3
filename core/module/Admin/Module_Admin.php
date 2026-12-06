@@ -9,7 +9,7 @@ final class Module_Admin extends GWF_Module
 	const LOGIN_AS_SESS = 'GWF_LOGIN_AS';
 	const SUPERHASH_SESS = 'GWF_SUPERUSER';
 	const ADMIN_URL_NAME = 'nanny';
-	
+
 	##############
 	### Module ###
 	##############
@@ -17,7 +17,7 @@ final class Module_Admin extends GWF_Module
 	public function isCoreModule() { return true; }
 	public function onLoadLanguage() { return $this->loadLanguage('lang/admin'); }
 //	public function getAdminSectionURL() { return $this->getMethodURL('BaseCFG'); }
-	
+
 	########################
 	### Config / Install ###
 	########################
@@ -29,7 +29,7 @@ final class Module_Admin extends GWF_Module
 	public function cfgSaveSuperHash($hash) { return $this->saveModuleVar('super_hash', $hash); }
 	public function cfgInstallSpiders() { return $this->getModuleVarBool('install_webspiders', '0'); }
 	public function cfgHideSpiders() { return $this->getModuleVarBool('hide_web_spiders', '0'); }
-	
+
 	###############
 	### Startup ###
 	###############
@@ -40,7 +40,7 @@ final class Module_Admin extends GWF_Module
 		}
 		return '';
 	}
-	
+
 //	public function onAddMenu()
 //	{
 //		$sel = $this->isSelected();
@@ -49,7 +49,7 @@ final class Module_Admin extends GWF_Module
 //			GWF_TopMenu::addMenu('admin', GWF_WEB_ROOT.self::ADMIN_URL_NAME, '', $sel);
 //		}
 //	}
-	
+
 	##########################
 	### Superuser Password ###
 	##########################
@@ -70,7 +70,7 @@ final class Module_Admin extends GWF_Module
 		}
 		return true;
 	}
-	
+
 	################
 	### Login As ###
 	################
@@ -78,8 +78,8 @@ final class Module_Admin extends GWF_Module
 	{
 		GWF_Session::set(self::LOGIN_AS_SESS, 1);
 	}
-	
-	
+
+
 	#######################
 	### Get All Modules ###
 	#######################
@@ -87,7 +87,7 @@ final class Module_Admin extends GWF_Module
 	{
 		$modHD = GWF_ModuleLoader::loadModulesFS();
 		GWF_ModuleLoader::sortModules($modHD, $orderby, $orderdir);
-		
+
 		$back = array();
 		foreach ($modHD as $name => $module)
 		{
@@ -112,7 +112,7 @@ final class Module_Admin extends GWF_Module
 				'enabled' => $module->isEnabled(),
 			);
 		}
-		
+
 		return $back;
 	}
 
@@ -136,7 +136,7 @@ final class Module_Admin extends GWF_Module
 	public function getMoveFirstURL($modulename) { return $this->getMoveURL('first', $modulename); }
 	public function getMoveLastURL($modulename) { return $this->getMoveURL('last', $modulename); }
 	public function getMoveURL($dir, $modulename) { return sprintf('%s%s/move/%s/%s', GWF_WEB_ROOT, self::ADMIN_URL_NAME, $dir, $modulename); }
-	
+
 	####################
 	### Nav Template ###
 	####################
@@ -147,7 +147,7 @@ final class Module_Admin extends GWF_Module
 		);
 		return $this->template('_nav.tpl', $tVars);
 	}
-	
+
 	/**
 	 * Get Tab menu buttons?
 	 * @return array

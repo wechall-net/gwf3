@@ -20,7 +20,7 @@ final class GWF_PageHistory extends GDO
 // 			'pages' => array(),
 		);
 	}
-	
+
 	/**
 	 * Push a page on the history.
 	 * @param GWF_Page $page
@@ -36,7 +36,7 @@ final class GWF_PageHistory extends GDO
 			'ph_inline_css' => $page->getVar('page_inline_css'),
 		));
 	}
-	
+
 	/**
 	 * Delete the complete history for a page.
 	 * @param GWF_Page $page

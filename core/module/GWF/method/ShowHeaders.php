@@ -16,12 +16,12 @@ final class GWF_ShowHeaders extends GWF_Method
 	public function execute()
 	{
 		$back = 'Request headers:<ul>'.PHP_EOL;
-		
+
 		foreach (apache_request_headers() as $key => $v)
 		{
 			$back .= sprintf('<li>%s: %s</li>'.PHP_EOL, htmlspecialchars($key), htmlspecialchars($v));
 		}
-		
+
 		$back .= '</ul><br/><br/><ul>Response Headers:<ul>'.PHP_EOL;
 
 		foreach (apache_response_headers() as $key => $v)

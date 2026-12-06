@@ -21,7 +21,7 @@ final class GWF_UserActivation extends GDO
 			'ip' => GWF_IP6::gdoDefine(GWF_IP_EXACT, GDO::NOT_NULL),
 		);
 	}
-	
+
 	public static function generateToken()
 	{
 		$token = GWF_Random::randomKey(self::TOKEN_LENGTH);
@@ -31,7 +31,7 @@ final class GWF_UserActivation extends GDO
 		}
 		return $token;
 	}
-	
+
 	###############
 	### Display ###
 	###############
@@ -39,6 +39,6 @@ final class GWF_UserActivation extends GDO
 	public function displayCountry() { return GWF_HTML::display(GWF_Country::getByID($this->getVar('countryid'))); }
 	public function displayTimestamp() { return GWF_Time::displayTimestamp($this->getVar('timestamp')); }
 	public function displayIP() { return GWF_IP6::displayIP($this->getVar('ip'), GWF_IP_EXACT); }
-	
+
 }
 ?>

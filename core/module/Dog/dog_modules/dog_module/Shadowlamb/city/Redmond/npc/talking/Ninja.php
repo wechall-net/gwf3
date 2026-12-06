@@ -2,16 +2,16 @@
 final class Redmond_Ninja extends SR_TalkingNPC
 {
 	const TEMP_WORD = 'Redmond_Shr_Nin_sr';
-	
+
 	public function getName() { return 'The monk'; }
-	
+
 	private function meleeSkill(SR_Player $player, $word)
 	{
 		if ($player->getBase('melee') >= 0)
 		{
 			return true;
 		}
-		
+
 		$this->rply('unsure');
 // 		$this->reply('MMMh... You are unsure about your path...');
 		$player->message($this->langNPC('confident'));
@@ -21,13 +21,13 @@ final class Redmond_Ninja extends SR_TalkingNPC
 // 		$player->modify();
 		return false;
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		if (false === $this->meleeSkill($player, $word)) {
 			return;
 		}
-		
+
 		$b = chr(2);
 		$c = Shadowrun4::SR_SHORTCUT;
 		$quest = SR_Quest::getQuest($player, 'Redmond_Shrine');
@@ -37,19 +37,19 @@ final class Redmond_Ninja extends SR_TalkingNPC
 		$price = 300;
 // 		$son = $player->isMale() ? 'son' : 'daughter';
 		$son = $player->isMale() ? $player->lang('son') : $player->lang('daughter');
-		
+
 		switch ($word)
 		{
 			case 'ninja':
 				$this->teachNinja($player, $price);
 				break;
-			
+
 			case 'donate': case 'donation': case 'donating':
 				$this->rply('donate', array(Shadowfunc::displayNuyen($price)));
 				$player->giveKnowledge('words', 'Ninja');
 // 				$this->reply("It would be really kind from you if you donate a few Nuyen. For ".Shadowfunc::displayNuyen($price)." I would teach you the {$b}ninja{$b} skill.");
 				break;
-			
+
 			case 'yes':
 				if ($player->hasTemp(self::TEMP_WORD))
 				{
@@ -64,7 +64,7 @@ final class Redmond_Ninja extends SR_TalkingNPC
 // 					$this->reply('Yes, you said yes.');
 				}
 				break;
-				
+
 			case 'no':
 				if ($player->hasTemp(self::TEMP_WORD))
 				{
@@ -79,7 +79,7 @@ final class Redmond_Ninja extends SR_TalkingNPC
 // 					$this->reply('Saying "no" is a skill that many people lack in this world...');
 				}
 				break;
-				
+
 			case 'blackmarket':
 				if ($done)
 				{
@@ -101,7 +101,7 @@ final class Redmond_Ninja extends SR_TalkingNPC
 					$player->setTemp(self::TEMP_WORD, true);
 				}
 				break;
-				
+
 			case 'shadowrun':
 				if ($done)
 				{
@@ -118,7 +118,7 @@ final class Redmond_Ninja extends SR_TalkingNPC
 					$player->giveKnowledge('words', 'Blackmarket');
 				}
 				break;
-				
+
 			case 'hello': default:
 				if ($has === true)
 				{
@@ -131,16 +131,16 @@ final class Redmond_Ninja extends SR_TalkingNPC
 // 					$this->reply("Hello. What leads you to this sacred place? Maybe you are interested in {$b}donating{$b} some Nuyen to us?");
 				}
 				break;
-				
+
 		}
-		
+
 		return true;
 	}
-	
+
 	private function teachNinja(SR_Player $player, $price)
 	{
 		$p = Shadowfunc::displayNuyen($price);
-		
+
 		if ($player->hasSkill('ninja'))
 		{
 			$this->rply('enough');

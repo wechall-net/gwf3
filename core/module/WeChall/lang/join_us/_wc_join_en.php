@@ -19,7 +19,7 @@ $lang = array(
 		'Writing 2 small scripts is not too hard and we do not cause a lot of traffic.<br/>'.
 		'If your site has riddles or challenges and keeps track of a users solving progress you are very welcome here.<br/>'.
 		'Also we do not expose user credentials, steal email or whatever. We are a free site, only with the fun of solving problems and learning new stuff in mind.',
-		
+
 	'join_2_t' => 'How to make other sites work with WeChall',
 	'join_2_b' =>
 		'To make a site work we need to interact with it.<br/>'.
@@ -27,7 +27,7 @@ $lang = array(
 		'as well as a scoring script.<br/>'.
 		'The scripts are using GET requests, and the values are urlencoded.<br/>'.
 		'<i><b>The script and variable names can all be chosen freely.</b></i>',
-	
+
 	'join_1t' => 'A script to validate that a user owns an account at your site.',
 	'join_1b' =>
 		'<i>validatemail.php?username=%%USERNAME%%&amp;email=%%EMAIL%%[&amp;authkey=%%AUTHKEY%%]</i><br/>'.
@@ -62,7 +62,7 @@ $lang = array(
 		'die(\'1\');'.PHP_EOL.
 		'</pre></div>'.
 		PHP_EOL,
-		
+
 	'join_2t' => 'A script that returns the users score on your site.',
 	'join_2b' =>
 		'<i>userscore.php?username=%%USERNAME%%[&amp;authkey=%%AUTHKEY%%]</i><br/>'.
@@ -107,7 +107,7 @@ $lang = array(
 		'die(sprintf(\'%%s:%%d:%%d:%%d:%%d:%%d:%%d\', $_GET[\'username\'), $rank, $score, $maxscore, $challsolved, $challcount, $usercount));'.PHP_EOL.
 		'</pre></div>'.
 		PHP_EOL,
-		
+
 	'join_3t' => 'Icon and Descriptions',
 	'join_3b' =>
 		'<ul>'.PHP_EOL.
@@ -115,7 +115,7 @@ $lang = array(
 		'<li>A description of your site, can be in the sites language.</li>'.PHP_EOL.
 		'<li>The wanted displayed sitename. You also use this name for remoteupdate.php</li>'.PHP_EOL.
 		'</ul>',
-	
+
 	'join_4t' => '[OPTIONAL] A page that shows your users profile.',
 	'join_4b' =>
 		'<i>profile.php?username=%%USERNAME%%</i><br/>'.
@@ -124,7 +124,7 @@ $lang = array(
 		'If you like to support us with this script, make sure you don\'t need to login for that.<br/>'.
 		'Again, you can choose the filename and vars for your script freely.<br/>'.
 		'Profile scripts that use an URL like <i>profile/%%USERNAME%%.html</i> will work fine too.',
-		
+
 	'join_process_t' => 'The Joining Process',
 	'join_process_b' =>
 		'<p>This documents the usual steps and process when your site (you are the siteadmin) joins.</p>'.
@@ -163,7 +163,7 @@ $lang = array(
 		PHP_EOL.
 		'Thank you for flying IPv(?:4|6)'.PHP_EOL.
 		'</pre>'.PHP_EOL,
-		
+
 	'join_5t' => '[OPTIONAL] Updating WeChall automatically',
 	'join_5b' =>
 		'There are two ways to automatically update your users scores on WeChall:<br/>'.
@@ -209,14 +209,14 @@ $lang = array(
 		'If you opt to do this, the users won\'t have to make periodical requests to your site to update their stats on wechall. Instant updates also might help to detect cheaters better.<br/>'.
 		'<br/>'.
 		'By the way, there is no need to display the results to your users, you may discard the output and simply don\'t show it. For example you can use an image with hidden display and size 1x1 when using the image method.',
-	
+
 	'join_6t' => '[OPTIONAL] Pipsqueek-IRC-Bot Interaction',
 	'join_6b' => 
 		'A script that returns userstatus in form of a single text line. We use this bot on irc.idlemonkeys.net<br/>'.
 		'The content type has to be text/plain and the output has to be a single line, not exceeding 192 characters.<br/>'.
 		'The script has to be like yourscript.foo?username=%%USERNAME%%. Note that the GET parameter username can not be chosen freely.<br/>'.
 		'It is also a nice feature to display the stats for rank #N with this script when an integer is given as username<br/>',
-		
+
 	'join_7t' => '[OPTIONAL] A script that can push the latest forum threads.',
 	'join_7b' =>
 		'<i>forum_news.php?datestamp=%%NOW%%&amp;limit=%%LIMIT%%</i><br/>'.
@@ -241,7 +241,7 @@ $lang = array(
 		'If you like to, I can implement this script for you, in case you use some known forum software, like phpbb.'.
 		'Meanwhile there are scripts for a very few well known forum softwares available.'.
 		'You can take a look at them in the <a href="%s">gwf3 code repository</a>.',
-		
+
 	'api_1t' => 'Poll the latest forum activity',
 	'api_1b' =>
 		'WeChall does implement the <a href="%s">optional script 7</a>.<br/>'.
@@ -250,7 +250,7 @@ $lang = array(
 		'<i><a href="https://www.wechall.net/nimda_forum.php?datestamp=20091231232359&amp;limit=10">https://www.wechall.net/nimda_forum.php?datestamp=20091231232359&amp;limit=10</a></i><br/>'.
 		'<br/>'.
 		'The output of this script is explained in the <a href="%s">optional join documentation</a>.',
-	
+
 	'api_2t' => 'Poll user statistics',
 	'api_2b' =>
 		'WeChall does implement an enhanced version for <a href="%s">optional script 6</a>.<br/>'.
@@ -268,7 +268,7 @@ $lang = array(
 		'Will give an overview of one particular site the user is playing. Usage: username="!&lt;site&gt; &lt;username&gt;<br/>'.
 		'<br/>'.
 		'To list all possible sites, use <a href="%s">%s</a>.<br/>',
-		
+
 	'api_3t' => 'Poll latest activity',
 	'api_3b' =>
 		'<i><a href="%s">%s</a></i><br/>'.
@@ -313,16 +313,16 @@ $lang = array(
 		'Also players may obfuscate their onsitename and event dates with various settings.<br/>'.
 		'Please note that you will only be able to request the latest 20 activities for a single user, or 50 for all activities.<br/>'.
 		'If you like to pull all or older data you will need a masterkey, given to site admins on demand.',
-	
+
 	# v4.04
 	'join_summary' => 'Scripts for interaction',
 	'join_summary_opt' => 'Optional scripts for more interaction',
-		
+
 	# v4.05
 	'btn_join' => 'Join Basics',
 	'btn_join_opt' => 'Join Advanced',
 	'btn_api' => 'WeChall API',
-		
+
 	# v4.06
 	'api_4t' => 'User API',
 	'api_4b' =>
@@ -335,7 +335,7 @@ $lang = array(
 		'Examples:<br/>'.
 		'%s<br/>'.
 		'%s<br/>',
-	
+
 	'api_5t' => 'Site API and shortcuts',
 	'api_5b' =>
 		'<i><a href="%s">%s</a></i><br/>'.
@@ -348,7 +348,7 @@ $lang = array(
 		'Examples:<br/>'.
 		'%s<br/>'.
 		'%s<br/>',
-		
+
 	# v5.02 (EPOCH WARBOX)
 	'btn_join_war' => 'Join Warbox',
 	'war_1t' => 'Warbox API and instructions',
@@ -358,7 +358,7 @@ $lang = array(
 		'If you are the admin of a Warbox, adding it to WeChall has never been easier.<br/><br/>'.
 		'All you need todo is make sure that you have an identd running on a port below %2$s and being reachable by %1$s.<br/>'.
 		'Also your box needs to be able to connect to %1$s on port %2$s.<br/>',
-		
+
 	'war_4t' => 'How does it work?',
 	'war_4b' =>
 		'When a user does the netcat(nc) command from your box, the identd will securely tell the service at port %2$s which level on your box sent the command.<br/>'.
@@ -369,7 +369,7 @@ $lang = array(
 		'Send us an email with the required information to get your box added to wechall.<br/>'.
 		'<br/>'.
 		'<i>Let us thank <a href="/profile/epoch_qwert">epoch_qwert</a>, for this fabulous idea and implementation!</i>',
-		
+
 	'war_2t' => 'Setting up identd',
 	'war_2b' => 'Some examples how to install an identd can be found here.',
 	'war_2b_os' => array(
@@ -383,7 +383,7 @@ $lang = array(
 // 		'windows' =>
 // 			'Test',
 	),
-	
+
 	'war_3t' => 'Configuring iptables',
 	'war_3b' =>
 		"<pre>".

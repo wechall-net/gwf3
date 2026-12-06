@@ -9,18 +9,18 @@ final class PageBuilder_Overview extends GWF_Method
 	{
 		return 'RewriteRule ^pages/?$ index.php?mo=PageBuilder&me=Overview'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		$module = $this->module;
 		$module instanceof Module_PageBuilder;
-		
+
 		$user = GWF_User::getStaticOrGuest();
-		
+
 		GWF_Website::setMetaTags($module->lang('mt_overview'));
 		GWF_Website::setMetaDescr($module->lang('md_overview'));
 		GWF_Website::setPageTitle($module->lang('overview_title'));
-		
+
 		$tVars = array(
 			'add_perms' => $module->isAuthor($user),
 			'add_guest' => $module->cfgLockedPosting(),

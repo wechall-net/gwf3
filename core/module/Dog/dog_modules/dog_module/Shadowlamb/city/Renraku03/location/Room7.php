@@ -4,7 +4,7 @@ final class PC_Renraku03_Box7 extends SR_Computer
 	public function getMaxAttempts() { return 3; }
 	public function getMinHits() { return 9; }
 	public function getComputerLevel(SR_Player $player) { return 1.3; }
-	
+
 	public function onHacked(SR_Player $player, $hits)
 	{
 		$quest = SR_Quest::getQuest($player, 'Delaware_DallasJ4');
@@ -14,7 +14,7 @@ final class PC_Renraku03_Box7 extends SR_Computer
 		$this->msg($player, 'file1b');
 // 		$player->message('You find a file: "results2.dbm"');
 // 		$player->message('You get the file and store it on your headcomputer.');
-		
+
 	}
 }
 

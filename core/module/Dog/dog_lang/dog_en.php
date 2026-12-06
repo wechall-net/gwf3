@@ -1,14 +1,14 @@
 <?php
 $lang = array(
 	'none' => 'none',
-		
+
 	'vart_b' => 'Boolean',
 	'vart_i' => 'Integer',
 	'vart_f' => 'Floating Point',
 	'vart_s' => 'String',
 	'vart_v' => 'List',
 	'vart_x' => 'Script',
-	
+
 	'priv_p' => 'Public',
 	'priv_r' => 'Registered',
 	'priv_l' => 'Authenticated',
@@ -21,7 +21,7 @@ $lang = array(
 	'priv_i' => 'IRC Operator',
 	'priv_x' => 'Owner',
 	'priv_y' => 'Responsible',
-		
+
 	'scop_a' => 'in private',
 	'scop_b' => 'everywhere',
 	'scop_c' => 'in channels',

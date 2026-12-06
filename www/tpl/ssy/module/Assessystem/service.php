@@ -11,7 +11,7 @@ $i = 0;
 foreach ($data as $txt)
 { 
 	$mod = $i % 4;
-	
+
 	if ($mod === 0) {
 		echo '<tr>';
 	}
@@ -20,7 +20,7 @@ foreach ($data as $txt)
 	if ($mod === 3) {
 		echo '</tr>';
 	}
-	
+
 	$i++;
 }
 

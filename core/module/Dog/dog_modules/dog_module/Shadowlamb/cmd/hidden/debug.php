@@ -8,7 +8,7 @@ final class Shadowcmd_debug extends Shadowcmd
 			$bot->reply(Shadowhelp::getHelp($player, 'debug'));
 			return true;
 		}
-		
+
 		$total_amt = 0;
 		foreach ($player->getAllItems() as $item)
 		{

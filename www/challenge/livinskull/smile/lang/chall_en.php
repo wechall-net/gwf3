@@ -23,7 +23,7 @@ $lang = array(
 	'tt_filename' => 'Example filename: /challenge/livinskull/smile/smiles/lol.jpg',
 	'th_upload' => 'Upload smiley',
 	'btn_upload' => 'Upload',
-	
+
 	'test_input' => 'Smiley sample input',
 	'test_output' => 'Smiley sample output',
 	'test_input_msg' => 'This is a test',

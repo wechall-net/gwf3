@@ -11,11 +11,11 @@ final class Profile_Profile extends GWF_Method
 		if (false === ($user = GWF_User::getByName(Common::getGet('username')))) {
 			return GWF_HTML::err('ERR_UNKNOWN_USER');
 		}
-		
+
 		if ($user->isDeleted()) {
 			return GWF_HTML::err('ERR_UNKNOWN_USER');
 		}
-		
+
 		$uname = $user->displayUsername();
 		GWF_Website::setPageTitle($this->module->lang('pt_profile', array($uname, $uname)));
 		GWF_Website::setMetaTags($this->module->lang('mt_profile', array($uname, $uname)));
@@ -41,16 +41,16 @@ final class Profile_Profile extends GWF_Method
 		if (false === ($profile = GWF_Profile::getProfile($user->getID()))) {
 			return GWF_HTML::err('ERR_UNKNOWN_USER');
 		}
-		
+
 		$watcher = GWF_User::getStaticOrGuest();
 		if ($profile->isRobotHidden() && $watcher->isWebspider()) {
 			return $this->module->error('err_no_spiders');
 		}
-		
+
 		if (false === ($prof_view = GWF_Session::getOrDefault('prof_view', false))) {
 			$prof_view = array();
 		}
-		
+
 		$uid = $user->getID();
 		if (!in_array($uid, $prof_view, true)) {
 			$prof_view[] = $uid;
@@ -58,11 +58,11 @@ final class Profile_Profile extends GWF_Method
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			}
 		}
-		
+
 		$prof_view = array_slice($prof_view, 0, 50); # max 50 items to prevent session overflow.
-		
+
 		GWF_Session::set('prof_view', $prof_view);
-		
+
 		$tVars = array(
 			'user' => $user,
 			'profile' => $profile,

@@ -4,7 +4,7 @@ final class Shadowcmd_feel extends Shadowcmd
 	public static function execute(SR_Player $player, array $args)
 	{
 		$argc = count($args);
-		
+
 		if ($argc === 0)
 		{
 			self::messagePartyFeelings($player);
@@ -21,10 +21,10 @@ final class Shadowcmd_feel extends Shadowcmd
 		{
 			return self::showHelp($player);
 		}
-		
+
 		return true;
 	}
-	
+
 	private static function DEBUGresetFeelings(SR_Player $player)
 	{
 		echo "Resetting!\n";
@@ -34,7 +34,7 @@ final class Shadowcmd_feel extends Shadowcmd
 		}
 		$player->modify();
 	}
-	
+
 	private static function messagePlayerFeelings(SR_Player $player)
 	{
 		$out = '';
@@ -45,7 +45,7 @@ final class Shadowcmd_feel extends Shadowcmd
 		$out = ltrim($out, ',; ');
 		$player->msg('5313', array($out));
 	}
-	
+
 	private static function messagePartyFeelings(SR_Player $player)
 	{
 		$party = $player->getParty();
@@ -59,7 +59,7 @@ final class Shadowcmd_feel extends Shadowcmd
 		}
 		$player->msg('5312', array(ltrim($out, ',; ')));
 	}
-	
+
 	private static function argsForMember(SR_Player $member, &$enum)
 	{
 		return array(
@@ -71,7 +71,7 @@ final class Shadowcmd_feel extends Shadowcmd
 			self::getFeel('cold', $member, 'C')
 		);
 	}
-	
+
 	private static function getFeel($field, SR_Player $member, $sign)
 	{
 		$FAL = false;
@@ -85,11 +85,11 @@ final class Shadowcmd_feel extends Shadowcmd
 		$ong = GWF_IRCUtil::ORANGE;
 		$red = GWF_IRCUtil::RED;
 		$bwn = GWF_IRCUtil::BROWN;
-		
+
 		$b  = array(1111,$FAL,1111,$FAL,$FAL,$FAL,1111,$FAL,1111,1111);
 		$bg = array($wht,$wht,$wht,$wht,$wht,$wht,$wht,$wht,$wht,$wht);
 		$fg = array($red,$red,$ong,$ong,$bwn,$bwn,$blk,$blk,$grn,$grn);
-		
+
 		$feel = min(round(($member->get($field)/10000 + 1.0) / 3.0 * 10), 9);
 		return GWF_IRCUtil::boldcolor($sign.$feel, $b[$feel], $fg[$feel], $bg[$feel]);
 	}

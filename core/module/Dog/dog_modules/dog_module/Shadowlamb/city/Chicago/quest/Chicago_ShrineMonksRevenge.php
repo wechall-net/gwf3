@@ -3,7 +3,7 @@ final class Quest_Chicago_ShrineMonksRevenge extends SR_Quest
 {
 	private static $NEED = array(40, 40, 40);
 	private static $NAMES = array('CyberGoblins', 'CyberOrks', 'CyberTrolls');
-	
+
 	public function getQuestName() { return 'MonkeyRevenge'; }
 	public function getRewardXP() { return 8; }
 	public function getRewardNuyen() { return 800; }
@@ -16,22 +16,22 @@ final class Quest_Chicago_ShrineMonksRevenge extends SR_Quest
 			$hg, self::$NEED[0], $ho, self::$NEED[1], $ht, self::$NEED[2]
 		);
 	}
-	
+
 	public function getKillData()
 	{
 		$data = $this->getQuestData();
 		return count($data) === 3 ? $data : array(0, 0, 0);
 	}
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$data = $this->getKillData();
 		list($hg, $ho, $ht) = $data;
-		
+
 		$ng = self::$NEED[0] - $hg;
 		$no = self::$NEED[1] - $ho;
 		$nt = self::$NEED[2] - $ht;
-		
+
 		if ( ($ng <= 0) && ($no <= 0) && ($nt <= 0) )
 		{
 			$npc->reply('We thank you very much in the name of our little shrine.');
@@ -45,7 +45,7 @@ final class Quest_Chicago_ShrineMonksRevenge extends SR_Quest
 				));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)
@@ -63,7 +63,7 @@ final class Quest_Chicago_ShrineMonksRevenge extends SR_Quest
 				return $npc->reply('May buddha guide your path.');
 		}
 	}
-	
+
 	public function onKilled(SR_Player $player, $type)
 	{
 		$type--;
@@ -72,6 +72,6 @@ final class Quest_Chicago_ShrineMonksRevenge extends SR_Quest
 		$this->saveQuestData($data);
 		return $player->message(sprintf('Now you killed %d/%d %s for the monks revenge quest.', $data[$type], self::$NEED[$type], self::$NAMES[$type]));
 	}
-	
+
 }
 ?>

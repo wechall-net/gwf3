@@ -62,7 +62,7 @@ $lang = array(
 	'err_no_options' => 'Unustasid täpsustada valikuid oma pollis.',
 	'err_no_multi' => 'Tohid valida ainult ühe variandi.',
 	'err_poll_off' => 'See poll on ajutiselt eemaldatud.',
-	
+
 	'msg_poll_edit' => 'Sinu poll on muudetud edukalt.',
 	'msg_mvote_added' => 'Sinu poll on edukalt lisatud.',
 

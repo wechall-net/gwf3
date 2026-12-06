@@ -17,7 +17,7 @@ $lang = array(
 	'0815_solved' => 'Gratulation, war nicht allzu schwer, oder?<br/>Deine gelernte Lektion lautet: <b>typecast stuff properly!</b>',
 
 	'08155' => 'Nette Lösung. Das würde funktionieren, kostet dich aber 6 Zeichen. Das kannst du doch besser!',
-	
+
 	'08156' => 'Interessante Idee. Das würde tatsächlich funktionieren, aber die kürzeste Lösung ist nur zwei Zeichen lang.',
 );
 

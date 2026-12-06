@@ -20,7 +20,7 @@ final class GWF_Guestbook extends GDO
 	const ALLOW_EMAIL = 0x80;
 	const ALLOW_NESTING = 0x100;
 	const EMAIL_ON_ENTRY = 0x200;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -38,7 +38,7 @@ final class GWF_Guestbook extends GDO
 			'gb_options' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	##################
 	### Convinient ###
 	##################
@@ -57,13 +57,13 @@ final class GWF_Guestbook extends GDO
 	 * @return GWF_User
 	 */
 	public function getUser() { return GWF_User::getByID($this->getUserID()); }
-	
+
 	###############
 	### Display ###
 	###############
 	public function displayTitle() { return $this->display('gb_title'); }
 	public function displayDescr() { return $this->display('gb_descr'); }
-	
+
 	#############
 	### HREFs ###
 	#############
@@ -71,7 +71,7 @@ final class GWF_Guestbook extends GDO
 	{
 		return GWF_WEB_ROOT.'guestbook/edit/'.$this->getID();
 	}
-	
+
 	#####################
 	### Static Getter ###
 	#####################
@@ -83,7 +83,7 @@ final class GWF_Guestbook extends GDO
 	{
 		return self::table(__CLASS__)->getRow($id);
 	}
-	
+
 	/**
 	 * @param int $id
 	 * @return GWF_Guestbook
@@ -92,7 +92,7 @@ final class GWF_Guestbook extends GDO
 	{
 		return self::table(__CLASS__)->getBy('gb_uid', $userid);
 	}
-	
+
 	##################
 	### Permission ###
 	##################
@@ -101,18 +101,18 @@ final class GWF_Guestbook extends GDO
 		if ($user === false) {
 			return false;
 		}
-		
+
 		if ($user->isAdmin()) {
 			return true;
 		}
-		
+
 		if ($user->getID() === $this->getVar('gb_uid')) {
 			return true;
 		}
-		
+
 		return false;
 	}
-	
+
 	public function canView($user)
 	{
 		if ($user !== false) {
@@ -122,7 +122,7 @@ final class GWF_Guestbook extends GDO
 			return $this->isGuestViewable();
 		}
 	}
-	
+
 	public function canSign($user, $allow_guest)
 	{
 		if ($this->isLocked()) {

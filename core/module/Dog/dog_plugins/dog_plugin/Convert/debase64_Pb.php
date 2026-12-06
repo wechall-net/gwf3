@@ -4,7 +4,7 @@ $lang = array(
 		'help' => 'Usage: %CMD% [base64encodedString]. Decode a Base64 string to UTF8.',
 		'no_b64' => 'Your input does not seem to be common base64.',
 		'decoded' => 'Output: %s',
-			
+
 	),
 	'de' => array(
 		'help' => 'Nutze: %CMD% [base64encodedString]. Dekodiere eine Base64 Zeichenkette nach UTF8.',

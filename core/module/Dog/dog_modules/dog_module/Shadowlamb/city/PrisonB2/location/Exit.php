@@ -7,7 +7,7 @@ final class PrisonB2_Exit extends SR_Exit
 	public function getEnterText(SR_Player $player) { return "A guard is blocking your way."; }
 	public function isExitAllowed(SR_Player $player) { return false; }
 	public function getExitLocation() { return 'Prison_Block2'; }
-	
+
 	public function onEnter(SR_Player $player)
 	{
 		return $this->teleportOutside($player, 'Prison_Block2');

@@ -62,7 +62,7 @@ $lang = array(
 	'err_no_options' => 'Sie haben keine einzige Auswahlmöglichkeit angegeben.',
 	'err_no_multi' => 'Sie dürfen nur eine der Möglichkeiten für ihre Stimme auswählen.',
 	'err_poll_off' => 'Diese Abstimmung ist zur Zeit deaktiviert.',
-	
+
 	'msg_poll_edit' => 'Die Umfrage wurde erfolgreich bearbeitet.',
 	'msg_mvote_added' => 'Die Umfrage wurde erfolgreich hinzugefügt.',
 

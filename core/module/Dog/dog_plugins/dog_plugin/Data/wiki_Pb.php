@@ -20,19 +20,19 @@ if (!function_exists('getWikiText'))
 		$term = str_replace(" ","_",$term);
 		$term[0] = strtoupper($term[0]);
 		$content = GWF_HTTP::getFromUrl($wikiurl.str_replace("%23","#",urlencode($term)));
-	
+
 		if($content === false || stristr($content, $notfound))
 		{
 			return false;
 		}
-	
+
 		$pos = strpos($content,'<div id="contentSub">');
 		$content = substr($content,$pos);
 		$content = preg_replace("#<tr.*?</tr>#",'',$content);
 		$content = str_replace("</li>",",</li>",$content);
-	
+
 		preg_match_all("#<(p|li)>(.*?)</(p|li)>#",$content,$arr);
-	
+
 		$content = "";
 		foreach($arr[2] as $row)
 		{
@@ -42,10 +42,10 @@ if (!function_exists('getWikiText'))
 				$content.= $row." ";
 			}
 		}
-	
+
 		$content = html_entity_decode($content);
 		$content = str_replace(chr(160)," ",$content);
-	
+
 		$output['text'] = $content;
 		$output['link'] = $wikiurl.urlencode($term);
 		return $output;

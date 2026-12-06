@@ -11,13 +11,13 @@ final class Item_Pringles extends SR_Food
 	public function onConsume(SR_Player $player)
 	{
 		$p = $player->getParty();
-		
+
 		$oldhp = $player->getHP();
 		$maxhp = $player->getMaxHP();
 		$gain = $player->healHP(0.10);
 		$newhp = $player->getHP();
 		$gainmsg = Shadowfunc::displayHPGain($oldhp, $gain, $maxhp);
-		
+
 		$last = $this->getAmount() === 0 ? 'the last' : 'a';
 		if ($p->isFighting())
 		{

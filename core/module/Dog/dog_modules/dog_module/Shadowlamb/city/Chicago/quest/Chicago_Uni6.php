@@ -13,23 +13,23 @@ final class Quest_Chicago_Uni6 extends Quest_Delaware_Exams5
 		{
 			return $npc->reply('Oh, you don\'t have more Auris for me?');
 		}
-		
+
 		if (!$this->rightInTime($player))
 		{
 			return $npc->reply('You got the Auris? :) ... Oh, it turned to stone already :(');
 		}
-		
+
 		$have_before = $this->getAmount();
 		$need = $this->getNeededAmount();
 		$have = $this->giveQuesties($player, $npc, 'Auris', $have_before, $need);
 
-		
+
 		if ($have > $have_before)
 		{
 			$npc->reply('Thank you a lot, chummer.');
 			$this->saveAmount($have);
 		}
-		
+
 		if ($have >= $need)
 		{
 			$npc->reply('Wow ... You really earned a great reward now ... I will take my time and teach you the teleportiii spell!');
@@ -41,13 +41,13 @@ final class Quest_Chicago_Uni6 extends Quest_Delaware_Exams5
 			return $npc->reply(sprintf('I still need %d fluid Auris for my experiments.', $need-$have));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 // 		$need = $this->getNeededAmount();
 // 		$ny = $this->getRewardNuyen();
 // 		$dny = Shadowfunc::displayNuyen($ny);
-		
+
 		switch ($word)
 		{
 			case 'shadowrun':

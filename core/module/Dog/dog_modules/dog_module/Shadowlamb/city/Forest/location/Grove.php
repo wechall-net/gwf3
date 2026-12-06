@@ -2,11 +2,11 @@
 final class Forest_Grove extends SR_SearchRoom
 {
 	const KEY_RING = 'FOR_GRO_DIG_';
-	
+
 	public function getFoundPercentage() { return 20; }
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
-	
+
 	public function getSearchMaxAttemps() { return 2; }
 	public function getSearchLevel() { return 18; }
 
@@ -23,7 +23,7 @@ final class Forest_Grove extends SR_SearchRoom
 	public function on_dig(SR_Player $player, array $args)
 	{
 		$rand = rand(0,99);
-		
+
 		# 10%
 		if ($rand < 20)
 		{
@@ -37,27 +37,27 @@ final class Forest_Grove extends SR_SearchRoom
 		{
 			$this->onRing($player);
 		}
-		
+
 		return true;
 	}
-	
+
 	private function onBanshee(SR_Player $player)
 	{
 		$p = $player->getParty();
-		
+
 		$this->partyMessage($player, 'dig2', array($player->getName()));
 
 		$nbansh = $p->getMemberCount() + rand(1, 2);
 		$nbansh = Common::clamp($nbansh, 1, 6);
-		
+
 		$enemies = array('Forest_BigBanshee');
 		for ($i = 0; $i < $nbansh; $i++)
 		{
 			$enemies[] = 'Forest_Banshee';
 		}
-		
+
 		shuffle($enemies); # Legitimate use of shuffle
-		
+
 		$p->fight(SR_NPC::createEnemyParty($enemies));
 	}
 

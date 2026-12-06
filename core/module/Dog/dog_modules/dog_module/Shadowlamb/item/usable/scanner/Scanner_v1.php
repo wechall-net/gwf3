@@ -7,7 +7,7 @@ class Item_Scanner_v1 extends SR_Usable
 	public function getItemWeight() { return 450; }
 	public function isItemFriendly() { return true; }
 	public function isItemOffensive() { return true; }
-	
+
 	public function getScannerTarget(SR_Player $player, array $args)
 	{
 		$arg = isset($args[0]) ? $args[0] : '';
@@ -22,7 +22,7 @@ class Item_Scanner_v1 extends SR_Usable
 		}
 		return $target;
 	}
-	
+
 	public function onItemUse(SR_Player $player, array $args)
 	{
 		if (false === ($target = $this->getScannerTarget($player, $args))) {
@@ -31,7 +31,7 @@ class Item_Scanner_v1 extends SR_Usable
 		}
 		$this->onScanLevel1($player, $target);
 	}
-	
+
 	public function onScanLevel1(SR_Player $player, SR_Player $target)
 	{
 		#$message = $target->getName().': '.Shadowfunc::getStatus($target);

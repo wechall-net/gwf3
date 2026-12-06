@@ -4,7 +4,7 @@ $lang = array(
 
 	'pt_login' => 'Einloggen auf '.GWF_SITENAME,
 	'title_login' => 'Einloggen',
-	
+
 	'th_username' => 'Nickname',
 	'th_password' => 'Passwort',
 	'th_login' => 'Einloggen',
@@ -31,7 +31,7 @@ $lang = array(
 	'cfg_captcha' => 'Captcha benutzen?',	
 	'cfg_max_tries' => 'Max Versuche in',	
 	'cfg_try_exceed' => 'dieser Zeitspanne',
-	
+
 	'info_no_cookie' => 'Ihr Browser unterstützt keine cookies, oder erlaubt diese nicht. Zum einloggen werden diese aber benötigt.',
 
 	'th_bind_ip' => 'Sitzung auf diese IP begrenzen',

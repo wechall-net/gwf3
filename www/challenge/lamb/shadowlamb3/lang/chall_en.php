@@ -6,7 +6,7 @@ $lang = array(
 		'<br/>'.PHP_EOL.
 		'Again submit your hash which you receive ingame into the solution box.<br/>'.PHP_EOL.
 		'Good Luck!'.PHP_EOL,
-		
+
 	'msg_right' => 'Ugah and Gunda is happy! You passed challenge.',
 	'err_wrong_0' => 'Ugah says Gunda still unhappy.',
 	'err_wrong_-1' => 'Ugah sad.',

@@ -7,7 +7,7 @@ $lang = array(
 		'<br/>'.PHP_EOL.
 		'Good luck!<br/>'.PHP_EOL.
 		'gizmore<br/>'.PHP_EOL,
-	
+
 	'ct' => 'The text',
 	'challenge' =>
 		'A place to gather, a place to hide, should be well hidden and plain in sight.<br  />'.PHP_EOL.

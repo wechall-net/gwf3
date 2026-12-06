@@ -3,17 +3,17 @@
 final class Links_Favorite extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function execute()
 	{
 		if (false === ($link = GWF_Links::getByID(Common::getGet('lid')))) {
 			return $this->module->error('err_link');
 		}
-		
+
 		if (!$link->mayView(GWF_Session::getUser())) {
 			return $this->module->error('err_view_perm');
 		}
-		
+
 		if ('favorite' === Common::getGet('my')) {
 			$fav = true;
 		}
@@ -22,7 +22,7 @@ final class Links_Favorite extends GWF_Method
 		} else {
 			return GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__));
 		}
-		
+
 		if (false === GWF_LinksFavorite::mark(GWF_Session::getUser(), $link, $fav)) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}

@@ -7,7 +7,7 @@ final class GWF_HelpdeskMsg extends GDO
 {
 	const READ = 0x01; # read by other
 	const FAQ = 0x02;  # this is part of the faq answer
-	
+
 	###########
 	### GDO ###
 	###########
@@ -25,7 +25,7 @@ final class GWF_HelpdeskMsg extends GDO
 			'hdm_options' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	public static function getByID($id) { return self::table(__CLASS__)->getBy('hdm_id', $id); }
 	public function getID() { return $this->getVar('hdm_id'); }
 	public function isFAQ() { return $this->isOptionEnabled(self::FAQ); }

@@ -4,7 +4,7 @@ final class Forest_MonsterWerewolf extends SR_NPC
 	public function getNPCLevel() { return 24; }
 	public function getNPCPlayerName() { return 'MonsterWerewolf'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 3.00; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -13,7 +13,7 @@ final class Forest_MonsterWerewolf extends SR_NPC
 			'legs' => 'StuddedLegs',
 		);
 	}
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -29,7 +29,7 @@ final class Forest_MonsterWerewolf extends SR_NPC
 			'base_hp' => rand(60, 80),
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$quest = SR_Quest::getQuest($player, 'Seattle_Farmer');

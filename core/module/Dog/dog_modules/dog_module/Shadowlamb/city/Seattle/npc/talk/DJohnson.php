@@ -9,7 +9,7 @@ final class Seattle_DJohnson extends SR_TalkingNPC
 		{
 			return true;
 		}
-		
+
 		$b = chr(2);
 		$quests = array(
 			SR_Quest::getQuest($player, 'Seattle_Johnson1'),
@@ -29,7 +29,7 @@ final class Seattle_DJohnson extends SR_TalkingNPC
 		}
 		$has = $q === false ? false : $q->isInQuest($player);
 		$t = $player->hasTemp(self::TEMP_WORD);
-		
+
 		switch ($word)
 		{
 			case 'malois':
@@ -37,36 +37,36 @@ final class Seattle_DJohnson extends SR_TalkingNPC
 // 				$this->reply("Listen chummer, if i were you, i would stop to worry about guys like him. You don't want to end as {$b}bribe{$b}, do you?");
 				$player->giveKnowledge('words', 'Bribe');
 				break;
-			
+
 			case 'invite':
 				$this->rply('invite');
 // 				$this->reply('Yes I know about the party.');
 				break;
-				
+
 			case 'magic':
 				$this->rply('magic1');
 // 				$this->reply('If you have magic friends, you might want to introduce them to me.');
 				$this->rply('magic2');
 // 				$this->reply('Maybe you get a special bonus from me.');
 				break;
-				
+
 			case 'renraku':
 				$this->rply('renraku');
 // 				$this->reply('Rarely the Renraku Inc. Consults me to get dirty work done. It\'s not a secret. But mostly they have their own special forces to deal with problems.');
 				break;
-				
+
 			case 'cyberware':
 				$this->rply('cyber1');
 // 				$this->reply('You should check out the local computer store, in case you are looking for cyber stuff.');
 				$this->rply('cyber2');
 // 				$this->reply('Here the laws are a bit more strict than in Redmond. You won\'t even get Reflex Boosters.');
 				break;
-				
+
 			case 'redmond':
 				$this->rply('redmond');
 // 				$this->reply('I have lived in Redmond for a couple of years. A nice place for rednecks.');
 				break;
-				
+
 			case 'seattle':
 				$this->rply('seattle');
 // 				$this->reply('We are in Seattle. The home of Renraku Inc. I doubt they would offer you a job, though.');
@@ -76,7 +76,7 @@ final class Seattle_DJohnson extends SR_TalkingNPC
 				$this->rply('blackmarket');
 // 				$this->reply('You need a permission to enter the blackmarket. Sadly all my permissions are sold out.');
 				break;
-			
+
 			case 'yes':
 				if ($t === true)
 				{
@@ -91,7 +91,7 @@ final class Seattle_DJohnson extends SR_TalkingNPC
 // 					$this->reply('Don`t try to get funny.');
 				}
 				break;
-				
+
 			case 'no':
 				if ($t === true)
 				{
@@ -105,7 +105,7 @@ final class Seattle_DJohnson extends SR_TalkingNPC
 // 					$this->reply('Yes I am. No` get outta my smoke scumbag.');
 				}
 				break;
-				
+
 			case 'shadowrun':
 				if ($q === false)
 				{
@@ -153,7 +153,7 @@ final class Seattle_DJohnson extends SR_TalkingNPC
 					$player->setTemp(self::TEMP_WORD, true);
 				}
 				break;
-				
+
 			default:
 			case 'hello':
 				if ($q === false)
@@ -172,7 +172,7 @@ final class Seattle_DJohnson extends SR_TalkingNPC
 				}
 				break;
 		}
-		
+
 		return true;
 	}
 }

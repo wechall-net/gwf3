@@ -14,7 +14,7 @@ class WCSite_OP extends WC_Site
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 // 		$username = $stats[0];
 		$onsiterank = intval($stats[1]);
 		$onsitescore = round($stats[2]);
@@ -22,12 +22,12 @@ class WCSite_OP extends WC_Site
 		$challsolved = intval($stats[4]);
 		$challcount = intval($stats[5]);
 		$usercount = intval($stats[6]);
-		
+
 		if ($onsiterank === 0 || $challcount === 0 || $usercount === 0)
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		return array($onsitescore, $onsiterank, $challsolved, $maxscore, $usercount, $challcount);
 	}
 }

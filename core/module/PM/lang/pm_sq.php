@@ -10,7 +10,7 @@ $lang = array(
 	'pi_guest' => 'Më '.GWF_SITENAME.' ato gjithashtu mund të dërgojë një PN si mysafir. Perdoruesi duhet në mënyrë eksplicite lejen e tij, ai mund të shkruani atyre një përgjigje. Megjithatë, ajo mund të përdoret për të shpejt të raportojnë një gabim.',
 
 	'pi_trashcan' => 'Këtu është PN-plehra. Mesazhet nuk mund te fshihet me të vërtetë. Megjithatë, ju mund të rivendosur mesazhe nga plehra.',
-	
+
 	# Buttons
 	'btn_ignore' => '%s injoro',
 	'btn_ignore2' => 'Shpërfill',
@@ -82,7 +82,7 @@ $lang = array(
 	# Tooltips
 	'tt_pmo_auto_folder' => 'Nëse ju shkruani një përdorues që numrin e mesazheve automatikisht krijon një dosje për këtë përdorues, dhe PN, do të zhvendoset atje automatikisht me këtë përdorues.',
 
-	
+
 	# Table Headers
 	'th_pmo_options&1' => 'Dërgo me email per PN reja',
 	'th_pmo_options&2' => 'Më lejoni të dërgojë vizitorë PN',
@@ -112,7 +112,7 @@ $lang = array(
 		'Mirë se vini në '.GWF_SITENAME.''.PHP_EOL.
 		PHP_EOL.
 		'Ne shpresojmë që ju si faqen tonë të internetit dhe të argëtohen me të.'.PHP_EOL,
-		
+
 	# New PM Email
 	'mail_subj' => GWF_SITENAME.': Të PN %s',
 	'mail_body' =>
@@ -138,7 +138,7 @@ $lang = array(
 		PHP_EOL.
 		'I juaji sinqerisht,'.PHP_EOL.
 		''.GWF_SITENAME.' Dorëshkrim'.PHP_EOL,
-		
+
 	# Admin Config
 	'cfg_pm_captcha' => 'Mysafir-CAPTCHA?',
 	'cfg_pm_causes_mail' => 'EMail on PN lejoj?',
@@ -156,24 +156,24 @@ $lang = array(
 	'cfg_pm_re' => 'Titulli i paraprirë (RE: )',
 	'cfg_pm_limit_timeout' => 'Maksimale PN (Periudhë)',
 	'cfg_pm_fname_len' => 'Gjatësia më e madhe e një emri dosje',
-	
+
 	# v2.01
 	'err_ignore_admin' => 'Ju mund të injoroni çdo administratorëve.',
 	'btn_new_folder' => 'Re Dosja',
-		
+
 	# v2.02
 	'msg_mail_sent' => 'Një email me mesazhin e saj origjinal është dërguar %s dërguar.',
-		
+
 	# v2.03 SEO
 	'pt_pm' => 'PN',
-		
+
 	# v2.04 fixes
 	'ft_new_folder' => 'Krijo një dosje të re',
 
 	# v2.05 (prev+next)
 	'btn_prev' => 'mesazhin e mëparshme',
 	'btn_next' => 'tjetër mesazhin',
-		
+
 	# v2.06 (icon titles+bots)
 	'gwf_pm_deleted' => 'Marrësit e ka fshi kete mesazh.',
 	'gwf_pm_read' => 'Marrësi ka lexuar mesazhin.',

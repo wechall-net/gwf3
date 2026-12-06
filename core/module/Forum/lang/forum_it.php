@@ -330,7 +330,7 @@ $lang = array(
 		'err_post_level' => 'Per postare, è necessario un livello utente minimo di %s.',
 		'cfg_post_timeout' => 'Tempo minimo tra due post',
 		'cfg_post_min_level' => 'Livello minimo necessario per postare',
-		
+
 		# monnino fixes
 		'btn_cleanup' => 'Ripulisci',
 		'btn_fix_counters' => 'Sistema contatori',

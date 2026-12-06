@@ -3,23 +3,23 @@ final class DeathValley extends SR_City
 {
 	const TIME_TO_WestVegas = 60;
 	const TIME_TO_Chicago = 500;
-	
+
 	public function getImportNPCS()
 	{
 		return array();
 	}
-		
+
 	public function getArriveText(SR_Player $player) { return $this->lang($player, 'arrive'); }
-	
+
 	public function getSquareKM() { return 14; }
 	public function getMinLevel() { return 26; }
-	
+
 	public function onEvents(SR_Party $party)
 	{
 		$this->onEventWallet($party);
 		return false;
 	}
-	
+
 	public function getRespawnLocation(SR_Player $player)
 	{
 		if ( ($player->getNuyen() > 200) && ($player->hasKnowledge('places', 'Vegas_Hotel')) )
@@ -28,7 +28,7 @@ final class DeathValley extends SR_City
 		}
 		return Shadowrun4::getCity('Chicago')->getRespawnLocation($player);
 	}
-	
+
 	public function onEventWallet(SR_Party $party)
 	{
 		foreach ($party->getMembers() as $member)

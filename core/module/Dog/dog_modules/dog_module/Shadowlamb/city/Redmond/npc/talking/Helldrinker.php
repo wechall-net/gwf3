@@ -2,7 +2,7 @@
 final class Redmond_Helldrinker extends SR_TalkingNPC
 {
 	const TEMP_WORD = 'Redmond_Helldrinker';
-	
+
 	public function getName() { return $this->langNPC('name'); }
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
@@ -11,7 +11,7 @@ final class Redmond_Helldrinker extends SR_TalkingNPC
 		$done = $quest->isDone($player);
 		$has = $quest->isInQuest($player);
 		$amt = $quest->getNeededAmount();
-		
+
 		switch ($word)
 		{
 			case 'yes':
@@ -26,7 +26,7 @@ final class Redmond_Helldrinker extends SR_TalkingNPC
 				}
 				$player->unsetTemp(self::TEMP_WORD);
 				break;
-				
+
 			case 'no':
 				switch ($player->getTemp(self::TEMP_WORD, 0))
 				{
@@ -39,7 +39,7 @@ final class Redmond_Helldrinker extends SR_TalkingNPC
 				}
 				$player->unsetTemp(self::TEMP_WORD);
 				break;
-				
+
 			case 'shadowrun': case 'shadowrunner':
 				switch ($player->getTemp(self::TEMP_WORD, 0))
 				{
@@ -67,14 +67,14 @@ final class Redmond_Helldrinker extends SR_TalkingNPC
 						break;
 				}
 				break;
-				
+
 			case 'punk': case 'punks':
 				$this->rply('punks');
 // 				$this->reply("Screw those punks! I wish we could hire a {$b}shadowrun{$b}ner for revenge.");
 				break;
-				
+
 			case 'biker': case 'bikers':
-				
+
 				switch ($player->getTemp(self::TEMP_WORD, 0))
 				{
 					case 0:
@@ -93,7 +93,7 @@ final class Redmond_Helldrinker extends SR_TalkingNPC
 						break;
 				}
 				break;
-				
+
 			case 'hello':
 			default:
 				if ($has === true) {

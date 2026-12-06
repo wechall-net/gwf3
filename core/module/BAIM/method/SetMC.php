@@ -2,29 +2,29 @@
 final class BAIM_SetMC extends GWF_Method
 {
 	private $row = false;
-	
+
 	public function isLoginRequired() { return true; }
-	
+
 	public function execute()
 	{
 		if (false === ($this->row = BAIM_MC::getByUID(GWF_Session::getUserID()))) {
 			return $this->module->error('err_not_purchased');
 		}
-		
+
 		if ($this->row->isDemo()) {
 			return $this->module->error('err_not_purchased');
 		}
-		
+
 //		var_dump($this->row);
-		
+
 		$back = '';
 		if (false !== Common::getPost('set')) {
 			$back = $this->onSetMC($this->row);
 		}
-		
+
 		return $back.$this->templateMC($this->row);
 	}
-	
+
 	private function formMC(BAIM_MC $row)
 	{
 		$data = array(
@@ -44,7 +44,7 @@ final class BAIM_SetMC extends GWF_Method
 		);
 		return $this->module->templatePHP('set_mc.php', $tVars);
 	}
-	
+
 	public function validate_mc(Module_BAIM $m, $arg)
 	{
 //		if (!Baim_MC::isValidMC($arg)) {
@@ -55,7 +55,7 @@ final class BAIM_SetMC extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function onSetMC(BAIM_MC $row)
 	{
 		$form = $this->formMC($row);

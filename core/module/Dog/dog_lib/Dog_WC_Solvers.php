@@ -11,11 +11,11 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 		GWF_Settings::setSetting('DOG_SOLVERS_DATE_'.$key, $lastdate);
 	}
 	$lastpair = GWF_Settings::getSetting('DOG_SOLVERS_PAIR_'.$key, '');
-	
+
 	# Query URL
 	$url = str_replace(array('%DATE%'), array($lastdate), $url);
 // 	echo $url.PHP_EOL;
-	
+
 	GWF_HTTP::setTimeout(3);
 	GWF_HTTP::setConnectTimeout(2);
 	if (false === ($content = GWF_HTTP::getFromURL($url)))
@@ -24,30 +24,30 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 	}
 	GWF_HTTP::setTimeout();
 	GWF_HTTP::setConnectTimeout();
-	
+
 // 	echo $content.PHP_EOL;
-	
+
 	# Nothing happened
 	if ($content === '')
 	{
 		return;
 	}
-	
+
 	$lines = explode("\n", $content);
 	$changed = false;
 	$badlines = 0;
 	$latestdate = $lastdate;
 	$firstpair = false;
-	
+
 	foreach ($lines as $line)
 	{
 // 		echo "$line\n";
-		
+
 		if ('' === ($line = trim($line)))
 		{
 			continue;
 		}
-		
+
 		$thedata = explode('::', $line);
 		if (count($thedata) !== 12)
 		{
@@ -61,19 +61,19 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 			continue;
 		}
 		$badlines = 0;
-		
+
 		$thedata = array_map('unescape_csv_like', $thedata);
-		
+
 		# Fetch line
 		# uid::cid::solve_date::1st_look::viewcount::options::time_taken::tries::username::challname::solvecount::url
 		list($uid, $cid, $solvedate, $firstdate, $views, $options, $timetaken, $tries, $username, $challname, $solvercount, $challurl) = $thedata;
-		
+
 		if (strlen($solvedate) !== 14)
 		{
 			echo "Dateformat in $url is invalid: $solvedate\n";
 			return false;
 		}
-		
+
 		$latestdate = $solvedate;
 		$pair = "$uid:$cid";
 
@@ -81,7 +81,7 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 		{
 			$firstpair = $pair;
 		}
-		
+
 		if ($pair === $lastpair)
 		{
 			break;
@@ -91,10 +91,10 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 		{
 			continue;
 		}
-		
+
 		$msg = sprintf($format, $name, $username, $challname, $solvercount, $challurl);
-		
-		
+
+
 		if (count($channels) === 0)
 		{
 			# To all servers in the main channel
@@ -132,11 +132,11 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 				}
 			}
 		}
-		
-		
+
+
 		$changed = true;
 	}
-	
+
 	# Save state
 	if ($changed)
 	{

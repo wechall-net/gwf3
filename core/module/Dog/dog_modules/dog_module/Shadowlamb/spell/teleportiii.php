@@ -3,10 +3,10 @@ require_once 'teleportii.php';
 class Spell_teleportiii extends Spell_teleportii
 {
 	public function getSpellLevel() { return 4; }
-	
+
 	const MANA_MIN = 20;
 	const MANA_PER_M = 14;
-	
+
 	public function isOffensive() { return false; }
 	public function getHelp() { return 'Teleport your party to a known place in a known city.'; }
 	public function getCastTime($level) { return 60; }
@@ -17,23 +17,23 @@ class Spell_teleportiii extends Spell_teleportii
 		return self::MANA_MIN + self::MANA_PER_M * $p->getMemberCount();
 	}
 	public function cast(SR_Player $player, SR_Player $target, $level, $hits, SR_Player $potion_player) {}
-	
+
 	public function onCast(SR_Player $player, array $args, $wanted_level=true)
 	{
 		if ($this->isBrewMode())
 		{
 			return $this->onBrew($player, 70, 4, 10);
 		}
-		
+
 		$p = $player->getParty();
-		
+
 		if (!$p->isIdle())
 		{
 			$player->msg('1033');
 // 			$player->message('This spell only works when your party is idle.');
 			return false;
 		}
-		
+
 		if (count($args) === 0)
 		{
 			$player->msg('1072');
@@ -42,14 +42,14 @@ class Spell_teleportiii extends Spell_teleportii
 		}
 
 		$bot = Shadowrap::instance($player);
-		
+
 		if (false === ($tlc = Shadowcmd_goto::getTLCByArgMulticity($player, $args[0])))
 		{
 			$player->msg('1069');
 // 			$player->message('The location does not exist or is ambigous.');
 			return false;
 		}
-		
+
 		$city = Common::substrUntil($tlc, '_');
 		if (false === ($cityclass = Shadowrun4::getCity($city)))
 		{
@@ -57,21 +57,21 @@ class Spell_teleportiii extends Spell_teleportii
 // 			$bot->reply('This city is unknown.');
 			return false;
 		}
-		
+
 		if ($cityclass->isDungeon())
 		{
 			$player->msg('1079');
 // 			$bot->reply('You can not teleport into dungeons.');
 			return false;
 		}
-		
+
 		if (false === ($target = $cityclass->getLocation($tlc)))
 		{
 			$player->msg('1070', array($p->getCity()));
 // 			$bot->reply(sprintf('The location %s does not exist in %s.', $tlc, $city));
 			return false;
 		}
-		
+
 		$tlc = $target->getName();
 		if (!$player->hasKnowledge('places', $tlc))
 		{
@@ -79,14 +79,14 @@ class Spell_teleportiii extends Spell_teleportii
 // 			$bot->reply(sprintf('You don`t know where the %s is.', $tlc));
 			return false;
 		}
-		
+
 		if ($p->getLocation() === $tlc)
 		{
 			$player->msg('1071', array($tlc));
 // 			$bot->reply(sprintf('You are already at the %s.', $tlc));
 			return false;
 		}
-		
+
 		# Imprisoned
 		if (false !== ($loc = $p->getLocationClass('inside')))
 		{
@@ -97,15 +97,15 @@ class Spell_teleportiii extends Spell_teleportii
 				return false;
 			}
 		}
-		
+
 		# Minlevels (thx sabretooth)
 		if (false === $this->checkCityTargetLimits($player, $target))
 		{
 			return false;
 		}
-		
+
 		$level = $this->getLevel($this->getCaster());
-		
+
 		$mc = $p->getMemberCount();
 		$need_level = $mc / 2;
 		if ($level < $need_level)
@@ -115,7 +115,7 @@ class Spell_teleportiii extends Spell_teleportii
 // 			$bot->reply(sprintf('You need at least %s level %s to teleport %s party members.', $this->getName(), $need_level, $mc));
 // 			return false;
 		}
-		
+
 		$need = $this->getManaCost($player, $need_level);
 		$have = $player->getMP();
 		if ($need > $have)
@@ -134,6 +134,6 @@ class Spell_teleportiii extends Spell_teleportii
 		$p->pushAction('outside', $tlc);
 		return true;
 	}
-	
+
 }
 ?>

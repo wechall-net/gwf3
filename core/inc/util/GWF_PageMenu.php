@@ -15,7 +15,7 @@ final class GWF_PageMenu
 		$back = ((int)$page-1) * $rowsPerPage;
 		return Common::clamp($back, 0);
 	}
-	
+
 	/**
 	 * Return the page number for a position.
 	 * @param int $pos
@@ -26,12 +26,12 @@ final class GWF_PageMenu
 	{
 		return (int)((($pos-1)/((int)$ipp)) + 1);
 	}
-	
+
 	public static function getPageFor(GDO $gdo, $condition, $orderby, $ipp, $joins=NULL)
 	{
 		return self::getPageForPos($gdo->selectVar('COUNT(*)', $condition, $orderby, $joins), $ipp);
 	}
-	
+
 	/**
 	 * return number of pages for items per page and itemcount. 
 	 * @param $itemsPerPage
@@ -42,7 +42,7 @@ final class GWF_PageMenu
 	{
 		return max(array(intval((($numItems-1) / $itemsPerPage)+1), 1));
 	}
-	
+
 	/**
 	 * Show a pagemenu.
 	 * Href substitutes %PAGE%.
@@ -70,7 +70,7 @@ final class GWF_PageMenu
 		{
 			$pages[$i] = " href=\"".self::replaceHref($href, $i)."\"";
 		}
-		
+
 		$end = $page + $npm;
 		if ($end > $nPages) {
 			$end = $nPages;
@@ -83,27 +83,27 @@ final class GWF_PageMenu
 		if ($end+1 < $nPages) {
 			$pages[$nPages-1] = false;
 		}
-		
+
 		$pages[$nPages] = " href=\"".self::replaceHref($href, $nPages)."\"";
 
 		if ($page !== false) {
 			$pages[$page] = '';
 		}
-		
+
 		ksort($pages);
-		
+
 		$tVars = array(
 			"pagelinks" => $pages,
 		);
-		
+
 		return GWF_Template::templateMain('menu_page.tpl', $tVars);
 	}
-	
+
 	private static function replaceHref($href, $page)
 	{
 		return str_replace("%PAGE%", $page, $href);
 	}
-	
+
 	/**
 	 * Show a Latin Alphabet menu. A-Z, All, Num. Default is All
 	 * @param $letter
@@ -118,11 +118,11 @@ final class GWF_PageMenu
 			'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
 			'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
 		);
-		
+
 		if (!in_array($letter, $whitelist, true)) {
 			$letter = $default;
 		}
-		
+
 		$back = array();
 		foreach ($whitelist as $l)
 		{
@@ -133,20 +133,20 @@ final class GWF_PageMenu
 			}
 			$back[$l] = self::replaceLetterHREF($href2, $l);
 		}
-		
+
 		$tVars = array(
 			'letters' => $back,
 			'selected' => $letter,
 		);
-		
+
 		return GWF_Template::templateMain('letter_menu.tpl', $tVars);
 	}
-	
+
 	private static function replaceLetterHREF($href, $letter)
 	{
 		return str_replace('%LETTER%', $letter, $href);
 	}
-	
+
 	#####################
 	### Prev and Next ###
 	#####################
@@ -157,7 +157,7 @@ final class GWF_PageMenu
 		}
 		return sprintf('<a href="%s">%s</a>', self::replaceHref($pagemenuHREF, $page-1), GWF_HTML::lang('pagemenu_prev'));
 	}
-	
+
 	public static function nextPage($page, $nPages, $pagemenuHREF)
 	{
 		if ($page >= $nPages) {
@@ -165,5 +165,5 @@ final class GWF_PageMenu
 		}
 		return sprintf('<a href="%s">%s</a>', self::replaceHref($pagemenuHREF, $page+1), GWF_HTML::lang('pagemenu_next'));
 	}
-	
+
 }

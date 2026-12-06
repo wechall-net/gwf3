@@ -17,7 +17,7 @@ final class Delaware_Headhunter extends SR_NPC
 	}
 
 	public function getNPCInventory() { return array('Ammo_Shotgun', 'Ammo_Shotgun', 'Ammo_Shotgun', 'Ammo_Shotgun', 'Knife'); }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(

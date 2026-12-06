@@ -13,6 +13,6 @@ final class Item_SkiMask extends SR_Helmet
 			'farm' => 0.3,
 		);
 	}
-	
+
 }
 ?>

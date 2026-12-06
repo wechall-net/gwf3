@@ -7,7 +7,7 @@
 abstract class SR_NPCBase extends SR_Player
 {
 	public static $NPC_COUNTER = 0;
-	
+
 	/**
 	 * @var SR_Player
 	 */
@@ -17,7 +17,7 @@ abstract class SR_NPCBase extends SR_Player
 
 	public function hasFeelings() { return false; }
 	public function hasRottingItems() { return false; }
-	
+
 	#############
 	### Arena ###
 	#############
@@ -54,7 +54,7 @@ abstract class SR_NPCBase extends SR_Player
 	public function getUser() { return false; }
 	public function getLangISO() { return 'en'; }
 	public function doesRespawn() { return false; }
-	
+
 	/**
 	 * NPC messages are queued to a player on remote commands.
 	 * @see SR_Player::message()
@@ -64,7 +64,7 @@ abstract class SR_NPCBase extends SR_Player
 		Dog_Log::debug($message);
 		$this->redirectRemoteMessage($message);
 	}
-	
+
 	public function redirectRemoteMessage()
 	{
 		if (false !== ($user = $this->getRemotePlayer()))
@@ -72,7 +72,7 @@ abstract class SR_NPCBase extends SR_Player
 			$user->message($message);
 		}
 	}
-	
+
 	###########
 	### NPC ###
 	###########
@@ -94,11 +94,11 @@ abstract class SR_NPCBase extends SR_Player
 	public function getNPCSpells() { return array(); }
 	public function getNPCCyberware() { return array(); }
 	public function getNPCMountInventory() { return array(); }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 	}
-	
+
 	public function onNPCTalkA(SR_Player $player, $word, array $args)
 	{
 		if (empty($word)) {
@@ -132,7 +132,7 @@ abstract class SR_NPCBase extends SR_Player
 	private function applyNPCStartData(array $data)
 	{
 		$mods = $this->getNPCModifiers();
-		
+
 		### Init NPC from race base values
 		if (isset($mods['race']))
 		{
@@ -146,12 +146,12 @@ abstract class SR_NPCBase extends SR_Player
 		{
 			$race = 'human';
 		}
-		
+
 		if (is_array($race))
 		{
 			$race = Shadowfunc::randomListItem($race);
 		}
-		
+
 		# base essence
 		$data['sr4pl_essence'] = 6.0;
 		# base race
@@ -160,7 +160,7 @@ abstract class SR_NPCBase extends SR_Player
 		{
 			$data['sr4pl_'.$k] = $v;
 		}
-		
+
 		# base race bonus
 // 		$race_bonus = self::$RACE[$race];
 // 		foreach ($race_bonus as $k => $v)
@@ -170,7 +170,7 @@ abstract class SR_NPCBase extends SR_Player
 // 			{
 // 				continue;
 // 			}
-			
+
 // 			$data['sr4pl_'.$k] += $v;
 // 		}
 
@@ -179,21 +179,21 @@ abstract class SR_NPCBase extends SR_Player
 		{
 			$data['sr4pl_'.$k] = $v;
 		}
-		
+
 		### Apply difficulty patch
 		$malus = rand(2, 4);
 		$data['sr4pl_hp'] -= $malus;
 		$data['sr4pl_base_hp'] -= $malus;
-		
+
 		### Apply needed missing vars
 		$data['sr4pl_level'] = $this->getNPCLevel();
 		$data['sr4pl_quests_done'] = 0;
 
 		$data['sr4pl_race'] = $race;
-		
+
 		return $data;
 	}
-	
+
 	/**
 	 * Create a new enemy party with arbitrary amount of enemies.
 	 * @see SR_NPCBase::spawn
@@ -213,13 +213,13 @@ abstract class SR_NPCBase extends SR_Player
 				$names[] = $arg;
 			}
 		}
-		
+
 		# Validate
 		if (count($names) === 0)
 		{
 			Dog_Log::error('WARNING: Empty party is empty!');
 		}
-		
+
 		$npcs = array();
 		foreach ($names as $classname)
 		{
@@ -230,9 +230,9 @@ abstract class SR_NPCBase extends SR_Player
 			}
 			$npcs[] = $npc;
 		}
-		
+
 		$party = SR_Party::createParty();
-		
+
 		foreach ($npcs as $npc)
 		{
 			$npc instanceof SR_NPC;
@@ -241,13 +241,13 @@ abstract class SR_NPCBase extends SR_Player
 				Dog_Log::error('Failed to spawn NPC: '.$npc->getNPCClassName());
 			}
 		}
-			
+
 		$party->updateMembers();
 		$party->recomputeEnums();
-		
+
 		return $party;
 	}
-	
+
 	/**
 	 * Create a single NPC, optionally make it join a party. Else create blank party.
 	 * @param string $classname
@@ -260,7 +260,7 @@ abstract class SR_NPCBase extends SR_Player
 		{
 			return Dog_Log::error('Unknown NPC classname in createEnemyNPC: '.$classname);
 		}
-		
+
 		if ($party === NULL)
 		{
 			if (false === ($party = SR_Party::createParty()))
@@ -272,22 +272,22 @@ abstract class SR_NPCBase extends SR_Player
 		{
 			return Dog_Log::error('WRONG ARG IN in createEnemyNPC: '.$party);
 		}
-		
+
 		if (false === ($npc = $npc->spawn($party)))
 		{
 			return Dog_Log::error('Failed to spawn NPC: '.$npc->getNPCClassName());
 		}
-		
+
 		if (false === $party->updateMembers())
 		{
 			return Dog_Log::error('DB ERROR IN in createEnemyNPC.');
 		}
-		
+
 		$party->recomputeEnums();
 
 		return $npc;
 	}
-	
+
 	/**
 	 * Create an NPC and set a valid partyid.
 	 * @param string $classname
@@ -311,7 +311,7 @@ abstract class SR_NPCBase extends SR_Player
 		$npc->saveVar('sr4pl_partyid', $party->getID());
 		return self::reloadPlayer($npc);
 	}
-	
+
 	/**
 	 * Spawn a copy of this NPC.
 	 * @return SR_NPC
@@ -323,37 +323,37 @@ abstract class SR_NPCBase extends SR_Player
 			Dog_Log::error(sprintf('SR_NPC::spawn() failed for NPC class: %s.', $this->getNPCClassName()));
 			return false;
 		}
-		
+
 		foreach ($this->getNPCEquipment() as $field => $itemname)
 		{
 			if (is_array($itemname))
 			{
 				$itemname = Shadowfunc::randomListItem($itemname);
 			}
-			
+
 			if (!in_array($field, SR_Player::$EQUIPMENT, true))
 			{
 				Dog_Log::error(sprintf('NPC %s has invalid equipment type: %s.', $this->getNPCPlayerName(), $field));
 				$npc->deletePlayer();
 				return false;
 			}
-			
+
 			if (false === ($item = SR_Item::createByName($itemname)))
 			{
 				Dog_Log::error(sprintf('NPC %s has invalid %s: %s.', $this->getNPCPlayerName(), $field, $itemname));
 				$npc->deletePlayer();
 				return false;
 			}
-			
+
 			$item->changeOwnerAndPosition($npc->getID(), $field);
 			$npc->setEquipment($field, $item);
 		}
-		
+
 		foreach ($this->getNPCCyberware() as $itemname)
 		{
 			$npc->addCyberware(SR_Item::createByName($itemname));
 		}
-		
+
 		foreach ($this->getNPCMountInventory() as $itemname)
 		{
 			$npc->putInMountInv(SR_Item::createByName($itemname));
@@ -370,19 +370,19 @@ abstract class SR_NPCBase extends SR_Player
 			}
 			$inv[] = $item;
 		}
-		
+
 		$npc->giveItems($inv);
-		
+
 		$npc->saveSpellData($this->getNPCSpells());
-		
+
 		$npc->modify();
-		
+
 		$npc->healHP(10000);
 		$npc->healMP(10000);
-		
+
 		return $npc;
 	}
-	
+
 	##############
 	### Killed ###
 	##############
@@ -396,7 +396,7 @@ abstract class SR_NPCBase extends SR_Player
 		if ($this->isNPCDropping($player->getParty()))
 		{
 			$player = $player->getParty()->getKiller($player);
-			
+
 			$items = array_merge(
 				Shadowfunc::randLoot($player, (int)$this->getBase('level'), $this->getNPCHighChanceDrops()), 
 				$this->generateNPCLoot($player)
@@ -404,7 +404,7 @@ abstract class SR_NPCBase extends SR_Player
 			$player->giveItems($items, 'looting '.$this->getName());
 		}
 	}
-	
+
 	private function getNPCHighChanceDrops()
 	{
 		$back = array();
@@ -416,7 +416,7 @@ abstract class SR_NPCBase extends SR_Player
 				$back[] = $itemname;
 			}
 		}
-		
+
 		foreach ($this->getAllEquipment(false) as $item)
 		{
 			$item instanceof SR_Item;
@@ -426,7 +426,7 @@ abstract class SR_NPCBase extends SR_Player
 				$back[] = $itemname;
 			}
 		}
-		
+
 		return $back;
 	}
 
@@ -442,7 +442,7 @@ abstract class SR_NPCBase extends SR_Player
 		}
 		return $back;
 	}
-	
+
 	public function respawn()
 	{
 		if ($this->doesRespawn())
@@ -454,7 +454,7 @@ abstract class SR_NPCBase extends SR_Player
 			$this->deletePlayer();
 		}
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		if ($this->arena_ny > 0)
@@ -464,7 +464,7 @@ abstract class SR_NPCBase extends SR_Player
 // 			$player->message(sprintf('You get a reward of %s for killing the enemy.', Shadowfunc::displayNuyen($ny)));
 			$player->giveNuyen($ny);
 		}
-		
+
 		if ($this->arena_key === NULL)
 		{
 			return array();

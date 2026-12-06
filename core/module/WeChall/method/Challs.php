@@ -13,7 +13,7 @@ final class WeChall_Challs extends GWF_Method
 			'RewriteRule ^all_challs/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&page=$1&all=1'.PHP_EOL.
 			'RewriteRule ^all_challs/([a-zA-Z0-9]+)/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&page=$2&all=1'.PHP_EOL.
 			'RewriteRule ^all_challs/([a-zA-Z0-9]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&by=$2&dir=$3&page=$4&all=1'.PHP_EOL.
-			
+
 			'RewriteRule ^challs/?$ index.php?mo=WeChall&me=Challs'.PHP_EOL.
 			'RewriteRule ^challs/([a-zA-Z0-9]+)$ index.php?mo=WeChall&me=Challs&tag=$1'.PHP_EOL.
 			'RewriteRule ^challs/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&by=$1&dir=$2&page=$3'.PHP_EOL.
@@ -29,7 +29,7 @@ final class WeChall_Challs extends GWF_Method
 			'RewriteRule ^solved_challs/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&page=$1&filter=solved'.PHP_EOL.
 			'RewriteRule ^solved_challs/([a-zA-Z0-9]+)/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&page=$2&filter=solved'.PHP_EOL.
 			'RewriteRule ^solved_challs/([a-zA-Z0-9]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&by=$2&dir=$3&page=$4&filter=solved'.PHP_EOL.
-			
+
 			'RewriteRule ^open_challs/?$ index.php?mo=WeChall&me=Challs&filter=open'.PHP_EOL.
 			'RewriteRule ^open_challs/([a-zA-Z0-9]+)$ index.php?mo=WeChall&me=Challs&tag=$1&filter=open'.PHP_EOL.
 			'RewriteRule ^open_challs/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&by=$1&dir=$2&page=$3&filter=open'.PHP_EOL.
@@ -38,17 +38,17 @@ final class WeChall_Challs extends GWF_Method
 			'RewriteRule ^open_challs/([a-zA-Z0-9]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&by=$2&dir=$3&page=$4&filter=open'.PHP_EOL.
 			'';
 	}
-	
+
 	public function execute()
 	{
 		Module_WeChall::includeForums();
-		
+
 		if (false !== ($cid = Common::getGet('solver'))) {
 			return $this->templateSolvers($cid);
 		}
-		
+
 		WC_HTML::$RIGHT_PANEL = WC_HTML::$LEFT_PANEL = -1;
-		
+
 		$for_userid = GWF_Session::getUserID();
 		$from_userid = false;
 		$tag = Common::getGetString('tag', '');
@@ -56,20 +56,20 @@ final class WeChall_Challs extends GWF_Method
 		$dir = $_GET['dir'] =  Common::getGetString('dir', self::DEFAULT_DIR);
 		return $this->templateChalls($for_userid, $from_userid, $tag, $by, $dir);
 	}
-	
+
 	public function templateChalls($for_userid=false, $from_userid=false, $tag='', $by='', $dir='', $show_cloud=true, $show_empty=true, $show_colors=true)
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_ChallSolved.php';
 		$challs = GDO::table('WC_Challenge');
-		
+
 		$for_userid = (int) $for_userid;
 		$from_userid = (int) $from_userid;
-		
+
 		$solved_bits = $for_userid > 0 ? WC_ChallSolved::getSolvedForUser($for_userid, true) : array();
 		if ((count($solved_bits) === 0) && (!$show_empty) && $from_userid === 0) {
 			return '';
 		}
-		
+
 		$solve_filter = Common::getGetString('filter', '');
 		if ($solve_filter === 'solved' or $solve_filter == 'open')
 		{
@@ -77,9 +77,9 @@ final class WeChall_Challs extends GWF_Method
 		} else {
 			$filter_prefix = '';
 		}
-		
+
 		$from_query = $from_userid === 0 ? '1' : "chall_creator LIKE '%,$from_userid,%'";
-				 
+
 		$conditions = "($from_query)";
 		$all = !!Common::getGetString('all');
 		if (!$all)
@@ -93,14 +93,14 @@ final class WeChall_Challs extends GWF_Method
 		if (0 === ($count = $challs->countRows($conditions))) {
 			return 'No Data';
 		}
-		
+
 		$orderby = $challs->getMultiOrderby($by, $dir);
 		$tag_2 = $tag == '' ? '' : $tag.'/';
-		
+
 		$this->setPageDescr($for_userid, $from_userid, $tag, $count);
-		
+
 		$sort_url = 'challs/'.$tag_2.'by/'.$by.'/'.$dir.'/page-1';
-		
+
 		$tVars = array(
 			'filter_prefix' => $filter_prefix,
 			'sort_url' => GWF_WEB_ROOT.$filter_prefix.'challs/'.$tag_2.'by/%BY%/%DIR%/page-1',
@@ -124,7 +124,7 @@ final class WeChall_Challs extends GWF_Method
 		);
 		return $this->module->templatePHP('challs.php', $tVars);
 	}
-	
+
 	private function getTableTitle($for_userid, $from_userid, $tag, $challcount)
 	{
 		$module = Module_WeChall::instance();
@@ -142,13 +142,13 @@ final class WeChall_Challs extends GWF_Method
 			return $module->lang('tt_challs', array($dtag));
 		}
 	}
-	
+
 	private function setPageDescr($for_userid, $from_userid, $tag, $challcount)
 	{
 		$dtag = GWF_HTML::display($tag);
-		
+
 		GWF_Website::setPageTitle($this->getTableTitle($for_userid, $from_userid, $tag, $challcount), false);
-		
+
 		if ($for_userid != 0) {
 			$for_user = GWF_User::getByIDOrGuest($for_userid);
 			$for_username = $for_user->displayUsername();
@@ -166,8 +166,8 @@ final class WeChall_Challs extends GWF_Method
 			GWF_Website::setMetaDescr($this->module->lang('md_challs', array($dtag, GWF_HTML::display($tag))), false);
 		}
 	}
-	
-	
+
+
 	private function getTags()
 	{
 		$tags = explode(':', $this->module->cfgChallTags());
@@ -182,7 +182,7 @@ final class WeChall_Challs extends GWF_Method
 		}
 		return $back;
 	}
-	
+
 	###############
 	### Solvers ###
 	###############

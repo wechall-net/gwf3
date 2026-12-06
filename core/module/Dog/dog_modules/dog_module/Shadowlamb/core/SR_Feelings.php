@@ -16,13 +16,13 @@ final class SR_Feelings
 // 		'cold' => array('5983', 1.5),
 // 		'stomach' => array(NULL, 1.0),
 	);
-	
+
 	public static function isFeelingFine(SR_Player $player) { return (!(self::isHungry($player) || self::isThirsty($player) || self::isSleepy($player) || self::isCold($player))); }
 	public static function isHungry(SR_Player $player) { return $player->getBase('food') < self::DAMAGE_STARTING; }
 	public static function isThirsty(SR_Player $player) { return $player->getBase('water') < self::DAMAGE_STARTING; }
 	public static function isSleepy(SR_Player $player) { return false; }
 	public static function isCold(SR_Player $player) { return false; }
-	
+
 	/**
 	 * Determine how fat you are.
 	 */
@@ -33,14 +33,14 @@ final class SR_Feelings
 // 		echo "BMI: {$player->getBase('bmi')} / HGT: {$player->getBase('height')}\n";
 		return round($player->getBase('bmi') / $player->getBase('height'));
 	}
-	
+
 	public static function consume(SR_Player $player, SR_Consumable $item)
 	{
 		self::increaseFood($player, $item->getCalories());
 		self::increaseWater($player, $item->getWater());
 		self::increaseStomach($player, $item->getLitres());
 	}
-	
+
 	public static function beforeAction(SR_Player $player)
 	{
 		$busy = 0;
@@ -63,14 +63,14 @@ final class SR_Feelings
 		}
 		return 0;
 	}
-	
+
 	public static function sleep(SR_Player $player)
 	{
 		$dayperc = self::getElapsedB(1) / GWF_Time::ONE_DAY;
 		self::digestSleep($player, -$dayperc);
 		$player->modify();
 	}
-	
+
 	private static function getElapsed() { return self::getElapsedB(self::HUNGER_TIMER); }
 	private static function getElapsedB($seconds) { return $seconds * self::REAL_SECONDS_PER_TICK; }
 	public static function timer(SR_Player $player)
@@ -80,12 +80,12 @@ final class SR_Feelings
 			// Digest everything.
 			self::digest($player);
 			$player->modify();
-			
+
 			// Kill player
 			self::damages($player);
 		}
 	}
-	
+
 	private static function digest(SR_Player $player)
 	{
 		$elapsed = self::getElapsed();
@@ -95,7 +95,7 @@ final class SR_Feelings
 		self::digestWater($player, $dayperc);
 		self::digestSleep($player, $dayperc);
 	}
-	
+
 	###############
 	### STOMACH ###
 	###############
@@ -104,31 +104,31 @@ final class SR_Feelings
 		$digest = round(self::getMaxStomach($player) * $dayperc);
 		self::increaseStomach($player, -$digest);
 	}
-	
+
 	private static function getStomach(SR_Player $player)
 	{
 		return self::getMaxStomach($player) * $player->getBase('stomach') / 10000;
 	}
-	
+
 	private static function getMaxStomach(SR_Player $player)
 	{
 		// around 3000-5000 millilitres
 		return self::getRealBMI($player) * 10;
 	}
-	
+
 	private static function clampStomach($stomach)
 	{
 		return Common::clamp(round($stomach), 0, 20000);
 	}
-	
+
 	private static function increaseStomach(SR_Player $player, $ml)
 	{
 		$ml = self::getStomach($player) + $ml;
 		$perc = self::clampStomach($ml / self::getMaxStomach($player) * 10000);
 		$player->saveBase('stomach', $perc);
 	}
-	
-	
+
+
 	############
 	### FOOD ###
 	############
@@ -155,7 +155,7 @@ final class SR_Feelings
 		$perc = self::clampFood($kcal / self::getMaxFood($player) * 10000);
 		$player->saveBase('food', $perc);
 	}
-	
+
 	#############
 	### Water ###
 	#############
@@ -182,7 +182,7 @@ final class SR_Feelings
 		$perc = self::clampWater($ml / self::getMaxWater($player) * 10000);
 		$player->saveBase('water', $perc);
 	}
-	
+
 	#############
 	### Sleep ###
 	#############
@@ -209,7 +209,7 @@ final class SR_Feelings
 		$perc = self::clampSleep($ml / self::getMaxSleep($player) * 10000);
 		$player->saveBase('sleepy', $perc);
 	}
-	
+
 	###############
 	### Damages ###
 	###############
@@ -220,19 +220,19 @@ final class SR_Feelings
 			self::damage($player, $field, $data);
 		}
 	}
-	
+
 	private static function calcDamage(SR_Player $player, $perc, $dmgperc)
 	{
 		if ($perc < 0)
 		{
 			$perc = 10000 + abs($perc);
 		}
-		
+
 		$damage = $player->getMaxHP() * $dmgperc / 100;
 		$damage *= $perc / 10000;
 		return $damage;
 	}
-	
+
 	private static function damage(SR_Player $player, $field, array $data)
 	{
 		$perc = $player->get($field);
@@ -252,5 +252,5 @@ final class SR_Feelings
 			));
 		}
 	}
-	
+
 }

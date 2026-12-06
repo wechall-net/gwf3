@@ -18,7 +18,7 @@ final class NySoft_Stolemeyer extends SR_TalkingNPC
 			$p->fight(SR_NPC::createEnemyParty('NySoft_Stolemeyer','Redmond_Lamer','TrollCellar_Imp','Seattle_Shaolin','Redmond_Ueberpunk','Prison_GrayOp','Delaware_Goth','Chicago_DarkRunner'));
 			return true;
 		}
-		
+
 		$b = chr(2); # bold
 		switch ($word)
 		{
@@ -49,7 +49,7 @@ final class NySoft_Stolemeyer extends SR_TalkingNPC
 			default: return $this->reply("Yes?");
 		}
 	}
-	
+
 	private function onTalkToStolemeyer(SR_Player $player)
 	{
 		$this->reply("Ok ok chummer, they are using our software to control genetic experiments.");
@@ -62,7 +62,7 @@ final class NySoft_Stolemeyer extends SR_TalkingNPC
 		}
 		return true;
 	}
-	
+
 
 	##############
 	### Fight! ###
@@ -82,11 +82,11 @@ final class NySoft_Stolemeyer extends SR_TalkingNPC
 			'amulet' => 'Amulet_of_body:4',
 		);
 	}
-	
+
 	public function getNPCInventory() {
 		return array('Ammo_5mm', 'Ammo_5mm', 'Ammo_5mm', 'Ammo_5mm', 'Ammo_5mm', 'Katana', 'Stimpatch');
 	}
-	
+
 	public function getNPCModifiers()
 	{
 		return array(

@@ -36,7 +36,7 @@ if (Common::getGetString('santa') === 'clause.json')
 	{
 		echo GWF_HTML::error('Happy Holidays', $chall->lang('err_no_mail'), false);
 	}
-	
+
 	else
 	{
 		$mail = new GWF_Mail();

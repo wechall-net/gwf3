@@ -12,7 +12,7 @@ final class GWF_GDOSerializer
 		self::serializeHTTPGDO('', $gdo, $back);
 		return $back;
 	}
-	
+
 	public static function serializeHTTPGDO($key, GDO $gdo, &$back)
 	{
 		$gdo_data = $gdo->getGDOData();
@@ -33,7 +33,7 @@ final class GWF_GDOSerializer
 			}
 		}
 	}
-	
+
 	public static function serializeHTTPArray($key, $value, &$back)
 	{
 		$back .= sprintf('A:%s:%d:'.PHP_EOL, $key, count($value));
@@ -49,7 +49,7 @@ final class GWF_GDOSerializer
 			}
 		}
 	}
-	
+
 	public static function serializeHTTPPrimitive($key, $value, &$back)
 	{
 		$back .= sprintf('D:%s:%d:%s'.PHP_EOL, $key, strlen($value), $value);

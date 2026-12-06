@@ -26,43 +26,43 @@ final class Forum_ShowThread extends GWF_Method
 			'RewriteRule ^forum-t([0-9]+)/[^/]+\.html-([^/]+)$ index.php?mo=Forum&me=ShowThread&tid=$1&page=1&term=$2'.PHP_EOL.
 			'';
 	}
-	
+
 	################
 	### Get Vars ###
 	################
-	
+
 	/**
 	 * @var GWF_ForumThread
 	 */
 	private $thread;
-	
+
 	# Sane GET vars :)
 	private $page = 1;
 	private $nPosts = 0;
 	private $nPages = 1;
 	private $ppt = 1;
-	
+
 	##############
 	### Method ###
 	##############
 	public function execute()
 	{
 		GWF_ForumBoard::init(true);
-		
+
 		if (false !== ($error = $this->sanitize()))
 		{
 			return $error;
 		}
-		
+
 		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/module/Forum/gwf_forum.js');
 		if ($this->module->cfgUseGTranslate())
 		{
 			GWF_Website::addJavascript(Common::getProtocol().'://www.google.com/jsapi');
 			GWF_Website::addJavascriptInline('google.load("language", "1");');
 		}
-		
+
 		GWF_Website::setPageTitle($this->module->lang('pt_thread', array($this->thread->getBoard()->getVar('board_title'), $this->thread->getVar('thread_title'))));
-		
+
 		return $this->templateThread();
 	}
 	#########################
@@ -74,7 +74,7 @@ final class Forum_ShowThread extends GWF_Method
 		{
 			return $this->module->error('err_thread');
 		}
-		
+
 		$this->ppt = $this->module->getPostsPerThread();
 		$this->nPosts = $this->thread->getPostCount();
 		$this->nPages = GWF_PageMenu::getPagecount($this->ppt, $this->nPosts);
@@ -85,33 +85,33 @@ final class Forum_ShowThread extends GWF_Method
 		{
 			return $this->module->error('err_thread_perm');
 		}
-		
+
 		if (!$this->thread->hasPermission(GWF_Session::getUser()))
 		{
 			return $this->module->error('err_thread_perm');
 		}
-		
+
 		if ($this->thread->isInModeration())
 		{
 			return $this->module->error('err_in_mod');
 		}
-		
+
 		return false;
 	}
-	
+
 	###################
 	### Show a page ###
 	###################
 	private function templateThread()
 	{
 		$this->thread->increase('thread_viewcount', 1);
-		
+
 		if (false !== ($user = GWF_Session::getUser())) {
 			if (false === $this->thread->markRead($user)) {
 				echo GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
 			}
 		}
-		
+
 		$tVars = array(
 			'thread' => $this->thread,
 			'posts' => $this->thread->getPostPage($this->ppt, $this->page),
@@ -127,10 +127,10 @@ final class Forum_ShowThread extends GWF_Method
 			'href_add_poll' => $this->thread->hrefAddPoll(),
 			'href_edit' => $this->thread->getEditHREF(),
 		);
-		
+
 		return $this->module->templatePHP('show_thread.php', $tVars);
 	}
-	
+
 	private function getPageMenu()
 	{
 		$href = GWF_WEB_ROOT.sprintf('forum-t%s/%s-p%%PAGE%%.html', $this->thread->getID(), $this->thread->urlencodeSEO('thread_title'));

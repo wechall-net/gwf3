@@ -2,12 +2,12 @@
 final class Profile_Form extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^profile_settings$ index.php?mo=Profile&me=Form'.PHP_EOL;
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -18,7 +18,7 @@ final class Profile_Form extends GWF_Method
 			),
 		);
 	}
-	
+
 	public function execute()
 	{
 		if (false !== Common::getPost('edit'))
@@ -29,15 +29,15 @@ final class Profile_Form extends GWF_Method
 		GWF_Website::setPageTitle($this->module->lang('pt_settings'));
 		GWF_Website::setMetaTags($this->module->lang('mt_settings'));
 		GWF_Website::setMetaTags($this->module->lang('md_settings'));
-		
+
 		return $this->templateSettings();
 	}
-	
+
 	private function getProfile()
 	{
 		return GWF_Profile::getProfile(GWF_Session::getUserID());
 	}
-	
+
 	private function getForm(GWF_Profile $profile)
 	{
 		$href_poi_white = GWF_WEB_ROOT.'index.php?mo=Profile&amp;me=POISWhitelist';
@@ -74,7 +74,7 @@ final class Profile_Form extends GWF_Method
 			'poi_white' => array(GWF_Form::CHECKBOX, $profile->isPOIWhitelisting(), $this->l('th_poi_white', array($href_poi_white)), $this->l('tt_poi_white')),
 			'edit' => array(GWF_Form::SUBMIT, $this->module->lang('btn_edit')),
 		);
-		
+
 		$user = GWF_User::getStaticOrGuest();
 		if ($user->getLevel() < $this->module->cfgLevelAbout())
 		{
@@ -84,7 +84,7 @@ final class Profile_Form extends GWF_Method
 		{
 			unset($data['website']);
 		}
-		
+
 		return new GWF_Form($this, $data);
 	}
 
@@ -105,7 +105,7 @@ final class Profile_Form extends GWF_Method
 		if (false !== ($errors = $form->validate($this->module))) {
 			return $errors;
 		}
-		
+
 //		$profile->saveOption(GWF_Profile::SHOW_BIRTHDAY, isset($_POST['showbday']));
 //		$profile->saveOption(GWF_Profile::HIDDEN, isset($_POST['hidden']));
 		$profile->saveOption(GWF_Profile::HIDE_COUNTRY, isset($_POST['hidecountry']));
@@ -113,7 +113,7 @@ final class Profile_Form extends GWF_Method
 		$profile->saveOption(GWF_Profile::HIDE_GUESTS, isset($_POST['hideguests']));
 		$profile->saveOption(GWF_Profile::HIDE_ROBOTS, isset($_POST['hiderobots']));
 		$profile->saveOption(GWF_Profile::POI_WHITELIST, isset($_POST['poi_white']));
-		
+
 		if (false === $profile->saveVars(array(
 			'prof_website' => Common::getPostString('website'),
 			'prof_about_me' => Common::getPostString('about_me'),
@@ -137,10 +137,10 @@ final class Profile_Form extends GWF_Method
 		))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-				
+
 		return $this->module->message('msg_edited');
 	}
-	
+
 	##################
 	### Validators ###
 	##################
@@ -163,18 +163,18 @@ final class Profile_Form extends GWF_Method
 	public function validate_level_all(Module_Profile $m, $arg) { return $this->validateNumber($m, 'level_all', $arg, 63); }
 	public function validate_level_contact(Module_Profile $m, $arg) { return $this->validateNumber($m, 'level_contact', $arg, 63); }
 	public function validate_poi_score(Module_Profile $m, $arg) { return $this->validateNumber($m, 'poi_score', $arg, 63); }
-	
+
 	private function validateString(Module_Profile $m, $key, $arg, $max)
 	{
 		return GWF_Validator::validateString($m, $key, $arg, 0, $max, true);
 	}
-	
+
 	private function validateNumber(Module_Profile $m, $key, $arg, $max)
 	{
 		$arg = str_replace(' ', '', $arg);
 		return GWF_Validator::validateInt($m, $key, $arg, '0', bcpow('10', "$max"), true);
 	}
-	
+
 	private function validateEMail(Module_Profile $m, $key, $arg)
 	{
 		return GWF_Validator::validateEMail($m, $key, $arg, true, true);

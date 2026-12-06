@@ -2,7 +2,7 @@
 final class Helpdesk_Staff extends GWF_Method
 {
 	public function getUserGroups() { return array(GWF_Group::ADMIN, GWF_Group::STAFF); }
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -13,28 +13,28 @@ final class Helpdesk_Staff extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		return $this->templateStaff();
 	}
-	
+
 	private function templateStaff()
 	{
 		$tickets = GDO::table('GWF_HelpdeskTicket');
-		
+
 		$limit = 25;
 		$by = Common::getGetString('by', 'hdt_priority');
 		$dir = Common::getGetString('dir', 'DESC');
 		$orderby = $tickets->getMultiOrderby($by, $dir);
-		
+
 		$where = $this->getConditions();
 		$mode = $this->getMode();
 		$nItems = $tickets->countRows($where);
 		$nPages = GWF_PageMenu::getPagecount($limit, $nItems);
 		$page = Common::clamp(Common::getGetInt('page', 1), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $limit);
-		
+
 		$tVars = array(
 			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'index.php?mo=Heldpdesk&me=Staff&by='.urlencode($by).'&dir='.urlencode($dir).'&page=%PAGE%&mode='.$mode),
 			'tickets' => $tickets->selectAll('t.*, creator.user_name creator_name, worker.user_name worker_name', $where, $orderby, array('worker','creator'), $limit, $from, GDO::ARRAY_O),
@@ -55,7 +55,7 @@ final class Helpdesk_Staff extends GWF_Method
 		$mode = Common::getGetString('mode');
 		return in_array($mode, $modes, true) ? $mode : '';
 	}
-	
+
 	private function getConditions()
 	{
 		switch (Common::getGetString('mode'))

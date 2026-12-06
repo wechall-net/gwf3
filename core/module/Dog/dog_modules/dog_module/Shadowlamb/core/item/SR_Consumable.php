@@ -76,9 +76,9 @@ abstract class SR_Drink extends SR_Consumable
 abstract class SR_Potion extends SR_Drink
 {
 	public function displayType() { return 'Potion'; }
-	
+
 	public function getLitres() { return 300; }
-	
+
 	public function onItemUse(SR_Player $player, array $args)
 	{
 		parent::onItemUse($player, $args);

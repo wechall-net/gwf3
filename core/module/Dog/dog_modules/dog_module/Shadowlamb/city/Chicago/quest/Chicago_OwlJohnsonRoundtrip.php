@@ -8,7 +8,7 @@ final class Quest_Chicago_OwlJohnsonRoundtrip extends SR_Quest
 		'Delaware_DJohnson',
 		'Delaware_MCJohnson',
 	);
-	
+
 	public function getQuestName() { return 'Roundtrip'; }
 	public function getQuestDescription() { return sprintf('Show the DataCrystal to all Mr.Johnson\'s in Redmond, Seattle and Delaware. Then return to Mr.Johnson in the Owls Club.'); }
 	public function getRewardXP() { return 3; }
@@ -18,11 +18,11 @@ final class Quest_Chicago_OwlJohnsonRoundtrip extends SR_Quest
 	{
 		return $this->getQuestData();
 	}
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$data = $this->getQuestData();
-		
+
 		if (count($data) === 5)
 		{
 			$npc->reply('I have your quest confirmed, well done. Here is your payment.');
@@ -39,7 +39,7 @@ final class Quest_Chicago_OwlJohnsonRoundtrip extends SR_Quest
 		$need = $this->getNeededAmount();
 		$ny = $this->getRewardNuyen();
 		$dny = Shadowfunc::displayNuyen($ny);
-		
+
 		switch ($word)
 		{
 			case 'shadowrun':
@@ -59,7 +59,7 @@ final class Quest_Chicago_OwlJohnsonRoundtrip extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function onRoundtripShow(SR_Player $player, SR_TalkingNPC $johnson)
 	{
 		# Has crystal?
@@ -67,7 +67,7 @@ final class Quest_Chicago_OwlJohnsonRoundtrip extends SR_Quest
 		{
 			return false;
 		}
-		
+
 		# Is a johnson?
 		$name = $johnson->getNPCClassName();
 		if (!in_array($name, self::$JOHNSONS, true))
@@ -87,7 +87,7 @@ final class Quest_Chicago_OwlJohnsonRoundtrip extends SR_Quest
 		# Save it!
 		$data[] = $name;
 		$this->saveQuestData($data);
-		
+
 		$player->message(sprintf('You show Mr. Johnson the data crystal ...'));
 		$johnson->reply('Thank you ... this was very important!');
 		return true;

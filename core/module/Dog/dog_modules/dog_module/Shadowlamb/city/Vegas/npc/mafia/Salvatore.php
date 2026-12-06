@@ -6,12 +6,12 @@ final class Vegas_Salvatore extends SR_TalkingNPC
 	public function getNPCPlayerName() { return 'Salvatore'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 0.00; }
 	public function canNPCMeet(SR_Party $party) { return false; }
-	
+
 	public function getNPCQuests(SR_Player $player)
 	{
 		return array();
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(

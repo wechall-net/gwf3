@@ -20,7 +20,7 @@ final class GWF_GDText
 			$text = wordwrap($text, $maxcharsperline, "\n", 1);
 // 			die($text);
 		}
-		
+
 // 		die(var_dump($color));
 
 		$lines = explode("\n", $text);

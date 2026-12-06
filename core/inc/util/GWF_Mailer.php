@@ -19,7 +19,7 @@ require_once '../3p/PHPMailer/class.smtp.php';
  * */
 final class GWF_Mail
 {
-	
+
 	const HEADER_NEWLINE = "\n";
 	const GPG_PASSPHRASE = ''; #GWF_EMAIL_GPG_SIG_PASS;
 	const GPG_FINGERPRINT = ''; #GWF_EMAIL_GPG_SIG;
@@ -69,19 +69,19 @@ final class GWF_Mail
 	{
 		return self::sendMailS(GWF_BOT_EMAIL, Common::getConst('GWF_ERROR_EMAIL', GWF_ADMIN_EMAIL), GWF_SITENAME.$subject, GWF_Debug::getDebugText($body), false, true);
 	}
-	
+
 // 	private static function br2nl($s, $nl=PHP_EOL)
 // 	{
 // 		return preg_replace('/< *br *\/? *>/i', $nl, $s);
 // 	}
-	
+
 	public function nestedHTMLBody()
 	{
 		if (!class_exists('GWF_Template'))
 		{
 			return nl2br($this->body);
 		}
-		
+
 		$tVars = array(
 			'content' => nl2br($this->body),
 		);
@@ -141,7 +141,7 @@ final class GWF_Mail
 		{
 			return $this->sendWithAttachments($cc, $bcc);
 		}
-		
+
 		$headers = '';
 		$to = $this->getUTF8Receiver();
 		$from = $this->getUTF8Sender();
@@ -166,7 +166,7 @@ final class GWF_Mail
 			return @mail($to, $subject, $encrypted, $headers); //, '-r ' . $this->sender);
 		}
 	}
-	
+
 	public function sendWithAttachments($cc, $bcc)
 	{
 		$to = $this->getUTF8Receiver();
@@ -183,30 +183,30 @@ final class GWF_Mail
 		    .'From: '.$from.self::HEADER_NEWLINE
         	.'Reply-To: '.$from.self::HEADER_NEWLINE
         	.'Return-Path: '.$from;
-		
+
 		$message  = "--$bound_mix\n";
 		$message .= "Content-Type: multipart/alternative; boundary=\"$bound_alt\"\n";
 		$message .= "\n";
-		
+
 		$message .= "--$bound_alt\n";
 		$message .= "Content-Type: text/plain; charset=utf-8\n";
 		$message .= "Content-Transfer-Encoding: 8bit\n";
 		$message .= "\n";
-		
+
 		$message .= $this->nestedTextBody();
 		$message .= "\n\n";
-		
+
 		$message .= "--$bound_alt\n";
 		$message .= "Content-Type: text/html; charset=utf-8\n";
 		$message .= "Content-Transfer-Encoding: 8bit\n";
 		$message .= "\n";
-		
+
 		$message .= $this->nestedHTMLBody();
 		$message .= "\n\n";
-		
+
 		$message .= "--$bound_alt--\n";
 		$message .= "\n";
-		
+
 		foreach ($this->attachments as $filename => $attachdata)
 		{
 			list($attach, $mime) = $attachdata;
@@ -216,13 +216,13 @@ final class GWF_Mail
 			$message .= "Content-Transfer-Encoding: base64\nContent-Disposition: attachment\n\n";
 			$message .= chunk_split(base64_encode($attach));
 		}
-		
+
 		$message .= "--$bound_mix--\n\n";
-		
+
 		echo $message;
-		
+
 		$encrypted = $this->encrypt($message);
-		
+
 		if (GWF_DEBUG_EMAIL & 16)
 		{
 			GWF_Website::addDefaultOutput(sprintf('<h1>Local EMail:</h1><pre>%s<br/>%s</pre>', htmlspecialchars($this->subject), $message));
@@ -233,7 +233,7 @@ final class GWF_Mail
 			return @mail($to, $subject, $encrypted, $headers); #, '-r ' . $this->sender);
 		}
 	}
-	
+
 	/**
 	 * Check if we have sent this email recently
 	 * @return boolean - true if already sent
@@ -242,26 +242,26 @@ final class GWF_Mail
 	{
 		return $this->resendCheck ? $this->alreadySentB() : false;
 	}
-	
+
 	/**
 	 * We do this via a timestamp and hash.
 	 */
 	private function alreadySentB()
 	{
 		$back = false;
-		
+
 		$myhash = $this->computeSentHash();
 		$timeout = time() - self::$RESEND_THRESHOLD;
-		
+
 		$filename = GWF_WWW_PATH.self::$RESEND_PATH;
-		
+
 		if ($fh = fopen($filename, 'c+'))
 		{
 			if (flock($fh, LOCK_EX))
 			{
 				$keep = array();
 				$changed = false;
-				
+
 				while (fscanf($fh, "%d:%s\n", $time, $hash))
 				{
 					if ($time > $timeout)
@@ -277,13 +277,13 @@ final class GWF_Mail
 						$changed = true;
 					}
 				}
-				
+
 				if (!$back)
 				{
 					$keep[] = sprintf("%d:%s\n", time(), $myhash);
 					$changed = true;
 				}
-				
+
 				if ($changed)
 				{
 					file_put_contents($filename, implode('', $keep));
@@ -293,10 +293,10 @@ final class GWF_Mail
 			}
 			fclose($fh);
 		}
-		
+
 		return $back;
 	}
-	
+
 	private function computeSentHash()
 	{
 		$b = $this->subject.$this->body;

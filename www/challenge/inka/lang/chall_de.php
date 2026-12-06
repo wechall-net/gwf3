@@ -20,7 +20,7 @@ $lang = array(
 		'Auch dank an ein Open Source Projekt, daß ich hier nicht namentlich erwähnen kann.<br/>'.PHP_EOL.
 		'%s<br/>'.PHP_EOL.
 		'Good luck!',
-	
+
 	'err_no_question' => 'Du hast keine Aufgabe erhalten.',
 	'err_wrong' => 'Falsch, Falsch, Falsch! Richtig gewesen wäre: %s',
 	'err_slow' => 'Zu langsam! Du hast %.02fs gebraucht, hast aber nur %.02f.',

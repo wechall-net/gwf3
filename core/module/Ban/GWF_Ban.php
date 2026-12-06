@@ -8,7 +8,7 @@ final class GWF_Ban extends GDO
 	const TYPE_BAN = 0x01;
 	const TYPE_WARNING = 0x02;
 	const READ = 0x04;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -26,7 +26,7 @@ final class GWF_Ban extends GDO
 			'ban_options' => array(GDO::UINT, GDO::NOT_NULL),
 		);
 	}
-	
+
 	##################
 	### Convinient ###
 	##################
@@ -38,7 +38,7 @@ final class GWF_Ban extends GDO
 	public function isBan() { return $this->getType() === self::TYPE_BAN; }
 	public function isWarning() { return $this->getType() === self::TYPE_WARNING; }
 	public function isPermanent() { return $this->getVar('ban_ends') === ''; }
-	
+
 	###############
 	### Display ###
 	###############
@@ -46,7 +46,7 @@ final class GWF_Ban extends GDO
 	{
 		return GWF_Time::displayDate($this->getVar('ban_date'));
 	}
-	
+
 	public function displayEndDate()
 	{
 		if ($this->isWarning()) {
@@ -59,7 +59,7 @@ final class GWF_Ban extends GDO
 			return GWF_Time::displayDate($ends);
 		}
 	}
-	
+
 	##################
 	### Static Get ###
 	##################
@@ -71,7 +71,7 @@ final class GWF_Ban extends GDO
 	{
 		return self::table(__CLASS__)->getRow($banid);
 	}
-	
+
 	/**
 	 * Get all current bans/warnings for a user. Returns array of GWF_Ban
 	 * @param int $userid
@@ -83,8 +83,8 @@ final class GWF_Ban extends GDO
 		$now = GWF_Time::getDate(GWF_Date::LEN_SECOND);
 		return self::table(__CLASS__)->selectObjects('*', "ban_uid=$userid AND ban_options&4=0 AND (ban_ends='' OR ban_ends>'$now') ", 'ban_date ASC');
 	}
-	
-	
+
+
 	#####################
 	### Static Insert ###
 	#####################
@@ -98,7 +98,7 @@ final class GWF_Ban extends GDO
 	{
 		return self::insertBanEntry($userid, '', $msg, self::TYPE_WARNING);
 	}
-	
+
 	/**
 	 * Insert a ban. End Date of '' means perm.
 	 * @param int $userid
@@ -110,7 +110,7 @@ final class GWF_Ban extends GDO
 	{
 		return self::insertBanEntry($userid, $ends, $msg, self::TYPE_BAN);
 	}
-	
+
 	# private insertion of entry
 	private static function insertBanEntry($userid, $ends, $msg, $options)
 	{

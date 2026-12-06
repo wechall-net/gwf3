@@ -15,34 +15,34 @@ final class Slaytags_Staff extends GWF_Method
 		{
 			return $this->onRenameTag().$this->templateStaff();
 		}
-		
+
 		if (isset($_POST['accept_tag']))
 		{
 			return $this->onAcceptTag().$this->templateStaff();
 		}
-		
+
 		return $this->templateStaff();
 	}
-	
+
 	private function formRenameTag()
 	{
-		
+
 	}	
-	
+
 	private function formAcceptTag()
 	{
-		
+
 	}	
-	
+
 	private function templateStaff()
 	{
 		$formRenameTag = $this->formRenameTag();
 		$formAcceptTag = $this->formAcceptTag();
-		
+
 		$tVars = array(
 		);
 		return $this->module->template('staff.tpl', $tVars);
 	}
-	
+
 }
 ?>

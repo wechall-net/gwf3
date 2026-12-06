@@ -15,7 +15,7 @@ $lang = array(
 	'th_register' => 'Registreeri',
 
 	'btn_register' => 'Registreeri',
-	
+
 
 	'err_register' => 'Registreerimisel ilmes viga.',
 	'err_name_invalid' => 'Teie valitud kasutajanimi on ebasobiv.',
@@ -26,7 +26,7 @@ $lang = array(
 	'err_email_invalid' => 'Teie e-mail on vigane.',
 	'err_email_taken' => 'Teie e-mail on juba registreeritud.',
 	'err_activate' => 'Aktiveerimisel ilmes viga. Did you click the activation link twice?',
-		
+
 	'msg_activated' => 'Teie kasutaja on nüüd aktiveeritud. Palun proovige nüüd sisse logida.',
 	'msg_registered' => 'Aitäh, et registreerusite.',
 

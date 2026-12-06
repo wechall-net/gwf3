@@ -26,21 +26,21 @@ final class Redmond_Snowman extends SR_NPC
 			'max_dmg' => 0,
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$got = SR_PlayerVar::getVal($player, '2016_SNO', 0);
-		
+
 		if ($got >= 20)
 		{
 			return array();
 		}
-		
+
 		SR_PlayerVar::increaseVal($player, '2016_SNO', 1);
-		
+
 		return array('Present');
-		
+
 	}
-	
+
 }
 ?>

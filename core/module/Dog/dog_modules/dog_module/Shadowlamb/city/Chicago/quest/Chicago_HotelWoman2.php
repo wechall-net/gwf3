@@ -18,7 +18,7 @@ final class Quest_Chicago_HotelWoman2 extends SR_Quest
 			return $npc->reply('It was just an idea ... good luck.');
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)

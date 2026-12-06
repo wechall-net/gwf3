@@ -15,14 +15,14 @@ final class PageBuilder_Add extends GWF_Method
 			),
 		);
 	}
-	
+
 	/**
 	 * @var GWF_User
 	 */
 	private $user;
 	private $is_author = false;
 	private $locked_mode = false;
-	
+
 	public function execute()
 	{
 		$this->user = GWF_User::getStaticOrGuest();
@@ -37,7 +37,7 @@ final class PageBuilder_Add extends GWF_Method
 				$this->locked_mode = true;
 			}
 		}
-		
+
 		if (isset($_POST['preview']))
 		{
 			return $this->onPreview().$this->templateAdd();
@@ -51,14 +51,14 @@ final class PageBuilder_Add extends GWF_Method
 			require_once GWF_CORE_PATH.'module/PageBuilder/PB_Uploader.php';
 			return PB_Uploader::onUpload($this->module).$this->templateAdd();
 		}
-		
+
 		return $this->templateAdd();
 	}
-	
+
 	private function formAdd()
 	{
 		$mod_cat = GWF_Module::loadModuleDB('Category', true, true);
-		
+
 		$data = array();
 		$data['url'] = array(GWF_Form::STRING, '', $this->module->lang('th_url'));
 		$data['type'] = array(GWF_Form::SELECT, GWF_PageType::select($this->module), $this->module->lang('th_type'));
@@ -101,7 +101,7 @@ final class PageBuilder_Add extends GWF_Method
 		$data['buttons'] = array(GWF_Form::SUBMITS, $buttons);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function templateAdd()
 	{
 		$form = $this->formAdd();
@@ -110,7 +110,7 @@ final class PageBuilder_Add extends GWF_Method
 		);
 		return $this->module->template('add.tpl', $tVars);
 	}
-	
+
 	public function validate_title($m, $arg) { return GWF_Validator::validateString($m, 'title', $arg, 4, 255, false); }
 	public function validate_descr($m, $arg) { return GWF_Validator::validateString($m, 'descr', $arg, 4, 255, false); }
 	public function validate_tags($m, $arg) { return GWF_Validator::validateString($m, 'tags', $arg, 4, 255, false); }
@@ -139,7 +139,7 @@ final class PageBuilder_Add extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function getPageObject(GWF_Form $form)
 	{
 		$options = 0;
@@ -158,10 +158,10 @@ final class PageBuilder_Add extends GWF_Method
 		}
 		$options |= $this->locked_mode ? GWF_Page::LOCKED : 0;
 		$options |= $form->getVar('type');
-		
+
 		$gstring = $this->buildGroupString();
 		$tags = ','.trim($form->getVar('tags'), ' ,').',';
-		
+
 		$page = new GWF_Page(array(
 			'page_id' => '0',
 			'page_otherid' => '0',
@@ -182,10 +182,10 @@ final class PageBuilder_Add extends GWF_Method
 			'page_options' => $options,
 			'page_inline_css' => $form->getVar('inline_css', NULL),
 		));
-		
+
 		return $page;
 	}
-	
+
 	private function onAdd()
 	{
 		$form = $this->formAdd();
@@ -193,27 +193,27 @@ final class PageBuilder_Add extends GWF_Method
 		{
 			return $error.$this->templateAdd();
 		}
-		
+
 		$page = $this->getPageObject($form);
-		
+
 		$gstring = $page->getVar('page_groups');
 		$tags = $page->getVar('page_meta_tags');
-		
+
 		if (false === $page->insert())
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
 		}
-		
+
 		if (false === $page->saveVars(array('page_otherid'=>$page->getID())))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
 		}
-		
+
 		if (false === GWF_PageGID::updateGIDs($page, Common::getPostArray('groups', array())))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
 		}
-		
+
 		if (false === GWF_PageTags::updateTags($page, $tags, $form->getVar('lang')))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
@@ -228,7 +228,7 @@ final class PageBuilder_Add extends GWF_Method
 		{
 			return GWF_HTML::err('ERR_GENERAL', array(__FILE__,__LINE__));
 		}
-		
+
 		if ($this->locked_mode)
 		{
 			$this->module->sendModMails($page);
@@ -237,7 +237,7 @@ final class PageBuilder_Add extends GWF_Method
 		{
 			GWF_PageHistory::push($page);
 		}
-		
+
 		return $this->locked_mode
 			? $this->module->message('msg_added_locked')
 			: $this->module->message('msg_added', array(GWF_WEB_ROOT.$page->getVar('page_url'), $page->getVar('page_title')));
@@ -259,7 +259,7 @@ final class PageBuilder_Add extends GWF_Method
 		}
 		return $back === '' ? $back : substr($back, 1);
 	}
-	
+
 	###############
 	### Preview ###
 	###############
@@ -270,16 +270,16 @@ final class PageBuilder_Add extends GWF_Method
 		{
 			return $error;
 		}
-		
+
 		$page = $this->getPageObject($form);
-		
+
 		$page->setOption(GWF_Page::COMMENTS, false);
-		
+
 		if (false === ($method = $this->module->getMethod('Show')))
 		{
 			return GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 		}
-		
+
 		$method instanceof PageBuilder_Show;
 		return $method->showPage($page);
 	}

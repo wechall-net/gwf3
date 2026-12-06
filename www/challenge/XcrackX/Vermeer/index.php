@@ -135,14 +135,14 @@ function x169(WC_Challenge $chall)
 	$embed = $chall->lang('embed');
 	$el = strlen($embed);
 	$ml = count($matrix);
-	
+
 	if ($el > $ml)
 	{
 		die('WHAT THE HACK!!!');
 	}
-	
+
 	$embed .= str_repeat('o', $ml - $el + 1);
-	
+
 	$i = 0;
 	$out = '';
 	foreach ($matrix as $m)
@@ -152,7 +152,7 @@ function x169(WC_Challenge $chall)
 		$out .= $m;
 		$i++;
 	}
-	
+
 	return $out;
 }
 ?>

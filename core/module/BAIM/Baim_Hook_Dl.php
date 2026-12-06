@@ -7,23 +7,23 @@ final class Baim_Hook_Dl
 		if ($dlid > 2) {
 			return true;
 		}
-		
+
 		$demo = $dlid == 2;
-		
+
 		if (false === ($row = BAIM_MC::generate($user, $demo)))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		$mime = $dl->getVar('dl_mime');
 		$path = $dl->getDownloadPath();
 		$temp_path = GWF_PATH.'extra/temp/baim/'.$user->getVar('user_id').'_'.$row->getToken();
-		
+
 		if (!Common::isFile($path))
 		{
 			return GWF_HTML::err('ERR_FILE_NOT_FOUND', htmlspecialchars($path));
 		}
-		
+
 		if (Common::isFile($temp_path))
 		{
 			if (false === unlink($temp_path))
@@ -31,7 +31,7 @@ final class Baim_Hook_Dl
 				return GWF_HTML::err('ERR_WRITE_FILE', array( $temp_path));
 			}
 		}
-		
+
 		if ($mime === 'application/zip')
 		{
 			if (false === copy($path, $temp_path))
@@ -45,7 +45,7 @@ final class Baim_Hook_Dl
 			$have_zip = false;
 		}
 
-		
+
 		$zip = new GWF_ZipArchive();
 		if (false === ($zip->open($temp_path, GWF_ZipArchive::CREATE))) {
 			return GWF_HTML::err('ERR_WRITE_FILE', array( $temp_path));
@@ -56,7 +56,7 @@ final class Baim_Hook_Dl
 			$zip->addFile($path, $filename);
 			$dl->setCustomDownloadName($filename.'.zip');
 		}
-		
+
 		if (false === ($zip->addFromString('B.AiM/key.dat', self::getIniContent($row)))) {
 			return GWF_HTML::error('BAIM', 'The download slot is not a zip archive!');
 		}
@@ -66,7 +66,7 @@ final class Baim_Hook_Dl
 		$dl->setCustomDownloadPath($temp_path);
 		return '';
 	}
-	
+
 	private static function getIniContent(BAIM_MC $row)
 	{
 		return Module_BAIM::getInstance()->lang('key.dat', array($row->getVar('bmc_uid')+1000, $row->getVar('bmc_token')));

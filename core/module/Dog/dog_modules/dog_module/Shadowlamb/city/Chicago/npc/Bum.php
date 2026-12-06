@@ -27,7 +27,7 @@ final class Chicago_Bum extends SR_HireNPC
 			'base_hp' => rand(12, 18),
 		);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2);
@@ -37,7 +37,7 @@ final class Chicago_Bum extends SR_HireNPC
 				return $this->reply("What do you say?");
 		}
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$quest = SR_Quest::getQuest($player, 'Chicago_RazorBarkeeper1');

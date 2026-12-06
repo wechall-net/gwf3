@@ -6,7 +6,7 @@
 final class GWF_CachedCounter extends GDO
 {
 	private static $CACHE = array();
-	
+
 	###########
 	### GDO ###
 	###########
@@ -19,8 +19,8 @@ final class GWF_CachedCounter extends GDO
 			'count_value' => array(GDO::UINT, 0),
 		);
 	}
-	
-	
+
+
 	###################
 	### Convenience ###
 	###################
@@ -82,7 +82,7 @@ final class GWF_CachedCounter extends GDO
 	{
 		self::$CACHE[$key] = $by;
 	}
-	
+
 	public static function persist()
 	{
 		$table = self::table(__CLASS__);

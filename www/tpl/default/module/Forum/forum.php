@@ -87,7 +87,7 @@ $board_headers = array(
 	array(),
 	array($tLang->lang('th_threadcount'), 'board_threadcount'), # 2 btns
 	array($tLang->lang('th_postcount'), 'board_postcount'), # 2 btns
-	
+
 );
 echo GWF_Table::start('fl ri');
 $raw = '<tr><th class="ri" colspan="5">'.$b->display('board_descr').'</th></tr>';

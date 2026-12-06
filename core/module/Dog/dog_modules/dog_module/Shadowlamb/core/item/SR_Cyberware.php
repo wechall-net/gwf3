@@ -21,7 +21,7 @@ abstract class SR_Cyberware extends SR_Item
 		}
 		return $back === '' ? false : substr($back, 2);
 	}
-	
+
 	public function checkEssence(SR_Player $player)
 	{
 		$m = $this->getItemModifiersA($player);

@@ -16,7 +16,7 @@ final class ShadowAI_assume extends SR_AICMD
 		$view = $player->getAIView();
 		$key = $args[0];
 //		$view[]
-		
+
 	}
 }
 ?>

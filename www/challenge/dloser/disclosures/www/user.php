@@ -17,31 +17,31 @@ class DLDC_User extends GDO
 			'regdate' => array(GDO::TIME, GDO::NOT_NULL),
 		);
 	}
-	
+
 	public static function isUsernameValid($username)
 	{
 		return preg_match('/^[a-z][a-z0-9_]{2,23}$/iD', $username);
 	}
-	
+
 	public static function existsUsername($username)
 	{
 		$table = self::table(__CLASS__);
 		$username = $table->escape($username);
 		return 0 !== $table->countRows("username='$username'");
 	}
-	
+
 	public static function existsEMail($email)
 	{
 		$table = self::table(__CLASS__);
 		$email = $table->escape($email);
 		return 0 !== $table->countRows("email='$email'");
 	}
-	
+
 	public static function hashPassword($password)
 	{
 		return md5($password, true);
 	}
-	
+
 	public static function instance($username, $password, $email, $firstname, $lastname)
 	{
 		return new self(array(
@@ -56,14 +56,14 @@ class DLDC_User extends GDO
 			'regdate' => time(),
 		));
 	}
-	
+
 	public static function create($username, $password, $email, $firstname, $lastname)
 	{
 		$user = self::instance($username, $password, $email, $firstname, $lastname);
 		$user->insert();
 		return $user;
 	}
-	
+
 	public static function login($username, $password)
 	{
 		$table = self::table(__CLASS__);
@@ -71,12 +71,12 @@ class DLDC_User extends GDO
 		$password = $table->escape(self::hashPassword($password));
 		return $table->selectFirstObject('*', "username='$username' AND password='$password'");
 	}
-	
+
 	public function onChallengeSolved()
 	{
 		$this->increase('level', 1);
 	}
-	
+
 	public function displayRegdate()
 	{
 		return GWF_Time::displayTimestamp($this->getVar('regdate'));

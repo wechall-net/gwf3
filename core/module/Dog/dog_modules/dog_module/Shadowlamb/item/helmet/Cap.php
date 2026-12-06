@@ -13,6 +13,6 @@ final class Item_Cap extends SR_Helmet
 			'farm' => 0.2,
 		);
 	}
-	
+
 }
 ?>

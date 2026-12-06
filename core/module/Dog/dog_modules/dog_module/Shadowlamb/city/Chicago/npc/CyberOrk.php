@@ -4,7 +4,7 @@ final class Chicago_CyberOrk extends SR_NPC
 	public function getNPCLevel() { return 24; }
 	public function getNPCPlayerName() { return 'Ork'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 70.00; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -16,7 +16,7 @@ final class Chicago_CyberOrk extends SR_NPC
 			'shield' => 'ElvenShield',
 		);
 	}
-	
+
 	public function getNPCCyberware()
 	{
 		return array(
@@ -24,9 +24,9 @@ final class Chicago_CyberOrk extends SR_NPC
 			'Cybermuscles',
 		);
 	}
-	
+
 	public function getNPCInventory() { return array('Ammo_Shotgun', 'Ammo_Shotgun', 'Ammo_Shotgun', 'Ammo_Shotgun', 'Ammo_Shotgun', 'Stimpatch'); }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -44,7 +44,7 @@ final class Chicago_CyberOrk extends SR_NPC
 			'base_hp' => rand(28, 36),
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$quest = SR_Quest::getQuest($player, 'Chicago_ShrineMonksRevenge');

@@ -15,7 +15,7 @@ else
 {
 	$message = "*{$message}*";
 }
- 
+
 if (!function_exists('getRandomRadio'))
 {
     function getRandomRadio($term)
@@ -35,7 +35,7 @@ if (!function_exists('getRandomRadio'))
         );
     }
 }
- 
+
 if (false === ($result = getRandomRadio($message)))
 {
     $plugin->rply('nope');

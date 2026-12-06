@@ -30,7 +30,7 @@ elseif (isset($_POST['mybutton']))
 	$answer = Common::getPostString('thehash');
 	$solution = blightGetHash();
 	$attempt = blightAttemp();
-	
+
 	if (!strcasecmp($answer, $solution))
 	{
 		if ($attempt > (BLIGHT4_ATTEMPS+1) )
@@ -60,7 +60,7 @@ elseif (isset($_POST['mybutton']))
 	{
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_wrong', array($attempt)));
 	}
-	
+
 }
 elseif (isset($_POST['inject']))
 {
@@ -69,10 +69,10 @@ elseif (isset($_POST['inject']))
 
 	$attempt = blightAttemp()+1;
 	$success = blightVuln($chall, $password, $attempt);
-	
-	
+
+
 	echo GWF_HTML::message(GWF_PAGE_TITLE, $success);
-	
+
 // 	if ($success)
 // 	{
 // 		echo GWF_HTML::message(GWF_PAGE_TITLE, $chall->lang('msg_logged_in', array($attempt)));
@@ -81,7 +81,7 @@ elseif (isset($_POST['inject']))
 // 	{
 // 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_login', array($attempt)));
 // 	}
-	
+
 	blightSetAttempt($attempt);
 }
 

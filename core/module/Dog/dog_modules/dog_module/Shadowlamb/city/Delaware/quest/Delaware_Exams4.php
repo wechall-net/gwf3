@@ -6,20 +6,20 @@ final class Quest_Delaware_Exams4 extends SR_Quest
 	public function getRewardXP() { return 2; }
 	public function getRewardNuyen() { return 1500; }
 	public function getNeededAmount() { return 1; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have_before = $this->getAmount();
 		$need = $this->getNeededAmount();
 		$have = $this->giveQuesties($player, $npc, 'Amulet', $have_before, $need);
-		
+
 		if ($have > $have_before)
 		{
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply('Yes, that will totally do =)');
 			$this->saveAmount($have);
 		}
-		
+
 		if ($have >= $need)
 		{
 			$this->onSolve($player);
@@ -33,7 +33,7 @@ final class Quest_Delaware_Exams4 extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();

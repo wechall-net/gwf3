@@ -272,7 +272,7 @@ $lang = array(
 ##########################
 '0000' => 'No has comenzado #start el juego todavía. Teclea #start raza genero para comenzar a jugar.',
 '0001' => 'Necesitas logearte para jugar.',
-		
+
 '1002' => 'Necesitas al menos un nivel de %s para hablar.', # level
 '1004' => 'No tienes %s pruebas.', # section
 '1006' => 'No cumples con los requisitos: %s.', # statted-list

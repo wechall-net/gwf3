@@ -7,12 +7,12 @@ final class Quest_Delaware_MCJohnson3 extends SR_Quest
 	public function getNeededAmount() { return 4; }
 	public function getRewardXP() { return 6; }
 	public function getRewardNuyen() { return 2500; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have = $this->giveQuesties($player, $npc, 'CopCap', $this->getAmount(), $this->getNeededAmount());
 		$this->saveAmount($have);
-		
+
 		if ($have >= $this->getNeededAmount())
 		{
 			$npc->reply($this->lang('thx'));
@@ -25,7 +25,7 @@ final class Quest_Delaware_MCJohnson3 extends SR_Quest
 // 			return $npc->reply(sprintf('We still need %d more CopCaps.', $this->getNeededAmount()-$have));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();

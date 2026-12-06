@@ -40,7 +40,7 @@ function checkSolution(WC_Challenge $chall)
 	if (false === ($correct = GWF_Session::getOrDefault('lg_solution'))) {
 		return htmlDisplayError($chall->lang('err_no_req'));
 	}
-	
+
 	$maxtime = LETTERGRID_MAX_TIME;
 	$timediff = microtime(true) - GWF_Session::getOrDefault('lg_timeout', 0);
 	if ($correct !== Common::getGet('solution')) {
@@ -48,11 +48,11 @@ function checkSolution(WC_Challenge $chall)
 		GWF_Session::remove('lg_solution');
 		return htmlDisplayError($chall->lang('err_wrong', array(htmlspecialchars(Common::getGet('solution'), ENT_QUOTES), $correct, $timediff, $maxtime)));
 	}
-	
+
 	if ($timediff >= $maxtime) {
 		return htmlDisplayError($chall->lang('err_slow', array($maxtime, $timediff)));
 	}
-	
+
 	return htmlDisplayMessage($chall->lang('msg_correct', array($timediff)));
 }
 ?>

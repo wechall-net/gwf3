@@ -14,7 +14,7 @@ final class Spell_flu extends SR_OffensiveSpell
 //		$level = $this->getLevel($player);
 		return $level + 2;
 	}
-	
+
 	public function cast(SR_Player $player, SR_Player $target, $level, $hits, SR_Player $potion_player)
 	{
 		$seconds = Common::clamp(90-$hits, 30, 90);
@@ -24,7 +24,7 @@ final class Spell_flu extends SR_OffensiveSpell
 		echo "Casting flu with level $level and $hits hits. The target will loose $amount HP within $seconds seconds.\n";
 		$modifiers = array('hp' => -$per_sec);
 		$target->addEffects(new SR_Effect($seconds, $modifiers, SR_Effect::MODE_REPEAT));
-		
+
 		$this->announceADV($player, $target, $level);
 		return true;
 	}

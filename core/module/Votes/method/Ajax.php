@@ -14,10 +14,10 @@ final class Votes_Ajax extends GWF_Method
 		if (false !== ($vmid = Common::getGet('vmid'))) {
 			return $this->statsVoteMulti($vmid);
 		}
-		
+
 		return GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__));
 	}
-	
+
 	private function statsVoteScore($vsid)
 	{
 		if (false === ($votescore = GWF_VoteScore::getByID($vsid))) {
@@ -36,8 +36,8 @@ final class Votes_Ajax extends GWF_Method
 		if (false === ($poll = GWF_VoteMulti::getByID($vmid))) {
 			return $this->module->error('err_poll');
 		}
-		
-		
+
+
 	}
 }
 

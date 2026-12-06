@@ -32,7 +32,7 @@ $lang = array(
 	# Messages
 	'msg_paid' => 'Täname ostu eest.',
 	'msg_executed' => 'Ost on sooritatud manuaalselt.',
-	
+
 	# Buttons
 	'btn_show_cart' => 'Mine ostukorvi',
 	'btn_add_to_cart' => 'Lisa ostukorvi',

@@ -16,7 +16,7 @@ final class Chicago_EliteSniper extends SR_NPC
 	}
 
 	public function getNPCInventory() { return array('Ammo_7mm', 'Ammo_7mm', 'Ammo_7mm', 'Ammo_7mm', 'Ammo_7mm', 'Knife', 'Stimpatch'); }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(

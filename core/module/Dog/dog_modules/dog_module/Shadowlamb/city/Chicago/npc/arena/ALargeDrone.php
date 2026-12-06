@@ -13,7 +13,7 @@ final class Chicago_ALargeDrone extends SR_NPC
 	}
 
 	public function getNPCInventory() { return array('Ammo_5mm', 'Ammo_5mm', 'Ammo_5mm', 'Ammo_5mm', 'Ammo_5mm'); }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(

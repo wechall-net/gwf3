@@ -26,7 +26,7 @@ function crypto_trans1_ciphertext(WC_Challenge $chall)
 {
 	global $SOLUTION;
 	WC_CryptoChall::checkPlaintext($chall->lang('plaintext'), true, true);
-	
+
 	$solution = WC_CryptoChall::generateSolution($SOLUTION, true, true);
 	$pt = $chall->lang('plaintext', array($solution));
 	$ct = crypto_trans1_encrypt($pt);

@@ -8,7 +8,7 @@ function Upgrade_WeChall_1_01(Module_WeChall $module)
 	if (false === ($db->queryWrite($query))) {
 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 	}
-	
+
 	$query = "SELECT chall_id FROM $challs";
 	if (false === ($result = $db->queryRead($query))) {
 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
@@ -22,7 +22,7 @@ function Upgrade_WeChall_1_01(Module_WeChall $module)
 		}
 	}
 	$db->free($result);
-	
+
 	return '';
 }
 ?>

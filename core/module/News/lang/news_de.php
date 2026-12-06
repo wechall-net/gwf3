@@ -1,7 +1,7 @@
 <?php
 
 $lang = array(
-	
+
 	# Messages
 	'msg_news_added' => 'Die Nachrichten wurden hinzugefügt.',
 	'msg_translated' => 'Sie haben die Nachricht \'%s\' in die Sprache %s übersetzt.',
@@ -80,7 +80,7 @@ $lang = array(
 	'type_none' => 'Wählen sie ein Format',
 	'type_text' => 'Einfacher Text (Plaintext/UTF8)',
 	'type_html' => 'Einfaches HTML (xhtml/UTF8)',
-		
+
 	# Sign
 	'sign_title' => 'Den Newsletter abonnieren',
 	'sign_info_login' => 'Sie sind nicht angemeldet, daher können wir nicht ermitteln ob sie den Newsletter abonniert haben.',
@@ -90,7 +90,7 @@ $lang = array(
 	'ft_sign' => 'Den Newsletter abonnieren',
 	'btn_sign' => 'Newsletter abonnieren',
 	'btn_unsign' => 'Newsletter abbestellen',
-		
+
 	# Edit
 	'ft_edit' => 'News Bearbeiten (Sprache: %s)',
 	'btn_edit' => 'Speichern',
@@ -103,7 +103,7 @@ $lang = array(
 	'ft_add' => 'Neue Nachricht hinzufügen',
 	'btn_add' => 'Nachricht Hinzufügen',
 	'btn_preview' => 'Vorschau (BITTE!)',
-		
+
 	# Admin Config
 	'cfg_newsletter_guests' => 'Gästen erlaueben den Newsletter zu abonnieren',
 	'cfg_news_per_adminpage' => 'Nachrichten pro Admin Seite',
@@ -112,10 +112,10 @@ $lang = array(
 	'cfg_newsletter_mail' => 'Nachrichten E-Mail sender',
 	'cfg_newsletter_sleep' => 'Nach jeder mail N ms schlafen',
 	'cfg_news_per_feed' => 'Nachrichten pro RSS Feed Seite',
-	
+
 	# RSS2 Feed
 	'rss_title' => GWF_SITENAME.' Nachrichten Feed',
-		
+
 	# V2.03 (News + Forum)
 	'cfg_news_in_forum' => 'Nachrichten ins Forum posten',
 	'board_lang_descr' => 'Nachrichten in %s',
@@ -123,11 +123,11 @@ $lang = array(
 	'th_hidden' => 'Versteckt?',
 	'th_visible' => 'Sichtbar?',
 	'btn_forum' => 'Im Forum diskutieren',
-		
+
 	# V3.00 (fixes)
 	'rss_img_title' => GWF_SITENAME.'  Logo',
 	'cfg_news_comments' => 'Kommentare aktivieren',
-		
+
 	# v3.01 (deletion)
 	'msg_deleted' => 'Die News wurde als gelöscht markiert.',
 	'err_newsid' => 'Der newsid Parameter wird erwarten.',
