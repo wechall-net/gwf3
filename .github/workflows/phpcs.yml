@@ -20,11 +20,11 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 
-    - name: "Installing php"
+    - name: Installing PHP
       uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ matrix.php }}
-        tools: composer
+        tools: composer, php-cs-fixer
 
     - name: Get composer cache directory
       id: composer-cache
@@ -41,5 +41,8 @@ jobs:
       run: composer install --prefer-dist --no-progress --no-interaction
 
     - name: Run phpcs
-      run: |
-        vendor/bin/phpcs
+      run: vendor/bin/phpcs
+
+    - name: Run PHP-CS-Fixer
+      if: success() || failure()
+      run: php-cs-fixer fix --dry-run --diff --using-cache=no
