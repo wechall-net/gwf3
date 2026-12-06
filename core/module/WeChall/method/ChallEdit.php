@@ -121,7 +121,6 @@ final class WeChall_ChallEdit extends GWF_Method
 			$wc->recalcSite();
 		}
 
-
 		# URL+Title (dangerous)
 		if (false === $chall->saveVars(array(
 			'chall_url' => $form->getVar('url'),

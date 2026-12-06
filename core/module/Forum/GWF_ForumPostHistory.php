@@ -35,7 +35,6 @@ final class GWF_ForumPostHistory extends GDO
 		));
 		return $history->insert();
 	}
-
 }
 
 ?>

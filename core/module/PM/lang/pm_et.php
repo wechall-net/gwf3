@@ -65,7 +65,6 @@ $lang = array(
 	'msg_auto_folder_moved' => 'Liigutatud %s sõnumi(d) kausta %s. PS(\'id) on märgitud loetuks.',
 	'msg_auto_folder_done' => 'Auto-kaustad tehtud.',
 
-
 	# Titles
 	'ft_create' => 'Kirjuta %s uus PS',
 	'ft_preview' => 'Eelvaade',

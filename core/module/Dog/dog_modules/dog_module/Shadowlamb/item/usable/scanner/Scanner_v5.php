@@ -32,6 +32,5 @@ class Item_Scanner_v5 extends Item_Scanner_v4
 			Shadowrap::instance($player)->reply($message);
 		}
 	}
-
 }
 ?>

@@ -73,7 +73,6 @@ final class Profile_Places extends GWF_Method
 	private function formDelete()
 	{
 		$data = array(
-
 		);
 		return new GWF_Form($this, $data);
 	}

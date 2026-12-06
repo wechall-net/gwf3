@@ -22,6 +22,4 @@ final class ITMB_Offer extends GWF_Method
 		$tVars = array();
 		return $this->module->templatePHP('offers.php', $tVars);
 	}
-
-
 }

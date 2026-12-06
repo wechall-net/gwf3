@@ -44,7 +44,6 @@ final class GWF_Random
 		return $key;
 	}
 
-
 	/**
 	 * Secure and evenly distributed random generator.
 	 * @author noother

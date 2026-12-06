@@ -24,7 +24,6 @@ if ($can_sign) {
 	echo GWF_Button::reply($tVars['href_sign'], $tLang->lang('btn_sign', array( $gb->displayTitle())));
 }
 
-
 function gwfGBNested(GWF_GuestbookMSG &$e, &$allow_email, &$allow_url, &$can_sign, &$gb, &$tLang, &$tVars, &$m)
 {
 //	echo '<div class="gwf_gbe_nested" style="border: 1px solid black; margin: 10px; padding: 10px;" >';

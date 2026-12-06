@@ -64,7 +64,6 @@ $lang = array(
 	'msg_auto_folder_moved' => '%s messaggi sono stati spostati alla cartella %s. I PM(s) sono stati contrassegnati come già letti.',
 	'msg_auto_folder_done' => 'Auto-Folders eseguito.',
 
-
 	# Titles
 	'ft_create' => 'Scrivi a %s un nuovo PM',
 	'ft_preview' => 'Anteprima',

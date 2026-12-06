@@ -44,9 +44,6 @@ if ($DOG_PLUG_ALERT_TIMERS[$user->getID()] >= 3)
 	return $plug->rply('err_too_much');
 }
 
-
-
-
 if (!function_exists('dog_plugin_alert_func4'))
 {
 	function dog_plugin_alert_func4(array $args)
@@ -57,10 +54,8 @@ if (!function_exists('dog_plugin_alert_func4'))
 		Dog::setScope($scope);
 		Dog::reply($args[1]);
 		$DOG_PLUG_ALERT_TIMERS[$scope->getUser()->getID()]--;
-
 	}
 }
-
 
 Dog_Timer::addTimer('dog_plugin_alert_func4', array(Dog::getScope(), $plug->argvMsgFrom(1)), $seconds, false);
 $DOG_PLUG_ALERT_TIMERS[$user->getID()]++;

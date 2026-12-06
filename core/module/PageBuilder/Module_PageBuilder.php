@@ -51,7 +51,6 @@ final class Module_PageBuilder extends GWF_Module
 		return GWF_Page::hookRenameUser($user, $args[0]);
 	}
 
-
 	/**
 	 * Check if user is an author.
 	 * @param GWF_User $user
@@ -84,7 +83,6 @@ final class Module_PageBuilder extends GWF_Module
 		return false;
 	}
 
-
 	/**
 	 * Check if an URL is valid for a page. Optionally check for duplicate URLs too.
 	 * @param string $url
@@ -108,7 +106,6 @@ final class Module_PageBuilder extends GWF_Module
 		# Just some length check
 		return GWF_Validator::validateString($this, $key, $url, 4, 255, false);
 	}
-
 
 	/**
 	 * Send moderation mail for a fresh page.

@@ -39,7 +39,6 @@ $lang = array(
 	'_droid' => '_D2',
 	'_dragon' => '_DR',
 
-
 	# Gender
 	'gender' => 'gender',
 	'male' => 'male',

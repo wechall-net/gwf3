@@ -59,7 +59,6 @@ final class GWF_PMInstall
 		else {
 			self::installAdminAsPMBot($module);
 		}
-
 	}
 
 	private static function installAdminAsPMBot(Module_PM $module)

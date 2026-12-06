@@ -2,7 +2,6 @@
 
 final class Cube
 {
-
 	//    [U]
 	// [L][F][R][B]
 	//    [D]
@@ -327,5 +326,4 @@ final class Cube
 		$str .= sprintf("      %s%s%s\n\n", $cube[51], $cube[52], $cube[53]);
 		return $str;
 	}
-
 }

@@ -230,7 +230,6 @@ final class WeChall_WeChallSettings extends GWF_Method
 				$back .= $this->module->message('msg_no_xss_0');
 				$set = "userhist_options=userhist_options-$noxss";
 				$where = "userhist_options&$noxss AND ";
-
 			} else {
 				$data['WC_NO_XSS'] = 1;
 				$back .= $this->module->message('msg_no_xss_1');
@@ -277,7 +276,6 @@ final class WeChall_WeChallSettings extends GWF_Method
 				$user->saveOption(0x10000000, true);
 				GDO::table('WC_RegAt')->update('regat_options=regat_options|4', "regat_uid=$uid");
 				$back .= $this->module->message('msg_hide_rank_1');
-
 			}
 			$changed = 1;
 		}
@@ -296,7 +294,6 @@ final class WeChall_WeChallSettings extends GWF_Method
 			}
 			$changed = 1;
 		}
-
 
 		# Save Changes
 		if ($changed === 1)

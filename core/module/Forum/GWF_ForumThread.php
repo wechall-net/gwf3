@@ -683,7 +683,6 @@ final class GWF_ForumThread extends GDO
 			return false;
 		}
 
-
 		# Do we have a post?
 		if (false !== ($post = $this->getFirstPost(true)))
 		{
@@ -702,7 +701,6 @@ final class GWF_ForumThread extends GDO
 				}
 			}
 		}
-
 
 		# Do we have a board?
 		if (false !== ($board = $this->getBoard()))
@@ -806,7 +804,6 @@ final class GWF_ForumThread extends GDO
 		}
 		$posts->free($result);
 		return true;
-
 	}
 
 	/**
@@ -832,7 +829,6 @@ final class GWF_ForumThread extends GDO
 		}
 		$posts->free($result);
 		return true;
-
 	}
 
 	##############

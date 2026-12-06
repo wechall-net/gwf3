@@ -12,7 +12,6 @@ final class Delaware_Scrapyard extends SR_Arena
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
 	public function getHelpText(SR_Player $player) { return $this->lang($player, 'help'); }
 
-
 	public function getArenaEnemies(SR_Player $player)
 	{
 		return array(

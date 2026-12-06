@@ -70,7 +70,6 @@ abstract class Dog_Conf extends GDO
 		self::$CACHE[$this->getClassName()][$id.':'.$key] = $value;
 	}
 
-
 	public function unsetCache($id, $key)
 	{
 		unset(self::$CACHE[$this->getClassName()][$id.':'.$key]);

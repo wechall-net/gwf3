@@ -44,6 +44,5 @@ final class Seattle_TrollDecker extends SR_NPC
 
 		return array();
 	}
-
 }
 ?>

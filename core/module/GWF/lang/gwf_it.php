@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 //	'cfg_FancyIndex' => '',
 //	'cfg_NameWidth' => '',
 //	'cfg_DescrWidth' => '',

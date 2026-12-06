@@ -46,7 +46,6 @@ final class Dog_Init
 			$server instanceof Dog_Server;
 			if ($server->isWebsocket())
 			{
-
 			}
 			elseif (false === Dog_Nick::getNickFor($server))
 			{

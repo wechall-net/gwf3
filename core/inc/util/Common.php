@@ -159,7 +159,7 @@ final class Common
 	 * */
 	public static function endsWith($str, $end)
 	{
-		return substr($str, -strlen($end)) === $end;		
+		return substr($str, -strlen($end)) === $end;
 	}
 
     /**

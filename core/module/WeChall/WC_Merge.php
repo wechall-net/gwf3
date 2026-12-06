@@ -191,5 +191,4 @@ final class WC_Merge
 		}
 		$table->free($result);
 	}
-
 }

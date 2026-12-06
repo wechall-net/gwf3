@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	# Messages
 	'msg_news_added' => 'La novità è stata aggiunta con successo.',
 	'msg_translated' => 'Ha tradotto la notizia \'%s\' in %s. Complimenti.',
@@ -26,7 +25,6 @@ $lang = array(
 	'err_equal_translang' => 'Il inguaggio di origine e di destinazione sono uguali (Entrambi %s).',
 	'err_type' => 'Il formato della newsletter è invalido.',
 	'err_unsign' => 'Si è verificato un errore.',
-
 
 	# Main
 	'title' => 'Novità',

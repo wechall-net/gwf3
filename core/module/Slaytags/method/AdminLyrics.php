@@ -5,7 +5,6 @@ final class Slaytags_AdminLyrics extends GWF_Method
 
 	public function execute()
 	{
-
 	}
 }
 ?>

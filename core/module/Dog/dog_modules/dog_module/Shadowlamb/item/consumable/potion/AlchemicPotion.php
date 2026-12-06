@@ -25,7 +25,6 @@ final class Item_AlchemicPotion extends SR_Usable
 		$maxlevel = $level;
 		$level = Shadowfunc::diceFloat($minlevel, $maxlevel, 1);
 
-
 		$potion = SR_Item::createByName('AlchemicPotion');
 		$potion->addModifiers(array(
 			$spellname=>$level,
@@ -99,7 +98,6 @@ final class Item_AlchemicPotion extends SR_Usable
 				return false;
 			}
 		}
-
 
 // 		echo "Using potion 2222 ".implode(',', $args).PHP_EOL;
 

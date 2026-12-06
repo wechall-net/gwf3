@@ -102,7 +102,6 @@ final class Slaytags_MergeTags extends GWF_Method
 
 			$song->computeTags();
 		}
-
 	}
 
 	public function validate_tag_old($m, $arg)

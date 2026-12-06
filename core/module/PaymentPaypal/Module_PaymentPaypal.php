@@ -88,7 +88,6 @@ final class Module_PaymentPaypal extends GWF_PaymentModule
 		);
 		return $this->templatePHP('paybutton.php', $tVars);
 	}
-
 }
 
 ?>

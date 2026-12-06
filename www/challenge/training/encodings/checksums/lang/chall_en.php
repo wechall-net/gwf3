@@ -8,5 +8,4 @@ $lang = array(
 		'<br/>'.
 		'Respect 🤛<br/>'.
 		' - gizmore',
-
 );

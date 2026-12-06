@@ -341,7 +341,6 @@ final class GWF_VoteMulti extends GDO
 		return GWF_Select::display($name, $data, $selected);
 	}
 
-
 	public function showResults($pixels=100)
 	{
 		if (false === ($module = GWF_Module::getModule('Votes'))) {
@@ -489,7 +488,6 @@ final class GWF_VoteMulti extends GDO
 
 		return true;
 	}
-
 }
 
 ?>

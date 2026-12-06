@@ -216,13 +216,11 @@ final class Module_Payment extends GWF_Module
 		$fee = round($price * $fee_perc / 100, 2);
 		$price_total = $price + $fee;
 
-
 		# Insert the order
 		require_once 'GWF_Order.php';
 		if (false === ($order = GWF_Order::insertOrder($module, $gdo, $paysite, $user, $price_total))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-
 
 		$tVars = array(
 			'order' => $gdo->displayOrder($module),
@@ -329,7 +327,6 @@ final class Module_Payment extends GWF_Module
 		return $this->message('msg_pending');
 	}
 
-
 	private function logCriticalError(GWF_Module $module, GWF_Order $order)
 	{
 		$message = $this->error('err_crit', $order->getOrderToken());
@@ -343,7 +340,6 @@ final class Module_Payment extends GWF_Module
 	################
 	public static function displayDonateButton()
 	{
-
 	}
 }
 

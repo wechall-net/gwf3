@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	'title' => 'Old Years Eve 2020',
 	'info' =>
     "Hello %s,<br/>\n" .

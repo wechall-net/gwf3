@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	# Messages
 	'msg_news_added' => 'A hír-ele, sikeresen hozzá lett adva.',
 	'msg_translated' => 'Lefordítottad a hírt erről a nyelvről: \'%s\' erre: %s. Szép munka.',
@@ -26,7 +25,6 @@ $lang = array(
 	'err_equal_translang' => 'A forrás és a cél nyelv azonos (Mindkettő %s).',
 	'err_type' => 'A hírfolyam formátum ismeretlen.',
 	'err_unsign' => 'Hiba történt.',
-
 
 	# Main
 	'title' => GWF_SITENAME.' Hírek',

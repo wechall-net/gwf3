@@ -118,5 +118,4 @@ final class GWF_Notice
 		}
 		return $default;
 	}
-
 }

@@ -43,5 +43,4 @@ foreach ($challenges as $challenge)
 $challenge = WC_Challenge::getByTitle(GWF_PAGE_TITLE, false);
 $db->queryWrite("REPLACE INTO flags VALUES({$challenge->getID()}, '$solution')");
 
-
 require_once("challenge/html_foot.php");

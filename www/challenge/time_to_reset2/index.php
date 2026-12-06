@@ -47,7 +47,6 @@ echo $chall->copyrightFooter();
 # Print end of website
 require_once('challenge/html_foot.php');
 
-
 function ttr2_submit(WC_Challenge $chall)
 {
 	if ('' === ($answer = Common::getPostString('answer', '')))

@@ -12,6 +12,5 @@ $lang = array(
 		'Du bootest den Rechner deines Vaters mit einer Linux-Live-CD und kopierst <a href="%1$s">die keepass.kdb und die verschlüsselten Dateien c:\windows\system32\config\SAM und c:\windows\system32\config\system</a> auf deinen USB-Stick.'.
 		'<br/><br/>'.
 		'Wenn du die Kreditkartennummer, das Verfallsdatum und den CVV-Code hast, gebe ihn hier ein, in dem gleichen Format wie er dir vorliegt.',
-
 );
 ?>

@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	# Titles
 	'ft_search' => 'Bestellungen Durchsuchen',
 

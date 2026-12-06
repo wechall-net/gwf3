@@ -6,7 +6,6 @@ echo $tVars['form_q']; # quickform
 # Start PMs
 if (count($tVars['pms']) > 0)
 {
-
 $headers = array(
 	array($tLang->lang('th_pm_options&1'), 'pm_options&1'),
 	array($tLang->lang('th_pm_date'), 'pm_date'),
@@ -40,7 +39,6 @@ echo GWF_Table::end();
 echo '</form>'.PHP_EOL;
 
 echo $tVars['pagemenu'];
-
 }
 # End PMs
 ?>

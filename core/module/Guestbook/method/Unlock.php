@@ -37,7 +37,6 @@ final class Guestbook_Unlock extends GWF_Method
 		}
 
 		return $this->module->message('msg_gbm_mod_'.($state ? '1' : '0'));
-
 	}
 }
 ?>

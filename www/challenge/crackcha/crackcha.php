@@ -107,7 +107,6 @@ function crackcha_answer(WC_Challenge $chall)
 	}
 
 	GWF_Session::remove('WCC_CRACKCHA_CHARS');
-
 }
 
 ?>

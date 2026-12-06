@@ -82,7 +82,6 @@ if ($box !== '') {
 //			$buttons .= GWF_Button::next('#', $tLang->lang('btn_next'));
 		}
 
-
 		echo GWF_HTML::div($buttons, 'gwf_pm_foot');
 } ?>
 </div>

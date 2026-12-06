@@ -128,7 +128,6 @@ final class SR_Feelings
 		$player->saveBase('stomach', $perc);
 	}
 
-
 	############
 	### FOOD ###
 	############
@@ -252,5 +251,4 @@ final class SR_Feelings
 			));
 		}
 	}
-
 }

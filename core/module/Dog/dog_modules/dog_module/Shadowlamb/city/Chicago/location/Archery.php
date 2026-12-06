@@ -26,7 +26,7 @@ final class Chicago_Archery extends SR_School
 	public function getFields(SR_Player $player)
 	{
 		return array(
-			array('bows', 600), 
+			array('bows', 600),
 		);
 	}
 }

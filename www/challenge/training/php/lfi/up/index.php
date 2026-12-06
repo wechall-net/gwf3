@@ -18,7 +18,6 @@ if (false === ($chall = WC_Challenge::getByTitle('Training: PHP LFI'))) {
 }
 $chall->showHeader();
 
-
 # Highlighter BBCode
 if (isset($_GET['highlight']) && $_GET['highlight'] === 'christmas')
 {
@@ -67,7 +66,6 @@ if (false !== ($minus = GWF_User::getByName('minus')))
 # Show end of website
 echo $chall->copyrightFooter();
 require_once('challenge/html_foot.php');
-
 
 ### Safety first ###
 function lfiIsSafeDir($filename)

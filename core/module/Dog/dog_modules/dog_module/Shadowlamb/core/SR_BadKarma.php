@@ -17,7 +17,6 @@ final class SR_BadKarma
 				continue;
 			}
 
-
 			$badkarma = $e->getBase('bad_karma');
 			if ($badkarma > 1.0)
 			{
@@ -26,7 +25,6 @@ final class SR_BadKarma
 
 			# Fighting others is 0.1
 			$add += 0.1;
-
 
 //			$bounty = $e->getBase('sr4pl_bounty');
 
@@ -61,7 +59,6 @@ final class SR_BadKarma
 		self::addBadKarma($killer, $add);
 	}
 
-
 	/**
 	 * Distribute bad karma to a player. Announce to him too.
 	 * @param SR_Player $player
@@ -77,7 +74,6 @@ final class SR_BadKarma
 		{
 			return true; # nothing to add
 		}
-
 
 		# Get fraction
 		$fraction = SR_PlayerVar::getVal($player, '__SLBADKARMA', 0.00);

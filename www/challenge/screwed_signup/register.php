@@ -7,13 +7,11 @@ if (false === ($chall = WC_Challenge::getByTitle('Screwed Signup'))) {
 }
 $chall->showHeader();
 
-
 require_once('screwed_signup.include');
 if (isset($_POST['register']))
 {
 	screwed_signupRegister($chall);
 }
-
 
 ?>
 <div class="box"><a href="login.php"><?php echo $chall->lang('btn_login'); ?></a></div>

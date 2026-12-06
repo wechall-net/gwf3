@@ -1,7 +1,6 @@
 <?php # PHmaster + drummachina
 
 $lang = array(
-
 	'pt_login' => 'Zaloguj do '.GWF_SITENAME,
 	'title_login' => 'Zaloguj',
 

@@ -43,5 +43,5 @@ final class GWF_Obfuscate
 	{
 		$pos = rand(1, mb_strlen($s)-1);
 		return mb_substr($s, 0, $pos)."\xC2\xAD".mb_substr($s, $pos);
-	}	
+	}
 }

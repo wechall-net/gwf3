@@ -53,7 +53,6 @@ final class PageBuilder_Show extends GWF_Method
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 			$_REQUEST['cmts_id'] = $this->comments->getID();
-
 		}
 
 		# Exec ...
@@ -253,7 +252,6 @@ final class PageBuilder_Show extends GWF_Method
 		}
 		return $back;
 	}
-
 
 	private function onReply(GWF_Page $page)
 	{

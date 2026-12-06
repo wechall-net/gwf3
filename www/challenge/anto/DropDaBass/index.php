@@ -11,7 +11,6 @@ $chall->showHeader();
 
 echo GWF_Box::box($chall->lang('info', array('dropdabass.zip')), $chall->lang('title'));
 
-
 $chall->onCheckSolution();
 formSolutionbox($chall);
 echo $chall->copyrightFooter();

@@ -61,7 +61,6 @@ final class Shadowcleanup
 		}
 
 		$parties->free($result);
-
 	}
 
 	private static function cleanupParty($partyid)

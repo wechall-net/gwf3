@@ -39,7 +39,6 @@ function blightInstall()
 	return $db->queryWrite($query);
 }
 
-
 ##################
 ### VULNERABLE ###
 ##################
@@ -69,7 +68,6 @@ function blightVuln(WC_Challenge $chall, $password, $attempt)
 		$chall->lang('mawekl_blinds_you', array($attempt)) :
 		$chall->lang('mawekl_blinds_you', array($attempt)) ;
 }
-
 
 #####################
 ### Not vuln util ###

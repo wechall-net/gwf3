@@ -29,7 +29,7 @@ final class Register_Form extends GWF_Method
 			'password' => array(GWF_Form::PASSWORD, '', $this->module->lang('th_password'), $this->module->lang('tt_password')),
 		);
 
-		if ($this->module->wantEmailActivation()) { 
+		if ($this->module->wantEmailActivation()) {
 			$data['email'] = array(GWF_Form::STRING, '', $this->module->lang('th_email'), $this->module->lang('tt_email'));
 		}
 
@@ -247,5 +247,4 @@ final class Register_Form extends GWF_Method
 		}
 		return false;
 	}
-
 }

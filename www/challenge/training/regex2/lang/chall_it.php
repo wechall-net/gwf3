@@ -18,6 +18,5 @@ $lang = array(
 	'err_illegal_username' => 'Il nome utente inviato è illegale. Deve avere una lunghezza compresa tra %1$s e %2$s caratteri.',
 
 	'msg_ok' => 'Bentornato sul nostro sito sicuro, %1$s!',
-
 );
 ?>

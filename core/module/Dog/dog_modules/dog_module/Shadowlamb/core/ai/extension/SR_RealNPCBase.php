@@ -27,7 +27,6 @@ abstract class SR_RealNPCBase extends SR_TalkingNPC
 			$message = $key;
 		}
 		return $this->ai_act($chatcmd.' '.$message);
-
 	}
 
 	public function ai_say($key, $args=null)

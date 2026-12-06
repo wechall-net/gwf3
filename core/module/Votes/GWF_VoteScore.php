@@ -160,7 +160,6 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 		return $max == 0 ? 0 : $avg / $max * 100;
 	}
 
-
 	######################
 	### Static Getters ###
 	######################

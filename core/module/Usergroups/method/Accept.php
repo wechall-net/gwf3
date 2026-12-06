@@ -38,7 +38,6 @@ final class Usergroups_Accept extends GWF_Method
 		}
 
 		return $this->module->message('msg_joined', array($group->getName()));
-
 	}
 }
 

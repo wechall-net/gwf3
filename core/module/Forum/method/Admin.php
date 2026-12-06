@@ -90,6 +90,5 @@ final class Forum_Admin extends GWF_Method
 
 	private function onFixCounters()
 	{
-
 	}
 }

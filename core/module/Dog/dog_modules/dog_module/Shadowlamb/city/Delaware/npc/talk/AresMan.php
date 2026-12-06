@@ -19,7 +19,6 @@ final class Delaware_AresMan extends SR_TalkingNPC
 				return $this->rply('default');
 // 				return $this->reply('Come in, come in and upgrade your equipment.');
 		}
-
 	}
 }
 ?>

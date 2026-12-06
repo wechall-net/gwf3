@@ -64,7 +64,6 @@ $lang = array(
 	'msg_auto_folder_moved' => 'Moved %s message(s) to folder %s. The PM(s) have been marked as read.',
 	'msg_auto_folder_done' => 'Auto-Folders done.',
 
-
 	# Titles
 	'ft_create' => 'Write %s a new PM',
 	'ft_preview' => 'Preview',

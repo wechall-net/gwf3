@@ -86,6 +86,5 @@ $lang = array(
 	'btn_cleanup_ut' => 'Ripulisci canzoni senza Tag',
 	'btn_recalc_tags' => 'Ricalcola Tags',
 	'th_actions' => 'Azioni',
-
 );
 ?>

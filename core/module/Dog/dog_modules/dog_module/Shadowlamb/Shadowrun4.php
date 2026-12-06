@@ -352,7 +352,7 @@ final class Shadowrun4
 	 * @return SR_Player
 	 */
 	public static function getPlayerForUser(Dog_User $user, $create=true)
-	{ 
+	{
 		foreach (self::$players as $pid => $player)
 		{
 			$player instanceof SR_Player;
@@ -570,7 +570,6 @@ final class Shadowrun4
 		GWF_File::filewalker($dir.'city', false, array(__CLASS__, 'initCityBase'), false, NULL);
 	}
 
-
 	public static function initCityBase($entry, $fullpath, $cityname)
 	{
 		# Already inited
@@ -600,7 +599,7 @@ final class Shadowrun4
 			$fullpath = self::getShadowDir().'city/'.$city->getName().'/npc';
 			if (Common::isDir($fullpath))
 			{
-				GWF_File::filewalker($fullpath, array($city, 'initNPCS'));				
+				GWF_File::filewalker($fullpath, array($city, 'initNPCS'));
 			}
 		}
 	}
@@ -644,10 +643,8 @@ final class Shadowrun4
 					$party->setTimestamp(time()+GWF_Time::ONE_MONTH);
 				}
 			}
-
 		}
 	}
-
 
 	public static function initCityLocations()
 	{
@@ -657,7 +654,7 @@ final class Shadowrun4
 			$fullpath = self::getShadowDir().'city/'.$city->getName().'/location';
 			if (Common::isDir($fullpath))
 			{
-				GWF_File::filewalker($fullpath, array($city, 'initLocations'));				
+				GWF_File::filewalker($fullpath, array($city, 'initLocations'));
 			}
 		}
 		self::validateCityLocations();
@@ -680,7 +677,7 @@ final class Shadowrun4
 			$fullpath = self::getShadowDir().'city/'.$city->getName().'/quest';
 			if (Common::isDir($fullpath))
 			{
-				GWF_File::filewalker($fullpath, array($city, 'initQuests'));				
+				GWF_File::filewalker($fullpath, array($city, 'initQuests'));
 			}
 		}
 	}

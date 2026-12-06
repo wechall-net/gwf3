@@ -239,7 +239,7 @@ final class GWF_IP6
 	 */
 	public static function forwarder()
 	{
-		if (isset($_SERVER['HTTP_VIA'])) { 
+		if (isset($_SERVER['HTTP_VIA'])) {
 			return 'VIA '.$_SERVER['HTTP_VIA'];
 		}
 		elseif (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
@@ -339,7 +339,7 @@ final class GWF_IP6
 			$back *= 256;
 			$back += intval($a);
 		}
-		return $back;		
+		return $back;
 	}
 
 	public static function ip6ToInt32($ip)
@@ -419,11 +419,9 @@ final class GWF_IP6
 	{
 		$ip = '';
 		for ($i = 0; $i < 4; $i++) {
-
 			$current = bcmod($int, 256);
 			$int /= 256;
 			$ip = ".$current".$ip;
-
 		}
 		return substr($ip, 1);
 	}
@@ -475,7 +473,6 @@ final class GWF_IP6
 	}
 }
 
-
 # PHP5.1 fix #
 if (!function_exists('inet_pton'))
 {
@@ -497,5 +494,4 @@ if (!function_exists('inet_pton'))
 		return false;
 	}
 }
-
 

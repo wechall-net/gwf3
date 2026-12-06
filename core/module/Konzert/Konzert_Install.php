@@ -17,7 +17,6 @@ final class Konzert_Install
 		}
 
 		$defaults = array(
-
 			array(
 				"20111112", # date
 				"2000", # time
@@ -96,7 +95,7 @@ final class Konzert_Install
 				"<span class=\"red\">Exklusiv-Event</span>",
 				"Tegernsee",
 				"Hotel &amp; Spa<br/>Das Tegernsee",
-				"", # tickets 
+				"", # tickets
 			),
 			array(
 				"20120519",
@@ -104,7 +103,7 @@ final class Konzert_Install
 				"<span class=\"red\">Exklusiv-Event</span>",
 				"Tegernsee",
 				"Hotel &amp; Spa<br/>Das Tegernsee",
-				"", # tickets 
+				"", # tickets
 			),
 
 //			array(

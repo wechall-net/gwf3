@@ -121,7 +121,6 @@ final class Links_Overview extends GWF_Method
 		$this->add_link_text = GWF_LinksValidator::mayAddLink($this->module, $this->user);
 		$this->hrefAdd = $this->add_link_text === false ? $this->module->getMethodURL('Add', '&tag='.$this->tag) : false;
 
-
 //		$this->newLinks = $links->select("(($perm_query) AND ($unread_query) AND ($mod_query) AND ($member_query) AND ($tag_query))", 'link_date ASC');
 
 		return false;

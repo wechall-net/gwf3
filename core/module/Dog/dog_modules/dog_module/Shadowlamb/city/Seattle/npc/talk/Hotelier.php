@@ -140,6 +140,5 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 		}
 		return false;
 	}
-
 }
 ?>

@@ -61,7 +61,6 @@ final class GWF_CSRF
 		}
 	}
 
-
 	/**
 	 * Validate token.
 	 * @return $userdata

@@ -23,7 +23,6 @@ final class Quest_Chicago_Uni6 extends Quest_Delaware_Exams5
 		$need = $this->getNeededAmount();
 		$have = $this->giveQuesties($player, $npc, 'Auris', $have_before, $need);
 
-
 		if ($have > $have_before)
 		{
 			$npc->reply('Thank you a lot, chummer.');

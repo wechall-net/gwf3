@@ -13,7 +13,6 @@ echo sprintf('<input type="text" id="wc_stat_user1" name="wc_stat_user1" value="
 echo ' vs. '.PHP_EOL;
 echo sprintf('<input type="text" id="wc_stat_user2" name="wc_stat_user2" value="%s" />', $name2).PHP_EOL;
 
-
 wcstatsSitegroup($tVars['sites']['high'], $tLang->lang('stat_high'));
 wcstatsSitegroup($tVars['sites']['med'], $tLang->lang('stat_med'));
 wcstatsSitegroup($tVars['sites']['low'], $tLang->lang('stat_low'));
@@ -36,7 +35,6 @@ function wcstatsSitegroup(array &$sites, $text)
 	}
 	echo '</div>';
 }
-
 
 //echo $tVars['select_month'];
 

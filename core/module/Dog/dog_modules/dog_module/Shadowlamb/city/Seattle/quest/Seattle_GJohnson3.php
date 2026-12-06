@@ -56,7 +56,6 @@ final class Quest_Seattle_GJohnson3 extends SR_Quest
 		$player->giveItems(array(SR_Item::createByName('RenrakuPackage')), 'Mr.Johnson');
 	}
 
-
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)
@@ -82,6 +81,5 @@ final class Quest_Seattle_GJohnson3 extends SR_Quest
 		}
 		return true;
 	}
-
 }
 ?>

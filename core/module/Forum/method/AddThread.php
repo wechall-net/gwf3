@@ -7,7 +7,6 @@ final class Forum_AddThread extends GWF_Method
 	 */
 	private $board = false;
 
-
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^forum/add/thread/([0-9]+)/[^/]+$ index.php?mo=Forum&me=AddThread&bid=$1'.PHP_EOL;

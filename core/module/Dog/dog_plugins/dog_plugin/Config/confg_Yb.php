@@ -45,7 +45,6 @@ elseif ($argc === 2)
 	{
 		Dog::rply('err_unk_var');
 	}
-
 }
 elseif ($argc === 3)
 {

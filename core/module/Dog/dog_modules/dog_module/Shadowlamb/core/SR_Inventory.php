@@ -1,7 +1,6 @@
 <?php
 class SR_Inventory
 {
-
 	######################
 	### Private fields ###
 	######################
@@ -12,8 +11,6 @@ class SR_Inventory
 	private $inventory;
 	private $cached_grouped = null;
 	private $change_handlers = array();
-
-
 
 	######################
 	### Initialisation ###
@@ -52,8 +49,6 @@ class SR_Inventory
 		$this->inventory = &$inv;
 	}
 
-
-
 	##############
 	### Events ###
 	##############
@@ -70,8 +65,6 @@ class SR_Inventory
 	{
 		$this->change_handlers[] = $handler;
 	}
-
-
 
 	######################
 	### Cached Grouped ###
@@ -183,8 +176,6 @@ class SR_Inventory
 		$this->cached_grouped = &$new_grouped;
 	}
 
-
-
 	##########################
 	### Access to interals ###
 	##########################
@@ -199,8 +190,6 @@ class SR_Inventory
 		$this->cacheGroupedItems(); // make sure it's available
 		return $this->cached_grouped;
 	}
-
-
 
 	########################
 	### Inventory access ###
@@ -315,7 +304,6 @@ class SR_Inventory
 		{
 			return array_slice($this->cached_grouped, $start, $end-$start); // deep copy
 		} else {
-
 			$result = array();
 			$num_items = 0;
 			$index = 0;
@@ -337,7 +325,6 @@ class SR_Inventory
 			}
 
 			return $result;
-
 		}
 	}
 
@@ -421,7 +408,6 @@ class SR_Inventory
 
 		return $items;
 	}
-
 
 	public function getItemByName($name, $requesting_player, $check_base_name=true)
 	{
@@ -560,8 +546,6 @@ class SR_Inventory
 		return $cnt;
 	}
 
-
-
 	##############################
 	### Inventory modification ###
 	##############################
@@ -689,7 +673,6 @@ class SR_Inventory
 			$item_name2 = $tmp;
 		}
 
-
 		# Do the swap
 		#
 		# Note that initial situtation could be (with item:microtime):
@@ -710,16 +693,13 @@ class SR_Inventory
 		{
 			if ($current_index == $index1)
 			{
-
 				# simply put $item2 in place of $item1
 				$new_inv[$item2->getID()] = $item2;
 				$last_microtime = $item1->getMicrotime();
 				$item2->saveMicrotime($last_microtime);
-
 			}
 			else if ($current_index == $index2)
 			{
-
 				# make sure microtimes of $items_to_move are after $item2 in $new_inv
 				$old_microtime = $item1->getMicrotime();
 				$new_microtime = $old_item2_microtime;
@@ -739,15 +719,12 @@ class SR_Inventory
 
 				# make sure items after these have proper microtimes
 				$update_microtime = true;
-
 			}
 			else
 			{
-
 				if ($index1 < $current_index && $current_index < $index2 && $item->getItemName() === $item_name1) # item like $item1 that needs to be moved
 				{
 					$items_to_move[] = $item;
-
 				} else { # normal item; add and possibly update microtime
 					$new_inv[$id] = $item;
 					if ($update_microtime)
@@ -762,7 +739,6 @@ class SR_Inventory
 					}
 					$last_microtime = $item->getMicrotime();
 				}
-
 			} // if
 
 			$current_index++;

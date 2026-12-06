@@ -20,6 +20,5 @@ final class Item_ScorpionClaws extends SR_NinjaWeapon
 			'max_dmg' => 16.0,
 		);
 	}
-
 }
 ?>

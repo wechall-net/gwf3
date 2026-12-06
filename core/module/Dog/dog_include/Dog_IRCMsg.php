@@ -152,7 +152,7 @@ final class Dog_IRCMsg
 
 				$mode_arr = array('0');
 				foreach (array($bold => '1', $italic => '3', $underlined => '4', $reversed => '7', $color => $colors) as $k => $v) {
-					if ($mode & $k && $v !== '') {						
+					if ($mode & $k && $v !== '') {
 						array_push($mode_arr, $v);
 					}
 				}
@@ -174,7 +174,7 @@ final class Dog_IRCMsg
 		return "\x1b[2m{$s}\x1b[0m";
 	}
 
-	public function toConsoleString($fancy) {		
+	public function toConsoleString($fancy) {
 		if (in_array(strtolower($this->getCommand()), array('privmsg', 'notice')) && $this->getArgc() > 1) {
 			$from = $this->getFrom();
 			$target = $this->getArg(0);

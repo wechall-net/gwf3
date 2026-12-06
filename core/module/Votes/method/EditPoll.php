@@ -84,7 +84,5 @@ final class Votes_EditPoll extends GWF_Method
 
 		return $this->module->message('msg_poll_edit');
 	}
-
-
 }
 ?>

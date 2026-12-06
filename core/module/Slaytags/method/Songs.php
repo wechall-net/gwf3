@@ -30,8 +30,6 @@ final class Slaytags_Songs extends GWF_Method
 
 		$where = "";
 
-
-
 		$nItems = $table->selectVar('COUNT(ss_id)', $where, '', $joins);
 		$nPages = GWF_PageMenu::getPagecount(self::IPP, $nItems);
 		$page = Common::clamp(Common::getGetInt('page'), 1, $nPages);

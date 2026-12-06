@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	'unknown' => 'Unknown',
 
 	# German ISP's

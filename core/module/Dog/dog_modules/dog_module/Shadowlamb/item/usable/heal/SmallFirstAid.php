@@ -31,6 +31,5 @@ final class Item_SmallFirstAid extends SR_HealItem
 		$this->announceUsage($player, $target, $msg);
 		return true;
 	}
-
 }
 ?>

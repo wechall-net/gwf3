@@ -38,8 +38,6 @@ final class Delaware_LibGnome extends SR_TalkingNPC
 				$player->giveKnowledge('words', 'Alchemy');
 				return true;
 
-
-
 			case 'hire':
 			case 'gizmore':
 			case 'seattle':

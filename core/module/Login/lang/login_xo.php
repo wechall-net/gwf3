@@ -2,7 +2,6 @@
 # By Lazer :)
 define('GWF_JP_SITENAME', '競争します');
 $lang = array(
-
 	'pt_login' => 'ログオン'.GWF_JP_SITENAME,
 	'title_login' => '',
 

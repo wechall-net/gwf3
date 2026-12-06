@@ -998,7 +998,7 @@ class SR_Player extends GDO
 // 			echo sprintf("Player gets malus of %.02f%%\n", $perc*100);
 			$perc = 1 - $perc;
 			$this->sr4_data_modified['attack'] = round($this->sr4_data_modified['attack'] * $perc, 1); 
-			$this->sr4_data_modified['defense'] = round($this->sr4_data_modified['defense'] * $perc, 1); 
+			$this->sr4_data_modified['defense'] = round($this->sr4_data_modified['defense'] * $perc, 1);
 		}
 	}
 
@@ -2135,7 +2135,6 @@ class SR_Player extends GDO
 			$this->modify();
 		}
 		return true;
-
 	}
 
 	public function deleteFromInventory(SR_Item $item, $modify=true)
@@ -2242,7 +2241,6 @@ class SR_Player extends GDO
 	{
 		return $this->sr4_bank->getItemsByItemName($itemname, $max);
 	}
-
 
 	public function removeFromBank(SR_Item $item)
 	{
@@ -2465,7 +2463,7 @@ class SR_Player extends GDO
 			return false;
 		}
 		if (false === ($this->alterField('xp_total', $xp))) {
-			return false; 
+			return false;
 		}
 		if (false === ($this->alterField('xp_level', $xp))) {
 			return false;
@@ -2841,7 +2839,7 @@ class SR_Player extends GDO
 
 	public function getCritPermille()
 	{
-		return Common::clamp(28 + $this->get('sharpshooter') * 7);		
+		return Common::clamp(28 + $this->get('sharpshooter') * 7);
 	}
 
 	public function iExecAnyway()

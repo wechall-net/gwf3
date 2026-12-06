@@ -63,7 +63,6 @@ final class NySoft_Stolemeyer extends SR_TalkingNPC
 		return true;
 	}
 
-
 	##############
 	### Fight! ###
 	##############

@@ -36,7 +36,6 @@ $href3p = 'https://github.com/wechall-net/gwf3/tree/d47a151d5f9fb0c2f890fafccf67
 echo '<a name="join_7"></a>'.PHP_EOL;
 echo GWF_Box::box($l->lang('join_7b', array($url_7_1, $hidden_7_1, $code_7_1, $url_7_2, $hidden_7_2, $code_7_2, $href3p)), '7) '.$l->lang('join_7t'));
 
-
 echo GWF_Button::wrapStart();
 echo GWF_Button::generic($l->lang('btn_join'), GWF_WEB_ROOT.'join_us');
 echo GWF_Button::generic($l->lang('btn_join_war'), GWF_WEB_ROOT.'index.php?mo=WeChall&me=JoinUs&section=warbox');

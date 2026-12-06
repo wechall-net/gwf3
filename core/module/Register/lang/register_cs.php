@@ -15,7 +15,6 @@ $lang = array(
 
 	'btn_register' => 'Registrovat',
 
-
 	'err_register' => 'Během registračního procesu došlo k chybě.',
 	'err_name_invalid' => 'Vybrané uživatelské jméno je neplatné.',
 	'err_name_taken' => 'Uživatelské jméno je již používáno.',

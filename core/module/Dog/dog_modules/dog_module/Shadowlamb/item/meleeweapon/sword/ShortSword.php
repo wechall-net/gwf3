@@ -14,6 +14,5 @@ final class Item_ShortSword extends SR_Sword
 			'max_dmg' => 8.0,
 		);
 	}
-
 }
 ?>

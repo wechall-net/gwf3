@@ -114,5 +114,4 @@ Happy Challenging!", $user->displayUsername(), $link);
         $mail->setBody($body);
         $mail->sendToUser($user);
     }
-
 }

@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	'title' => '2021 Christmas Friday',
 	'info' =>
 	    'The christmas sales are going up, and we have won a special customer.<br/>'.PHP_EOL.

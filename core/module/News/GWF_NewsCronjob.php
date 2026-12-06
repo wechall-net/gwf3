@@ -42,7 +42,6 @@ final class GWF_NewsCronjob extends GWF_Cronjob
 		$micros = $module->cfgSleepMillis() * 1000;
 //		$newsletter = GDO::table('GWF_Newsletter');
 
-
 		$db = gdo_db();
 		$nlt = GWF_TABLE_PREFIX.'newsletter';
 		$query = "SELECT * FROM $nlt";
@@ -51,7 +50,6 @@ final class GWF_NewsCronjob extends GWF_Cronjob
 		}
 
 //		self::log('Sender email is: '.$sender_mail);
-
 
 //		$recs = $newsletter->selectAll();
 //		$recs = $newsletter->queryAll();

@@ -8,7 +8,7 @@
 <?php 
 $i = 0;
 foreach ($tVars['thanks'] as $t)
-{ 
+{
 	$href = $t->getShowHREF();
 	echo sprintf('<a href="%s">%s<br/>%s</a>', $href, $t->displayCat(), $t->display('thx_businame'));
 }

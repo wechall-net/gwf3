@@ -30,6 +30,5 @@ final class Chicago_Ares extends SR_Store
 			array('CombatHelmet', 100.0, 25000),
 		);
 	}
-
 }
 ?>

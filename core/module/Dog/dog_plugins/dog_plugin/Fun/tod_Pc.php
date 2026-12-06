@@ -12,7 +12,6 @@ $lang = array(
 	),
 );
 
-
 $plug = Dog::getPlugin();
 $serv = Dog::getServer();
 $chan = Dog::getChannel();

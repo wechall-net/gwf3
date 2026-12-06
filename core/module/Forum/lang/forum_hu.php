@@ -34,7 +34,6 @@ $lang = array(
 	'err_votes_off' => 'A poszt szavazás jelenleg nem elérhető.',
 	'err_better_edit' => 'Kérlek szerkeszd a posztodat és ne posztolj duplán. Átkapcsolhatod a &quot;Jelöld-olvasatlannak&quot; kapcsolót abban az esetben ha jelentős változtatást végzel.<br/><a href="%s">Kattints ide hogy visszatérj a thread-hez.</a>.',
 
-
 	# Messages
 	'msg_posted' => 'Az üzeneted el lett küldve.<br/><a href="%s">Kattints ide, hogy megnézd mit küldtél.</a>.',
 	'msg_posted_mod' => 'Az üzeneted el lett küldve, de valaki átnézi mielőtt publikálnánk.<br/><a href="%s">Kattints ide hogy visszatérj a fórumhoz.</a>.',

@@ -40,6 +40,5 @@ final class WC_HistorySite extends GDO
 
 		return $entry->insert();
 	}
-
 }
 ?>

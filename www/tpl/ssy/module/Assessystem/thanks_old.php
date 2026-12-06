@@ -3,7 +3,7 @@
 <?php 
 $i = 0;
 foreach ($tVars['thanks'] as $t)
-{ 
+{
 	$i++;
 	$href = sprintf('/wir_danken/%d/%s', $i, $t);
 	$text = $t;
@@ -17,7 +17,7 @@ foreach ($tVars['thanks'] as $t)
 	<?php 
 		$i = 0;
 			foreach ($tVars['thanks'] as $t)
-			{ 
+			{
 				$i++;
 				$href = sprintf('/wir_danken/%d/%s', $i, $t);
 				$text = $t;
@@ -35,7 +35,7 @@ foreach ($tVars['thanks'] as $t)
 			<?php 
 			$i = 0;
 			foreach ($tVars['thanks'] as $t)
-			{ 
+			{
 				$i++;
 				$href = sprintf('/wir_danken/%d/%s', $i, $t);
 				$text = $t;

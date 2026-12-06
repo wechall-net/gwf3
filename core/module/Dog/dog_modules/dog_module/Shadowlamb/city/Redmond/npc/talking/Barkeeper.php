@@ -91,7 +91,6 @@ final class Redmond_Barkeeper extends SR_TalkingNPC
 				}
 				break;
 		}
-
 	}
 }
 ?>

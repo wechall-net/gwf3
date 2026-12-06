@@ -9,7 +9,7 @@ final class DOGMOD_AutoJoin extends Dog_Module
 	public function getOptions()
 	{
 		return array(
-			'kickjoin' => 'c,s,b,0', # channel staff boolean false, 
+			'kickjoin' => 'c,s,b,0', # channel staff boolean false,
 		);
 	}
 

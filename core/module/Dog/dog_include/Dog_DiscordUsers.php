@@ -37,5 +37,4 @@ final class Dog_DiscordUsers extends GDO
             return $entry['du_guid'];
         }
     }
-
 }

@@ -13,6 +13,5 @@ $lang = array(
 	'err_too_slow' => 'You were too slow. You have only %1$s seconds.',
 	'err_no_question' => 'There has been no question asked.',
 	'correctmsg' => 'Correct would have been &quot;%1$s&quot;',
-
 );
 ?>

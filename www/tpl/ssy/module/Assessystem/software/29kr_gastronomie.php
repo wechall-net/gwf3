@@ -1,6 +1,6 @@
 <?php
 $html = 
-	sprintf('%s<br/>%s<br/><ul><li>%s</li><li>%s</li><li>%s</li></ul>', 
+	sprintf('%s<br/>%s<br/><ul><li>%s</li><li>%s</li><li>%s</li></ul>',
 		$tLang->lang('soft_3_info'),
 		$tLang->lang('soft_3_infoH'),
 		$tLang->lang('soft_3_info1'),

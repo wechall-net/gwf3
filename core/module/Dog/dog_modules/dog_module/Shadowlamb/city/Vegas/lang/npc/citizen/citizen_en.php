@@ -14,6 +14,5 @@ $lang = array(
 	'two_hirelings' => 'You already have a hireling. So I say no anway.',
 	'not_skilled' => 'You don´t look very skilled. I better follow my own way.',
 	'lets_go' => 'Ok, let´s go!',
-
 );
 ?>

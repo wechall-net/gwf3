@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	'pt_login' => 'Kirjaudu sisään kohteeseen '.GWF_SITENAME,
 	'title_login' => 'Kirjaudu sisään',
 

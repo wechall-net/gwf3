@@ -33,8 +33,8 @@ if ($actions)
 		if ($t->hasPoll()) {
 			if (false !== ($mod_votes = GWF_Module::loadModuleDB('Votes'))) {
 				$mod_votes->onInclude();
-				$buttons .= $t->getPoll()->showResults();	
-			}			
+				$buttons .= $t->getPoll()->showResults();
+			}
 		}
 //	}
 
@@ -64,7 +64,6 @@ foreach ($tVars['posts'] as $post)
 	include 'show_post.php';
 }
 echo '</div>'.PHP_EOL;
-
 
 if ($actions)
 {

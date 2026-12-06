@@ -18,7 +18,6 @@ $chall->onCheckSolution();
 # Mission
 htmlTitleBox($chall->lang('title'), $chall->lang('info', array('solution.php', 'code.php?src=code.php&amp;mode=hl')));
 
-
 echo '<div class="box box_c">';
 # Link 1
 $href = "code.php?src=test.php&amp;hl[0]=nice&amp;hl[1]=text&amp;mode=hl";

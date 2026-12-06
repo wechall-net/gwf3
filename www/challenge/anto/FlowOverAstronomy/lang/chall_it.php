@@ -19,6 +19,5 @@ $lang = array(
 
 	'params' => 'Parametri',
 	'equation' => 'Equazione',
-
 );
 ?>

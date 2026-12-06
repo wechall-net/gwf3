@@ -47,6 +47,5 @@ final class Vegas_Troll extends SR_NPC
 // 	{
 // 		return array();
 // 	}
-
 }
 ?>

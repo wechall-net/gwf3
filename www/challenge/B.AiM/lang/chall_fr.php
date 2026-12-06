@@ -10,7 +10,6 @@ $lang = array(
 		'Bonne chance!'.PHP_EOL.
 		'<!--Translation by grimmjowbo -->'.PHP_EOL,
 
-
 	'form_title' => 'Mark a user as solved',
 	'err_password' => 'The uber-secret-password is invalid',
 	'info_unlock' => 'To mark users as a solver, please <a href="%s">click here</a>.',

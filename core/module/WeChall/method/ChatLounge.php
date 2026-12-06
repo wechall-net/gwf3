@@ -14,7 +14,6 @@ final class WeChall_ChatLounge extends GWF_Method
         GWF_Website::setMetaTags('WeChall, Contact, Chat, IRC, Web-IRC, Webchat');
         $filename = 'chat_lounge.php';
         $tVars = array(
-
         );
         return $this->module->templatePHP($filename, $tVars);
     }

@@ -5,7 +5,7 @@
 final class WCSite_TT1 extends WC_Site
 {
 	public function parseStats($result)
-	{		
+	{
 		$data = explode(":", $result);
 		if (count($data) !== 5) {
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));

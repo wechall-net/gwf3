@@ -109,7 +109,6 @@ return;
 $which = Common::getGet('which', '0');
 echo '<div class="gwf_buttons_outer gwf_buttons">'.PHP_EOL;
 
-
 $btn_boxes = count($boxes) === 0 ? '' : WC_HTML::button('btn_warboxes', $SITE->hrefWarboxes());
 
 switch(Common::getGetString('me'))
@@ -157,7 +156,6 @@ echo '</div>'.PHP_EOL;
 # Output 1 select
 function wcSiteQJSel($text, $sites, $mode, $nqj)
 {
-
 	echo '<select name="quickjumps['.$nqj.']" onchange="wcSiteQuickqump(this, \''.$mode.'\', 1);">'.PHP_EOL;
 	echo '<option value="0">'.$text.'</option>';
 

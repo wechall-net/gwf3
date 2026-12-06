@@ -60,7 +60,6 @@ elseif (isset($_POST['mybutton']))
 	{
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_wrong', array($attempt)));
 	}
-
 }
 elseif (isset($_POST['inject']))
 {
@@ -69,7 +68,6 @@ elseif (isset($_POST['inject']))
 
 	$attempt = blightAttemp()+1;
 	$success = blightVuln($chall, $password, $attempt);
-
 
 	echo GWF_HTML::message(GWF_PAGE_TITLE, $success);
 

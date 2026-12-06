@@ -9,7 +9,6 @@ final class Shadowshout
 	const MAX_DELAY = 600;
 	const MIN_DELAY = 5;
 
-
 	/**
 	 * Send a message to all shadowlamb main channels.
 	 * @param unknown_type $message

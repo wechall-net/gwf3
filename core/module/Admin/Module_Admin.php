@@ -79,7 +79,6 @@ final class Module_Admin extends GWF_Module
 		GWF_Session::set(self::LOGIN_AS_SESS, 1);
 	}
 
-
 	#######################
 	### Get All Modules ###
 	#######################

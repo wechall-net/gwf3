@@ -196,7 +196,7 @@ abstract class SR_SearchRoom extends SR_Tower
 
 		$this->onCrackLockFailed($player);
 
-		return false;; 
+		return false;;
 	}
 
 	private function onCrackLock(SR_Player $player, SR_Player $member)

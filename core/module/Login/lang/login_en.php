@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	'pt_login' => 'Login to '.GWF_SITENAME,
 	'title_login' => 'Login',
 

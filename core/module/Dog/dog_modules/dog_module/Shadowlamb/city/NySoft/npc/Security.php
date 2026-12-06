@@ -46,6 +46,5 @@ final class NySoft_Security extends SR_NPC
 // 		}
 // 		return array();
 // 	}
-
 }
 ?>

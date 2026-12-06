@@ -11,7 +11,7 @@
 	<div id="ssy_main"<?php echo $faux; ?>>
 		%PAGE%
 		<?php if (SSYHTML::$wantFooter) {
-			echo '<div id="ssy_footersp"></div>'; 
+			echo '<div id="ssy_footersp"></div>';
 		}?>
 	</div>
 	<div class="cl"></div>

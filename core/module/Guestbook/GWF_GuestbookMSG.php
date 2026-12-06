@@ -96,9 +96,8 @@ final class GWF_GuestbookMSG extends GDO
 		}
 		else
 		{
-			return ''; 
+			return '';
 		}
-
 	}
 	public function displayURL() { $url = $this->getVar('gbm_url'); return GWF_HTML::anchor($url, $url); }
 	public function displayMessage() { return GWF_Message::display($this->getVar('gbm_message')); }
@@ -151,7 +150,6 @@ final class GWF_GuestbookMSG extends GDO
 	{
 		return GWF_WEB_ROOT.'index.php?mo=Guestbook&me=Moderate&gbid='.$this->getVar('gbm_gbid').'&gbmid='.$this->getVar('gbm_id').'&edit_entry=yes';
 	}
-
 }
 
 ?>

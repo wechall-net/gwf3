@@ -42,7 +42,6 @@ final class Item_FragGrenade extends SR_Grenade
 				continue;
 			}
 		}
-
 	}
 }
 ?>

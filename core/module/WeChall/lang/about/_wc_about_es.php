@@ -24,7 +24,6 @@ $lang = array(
 			'<p>Bueno, tenía este servidor en un datacenter sin hacer mucho... :)</p>'.
 			'<p>Y justo como muchas personas, pensaba acerca de crear un sitio con estadísticas de sitios de retos de forma cruzada.</p>'.
 			'<p>Espero que podamos llegar a más personas para que puedan disfrutar de los sitios de retos, y proveer un punto de partida para descrubrir otros sitios diferentes a los que ya juega.</p>',
-
 	),
 );
 ?>

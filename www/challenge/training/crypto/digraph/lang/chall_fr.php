@@ -11,6 +11,5 @@ $lang = array(
 	# ASCII only (obvious)
 	'plaintext' => 
 		'Felicitations. Vous avez dechiffre ce message avec succes. Ce ne fut pas trop difficile finallement? Bien jouer, bon travail. Entrer ce mot clef comme solution: %1$s.',
-
 );
 ?>           

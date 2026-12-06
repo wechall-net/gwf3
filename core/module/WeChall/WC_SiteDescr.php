@@ -108,6 +108,5 @@ final class WC_SiteDescr extends GDO
 		}
 		return $table->affectedRows() === 1;
 	}
-
 }
 ?>

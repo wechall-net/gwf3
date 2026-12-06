@@ -15,6 +15,5 @@ final class Item_SpikedClub extends SR_MeleeWeapon
 			'max_dmg' => 12.0,
 		);
 	}
-
 }
 ?>

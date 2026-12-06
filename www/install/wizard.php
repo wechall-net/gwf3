@@ -47,7 +47,6 @@ else # Or autoconfig
 	GWF_AutoConfig::configure();
 }
 
-
 ######################
 ### Security check ###
 ######################

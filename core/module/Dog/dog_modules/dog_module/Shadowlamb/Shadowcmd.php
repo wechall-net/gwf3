@@ -308,7 +308,7 @@ class Shadowcmd
 				|| (in_array($cmd, self::$NON_BOLD, true) === true)
 			)
 			{
-				return $cmd; 
+				return $cmd;
 			}
 			# Default actions do not bold either.
 			foreach (self::$CMDS as $action => $cmds)

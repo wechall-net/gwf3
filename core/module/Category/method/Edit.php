@@ -155,7 +155,6 @@ final class Category_Edit extends GWF_Method
 		return false;
 	}
 
-
 	public function onEdit(GWF_Category $cat)
 	{
 		$keyOld = $cat->getKey();
@@ -172,7 +171,6 @@ final class Category_Edit extends GWF_Method
 		$back = '';
 		if (0 !== ($langid = (int)Common::getPost('langid', 0)))
 		{
-
 			$trans = Common::getPost('newtrans');
 			if (false === $cat->saveTranslation($langid, $trans)) {
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));

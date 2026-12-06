@@ -59,7 +59,6 @@ foreach ($tVars['data'] as $key => $data)
 
 		default:
 			GWF3::logDie(sprintf('Your '.__FILE__.' is missing datatype %d', $data[0]));
-
 	}
 	echo '</td>';
 }

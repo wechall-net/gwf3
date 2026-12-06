@@ -1,7 +1,6 @@
 <?php # PHmaster + drummachina
 
 $lang = array(
-
 	'msg_sent_mail' => 'Wysłaliśmy e-maila do %s. Prosimy zastosować się do instrukcji zawartych w wysłanej wiadomości.',
 	'err_not_found' => 'Nie znaleziono takiego użytkownika. Wpisz Swój adres e-mail lub nazwę Swojego konta.',
 	'err_not_same_user' => 'Nie znaleziono takiego użytkownika. Wpisz Swój adres e-mail lub nazwę Swojego konta.', 

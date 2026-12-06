@@ -27,12 +27,10 @@ final class Profile_LinkSite extends GWF_Method
 
 	private function getForm()
 	{
-
 	}
 
 	private function templateLink()
 	{
-
 	}
 }
 ?>

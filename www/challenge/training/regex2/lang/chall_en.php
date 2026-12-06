@@ -18,7 +18,5 @@ $lang = array(
 	'err_illegal_username' => 'Your submitted username is illegal. It has to be between %1$s and %2$s characters in length.',
 
 	'msg_ok' => 'Welcome back to our secure site, %1$s!',
-
-
 );
 ?>

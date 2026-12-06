@@ -32,7 +32,6 @@ function traditionalLoop(int $n)
 
 	# below16:
 
-
 	# MOV EAX, EDX
 	# RET
 	return $sum;
@@ -40,7 +39,6 @@ function traditionalLoop(int $n)
 
 echo traditionalLoop(0x80_00_00_00); # X: 5s
                                      # G: 9s
-
 
 function traditionalMemcmp(string $a, string $b)
 {

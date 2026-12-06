@@ -24,9 +24,7 @@ final class Guestbook_EditGB extends GWF_Method
 
 	public function templateModerate()
 	{
-
 	}
-
 }
 
 ?>

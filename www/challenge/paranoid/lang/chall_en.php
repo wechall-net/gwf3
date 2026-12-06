@@ -11,6 +11,5 @@ $lang = array(
 		'<b>O</b>r may<i>b</i>e I am just testing my website framework.<br/>'.PHP_EOL.
 		'<b>N</b>evermind, I hope you enjoy this challen<i>ge</i>.<br/>'.PHP_EOL.
 		'<b>G</b>ood Luck<br/>'.PHP_EOL,
-
 );
 ?>

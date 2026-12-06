@@ -25,7 +25,6 @@ $lang = array(
     'mt_crank' => 'WeChall, Clasificación por país, %s, %s Clasificación',
     'md_crank' => 'Una tabla de los mejores hackers en %s.',
 
-
     'solved_by_title' => '<a href="%s">%s</a> Héroes',
     'solved_by_text' => 'Todas las personas que han resuelto %s, ordenado por fecha de resolución.',
     'newsrow_linkt' => 'Cuentas vinculadas hoy',
@@ -204,7 +203,6 @@ $lang = array(
     # Footer
     'footer_1' => '©2008 - %s por WeChall.net; <a href="%s">Todo el código</a> está bajo los términos de la <a href="'.GWF_WEB_ROOT.'wechall_license">Licencia pública WeChall</a>; Puedes <a href="'.GWF_WEB_ROOT.'contact">contactar con nosotros aquí</a>.',
     'footer_2' => '%s usuarios estaban en línea el %s<br/>%s páginas han sido mostradas hasta ahora',
-
 
     # Register
     'register_tos' => 'Al registrarte en WeChall.net estás de acuerdo con nuestra <a href="%s">licencia y términos de uso</a>.',
@@ -428,7 +426,6 @@ $lang = array(
     'chall_help_desc' => 'Ayuda para el reto %s',
     'chall_solution_desc' => 'Soluciones para el reto %s',
 
-
     # EMail on Link Site
     'mail_link_subj' => GWF_SITENAME.': Cuenta vinculada a %s',
     'mail_link_body' =>
@@ -459,8 +456,6 @@ $lang = array(
     'cfg_wc_jpgraph' => 'Directorio de inclusión de JPGraph',
     'cfg_wc_lpt' => 'Tiempo de últimos jugadores',
     'cfg_wc_sitemas_dur' => 'Duración de noticias para maestros de sitios',
-
-
 
     'pt_sitefav' => 'Tus sitios favoritos',
     'pi_sitefav' => 'Aquí puedes seleccionar tus sitios favoritos, que aparecerán como un salto rápido en la cabecera, y también en tu perfil.',

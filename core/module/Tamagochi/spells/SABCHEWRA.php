@@ -28,5 +28,4 @@ class SABRECHEWRA extends TGC_Spell
 	{
 		$this->executeDefaultCast();
 	}
-
 }

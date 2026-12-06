@@ -25,7 +25,6 @@ final class News_Feed extends GWF_Method
 	{
 		header("Content-Type: application/xml; charset=UTF-8");
 
-
 		$items = $this->getItems($lang);
 
 		if (count($items) > 0)
@@ -76,7 +75,7 @@ final class News_Feed extends GWF_Method
 			);
 		}
 
-		return $back;	
+		return $back;
 	}
 }
 ?>

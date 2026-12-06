@@ -52,8 +52,6 @@ final class Forum_Subscribe extends GWF_Method
 		if (Common::getGet('unsub') !== false) {
 			return $this->onUnSubscribe();
 		}
-
-
 	}
 
 	private function sanitize()

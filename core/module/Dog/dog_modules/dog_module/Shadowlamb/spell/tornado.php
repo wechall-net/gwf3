@@ -14,8 +14,6 @@ final class Spell_tornado extends SR_OffensiveSpell
 
 	public function cast(SR_Player $player, SR_Player $target, $level, $hits, SR_Player $potion_player)
 	{
-
-	}	
-
+	}
 }
 ?>

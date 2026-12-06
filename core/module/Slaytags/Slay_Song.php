@@ -75,8 +75,7 @@ final class Slay_Song extends GDO
 			return false;
 		}
 
-		return htmlspecialchars(sprintf('http://remix.kwed.org/download.php/%d/%s%%20-%%20%s.mp3', $kw_id, $this->urlencode('ss_artist'), $this->urlencode('ss_title')));	
-
+		return htmlspecialchars(sprintf('http://remix.kwed.org/download.php/%d/%s%%20-%%20%s.mp3', $kw_id, $this->urlencode('ss_artist'), $this->urlencode('ss_title')));
 	}
 	public function displayDownloadButton(Module_Slaytags $module)
 	{
@@ -129,7 +128,6 @@ final class Slay_Song extends GDO
 		return self::table(__CLASS__)->selectFirstObject('*', "ss_title='$title' AND ss_artist='$artist'");
 	}
 
-
 	public function getVote($tag)
 	{
 		$this->loadVotes();
@@ -175,6 +173,6 @@ final class Slay_Song extends GDO
 	public function updateLyricsCount()
 	{
 		$this->saveVar('ss_lyrics', Slay_Lyrics::getLyricsCount($this));
-	}	
+	}
 }
 ?>

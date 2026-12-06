@@ -90,6 +90,5 @@ final class AES
         $iv = substr($iv, 0, $iv_size);
         return openssl_decrypt($data, self::CIPHER, $key, null, $iv);
     }
-
 }
 

@@ -21,7 +21,6 @@ $helper .= sprintf('<button onclick="window.gwf.profile.init(true)" >%s</button>
 $helper .= '</div>';
 $helper .= sprintf('<div><input id="jump_address" type="text" placeholder="%s" /></div>', $tLang->lang('ph_poi_jump'));
 
-
 echo '<div id="poi_helper">'.GWF_Box::box($helper, $tLang->lang('poi_helper')).'</div>'.PHP_EOL;
 ?>
 <div id="profile_map"></div>

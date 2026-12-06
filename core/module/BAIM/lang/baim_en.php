@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	'menu_gb' => 'Guestbook',
 	'menu_dl' => 'Download',
 	'menu_login' => 'Login',
@@ -81,7 +80,6 @@ The reason that Playray got chosen was a pure accident. I did not know the site 
 		'It is possible that the server that is responsible for the copy protection has downtimes.<br/>'.
 		'We will try out best to resolve any downtime as soon as possible.<br/>'.
 		'What we can <b>not</b> guarantee is that B.AiM will work forever, but we will try our best to fix any issue.',
-
 
 	'err_no_mc' => 'This user does not have an MC set.',
 	'err_mc_cheater' => 'The users MC has duplicates!',

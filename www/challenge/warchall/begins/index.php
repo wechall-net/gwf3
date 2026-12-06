@@ -45,7 +45,6 @@ final class WCA_FormCreate
 			'password1' => array(GWF_Form::PASSWORD, '', $chall->lang('th_password')),
 			'password2' => array(GWF_Form::PASSWORD, '', $chall->lang('th_password2')),
 			'create' => array(GWF_Form::SUBMIT, $chall->lang('btn_submit')),
-
 		);
 		return new GWF_Form($this, $data);
 	}
@@ -89,9 +88,6 @@ final class WCA_FormSetupMail
 //		return false;
 //	}
 }
-
-
-
 
 function warchall1createAccount(WC_Challenge $chall)
 {
@@ -186,7 +182,6 @@ function warchall1createAccountB(WC_Challenge $chall)
 	{
 		return GWF_HTML::error('Warchall setup failed', print_r($data, true));
 	}
-
 }
 
 function warchall1createEMailB(WC_Challenge $chall, GDO_Database $db2, $eusername)

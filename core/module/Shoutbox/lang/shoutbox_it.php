@@ -55,6 +55,5 @@ $lang = array(
 	#monnino fixes
 	'cfg_sb_guest_captcha' => 'Captcha per Guest',
 	'cfg_sb_member_captcha' => 'Captcha per Membri',
-
 );
 ?>

@@ -64,7 +64,6 @@ final class PT_Menu
 		$sel = $sel ? ' class="menu_sel"' : ''; 
 		$href = GWF_WEB_ROOT.'news';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_news'));
-
 	}
 
 	private static function displayMenuAbout(Module_PoolTool $module)
@@ -73,7 +72,6 @@ final class PT_Menu
 		$sel = $sel ? ' class="menu_sel"' : ''; 
 		$href = GWF_WEB_ROOT.'about_pooltool';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_about'));
-
 	}
 
 	private static function displayMenuDownload(Module_PoolTool $module)
@@ -82,7 +80,6 @@ final class PT_Menu
 		$sel = $sel ? ' class="menu_sel"' : ''; 
 		$href = GWF_WEB_ROOT.'downloads';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_dl'));
-
 	}
 
 	private static function displayMenuTutorial(Module_PoolTool $module)

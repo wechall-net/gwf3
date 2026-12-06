@@ -87,7 +87,7 @@ final class SR_Clan extends GDO
 	 */
 	public function getOnlineMembers()
 	{
-		return SR_ClanMembers::getOnlineMembers($this->getID()); 
+		return SR_ClanMembers::getOnlineMembers($this->getID());
 	}
 
 	/**

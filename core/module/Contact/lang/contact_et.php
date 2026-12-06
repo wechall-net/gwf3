@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	'page_title' => 'Kontakt '.GWF_SITENAME,
 	'page_meta' => 'Foo',
 

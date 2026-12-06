@@ -32,7 +32,6 @@ if (false !== Common::getGet('login'))
 		$db->setLogging(false);
 		$db->setEMailOnError(false);
 
-
 		$query = "SELECT * FROM {$secret['database']}.{$secret['table_name']} WHERE username='$username' AND password='$password'";
 		if (false === ($result = ($db->queryFirst($query, false))))
 		{

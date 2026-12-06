@@ -201,6 +201,5 @@ final class GWF_ForumInstall
 
 		return '';
 	}
-
 }
 ?>

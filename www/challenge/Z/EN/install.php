@@ -5,7 +5,6 @@ define('GWF_PAGE_TITLE', 'Zen');
 html_head('Install: '.GWF_PAGE_TITLE);
 if (!GWF_User::isAdminS()) { return htmlSendToLogin('Better be admin !'); }
 
-
 $title = GWF_PAGE_TITLE;
 $solution = false;
 $score = 5;

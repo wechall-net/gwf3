@@ -36,7 +36,6 @@ require_once("challenge/html_foot.php");
 
 function checkSolution(WC_Challenge $chall)
 {
-
 	if (false === ($correct = GWF_Session::getOrDefault('cyrm_solution')))
 	{
 		return htmlDisplayError($chall->lang('err_no_request'));

@@ -60,7 +60,6 @@ foreach ($tables as $table)
 # Install modules
 Dog_Init::installModules($drop_tables);
 
-
 # Want defaults?
 if (isset($argv[4]) && $argv[4] === 'giz')
 {

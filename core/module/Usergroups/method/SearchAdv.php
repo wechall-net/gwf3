@@ -77,7 +77,6 @@ final class Usergroups_SearchAdv extends GWF_Method
 		if (isset($_POST['hasmail'])) { $_GET['hasmail'] = 1; }
 		if (isset($_POST['haswww'])) { $_GET['haswww'] = 1; }
 
-
 		return $this->onSearchB();
 	}
 
@@ -158,22 +157,22 @@ final class Usergroups_SearchAdv extends GWF_Method
 
 		if (isset($_GET['username'])) {
 			$v = GDO::escape($_GET['username']);
-			$where .= " AND user_name LIKE '%$v%'"; 
+			$where .= " AND user_name LIKE '%$v%'";
 		}
 
 		if (isset($_GET['email'])) {
 			$v = GDO::escape($_GET['email']);
-			$where .= " AND (user_options&0x40 AND user_email LIKE '%$v%')"; 
+			$where .= " AND (user_options&0x40 AND user_email LIKE '%$v%')";
 		}
 
 		if (isset($_GET['country'])) {
 			$v = (int) $_GET['country'];
-			$where .= " AND user_countryid=$v"; 
+			$where .= " AND user_countryid=$v";
 		}
 
 		if (isset($_GET['language'])) {
 			$v = (int) $_GET['language'];
-			$where .= " AND (user_langid=$v OR user_langid2=$v)"; 
+			$where .= " AND (user_langid=$v OR user_langid2=$v)";
 		}
 
 		if (isset($_GET['minlevel'])) {

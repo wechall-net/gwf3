@@ -58,7 +58,7 @@ foreach ($tVars['userdata'] as $user)
 		if ($osr === '0') {
 			$osr = '?';
 		}
-		$onsiterank = "&nbsp;($osr)"; 
+		$onsiterank = "&nbsp;($osr)";
 	}
 	else {
 		$onsiterank = '';

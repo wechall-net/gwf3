@@ -49,7 +49,6 @@ final class GWF_FAQ_Generator
 
 	private static function remOldFAQ(Module_Helpdesk $module)
 	{
-
 	}
 }
 ?>

@@ -18,7 +18,6 @@ final class GWF_QuickSearch
 	const SEARCH_BRACKET_CLOSE = 7;
 	const SEARCH_NOT = 0x18;
 
-
 	/**
 	 * Get a real basic quicksearch form.
 	 * @param GWF_Module $module
@@ -43,7 +42,6 @@ final class GWF_QuickSearch
 		$term = trim(str_replace(array(',', '+'), ' ', $term));
 		return preg_split('/ +/', $term);
 	}
-
 
 	public static function search(GDO $gdo, array $fields, $term, $orderby='', $limit=-1, $from=0, $where='')
 	{
@@ -139,7 +137,6 @@ final class GWF_QuickSearch
 						$setprev = false;
 					}
 					break;
-
 			}
 
 			if ($setprev === true)

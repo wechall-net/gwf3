@@ -37,6 +37,5 @@ final class Quest_Seattle_Library3 extends SR_Quest
 			return false;
 		}
 	}
-
 }
 ?>

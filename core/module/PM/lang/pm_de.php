@@ -66,7 +66,6 @@ $lang = array(
 	'msg_auto_folder_moved' => 'Es wurden %s Nachricht(en) nach %s verschoben. Die Nachrichten wurden als gelesen markiert.',
 	'msg_auto_folder_done' => 'Automatische Ordner Sortierung wurde ausgeführt.',
 
-
 	# Titles
 	'ft_create' => 'Eine neue Nachricht an %s verfassen',
 	'ft_preview' => 'Vorschau',
@@ -80,7 +79,6 @@ $lang = array(
 
 	# Tooltips
 	'tt_pmo_auto_folder' => 'Wenn dir ein Benutzer diese Anzahl Nachrichten schreibt wird automatisch ein Ordner für diesen Benutzer erzeugt, und PN mit diesem Nutzer wird automatisch dorthin verschoben.',
-
 
 	# Table Headers
 	'th_pmo_options&1' => 'Sende mir EMail für neue PN',

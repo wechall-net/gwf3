@@ -278,7 +278,6 @@ abstract class SR_Spell
 		echo "Dice Offensive with $dices dices and defense $defense\n";
 		return Shadowfunc::dicePoolB($dices, $defense);
 // 		return Shadowfunc::dicePool($dices, $defense, 4);
-
 	}
 
 	private function diceDefensive(SR_Player $player, SR_Player $target, $level)
@@ -342,12 +341,11 @@ abstract class SR_Spell
 			$gain = $this->getManaCost($player, $level);
 			$oldmp = $player->getMP() + $gain;
 			$maxmp = $player->getMaxMP();
-			$args[] = Shadowfunc::displayMPGain($oldmp, -$gain, $maxmp); 
+			$args[] = Shadowfunc::displayMPGain($oldmp, -$gain, $maxmp);
 		}
 		$args[] = $arg4;
 
 		$p->ntice($key_friend, $args);
-
 	}
 
 	#####################
@@ -379,7 +377,6 @@ abstract class SR_Spell
 
 		$p = $player->getParty();
 		$mc = $p->getMemberCount();
-
 
 		$target->dealDamage($damage);
 		if ($target->isDead())
@@ -414,7 +411,6 @@ abstract class SR_Spell
 			$p->givePartyXP($pxp);
 
 			$target->gotKilledBy($player);
-
 		}
 		else # just some dmg
 		{

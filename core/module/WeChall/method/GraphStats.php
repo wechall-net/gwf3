@@ -22,7 +22,7 @@ final class WeChall_GraphStats extends GWF_Method
 			'RewriteRule ^wechall\.stats\.(\d+)\.month\.(\d{4})\.(\d\d)\.(\d\d)\.([a-z,]*)\.([0-9,]*|all)\.(\d+)\.(\d+)\.([^\.]+)\.vs\.([^\.]+)\.jpg$ index.php?mo=WeChall&me=GraphStats&nm=$1&y=$2&m=$3&d=$4&opt=$5&sites=$6&w=$7&h=$8&user1=$9&user2=$10&no_session=true'.PHP_EOL;
 	}
 
-	private static $COLORS = array( 
+	private static $COLORS = array(
 		'ff0000', '880000', '00ff00', '008800', '0000ff', '000088',
 		'ffff00', '888800', '00ffff', '008888', 'ff00ff', '880088',
 		'ffffff', '888888', '000000',
@@ -49,7 +49,6 @@ final class WeChall_GraphStats extends GWF_Method
 	private $width;
 	private $height;
 
-
 	public function execute()
 	{
 		GWF3::setConfig('store_last_url', false);
@@ -67,7 +66,6 @@ final class WeChall_GraphStats extends GWF_Method
 		$this->width = Common::clamp(intval(Common::getGet('w', 0)), self::MIN_WIDTH, self::MAX_WIDTH);
 		$this->height = Common::clamp(intval(Common::getGet('h', 0)), self::MIN_HEIGHT, self::MAX_HEIGHT);
 	}
-
 
 	private function validate()
 	{
@@ -115,7 +113,6 @@ final class WeChall_GraphStats extends GWF_Method
 				$temp[$site->getID()] = $site;
 			}
 			$this->sites = $temp;
-
 		} else {
 			$this->sites = array();
 			$sites = explode(',', $sites);
@@ -143,7 +140,6 @@ final class WeChall_GraphStats extends GWF_Method
 			} elseif ($opt === 'zoom') {
 				$this->withZoom = true;
 			}
-
 		}
 
 		// All ok
@@ -183,7 +179,6 @@ final class WeChall_GraphStats extends GWF_Method
 //		var_dump($this->withIcons);
 //		echo 'Numbers';
 //		var_dump($this->withNumbers);
-
 
 		$dir = dirname(GWF_JPGRAPH_PATH).'/';
 		require_once $dir.'jpgraph.php';
@@ -292,7 +287,6 @@ final class WeChall_GraphStats extends GWF_Method
 //			$ydata[$siteid][] = isset($ylast[$siteid]) ;
 //		}
 
-
 		//define the graph
 		$dateformat = "d.M.y";
 		$datemargin = strlen(date($dateformat)) * 11; 
@@ -386,8 +380,6 @@ final class WeChall_GraphStats extends GWF_Method
 			return $used[$siteid];
 		}
 
-
-
 		$nColors = count(self::$COLORS);
 		$nStyles = count(self::$STYLES);
 
@@ -414,6 +406,5 @@ final class WeChall_GraphStats extends GWF_Method
 			return $this->module->lang('pt_stats2', array($this->user1->getVar('user_name'), $this->user2->getVar('user_name')));
 		}
 	}
-
 }
 ?>

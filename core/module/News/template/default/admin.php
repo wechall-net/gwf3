@@ -16,7 +16,6 @@ echo GWF_Table::start();
 echo GWF_Table::displayHeaders1($headers, $tVars['sort_url']);
 foreach ($tVars['news'] as $item)
 {
-
 	$item instanceof GWF_News;
 
 	$newsid = $item->getID();
@@ -49,11 +48,10 @@ foreach ($tVars['news'] as $item)
 			$cat,
 			GWF_Language::getByID($langid)->display('lang_nativename'),
 			sprintf('<a href="%snews/edit/%d-%s/langid-%d">%s</a>', GWF_WEB_ROOT, $newsid, Common::urlencodeSEO($title), $langid, $title),
-			$item->isHidden() ? $icon_hidden : $icon_visible, 
+			$item->isHidden() ? $icon_hidden : $icon_visible,
 		);
 		echo GWF_Table::rowEnd();
 	}
-
 }
 echo GWF_Table::end();
 

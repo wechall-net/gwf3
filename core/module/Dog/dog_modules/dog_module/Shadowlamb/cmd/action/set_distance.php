@@ -55,6 +55,5 @@ final class Shadowcmd_set_distance extends Shadowcmd
 		}
 		return $player->msg($key, array(ltrim($out, ',; ')));
 	}
-
 }
 ?>

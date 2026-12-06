@@ -24,7 +24,6 @@ class GWF_Wordlist
 
 		$back = array();
 		for ($i = 0; $i < $amount; $i++) {
-
 			$index = rand(0, count($words)-1);
 
 			if (isset($back[$index])) {
@@ -33,11 +32,9 @@ class GWF_Wordlist
 			}
 
 			$back[$index] = trim($words[$index]);
-
 		}
 
 		return $back;
-
 	}
 
 	# Check a wordlist for duplicates
@@ -50,7 +47,6 @@ class GWF_Wordlist
 		$back = true;
 
 		foreach ($file as $word) {
-
 			if (in_array($word, $checked)) {
 				htmlDisplayError("Warning: Duplicate entry '$word' in $wordlistPath");
 				$back = false;
@@ -58,10 +54,8 @@ class GWF_Wordlist
 			else {
 				$checked[] = $word;
 			}
-
 		}
 		return $back;
 	}
 }
-
 

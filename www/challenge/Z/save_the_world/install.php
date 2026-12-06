@@ -12,7 +12,6 @@ $score = 8;
 $url = "challenge/save_the_world";
 $creators = "Z";
 
-
 htmlDisplayError(ChallengeTable::addChallenge($title, $solution, $score, $url, $creators));
 
 require_once("challenge/html_foot.php");

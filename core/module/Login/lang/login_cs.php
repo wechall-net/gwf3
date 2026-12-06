@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	'pt_login' => 'Přihlášení do '.GWF_SITENAME,
 	'title_login' => 'Přihášení',
 

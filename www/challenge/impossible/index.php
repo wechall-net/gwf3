@@ -73,7 +73,6 @@ function foolsdayGetPrimes($count)
 	return $primes;
 }
 
-
 function foolsdayCheckChallenge(WC_Challenge $chall)
 {
 	if (!GWF_Session::exists('foolsday_answer')) {
@@ -87,7 +86,6 @@ function foolsdayCheckChallenge(WC_Challenge $chall)
 	if (time() > GWF_Session::getOrDefault('foolsday_timestamp', time())) {
 		htmlDisplayError($chall->lang('err_too_slow', array(FOOLSDAY_TIMEOUT)));
 		return htmlDisplayError($correctmsg);
-
 	}
 	if ($answer !== $correct) {
 		return htmlDisplayError($chall->lang('wrong').$correctmsg);

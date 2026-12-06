@@ -38,7 +38,6 @@ final class Quest_Vegas_Voices extends SR_Quest
 		}
 
 		return true;
-
 	}
 
 	private function onInviteCitizen(SR_NPC $npc, SR_Player $player)

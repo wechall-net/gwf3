@@ -14,7 +14,6 @@ final class PC_Renraku03_Box7 extends SR_Computer
 		$this->msg($player, 'file1b');
 // 		$player->message('You find a file: "results2.dbm"');
 // 		$player->message('You get the file and store it on your headcomputer.');
-
 	}
 }
 

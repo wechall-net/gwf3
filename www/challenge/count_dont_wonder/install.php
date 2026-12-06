@@ -13,7 +13,6 @@ $score = 6;
 $url = "challenge/count_dont_wonder";
 $creators = "galen";
 
-
 htmlDisplayError(ChallengeTable::addChallenge($title, $solution, $score, $url, $creators));
 
 require_once("challenge/html_foot.php");

@@ -31,5 +31,4 @@ final class Module_Tamagochi extends GWF_Module
 		self::$instance = $this;
 		$this->onLoadLanguage();
 	}
-
 }

@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	# Default GB Name
 	'default_title' => GWF_SITENAME.' Gästebuch',
 	'default_descr' => 'Das '.GWF_SITENAME.' Gästebuch',
@@ -111,7 +110,6 @@ $lang = array(
 
 	# v2.05 (showmail)
 	'th_opt_showmail' => 'EMail öffentlich anzeigen?',
-
 );
 
 ?>

@@ -19,6 +19,5 @@ $lang = array(
 	'thx2' => '"Oh? What do you mean chummer?"',
 	'thx3' => '"Well, i have seen more of these zombie bears, and they seem angry now.", you say. "Probably best is to call for reinforcements."',
 	'thx4' => '"I see. Thanks for the warning. Here is your reward."',
-
 );
 ?>

@@ -73,5 +73,5 @@ final class GWF_ChatValidator
 			return $module->lang('err_msg_long', array( $maxlen));
 		}
 		return false;
-	}	
+	}
 }

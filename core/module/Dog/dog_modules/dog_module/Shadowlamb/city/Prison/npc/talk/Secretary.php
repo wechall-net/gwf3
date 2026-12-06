@@ -45,7 +45,6 @@ final class Prison_Secretary extends SR_TalkingNPC
 			case 'hello':
 			default:
 				return $this->reply("My name is Susan, how may i help you?");
-
 		}
 	}
 

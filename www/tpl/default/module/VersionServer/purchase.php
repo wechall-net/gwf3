@@ -70,7 +70,6 @@ foreach ($tVars['modules'] as $module)
 }
 echo GWF_Table::end();
 
-
 // Design table
 $headers = array(
 	array(),
@@ -94,11 +93,9 @@ foreach ($tVars['designs'] as $design => $price)
 	echo sprintf('<td>%s</td>', $design);
 	echo sprintf('<td>%s</td>', Module_Payment::displayPrice($price));
 	echo GWF_Table::rowEnd();
-
 }
 
 echo GWF_Table::end();
-
 
 echo '<div class="gwf_buttons_outer">'.PHP_EOL;
 echo '<div class="gwf_buttons">'.PHP_EOL;

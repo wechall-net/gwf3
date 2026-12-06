@@ -91,7 +91,6 @@ final class GWF_Order extends GDO implements GWF_Sortable, GWF_Searchable
 		$module->onLoadLanguage();
 
 		return $module;
-
 	}
 
 	/**
@@ -306,7 +305,6 @@ final class GWF_Order extends GDO implements GWF_Sortable, GWF_Searchable
 		))) {
 			return false;
 		}
-
 
 		if (false === ($data = $this->getOrderData())) {
 			return false;

@@ -62,8 +62,6 @@ function bacon2_encode(WC_Challenge $chall, $hidden)
 	$si = 0;
 	$pos = 0;
 
-
-
 	while ($si < $slen)
 	{
 		if ($pos >= $mlen) {

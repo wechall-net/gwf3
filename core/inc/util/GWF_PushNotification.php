@@ -32,7 +32,6 @@ class GWF_PushNotification
 			}
 
 			socket_write($socket, $msg);
-
 		} catch (Exception $e) {
 			// ignore
 		}

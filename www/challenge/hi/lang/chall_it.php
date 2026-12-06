@@ -23,7 +23,6 @@ Sommando il tutto, per 3 minuti, abbiamo un totale di 9 messaggi inviati.<br/>
 <br/>
 Note sulla conversione: 0xfffbadc0ded è un numero esadecimale che equivale a 17.591.026.060.781 (All\'incirca 20 trilioni di minuti).'.
 'Invia la tua soluzione in formato decimale.',
-
 );
 
 ?>

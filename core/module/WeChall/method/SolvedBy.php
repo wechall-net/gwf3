@@ -6,7 +6,6 @@ final class WeChall_SolvedBy extends GWF_Method
 		return
 			'RewriteRule ^challenge_solvers_for/(\d+)/[^/]+$ index.php?mo=WeChall&me=SolvedBy&cid=$1'.PHP_EOL.
 			'RewriteRule ^challenge_solvers_for/(\d+)/[^/]+/page-(\d+)$ index.php?mo=WeChall&me=SolvedBy&cid=$1&page=$2'.PHP_EOL;
-
 	}
 
 	public function execute()

@@ -237,7 +237,6 @@ final class Dog_Discord implements Dog_IRC
      */
     public function onMessage($message, $discord)
     {
-
         # Channel message
         if ($message->author->user)
         {
@@ -319,8 +318,6 @@ final class Dog_Discord implements Dog_IRC
         }
         elseif ($data->status === 'idle')
         {
-
         }
     }
-
 }

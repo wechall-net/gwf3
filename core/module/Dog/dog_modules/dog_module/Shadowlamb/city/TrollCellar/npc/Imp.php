@@ -28,6 +28,5 @@ final class TrollCellar_Imp extends SR_NPC
 			'legs' => 'Trousers',
 		);
 	}
-
 }
 ?>

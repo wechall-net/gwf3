@@ -14,7 +14,7 @@ final class Redmond_Hotel extends SR_Hotel
 		if (!SR_Quest::getQuest($player, 'Renraku_I')->isAccepted($player))
 		{
 			if ($player->isHuman())
-			{	
+			{
 				$player->message(Shadowhelp::getHelp($player, 'first_talk'));
 				return false;
 			}

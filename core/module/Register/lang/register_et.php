@@ -16,7 +16,6 @@ $lang = array(
 
 	'btn_register' => 'Registreeri',
 
-
 	'err_register' => 'Registreerimisel ilmes viga.',
 	'err_name_invalid' => 'Teie valitud kasutajanimi on ebasobiv.',
 	'err_name_taken' => 'Kasutajanimi on juba registreeritud.',

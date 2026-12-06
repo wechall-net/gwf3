@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 # Item
 'AimElixir' => 'ElisirDellaMira',
 'AimElixir__desc__' => 'Una pozione magica che incrementa la tua abilità con le armi da fuoco per qualche tempo.',

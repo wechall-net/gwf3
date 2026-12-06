@@ -49,6 +49,5 @@ final class Redmond_Ueberpunk extends SR_NPC
 
 		return $back;
 	}
-
 }
 ?>

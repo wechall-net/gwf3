@@ -370,7 +370,6 @@ final class GWF_Response
 				{
 					# TODO: set Modified Time and E-Tag
 				}
-
 			}
 		}
 

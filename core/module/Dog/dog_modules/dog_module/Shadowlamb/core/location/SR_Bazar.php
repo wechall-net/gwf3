@@ -254,7 +254,6 @@ abstract class SR_Bazar extends SR_Location
 		}
 		$amt = Common::clamp($amt, 1);
 
-
 		if (false === ($item = $player->getInvItem($iname)))
 		{
 			$player->msg('1029');
@@ -440,7 +439,7 @@ abstract class SR_Bazar extends SR_Location
 		}
 		$used_slots = SR_BazarItem::getUsedSlots($pname);
 		$avail_slots = $this->getBazarSlots($player);
-		return $used_slots < $avail_slots; 
+		return $used_slots < $avail_slots;
 	}
 
 	###########
@@ -641,7 +640,6 @@ abstract class SR_Bazar extends SR_Location
 			return false;
 		}
 
-
 		if (false === ($item = $bi->createItemClass()))
 		{
 			$player->message('The item seems invalid! Report this to gizmore!');
@@ -685,7 +683,6 @@ abstract class SR_Bazar extends SR_Location
 			$player->message('Database error 19!');
 			return false;
 		}
-
 
 		if (false === $bi->onPurchased($amt))
 		{
@@ -1169,7 +1166,6 @@ abstract class SR_Bazar extends SR_Location
 				return false;
 			}
 
-
 			$_price = $bitem->getVar('sr4ba_price');
 			$_price = $this->calcBuyPrice($_price) * $_amt;
 			$have_price += $_price;
@@ -1316,7 +1312,6 @@ abstract class SR_Bazar extends SR_Location
 		{
 			return Dog::reply('Database Error 1b');
 		}
-
 	}
 
 	/**
@@ -1327,7 +1322,6 @@ abstract class SR_Bazar extends SR_Location
 	 */
 	public function on_nowtb(SR_Player $player, array $args)
 	{
-
 	}
 
 	/**
@@ -1339,8 +1333,6 @@ abstract class SR_Bazar extends SR_Location
 	 */
 	public function on_wts(SR_Player $player, array $args)
 	{
-
 	}
-
 }
 ?>

@@ -348,8 +348,6 @@ final class WC_Challenge extends GDO
 		return self::table(__CLASS__)->update("chall_solvecount=(SELECT COUNT(*) FROM $solved WHERE csolve_cid=chall_id AND csolve_date!='')");
 	}
 
-
-
 	#######################
 	### Static Creation ###
 	#######################
@@ -468,7 +466,6 @@ final class WC_Challenge extends GDO
 		return false;
 	}
 
-
 	/**
 	 * Insert a new challenge to database.
 	 * Create Voting tables.
@@ -540,12 +537,10 @@ final class WC_Challenge extends GDO
 		$this->saveVar('chall_gid', $group->getID());
 //		$this->setVar('chall_gid', $group->getID());
 
-
 		### Authors ###
 		if (false === $this->updateCreators($created_by)) {
 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-
 
 		// Create Forum Challenge And Solution Boards
 		if ($createBoards)
@@ -597,7 +592,6 @@ final class WC_Challenge extends GDO
 //	{
 //		Module_WeChall::instance()->cacheChallTags();
 //	}
-
 
 	public function updateCreators($creators_csv, $verbose=true)
 	{
@@ -898,7 +892,6 @@ final class WC_Challenge extends GDO
 		return self::table(__CLASS__)->countRows();
 	}
 
-
 	#####################
 	### Old Functions #########
 	### Compatible with WC3 ##############
@@ -1032,7 +1025,6 @@ final class WC_Challenge extends GDO
 		}
 		return '';
 	}
-
 
 	public function getChallBoardLink()
 	{

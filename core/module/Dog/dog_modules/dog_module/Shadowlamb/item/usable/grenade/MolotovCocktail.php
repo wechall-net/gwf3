@@ -42,7 +42,6 @@ final class Item_MolotovCocktail extends SR_Grenade
 				continue;
 			}
 		}
-
 	}
 }
 ?>

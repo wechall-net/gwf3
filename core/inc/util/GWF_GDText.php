@@ -37,7 +37,7 @@ final class GWF_GDText
 	public static function getFontSize($fontfile, $size, $angle=0)
 	{
 		$rect = GWF_GDRect::fromTTFBox(imagettfbbox($size, $angle, $fontfile, 'Q'));
-		return new GWF_GDDimension($rect->w, $rect->h);		
+		return new GWF_GDDimension($rect->w, $rect->h);
 	}
 }
 ?>

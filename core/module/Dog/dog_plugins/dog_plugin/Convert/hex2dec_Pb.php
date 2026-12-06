@@ -11,7 +11,6 @@ if ('' === ($message = $plugin->msg()))
 	return $plugin->showHelp();
 }
 
-
 $out = '';
 $hex = preg_split('/ +/', strtolower($message));
 foreach ($hex as $h)

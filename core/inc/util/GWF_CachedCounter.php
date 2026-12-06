@@ -20,7 +20,6 @@ final class GWF_CachedCounter extends GDO
 		);
 	}
 
-
 	###################
 	### Convenience ###
 	###################

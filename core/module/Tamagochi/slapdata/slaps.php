@@ -69,7 +69,6 @@ return array(
 	array('clubs', 20),
 ),
 
-
 'adjectives' => array(
 	array('a tiny' , 15),
 	array('a very small' , 20),

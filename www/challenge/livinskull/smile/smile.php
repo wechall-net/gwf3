@@ -14,7 +14,6 @@ require_once 'challenge/livinskull/smile/LIVIN_Smile.php';
 # Your solution is here :)
 define('LIVINSKULL_SMILEY_SOLUTION', LIVIN_Smile::getSolution());
 
-
 /**
  * The smiley form :)
  * @author gizmore
@@ -128,7 +127,6 @@ class LivinForm
 		{
 			return GWF_HTML::error('Smile Path', array($chall->lang('err_ascii')));
 		}
-
 
 		if (!$allowed)
 		{

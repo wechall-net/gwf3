@@ -131,7 +131,6 @@ final class Redmond_Ninja extends SR_TalkingNPC
 // 					$this->reply("Hello. What leads you to this sacred place? Maybe you are interested in {$b}donating{$b} some Nuyen to us?");
 				}
 				break;
-
 		}
 
 		return true;

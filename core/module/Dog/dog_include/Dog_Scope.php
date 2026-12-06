@@ -45,5 +45,4 @@ final class Dog_Scope
 		$sid = $this->server ? $this->server->getID() : '?';
 		return sprintf('SCOPE(U:%s,C:%s,S:%s)', $uid, $cid, $sid);
 	}
-
 }

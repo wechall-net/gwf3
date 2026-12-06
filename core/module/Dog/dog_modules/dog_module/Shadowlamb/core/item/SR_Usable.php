@@ -52,7 +52,6 @@ abstract class SR_Usable extends SR_Item
 
 		return true;
 	}
-
 }
 
 abstract class SR_HealItem extends SR_Usable

@@ -4,7 +4,6 @@ if (WC_HTML::$HEADER === false)
 	return;
 }
 
-
 $module = Module_WeChall::instance();
 $logo_url = $module->cfgLogoURL();
 

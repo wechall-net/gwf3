@@ -4,7 +4,6 @@ echo GWF_Button::generic($tLang->lang('btn_fix_counters'), $tVars['href_fix_coun
 echo GWF_Button::generic($tLang->lang('btn_cleanup'), $tVars['href_cleanup']);
 echo '</div>'.PHP_EOL;
 
-
 if (count($tVars['posts_mod']) > 0)
 {
 	echo sprintf('<h1>%s</h1>', $tLang->lang('th_posts_to_mod'));

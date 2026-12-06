@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	'page_title' => 'Contatta'.GWF_SITENAME,
 	'page_meta' => 'META TAGS HIER',
 
@@ -21,7 +20,6 @@ $lang = array(
 		'Messaggio:<br/>'.PHP_EOL.
 		'%s<br/>'.PHP_EOL.
 		'',
-
 
 	'info_skype' => '<br/>Può anche contattarci tramite Skype: %s.',
 

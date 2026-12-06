@@ -95,7 +95,6 @@ final class Forum_AddAttach extends GWF_Method
 		}
 		@unlink($tmp);
 
-
 		$this->post->increase('post_attachments', 1);
 
 		return $this->module->message('msg_attach_added', array($this->post->getShowHREF()));

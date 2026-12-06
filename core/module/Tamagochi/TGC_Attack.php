@@ -14,7 +14,6 @@ final class TGC_Attack
 		$this->mid = $mid;
 	}
 
-
 	public function dice($skill)
 	{
 		if ($this->attacker === $this->defender) {
@@ -119,7 +118,6 @@ final class TGC_Attack
 		case 'priest':
 
 		case 'wizard':
-
 		}
 	}
 
@@ -132,5 +130,4 @@ final class TGC_Attack
 	{
 		return 1.0;
 	}
-
 }

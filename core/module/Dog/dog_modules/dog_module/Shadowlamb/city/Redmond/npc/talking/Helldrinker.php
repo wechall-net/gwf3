@@ -104,6 +104,6 @@ final class Redmond_Helldrinker extends SR_TalkingNPC
 				}
 				break;
 		}
-	}	
+	}
 }
 ?>

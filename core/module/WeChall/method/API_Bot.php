@@ -83,7 +83,7 @@ final class WeChall_API_Bot extends GWF_Method
 		if ($rank > 1) {
 			$user2 = WC_RegAt::getUserByGlobalRank($rank-1);
 			$pointsNeeded = $user2->getVar('user_level') - $score + 1;
-			$rankuptxt = $username.' needs '.$pointsNeeded.' points to rankup.';  
+			$rankuptxt = $username.' needs '.$pointsNeeded.' points to rankup.';
 		} else {
 			$rankuptxt = 'Praise the Grand-Master.';
 		}
@@ -193,7 +193,6 @@ final class WeChall_API_Bot extends GWF_Method
 //			die($error);
 //		}
 
-
 		$sitename = $site->getVar('site_name');
 		$siteurl = $site->getURL();
 		$userid = $user->getID();
@@ -219,7 +218,7 @@ final class WeChall_API_Bot extends GWF_Method
 	//			'Within WeChall, %s is at rank %d on %s scoring %d points',
 				$username, $percent, $sitename, $onsitescore, $maxonsitescore,
 				$siteurl, $username,
-				$rank, $points 
+				$rank, $points
 			);
 		}
 		else
@@ -231,13 +230,11 @@ final class WeChall_API_Bot extends GWF_Method
 	//			'Within WeChall, %s is at rank %d on %s scoring %d points',
 				$username, $percent, $sitename, $onsitescore, $maxonsitescore,
 				$siteurl, $username, $onsiterank,
-				$rank, $points 
+				$rank, $points
 			);
 		}
 
-
 		die($out);
-
 	}
 
 	/**

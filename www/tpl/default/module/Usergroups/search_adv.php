@@ -41,7 +41,6 @@ foreach ($tVars['result'] as $row)
 	if (isset($_GET['yahoo'])) { echo GWF_Table::column(htmlspecialchars($row['prof_yahoo']), 'gwf_num'); }
 	if (isset($_GET['aim'])) { echo GWF_Table::column(htmlspecialchars($row['prof_aim']), 'gwf_num'); }
 
-
 	echo GWF_Table::rowEnd();
 }
 

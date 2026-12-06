@@ -9,7 +9,7 @@
 <?php
 $i = 0;
 foreach ($data as $txt)
-{ 
+{
 	$mod = $i % 4;
 
 	if ($mod === 0) {

@@ -72,6 +72,5 @@ final class Helpdesk_FAQEdit extends GWF_Method
 
 		return $this->module->message('msg_faq_del').$this->module->execute('FAQ');
 	}
-
 }
 ?>

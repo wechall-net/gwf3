@@ -199,7 +199,6 @@ final class WeChall_Warboxes extends GWF_Method
 		return $this->module->message('msg_warbox_added').$this->templateOverview();
 	}
 
-
 	############
 	### EDIT ###
 	############
@@ -222,7 +221,6 @@ final class WeChall_Warboxes extends GWF_Method
 				'edit' => $this->l('btn_edit_warbox'),
 				'flags' => $this->l('btn_edit_warflags'),
 			)),
-
 		);
 		return new GWF_Form($this, $data);
 	}

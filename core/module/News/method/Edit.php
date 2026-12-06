@@ -335,7 +335,6 @@ final class News_Edit extends GWF_Method
 				}
 
 				$thread->setVisible($visible);
-
 			}
 
 			$tid = $thread === false ? 0 : $thread->getID();
@@ -348,7 +347,6 @@ final class News_Edit extends GWF_Method
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			}
 		}
-
 
 		// Set Boards Visible
 
@@ -402,7 +400,6 @@ final class News_Edit extends GWF_Method
 	 */
 	private function getNewsForumLang(GWF_Language $lang, $pid)
 	{
-
 		$pid = (int) $pid;
 		$title = $lang->escaped('lang_nativename');
 		// found old board
@@ -417,8 +414,6 @@ final class News_Edit extends GWF_Method
 
 		return $board;
 	}
-
-
 }
 
 ?>

@@ -82,7 +82,6 @@ final class Dog_ScumStats extends GDO
 			$row->updateRow("scums_games=scums_games+1, scums_won=scums_won+$won, scums_score=scums_score+$score");
 			$won = 0;
 		}
-
 	}
 }
 ?>

@@ -18,7 +18,6 @@ final class Language_Set extends GWF_Method
 		die();
 //		header(sprintf('Location: %s', GWF_Website::getRedirectURL()));
 	}
-
 }
 
 ?>

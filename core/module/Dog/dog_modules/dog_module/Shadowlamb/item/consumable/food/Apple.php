@@ -15,6 +15,5 @@ final class Item_Apple extends SR_Food
 		$gain = $player->healHP(Shadowfunc::diceFloat(0.2, 0.5, 1));
 		$player->getParty()->message($player, 'ate an apple. '.Shadowfunc::displayHPGain($oldhp, $gain, $player->getMaxHP()));
 	}
-
 }
 ?>

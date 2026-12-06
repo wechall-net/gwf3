@@ -125,7 +125,7 @@ function x169Matrix()
 		'15x12',
 		'25x16',
 		'12x15',
-	);	
+	);
 }
 
 function x169(WC_Challenge $chall)

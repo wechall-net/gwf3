@@ -23,7 +23,6 @@ $lang = array(
 	'err_wrong' => 'No, questa volta non ha funzionato.',
 	'err_sessid' => 'Non hai ancora una sessione su wechall.net, per favore aggiorna questa pagina.',
 	'sucess_msg' => 'Ce l’hai fatta! Hai aperto l’armadietto! Grazie mille. Ora posso finalmente tornare a casa.'
-
 );
 
 ?>

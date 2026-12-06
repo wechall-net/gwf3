@@ -58,9 +58,7 @@ final class PaymentPaypal_ConfirmCheckout2 extends GWF_Method
 		$module2 = $order->getOrderModule();
 		$module2->onLoadLanguage();
 
-
 		Paypal_Util::logResArray($resArray);
-
 
 		$status = strtoupper($resArray['PAYMENTSTATUS']);
 		if ($status === 'COMPLETED') {

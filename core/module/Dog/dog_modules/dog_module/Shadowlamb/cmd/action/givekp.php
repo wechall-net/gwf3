@@ -20,7 +20,6 @@ class Shadowcmd_givekp extends Shadowcmd
 
 		if ($argc === 2)
 		{
-
 			if (false === ($target = Shadowfunc::getFriendlyTarget($player, $args[0])))
 			{
 				$player->msg('1028', array($args[0]));

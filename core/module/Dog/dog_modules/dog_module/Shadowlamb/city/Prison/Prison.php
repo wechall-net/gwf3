@@ -33,6 +33,5 @@ final class Prison extends SR_Dungeon
 			$party->fight(SR_NPC::createEnemyParty('Prison_GrayOp','Prison_GrayOp','Seattle_BlackOp'));
 		}
 	}
-
 }
 ?>

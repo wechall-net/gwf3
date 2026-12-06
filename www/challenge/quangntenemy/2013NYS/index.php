@@ -24,7 +24,6 @@ if (!$user = GWF_User::getStaticOrGuest())
 	die('oops');
 }
 
-
 if (Common::getGetString('letterbox') === 'santa.php')
 {
 	if ('' === ($rec = $user->getValidMail()))
@@ -49,7 +48,6 @@ if (Common::getGetString('letterbox') === 'santa.php')
 }
 
 echo GWF_Website::getDefaultOutput();
-
 
 $self = GWF_User::getStaticOrGuest()->displayUsername();
 $quan = '<a href="'.GWF_WEB_ROOT.'profile/quangntenemy">quangntenemy</a>';

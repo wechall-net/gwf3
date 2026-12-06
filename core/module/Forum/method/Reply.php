@@ -235,7 +235,6 @@ final class Forum_Reply extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-
 		if (!$is_mod)
 		{
 			if (false === $post->onApprove($this->module)) {
@@ -259,7 +258,6 @@ final class Forum_Reply extends GWF_Method
 	##################
 	public function validate_title(Module_Forum $module, $arg) { return $this->module->validate_title($arg); }
 	public function validate_message(Module_Forum $module, $arg) { return $this->module->validate_message($arg); }
-
 }
 
 ?>

@@ -13,6 +13,6 @@ final class Delaware_Hotelier extends SR_TalkingNPC
 				return $this->rply('default', array($price));
 // 				return $this->reply("Hello. We offer a room to you for {$price} Nuyen per day and person. We hope you enjoy your stay.");
 		}
-	}	
+	}
 }
 ?>

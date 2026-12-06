@@ -297,7 +297,6 @@ final class WC_CodegeexChallenge
 		return $md->transform($markdown);
 	}
 
-
 	private function getVideoBoxContent($key, $title, $url, $expanded=false)
 	{
 		if ($expanded)
@@ -354,7 +353,6 @@ EOF;
         return @include($path);
     }
 
-
     private function getVideoTitle($key)
 	{
 		$c = $this->challenge;
@@ -374,5 +372,4 @@ EOF;
 		$anch = "<a href=\"{$indx}?mark_solved={$rand}\">$here</a>";
 		return WC_HTML::lang('solver_box', [$anch]);
 	}
-
 }

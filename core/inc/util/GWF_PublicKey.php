@@ -2,7 +2,6 @@
 
 putenv("GNUPGHOME=/tmp");
 
-
 /**
  * Hold the gpg public keys for users
  * @author gizmore

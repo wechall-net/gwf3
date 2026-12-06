@@ -11,20 +11,19 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 		{
 			$player->msg('1016', array(Shadowfunc::displayASL($player)));
 // 			$player->message(sprintf("You already have your asl set to: %s.", Shadowfunc::displayASL($player)));
-			return false; 
+			return false;
 		}
 
 		if (count($args) === 0)
 		{
 			$player->message(self::getASLSetHelp($player));
-			return false; 
+			return false;
 		}
 
 		if ( (count($args) === 1) && ($args[0] === 'RANDOM') )
 		{
 			return self::onASLSetRandom($player);
 		}
-
 
 		$arg = implode(' ', $args);
 		$age = round(self::parseValue($arg, 'y'));
@@ -80,7 +79,6 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 		$height = round($data['height'] * $rand);
 		return self::onASLSetCustom($player, $age, $bmi, $height);
 	}
-
 
 	private static function parseValue($arg, $key)
 	{

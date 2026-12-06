@@ -46,7 +46,7 @@ if ($argc === 0)
 		else
 		{
 			$plugin->rply('serv_by_bot', array(Dog_Init::getTriggers()));
-		}	
+		}
 	}
 }
 

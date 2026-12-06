@@ -16,7 +16,6 @@ final class Delaware_DBarkeeper extends SR_TalkingNPC
 			default:
 				return $this->rply('default');
 		}
-
 	}
 }
 ?>

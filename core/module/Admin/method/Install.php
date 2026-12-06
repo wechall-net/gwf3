@@ -95,7 +95,6 @@ final class Admin_Install extends GWF_Method
 		return $this->module->template('install.tpl', $tVars);
 	}
 
-
 	public function onResetModule()
 	{
 		$arg = Common::getPost('modulename', '');
@@ -201,6 +200,5 @@ final class Admin_Install extends GWF_Method
 		return $this->module->message('msg_mod_del');
 	}
 }
-
 
 ?>

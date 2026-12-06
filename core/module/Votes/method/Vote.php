@@ -108,6 +108,4 @@ final class Votes_Vote extends GWF_Method
 		}
 		return $this->onVoted($user);
 	}
-
-
 }

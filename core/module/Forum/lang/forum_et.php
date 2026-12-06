@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	# Errors
 	'err_board' => 'Tahvlit ei leitud või puudul teil luba sellele ligipääsemiseks.',
 	'err_thread' => 'Teemat ei leitud või puudub teil luba sellele ligipääsemiseks.',

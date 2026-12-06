@@ -61,7 +61,6 @@ class SR_AI_chatter extends SR_AIExtension
 
 	private static function parseScriptMessage($message)
 	{
-
 	}
 
 	public function ai_on_say(SR_RealNPC $npc, array $args)
@@ -82,5 +81,4 @@ class SR_AI_chatter extends SR_AIExtension
 	public function ai_on_pm(SR_RealNPC $npc, SR_Player $player, $message)
 	{
 	}
-
 }

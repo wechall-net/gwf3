@@ -34,7 +34,6 @@ $title = $chall->lang('img_title');
 $htmlimg = sprintf('<img src="%s%s" alt="%s" title="%s" width="480" height="212" />', GWF_WEB_ROOT, $path, $title, $title);
 echo GWF_Box::box($htmlimg, $title);
 
-
 formSolutionbox($chall);
 echo $chall->copyrightFooter();
 require_once('challenge/html_foot.php');
@@ -48,7 +47,6 @@ function lsb_gen_image($solution)
 	if (false === imageistruecolor($image)) {
 		return GWF_WEB_ROOT.'error/Image_not_true_color';
 	}
-
 
 	lsb_write_string($image, 0, $solution);
 //	lsb_write_string($image, 1, $solution);

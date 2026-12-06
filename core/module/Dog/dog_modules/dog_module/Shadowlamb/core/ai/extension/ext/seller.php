@@ -11,7 +11,6 @@ class SR_AI_seller extends SR_AIExtension
 			{
 				if ($npc->realnpcfunc('needs_item', $item) < 5000)
 				{
-
 				}
 			}
 		}

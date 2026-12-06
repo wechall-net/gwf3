@@ -134,6 +134,5 @@ class Spell_teleportiii extends Spell_teleportii
 		$p->pushAction('outside', $tlc);
 		return true;
 	}
-
 }
 ?>

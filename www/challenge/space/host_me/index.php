@@ -31,7 +31,5 @@ if (true === $challenge())
 GWF_Debug::setDieOnError(true);
 GWF_Debug::setMailOnError(true);
 
-
-
 echo $chall->copyrightFooter();
 require_once('challenge/html_foot.php');

@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	# Menu
 	'menu_dl' => 'Descargar',
 	'menu_about' => 'Nosotros',

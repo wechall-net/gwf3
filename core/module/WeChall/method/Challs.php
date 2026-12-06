@@ -167,7 +167,6 @@ final class WeChall_Challs extends GWF_Method
 		}
 	}
 
-
 	private function getTags()
 	{
 		$tags = explode(':', $this->module->cfgChallTags());

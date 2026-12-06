@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	'menu_gb' => 'Guestbook',
 	'menu_dl' => 'Download',
 	'menu_login' => 'Login',
@@ -36,7 +35,6 @@ Das es Playray erwischt hat war also reiner Zufall. Ich selber kannte die Seite 
 	'pt_download' => 'Download B.AiM',
 	'download_info' => 'Hier kannst du B.AiM herunterladen, Bitte nutze es nur zu Demonstrations-Zwecken',
 	'download_link' => 'baim.tar.gz (.exe und Quelltext)',
-
 
 ####
 	'err_not_purchased' => 'Sie müssen B.AiM erst käuflich erwerben um das Programm neu freizuschalten.',

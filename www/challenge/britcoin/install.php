@@ -14,7 +14,6 @@ $url = 'challenge/britcoin/index.php';
 $creators = 'Gizmore';
 $tags = 'Coding';
 
-
 WC_Challenge::installChallenge($title, $solution, $score, $url, $creators, $tags, true);
 
 require_once('challenge/html_foot.php');

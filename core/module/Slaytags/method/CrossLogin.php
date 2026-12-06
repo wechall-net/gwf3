@@ -38,7 +38,6 @@ final class Slaytags_CrossLogin extends GWF_Method
 		}
 	}
 
-
 	private function onCrossLoginSlayradio($userid, $token)
 	{
 		if ($token !== $this->slayradioHash($userid))

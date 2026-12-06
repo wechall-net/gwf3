@@ -55,7 +55,6 @@ final class SR_Install
 // 			(true === self::createHelpLangFile());
 	}
 
-
 // 	private static function createNPCLangFiles()
 // 	{
 // 		foreach (Shadowrun4::getCities() as $city)
@@ -286,7 +285,6 @@ final class SR_Install
 			{
 				$item instanceof SR_Item;
 
-
 				$type = $item->getItemType();
 				if ($old_type !== $type)
 				{
@@ -309,7 +307,6 @@ final class SR_Install
 				}
 				$out .= PHP_EOL;
 
-
 				$key .= '__desc__';
 				if ($key === ($trans = $langfile->langISO($iso, $key)))
 				{
@@ -320,7 +317,6 @@ final class SR_Install
 					$out .= sprintf("'%s' => '%s',", $key, str_replace("'", '\\\'', $trans));
 				}
 				$out .= PHP_EOL;
-
 			}
 			$out .= ');'.PHP_EOL;
 			$out .= '?>'.PHP_EOL;
@@ -359,7 +355,7 @@ final class SR_Install
 
 	private static function prepareHelpArrayForLangFiles(array &$help)
 	{
-		return $help; # TODO: Remove the nesting. 
+		return $help; # TODO: Remove the nesting.
 	}
 
 	/**

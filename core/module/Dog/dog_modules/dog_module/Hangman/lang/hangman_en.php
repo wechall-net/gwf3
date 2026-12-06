@@ -13,6 +13,5 @@ $lang = array(
 
 	'msg_added' => 'Inserted word %s. (ID:%d)',
 	'msg_deleted' => 'Deleted word %s. (ID:%d)',
-
 );
 ?>

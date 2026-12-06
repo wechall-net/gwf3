@@ -178,7 +178,7 @@ final class Shadowcmd_compare extends Shadowcmd
 				}
 			}
 
-			$keys = array_unique(array_merge(array_keys($item1ModA ?: array()), 
+			$keys = array_unique(array_merge(array_keys($item1ModA ?: array()),
 			                                 array_keys($item2ModA ?: array())));
 			foreach($keys as $k => $v)
 			{

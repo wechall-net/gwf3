@@ -19,7 +19,6 @@ final class GWF_Security extends GWF_Method
 
 	public function execute()
 	{
-
 	}
 }
 ?>

@@ -42,5 +42,4 @@ final class GWF_GuestbookInstall
 
 		return '';
 	}
-
 }

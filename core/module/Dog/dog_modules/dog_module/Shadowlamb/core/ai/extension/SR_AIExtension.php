@@ -37,7 +37,6 @@ abstract class SR_AIExtension
 			}
 
 			$extensions[] = self::createExtension($extension_name, $data);
-
 		}
 		usort($extensions, array(__CLASS__, 'sort_priority_asc'));
 		return $extensions;

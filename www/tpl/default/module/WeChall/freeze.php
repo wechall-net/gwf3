@@ -9,7 +9,6 @@ echo GWF_Button::generic('Freeze User', $tVars['href_freeze']);
 echo '</div>'.PHP_EOL;
 echo '</div>'.PHP_EOL;
 
-
 $headers = array(
 	array($tLang->lang('th_user_name'), 'user_name'),
 	array($tLang->lang('th_site_name'), 'site_name'),

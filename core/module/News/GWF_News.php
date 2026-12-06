@@ -93,7 +93,7 @@ final class GWF_News extends GDO
 			$news->translations = array($transdata);
 		}
 
-		return $news; 
+		return $news;
 	}
 
 	public static function preview($date, $catid, $userid, $langid, $title, $message)
@@ -260,7 +260,7 @@ final class GWF_News extends GDO
 
 	public function displayAuthor()
 	{
-		if (false === ($user = ($this->getVar('news_userid'))) 
+		if (false === ($user = ($this->getVar('news_userid')))
 		|| ($user->getID() === '0')) {
 			return GWF_HTML::lang('unknown_user');
 		}
@@ -276,7 +276,7 @@ final class GWF_News extends GDO
 
 		$cat->loadTranslations();
 
-		return $cat;		
+		return $cat;
 	}
 
 	public function getCategoryTitle($langid=0)

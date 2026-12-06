@@ -39,7 +39,6 @@ final class Forum_GTrans extends GWF_Method
 		$url = 'http://translate.google.com/translate_t#auto|'.$browser_lang.'|'.$text;
 		header('Location: '.$url);
 	}
-
 }
 
 ?>

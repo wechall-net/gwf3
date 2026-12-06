@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	'ERR_DATABASE' => 'Datenbank Fehler in Datei %s Zeile %s.',
 	'ERR_FILE_NOT_FOUND' => 'Datei nicht gefunden: %s',
 	'ERR_MODULE_DISABLED' => 'Das Modul %s ist zur Zeit deaktiviert.',

@@ -8,7 +8,6 @@ require_once '../3p/PHPMailer/class.phpmailer.php';
 require_once '../3p/PHPMailer/class.smtp.php';
 // require_once '../3p/PHPMailer/class.pop3.php';
 
-
 /**
  * GWF_Mail compatible class that uses PHPMailer.
  * Supports GPG signing and encryption.
@@ -19,7 +18,6 @@ require_once '../3p/PHPMailer/class.smtp.php';
  * */
 final class GWF_Mail
 {
-
 	const HEADER_NEWLINE = "\n";
 	const GPG_PASSPHRASE = ''; #GWF_EMAIL_GPG_SIG_PASS;
 	const GPG_FINGERPRINT = ''; #GWF_EMAIL_GPG_SIG;

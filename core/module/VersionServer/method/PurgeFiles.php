@@ -43,7 +43,6 @@ final class VersionServer_PurgeFiles extends GWF_Method
 
 		return $this->module->message('msg_purged', array($table->countRows(), GWF_Upload::humanFilesize(GWF_VersionFiles::getSizeUnpacked())));
 	}
-
 }
 
 ?>

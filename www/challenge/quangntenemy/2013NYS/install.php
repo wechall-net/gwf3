@@ -41,7 +41,6 @@ else
 }
 GWF_PublicKey::updateKey($user->getID(), $key1);
 
-
 if (!($user = GWF_User::getByName('Silvester2013')))
 {
 	$user = new GWF_User(array(
@@ -59,6 +58,5 @@ else
 	$user->saveOption(GWF_User::EMAIL_GPG, true);
 }
 GWF_PublicKey::updateKey($user->getID(), $key2);
-
 
 require_once("challenge/html_foot.php");

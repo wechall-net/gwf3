@@ -91,10 +91,8 @@ abstract class SR_FireWeapon extends SR_Weapon
 // 			$bot->reply($message);
 		}
 
-
 		return true;
 	}
-
 
 	public function onAttack(SR_Player $player, $arg)
 	{
@@ -143,7 +141,6 @@ abstract class SR_Bow extends SR_FireWeapon
 //			'max_dmg' => round($fir*0.1 + $sub*0.8 + $nin*0.2, 1), # 1.1
 		);
 	}
-
 }
 
 abstract class SR_Pistol extends SR_FireWeapon

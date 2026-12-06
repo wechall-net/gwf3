@@ -182,6 +182,5 @@ final class WeChall_Sidebar2 extends GWF_Method
 
 		return $this->sidebox($this->module->lang('lp_last_online', array(GWF_Time::humanDuration($cut, 1))), $box);
 	}
-
 }
 ?>

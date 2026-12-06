@@ -36,7 +36,6 @@ final class Seattle_GJohnson extends SR_TalkingNPC
 				$player->giveKnowledge('words', 'Bounty');
 				return true;
 		}
-
 	}
 }
 ?>

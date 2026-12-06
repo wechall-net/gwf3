@@ -21,7 +21,7 @@ final class ShadowAI_dice extends SR_AICMD
 		}
 
 		$rand = Shadowfunc::randomData($data, $total);
-		return $rand === false ? NULL : $rand; 
+		return $rand === false ? NULL : $rand;
 	}
 }
 ?>

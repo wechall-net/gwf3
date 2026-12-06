@@ -35,6 +35,6 @@ final class Spell_blow extends SR_OffensiveSpell
 // 		$append = sprintf('%s got blown away %s metres and is now on position %s.', $target->getName(), $metres, $target->getY());
 // 		$this->announceADV($player, $target, $level, $append);
 		return true;
-	}	
+	}
 }
 ?>

@@ -16,7 +16,7 @@ $argv = $plugin->argv();
 $argc = count($argv);
 if ($argc !== 2)
 {
-	return $plugin->showHelp(); 
+	return $plugin->showHelp();
 }
 
 $email = $argv[0];
@@ -39,39 +39,6 @@ else
 {
 	$plugin->rply('err_login');
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // Each server
 foreach (Dog::getServers() as $server)

@@ -32,6 +32,5 @@ $lang = array(
 	'msg_click_2' => 'Limits for today ok...',
 	'msg_click_3' => 'Checking timeout...',
 	'msg_clicked' => 'Thank you for your click. We rewarded you %1$s credit(s)!',
-
 );
 ?>

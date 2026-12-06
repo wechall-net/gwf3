@@ -179,8 +179,6 @@ function merge_fix_uname_blob(GDO_Database $db_from, GDO_Database $db_to, array 
 	$table->free($result);
 }
 
-
-
 function merge_gids(GDO_Database $db_from, GDO_Database $db_to, array &$db_offsets, $prefix, $prevar)
 {
 	$db_offsets['GWF_Group'] = array();

@@ -41,7 +41,6 @@ final class GWF_Client extends GDO
 //		return self::table(__CLASS__)->selectFirst("vsc_token='$token'");
 	}
 
-
 	/**
 	 * Get a client by userid, or create new client.
 	 * @param int $userid
@@ -177,8 +176,6 @@ final class GWF_Client extends GDO
 		sort($have);
 		return $this->saveVar('vsc_designs', implode(',', $have));
 	}
-
-
 }
 
 ?>

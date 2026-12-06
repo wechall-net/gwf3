@@ -179,7 +179,6 @@ final class Dog_Server extends GDO
 
 	public function setLogging($mode)
 	{
-
 		if ($mode === NULL)
 		{
 			return $this->saveOption(self::LOGBITS, false);
@@ -457,7 +456,7 @@ final class Dog_Server extends GDO
 		}
 		else
 		{
-			$this->msgs_sent = $this->connection->sendQueue($this->msgs_sent, $this->getThrottle());			
+			$this->msgs_sent = $this->connection->sendQueue($this->msgs_sent, $this->getThrottle());
 		}
 	}
 

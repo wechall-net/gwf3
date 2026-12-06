@@ -80,7 +80,6 @@ final class Dog_Plugin
 	### END OF STATIC ###
 	#####################
 
-
 	#####################
 	### Plugin Object ###
 	#####################
@@ -138,7 +137,6 @@ final class Dog_Plugin
 		}
 		return true;
 	}
-
 
 	############
 	### Lang ###

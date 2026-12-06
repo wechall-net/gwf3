@@ -43,6 +43,5 @@ final class Seattle_Cop extends SR_TalkingNPC
 // 				return $this->reply("If you have nothing to report, please move along sir.");
 		}
 	}
-
 }
 ?>

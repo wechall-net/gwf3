@@ -57,7 +57,6 @@ final class Shadowcmd_gml extends Shadowcmd
 			return false;
 		}
 
-
 		$p->pushAction(SR_Party::ACTION_DELETE);
 
 		$cl = $location->getName();

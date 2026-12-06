@@ -68,7 +68,6 @@ final class Shadowhelp
 		$back = array(
 			'root' => "Check out these topics",
 			array(
-
 				'beginners' => 'First steps',
 				array(
 					'get_started' => 'First you should #talk to the hotelier. Then you should #equip clothes. Then you should #party up with players and #join their parties. Then you should #explore the first city.',
@@ -140,7 +139,6 @@ final class Shadowhelp
 
 				'your_status' => 'Your character status',
 				array(
-
 					'gender' => 'Your gender',
 					array(
 						'male' => 'Males have a slight strength and body bonus.',
@@ -149,7 +147,6 @@ final class Shadowhelp
 
 					'race' => 'There two major types of races',
 					array(
-
 						'player_races' => 'Available player_races',
 						array(
 							'fairy' => 'The fairy is small, weak and very hard to play. It is meant to be a party character.'.self::helpRace('fairy'),
@@ -229,7 +226,6 @@ final class Shadowhelp
 
 				'all_cmds' => 'There are a lot of commands',
 				array(
-
 //					'www_cmds' => 'Wrapper Commands for the WWW',
 //					array(
 //						'helo' => 'Will make the www client join the irc network ... Kinda',
@@ -416,7 +412,6 @@ final class Shadowhelp
 
 					'location_cmds' => 'All location commands',
 					array(
-
 						'look' => "Location command. Usage: #(lo)ok. Look around to spot other players in your current location. You can see players from other servers too.",
 
 						'shop_cmds' => 'Store commands',
@@ -523,7 +518,6 @@ final class Shadowhelp
 
 				'various' => 'I know about',
 				array(
-
 					'tips' => 'Tips',
 					array(
 						'Tip1' => 'Bold words in the #help pages are topics that have an own help page, but the word might not be related to the context it appears in.',
@@ -679,7 +673,6 @@ final class Shadowhelp
 	private static function getSpellHelpGuest(SR_Spell $spell)
 	{
 		return sprintf('%s %s. %s', $spell->displayType(), $spell->displayClass(), $spell->getHelp());
-
 	}
 
 	private static function getSpellHelp(SR_Spell $spell, SR_Player $player)

@@ -39,6 +39,5 @@ final class Redmond_Cyberpunk extends SR_NPC
 
 		return array();
 	}
-
 }
 ?>

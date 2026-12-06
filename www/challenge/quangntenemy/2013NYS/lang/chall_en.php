@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	'err_no_mail' => 'Sadly you need to login, so we know where to send emails to.',
 	'msg_mail_sent' => 'We have sent mail to Rudolph, Santa, Sylvester and %s.',
 

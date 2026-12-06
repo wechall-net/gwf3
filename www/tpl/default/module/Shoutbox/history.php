@@ -67,7 +67,6 @@ function wcStyleForUser($user)
 		return "background: #$color!important; font-weight: bold; color: #FFF;";
 	}
 
-
 	$color = $swap ? 'AAF' : 'CCF';
 	return "background: #$color!important;";
 }

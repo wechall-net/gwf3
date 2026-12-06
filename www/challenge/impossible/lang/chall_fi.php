@@ -13,6 +13,5 @@ $lang = array(
 	'err_too_slow' => 'Olit liian hidas. sinulla on vain %1$s seconds.',
 	'err_no_question' => 'Mitään kysymystä ei kysytty.',
 	'correctmsg' => 'Oikea vastaus olisi ollut: &quot;%1$s&quot;',
-
 );
 ?>

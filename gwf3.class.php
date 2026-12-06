@@ -143,7 +143,7 @@ class GWF3
 		}
 
 		if (true === $config['website_init']) 
-		{ 
+		{
 			$db = gdo_db();
 			GWF_Website::init();
 		}
@@ -159,18 +159,18 @@ class GWF3
 		}
 
 		if (true === $config['autoload_modules']) 
-		{ 
-			$this->onAutoloadModules(); 
+		{
+			$this->onAutoloadModules();
 		}
 
 		if (true === $config['get_user'])
-		{		
+		{
 			GWF_Template::addMainTvars(array('user' => (self::$user = GWF_User::getStaticOrGuest())));
 		}
 
 		if (true === $config['load_module']) 
-		{ 
-			$this->onLoadModule(); 
+		{
+			$this->onLoadModule();
 		}
 
 		if (true === defined('GWF_WEBSITE_DOWN'))
@@ -282,7 +282,7 @@ class GWF3
 		if (false === defined('GWF_HAVE_CONFIG'))
 		{
 			if (false === file_exists($config))
-			{			
+			{
 				self::logDie(sprintf('GWF3 couldnt load the config: %s file doesnt exists. Message in %s at line %s', $config, __FILE__, __LINE__));
 			}
 			require_once $config;

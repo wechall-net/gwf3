@@ -37,7 +37,7 @@ final class WeChall_ApiTest extends GWF_Method
 				list($url, $response) = $site->requestAccount($base, $template, $username, $email, $authkey);
 			}
 
-			$result['url'] = $url; 
+			$result['url'] = $url;
 		}
 		catch (Exception $e)
 		{

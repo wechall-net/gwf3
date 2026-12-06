@@ -20,10 +20,7 @@ final class DOGMOD_NickServMe extends Dog_Module
 
 		switch ($argv[0])
 		{
-
 		}
-
 	}
-
 }
 ?>

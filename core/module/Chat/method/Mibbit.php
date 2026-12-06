@@ -52,6 +52,6 @@ final class Chat_Mibbit extends GWF_Method
 			'gwf_chat' => $this->module->cfgGWFChat(),
 		);
 		return $this->module->templatePHP('mibbit.php', $tVars);
-	}	
+	}
 }
 ?>

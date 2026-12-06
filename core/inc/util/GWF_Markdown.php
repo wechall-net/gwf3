@@ -2,7 +2,6 @@
 
 require_once __DIR__ . '/../3p/ParsedownCheckbox.php';
 
-
 final class GWF_Markdown extends ParsedownCheckbox
 {
     public function transform($text)

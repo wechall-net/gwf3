@@ -32,6 +32,5 @@ $lang = array(
 	'msg_click_2' => 'Anzahl der Klicks ist ok...',
 	'msg_click_3' => 'Überprüfe Timeout...',
 	'msg_clicked' => 'Vielen Dank für Ihren Klick. Wir haben Sie mit %1$s Cents belohnt!',
-
 );
 ?>

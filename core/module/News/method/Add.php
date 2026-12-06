@@ -176,7 +176,6 @@ final class News_Add extends GWF_Method
 		$aHTML = sprintf('<a href="%s">%s</a>', GWF_WEB_ROOT.'newsletter/preview/html', $this->module->lang('btn_preview_html'));
 		return $this->module->lang('preview_info', array( $aTEXT, $aHTML));
 	}
-
 }
 
 ?>

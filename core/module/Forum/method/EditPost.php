@@ -127,7 +127,6 @@ final class Forum_EditPost extends GWF_Method
 		);
 		$preview = $this->module->templatePHP('show_thread.php', $tVars);
 
-
 		return $errors.$preview.$this->templateEdit();
 	}
 
@@ -156,7 +155,6 @@ final class Forum_EditPost extends GWF_Method
 			'post_euid' => $user->getVar('user_id'),
 			'post_eusername' => $user->getVar('user_name'),
 			'post_edate' => $date,
-
 		))) { return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__); }
 
 		$p->saveOption(GWF_ForumPost::DISABLE_BB, isset($_POST['bbcode']));
