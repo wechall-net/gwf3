@@ -13,7 +13,7 @@ $chall->showHeader();
 $chall->onCheckSolution();
 
 # Mission Info
-echo GWF_Box::box($chall->lang('index_info', ['index2.html']));
+echo GWF_Box::box($chall->lang('index_info', array('index2.html')));
 
 # Thanks
 $thm = sprintf('<a href="%sprofile/TheHiveMind">TheHiveMind</a>', GWF_WEB_ROOT);

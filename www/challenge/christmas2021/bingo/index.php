@@ -9,7 +9,7 @@ if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 $chall->showHeader();
 
 $N3t = 'https://www.youtube.com/watch?v=N3tRFayqVtk';
-echo GWF_Box::box($chall->lang('info', [$N3t]), $chall->lang('title'));
+echo GWF_Box::box($chall->lang('info', array($N3t)), $chall->lang('title'));
 
 echo $chall->copyrightFooter();
 

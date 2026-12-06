@@ -7,9 +7,9 @@ $linkGH = sprintf('<a href="%s">%s</a>', $gh, $chall->lang('on_gh'));
 $yt = 'https://youtube.com/@codinggeex';
 $linkYT = sprintf('<a href="%s">%s</a>', $yt, $chall->lang('on_yt'));
 $linkYT2 = sprintf('<a href="%s">%s</a>', $yt, '@Codinggeex');
-return $chall->lang('info', [
+return $chall->lang('info', array(
 	$linkYT2,
 	$linkWC,
 	$linkGH,
 	$linkYT,
-]);
+));

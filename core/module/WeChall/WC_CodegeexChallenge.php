@@ -51,7 +51,7 @@ final class WC_CodegeexChallenge
 		$url = substr($cwd, $i+1) . 'index.php';
 		$score = self::parseScore($cwd);
 		$solution = self::parseSolution2($cwd);
-		return WC_Challenge::dummyChallenge($title, $score, $url, $solution, 0, self::getCreators($cwd), ['Training', 'CGX']);
+		return WC_Challenge::dummyChallenge($title, $score, $url, $solution, 0, self::getCreators($cwd), array('Training', 'CGX'));
 	}
 
 	private static function getCreators($cwd)
@@ -59,7 +59,7 @@ final class WC_CodegeexChallenge
 		$path = "{$cwd}creators.php";
 		if (!is_file($path))
 		{
-			return ['gizmore', 'x'];
+			return array('gizmore', 'x');
 		}
 		return include $path;
 	}
@@ -225,7 +225,7 @@ final class WC_CodegeexChallenge
 		$urls = include $url;
 		if (!is_array($urls))
 		{
-			$urls = [$urls];
+			$urls = array($urls);
 		}
 		$back = '';
 		foreach ($urls as $key => $url)
@@ -242,7 +242,7 @@ final class WC_CodegeexChallenge
 	public function getVideoBox($key, $title, $url)
 	{
 		$expand = @$_GET['video'] == $key;
-		$t = WC_HTML::lang('video', [$title, $this->getVideoTitle($key)]);
+		$t = WC_HTML::lang('video', array($title, $this->getVideoTitle($key)));
 		$url2 = $this->challenge->getHREF() . "?video={$key}#video_{$key}";
 		$anchor = "<a id=\"video_{$key}\" href=\"{$url2}\">$t</a>";
 		return GWF_Box::box(
@@ -260,8 +260,8 @@ final class WC_CodegeexChallenge
 			$description = "<br/>\n{$description}<br/>\n";
 		}
 		return GWF_Box::box(
-			WC_HTML::lang('problem_box', [$description, $problem]),
-			WC_HTML::lang('problem', [$this->getNumber()]));
+			WC_HTML::lang('problem_box', array($description, $problem)),
+			WC_HTML::lang('problem', array($this->getNumber())));
 	}
 
 	/**
@@ -366,6 +366,6 @@ EOF;
 		$here = WC_HTML::lang('click_here');
 		$indx = $this->challenge->getHREF();
 		$anch = "<a href=\"{$indx}?mark_solved={$rand}\">$here</a>";
-		return WC_HTML::lang('solver_box', [$anch]);
+		return WC_HTML::lang('solver_box', array($anch));
 	}
 }

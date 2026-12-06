@@ -12,7 +12,7 @@ $chall->showHeader();
 $accepted = 'HTTP/1.1 202 BunnyAccepted';
 
 echo "<!-- BEGIN OF CHALLENGE -->\n";
-echo GWF_Box::box($chall->lang('info', [$accepted]), $chall->lang('title'));
+echo GWF_Box::box($chall->lang('info', array($accepted)), $chall->lang('title'));
 echo "<!-- END OF CHALLENGE -->\n";
 
 $form = new Black_Friday_Form();

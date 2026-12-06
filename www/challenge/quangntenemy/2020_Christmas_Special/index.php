@@ -13,7 +13,7 @@ $chall->onCheckSolution();
 
 echo "<!-- BEGIN OF CHALLENGE -->\n";
 $image = sprintf('<img src="wechall-newyear.png" title="wechall-newyear.png" alt="wechall-newyear.png" />');
-echo GWF_Box::box($chall->lang('info', [$image]), $chall->lang('title'));
+echo GWF_Box::box($chall->lang('info', array($image)), $chall->lang('title'));
 echo "<!-- END OF CHALLENGE -->\n";
 
 formSolutionbox($chall);
