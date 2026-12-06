@@ -27,7 +27,7 @@ final class GWF_Newsletter extends GDO
 	}
 	public function getEMail() { return $this->getVar('nl_email'); }
 	public function getToken() { return $this->getVar('nl_unsign'); }
-	public function getOptions() { return (int) $this->getVar('nl_options'); }
+	public function getOptions() { return (int)$this->getVar('nl_options'); }
 	public function isHTML() { return $this->getType() === self::WANT_HTML; }
 	public function getLangID() { return $this->getInt('nl_langid'); }
 
@@ -111,7 +111,7 @@ final class GWF_Newsletter extends GDO
 
 	public function validate_type(Module_News $module, $type)
 	{
-		switch ((int) $type)
+		switch ((int)$type)
 		{
 			case self::WANT_HTML:
 			case self::WANT_TEXT:
@@ -209,7 +209,7 @@ final class GWF_Newsletter extends GDO
 	public static function getTypeSelectB(Module_News $module, $key, $value=0)
 	{
 		$key = GWF_HTML::display($key);
-		$value = (int) $value;
+		$value = (int)$value;
 
 		$back = sprintf('<select name="%s">'.PHP_EOL, $key);
 

@@ -100,7 +100,7 @@ function wordpatValidatePattern($pattern) {
 function wordpatMatch($pattern) {
 	$len = strlen($pattern);
 
-	$country = (int) Common::getPost("country", 2);
+	$country = (int)Common::getPost("country", 2);
 	$iso = Common::getPost('iso', 'en');
 	if (!preg_match('/^[a-z]{2}$/D', $iso)) {
 		$iso = 'en';

@@ -210,7 +210,7 @@ final class Helpdesk_Ticket extends GWF_Method
 
 	private function onRaisePrio(GWF_HelpdeskTicket $ticket, $add=1)
 	{
-		$add = (int) $add;
+		$add = (int)$add;
 
 		if ($add === 0) {
 			return '';

@@ -483,7 +483,7 @@ class SR_Player extends GDO
 		$db = gdo_db();
 		$users = GWF_TABLE_PREFIX.'dog_users';
 		$players = GWF_TABLE_PREFIX.'sr4_player';
-		$player_id = (int) $player_id;
+		$player_id = (int)$player_id;
 // 		if (false === ($result = $db->queryFirst("SELECT p.*, u.* FROM $players p LEFT JOIN $users u ON user_id=sr4pl_uid WHERE sr4pl_id=$player_id", true))) {
 		if (false === ($result = $db->queryFirst("SELECT p.* FROM $players p WHERE sr4pl_id=$player_id", true))) {
 			return false;
@@ -506,7 +506,7 @@ class SR_Player extends GDO
 
 	public static function getByUID($userid)
 	{
-		$userid = (int) $userid;
+		$userid = (int)$userid;
 		return self::reloadPlayer(self::table(__CLASS__)->selectFirstObject('*', "sr4pl_uid={$userid}"));
 	}
 

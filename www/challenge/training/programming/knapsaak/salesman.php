@@ -107,7 +107,7 @@ function salesman_check_answer_B(WC_Challenge $chall, $answer)
 			continue;
 		}
 
-		$amt = (int) $amt;
+		$amt = (int)$amt;
 		if ($amt < 0) {
 			echo $chall->lang('err_item_num', array($name)).PHP_EOL;
 			continue;

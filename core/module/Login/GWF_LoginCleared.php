@@ -27,7 +27,7 @@ final class GWF_LoginCleared extends GDO
 
 	public static function getCleared($userid)
 	{
-		$userid = (int) $userid;
+		$userid = (int)$userid;
 		return self::table(__CLASS__)->selectFirstObject('*', "lc_uid=$userid");
 	}
 }

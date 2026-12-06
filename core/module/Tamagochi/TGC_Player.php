@@ -137,14 +137,14 @@ final class TGC_Player extends GDO
 	public function lat() { return $this->lat; }
 	public function lng() { return $this->lng; }
 
-	public function level($skill) { return (int) $this->getVar('p_'.$skill.'_level'); }
+	public function level($skill) { return (int)$this->getVar('p_'.$skill.'_level'); }
 	public function sumLevel() { return $this->fighterLevel() + $this->ninjaLevel() + $this->priestLevel() + $this->wizardLevel(); }
 	public function fighterLevel() { return $this->level('fighter'); }
 	public function ninjaLevel() { return $this->level('ninja'); }
 	public function priestLevel() { return $this->level('priest'); }
 	public function wizardLevel() { return $this->level('wizard'); }
 
-	public function xp($skill) { return (int) $this->getVar('p_'.$skill.'_xp'); }
+	public function xp($skill) { return (int)$this->getVar('p_'.$skill.'_xp'); }
 	public function fighterXP() { return $this->xp('fighter'); }
 	public function ninjaXP() { return $this->xp('ninja'); }
 	public function priestXP() { return $this->xp('priest'); }
@@ -279,7 +279,7 @@ final class TGC_Player extends GDO
 	{
 		$xp = $this->getVar(sprintf('p_%s_xp', $skill));
 		$levelvar = sprintf('p_%s_level', $skill);
-		$oldLevel = (int) $this->getVar($levelvar);
+		$oldLevel = (int)$this->getVar($levelvar);
 		$newLevel = TGC_Logic::levelForXP($xp);
 		if ($oldLevel !== $newLevel) {
 			return $this->saveVar($levelvar, $newLevel.'');

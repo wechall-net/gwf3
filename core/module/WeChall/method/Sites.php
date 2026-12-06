@@ -94,7 +94,7 @@ final class WeChall_Sites extends GWF_Method
 
 	private function setPageDescription($tag)
 	{
-		$which = (string) $this->getWhich();
+		$which = (string)$this->getWhich();
 		if ($tag !== '') {
 			$tag = " $tag ";
 		}
@@ -163,7 +163,7 @@ final class WeChall_Sites extends GWF_Method
 
 	private function getTagQuery($tag_bit)
 	{
-		$tag_bit = (int) $tag_bit;
+		$tag_bit = (int)$tag_bit;
 		if ($tag_bit === 0) {
 			return '1';
 		}

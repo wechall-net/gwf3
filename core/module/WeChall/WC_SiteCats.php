@@ -113,7 +113,7 @@ final class WC_SiteCats extends GDO
 	public static function getCatForBit($bit)
 	{
 		$db = gdo_db();
-		$bit = (int) $bit;
+		$bit = (int)$bit;
 		$cats = GWF_TABLE_PREFIX.'wc_sitecat';
 		$query = "SELECT sitecat_name n FROM $cats WHERE sitecat_bit='$bit'";
 		if (false === ($result = $db->queryFirst($query))) {
@@ -134,7 +134,7 @@ final class WC_SiteCats extends GDO
 		if (false === ($result = $db->queryFirst($query))) {
 			return 0;
 		}
-		return (int) $result['b'];
+		return (int)$result['b'];
 	}
 
 	public static function getAllCats($orderby='sitecat_name ASC')

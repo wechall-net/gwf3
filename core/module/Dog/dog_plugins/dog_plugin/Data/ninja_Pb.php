@@ -18,7 +18,7 @@ if ($argc == 0)
 }
 else
 {
-	$id = (int) $plugin->argv(0);
+	$id = (int)$plugin->argv(0);
 }
 
 $url = $url . $id;

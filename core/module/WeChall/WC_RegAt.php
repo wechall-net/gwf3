@@ -60,13 +60,13 @@ final class WC_RegAt extends GDO
 
 	public static function getRegats($userid, $orderby='')
 	{
-		$userid = (int) $userid;
+		$userid = (int)$userid;
 		return self::table(__CLASS__)->selectObjects('*', "regat_uid=$userid", $orderby);
 	}
 
 	public static function countRegats($userid)
 	{
-		$userid = (int) $userid;
+		$userid = (int)$userid;
 		return self::table(__CLASS__)->countRows("regat_uid=$userid");
 	}
 
@@ -105,14 +105,14 @@ final class WC_RegAt extends GDO
 	##############
 	public static function unlink($userid, $siteid)
 	{
-		$userid = (int) $userid;
-		$siteid = (int) $siteid;
+		$userid = (int)$userid;
+		$siteid = (int)$siteid;
 		return GDO::table(__CLASS__)->deleteWhere("regat_uid=$userid AND regat_sid=$siteid");
 	}
 
 	public static function unlinkAll($userid)
 	{
-		$userid = (int) $userid;
+		$userid = (int)$userid;
 		return GDO::table(__CLASS__)->deleteWhere("regat_uid=$userid");
 	}
 
@@ -359,7 +359,7 @@ final class WC_RegAt extends GDO
 	 */
 	public static function fixTagBits(WC_Site $site, $bits)
 	{
-		$bits = (int) $bits;
+		$bits = (int)$bits;
 		$siteid = $site->getID();
 		return self::table(__CLASS__)->update("regat_tagbits=$bits", "regat_sid=$siteid");
 	}

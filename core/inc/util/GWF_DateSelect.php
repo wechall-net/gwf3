@@ -115,7 +115,7 @@ final class GWF_DateSelect
 	private static function getRangeInput($key, $selected, $min, $max)
 	{
 		$back = sprintf('<select name="%s">', $key);
-		$selected = (int) $selected;
+		$selected = (int)$selected;
 		while ($min <= $max)
 		{
 			$sel = GWF_HTML::selected($selected === $min);
@@ -131,7 +131,7 @@ final class GWF_DateSelect
 		$back = sprintf('<select name="%s">', $key);
 		$sel = $selected < 1 || $selected > 31 ? ' selected="selected"' : '';
 		$back .= sprintf('<option value="00"%s>%s</option>', $sel, GWF_HTML::lang('sel_day'));
-		$selected = $sel === '' ? (int) $selected : $selected;
+		$selected = $sel === '' ? (int)$selected : $selected;
 		for ($i = 1; $i <= 31; $i++)
 		{
 			$sel = $selected === $i ? ' selected="selected"' : '';
@@ -146,7 +146,7 @@ final class GWF_DateSelect
 		$back = sprintf('<select name="%s">', $key);
 		$sel = $selected < 1 || $selected > 12 ? ' selected="selected"' : '';
 		$back .= sprintf('<option value="00"%s>%s</option>', $sel, GWF_HTML::lang('sel_month'));
-		$selected = $sel === '' ? (int) $selected : $selected;
+		$selected = $sel === '' ? (int)$selected : $selected;
 		for ($i = 1; $i <= 12; $i++)
 		{
 			$sel = $selected === $i ? ' selected="selected"' : '';
@@ -159,12 +159,12 @@ final class GWF_DateSelect
 	private static function getYearInput($key, $selected=false, $min=1900, $max=NULL)
 	{
 		if (!is_numeric($selected)) { $selected = 0; }
-		$min = (int) $min;
+		$min = (int)$min;
 		if (!is_numeric($max)) { $max = date('Y'); }
 
 		$back = sprintf('<select name="%s">', $key);
 		$sel = $selected < $min || $selected > $max ? ' selected="selected"' : '';
-		$selected = $sel === '' ? (int) $selected : $selected;
+		$selected = $sel === '' ? (int)$selected : $selected;
 		$back .= sprintf('<option value="0000"%s>%s</option>', $sel, GWF_HTML::lang('sel_year'));
 		for ($i = $max; $i >= $min; $i--)
 		{

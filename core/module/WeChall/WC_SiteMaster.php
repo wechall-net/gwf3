@@ -130,7 +130,7 @@ final class WC_SiteMaster extends GDO
 			echo GWF_HTML::message('WeChall', 'Unmark Site Master!');
 		}
 
-		$curr_percent = (float) $curr_percent;
+		$curr_percent = (float)$curr_percent;
 
 		$userid = (int)$userid;
 		$siteid = (int)$siteid;

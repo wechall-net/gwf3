@@ -97,7 +97,7 @@ final class WeChall_RankingTag extends GWF_Method
 	private function calcScore(GWF_User $user, $bit)
 	{
 		$db = gdo_db();
-		$bit = (int) $bit;
+		$bit = (int)$bit;
 		$uid = $user->getVar('user_id');
 		$regat = GWF_TABLE_PREFIX.'wc_regat';
 		$query = "SELECT SUM(regat_score) s FROM $regat WHERE regat_uid=$uid AND regat_tagbits&$bit";
@@ -110,7 +110,7 @@ final class WeChall_RankingTag extends GWF_Method
 	private function calcRank(GWF_User $user, $bit)
 	{
 		$db = gdo_db();
-		$bit = (int) $bit;
+		$bit = (int)$bit;
 		$uid = $user->getVar('user_id');
 		$score = $this->calcScore($user, $bit);
 		$regat = GWF_TABLE_PREFIX.'wc_regat';
@@ -122,7 +122,7 @@ final class WeChall_RankingTag extends GWF_Method
 		if (false === ($result = $db->queryRead($query, false))) {
 			return -1;
 		}
-		$back = (int) $db->numRows($result);
+		$back = (int)$db->numRows($result);
 		$db->free($result);
 		return $back + 1;
 	}
@@ -147,7 +147,7 @@ final class WeChall_RankingTag extends GWF_Method
 
 		while (false !== ($row = $db->fetchAssoc($result)))
 		{
-			$uid = (int) $row['user_id'];
+			$uid = (int)$row['user_id'];
 			if (!isset($back[$uid])) {
 				$back[$uid] = new GWF_User($row);
 			}
@@ -163,13 +163,13 @@ final class WeChall_RankingTag extends GWF_Method
 	private function countItems($bit)
 	{
 		$db = gdo_db();
-		$bit = (int) $bit;
+		$bit = (int)$bit;
 		$regat = GWF_TABLE_PREFIX.'wc_regat';
 		$query = "SELECT COUNT(DISTINCT(regat_uid)) c FROM $regat WHERE regat_tagbits&$bit AND regat_options&4=0";
 		if (false === ($result = $db->queryFirst($query))) {
 			return 0;
 		}
-		return (int) $result['c'];
+		return (int)$result['c'];
 	}
 
 	private function getTagSelect()

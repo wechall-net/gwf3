@@ -534,7 +534,7 @@ final class Shadowrun4
 		}
 		while (false !== ($row = $db->fetchAssoc($result)))
 		{
-			$pid = (int) $row['sr4pa_id'];
+			$pid = (int)$row['sr4pa_id'];
 			$party = new SR_Party($row);
 			if (true === $party->initMembers())
 			{

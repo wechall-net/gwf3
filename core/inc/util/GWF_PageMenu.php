@@ -112,7 +112,7 @@ final class GWF_PageMenu
 	 */
 	public static function displayLetterMenu($letter, $href, $default='All')
 	{
-		$href = (string) $href;
+		$href = (string)$href;
 		static $whitelist = array(
 			'All', 'Num',
 			'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',

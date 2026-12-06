@@ -115,7 +115,7 @@ final class GWF_VoteMulti extends GDO
 
 		foreach ($this->gdo_data['vm_vmo'] as $i => $data)
 		{
-			$votes = (int) $data['vmo_votes'];
+			$votes = (int)$data['vmo_votes'];
 			if ($votes > $max) {
 				$max = $votes;
 			}
@@ -124,7 +124,7 @@ final class GWF_VoteMulti extends GDO
 		$top = array();
 		foreach ($this->gdo_data['vm_vmo'] as $i => $data)
 		{
-			if ($max === (int) $data['vmo_votes']) {
+			if ($max === (int)$data['vmo_votes']) {
 				$top[] = $data['vmo_text'];
 			}
 		}
@@ -137,7 +137,7 @@ final class GWF_VoteMulti extends GDO
 	#################
 	public static function isValidViewFlag($bit)
 	{
-		$bit = (int) $bit;
+		$bit = (int)$bit;
 		return $bit === 0x10 || $bit === 0x20 || $bit === 0x40;
 	}
 

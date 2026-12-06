@@ -92,8 +92,8 @@ final class Slay_PNow
 		}
 
 		# Timing
-		$duration = (int) $data['duration'];
-		$left = (int) $data['next_song_expected'];
+		$duration = (int)$data['duration'];
+		$left = (int)$data['next_song_expected'];
 		$now = $duration - $left;
 // 		$started = time() - $now;
 // 		$ending = time() + $left;

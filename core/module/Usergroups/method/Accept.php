@@ -17,8 +17,8 @@ final class Usergroups_Accept extends GWF_Method
 
 	private function acceptByToken($token)
 	{
-		$uid = (int) Common::getGet('uid');
-		$gid = (int) Common::getGet('gid');
+		$uid = (int)Common::getGet('uid');
+		$gid = (int)Common::getGet('gid');
 		if (false === ($group = GWF_Group::getByID($gid))) {
 			return GWF_HTML::err('ERR_UNKNOWN_GROUP');
 		}

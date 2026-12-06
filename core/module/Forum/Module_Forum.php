@@ -189,7 +189,7 @@ final class Module_Forum extends GWF_Module
 		}
 
 		# Init by Thread
-		elseif (0 !== ($this->thread_id = (int) Common::getGet('tid', 0))) {
+		elseif (0 !== ($this->thread_id = (int)Common::getGet('tid', 0))) {
 			if (false === ($this->thread = GWF_ForumThread::getThread($this->thread_id))) {
 				$this->thread_id = 0;
 			}
@@ -245,7 +245,7 @@ final class Module_Forum extends GWF_Module
 
 	public function validate_groupid($arg)
 	{
-		$arg = (int) $arg;
+		$arg = (int)$arg;
 		if ($arg === 0) {
 			return false;
 		}

@@ -419,8 +419,8 @@ final class GWF_ForumBoard extends GDO
 	 */
 	public function adjustCounters($threadcount, $postcount)
 	{
-		$threadcount = (int) $threadcount;
-		$postcount = (int) $postcount;
+		$threadcount = (int)$threadcount;
+		$postcount = (int)$postcount;
 
 		$current = $this;
 		while ($current !== false)

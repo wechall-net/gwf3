@@ -154,12 +154,12 @@ final class Dog_Init
 
 	public static function getSleepMillis()
 	{
-		return (int) Dog_Conf_Bot::getConf('millis', 50);
+		return (int)Dog_Conf_Bot::getConf('millis', 50);
 	}
 
 	public static function isBlocking()
 	{
-		return (int) Dog_Conf_Bot::getConf('blocking', 0);
+		return (int)Dog_Conf_Bot::getConf('blocking', 0);
 	}
 
 	##############

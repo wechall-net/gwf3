@@ -166,17 +166,17 @@ final class Usergroups_SearchAdv extends GWF_Method
 		}
 
 		if (isset($_GET['country'])) {
-			$v = (int) $_GET['country'];
+			$v = (int)$_GET['country'];
 			$where .= " AND user_countryid=$v";
 		}
 
 		if (isset($_GET['language'])) {
-			$v = (int) $_GET['language'];
+			$v = (int)$_GET['language'];
 			$where .= " AND (user_langid=$v OR user_langid2=$v)";
 		}
 
 		if (isset($_GET['minlevel'])) {
-			$v = (int) $_GET['minlevel'];
+			$v = (int)$_GET['minlevel'];
 			$where .= " AND user_level>=$v";
 		}
 

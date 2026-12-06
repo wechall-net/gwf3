@@ -158,7 +158,7 @@ final class GWF_HTTPHeader
 	public static function removeHeaders($headers)
 	{
 		$ret = true;
-		foreach ((array) $headers as $header)
+		foreach ((array)$headers as $header)
 		{
 			$ret = $ret && self::removeHeader($header);
 		}

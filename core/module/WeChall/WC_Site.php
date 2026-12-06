@@ -219,7 +219,7 @@ class WC_Site extends WC_SiteBase
 	{
 		static $cache = array();
 
-		$siteid = (int) $siteid;
+		$siteid = (int)$siteid;
 		if (!isset($cache[$siteid]))
 		{
 			$cache[$siteid] = self::table(__CLASS__)->getRow($siteid);
@@ -352,29 +352,29 @@ class WC_Site extends WC_SiteBase
 	 */
 	public static function getUnlinkedSites($userid)
 	{
-		$userid = (int) $userid;
+		$userid = (int)$userid;
 		$regat = GDO::table('WC_Regat')->getTableName();
 		return GDO::table(__CLASS__)->selectObjects('*', "(IF((SELECT 1 FROM $regat WHERE regat_sid=site_id AND regat_uid=$userid), 0, 1)) AND site_status='up'", "site_name ASC");
 	}
 
 	public static function getLinkedSites($userid, $orderby='site_name ASC')
 	{
-		$userid = (int) $userid;
+		$userid = (int)$userid;
 		$regat = GDO::table('WC_Regat')->getTableName();
 		return GDO::table(__CLASS__)->selectObjects('*', "(IF((SELECT 1 FROM $regat WHERE regat_sid=site_id AND regat_uid=$userid), 1, 0))", $orderby);
 	}
 
 	public static function getLinkedSitesVS2($userid1, $userid2)
 	{
-		$userid1 = (int) $userid1;
-		$userid2 = (int) $userid2;
+		$userid1 = (int)$userid1;
+		$userid2 = (int)$userid2;
 		$regat = GDO::table('WC_Regat')->getTableName();
 		return GDO::table(__CLASS__)->selectObjects('*', "(IF((SELECT 1 FROM $regat WHERE regat_sid=site_id AND (regat_uid=$userid1 OR regat_uid=$userid2) ), 1, 0))", "site_name ASC");
 	}
 
 	public static function getQuickUpdateSites($userid)
 	{
-		$userid = (int) $userid;
+		$userid = (int)$userid;
 		$regat = GWF_TABLE_PREFIX.'wc_regat';
 		$au = self::AUTO_UPDATE;
 		return GDO::table(__CLASS__)->selectObjects('*', "site_options&$au=0 AND (IF((SELECT 1 FROM $regat WHERE regat_sid=site_id AND regat_uid=$userid), 1, 0))");
@@ -390,7 +390,7 @@ class WC_Site extends WC_SiteBase
 
 	public static function getSimilarSitesS($bits, $active_only=false)
 	{
-		$bits = (int) $bits;
+		$bits = (int)$bits;
 		$activeQuery = $active_only ? "site_status='up' OR site_status='down'" : '1';
 		return self::table(__CLASS__)->selectObjects('*', "site_tagbits&$bits AND ($activeQuery)", "site_joindate ASC");
 	}
@@ -807,9 +807,9 @@ class WC_Site extends WC_SiteBase
 	 */
 	public function updateSite($maxscore, $usercount, $challcount)
 	{
-		$maxscore = (int) $maxscore;
-		$usercount = (int) $usercount;
-		$challcount = (int) $challcount;
+		$maxscore = (int)$maxscore;
+		$usercount = (int)$usercount;
+		$challcount = (int)$challcount;
 
 // 		$maxscore += $this->getWarboxMaxScore();
 // 		$challcount += $this->getWarboxChallCount();
@@ -1088,7 +1088,7 @@ class WC_Site extends WC_SiteBase
 		# OnsiteScore Change
 		$new_score = Common::clamp((int)$stats[0], 0, $site->getOnsiteScore());
 		$onsiterank = Common::clamp((int)$stats[1], -1);
-		$challs_solved = (int) $stats[2];
+		$challs_solved = (int)$stats[2];
 
 		# Save OSR flag
 		$newosr = $onsiterank >= 0;
@@ -1451,7 +1451,7 @@ class WC_Site extends WC_SiteBase
 	 */
 	public static function getSitesLang($langid)
 	{
-		$langid = (int) $langid;
+		$langid = (int)$langid;
 		return self::table(__CLASS__)->selectObjects('*', "site_language=$langid AND (site_status='up' OR site_status='down')", 'site_joindate ASC');
 	}
 

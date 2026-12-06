@@ -55,7 +55,7 @@ final class Account_ChangeEmail extends GWF_Method
 
 	private function onChangeA($token)
 	{
-		$userid = (int) Common::getGet('userid');
+		$userid = (int)Common::getGet('userid');
 		if (false === ($row = GWF_AccountChange::checkToken($userid, $token, 'email'))) {
 			return $this->module->error('err_token_chmaila');
 		}
@@ -88,7 +88,7 @@ final class Account_ChangeEmail extends GWF_Method
 	private function onRequestB()
 	{
 		$token = Common::getPost('token');
-		$userid = (int) Common::getPost('userid');
+		$userid = (int)Common::getPost('userid');
 		if (false === ($row = GWF_AccountChange::checkToken($userid, $token, 'email'))) {
 			return $this->module->error('err_token');
 		}
@@ -146,7 +146,7 @@ final class Account_ChangeEmail extends GWF_Method
 
 	private function onChangeB($token)
 	{
-		$userid = (int) Common::getGet('userid');
+		$userid = (int)Common::getGet('userid');
 		if (false === ($ac = GWF_AccountChange::checkToken($userid, $token, 'email2')))
 		{
 			return $this->module->error('err_token');

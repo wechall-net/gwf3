@@ -147,7 +147,7 @@ final class DOGMOD_News extends Dog_Module
 		}
 
 		$a = $xml->attributes();
-		$version = (string) $a['version'];
+		$version = (string)$a['version'];
 
 		switch ($version)
 		{
@@ -234,7 +234,7 @@ final class DOGMOD_News extends Dog_Module
 			return sprintf('There is already a newsfeed request running...');
 		}
 
-		$id = (int) $message;
+		$id = (int)$message;
 		if (false === ($feed = Dog_NewsFeed::getByID($id))) {
 			return sprintf('The feed-id %d is unknown. Try %snews <feed_id>.', $id, Dog::getTrigger());
 		}

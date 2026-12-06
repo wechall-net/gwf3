@@ -16,7 +16,7 @@ final class GWF_LinksTagMap extends GDO
 
 	public static function remTags($linkid)
 	{
-		$linkid = (int) $linkid;
+		$linkid = (int)$linkid;
 		return self::table(__CLASS__)->deleteWhere("ltm_lid=$linkid");
 	}
 

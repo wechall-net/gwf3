@@ -21,7 +21,7 @@ if (isset($_POST['answer'])) {
 		echo $error;
 	} else {
 		$solution = $SOLUTION($chall);
-		if (strtolower((string) $_POST['answer']) === strtolower($solution)) {
+		if (strtolower((string)$_POST['answer']) === strtolower($solution)) {
 			echo GWF_HTML::message($chall->lang('title'), $chall->lang('sucess_msg'));
 			$chall->onChallengeSolved();
 		} else {

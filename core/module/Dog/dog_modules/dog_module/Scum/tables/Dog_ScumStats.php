@@ -28,7 +28,7 @@ final class Dog_ScumStats extends GDO
 	 */
 	private static function getOrCreateStatsRow($userid)
 	{
-		$userid = (int) $userid;
+		$userid = (int)$userid;
 		if (false === ($row = self::getStatsRow($userid))) {
 			return self::createStatsRow($userid);
 		}

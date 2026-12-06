@@ -27,7 +27,7 @@ if (isset($_POST['answer'])) {
     if (false !== ($error = $chall->isAnswerBlocked($user))) {
         echo $error;
     } else {
-        if (strtolower((string) $_POST['answer']) === strtolower($solution)) {
+        if (strtolower((string)$_POST['answer']) === strtolower($solution)) {
             echo GWF_HTML::message($chall->lang('title'), $chall->lang('sucess_msg'));
             $chall->onChallengeSolved();
         } else {

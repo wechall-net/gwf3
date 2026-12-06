@@ -135,7 +135,7 @@ final class WeChall_Sidebar2 extends GWF_Method
 	private function displayActive($amount=20)
 	{
 		$db = gdo_db();
-		$amount = (int) $amount;
+		$amount = (int)$amount;
 		$u = GWF_TABLE_PREFIX.'user';
 		$r = GWF_TABLE_PREFIX.'wc_regat';
 		$s = GWF_TABLE_PREFIX.'wc_site';

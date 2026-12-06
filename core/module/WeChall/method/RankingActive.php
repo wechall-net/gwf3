@@ -125,8 +125,8 @@ final class WeChall_RankingActive extends GWF_Method
 	private function selectUsers($count, $from)
 	{
 		$db = gdo_db();
-		$count = (int) $count;
-		$from = (int) $from;
+		$count = (int)$count;
+		$from = (int)$from;
 		$regat = GDO::table('WC_RegAt')->getTableName();
 		$users = GDO::table('GWF_User')->getTableName();
 		$sites = GDO::table('WC_Site')->getTableName();

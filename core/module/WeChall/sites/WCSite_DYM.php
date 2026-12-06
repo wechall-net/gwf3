@@ -13,8 +13,8 @@ class WCSite_DYM extends WC_Site
 		$rank = (int)$data[0];
 		$score = (int)($data[1] * 100);
 		$maxscore = (int)($data[2] * 100);
-		$users = (int) $data[3];
-		$challs = (int) $data[4];
+		$users = (int)$data[3];
+		$challs = (int)$data[4];
 
 		if ($score > $maxscore || $score < 0 || $maxscore == 0 || $challs == 0) {
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));

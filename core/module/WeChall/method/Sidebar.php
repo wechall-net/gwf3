@@ -105,7 +105,7 @@ final class WeChall_Sidebar extends GWF_Method
 	private function leftPanelLastActiveOLD($amount=20)
 	{
 		$db = gdo_db();
-		$amount = (int) $amount;
+		$amount = (int)$amount;
 		$u = GWF_TABLE_PREFIX.'user';
 		$h = GWF_TABLE_PREFIX.'wc_user_history';
 		$query = "SELECT user_id,user_name,user_level,userhist_comment FROM $h JOIN $u ON user_id=userhist_uid GROUP BY user_id ORDER BY userhist_date DESC LIMIT $amount";
@@ -132,7 +132,7 @@ final class WeChall_Sidebar extends GWF_Method
 	private function leftPanelLastActive($amount=20)
 	{
 		$db = gdo_db();
-		$amount = (int) $amount;
+		$amount = (int)$amount;
 		$u = GWF_TABLE_PREFIX.'user';
 		$r = GWF_TABLE_PREFIX.'wc_regat';
 		$s = GWF_TABLE_PREFIX.'wc_site';

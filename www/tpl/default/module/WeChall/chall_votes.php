@@ -30,8 +30,8 @@ function wcChallVotes(WC_Challenge $chall, $section)
 
 	while (false !== ($row = $db->fetchRow($result)))
 	{
-		$cnt = (int) $row[1];  # 15 people
-		$score = (int) $row[0]; # voted N
+		$cnt = (int)$row[1];  # 15 people
+		$score = (int)$row[0]; # voted N
 
 		$back[$score] = array($cnt, $score * $cnt);
 		$total += $score * $cnt;

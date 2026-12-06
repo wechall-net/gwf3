@@ -103,12 +103,12 @@ abstract class WC_SiteBase extends GDO
 
 		$i = 0;
 		$username = $stats[$i++];
-		$rank = (int) $stats[$i++];
-		$score = (int) $stats[$i++];
-		$maxscore = (int) $stats[$i++];
-		$challssolved = (int) $stats[$i++];
-		$challcount = (int) $stats[$i++];
-		$usercount = (int) $stats[$i++];
+		$rank = (int)$stats[$i++];
+		$score = (int)$stats[$i++];
+		$maxscore = (int)$stats[$i++];
+		$challssolved = (int)$stats[$i++];
+		$challcount = (int)$stats[$i++];
+		$usercount = (int)$stats[$i++];
 
 		if ($maxscore === 0 || $challcount === 0)
 		{

@@ -75,7 +75,7 @@ final class GWF_Error
 	 */
 	private function add($type, $title, $messages)
 	{
-		$messages = (array) $messages;
+		$messages = (array)$messages;
 
 		if (0 === count($messages))
 			return;
