@@ -8,7 +8,7 @@ $lang = array(
 		'<br/>'.PHP_EOL.
 		'https://github.com/gizmore/pygdo-shadowdogs<br/>'.PHP_EOL.
 		'<br/>'.PHP_EOL.
-		'Enjoy!'.PHP_EOL.
+		'Enjoy!'.PHP_EOL,
 
 	'msg_right' => 'Ugah says right. You passed challenge.',
 	'err_wrong_0' => 'Ugah says wrong.',
