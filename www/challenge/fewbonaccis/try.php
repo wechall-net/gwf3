@@ -22,7 +22,7 @@ function trying()
             echo "MD5 does not match!<br/>\n";
             return false;
         }
-        if ( ($b - $a) > 2.618)
+        if (($b - $a) > 2.618)
         {
             echo "Too slow!<br/>\n";
             return false;

@@ -61,7 +61,7 @@ abstract class SR_Piercer extends SR_Location
 
 		$confirm = $player->getTemp(self::CONFIRM_PIERCE, '');
 		$itemname = $rune->getItemName();
-		if ( ($confirm !== $itemname) && ($itemname !== $args[0]) )
+		if (($confirm !== $itemname) && ($itemname !== $args[0]))
 		{
 			$player->setTemp(self::CONFIRM_PIERCE, $itemname);
 			return $bot->rply('5286', array($dprice, $rune->displayFullName($player)));
@@ -133,7 +133,7 @@ abstract class SR_Piercer extends SR_Location
 		$price = Shadowfunc::calcBuyPrice($this->getPriceUnpierce(), $player);
 		$dprice = Shadowfunc::displayNuyen($price);
 
-		if ( (!isset($args[0])) || ($args[0] !== self::CONFIRM_UNPIERCE) )
+		if ((!isset($args[0])) || ($args[0] !== self::CONFIRM_UNPIERCE))
 		{
 			return $bot->rply('5288', array($dprice, $piercing->displayFullName($player), Shadowcmd::translate('unpierce'), self::CONFIRM_UNPIERCE));
 		}

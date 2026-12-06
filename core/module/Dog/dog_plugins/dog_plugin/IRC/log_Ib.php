@@ -16,7 +16,7 @@ $plugin = Dog::getPlugin();
 $argv = $plugin->argv();
 $argc = count($argv);
 
-if ( ($argc > 1) || ($argc === 1 && !in_array($argv[0], array('on', 'off', 'default'))) )
+if (($argc > 1) || ($argc === 1 && !in_array($argv[0], array('on', 'off', 'default'))))
 {
 	return $plugin->showHelp();
 }

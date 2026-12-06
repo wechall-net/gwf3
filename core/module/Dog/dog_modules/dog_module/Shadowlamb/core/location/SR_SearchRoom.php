@@ -132,13 +132,13 @@ abstract class SR_SearchRoom extends SR_Tower
 	public function isLockOpenPlayer(SR_Player $player)
 	{
 		$pid = $player->getID();
-		return ( (isset($this->LOCK[$pid])) && ($this->LOCK[$pid] === 1) );
+		return ((isset($this->LOCK[$pid])) && ($this->LOCK[$pid] === 1));
 	}
 
 	public function isLockClosedPlayer(SR_Player $player)
 	{
 		$pid = $player->getID();
-		return ( (isset($this->LOCK[$pid])) && ($this->LOCK[$pid] === 0) );
+		return ((isset($this->LOCK[$pid])) && ($this->LOCK[$pid] === 0));
 	}
 
 	#############

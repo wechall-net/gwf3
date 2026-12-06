@@ -101,7 +101,7 @@ final class GWF_VoteMulti extends GDO
 
 	public function hasVotedGuest()
 	{
-		return GWF_VoteMultiRow::hasVotedGuest($this->getID(), GWF_IP6::getIP(GWF_IP_QUICK) );
+		return GWF_VoteMultiRow::hasVotedGuest($this->getID(), GWF_IP6::getIP(GWF_IP_QUICK));
 	}
 
 	public function displayVotecount($user, $index)

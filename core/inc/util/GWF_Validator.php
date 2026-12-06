@@ -277,7 +277,7 @@ final class GWF_Validator
 		}
 //		intval($arg, 10);
 //		if ($arg < $min || $arg > $max) {
-		if ( (bccomp("$arg", "$min")<0) || (bccomp("$arg", "$max")>0) ) {
+		if ((bccomp("$arg", "$min")<0) || (bccomp("$arg", "$max")>0)) {
 			if ($unset) {
 				$_POST[$key] = '';
 			}

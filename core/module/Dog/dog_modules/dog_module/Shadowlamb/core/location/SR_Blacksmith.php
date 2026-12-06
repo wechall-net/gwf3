@@ -98,7 +98,7 @@ abstract class SR_Blacksmith extends SR_Store
 		$pid = $player->getID();
 		if ($args[0] !== $itemname)
 		{
-			if ( (!isset(self::$CLEAN_CONFIRM[$pid])) || (self::$CLEAN_CONFIRM[$pid] !== $args[0]) )
+			if ((!isset(self::$CLEAN_CONFIRM[$pid])) || (self::$CLEAN_CONFIRM[$pid] !== $args[0]))
 			{
 				$bot->reply(sprintf('You plan to clean your %s. Please retype to confirm.', $itemname));
 				self::$CLEAN_CONFIRM[$pid] = $args[0];
@@ -201,7 +201,7 @@ abstract class SR_Blacksmith extends SR_Store
 		$uid = (int)$player->getID();
 		if ($args[0] !== $itemname)
 		{
-			if ( (!isset(self::$BREAK_CONFIRM[$uid])) || (self::$BREAK_CONFIRM[$uid] !== $args[0]) )
+			if ((!isset(self::$BREAK_CONFIRM[$uid])) || (self::$BREAK_CONFIRM[$uid] !== $args[0]))
 			{
 				$bot->reply(sprintf('You plan to break your %s into rune(s). Please retype to confirm.', $ditemname));
 				self::$BREAK_CONFIRM[$uid] = $args[0];
@@ -295,7 +295,7 @@ abstract class SR_Blacksmith extends SR_Store
 		}
 
 		if ($item instanceof SR_Mount){ /* thx noother */ } # allowed
-		elseif ( (!($item instanceof SR_Equipment)) || (!($item->isItemStattable())) ) # not allowed
+		elseif ((!($item instanceof SR_Equipment)) || (!($item->isItemStattable()))) # not allowed
 		{
 			$bot->rply('1158');
 // 			$bot->reply('The first item is not an equipment.');
@@ -512,7 +512,7 @@ abstract class SR_Blacksmith extends SR_Store
 		$pid = $player->getID();
 		$itemname = $rune->getItemName();
 		$ditemname = $rune->displayFullName($player);
-		$confirmed = ( (isset(self::$SPLIT_CONFIRM[$pid])) && (self::$SPLIT_CONFIRM[$pid]===$rune->getID()) );
+		$confirmed = ((isset(self::$SPLIT_CONFIRM[$pid])) && (self::$SPLIT_CONFIRM[$pid]===$rune->getID()));
 		unset(self::$SPLIT_CONFIRM[$pid]);
 
 		if (!($rune instanceof SR_Rune))

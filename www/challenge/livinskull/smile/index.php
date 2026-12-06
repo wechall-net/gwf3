@@ -1,5 +1,5 @@
 <?php
-if ( (isset($_GET['show'])) && (is_string($_GET['show'])) )
+if ((isset($_GET['show'])) && (is_string($_GET['show'])))
 {
 	if ($_GET['show'] === 'smile')
 	{

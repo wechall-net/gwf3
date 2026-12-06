@@ -300,7 +300,7 @@ class Shadowcmd
 		if (!in_array($cmd, self::$BOLD, true) === true)
 		{
 			# Defaults do not bold.
-			if (   (in_array($cmd, self::$CMDS_ALWAYS_CREATE, true) === true)
+			if ((in_array($cmd, self::$CMDS_ALWAYS_CREATE, true) === true)
 				|| (in_array($cmd, self::$CMDS_GM, true) === true)
 				|| (in_array($cmd, self::$CMDS_ALWAYS, true) === true)
 				|| (in_array($cmd, self::$CMDS_ALWAYS_HIDDEN) === true)
@@ -575,12 +575,12 @@ class Shadowcmd
 
 		$function = 'on_'.$command;
 		$location = $player->getParty()->getLocationClass('inside');
-		if ( ($location !== false) && (method_exists($location, $function)))
+		if (($location !== false) && (method_exists($location, $function)))
 		{
 			return call_user_func(array($location, $function), $player, $args);
 		}
 
-		if ( ($location !== false) && ($location->hasTalkCommand($player, $command)) )
+		if (($location !== false) && ($location->hasTalkCommand($player, $command)))
 		{
 			return call_user_func(array($location, $command), $player, $args);
 		}

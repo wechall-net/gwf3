@@ -126,8 +126,8 @@ final class Dog_WorkerThread
 
 	private function initQueues()
 	{
-		return( (false !== ($this->queue_in  = msg_get_queue($this->qid_in ))) &&
-		        (false !== ($this->queue_out = msg_get_queue($this->qid_out))) );
+		return((false !== ($this->queue_in  = msg_get_queue($this->qid_in))) &&
+		        (false !== ($this->queue_out = msg_get_queue($this->qid_out))));
 	}
 
 	public function executeCallbacks()
@@ -363,7 +363,7 @@ final class Dog_WorkerThread
 	{
 // 		printf("msg_type_call: %s\n", print_r($message, true));
 
-		if ( (!is_array($message)) || (count($message) !== 2) )
+		if ((!is_array($message)) || (count($message) !== 2))
 		{
 			GWF_Log::logCritical("Dog_WorkerThread::msg_type_call() - The message from queue is not array(func, args)");
 		}

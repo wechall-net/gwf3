@@ -147,7 +147,7 @@ final class Category_Edit extends GWF_Method
 			return false;
 		}
 
-		if ( ($p === self::$cat->getID()) || (false === ($cat = GWF_Category::getByID($p))) || ($cat->getGroup() !== self::$cat->getGroup()) )
+		if (($p === self::$cat->getID()) || (false === ($cat = GWF_Category::getByID($p))) || ($cat->getGroup() !== self::$cat->getGroup()))
 		{
 			return $this->module->lang('err_parent');
 		}

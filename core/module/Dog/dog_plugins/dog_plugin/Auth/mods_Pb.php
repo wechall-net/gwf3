@@ -51,7 +51,7 @@ elseif ($argc === 2)
 	{
 		$plugin->rply('not_regged', array($user->displayName()));
 	}
-	elseif ( ($sign === '+') && (strlen($privs) >= 1) )
+	elseif (($sign === '+') && (strlen($privs) >= 1))
 	{
 		$u = Dog::getUser();
 		$have = Dog_PrivServer::getPermbits($serv, $u);
@@ -69,7 +69,7 @@ elseif ($argc === 2)
 			$plugin->rply('set', array($user->displayName(), $serv->displayName(), Dog_IRCPriv::displayBits($now)));
 		}
 	}
-	elseif ( ($sign === '-') && (strlen($privs) >= 1) )
+	elseif (($sign === '-') && (strlen($privs) >= 1))
 	{
 		$u = Dog::getUser();
 		$have = Dog_PrivServer::getPermbits($serv, $u);

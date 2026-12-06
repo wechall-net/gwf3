@@ -35,7 +35,7 @@ final class Delaware_Priest extends SR_TalkingNPC
 		}
 
 		$price = $this->calcPrice($player, $badkarma);
-		if ( (count($args) === 1) && (strtolower($args[0]) === 'now') )
+		if ((count($args) === 1) && (strtolower($args[0]) === 'now'))
 		{
 			return $this->onPraySins($player, $price);
 		}

@@ -26,7 +26,7 @@ class Session
      */
     public static function instance()
     {
-        if ( (!self::$INSTANCE) && (!self::$STARTED) )
+        if ((!self::$INSTANCE) && (!self::$STARTED))
         {
             self::$INSTANCE = self::start();
             self::$STARTED = true; # only one try
@@ -125,8 +125,8 @@ class Session
         # Try to reload
         elseif ($session = self::reloadCookie($cookieValue, $cookieIP))
         {
-            if ( (!$session->ipCheck()) ||
-                (!$session->timeCheck()) )
+            if ((!$session->ipCheck()) ||
+                (!$session->timeCheck()))
             {
                 self::setDummyCookie();
                 return false;
@@ -176,7 +176,7 @@ class Session
     {
         if ($time = self::get('sess_time', time()))
         {
-            if ( ($time + self::$COOKIE_SECONDS) < time())
+            if (($time + self::$COOKIE_SECONDS) < time())
             {
                 return false;
             }

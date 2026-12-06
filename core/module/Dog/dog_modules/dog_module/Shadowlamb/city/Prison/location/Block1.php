@@ -54,7 +54,7 @@ final class Prison_Block1 extends SR_Location
 	public function on_write(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
-		if ( (false === ($chalk = $player->getInvItemByName('Chalk', false)))
+		if ((false === ($chalk = $player->getInvItemByName('Chalk', false)))
 			 &&
 			 (false === ($pen = $player->getInvItemByName('Pen', false)))
 		)

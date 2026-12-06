@@ -114,7 +114,7 @@ abstract class SR_Bank extends SR_Location
 	{
 		$bot = Shadowrap::instance($player);
 
-		if ( (count($args) === 0) || (count($args) > 2) )
+		if ((count($args) === 0) || (count($args) > 2))
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'push'));
 			return false;
@@ -293,7 +293,7 @@ abstract class SR_Bank extends SR_Location
 			return false;
 		}
 
-		if ( ($from > $to) || ($from < 1) || ($to > $max) )
+		if (($from > $to) || ($from < 1) || ($to > $max))
 		{
 			$bot->rply('1194');
 			return false;
@@ -395,7 +395,7 @@ abstract class SR_Bank extends SR_Location
 		$bot = Shadowrap::instance($player);
 
 		# Errors
-		if ( (count($args) === 0) || (count($args) > 2) )
+		if ((count($args) === 0) || (count($args) > 2))
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'pop'));
 			return false;
@@ -566,7 +566,7 @@ abstract class SR_Bank extends SR_Location
 			return false;
 		}
 
-		if ( ($from > $to) || ($from < 1) || ($to > $max) )
+		if (($from > $to) || ($from < 1) || ($to > $max))
 		{
 			$bot->rply('1194');
 			return false;

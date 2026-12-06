@@ -102,7 +102,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 	 */
 	public function getUser($return_guest=true)
 	{
-		if  ( (false === ($user = $this->getVar('post_uid'))) || ($user->getID() == '0') )
+		if  ((false === ($user = $this->getVar('post_uid'))) || ($user->getID() == '0'))
 		{
 			return $return_guest ? GWF_Guest::getGuest() : false;
 		}
@@ -399,7 +399,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 	public function hasViewPermission($user)
 	{
 		# Guest
-		if ( ($user === false) || ($user->getID() === '0') )
+		if (($user === false) || ($user->getID() === '0'))
 		{
 			return $this->isOptionEnabled(self::GUEST_VIEW);
 		}

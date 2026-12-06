@@ -22,7 +22,7 @@ if(!defined('GWF_CONFIG_PATH'))
 }
 
 # Is there a config file?
-if ( false === file_exists(GWF_CONFIG_PATH) )
+if (false === file_exists(GWF_CONFIG_PATH))
 {
 	$write_a_config = true;
 	define('GWF_HAVE_CONFIG', true);

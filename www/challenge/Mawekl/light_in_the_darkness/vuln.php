@@ -50,7 +50,7 @@ function blightInstall()
 function blightVuln($password)
 {
 	# Do not mess with other sessions!
-	if ( (strpos($password, '/*') !== false) || (stripos($password, 'blight') !== false) )
+	if ((strpos($password, '/*') !== false) || (stripos($password, 'blight') !== false))
 	{
 		return false;
 	}

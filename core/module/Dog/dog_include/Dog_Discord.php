@@ -264,7 +264,7 @@ final class Dog_Discord implements Dog_IRC
         {
             $userid = $message->author->id;
             $username = $message->author->username;
-            if ( (!$userid) || (!$username) )
+            if ((!$userid) || (!$username))
             {
                 return;
             }

@@ -227,7 +227,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 			'vs_options' => $options,
 			'vs_min' => $min,
 			'vs_max' => $max,
-			'vs_avg' => ($max + $min ) / 2,
+			'vs_avg' => ($max + $min) / 2,
 			'vs_count' => 0,
 			'vs_sum' => 0,
 		));
@@ -245,7 +245,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 			'vs_options' => $options,
 			'vs_min' => $min,
 			'vs_max' => $max,
-			'vs_avg' => ($max + $min ) / 2,
+			'vs_avg' => ($max + $min) / 2,
 			'vs_count' => 0,
 			'vs_sum' => 0,
 		));

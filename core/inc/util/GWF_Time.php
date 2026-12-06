@@ -209,7 +209,7 @@ final class GWF_Time
 	 */
 	public static function displayDateISO($gwf_date, $iso, $default_return='ERROR')
 	{
-		if ( ($gwf_date === '') || ($gwf_date == 0) )
+		if (($gwf_date === '') || ($gwf_date == 0))
 		{
 			return $default_return;
 		}
@@ -274,7 +274,7 @@ final class GWF_Time
 	 */
 	public static function isValidDate($date, $allowBlank, $length, $max_future_years=5)
 	{
-		if ( $allowBlank && ($date === '' || $date == 0))
+		if ($allowBlank && ($date === '' || $date == 0))
 		{
 			return true;
 		}

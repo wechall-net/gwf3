@@ -6,7 +6,7 @@ final class Shadowcmd_give extends Shadowcmd
 	public static function execute(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
-		if ( (count($args) < 2) || (count($args) > 3) )
+		if ((count($args) < 2) || (count($args) > 3))
 		{
 			$player->message(Shadowhelp::getHelp($player, 'give'));
 			return false;
@@ -26,7 +26,7 @@ final class Shadowcmd_give extends Shadowcmd
 			return false;
 		}
 
-		return self::giveItem($player, $target, $args[1], (isset($args[2])?intval($args[2],10):1) );
+		return self::giveItem($player, $target, $args[1], (isset($args[2])?intval($args[2],10):1));
 	}
 
 	public static function giveItem(SR_Player $player, SR_Player $target, $id, $amt=1)

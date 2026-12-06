@@ -51,7 +51,7 @@ final class GWF_ZipArchive extends ZipArchive
 	 */
 	public function setNewlAddedFilesSize($size=1000)
 	{
-		if ( empty($size) || !is_int($size) || $size < 1) {
+		if (empty($size) || !is_int($size) || $size < 1) {
 			$size = 1000;
 		}
 		$this->_newAddedFilesSize = $size;
@@ -94,7 +94,7 @@ final class GWF_ZipArchive extends ZipArchive
 	public function reopen()
 	{
 		$archiveFileName = $this->_archiveFileName;
-		if ( !$this->close() ) {
+		if (!$this->close()) {
 			return false;
 		}
 		return $this->open($archiveFileName, self::CREATE);
@@ -123,7 +123,7 @@ final class GWF_ZipArchive extends ZipArchive
 			die('File not found:'.$filename);
 		}
 
-		if ( func_num_args() > 1 )
+		if (func_num_args() > 1)
 		{
 			$localname = func_get_arg(1);
 			$added = parent::addFile($filename, $localname);

@@ -224,7 +224,7 @@ class SR_Item extends GDO
 	private static function isValidModifier($k)
 	{
 		return
-			( (in_array($k, SR_Player::$ATTRIBUTE))
+			((in_array($k, SR_Player::$ATTRIBUTE))
 			||(in_array($k, SR_Player::$SKILL))
 			||(in_array($k, SR_Player::$COMBAT_STATS))
 			||(in_array($k, SR_Player::$MAGIC_STATS))

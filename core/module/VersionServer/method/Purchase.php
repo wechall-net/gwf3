@@ -64,7 +64,7 @@ final class VersionServer_Purchase extends GWF_Method
 			return GWF_HTML::error('Purchase GWF Modules', $error).$this->templatePurchase();
 		}
 
-		if ( (!(isset($_POST['mod']))) || (!is_array($_POST['mod'])) ) {
+		if ((!(isset($_POST['mod']))) || (!is_array($_POST['mod']))) {
 			return $this->module->error('err_select_modules').$this->templatePurchase();
 //			return GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__)).$this->templatePurchase();
 		}

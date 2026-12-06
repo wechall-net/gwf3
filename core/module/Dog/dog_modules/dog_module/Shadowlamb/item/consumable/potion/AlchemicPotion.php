@@ -91,7 +91,7 @@ final class Item_AlchemicPotion extends SR_Usable
 
 		if (false !== ($target = $spell->getTarget($player, $args, false)))
 		{
-			if ( (!$spell->isOffensive()) && ($target->getID() !== $player->getID()) )
+			if ((!$spell->isOffensive()) && ($target->getID() !== $player->getID()))
 			{
 				$player->msg('1181');
 // 				$player->message('You cannot inject potions into other peoples mouth\'.');

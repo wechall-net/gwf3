@@ -33,7 +33,7 @@ elseif (isset($_POST['mybutton']))
 
 	if (!strcasecmp($answer, $solution))
 	{
-		if ($attempt > (BLIGHT4_ATTEMPS+1) )
+		if ($attempt > (BLIGHT4_ATTEMPS+1))
 		{
 			echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_attemps', array($attempt, (BLIGHT4_ATTEMPS+1))));
 		}

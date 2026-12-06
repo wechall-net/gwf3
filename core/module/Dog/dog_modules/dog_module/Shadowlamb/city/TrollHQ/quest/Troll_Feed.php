@@ -34,7 +34,7 @@ final class Quest_Troll_Feed extends SR_Quest
 		$data['beer'] = $have_beer;
 		$this->saveQuestData($data);
 
-		if ( ($have_bacon >= self::NEED_BACON) && ($have_beer >= self::NEED_BEER) )
+		if (($have_bacon >= self::NEED_BACON) && ($have_beer >= self::NEED_BEER))
 		{
 			$npc->reply($this->lang('thx'));
 			return $this->onSolve($player);

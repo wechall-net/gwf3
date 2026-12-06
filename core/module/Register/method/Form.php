@@ -76,7 +76,7 @@ final class Register_Form extends GWF_Method
 		$form = $this->getForm();
 
 		$errorsA = $errorsB = '';
-		if ( (false !== ($errorsA = $form->validate($this->module))) || (false !== ($errorsB = $this->onRegisterB())) ) {
+		if ((false !== ($errorsA = $form->validate($this->module))) || (false !== ($errorsB = $this->onRegisterB()))) {
 			return $errorsA.$errorsB.$this->templateForm();
 		}
 
@@ -168,7 +168,7 @@ final class Register_Form extends GWF_Method
 
 	public function validate_password(Module_Register $module, $arg)
 	{
-		if ( ($this->isBadPassword($arg)) || (!GWF_Validator::isValidPassword($arg)) )
+		if (($this->isBadPassword($arg)) || (!GWF_Validator::isValidPassword($arg)))
 		{
 			return $this->module->lang('err_pass_weak');
 		}

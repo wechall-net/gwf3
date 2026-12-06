@@ -36,7 +36,7 @@ final class Shadowcmd_compare extends Shadowcmd
 				return false;
 			}
 		}else{
-			$item2 = $player->getItem( $item1->getItemType() );
+			$item2 = $player->getItem($item1->getItemType());
 			if(!$item2)
 			{
 				$player->msg('1021', array($item1->getItemName()));

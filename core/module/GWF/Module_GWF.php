@@ -53,7 +53,7 @@ final class Module_GWF extends GWF_Module
 	public static function validate_CaptchaFont(array $paths)
 	{
 		foreach($paths as $path)
-			if(false === is_file( realpath($path) ))
+			if(false === is_file(realpath($path)))
 				return false;
 		return $paths;
 	}

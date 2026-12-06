@@ -196,7 +196,7 @@ final class GWF_AdminWebSpiders
 //				echo "..against $ipmin2-$ipmax2<br/>";
 
 				# this range completely covers the other range
-				if ( (bccomp($ipmin, $ipmin2) <= 0) && (bccomp($ipmax, $ipmax2) >= 0) )
+				if ((bccomp($ipmin, $ipmin2) <= 0) && (bccomp($ipmax, $ipmax2) >= 0))
 //				if ( ($ipmin <= $ipmin2) && ($ipmax >= $ipmax2))
 				{
 //					echo "This Range completely covers<br/>";
@@ -206,7 +206,7 @@ final class GWF_AdminWebSpiders
 					break;
 				}
 				# The other range completely covers this range
-				elseif ( (bccomp($ipmin2, $ipmin) <= 0) && (bccomp($ipmax2, $ipmax) >= 0) )
+				elseif ((bccomp($ipmin2, $ipmin) <= 0) && (bccomp($ipmax2, $ipmax) >= 0))
 //				elseif ( ($ipmin2 <= $ipmin) && ($ipmax2 >= $ipmax))
 				{
 //					echo "Other Range completely covers<br/>";
@@ -215,7 +215,7 @@ final class GWF_AdminWebSpiders
 				}
 
 				# The other range walks from left into this range
-				elseif ( (bccomp($ipmin, $ipmin2) <= 0) && (bccomp($ipmax, $ipmin2) >= 0) )
+				elseif ((bccomp($ipmin, $ipmin2) <= 0) && (bccomp($ipmax, $ipmin2) >= 0))
 //				elseif ($ipmin <= $ipmin2 && $ipmax >= $ipmin2)
 				{
 //					echo "The other range walks in from left<br/>";
@@ -225,7 +225,7 @@ final class GWF_AdminWebSpiders
 				}
 
 				# The other range walks from right into this range
-				elseif ( (bccomp($ipmax, $ipmin2) >= 0) && (bccomp($ipmax2, $ipmax) >= 0) )
+				elseif ((bccomp($ipmax, $ipmin2) >= 0) && (bccomp($ipmax2, $ipmax) >= 0))
 //				elseif ($ipmax >= $ipmin2 && $ipmax2 >= $ipmax)
 				{
 //					echo "The other range walks in from right<br/>";

@@ -19,10 +19,10 @@ final class DOGMOD_Greetings extends Dog_Module
 
 		$cid = $channel->getID();
 
-		if (  (Dog::isItself())
+		if ((Dog::isItself())
 			||(Dog_Greeting::hasBeenGreeted($user->getID(), $cid))
 			||(false === ($greeting = Dog_GreetMsg::getGreetMsg($server, $channel)))
-			||($greeting->isDisabled()) )
+			||($greeting->isDisabled()))
 		{
 			return;
 		}

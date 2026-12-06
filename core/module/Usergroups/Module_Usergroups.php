@@ -168,7 +168,7 @@ final class Module_Usergroups extends GWF_Module
 
 	public function canCreateGroup($user)
 	{
-		if ( ($user === false) || ($user->getID() === '0') || ($user->isBot()) )
+		if (($user === false) || ($user->getID() === '0') || ($user->isBot()))
 		{
 			return false;
 		}

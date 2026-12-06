@@ -418,7 +418,7 @@ final class VersionServer_Zipper extends GWF_Method
 
 		# wanted dir
 		$t = $matches[1];
-		if ($t === 'default' || in_array($t, $this->style, true) ) {
+		if ($t === 'default' || in_array($t, $this->style, true)) {
 			return false;
 		}
 

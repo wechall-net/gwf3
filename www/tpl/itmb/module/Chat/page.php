@@ -49,7 +49,7 @@ if (!$tVars['gwf_chat']) {
 	</thead>
 
 	<tbody>
-<?php if (count($tVars['privmsgs']) === 0 ) { ?>
+<?php if (count($tVars['privmsgs']) === 0) { ?>
 		<tr><td>---</td><td>---</td><td>---</td><td>---</td></tr>
 <?php } ?>
 <?php foreach ($tVars['privmsgs'] as $msg) { ?>

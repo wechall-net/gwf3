@@ -4,7 +4,7 @@ final class Shadowcmd_gmloot extends Shadowcmd
 	public static function execute(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
-		if ( (count($args) !== 2) )
+		if ((count($args) !== 2))
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'gmloot'));
 			return false;

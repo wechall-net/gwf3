@@ -30,7 +30,7 @@ final class GWF_GTranslate
 		{
 			return $text;
 		}
-		if ( (!in_array($from, self::$LANGUAGES, true)) && $from !== 'auto' )
+		if ((!in_array($from, self::$LANGUAGES, true)) && $from !== 'auto')
 		{
 			echo GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 			return false;

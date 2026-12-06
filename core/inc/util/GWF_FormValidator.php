@@ -56,7 +56,7 @@ final class GWF_FormValidator
 //		}
 		else#if ($level === GWF_Form::CSRF_STRONG)
 		{
-			if ( (false === ($token = GWF_CSRF::validateToken())) || ($token !== $form->getCSRFToken()) )
+			if ((false === ($token = GWF_CSRF::validateToken())) || ($token !== $form->getCSRFToken()))
 			{
 				return GWF_HTML::lang('ERR_CSRF');
 			}
@@ -188,7 +188,7 @@ final class GWF_FormValidator
 		foreach ($form->getFormData() as $key => $data)
 		{
 			# Skippers
-			if ( (in_array($data[0], self::$SKIPPERS, true)) || ($data[0] === GWF_Form::SUBMITS) || ($data[0] === GWF_Form::SUBMIT_IMGS) )
+			if ((in_array($data[0], self::$SKIPPERS, true)) || ($data[0] === GWF_Form::SUBMITS) || ($data[0] === GWF_Form::SUBMIT_IMGS))
 			{
 				continue;
 			}
@@ -206,7 +206,7 @@ final class GWF_FormValidator
 			# Get forms do not validate mo/me
 			if ($method === GWF_Form::METHOD_GET)
 			{
-				if ( ($key === 'mo') || ($key === 'me') )
+				if (($key === 'mo') || ($key === 'me'))
 				{
 					continue;
 				}

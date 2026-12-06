@@ -63,7 +63,7 @@ final class WeChall_API_History extends GWF_Method
 		# Validate sitename
 		if (false !== ($sitename = Common::getGet('sitename')))
 		{
-			if ( (false === ($this->site = WC_Site::getByName($sitename))) && (false === ($this->site = WC_Site::getByClassName($sitename))) ) {
+			if ((false === ($this->site = WC_Site::getByName($sitename))) && (false === ($this->site = WC_Site::getByClassName($sitename)))) {
 				return $this->module->error('err_site');
 			}
 		}
@@ -73,7 +73,7 @@ final class WeChall_API_History extends GWF_Method
 		{
 			$max_limit = PHP_INT_MAX;
 		}
-		elseif ( ($this->user === false) && ($this->site === false) )
+		elseif (($this->user === false) && ($this->site === false))
 		{
 			$max_limit = self::MAX_LIMIT_ALL;
 		}

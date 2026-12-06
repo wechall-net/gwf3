@@ -70,7 +70,7 @@ abstract class SR_Location
 		$end = $he * 60 + $me + $start;
 		$now = $h * 60 + $i;
 
-		if ( ($now >= $start) && ($now <= $end) )
+		if (($now >= $start) && ($now <= $end))
 		{
 			return true;
 		}

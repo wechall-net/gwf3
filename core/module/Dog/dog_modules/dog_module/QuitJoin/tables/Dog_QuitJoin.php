@@ -115,7 +115,7 @@ class Dog_QuitJoin extends GDO
 
 	public static function isPersonalRecord(Dog_User $user, $dur, $startdate, $enddate)
 	{
-		if ( (false === ($record = self::getUserRecord($user))) || ($record->getVar('dqj_duration') > $dur) )
+		if ((false === ($record = self::getUserRecord($user))) || ($record->getVar('dqj_duration') > $dur))
 		{
 			if (false === self::table(__CLASS__)->insertAssoc(array(
 				'dqj_uid' => $user->getID(),

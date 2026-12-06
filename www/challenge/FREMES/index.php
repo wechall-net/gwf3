@@ -24,7 +24,7 @@ if (false !== ($answer = Common::getPostString('answer', false)))
 
 		$answer = strtoupper($answer);
 		$solution = strtoupper($solution);
-		if ( ($answer === $solution) || (substr($answer, 2) === $solution) )
+		if (($answer === $solution) || (substr($answer, 2) === $solution))
 		{
 			$chall->onChallengeSolved(GWF_Session::getUserID());
 		}

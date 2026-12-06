@@ -82,7 +82,7 @@ if (!$user->isBot())
 		}
 	}
 
-	elseif ( (Common::startsWith($msg, "\X01")) && (Common::endsWith($msg, "\X01")) )
+	elseif ((Common::startsWith($msg, "\X01")) && (Common::endsWith($msg, "\X01")))
 	{
 		require 'CTCP.php';
 	}

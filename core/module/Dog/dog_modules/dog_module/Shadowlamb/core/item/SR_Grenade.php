@@ -15,7 +15,7 @@ abstract class SR_Grenade extends SR_Usable
 			return false;
 		}
 
-		if ( (count($args) === 0) || (false === ($target = $this->getOffensiveTarget($player, $args[0]))) )
+		if ((count($args) === 0) || (false === ($target = $this->getOffensiveTarget($player, $args[0]))))
 		{
 			$player->msg('1012');
 // 			$player->message('You need a valid target to throw a '.$this->getName().'. Try 1,2,..,N to enumerate enemies.');

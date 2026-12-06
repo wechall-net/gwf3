@@ -16,7 +16,7 @@ final class Shadowcmd_clan extends Shadowcmd
 		}
 
 		# 1 Numeric == clan history.
-		if ( (count($args) === 1) && Common::isNumeric($args[0]))
+		if ((count($args) === 1) && Common::isNumeric($args[0]))
 		{
 			if ($args[0] < 1)
 			{
@@ -28,9 +28,9 @@ final class Shadowcmd_clan extends Shadowcmd
 		}
 
 		# !members shows your clan members.
-		if ( (count($args) === 1) || (count($args) === 2) )
+		if ((count($args) === 1) || (count($args) === 2))
 		{
-			if ( ($args[0] === '!m') || ($args[0] === '!members') )
+			if (($args[0] === '!m') || ($args[0] === '!members'))
 			{
 				$page = isset($args[1]) ? (int)$args[1] : 1;
 				return self::showMembers($player, $page);

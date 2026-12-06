@@ -25,7 +25,7 @@ final class Delaware extends SR_City
 
 	public function getRespawnLocation(SR_Player $player)
 	{
-		if ( ($player->getNuyen() > 200) && ($player->hasKnowledge('places', 'Delaware_Hotel')) )
+		if (($player->getNuyen() > 200) && ($player->hasKnowledge('places', 'Delaware_Hotel')))
 		{
 			return 'Delaware_Hotel';
 		}

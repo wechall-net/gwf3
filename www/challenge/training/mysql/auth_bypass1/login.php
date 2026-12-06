@@ -8,7 +8,7 @@ password  CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL
 */
 
 # Username and Password sent?
-if ( ('' !== ($username = Common::getPostString('username'))) && (false !== ($password = Common::getPostString('password', false))) ) {
+if (('' !== ($username = Common::getPostString('username'))) && (false !== ($password = Common::getPostString('password', false)))) {
 	auth1_onLogin($chall, $username, $password);
 }
 

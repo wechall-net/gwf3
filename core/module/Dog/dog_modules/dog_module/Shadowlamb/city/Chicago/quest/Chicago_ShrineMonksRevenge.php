@@ -32,7 +32,7 @@ final class Quest_Chicago_ShrineMonksRevenge extends SR_Quest
 		$no = self::$NEED[1] - $ho;
 		$nt = self::$NEED[2] - $ht;
 
-		if ( ($ng <= 0) && ($no <= 0) && ($nt <= 0) )
+		if (($ng <= 0) && ($no <= 0) && ($nt <= 0))
 		{
 			$npc->reply('We thank you very much in the name of our little shrine.');
 			return $this->onSolve($player);

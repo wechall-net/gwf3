@@ -4,7 +4,7 @@ define('GWF_PAGE_TITLE', 'Training: Programming I');
 
 define("TIMELIMIT", 1.337);
 
-if ( (isset($_GET['action'])) && (is_string($_GET['action'])) && ($_GET['action'] === 'request') )
+if ((isset($_GET['action'])) && (is_string($_GET['action'])) && ($_GET['action'] === 'request'))
 {
 	define('NO_HEADER_PLEASE', true);
 }

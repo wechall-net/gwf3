@@ -85,8 +85,8 @@ final class DOGMOD_Scum extends Dog_Module
 	 */
 	private function getGame()
 	{
-		if (  (false === ($slot = $this->getGameSlot()))
-			||(!isset($this->games[$slot])) )
+		if ((false === ($slot = $this->getGameSlot()))
+			||(!isset($this->games[$slot])))
 		{
 			return false;
 		}

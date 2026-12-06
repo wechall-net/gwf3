@@ -48,7 +48,7 @@ final class GWF_Array
 	 */
 	public static function slicePage(array $array, $page, $ipp)
 	{
-		if ( (0 > ($from = ($page-1)*$ipp)) || ($from > count($array)) )
+		if ((0 > ($from = ($page-1)*$ipp)) || ($from > count($array)))
 		{
 			return false;
 		}

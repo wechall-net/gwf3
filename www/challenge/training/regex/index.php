@@ -124,7 +124,7 @@ function train_regex_level_4(WC_Challenge $chall, $answer)
 
 		$filename = Common::substrUntil($t, '.');
 
-		if ( (count($matches) !== 2) || ($filename !== $matches[1]) )
+		if ((count($matches) !== 2) || ($filename !== $matches[1]))
 		{
 			echo GWF_HTML::error('WeChall', $chall->lang('err_not_capturing'), false);
 			return false;

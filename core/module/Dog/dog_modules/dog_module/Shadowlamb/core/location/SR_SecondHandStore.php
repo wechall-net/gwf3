@@ -101,7 +101,7 @@ abstract class SR_SecondHandStore extends SR_Store
 // 			$bot->reply('You don`t have that item.');
 			return false;
 		}
-		if ( (!$item->isItemSellable()) || (!$item instanceof SR_Equipment) )
+		if ((!$item->isItemSellable()) || (!$item instanceof SR_Equipment))
 		{
 			$bot->rply('1151', array($item->getItemName()));
 // 			$bot->reply('I don`t want your '.$item->getItemName().'. We only trade equipment here.');

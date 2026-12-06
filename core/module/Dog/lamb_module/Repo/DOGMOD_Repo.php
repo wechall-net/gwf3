@@ -42,7 +42,7 @@ final class DOGMOD_Repo extends Dog_Module
 		}
 
 		$url = $argv[1];
-		if ( (!GWF_Validator::isValidURL($url)) || (!GWF_HTTP::pageExists($url)) )
+		if ((!GWF_Validator::isValidURL($url)) || (!GWF_HTTP::pageExists($url)))
 		{
 // 			return $this->error('err_url');
 		}

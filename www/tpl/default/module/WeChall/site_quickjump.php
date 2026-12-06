@@ -147,7 +147,7 @@ switch(Common::getGetString('me'))
 
 echo '&nbsp;|&nbsp;'.PHP_EOL;
 
-echo WC_HTML::button('btn_all_sites', GWF_WEB_ROOT.'all_sites', $which==='5' );
+echo WC_HTML::button('btn_all_sites', GWF_WEB_ROOT.'all_sites', $which==='5');
 echo WC_HTML::button('btn_active_sites', GWF_WEB_ROOT.'active_sites', $which==='1');
 echo WC_HTML::button('btn_graveyard', GWF_WEB_ROOT.'graveyard', $which==='2');
 echo WC_HTML::button('btn_not_ranked', GWF_WEB_ROOT.'not_ranked', $which==='4');

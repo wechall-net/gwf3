@@ -72,7 +72,7 @@ function wcProfileRegats(array $regats, $sort_url, $priv=false, $hide_score=fals
 		echo sprintf('<td class="gwf_num">%s</td>', $score);
 		echo sprintf('<td>%s</td>', $regat->displayOnsiteProfileLink($site));
 		echo sprintf('<td class="gwf_num">%s</td>', $percent);
-		echo sprintf('<td class="nowrap gwf_date">%s</td>', ($priv ? $unknown : $regat->displayLastDate()) );
+		echo sprintf('<td class="nowrap gwf_date">%s</td>', ($priv ? $unknown : $regat->displayLastDate()));
 		echo GWF_Table::rowEnd();
 	}
 	echo '</table>';
@@ -94,7 +94,7 @@ function wcProfileLastActivity(GWF_User $user, $ipp, $priv=false)
 	{
 		$entry instanceof WC_HistoryUser2;
 		$back .= GWF_Table::rowStart();
-		$back .= sprintf('<td class="gwf_date">%s</td>', ($priv ? $unknown : $entry->displayDate()) );
+		$back .= sprintf('<td class="gwf_date">%s</td>', ($priv ? $unknown : $entry->displayDate()));
 		$back .= sprintf('<td>%s</td>', $entry->displayComment());
 		$back .= GWF_Table::rowEnd();
 	}
@@ -114,7 +114,7 @@ function wcProfileGraphScore(GWF_User $user)
 
 function wcProfileGraph(GWF_User $user, $type)
 {
-	if ( (false === ($tu = GWF_Session::getUser())) || ($tu->getLevel() === 0 || ($tu->getID()===$user->getID())) )
+	if ((false === ($tu = GWF_Session::getUser())) || ($tu->getLevel() === 0 || ($tu->getID()===$user->getID())))
 	{
 		$href = GWF_WEB_ROOT.'graph/wc_'.$type.'.'.$user->urlencode('user_name').'.png';
 		$alt = WC_HTML::lang('alt_graph_'.$type, array($user->displayUsername()));
@@ -199,7 +199,7 @@ function wcProfileGuestbook(GWF_User $user)
 {
 	$gb = GWF_TABLE_PREFIX.'guestbook';
 	$userid = $user->getID();
-	if ( (false === gdo_db()->queryFirst("SELECT 1 FROM $gb WHERE gb_uid=$userid AND gb_options&1=0"))) {
+	if ((false === gdo_db()->queryFirst("SELECT 1 FROM $gb WHERE gb_uid=$userid AND gb_options&1=0"))) {
 		return '';
 	}
 
@@ -218,7 +218,7 @@ function wcProfileUsergroup(GWF_User $user, $is_logged_in)
 {
 	$ug = GWF_TABLE_PREFIX.'usergroup';
 	$userid = $user->getVar('user_id');
-	if ( (false === gdo_db()->queryFirst("SELECT 1 FROM $ug WHERE ug_userid=$userid"))) {
+	if ((false === gdo_db()->queryFirst("SELECT 1 FROM $ug WHERE ug_userid=$userid"))) {
 		return '';
 	}
 

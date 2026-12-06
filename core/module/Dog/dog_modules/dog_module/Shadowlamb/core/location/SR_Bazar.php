@@ -85,11 +85,11 @@ abstract class SR_Bazar extends SR_Location
 		{
 			return $this->onViewAllShops($player, 1);
 		}
-		elseif ( ($count === 1) && (is_numeric($args[0])) )
+		elseif (($count === 1) && (is_numeric($args[0])))
 		{
 			return $this->onViewAllShops($player, intval($args[0]));
 		}
-		elseif ( ($count === 1) )
+		elseif (($count === 1))
 		{
 			return $this->onViewShop($player, $args[0]);
 		}
@@ -219,7 +219,7 @@ abstract class SR_Bazar extends SR_Location
 	############
 	public function on_push(SR_Player $player, array $args)
 	{
-		if ( (count($args) < 2) || (count($args) > 3) )
+		if ((count($args) < 2) || (count($args) > 3))
 		{
 			$player->message(Shadowhelp::getHelp($player, 'bazar_push'));
 			return false;
@@ -587,7 +587,7 @@ abstract class SR_Bazar extends SR_Location
 		$count = count($args);
 
 		# Bad args?
-		if ( ($count === 0) || ($count > 4) )
+		if (($count === 0) || ($count > 4))
 		{
 			$player->message(Shadowhelp::getHelp($player, 'bazar_buy'));
 			return false;
@@ -1015,7 +1015,7 @@ abstract class SR_Bazar extends SR_Location
 	{
 		#bestbuy Firstaid 30000 3
 		$c = count($args);
-		if ( ($c < 2) || ($c > 3) )
+		if (($c < 2) || ($c > 3))
 		{
 			$player->message(Shadowhelp::getHelp($player, 'bazar_bestbuy'));
 			return false;
@@ -1038,7 +1038,7 @@ abstract class SR_Bazar extends SR_Location
 
 		# Wanted Amount
 		$amt = isset($args[2]) ? ((int)$args[2]) : 1;
-		if ( ($amt < 1) || ($amt > 1234567123) )
+		if (($amt < 1) || ($amt > 1234567123))
 		{
 			$player->msg('1038');
 // 			$player->message(sprintf('Please buy a positive amount of items.'));
@@ -1293,7 +1293,7 @@ abstract class SR_Bazar extends SR_Location
 		}
 
 		$amt = $args[2];
-		if ( (!Common::isNumeric($amt)) || ($amt < 1) )
+		if ((!Common::isNumeric($amt)) || ($amt < 1))
 		{
 			return Dog::reply($player->lang('1038'));
 		}

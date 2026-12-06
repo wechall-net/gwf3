@@ -52,7 +52,7 @@ final class GWF_PublicKey extends GDO
 			GWF_Log::logCritical(GWF_HTML::lang('ERR_GENERAL', array(__FILE__, __LINE__)));
 			return false;
 		}
-		if ( ($result['imported']+$result['unchanged']) === 0 ) {
+		if (($result['imported']+$result['unchanged']) === 0) {
 			return false;
 		}
 		return $result['fingerprint'];

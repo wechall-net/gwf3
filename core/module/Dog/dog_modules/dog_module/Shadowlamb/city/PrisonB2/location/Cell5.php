@@ -43,7 +43,7 @@ final class PrisonB2_Cell5 extends SR_SearchRoom
 		{
 			return false;
 		}
-		return ( ($party->hasNPCNamed('Malois')) || ($party->hasConst('RESCUED_MALOIS')) ) ? false : true;
+		return (($party->hasNPCNamed('Malois')) || ($party->hasConst('RESCUED_MALOIS'))) ? false : true;
 	}
 }
 ?>

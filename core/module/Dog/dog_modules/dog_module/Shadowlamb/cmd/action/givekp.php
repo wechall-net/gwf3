@@ -12,7 +12,7 @@ class Shadowcmd_givekp extends Shadowcmd
 
 		$argc = count($args);
 
-		if ( ($argc < 1) || ($argc > 2) )
+		if (($argc < 1) || ($argc > 2))
 		{
 			$player->message(Shadowhelp::getHelp($player, 'givekp'));
 			return false;

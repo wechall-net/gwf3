@@ -37,7 +37,7 @@ abstract class SR_Spell
 	 * @param string $name
 	 * @return SR_Spell
 	 */
-	public static function getSpell($name) { return isset( self::$spells[$name]) ? self::$spells[$name] : false; }
+	public static function getSpell($name) { return isset(self::$spells[$name]) ? self::$spells[$name] : false; }
 	public static function includeSpell($filename, $fullpath)
 	{
 		$spellname = substr($filename, 0, -4);
@@ -217,7 +217,7 @@ abstract class SR_Spell
 		$need = Common::clamp($need, 1, 1000000);
 		$have = $player->getMP();
 
-		if ( ($need > $have) && (false === $this->isPotionMode()) )
+		if (($need > $have) && (false === $this->isPotionMode()))
 		{
 			$player->msg('1055', array($need, $this->getName(), $level, $have));
 // 			$player->message(sprintf('You need %s MP to cast %s, but you only have %s.', $need, $this->getName(), $have));

@@ -86,7 +86,7 @@ if ('' !== ($v = $p->display('prof_firstname'))) {
 if ('' !== ($v = $p->display('prof_lastname'))) {
 	echo gwfProfileRow($tLang->lang('th_lastname'), $v);
 }
-if (($u->isOptionEnabled(GWF_User::SHOW_BIRTHDAY)) && ('00000000' !== ($v = $u->getVar('user_birthdate'))) ) {
+if (($u->isOptionEnabled(GWF_User::SHOW_BIRTHDAY)) && ('00000000' !== ($v = $u->getVar('user_birthdate')))) {
 	echo gwfProfileRow($tLang->lang('th_age'), GWF_Time::displayAge($v));
 	echo gwfProfileRow($tLang->lang('th_birthdate'), GWF_Time::displayDate($v));
 }
@@ -189,7 +189,7 @@ else {
 
 # Links
 //if ( (false !== ($mod_links = GWF_Module::getModule('Links'))) && (false !== ($mod_votes = GWF_Module::getModule('Votes'))) )
-if ( (false !== ($mod_links = GWF_Module::loadModuleDB('Links', true, true))) && (false !== ($mod_votes = GWF_Module::loadModuleDB('Votes', true))) )
+if ((false !== ($mod_links = GWF_Module::loadModuleDB('Links', true, true))) && (false !== ($mod_votes = GWF_Module::loadModuleDB('Votes', true))))
 {
 //	$mod_votes->onInclude();
 //	$mod_links->onInclude();

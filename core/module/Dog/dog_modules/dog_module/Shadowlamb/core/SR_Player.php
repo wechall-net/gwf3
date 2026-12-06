@@ -255,7 +255,7 @@ class SR_Player extends GDO
 	public function isRunner() { return $this->isOptionEnabled(self::RUNNING_MODE); }
 	public function needsHeal() { return ($this->getHP() / $this->getMaxHP()) <= SR_NPC::NEED_HEAL_MULTI; }
 	public function needsEther() { return ($this->getMP() / $this->getMaxMP()) <= SR_NPC::NEED_ETHER_MULTI; }
-	public function canHack() { return ( ($this->getBase('computers') >= 0) && ($this->hasCyberdeck()) && ($this->hasHeadcomputer()) );}
+	public function canHack() { return (($this->getBase('computers') >= 0) && ($this->hasCyberdeck()) && ($this->hasHeadcomputer()));}
 	public function isLocked() { return $this->isOptionEnabled(self::LOCKED); }
 	public function getX() { return $this->getEnum() * SR_Party::X_COORD_INC + SR_Party::X_COORD_INI;}
 	public function getY() { return $this->getDistance(); }
@@ -432,7 +432,7 @@ class SR_Player extends GDO
 	public static function isValidModifier($modifier)
 	{
 // 		$specials = array('nuyen', 'base_hp', 'base_mp', 'race', 'gender', 'distance');
-		if (  (in_array($modifier, self::$ATTRIBUTE))
+		if ((in_array($modifier, self::$ATTRIBUTE))
 // 			||(in_array($modifier, $specials))
 			||(in_array($modifier, self::$SKILL))
 			||(in_array($modifier, self::$KNOWLEDGE))
@@ -1397,7 +1397,7 @@ class SR_Player extends GDO
 	public function getAllEquipment($with_fists=true)
 	{
 		$back = array();
-		if ( ($with_fists) && (!$this->hasWeapon()) )
+		if (($with_fists) && (!$this->hasWeapon()))
 		{
 			$back['weapon'] = Item_Fists::staticFists();
 		}
@@ -1503,7 +1503,7 @@ class SR_Player extends GDO
 	private $cached_can_spy = NULL;
 	public function canSpy()
 	{
-		if ( $this->cached_can_spy === NULL )
+		if ($this->cached_can_spy === NULL)
 		{
 			$this->cached_can_spy = $this->getInventory()->getItemByClass('Item_Scanner_v6') !== false;
 		}
@@ -1835,7 +1835,7 @@ class SR_Player extends GDO
 		# ID match
 		if (Common::isNumeric($itemname))
 		{
-			if ( ($itemname > 0) && ($itemname <= count($items)) )
+			if (($itemname > 0) && ($itemname <= count($items)))
 			{
 				$back = array_slice($items, $itemname-1, 1);
 				return $back[0];
@@ -1848,8 +1848,8 @@ class SR_Player extends GDO
 		foreach (array_reverse($items) as $item)
 		{
 			$item instanceof SR_Item;
-			if (   (!strcasecmp($item->displayFullName($this, false, false), $itemname))
-				|| (!strcasecmp($item->getItemName(), $itemname)) )
+			if ((!strcasecmp($item->displayFullName($this, false, false), $itemname))
+				|| (!strcasecmp($item->getItemName(), $itemname)))
 			{
 				return $item;
 			}
@@ -1895,7 +1895,7 @@ class SR_Player extends GDO
 			$iname = strtolower($item->getItemName());
 			$diname = strtolower($item->displayFullName($this));
 
-			if ( (strpos($iname, $itemname) !== false) || (strpos($diname, $itemname) !== false) )
+			if ((strpos($iname, $itemname) !== false) || (strpos($diname, $itemname) !== false))
 			{
 				if (!isset($hits[$iname]))
 				{
@@ -1909,7 +1909,7 @@ class SR_Player extends GDO
 			return array_pop($hits);
 		}
 
-		if ( (count($hits) > 1) && ($verbose) )
+		if ((count($hits) > 1) && ($verbose))
 		{
 			$this->msg('1179'); # Ambigious
 		}
@@ -2496,7 +2496,7 @@ class SR_Player extends GDO
 // 			$this->message(sprintf("You now have {$b}%d(+%d) karma{$b}. With karma you can #lvlup.", $this->getBase('karma'), $karma));
 		}
 
-		if ( ($karma > 0) || ($level > 0) )
+		if (($karma > 0) || ($level > 0))
 		{
 			$this->modify();
 		}
@@ -2762,7 +2762,7 @@ class SR_Player extends GDO
 		if ($this->isRunner())
 		{
 			# Forever a dead?
-			if ( ($killer->isNPC()) || ($killer->isRunner()) )
+			if (($killer->isNPC()) || ($killer->isRunner()))
 			{
 				$this->saveOption(self::DEAD, true);
 			}
@@ -2777,7 +2777,7 @@ class SR_Player extends GDO
 		foreach ($items as $i => $item)
 		{
 			$item instanceof SR_Item;
-			if ( ($item instanceof SR_Mount) || (!$item->isItemDropable()) )
+			if (($item instanceof SR_Mount) || (!$item->isItemDropable()))
 			{
 				unset($items[$i]);
 			}

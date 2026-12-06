@@ -29,7 +29,7 @@ final class Quest_Seattle_BD1 extends SR_Quest
 
 		$this->saveQuestData(array($hl,$nl,$hb,$nb,$hs,$ns));
 
-		if ( ($hl >= $nl) && ($hb >= $nb) && ($hs >= $ns) )
+		if (($hl >= $nl) && ($hb >= $nb) && ($hs >= $ns))
 		{
 			$npc->reply($this->lang('thanks1'));
 // 			$npc->reply('Thank you so much, now I can carry on with my business.');

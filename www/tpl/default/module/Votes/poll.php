@@ -29,7 +29,7 @@ foreach($o as $i => $opt)
 		$format = '%s';
 	}
 
-	if ( ($total == 0) || ($count === '???') ) {
+	if (($total == 0) || ($count === '???')) {
 		$percent2 = 0;
 	}
 	else {

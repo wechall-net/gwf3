@@ -59,7 +59,7 @@ if (isset($argv[2]) && $argv[2] === 'install')
 Dog_Init::init($worker);
 
 # Dog l(a)unch
-if ( (!defined('DOG_NO_LAUNCH')) && (Dog_Init::validate()) )
+if ((!defined('DOG_NO_LAUNCH')) && (Dog_Init::validate()))
 {
 	Dog::mainloop();
 }

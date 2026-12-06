@@ -4,7 +4,7 @@ final class Shadowcmd_gmsp extends Shadowcmd
 	public static function execute(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
-		if ( (count($args) < 2) || (count($args) > 3) )
+		if ((count($args) < 2) || (count($args) > 3))
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'gmsp'));
 			return false;

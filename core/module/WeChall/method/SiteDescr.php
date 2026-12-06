@@ -35,7 +35,7 @@ final class WeChall_SiteDescr extends GWF_Method
 		}
 
 		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteAdmin.php';
-		if ( (!WC_SiteAdmin::isSiteAdmin(GWF_Session::getUserID(), $this->site->getID())) && (!GWF_User::isAdminS()) ) {
+		if ((!WC_SiteAdmin::isSiteAdmin(GWF_Session::getUserID(), $this->site->getID())) && (!GWF_User::isAdminS())) {
 			return array(GWF_HTML::lang('ERR_NO_PERMISSION'));
 		}
 		return false;

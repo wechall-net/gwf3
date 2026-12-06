@@ -93,7 +93,7 @@ function dog_wc_forum($key, $name, $url, $channels=array(), $limit=5, $onlygids=
 		}
 
 		# Duplicate output?
-		if ( ($lastdate === $date) && (strpos($known, ','.$threadid.',') !== false) ) {
+		if (($lastdate === $date) && (strpos($known, ','.$threadid.',') !== false)) {
 			continue;
 		}
 

@@ -65,7 +65,7 @@ foreach ($tVars['userdata'] as $user)
 	}
 
 	echo GWF_Table::rowStart();
-	echo sprintf('<td>%s</td>', $same_rank );
+	echo sprintf('<td>%s</td>', $same_rank);
 //	echo sprintf('<td>%s</td>', GWF_Country::displayFlagS($data['user_countryid']));
 	echo sprintf('<td>%s</td>', $user->displayCountryFlag());
 	echo sprintf('<td>%s</td>', GWF_HTML::anchor($user->getProfileHREF(), $user->getVar('user_name')));

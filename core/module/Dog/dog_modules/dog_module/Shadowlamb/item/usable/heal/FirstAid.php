@@ -10,7 +10,7 @@ final class Item_FirstAid extends SR_HealItem
 
 	public function onItemUse(SR_Player $player, array $args)
 	{
-		if (false === ($target = $this->getFriendlyTarget($player, isset($args[0])?$args[0]:'') )) {
+		if (false === ($target = $this->getFriendlyTarget($player, isset($args[0])?$args[0]:''))) {
 			return $player->message('The target is unknown.');
 		}
 		$maxhp = $target->get('max_hp');

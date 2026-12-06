@@ -7,7 +7,7 @@ final class Shadowcmd_drop extends Shadowcmd
 	{
 		$bot = Shadowrap::instance($player);
 
-		if ( (count($args) < 1) || (count($args) > 2) )
+		if ((count($args) < 1) || (count($args) > 2))
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'drop'));
 			return false;
@@ -43,7 +43,7 @@ final class Shadowcmd_drop extends Shadowcmd
 		{
 			$pid = (int)$player->getID();
 			$msg = implode(' ', $args);
-			if ( (!isset(self::$CONFIRM[$pid])) || ($msg !== self::$CONFIRM[$pid]) )
+			if ((!isset(self::$CONFIRM[$pid])) || ($msg !== self::$CONFIRM[$pid]))
 			{
 				self::$CONFIRM[$pid] = $msg;
 				$player->msg('5110', array($amt, $dname));

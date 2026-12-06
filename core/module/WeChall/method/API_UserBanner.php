@@ -63,7 +63,7 @@ final class WeChall_API_UserBanner extends GWF_Method
 		$font = Common::getGetString('font', self::FONT);
 		$_GET['font'] = $font;
 
-		if ( (!preg_match('/^[a-z_0-9]+$/iD', $font)) || (!Common::isFile(GWF_EXTRA_PATH.'font/'.$font.'.ttf')) )
+		if ((!preg_match('/^[a-z_0-9]+$/iD', $font)) || (!Common::isFile(GWF_EXTRA_PATH.'font/'.$font.'.ttf')))
 		{
 			return "Font not found. Available fonts: ".$this->listFonts();
 		}

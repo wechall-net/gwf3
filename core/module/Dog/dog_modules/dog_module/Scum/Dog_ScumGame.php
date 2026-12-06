@@ -183,7 +183,7 @@ final class Dog_ScumGame
 		$acv = array_count_values($this->cards[$pn]);
 		$check = $cards[0];
 		if (is_numeric($check)) { $check = (int)$check; }
-		if ( (!isset($acv[$check])) || (count($cards) > $acv[$check]) ) { return 'You don\'t have the right cards.'; }
+		if ((!isset($acv[$check])) || (count($cards) > $acv[$check])) { return 'You don\'t have the right cards.'; }
 
 		# Cards are on table.
 		if (count($cc) > 0)
@@ -259,15 +259,15 @@ final class Dog_ScumGame
 	{
 		$rank = count($this->winners);
 		$this->winners[] = $name;
-		unset( $this->players[$this->current] );
-		unset( $this->cards[$this->current] );
+		unset($this->players[$this->current]);
+		unset($this->cards[$this->current]);
 		$cards = implode(', ', $this->icards[$this->current]);
-		unset( $this->icards[$this->current] );
-		$this->players = array_values( $this->players );
-		$this->cards = array_values( $this->cards );
-		$this->icards = array_values( $this->icards );
+		unset($this->icards[$this->current]);
+		$this->players = array_values($this->players);
+		$this->cards = array_values($this->cards);
+		$this->icards = array_values($this->icards);
 		$this->output("$name got ".self::$ranks[$rank]." ($cards).");
-		if (count( $this->players ) == 1) {
+		if (count($this->players) == 1) {
 			$rank++;
 			$name = $this->players[0];
 			$this->winners[] = $name;
