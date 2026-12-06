@@ -55,7 +55,7 @@ class Session
 	public static function get($key, $initial=null)
 	{
 		$session = self::instance();
-		$data = $session ? $session->cookieData : [];
+		$data = $session ? $session->cookieData : array();
 		return isset($data[$key]) ? $data[$key] : $initial;
 	}
 
@@ -205,9 +205,9 @@ class Session
 	{
 		if (!$this->cookieData)
 		{
-			$this->cookieData = [
+			$this->cookieData = array(
 				'sess_id' => microtime(true) . rand(1000, 9999),
-			];
+			);
 		}
 		$this->cookieData['sess_time'] = time();
 		$json = json_encode($this->cookieData);

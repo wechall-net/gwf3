@@ -1,5 +1,5 @@
 <?php
-$lang = [
+$lang = array(
 	'title' => 'CGX#1: PHP + Eclipse - Develepment',
 	'on_wc' => 'on WeChall',
 	'on_gh' => 'on GitHub',
@@ -23,4 +23,4 @@ $lang = [
 		'<br/>'.
 		'Happy Challenging!<br/>'.
 		' - gizmore, rain and x' . PHP_EOL,
-];
+);

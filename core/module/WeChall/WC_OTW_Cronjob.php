@@ -51,16 +51,16 @@ class WC_OTW_Cronjob
 					if($oldIp2)
 					{
 						echo "[+] Box $name has a new First IP: $newIp\n";
-						$box->saveVars([
+						$box->saveVars(array(
 							'wb_ip' => $newIp,
 							'wb_ip2' => '',
-						]);
+						));
 					} else
 					{
 						echo "[+] Box $name has a new Second IP: $newIp\n";
-						$box->saveVars([
+						$box->saveVars(array(
 							'wb_ip2' => $newIp,
-						]);
+						));
 					}
 				}
 			} else

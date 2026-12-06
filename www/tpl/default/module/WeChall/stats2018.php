@@ -248,8 +248,8 @@ Just lets break it down on user gain per month for all newcomer sites...
 printf('<table><thead>');
 printf('<tr><th>Users then<th colspan="2">Joindate</th><th>Site</th><th>Total users now</th><th>Users per month</th></tr></thead>');
 $result= $siteT->select('*', 'site_status IN ("up","down")', 'site_joindate ASC');
-$newcomers = [];
-$allSites = [];
+$newcomers = array();
+$allSites = array();
 while ($site = $siteT->fetch($result, GDO::ARRAY_O))
 {
 	$site instanceof WC_Site;
@@ -261,13 +261,13 @@ while ($site = $siteT->fetch($result, GDO::ARRAY_O))
 		$newcomers[$site->getID()] = $site;
 	}
 }
-$newcomerdata = [];
+$newcomerdata = array();
 foreach ($newcomers as $newcomer)
 {
 	$newcomer instanceof WC_Site;
 	$sid = $newcomer->getID();
-	$newcomerdata[$sid]['avgusers'] = [];
-	$newcomerdata[$sid]['avgchalls'] = [];
+	$newcomerdata[$sid]['avgusers'] = array();
+	$newcomerdata[$sid]['avgchalls'] = array();
 	foreach ($years as $year)
 	{
 		foreach ($months as $month)

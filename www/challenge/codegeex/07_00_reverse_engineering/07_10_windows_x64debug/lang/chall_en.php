@@ -1,5 +1,5 @@
 <?php
-$lang = [
+$lang = array(
 	'title' => 'CGX#14: Amaze Me by bb',
 	'info' =>
 		'Dear fellow Hackers,<br/>'.PHP_EOL.
@@ -11,4 +11,4 @@ $lang = [
 	'<br/>'.
 	'Greetings<br/>'.
 		' - gizmore, x and DejaVu',
-];
+);

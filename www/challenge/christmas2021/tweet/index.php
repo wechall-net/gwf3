@@ -14,7 +14,7 @@ $chall->onCheckSolution();
 
 echo "<!-- BEGIN OF CHALLENGE -->\n";
 $href = 'https://twitter.com/Gizmore/status/1466513376385843210';
-echo GWF_Box::box($chall->lang('info', [$href]), $chall->lang('title'));
+echo GWF_Box::box($chall->lang('info', array($href)), $chall->lang('title'));
 echo "<!-- END OF CHALLENGE -->\n";
 
 formSolutionbox($chall);

@@ -32,12 +32,12 @@ final class GWF_Markdown extends ParsedownCheckbox
 
 		$html = '<div class="gwf_bb_code">' . $copy . $geshi->parse_code() . '</div>';
 
-		return [
+		return array(
 			'type' => 'element',
-			'element' => [
+			'element' => array(
 				'rawHtml' => $html,
 				'allowRawHtmlInSafeMode' => true,
-			],
-		];
+			),
+		);
 	}
 }

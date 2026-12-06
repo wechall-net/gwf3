@@ -1,5 +1,5 @@
 <?php
-$lang = [
+$lang = array(
 	'title' => 'CGX#2: Eclipse + Web-Develepment',
 	'info' =>
 		'Hello future Hackers,<br/>'.PHP_EOL.
@@ -10,4 +10,4 @@ $lang = [
 		'This is an auxiliary challenge, and is not scored.<br/>'.
 		'<br/>'.
 		'Happy Challenging!',
-];
+);

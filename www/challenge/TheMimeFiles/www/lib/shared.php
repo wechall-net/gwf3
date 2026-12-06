@@ -16,5 +16,5 @@ function quote($s)
 
 function escape($s)
 {
-	return str_replace(['"', "'"], ['\\"', '\\\''], $s);
+	return str_replace(array('"', "'"), array('\\"', '\\\''), $s);
 }

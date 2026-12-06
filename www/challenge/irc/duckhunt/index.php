@@ -32,7 +32,7 @@ if (count($_POST))
 
 $hrefIRC = "https://en.wikipedia.org/wiki/Wikipedia:IRC";
 $hrefDuckHunt = "ircs://irc.wechall.net:6697/#duckhunt";
-echo GWF_Box::box($chall->lang('info', [$hrefIRC, $hrefDuckHunt]), $chall->lang('title'));
+echo GWF_Box::box($chall->lang('info', array($hrefIRC, $hrefDuckHunt)), $chall->lang('title'));
 
 ?>
 <div>
