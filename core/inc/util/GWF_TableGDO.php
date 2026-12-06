@@ -84,9 +84,9 @@ final class GWF_TableGDO
 			if (!(in_array($cby, $fields, true))) {
 				continue;
 			}
-//			if (false === ($cby = $gdo->getWhitelistedBy($cby, false))) {
-//				continue;
-//			}
+			//			if (false === ($cby = $gdo->getWhitelistedBy($cby, false))) {
+			//				continue;
+			//			}
 			$cd = isset($curDir[$i]) ? $curDir[$i] : 'ASC';
 			$cd = GDO::getWhitelistedDirS($cd, 'ASC');
 			$cur[$cby] = $cd;
@@ -115,9 +115,9 @@ final class GWF_TableGDO
 		}
 		$current[$by] = $dir;
 		unset($current[$exclude]);
-//		if (count($current) === 0) {
-//			$current[$by] = $dir;
-//		}
+		//		if (count($current) === 0) {
+		//			$current[$by] = $dir;
+		//		}
 
 		return str_replace(array('%BY%', '%DIR%'), array( urlencode(implode(',', array_keys($current))), urlencode(implode(',', array_values($current)))), $sortURL);
 	}

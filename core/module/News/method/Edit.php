@@ -36,9 +36,9 @@ final class News_Edit extends GWF_Method
 		if (false === ($news = GWF_News::getNewsItem($newsid))) {
 			return $this->module->error('err_news');
 		}
-//		if (false === ($news->loadTranslations())) {
-//			return GWF_HTML::err('ERR_UNKNOWN_LANGUAGE');
-//		}
+		//		if (false === ($news->loadTranslations())) {
+		//			return GWF_HTML::err('ERR_UNKNOWN_LANGUAGE');
+		//		}
 
 		if (false === ($lang = GWF_Language::getByID($langid))) {
 			return GWF_HTML::err('ERR_UNKNOWN_LANGUAGE');
@@ -68,7 +68,7 @@ final class News_Edit extends GWF_Method
 		$t = $this->news->getTranslationB($langid);
 		$title = $t['newst_title'];
 		$message = $t['newst_message'];
-//		GWF_Language::setShowSupported(true);
+		//		GWF_Language::setShowSupported(true);
 		$data = array(
 			'langid' => array(GWF_Form::HIDDEN, $langid),
 			'title' => array(GWF_Form::STRING, $title, $this->module->lang('th_title')),
@@ -118,8 +118,8 @@ final class News_Edit extends GWF_Method
 	public function validate_transid(GWF_Module $module, $arg)
 	{
 		return false;
-//		$langid = (int) $arg;
-//		return GWF_Language::isLangIDSupported($arg) ? false : $this->module->lang('err_langtrans');
+		//		$langid = (int) $arg;
+		//		return GWF_Language::isLangIDSupported($arg) ? false : $this->module->lang('err_langtrans');
 	}
 
 	###############
@@ -192,10 +192,10 @@ final class News_Edit extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 
-//		if ($this->module->cfgNewsInForum())
-//		{
-//			$back .= $this->newsToForum($this->news, !$newhidden);
-//		}
+		//		if ($this->module->cfgNewsInForum())
+		//		{
+		//			$back .= $this->newsToForum($this->news, !$newhidden);
+		//		}
 
 		return $back . $this->module->message('msg_edited', array($this->news->displayTitle(), $this->lang->displayName()));
 	}
@@ -245,10 +245,10 @@ final class News_Edit extends GWF_Method
 		$this->lang = $lang;
 
 		$back = '';
-//		if ($this->module->cfgNewsInForum() && (!$this->news->isHidden()))
-//		{
-//			$back = $this->newsToForum($this->news);
-//		}
+		//		if ($this->module->cfgNewsInForum() && (!$this->news->isHidden()))
+		//		{
+		//			$back = $this->newsToForum($this->news);
+		//		}
 
 		return $back . $this->module->message('msg_translated', array($this->news->displayTitle(), $lang->displayName())) . $this->templateEdit();
 	}

@@ -26,20 +26,20 @@ final class GWF_PB_Install
 		{
 			return GWF_HTML::err('ERR_WRITE_FILE', array($path));
 		}
-// 		if (false === chmod($path, GWF_CHMOD))
-// 		{
-// 			return GWF_HTML::err('ERR_WRITE_FILE', array($path));
-// 		}
+		// 		if (false === chmod($path, GWF_CHMOD))
+		// 		{
+		// 			return GWF_HTML::err('ERR_WRITE_FILE', array($path));
+		// 		}
 		return '';
 	}
 
 	private static function protectDirs(Module_PageBuilder $module)
 	{
 		$path = $module->getContentPath();
-// 		if (false === GWF_HTAccess::protect404($path))
-// 		{
-// 			return GWF_HTML::err('ERR_WRITE_FILE', array($path));
-// 		}
+		// 		if (false === GWF_HTAccess::protect404($path))
+		// 		{
+		// 			return GWF_HTML::err('ERR_WRITE_FILE', array($path));
+		// 		}
 		$filename = $path . '/.htaccess';
 		$data = "RewriteEngine On\nRewriteRule (.*) /index.php?mo=PageBuilder&me=ServeContent&filename=$1\n";
 		if (!file_put_contents($filename, $data))

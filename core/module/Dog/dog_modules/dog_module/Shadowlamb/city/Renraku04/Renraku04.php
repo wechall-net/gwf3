@@ -13,7 +13,7 @@ final class Renraku04 extends SR_Dungeon
 
 	public function onCityEnter(SR_Party $party)
 	{
-// 		$this->setAlert($party, GWF_Time::ONE_HOUR*3);
+		// 		$this->setAlert($party, GWF_Time::ONE_HOUR*3);
 		return parent::onCityEnter($party);
 	}
 }

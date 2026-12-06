@@ -36,16 +36,16 @@ if ($actions)
 		$buttons .= GWF_Button::prev($href, $prev->getVar('thread_title'));
 	}
 
-//	if ($tVars['page'] === 1) {
-		if ($t->hasPoll()) {
-			if (false !== ($mod_votes = GWF_Module::loadModuleDB('Votes'))) {
-				$mod_votes->onInclude();
-				$buttons .= $t->getPoll()->showResults();
-			}
+	//	if ($tVars['page'] === 1) {
+	if ($t->hasPoll()) {
+		if (false !== ($mod_votes = GWF_Module::loadModuleDB('Votes'))) {
+			$mod_votes->onInclude();
+			$buttons .= $t->getPoll()->showResults();
 		}
-//	}
+	}
+	//	}
 
-//	else
+	//	else
 	if ($t->mayAddPoll(GWF_Session::getUser())) {
 		$buttons .= GWF_Button::generic($tLang->lang('btn_add_poll'), $tVars['href_add_poll']);
 	}
@@ -101,7 +101,7 @@ if ($actions)
 if ($tVars['actions'])
 {
 	$subs = GWF_ForumSubscription::getSubscriptions($t, false);
-//	var_dump($subs);
+	//	var_dump($subs);
 	$back = '';
 	if (count($subs) > 0) {
 		foreach ($subs as $sub) {
@@ -113,7 +113,7 @@ if ($tVars['actions'])
 	echo '<br/>' . PHP_EOL;
 	echo $tLang->lang('views', array($t->getVar('thread_viewcount'))) . PHP_EOL;
 }
-?>
+	?>
 </div>
 <?php } ?>
 </div>

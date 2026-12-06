@@ -11,13 +11,13 @@ final class Item_WiredReflexesV3 extends SR_Cyberware
 			'essence' => -1.6,
 			'quickness' => '*2.2',
 		);
-// 		return self::mergeModifiers(
-// 			self::multiplyStats($player, array('quickness' => '1.2')),
-// 			array(
-// 				'quickness' => 2.0,
-// 				'essence' => -1.6,
-// 			)
-// 		);
+		// 		return self::mergeModifiers(
+		// 			self::multiplyStats($player, array('quickness' => '1.2')),
+		// 			array(
+		// 				'quickness' => 2.0,
+		// 				'essence' => -1.6,
+		// 			)
+		// 		);
 	}
 }
 ?>

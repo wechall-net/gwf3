@@ -182,7 +182,7 @@ final class GWF_Prime
 		{
 			case 0: return self::NO_PRIME;
 			case 1: return self::NO_CLUE;
-#			case 2: return self::NO_NEO;
+				#			case 2: return self::NO_NEO;
 			case 3: return self::NO_NO_NO;
 			case 4: case 2:
 				# Good Enough :)

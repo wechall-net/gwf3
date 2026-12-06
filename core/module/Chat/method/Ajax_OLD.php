@@ -151,7 +151,7 @@ final class Chat_Ajax_OLD extends GWF_Method
 			echo '+Foo' . PHP_EOL;
 
 			flush();
-//			GWF_Javascript::flush();
+			//			GWF_Javascript::flush();
 			sleep(2);
 			$i++;
 			continue;
@@ -199,21 +199,21 @@ final class Chat_Ajax_OLD extends GWF_Method
 				}
 			}
 
-//			if (!$stuff_sent)
-//			{
-//				usleep(1000000);
-				GWF_ChatOnline::setSessOnline($this->module);
-//			}
-//			else
-//			{
-//			}
-//			echo '+Foo'.PHP_EOL;
+			//			if (!$stuff_sent)
+			//			{
+			//				usleep(1000000);
+			GWF_ChatOnline::setSessOnline($this->module);
+			//			}
+			//			else
+			//			{
+			//			}
+			//			echo '+Foo'.PHP_EOL;
 
 			echo '+Foo' . PHP_EOL;
-//			flush();
+			//			flush();
 
 			GWF_Javascript::flush();
-//			flush();
+			//			flush();
 
 			sleep(1);
 		}

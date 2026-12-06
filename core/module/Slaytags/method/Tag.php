@@ -34,10 +34,10 @@ final class Slaytags_Tag extends GWF_Method
 		return $this->module->template('tag.tpl', $tVars);
 	}
 
-// 	private function getTinyFormTag(Slay_Song $song)
-// 	{
+	// 	private function getTinyFormTag(Slay_Song $song)
+	// 	{
 
-// 	}
+	// 	}
 
 	private function formTagOLD(Slay_Song $song)
 	{
@@ -68,7 +68,7 @@ final class Slaytags_Tag extends GWF_Method
 		foreach (Slay_Tag::getTagNames() as $tag)
 		{
 			$checked = in_array($tag, $votes, true) ? ' checked="checked"' : '';
-// 			$data["tag_$tag"] = array(GWF_Form::CHECKBOX, $checked, $this->module->lang('tag', array($tag, $song->getVotePercent($tag))));
+			// 			$data["tag_$tag"] = array(GWF_Form::CHECKBOX, $checked, $this->module->lang('tag', array($tag, $song->getVotePercent($tag))));
 
 			$perc = $song->getVotePercent($tag);
 			$key = $perc > 0 ? 'tag' : 'tag2';

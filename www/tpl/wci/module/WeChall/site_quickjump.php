@@ -15,7 +15,7 @@ $cats = array(); # Row cats
 foreach ($tVars['sites'] as $site)
 {
 	$site instanceof WC_Site;
-//	var_dump($site->getGDOData());
+	//	var_dump($site->getGDOData());
 	if ($site->isScored())
 	{
 		$langid = $site->getLangID();
@@ -23,16 +23,16 @@ foreach ($tVars['sites'] as $site)
 			$langs[$langid] = array();
 		}
 		$langs[$langid][] = $site;
-//		$types['active'][] = $site;
+		//		$types['active'][] = $site;
 	}
-//	else
-//	{
-//		$type = $site->getTypeID();
-//		if (!isset($types[$type])) {
-//			$types[$type] = array();
-//		}
-//		$types[$type][] = $site;
-//	}
+	//	else
+	//	{
+	//		$type = $site->getTypeID();
+	//		if (!isset($types[$type])) {
+	//			$types[$type] = array();
+	//		}
+	//		$types[$type][] = $site;
+	//	}
 
 	foreach ($site->getTagArray() as $tag)
 	{
@@ -46,7 +46,7 @@ foreach ($tVars['sites'] as $site)
 		}
 	}
 
-//	$types['all'][] = $site;
+	//	$types['all'][] = $site;
 }
 
 ksort($cats);
@@ -72,7 +72,7 @@ echo '<div>';
 foreach ($langs as $langid => $sites)
 {
 	$text = $sites[0]->getLang()->displayName();
-#	wcSiteQJSel($text, $sites, $tVars['mode'], $nqj++);
+	#	wcSiteQJSel($text, $sites, $tVars['mode'], $nqj++);
 }
 echo '</div>';
 
@@ -80,7 +80,7 @@ echo '</div>';
 echo '<div>';
 foreach ($cats as $cat => $sites)
 {
-#	wcSiteQJSel($cat, $sites, $tVars['mode'], $nqj++);
+	#	wcSiteQJSel($cat, $sites, $tVars['mode'], $nqj++);
 }
 
 #- 4th Row (boxes)
@@ -163,18 +163,18 @@ function wcSiteQJSel($text, $sites, $mode, $nqj)
 	{
 		$site instanceof WC_Site;
 
-// 		switch ($mode)
-// 		{
-// 			case 'detail':
-// 				$href = $site->hrefDetail();
-// 				break;
-// 			case 'ranking':
-// 				$href = $site->hrefRanking();
-// 				break;
-// 			case 'history':
-// 				$href = $site->hrefHistory();
-// 				break;
-// 		}
+		// 		switch ($mode)
+		// 		{
+		// 			case 'detail':
+		// 				$href = $site->hrefDetail();
+		// 				break;
+		// 			case 'ranking':
+		// 				$href = $site->hrefRanking();
+		// 				break;
+		// 			case 'history':
+		// 				$href = $site->hrefHistory();
+		// 				break;
+		// 		}
 
 		echo sprintf('<option value="%s">%s</option>', $site->getVar('site_id'), $site->displayName()) . PHP_EOL;
 	}

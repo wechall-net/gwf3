@@ -27,7 +27,7 @@ final class GWF_ChatOnline extends GDO
 	 */
 	public static function onRequest(Module_Chat $module)
 	{
-//		GWF_ChatMsg::cleanupTable($module);
+		//		GWF_ChatMsg::cleanupTable($module);
 
 		$time = time();
 		$sessid = GWF_Session::getSessID();

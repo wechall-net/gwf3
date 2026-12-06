@@ -170,7 +170,7 @@ final class WC_RegAt extends GDO
 		}
 
 		# Clamp to max
-// 		$regats->update("regat_onsitescore={$maxscore}", "regat_onsitescore>{$maxscore} and regat_sid={$siteid}");
+		// 		$regats->update("regat_onsitescore={$maxscore}", "regat_onsitescore>{$maxscore} and regat_sid={$siteid}");
 
 		if ($site->isLinear())
 		{

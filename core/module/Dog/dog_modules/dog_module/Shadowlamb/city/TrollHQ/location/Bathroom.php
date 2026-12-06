@@ -6,7 +6,7 @@ final class TrollHQ_Bathroom extends SR_SearchRoom
 	public function getSearchLevel() { return 4; }
 
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
-// 	public function getFoundText(SR_Player $player) { return "You locate a bathroom."; }
+	// 	public function getFoundText(SR_Player $player) { return "You locate a bathroom."; }
 
 	public function getEnterText(SR_Player $player)
 	{
@@ -14,11 +14,11 @@ final class TrollHQ_Bathroom extends SR_SearchRoom
 		if ($val == 0)
 		{
 			return $this->lang($player, 'enter1');
-// 			return "You enter the bathroom. Two female Orks are dying their hair.";
+			// 			return "You enter the bathroom. Two female Orks are dying their hair.";
 		} else
 		{
 			return $this->lang($player, 'enter2');
-// 			return "You enter the bathroom. It's empty beside the washing utilities.";
+			// 			return "You enter the bathroom. It's empty beside the washing utilities.";
 		}
 	}
 	public function getFoundPercentage() { return 50.00; }

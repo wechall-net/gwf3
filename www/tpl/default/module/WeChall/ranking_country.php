@@ -16,7 +16,7 @@ $rank = $tVars['rank'];
 $hlrank = $tVars['hl_rank'];
 foreach ($tVars['data'] as $user)
 {
-//	$user instanceof GWF_User;
+	//	$user instanceof GWF_User;
 	$style = $hlrank == $rank ? WC_HTML::styleSelected() : '';
 
 	echo GWF_Table::rowStart(true, '', '', $style);

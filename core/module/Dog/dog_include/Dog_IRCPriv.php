@@ -58,7 +58,7 @@ final class Dog_IRCPriv
 
 	public static function symbolsToChar($symbols)
 	{
-// 		echo "Dog_IRCPriv::symbolsToChar($symbols)\n";
+		// 		echo "Dog_IRCPriv::symbolsToChar($symbols)\n";
 		$chars = 'p';
 		foreach (str_split($symbols) as $symbol)
 		{

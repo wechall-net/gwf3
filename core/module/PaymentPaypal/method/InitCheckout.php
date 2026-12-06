@@ -24,7 +24,7 @@ final class PaymentPaypal_InitCheckout extends GWF_Method
 		   portion of the URL that buyers will return to after authorizing payment
 		   */
 
-		 /* The returnURL is the location where buyers return when a
+		/* The returnURL is the location where buyers return when a
 			payment has been successfully authorized.
 			The cancelURL is the location buyers are sent to when they hit the
 			cancel button during authorization of payment during the PayPal flow
@@ -33,7 +33,7 @@ final class PaymentPaypal_InitCheckout extends GWF_Method
 		$cancelURL = urlencode(Common::getAbsoluteURL($gdo->getOrderCancelURL($user), false));
 		$shipping = $gdo->needsShipping($user) ? '0' : '1';
 
-		 /* Construct the parameter string that describes the PayPal payment
+		/* Construct the parameter string that describes the PayPal payment
 			the varialbes were set in the web form, and the resulting string
 			is stored in $nvpstr
 			*/
@@ -47,15 +47,15 @@ final class PaymentPaypal_InitCheckout extends GWF_Method
 				  "&CURRENCYCODE=$currencyCodeType" .
 				  "&no_shipping=$shipping" .
 				  "&LOCALECODE=" . strtoupper(GWF_Language::getCurrentISO());
-//		var_dump($nvpstr);
+		//		var_dump($nvpstr);
 
-		 /* Make the call to PayPal to set the Express Checkout token
+		/* Make the call to PayPal to set the Express Checkout token
 			If the API call succeeded, then redirect the buyer to PayPal
 			to begin to authorize payment.  If an error occurred, show the
 			resulting errors
 			*/
 		$resArray = Paypal_Util::hash_call('SetExpressCheckout', $nvpstr);
-//		var_dump($resArray);
+		//		var_dump($resArray);
 
 		$ack = strtoupper($resArray["ACK"]);
 		if($ack=="SUCCESS")
@@ -77,7 +77,7 @@ final class PaymentPaypal_InitCheckout extends GWF_Method
 	private function get2ndStepURL(GWF_Order $order, GWF_Orderable $gdo)
 	{
 		return Common::getAbsoluteURL('index.php?mo=PaymentPaypal&me=ConfirmCheckout&gwf_token=' . $order->getOrderToken());
-//		return 'i_paid_with_paypal_for/'.$order->escape('order_title').'/'.$order->getOrderToken();
+		//		return 'i_paid_with_paypal_for/'.$order->escape('order_title').'/'.$order->getOrderToken();
 	}
 }
 

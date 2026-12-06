@@ -43,9 +43,9 @@ final class Vegas_Troll extends SR_NPC
 		);
 	}
 
-// 	public function getNPCLoot(SR_Player $player)
-// 	{
-// 		return array();
-// 	}
+	// 	public function getNPCLoot(SR_Player $player)
+	// 	{
+	// 		return array();
+	// 	}
 }
 ?>

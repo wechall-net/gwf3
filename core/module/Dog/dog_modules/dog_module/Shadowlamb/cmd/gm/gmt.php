@@ -54,7 +54,7 @@ final class Shadowcmd_gmt extends Shadowcmd
 				$ep = $p->getEnemyParty(); # Stack and re-init the fight :)
 				break;
 
-			# Nothing todo here
+				# Nothing todo here
 			case SR_Party::ACTION_INSIDE:
 			case SR_Party::ACTION_OUTSIDE:
 			case SR_Party::ACTION_EXPLORE:
@@ -62,7 +62,7 @@ final class Shadowcmd_gmt extends Shadowcmd
 			case SR_Party::ACTION_HUNT:
 				break;
 
-			# Impossibru
+				# Impossibru
 			case SR_Party::ACTION_HIJACK:
 			case SR_Party::ACTION_TRAVEL:
 			case SR_Party::ACTION_DELETE:

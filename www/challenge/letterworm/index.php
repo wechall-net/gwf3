@@ -11,7 +11,7 @@ $chall->showHeader();
 
 $solved = false;
 if (isset($_GET["solution"])) {
-	 $solved = checkSolution($chall);
+	$solved = checkSolution($chall);
 }
 if ($solved === true) {
 	$chall->onChallengeSolved(GWF_Session::getUserID());
@@ -33,9 +33,9 @@ echo $chall->copyrightFooter();
 require_once("challenge/html_foot.php");
 
 function checkSolution(WC_Challenge $chall) {
-//	if (!User::isLoggedIn()) {
-//		return htmlDisplayError("You need to login to submit a solution.");
-//	}
+	//	if (!User::isLoggedIn()) {
+	//		return htmlDisplayError("You need to login to submit a solution.");
+	//	}
 
 	if (false === ($correct = GWF_Session::getOrDefault('lw_solution'))) {
 		return htmlDisplayError($chall->lang('err_no_req'));

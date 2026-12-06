@@ -16,14 +16,14 @@ foreach ($tVars['thanks'] as $t)
 <div class="ssy_bg800">
 	<?php
 		$i = 0;
-			foreach ($tVars['thanks'] as $t)
-			{
-				$i++;
-				$href = sprintf('/wir_danken/%d/%s', $i, $t);
-				$text = $t;
-				echo sprintf('<a href="%s">%s</a>', $href, $text);
-			}
-			?>
+foreach ($tVars['thanks'] as $t)
+{
+	$i++;
+	$href = sprintf('/wir_danken/%d/%s', $i, $t);
+	$text = $t;
+	echo sprintf('<a href="%s">%s</a>', $href, $text);
+}
+?>
 </div>
 <div class="ssy_bg800"><?php echo $tVars['current']; ?></div>
 </div>
@@ -33,15 +33,15 @@ foreach ($tVars['thanks'] as $t)
 	<span class="ssy_back800">
 		<span class="ssy_halfboxl">
 			<?php
-			$i = 0;
-			foreach ($tVars['thanks'] as $t)
-			{
-				$i++;
-				$href = sprintf('/wir_danken/%d/%s', $i, $t);
-				$text = $t;
-				echo sprintf('<a href="%s">%s</a>', $href, $text);
-			}
-			?>
+$i = 0;
+foreach ($tVars['thanks'] as $t)
+{
+	$i++;
+	$href = sprintf('/wir_danken/%d/%s', $i, $t);
+	$text = $t;
+	echo sprintf('<a href="%s">%s</a>', $href, $text);
+}
+?>
 		</span>
 		<span class="ssy_halfboxr"><?php echo $tVars['current']; ?></span>
 	</span>

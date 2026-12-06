@@ -34,24 +34,24 @@ final class Category_Edit extends GWF_Method
 
 	public function getForm(GWF_Category $cat)
 	{
-//		static $form = true;
-//		if ($form === true)
-//		{
-			$data = array(
-				'catid' => array(GWF_Form::SSTRING, $cat->getID(), $this->module->lang('th_catid')),
-				'group' => array(GWF_Form::STRING, $cat->getGroup(), $this->module->lang('th_group')),
-				'key' => array(GWF_Form::STRING, $cat->getKey(), $this->module->lang('th_key')),
-				'parent' => array(GWF_Form::SELECT, $this->getParentSelect($cat), $this->module->lang('th_parent')),
-				'div1' => array(GWF_Form::DIVIDER),
-			);
-			$data += $this->getFormLangs($cat);
-			$data['div2'] = array(GWF_Form::DIVIDER);
-			$data['new_trans'] = array(GWF_Form::HEADLINE, '', $this->module->lang('th_new_trans'));
-			$data['langid'] = array(GWF_Form::SELECT, GWF_LangSelect::single(1, 'langid'), $this->module->lang('th_langid'));
-			$data['newtrans'] = array(GWF_Form::STRING, '', $this->module->lang('th_trans'));
-			$data['edit'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_edit'), '');
-			$form = new GWF_Form($this, $data);
-//		}
+		//		static $form = true;
+		//		if ($form === true)
+		//		{
+		$data = array(
+			'catid' => array(GWF_Form::SSTRING, $cat->getID(), $this->module->lang('th_catid')),
+			'group' => array(GWF_Form::STRING, $cat->getGroup(), $this->module->lang('th_group')),
+			'key' => array(GWF_Form::STRING, $cat->getKey(), $this->module->lang('th_key')),
+			'parent' => array(GWF_Form::SELECT, $this->getParentSelect($cat), $this->module->lang('th_parent')),
+			'div1' => array(GWF_Form::DIVIDER),
+		);
+		$data += $this->getFormLangs($cat);
+		$data['div2'] = array(GWF_Form::DIVIDER);
+		$data['new_trans'] = array(GWF_Form::HEADLINE, '', $this->module->lang('th_new_trans'));
+		$data['langid'] = array(GWF_Form::SELECT, GWF_LangSelect::single(1, 'langid'), $this->module->lang('th_langid'));
+		$data['newtrans'] = array(GWF_Form::STRING, '', $this->module->lang('th_trans'));
+		$data['edit'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_edit'), '');
+		$form = new GWF_Form($this, $data);
+		//		}
 		return $form;
 	}
 
@@ -162,9 +162,9 @@ final class Category_Edit extends GWF_Method
 			return $error;
 		}
 
-//		if ('' !== ($error = $form->validateVars(array('key', 'langid')))) {
-//			return $error;
-//		}
+		//		if ('' !== ($error = $form->validateVars(array('key', 'langid')))) {
+		//			return $error;
+		//		}
 
 		// new translation
 		$back = '';

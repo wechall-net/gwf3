@@ -107,7 +107,7 @@ function wordpatMatch($pattern) {
 	}
 
 	$filename = GWF_WWW_PATH . 'tpl/default/module/WeChall/applet/patterns/' . $iso . '/' . $len . '.wl';
-//	$filename = "tools/Wordpat/patterns/$country/$len.wl";
+	//	$filename = "tools/Wordpat/patterns/$country/$len.wl";
 	if (!file_exists($filename)) {
 		echo GWF_HTML::err('ERR_FILE_NOT_FOUND', array(GWF_HTML::display($filename)));
 		return false;

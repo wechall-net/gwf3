@@ -21,8 +21,8 @@ class Item_Holostick extends Item_Credstick
 	public function isItemOffensive() { return false; }
 
 	public function getTransactionCost() { return 50; }
-//	public function getTransactionPopPercent() { return 0; }
-//	public function getTransactionPushPercent() { return 5; }
+	//	public function getTransactionPopPercent() { return 0; }
+	//	public function getTransactionPushPercent() { return 5; }
 
 	const PRICE_PER_KG = 50;
 	const PRICE_PER_KNY = 20;
@@ -94,7 +94,7 @@ class Item_Holostick extends Item_Credstick
 		if (false === ($item = $player->getInvItem($args[1])))
 		{
 			$bot->rply('1029');
-// 			$bot->reply('You don`t have that item in your inventory.');
+			// 			$bot->reply('You don`t have that item in your inventory.');
 			return false;
 		}
 
@@ -137,11 +137,11 @@ class Item_Holostick extends Item_Credstick
 			}
 		}
 
-// 		if (false !== ($this->confirm()))
-// 		{
-// 			$this->reply($player, sprintf('You are about to transfer %s %s to your bank. Cost: %s. Retype to confirm.'));
-// 			return true;
-// 		}
+		// 		if (false !== ($this->confirm()))
+		// 		{
+		// 			$this->reply($player, sprintf('You are about to transfer %s %s to your bank. Cost: %s. Retype to confirm.'));
+		// 			return true;
+		// 		}
 
 		# Transfer to bank
 		$need_amt = $want_amt;

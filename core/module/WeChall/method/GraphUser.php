@@ -22,12 +22,12 @@ final class WeChall_GraphUser extends GWF_Method
 {
 	const IMAGE_TYPE = 'png';
 
-//	private $max_rank;
-//
-//	public function inversion_callback($label)
-//	{
-//		return - $label;
-//	}
+	//	private $max_rank;
+	//
+	//	public function inversion_callback($label)
+	//	{
+	//		return - $label;
+	//	}
 
 	public function negation_callback($label)
 	{
@@ -107,20 +107,20 @@ final class WeChall_GraphUser extends GWF_Method
 
 		$invert = $type2 === 'rank';
 		$highestValue = 0;
-//		$lowestValue = 2111222333;
+		//		$lowestValue = 2111222333;
 		$xdata = array();
 		$ydata = array();
 
 		if ($type2==='totalscore') {
 			$xdata[] = GWF_Time::getTimestamp($user->getVar('user_regdate'));
 			$ydata[] = 0;
-//			$highestValue = 20;
+			//			$highestValue = 20;
 		} elseif ($type2==='rank') {
 			$xdata[] = GWF_Time::getTimestamp($user->getVar('user_regdate'));
 			$ydata[] = 0;
-//			$del = GWF_User::DELETED;
-//			$ydata[] = -GDO::table('GWF_User')->countRows("user_options&$del=0");
-//			$highestValue = -$ydata[0];
+			//			$del = GWF_User::DELETED;
+			//			$ydata[] = -GDO::table('GWF_User')->countRows("user_options&$del=0");
+			//			$highestValue = -$ydata[0];
 		}
 
 		while (false !== ($row = $db->fetchRow($result)))
@@ -131,7 +131,7 @@ final class WeChall_GraphUser extends GWF_Method
 			$value = intval($row[1]);
 			$ydata[] = $invert ? -$value : $value;
 			$highestValue = $value > $highestValue ? $value : $highestValue;
-//			$lowestValue = $value < $lowestValue ? $value : $lowestValue;
+			//			$lowestValue = $value < $lowestValue ? $value : $lowestValue;
 		}
 		$db->free($result);
 
@@ -152,9 +152,9 @@ final class WeChall_GraphUser extends GWF_Method
 			} elseif ($type2==='rank') {
 				$xdata2[] = GWF_Time::getTimestamp($vs->getVar('user_regdate'));
 				$ydata2[] = 0;
-//				$del = GWF_User::DELETED;
-//				$ydata2[] = GDO::table('GWF_User')->countRows("user_options&$del=0");
-//				$highestValue = -$ydata2[0];
+				//				$del = GWF_User::DELETED;
+				//				$ydata2[] = GDO::table('GWF_User')->countRows("user_options&$del=0");
+				//				$highestValue = -$ydata2[0];
 			}
 
 			while (false !== ($row = $db->fetchRow($result)))
@@ -164,7 +164,7 @@ final class WeChall_GraphUser extends GWF_Method
 
 				$value = intval($row[1]);
 				$highestValue = $value > $highestValue ? $value : $highestValue;
-//				$lowestValue = $value < $lowestValue ? $value : $lowestValue;
+				//				$lowestValue = $value < $lowestValue ? $value : $lowestValue;
 				$ydata2[] = $invert ? -$value : $value;
 			}
 
@@ -177,7 +177,7 @@ final class WeChall_GraphUser extends GWF_Method
 			$ydata2[0] = -$highestValue;
 		}
 
-//		$this->max_rank = $highestValue;
+		//		$this->max_rank = $highestValue;
 
 		$dateformat = "M.y";
 		$datemargin = strlen(date($dateformat)) * 11;
@@ -191,12 +191,12 @@ final class WeChall_GraphUser extends GWF_Method
 		}
 
 		$graph->title->Set($graphtitle);
-//		$graph->title->SetFont(FF_ARIAL, FS_NORMAL, 12);
+		//		$graph->title->SetFont(FF_ARIAL, FS_NORMAL, 12);
 		$graph->SetColor(array(238, 238, 238));
 		$graph->SetMarginColor(array(208, 211, 237));
 		$graph->SetShadow();
 		$graph->xaxis->SetLabelAngle(90);
-//		$graph->xaxis->SetTickPositions($xticks, NULL, $xdataarray);
+		//		$graph->xaxis->SetTickPositions($xticks, NULL, $xdataarray);
 		$graph->xaxis->scale->SetDateFormat($dateformat);
 		$graph->img->SetMargin(50, 40, 40, $datemargin);
 		$graph->legend->Pos(0.011, 0.005, "right", "top");
@@ -221,13 +221,13 @@ final class WeChall_GraphUser extends GWF_Method
 			$graph->yaxis->SetLabelFormatCallback(array($this, 'negation_callback'));
 			$graph->xaxis->SetLabelSide(SIDE_DOWN);
 			$graph->xaxis->setPos('min');
-//			$graph->yaxis->SetValueFormatCallback(array($this, 'negation_callback'));
+			//			$graph->yaxis->SetValueFormatCallback(array($this, 'negation_callback'));
 		}
 
 		GWF_HTTP::noCache();
 
 		// Display the graph
-//		$graph->img->SetAntiAliasing();
+		//		$graph->img->SetAntiAliasing();
 		$graph->Stroke();
 		die();
 	}

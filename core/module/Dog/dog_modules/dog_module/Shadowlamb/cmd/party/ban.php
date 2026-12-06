@@ -8,11 +8,11 @@ class Shadowcmd_ban extends Shadowcmd
 
 	protected static function onBan(SR_Player $player, array $args, $bool)
 	{
-// 		$bot = Shadowrap::instance($player);
+		// 		$bot = Shadowrap::instance($player);
 		if (count($args) > 1)
 		{
 			$player->message(Shadowhelp::getHelp($player, $bool===true?'ban':'unban'));
-// 			$bot->reply(Shadowhelp::getHelp($player, $bool===true?'ban':'unban'));
+			// 			$bot->reply(Shadowhelp::getHelp($player, $bool===true?'ban':'unban'));
 			return false;
 		}
 
@@ -22,22 +22,22 @@ class Shadowcmd_ban extends Shadowcmd
 			$p->banAll($bool);
 			$key = $bool === true ? '5065' : '5066';
 			return $player->msg($key);
-// 			if ($bool === true)
-// 			{
-// 				$msg = 'Your party does not accept new members anymore.';
-// 			}
-// 			else
-// 			{
-// 				$msg = 'Your party does accept new members again.';
-// 			}
-// 			$bot->reply($msg);
-// 			return true;
+			// 			if ($bool === true)
+			// 			{
+			// 				$msg = 'Your party does not accept new members anymore.';
+			// 			}
+			// 			else
+			// 			{
+			// 				$msg = 'Your party does accept new members again.';
+			// 			}
+			// 			$bot->reply($msg);
+			// 			return true;
 		}
 
 		if (false === ($target = Shadowrun4::getPlayerByName($args[0])))
 		{
 			$player->msg('1017');
-// 			$bot->reply('This player is unknown or not in memory.');
+			// 			$bot->reply('This player is unknown or not in memory.');
 			return false;
 		}
 
@@ -46,13 +46,13 @@ class Shadowcmd_ban extends Shadowcmd
 		if ($bool === true)
 		{
 			$p->ban($target);
-// 			$bot->reply(sprintf('%s has been banned from the party.', $target->getName()));
+			// 			$bot->reply(sprintf('%s has been banned from the party.', $target->getName()));
 		} else
 		{
 			$p->unban($target);
-// 			$bot->reply(sprintf('%s may now join your party again.', $target->getName()));
+			// 			$bot->reply(sprintf('%s may now join your party again.', $target->getName()));
 		}
-// 		return true;
+		// 		return true;
 
 		return $player->msg($key, $args);
 	}

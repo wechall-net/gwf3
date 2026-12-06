@@ -70,7 +70,7 @@ final class Payment_Staff extends GWF_Method
 
 		$term = Common::getRequestString('term', '');
 
-// 		var_dump($fields, $term);
+		// 		var_dump($fields, $term);
 
 		if (false === ($conditions = GWF_QuickSearch::getQuickSearchConditions($orders, $fields, $term)))
 		{

@@ -2,7 +2,7 @@
 final class Quest_Chicago_HotelWoman1 extends SR_Quest
 {
 	public function getQuestName() { return 'Lovers'; }
-// 	public function getNeededAmount() { return 0; }
+	// 	public function getNeededAmount() { return 0; }
 	public function getQuestDescription() { return sprintf('Find out what happened to Malois and return to the woman in the Chicago Hotel.'); }
 	public function getRewardXP() { return 4; }
 	public function getRewardNuyen() { return 200; }

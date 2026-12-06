@@ -74,7 +74,7 @@ final class Votes_AddPoll extends GWF_Method
 		$i = 0;
 		foreach ($options as $i => $option)
 		{
-//			$i = $i+1;
+			//			$i = $i+1;
 			$options[$i] = isset($posted[$i]) ? $posted[$i] : '';
 		}
 
@@ -95,33 +95,33 @@ final class Votes_AddPoll extends GWF_Method
 		return '';
 	}
 
-//	public function onCreate()
-//	{
-//		$form = $this->getForm();
-//		if (false !== ($errors = $form->validate($this->module))) {
-//			return $errors.$this->templateCreate();
-//		}
-//
-//		$opts = Common::getPost('opt', array());
-//
-//		if (count($opts) < 1) {
-//			return $this->module->error('err_no_options');
-//		}
-//
-//		foreach ($opts as $i => $opt)
-//		{
-//			$option = new GWF_VoteMultiOpt(array(
-//				'vmo_id' => 0,
-//				'vmo_vmid' => $vmid,
-//				'vmo_text' => $opt,
-//				'vmo_value' => $i,
-//				'vmo_avg' => array(GDO::INT, GDO::NOT_NULL),
-//				'vmo_votes' => array(GDO::UINT, 0),
-//			));
-//		}
-//
-//		return $this->module->message('msg_mvote_added');
-//	}
+	//	public function onCreate()
+	//	{
+	//		$form = $this->getForm();
+	//		if (false !== ($errors = $form->validate($this->module))) {
+	//			return $errors.$this->templateCreate();
+	//		}
+	//
+	//		$opts = Common::getPost('opt', array());
+	//
+	//		if (count($opts) < 1) {
+	//			return $this->module->error('err_no_options');
+	//		}
+	//
+	//		foreach ($opts as $i => $opt)
+	//		{
+	//			$option = new GWF_VoteMultiOpt(array(
+	//				'vmo_id' => 0,
+	//				'vmo_vmid' => $vmid,
+	//				'vmo_text' => $opt,
+	//				'vmo_value' => $i,
+	//				'vmo_avg' => array(GDO::INT, GDO::NOT_NULL),
+	//				'vmo_votes' => array(GDO::UINT, 0),
+	//			));
+	//		}
+	//
+	//		return $this->module->message('msg_mvote_added');
+	//	}
 
 	##################
 	### Validators ###
@@ -147,8 +147,8 @@ final class Votes_AddPoll extends GWF_Method
 
 			$i = (int)$i;
 
-//			# XSS/SQLI escape!
-//			if (!is_numeric($i)) { $i = GWF_HTML::display($i); }
+			//			# XSS/SQLI escape!
+			//			if (!is_numeric($i)) { $i = GWF_HTML::display($i); }
 
 			$len = GWF_String::strlen($op);
 			if ($len < $min || $len > $max)
@@ -157,7 +157,7 @@ final class Votes_AddPoll extends GWF_Method
 			}
 
 			$post[$i] = $op;
-//			$_POST['opt'][$i] = $op;
+			//			$_POST['opt'][$i] = $op;
 		}
 
 		$_POST['opt'] = $post;

@@ -15,7 +15,7 @@ final class Seattle_Samurai extends SR_NPC
 		);
 	}
 	public function getNPCInventory() { return array('SmallFirstAid'); }
-//	public function getNPCCyberware() { return array('WiredReflexes', 'Sporn'); }
+	//	public function getNPCCyberware() { return array('WiredReflexes', 'Sporn'); }
 	public function getNPCModifiers() {
 		return array(
 			'race' => 'human',

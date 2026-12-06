@@ -66,7 +66,7 @@ final class VersionServer_Purchase extends GWF_Method
 
 		if ((!(isset($_POST['mod']))) || (!is_array($_POST['mod']))) {
 			return $this->module->error('err_select_modules') . $this->templatePurchase();
-//			return GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__)).$this->templatePurchase();
+			//			return GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__)).$this->templatePurchase();
 		}
 
 		$purchased_modules = array();
@@ -137,7 +137,7 @@ final class VersionServer_Purchase extends GWF_Method
 	{
 		// Check for Payment, as it`s not a required dependency.
 
-//		var_dump(GWF_Session::getSessData());
+		//		var_dump(GWF_Session::getSessData());
 
 		if (false === ($order = Module_Payment::getTempOrder())) {
 			return GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__)) . $this->templatePurchase();

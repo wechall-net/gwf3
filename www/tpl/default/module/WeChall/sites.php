@@ -38,7 +38,7 @@ foreach ($tVars['sites'] as $site)
 	printf('<td class="gwf_nobiga nowrap">%s</td>', $site->displayLink());
 	if ($site->isScored())
 	{
-//		printf('<td class="gwf_num">%s</td>', $site->displayScore());
+		//		printf('<td class="gwf_num">%s</td>', $site->displayScore());
 		printf('<td class="gwf_num">%s</td>', $site->getVar('site_usercount'));
 		printf('<td class="gwf_num">%s</td>', $site->getVar('site_challcount'));
 		printf('<td class="gwf_num">%s</td>', $site->displayAvg());

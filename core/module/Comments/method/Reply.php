@@ -69,7 +69,7 @@ final class Comments_Reply extends GWF_Method
 
 		$options = 0;
 		$options |= isset($_POST['showmail']) ? GWF_Comment::SHOW_EMAIL : 0;
-//		$options |= $this->module->cfgModerated() ? 0 : GWF_Comment::VISIBLE;
+		//		$options |= $this->module->cfgModerated() ? 0 : GWF_Comment::VISIBLE;
 
 		$comment = new GWF_Comment(array(
 			'cmt_id' => 0,

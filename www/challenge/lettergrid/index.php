@@ -12,7 +12,7 @@ $chall->showHeader();
 
 $solved = false;
 if (false !== ($answer = Common::getGet('solution'))) {
-	 $solved = checkSolution($chall);
+	$solved = checkSolution($chall);
 }
 if ($solved === true) {
 	$chall->onChallengeSolved(GWF_Session::getUserID());

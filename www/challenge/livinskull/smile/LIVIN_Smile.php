@@ -54,7 +54,7 @@ final class LIVIN_Smile extends GDO
 			$output = self::replaceSmiley($pattern, $paths[$i++], $output);
 		}
 
-//		$back = GWF_Box::box($input, $chall->lang('all_smileys_input'));
+		//		$back = GWF_Box::box($input, $chall->lang('all_smileys_input'));
 		$back = GWF_Box::box($output, $chall->lang('all_smileys_output'));
 		return $back;
 	}

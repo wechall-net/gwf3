@@ -33,8 +33,8 @@ final class Chicago_HotelWoman extends SR_TalkingNPC
 			case 'malois': return $this->reply('Anything new?');
 
 			case 'hello': return $this->reply('Hello ...');
-// 			case 'yes':
-// 			case 'no':
+				// 			case 'yes':
+				// 			case 'no':
 
 			default:
 				return $this->reply("I don't know anything about {$word}.");

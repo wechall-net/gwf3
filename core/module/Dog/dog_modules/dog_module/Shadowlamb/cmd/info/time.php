@@ -20,7 +20,7 @@ final class Shadowcmd_time extends Shadowcmd
 			$me = sprintf('%02d', $loc->getOpenMins());
 			$player->msg('5310', array($loc->getName(), $hs, $ms, $he, $me));
 		}
-#		self::rply($player, '5243', array(GWF_Time::humanDuration(Shadowrun4::getTime(), 4)));
+		#		self::rply($player, '5243', array(GWF_Time::humanDuration(Shadowrun4::getTime(), 4)));
 	}
 }
 ?>

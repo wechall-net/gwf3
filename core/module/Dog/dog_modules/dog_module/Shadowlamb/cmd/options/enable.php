@@ -35,7 +35,7 @@ class Shadowcmd_enable extends Shadowcmd
 		if ($bool === $old)
 		{
 			$player->msg('5070', array($name, $text));
-// 			$player->message(sprintf('%s has been already %s.', $name, $text));
+			// 			$player->message(sprintf('%s has been already %s.', $name, $text));
 			return true;
 		}
 		if (false === $player->saveOption($bit, $bool))
@@ -43,7 +43,7 @@ class Shadowcmd_enable extends Shadowcmd
 			return false;
 		}
 		$player->msg('5071', array($name, $text));
-// 		$player->message(sprintf('%s has been %s for your character.', $name, $text));
+		// 		$player->message(sprintf('%s has been %s for your character.', $name, $text));
 		$player->modify();
 		return true;
 	}
@@ -58,15 +58,15 @@ class Shadowcmd_enable extends Shadowcmd
 		if (($player->getOptions()&$bits) === $msgtype)
 		{
 			return $player->msg('5072', array($typetext[$msgtype]));
-// 			Lamb::instance()->reply('Your Shadowlamb message type was already set to '.$typetext[$msgtype].'.');
-// 			return true;
+			// 			Lamb::instance()->reply('Your Shadowlamb message type was already set to '.$typetext[$msgtype].'.');
+			// 			return true;
 		}
 		$player->saveOption($bits, false);
 		$player->saveOption($msgtype, true);
 		$player->msg('5073', array($typetext[$msgtype]));
-// 		Lamb::instance()->reply('Your Shadowlamb message type has been set to: '.$typetext[$msgtype].'.');
+		// 		Lamb::instance()->reply('Your Shadowlamb message type has been set to: '.$typetext[$msgtype].'.');
 		$player->msg('5074');
-// 		$player->message('This is a test.');
+		// 		$player->message('This is a test.');
 		return true;
 	}
 }

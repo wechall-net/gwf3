@@ -4,8 +4,8 @@
  */
 final class DOGMOD_Slapwarz extends Dog_Module
 {
-// 	const SLAP_REMAIN_MALUS = 5;
-// 	const SLAP_TIMEOUT = GWF_Time::ONE_DAY;
+	// 	const SLAP_REMAIN_MALUS = 5;
+	// 	const SLAP_TIMEOUT = GWF_Time::ONE_DAY;
 	const TOP5_COUNT = 10;
 	private $last_slapper = false;
 	private $last_target = false;
@@ -139,7 +139,7 @@ final class DOGMOD_Slapwarz extends Dog_Module
 	### Stats ###
 	#############
 	public function on_slapinfo_Pb()
-// 	private function onInfo(Dog_User $user, $message)
+	// 	private function onInfo(Dog_User $user, $message)
 	{
 		$message = $this->msgarg();
 		$table = GDO::table('Dog_SlapItem');
@@ -159,7 +159,7 @@ final class DOGMOD_Slapwarz extends Dog_Module
 	}
 
 	public function on_slapstats_Pb()
-// 	private function onStats(Dog_User $user, Dog_Server $server, $message)
+	// 	private function onStats(Dog_User $user, Dog_Server $server, $message)
 	{
 		$user = Dog::getUser();
 		$server = Dog::getServer();
@@ -184,7 +184,7 @@ final class DOGMOD_Slapwarz extends Dog_Module
 		$dmg_deal = $result['sum'];
 		$malus = $result['malus'];
 		$malus_c = $result['malus_c'];
-//		list($count1, $dmg_deal, $malus, $malus_c) = $result;
+		//		list($count1, $dmg_deal, $malus, $malus_c) = $result;
 
 		$query = "SELECT COUNT(*) c, SUM(lsh_damage) sum FROM $lsh WHERE lsh_target=$userid";
 		if (false === ($result = $db->queryFirst($query))) {
@@ -192,9 +192,9 @@ final class DOGMOD_Slapwarz extends Dog_Module
 		}
 		$count2 = $result['c'];
 		$dmg_take = $result['sum'];
-//		list($count2, $dmg_take) = $result;
+		//		list($count2, $dmg_take) = $result;
 
-//		$count3 = $count1 - $count2;
+		//		$count3 = $count1 - $count2;
 		$score = $dmg_deal - $dmg_take;
 		$score -= $malus;
 
@@ -235,7 +235,7 @@ final class DOGMOD_Slapwarz extends Dog_Module
 				return $this->onTop5Dealt('lsh_slapper', 'dealt');
 			case 'taken':
 				return 'Not implemented yet';
-//				return $this->onTop5Count('lsh_target', 'taken');
+				//				return $this->onTop5Count('lsh_target', 'taken');
 			case 'slaps':
 				return $this->onTop5Count('lsh_slapper', 'slaps');
 			case 'backslaps':
@@ -270,9 +270,9 @@ final class DOGMOD_Slapwarz extends Dog_Module
 		$date = $row['lsh_date'];
 
 		return sprintf('BestSlap #%d: %s %s %s %s with %s %s. This dealt %d damage and happened on %s, %s ago.',
-				$rank, $row['slapper'], $adverb->getVar('lsi_name'), $verb->getVar('lsi_name'), $row['target'],
-				$adjective->getVar('lsi_name'), $item->getVar('lsi_name'), $row['lsh_damage'],
-				GWF_Time::displayDate($date), GWF_Time::displayAge($date));
+			$rank, $row['slapper'], $adverb->getVar('lsi_name'), $verb->getVar('lsi_name'), $row['target'],
+			$adjective->getVar('lsi_name'), $item->getVar('lsi_name'), $row['lsh_damage'],
+			GWF_Time::displayDate($date), GWF_Time::displayAge($date));
 	}
 
 	private function onTop5Dealt($column, $text)

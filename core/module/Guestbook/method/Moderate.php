@@ -169,9 +169,9 @@ final class Guestbook_Moderate extends GWF_Method
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
 
-//		if (false === $gbm->mayEdit(GWF_Session::getUser())) {
-//			return GWF_HTML::err('ERR_NO_PERMISSION');
-//		}
+		//		if (false === $gbm->mayEdit(GWF_Session::getUser())) {
+		//			return GWF_HTML::err('ERR_NO_PERMISSION');
+		//		}
 
 		$form = $this->getEntryForm($gb, $gbm);
 		if (false !== ($errors = $form->validate($this->module))) {

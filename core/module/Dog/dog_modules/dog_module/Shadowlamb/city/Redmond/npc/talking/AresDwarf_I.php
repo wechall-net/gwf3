@@ -14,18 +14,18 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 			if ($word === 'yes')
 			{
 				$this->rply('accept');
-// 				$this->reply('Haha ok chummer... I will wait for your delivery.');
+				// 				$this->reply('Haha ok chummer... I will wait for your delivery.');
 				$quest1->accept($player);
 				$player->unsetTemp('Redmond_AresDwarf_I_sr');
 			} elseif ($word === 'no')
 			{
 				$player->unsetTemp('Redmond_AresDwarf_I_sr');
 				$this->rply('laters');
-// 				$this->reply('Well, if you change your mind.. Come back later.');
+				// 				$this->reply('Well, if you change your mind.. Come back later.');
 			} else
 			{
 				$this->rply('confirm');
-// 				$this->reply('Do you accept the quest, chummer?');
+				// 				$this->reply('Do you accept the quest, chummer?');
 			}
 			return true;
 		}
@@ -35,21 +35,21 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 			if ($has1 || $done1) {
 				$this->checkQuest1($player, $quest1);
 			}
-// 			elseif ($player->hasTemp('Redmond_AresDwarf_I_sr')) {
-// 				$this->rply('confirm');
-// // 				$this->reply('Do you accept the quest, chummer?');
-// 			}
+			// 			elseif ($player->hasTemp('Redmond_AresDwarf_I_sr')) {
+			// 				$this->rply('confirm');
+			// // 				$this->reply('Do you accept the quest, chummer?');
+			// 			}
 			else {
 				$this->rply('quest1');
 				$this->rply('quest2');
 				$this->rply('quest3', array($num));
 				$this->rply('quest4');
 				$this->rply('quest5');
-// 				$this->reply('You are a newbie runner, eh?');
-// 				$this->reply('Chummer... Listen... We regulary get robbed by the cyberpunks.');
-// 				$this->reply("The worst thing is they keep robbing even cheap things, like unstatted knives. If you can help us and bring me $num unstatted knives I would be very happy, as I plan to master the skill of knife-throwing.");
-// 				$this->reply("You can remove stats from an item at the local blacksmith.");
-// 				$this->reply('If you could help help us we will reward you gracefully.');
+				// 				$this->reply('You are a newbie runner, eh?');
+				// 				$this->reply('Chummer... Listen... We regulary get robbed by the cyberpunks.');
+				// 				$this->reply("The worst thing is they keep robbing even cheap things, like unstatted knives. If you can help us and bring me $num unstatted knives I would be very happy, as I plan to master the skill of knife-throwing.");
+				// 				$this->reply("You can remove stats from an item at the local blacksmith.");
+				// 				$this->reply('If you could help help us we will reward you gracefully.');
 				$player->setTemp('Redmond_AresDwarf_I_sr', true);
 			}
 		} else
@@ -58,10 +58,10 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 				$this->checkQuest1($player, $quest1);
 			} elseif ($word === 'yes' || $word === 'no') {
 				$this->rply('default2');
-// 				$this->reply('We have the finest weapons and utilities. Low prices and high damage =)');
+				// 				$this->reply('We have the finest weapons and utilities. Low prices and high damage =)');
 			} else {
 				$this->rply('default1');
-// 				$this->reply("Hello my friend, are you interested in fine Ares armoury?");
+				// 				$this->reply("Hello my friend, are you interested in fine Ares armoury?");
 			}
 		}
 	}
@@ -71,7 +71,7 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 		if ($quest1->isDone($player))
 		{
 			return $this->rply('thx2');
-// 			return $this->reply('We have enogh knives now to play with. Thanks again for your help.');
+			// 			return $this->reply('We have enogh knives now to play with. Thanks again for your help.');
 		}
 
 		$have = $quest1->getAmount();
@@ -84,7 +84,7 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 		} else
 		{
 			$this->rply('pls', array($need-$have));
-// 			$this->reply(sprintf('Could you please bring me %d more knives?', $need));
+			// 			$this->reply(sprintf('Could you please bring me %d more knives?', $need));
 		}
 
 		return true;

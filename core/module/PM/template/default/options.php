@@ -7,22 +7,22 @@ echo $tVars['form'];
 <?php
 if (count($tVars['ignores']) > 0)
 {
-$headers = array(
-	array($tLang->lang('th_user_name')),#, 'user_name', 'ASC'),
-	array($tLang->lang('th_actions')),
-);
-
-$data = array();
-foreach ($tVars['ignores'] as $uname)
-{
-	$del_href = GWF_WEB_ROOT . 'index.php?mo=PM&me=Options&unignore=' . urlencode($uname);
-	$data[] = array(
-		GWF_HTML::display($uname),
-		GWF_Button::delete($del_href),
+	$headers = array(
+		array($tLang->lang('th_user_name')),#, 'user_name', 'ASC'),
+		array($tLang->lang('th_actions')),
 	);
-}
-$headers = GWF_Table::getHeaders2($headers, '');
-echo GWF_Table::display2($headers, $data, '');
+
+	$data = array();
+	foreach ($tVars['ignores'] as $uname)
+	{
+		$del_href = GWF_WEB_ROOT . 'index.php?mo=PM&me=Options&unignore=' . urlencode($uname);
+		$data[] = array(
+			GWF_HTML::display($uname),
+			GWF_Button::delete($del_href),
+		);
+	}
+	$headers = GWF_Table::getHeaders2($headers, '');
+	echo GWF_Table::display2($headers, $data, '');
 }
 ?>
 

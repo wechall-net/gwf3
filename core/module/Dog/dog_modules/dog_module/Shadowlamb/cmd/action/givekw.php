@@ -7,7 +7,7 @@ final class Shadowcmd_givekw extends Shadowcmd_givekp
 		if ($player->isFighting())
 		{
 			$player->msg('1036');
-// 			$player->message('This does not work in combat');
+			// 			$player->message('This does not work in combat');
 			return false;
 		}
 		$argc = count($args);

@@ -22,7 +22,7 @@ final class Shadowcmd_compare extends Shadowcmd
 		if(!$item1)
 		{
 			$player->msg('1020', array($args[0]));
-// 			$bot->reply('I don`t know what item "'.$args[0].'" is.');
+			// 			$bot->reply('I don`t know what item "'.$args[0].'" is.');
 			return false;
 		}
 
@@ -32,7 +32,7 @@ final class Shadowcmd_compare extends Shadowcmd
 			if(!$item2)
 			{
 				$player->msg('1020', array($args[1]));
-// 				$bot->reply('I don`t know what item "'.$args[1].'" is.');
+				// 				$bot->reply('I don`t know what item "'.$args[1].'" is.');
 				return false;
 			}
 		} else{
@@ -40,14 +40,14 @@ final class Shadowcmd_compare extends Shadowcmd
 			if(!$item2)
 			{
 				$player->msg('1021', array($item1->getItemName()));
-// 				$bot->reply('You don`t have anything comparable to "'.$item1->getItemName().'" equipped');
+				// 				$bot->reply('You don`t have anything comparable to "'.$item1->getItemName().'" equipped');
 				return false;
 			}
 		}
 
 		if ($player->getLangISO() === 'bot')
 		{
-// 			return self::replyBotTable(self::getComparisonMatrix($player, $item1, $item2));
+			// 			return self::replyBotTable(self::getComparisonMatrix($player, $item1, $item2));
 		}
 
 		$bot->replyTable(self::getComparisonMatrix($player, $item1, $item2), '5043');
@@ -63,12 +63,12 @@ final class Shadowcmd_compare extends Shadowcmd
 
 		$type = $item1->getItemType();
 
-// 		$titles[] = 'Type';
+		// 		$titles[] = 'Type';
 		$titles[] = Shadowfunc::translateVariable($player, 'Type');
 		$item1Stuff[] = str_replace(" Weapon","",$player->lang($item1->displayType()));
 		$item2Stuff[] = str_replace(" Weapon","",$player->lang($item2->displayType()));
 
-// 		$titles[] = 'Lvl';
+		// 		$titles[] = 'Lvl';
 		$titles[] = Shadowfunc::shortcutVariable($player, 'Level');
 		$item1Lvl = $item1->getItemLevel();
 		$item2Lvl = $item2->getItemLevel();
@@ -86,8 +86,8 @@ final class Shadowcmd_compare extends Shadowcmd
 			$item2Stuff[] = $item2Lvl;
 		}
 
-// 		$item1ModA = $item1->getItemModifiersA($player);
-// 		$item2ModA = $item2->getItemModifiersA($player);
+		// 		$item1ModA = $item1->getItemModifiersA($player);
+		// 		$item2ModA = $item2->getItemModifiersA($player);
 		$item1ModA = $item1->getItemModifiers($player);
 		$item2ModA = $item2->getItemModifiers($player);
 
@@ -98,7 +98,7 @@ final class Shadowcmd_compare extends Shadowcmd
 				array_key_exists('min_dmg', $item2ModA) ||
 				array_key_exists('max_dmg', $item2ModA))
 			{
-// 				$titles[] = 'dmg';
+				// 				$titles[] = 'dmg';
 				$titles[] = Shadowfunc::shortcutVariable($player, 'Damage');
 				$item1min = '';
 				$item1max = '';
@@ -169,10 +169,10 @@ final class Shadowcmd_compare extends Shadowcmd
 			}
 
 			$keys = array_unique(array_merge(array_keys($item1ModA ?: array()),
-											 array_keys($item2ModA ?: array())));
+				array_keys($item2ModA ?: array())));
 			foreach($keys as $k => $v)
 			{
-// 				$titles[] = Shadowfunc::longModifierToShort($v);
+				// 				$titles[] = Shadowfunc::longModifierToShort($v);
 				$titles[] = Shadowfunc::shortcutVariable($player, $v);
 				$item1V = ($item1ModA&&array_key_exists($v,$item1ModA))?$item1ModA[$v]:false;
 				$item2V = ($item2ModA&&array_key_exists($v,$item2ModA))?$item2ModA[$v]:false;
@@ -194,41 +194,41 @@ final class Shadowcmd_compare extends Shadowcmd
 			}
 		}
 
-// 		$item1ModB = $item1->getItemModifiersB();
-// 		$item2ModB = $item2->getItemModifiersB();
+		// 		$item1ModB = $item1->getItemModifiersB();
+		// 		$item2ModB = $item2->getItemModifiersB();
 
-// 		if($item1ModB || $item2ModB)
-// 		{
-// 			$keys = array_unique(array_merge(array_keys($item1ModB?$item1ModB:array()), array_keys($item2ModB?$item2ModB:array())));
-// 			foreach($keys as $k => $v){
-// 				$titles[] = Shadowfunc::longModifierToShort($v);
-// 				$item1V = ($item1ModB&&array_key_exists($v,$item1ModB))?$item1ModB[$v]:false;
-// 				$item2V = ($item2ModB&&array_key_exists($v,$item2ModB))?$item2ModB[$v]:false;
+		// 		if($item1ModB || $item2ModB)
+		// 		{
+		// 			$keys = array_unique(array_merge(array_keys($item1ModB?$item1ModB:array()), array_keys($item2ModB?$item2ModB:array())));
+		// 			foreach($keys as $k => $v){
+		// 				$titles[] = Shadowfunc::longModifierToShort($v);
+		// 				$item1V = ($item1ModB&&array_key_exists($v,$item1ModB))?$item1ModB[$v]:false;
+		// 				$item2V = ($item2ModB&&array_key_exists($v,$item2ModB))?$item2ModB[$v]:false;
 
-// 				if($item1V && $item2V && ($item1V == $item2V))
-// 				{
-// 					$item1V = $b.$item1V.$b;
-// 					$item2V = $b.$item2V.$b;
-// 				}
-// 				else if(!$item1V || $item2V > $item1V)
-// 				{
-// 					$item2V = $b.$item2V.$b;
-// 				}
-// 				else if(!$item2V || $item1V > $item2V)
-// 				{
-// 					$item1V = $b.$item1V.$b;
-// 				}
+		// 				if($item1V && $item2V && ($item1V == $item2V))
+		// 				{
+		// 					$item1V = $b.$item1V.$b;
+		// 					$item2V = $b.$item2V.$b;
+		// 				}
+		// 				else if(!$item1V || $item2V > $item1V)
+		// 				{
+		// 					$item2V = $b.$item2V.$b;
+		// 				}
+		// 				else if(!$item2V || $item1V > $item2V)
+		// 				{
+		// 					$item1V = $b.$item1V.$b;
+		// 				}
 
-// 				$item1Stuff[] = $item1V;
-// 				$item2Stuff[] = $item2V;
-// 			}
-// 		}
+		// 				$item1Stuff[] = $item1V;
+		// 				$item2Stuff[] = $item2V;
+		// 			}
+		// 		}
 
 		$item1Reqs = $item1->getItemRequirements();
 		$item2Reqs = $item2->getItemRequirements();
 		if($item1Reqs || $item2Reqs)
 		{
-// 			$titles[] = 'Reqs';
+			// 			$titles[] = 'Reqs';
 			$titles[] = Shadowfunc::shortcutVariable($player, 'Requirements');
 			$keys = array_unique(array_merge(array_keys($item1Reqs ?: array()), array_keys($item2Reqs ?: array())));
 			$samekeys = array_intersect(array_keys($item1Reqs ?: array()), array_keys($item2Reqs ?: array()));
@@ -259,7 +259,7 @@ final class Shadowcmd_compare extends Shadowcmd
 
 			foreach($keys as $key)
 			{
-// 				$req = Shadowfunc::longModifierToShort($key);
+				// 				$req = Shadowfunc::longModifierToShort($key);
 				$req = Shadowfunc::shortcutVariable($player, $key);
 				$item1R = false;
 				$item2R = false;
@@ -292,7 +292,7 @@ final class Shadowcmd_compare extends Shadowcmd
 
 		if($item1Rng > 0 || $item2Rng > 0)
 		{
-// 			$titles[] = 'Rng';
+			// 			$titles[] = 'Rng';
 			$titles[] = Shadowfunc::shortcutVariable($player, 'Range');
 
 			if($item1Rng == $item2Rng)
@@ -310,7 +310,7 @@ final class Shadowcmd_compare extends Shadowcmd
 			}
 		}
 
-// 		$titles[] = 'Wgt';
+		// 		$titles[] = 'Wgt';
 		$titles[] = Shadowfunc::shortcutVariable($player, 'Weight');
 		$item1Wgt = $item1->getItemWeight();
 		$item2Wgt = $item2->getItemWeight();
@@ -359,7 +359,7 @@ final class Shadowcmd_compare extends Shadowcmd
 			} else
 			{
 				$player->msg('1022');
-// 				$bot->reply('You are not in a store!');
+				// 				$bot->reply('You are not in a store!');
 			}
 			return false;
 		} else

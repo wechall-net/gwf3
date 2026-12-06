@@ -75,7 +75,7 @@ final class Forum_AddPoll extends GWF_Method
 		foreach ($polls as $poll)
 		{
 			$data[] = $poll;
-//			$data[] = $poll;array($poll[0], $poll->getVar('vm_title'), );
+			//			$data[] = $poll;array($poll[0], $poll->getVar('vm_title'), );
 		}
 
 		return GWF_Select::display('pollid', $data, Common::getPostString('pollid', '0'));

@@ -195,10 +195,10 @@ class GWF_Module extends GDO
 			$module = self::$MODULES[$modulename];
 		}
 
-//		if (false === $module->isEnabled())
-//		{
-//			return false;
-//		}
+		//		if (false === $module->isEnabled())
+		//		{
+		//			return false;
+		//		}
 
 		if (true === $include)
 		{
@@ -337,13 +337,13 @@ class GWF_Module extends GDO
 		try
 		{
 			$back = $method->execute();
-//			if ($back instanceof GWF_Response)
-//			{
-//				$response = $back;
-//				$back = $response->getContent();
-//				# TODO: request logging here?
-//				# TODO: HTTP Response code
-//			}
+			//			if ($back instanceof GWF_Response)
+			//			{
+			//				$response = $back;
+			//				$back = $response->getContent();
+			//				# TODO: request logging here?
+			//				# TODO: HTTP Response code
+			//			}
 			return $back;
 		} catch (Exception $e)
 		{

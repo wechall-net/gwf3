@@ -5,7 +5,7 @@
 final class Login_Form extends GWF_Method
 {
 	protected $_tpl = 'login.tpl';
-//	public function isCSRFProtected() { return false; }
+	//	public function isCSRFProtected() { return false; }
 
 	public function getHTAccess()
 	{

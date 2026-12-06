@@ -40,7 +40,7 @@ final class Seattle_Cop extends SR_TalkingNPC
 		{
 			default:
 				return $this->rply('nothing');
-// 				return $this->reply("If you have nothing to report, please move along sir.");
+				// 				return $this->reply("If you have nothing to report, please move along sir.");
 		}
 	}
 }

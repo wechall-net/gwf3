@@ -49,10 +49,10 @@ class GWF_Form
 	const SUBMIT_IMG = 23;
 	const SUBMIT_IMGS = 24;
 	const TIME = 25;
-//	const HIDDEN_NO_CHECK = 26;
+	//	const HIDDEN_NO_CHECK = 26;
 	const HTML = 27;
 	const ENUM = 28; # array(array(key,value),array(key,value),...)
-// 	const ENUM_ASSOC = 29;
+	// 	const ENUM_ASSOC = 29;
 
 	# CSRF protection levels.
 	const CSRF_OFF = 0;
@@ -184,11 +184,11 @@ class GWF_Form
 			default: die('Form Date Length is invalid for ' . $key);
 		}
 
-//		var_dump($back);
-//
-//		if(str_repeat('0', $len) === $back) {
-//			return '';
-//		}
+		//		var_dump($back);
+		//
+		//		if(str_repeat('0', $len) === $back) {
+		//			return '';
+		//		}
 
 		return $back;
 	}
@@ -225,11 +225,11 @@ class GWF_Form
 
 	private function template($file, $title, $action=true, $colspan=1)
 	{
-//		if (!is_string($method) || ($method !== 'get'))
-//		{
-//			$method = 'post';
-//		}
-//		$this->method = $method;
+		//		if (!is_string($method) || ($method !== 'get'))
+		//		{
+		//			$method = 'post';
+		//		}
+		//		$this->method = $method;
 
 		if (is_bool($action))
 		{
@@ -251,24 +251,24 @@ class GWF_Form
 	private function computeColspanX()
 	{
 		return count($this->form_data) + 1;
-// 		static $hidden = array(self::HIDDEN);
-// 		static $special = array(
-// 			self::CAPTCHA => 2,
-// 		);
+		// 		static $hidden = array(self::HIDDEN);
+		// 		static $special = array(
+		// 			self::CAPTCHA => 2,
+		// 		);
 
-// 		$colspan = 0;
-// 		foreach ($this->form_data as $key => $data)
-// 		{
-// 			if (!in_array($data[0], $hidden))
-// 			{
-// 				if (in_array($data[0], $special))
-// 				{
-// 					$colspan += $special[$data[0]];
-// 				}
-// 				$colspan++;
-// 			}
-// 		}
-// 		return $colspan + 1;
+		// 		$colspan = 0;
+		// 		foreach ($this->form_data as $key => $data)
+		// 		{
+		// 			if (!in_array($data[0], $hidden))
+		// 			{
+		// 				if (in_array($data[0], $special))
+		// 				{
+		// 					$colspan += $special[$data[0]];
+		// 				}
+		// 				$colspan++;
+		// 			}
+		// 		}
+		// 		return $colspan + 1;
 	}
 
 	private function getEncType()
@@ -350,12 +350,12 @@ class GWF_Form
 
 					if (true === is_array($this->form_data[$key][1]))
 					{
-					# recursion needet?
-					// 	function(&$a) : $a =  htmlspecialchars($a);
-					//	function(&$b) : $b =  is_array($b) ? self::arrayescape($b) : htmlspecialchars($b);
+						# recursion needet?
+						// 	function(&$a) : $a =  htmlspecialchars($a);
+						//	function(&$b) : $b =  is_array($b) ? self::arrayescape($b) : htmlspecialchars($b);
 
-					//	array_walk_recursive($this->form_data[$key][$1], array('GWF_Form', 'arrayescape'));
-					//	array_map(array('GWF_Form', 'arrayescape'), $this->form_data[$key][1]);
+						//	array_walk_recursive($this->form_data[$key][$1], array('GWF_Form', 'arrayescape'));
+						//	array_map(array('GWF_Form', 'arrayescape'), $this->form_data[$key][1]);
 					} else
 					{
 						$this->form_data[$key][1] = htmlspecialchars($this->form_data[$key][1]);
@@ -364,15 +364,15 @@ class GWF_Form
 			}
 
 			# Setup required
-//			if (!isset($data[self::REQUIRED]))
-//			{
-//				switch ($data[0])
-//				{
-//					case self::STRING:
-//						$data[self::REQUIRED] = true;
-//						break;
-//				}
-//			}
+			//			if (!isset($data[self::REQUIRED]))
+			//			{
+			//				switch ($data[0])
+			//				{
+			//					case self::STRING:
+			//						$data[self::REQUIRED] = true;
+			//						break;
+			//				}
+			//			}
 		}
 
 		if ($this->csrf_bit > self::CSRF_OFF)
@@ -394,7 +394,7 @@ class GWF_Form
 			switch ($v[0])
 			{
 				# skip these
-//				case self::SPECIAL_OPT:
+				//				case self::SPECIAL_OPT:
 				case self::FILE_OPT:
 				case self::SUBMIT:
 				case self::SUBMIT_IMG:
@@ -473,7 +473,7 @@ class GWF_Form
 	{
 		return
 			sprintf('<img src="%sCaptcha/%s" onclick="this.src=\'%sCaptcha/?\'+(new Date()).getTime();" />' . PHP_EOL,
-			GWF_WEB_ROOT, '?v=' . time(), GWF_WEB_ROOT);
+				GWF_WEB_ROOT, '?v=' . time(), GWF_WEB_ROOT);
 	}
 
 	public static function checkbox($name, $checked=false, $id='', $onclick='')

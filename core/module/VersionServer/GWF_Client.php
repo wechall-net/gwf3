@@ -26,8 +26,8 @@ final class GWF_Client extends GDO
 	public static function getByID($userid)
 	{
 		return self::table(__CLASS__)->getBy('vsc_uid', $userid);
-//		$userid = (int) $userid;
-//		return self::table(__CLASS__)->selectFirst("vsc_uid=$userid");
+		//		$userid = (int) $userid;
+		//		return self::table(__CLASS__)->selectFirst("vsc_uid=$userid");
 	}
 	/**
 	 * Get a client by token.
@@ -37,8 +37,8 @@ final class GWF_Client extends GDO
 	public static function getByToken($token)
 	{
 		return self::table(__CLASS__)->getBy('vsc_token', $token);
-//		$token = self::escape($token);
-//		return self::table(__CLASS__)->selectFirst("vsc_token='$token'");
+		//		$token = self::escape($token);
+		//		return self::table(__CLASS__)->selectFirst("vsc_token='$token'");
 	}
 
 	/**

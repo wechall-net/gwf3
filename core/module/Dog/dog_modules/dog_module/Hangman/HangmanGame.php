@@ -60,18 +60,18 @@ final class HangmanGame {
 			$this->sendOutput('The game has already started');
 		} else
 		{
-			 if (GWF_String::strlen($message) !== 1)
-			 {
+			if (GWF_String::strlen($message) !== 1)
+			{
 				$this->trySolution($user, $message);
-			 } else
-			 {
+			} else
+			{
 				$this->tryChar($user, $message);
-			 }
+			}
 
-			 if (GWF_String::toLower($this->grid) === GWF_String::tolower($this->solution))
-			 {
-				 $this->winGame($user);
-			 }
+			if (GWF_String::toLower($this->grid) === GWF_String::tolower($this->solution))
+			{
+				$this->winGame($user);
+			}
 		}
 
 		return $this->clearOutput();
@@ -122,13 +122,13 @@ final class HangmanGame {
 
 		$this->lives = $this->CONFIG['lives'];
 		$this->sendLivesLeft();
-	return true;
+		return true;
 	}
 
 	private function sendLivesLeft() {
 		$str = $this->lives == 1 ? 'life' : 'lives';
 		$this->sendOutput(sprintf('%d %s left', $this->lives, $str));
-	return true;
+		return true;
 	}
 
 	private function testUser($nick) {
@@ -144,7 +144,7 @@ final class HangmanGame {
 				return false;
 			}
 		}
-	return true;
+		return true;
 	}
 
 	public function tryChar($nick,$char) {
@@ -201,8 +201,8 @@ final class HangmanGame {
 
 	private static function convertUmlaute($string) {
 		return $string;
-// 		$replace = array("ä" => "ae", "ö" => "oe", "ü" => "ue", "Ä" => "Ae", "Ö" => "Oe", "Ü" => "Ue");
-// 		return strtr($string,$replace);
+		// 		$replace = array("ä" => "ae", "ö" => "oe", "ü" => "ue", "Ä" => "Ae", "Ö" => "Oe", "Ü" => "Ue");
+		// 		return strtr($string,$replace);
 	}
 
 	public function trySolution($nick,$solution) {
@@ -220,22 +220,22 @@ final class HangmanGame {
 		}
 
 		$this->winGame($nick);
-	return true;
+		return true;
 	}
 
 	private function sendGrid() {
 		$this->sendOutput($this->grid);
-	return true;
+		return true;
 	}
 
 	private function winGame($nick) {
 		$send = sprintf('Congrats %s. The solution was: %s',
-							$nick,
-							$this->solution);
+			$nick,
+			$this->solution);
 		$this->sendOutput($send);
 
 		$this->finish = true;
-	return true;
+		return true;
 	}
 
 	private function LoseGame() {
@@ -246,7 +246,7 @@ final class HangmanGame {
 
 	private function showSolution() {
 		$this->sendOutput(sprintf('The correct solution was: %s', $this->solution));
-	return;
+		return;
 	}
 
 	private function subLife() {
@@ -255,7 +255,7 @@ final class HangmanGame {
 			$this->loseGame();
 			return 'lose';
 		}
-	return true;
+		return true;
 	}
 }
 ?>

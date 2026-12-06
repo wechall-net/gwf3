@@ -11,7 +11,7 @@ final class Spell_flu extends SR_OffensiveSpell
 	public function getCastTime($level) { return Common::clamp(30-$level, 20, 40); }
 	public function getManaCost(SR_Player $player, $level)
 	{
-//		$level = $this->getLevel($player);
+		//		$level = $this->getLevel($player);
 		return $level + 2;
 	}
 

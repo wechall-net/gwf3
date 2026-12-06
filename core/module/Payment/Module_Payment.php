@@ -24,7 +24,7 @@ final class Module_Payment extends GWF_Module
 	public function onLoadLanguage() { return $this->loadLanguage('lang/payment'); }
 	public function getClasses() { return array('GWF_Currency', 'GWF_Order', 'GWF_ShoppingCart'); }
 	public function getDefaultPriority() { return GWF_Module::DEFAULT_PRIORITY - 10; } # We might have deps
-//	public function getDefaultAutoLoad() { return true; }
+	//	public function getDefaultAutoLoad() { return true; }
 	public function onInstall($dropTable) { require_once 'install/GWF_PaymentInstall.php'; return GWF_PaymentInstall::install($this, $dropTable); }
 	public function onCronjob() { require_once('install/GWF_PaymentCronjob.php'); return GWF_PaymentCronjob::onCronjob($this); }
 	public function getAdminSectionURL() { return $this->getMethodURL('Staff'); }
@@ -37,15 +37,15 @@ final class Module_Payment extends GWF_Module
 		{
 			GWF_Module::loadModuleDB($modulename);
 		}
-//		$modules = GWF_Module::getModules();
-//		foreach ($modules as $name => $module)
-//		{
-//			if (Common::startsWith($name, 'Payment') && is_array($module))
-//			{
-//				GWF_Module::getModule($name, true);
-//			}
-//		}
-//		$this->onLoadLanguage();
+		//		$modules = GWF_Module::getModules();
+		//		foreach ($modules as $name => $module)
+		//		{
+		//			if (Common::startsWith($name, 'Payment') && is_array($module))
+		//			{
+		//				GWF_Module::getModule($name, true);
+		//			}
+		//		}
+		//		$this->onLoadLanguage();
 	}
 
 	##############
@@ -54,8 +54,8 @@ final class Module_Payment extends GWF_Module
 	public function cfgDonations() { return $this->getModuleVarBool('donations', '1'); }
 	public function cfgCurrency() { return $this->getModuleVar('currency', 'EUR'); }
 	public function cfgCurrencies() { return explode(':', $this->getModuleVar('currencies', array('EUR:USD'))); }
-//	public function cfgLocalFeeBuy() { return $this->getModuleVar('local_fee_buy', 1.0); }
-//	public function cfgLocalFeeSell() { return $this->getModuleVar('local_fee_sell', 2.0); }
+	//	public function cfgLocalFeeBuy() { return $this->getModuleVar('local_fee_buy', 1.0); }
+	//	public function cfgLocalFeeSell() { return $this->getModuleVar('local_fee_sell', 2.0); }
 	public function cfgGlobalFeeBuy() { return (float)$this->getModuleVar('global_fee_buy', 4.0); }
 	public function cfgGlobalFeeSell() { return (float)$this->getModuleVar('global_fee_sell', 8.0); }
 	public function cfgOrdersPerPage() { return $this->getModuleVarInt('orders_per_page', 50); }
@@ -121,7 +121,7 @@ final class Module_Payment extends GWF_Module
 		$fee = round($price * $fee_perc / 100, 2);
 		$price_total = $price + $fee;
 
-//		var_dump($price, $fee_perc, $fee, $price_total);
+		//		var_dump($price, $fee_perc, $fee, $price_total);
 
 		$tVars = array(
 			'order' => $gdo->displayOrder($module),
@@ -242,22 +242,22 @@ final class Module_Payment extends GWF_Module
 	###############################
 	### Step 4: Sent to Paysite ###
 	###############################
-//	public static function onSendToPaysiteS(GWF_Module $module)
-//	{
-//		return self::getModule('Payment')->onSendToPaysite($module);
-//	}
-//
-//	public function onSendToPaysite(GWF_Module $module)
-//	{
-//		if (false === ($token = Common::getPost('gwf_order'))) {
-//			return $this->error('err_order');
-//		}
-//
-//		if (false === ($order = GWF_Order::getByToken($token))) {
-//			return $this->error('err_order');
-//		}
-//
-//	}
+	//	public static function onSendToPaysiteS(GWF_Module $module)
+	//	{
+	//		return self::getModule('Payment')->onSendToPaysite($module);
+	//	}
+	//
+	//	public function onSendToPaysite(GWF_Module $module)
+	//	{
+	//		if (false === ($token = Common::getPost('gwf_order'))) {
+	//			return $this->error('err_order');
+	//		}
+	//
+	//		if (false === ($order = GWF_Order::getByToken($token))) {
+	//			return $this->error('err_order');
+	//		}
+	//
+	//	}
 
 	################################
 	### Step X: Show order again ###
@@ -307,17 +307,17 @@ final class Module_Payment extends GWF_Module
 
 	public function onExecuteOrder(GWF_Module $module, GWF_Order $order)
 	{
-//		if (false === $order->saveVar('order_status', GWF_Order::PAID)) {
-//			return $this->logCriticalError($module, $order);
-//		}
+		//		if (false === $order->saveVar('order_status', GWF_Order::PAID)) {
+		//			return $this->logCriticalError($module, $order);
+		//		}
 
 		if (false === ($order->execute())) {
 			return $this->logCriticalError($module, $order);
 		}
 
-//		if (false === $order->saveVar('order_status', GWF_Order::PROCESSED)) {
-//			return $this->logCriticalError($module, $order);
-//		}
+		//		if (false === $order->saveVar('order_status', GWF_Order::PROCESSED)) {
+		//			return $this->logCriticalError($module, $order);
+		//		}
 
 		return $this->message('msg_paid');
 	}

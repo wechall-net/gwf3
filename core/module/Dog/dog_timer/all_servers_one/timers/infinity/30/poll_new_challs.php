@@ -44,7 +44,7 @@ foreach ($lines as $line)
 			{
 				$c = array_shift($c);
 				$c instanceof Dog_Channel;
-//				echo $c->getName().': '.$message.PHP_EOL;
+				//				echo $c->getName().': '.$message.PHP_EOL;
 
 				if (stripos($s->getName(), 'idlemonkeys') === false)
 				{

@@ -78,7 +78,7 @@ final class Shadowcmd_feel extends Shadowcmd
 		$blk = GWF_IRCUtil::BLACK;
 		// FG
 		$grn = GWF_IRCUtil::GREEN;
-// 		$lgn = GWF_IRCUtil::LIGHT_GREEN;
+		// 		$lgn = GWF_IRCUtil::LIGHT_GREEN;
 		$blk = GWF_IRCUtil::BLACK;
 		$ong = GWF_IRCUtil::ORANGE;
 		$red = GWF_IRCUtil::RED;

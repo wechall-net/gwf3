@@ -22,7 +22,7 @@ final class Shadowcmd_show extends Shadowcmd
 		if (false === ($target = Shadowfunc::getFriendlyTarget($player, $args[0])))
 		{
 			$player->msg('1028', array($args[0]));
-// 			$player->message(sprintf('%s is not here or the name is ambigous.', $args[0]));
+			// 			$player->message(sprintf('%s is not here or the name is ambigous.', $args[0]));
 			return false;
 		}
 
@@ -36,13 +36,13 @@ final class Shadowcmd_show extends Shadowcmd
 		if (false === ($item = $player->getItem($args[1])))
 		{
 			$player->msg('1029');
-// 			$bot->reply('You don`t have that item.');
+			// 			$bot->reply('You don`t have that item.');
 			return false;
 		}
 
 		return $target->msg('5062', array($player->displayName(), $item->getItemInfo($target)));
-// 		$msg = sprintf('%s shows you: %s', $player->displayName(), $item->getItemInfo($player));
-// 		return $target->message($msg);
+		// 		$msg = sprintf('%s shows you: %s', $player->displayName(), $item->getItemInfo($player));
+		// 		return $target->message($msg);
 	}
 }
 ?>

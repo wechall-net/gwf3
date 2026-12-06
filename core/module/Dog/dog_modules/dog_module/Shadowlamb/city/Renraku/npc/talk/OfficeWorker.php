@@ -2,7 +2,7 @@
 final class Renraku_OfficeWorker extends SR_TalkingNPC
 {
 	public function getName() { return $this->langNPC('name'); }
-// 	public function getName() { return 'The employee'; }
+	// 	public function getName() { return 'The employee'; }
 
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
@@ -17,7 +17,7 @@ final class Renraku_OfficeWorker extends SR_TalkingNPC
 					return true;
 				}
 				return $this->rply('default');
-//				return $this->reply('How can I help you?');
+				//				return $this->reply('How can I help you?');
 		}
 	}
 }

@@ -3,7 +3,7 @@ final class Seattle_ASecOrk extends SR_NPC
 {
 	public function getNPCLevel() { return 6; }
 	public function getNPCPlayerName() { return 'Security Ork'; }
-//	public function getNPCMeetPercent(SR_Party $party) { return 100.00; }
+	//	public function getNPCMeetPercent(SR_Party $party) { return 100.00; }
 	public function canNPCMeet(SR_Party $party) { return false; }
 	public function getNPCEquipment()
 	{
@@ -36,7 +36,7 @@ final class Seattle_ASecOrk extends SR_NPC
 		$key = 'SEATTLE_ARENA_N';
 		$player->setConst($key, $player->getConst($key)+1);
 		$player->msg('5125', array(Shadowfunc::displayNuyen($nuyen)));
-// 		$player->message("The fight is over. The director hands you $nuyen Nuyen.");
+		// 		$player->message("The fight is over. The director hands you $nuyen Nuyen.");
 		$player->giveNuyen($nuyen);
 		return array();
 	}

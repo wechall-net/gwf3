@@ -27,7 +27,7 @@ abstract class Dog_Worker
 			$output[] = trim($line);
 		}
 		pclose($proc);
-// 		var_dump($output);
+		// 		var_dump($output);
 		return $output;
 	}
 
@@ -105,9 +105,9 @@ abstract class Dog_Worker
 		$read_output = $read_error = false;
 		$buffer_len  = $prev_buffer_len = 0;
 		$ms          = 10;
-// 		$output      = '';
+		// 		$output      = '';
 		$read_output = true;
-// 		$error       = '';
+		// 		$error       = '';
 		$read_error  = true;
 		stream_set_blocking($pipes[1], 0);
 		stream_set_blocking($pipes[2], 0);
@@ -165,8 +165,8 @@ abstract class Dog_Worker
 			}
 		}
 
-// 		fclose($pipes[1]);
-// 		fclose($pipes[2]);
+		// 		fclose($pipes[1]);
+		// 		fclose($pipes[2]);
 
 		proc_close($proc);
 	}

@@ -20,7 +20,7 @@ foreach ($tVars['data'] as $row)
 	$row instanceof GWF_Shoutbox;
 	$user = $row->getUser();
 	$style = wcStyleForUser($user);
-//	$style = 'background: #'.$color.'!important;';
+	//	$style = 'background: #'.$color.'!important;';
 
 	echo GWF_Table::rowStart(false, '', '', $style);
 	echo GWF_Table::column($row->displayDate());

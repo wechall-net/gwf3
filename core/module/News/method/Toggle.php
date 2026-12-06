@@ -10,7 +10,7 @@ final class News_Toggle extends GWF_Method
 			return $this->module->error('err_news');
 		}
 
-#		$oldhidden = $news->isHidden();
+		#		$oldhidden = $news->isHidden();
 		$newhidden = Common::getGetString('hidden') === '1';
 
 		if (false === $news->saveOption(GWF_News::HIDDEN, $newhidden))

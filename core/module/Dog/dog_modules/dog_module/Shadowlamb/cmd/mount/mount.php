@@ -11,8 +11,8 @@ final class Shadowcmd_mount extends Shadowcmd
 
 		switch ($args[0])
 		{
-//			case 'load': return self::on_load($player, $args);
-//			case 'unload': return self::on_unload($player, $args);
+			//			case 'load': return self::on_load($player, $args);
+			//			case 'unload': return self::on_unload($player, $args);
 			case 'push': return self::on_push($player, $args);
 			case 'pop': return self::on_pop($player, $args);
 			case 'clean': return self::on_clean($player, $args);
@@ -85,7 +85,7 @@ final class Shadowcmd_mount extends Shadowcmd
 		if (false === ($item = $player->getInvItem($itemname)))
 		{
 			$player->msg('1029');
-// 			$bot->reply('You don\'t have that item.');
+			// 			$bot->reply('You don\'t have that item.');
 			return false;
 		}
 		$itemname = $item->getItemName();
@@ -95,7 +95,7 @@ final class Shadowcmd_mount extends Shadowcmd
 		if (0 >= ($max = $mount->getMountWeightB()))
 		{
 			$player->msg('1037');
-// 			$bot->reply(sprintf('You cannot store items in your %s.', $mount->getName()));
+			// 			$bot->reply(sprintf('You cannot store items in your %s.', $mount->getName()));
 			return false;
 		}
 
@@ -104,7 +104,7 @@ final class Shadowcmd_mount extends Shadowcmd
 		if ($amt < 1)
 		{
 			$player->msg('1038');
-// 			$bot->reply('Please store a positive amount of items.');
+			// 			$bot->reply('Please store a positive amount of items.');
 			return false;
 		}
 
@@ -112,7 +112,7 @@ final class Shadowcmd_mount extends Shadowcmd
 		if ($item instanceof SR_Mount)
 		{
 			$player->msg('1039', array($mount->getName()));
-// 			$bot->reply(sprintf('You cannot put mounts in your %s.', $mount->getName()));
+			// 			$bot->reply(sprintf('You cannot put mounts in your %s.', $mount->getName()));
 			return false;
 		}
 
@@ -124,7 +124,7 @@ final class Shadowcmd_mount extends Shadowcmd
 			if ($amt > $have_amt)
 			{
 				$player->msg('1040', array($item->displayFullName($player)));
-// 				$bot->reply(sprintf('You have not that much %s.', $item->getItemName()));
+				// 				$bot->reply(sprintf('You have not that much %s.', $item->getItemName()));
 				return false;
 			}
 		} else
@@ -133,7 +133,7 @@ final class Shadowcmd_mount extends Shadowcmd
 			if (count($items2) < $amt)
 			{
 				$player->msg('1040', array($item->displayFullName($player)));
-// 				$bot->reply(sprintf('You have not that much %s.', $item->getItemName()));
+				// 				$bot->reply(sprintf('You have not that much %s.', $item->getItemName()));
 				return false;
 			}
 		}
@@ -147,7 +147,7 @@ final class Shadowcmd_mount extends Shadowcmd
 				$mount->displayName($player), Shadowfunc::displayWeight($we), Shadowfunc::displayWeight($max),
 				$amt, $item->displayName($player), Shadowfunc::displayWeight($iw))
 			);
-// 			$bot->reply(sprintf('Your %s(%s/%s) has no room for %d of your %s (%s).', $mount->getName(), Shadowfunc::displayWeight($we), Shadowfunc::displayWeight($max), $amt, $item->getName(), Shadowfunc::displayWeight($iw)));
+			// 			$bot->reply(sprintf('Your %s(%s/%s) has no room for %d of your %s (%s).', $mount->getName(), Shadowfunc::displayWeight($we), Shadowfunc::displayWeight($max), $amt, $item->getName(), Shadowfunc::displayWeight($iw)));
 			return false;
 		}
 
@@ -162,7 +162,7 @@ final class Shadowcmd_mount extends Shadowcmd
 		# Not stackable
 		else
 		{
-//			$items2 = $player->getInvItems($item->getItemName(), $amt);
+			//			$items2 = $player->getInvItems($item->getItemName(), $amt);
 
 			$stored = 0;
 			foreach ($items2 as $item2)
@@ -180,8 +180,8 @@ final class Shadowcmd_mount extends Shadowcmd
 		$player->modify();
 
 		return $player->msg('5080', array($stored, $ditemname, $mount->getName()));
-// 		$message = sprintf('You stored %d of your %s in your %s.', $stored, $itemname, $mount->getName());
-// 		return $player->message($message);
+		// 		$message = sprintf('You stored %d of your %s in your %s.', $stored, $itemname, $mount->getName());
+		// 		return $player->message($message);
 	}
 
 	/**
@@ -201,20 +201,20 @@ final class Shadowcmd_mount extends Shadowcmd
 
 		array_shift($args);
 
-// 		if (0 === ($cnt = count($args)))
-// 		{
-// 			return self::on_show($player, $args);
-// 		}
-// 		if ($cnt > 2)
-// 		{
-// 			return self::on_help($player, $args);
-// 		}
+		// 		if (0 === ($cnt = count($args)))
+		// 		{
+		// 			return self::on_show($player, $args);
+		// 		}
+		// 		if ($cnt > 2)
+		// 		{
+		// 			return self::on_help($player, $args);
+		// 		}
 
 		# Is Storage Mount?
 		if (0 >= ($max = $mount->getMountWeight()))
 		{
 			$player->msg('1037');
-// 			$bot->reply(sprintf('You cannot store items in your %s.', $mount->getName()));
+			// 			$bot->reply(sprintf('You cannot store items in your %s.', $mount->getName()));
 			return false;
 		}
 
@@ -223,7 +223,7 @@ final class Shadowcmd_mount extends Shadowcmd
 		if (false === ($item = $player->getMountInvItem($itemname)))
 		{
 			$player->msg('1042');
-// 			$bot->reply('You don`t have that item in your mount.');
+			// 			$bot->reply('You don`t have that item in your mount.');
 			return false;
 		}
 		$itemname = $item->getItemName();
@@ -235,7 +235,7 @@ final class Shadowcmd_mount extends Shadowcmd
 		if ($amt <= 0)
 		{
 			$player->msg('1038');
-// 			$bot->reply('Please pop a positve amount of items.');
+			// 			$bot->reply('Please pop a positve amount of items.');
 			return false;
 		}
 
@@ -246,7 +246,7 @@ final class Shadowcmd_mount extends Shadowcmd
 			if ($amt > $have_amt)
 			{
 				$player->msg('1043', array($ditemname, $mount->getName()));
-// 				$bot->reply(sprintf('You don\'t have that much %s in your %s.', $itemname, $mount->getName()));
+				// 				$bot->reply(sprintf('You don\'t have that much %s in your %s.', $itemname, $mount->getName()));
 				return false;
 			}
 
@@ -262,13 +262,13 @@ final class Shadowcmd_mount extends Shadowcmd
 				return false;
 			}
 
-// 			if ($item->getAmount() <= 0)
-// 			{
-// 				if (false === $player->removeFromMountInv($item))
-// 				{
-// 					$bot->reply(sprintf('Cannot remove from mount inventory in %s line %s.', __FILE__, __LINE__));
-// 				}
-// 			}
+			// 			if ($item->getAmount() <= 0)
+			// 			{
+			// 				if (false === $player->removeFromMountInv($item))
+			// 				{
+			// 					$bot->reply(sprintf('Cannot remove from mount inventory in %s line %s.', __FILE__, __LINE__));
+			// 				}
+			// 			}
 
 			$player->giveItem($item2);
 			$collected = $amt;
@@ -294,7 +294,7 @@ final class Shadowcmd_mount extends Shadowcmd
 			}
 		}
 
-// 		$player->updateInventory();
+		// 		$player->updateInventory();
 		$player->modify();
 
 		$invid = -1;
@@ -303,16 +303,16 @@ final class Shadowcmd_mount extends Shadowcmd
 			$invid = $invItem->getInventoryID();
 		}
 		return $player->msg('5081', array($collected, $ditemname, $mount->displayName($player), $invid));
-// 		$reply = sprintf('You collect %d %s from your %s and put it into your inventory.', $collected, $itemname, $mount->getName());
+		// 		$reply = sprintf('You collect %d %s from your %s and put it into your inventory.', $collected, $itemname, $mount->getName());
 
 		// append inventory id if it can be determined
-// 		$invItem = $player->getInvItemByName($itemname);
-// 		if ($invItem !== false)
-// 		{
-// 			$reply .= sprintf(' Inventory ID: %d.', $invItem->getInventoryID());
-// 		}
+		// 		$invItem = $player->getInvItemByName($itemname);
+		// 		if ($invItem !== false)
+		// 		{
+		// 			$reply .= sprintf(' Inventory ID: %d.', $invItem->getInventoryID());
+		// 		}
 
-// 		return $bot->reply($reply);
+		// 		return $bot->reply($reply);
 	}
 
 	private static function on_clean(SR_Player $player, array $args)
@@ -335,10 +335,10 @@ final class Shadowcmd_mount extends Shadowcmd
 		}
 
 		$player->modify();
-// 		$player->updateInventory();
+		// 		$player->updateInventory();
 		return $player->msg('5082');
-// 		$player->message('You have cleaned your mount.');
-// 		return true;
+		// 		$player->message('You have cleaned your mount.');
+		// 		return true;
 	}
 }
 ?>

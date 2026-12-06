@@ -82,10 +82,10 @@ final class PageBuilder_Edit extends GWF_Method
 
 		$data = array();
 		$data['url'] = array(GWF_Form::STRING, $page->getVar('page_url'), $this->module->lang('th_url'));
-// 		if ($this->is_author)
-// 		{
-			$data['type'] = array(GWF_Form::SELECT, GWF_PageType::select($this->module, $page->getMode()), $this->module->lang('th_type'));
-// 		}
+		// 		if ($this->is_author)
+		// 		{
+		$data['type'] = array(GWF_Form::SELECT, GWF_PageType::select($this->module, $page->getMode()), $this->module->lang('th_type'));
+		// 		}
 		if ($this->is_oowner)
 		{
 			$data['groups'] = array(GWF_Form::SELECT_A, GWF_GroupSelect::multi('groups', $this->getSelectedGroups($page), true, true), $this->module->lang('th_groups'));

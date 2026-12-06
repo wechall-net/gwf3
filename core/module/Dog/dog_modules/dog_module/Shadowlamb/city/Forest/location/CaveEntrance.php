@@ -8,9 +8,9 @@ final class Forest_CaveEntrance extends SR_Entrance
 
 	public function getExitLocation() { return 'Cave_Exit'; }
 
-// 	public function onEnter(SR_Player $player)
-// 	{
-// 		$this->teleportInside($player, 'Cave_Exit');
-// 	}
+	// 	public function onEnter(SR_Player $player)
+	// 	{
+	// 		$this->teleportInside($player, 'Cave_Exit');
+	// 	}
 }
 ?>

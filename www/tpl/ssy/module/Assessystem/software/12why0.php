@@ -7,16 +7,16 @@
 
 	$index = Common::clamp(intval(Common::getGet('index')), 1, 5);
 
-	for ($i = 1; $i <= 5; $i++)
-	{
-		$href = GWF_WEB_ROOT . $tLang->lang('menu_U222') . '/' . $i;
-		echo sprintf('<a href="%s">%s</a>', $href, $tLang->lang('why' . $i . '_title'));
-	}
+for ($i = 1; $i <= 5; $i++)
+{
+	$href = GWF_WEB_ROOT . $tLang->lang('menu_U222') . '/' . $i;
+	echo sprintf('<a href="%s">%s</a>', $href, $tLang->lang('why' . $i . '_title'));
+}
 //	foreach ($tLang->lang('soft_1_3') as $txt)
 //	{
 //		echo sprintf('<a href="#">%s</a>', $txt);
 //	}
-	?>
+?>
 	</span>
 	<span class="ssy_st_out3_t ssy800h"><?php #echo GWF_String::toUpper($tLang->lang('soft_1_title_2')); ?><?php echo GWF_String::toUpper($tLang->lang(sprintf('why%d_title', $index))); ?></span>
 	<span class="ssy800v ssy_st_out2">

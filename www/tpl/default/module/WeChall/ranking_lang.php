@@ -48,7 +48,7 @@ foreach ($tVars['users'] as $user)
 	foreach ($tVars['sites'] as $site)
 	{
 		$site instanceof WC_Site;
-//		echo $site->displayName();
+		//		echo $site->displayName();
 		$sid = $site->getVar('site_id');
 		$var = 'ss_' . $sid;
 		if ($user->hasVar($var)) {
@@ -59,7 +59,7 @@ foreach ($tVars['users'] as $user)
 		} else {
 			echo '<span class="stublogo"></span>';
 		}
-//		echo $site->displayLogoUN($username, $solved, 2, 32, true);
+		//		echo $site->displayLogoUN($username, $solved, 2, 32, true);
 	}
 	echo '</td>';
 

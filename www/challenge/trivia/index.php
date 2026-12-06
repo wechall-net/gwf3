@@ -34,7 +34,7 @@ switch (Common::getPost("cmd")) {
 			if (GWF_User::isLoggedIn()) {
 				$chall->onChallengeSolved(GWF_Session::getUserID());
 			} else {
-//				htmlDisplayMessage($chall->lang('msg_solved', array(TRIVIA_CHEATCODE)));
+				//				htmlDisplayMessage($chall->lang('msg_solved', array(TRIVIA_CHEATCODE)));
 				htmlDisplayMessage($chall->lang('msg_solved', array('XXXXXXXXXXXXXXX')));
 			}
 		}
@@ -113,7 +113,7 @@ class Trivia {
 		$data = explode("/", $line);
 		if (count($data) < 4) {
 			htmlDisplayError($line);
-//			var_dump($data);
+			//			var_dump($data);
 			return self::getNextQuestion($chall);
 		}
 
@@ -134,29 +134,29 @@ class Trivia {
 		unset($data[1]);
 
 		$solutions = array();
-//		$_SESSION["trivia_solution"] = array();
+		//		$_SESSION["trivia_solution"] = array();
 		foreach ($data as $id => $answer)
 		{
 			$answer = trim($answer);
 			if ($answer === "") {
 				continue;
 			}
-//			unset($data[$id]);
+			//			unset($data[$id]);
 			$solutions[] = $answer;
-//			$_SESSION["trivia_solution"][] = $answer;
+			//			$_SESSION["trivia_solution"][] = $answer;
 		}
 		GWF_Session::set('trivia_solution', $solutions);
 
 		$hint = self::getHint($solutions[0]);
 
 		$questionNR = GWF_Session::getOrDefault('trivia_question', 1);
-//		$questionNR = $_SESSION["trivia_question"];
+		//		$questionNR = $_SESSION["trivia_question"];
 
-//		$questionNR = $_SESSION["trivia_question"];
+		//		$questionNR = $_SESSION["trivia_question"];
 
 		$timelimit = self::getTimeout();
 		GWF_Session::set('trivia_timeout', (time() + $timelimit));
-//		$_SESSION["trivia_timeout"] = time() + $timelimit;
+		//		$_SESSION["trivia_timeout"] = time() + $timelimit;
 		$form = self::getForm();
 		return GWF_Box::box($chall->lang('box_info', array($timelimit, $category, $question, $hint, $form)), $chall->lang('box_title', array($questionNR)));
 	}
@@ -187,9 +187,9 @@ class Trivia {
 		/*
 		 * Answer too short (by Z)
 		 */
-//		if (3 >= ($answerLen = strlen($answer))) {
-//			return str_repeat(TRIVIA_GAP_CHAR, $answerLen);
-//		}
+		//		if (3 >= ($answerLen = strlen($answer))) {
+		//			return str_repeat(TRIVIA_GAP_CHAR, $answerLen);
+		//		}
 
 		// ***
 		// T***
@@ -197,24 +197,24 @@ class Trivia {
 
 		foreach ($words as $word)
 		{
-//			$current = "";
-//			var_dump($word);
+			//			$current = "";
+			//			var_dump($word);
 			$len = strlen($word);
-//			var_dump($len);
+			//			var_dump($len);
 			$nRevealed = intval($len / 4);
 			$word = substr($word, 0, $nRevealed);
-//			var_dump($word);
-//			var_dump($nRevealed);
+			//			var_dump($word);
+			//			var_dump($nRevealed);
 			$word .= str_repeat(TRIVIA_GAP_CHAR, $len - $nRevealed);
-//			var_dump(strlen($word));
+			//			var_dump(strlen($word));
 			$back[] = $word;
-//			echo '<hr/>';
+			//			echo '<hr/>';
 		}
 
 		$hint = implode(" ", $back);
 
 		return $hint;
-//		return preg_replace("/[0-9]/", TRIVIA_GAP_CHAR, $hint);
+		//		return preg_replace("/[0-9]/", TRIVIA_GAP_CHAR, $hint);
 	}
 
 	private static function getTimeout()
@@ -240,7 +240,7 @@ class Trivia {
 	}
 
 	public static function checkAnswer(WC_Challenge $chall, $answer) {
-//		if ($_SESSION["trivia_timeout"] < time()) {
+		//		if ($_SESSION["trivia_timeout"] < time()) {
 		if (GWF_Session::getOrDefault('trivia_timeout',0) < time()) {
 			self::onLoose();
 			return htmlDisplayError($chall->lang('err_timeout'));

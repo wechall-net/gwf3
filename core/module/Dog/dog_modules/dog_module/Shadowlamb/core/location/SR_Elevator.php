@@ -20,36 +20,36 @@ abstract class SR_Elevator extends SR_Entrance
 	############
 	const FLOOR_PARTERE = 0x00000001;
 	const FLOOR_02 = 0x00000002;
-/*	const FLOOR_03 = 0x00000004;
-	const FLOOR_04 = 0x00000008;
-	const FLOOR_05 = 0x00000010;
-	const FLOOR_06 = 0x00000020;
-	const FLOOR_07 = 0x00000040;
-	const FLOOR_08 = 0x00000080;
-	const FLOOR_09 = 0x00000100;
-	const FLOOR_10 = 0x00000200;
-	const FLOOR_11 = 0x00000400;
-	const FLOOR_12 = 0x00000800;
-	const FLOOR_13 = 0x00001000;
-	const FLOOR_14 = 0x00002000;
-	const FLOOR_15 = 0x00004000;
-	const FLOOR_16 = 0x00008000;
-	const FLOOR_17 = 0x00010000;
-	const FLOOR_18 = 0x00020000;
-	const FLOOR_19 = 0x00040000;
-	const FLOOR_20 = 0x00080000;
-	const FLOOR_21 = 0x00100000;
-	const FLOOR_22 = 0x00200000;
-*/	const FLOOR_23 = 0x00400000;
+	/*	const FLOOR_03 = 0x00000004;
+		const FLOOR_04 = 0x00000008;
+		const FLOOR_05 = 0x00000010;
+		const FLOOR_06 = 0x00000020;
+		const FLOOR_07 = 0x00000040;
+		const FLOOR_08 = 0x00000080;
+		const FLOOR_09 = 0x00000100;
+		const FLOOR_10 = 0x00000200;
+		const FLOOR_11 = 0x00000400;
+		const FLOOR_12 = 0x00000800;
+		const FLOOR_13 = 0x00001000;
+		const FLOOR_14 = 0x00002000;
+		const FLOOR_15 = 0x00004000;
+		const FLOOR_16 = 0x00008000;
+		const FLOOR_17 = 0x00010000;
+		const FLOOR_18 = 0x00020000;
+		const FLOOR_19 = 0x00040000;
+		const FLOOR_20 = 0x00080000;
+		const FLOOR_21 = 0x00100000;
+		const FLOOR_22 = 0x00200000;
+	*/	const FLOOR_23 = 0x00400000;
 	const FLOOR_C1 = 0x00800000;
-/*	const FLOOR_C2 = 0x01000000;
-	const FLOOR_C3 = 0x02000000;
-	const FLOOR_C4 = 0x04000000;
-	const FLOOR_C5 = 0x08000000;
-	const FLOOR_C6 = 0x10000000;
-	const FLOOR_C7 = 0x20000000;
-*/	const FLOOR_C8 = 0x40000000;
-//	const FLOOR_BROKE = 0x80000000;
+	/*	const FLOOR_C2 = 0x01000000;
+		const FLOOR_C3 = 0x02000000;
+		const FLOOR_C4 = 0x04000000;
+		const FLOOR_C5 = 0x08000000;
+		const FLOOR_C6 = 0x10000000;
+		const FLOOR_C7 = 0x20000000;
+	*/	const FLOOR_C8 = 0x40000000;
+	//	const FLOOR_BROKE = 0x80000000;
 
 	################
 	### Elevator ###
@@ -65,9 +65,9 @@ abstract class SR_Elevator extends SR_Entrance
 	public function getAreaSize() { return 6; }
 	public function isPVP() { return false; }
 	public function getFoundPercentage() { return 100.0; }
-// 	public function getEnterText(SR_Player $player) {  return sprintf('You enter the %s. A sign reads: "MAX %s KG".', $this->getName(), $this->getElevatorMaxKG()); }
-// 	public function getFoundText(SR_Player $player) { return 'You found an elevator.'; }
-// 	public function getHelpText(SR_Player $player) { return 'In elevators you can use #up, #down and #floor.'; }
+	// 	public function getEnterText(SR_Player $player) {  return sprintf('You enter the %s. A sign reads: "MAX %s KG".', $this->getName(), $this->getElevatorMaxKG()); }
+	// 	public function getFoundText(SR_Player $player) { return 'You found an elevator.'; }
+	// 	public function getHelpText(SR_Player $player) { return 'In elevators you can use #up, #down and #floor.'; }
 	public function getFoundText(SR_Player $player) { return $player->lang('stub_found_elevator', array($this->getName(), $this->getElevatorMaxKG())); }
 	public function getEnterText(SR_Player $player) {  return $player->lang('stub_enter_elevator', array($this->getName(), $this->getElevatorMaxKG())); }
 	public function getHelpText(SR_Player $player) { return $player->lang('hlp_elevator'); }
@@ -220,14 +220,14 @@ abstract class SR_Elevator extends SR_Entrance
 		if (false === $this->hasElevatorPermN($player, $n))
 		{
 			$player->msg('1135');
-// 			$player->message('Somehow the elevator is blocking this floor for you.');
+			// 			$player->message('Somehow the elevator is blocking this floor for you.');
 			return false;
 		}
 
 		if ($floor->getName() === $this->getName())
 		{
 			$player->msg('1136');
-// 			$player->message('You push the button but you are on the very same floor already.');
+			// 			$player->message('You push the button but you are on the very same floor already.');
 			return false;
 		}
 
@@ -241,8 +241,8 @@ abstract class SR_Elevator extends SR_Entrance
 			return false;
 		}
 
-// 		$message = 'Your party pushes the '.$btn.' button and the elevator starts to move. '.Shadowfunc::displayETA($eta);
-// 		return $player->getParty()->notice($message);
+		// 		$message = 'Your party pushes the '.$btn.' button and the elevator starts to move. '.Shadowfunc::displayETA($eta);
+		// 		return $player->getParty()->notice($message);
 
 		return true;
 	}
@@ -338,8 +338,8 @@ abstract class SR_Elevator extends SR_Entrance
 
 		$out = $out === '' ? $player->lang('none') : substr($out, 2);
 		return $bot->rply('5178', array($this->getElevatorCity(), $this->getElevatorButtonFromN($this->getElevatorN()), $out));
-// 		$message = sprintf('You are on %s floor %s. Accessible floors: %s.', $this->getElevatorCity(), $this->getElevatorButtonFromN($this->getElevatorN()), $out);
-// 		return $bot->reply($message);
+		// 		$message = sprintf('You are on %s floor %s. Accessible floors: %s.', $this->getElevatorCity(), $this->getElevatorButtonFromN($this->getElevatorN()), $out);
+		// 		return $bot->reply($message);
 	}
 }
 ?>

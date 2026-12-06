@@ -45,7 +45,7 @@ final class TrollHQ2_TrollChief extends SR_TalkingNPC
 				return $this->rply($word);
 			default:
 				return $this->rply('default');
-// 				return $this->reply("What is you want?");
+				// 				return $this->reply("What is you want?");
 		}
 	}
 }

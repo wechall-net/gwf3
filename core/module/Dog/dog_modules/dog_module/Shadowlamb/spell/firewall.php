@@ -16,7 +16,7 @@ final class Spell_firewall extends SR_OffensiveSpell
 
 	public function cast(SR_Player $player, SR_Player $target, $level, $hits, SR_Player $potion_player)
 	{
-// 		echo "Casting Firewall with level $level and $hits hits.\n";
+		// 		echo "Casting Firewall with level $level and $hits hits.\n";
 
 		# Firebolt ads 0.20 per level
 		$firebolt = $potion_player->getSpell('firebolt');
@@ -37,7 +37,7 @@ final class Spell_firewall extends SR_OffensiveSpell
 		{
 			$t instanceof SR_Player;
 			$d = abs($line - $t->getY());
-// 			echo "Distance to target is $d\n";
+			// 			echo "Distance to target is $d\n";
 			$l = $level - $d;
 			if ($l >= 0)
 			{
@@ -53,7 +53,7 @@ final class Spell_firewall extends SR_OffensiveSpell
 
 	private function calcFirewallDamage(SR_Player $player, SR_Player $target, $level, $hits)
 	{
-// 		echo "Calc damage with $hits hits\n";
+		// 		echo "Calc damage with $hits hits\n";
 		$min = $level + 1;
 		$max = $min + $hits * 1.0;
 		return Shadowfunc::diceFloat($min, $max);

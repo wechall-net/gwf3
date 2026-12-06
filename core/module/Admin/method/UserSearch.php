@@ -57,9 +57,9 @@ final class Admin_UserSearch extends GWF_Method
 	public function onSearch()
 	{
 		$form = $this->getForm();
-//		if (false !== ($error = $form->validate($this->module))) {
-//			return $error.$this->templateSearch();
-//		}
+		//		if (false !== ($error = $form->validate($this->module))) {
+		//			return $error.$this->templateSearch();
+		//		}
 
 		$users = GDO::table('GWF_User');
 

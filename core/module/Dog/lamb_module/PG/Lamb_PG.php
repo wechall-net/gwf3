@@ -17,7 +17,7 @@ final class Dog_PG extends GDO
 	public static function onKick(Dog_Server $server, Dog_Channel $channel, Dog_User $user, $message)
 	{
 		echo "PG: $message\n";
-//		$server->sendPRIVMSG($channel->getName(), $user->getName().': '.$message);
+		//		$server->sendPRIVMSG($channel->getName(), $user->getName().': '.$message);
 		$server->getConnection()->sendRAW(sprintf("KICK %s %s :%s", $channel->getName(), $user->getName(), $message));
 		$event = new self(array(
 			'lpg_uid' => $user->getID(),

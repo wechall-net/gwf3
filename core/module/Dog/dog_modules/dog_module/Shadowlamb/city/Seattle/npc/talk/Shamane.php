@@ -13,8 +13,8 @@ final class Seattle_Shamane extends SR_TalkingNPC
 		{
 			return true;
 		}
-// 		$c = Shadowrun4::SR_SHORTCUT;
-// 		$b = chr(2);
+		// 		$c = Shadowrun4::SR_SHORTCUT;
+		// 		$b = chr(2);
 		switch ($word)
 		{
 			case 'malois': #return $this->reply('I don\'t know him, i think.');
@@ -33,20 +33,20 @@ final class Seattle_Shamane extends SR_TalkingNPC
 			case 'shadowrun':
 				return $this->rply($word);
 				#$msg = 'Please leave us now, you already learned everything you could need.';
-// 				$player->setTemp(self::TEMP_PISSED, $player->getTemp(self::TEMP_PISSED, 0)+1);
+				// 				$player->setTemp(self::TEMP_PISSED, $player->getTemp(self::TEMP_PISSED, 0)+1);
 				#break;
 			case 'blackmarket':
 				$player->setTemp(self::TEMP_PISSED, $player->getTemp(self::TEMP_PISSED, 0)+1);
 				return $this->rply($word);
 				#$msg = 'And now think about this, who needs a weapon when you can crush your enemy with your bare mind?';
-// 				break;
+				// 				break;
 			default:
 				#$this->reply("Hello my friend, do you seek the powers of {$b}magic{$b}?");
 				$this->rply('default');
 				$player->giveKnowledge('words', 'Magic');
 				return true;
 		}
-// 		$this->reply($msg);
+		// 		$this->reply($msg);
 	}
 }
 ?>

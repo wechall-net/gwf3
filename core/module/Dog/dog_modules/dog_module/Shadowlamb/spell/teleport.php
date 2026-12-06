@@ -33,14 +33,14 @@ class Spell_teleport extends SR_Spell
 		if (false === $p->isIdle())
 		{
 			$player->msg('1033');
-// 			$player->message('This spell only works when your party is idle.');
+			// 			$player->message('This spell only works when your party is idle.');
 			return false;
 		}
 
 		if (count($args) === 0)
 		{
 			$player->msg('1072');
-// 			$player->message('Please specify a target to teleport to.');
+			// 			$player->message('Please specify a target to teleport to.');
 			return false;
 		}
 
@@ -49,7 +49,7 @@ class Spell_teleport extends SR_Spell
 		if (false === ($tlc = Shadowcmd_goto::getTLCByArg($player, $args[0])))
 		{
 			$player->msg('1069');
-// 			$player->message('This location is unknown.');
+			// 			$player->message('This location is unknown.');
 			return false;
 		}
 
@@ -58,21 +58,21 @@ class Spell_teleport extends SR_Spell
 		if (false === ($target = $cityclass->getLocation($tlc)))
 		{
 			$player->msg('1070', array($p->getCity()));
-// 			$bot->reply(sprintf('The location %s does not exist in %s.', $tlc, $p->getCity()));
+			// 			$bot->reply(sprintf('The location %s does not exist in %s.', $tlc, $p->getCity()));
 			return false;
 		}
 		$tlc = $target->getName();
 		if (!$player->hasKnowledge('places', $tlc))
 		{
 			$player->msg('1023');
-// 			$bot->reply(sprintf('You don`t know where the %s is.', $tlc));
+			// 			$bot->reply(sprintf('You don`t know where the %s is.', $tlc));
 			return false;
 		}
 
 		if ($p->getLocation() === $tlc)
 		{
 			$player->msg('1071', array($tlc));
-// 			$bot->reply(sprintf('You are already at the %s.', $tlc));
+			// 			$bot->reply(sprintf('You are already at the %s.', $tlc));
 			return false;
 		}
 
@@ -82,7 +82,7 @@ class Spell_teleport extends SR_Spell
 			if (!$loc->isExitAllowed($player))
 			{
 				$player->msg('1074');
-// 				$bot->reply('You cannot cast teleport inside this lcoation.');
+				// 				$bot->reply('You cannot cast teleport inside this lcoation.');
 				return false;
 			}
 		}
@@ -101,8 +101,8 @@ class Spell_teleport extends SR_Spell
 		{
 			$player->msg('1076', array($this->getName(), $need_level, $mc));
 			return false;
-// 			$bot->reply(sprintf('You need at least teleport level %s to teleport %s party members.', $need_level, $mc));
-// 			return false;
+			// 			$bot->reply(sprintf('You need at least teleport level %s to teleport %s party members.', $need_level, $mc));
+			// 			return false;
 		}
 
 		$need = $this->getManaCost($player, $need_level);
@@ -111,8 +111,8 @@ class Spell_teleport extends SR_Spell
 		{
 			$player->msg('1055', array($need, $this->getName(), $need_level, $have));
 			return false;
-// 			$player->message(sprintf('You need %s MP to cast %s, but you only have %s.', $need, $this->getName(), $have));
-// 			return false;
+			// 			$player->message(sprintf('You need %s MP to cast %s, but you only have %s.', $need, $this->getName(), $have));
+			// 			return false;
 		}
 
 		if (true === $this->isCastMode())
@@ -120,7 +120,7 @@ class Spell_teleport extends SR_Spell
 			$player->healMP(-$need);
 		}
 		$p->ntice('5133', array($player->getName(), $need, $this->getName(), $tlc));
-// 		$p->notice(sprintf('%s used %s MP to cast teleport and your party is now outside of %s.', $player->getName(), $need, $tlc));
+		// 		$p->notice(sprintf('%s used %s MP to cast teleport and your party is now outside of %s.', $player->getName(), $need, $tlc));
 		$p->pushAction('outside', $tlc);
 		return true;
 	}
@@ -157,7 +157,7 @@ class Spell_teleport extends SR_Spell
 		{
 			$errors = substr($errors, 2);
 			$player->msg('1075', array($city->getName(), $errors, $minlvl));
-// 			return sprintf('You cannot teleport to %s because %s do(es) not have the min level of %s.', $city->getName(), $errors, $minlvl);
+			// 			return sprintf('You cannot teleport to %s because %s do(es) not have the min level of %s.', $city->getName(), $errors, $minlvl);
 			return false;
 		}
 
@@ -169,7 +169,7 @@ class Spell_teleport extends SR_Spell
 		if ($player->getMP() < $mp)
 		{
 			$player->msg('1077', array($mp, $player->getMP()));
-// 			$player->message(sprintf('You need %s MP to brew this potion, but you got only %s.', $mp, $player->getMP()));
+			// 			$player->message(sprintf('You need %s MP to brew this potion, but you got only %s.', $mp, $player->getMP()));
 			return false;
 		}
 		$player->healMP(-$mp);

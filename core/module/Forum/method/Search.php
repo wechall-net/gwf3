@@ -35,10 +35,10 @@ final class Forum_Search extends GWF_Method
 	#############
 	### Forms ###
 	#############
-//	public function getFormAdv()
-//	{
-//		return GWF_FormGDO::getSearchForm($this->module, $this, GDO::table('GWF_ForumPost'), GWF_User::getStaticOrGuest(), true);
-//	}
+	//	public function getFormAdv()
+	//	{
+	//		return GWF_FormGDO::getSearchForm($this->module, $this, GDO::table('GWF_ForumPost'), GWF_User::getStaticOrGuest(), true);
+	//	}
 
 	public function getFormQuick()
 	{
@@ -66,7 +66,7 @@ final class Forum_Search extends GWF_Method
 		$posts = GDO::table('GWF_ForumPost');
 		$fields = $posts->getSearchableFields(GWF_User::getStaticOrGuest());
 		$_GET['term'] = $term = trim($term);
-//		$term = Common::getRequest('term', '');
+		//		$term = Common::getRequest('term', '');
 		if (false === ($conditions = GWF_QuickSearch::getQuickSearchConditions($posts, $fields, $term)))
 		{
 			$conditions = '0';

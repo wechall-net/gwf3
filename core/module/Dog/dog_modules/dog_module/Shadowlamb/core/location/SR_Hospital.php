@@ -64,20 +64,20 @@ abstract class SR_Hospital extends SR_Store
 		if ($player->hasFullHP())
 		{
 			return $bot->rply('1138');
-// 			$bot->reply(sprintf('The doctor says: "You don`t need my help, chummer."'));
-// 			return true;
+			// 			$bot->reply(sprintf('The doctor says: "You don`t need my help, chummer."'));
+			// 			return true;
 		}
 
 		if (!$player->pay($price))
 		{
 			$p2 = Shadowfunc::displayNuyen($player->getBase('nuyen'));
 			$bot->rply('1139', array($p1, $p2));
-// 			$bot->reply(sprintf('The doctor shakes his head: "No, my friend. Healing you will cost %s but you only have %s."', $p1, $p2));
+			// 			$bot->reply(sprintf('The doctor shakes his head: "No, my friend. Healing you will cost %s but you only have %s."', $p1, $p2));
 			return false;
 		}
 		$player->healHP(100000);
 		return $bot->rply('5179', array($p1));
-// 		$bot->reply(sprintf('The doctor takes your %s and heals you.', $p1));
+		// 		$bot->reply(sprintf('The doctor takes your %s and heals you.', $p1));
 		return true;
 	}
 
@@ -95,7 +95,7 @@ abstract class SR_Hospital extends SR_Store
 		if (false === ($item = $this->getStoreItem($player, $args[0])))
 		{
 			$bot->rply('1140');
-// 			$bot->reply('We don`t have that item.');
+			// 			$bot->reply('We don`t have that item.');
 			return false;
 		}
 		$item instanceof SR_Cyberware;
@@ -103,14 +103,14 @@ abstract class SR_Hospital extends SR_Store
 		if ($player->hasCyberware($item->getItemName()))
 		{
 			$bot->rply('1141', array($item->getItemName()));
-// 			$bot->reply(sprintf('You already have %s implanted.', $item->getItemName()));
+			// 			$bot->reply(sprintf('You already have %s implanted.', $item->getItemName()));
 			return false;
 		}
 
 		if (false !== ($error = $item->conflictsWith($player)))
 		{
 			$bot->rply('1142', array($item->getItemName(), $error));
-// 			$bot->reply(sprintf('You can not implant %s. It conflicts with %s.', $item->getItemName(), $error));
+			// 			$bot->reply(sprintf('You can not implant %s. It conflicts with %s.', $item->getItemName(), $error));
 			return false;
 		}
 
@@ -123,7 +123,7 @@ abstract class SR_Hospital extends SR_Store
 		if (false === ($player->pay($price)))
 		{
 			$bot->rply('1063', array(Shadowfunc::displayNuyen($price), $player->displayNuyen()));
-// 			$bot->reply(sprintf('You can not afford %s. You need %s but only have %s.', $item->getItemName(), Shadowfunc::displayNuyen($price), Shadowfunc::displayNuyen($player->getBase('nuyen'))));
+			// 			$bot->reply(sprintf('You can not afford %s. You need %s but only have %s.', $item->getItemName(), Shadowfunc::displayNuyen($price), Shadowfunc::displayNuyen($player->getBase('nuyen'))));
 			return false;
 		}
 
@@ -136,7 +136,7 @@ abstract class SR_Hospital extends SR_Store
 		$player->modify();
 
 		$bot->rply('5180', array(Shadowfunc::displayNuyen($price), $item->getItemName()));
-// 		$bot->reply(sprintf('You paid %s and got %s implanted.', Shadowfunc::displayNuyen($price), $item->getItemName()));
+		// 		$bot->reply(sprintf('You paid %s and got %s implanted.', Shadowfunc::displayNuyen($price), $item->getItemName()));
 		return true;
 	}
 
@@ -155,7 +155,7 @@ abstract class SR_Hospital extends SR_Store
 		if ($item === false)
 		{
 			$bot->rply('1029');
-// 			$bot->reply('You don`t have this cyberware implanted.');
+			// 			$bot->reply('You don`t have this cyberware implanted.');
 			return false;
 		}
 
@@ -164,14 +164,14 @@ abstract class SR_Hospital extends SR_Store
 		if (false === $player->pay($price))
 		{
 			$bot->rply('1144', array($p1, $player->displayNuyen()));
-// 			$bot->reply(sprintf('The doctor shakes his head: "My friend, removing this from your body will cost %s, but you only have %s."', $p1, $player->displayNuyen()));
+			// 			$bot->reply(sprintf('The doctor shakes his head: "My friend, removing this from your body will cost %s, but you only have %s."', $p1, $player->displayNuyen()));
 			return false;
 		}
 		$player->removeCyberware($item);
 		$player->modify();
 
 		$bot->rply('5181', array($p1, $item->getItemName()));
-// 		$bot->reply(sprintf('You pay %s and got your %s removed.', $p1, $item->getItemName()));
+		// 		$bot->reply(sprintf('You pay %s and got your %s removed.', $p1, $item->getItemName()));
 		return true;
 	}
 
@@ -273,8 +273,8 @@ abstract class SR_Hospital extends SR_Store
 
 		if (false === ($cost = Shadowcmd_lvlup::getKarmaCostFactor($field)))
 		{
-// 			$player->message('Database error 1!');
-// 			return false;
+			// 			$player->message('Database error 1!');
+			// 			return false;
 		}
 
 		$karma_back = 0;
@@ -295,8 +295,8 @@ abstract class SR_Hospital extends SR_Store
 				if (0 > ($racebase = $player->getRaceBaseVar($field, -1)))
 				{
 					$racebase = 0;
-// 					$player->message('Database error 2!');
-// 					return false;
+					// 					$player->message('Database error 2!');
+					// 					return false;
 				}
 
 				# Get current base
@@ -390,11 +390,11 @@ abstract class SR_Hospital extends SR_Store
 			return false;
 		}
 
-// 		if (false === $player->alterField($field, $by))
-// 		{
-// 			$player->message('Database error 0.1!');
-// 			return false;
-// 		}
+		// 		if (false === $player->alterField($field, $by))
+		// 		{
+		// 			$player->message('Database error 0.1!');
+		// 			return false;
+		// 		}
 
 		$player->modify();
 

@@ -11,12 +11,12 @@ abstract class SR_Exit extends SR_SearchRoom
 	public abstract function getExitLocation();
 	public function getExitCity() { return Common::substrUntil($this->getExitLocation(), '_'); }
 
-//	public function getExitAction() { return SR_Party::ACTION_INSIDE; }
-// 	public function getHelpText(SR_Player $player) { return 'You can return to this location to #leave the building.'; }
+	//	public function getExitAction() { return SR_Party::ACTION_INSIDE; }
+	// 	public function getHelpText(SR_Player $player) { return 'You can return to this location to #leave the building.'; }
 	public function getHelpText(SR_Player $player) { return $player->lang('hlp_exit'); }
 	public function getLeaderCommands(SR_Player $player) { return array_merge(parent::getLeaderCommands($player), array('leave')); }
 	public function getAreaSize() { return 1; }
-// 	public function isExitAllowed(SR_Player $player) { return false; }
+	// 	public function isExitAllowed(SR_Player $player) { return false; }
 	public function on_leave(SR_Player $player, array $args)
 	{
 		$this->teleportOutside($player, $this->getExitLocation());

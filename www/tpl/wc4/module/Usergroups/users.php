@@ -24,7 +24,7 @@ foreach ($tVars['users'] as $user)
 {
 	$user instanceof GWF_User;
 	echo GWF_Table::rowStart();
-?>
+	?>
 		<td><?php echo $user->displayCountryFlag(); ?></td>
 		<td><a href="<?php echo GWF_WEB_ROOT . 'profile/' . $user->urlencode('user_name'); ?>"><?php echo $user->displayUsername(); ?></a></td>
 <!--		<td class="gwf_num"><?php #echo $user->getVar('user_level'); ?></td>-->

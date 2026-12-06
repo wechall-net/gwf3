@@ -86,7 +86,7 @@ final class GWF_News extends GDO
 			}
 		} else
 		{
-// 			$news->setVar('news_trans', array($langid=>$transdata));
+			// 			$news->setVar('news_trans', array($langid=>$transdata));
 			$news->setVar('news_userid', GWF_User::getByID($userid));
 			$news->translations = array($transdata);
 		}
@@ -354,20 +354,20 @@ final class GWF_News extends GDO
 	public static function getFakeNews($title, $message)
 	{
 		return self::newNews(GWF_Time::getDate(), 0, 0, GWF_Language::getCurrentID(), $title, $message, true);
-// 		return new GWF_News(array(
-// 			'news_date' => GWF_Time::getDate(GWF_Date::LEN_MINUTE),
-// 			'news_userid' => false,
-// 			'news_trans' => array(
-// 				$langid=>array(
-// 					'newst_langid' => $langid,
-// 					'newst_newsid' => 0,
-// 					'newst_title' => $title,
-// 					'newst_message' => $message,
-// 					'newst_options' => 0,
-// 					'newst_threadid' => 0,
-// 				),
-// 			),
-// 		));
+		// 		return new GWF_News(array(
+		// 			'news_date' => GWF_Time::getDate(GWF_Date::LEN_MINUTE),
+		// 			'news_userid' => false,
+		// 			'news_trans' => array(
+		// 				$langid=>array(
+		// 					'newst_langid' => $langid,
+		// 					'newst_newsid' => 0,
+		// 					'newst_title' => $title,
+		// 					'newst_message' => $message,
+		// 					'newst_options' => 0,
+		// 					'newst_threadid' => 0,
+		// 				),
+		// 			),
+		// 		));
 	}
 
 	/**

@@ -2,10 +2,10 @@
 
 final class Links_Redirect extends GWF_Method
 {
-//	public function getHTAccess()
-//	{
-////		return 'RewriteRule ^links/redirect/([0-9]+)/? index.php?mo=Links&me=Redirect&lid=$1'.PHP_EOL;
-//	}
+	//	public function getHTAccess()
+	//	{
+	////		return 'RewriteRule ^links/redirect/([0-9]+)/? index.php?mo=Links&me=Redirect&lid=$1'.PHP_EOL;
+	//	}
 
 	public function execute()
 	{
@@ -25,11 +25,11 @@ final class Links_Redirect extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 
-//		$link->markRead(GWF_Session::getUser());
+		//		$link->markRead(GWF_Session::getUser());
 
 		return $this->module->message('msg_counted_visit');
 
-//		header('Location: '.$link->getVar('link_href'));
-//		return $this->module->message('msg_redirecting', array($link->display('link_href')));
+		//		header('Location: '.$link->getVar('link_href'));
+		//		return $this->module->message('msg_redirecting', array($link->display('link_href')));
 	}
 }

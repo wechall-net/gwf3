@@ -12,8 +12,8 @@ final class Slaytags_Songs extends GWF_Method
 
 	private function templateSongs()
 	{
-//		$user = GWF_Session::getUser();
-//		$uid = $user->getID();
+		//		$user = GWF_Session::getUser();
+		//		$uid = $user->getID();
 		$table = GDO::table('Slay_Song');
 		$joins = NULL;
 

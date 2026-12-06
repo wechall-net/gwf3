@@ -135,7 +135,7 @@ final class SR_Clan extends GDO
 		}
 
 		$player->msg('5023');
-// 		$player->message(sprintf('Your join request has been sent to the clan leaders.'));
+		// 		$player->message(sprintf('Your join request has been sent to the clan leaders.'));
 
 		return SR_ClanHistory::onRequest($this, $player);
 	}

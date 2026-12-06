@@ -25,10 +25,10 @@ final class GWF_Debug
 		Common::defineConst('GWF_WWW_PATH', $wwwpath);
 
 		# Check if Mail class exists
-//		if( false === class_exists('GWF_Mail') )
-//		{
-//			self::setMailOnError(false);
-//		}
+		//		if( false === class_exists('GWF_Mail') )
+		//		{
+		//			self::setMailOnError(false);
+		//		}
 
 		# TODO: GWF_IP6, GWF_Log
 	}
@@ -117,10 +117,10 @@ final class GWF_Debug
 	 * @param string $file
 	 * @param string $line
 	 */
-// 	public static function throwError($message, $file='unknown', $line='???')
-// 	{
-// 		self::error_handler(-1, $message, $file, $line, NULL);
-// 	}
+	// 	public static function throwError($message, $file='unknown', $line='???')
+	// 	{
+	// 		self::error_handler(-1, $message, $file, $line, NULL);
+	// 	}
 
 	/**
 	 * Error handler creates some html backtrace and can die on _every_ warning etc.

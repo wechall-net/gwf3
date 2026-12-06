@@ -119,7 +119,7 @@ final class WeChall_Admin extends GWF_Method
 		$solved = GWF_TABLE_PREFIX . 'wc_chall_solved';
 
 		if (false === ($challs = $table->selectObjects('*')))
-//		if (false === ($challs = $table->selectAll()))
+		//		if (false === ($challs = $table->selectAll()))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)) . $this->templateAdmin();
 		}

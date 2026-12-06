@@ -12,13 +12,13 @@ final class Module_Log extends GWF_Module
 	public function getClasses() { return array('GWF_LogIP'); }
 	public function onInstall($dropTable) { require_once 'GWF_LogInstall.php';}
 	public function cfgLogIPs() { return $this->getModuleVar('log_member_ips', '1') === '1'; }
-//	public function onStartup()
-//	{
-//		if ($this->cfgLogIPs())
-//		{
-//			require_once 'GWF_LogIP.php';
-//			GWF_LogIP::logIP();
-//		}
-//	}
+	//	public function onStartup()
+	//	{
+	//		if ($this->cfgLogIPs())
+	//		{
+	//			require_once 'GWF_LogIP.php';
+	//			GWF_LogIP::logIP();
+	//		}
+	//	}
 }
 ?>

@@ -87,7 +87,7 @@ final class GWF_IRCUtil
 		if (!$color)
 		{
 			$s = preg_replace("/\X03(?:[0-9]+,?[0-9]*)(.*)\x03/", "$1", $s);
-// 			$s = str_replace("\x03", "");
+			// 			$s = str_replace("\x03", "");
 		}
 		return $s;
 	}

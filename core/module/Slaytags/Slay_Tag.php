@@ -3,7 +3,7 @@ final class Slay_Tag extends GDO
 {
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX . 'slay_tag'; }
-//	public function getOptionsName() { return 'st_options'; }
+	//	public function getOptionsName() { return 'st_options'; }
 	public function getColumnDefines()
 	{
 		return array(

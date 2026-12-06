@@ -13,21 +13,21 @@ final class NySoft extends SR_Dungeon
 	public function getMinLevel() { return 20; }
 
 	public function getImportNPCS() { return array('Seattle_BlackOp'); }
-//	/**
-//	 * Get the renraku main elevator.
-//	 * @return Renraku_Elevator
-//	 */
-//	public function getRenrakuElevator()
-//	{
-//		return $this->getLocation('Elevator');
-//	}
+	//	/**
+	//	 * Get the renraku main elevator.
+	//	 * @return Renraku_Elevator
+	//	 */
+	//	public function getRenrakuElevator()
+	//	{
+	//		return $this->getLocation('Elevator');
+	//	}
 
 	/**
 	 * @param SR_Party $party
 	 */
 	public function onCityEnter(SR_Party $party)
 	{
-//		$this->getRenrakuElevator()->setElevatorFlagsDefault($party);
+		//		$this->getRenrakuElevator()->setElevatorFlagsDefault($party);
 		parent::onCityEnter($party);
 	}
 

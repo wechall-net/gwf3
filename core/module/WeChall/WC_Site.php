@@ -123,11 +123,11 @@ class WC_Site extends WC_SiteBase
 	public function isNoV1() { return $this->isOptionEnabled(self::NO_V1_SCRIPTS); }
 	public function isCaseS() { return $this->isOptionEnabled(self::LINK_CASE_S); }
 	public function isLinear() { return $this->isOptionEnabled(self::LINEAR); }
-// 	public function isWarBox() { return $this->isOptionEnabled(self::IS_WARBOX); }
-// 	public function getWarHost() { return $this->getVar('site_warhost'); } # Warbox host. Can override
-// 	public function getWarIP() { return $this->getWarIPCached(); } # Warbox IP
-// 	public function getWarPort() { return $this->getVar('site_warport'); } # identd port for warbox
-// 	public function getWarReduceScore() { return $this->getVar('site_war_rs'); } # Score reduce for warbox
+	// 	public function isWarBox() { return $this->isOptionEnabled(self::IS_WARBOX); }
+	// 	public function getWarHost() { return $this->getVar('site_warhost'); } # Warbox host. Can override
+	// 	public function getWarIP() { return $this->getWarIPCached(); } # Warbox IP
+	// 	public function getWarPort() { return $this->getVar('site_warport'); } # identd port for warbox
+	// 	public function getWarReduceScore() { return $this->getVar('site_war_rs'); } # Score reduce for warbox
 	public function hasAutoUpdate() { return $this->isOptionEnabled(self::AUTO_UPDATE); }
 	public function hasOnSiteRank() { return $this->isOptionEnabled(self::ONSITE_RANK); }
 	public function isDefaultHidden() { return $this->isOptionEnabled(self::HIDE_BY_DEFAULT); }
@@ -442,7 +442,7 @@ class WC_Site extends WC_SiteBase
 	private function displayMibbitURL($url)
 	{
 		$href = Module_Chat::getMibbitURL($url);
-//		$href = GWF_WEB_ROOT.'index.php?mo=Chat&me=MibbitCustom&url='.urlencode($url);
+		//		$href = GWF_WEB_ROOT.'index.php?mo=Chat&me=MibbitCustom&url='.urlencode($url);
 		return GWF_Button::link($href, 'foo');
 	}
 
@@ -779,16 +779,16 @@ class WC_Site extends WC_SiteBase
 	########################
 	### Update / Scoring ###
 	########################
-// 	/**
-// 	 * Override this method for scoring. Returns array($onsitescore, $onsiterank, $challssolved)
-// 	 * @param $url
-// 	 * @return array
-// 	 */
-// 	public function parseStats($url)
-// 	{
-// 		echo WC_HTML::error('err_parse_stub', array(__CLASS__));
-// 		return array(0, -1, 0, 0, -1, 0);
-// 	}
+	// 	/**
+	// 	 * Override this method for scoring. Returns array($onsitescore, $onsiterank, $challssolved)
+	// 	 * @param $url
+	// 	 * @return array
+	// 	 */
+	// 	public function parseStats($url)
+	// 	{
+	// 		echo WC_HTML::error('err_parse_stub', array(__CLASS__));
+	// 		return array(0, -1, 0, 0, -1, 0);
+	// 	}
 
 	/**
 	 * Update Site Stats.
@@ -804,8 +804,8 @@ class WC_Site extends WC_SiteBase
 		$usercount = (int)$usercount;
 		$challcount = (int)$challcount;
 
-// 		$maxscore += $this->getWarboxMaxScore();
-// 		$challcount += $this->getWarboxChallCount();
+		// 		$maxscore += $this->getWarboxMaxScore();
+		// 		$challcount += $this->getWarboxChallCount();
 
 		if (($this->getOnsiteScore() === $maxscore) && ($this->getUsercount() === $usercount) && ($this->getChallcount() === $challcount))
 		{
@@ -830,20 +830,20 @@ class WC_Site extends WC_SiteBase
 		return true;
 	}
 
-// 	private function getWarboxMaxScore()
-// 	{
-// 		$boxes = WC_Warbox::getBoxes($this);
-// 		foreach ($boxes as $box)
-// 		{
-// 			$box instanceof WC_Warbox;
-// 		}
-// 		return 0;
-// 	}
+	// 	private function getWarboxMaxScore()
+	// 	{
+	// 		$boxes = WC_Warbox::getBoxes($this);
+	// 		foreach ($boxes as $box)
+	// 		{
+	// 			$box instanceof WC_Warbox;
+	// 		}
+	// 		return 0;
+	// 	}
 
-// 	private function getWarboxChallCount()
-// 	{
-// 		return 0;
-// 	}
+	// 	private function getWarboxChallCount()
+	// 	{
+	// 		return 0;
+	// 	}
 
 	public function requestAccountHelper($url, $username, $email, $auth_key)
 	{
@@ -981,15 +981,15 @@ class WC_Site extends WC_SiteBase
 			}
 		}
 
-	// 		if ($this->isWarBox())
-// 		{
+		// 		if ($this->isWarBox())
+		// 		{
 		# New default site, handles warbox, warflags, and the reference implementation of old scorescript.
 		require_once GWF_CORE_PATH . 'module/WeChall/sites/warbox/WCSite_WARBOX.php';
 		return new WCSite_WARBOX($this->getGDOData());
-// 		}
+		// 		}
 
-// 		echo GWF_HTML::err('ERR_FILE_NOT_FOUND', array($path));
-// 		return false;
+		// 		echo GWF_HTML::err('ERR_FILE_NOT_FOUND', array($path));
+		// 		return false;
 	}
 
 	public function recalcAvg()
@@ -1122,7 +1122,7 @@ class WC_Site extends WC_SiteBase
 
 		if (count($boxes) > 0)
 		{
-// 			$this->parseMultiStats($user, $stats);
+			// 			$this->parseMultiStats($user, $stats);
 
 			Module_WeChall::instance()->includeClass('WC_Warflag');
 			Module_WeChall::instance()->includeClass('WC_Warflags');
@@ -1134,7 +1134,7 @@ class WC_Site extends WC_SiteBase
 				if ($box->isUp())
 				{
 					$box->parseFlagStats($user, $stats);
-// 					$box->parseWarboxStats($user, $stats);
+					// 					$box->parseWarboxStats($user, $stats);
 				}
 			}
 		}
@@ -1284,7 +1284,7 @@ class WC_Site extends WC_SiteBase
 			$basescore = WC_Warflag::getTotalscoreForSite($this);
 			if ($this->isNoV1())
 			{
-// 				WC_RegAt::calcTotalscores()
+				// 				WC_RegAt::calcTotalscores()
 			}
 		} else
 		{
@@ -1411,7 +1411,7 @@ class WC_Site extends WC_SiteBase
 
 	public static function recalcAllSites()
 	{
-//		echo WC_HTML::message('msg_sites_recalc');
+		//		echo WC_HTML::message('msg_sites_recalc');
 		$sites = self::getSites();
 		{
 			foreach ($sites as $site)
@@ -1460,15 +1460,15 @@ class WC_Site extends WC_SiteBase
 		return $back;
 	}
 
-// 	private function getWarIPCached()
-// 	{
-// 		$host = $this->getWarHost();
-// 		$old = $this->getVar('site_war_ip');
-// 		if ( ($host === ($ip = gethostbyname($host))) || ($ip === $old) )
-// 		{
-// 			return $old;
-// 		}
-// 		$this->saveVar('site_war_ip', $ip);
-// 		return $ip;
-// 	}
+	// 	private function getWarIPCached()
+	// 	{
+	// 		$host = $this->getWarHost();
+	// 		$old = $this->getVar('site_war_ip');
+	// 		if ( ($host === ($ip = gethostbyname($host))) || ($ip === $old) )
+	// 		{
+	// 			return $old;
+	// 		}
+	// 		$this->saveVar('site_war_ip', $ip);
+	// 		return $ip;
+	// 	}
 }

@@ -9,7 +9,7 @@
 	} else {
 		echo GWF_SITENAME;
 	}
-	?>
+?>
 </h1>
 
 

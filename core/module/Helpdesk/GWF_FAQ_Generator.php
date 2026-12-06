@@ -39,10 +39,10 @@ final class GWF_FAQ_Generator
 			}
 			return $module->message('msg_new_faq');
 		} else {
-//			if (false === $faq->saveVars(array(
-//			))) {
-//				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-//			}
+			//			if (false === $faq->saveVars(array(
+			//			))) {
+			//				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
+			//			}
 		}
 		return '';
 	}

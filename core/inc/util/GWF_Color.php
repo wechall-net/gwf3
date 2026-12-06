@@ -29,15 +29,15 @@ final class GWF_Color
 	}
 	public static function interpolate($image, $perc, $mincolor=0xffff0000, $maxcolor=0xff00ff00)
 	{
-#		$A0 = ($mincolor & 0xff000000) >> 24;
+		#		$A0 = ($mincolor & 0xff000000) >> 24;
 		$R0 = ($mincolor & 0x00ff0000) >> 16;
 		$G0 = ($mincolor & 0x0000ff00) >> 8;
 		$B0 = ($mincolor & 0x000000ff);
-#		$A1 = ($maxcolor & 0xff000000) >> 24;
+		#		$A1 = ($maxcolor & 0xff000000) >> 24;
 		$R1 = ($maxcolor & 0x00ff0000) >> 16;
 		$G1 = ($maxcolor & 0x0000ff00) >> 8;
 		$B1 = ($maxcolor & 0x000000ff);
-#		$A2 = round(($A1-$A0) * $perc + $A0);
+		#		$A2 = round(($A1-$A0) * $perc + $A0);
 		$R2 = round(($R1-$R0) * $perc + $R0);
 		$G2 = round(($G1-$G0) * $perc + $G0);
 		$B2 = round(($B1-$B0) * $perc + $B0);
@@ -55,15 +55,15 @@ final class GWF_Color
 	}
 	public static function interpolat($perc, $mincolor=0xffff0000, $maxcolor=0xff00ff00)
 	{
-#		$A0 = ($mincolor & 0xff000000) >> 24;
+		#		$A0 = ($mincolor & 0xff000000) >> 24;
 		$R0 = ($mincolor & 0x00ff0000) >> 16;
 		$G0 = ($mincolor & 0x0000ff00) >> 8;
 		$B0 = ($mincolor & 0x000000ff);
-#		$A1 = ($maxcolor & 0xff000000) >> 24;
+		#		$A1 = ($maxcolor & 0xff000000) >> 24;
 		$R1 = ($maxcolor & 0x00ff0000) >> 16;
 		$G1 = ($maxcolor & 0x0000ff00) >> 8;
 		$B1 = ($maxcolor & 0x000000ff);
-#		$A2 = round(($A1-$A0) * $perc + $A0);
+		#		$A2 = round(($A1-$A0) * $perc + $A0);
 		$R2 = round(($R1-$R0) * $perc + $R0);
 		$G2 = round(($G1-$G0) * $perc + $G0);
 		$B2 = round(($B1-$B0) * $perc + $B0);

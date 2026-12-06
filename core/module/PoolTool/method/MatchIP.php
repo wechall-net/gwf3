@@ -1,8 +1,8 @@
 <?php
 final class PoolTool_MatchIP extends GWF_Method
 {
-//	public function isLoginRequired() { return true; }
-//	public function getUserGroups() { return array('league'); }
+	//	public function isLoginRequired() { return true; }
+	//	public function getUserGroups() { return array('league'); }
 
 	public function getHTAccess()
 	{

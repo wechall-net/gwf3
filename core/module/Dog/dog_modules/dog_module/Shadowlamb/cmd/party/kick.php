@@ -15,19 +15,19 @@ final class Shadowcmd_kick extends Shadowcmd
 		if (false === ($target = $p->getMemberByArg($args[0])))
 		{
 			$player->msg('1089');
-// 			$bot->reply('This player is not in your party.');
+			// 			$bot->reply('This player is not in your party.');
 			return false;
 		}
 
 		if ($target->getID() === $player->getID())
 		{
 			$player->msg('1090');
-// 			$bot->reply('You can not kick yourself.');
+			// 			$bot->reply('You can not kick yourself.');
 			return false;
 		}
 
 		$p->ntice('5137', array($target->getName()));
-// 		$p->notice(sprintf('%s has been kicked off the party.', $target->getName()));
+		// 		$p->notice(sprintf('%s has been kicked off the party.', $target->getName()));
 		if ($p->kickUser($target, false))
 		{
 			$p->recomputeEnums();

@@ -11,21 +11,21 @@ final class SR_AIView implements ArrayAccess
 		$this->player = $player;
 		$this->object = $object;
 		$this->type = get_class($object);
-//		$this->createView($object);
+		//		$this->createView($object);
 	}
 
-//	private function createView($object)
-//	{
-//		if (is_array($object))
-//		{
-//			$this->vars = $object;
-//		}
-//		else switch (get_class($object))
-//		{
-//			default:
-//				$this->vars = array();
-//		}
-//	}
+	//	private function createView($object)
+	//	{
+	//		if (is_array($object))
+	//		{
+	//			$this->vars = $object;
+	//		}
+	//		else switch (get_class($object))
+	//		{
+	//			default:
+	//				$this->vars = array();
+	//		}
+	//	}
 
 	public function offsetExists(mixed $offset): bool
 	{

@@ -5,7 +5,7 @@ abstract class SR_SearchRoom extends SR_Tower
 
 	public function isLocked() { return $this->getLockLevel() >= 0; }
 	public function getLockLevel() { return -1; } # 0.0-10.0
-// 	public function onCrackLockFailed(SR_Player $player) { $player->message('Your party members tried to crack the lock, but failed.'); }
+	// 	public function onCrackLockFailed(SR_Player $player) { $player->message('Your party members tried to crack the lock, but failed.'); }
 	public function onCrackLockFailed(SR_Player $player) { $player->msg('1149'); }
 	public function onCrackedLock(SR_Player $player, SR_Player $cracker) { $player->getParty()->ntice('5187', array($cracker->getName())); }
 
@@ -55,7 +55,7 @@ abstract class SR_SearchRoom extends SR_Tower
 		if ($attempt >= $this->getSearchMaxAttemps())
 		{
 			$player->msg('1148');
-// 			$player->message('Not again.');
+			// 			$player->message('Not again.');
 			return;
 		}
 
@@ -67,12 +67,12 @@ abstract class SR_SearchRoom extends SR_Tower
 		if (count($loot) > 0)
 		{
 			$player->msg('5185', array($this->getName()));
-// 			$player->message(sprintf('You search the %s...', $this->getName()));
+			// 			$player->message(sprintf('You search the %s...', $this->getName()));
 			$player->giveItems($loot, 'searching ' . $this->getName());
 		} else
 		{
 			$player->msg('5186', array($this->getName()));
-// 			$player->message(sprintf('You search the %s... But find nothing.', $this->getName()));
+			// 			$player->message(sprintf('You search the %s... But find nothing.', $this->getName()));
 		}
 	}
 
@@ -173,7 +173,7 @@ abstract class SR_SearchRoom extends SR_Tower
 	public function onEnterLocked(SR_Player $player)
 	{
 		$party = $player->getParty();
-//		$members = $party->getMembers();
+		//		$members = $party->getMembers();
 		if ($this->isLockOpen($party))
 		{
 			return true;

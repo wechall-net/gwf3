@@ -158,7 +158,7 @@ final class GWF_Upload
 	public static function moveTo(array $file, $target)
 	{
 		if (false === copy($file['tmp_name'], $target)) {
-//			die('CANT COPY FILE IN '.__CLASS__.' '.__FUNCTION__);
+			//			die('CANT COPY FILE IN '.__CLASS__.' '.__FUNCTION__);
 			return false;
 		}
 		$file['tmp_name'] = $target;
@@ -309,12 +309,12 @@ final class GWF_Upload
 		}
 
 		readfile($fullpath);
-// 		echo file_get_contents($fullpath);
+		// 		echo file_get_contents($fullpath);
 	}
 
 	public static function humanFilesize($bytes, $factor='1024', $digits='2')
 	{
-//		var_dump($bytes, $factor, $digits);
+		//		var_dump($bytes, $factor, $digits);
 		$txt = GWF_HTML::lang('filesize');
 		$i = 0;
 		$rem = '0';

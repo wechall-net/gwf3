@@ -204,7 +204,7 @@ final class GWF_VoteMulti extends GDO
 	 */
 	public static function getByID($vmid)
 	{
-//		return self::table(__CLASS__)->getBy('vm_id', $vmid, GDO::ARRAY_O, array('choices'));
+		//		return self::table(__CLASS__)->getBy('vm_id', $vmid, GDO::ARRAY_O, array('choices'));
 		if(false === ($back = self::table(__CLASS__)->getRow($vmid)))
 		{
 			return false;
@@ -262,7 +262,7 @@ final class GWF_VoteMulti extends GDO
 				$count = 1;
 			}
 		}
-//		$count = $t->countRows("vm_uid=$uid") + 1;
+		//		$count = $t->countRows("vm_uid=$uid") + 1;
 		return $uname . '_' . $count;
 	}
 
@@ -280,9 +280,9 @@ final class GWF_VoteMulti extends GDO
 	 */
 	public static function fakePoll($name, $title, $user, $options=0, $gid=0, $level=0)
 	{
-//		if (!self::getByName($name) === false) {
-//			return false;
-//		}
+		//		if (!self::getByName($name) === false) {
+		//			return false;
+		//		}
 		return new self(array(
 			'vm_id' => 0,
 			'vm_uid' => $user === false ? 0 : $user->getID(),

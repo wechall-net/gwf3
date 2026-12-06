@@ -72,9 +72,9 @@ final class WC_Merge
 		merge_table($db_from, $db_to, 'WC_HistorySite');
 
 		// WC_HistoryUser # DEPRECATED
-// 		merge_add_offset($db_from, $db_to, 'WC_HistoryUser', 'userhist_uid', $db_offsets['GWF_User']);
-// 		merge_add_offset($db_from, $db_to, 'WC_HistoryUser', 'userhist_sid', $db_offsets['WC_Site']);
-// 		merge_table($db_from, $db_to, 'WC_HistoryUser');
+		// 		merge_add_offset($db_from, $db_to, 'WC_HistoryUser', 'userhist_uid', $db_offsets['GWF_User']);
+		// 		merge_add_offset($db_from, $db_to, 'WC_HistoryUser', 'userhist_sid', $db_offsets['WC_Site']);
+		// 		merge_table($db_from, $db_to, 'WC_HistoryUser');
 
 		// WC_HistoryUser2
 		merge_add_offset($db_from, $db_to, 'WC_HistoryUser2', 'userhist_uid', $db_offsets['GWF_User']);
@@ -158,21 +158,21 @@ final class WC_Merge
 		$module = GWF_Module::getModule('WeChall');
 
 		// Boards
-// 		if (false === ($result = $table->select('*')))
-// 		{
-// 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-// 			return false;
-// 		}
-// 		while (false !== ($site = $table->fetch($result, GDO::ARRAY_O)))
-// 		{
-// 			$site instanceof WC_Site;
-// 			if (false === GDO::table('GWF_ForumBoard')->select('1', "board_id={$site->getBoardID()}"))
-// 			{
-// 				GWF_Cronjob::notice(sprintf('Site %s has no board!', $site->getClassName()));
-// 				$site->onCreateBoard();
-// 			}
-// 		}
-// 		$table->free($result);
+		// 		if (false === ($result = $table->select('*')))
+		// 		{
+		// 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
+		// 			return false;
+		// 		}
+		// 		while (false !== ($site = $table->fetch($result, GDO::ARRAY_O)))
+		// 		{
+		// 			$site instanceof WC_Site;
+		// 			if (false === GDO::table('GWF_ForumBoard')->select('1', "board_id={$site->getBoardID()}"))
+		// 			{
+		// 				GWF_Cronjob::notice(sprintf('Site %s has no board!', $site->getClassName()));
+		// 				$site->onCreateBoard();
+		// 			}
+		// 		}
+		// 		$table->free($result);
 
 		// Threads
 		if (false === ($result = $table->select('*')))

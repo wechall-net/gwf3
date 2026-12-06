@@ -82,7 +82,7 @@ function wcProfileLastActivity(GWF_User $user, $ipp, $priv=false)
 	$uid = $user->getID();
 	$uh = GDO::table('WC_HistoryUser2');
 	$entries = $uh->selectObjects('*', "userhist_uid=$uid", 'userhist_date DESC', $ipp);
-//	$entries = array_reverse($entries);
+	//	$entries = array_reverse($entries);
 	$back = '';
 	$back .= '<table class="cl">';
 	$href_txt_history = GWF_WEB_ROOT . 'history/for/' . $user->urlencode2('user_name');
@@ -170,14 +170,14 @@ function wcProfileOwnLinks(GWF_User $user, Module_Links $mod_links)
 	$private_query = $linksT->getPrivateQuery($user_browsing);
 	$aff_query = $linksT->getUnaffQuery($user_browsing);
 	$conditions = "($perm_query) AND ($mod_query) AND ($member_query) AND ($private_query) AND ($aff_query)";
-//	$mod_links->onInclude();
-//	$mod_links->onLoadLanguage();
+	//	$mod_links->onInclude();
+	//	$mod_links->onLoadLanguage();
 	$links = $linksT->getTableName();
 	$votes = GDO::table('GWF_VoteScore')->getTableName();
 	$private = GWF_Links::ONLY_PRIVATE;
 	$userid = $user->getID();
 	$query = "SELECT $links.*, $votes.* FROM $links JOIN $votes ON vs_id=link_voteid WHERE link_user=$userid AND $conditions";
-//	var_dump($query);
+	//	var_dump($query);
 	$db = gdo_db();
 	if (false === ($result = $db->queryRead($query))) {
 		return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));

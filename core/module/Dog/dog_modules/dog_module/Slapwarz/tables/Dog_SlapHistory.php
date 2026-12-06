@@ -86,7 +86,7 @@ final class Dog_SlapHistory extends GDO
 
 	private static function slapB($userid, $targetid, $adverb, $dmg_adv, $verb, $dmg_verb, $adjective, $dmg_adj, $item, $dmg_item, $total_damage)
 	{
-//		echo "userid $userid slaps $targetid\n";
+		//		echo "userid $userid slaps $targetid\n";
 
 		if (false === ($adverb = Dog_SlapItem::getOrCreate('adverb', $adverb, $dmg_adv))) {
 			return false;

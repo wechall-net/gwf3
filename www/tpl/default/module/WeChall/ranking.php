@@ -36,7 +36,7 @@ echo GWF_Table::displayHeaders2($headers);
 foreach ($tVars['userdata'] as $user)
 {
 	$user instanceof GWF_User;
-//	var_dump($user->getGDOData());
+	//	var_dump($user->getGDOData());
 	$score = $user->getLevel();
 	if ($score !== $samescore) {
 		$samerank = $rank;

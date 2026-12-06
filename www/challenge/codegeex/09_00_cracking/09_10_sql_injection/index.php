@@ -31,7 +31,7 @@ require "mask1.code";
 
 require 'mask2.code';
 
-	formSolutionbox($chall);
+formSolutionbox($chall);
 
 echo $cgx->getDraftBox();
 

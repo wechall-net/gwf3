@@ -131,7 +131,7 @@ final class Shadowlang
 		{
 			$cll = strtolower($cl);
 			$path = sprintf('%scity/%s/lang/quest/%s/%s', Shadowrun4::getShadowDir(), $quest->getCityName(), $cll, $cll);
-// 			echo "Loading $path\n";
+			// 			echo "Loading $path\n";
 			self::$LANG_QUEST[$cl] = new GWF_LangTrans($path);
 		}
 		return self::$LANG_QUEST[$cl];
@@ -158,7 +158,7 @@ final class Shadowlang
 	 */
 	private static function getLangLocation(SR_Location $location)
 	{
-// 		$locname = $location->getName();
+		// 		$locname = $location->getName();
 		$locname = $location->getLangfileName();
 		if (false === isset(self::$LANG_LOCATION[$locname]))
 		{
@@ -246,13 +246,13 @@ final class Shadowlang
 		if (NULL !== ($mods = $item->getItemModifiersB()))
 		{
 			$mod = '';
-				$format = DOGMOD_Shadowlamb::instance()->langISO($iso, 'fmt_itemmods');
+			$format = DOGMOD_Shadowlamb::instance()->langISO($iso, 'fmt_itemmods');
 			foreach ($mods as $key => $value)
 			{
 				$key = self::$LANG_VARIABLES->langISO($iso, $key);
 				$mod .= sprintf($format, $key, $value);
 			}
-				$of = DOGMOD_Shadowlamb::instance()->langISO($iso, 'of');
+			$of = DOGMOD_Shadowlamb::instance()->langISO($iso, 'of');
 			$back = $back . $of . ltrim($mod, ',; ');
 		}
 

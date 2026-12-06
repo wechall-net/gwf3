@@ -43,11 +43,11 @@ final class WeChall_RankingActive extends GWF_Method
 			list($page, $rank) = $this->getPageForSession($ipp, $user);
 		} else {
 			$page = Common::clamp(intval($page), 1, $nPages);
-// 			$rank = $user === false || $user->isOptionEnabled(0x10000000) ? 1 : $this->calcExactRank($user);
+			// 			$rank = $user === false || $user->isOptionEnabled(0x10000000) ? 1 : $this->calcExactRank($user);
 		}
 
-//		var_dump($page);
-//		var_dump($rank);
+		//		var_dump($page);
+		//		var_dump($rank);
 
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 		$href = GWF_WEB_ROOT . 'ranking_active/page-%PAGE%';
@@ -79,42 +79,42 @@ final class WeChall_RankingActive extends GWF_Method
 		}
 		return array(1,1); # FIX SLOW
 
-// 		$rank = $this->calcExactRank($user);
-// 		$page = GWF_PageMenu::getPageForPos($rank, $ipp);
-// 		return array($page, $rank);
+		// 		$rank = $this->calcExactRank($user);
+		// 		$page = GWF_PageMenu::getPageForPos($rank, $ipp);
+		// 		return array($page, $rank);
 	}
 
-// 	private function calcScore(GWF_User $user)
-// 	{
-// 		$db = gdo_db();
-// 		$regat = GDO::table('WC_RegAt')->getTableName();
-// 		$sites = GDO::table('WC_Site')->getTableName();
-// 		$query = "SELECT SUM(regat_score) AS sum ".
-// 				"FROM $regat R ".
-// 				"JOIN $sites S ON S.site_id = R.regat_sid ".
-// 				"WHERE regat_uid={$user->getID()} AND site_status='up'";
-// 		$result = $db->queryFirst($query);
-// 		return $result['sum'];
-// 	}
+	// 	private function calcScore(GWF_User $user)
+	// 	{
+	// 		$db = gdo_db();
+	// 		$regat = GDO::table('WC_RegAt')->getTableName();
+	// 		$sites = GDO::table('WC_Site')->getTableName();
+	// 		$query = "SELECT SUM(regat_score) AS sum ".
+	// 				"FROM $regat R ".
+	// 				"JOIN $sites S ON S.site_id = R.regat_sid ".
+	// 				"WHERE regat_uid={$user->getID()} AND site_status='up'";
+	// 		$result = $db->queryFirst($query);
+	// 		return $result['sum'];
+	// 	}
 
-// 	private function calcExactRank(GWF_User $user)
-// 	{
-// 		$score = $this->calcScore($user);
+	// 	private function calcExactRank(GWF_User $user)
+	// 	{
+	// 		$score = $this->calcScore($user);
 
-// 		$db = gdo_db();
-// 		$regat = GDO::table('WC_RegAt')->getTableName();
-// 		$sites = GDO::table('WC_Site')->getTableName();
+	// 		$db = gdo_db();
+	// 		$regat = GDO::table('WC_RegAt')->getTableName();
+	// 		$sites = GDO::table('WC_Site')->getTableName();
 
-// 		$query = "SELECT regat_uid, SUM(regat_score) AS sum".
-// 				" FROM $regat AS B".
-// 				" JOIN $sites AS S ON B.regat_sid = S.site_id".
-// 				" WHERE site_status = 'up'".
-// 				" GROUP by regat_uid".
-// 				" HAVING sum>$score".
-// 				"";
-// 		$result = $db->queryRead($query);
-// 		return $db->numRows($result) + 1;
-// 	}
+	// 		$query = "SELECT regat_uid, SUM(regat_score) AS sum".
+	// 				" FROM $regat AS B".
+	// 				" JOIN $sites AS S ON B.regat_sid = S.site_id".
+	// 				" WHERE site_status = 'up'".
+	// 				" GROUP by regat_uid".
+	// 				" HAVING sum>$score".
+	// 				"";
+	// 		$result = $db->queryRead($query);
+	// 		return $db->numRows($result) + 1;
+	// 	}
 
 	/**
 	 * Select Users For Global Ranking.

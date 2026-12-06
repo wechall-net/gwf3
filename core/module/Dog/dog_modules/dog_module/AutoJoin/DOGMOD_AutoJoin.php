@@ -68,7 +68,7 @@ final class DOGMOD_AutoJoin extends Dog_Module
 					return $this->showStatus($channel);
 				}
 
-			# .autojoin 0|1|#channel
+				# .autojoin 0|1|#channel
 			case 1:
 
 				if (Dog_Var::isValid('b', $argv[0]))
@@ -87,7 +87,7 @@ final class DOGMOD_AutoJoin extends Dog_Module
 					return $this->showStatus($channel);
 				}
 
-			# .autojoin #channel 0|1
+				# .autojoin #channel 0|1
 			case 2:
 
 				if (false === ($channel = Dog::getOrLoadChannelByArg($argv[0])))

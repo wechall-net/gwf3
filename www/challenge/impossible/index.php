@@ -42,7 +42,7 @@ function foolsdayRequestChallenge()
 	$primes = foolsdayGetPrimes(rand(9, 11));
 	GWF_Session::set('foolsday_answer', implode('', $primes));
 	GWF_Session::set('foolsday_timestamp', time() + FOOLSDAY_TIMEOUT);
-//	GWF_Session::commit(); # we will die soon.
+	//	GWF_Session::commit(); # we will die soon.
 	$question = '1';
 	foreach ($primes as $prime)
 	{

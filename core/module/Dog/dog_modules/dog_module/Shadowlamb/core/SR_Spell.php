@@ -42,7 +42,7 @@ abstract class SR_Spell
 	{
 		$spellname = substr($filename, 0, -4);
 		$classname = 'Spell_' . $spellname;
-// 		Dog_Log::debug("SR_Spell::includeSpell($classname)");
+		// 		Dog_Log::debug("SR_Spell::includeSpell($classname)");
 		require_once $fullpath;
 		self::$spells[$spellname] = new $classname($spellname);
 	}
@@ -82,7 +82,7 @@ abstract class SR_Spell
 			{
 				$player->msg('1012');
 			}
-// 			$player->message('The target is unknown');
+			// 			$player->message('The target is unknown');
 		}
 
 		return $target;
@@ -144,7 +144,7 @@ abstract class SR_Spell
 			} elseif (!$player->isFighting())
 			{
 				$player->msg('1052', array($this->getName()));
-// 				$player->message(sprintf('The spell %s works in combat only.', $this->getName()));
+				// 				$player->message(sprintf('The spell %s works in combat only.', $this->getName()));
 				return false;
 			} elseif (count($args) === 0) {
 				$members = $player->getEnemyParty()->getMembers();
@@ -156,7 +156,7 @@ abstract class SR_Spell
 				}
 				$member = $members[array_rand($members)];
 				$args[] = $member->getEnum();
-//				$args[] = rand(1, $player->getEnemyParty()->getMemberCount());
+				//				$args[] = rand(1, $player->getEnemyParty()->getMemberCount());
 			}
 		} else
 		{
@@ -186,12 +186,12 @@ abstract class SR_Spell
 			if ($wanted_level < 0)
 			{
 				$player->msg('1053');
-// 				$player->message('You cannot cast a spell with a level smaller than 0.');
+				// 				$player->message('You cannot cast a spell with a level smaller than 0.');
 				return false;
 			} elseif ($wanted_level > $level)
 			{
 				$player->msg('1054', array($this->getName(), $wanted_level, $level));
-// 				$player->message(sprintf('You cannot cast %s level %s because your spell level is only %s.', $this->getName(), $wanted_level, $level));
+				// 				$player->message(sprintf('You cannot cast %s level %s because your spell level is only %s.', $this->getName(), $wanted_level, $level));
 				return false;
 			} else
 			{
@@ -208,7 +208,7 @@ abstract class SR_Spell
 		if (($need > $have) && (false === $this->isPotionMode()))
 		{
 			$player->msg('1055', array($need, $this->getName(), $level, $have));
-// 			$player->message(sprintf('You need %s MP to cast %s, but you only have %s.', $need, $this->getName(), $have));
+			// 			$player->message(sprintf('You need %s MP to cast %s, but you only have %s.', $need, $this->getName(), $have));
 			return false;
 		}
 
@@ -222,14 +222,14 @@ abstract class SR_Spell
 			$busy = Shadowfunc::displayBusy($player->busy($this->getCastTime($level)));
 		}
 
-// 		if ($hits < $target->get('essence'))
-// 		{
-// 			$waste = round($need/2, 1);
-// 			$player->healMP(-$waste);
-// 			$player->msg('1056', array($this->getName(), $waste, $busy));
-// // 			$player->message(sprintf('You failed to cast %s. %s MP wasted.%s', $this->getName(), $waste, $busy));
-// 			return false;
-// 		}
+		// 		if ($hits < $target->get('essence'))
+		// 		{
+		// 			$waste = round($need/2, 1);
+		// 			$player->healMP(-$waste);
+		// 			$player->msg('1056', array($this->getName(), $waste, $busy));
+		// // 			$player->message(sprintf('You failed to cast %s. %s MP wasted.%s', $this->getName(), $waste, $busy));
+		// 			return false;
+		// 		}
 
 		if (false === $this->isPotionMode())
 		{
@@ -265,7 +265,7 @@ abstract class SR_Spell
 
 		echo "Dice Offensive with $dices dices and defense $defense\n";
 		return Shadowfunc::dicePoolB($dices, $defense);
-// 		return Shadowfunc::dicePool($dices, $defense, 4);
+		// 		return Shadowfunc::dicePool($dices, $defense, 4);
 	}
 
 	private function diceDefensive(SR_Player $player, SR_Player $target, $level)
@@ -276,7 +276,7 @@ abstract class SR_Spell
 		$dices += round($int * 5);
 		$dices += round($target->get('essence') * 15);
 
-// 		# To have supportive defense is bad.
+		// 		# To have supportive defense is bad.
 		$es = $target->get('essence');
 		echo "Target has $es essence\n";
 		$defense = 9 - $es * 1.5;
@@ -284,9 +284,9 @@ abstract class SR_Spell
 
 		echo "Dice Defensive with $dices dices and defense $defense\n";
 		return Shadowfunc::dicePoolB($dices, $defense);
-// 		$hits = Shadowfunc::dicePool($dices, $defense, 4);
-// 		return rand($hits/2, $hits);
-// 		return $hits;
+		// 		$hits = Shadowfunc::dicePool($dices, $defense, 4);
+		// 		return rand($hits/2, $hits);
+		// 		return $hits;
 	}
 
 	################
@@ -321,9 +321,9 @@ abstract class SR_Spell
 			# 10 args
 
 			# TODO: this 12 args
-// 			$args[] = $this->getManaCost($player, $level);
-// 			$args[] = $player->getMP();
-// 			$args[] = $player->getMaxMP();
+			// 			$args[] = $this->getManaCost($player, $level);
+			// 			$args[] = $player->getMP();
+			// 			$args[] = $player->getMaxMP();
 
 			# Old spell style 10 args
 			$gain = $this->getManaCost($player, $level);
@@ -356,8 +356,8 @@ abstract class SR_Spell
 		$damage = round($damage, 1);
 		if ($damage <= 0)
 		{
-// 			$append = $append_ep = $player->lang('but no damge');
-// 			$append = $append_ep = ' but caused no damage';
+			// 			$append = $append_ep = $player->lang('but no damge');
+			// 			$append = $append_ep = ' but caused no damage';
 			$hp = $target->getHP();
 			$this->announceADV($player, $target, $level, $key, $damage, $hp, $maxhp, $arg4);
 			return true;
@@ -369,13 +369,13 @@ abstract class SR_Spell
 		$target->dealDamage($damage);
 		if ($target->isDead())
 		{
-// 			$append = $append_ep = ' and kills them with '.$damage.' damage';
+			// 			$append = $append_ep = ' and kills them with '.$damage.' damage';
 
 			$this->announceADV($player, $target, $level, $key, $damage, '0', $maxhp, $arg4);
 
 			# Loot him!
 			$xp = $target->isHuman() ? 0 : $target->getLootXP();
-//			$xp = $target->getLootXP();
+			//			$xp = $target->getLootXP();
 			$ny = round($target->getLootNuyen() / $mc, 1);
 			$pxp = 0;
 			if ($player->isNPC())
@@ -393,7 +393,7 @@ abstract class SR_Spell
 				$member->giveXP($lxp);
 				$member->giveNuyen($ny);
 				$member->msg('5105', array(Shadowfunc::displayNuyen($ny), $lxp));
-// 				$member->message(sprintf('You loot %s Nuyen and %s XP.', $ny, $lxp));
+				// 				$member->message(sprintf('You loot %s Nuyen and %s XP.', $ny, $lxp));
 			}
 
 			$p->givePartyXP($pxp);
@@ -402,9 +402,9 @@ abstract class SR_Spell
 		} else # just some dmg
 		{
 			$hp = $target->getHP();
-// 			$maxhp = $target->getMaxHP();
-// 			$append = " and caused {$damage} damage";
-// 			$append_ep = "{$append} ($hp/$maxhp)HP left.";
+			// 			$maxhp = $target->getMaxHP();
+			// 			$append = " and caused {$damage} damage";
+			// 			$append_ep = "{$append} ($hp/$maxhp)HP left.";
 			$this->announceADV($player, $target, $level, $key, $damage, $hp, $maxhp, $arg4);
 		}
 

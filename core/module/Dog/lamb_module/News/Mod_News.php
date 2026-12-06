@@ -68,7 +68,7 @@ final class DOGMOD_News extends Dog_Module
 		{
 			case '-feed': $out = $this->removeFeed($message); break;
 			case '+feed': $out = $this->addFeed($message); break;
-//			case 'newsp': $out = $this->newsCommand($server, $user, $message, true); break;
+				//			case 'newsp': $out = $this->newsCommand($server, $user, $message, true); break;
 			case 'news': $out = $this->newsCommand($server, $user, $message, $origin); break;
 		}
 		$server->reply($origin, $out);
@@ -257,7 +257,7 @@ final class DOGMOD_News extends Dog_Module
 
 	private function resetTimer(Dog_Server $server)
 	{
-//		Lamb::instance()->addTimer($server, array($this, 'feedTimer'), NULL, 0.5);
+		//		Lamb::instance()->addTimer($server, array($this, 'feedTimer'), NULL, 0.5);
 		Lamb::instance()->addTimer(array($this, 'feedTimer'), 0.5, $server);
 	}
 
@@ -330,7 +330,7 @@ final class DOGMOD_News extends Dog_Module
 		$descr = (string)$xml->description;
 		if ((false === ($item = Dog_News::getByTitle($fid, $title))) &&
 			 (false === ($item = Dog_News::getByURL($this->feed->getID(), (string)$xml->title)))
-			 )
+		)
 		{
 			// New News
 			$item = new Dog_News(array(

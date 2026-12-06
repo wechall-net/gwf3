@@ -54,11 +54,11 @@ function crypto_sub2_encrypt($pt, array $map)
 	for ($i = 0; $i < $len; $i++)
 	{
 		$c = $pt[$i];
-// 		if ($c === ' ') {
-// 			$ct .= ' ';
-// 		} else {
-			$ct .= $map[$c];
-// 		}
+		// 		if ($c === ' ') {
+		// 			$ct .= ' ';
+		// 		} else {
+		$ct .= $map[$c];
+		// 		}
 	}
 	return $ct;
 }

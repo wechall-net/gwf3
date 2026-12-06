@@ -85,7 +85,7 @@ final class TGC_Commands
 			$p->sendCommand('POS', $payload);
 		}, $payload);
 
-// 		player->initialPositionUpdate();
+		// 		player->initialPositionUpdate();
 	}
 
 	public static function cmd_player(TGC_Player $player, $payload, $mid)

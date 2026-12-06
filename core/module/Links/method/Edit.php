@@ -110,7 +110,7 @@ final class Links_Edit extends GWF_Method
 			return $error;
 		}
 
-//		var_dump($_POST);
+		//		var_dump($_POST);
 
 		$this->link->removeTags();
 

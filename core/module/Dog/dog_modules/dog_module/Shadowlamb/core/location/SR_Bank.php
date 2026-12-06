@@ -27,9 +27,9 @@ abstract class SR_Bank extends SR_Location
 			$max_items = 'unlimited';
 		}
 		return $player->lang('hlp_bank', array(Shadowfunc::displayNuyen($this->calcPrice($player)), $player->getBank()->getNumItems(), $max_items));
-// 		$c = Shadowrun4::SR_SHORTCUT;
-// 		$p = Shadowfunc::displayNuyen($this->calcPrice($player));
-// 		return "In a bank you can use {$c}push and {$c}pop to bank items, and {$c}pushy and {$c}popy to store nuyen. Use {$c}view to list or search your banked items. Every transaction costs $p for you.";
+		// 		$c = Shadowrun4::SR_SHORTCUT;
+		// 		$p = Shadowfunc::displayNuyen($this->calcPrice($player));
+		// 		return "In a bank you can use {$c}push and {$c}pop to bank items, and {$c}pushy and {$c}popy to store nuyen. Use {$c}view to list or search your banked items. Every transaction costs $p for you.";
 	}
 
 	public function calcPrice(SR_Player $player)
@@ -52,7 +52,7 @@ abstract class SR_Bank extends SR_Location
 		if ($nuyen < ($price+$sendmoney))
 		{
 			$player->msg('1100', array(Shadowfunc::displayNuyen($price), Shadowfunc::displayNuyen($nuyen-$sendmoney)));
-// 			return sprintf('You can not afford to use the bank. This cost %s and you only have %s to spare.', Shadowfunc::displayNuyen($price), Shadowfunc::displayNuyen($nuyen-$sendmoney));
+			// 			return sprintf('You can not afford to use the bank. This cost %s and you only have %s to spare.', Shadowfunc::displayNuyen($price), Shadowfunc::displayNuyen($nuyen-$sendmoney));
 			return false;
 		}
 
@@ -75,7 +75,7 @@ abstract class SR_Bank extends SR_Location
 
 		# Announce payment
 		return $player->msg('5143', array($price));
-// 		return sprintf('You pay %s nuyen.', $price);
+		// 		return sprintf('You pay %s nuyen.', $price);
 	}
 
 	#############
@@ -124,13 +124,13 @@ abstract class SR_Bank extends SR_Location
 
 		if (false === $this->checkAfford($player))
 		{
-// 			$bot->reply($error);
+			// 			$bot->reply($error);
 			return false;
 		}
 		if (false === ($item = $player->getInvItem($args[0])))
 		{
 			$bot->rply('1029');
-// 			$bot->reply('You don`t have that item in your inventory.');
+			// 			$bot->reply('You don`t have that item in your inventory.');
 			return false;
 		}
 
@@ -152,13 +152,13 @@ abstract class SR_Bank extends SR_Location
 		}
 
 		# Equipped?
-// 		if ($item->isEquipped($player))
-// 		{
-// 			$player->unequip($item);
-// 			$player->removeFromInventory($item);
-// 			$player->putInBank($item);
-// 			$stored = 1;
-// 		}
+		// 		if ($item->isEquipped($player))
+		// 		{
+		// 			$player->unequip($item);
+		// 			$player->removeFromInventory($item);
+		// 			$player->putInBank($item);
+		// 			$stored = 1;
+		// 		}
 
 		# A stackable?
 		if ($item->isItemStackable())
@@ -180,13 +180,13 @@ abstract class SR_Bank extends SR_Location
 				if ($amt < 1)
 				{
 					$bot->rply('1038');
-// 					$bot->reply('Please push a positive amount of items.');
+					// 					$bot->reply('Please push a positive amount of items.');
 					return false;
 				}
 				if ($amt > $have_amt)
 				{
 					$bot->rply('1040', array($item->getItemName()));
-// 					$bot->reply(sprintf('You have not that much %s.', $item->getItemName()));
+					// 					$bot->reply(sprintf('You have not that much %s.', $item->getItemName()));
 					return false;
 				}
 
@@ -212,7 +212,7 @@ abstract class SR_Bank extends SR_Location
 				if ($amt < 1)
 				{
 					$bot->rply('1038');
-// 					$bot->reply('Please push a larger amount than zero.');
+					// 					$bot->reply('Please push a larger amount than zero.');
 					return false;
 				}
 
@@ -220,7 +220,7 @@ abstract class SR_Bank extends SR_Location
 				if (count($items2) < $amt)
 				{
 					$bot->rply('1040', array($item->getItemName()));
-// 					$bot->reply(sprintf('You have not that much %s.', $item->getItemName()));
+					// 					$bot->reply(sprintf('You have not that much %s.', $item->getItemName()));
 					return false;
 				}
 
@@ -249,13 +249,13 @@ abstract class SR_Bank extends SR_Location
 			$stored, $item->displayFullName($player),
 			Shadowfunc::displayWeight($player->get('weight')), Shadowfunc::displayWeight($player->get('max_weight'))
 		));
-// 		$paymsg .= sprintf('put %d of your %s into your bank account. You now carry %s/%s.',
-// 			$stored, $item->getItemName(),
-// 			Shadowfunc::displayWeight($player->get('weight')), Shadowfunc::displayWeight($player->get('max_weight'))
-// 		);
+		// 		$paymsg .= sprintf('put %d of your %s into your bank account. You now carry %s/%s.',
+		// 			$stored, $item->getItemName(),
+		// 			Shadowfunc::displayWeight($player->get('weight')), Shadowfunc::displayWeight($player->get('max_weight'))
+		// 		);
 		# Out
-// 		$bot->reply($paymsg);
-// 		return true;
+		// 		$bot->reply($paymsg);
+		// 		return true;
 	}
 
 	public function on_pushall(SR_Player $player, array $args)
@@ -403,7 +403,7 @@ abstract class SR_Bank extends SR_Location
 		if (false === ($item = $player->getBankItem($args[0])))
 		{
 			$bot->rply('1101');
-// 			$bot->reply('You don`t have that item in your bank.');
+			// 			$bot->reply('You don`t have that item in your bank.');
 			return false;
 		}
 
@@ -415,7 +415,7 @@ abstract class SR_Bank extends SR_Location
 			if (!$player->removeFromBank($item))
 			{
 				$bot->rply('1101');
-// 				$bot->reply('You don`t have that item in your bank.');
+				// 				$bot->reply('You don`t have that item in your bank.');
 				return false;
 			}
 			if (!$player->giveItems(array($item)))
@@ -432,7 +432,7 @@ abstract class SR_Bank extends SR_Location
 			if ($amt <= 0)
 			{
 				$bot->rply('1038');
-// 				$bot->reply('Please pop a positve amount of items.');
+				// 				$bot->reply('Please pop a positve amount of items.');
 				return false;
 			}
 
@@ -448,7 +448,7 @@ abstract class SR_Bank extends SR_Location
 			if ($amt > $have_amt)
 			{
 				$bot->rply('1102', array($item->getItemName()));
-// 				$bot->reply(sprintf('You do not have that much %s in your bank.', $item->getItemName()));
+				// 				$bot->reply(sprintf('You do not have that much %s in your bank.', $item->getItemName()));
 				return false;
 			}
 
@@ -501,7 +501,7 @@ abstract class SR_Bank extends SR_Location
 		}
 
 		$player->modify();
-// 		$player->updateInventory();
+		// 		$player->updateInventory();
 
 		if (false === $this->pay($player))
 		{
@@ -513,15 +513,15 @@ abstract class SR_Bank extends SR_Location
 			Shadowfunc::displayWeight($player->get('weight')), Shadowfunc::displayWeight($player->get('max_weight'))
 		));
 
-// 		if ('' === ($paymsg = $this->pay($player))) {
-// 			$paymsg .= 'You ';
-// 		}
-// 		$paymsg .= sprintf('remove %d %s from your bank account and put it into your inventory. You now carry %s/%s.',
-// 			$collected, $item->getItemName(),
-// 			Shadowfunc::displayWeight($player->get('weight')), Shadowfunc::displayWeight($player->get('max_weight'))
-// 		);
-// 		$bot->reply($paymsg);
-// 		return true;
+		// 		if ('' === ($paymsg = $this->pay($player))) {
+		// 			$paymsg .= 'You ';
+		// 		}
+		// 		$paymsg .= sprintf('remove %d %s from your bank account and put it into your inventory. You now carry %s/%s.',
+		// 			$collected, $item->getItemName(),
+		// 			Shadowfunc::displayWeight($player->get('weight')), Shadowfunc::displayWeight($player->get('max_weight'))
+		// 		);
+		// 		$bot->reply($paymsg);
+		// 		return true;
 	}
 
 	public function on_popall(SR_Player $player, array $args)
@@ -630,7 +630,7 @@ abstract class SR_Bank extends SR_Location
 			$player->displayNuyen(), $player->displayBankNuyen(),
 			Shadowfunc::displayNuyen($this->calcPrice($player))
 		));
-// 		$bot->reply(sprintf('You carry %s. In your bank are %s. Every transaction costs %s', $player->displayNuyen(), $player->displayBankNuyen(), Shadowfunc::displayNuyen($this->calcPrice($player))));
+		// 		$bot->reply(sprintf('You carry %s. In your bank are %s. Every transaction costs %s', $player->displayNuyen(), $player->displayBankNuyen(), Shadowfunc::displayNuyen($this->calcPrice($player))));
 	}
 
 	##################
@@ -648,7 +648,7 @@ abstract class SR_Bank extends SR_Location
 		if (0 >= ($want = round(floatval($args[0]), 2)))
 		{
 			$bot->rply('1062');
-// 			$bot->reply(sprintf('Please push a positive amount of nuyen.'));
+			// 			$bot->reply(sprintf('Please push a positive amount of nuyen.'));
 			return false;
 		}
 
@@ -661,7 +661,7 @@ abstract class SR_Bank extends SR_Location
 		if ($want > $have)
 		{
 			$bot->rply('1103', array(Shadowfunc::displayNuyen($want), $player->displayNuyen()));
-// 			$bot->reply(sprintf('You can not push %s, because you only carry %s.', Shadowfunc::displayNuyen($want), $player->displayNuyen()));
+			// 			$bot->reply(sprintf('You can not push %s, because you only carry %s.', Shadowfunc::displayNuyen($want), $player->displayNuyen()));
 			return false;
 		}
 
@@ -677,9 +677,9 @@ abstract class SR_Bank extends SR_Location
 		return $bot->rply('5147', array(
 			Shadowfunc::displayNuyen($want), Shadowfunc::displayNuyen($have), $player->displayNuyen()
 		));
-// 		$paymsg .= sprintf('push %s into your bank account(now %s) and keep %s in your inventory.', Shadowfunc::displayNuyen($want), Shadowfunc::displayNuyen($have), $player->displayNuyen());
-// 		$bot->reply($paymsg);
-// 		return true;
+		// 		$paymsg .= sprintf('push %s into your bank account(now %s) and keep %s in your inventory.', Shadowfunc::displayNuyen($want), Shadowfunc::displayNuyen($have), $player->displayNuyen());
+		// 		$bot->reply($paymsg);
+		// 		return true;
 	}
 
 	#################
@@ -702,7 +702,7 @@ abstract class SR_Bank extends SR_Location
 		if (0 >= ($want = round(floatval($args[0]), 2)))
 		{
 			$bot->rply('1062');
-// 			$bot->reply(sprintf('Please pop a positive amount of nuyen.'));
+			// 			$bot->reply(sprintf('Please pop a positive amount of nuyen.'));
 			return false;
 		}
 
@@ -710,7 +710,7 @@ abstract class SR_Bank extends SR_Location
 		if ($want > $have)
 		{
 			$bot->rply('1104', array(Shadowfunc::displayNuyen($want), Shadowfunc::displayNuyen($have)));
-// 			$bot->reply(sprintf('You can not pop %s, because you only have %s in your bank account.', Shadowfunc::displayNuyen($want), Shadowfunc::displayNuyen($have)));
+			// 			$bot->reply(sprintf('You can not pop %s, because you only have %s in your bank account.', Shadowfunc::displayNuyen($want), Shadowfunc::displayNuyen($have)));
 			return false;
 		}
 
@@ -726,9 +726,9 @@ abstract class SR_Bank extends SR_Location
 		return $bot->rply('5148', array(
 			Shadowfunc::displayNuyen($want), Shadowfunc::displayNuyen($have), $player->displayNuyen()
 		));
-// 		$paymsg .= sprintf('pop %s from your bank account(%s left) and now carry %s.', Shadowfunc::displayNuyen($want), Shadowfunc::displayNuyen($have), $player->displayNuyen());
-// 		$bot->reply($paymsg);
-// 		return true;
+		// 		$paymsg .= sprintf('pop %s from your bank account(%s left) and now carry %s.', Shadowfunc::displayNuyen($want), Shadowfunc::displayNuyen($have), $player->displayNuyen());
+		// 		$bot->reply($paymsg);
+		// 		return true;
 	}
 }
 ?>

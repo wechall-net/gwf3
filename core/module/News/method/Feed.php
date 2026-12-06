@@ -11,10 +11,10 @@ final class News_Feed extends GWF_Method
 
 	public function execute()
 	{
-//		$iso = Common::getGet('iso', 'en');
-//		if (false === ($lang = GWF_Language::getByISO($iso))) {
-//			$lang = GWF_Language::getEnglish();
-//		}
+		//		$iso = Common::getGet('iso', 'en');
+		//		if (false === ($lang = GWF_Language::getByISO($iso))) {
+		//			$lang = GWF_Language::getEnglish();
+		//		}
 		GWF3::setConfig('store_last_url', false);
 
 		$lang = GWF_Language::getCurrentLanguage();

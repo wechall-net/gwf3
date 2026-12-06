@@ -5,11 +5,11 @@
  */
 final class GWF_Response
 {
-##	INFORMATIONAL = 1xx;
+	##	INFORMATIONAL = 1xx;
 	const _CONTINUE = 100;
 	const SWITCHING_PROTOCOLS = 101;
 	const PROCESSING = 102;
-##	SUCCESS = 2xx;
+	##	SUCCESS = 2xx;
 	const OK = 200;
 	const CREATED = 201;
 	const ACCEPTED = 202;
@@ -20,7 +20,7 @@ final class GWF_Response
 	const MULTI_STATUS = 207;
 	const ALREADY_REPORTED = 208;
 	const IM_USED = 226;
-##	REDIRECTIONS = 3xx;
+	##	REDIRECTIONS = 3xx;
 	const MULTIPLE_CHOICES = 300;
 	const MOVED_PERMANENTLY = 301;
 	const FOUND = 302;
@@ -30,7 +30,7 @@ final class GWF_Response
 	const SWITCH_PROXY = 306;
 	const TEMPORARY_REDIRECT = 307;
 	const PERMANENT_REDIRECT = 308;
-##	CLIENT_ERRORS = 4xx;
+	##	CLIENT_ERRORS = 4xx;
 	const BAD_REQUEST = 400;
 	const UNAUTHORIZED = 401;
 	const PAYMENT_REQUIRED = 402;
@@ -65,7 +65,7 @@ final class GWF_Response
 	const BLOCKED_BY_WINDOWS_PARENTAL_CONTROLS = 450; # Microsoft
 	const UNAVAILABLE_FOR_LEGAL_REASONS = 451;
 	const CLIENT_CLOSED_REQUEST = 499;
-##	SERVER_ERRORS = 5xx;
+	##	SERVER_ERRORS = 5xx;
 	const INTERNAL_SERVER_ERROR = 500;
 	const NOT_IMPLEMENTED = 501;
 	const BAD_GATEWAY = 502;
@@ -226,8 +226,8 @@ final class GWF_Response
 		$module->onInclude();
 		$module->onLoadLanguage(); # TODO: language header
 
-//		# execute method
-//		$content = $module->execute($this->METHOD, $methodname);
+		//		# execute method
+		//		$content = $module->execute($this->METHOD, $methodname);
 
 		# Load method
 		if (false === ($method = $module->getMethod($methodname)))

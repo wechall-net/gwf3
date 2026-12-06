@@ -81,10 +81,10 @@ final class Shadowcmd_quests extends Shadowcmd
 			$open, $done, $declined, $failed, $unknown, $total
 		));
 
-// 		$message = sprintf(
-// 			'Quest stats: %d open, %d accomplished, %d rejected, %d failed, %d unknown from a total of %d.',
-// 			$open, $done, $declined, $failed, $unknown, $total
-// 		);
+		// 		$message = sprintf(
+		// 			'Quest stats: %d open, %d accomplished, %d rejected, %d failed, %d unknown from a total of %d.',
+		// 			$open, $done, $declined, $failed, $unknown, $total
+		// 		);
 
 		$player->message($message);
 	}
@@ -130,7 +130,7 @@ final class Shadowcmd_quests extends Shadowcmd
 		}
 
 		$message = Shadowrun4::lang('5009', array(substr($out, 2)));
-// 		$message = sprintf('Quest stats per city: %s.', substr($out, 2));
+		// 		$message = sprintf('Quest stats per city: %s.', substr($out, 2));
 		$player->message($message);
 	}
 
@@ -157,9 +157,9 @@ final class Shadowcmd_quests extends Shadowcmd
 				$city = self::getCitySection($args[1]);
 			}
 		}
-// 		$page = isset($args[1]) && Common::isNumeric($args[1]) ? ((int)$args[1]) : 1;
+		// 		$page = isset($args[1]) && Common::isNumeric($args[1]) ? ((int)$args[1]) : 1;
 
-// 		$page = isset($args[1]) ? ((int)$args[1]) : 1;
+		// 		$page = isset($args[1]) ? ((int)$args[1]) : 1;
 		$filtered = array();
 		$i = 0;
 		foreach ($quests as $quest)
@@ -222,9 +222,9 @@ final class Shadowcmd_quests extends Shadowcmd
 			$section = Shadowrun4::lang('qu_' . $section);
 
 			return $player->msg('5069', array($section, $page, $nPages, ltrim($message, ',; ')));
-// 			self::reply($player, Shadowrun4::lang('5009', array($section, $page, $nPages, substr($message, 2))));
-// 			$message = sprintf('%s quests, page %d/%d: %s.', $section, $page, $nPages, substr($message, 2));
-// 			self::reply($player, $message);
+			// 			self::reply($player, Shadowrun4::lang('5009', array($section, $page, $nPages, substr($message, 2))));
+			// 			$message = sprintf('%s quests, page %d/%d: %s.', $section, $page, $nPages, substr($message, 2));
+			// 			self::reply($player, $message);
 		}
 	}
 
@@ -234,7 +234,7 @@ final class Shadowcmd_quests extends Shadowcmd
 		if (($id < 1) || ($id > count($quests)))
 		{
 			$player->msg('1010');
-// 			$player->message(sprintf('Unknown quest ID'));
+			// 			$player->message(sprintf('Unknown quest ID'));
 			return false;
 		}
 		return self::onDisplayQuest($player, $quests[$id-1], $id);
@@ -272,13 +272,13 @@ final class Shadowcmd_quests extends Shadowcmd
 		if ($quest->isUnknown($player))
 		{
 			return $player->msg('1010');
-// 			return self::reply($player, 'This quest is unknown to you.');
+			// 			return self::reply($player, 'This quest is unknown to you.');
 		}
 		// questid, city, status, questname, description,
 		$message = Shadowrun4::lang('5011', array(
 			$id, $quest->getCityName(), $quest->getStatusString($player), $quest->getQuestName(), $quest->getQuestDescription()
 		));
-// 		$message = sprintf('%d: %s - %s (%s)', $id, $quest->getQuestName(), $quest->getQuestDescription(), $quest->getStatusString($player));
+		// 		$message = sprintf('%d: %s - %s (%s)', $id, $quest->getQuestName(), $quest->getQuestDescription(), $quest->getStatusString($player));
 		return $player->message($message);
 	}
 

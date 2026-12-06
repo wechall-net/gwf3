@@ -34,7 +34,7 @@ final class GWF_LinksTagMap extends GDO
 
 	public static function getCloud(Module_Links $module)
 	{
-//		$db = gdo_db();
+		//		$db = gdo_db();
 		$back = array();
 
 		if ($module->cfgShowPermitted()) {
@@ -58,21 +58,21 @@ final class GWF_LinksTagMap extends GDO
 
 		$table->free($result);
 
-//		$map = self::table(__CLASS__);#->getTableName();
-//		$tags = self::table('GWF_LinksTag')->getTableName();
-//		$links = self::table('GWF_Links')->getTableName();
+		//		$map = self::table(__CLASS__);#->getTableName();
+		//		$tags = self::table('GWF_LinksTag')->getTableName();
+		//		$links = self::table('GWF_Links')->getTableName();
 
-//		return $map
-//
-//		if (false !== ($result = $db->queryAll("SELECT lt_name, COUNT(*) lt_count, link_score FROM $map LEFT JOIN $tags ON lt_id=ltm_ltid LEFT JOIN $links ON link_id=ltm_lid WHERE $conditions GROUP BY ltm_ltid ORDER BY lt_name ASC ")))
-//		{
-//			foreach ($result as $row)
-//			{
-//				$back[] = new GWF_LinksTag($row);
-//			}
-//		}
+		//		return $map
+		//
+		//		if (false !== ($result = $db->queryAll("SELECT lt_name, COUNT(*) lt_count, link_score FROM $map LEFT JOIN $tags ON lt_id=ltm_ltid LEFT JOIN $links ON link_id=ltm_lid WHERE $conditions GROUP BY ltm_ltid ORDER BY lt_name ASC ")))
+		//		{
+		//			foreach ($result as $row)
+		//			{
+		//				$back[] = new GWF_LinksTag($row);
+		//			}
+		//		}
 
-//		var_dump($back);
+		//		var_dump($back);
 
 		return $back;
 	}

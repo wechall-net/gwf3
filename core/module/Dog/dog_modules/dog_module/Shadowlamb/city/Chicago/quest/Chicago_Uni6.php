@@ -42,9 +42,9 @@ final class Quest_Chicago_Uni6 extends Quest_Delaware_Exams5
 
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
-// 		$need = $this->getNeededAmount();
-// 		$ny = $this->getRewardNuyen();
-// 		$dny = Shadowfunc::displayNuyen($ny);
+		// 		$need = $this->getNeededAmount();
+		// 		$ny = $this->getRewardNuyen();
+		// 		$dny = Shadowfunc::displayNuyen($ny);
 
 		switch ($word)
 		{

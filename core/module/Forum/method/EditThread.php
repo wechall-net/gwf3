@@ -94,7 +94,7 @@ final class Forum_EditThread extends GWF_Method
 		));
 
 		if ($t->getBoardID() !== ($bid = $form->getVar('move'))) {
-//			var_dump($bid);
+			//			var_dump($bid);
 			return $this->onMove($t, GWF_ForumBoard::getBoard($bid));
 		} elseif ($t->getID() !== ($tid = $form->getVar('merge'))) {
 			return $this->onMerge($t, GWF_ForumThread::getThread($tid));
@@ -125,10 +125,10 @@ final class Forum_EditThread extends GWF_Method
 
 	private function onMove(GWF_ForumThread $t, GWF_ForumBoard $b)
 	{
-//		if (false === ($b->isThreadAllowed())) {
-//			$_POST['move'] = $t->getBoardID();
-//			return $this->module->error('err_no_thread_allowed');
-//		}
+		//		if (false === ($b->isThreadAllowed())) {
+		//			$_POST['move'] = $t->getBoardID();
+		//			return $this->module->error('err_no_thread_allowed');
+		//		}
 
 		$pc = $t->getPostCount();
 

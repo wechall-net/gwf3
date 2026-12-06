@@ -199,57 +199,57 @@ class GWF_NaviInstall
 
 			# TODO: only check values here, don't insert
 			if (is_array($pbmodule)) {
-			foreach ($pbmodule as $methodname => $methodlinks)
-			{
-				foreach ($methodlinks as $num => $pbvars)
+				foreach ($pbmodule as $methodname => $methodlinks)
 				{
-					if (false === is_array($pbvars) || false === isset($pbvars['page_url']) || false === isset($pbvars['page_title']))
+					foreach ($methodlinks as $num => $pbvars)
 					{
-						unset($pbmodule[$methodname][$num]);
-						continue; # required entries does not exists
+						if (false === is_array($pbvars) || false === isset($pbvars['page_url']) || false === isset($pbvars['page_title']))
+						{
+							unset($pbmodule[$methodname][$num]);
+							continue; # required entries does not exists
+						}
+
+						# page_id is AUTO INCREMENT
+						unset($pbvars['page_id']);
+
+						# entries that need to exist
+						$overwritable = array(
+							'page_cat' => $catid,
+							'page_views' => '0',
+							'page_meta_desc' => '',
+							'page_options' => GWF_Page::ENABLED
+						);
+						$pbvars = array_merge($overwritable, $pbvars);
+
+						# Insert the GWF_NaviPage
+						if (false === $pagevars->insertAssoc($pbvars))
+						{
+							return GWF_HTML::error('ERR_DATABASE', array(__FILE__, __LINE__));
+						}
+
+						# Get the ID of the inserted GWF_NaviPage # TODO: a more comfortable way?
+						if (false === ($pb = $pagevars->selectFirst('page_id', "page_url='" . $pbvars['page_url'] . "'")))
+						{
+							return GWF_HTML::error('ERR_DATABASE', array(__FILE__, __LINE__));
+						}
+						$pbid = $pb['page_id'];
+
+						$navi = array(
+							//	'navi_id' => $i-1, # AUTO INCREMENT
+							'navi_nid' => $nid, # the GWF_Navigations navis_id (pid of modulenavis)
+							'navi_pbid' => $pbid,
+							'navi_position' => ++$i,
+							'navi_options' => GWF_Navigation::ENABLED,
+						);
+						if (false === $navigation->insertAssoc($navi))
+						{
+							return GWF_HTML::error('ERR_DATABASE', array(__FILE__, __LINE__));
+						}
+
+						# increase the modulecount, a methodlink has been added
+						$modulecount++;
 					}
-
-					# page_id is AUTO INCREMENT
-					unset($pbvars['page_id']);
-
-					# entries that need to exist
-					$overwritable = array(
-						'page_cat' => $catid,
-						'page_views' => '0',
-						'page_meta_desc' => '',
-						'page_options' => GWF_Page::ENABLED
-					);
-					$pbvars = array_merge($overwritable, $pbvars);
-
-					# Insert the GWF_NaviPage
-					if (false === $pagevars->insertAssoc($pbvars))
-					{
-						return GWF_HTML::error('ERR_DATABASE', array(__FILE__, __LINE__));
-					}
-
-					# Get the ID of the inserted GWF_NaviPage # TODO: a more comfortable way?
-					if (false === ($pb = $pagevars->selectFirst('page_id', "page_url='" . $pbvars['page_url'] . "'")))
-					{
-						return GWF_HTML::error('ERR_DATABASE', array(__FILE__, __LINE__));
-					}
-					$pbid = $pb['page_id'];
-
-					$navi = array(
-						//	'navi_id' => $i-1, # AUTO INCREMENT
-						'navi_nid' => $nid, # the GWF_Navigations navis_id (pid of modulenavis)
-						'navi_pbid' => $pbid,
-						'navi_position' => ++$i,
-						'navi_options' => GWF_Navigation::ENABLED,
-					);
-					if (false === $navigation->insertAssoc($navi))
-					{
-						return GWF_HTML::error('ERR_DATABASE', array(__FILE__, __LINE__));
-					}
-
-					# increase the modulecount, a methodlink has been added
-					$modulecount++;
-				}
-			} }
+				} }
 
 			if ($modulecount === 0)
 			{

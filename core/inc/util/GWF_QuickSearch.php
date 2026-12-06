@@ -72,14 +72,14 @@ final class GWF_QuickSearch
 		}
 
 		# Whitelist fields
-// 		foreach ($fields as $field)
-// 		{
-// 			if (false === $gdo->getWhitelistedBy($field))
-// 			{
-// 				GWF_Website::addDefaultOutput(GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__)));
-// 				return false;
-// 			}
-// 		}
+		// 		foreach ($fields as $field)
+		// 		{
+		// 			if (false === $gdo->getWhitelistedBy($field))
+		// 			{
+		// 				GWF_Website::addDefaultOutput(GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__)));
+		// 				return false;
+		// 			}
+		// 		}
 
 		# Concat the Fields, (we are doing a full search anyway)
 		$concat = 'CONCAT(' . implode(', ":", ', $fields) . ')';
@@ -100,7 +100,7 @@ final class GWF_QuickSearch
 					{
 						case self::SEARCH_BRACKET_CLOSE:
 						case self::SEARCH_TERM:
-//							break;
+							//							break;
 						default:
 							$where[] = 'AND';
 						case self::SEARCH_EMPTY:
@@ -116,11 +116,11 @@ final class GWF_QuickSearch
 					break;
 
 				case self::SEARCH_BRACKET_OPEN:
-// 					if ($prev[0] === self::SEARCH_TERM)
-// 					{
-// 						$where[] = 'AND';
-// 					}
-// 					$where[] = $sql;
+					// 					if ($prev[0] === self::SEARCH_TERM)
+					// 					{
+					// 						$where[] = 'AND';
+					// 					}
+					// 					$where[] = $sql;
 					break;
 
 				case self::SEARCH_BRACKET_CLOSE:
@@ -187,13 +187,13 @@ final class GWF_QuickSearch
 				case '(': $bracket += 2;
 				case ')': $bracket -= 1;
 					break;
-	//				if ($cur !== ')' && $cur !== '(')
-//					{
-						if (false !== ($item = self::search_item($cur, $in_quote)))
-						{
-							$back[] = $item;
-						}
-	//				}
+					//				if ($cur !== ')' && $cur !== '(')
+					//					{
+					if (false !== ($item = self::search_item($cur, $in_quote)))
+					{
+						$back[] = $item;
+					}
+					//				}
 					if (false !== ($item = self::search_item($term[$i], $in_quote)))
 					{
 						$back[] = $item;
@@ -238,17 +238,17 @@ final class GWF_QuickSearch
 			case '(':
 				return array(self::SEARCH_BRACKET_OPEN, $txt);
 
-// 			case 'not':
-// 				return array(self::SEARCH_NOT, strtoupper($txt));
+				// 			case 'not':
+				// 				return array(self::SEARCH_NOT, strtoupper($txt));
 
-// 			case 'near':
-// 				return array(self::SEARCH_NEAR, strtoupper($txt));
+				// 			case 'near':
+				// 				return array(self::SEARCH_NEAR, strtoupper($txt));
 
-// 			case 'and':
-// 				return array(self::SEARCH_AND, strtoupper($txt));
+				// 			case 'and':
+				// 				return array(self::SEARCH_AND, strtoupper($txt));
 
-// 			case 'or':
-// 				return array(self::SEARCH_OR, strtoupper($txt));
+				// 			case 'or':
+				// 				return array(self::SEARCH_OR, strtoupper($txt));
 
 			default:
 				return array(self::SEARCH_TERM, $txt);

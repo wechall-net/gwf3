@@ -37,7 +37,7 @@ final class Shadowcmd_fight extends Shadowcmd
 			if (false === ($target = Shadowfunc::getPlayerInLocation($player, $args[0])))
 			{
 				$player->msg('1028', array($args[0]));
-// 				$bot->reply(sprintf('%s is not here.', $args[0]));
+				// 				$bot->reply(sprintf('%s is not here.', $args[0]));
 				return false;
 			}
 			if (false === ($ep = $target->getParty()))
@@ -62,7 +62,7 @@ final class Shadowcmd_fight extends Shadowcmd
 	private static function checkKillProtection(SR_Player $player, SR_Party $ep)
 	{
 		$p = $player->getParty();
-// 		$ep = $p->getEnemyParty();
+		// 		$ep = $p->getEnemyParty();
 
 		if (SR_KillProtect::isKillProtectedRealNPCParty($ep))
 		{
@@ -78,7 +78,7 @@ final class Shadowcmd_fight extends Shadowcmd
 		{
 			$wait = GWF_Time::humanDuration($time-Shadowrun4::getTime());
 			$player->msg('1060', array($wait));
-// 			$player->message(sprintf('You cannot attack this party again. Please wait %s.', $wait));
+			// 			$player->message(sprintf('You cannot attack this party again. Please wait %s.', $wait));
 			return false;
 		}
 

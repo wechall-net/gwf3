@@ -18,7 +18,7 @@ final class Shadowcmd_explore extends Shadowcmd
 		if ($party->getAction() === SR_Party::ACTION_EXPLORE)
 		{
 			$player->msg('1068', array($party->getCity(), $party->displayETA()));
-// 			$bot->reply(sprintf('You are already exploring %s. ETA: %s.', $party->getCity(), $party->displayETA()));
+			// 			$bot->reply(sprintf('You are already exploring %s. ETA: %s.', $party->getCity(), $party->displayETA()));
 			return false;
 		}
 
@@ -28,7 +28,7 @@ final class Shadowcmd_explore extends Shadowcmd
 		$party->pushAction('explore', $cityname, $eta);
 		$party->setContactEta(rand(10,20));
 		$party->ntice('5126', array($cityname, GWF_Time::humanDuration($eta)));
-// 		$party->notice(sprintf('You start to explore %s. ETA: %s', $cityname, GWF_Time::humanDuration($eta)));
+		// 		$party->notice(sprintf('You start to explore %s. ETA: %s', $cityname, GWF_Time::humanDuration($eta)));
 		return true;
 	}
 }

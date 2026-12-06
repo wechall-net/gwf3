@@ -70,7 +70,7 @@ final class Language_EditFiles extends GWF_Method
 				$this->files[] = array($fullpath, $this->isBranched($fullpath), GWF_LangFile::getByPath($fullpath), $iso, $entry);
 			} else
 			{
-//				echo "SKIP ".$fullpath;
+				//				echo "SKIP ".$fullpath;
 			}
 		}
 

@@ -15,7 +15,7 @@ final class Shadowcmd_equip extends Shadowcmd
 		if ($player->isFighting() && $player->isLocked())
 		{
 			$player->msg('1059');
-// 			$player->message('You cannot change your equipment in combat when it\'s locked.');
+			// 			$player->message('You cannot change your equipment in combat when it\'s locked.');
 			return false;
 		}
 
@@ -23,7 +23,7 @@ final class Shadowcmd_equip extends Shadowcmd
 		if (false === ($item = $player->getInvItem($itemname)))
 		{
 			$player->msg('1029');
-// 			$player->message("You don't have that item.");
+			// 			$player->message("You don't have that item.");
 			return false;
 		}
 

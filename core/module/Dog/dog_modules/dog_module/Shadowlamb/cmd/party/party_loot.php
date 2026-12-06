@@ -22,13 +22,13 @@ final class Shadowcmd_party_loot extends Shadowcmd
 				case SR_Party::LOOT_KILL: $type = 'killer'; break;
 			}
 			return $player->msg('5139', array($player->lang('pl_' . $type)));
-// 			return self::reply($player, sprintf("Your party has set it's loot mode to: \X02%s\X02.", $type));
+			// 			return self::reply($player, sprintf("Your party has set it's loot mode to: \X02%s\X02.", $type));
 		}
 
 		if (false === $player->isLeader())
 		{
 			$player->msg('1032');
-// 			return self::reply($player, 'Only the leader can change the party loot settings.');
+			// 			return self::reply($player, 'Only the leader can change the party loot settings.');
 		}
 
 		# Change mode
@@ -39,7 +39,7 @@ final class Shadowcmd_party_loot extends Shadowcmd
 			case 'killer': $bit = SR_Party::LOOT_KILL; break;
 			default:
 				$player->message(Shadowhelp::getHelp($player, 'party_loot'));
-// 				self::reply($player, 'The loot mode is invalid. '.Shadowhelp::getHelp($player, 'party_loot'));
+				// 				self::reply($player, 'The loot mode is invalid. '.Shadowhelp::getHelp($player, 'party_loot'));
 				return false;
 		}
 
@@ -47,7 +47,7 @@ final class Shadowcmd_party_loot extends Shadowcmd
 
 		$party->setLootMode($bit);
 		$party->ntice('5139', array($player->lang('pl_' . $type)));
-// 		$party->notice(sprintf("The party's loot mode has been set to: \X02%s\X02.", $args[0]));
+		// 		$party->notice(sprintf("The party's loot mode has been set to: \X02%s\X02.", $args[0]));
 		return true;
 	}
 }

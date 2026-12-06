@@ -1,8 +1,8 @@
 <?php
 final class GWF_AdminWebSpiders
 {
-//	const SPIDER_FILE = 'spider_msn.dat';
-//	const SPIDER_FILE = 'spider_test.dat';
+	//	const SPIDER_FILE = 'spider_msn.dat';
+	//	const SPIDER_FILE = 'spider_test.dat';
 	const SPIDER_FILE = 'spider.dat';
 
 	public static function installHide(Module_Admin $module, $hide)
@@ -25,9 +25,9 @@ final class GWF_AdminWebSpiders
 
 	public static function install(Module_Admin $module, $dropTables)
 	{
-//		if ($module->cfgRobotUsers() === false) {
-//			return '';
-//		}
+		//		if ($module->cfgRobotUsers() === false) {
+		//			return '';
+		//		}
 
 		$users = GDO::table('GWF_User');
 		$users->deleteWhere("user_name LIKE '[%]'");
@@ -135,16 +135,16 @@ final class GWF_AdminWebSpiders
 				unset($ips[$i]);
 			} else {
 				$ip6 = GWF_IP6::getIP(GWF_IP6::HEX_128, $ip);
-//				var_dump($ip6);
+				//				var_dump($ip6);
 				$ips[$i] = GWF_Numeric::baseConvert($ip6, 16, 10);
 			}
 		}
 
-//		var_dump($ranged); echo '<br/>';
+		//		var_dump($ranged); echo '<br/>';
 
 		$ranged = self::merge_ranges($ranged);
 
-//		var_dump($ranged); echo '<br/>';
+		//		var_dump($ranged); echo '<br/>';
 
 		sort($ips);
 		foreach ($ips as $ip)
@@ -161,12 +161,12 @@ final class GWF_AdminWebSpiders
 		foreach ($ranged as $range)
 		{
 			list($min, $max) = $range;
-//			echo "Insert range $min-$max<br/>";
+			//			echo "Insert range $min-$max<br/>";
 			if (false === GWF_Webspider::insertSpider($uid, self::convertToHex($min), self::convertToHex($max))) {
 				echo GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
 			}
 		}
-//		var_dump($ranged);
+		//		var_dump($ranged);
 	}
 
 	private static function convertToHex($ip)
@@ -185,19 +185,19 @@ final class GWF_AdminWebSpiders
 			# the current item is top of stack
 			$curr = array_pop($ranged);
 			list($ipmin, $ipmax) = $curr;
-//			echo "Checking range $ipmin-$ipmax<br/>";
+			//			echo "Checking range $ipmin-$ipmax<br/>";
 
 			# So now lets see if any of the remaining can merge it...
 			foreach ($ranged as $i => $range2)
 			{
 				list($ipmin2, $ipmax2) = $range2;
-//				echo "..against $ipmin2-$ipmax2<br/>";
+				//				echo "..against $ipmin2-$ipmax2<br/>";
 
 				# this range completely covers the other range
 				if ((bccomp($ipmin, $ipmin2) <= 0) && (bccomp($ipmax, $ipmax2) >= 0))
-//				if ( ($ipmin <= $ipmin2) && ($ipmax >= $ipmax2))
+				//				if ( ($ipmin <= $ipmin2) && ($ipmax >= $ipmax2))
 				{
-//					echo "This Range completely covers<br/>";
+					//					echo "This Range completely covers<br/>";
 					$ranged[$i][0] = $ipmin;
 					$ranged[$i][1] = $ipmax;
 					$curr = false;
@@ -205,18 +205,18 @@ final class GWF_AdminWebSpiders
 				}
 				# The other range completely covers this range
 				elseif ((bccomp($ipmin2, $ipmin) <= 0) && (bccomp($ipmax2, $ipmax) >= 0))
-//				elseif ( ($ipmin2 <= $ipmin) && ($ipmax2 >= $ipmax))
+				//				elseif ( ($ipmin2 <= $ipmin) && ($ipmax2 >= $ipmax))
 				{
-//					echo "Other Range completely covers<br/>";
+					//					echo "Other Range completely covers<br/>";
 					$curr = false;
 					break;
 				}
 
 				# The other range walks from left into this range
 				elseif ((bccomp($ipmin, $ipmin2) <= 0) && (bccomp($ipmax, $ipmin2) >= 0))
-//				elseif ($ipmin <= $ipmin2 && $ipmax >= $ipmin2)
+				//				elseif ($ipmin <= $ipmin2 && $ipmax >= $ipmin2)
 				{
-//					echo "The other range walks in from left<br/>";
+					//					echo "The other range walks in from left<br/>";
 					$ranged[$i][1] = $ipmax;
 					$curr = false;
 					break;
@@ -224,9 +224,9 @@ final class GWF_AdminWebSpiders
 
 				# The other range walks from right into this range
 				elseif ((bccomp($ipmax, $ipmin2) >= 0) && (bccomp($ipmax2, $ipmax) >= 0))
-//				elseif ($ipmax >= $ipmin2 && $ipmax2 >= $ipmax)
+				//				elseif ($ipmax >= $ipmin2 && $ipmax2 >= $ipmax)
 				{
-//					echo "The other range walks in from right<br/>";
+					//					echo "The other range walks in from right<br/>";
 					$ranged[$i][0] = $ipmin;
 					$curr = false;
 					break;
@@ -234,7 +234,7 @@ final class GWF_AdminWebSpiders
 				# This range is consecutive left
 				elseif (bcsub($ipmin, $ipmax2) === '1')
 				{
-//					echo "The other range is consecutive left<br/>";
+					//					echo "The other range is consecutive left<br/>";
 					$ranged[$i][1] = $ipmax;
 					$curr = false;
 					break;
@@ -242,7 +242,7 @@ final class GWF_AdminWebSpiders
 				# This range is consecutive right
 				elseif (bcsub($ipmin2, $ipmax) === '1')
 				{
-//					echo "The other range is consecutive right<br/>";
+					//					echo "The other range is consecutive right<br/>";
 					$ranged[$i][0] = $ipmin;
 					$curr = false;
 					break;
@@ -250,7 +250,7 @@ final class GWF_AdminWebSpiders
 			}
 
 			if ($curr !== false) {
-//				echo "Could not merge range.<br/>";
+				//				echo "Could not merge range.<br/>";
 				$back[] = $curr;
 			}
 		}
@@ -265,15 +265,15 @@ final class GWF_AdminWebSpiders
 			list($ipmin, $ipmax) = $range;
 			if (bcsub($ipmin, $ip) === '1') {
 				$ranged[$i][0] = $ip;
-//				echo "IP is consecutive left.<br/>";
+				//				echo "IP is consecutive left.<br/>";
 				return true;
 			} elseif (bcsub($ip, $ipmax) === '1') {
 				$ranged[$i][1] = $ip;
-//				echo "IP is consecutive right.<br/>";
+				//				echo "IP is consecutive right.<br/>";
 				return true;
 			}
 		}
-//		echo "New range with single IP.<br/>";
+		//		echo "New range with single IP.<br/>";
 		$ranged[] = array($ip, $ip);
 		return true;
 	}
@@ -288,7 +288,7 @@ final class GWF_AdminWebSpiders
 		$count = 3 - substr_count($ip, '.');
 		$ipmin = $ip . str_repeat('.0', $count);
 		$ipmax = $ip . str_repeat('.255', $count);
-//		echo "Crating range from shortcut. $ipmin-$ipmax<br/>";
+		//		echo "Crating range from shortcut. $ipmin-$ipmax<br/>";
 		return array(
 			GWF_Numeric::baseConvert(GWF_IP6::getIP(GWF_IP6::HEX_128, $ipmin), 16, 10),
 			GWF_Numeric::baseConvert(GWF_IP6::getIP(GWF_IP6::HEX_128, $ipmax), 16, 10),

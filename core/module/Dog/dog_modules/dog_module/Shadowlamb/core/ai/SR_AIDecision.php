@@ -65,9 +65,9 @@ final class SR_AIDecision
 	public static function sort($a, $b)
 	{
 		return $a->getPreference() - $b->getPreference();
-//		return ( ($a instanceof SR_AIDecision) && ($b instanceof SR_AIDecision) )
-//			? $a->getPreference() - $b->getPreference()
-//			: -1;
+		//		return ( ($a instanceof SR_AIDecision) && ($b instanceof SR_AIDecision) )
+		//			? $a->getPreference() - $b->getPreference()
+		//			: -1;
 	}
 }
 ?>

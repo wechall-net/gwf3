@@ -11,13 +11,13 @@ final class Item_CybermusclesV3 extends SR_Cyberware
 			'essence' => -2.0,
 			'strength' => '*2.2',
 		);
-// 		return self::mergeModifiers(
-// 			self::multiplyStats($player, array('strength' => '1.2')),
-// 			array(
-// 				'quickness' => 1.5,
-// 				'essence' => -2.0,
-// 			)
-// 		);
+		// 		return self::mergeModifiers(
+		// 			self::multiplyStats($player, array('strength' => '1.2')),
+		// 			array(
+		// 				'quickness' => 1.5,
+		// 				'essence' => -2.0,
+		// 			)
+		// 		);
 	}
 }
 ?>

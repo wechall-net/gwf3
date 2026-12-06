@@ -2,7 +2,7 @@
 final class Quest_Chicago_HotelWoman2 extends SR_Quest
 {
 	public function getQuestName() { return 'Beloveds'; }
-// 	public function getNeededAmount() { return 0; }
+	// 	public function getNeededAmount() { return 0; }
 	public function getQuestDescription() { return sprintf('Rescue Malois from Delaware_Prison.'); }
 	public function getRewardXP() { return 15; }
 	public function getRewardNuyen() { return 1000; }

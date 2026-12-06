@@ -15,13 +15,13 @@ final class GWF_GDText
 
 		if ($maxwidth != NULL)
 		{
-// 			die(''.$maxwidth);
+			// 			die(''.$maxwidth);
 			$maxcharsperline = floor($maxwidth / $fontwidth);
 			$text = wordwrap($text, $maxcharsperline, "\n", 1);
-// 			die($text);
+			// 			die($text);
 		}
 
-// 		die(var_dump($color));
+		// 		die(var_dump($color));
 
 		$lines = explode("\n", $text);
 		$x += $mx;

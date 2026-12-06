@@ -35,8 +35,8 @@ final class Admin_Users extends GWF_Method
 		$users = GDO::table('GWF_User');
 		$this->upp = $this->module->cfgUsersPerPage();
 		$this->nUsers = $users->countRows();
-//		$this->by = $users->getWhitelistedBy(Common::getGet('by'), 'user_regdate');
-//		$this->dir = $users->getWhitelistedDir(Common::getGet('dir'), 'DESC');
+		//		$this->by = $users->getWhitelistedBy(Common::getGet('by'), 'user_regdate');
+		//		$this->dir = $users->getWhitelistedDir(Common::getGet('dir'), 'DESC');
 		$this->orderby = $users->getMultiOrderby(Common::getGet('by'), Common::getGet('dir'));
 		$this->nPages = GWF_PageMenu::getPagecount($this->upp, $this->nUsers);
 		$this->page = Common::clamp((int)Common::getGet('page', 1), 1, $this->nPages);
@@ -46,9 +46,9 @@ final class Admin_Users extends GWF_Method
 
 	private function templateUserTable()
 	{
-//		$href = sprintf('%s/users/by/%s/%s/page-%%PAGE%%', Module_Admin::ADMIN_URL_NAME, $this->by, $this->dir);
+		//		$href = sprintf('%s/users/by/%s/%s/page-%%PAGE%%', Module_Admin::ADMIN_URL_NAME, $this->by, $this->dir);
 		$href = GWF_WEB_ROOT . sprintf('index.php?mo=Admin&me=Users&by=%s&dir=%s&page=%%PAGE%%', urlencode(Common::getGet('by')), urlencode(Common::getGet('dir')));
-//		$href = '';
+		//		$href = '';
 		$tVars = array(
 			'users' => $this->getUsers(),
 			'pagemenu' => GWF_PageMenu::display($this->page, $this->nPages, $href),
@@ -63,7 +63,7 @@ final class Admin_Users extends GWF_Method
 	private function getUsers()
 	{
 		$users = GDO::table('GWF_User');
-//		$by = $this->by.' '.$this->dir;
+		//		$by = $this->by.' '.$this->dir;
 		return $users->selectObjects("*", "", $this->orderby, $this->upp, GWF_PageMenu::getFrom($this->page, $this->upp));
 	}
 

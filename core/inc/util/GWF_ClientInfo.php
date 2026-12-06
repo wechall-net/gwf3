@@ -224,7 +224,7 @@ final class GWF_ClientInfo
 
 	public static function validateImgPath($path)
 	{
-//		return strtolower( str_replace(' ', '', str_replace('/', '', $path)) );
+		//		return strtolower( str_replace(' ', '', str_replace('/', '', $path)) );
 		return str_replace(' ', '', str_replace('/', '', $path));
 	}
 

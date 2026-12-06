@@ -8,7 +8,7 @@ final class GWF_Navigations extends GDO
 	const ENABLED = 0x01;
 	const NONPBSITE = 0x02;
 	const LOCKED = 0x04;
-//	const SUBNAVI = 0x08; // needet / maybe useful for select?
+	//	const SUBNAVI = 0x08; // needet / maybe useful for select?
 
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX . 'navigations'; }
@@ -29,50 +29,50 @@ final class GWF_Navigations extends GDO
 	public function getPID() { return $this->getVar('navis_pid'); }
 	public function getName() { return $this->getVar('navis_name'); }
 	public function getCount() { return $this->getVar('navis_count'); }
-//	private function getGroups()
-//	{
-//		$gids = explode(',', $this->getVar('navi_gid'));
-//		foreach ($gids as $i => $gid) {
-//			if ($gid === '' || $gid === '0')
-//			{
-//				unset($gids[$i]);
-//			}
-//		}
-//		return $gids;
-//	}
+	//	private function getGroups()
+	//	{
+	//		$gids = explode(',', $this->getVar('navi_gid'));
+	//		foreach ($gids as $i => $gid) {
+	//			if ($gid === '' || $gid === '0')
+	//			{
+	//				unset($gids[$i]);
+	//			}
+	//		}
+	//		return $gids;
+	//	}
 
-//	/**
-//	 * If you have navigation in navigation: get the sub Navigation
-//	 * This must be replaced by GWF_Tree
-//	 * @return false|array(GWF_Navigations)
-//	 */
-//	public function getSubNavigations()
-//	{
-//		$id = $this->getID();
-//		$joins = NULL;
-//		if($this->isSubNavi())
-//		{
-//			return self::table(__CLASS__)->selectAll('*', 'navis_pid = '.$id, 'navis_position', $joins, '-1', '-1', GDO::ARRAY_O);
-//		}
-//		return false;
-//	}
+	//	/**
+	//	 * If you have navigation in navigation: get the sub Navigation
+	//	 * This must be replaced by GWF_Tree
+	//	 * @return false|array(GWF_Navigations)
+	//	 */
+	//	public function getSubNavigations()
+	//	{
+	//		$id = $this->getID();
+	//		$joins = NULL;
+	//		if($this->isSubNavi())
+	//		{
+	//			return self::table(__CLASS__)->selectAll('*', 'navis_pid = '.$id, 'navis_position', $joins, '-1', '-1', GDO::ARRAY_O);
+	//		}
+	//		return false;
+	//	}
 
 	public function isEnabled() { return $this->isOptionEnabled(self::ENABLED); }
 	public function isnotPB() { return $this->isOptionEnabled(self::NONPBSITE); }
-//	public function isSubNavi() { return '0' !== $this->getVar('navi_pid'); }
-//	//public function hasSubNavis() { return select count where navi_pid == id }
+	//	public function isSubNavi() { return '0' !== $this->getVar('navi_pid'); }
+	//	//public function hasSubNavis() { return select count where navi_pid == id }
 
 	public function displayName() { return $this->display('navis_name'); } // @deprecated?
-//	public function displayGroups()
-//	{
-//		$groups = '';
-//		foreach($this->getGroups() as $gid)
-//		{
-//			$g = GWF_Group::getByID($gid);
-//			$groups .= $g->display('group_name').' ';
-//		}
-//		return $groups;
-//	}
+	//	public function displayGroups()
+	//	{
+	//		$groups = '';
+	//		foreach($this->getGroups() as $gid)
+	//		{
+	//			$g = GWF_Group::getByID($gid);
+	//			$groups .= $g->display('group_name').' ';
+	//		}
+	//		return $groups;
+	//	}
 
 	public function hrefEdit() { return sprintf(GWF_WEB_ROOT . 'navigation/edit/%s/%s',$this->getID(), $this->displayName()); }
 	public function hrefDelete() { return GWF_WEB_ROOT . 'navigation/admin/delete/' . $this->getID(); }

@@ -106,8 +106,8 @@ final class Profile_Form extends GWF_Method
 			return $errors;
 		}
 
-//		$profile->saveOption(GWF_Profile::SHOW_BIRTHDAY, isset($_POST['showbday']));
-//		$profile->saveOption(GWF_Profile::HIDDEN, isset($_POST['hidden']));
+		//		$profile->saveOption(GWF_Profile::SHOW_BIRTHDAY, isset($_POST['showbday']));
+		//		$profile->saveOption(GWF_Profile::HIDDEN, isset($_POST['hidden']));
 		$profile->saveOption(GWF_Profile::HIDE_COUNTRY, isset($_POST['hidecountry']));
 		$profile->saveOption(GWF_Profile::HIDE_EMAIL, isset($_POST['hidemail']));
 		$profile->saveOption(GWF_Profile::HIDE_GUESTS, isset($_POST['hideguests']));

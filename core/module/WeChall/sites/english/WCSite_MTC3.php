@@ -16,7 +16,7 @@ class WCSite_MTC3 extends WC_Site
 
 		$stats = $data['users'][0];
 		if (
-			   !isset($stats['score'])
+			!isset($stats['score'])
 			|| !isset($stats['rank'])
 			|| !isset($stats['challenges_solved'])
 			|| !isset($stats['maxscore'])

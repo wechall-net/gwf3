@@ -12,7 +12,7 @@ abstract class SR_Cyberdeck extends SR_Usable
 		if (false === ($l = $p->getLocationClass(SR_Party::ACTION_INSIDE)))
 		{
 			$player->msg('hlp_cyberdeck');
-// 			$player->message('This item only works inside locations with computers.');
+			// 			$player->message('This item only works inside locations with computers.');
 			return false;
 		}
 
@@ -22,7 +22,7 @@ abstract class SR_Cyberdeck extends SR_Usable
 		if (count($computers) === 0)
 		{
 			$player->msg('hlp_cyberdeck_targets');
-// 			$bot->reply('You don\'t see any Computers with a Headcomputer interface here.');
+			// 			$bot->reply('You don\'t see any Computers with a Headcomputer interface here.');
 			return false;
 		}
 
@@ -34,17 +34,17 @@ abstract class SR_Cyberdeck extends SR_Usable
 			foreach ($computers as $pc)
 			{
 				$out .= sprintf($format, $i++, $pc);
-// 				$out .= sprintf(", \x02%s\x02-%s", $i++, $pc);
+				// 				$out .= sprintf(", \x02%s\x02-%s", $i++, $pc);
 			}
 			return $bot->rply('5202', array(substr($out, 2)));
-// 			$bot->reply(sprintf('Possible targets: %s.', substr($out, 2)));
-// 			return true;
+			// 			$bot->reply(sprintf('Possible targets: %s.', substr($out, 2)));
+			// 			return true;
 		}
 
 		if (false === ($computer = $this->getComputerTarget($player, $computers, $args[0])))
 		{
 			$bot->rply('1012'); # The target is unknown.
-// 			$bot->reply('The target computer is invalid.');
+			// 			$bot->reply('The target computer is invalid.');
 			return false;
 		}
 
@@ -57,14 +57,14 @@ abstract class SR_Cyberdeck extends SR_Usable
 		if (!$player->hasHeadcomputer())
 		{
 			$bot->rply('1050', array('headcomputer'));
-// 			$bot->reply('You don\'t have a headcomputer.');
+			// 			$bot->reply('You don\'t have a headcomputer.');
 			return false;
 		}
 
 		if ($player->getBase('computers') < 0)
 		{
 			$bot->rply('1025', 'computers');
-// 			$bot->reply('You need to learn the computers skill first.');
+			// 			$bot->reply('You need to learn the computers skill first.');
 			return false;
 		}
 

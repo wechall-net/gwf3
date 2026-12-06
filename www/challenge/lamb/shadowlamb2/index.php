@@ -26,7 +26,7 @@ function shadowlamb2solver(WC_Challenge $chall, $answer)
 		return;
 	}
 
-//	$wechall = Module_WeChall::instance();
+	//	$wechall = Module_WeChall::instance();
 	$code = WC5Lamb_Solution::validateSolution2($answer, GWF_Session::getUserID());
 	switch ($code)
 	{

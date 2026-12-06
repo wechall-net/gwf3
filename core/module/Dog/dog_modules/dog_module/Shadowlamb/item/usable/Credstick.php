@@ -9,8 +9,8 @@ class Item_Credstick extends SR_Usable
 	public function isItemOffensive() { return false; }
 
 	public function getTransactionCost() { return 50; }
-//	public function getTransactionPopPercent() { return 0; }
-//	public function getTransactionPushPercent() { return 5; }
+	//	public function getTransactionPopPercent() { return 0; }
+	//	public function getTransactionPushPercent() { return 5; }
 
 	protected function reply(SR_Player $player, $message)
 	{
@@ -24,7 +24,7 @@ class Item_Credstick extends SR_Usable
 
 	public function onItemUse(SR_Player $player, array $args)
 	{
-//		$cost = $this->getTransactionCost();
+		//		$cost = $this->getTransactionCost();
 
 		# Show balance
 		if (count($args) !== 2)

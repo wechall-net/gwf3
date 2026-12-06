@@ -13,7 +13,7 @@ final class Shadowcmd_shout extends Shadowcmd
 		if ($wait > 0)
 		{
 			$player->msg('1044', array(GWF_Time::humanDuration($wait)));
-// 			$player->message(sprintf('Please wait %s before you shout again.', GWF_Time::humanDuration($wait)));
+			// 			$player->message(sprintf('Please wait %s before you shout again.', GWF_Time::humanDuration($wait)));
 			return false;
 		}
 

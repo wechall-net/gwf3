@@ -3,7 +3,7 @@ final class Seattle_DBarkeeper extends SR_TalkingNPC
 {
 	const TEMP_WORD = 'Seattle_Barkeeper_Run';
 
-// 	public function getName() { return 'The barkeeper'; }
+	// 	public function getName() { return 'The barkeeper'; }
 	public function getName() { return $this->langNPC('name'); }
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
@@ -25,25 +25,25 @@ final class Seattle_DBarkeeper extends SR_TalkingNPC
 				if ($quest->isDone($player))
 				{
 					return $this->rply('thx');
-// 					$msg = 'Thank you again for your help. The party will surely be great!';
+					// 					$msg = 'Thank you again for your help. The party will surely be great!';
 				} elseif ($quest->isInQuest($player))
 				{
 					return true;
-// 					return $this->rply('more');
-// 					$msg = 'Please invite more citizens to our party!';
+					// 					return $this->rply('more');
+					// 					$msg = 'Please invite more citizens to our party!';
 				} elseif (!$player->hasTemp(self::TEMP_WORD))
 				{
 					$this->rply('sr1');
-// 					$this->reply('Haha, a runner... Everybody keeps asking me for jobs. Well... I have a job for you!');
+					// 					$this->reply('Haha, a runner... Everybody keeps asking me for jobs. Well... I have a job for you!');
 					$this->rply('sr2', array($need));
-// 					$this->reply("We have a big party here next weekend, but we need way more guests. Could you please invite {$need} random citizens to the party?");
+					// 					$this->reply("We have a big party here next weekend, but we need way more guests. Could you please invite {$need} random citizens to the party?");
 					$player->giveKnowledge('words', 'invite');
 					$player->setTemp(self::TEMP_WORD, 1);
 					return true;
 				} else
 				{
 					return $this->rply('sr3');
-// 					$msg = 'What do you say, chummer?';
+					// 					$msg = 'What do you say, chummer?';
 				}
 				break;
 
@@ -58,27 +58,27 @@ final class Seattle_DBarkeeper extends SR_TalkingNPC
 				{
 					$this->rply('accept');
 					$quest->accept($player);
-// 					$msg = 'Just use "#say invite" when you meet citizens on the street. Thank you in advance!';
+					// 					$msg = 'Just use "#say invite" when you meet citizens on the street. Thank you in advance!';
 					$player->unsetTemp(self::TEMP_WORD);
 					return true;
 				} else
 				{
 					return $this->rply('yes');
-// 					$msg = 'Yeah, totally!';
+					// 					$msg = 'Yeah, totally!';
 				}
-// 				break;
+				// 				break;
 
 			case 'no':
 				$player->unsetTemp(self::TEMP_WORD);
 				return $this->rply('no');
-// 				$msg = 'Oh, ok.';
-// 				break;
+				// 				$msg = 'Oh, ok.';
+				// 				break;
 
 			default:
 				return $this->rply('default');
 				#$msg = 'Good evening. Welcome to the Deckers.'; break;
 		}
-// 		return $this->reply($msg);
+		// 		return $this->reply($msg);
 	}
 }
 ?>

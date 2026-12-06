@@ -1,9 +1,9 @@
 <?php
 final class Votes_VotePoll extends GWF_Method
 {
-//	public function getHTAccess()
-//	{
-//	}
+	//	public function getHTAccess()
+	//	{
+	//	}
 
 	public function execute()
 	{
@@ -53,9 +53,9 @@ final class Votes_VotePoll extends GWF_Method
 		}
 
 		$count = count($taken);
-//		if ($count === 0) {
-//			return $this->module->error('err_no_options');
-//		}
+		//		if ($count === 0) {
+		//			return $this->module->error('err_no_options');
+		//		}
 
 		if (!$poll->isMultipleChoice() && $count !== 1) {
 			return $this->module->error('err_no_multi');

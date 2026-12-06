@@ -2,10 +2,10 @@
 
 final class Forum_Moderate extends GWF_Method
 {
-//	public function getHTAccess()
-//	{
-//		return '';
-//	}
+	//	public function getHTAccess()
+	//	{
+	//		return '';
+	//	}
 
 	public function execute()
 	{

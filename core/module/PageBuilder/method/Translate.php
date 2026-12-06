@@ -166,10 +166,10 @@ final class PageBuilder_Translate extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
 		}
 
-// 		if (false === GWF_PageGID::updateGIDs($newpage, $gstring))
-// 		{
-// 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
-// 		}
+		// 		if (false === GWF_PageGID::updateGIDs($newpage, $gstring))
+		// 		{
+		// 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
+		// 		}
 
 		if (false === GWF_PageTags::updateTags($newpage, $tags, $form->getVar('lang')))
 		{

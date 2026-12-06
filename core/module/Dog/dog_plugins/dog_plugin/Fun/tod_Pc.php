@@ -31,7 +31,7 @@ $players = array();
 foreach ($chan->getUsers() as $u)
 {
 	$u instanceof Dog_User;
-// 	if (Dog::hasChanPermission($serv, $chan, $user, 'l'))
+	// 	if (Dog::hasChanPermission($serv, $chan, $user, 'l'))
 	{
 		$players[] = $u;
 	}

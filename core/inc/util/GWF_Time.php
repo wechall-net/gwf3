@@ -123,9 +123,9 @@ final class GWF_Time
 
 		switch (strlen($gwf_date))
 		{
-//			case GWF_Date::LEN_NANO: # LOL :)
-//			case GWF_Date::LEN_MICRO:
-//			case GWF_Date::LEN_MILLI:
+			//			case GWF_Date::LEN_NANO: # LOL :)
+			//			case GWF_Date::LEN_MICRO:
+			//			case GWF_Date::LEN_MILLI:
 			case GWF_Date::LEN_SECOND:
 				$replace['s'] = substr($gwf_date, 12, 2);
 			case GWF_Date::LEN_MINUTE:

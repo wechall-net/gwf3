@@ -38,7 +38,7 @@ class Dog_QuitJoin extends GDO
 
 		self::$JOIN[$cid][$uid] = array(GWF_Time::getDateMillis(), microtime(true));
 
-// 		printf("START JOIN [%s][%s] with %s and %s\n", $cid, $uid, GWF_Time::getDateMillis(), microtime(true));
+		// 		printf("START JOIN [%s][%s] with %s and %s\n", $cid, $uid, GWF_Time::getDateMillis(), microtime(true));
 	}
 
 	private static function stopTheWatch(Dog_User $user, Dog_Channel $channel)
@@ -79,7 +79,7 @@ class Dog_QuitJoin extends GDO
 		$dur = $end - $start[1];
 		if ($dur > self::NOTEWORTHY)
 		{
-// 			echo "{$uname} quitjoin time: {$dur}s.\n";
+			// 			echo "{$uname} quitjoin time: {$dur}s.\n";
 			return;
 		}
 

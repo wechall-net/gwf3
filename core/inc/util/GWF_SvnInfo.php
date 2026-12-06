@@ -84,7 +84,7 @@ class GWF_SvnInfo {
 		$schema = $urlinfo['scheme'];
 		if ($schema == 'https' && empty($port)) {
 			$port = 443; } elseif (empty($port)) {
-			$port = 80; }
+				$port = 80; }
 
 		if ($schema == 'https') {
 			$host = "ssl://" . $host; }
@@ -107,7 +107,7 @@ class GWF_SvnInfo {
 
 		// HTTP auth?
 		if ($this->_reposUsername) {
-		$request[] = sprintf('Authorization: Basic %s', base64_encode($this->_reposUsername . ':' . $this->_reposPassword));
+			$request[] = sprintf('Authorization: Basic %s', base64_encode($this->_reposUsername . ':' . $this->_reposPassword));
 		}
 
 		$succ = fwrite($fp, implode("\r\n", $request) . "\r\n\r\n" . $this->_RequestData);

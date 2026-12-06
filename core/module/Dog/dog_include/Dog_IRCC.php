@@ -40,12 +40,12 @@ final class Dog_IRCC implements Dog_IRC
 		$url = $server->getURL();
 
 		if (false === ($socket = @stream_socket_client(
-				$url,
-				$errno,
-				$errstr,
-				$server->getTimeout(),
-				STREAM_CLIENT_CONNECT,
-				$this->context)))
+			$url,
+			$errno,
+			$errstr,
+			$server->getTimeout(),
+			STREAM_CLIENT_CONNECT,
+			$this->context)))
 		{
 			Dog_Log::error("Dog_IRC::connect() ERROR: stream_socket_client(): URL={$url} CONNECT_TIMEOUT=" . $server->getTimeout());
 			return Dog_Log::error(sprintf('Dog_IRC::connect() $errno=%d; $errstr=%s', $errno, $errstr));
@@ -83,7 +83,7 @@ final class Dog_IRCC implements Dog_IRC
 	public function disconnect($message)
 	{
 		$this->send('QUIT :' . $message);
-//		$this->hard_disconnect();
+		//		$this->hard_disconnect();
 	}
 
 	public function alive()
@@ -129,7 +129,7 @@ final class Dog_IRCC implements Dog_IRC
 
 	public function send($message)
 	{
-// 		$message = str_replace(array("\r", "\n"), '', trim($message));
+		// 		$message = str_replace(array("\r", "\n"), '', trim($message));
 		$message = str_replace(array("\r", "\n"), '', $message);
 		Dog_Log::server($this->server, new Dog_IRCMsg($message, $this->server->getNick()->getNick()));
 		if (!is_resource($this->socket) || @fwrite($this->socket, "$message\r\n") === false)

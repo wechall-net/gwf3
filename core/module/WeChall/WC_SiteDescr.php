@@ -62,16 +62,16 @@ final class WC_SiteDescr extends GDO
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-//		$sites = GWF_TABLE_PREFIX.'wc_site';
-//		$descr = GWF_TABLE_PREFIX.'wc_site_descr';
-//		$db = gdo_db();
-//
-//		$query = "SELECT site_desc_lid, site_desc_txt FROM $sites JOIN $descr ON site_desc_sid=site_id WHERE site_desc_sid=$siteid AND (site_desc_lid=$browser_lid OR site_desc_lid=site_descr_lid)";
-//
-//		if (false === ($result = $db->queryAll($query, false))) {
-//			return '';
-//		}
-//
+		//		$sites = GWF_TABLE_PREFIX.'wc_site';
+		//		$descr = GWF_TABLE_PREFIX.'wc_site_descr';
+		//		$db = gdo_db();
+		//
+		//		$query = "SELECT site_desc_lid, site_desc_txt FROM $sites JOIN $descr ON site_desc_sid=site_id WHERE site_desc_sid=$siteid AND (site_desc_lid=$browser_lid OR site_desc_lid=site_descr_lid)";
+		//
+		//		if (false === ($result = $db->queryAll($query, false))) {
+		//			return '';
+		//		}
+		//
 		if (count($result) === 2)
 		{
 			if ($result[0][0] === $browser_lid)

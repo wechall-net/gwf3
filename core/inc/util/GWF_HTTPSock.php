@@ -83,7 +83,7 @@ class GWF_HTTPSock {
 			}
 		}
 
-	return true;
+		return true;
 	}
 
 	private function _getResponse($method, $path, $additional_headers=null) {
@@ -162,7 +162,7 @@ class GWF_HTTPSock {
 			$this->setCookies($header['cookies'], true);
 		}
 
-	return $body;
+		return $body;
 	}
 
 	private function _getHeader() {
@@ -196,7 +196,7 @@ class GWF_HTTPSock {
 			$content_length = 0;
 		}
 
-	return array($header, $content_length);
+		return array($header, $content_length);
 	}
 
 	private function _getBody($content_length, $chunked) {

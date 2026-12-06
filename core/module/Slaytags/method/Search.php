@@ -72,7 +72,7 @@ final class Slaytags_Search extends GWF_Method
 			return GWF_HTML::err('ERR_SEARCH_TERM') . $this->templateSearch();
 		}
 		$term2 = GDO::escape($term);
-//		$term2 = str_replace(array('%', '_'), array('\\%', '\\_'), $term);
+		//		$term2 = str_replace(array('%', '_'), array('\\%', '\\_'), $term);
 		$term3 = '1';
 		if ('0' !== ($tag = $form->getVar('searchtag')))
 		{

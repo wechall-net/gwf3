@@ -42,10 +42,10 @@ abstract class Dog_Conf extends GDO
 			$this->setCache($id, $key, $value);
 		}
 
-// 		if (!in_array($key, array('throttle')))
-// 		{
-// 			echo $this->getClassName()." GET ID=$id key=$key def=$default value=$value\n";
-// 		}
+		// 		if (!in_array($key, array('throttle')))
+		// 		{
+		// 			echo $this->getClassName()." GET ID=$id key=$key def=$default value=$value\n";
+		// 		}
 
 		return $value;
 	}

@@ -11,14 +11,14 @@ final class Shadowcmd_request_leader extends Shadowcmd
 		{
 			$player->msg('1033');
 			return false;
-// 			return $player->message('Your party needs to be idle to request a new leader.');
+			// 			return $player->message('Your party needs to be idle to request a new leader.');
 		}
 
 		if ($player->isLeader())
 		{
 			$player->msg('1095');
 			return false;
-// 			return $bot->reply('You are already leader of your party.');
+			// 			return $bot->reply('You are already leader of your party.');
 		}
 
 		$party = $player->getParty();
@@ -30,14 +30,14 @@ final class Shadowcmd_request_leader extends Shadowcmd
 		{
 			$player->msg('1096');
 			return false;
-// 			return $bot->reply('Your leader does not allow to takeover the leadership.');
+			// 			return $bot->reply('Your leader does not allow to takeover the leadership.');
 		}
 
 		if ($wait > 0)
 		{
 			$player->msg('1097', array(GWF_Time::humanDuration($wait)));
 			return false;
-// 			return $bot->reply(sprintf('Please wait %s and try again.', GWF_Time::humanDuration($wait)));
+			// 			return $bot->reply(sprintf('Please wait %s and try again.', GWF_Time::humanDuration($wait)));
 		}
 
 		if (false === $party->setLeader($player))
@@ -46,7 +46,7 @@ final class Shadowcmd_request_leader extends Shadowcmd
 		}
 
 		return $party->ntice('5138', array($player->getName()));
-// 		return $party->notice(sprintf('%s is the new party leader.', $player->getName()));
+		// 		return $party->notice(sprintf('%s is the new party leader.', $player->getName()));
 	}
 }
 ?>

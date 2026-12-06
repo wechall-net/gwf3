@@ -14,14 +14,14 @@ $name = $item->getItemName();
 		{
 			echo sprintf('<tr><td>%s</td><td>%s</td></tr>', $k, $v);
 		}
-		if (NULL !== ($mods = $item->getItemModifiersB()))
-		{
-			foreach ($mods as $k => $v)
-			{
-				echo sprintf('<tr><td>%s</td><td>%s</td></tr>', $k, $v);
-			}
-		}
-		?>
+if (NULL !== ($mods = $item->getItemModifiersB()))
+{
+	foreach ($mods as $k => $v)
+	{
+		echo sprintf('<tr><td>%s</td><td>%s</td></tr>', $k, $v);
+	}
+}
+?>
 	</table>
 
 
@@ -38,7 +38,7 @@ $name = $item->getItemName();
 			echo Module_Lamb::sellButton($item, $player);
 		}
 	}
-	echo Module_Lamb::useButton($item, $player);
-	?>
+echo Module_Lamb::useButton($item, $player);
+?>
 	
 </div>

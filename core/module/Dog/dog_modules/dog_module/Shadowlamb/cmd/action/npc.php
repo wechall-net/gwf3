@@ -18,21 +18,21 @@ final class Shadowcmd_npc extends Shadowcmd_gmd
 		if (false === ($remote = $party->getMemberByArg(array_shift($args))))
 		{
 			$player->msg('1064');
-// 			$player->message('This player is not in your party.');
+			// 			$player->message('This player is not in your party.');
 			return false;
 		}
 
 		if ($remote->isHuman())
 		{
 			$player->msg('1065');
-// 			$player->message('You can only remote control NPC.');
+			// 			$player->message('You can only remote control NPC.');
 			return false;
 		}
 
 		if (!in_array($args[0], self::$WHITELIST, true))
 		{
 			$player->msg('1066', array(implode(', ', self::$WHITELIST)));
-// 			$player->message(sprintf('Only the following remote commands are allowed: %s.', implode(', ', self::$WHITELIST)));
+			// 			$player->message(sprintf('Only the following remote commands are allowed: %s.', implode(', ', self::$WHITELIST)));
 			return false;
 		}
 

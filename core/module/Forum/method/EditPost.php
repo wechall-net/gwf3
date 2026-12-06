@@ -104,7 +104,7 @@ final class Forum_EditPost extends GWF_Method
 
 		$errors = $form->validate($this->module);
 
-//		$user = GWF_Session::getUser();
+		//		$user = GWF_Session::getUser();
 		$user = $this->post->getUser(true);
 		$title = $form->getVar('title');
 		$message = $form->getVar('message');

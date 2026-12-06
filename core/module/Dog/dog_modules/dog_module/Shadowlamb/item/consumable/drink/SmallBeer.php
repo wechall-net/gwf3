@@ -6,7 +6,7 @@ final class Item_SmallBeer extends SR_Drink
 	public function getItemWeight() { return 375; }
 	public function getItemPrice() { return 1.95; }
 	public function getItemDescription() { return '0.33 litres of Unz-Beer - 3.37% alc.'; }
-//	public function isItemSellable() { return false; }
+	//	public function isItemSellable() { return false; }
 	public function onConsume(SR_Player $player)
 	{
 		$m = array('alc'=>0.1);

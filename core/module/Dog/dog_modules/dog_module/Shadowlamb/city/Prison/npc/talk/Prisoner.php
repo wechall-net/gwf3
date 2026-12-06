@@ -27,7 +27,7 @@ final class Prison_Prisoner extends SR_TalkingNPC
 			case 'negotiation': return $this->reply("One of the many lessons that one learns in prison is, that things are what they are and will be what they will be.");
 			case 'hello': return $this->reply("Free and civilized societies do not hold prisoners incommunicado.");
 
-			# DEFAULT PHRASE PLS! ;)
+				# DEFAULT PHRASE PLS! ;)
 			default:
 				return $this->reply("NOT IMPLEMENTED");
 		}

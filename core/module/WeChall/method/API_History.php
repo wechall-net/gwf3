@@ -14,13 +14,13 @@ final class WeChall_API_History extends GWF_Method
 	private $limit = 20;
 	private $time = false;
 
-//	public function getHTAccess()
-//	{
-//		return
-////			'^api/history/([^/]+)$ index.php?mo=WeChall&me=API_History&username=$1&no_session=true'.PHP_EOL.
-////			'^api/history/([^/]+)/([^/]+)$ index.php?mo=WeChall&me=API_History&username=$1&sitename=$2&no_session=true'.PHP_EOL.
-////			'^api/history$ index.php?mo=WeChall&me=API_History&no_session=true'.PHP_EOL;
-//	}
+	//	public function getHTAccess()
+	//	{
+	//		return
+	////			'^api/history/([^/]+)$ index.php?mo=WeChall&me=API_History&username=$1&no_session=true'.PHP_EOL.
+	////			'^api/history/([^/]+)/([^/]+)$ index.php?mo=WeChall&me=API_History&username=$1&sitename=$2&no_session=true'.PHP_EOL.
+	////			'^api/history$ index.php?mo=WeChall&me=API_History&no_session=true'.PHP_EOL;
+	//	}
 
 	public function execute()
 	{
@@ -81,14 +81,14 @@ final class WeChall_API_History extends GWF_Method
 		}
 		$this->limit = Common::clamp(Common::getGet('limit', self::DEFAULT_LIMIT), 1, $max_limit);
 
-//		if (!isset($no_block))
-//		{
-//			require_once 'core/module/WeChall/WC_API_Block.php';
-//			if (WC_API_Block::isBlocked())
-//			{
-//				return $this->module->error('err_api_block');
-//			}
-//		}
+		//		if (!isset($no_block))
+		//		{
+		//			require_once 'core/module/WeChall/WC_API_Block.php';
+		//			if (WC_API_Block::isBlocked())
+		//			{
+		//				return $this->module->error('err_api_block');
+		//			}
+		//		}
 
 		return false;
 	}
@@ -109,7 +109,7 @@ final class WeChall_API_History extends GWF_Method
 			$conditions[] = "userhist_date>=$this->time";
 		}
 
-//		var_dump($conditions);
+		//		var_dump($conditions);
 
 		$conditions = implode(' AND ', $conditions);
 		$users = GWF_TABLE_PREFIX . 'user';
@@ -152,10 +152,10 @@ final class WeChall_API_History extends GWF_Method
 		$priv_hist = ($entry[12] & 0x01) === 0x01;
 		$hide_uname = ($entry[13] & 0x01) === 0x01;
 		$unknown = GWF_HTML::lang('unknown');
-//		'EventDatestamp::EventType::<br/>'.
-//		'WeChallUsername::Sitename::<br/>'.
-//		'OnSiteName::OnSiteRank::OnSiteScore::MaxOnSiteScore::OnSitePercent::GainOnsitePercent::<br/>'.
-//		'Totalscore::GainTotalscore<br/>'.
+		//		'EventDatestamp::EventType::<br/>'.
+		//		'WeChallUsername::Sitename::<br/>'.
+		//		'OnSiteName::OnSiteRank::OnSiteScore::MaxOnSiteScore::OnSitePercent::GainOnsitePercent::<br/>'.
+		//		'Totalscore::GainTotalscore<br/>'.
 		return
 			($priv_hist ? $unknown : GWF_Time::getDate(GWF_Date::LEN_SECOND, $entry[0])) . '::' .
 			$entry[1] . '::' .

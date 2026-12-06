@@ -136,10 +136,10 @@ final class PM_Trashcan extends GWF_Method
 		if (false === ($result = $pms->deleteWhere("pm_owner=$uid AND pm_options&$del"))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-//		$total = $pms->countRows("(pm_options&$todel AND pm_to=$uid) OR (pm_options&$fromdel AND pm_from=$uid)");
-//		if (false === ($pms->deleteWhere("(pm_options&$bothdel=$bothdel) AND (pm_to=$uid OR pm_from=$uid)"))) {
-//			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
-//		}
+		//		$total = $pms->countRows("(pm_options&$todel AND pm_to=$uid) OR (pm_options&$fromdel AND pm_from=$uid)");
+		//		if (false === ($pms->deleteWhere("(pm_options&$bothdel=$bothdel) AND (pm_to=$uid OR pm_from=$uid)"))) {
+		//			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
+		//		}
 		$deleted = $pms->affectedRows($result);
 		return $this->module->message('msg_empty', array($deleted, $deleted, $deleted-$deleted));
 	}

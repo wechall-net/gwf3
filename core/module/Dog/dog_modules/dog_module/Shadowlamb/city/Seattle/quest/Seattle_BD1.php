@@ -5,8 +5,8 @@ final class Quest_Seattle_BD1 extends SR_Quest
 	const NEED_BROAD = 4;
 	const NEED_SHORT = 5;
 
-// 	public function getQuestName() { return 'PoorSmith1'; }
-// 	public function getQuestDescription() { list($hl,$nl,$hb,$nb,$hs,$ns)=$this->getBDQuestData(); return sprintf('Bring %s/%s LongSword, %s/%s BroadSword, %s/%s ShortSword to the Seattle Blacksmith.', $hl,$nl,$hb,$nb,$hs,$ns); }
+	// 	public function getQuestName() { return 'PoorSmith1'; }
+	// 	public function getQuestDescription() { list($hl,$nl,$hb,$nb,$hs,$ns)=$this->getBDQuestData(); return sprintf('Bring %s/%s LongSword, %s/%s BroadSword, %s/%s ShortSword to the Seattle Blacksmith.', $hl,$nl,$hb,$nb,$hs,$ns); }
 	public function getQuestDescription()
 	{
 		list($hl,$nl,$hb,$nb,$hs,$ns) = $this->getBDQuestData();
@@ -32,15 +32,15 @@ final class Quest_Seattle_BD1 extends SR_Quest
 		if (($hl >= $nl) && ($hb >= $nb) && ($hs >= $ns))
 		{
 			$npc->reply($this->lang('thanks1'));
-// 			$npc->reply('Thank you so much, now I can carry on with my business.');
+			// 			$npc->reply('Thank you so much, now I can carry on with my business.');
 			$this->onSolve($player);
 			$npc->reply($this->lang('thanks2'));
-// 			$npc->reply('Here, I have saved these items from being plundered.');
+			// 			$npc->reply('Here, I have saved these items from being plundered.');
 			$player->giveItems($this->getReward($player), $npc->getName());
 		} else
 		{
 			$npc->reply($this->lang('more', array(($nl-$hl), ($nb-$hb), ($ns-$hs))));
-// 			$npc->reply(sprintf('Please bring me also %s LongSword, %s BroadSword and %s ShortSword.', ($nl-$hl), ($nb-$hb), ($ns-$hs)));
+			// 			$npc->reply(sprintf('Please bring me also %s LongSword, %s BroadSword and %s ShortSword.', ($nl-$hl), ($nb-$hb), ($ns-$hs)));
 		}
 
 		return true;
@@ -52,25 +52,25 @@ final class Quest_Seattle_BD1 extends SR_Quest
 		{
 			case 'confirm':
 				$npc->reply($this->lang($word));
-// 				$npc->reply('Could you please help me?');
+				// 				$npc->reply('Could you please help me?');
 				break;
 			case 'shadowrun':
 				$npc->reply($this->lang('shadowrun1'));
-// 				$npc->reply('I have been robbed by a horde of AngryElves and Orks. Again. There is not much left.');
-//				sleep(2);
+				// 				$npc->reply('I have been robbed by a horde of AngryElves and Orks. Again. There is not much left.');
+				//				sleep(2);
 				$npc->reply($this->lang('shadowrun2'));
-// 				$npc->reply('If you could only organize me some unstatted swords to get back in business, I could only spare a few rare items, though.');
+				// 				$npc->reply('If you could only organize me some unstatted swords to get back in business, I could only spare a few rare items, though.');
 				$npc->reply($this->lang('shadowrun3', array($npc->getName())));
-// 				$player->message($npc->getName().' looks at you questioning.');
+				// 				$player->message($npc->getName().' looks at you questioning.');
 
 				break;
 			case 'yes':
 				$npc->reply($this->lang($word, array(self::NEED_LONG, self::NEED_BROAD, self::NEED_SHORT)));
-// 				$npc->reply(sprintf('Please bring me %s LongSword, %s BroadSword and %s ShortSword.', self::NEED_LONG, self::NEED_BROAD, self::NEED_SHORT));
+				// 				$npc->reply(sprintf('Please bring me %s LongSword, %s BroadSword and %s ShortSword.', self::NEED_LONG, self::NEED_BROAD, self::NEED_SHORT));
 				break;
 			case 'no':
 				$npc->reply($this->lang($word));
-// 				$npc->reply('Feel free to trade then.');
+				// 				$npc->reply('Feel free to trade then.');
 				break;
 		}
 		return true;

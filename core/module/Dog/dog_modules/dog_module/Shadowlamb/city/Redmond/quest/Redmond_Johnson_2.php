@@ -1,8 +1,8 @@
 <?php
 final class Quest_Redmond_Johnson_2 extends SR_Quest
 {
-// 	public function getQuestName() { return 'BikersOutfit'; }
-// 	public function getQuestDescription() { return 'Bring a BikerJacket and a BikerHelmet to Mr.Johnson in the Redmond\'s Trolls\' Inn.'; }
+	// 	public function getQuestName() { return 'BikersOutfit'; }
+	// 	public function getQuestDescription() { return 'Bring a BikerJacket and a BikerHelmet to Mr.Johnson in the Redmond\'s Trolls\' Inn.'; }
 
 	public function getRewardXP() { return 5; }
 	public function getRewardNuyen() { return 650; }
@@ -30,15 +30,15 @@ final class Quest_Redmond_Johnson_2 extends SR_Quest
 		} elseif (isset($data['J']))
 		{
 			$npc->reply($this->lang('missH'));
-// 			$npc->reply('Now only the BikerHelmet is missing. Please bring it to me, too');
+			// 			$npc->reply('Now only the BikerHelmet is missing. Please bring it to me, too');
 		} elseif (isset($data['H']))
 		{
 			$npc->reply($this->lang('missJ'));
-// 			$npc->reply('Now only the BikerJacket is missing. Please bring it to me, too');
+			// 			$npc->reply('Now only the BikerJacket is missing. Please bring it to me, too');
 		} else
 		{
 			$npc->reply($this->lang('missB'));
-// 			$npc->reply('I need a BikerJacket and a BikerHelmet. Please bring me those items.');
+			// 			$npc->reply('I need a BikerJacket and a BikerHelmet. Please bring me those items.');
 		}
 		return true;
 	}
@@ -46,9 +46,9 @@ final class Quest_Redmond_Johnson_2 extends SR_Quest
 	public function onQuestSolve(SR_Player $player)
 	{
 		return $player->message($this->lang('reward', array($this->displayRewardNuyen(), $this->getRewardXP())));
-// 		$player->message(sprintf('Mr.Johnson hands you the payment: %s and %d XP.', Shadowfunc::displayNuyen($ny), $xp));
-// 		$player->giveNuyen($ny);
-// 		$player->giveXP($xp);
+		// 		$player->message(sprintf('Mr.Johnson hands you the payment: %s and %d XP.', Shadowfunc::displayNuyen($ny), $xp));
+		// 		$player->giveNuyen($ny);
+		// 		$player->giveXP($xp);
 	}
 }
 ?>

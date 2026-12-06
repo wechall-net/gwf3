@@ -11,14 +11,14 @@ abstract class SR_Grenade extends SR_Usable
 		if (!$player->getParty()->isFighting())
 		{
 			$player->msg('1157');
-// 			$player->message('This item works only in combat.');
+			// 			$player->message('This item works only in combat.');
 			return false;
 		}
 
 		if ((count($args) === 0) || (false === ($target = $this->getOffensiveTarget($player, $args[0]))))
 		{
 			$player->msg('1012');
-// 			$player->message('You need a valid target to throw a '.$this->getName().'. Try 1,2,..,N to enumerate enemies.');
+			// 			$player->message('You need a valid target to throw a '.$this->getName().'. Try 1,2,..,N to enumerate enemies.');
 			return false;
 		}
 		$this->announceUsage($player, $target);
@@ -57,7 +57,7 @@ abstract class SR_Grenade extends SR_Usable
 		$g_x = $coords[$target->getID()][0] + Shadowfunc::diceFloat(-$inaccuracy, +$inaccuracy);
 		$g_y = $coords[$target->getID()][1] + Shadowfunc::diceFloat(-$inaccuracy, +$inaccuracy);
 
-// 		echo sprintf("Grenade has coords %.02f / %.02f\n", $g_x, $g_y);
+		// 		echo sprintf("Grenade has coords %.02f / %.02f\n", $g_x, $g_y);
 
 		$back = array();
 		foreach ($coords as $uid => $data)
@@ -66,7 +66,7 @@ abstract class SR_Grenade extends SR_Usable
 			$d = Shadowfunc::calcDistanceB($g_x, $g_y, $p_x, $p_y);
 			$p = Shadowrun4::getPlayerByPID($uid);
 			$back[] = array($uid, $d);
-// 			echo sprintf("%s has coords %.02f / %.02f (distance: %.02f)\n", $p->getName(), $p_x, $p_y, $d);
+			// 			echo sprintf("%s has coords %.02f / %.02f (distance: %.02f)\n", $p->getName(), $p_x, $p_y, $d);
 		}
 		return $back;
 	}

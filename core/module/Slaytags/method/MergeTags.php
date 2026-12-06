@@ -70,7 +70,7 @@ final class Slaytags_MergeTags extends GWF_Method
 			$song instanceof Slay_Song;
 			$sid = $song->getID();
 
-// 			printf('CHECK SONG %d<br/>', $sid);
+			// 			printf('CHECK SONG %d<br/>', $sid);
 
 			$users_vote_for_old = $tag_votes->selectColumn('stv_uid', "stv_sid=$sid AND stv_tid=$oldid");
 			$users_vote_for_new = $tag_votes->selectColumn('stv_uid', "stv_sid=$sid AND stv_tid=$newid");

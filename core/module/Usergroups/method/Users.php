@@ -12,8 +12,8 @@ final class Usergroups_Users extends GWF_Method
 			'RewriteRule ^users/with/([A-Za-z]+)/page-(\d+)$ index.php?mo=Usergroups&me=Users&with=$1&page=$2' . PHP_EOL .
 			'RewriteRule ^users/with/([A-Za-z]+)/by/page-(\d+)$ index.php?mo=Usergroups&me=Users&with=$1&page=$2' . PHP_EOL .
 			'RewriteRule ^users/with/([A-Za-z]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Usergroups&me=Users&with=$1&by=$2&dir=$3&page=$4' . PHP_EOL;
-//			'RewriteRule ^users/by/page-(\d+)$ index.php?mo=Usergroups&me=Users&page=$1'.PHP_EOL.
-//			'RewriteRule ^users/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Usergroups&me=Users&by=$1&dir=$2&page=$3'.PHP_EOL;
+		//			'RewriteRule ^users/by/page-(\d+)$ index.php?mo=Usergroups&me=Users&page=$1'.PHP_EOL.
+		//			'RewriteRule ^users/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Usergroups&me=Users&by=$1&dir=$2&page=$3'.PHP_EOL;
 	}
 
 	public function execute()

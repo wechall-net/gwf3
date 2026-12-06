@@ -16,10 +16,10 @@ echo sprintf('<form id="gwf_pm_form" method="post" action="%s">', $tVars['form_a
 foreach ($tVars['pms'] as $pm)
 {
 	$pm instanceof GWF_PM;
-//	$is_read = $pm->isOptionEnabled(GWF_PM::READ);
-//	$is_sender = $pm->getSender()->getID() === $uid;
-//	$is_deleted = $pm->getReceiver()->
-//	$class =  $is_sender ? ($is_read ? 'gwf_pm_read' : 'gwf_pm_unread') : ($is_read ? 'gwf_pm_new' : 'gwf_pm_old');
+	//	$is_read = $pm->isOptionEnabled(GWF_PM::READ);
+	//	$is_sender = $pm->getSender()->getID() === $uid;
+	//	$is_deleted = $pm->getReceiver()->
+	//	$class =  $is_sender ? ($is_read ? 'gwf_pm_read' : 'gwf_pm_unread') : ($is_read ? 'gwf_pm_new' : 'gwf_pm_old');
 
 	$data[] = array(
 		sprintf('<span class="%s" />', $pm->getHTMLClass()),

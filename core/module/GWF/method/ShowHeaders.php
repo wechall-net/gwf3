@@ -5,8 +5,8 @@
  */
 final class GWF_ShowHeaders extends GWF_Method
 {
-//	public function showEmbededHTML() { return false; }
-//	public function getWrappingContent($content) { return $content; }
+	//	public function showEmbededHTML() { return false; }
+	//	public function getWrappingContent($content) { return $content; }
 
 	public function getHTAccess()
 	{

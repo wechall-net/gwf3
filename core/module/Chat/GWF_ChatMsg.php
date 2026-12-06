@@ -52,8 +52,8 @@ final class GWF_ChatMsg extends GDO
 	 */
 	public static function cleanupTable()
 	{
-//		$msgs = new self(false);
-//		return $msgs->deleteWhere("chatmsg_to LIKE 'G#%' AND chtmsg_time<$cut");
+		//		$msgs = new self(false);
+		//		return $msgs->deleteWhere("chatmsg_to LIKE 'G#%' AND chtmsg_time<$cut");
 	}
 
 	####################

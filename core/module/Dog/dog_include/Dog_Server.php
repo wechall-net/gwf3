@@ -242,11 +242,11 @@ final class Dog_Server extends GDO
 		if ($this->connection !== NULL)
 		{
 			# Disconnect
-// 			Dog_Log::debug('Disconnect from '.$this->getHost());
+			// 			Dog_Log::debug('Disconnect from '.$this->getHost());
 			$this->connection->disconnect($message);
 
 			# Reset attributes
-// 			$this->connection = NULL;
+			// 			$this->connection = NULL;
 			$this->next_connect = 0;
 			$this->channels = array();
 			$this->users = array();

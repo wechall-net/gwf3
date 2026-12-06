@@ -12,8 +12,8 @@ final class WeChall_API_Bot extends GWF_Method
 			'RewriteRule ^wechall.php$ index.php?mo=WeChall&me=API_Bot&username=%1&no_session=true&ajax=true' . PHP_EOL .
 			'RewriteCond %{QUERY_STRING} username=([^&]+)' . PHP_EOL .
 			'RewriteRule ^wechallchalls.php$ index.php?mo=WeChall&me=API_Bot&username=%1&wechall=yes&no_session=true&ajax=true' . PHP_EOL;
-//			'RewriteCond %{QUERY_STRING} sitename=([^&]+)'.PHP_EOL.
-//			'RewriteRule ^wechallonsite.php$ index.php?mo=WeChall&me=Bot&onsite=%1&no_session=true'.PHP_EOL	;
+		//			'RewriteCond %{QUERY_STRING} sitename=([^&]+)'.PHP_EOL.
+		//			'RewriteRule ^wechallonsite.php$ index.php?mo=WeChall&me=Bot&onsite=%1&no_session=true'.PHP_EOL	;
 	}
 
 	public function execute()
@@ -62,16 +62,16 @@ final class WeChall_API_Bot extends GWF_Method
 			die($message);
 		}
 
-//		if (false !== ($error = $this->module->isExcludedFromAPI($user))) {
-//			die($error);
-//		}
+		//		if (false !== ($error = $this->module->isExcludedFromAPI($user))) {
+		//			die($error);
+		//		}
 
 		$userid = $user->getID();
 		$username = $user->displayUsername();
 		$score = $user->getVar('user_level');
 		$usercount = GDO::table('GWF_User')->countRows();
 		$average = GDO::table('WC_Regat')->selectVar('AVG(regat_solved)', 'regat_uid=' . $userid);
-//		$average = GDO::table('WC_Regat')->selectAverage('regat_solved', "regat_uid=$userid");
+		//		$average = GDO::table('WC_Regat')->selectAverage('regat_solved', "regat_uid=$userid");
 		$nSites = GDO::table('WC_Regat')->countRows('regat_uid=' . $userid);
 
 		# Build rankup text.
@@ -114,9 +114,9 @@ final class WeChall_API_Bot extends GWF_Method
 			die("The user doesn't exist at https://www.wechall.net");
 		}
 
-//		if (false !== ($error = $this->module->isExcludedFromAPI($user))) {
-//			die($error);
-//		}
+		//		if (false !== ($error = $this->module->isExcludedFromAPI($user))) {
+		//			die($error);
+		//		}
 
 		$username = $user->displayUsername();
 		$regats = WC_RegAt::getRegats($user->getID(), 'regat_solved DESC');
@@ -176,9 +176,9 @@ final class WeChall_API_Bot extends GWF_Method
 			die('User Not Found on https://www.wechall.net');
 		}
 
-//		if (false !== ($error = $this->module->isExcludedFromAPI($user))) {
-//			die($error);
-//		}
+		//		if (false !== ($error = $this->module->isExcludedFromAPI($user))) {
+		//			die($error);
+		//		}
 
 		$sitename = $site->getVar('site_name');
 		$siteurl = $site->getURL();
@@ -202,7 +202,7 @@ final class WeChall_API_Bot extends GWF_Method
 				'%s completed %%%.02f on %s (%d of %d points). ' .
 				'On %s , %s\'s rank is unknown. ' .
 				'Linked to WeChall he claims rank %s, scoring %d points.',
-	//			'Within WeChall, %s is at rank %d on %s scoring %d points',
+				//			'Within WeChall, %s is at rank %d on %s scoring %d points',
 				$username, $percent, $sitename, $onsitescore, $maxonsitescore,
 				$siteurl, $username,
 				$rank, $points
@@ -213,7 +213,7 @@ final class WeChall_API_Bot extends GWF_Method
 				'%s completed %%%.02f on %s (%d of %d points). ' .
 				'On %s %s is at rank %s. ' .
 				'Linked to WeChall he claims rank %s, scoring %d points.',
-	//			'Within WeChall, %s is at rank %d on %s scoring %d points',
+				//			'Within WeChall, %s is at rank %d on %s scoring %d points',
 				$username, $percent, $sitename, $onsitescore, $maxonsitescore,
 				$siteurl, $username, $onsiterank,
 				$rank, $points
@@ -251,9 +251,9 @@ final class WeChall_API_Bot extends GWF_Method
 			return sprintf('The user does not exist.');
 		}
 
-//		if (false !== ($error = $this->module->isExcludedFromAPI($user))) {
-//			return $error;
-//		}
+		//		if (false !== ($error = $this->module->isExcludedFromAPI($user))) {
+		//			return $error;
+		//		}
 
 		$userid = $user->getID();
 		$username = $user->displayUsername();
@@ -317,8 +317,8 @@ final class WeChall_API_Bot extends GWF_Method
 
 		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteDescr.php';
 		$descr = WC_SiteDescr::getDescription($site->getID());
-//		$descr = $site->getVar('site_description');
-//		$message = $descr;
+		//		$descr = $site->getVar('site_description');
+		//		$message = $descr;
 		$message = Common::stripMessage($descr, 148);
 		die(sprintf('%s (%s challs): %s - %s', $site->displayName(), $site->getChallcount(), $site->getVar('site_url'), $message));
 	}

@@ -141,7 +141,7 @@ final class WC_Challenge extends GDO
 	public function getBoard()
 	{
 		return GWF_ForumBoard::getBoard($this->getVar('chall_board'));
-//		return GDO::table('GWF_ForumBoard')->getRow($this->getVar('chall_board'));
+		//		return GDO::table('GWF_ForumBoard')->getRow($this->getVar('chall_board'));
 	}
 
 	/**
@@ -150,7 +150,7 @@ final class WC_Challenge extends GDO
 	public function getSolutionBoard()
 	{
 		return GWF_ForumBoard::getBoard($this->getVar('chall_sboard'));
-//		return GDO::table('GWF_ForumBoard')->getRow($this->getVar('chall_sboard'));
+		//		return GDO::table('GWF_ForumBoard')->getRow($this->getVar('chall_sboard'));
 	}
 
 	/**
@@ -159,7 +159,7 @@ final class WC_Challenge extends GDO
 	public function getVotesDif()
 	{
 		return GWF_VoteScore::getByID($this->getVar('chall_vote_dif', 0));
-//		return $this->getVar('chall_vote_dif', false);
+		//		return $this->getVar('chall_vote_dif', false);
 	}
 
 	/**
@@ -176,7 +176,7 @@ final class WC_Challenge extends GDO
 	public function getVotesFun()
 	{
 		return GWF_VoteScore::getByID($this->getVar('chall_vote_fun', 0));
-//		return $this->getVar('chall_vote_fun', false);
+		//		return $this->getVar('chall_vote_fun', false);
 	}
 
 	/**
@@ -196,8 +196,8 @@ final class WC_Challenge extends GDO
 		}
 		$title = $this->display('chall_title');
 		return sprintf('<a href="%s" title="%s" class="wc_chall_solved_%s">%s</a> %s %s',$this->getHREF(), $title, $solved ? '1' : ($solved === NULL ? '' : '0'), $title, $by, $this->displayCreators());
-//		'<a href="'.$this->getHREF().'">'  GWF_HTML::anchor($this->getHREF(), $this->getVar('chall_title'), "wc_chall_solved_$solved", $chall->displayTitle());
-//		 "$by $creators");
+		//		'<a href="'.$this->getHREF().'">'  GWF_HTML::anchor($this->getHREF(), $this->getVar('chall_title'), "wc_chall_solved_$solved", $chall->displayTitle());
+		//		 "$by $creators");
 	}
 
 	public function displayTags()
@@ -214,7 +214,7 @@ final class WC_Challenge extends GDO
 	public function displayCreators()
 	{
 		$creators = array();
-//		$cr = ;
+		//		$cr = ;
 		foreach (explode(',', $this->getVar('chall_creator_name')) as $c)
 		{
 			if ($c !== '')
@@ -235,26 +235,26 @@ final class WC_Challenge extends GDO
 	public function displayVoteNumber($value, $reverse=false)
 	{
 		return sprintf('<b style="color:#%s;">%.02f</b>',
-						WC_HTML::getColorForPercent(($reverse ? (10-$value) : $value)*10),
-						$value);
+			WC_HTML::getColorForPercent(($reverse ? (10-$value) : $value)*10),
+			$value);
 	}
 
 	public function displayDif()
 	{
-//		return $this->displayVoteNumber($this->getVotesDif()->getVar('vs_avg'));
+		//		return $this->displayVoteNumber($this->getVotesDif()->getVar('vs_avg'));
 		return $this->displayVoteNumber($this->getVar('chall_dif'), $reverse=true);
 	}
 
 	public function displayEdu()
 	{
 		return $this->displayVoteNumber($this->getVar('chall_edu'));
-//		return $this->displayVoteNumber($this->getVotesEdu()->getVar('vs_avg'));
+		//		return $this->displayVoteNumber($this->getVotesEdu()->getVar('vs_avg'));
 	}
 
 	public function displayFun()
 	{
 		return $this->displayVoteNumber($this->getVar('chall_fun'));
-//		return $this->displayVoteNumber($this->getVotesFun()->getVar('vs_avg'));
+		//		return $this->displayVoteNumber($this->getVotesFun()->getVar('vs_avg'));
 	}
 
 	public function displayBoardLinks($help_link=true, $sol_link=true)
@@ -530,11 +530,11 @@ final class WC_Challenge extends GDO
 			{
 				echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
-//			$group = GWF_Group::insertNewGroup($title, $founderid, 0, 0);
+			//			$group = GWF_Group::insertNewGroup($title, $founderid, 0, 0);
 		}
 
 		$this->saveVar('chall_gid', $group->getID());
-//		$this->setVar('chall_gid', $group->getID());
+		//		$this->setVar('chall_gid', $group->getID());
 
 		### Authors ###
 		if (false === $this->updateCreators($created_by)) {
@@ -554,7 +554,7 @@ final class WC_Challenge extends GDO
 			if (false === ($board = $this->getBoard())) {
 				if (false === ($board = GWF_ForumBoard::createBoard(
 					'Challenge: ' . $this->getTitle(),
-				$module->langAdmin('chall_help_desc', array($this->getTitle())),
+					$module->langAdmin('chall_help_desc', array($this->getTitle())),
 					$module->cfgChallengeBoardID(),
 					GWF_ForumBoard::ALLOW_THREADS|GWF_ForumBoard::GUEST_VIEW
 				))) {
@@ -567,11 +567,11 @@ final class WC_Challenge extends GDO
 			if (false === ($board = $this->getSolutionBoard())) {
 				if (false === ($board = GWF_ForumBoard::createBoard(
 					'Solution: ' . $this->getTitle(),
-				$module->langAdmin('chall_solution_desc', array($this->getTitle())),
+					$module->langAdmin('chall_solution_desc', array($this->getTitle())),
 					$module->cfgSolutionBoardID(),
 					GWF_ForumBoard::ALLOW_THREADS|GWF_ForumBoard::GUEST_VIEW,
 					$group->getID()
-					))) {
+				))) {
 					echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 					$success = false;
 				} else {
@@ -585,10 +585,10 @@ final class WC_Challenge extends GDO
 		return $success;
 	}
 
-//	public function updateTags($tags)
-//	{
-//		Module_WeChall::instance()->cacheChallTags();
-//	}
+	//	public function updateTags($tags)
+	//	{
+	//		Module_WeChall::instance()->cacheChallTags();
+	//	}
 
 	public function updateCreators($creators_csv, $verbose=true)
 	{

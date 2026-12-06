@@ -64,7 +64,7 @@ final class Dog_Discord implements Dog_IRC
 		$this->discord->run();
 	}
 
-   public function alive()
+	public function alive()
 	{
 		return $this->connected;
 	}
@@ -132,8 +132,8 @@ final class Dog_Discord implements Dog_IRC
 
 	public function sendQueue($sent, $throttle)
 	{
-//         echo "SEND QUEUE NOT SUPPORTED BY DISCORD!\n";
-//         This is called a lot!
+		//         echo "SEND QUEUE NOT SUPPORTED BY DISCORD!\n";
+		//         This is called a lot!
 	}
 
 	public function send($message)
@@ -310,8 +310,8 @@ final class Dog_Discord implements Dog_IRC
 			$this->messageQueue[] = $ircStyle;
 		} elseif ($data->status === 'offline')
 		{
-//             $ircStyle = ":{$username}!HOST PART :{$channel->getName()}";
-//             $this->messageQueue[] = $ircStyle;
+			//             $ircStyle = ":{$username}!HOST PART :{$channel->getName()}";
+			//             $this->messageQueue[] = $ircStyle;
 			$channel->removeUser($user);
 			$this->server->removeUser($user);
 		} elseif ($data->status === 'idle')

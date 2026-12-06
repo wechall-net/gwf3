@@ -10,22 +10,22 @@ final class Module_Chat extends GWF_Module
 	public static $GUEST_PREFIX = 'G#';
 	public function getVersion() { return 1.03; }
 	public function onLoadLanguage() { return $this->loadLanguage('lang/chat'); }
-//	public function onAddMenu()
-//	{
-//		if ($this->cfgMenu())
-//		{
-//			$href = GWF_WEB_ROOT.'chat';
-//			$sel = $this->isSelected();
-//			if ($this->cfgSubMenu())
-//			{
-//				GWF_TopMenu::addSubMenu('contact', 'chat', $href, '', $sel);
-//			}
-//			else
-//			{
-//				GWF_TopMenu::addMenu('chat', $href, '', $sel);
-//			}
-//		}
-//	}
+	//	public function onAddMenu()
+	//	{
+	//		if ($this->cfgMenu())
+	//		{
+	//			$href = GWF_WEB_ROOT.'chat';
+	//			$sel = $this->isSelected();
+	//			if ($this->cfgSubMenu())
+	//			{
+	//				GWF_TopMenu::addSubMenu('contact', 'chat', $href, '', $sel);
+	//			}
+	//			else
+	//			{
+	//				GWF_TopMenu::addMenu('chat', $href, '', $sel);
+	//			}
+	//		}
+	//	}
 
 	public function getClasses() { return array('GWF_ChatValidator','GWF_ChatMsg','GWF_ChatOnline'); }
 
@@ -52,7 +52,7 @@ final class Module_Chat extends GWF_Module
 			'mibbit_port' => array('7000', 'int', '1', '65535'),
 			'gwf_chat' => array(false, 'bool'),
 		));
-}
+	}
 	public function isPrivateAllowed() { return $this->getModuleVarBool('private', '1'); }
 	public function isPublicAllowedGuests() { return $this->getModuleVarBool('guest_public', '1'); }
 	public function isPrivateAllowedGuests() { return $this->getModuleVarBool('guest_private', '1'); }
@@ -184,19 +184,19 @@ final class Module_Chat extends GWF_Module
 	##################
 	### On Startup ###
 	##################
-//	public function onStartup()
-//	{
-//		$append = '';
-//		GWF_TopMenu::addMenu('chat', '/chat', $append, $this->isMethodSelected('Page'));
-//	}
+	//	public function onStartup()
+	//	{
+	//		$append = '';
+	//		GWF_TopMenu::addMenu('chat', '/chat', $append, $this->isMethodSelected('Page'));
+	//	}
 
 	###############################
 	### Execute a chat function ###
 	###############################
-//	public function onRequest()
-//	{
-//		return parent::onRequest().GWF_ChatOnline::onRequest($this);
-//	}
+	//	public function onRequest()
+	//	{
+	//		return parent::onRequest().GWF_ChatOnline::onRequest($this);
+	//	}
 
 	####################
 	### Get Messages ###
@@ -343,7 +343,7 @@ final class Module_Chat extends GWF_Module
 	public function getHistoryMessages($channel, $page)
 	{
 		$msgs = new GWF_ChatMsg(false);
-//		$channel = $msgs->escape($channel);
+		//		$channel = $msgs->escape($channel);
 		$ipp = $this->getHistmsgPerPage();
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 		$conditions = $this->getHistoryCondition($channel);
@@ -417,7 +417,7 @@ final class Module_Chat extends GWF_Module
 		$cmd = $privmsg === true ? 'P' : 'C';
 		foreach ($msgs as $msg)
 		{
-//			$msg instanceof GWF_ChatMsg;
+			//			$msg instanceof GWF_ChatMsg;
 			$message = $msg->displayMessage();
 			$back .= sprintf("%s%s:%s:%s:%d:%s\n", $cmd, $msg->getVar('chatmsg_time'), $msg->displayFrom(), $msg->displayTo(), strlen($message), $message);
 		}

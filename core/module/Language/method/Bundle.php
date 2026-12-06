@@ -136,17 +136,17 @@ final class Language_Bundle extends GWF_Method
 
 		foreach ($targets as $target)
 		{
-//			var_dump($target);
+			//			var_dump($target);
 			$this->missing_bits = array();
 
 			foreach ($files as $file)
 			{
-//				var_dump($file);
+				//				var_dump($file);
 
 				$otherfile = $this->getLangFilename($file, $target);
 				if (!file_exists($otherfile))
 				{
-//					var_dump($otherfile);
+					//					var_dump($otherfile);
 					$archive->addFile($file, $otherfile);
 				} elseif ($otherfile !== $file)
 				{
@@ -223,9 +223,9 @@ final class Language_Bundle extends GWF_Method
 
 		$archive->addFromString($filename, $contents);
 
-//		file_put_contents('/tmp/'.$filename, $contents);
-//		$archive->addFile('/tmp/'.$filename, $filename);
-//		unlink('/tmp/'.$filename);
+		//		file_put_contents('/tmp/'.$filename, $contents);
+		//		$archive->addFile('/tmp/'.$filename, $filename);
+		//		unlink('/tmp/'.$filename);
 	}
 
 	private function exportMissingBitsB($filename, array $data)

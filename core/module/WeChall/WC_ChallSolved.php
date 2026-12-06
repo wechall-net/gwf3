@@ -29,7 +29,7 @@ final class WC_ChallSolved extends GDO
 		);
 	}
 
-//	public function isSolved() { return $this->getVar('csolve_date') !== NULL; }
+	//	public function isSolved() { return $this->getVar('csolve_date') !== NULL; }
 	public function hasVoted() { return $this->isOptionEnabled(self::VOTED); }
 
 	##################
@@ -63,7 +63,7 @@ final class WC_ChallSolved extends GDO
 			return self::createSolvedRow($userid, $challid);
 		}
 
-//		$row->increase('csolve_viewcount');
+		//		$row->increase('csolve_viewcount');
 
 		return $row;
 	}

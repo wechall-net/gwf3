@@ -23,11 +23,11 @@ final class TGC_Const
 	const BLUE = 'blue';
 	public static $COLORS = array(self::NONE, self::BLACK, self::RED, self::GREEN, self::BLUE);
 
-// 	const STEPPE = 'steppe';
-// 	const FOREST = 'forest';
-// 	const HILLS = 'hills';
-// 	const MOUNTAINS = 'mountains';
-// 	public static $TERRAINS = array(self::NONE, self::STEPPE, self::FOREST, self::HILLS, self::MOUNTAINS);
+	// 	const STEPPE = 'steppe';
+	// 	const FOREST = 'forest';
+	// 	const HILLS = 'hills';
+	// 	const MOUNTAINS = 'mountains';
+	// 	public static $TERRAINS = array(self::NONE, self::STEPPE, self::FOREST, self::HILLS, self::MOUNTAINS);
 
 	const FIRE = 'fire';
 	const WATER = 'water';

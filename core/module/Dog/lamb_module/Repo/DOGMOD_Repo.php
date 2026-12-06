@@ -7,21 +7,21 @@ require_once 'worker/Repo_Checkout.php';
  */
 final class DOGMOD_Repo extends Dog_Module
 {
-// 	public function on_repo_Pb()
-// 	{
-// 		$argv = $this->argv();
-// 		if (count($argv) === 0)
-// 		{
-// 			return $this->showHelp('repo');
-// 		}
-// 		$cmd = array_shift($argv);
-// 		switch ($cmd)
-// 		{
-// 			case 'co': case 'checkout': return $this->onCheckout($argv);
-// // 			case 'help': return $this->onHelpB();
-// // 			default:
-// 		}
-// 	}
+	// 	public function on_repo_Pb()
+	// 	{
+	// 		$argv = $this->argv();
+	// 		if (count($argv) === 0)
+	// 		{
+	// 			return $this->showHelp('repo');
+	// 		}
+	// 		$cmd = array_shift($argv);
+	// 		switch ($cmd)
+	// 		{
+	// 			case 'co': case 'checkout': return $this->onCheckout($argv);
+	// // 			case 'help': return $this->onHelpB();
+	// // 			default:
+	// 		}
+	// 	}
 
 	private function showRepoHelp($cmd)
 	{
@@ -44,7 +44,7 @@ final class DOGMOD_Repo extends Dog_Module
 		$url = $argv[1];
 		if ((!GWF_Validator::isValidURL($url)) || (!GWF_HTTP::pageExists($url)))
 		{
-// 			return $this->error('err_url');
+			// 			return $this->error('err_url');
 		}
 
 		$name = $argv[2];

@@ -50,7 +50,7 @@ function prog2NextQuestion(WC_Challenge $chall)
 	$solution = GWF_Random::randomKey(rand(9, 12));
 	GWF_Session::set('prog2_solution', $solution);
 	GWF_Session::set('prog2_timeout', microtime(true));
-//	GWF_Session::commit();
+	//	GWF_Session::commit();
 	die($solution);
 }
 

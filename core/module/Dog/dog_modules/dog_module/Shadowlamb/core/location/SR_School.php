@@ -24,10 +24,10 @@ abstract class SR_School extends SR_Store
 		}
 	}
 
-// 	public function getHelpText(SR_Player $player)
-// 	{
-// 		return $player->lang('hlp_school').parent::getHelpText($player);
-// 	}
+	// 	public function getHelpText(SR_Player $player)
+	// 	{
+	// 		return $player->lang('hlp_school').parent::getHelpText($player);
+	// 	}
 
 	public function on_courses(SR_Player $player, array $args)
 	{
@@ -41,13 +41,13 @@ abstract class SR_School extends SR_Store
 			$price = Shadowfunc::calcBuyPrice($data[1], $player);
 			$dp = Shadowfunc::displayNuyen($price);
 			$c .= sprintf($format, $i++, $data[0], $dp);
-// 			$c .= sprintf(', %s(%s)', $data[0], $price);
+			// 			$c .= sprintf(', %s(%s)', $data[0], $price);
 		}
 
 		$c = $c === '' ? $player->lang('none') : ltrim($c, ',; ');
 		return $bot->rply('5183', array($c));
-// 		$bot->reply(sprintf('Available Courses: %s.', substr($c, 2)));
-// 		return true;
+		// 		$bot->reply(sprintf('Available Courses: %s.', substr($c, 2)));
+		// 		return true;
 	}
 
 	public function on_learn(SR_Player $player, array $args)
@@ -116,7 +116,7 @@ abstract class SR_School extends SR_Store
 			if ($player->getBase($field) < -1)
 			{
 				$player->msg('1145', array($field));
-// 				$player->message(sprintf('Your character cannot learn %s.', $field));
+				// 				$player->message(sprintf('Your character cannot learn %s.', $field));
 				return false;
 			}
 		}
@@ -124,7 +124,7 @@ abstract class SR_School extends SR_Store
 		if ($have === true)
 		{
 			$player->msg('1146', array($field));
-// 			$player->message(sprintf('You already learned the %s %s.', $type, $field));
+			// 			$player->message(sprintf('You already learned the %s %s.', $type, $field));
 			return false;
 		}
 
@@ -133,7 +133,7 @@ abstract class SR_School extends SR_Store
 			if (false !== ($error = $spell->checkRequirements($player)))
 			{
 				$player->msg('1147', array($error));
-// 				$player->message(sprintf('You need %s to learn this spell.', $error));
+				// 				$player->message(sprintf('You need %s to learn this spell.', $error));
 				return false;
 			}
 		}
@@ -142,7 +142,7 @@ abstract class SR_School extends SR_Store
 		if (false === $player->pay($price))
 		{
 			$player->msg('1063', array($dp, $player->displayNuyen()));
-// 			$player->message(sprintf('It cost %s to learn the %s %s, but you only have %s.', $dp, $type, $field, $player->displayNuyen()));
+			// 			$player->message(sprintf('It cost %s to learn the %s %s, but you only have %s.', $dp, $type, $field, $player->displayNuyen()));
 			return false;
 		}
 
@@ -155,10 +155,10 @@ abstract class SR_School extends SR_Store
 			return Dog_Log::error(sprintf('Learned field "%s" is neither a skill nor a spell!', $field));
 		}
 
-// 		$player->modify();
+		// 		$player->modify();
 
 		$player->msg('5184', array($dp, $field));
-// 		$player->message(sprintf('You pay %s and learned the %s %s.', $dp, $type, $field));
+		// 		$player->message(sprintf('You pay %s and learned the %s %s.', $dp, $type, $field));
 		return true;
 	}
 }

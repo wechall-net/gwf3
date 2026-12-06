@@ -3,8 +3,8 @@ final class GWF_YouTube
 {
 	public static function youtubeID($string) {
 		if(
-				preg_match('#youtube\.com/.*?(?:(?:(?:\?|&)v=)|(?:\#(?:./){4}))([a-zA-Z0-9_-]{11})#', $string, $arr) ||
-				preg_match('#youtu\.be/([a-zA-Z0-9_-]{11})#', $string, $arr)
+			preg_match('#youtube\.com/.*?(?:(?:(?:\?|&)v=)|(?:\#(?:./){4}))([a-zA-Z0-9_-]{11})#', $string, $arr) ||
+			preg_match('#youtu\.be/([a-zA-Z0-9_-]{11})#', $string, $arr)
 		) {
 			return $arr[1];
 		} else {

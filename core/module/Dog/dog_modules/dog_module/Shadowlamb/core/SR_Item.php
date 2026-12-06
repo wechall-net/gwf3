@@ -45,7 +45,7 @@ class SR_Item extends GDO
 	public static function getTotalItemCount() { return count(self::$items); }
 	public static function includeItem($filename, $fullpath)
 	{
-// 		Dog_Log::debug("SR_Item::initItem($filename)");
+		// 		Dog_Log::debug("SR_Item::initItem($filename)");
 		require_once $fullpath;
 		$itemname = substr($filename, 0, -4);
 		$classname = 'Item_' . $itemname;
@@ -241,11 +241,11 @@ class SR_Item extends GDO
 	 */
 	public static function createByName($itemname, $amount=true, $insert=true)
 	{
-// 		printf("%s(%s, %s, %s)\n", __METHOD__, $itemname, $amount, $insert);
+		// 		printf("%s(%s, %s, %s)\n", __METHOD__, $itemname, $amount, $insert);
 
 		if ($amount === true)
 		{
-// 			printf("%s(%s, %s, %s)\n", __METHOD__, $itemname, $amount, $insert);
+			// 			printf("%s(%s, %s, %s)\n", __METHOD__, $itemname, $amount, $insert);
 			if (preg_match('/^(\\d+)x(.*)$/iD', $itemname, $matches))
 			{
 				$amount = (int)$matches[1];
@@ -314,7 +314,7 @@ class SR_Item extends GDO
 	public function getStorePrice() { return $this->store_price === false ? $this->getItemPrice() : $this->store_price; }
 
 	private $modifiers = NULL;
-// 	public function getItemModifiersW(SR_Player $player) { return array(); }
+	// 	public function getItemModifiersW(SR_Player $player) { return array(); }
 	public function getItemModifiersB() { return $this->modifiers; }
 	public function getItemModifiersBArray() { return $this->modifiers === NULL ? array() : $this->modifiers; }
 	public function initModifiersB()
@@ -419,9 +419,9 @@ class SR_Item extends GDO
 	public function getItemInfo(SR_Player $player)
 	{
 		return $this->displayItemInfo($player);
-// 		return $player->getLangISO() === 'bot'
-// 			? $this->displayPacked($player)
-// 			: $this->displayItemInfo($player);
+		// 		return $player->getLangISO() === 'bot'
+		// 			? $this->displayPacked($player)
+		// 			: $this->displayItemInfo($player);
 	}
 
 	public function displayItemInfo($player)
@@ -486,7 +486,7 @@ class SR_Item extends GDO
 	private function displayRange(SR_Player $player)
 	{
 		$range = $this->getItemRange();
-// 		return $range <= 0 ? '' : sprintf(" \X02Range\X02: %s.", Shadowfunc::displayDistance($range, 1));
+		// 		return $range <= 0 ? '' : sprintf(" \X02Range\X02: %s.", Shadowfunc::displayDistance($range, 1));
 		return $range <= 0 ? '' : $player->lang('range', array(Shadowfunc::displayDistance($range, 1)));
 	}
 
@@ -496,7 +496,7 @@ class SR_Item extends GDO
 		{
 			$t = $this->getRealAttackTime();
 			return $t > 0 ? $player->lang('atk_time', array($t)) : '';
-// 			return $t > 0 ? sprintf(" \X02UseTime\X02: %ss.", $t) : '';
+			// 			return $t > 0 ? sprintf(" \X02UseTime\X02: %ss.", $t) : '';
 		} else
 		{
 			return '';
@@ -521,8 +521,8 @@ class SR_Item extends GDO
 		if ($price > 0)
 		{
 			return Shadowrun4::lang('worth', array(Shadowfunc::displayNuyen($price)));
-// 			$b = chr(2);
-// 			return sprintf(' %sWorth%s: %s.', $b, $b, Shadowfunc::displayNuyen($price));
+			// 			$b = chr(2);
+			// 			return sprintf(' %sWorth%s: %s.', $b, $b, Shadowfunc::displayNuyen($price));
 		}
 		return '';
 	}
@@ -597,8 +597,8 @@ class SR_Item extends GDO
 			return '';
 		}
 		return Shadowrun4::lang('modifiers', array(Shadowfunc::displayModifiers($player, $this->getItemModifiersB())));
-// 		$b = chr(2);
-// 		return sprintf(' %sModifiers%s: %s.', $b, $b, Shadowfunc::getModifiers($this->getItemModifiersB()));
+		// 		$b = chr(2);
+		// 		return sprintf(' %sModifiers%s: %s.', $b, $b, Shadowfunc::getModifiers($this->getItemModifiersB()));
 	}
 
 	public function displaySetModifiers(SR_Player $player)
@@ -616,7 +616,7 @@ class SR_Item extends GDO
 		{
 			$b = $i = "\X02\X0315";
 			$b2 = $i2 = "\X03\X02";
-// 			$b = $b2 = $i = $i2 = ''; # italic
+			// 			$b = $b2 = $i = $i2 = ''; # italic
 		}
 		return ' ' . Shadowrun4::lang('set_modifiers', array($b, $set, $b2, $i, Shadowfunc::displayModifiers($player, SR_SetItems::getModifiersForSet($set)), $i2));
 	}
@@ -624,13 +624,13 @@ class SR_Item extends GDO
 	private function displayWeightB()
 	{
 		return ('' === ($s = $this->displayWeight())) ? '' : Shadowrun4::lang('weight', array($s));
-// 		$b = chr(2);
-// 		return ('' === ($s = $this->displayWeight())) ? '' : " {$b}Weight{$b}: {$s}.";
+		// 		$b = chr(2);
+		// 		return ('' === ($s = $this->displayWeight())) ? '' : " {$b}Weight{$b}: {$s}.";
 	}
 
 	public function displayWeight()
 	{
-//		$weight = $this->getItemWeightStacked();
+		//		$weight = $this->getItemWeightStacked();
 		$weight = $this->getItemWeight();
 		if ($weight <= 0)
 		{
@@ -708,21 +708,21 @@ class SR_Item extends GDO
 	public function onItemUse(SR_Player $player, array $args)
 	{
 		$player->msg('1013');
-// 		$player->message('You can not use this item.');
+		// 		$player->message('You can not use this item.');
 		return false;
 	}
 
 	public function onItemEquip(SR_Player $player)
 	{
 		$player->msg('1014');
-// 		$player->message('You can not equip this item.');
+		// 		$player->message('You can not equip this item.');
 		return false;
 	}
 
 	public function onItemUnequip(SR_Player $player)
 	{
 		$player->msg('1014');
-// 		$player->message('You can not equip this item.');
+		// 		$player->message('You can not equip this item.');
 		return false;
 	}
 

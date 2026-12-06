@@ -27,7 +27,7 @@ final class Shadowcmd_players extends Shadowcmd
 		if (($page < 1) || ($page > $nPages))
 		{
 			$player->msg('1009');
-// 			$player->message(sprintf('Page %d of %d is empty.', $page, $nPages));
+			// 			$player->message(sprintf('Page %d of %d is empty.', $page, $nPages));
 			return false;
 		}
 
@@ -38,7 +38,7 @@ final class Shadowcmd_players extends Shadowcmd
 			$p instanceof SR_Player;
 			$summand = sprintf('L%s(%s)', $p->getBase('level'), $p->get('level'));
 			$out .= sprintf($format, $p->getEnum(), $p->getName(), $summand);
-// 			$out .= sprintf(', %s(L%s(%s))', $p->displayName(), $p->getBase('level'), $p->get('level'));
+			// 			$out .= sprintf(', %s(L%s(%s))', $p->displayName(), $p->getBase('level'), $p->get('level'));
 		}
 
 		if ($out === '')
@@ -48,11 +48,11 @@ final class Shadowcmd_players extends Shadowcmd
 		}
 
 		return $player->msg('5247', array($page, $nPages, ltrim($out, ',; ')));
-// 		$out = $out === '' ? 'This page is empty.' : sprintf('Active players (page %d of %d): %s.', $page, $nPages, substr($out, 2));
+		// 		$out = $out === '' ? 'This page is empty.' : sprintf('Active players (page %d of %d): %s.', $page, $nPages, substr($out, 2));
 
-// 		self::reply($player, $out);
+		// 		self::reply($player, $out);
 
-// 		return true;
+		// 		return true;
 	}
 }
 ?>

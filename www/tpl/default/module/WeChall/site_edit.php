@@ -17,9 +17,9 @@ echo $tVars['form_site_admin'];
 // Quick way to allow API testing
 if (false !== ($user = GWF_Session::getUser()) && $user->isAdmin())
 {
-$api_test_default_user = $user->getVar('user_name');
-$api_test_default_mail = $user->getVar('user_email');
-?>
+	$api_test_default_user = $user->getVar('user_name');
+	$api_test_default_mail = $user->getVar('user_email');
+	?>
 <div class="gwf_form">
 <table>
 <thead>
@@ -35,9 +35,9 @@ $api_test_default_mail = $user->getVar('user_email');
 <tr><td colspan="2" style="text-align: left;">
 <br>
 <?php
-echo GWF_Button::generic('Test Mail URL','javascript:api_test_mail();');
-echo GWF_Button::generic('Test Score URL','javascript:api_test_score();');
-?>
+	echo GWF_Button::generic('Test Mail URL','javascript:api_test_mail();');
+	echo GWF_Button::generic('Test Score URL','javascript:api_test_score();');
+	?>
 <br><br>
 Output:<br>
 <textarea id="api_test_output">

@@ -40,9 +40,9 @@ class GWF_Permutation
 	private $a;
 	private $numLeft;
 	private $total;
-//	private int[] a;
-//	private BigInteger numLeft;
-//	private BigInteger total;
+	//	private int[] a;
+	//	private BigInteger numLeft;
+	//	private BigInteger total;
 
 	//-----------------------------------------------------------
 	// Constructor. WARNING: Don't make n too large.

@@ -83,10 +83,10 @@ $headers = array(
 );
 if (!$show_tags_and_filters)
 {
-  foreach ($headers as &$header)
-  {
-	array_splice($header,1);
-  }
+	foreach ($headers as &$header)
+	{
+		array_splice($header,1);
+	}
 }
 echo '<table class="wc_chall_table">';
 $raw = '<tr><th colspan="10">' . $tVars['table_title'] . '</th></tr>';

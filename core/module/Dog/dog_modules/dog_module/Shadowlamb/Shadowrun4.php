@@ -24,7 +24,7 @@ final class Shadowrun4
 	public static function lang($key, $args=NULL)
 	{
 		return self::langPlayer(self::getCurrentPlayer(), $key, $args);
-// 		return DOGMOD_Shadowlamb::instance()->lang($key, $args).(Shadowrun4::getCurrentPlayer()->getLangISO()==='bot'?'X':'');
+		// 		return DOGMOD_Shadowlamb::instance()->lang($key, $args).(Shadowrun4::getCurrentPlayer()->getLangISO()==='bot'?'X':'');
 	}
 	public static function langPlayer(SR_Player $player, $key, $args=NULL)
 	{
@@ -381,7 +381,7 @@ final class Shadowrun4
 			}
 		}
 
-// 		$player->setVar('sr4pl_uid', $user);
+		// 		$player->setVar('sr4pl_uid', $user);
 
 		self::addPlayer($player);
 
@@ -417,7 +417,7 @@ final class Shadowrun4
 	 */
 	public static function getNPCByAbbrev(SR_Player $player, $name)
 	{
-// 		echo "Testing ".$name."\n";
+		// 		echo "Testing ".$name."\n";
 		$candidates = array();
 		foreach (self::$cities as $city)
 		{
@@ -434,8 +434,8 @@ final class Shadowrun4
 				} elseif ((stripos($classname, $name) !== false)
 				   ||(stripos($npc->getName(), $name) !== false))
 				{
-// 					echo "Testing ".$npc->getNPCClassName()."\n";
-// 					echo "Testing ".$npc->getName()."\n";
+					// 					echo "Testing ".$npc->getNPCClassName()."\n";
+					// 					echo "Testing ".$npc->getName()."\n";
 					$candidates[$classname] = $npc;
 				}
 			}
@@ -479,17 +479,17 @@ final class Shadowrun4
 			self::initCmds($path);
 			Shadowcmd::init();
 			self::initItems($path);
-// 			self::initQuests($path);
+			// 			self::initQuests($path);
 			self::initCityBases($path);
 			self::initSpells($path);
 			self::initCityQuests($path);
 			self::initCityNPCs($path);
 			self::initCityLocations($path);
-// 			self::initCities($path);
+			// 			self::initCities($path);
 			self::initCityAfter();
 			SR_Player::init();
-// 			require_once DOG_PATH.'Lamb_IRCFrom.php';
-// 			require_once DOG_PATH.'Lamb_IRCTo.php';
+			// 			require_once DOG_PATH.'Lamb_IRCFrom.php';
+			// 			require_once DOG_PATH.'Lamb_IRCTo.php';
 
 			if (defined('SL4_REALS'))
 			{
@@ -549,7 +549,7 @@ final class Shadowrun4
 	 */
 	private static function initCityBases($dir)
 	{
-// 		Dog_Log::debug('Init all Areas in chronological order...');
+		// 		Dog_Log::debug('Init all Areas in chronological order...');
 		$cities = array(
 			'Redmond', 'Hideout', 'OrkHQ',
 			'Seattle', 'Harbor', 'Renraku',
@@ -564,7 +564,7 @@ final class Shadowrun4
 		}
 
 		# And the rest for backwards compatible
-// 		Dog_Log::debug('Init remaining / new areas...');
+		// 		Dog_Log::debug('Init remaining / new areas...');
 		GWF_File::filewalker($dir . 'city', false, array(__CLASS__, 'initCityBase'), false, NULL);
 	}
 
@@ -583,7 +583,7 @@ final class Shadowrun4
 		}
 
 		# Announce loading
-// 		Dog_Log::debug(sprintf('Shadowrun4::initCityBase(%s)', $entry));
+		// 		Dog_Log::debug(sprintf('Shadowrun4::initCityBase(%s)', $entry));
 		require_once "{$fullpath}/{$entry}.php";
 		self::$cities[strtolower($entry)] = new $entry($entry);
 		self::$cities[strtolower($entry)]->onLoadLanguage();
@@ -711,7 +711,7 @@ final class Shadowrun4
 	{
 		if (false === ($player = self::getPlayerByUID($user->getID())))
 		{
-// 			printf('Can not get Player for user '.$user->getName().".\n");
+			// 			printf('Can not get Player for user '.$user->getName().".\n");
 			return;
 		}
 		$p = $player->getParty();
@@ -732,7 +732,7 @@ final class Shadowrun4
 		self::$sr_timestamp = GWF_Counter::getAndCount('SR4_TIME', self::SECONDS_PER_TICK);
 
 		# Execute Web Commands
-// 		self::shadowTimerWebcommands();
+		// 		self::shadowTimerWebcommands();
 
 		if (defined('SL4_REALS'))
 		{
@@ -761,25 +761,25 @@ final class Shadowrun4
 		# Next tick in one second pls.
 		Dog_Timer::addTimer(array(__CLASS__, 'shadowTimer'), NULL, self::TICKLEN, false);
 	}
-// 	private static function shadowTimerWebcommands()
-// 	{
-// 		$table = GDO::table('Lamb_IRCTo');
-// 		if (false === ($result = $table->select('*'))) {
-// 			return;
-// 		}
-// 		while (false !== ($row = $table->fetch($result, GDO::ARRAY_A)))
-// 		{
-// 			if (false !== ($player = self::getPlayerByPID($row['lit_pid'])))
-// 			{
-// // 				$player->setOption(SR_Player::WWW_OUT, true);
-// // 				$player->setOption(SR_Player::DIRTY_FLAGS, false);
-// 				echo $row['lit_message'].PHP_EOL;
-// 				Shadowcmd::onTrigger($player, $row['lit_message']);
-// 			}
-// 		}
-// 		$table->free($result);
-// 		$table->truncate();
-// 	}
+	// 	private static function shadowTimerWebcommands()
+	// 	{
+	// 		$table = GDO::table('Lamb_IRCTo');
+	// 		if (false === ($result = $table->select('*'))) {
+	// 			return;
+	// 		}
+	// 		while (false !== ($row = $table->fetch($result, GDO::ARRAY_A)))
+	// 		{
+	// 			if (false !== ($player = self::getPlayerByPID($row['lit_pid'])))
+	// 			{
+	// // 				$player->setOption(SR_Player::WWW_OUT, true);
+	// // 				$player->setOption(SR_Player::DIRTY_FLAGS, false);
+	// 				echo $row['lit_message'].PHP_EOL;
+	// 				Shadowcmd::onTrigger($player, $row['lit_message']);
+	// 			}
+	// 		}
+	// 		$table->free($result);
+	// 		$table->truncate();
+	// 	}
 	public static function shadowTimerRefreshHP()
 	{
 		foreach (self::$players as $player)

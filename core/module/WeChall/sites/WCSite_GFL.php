@@ -42,7 +42,7 @@ class WCSite_GFL extends WC_Site
 
 		$onsiterank = isset($stats['rank']) ? intval($stats['rank']) : -1;
 
-				$challssolved = intval($stats['challsolved']);
+		$challssolved = intval($stats['challsolved']);
 
 		$maxscore = intval($stats['maxscore']);
 

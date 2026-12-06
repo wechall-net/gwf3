@@ -3,47 +3,47 @@ final class Shadowcleanup
 {
 	public static function cleanup()
 	{
-#		self::cleanupParties();
-#		self::cleanupNPCs();
-#		self::cleanupItems();
-#		self::adjustKarmas();
+		#		self::cleanupParties();
+		#		self::cleanupNPCs();
+		#		self::cleanupItems();
+		#		self::adjustKarmas();
 	}
 
-// 	private static function adjustKarmas()
-// 	{
-// 		$players = GDO::table('SR_Player');
-// 		if (false === ($result = $players->select('sr4pl_id')))
-// 		{
-// 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-// 			return false;
-// 		}
+	// 	private static function adjustKarmas()
+	// 	{
+	// 		$players = GDO::table('SR_Player');
+	// 		if (false === ($result = $players->select('sr4pl_id')))
+	// 		{
+	// 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
+	// 			return false;
+	// 		}
 
-// 		while (false !== ($row = $players->fetch($result, GDO::ARRAY_N)))
-// 		{
-// 			if (false === ($player = SR_Player::getByID($row[0])))
-// 			{
-// 				echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-// 			}
-// 			else
-// 			{
-// 				if ($player->isHuman())
-// 				{
-// 					self::adjustKarma($player);
-// 				}
-// 			}
-// 		}
+	// 		while (false !== ($row = $players->fetch($result, GDO::ARRAY_N)))
+	// 		{
+	// 			if (false === ($player = SR_Player::getByID($row[0])))
+	// 			{
+	// 				echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
+	// 			}
+	// 			else
+	// 			{
+	// 				if ($player->isHuman())
+	// 				{
+	// 					self::adjustKarma($player);
+	// 				}
+	// 			}
+	// 		}
 
-// 		$players->free($result);
-// 	}
+	// 		$players->free($result);
+	// 	}
 
-// 	private static function adjustKarma(SR_Player $player)
-// 	{
-// 		$level = $player->getBase('level');
-// 		$karma = ($level * ($level+1)) / 2;
+	// 	private static function adjustKarma(SR_Player $player)
+	// 	{
+	// 		$level = $player->getBase('level');
+	// 		$karma = ($level * ($level+1)) / 2;
 
-// 		printf("Giving %s karma to %s (L%s).\n", $karma, $player->getName(), $level);
-// 		$player->giveKarma($karma);
-// 	}
+	// 		printf("Giving %s karma to %s (L%s).\n", $karma, $player->getName(), $level);
+	// 		$player->giveKarma($karma);
+	// 	}
 
 	private static function cleanupParties()
 	{
@@ -216,7 +216,7 @@ final class Shadowcleanup
 			$item instanceof SR_Item;
 			if ($item->getID() == $itemID)
 			{
-// 				printf("Found item :)\n");
+				// 				printf("Found item :)\n");
 				return true;
 			}
 		}

@@ -243,7 +243,7 @@ final class Cube
 
 				$cube[$i] .= 'm';
 				$cube[$i] .= sprintf(' %2s ', $cubes[$i]);
-//				$cube[$i] .= sprintf(' %2s ', $i);
+				//				$cube[$i] .= sprintf(' %2s ', $i);
 				$cube[$i] .= "\x1b[0m";
 			}
 		} elseif ($html) {
@@ -273,7 +273,7 @@ final class Cube
 		$str .= sprintf("               |%s|%s|%s|\n", $cube[3], $cube[4], $cube[5]);
 		$str .= sprintf("               |----+----+----|\n");
 		$str .= sprintf("               |%s|%s|%s|\n", $cube[6], $cube[7], $cube[8]);
-	//	$str .= sprintf("               ----------------\n");
+		//	$str .= sprintf("               ----------------\n");
 		$str .= sprintf("/--------------+--------------+--------------+--------------\\\n");
 		$str .= sprintf("|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|\n", $cube[9], $cube[10], $cube[11], $cube[18], $cube[19], $cube[20], $cube[27], $cube[28], $cube[29], $cube[36], $cube[37], $cube[38]);
 		$str .= sprintf("|----+----+----|----+----+----|----+----+----|----+----+----|\n");
@@ -281,7 +281,7 @@ final class Cube
 		$str .= sprintf("|----+----+----|----+----+----|----+----+----|----+----+----|\n");
 		$str .= sprintf("|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|\n", $cube[15], $cube[16], $cube[17], $cube[24], $cube[25], $cube[26], $cube[33], $cube[34], $cube[35], $cube[42], $cube[43], $cube[44]);
 		$str .= sprintf("\--------------+--------------+--------------+--------------/\n");
-	//	$str .= sprintf("               ----------------\n");
+		//	$str .= sprintf("               ----------------\n");
 		$str .= sprintf("               |%s|%s|%s|\n", $cube[45], $cube[46], $cube[47]);
 		$str .= sprintf("               |----+----+----|\n");
 		$str .= sprintf("               |%s|%s|%s|\n", $cube[48], $cube[49], $cube[50]);

@@ -111,9 +111,9 @@ final class GWF_Comments extends GDO
 		$tVars = array(
 			'comments' => $this->displayComments($comments, $href),
 		);
-//		$href = $href === NULL ? $this->hrefMore('1') : $href;
-//		$module = Module_Comments::instance();
-//		return $module->lang('info_comments', array(htmlspecialchars($href), $this->getVar('cmts_count')));
+		//		$href = $href === NULL ? $this->hrefMore('1') : $href;
+		//		$module = Module_Comments::instance();
+		//		return $module->lang('info_comments', array(htmlspecialchars($href), $this->getVar('cmts_count')));
 	}
 
 	public function displayComments(array $comments, $href=NULL)

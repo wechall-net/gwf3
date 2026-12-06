@@ -14,7 +14,7 @@ $chall->showHeader();
 $solved = false;
 if (isset($_GET["solution"]))
 {
-	 $solved = checkSolution($chall);
+	$solved = checkSolution($chall);
 }
 if ($solved === true)
 {

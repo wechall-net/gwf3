@@ -53,15 +53,15 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 	 */
 	private static function parseSudoshRow(Module_Audit $module, $row, $fh2)
 	{
-// 		echo $row;
+		// 		echo $row;
 		if (false === ($row2 = Common::substrFrom($row, '-sudosh: ', false)))
 		{
 			return self::error('Invalid line: ' . $row);
 		}
-// 		elseif (false === ($row2 = Common::substrFrom($row2, ']: ', false)))
-// 		{
-// 			return self::error('Invalid line: '.$row);
-// 		}
+		// 		elseif (false === ($row2 = Common::substrFrom($row2, ']: ', false)))
+		// 		{
+		// 			return self::error('Invalid line: '.$row);
+		// 		}
 		elseif (Common::startsWith($row2, 'created')) # livinsh
 		{
 			return self::parseSudoCreated($module, $row2);
@@ -78,11 +78,11 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		{
 			return self::error('Invalid line: ' . $row);
 		}
-// 		elseif (false === ($log = GWF_AuditLog::getByID($id)))
-// 		{
-// 			fwrite($fh2, $row2);
-// 			return false;
-// 		}
+		// 		elseif (false === ($log = GWF_AuditLog::getByID($id)))
+		// 		{
+		// 			fwrite($fh2, $row2);
+		// 			return false;
+		// 		}
 		else
 		{
 			return self::appendToLog($module, $id, $row2);
@@ -279,7 +279,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 	{
 		if ('' === ($email = $user->getValidMail()))
 		{
-// 			echo GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
+			// 			echo GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 			return false;
 		}
 		$mail = new GWF_Mail();
@@ -294,7 +294,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 	{
 		if ('' === ($email = $user->getValidMail()))
 		{
-// 			echo GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
+			// 			echo GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 			return false;
 		}
 		$mail = new GWF_Mail();
@@ -366,10 +366,10 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		$link = GWF_HTML::anchor($url, $url);
 
 		return sprintf(
-				"Hello %s\n\nTo review or share your logfiles on warchall, you may use these links:\nReplay: %s\n\nFrom: %s-%s (%s)\n",
-				$log->getVar('al_eusername'),
-				$link,
-				$log->getVar('al_eusername'), $log->getVar('al_username'), $log->displayDate());
+			"Hello %s\n\nTo review or share your logfiles on warchall, you may use these links:\nReplay: %s\n\nFrom: %s-%s (%s)\n",
+			$log->getVar('al_eusername'),
+			$link,
+			$log->getVar('al_eusername'), $log->getVar('al_username'), $log->displayDate());
 	}
 }
 ?>

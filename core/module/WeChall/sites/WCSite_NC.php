@@ -12,9 +12,9 @@ final class WCSite_NC extends WC_Site
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
 
-//		$ranking = $file[1];
+		//		$ranking = $file[1];
 		list($ranking, $usercount) = explode('/', trim(Common::substrFrom($file[1], ':')));
-//		$usercount = Common::substrFrom($ranking, "/");
+		//		$usercount = Common::substrFrom($ranking, "/");
 
 		$challstats = $file[3];
 		$challcount = Common::substrFrom($challstats, "/");

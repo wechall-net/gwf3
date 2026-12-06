@@ -36,7 +36,7 @@ if (isset($login))
 	}
 } else
 {
-?>
+	?>
 <form action="globals.php" method="post">
 <table>
 <tr>

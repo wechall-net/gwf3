@@ -22,7 +22,7 @@ final class Shadowcmd_gms extends Shadowcmd
 		$player->message(Shadowfunc::getEquipment($npc, '5303'));
 		$player->message(Shadowfunc::getAttributes($npc, '5304'));
 		$player->message(Shadowfunc::getSkills($npc, '5305'));
-//		$bot->reply(sprintf('Party: %s.', Shadowfunc::getPartyStatus($npc)));
+		//		$bot->reply(sprintf('Party: %s.', Shadowfunc::getPartyStatus($npc)));
 		return true;
 	}
 }

@@ -147,16 +147,16 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 		return $this->getVar('post_message');
 	}
 
-//	public function getSignature()
-//	{
-//		return $this->getVar('fopt_signature');
-//	}
+	//	public function getSignature()
+	//	{
+	//		return $this->getVar('fopt_signature');
+	//	}
 
 	public function displayMessage($highlight=array(), $no_check=false)
 	{
-//		if ($highlight === '') {
-//			$highlight = array();
-//		}
+		//		if ($highlight === '') {
+		//			$highlight = array();
+		//		}
 		$bb = $this->isBBCodeEnabled();
 		$smile = $this->isSmileyEnabled();
 		$img = false;
@@ -164,10 +164,10 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 		return GWF_Message::display($this->getMessage($no_check), $bb, $smile, $img, $highlight);
 	}
 
-//	public function displaySignature()
-//	{
-//		return GWF_Message::display($this->getSignature(), false, false, false);
-//	}
+	//	public function displaySignature()
+	//	{
+	//		return GWF_Message::display($this->getSignature(), false, false, false);
+	//	}
 
 	########################
 	### Permission Query ###
@@ -298,12 +298,12 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 	public function getTranslateHREF()
 	{
 		return '#';
-//		return sprintf('%sforum/google/translate/post/%s', GWF_WEB_ROOT, $this->getVar('post_pid'));
+		//		return sprintf('%sforum/google/translate/post/%s', GWF_WEB_ROOT, $this->getVar('post_pid'));
 	}
 
 	public function getTranslateOnClick()
 	{
-//		return '';
+		//		return '';
 		$pid = $this->getID();
 		return "gwfForumTrans($pid); return false;";
 	}
@@ -336,19 +336,19 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 
 	public function getThanksHREF()
 	{
-//		return '#';
+		//		return '#';
 		return GWF_WEB_ROOT . sprintf('forum/thanks/for/post/%s/%s', $this->getVar('post_pid'), $this->urlencodeSEO('post_title'));
 	}
 
 	public function getVoteUpHREF()
 	{
-//		return '#';
+		//		return '#';
 		return GWF_WEB_ROOT . sprintf('forum/vote/up/post/%s/%s', $this->getVar('post_pid'), $this->urlencodeSEO('post_title'));
 	}
 
 	public function getVoteDownHREF()
 	{
-//		return '#';
+		//		return '#';
 		return GWF_WEB_ROOT . sprintf('forum/vote/down/post/%s/%s', $this->getVar('post_pid'), $this->urlencodeSEO('post_title'));
 	}
 

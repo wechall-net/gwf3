@@ -4,7 +4,7 @@ final class DOGMOD_Notes extends Dog_Module
 	public function event_nick()
 	{
 		$server = Dog::getServer();
-// 		$this->onJoinTell($server, $server->getUserByName(Dog::argv(0)));
+		// 		$this->onJoinTell($server, $server->getUserByName(Dog::argv(0)));
 	}
 
 	public function event_join()
@@ -91,7 +91,7 @@ final class DOGMOD_Notes extends Dog_Module
 
 	public function onSend(Dog_Server $server, Dog_User $user, $message)
 	{
-// 		$c = Dog::getTrigger();
+		// 		$c = Dog::getTrigger();
 		if (false === ($nickname = Common::substrUntil($message, ' ', false)))
 		{
 			return $this->lang('help_send');

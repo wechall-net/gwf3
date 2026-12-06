@@ -13,7 +13,7 @@ final class GWF_InstallFunctions
 	############
 	public static function get_core_tables()
 	{
-	//	Common::defineConst('GWF_CORE_PATH', dirname(__FILE__).'/../../core/');
+		//	Common::defineConst('GWF_CORE_PATH', dirname(__FILE__).'/../../core/');
 		$classnames = array();
 		foreach (scandir(GWF_CORE_PATH . 'inc/util') as $file)
 		{
@@ -30,7 +30,7 @@ final class GWF_InstallFunctions
 			}
 		}
 		return $classnames;
-	//	return array('GWF_Country','GWF_Group','GWF_IP2Country','GWF_LangMap','GWF_Language','GWF_Module','GWF_ModuleVar','GWF_PublicKey','GWF_Session','GWF_Settings','GWF_User','GWF_UserGroup');
+		//	return array('GWF_Country','GWF_Group','GWF_IP2Country','GWF_LangMap','GWF_Language','GWF_Module','GWF_ModuleVar','GWF_PublicKey','GWF_Session','GWF_Settings','GWF_User','GWF_UserGroup');
 	}
 
 	public static function core($drop=false, &$success = false)
@@ -214,10 +214,10 @@ final class GWF_InstallFunctions
 
 			list($name, $native, $short, $iso) = $lang;
 
-// 			if (false !== ($langrow = $lang_t->selectFirst('lang_id', "lang_short='$short'"))) {
-// 				$cache[$short] = $langrow['lang_id']; #->getID();
-// 				continue;
-// 			}
+			// 			if (false !== ($langrow = $lang_t->selectFirst('lang_id', "lang_short='$short'"))) {
+			// 				$cache[$short] = $langrow['lang_id']; #->getID();
+			// 				continue;
+			// 			}
 
 			if ($__langs)
 			{
@@ -398,10 +398,10 @@ final class GWF_InstallFunctions
 		{
 			$success = false;
 		}
-//		if (false === self::CopyExampleFile('pre_htaccess', GWF_PROTECTED_PATH, '.txt', $output))
-//		{
-//			$success = false;
-//		}
+		//		if (false === self::CopyExampleFile('pre_htaccess', GWF_PROTECTED_PATH, '.txt', $output))
+		//		{
+		//			$success = false;
+		//		}
 		if (false === self::CopyExampleFile('db_backup', GWF_PROTECTED_PATH, '.sh', $output))
 		{
 			$success = false;

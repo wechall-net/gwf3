@@ -74,7 +74,7 @@ final class Download_Download extends GWF_Method
 		$mime = $dl->getVar('dl_mime'); # currently i am looking for pecl filetype?
 		$mime = 'application/octet-stream'; # not sure about...
 		header("Content-Type: $mime"); # about ... mime
-//		$name = $dl->getVar('dl_filename'); # filename is sane. No " is allowed in filename.
+		//		$name = $dl->getVar('dl_filename'); # filename is sane. No " is allowed in filename.
 		$name = $dl->getCustomDownloadName();
 		header("Content-Disposition: attachment; filename=\"$name\""); # drop attachment?
 		$size = filesize($realpath);

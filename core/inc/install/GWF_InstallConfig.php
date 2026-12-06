@@ -91,9 +91,9 @@ final class GWF_InstallConfig
 				break;
 
 			case 'script':
-//				if (!self::isDefaultValue($varname, $value)) {
-//					return self::error('err_script', $name);
-//				}
+				//				if (!self::isDefaultValue($varname, $value)) {
+				//					return self::error('err_script', $name);
+				//				}
 				break;
 
 			case 'bool':
@@ -119,10 +119,10 @@ final class GWF_InstallConfig
 		return $value === 'true' || $value === 'false'; # 0,1,yes,no ?
 	}
 
-//	private static function isDefaultValue($varname, $value)
-//	{
-//		return self::$defaults[$varname][self::VALUE] === $value;
-//	}
+	//	private static function isDefaultValue($varname, $value)
+	//	{
+	//		return self::$defaults[$varname][self::VALUE] === $value;
+	//	}
 
 	###############
 	### Setters ###
@@ -148,16 +148,16 @@ final class GWF_InstallConfig
 		return true;
 	}
 
-//	private static function setPostVar($varname, $value)
-//	{
-//		if (isset($_POST[self::POSTVARS]))
-//		{
-//			if (!is_array($_POST[self::POSTVARS])) {
-//				$_POST[self::POSTVARS] = array();
-//			}
-//			$_POST[self::POSTVARS][$varname] = $value;
-//		}
-//	}
+	//	private static function setPostVar($varname, $value)
+	//	{
+	//		if (isset($_POST[self::POSTVARS]))
+	//		{
+	//			if (!is_array($_POST[self::POSTVARS])) {
+	//				$_POST[self::POSTVARS] = array();
+	//			}
+	//			$_POST[self::POSTVARS][$varname] = $value;
+	//		}
+	//	}
 
 	public static function restoreDefault($varname)
 	{
@@ -291,7 +291,7 @@ final class GWF_InstallConfig
 		foreach (self::$vars as $var)
 		{
 			# debug
-//			if (count($var) != 5) { var_dump($var); }
+			//			if (count($var) != 5) { var_dump($var); }
 			list($type, $section, $varname, $value, $comment) = $var;
 			if (defined($varname))
 			{
@@ -396,7 +396,7 @@ final class GWF_InstallConfig
 
 	private static function displayRow($color, array $var)
 	{
-//		return sprintf('<tr class="gwfinstall%s"><td>%s</td><td>%s</td><td>%s</td></tr>', $color, $var[self::VARNAME], self::displayInput($var), $var[self::COMMENT]);
+		//		return sprintf('<tr class="gwfinstall%s"><td>%s</td><td>%s</td><td>%s</td></tr>', $color, $var[self::VARNAME], self::displayInput($var), $var[self::COMMENT]);
 		return sprintf('<tr class="gwfinstall%s"><td>%s - %s</td></tr><tr class="gwfinstall%s"><td>%s</td></tr>', $color, $var[self::VARNAME], $var[self::COMMENT], $color, self::displayInput($var));
 	}
 
@@ -524,7 +524,7 @@ final class GWF_InstallConfig
 		list($type, $section, $key, $value, $comment) = $data;
 		switch ($type)
 		{
-//			case 'bool': var_dump($value); $value = self::getBoolValue($value); break;
+			//			case 'bool': var_dump($value); $value = self::getBoolValue($value); break;
 			case 'int8': $value = sprintf('0%s', decoct($value)); break;
 			case 'int10': $value = intval($value, 10); break;
 			case 'script': case 'bool': break;

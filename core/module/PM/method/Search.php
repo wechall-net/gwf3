@@ -20,9 +20,9 @@ final class PM_Search extends GWF_Method
 
 	public function execute()
 	{
-//		if (false !== ($errors = $this->sanitize())) {
-//			return $errors;
-//		}
+		//		if (false !== ($errors = $this->sanitize())) {
+		//			return $errors;
+		//		}
 
 		if (false !== ($term = Common::getRequest('term'))) {
 			return $this->onQuickSearch($term);
@@ -35,10 +35,10 @@ final class PM_Search extends GWF_Method
 		return $this->templateAdvSearch();
 	}
 
-//	public function sanitize()
-//	{
-//		return false;
-//	}
+	//	public function sanitize()
+	//	{
+	//		return false;
+	//	}
 
 	private function getFormQuick()
 	{
@@ -82,18 +82,18 @@ final class PM_Search extends GWF_Method
 		return $this->module->templatePHP('search.php', $tVars);
 	}
 
-//	private function templateSearch(array $pms)
-//	{
-//		$tVars = array(
-//			'form_q' => $this->getFormQuick()->templateX($this->module->lang('ft_quicksearch'), false),
-//			'form_a' => $this->getFormAdv()->templateY($this->module->lang('ft_advsearch')),
-//			'term' => $term,
-//			'pagemenu' => GWF_PageMenu::display($page, $nPages, $href),
-//			'pms' => $pms,
-//			'form_action' => $this->getMethodHref(),
-//		);
-//		return $this->module->templatePHP('search.php', $tVars);
-//	}
+	//	private function templateSearch(array $pms)
+	//	{
+	//		$tVars = array(
+	//			'form_q' => $this->getFormQuick()->templateX($this->module->lang('ft_quicksearch'), false),
+	//			'form_a' => $this->getFormAdv()->templateY($this->module->lang('ft_advsearch')),
+	//			'term' => $term,
+	//			'pagemenu' => GWF_PageMenu::display($page, $nPages, $href),
+	//			'pms' => $pms,
+	//			'form_action' => $this->getMethodHref(),
+	//		);
+	//		return $this->module->templatePHP('search.php', $tVars);
+	//	}
 
 	private function getFormAdv()
 	{
@@ -109,7 +109,7 @@ final class PM_Search extends GWF_Method
 
 	private function onAdvSearch()
 	{
-//		GDO::table('GWF_PM')->searchAdv(GWF_Session::getUser(), $_POST, $orderby, $ipp, GWF_PageMenu::getFrom(Common::get))
+		//		GDO::table('GWF_PM')->searchAdv(GWF_Session::getUser(), $_POST, $orderby, $ipp, GWF_PageMenu::getFrom(Common::get))
 	}
 
 	private function templateAdvSearch($onSearch=false)

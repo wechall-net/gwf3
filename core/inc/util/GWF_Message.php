@@ -135,72 +135,72 @@ class GWF_Message {
 	/**
 	 * return a form input field, containing the message + the editing bar
 	*/
-//	public function getFormInputB($fieldname="message", $textAreaClass="") {
-//
-//		$class = $textAreaClass == "" ? "" : "class=\"$textAreaClass\"";
-//
-//		$back = self::getBBReplaceBar();
-//
-//		$back .= '<div class="message_input">';
-//		$back .= '<textarea '.$class.' name="'.$fieldname.'" id="bb_message" rows="20" cols="20">';
-//		$back .= $this->message;
-//		$back .= '</textarea>';
-//		$back .= '</div>';
-//		$back .= "\n";
-//
-//		return $back;
-//
-//	}
+	//	public function getFormInputB($fieldname="message", $textAreaClass="") {
+	//
+	//		$class = $textAreaClass == "" ? "" : "class=\"$textAreaClass\"";
+	//
+	//		$back = self::getBBReplaceBar();
+	//
+	//		$back .= '<div class="message_input">';
+	//		$back .= '<textarea '.$class.' name="'.$fieldname.'" id="bb_message" rows="20" cols="20">';
+	//		$back .= $this->message;
+	//		$back .= '</textarea>';
+	//		$back .= '</div>';
+	//		$back .= "\n";
+	//
+	//		return $back;
+	//
+	//	}
 
 	/*
 	 * Get a replacement javascript bar, to aid in editing
 	 */
-//	public function getBBReplaceBar() {
-//
-//		require_once("script/bbreplace.php");
-//
-//		$userscore = User::isLoggedIn() ? $_SESSION["user"]->getVar("totalscore") : 0;
-//
-//		$back = '<div class="bb_replace_bar">';
-//
-//		foreach (self::$bbReplaceNew as $code => $data) {
-//
-//			$score = $data["score"];
-//			$script = $data["script"];
-//			$alt = $data["help"];
-//
-//			if ($script === false) {
-//				continue;
-//			}
-//
-//			if ($userscore < $score) {
-//				continue;
-//			}
-//
-//			$onclick = $script == "" ? "" : "onclick=\"return $script\"";
-//			$back .= '<div class="bb_replace">';
-//			$alt = htmlspecialchars($alt);
-//			$back .= "<img src=\"/image/button/bb/$code.png\" alt=\"$alt\" title=\"$alt\" $onclick />";
-//			$back .= "</div>";
-//
-//		}
-//
-//		$back .= "</div>\n";
-//
-//		return $back;
-//
-//	}
+	//	public function getBBReplaceBar() {
+	//
+	//		require_once("script/bbreplace.php");
+	//
+	//		$userscore = User::isLoggedIn() ? $_SESSION["user"]->getVar("totalscore") : 0;
+	//
+	//		$back = '<div class="bb_replace_bar">';
+	//
+	//		foreach (self::$bbReplaceNew as $code => $data) {
+	//
+	//			$score = $data["score"];
+	//			$script = $data["script"];
+	//			$alt = $data["help"];
+	//
+	//			if ($script === false) {
+	//				continue;
+	//			}
+	//
+	//			if ($userscore < $score) {
+	//				continue;
+	//			}
+	//
+	//			$onclick = $script == "" ? "" : "onclick=\"return $script\"";
+	//			$back .= '<div class="bb_replace">';
+	//			$alt = htmlspecialchars($alt);
+	//			$back .= "<img src=\"/image/button/bb/$code.png\" alt=\"$alt\" title=\"$alt\" $onclick />";
+	//			$back .= "</div>";
+	//
+	//		}
+	//
+	//		$back .= "</div>\n";
+	//
+	//		return $back;
+	//
+	//	}
 
-//	private static $parser = false;
-//	private static function init()
-//	{
-//		static $inited = false;
-//		if (!$inited)
-//		{
-//			require_once 'core/inc/3p/quickerubb.php';
-//			self::$parser = new ubbParser();
-//		}
-//	}
+	//	private static $parser = false;
+	//	private static function init()
+	//	{
+	//		static $inited = false;
+	//		if (!$inited)
+	//		{
+	//			require_once 'core/inc/3p/quickerubb.php';
+	//			self::$parser = new ubbParser();
+	//		}
+	//	}
 
 	/**
 	 * Display a message bb decoded.
@@ -219,62 +219,62 @@ class GWF_Message {
 
 		self::init($allowSmiley, $highlight);
 
-//		ubbsetsmileys(self::$bbSmileys, GWF_WEB_ROOT.self::bbSmileyPath(), $allowIMG, $allowSmiley);
+		//		ubbsetsmileys(self::$bbSmileys, GWF_WEB_ROOT.self::bbSmileyPath(), $allowIMG, $allowSmiley);
 
-//		self::$parser->setHighlight($highlight);
+		//		self::$parser->setHighlight($highlight);
 
 		return GWF_BBCode::decode($message);
-//		return GWF_BB3::decode($message);
-//		return self::$parser->parse($message);
+		//		return GWF_BB3::decode($message);
+		//		return self::$parser->parse($message);
 	}
 
 	private static function init($allowSmiley, $highlight)
 	{
 		GWF_BBCode::initSmileys(self::$bbSmileys, self::bbSmileyPath(), $allowSmiley);
 		GWF_BBCode::initHighlighter($highlight);
-//		GWF_BB3::initSmileys(self::$bbSmileys, self::bbSmileyPath(), $allowSmiley);
-//		GWF_BB3::initHighlighter($highlight);
+		//		GWF_BB3::initSmileys(self::$bbSmileys, self::bbSmileyPath(), $allowSmiley);
+		//		GWF_BB3::initHighlighter($highlight);
 	}
 
 	/**
 	 * return the message bb-replaced.
 	 * the user is the poster, and thus different replacements can be taken for different skilled users.
 	 */
-/*	public function bbReplace($posterid, $defaultScore=false)
-	{
-		require_once 'core/inc/3p/quickerubb.php';
-
-		if ($defaultScore !== false) {
-			$score = $defaultScore;
-		}
-		elseif (false === ($poster = UserTable::singleton()->getRow($posterid))) {
-			$score = 0;
-			$username = 'Unknown';
-		}
-		else {
-			$score = intval($poster->getVar('totalscore'));
-			$username = $poster->getVar('username');
-		}
-		$parser = new ubbParser();
-		$parser->setUsername('test');
-		$parser->setScores($this->getScoresForNewBB(), $score);
-
-		if (false === ($user = Session::get('user')))
+	/*	public function bbReplace($posterid, $defaultScore=false)
 		{
-			$showimgs = false;
-			$showsmiley = true;
-		}
-		else
-		{
-			$showimgs = $user->isOptionEnabled(USER_OPTION_SHOW_IMAGES);
-			$showsmiley = $user->isOptionEnabled(USER_OPTION_SHOW_SMILEYS);
-		}
+			require_once 'core/inc/3p/quickerubb.php';
 
-		ubbsetsmileys(self::$bbSmileys, self::bbSmileyPath(), $showimgs, $showsmiley);
-		#echo $this->message;
+			if ($defaultScore !== false) {
+				$score = $defaultScore;
+			}
+			elseif (false === ($poster = UserTable::singleton()->getRow($posterid))) {
+				$score = 0;
+				$username = 'Unknown';
+			}
+			else {
+				$score = intval($poster->getVar('totalscore'));
+				$username = $poster->getVar('username');
+			}
+			$parser = new ubbParser();
+			$parser->setUsername('test');
+			$parser->setScores($this->getScoresForNewBB(), $score);
 
-		return '<div class="quickerubb">'.$parser->parse($this->message).'</div>';
-	}*/
+			if (false === ($user = Session::get('user')))
+			{
+				$showimgs = false;
+				$showsmiley = true;
+			}
+			else
+			{
+				$showimgs = $user->isOptionEnabled(USER_OPTION_SHOW_IMAGES);
+				$showsmiley = $user->isOptionEnabled(USER_OPTION_SHOW_SMILEYS);
+			}
+
+			ubbsetsmileys(self::$bbSmileys, self::bbSmileyPath(), $showimgs, $showsmiley);
+			#echo $this->message;
+
+			return '<div class="quickerubb">'.$parser->parse($this->message).'</div>';
+		}*/
 
 	private function getScoresForNewBB()
 	{

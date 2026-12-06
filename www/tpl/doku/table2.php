@@ -16,7 +16,7 @@
 	{
 		echo sprintf('<th class="gwf_th%s">%s</th>', isset($head[5]) && $head[5] === true?'_sel':'', $head[0]);
 	}
-	?>
+?>
 	</tr>
 </thead>
 <?php

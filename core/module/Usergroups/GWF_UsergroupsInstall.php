@@ -18,29 +18,29 @@ final class GWF_UsergroupsInstall
 			'ug_lvl_per_grp' => array('0', 'int', '0'),
 			'ug_grp_per_usr' => array('1', 'int', '1'),
 		));
-//		self::installBoard($module, $dropTable);
+		//		self::installBoard($module, $dropTable);
 	}
 
-//	private static function installBoard(Module_Usergroups $module, $dropTable)
-//	{
-//		if (false === ($mod_forum = GWF_Module::getModule('Forum'))) {
-//			return '';
-//		}
-//		$mod_forum->onInclude();
-//
-//		if (false !== ($board = GWF_ForumBoard::getByTitle('Usergroups'))) {
-//			$module->saveModuleVar('ug_bid', $board->getID());
-//		}
-//
-//		$options = GWF_ForumBoard::GUEST_VIEW;
-//
-//		if (false === ($board = GWF_ForumBoard::createBoard('Usergroups', 'Usergroup Forum Boards', 1, $options, 0))) {
-//			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
-//		}
-//
-//		$module->saveModuleVar('ug_bid', $board->getID());
-//		return '';
-//	}
+	//	private static function installBoard(Module_Usergroups $module, $dropTable)
+	//	{
+	//		if (false === ($mod_forum = GWF_Module::getModule('Forum'))) {
+	//			return '';
+	//		}
+	//		$mod_forum->onInclude();
+	//
+	//		if (false !== ($board = GWF_ForumBoard::getByTitle('Usergroups'))) {
+	//			$module->saveModuleVar('ug_bid', $board->getID());
+	//		}
+	//
+	//		$options = GWF_ForumBoard::GUEST_VIEW;
+	//
+	//		if (false === ($board = GWF_ForumBoard::createBoard('Usergroups', 'Usergroup Forum Boards', 1, $options, 0))) {
+	//			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
+	//		}
+	//
+	//		$module->saveModuleVar('ug_bid', $board->getID());
+	//		return '';
+	//	}
 }
 
 ?>

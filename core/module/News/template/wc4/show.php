@@ -24,7 +24,7 @@ if ($tVars['page'] === 1) {
 
 foreach ($tVars['news'] as $news)
 {
-?>
+	?>
 <div class="gwf_newsbox_item">
 	<div><a name="newsid_<?php echo $news['news_id']; ?>"></a></div>
 	
@@ -42,13 +42,13 @@ foreach ($tVars['news'] as $news)
 	<div class="gwf_newsbox_message"><?php echo GWF_Message::display($news['newst_message']); ?></div>
 	
 	<?php
-//	$tid = intval($t['newst_threadid']);
-//	if ($tVars['with_forum'] && $tid > 0)
-//	{
-//		$button_show_forum = GWF_Button::generic($tLang->lang('btn_forum'), $news->hrefThread($tid));
-//		$buttons = $button_show_forum;
-//		echo GWF_HTML::div($buttons, 'gwf_buttons');
-//	}
+	//	$tid = intval($t['newst_threadid']);
+	//	if ($tVars['with_forum'] && $tid > 0)
+	//	{
+	//		$button_show_forum = GWF_Button::generic($tLang->lang('btn_forum'), $news->hrefThread($tid));
+	//		$buttons = $button_show_forum;
+	//		echo GWF_HTML::div($buttons, 'gwf_buttons');
+	//	}
 	?>
 	
 </div>

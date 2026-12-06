@@ -2,7 +2,7 @@
 
 foreach ($tVars['thx'] as $thx)
 {
-//	var_dump($thx);
+	//	var_dump($thx);
 }
 
 ?>

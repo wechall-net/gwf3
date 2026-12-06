@@ -15,7 +15,7 @@ final class DOGMOD_IRCLink extends Dog_Module
 	public function onOnline()
 	{
 		$this->links_saved = GWF_Settings::getSetting('dog_irc_links', '');
-//		echo "Loading irc_links: $this->links_saved.\n";
+		//		echo "Loading irc_links: $this->links_saved.\n";
 		$links = explode(';', $this->links_saved);
 		foreach ($links as $i => $link)
 		{
@@ -25,7 +25,7 @@ final class DOGMOD_IRCLink extends Dog_Module
 			} elseif ('' !== $this->checkLinkChain($link))
 			{
 				unset($links[$i]);
-//				echo "Removed Link from memory: $link";
+				//				echo "Removed Link from memory: $link";
 			}
 		}
 		$this->links = array_values($links);
@@ -149,7 +149,7 @@ final class DOGMOD_IRCLink extends Dog_Module
 
 	private function checkLinkChain($link, $no_dups=true)
 	{
-//		echo "Checking link chain: $link\n";
+		//		echo "Checking link chain: $link\n";
 		$chain = explode(',', $link);
 		foreach ($chain as $l)
 		{
@@ -176,20 +176,20 @@ final class DOGMOD_IRCLink extends Dog_Module
 			return "Wrong Channel: $a[1]";
 		}
 
-//		if ($no_dups)
-//		{
-//			foreach ($this->links as $l)
-//			{
-//				$l = explode(',', $l);
-//				foreach ($l as $l2)
-//				{
-//					if ($l2 === $link)
-//					{
-//						return "Duplicate destination: $l2.";
-//					}
-//				}
-//			}
-//		}
+		//		if ($no_dups)
+		//		{
+		//			foreach ($this->links as $l)
+		//			{
+		//				$l = explode(',', $l);
+		//				foreach ($l as $l2)
+		//				{
+		//					if ($l2 === $link)
+		//					{
+		//						return "Duplicate destination: $l2.";
+		//					}
+		//				}
+		//			}
+		//		}
 		return '';
 	}
 
@@ -200,7 +200,7 @@ final class DOGMOD_IRCLink extends Dog_Module
 	{
 		if ((count($this->links) === 0) || (preg_match('/^\x02/', $message)))
 		{
-//			echo "IRCLink ignored privmsg.\n";
+			//			echo "IRCLink ignored privmsg.\n";
 			return;
 		}
 		foreach ($this->links as $link)

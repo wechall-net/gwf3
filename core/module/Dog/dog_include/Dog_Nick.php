@@ -71,7 +71,7 @@ final class Dog_Nick extends GDO
 
 		$back->setCycle($cycle/$nicks);
 
-// 		$server->setNick($back);
+		// 		$server->setNick($back);
 
 		return $back;
 	}

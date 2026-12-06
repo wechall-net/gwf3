@@ -18,9 +18,9 @@ final class Download_List extends GWF_Method
 		GWF_Website::setPageTitle($this->module->lang('pt_list'));
 		$user = GWF_Session::getUser();
 		# Permission
-//		if ((false === ($user = GWF_Session::getUser())) && (!$this->module->cfgAnonDown())) {
-//			return GWF_HTML::err('ERR_NO_PERMISSION');
-//		}
+		//		if ((false === ($user = GWF_Session::getUser())) && (!$this->module->cfgAnonDown())) {
+		//			return GWF_HTML::err('ERR_NO_PERMISSION');
+		//		}
 
 		if (false !== ($mod_pay = GWF_Module::getModule('Payment'))) {
 			$mod_pay->onInclude();

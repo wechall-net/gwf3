@@ -34,7 +34,7 @@ final class WC_FirstLink extends GDO
 			'fili_percent' => $site->getPercent($onsitescore),
 		));
 
-//		echo GWF_HTML::message('DEBUG', 'Insert First Link...');
+		//		echo GWF_HTML::message('DEBUG', 'Insert First Link...');
 
 		return $entry->insert();
 	}

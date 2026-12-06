@@ -5,16 +5,16 @@
 	<span class="ssy_small_softbox">
 	<?php
 	$keys = $tLang->lang('neuzrv_key');
-	$index = (int)Common::getGet('index', 0);
-	$index = Common::clamp($index, 0, count($keys)-1);
-	$body = $tLang->lang('neuzrv_body');
+$index = (int)Common::getGet('index', 0);
+$index = Common::clamp($index, 0, count($keys)-1);
+$body = $tLang->lang('neuzrv_body');
 
-	foreach ($keys as $i => $txt)
-	{
-		$href = GWF_WEB_ROOT . 'zeitreihenvergleich/eisdiele/' . $i;
-		echo sprintf('<a href="%s">%s</a>', $href, $txt);
-	}
-		?>
+foreach ($keys as $i => $txt)
+{
+	$href = GWF_WEB_ROOT . 'zeitreihenvergleich/eisdiele/' . $i;
+	echo sprintf('<a href="%s">%s</a>', $href, $txt);
+}
+?>
 	</span>
 	<span class="ssy_st_out3_t ssy800h"><?php echo GWF_String::toUpper($keys[$index]); ?></span>
 	<span class="ssy800v ssy_st_out2">

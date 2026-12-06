@@ -14,17 +14,17 @@ final class VersionServer_Upgrade extends GWF_Method
 			return $error;
 		}
 
-//		if (false !== ($client_token = Common::getGet('sync_token'))) {
-//			return $this->onSyncToken($client_token);
-//		}
-//
-//		if (false !== ($client_token = Common::getGet('get_file_list'))) {
-//			return $this->getTotalHash($client_token);
-//		}
-//
-//		if (false !== Common::getGet('update_versions')) {
-//			return $this->templateVersions();
-//		}
+		//		if (false !== ($client_token = Common::getGet('sync_token'))) {
+		//			return $this->onSyncToken($client_token);
+		//		}
+		//
+		//		if (false !== ($client_token = Common::getGet('get_file_list'))) {
+		//			return $this->getTotalHash($client_token);
+		//		}
+		//
+		//		if (false !== Common::getGet('update_versions')) {
+		//			return $this->templateVersions();
+		//		}
 
 		return $this->templateUpgrade();
 	}
@@ -57,7 +57,7 @@ final class VersionServer_Upgrade extends GWF_Method
 		$hash = $this->getHash('inc');
 		$out .= sprintf('core:inc:%0.02f:%s', GWF_CORE_VERSION, $hash);
 
-//		return
+		//		return
 	}
 
 	private function templateUpgrade()
@@ -70,7 +70,7 @@ final class VersionServer_Upgrade extends GWF_Method
 		if (!class_exists('ZipArchive', false)) {
 			return $this->module->error('err_no_zip');
 		}
-//		require_once 'core/inc/util/GWF_ZipArchive.php';
+		//		require_once 'core/inc/util/GWF_ZipArchive.php';
 
 		# Populate the DB again
 		GWF_VersionFiles::populateAll();
@@ -91,8 +91,8 @@ final class VersionServer_Upgrade extends GWF_Method
 
 		$files = GDO::table('GWF_VersionFiles');
 		if (false === ($result = $files->queryReadAll('', 'vsf_path ASC'))) {
-//		if (false === ($result = $files->queryReadAll("vsf_date>='$this->datestamp'", "vsf_path ASC"))) {
-//		if (false === ($result = $files->queryAll())) {
+			//		if (false === ($result = $files->queryReadAll("vsf_date>='$this->datestamp'", "vsf_path ASC"))) {
+			//		if (false === ($result = $files->queryAll())) {
 			fclose($fhManifest);
 			$archive->close();
 			@unlink($archivename);
@@ -103,7 +103,7 @@ final class VersionServer_Upgrade extends GWF_Method
 
 		while (false !== ($file = $files->fetchObject($result)))
 		{
-//			echo GWF_HTML::message('VS_Upgrade', 'Adding File: '.$file->getVar('vsf_path'));
+			//			echo GWF_HTML::message('VS_Upgrade', 'Adding File: '.$file->getVar('vsf_path'));
 			$file instanceof GWF_VersionFiles;
 			if (!$this->client->ownsModule($file->getVar('vsf_module'))) {
 				continue;
@@ -138,7 +138,7 @@ final class VersionServer_Upgrade extends GWF_Method
 				}
 			}
 
-//			echo GWF_HTML::message('VS_Upgrade', 'Added File: '.$file->getVar('vsf_path'));
+			//			echo GWF_HTML::message('VS_Upgrade', 'Added File: '.$file->getVar('vsf_path'));
 
 			// write manifest info
 			fwrite($fhManifest, $file->asManifest($isNew));

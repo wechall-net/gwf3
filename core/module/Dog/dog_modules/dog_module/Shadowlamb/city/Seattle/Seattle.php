@@ -9,7 +9,7 @@ final class Seattle extends SR_City
 	public function getSquareKM() { return 8; }
 	public function getMinLevel() { return 8; }
 
-//	public function getExploreTime() { return 210; }
+	//	public function getExploreTime() { return 210; }
 	public function onEvents(SR_Party $party)
 	{
 		$this->onEventWallet($party);

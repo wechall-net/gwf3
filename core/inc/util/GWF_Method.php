@@ -63,7 +63,7 @@ abstract class GWF_Method
 		{
 			if ($this->getETag() === $etag)
 			{
-			# TODO
+				# TODO
 			}
 		}
 		return false;
@@ -86,7 +86,7 @@ abstract class GWF_Method
 		{
 			return true;
 		}
-//		if (is_string($groups)) { $groups = array($groups); }
+		//		if (is_string($groups)) { $groups = array($groups); }
 		$groups = (array)$groups;
 		foreach ($groups as $groupname)
 		{
@@ -146,14 +146,14 @@ abstract class GWF_Method
 	 */
 	public function getPageMenuLinks()
 	{
-//		return array(
-//			array(
-//				'page_url' => '/',
-//				'page_title' => '',
-//				'page_meta_desc' => '',
-//				[...]
-//			),[...]
-//		);
+		//		return array(
+		//			array(
+		//				'page_url' => '/',
+		//				'page_title' => '',
+		//				'page_meta_desc' => '',
+		//				[...]
+		//			),[...]
+		//		);
 		return false;
 	}
 

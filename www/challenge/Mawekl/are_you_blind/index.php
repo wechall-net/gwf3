@@ -65,14 +65,14 @@ if (Common::getGetString('reset') === 'me')
 
 	echo GWF_HTML::message(GWF_PAGE_TITLE, $success);
 
-// 	if ($success)
-// 	{
-// 		echo GWF_HTML::message(GWF_PAGE_TITLE, $chall->lang('msg_logged_in', array($attempt)));
-// 	}
-// 	else
-// 	{
-// 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_login', array($attempt)));
-// 	}
+	// 	if ($success)
+	// 	{
+	// 		echo GWF_HTML::message(GWF_PAGE_TITLE, $chall->lang('msg_logged_in', array($attempt)));
+	// 	}
+	// 	else
+	// 	{
+	// 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_login', array($attempt)));
+	// 	}
 
 	blightSetAttempt($attempt);
 }

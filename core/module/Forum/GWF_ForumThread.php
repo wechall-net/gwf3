@@ -399,7 +399,7 @@ final class GWF_ForumThread extends GDO
 		$permquery = self::getPermQuery();
 		$threads = new self(false);
 		$moderated = self::IN_MODERATION;
-//		$orderby = $orderby === '' ? '' : 'thread_options&$sticky DESC, '.$orderby;
+		//		$orderby = $orderby === '' ? '' : 'thread_options&$sticky DESC, '.$orderby;
 		return $threads->selectObjects('*', "(thread_bid=$bid) AND ($permquery) AND (thread_options&$moderated=0)", $orderby, $count, $from);
 	}
 

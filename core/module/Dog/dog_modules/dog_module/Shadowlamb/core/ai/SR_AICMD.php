@@ -26,8 +26,8 @@ class SR_AICMD
 			}
 		}
 
-//		$data = array();
-//		$total = 0;
+		//		$data = array();
+		//		$total = 0;
 		$decisions = array();
 
 		$ai = explode(';', $ai);
@@ -48,9 +48,9 @@ class SR_AICMD
 						$command = $decision[0];
 						$prefer = $decision[1];
 						$prefer = eval("$prefer$multi;");
-//						$chance = (int)($prefer*100);
-//						$total += $chance;
-//						$data[] = array($command, $chance);
+						//						$chance = (int)($prefer*100);
+						//						$total += $chance;
+						//						$data[] = array($command, $chance);
 						$decisions[$command] = $prefer;
 					}
 				} else
@@ -72,10 +72,10 @@ class SR_AICMD
 		}
 
 		# Rand
-//		if (false !== ($command = Shadowfunc::randomData($data, $total)))
-//		{
-//			$player->combatPush($command);
-//		}
+		//		if (false !== ($command = Shadowfunc::randomData($data, $total)))
+		//		{
+		//			$player->combatPush($command);
+		//		}
 	}
 }
 ?>

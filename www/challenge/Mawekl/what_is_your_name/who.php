@@ -22,7 +22,7 @@ if(isset($_SESSION['whoami']))
 {
 	if($_SESSION['whoami'] === 'Mawekl') {
 		echo 'Welcome Mawekl! Password is ' . $SOLUTION_FLAG; } else {
-		echo 'STRANGER! GO AWAY!'; }
+			echo 'STRANGER! GO AWAY!'; }
 	unset($_SESSION['whoami']);
 } elseif(isset($_GET['who']))
 {

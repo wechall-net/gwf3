@@ -12,7 +12,7 @@ final class Language_CodeLangs extends GWF_Method
 		$langs = $geshi->get_supported_languages(false);
 		$key = htmlspecialchars(Common::getGetString('key', ''), ENT_QUOTES);
 		sort($langs);
-//		$this->niceArray($langs, false, '-------')
+		//		$this->niceArray($langs, false, '-------')
 		$this->niceArray($langs, 'python', 'Python');
 		$this->niceArray($langs, 'perl', 'Perl');
 		$this->niceArray($langs, 'cpp', 'CPP');

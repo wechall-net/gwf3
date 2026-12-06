@@ -10,7 +10,7 @@ final class Shadowcmd_motd extends Shadowcmd
 			return $bot->reply('Can not read MOTD file');
 		}
 		return $bot->rply('5249', array($motd));
-// 		$bot->reply(sprintf('Message of the day: %s', $motd));
+		// 		$bot->reply(sprintf('Message of the day: %s', $motd));
 	}
 }
 ?>

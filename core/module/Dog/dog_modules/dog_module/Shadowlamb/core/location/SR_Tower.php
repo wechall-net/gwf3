@@ -24,19 +24,19 @@ abstract class SR_Tower extends SR_Location
 	 * @param string $target
 	 * @param int $eta
 	 */
-// 	public function teleport(SR_Player $player, $target)
-// 	{
-// 		if (false === ($location = Shadowrun4::getLocationByTarget($target)))
-// 		{
-// 			Dog_Log::error('Unknown $target "'.$target.'" for '.__METHOD__.' in '.__FILE__.' line '.__LINE__.'.');
-// 			return false;
-// 		}
-// 		$party = $player->getParty();
-// 		$party->pushAction(SR_Party::ACTION_OUTSIDE, $target);
-// // 		$party->pushAction(SR_Party::ACTION_TRAVEL, $target, $eta);
-// 		$party->giveKnowledge('places', $target);
-// 		return true;
-// 	}
+	// 	public function teleport(SR_Player $player, $target)
+	// 	{
+	// 		if (false === ($location = Shadowrun4::getLocationByTarget($target)))
+	// 		{
+	// 			Dog_Log::error('Unknown $target "'.$target.'" for '.__METHOD__.' in '.__FILE__.' line '.__LINE__.'.');
+	// 			return false;
+	// 		}
+	// 		$party = $player->getParty();
+	// 		$party->pushAction(SR_Party::ACTION_OUTSIDE, $target);
+	// // 		$party->pushAction(SR_Party::ACTION_TRAVEL, $target, $eta);
+	// 		$party->giveKnowledge('places', $target);
+	// 		return true;
+	// 	}
 
 	public function teleportInside(SR_Player $player, $target, $eta=10)
 	{

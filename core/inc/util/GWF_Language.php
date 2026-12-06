@@ -34,8 +34,8 @@ final class GWF_Language extends GDO
 	public static function getByISO($iso)
 	{
 		# NoCache
-// 		$iso = self::escape($iso);
-// 		return self::table(__CLASS__)->selectFirstObject('*', "lang_iso='{$iso}'");
+		// 		$iso = self::escape($iso);
+		// 		return self::table(__CLASS__)->selectFirstObject('*', "lang_iso='{$iso}'");
 
 		# Cached
 		static $CACHE = array();

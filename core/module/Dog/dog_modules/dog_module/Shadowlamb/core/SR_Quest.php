@@ -148,7 +148,7 @@ class SR_Quest extends GDO
 
 		# Insert
 		$this->setOption(self::ACCEPTED, true);
-// 		$this->setVar('sr4qu_date', Shadowrun4::getTime());
+		// 		$this->setVar('sr4qu_date', Shadowrun4::getTime());
 		if (false === $this->replace())
 		{
 			return false;
@@ -159,7 +159,7 @@ class SR_Quest extends GDO
 
 		# Announce
 		$player->msg('5236', array($this->getQuestName(), $this->getCityName(), $this->getQuestDescription()));
-// 		$player->message(sprintf('You got a new quest: %s.', $this->getQuestName()));
+		// 		$player->message(sprintf('You got a new quest: %s.', $this->getQuestName()));
 		return true;
 	}
 
@@ -173,7 +173,7 @@ class SR_Quest extends GDO
 
 		# Insert
 		$this->setOption(self::REJECTED, true);
-// 		$this->setVar('sr4qu_date', Shadowrun4::getTime());
+		// 		$this->setVar('sr4qu_date', Shadowrun4::getTime());
 		if (false === $this->replace())
 		{
 			return false;
@@ -181,7 +181,7 @@ class SR_Quest extends GDO
 
 		# Announce
 		$player->msg('5237', array($this->getQuestName()));
-// 		$player->message(sprintf('You declined the "%s" quest, forever.', $this->getQuestName()));
+		// 		$player->message(sprintf('You declined the "%s" quest, forever.', $this->getQuestName()));
 		return true;
 	}
 
@@ -217,7 +217,7 @@ class SR_Quest extends GDO
 		# Announce
 		$player->modify();
 		$player->msg('5238', array($this->getQuestName()));
-// 		$player->message(sprintf('You have completed a quest: %s.', $this->getQuestName()));
+		// 		$player->message(sprintf('You have completed a quest: %s.', $this->getQuestName()));
 		return true;
 	}
 
@@ -226,22 +226,22 @@ class SR_Quest extends GDO
 		if ($this->isDone($player))
 		{
 			return Shadowrun4::lang('qu_done');
-// 			return 'done';
+			// 			return 'done';
 		} elseif ($this->isAccepted($player))
 		{
 			return Shadowrun4::lang('qu_open');
 		} elseif ($this->isDeclined($player))
 		{
 			return Shadowrun4::lang('qu_deny');
-// 			return 'deny';
+			// 			return 'deny';
 		} elseif ($this->isFailed($player))
 		{
 			return Shadowrun4::lang('qu_abort');
-// 			return 'fail';
+			// 			return 'fail';
 		} elseif ($this->isAborted($player))
 		{
 			return Shadowrun4::lang('qu_fail');
-// 			return 'abort';
+			// 			return 'abort';
 		}
 
 		return 'UNKNOWN_QUEST_STATE';
@@ -282,7 +282,7 @@ class SR_Quest extends GDO
 	public static function includeQuest($entry, $fullpath, $cityname='Unknown')
 	{
 		# Include
-// 		Dog_Log::debug(sprintf('SR_Quest::includeQuest for city "%s" - "%s"', $cityname, $entry));
+		// 		Dog_Log::debug(sprintf('SR_Quest::includeQuest for city "%s" - "%s"', $cityname, $entry));
 		require_once $fullpath;
 		# Instance
 		$cname = substr($entry,0,-4);
@@ -471,7 +471,7 @@ class SR_Quest extends GDO
 		if ($give > 0)
 		{
 			$player->msg('5239', array($give, $itemname, $npc->getName()));
-// 			$player->message(sprintf('You hand %d %s(s) to %s.', $give, $itemname, $npc->getName()));
+			// 			$player->message(sprintf('You hand %d %s(s) to %s.', $give, $itemname, $npc->getName()));
 
 			if ($save_amt === true)
 			{
@@ -542,7 +542,7 @@ class SR_Quest extends GDO
 		{
 			if (false !== ($item = SR_Item::createByName($itemname)))
 			{
-// 				$itemstr .= ', '.$itemname;
+				// 				$itemstr .= ', '.$itemname;
 				$giveitems[] = $item;
 			} else
 			{
@@ -558,7 +558,7 @@ class SR_Quest extends GDO
 			if ($out !== '')
 			{
 				$player->msg('5240', substr($out, 2));
-	// 			$player->message(sprintf('You received %s.', substr($out, 2)));
+				// 			$player->message(sprintf('You received %s.', substr($out, 2)));
 			}
 		}
 	}

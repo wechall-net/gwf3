@@ -15,7 +15,7 @@ abstract class SR_Computer
 		Dog_Log::debug($message);
 
 		$player->msg('5022');
-// 		$player->message('Your hacking attempt failed.');
+		// 		$player->message('Your hacking attempt failed.');
 	}
 
 	public function onHacked(SR_Player $player, $hits)

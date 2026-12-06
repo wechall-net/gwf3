@@ -37,7 +37,7 @@ final class PT_Menu
 
 	private static function displayMenuLang2(Module_PoolTool $module)
 	{
-//		return GWF_Website::getSwitchLangSelectDomain();
+		//		return GWF_Website::getSwitchLangSelectDomain();
 	}
 
 	private static function displayMenuLang(Module_PoolTool $module)

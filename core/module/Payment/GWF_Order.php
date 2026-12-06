@@ -12,7 +12,7 @@ final class GWF_Order extends GDO implements GWF_Sortable, GWF_Searchable
 	const CREATED = 'created';
 	const ORDERED = 'ordered';
 	const PAID = 'paid';
-//	const PROCESSING = 'processing';
+	//	const PROCESSING = 'processing';
 	const PROCESSED = 'processed';
 
 	###########
@@ -233,7 +233,7 @@ final class GWF_Order extends GDO implements GWF_Sortable, GWF_Searchable
 
 			default:
 				return $this->display($col_name);
-//				return sprintf('=[%s]=', $this->display($col_name));
+				//				return sprintf('=[%s]=', $this->display($col_name));
 		}
 	}
 

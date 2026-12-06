@@ -141,11 +141,11 @@ final class WeChall_SiteEdit extends GWF_Method
 		$data['div4'] = array(GWF_Form::DIVIDER);
 		$data['div5'] = array(GWF_Form::HEADLINE, $this->l('pi_warboxes'));
 		$data['no_v1'] = array(GWF_Form::CHECKBOX, $site->isNoV1(), $this->l('th_no_v1'), $this->l('tt_no_v1'));
-// 		$data['warenbl'] = array(GWF_Form::CHECKBOX, $site->isWarBox(), $this->l('th_warbox'));
-// 		$data['warhost'] = array(GWF_Form::STRING, $site->getWarHost(), $this->l('th_warhost'));
-// 		$data['warport'] = array(GWF_Form::INT, $site->getWarPort(), $this->l('th_warport'));
-// 		$data['warscrd'] = array(GWF_Form::INT, $site->getWarReduceScore(), $this->l('th_war_score_reduce'));
-//		$data['site_description'] = array(GWF_Form::MESSAGE, $site->getVar('site_description'), $this->module->lang('th_site_description'));
+		// 		$data['warenbl'] = array(GWF_Form::CHECKBOX, $site->isWarBox(), $this->l('th_warbox'));
+		// 		$data['warhost'] = array(GWF_Form::STRING, $site->getWarHost(), $this->l('th_warhost'));
+		// 		$data['warport'] = array(GWF_Form::INT, $site->getWarPort(), $this->l('th_warport'));
+		// 		$data['warscrd'] = array(GWF_Form::INT, $site->getWarReduceScore(), $this->l('th_war_score_reduce'));
+		//		$data['site_description'] = array(GWF_Form::MESSAGE, $site->getVar('site_description'), $this->module->lang('th_site_description'));
 
 		$data['edit'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_edit_site'));
 
@@ -216,9 +216,9 @@ final class WeChall_SiteEdit extends GWF_Method
 			return $this->module->error('err_no_logo');
 		}
 
-//		if (!(GWF_Upload::isImageFile($file))) {
-//			return $this->module->error('err_no_logo');
-//		}
+		//		if (!(GWF_Upload::isImageFile($file))) {
+		//			return $this->module->error('err_no_logo');
+		//		}
 
 		if (false === GWF_Upload::resizeImage($file, 32, 32, 32, 32)) {
 			return $this->module->error('err_no_logo');
@@ -274,43 +274,43 @@ final class WeChall_SiteEdit extends GWF_Method
 	public function validate_site_spc(Module_WeChall $m, $arg) { return GWF_Validator::validateInt($m, 'site_spc', $arg, 0, 100, true); }
 	public function validate_site_powarg(Module_WeChall $m, $arg) { return GWF_Validator::validateInt($m, 'site_powarg', $arg, 0, 10000, true); }
 	public function validate_site_color(Module_WeChall $m, $arg) { return preg_match('/^[a-z0-9]{6}$/iD', $arg) ? false : $m->lang('err_site_color'); }
-// 	public function validate_new_logo($m, $arg) { return false; }
-// 	public function validate_warhost(Module_WeChall $m, $arg)
-// 	{
-// 		if (isset($_POST['warenbl']))
-// 		{
-// 			if (false !== ($error = GWF_Validator::validateString($m, 'warhost', $arg, 0, 255, false, false)))
-// 			{
-// 				unset($_POST['warenbl']);
-// 				return $error;
-// 			}
-// 			elseif ($arg === gethostbyname($arg))
-// 			{
-// 				unset($_POST['warenbl']);
-// 				return $m->lang('err_warhost');
-// 			}
-// 		}
-// 		return false;
-// 	}
-// 	public function validate_warport(Module_WeChall $m, $arg)
-// 	{
-// 		if (false !== ($error = GWF_Validator::validateInt($m, 'warport', $arg, 1, 1024, true)))
-// 		{
-// 			unset($_POST['warenbl']);
-// 			return $error;
-// 		}
-// 		return false;
-// 	}
+	// 	public function validate_new_logo($m, $arg) { return false; }
+	// 	public function validate_warhost(Module_WeChall $m, $arg)
+	// 	{
+	// 		if (isset($_POST['warenbl']))
+	// 		{
+	// 			if (false !== ($error = GWF_Validator::validateString($m, 'warhost', $arg, 0, 255, false, false)))
+	// 			{
+	// 				unset($_POST['warenbl']);
+	// 				return $error;
+	// 			}
+	// 			elseif ($arg === gethostbyname($arg))
+	// 			{
+	// 				unset($_POST['warenbl']);
+	// 				return $m->lang('err_warhost');
+	// 			}
+	// 		}
+	// 		return false;
+	// 	}
+	// 	public function validate_warport(Module_WeChall $m, $arg)
+	// 	{
+	// 		if (false !== ($error = GWF_Validator::validateInt($m, 'warport', $arg, 1, 1024, true)))
+	// 		{
+	// 			unset($_POST['warenbl']);
+	// 			return $error;
+	// 		}
+	// 		return false;
+	// 	}
 
-// 	public function validate_warscrd(Module_WeChall $m, $arg)
-// 	{
-// 		if (false !== ($error = GWF_Validator::validateInt($m, 'warscrd', $arg, 0, 999999, true)))
-// 		{
-// 			unset($_POST['warenbl']);
-// 			return $error;
-// 		}
-// 		return false;
-// 	}
+	// 	public function validate_warscrd(Module_WeChall $m, $arg)
+	// 	{
+	// 		if (false !== ($error = GWF_Validator::validateInt($m, 'warscrd', $arg, 0, 999999, true)))
+	// 		{
+	// 			unset($_POST['warenbl']);
+	// 			return $error;
+	// 		}
+	// 		return false;
+	// 	}
 	##############
 	### OnEdit ###
 	##############
@@ -380,7 +380,7 @@ final class WeChall_SiteEdit extends GWF_Method
 			}
 		}
 
-// 		$out = $this->onEditWarflag($site, isset($_POST['warenbl']));
+		// 		$out = $this->onEditWarflag($site, isset($_POST['warenbl']));
 
 		$old_linear = $site->isLinear();
 		$site->saveOption(WC_Site::LINEAR, isset($_POST['linear']));
@@ -393,35 +393,35 @@ final class WeChall_SiteEdit extends GWF_Method
 		$site->saveOption(WC_Site::NO_EMAIL, isset($_POST['no_email']));
 
 		# Trigger warbox config parsing.
-// 		if ($site->isWarBox())
-// 		{
-// // 			$site->getWarIP();
-// 			Module_WeChall::instance()->flushWarboxConfig();
-// 		}
+		// 		if ($site->isWarBox())
+		// 		{
+		// // 			$site->getWarIP();
+		// 			Module_WeChall::instance()->flushWarboxConfig();
+		// 		}
 
 		# Recalculate in case of a change
-//		if ($site->isScored())
-//		{
-			if ($basescore_changed || $language_changed || $status_changed || $powarg_changed || $spc_changed || $linear_changed)
-			{
-				$site->recalcSite();
-				WC_RegAt::calcTotalscores();
-			}
-//		}
+		//		if ($site->isScored())
+		//		{
+		if ($basescore_changed || $language_changed || $status_changed || $powarg_changed || $spc_changed || $linear_changed)
+		{
+			$site->recalcSite();
+			WC_RegAt::calcTotalscores();
+		}
+		//		}
 
 		return $this->module->message('msg_site_edited', array($site->displayName())); #.$out;
 	}
 
-// 	private function onEditWarflag(WC_Site $site, $bool)
-// 	{
-// 		$old = $site->isWarBox();
-// 		if ($bool === $old)
-// 		{
-// 			return '';
-// 		}
-// 		$site->saveOption(WC_Site::IS_WARBOX, $bool);
-// 		return $this->module->message($bool ? 'on_warbox_on' : 'on_warbox_off', Module_WeChall::instance()->cfgWarboxHost());
-// 	}
+	// 	private function onEditWarflag(WC_Site $site, $bool)
+	// 	{
+	// 		$old = $site->isWarBox();
+	// 		if ($bool === $old)
+	// 		{
+	// 			return '';
+	// 		}
+	// 		$site->saveOption(WC_Site::IS_WARBOX, $bool);
+	// 		return $this->module->message($bool ? 'on_warbox_on' : 'on_warbox_off', Module_WeChall::instance()->cfgWarboxHost());
+	// 	}
 
 	##################
 	### Site Admin ###

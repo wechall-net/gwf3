@@ -213,9 +213,9 @@ final class WC_CodegeexChallenge
 	public function getDraftBox()
 	{
 		return $this->getDraft();
-//		return GWF_Box::box(
-//			$this->getDraft(),
-//			WC_HTML::lang('draft', [$this->getNumber()]));
+		//		return GWF_Box::box(
+		//			$this->getDraft(),
+		//			WC_HTML::lang('draft', [$this->getNumber()]));
 	}
 
 	public function getVideoBoxes()
@@ -317,7 +317,7 @@ EOF;
 
 	private function parseFlag(): ?string
 	{
-// 		$user = GWF_User::getStaticOrGuest();
+		// 		$user = GWF_User::getStaticOrGuest();
 		$path = $this->directory . 'flag.php';
 		return include $path;
 	}

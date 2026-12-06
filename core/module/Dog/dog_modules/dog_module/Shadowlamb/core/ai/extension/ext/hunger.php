@@ -3,7 +3,7 @@ class SR_AI_hunger extends SR_AIFeelingExtension
 {
 	public static function getFood(SR_RealNPC $npc)
 	{
-				return $npc->getInventory()->getItemByClass('SR_Food');
+		return $npc->getInventory()->getItemByClass('SR_Food');
 	}
 
 	public static function getHungerUrgency(SR_RealNPC $npc)

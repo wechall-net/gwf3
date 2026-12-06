@@ -37,10 +37,10 @@ final class Spell_fireball extends SR_OffensiveSpell
 
 			echo "!! Fireball hits=$hits, Distance=$d\n";
 
-// 			$hits /= 2; # We take half..
-// 			$hits /= ($d * 5); # And divide by distance
-// 			$hits = round($hits, 1);
-// 			echo " Fireball hits=$hits\n";
+			// 			$hits /= 2; # We take half..
+			// 			$hits /= ($d * 5); # And divide by distance
+			// 			$hits = round($hits, 1);
+			// 			echo " Fireball hits=$hits\n";
 
 			$min = 1.00 + $level*0.5; # Min damage is quite low
 			$max = $min + $level + $hits*0.5; # The max damage is min + hits
@@ -49,7 +49,7 @@ final class Spell_fireball extends SR_OffensiveSpell
 			$dmg /= ($d/SR_Party::X_COORD_INC)*1.40; # Apply area reduction
 			$dmg = round($dmg,1);
 
-// 			$player->message(sprintf("You have hit %s with %d hits, your damage is %.02f-%.02f, Distance from impact: %.02fm", $target->getName(), $hits, $min, $max, $d));
+			// 			$player->message(sprintf("You have hit %s with %d hits, your damage is %.02f-%.02f, Distance from impact: %.02fm", $target->getName(), $hits, $min, $max, $d));
 
 			$damage[$pid] = $dmg;
 		}

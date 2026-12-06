@@ -84,8 +84,8 @@ final class Dog_IRCWS implements IWebSocketServerObserver, Dog_IRC, GWF_WSI
 			$this->socket->addObserver($this);
 			$this->socket->initQueue((int)$server->getID());
 
-// 			sleep(10);
-// 			die('oops');
+			// 			sleep(10);
+			// 			die('oops');
 
 			if (false === $this->socket->run($this))
 			{
@@ -114,14 +114,14 @@ final class Dog_IRCWS implements IWebSocketServerObserver, Dog_IRC, GWF_WSI
 		pcntl_wait(self::$PARENT_PID);
 		$this->connected = false;
 		$this->disconnect('SIGINT');
-// 		sleep(1);
+		// 		sleep(1);
 		die("SIGINT IN CHILD!\n");
 	}
 
 	public function disconnect($message)
 	{
 		$this->connected = false;
-// 		fclose($this->socket->getStreamContext());
+		// 		fclose($this->socket->getStreamContext());
 	}
 
 	public function sendQueue($sent, $throttle)

@@ -88,7 +88,7 @@ final class GWF_Session extends GDO
 		$split = explode('-', $cookie);
 		if (count($split) !== 3)
 		{
-// 			die('WRONG COUNT: '.count($split).' :'.htmlspecialchars($cookie));
+			// 			die('WRONG COUNT: '.count($split).' :'.htmlspecialchars($cookie));
 			return false;
 		}
 		$id = (int)$split[0];
@@ -148,29 +148,29 @@ final class GWF_Session extends GDO
 
 	private static function create()
 	{
-// 		if (false !== ($spider = GWF_Webspider::getSpider()))
-// 		{
-// 			return self::createSpider($spider);
-// 		}
+		// 		if (false !== ($spider = GWF_Webspider::getSpider()))
+		// 		{
+		// 			return self::createSpider($spider);
+		// 		}
 
-//		return self::createByETag();
+		//		return self::createByETag();
 		return self::createSession();
 	}
 
-//	private static function createByETag()
-//	{
-//		# Reload by ETag
-//		if (isset($_SERVER['HTTP_IF_NONE_MATCH']))
-//		{
-//			if (self::reload(substr($_SERVER['HTTP_IF_NONE_MATCH'], 2)))
-//			{
-//				self::setETag(self::$SESSION->getID(), self::getUserID(), self::getSessID());
-//				return true;
-//			}
-//		}
-//
-//		return self::createSession(true);
-//	}
+	//	private static function createByETag()
+	//	{
+	//		# Reload by ETag
+	//		if (isset($_SERVER['HTTP_IF_NONE_MATCH']))
+	//		{
+	//			if (self::reload(substr($_SERVER['HTTP_IF_NONE_MATCH'], 2)))
+	//			{
+	//				self::setETag(self::$SESSION->getID(), self::getUserID(), self::getSessID());
+	//				return true;
+	//			}
+	//		}
+	//
+	//		return self::createSession(true);
+	//	}
 
 	private static function createSession($create_etag=false)
 	{
@@ -192,20 +192,20 @@ final class GWF_Session extends GDO
 
 		self::$SESSION = $session;
 
-//		if ($create_etag)
-//		{
-//			self::setETag($session->getVar('sess_id'), 0, $sessid);
-//		}
+		//		if ($create_etag)
+		//		{
+		//			self::setETag($session->getVar('sess_id'), 0, $sessid);
+		//		}
 
 		self::setCookies($session->getVar('sess_id'), 0, $sessid);
 
 		return true;
 	}
 
-//	private static function setETag($id, $uid, $sessid)
-//	{
-//		header('Etag: '.sprintf('W/%s-%s-%s', $id, $uid, $sessid));
-//	}
+	//	private static function setETag($id, $uid, $sessid)
+	//	{
+	//		header('Etag: '.sprintf('W/%s-%s-%s', $id, $uid, $sessid));
+	//	}
 
 	private static function createSpider($spiderid)
 	{
@@ -227,11 +227,11 @@ final class GWF_Session extends GDO
 		}
 
 		$spider = GWF_User::getByID($spiderid);
-//		$session->setVar('sess_user', $spider);
+		//		$session->setVar('sess_user', $spider);
 		self::$USER = $spider;
 		self::$SESSION = $session;
 		self::$SESSDATA = array();
-//		self::setCookies($session->getVar('sess_id'), $spiderid, $spiderid);
+		//		self::setCookies($session->getVar('sess_id'), $spiderid, $spiderid);
 
 		return true;
 	}
@@ -239,14 +239,14 @@ final class GWF_Session extends GDO
 	public static function getDomain()
 	{
 		return GWF_DOMAIN;
-// 		if (isset($_SERVER['HTTP_HOST']))
-// 		{
-// 			return (strpos($_SERVER['HTTP_HOST'], GWF_DOMAIN) === false) ? $_SERVER['HTTP_HOST'] : '.'.GWF_DOMAIN;
-// 		}
-// 		else
-// 		{
-// 			return '.'.GWF_DOMAIN;
-// 		}
+		// 		if (isset($_SERVER['HTTP_HOST']))
+		// 		{
+		// 			return (strpos($_SERVER['HTTP_HOST'], GWF_DOMAIN) === false) ? $_SERVER['HTTP_HOST'] : '.'.GWF_DOMAIN;
+		// 		}
+		// 		else
+		// 		{
+		// 			return '.'.GWF_DOMAIN;
+		// 		}
 	}
 
 	private static function setCookies($id, $uid, $sessid)
@@ -254,7 +254,7 @@ final class GWF_Session extends GDO
 		if (isset($_SERVER['REMOTE_ADDR']))
 		{
 			# cookie is valid one year, but it's checked against config later.
-//			$secure = Common::getProtocol() === 'https';
+			//			$secure = Common::getProtocol() === 'https';
 			$secure = false;
 			setcookie(GWF_SESS_NAME, "$id-$uid-$sessid", time()+GWF_SESS_LIFETIME, GWF_WEB_ROOT_NO_LANG, self::getDomain(), $secure, true);
 		}
@@ -367,11 +367,11 @@ final class GWF_Session extends GDO
 		}
 
 		# Mark the session to be recreated as human
-//		if (self::$USER->isWebspider())
-//		{
-//			self::create();
-//			self::setCookies($id, $uid, $sessid)$webspider_killer = true;
-//		}
+		//		if (self::$USER->isWebspider())
+		//		{
+		//			self::create();
+		//			self::setCookies($id, $uid, $sessid)$webspider_killer = true;
+		//		}
 
 		self::$USER = false;
 

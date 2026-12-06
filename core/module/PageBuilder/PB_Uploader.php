@@ -22,18 +22,18 @@ final class PB_Uploader
 		# But we want to keep the file extension.
 		# Not really a big deal, unless you have malicious admin users.
 		$name = $file['name'];
-// 		$name = str_replace(array('/', '\\'), '', $name);
-// 		$forbidden = array('.php',/* '.pl', '.py', '.asp'*/);
-// 		foreach ($forbidden as $ext)
-// 		{
-// 			if (Common::endsWith($name, $ext))
-// 			if (Common::endsWith($name, '.php'))
-// 			{
-// 				$name .= '.html';
-// 				$back .= $module->error('err_file_ext');
-// 				return $back;
-// 			}
-// 		}
+		// 		$name = str_replace(array('/', '\\'), '', $name);
+		// 		$forbidden = array('.php',/* '.pl', '.py', '.asp'*/);
+		// 		foreach ($forbidden as $ext)
+		// 		{
+		// 			if (Common::endsWith($name, $ext))
+		// 			if (Common::endsWith($name, '.php'))
+		// 			{
+		// 				$name .= '.html';
+		// 				$back .= $module->error('err_file_ext');
+		// 				return $back;
+		// 			}
+		// 		}
 
 		# This is evil, sometimes even with foo.php.html
 		if (stripos($name, '.php') !== false)

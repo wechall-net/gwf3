@@ -68,7 +68,7 @@ if (!$user->isBot())
 				}
 			} else
 			{
-// 				Dog::rply('err_command');
+				// 				Dog::rply('err_command');
 			}
 		}
 	} elseif ((Common::startsWith($msg, "\X01")) && (Common::endsWith($msg, "\X01")))

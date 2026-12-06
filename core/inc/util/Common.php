@@ -57,7 +57,7 @@ final class Common
 	public static function getHost() { return true === isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : GWF_DOMAIN; }
 	public static function getProtocol() { return (true === isset($_SERVER['HTTPS']) && ($_SERVER['HTTPS'] !== 'off')) ? 'https' : 'http'; }
 	public static function getAbsoluteURL($url, $root=true) { return sprintf('%s://%s%s%s', self::getProtocol(), self::getHost(), $root ? GWF_WEB_ROOT : '', $url); }
-//	public static function getUnixPath($path) { return str_replace('\\', '/', $path); }
+	//	public static function getUnixPath($path) { return str_replace('\\', '/', $path); }
 	public static function urlencodeSEO($string)
 	{
 		$ch = '_';

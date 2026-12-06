@@ -1,13 +1,13 @@
 <?php
 final class DOGMOD_IRCStats extends Dog_Module
 {
-// 	public function event_003()
-// 	{
-// 		$stats = Dog_IRCStats::getOrCreateByServer(Dog::getServer());
-// 		$stats->saveVars(array(
-// 			'dis_max_chans' => $argv[1],
-// 		));
-// 	}
+	// 	public function event_003()
+	// 	{
+	// 		$stats = Dog_IRCStats::getOrCreateByServer(Dog::getServer());
+	// 		$stats->saveVars(array(
+	// 			'dis_max_chans' => $argv[1],
+	// 		));
+	// 	}
 
 	public function event_004()
 	{

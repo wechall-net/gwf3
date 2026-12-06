@@ -42,9 +42,9 @@ final class Vegas_Sniper extends SR_NPC
 		);
 	}
 
-// 	public function getNPCLoot(SR_Player $player)
-// 	{
-// 		return array();
-// 	}
+	// 	public function getNPCLoot(SR_Player $player)
+	// 	{
+	// 		return array();
+	// 	}
 }
 ?>

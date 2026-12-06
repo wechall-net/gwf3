@@ -35,95 +35,95 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 			'vs_count' => array(GDO::UINT, 0),
 		);
 	}
-//	public function __toString() { return $this->display('vs_name'); }
+	//	public function __toString() { return $this->display('vs_name'); }
 
 	####################
 	### GDO_Editable ###
 	####################
-//	public function getEditableFields(GWF_User $user)
-//	{
-//		return array(
-//			'vs_name',
-//			'vs_date',
-//			'vs_expire_date',
-//			'vs_options&'.self::ENABLED,
-//			'vs_options&'.self::GUEST_VOTES,
-//			'vs_options&&1&'.self::SHOW_RESULT_ALWAYS,
-//			'vs_options&&1&'.self::SHOW_RESULT_VOTED,
-//			'vs_options&&1&'.self::SHOW_RESULT_NEVER,
-//			'vs_min',
-//			'vs_max',
-//			'vs_avg',
-//			'vs_sum',
-//			'vs_count',
-//		);
-//	}
+	//	public function getEditableFields(GWF_User $user)
+	//	{
+	//		return array(
+	//			'vs_name',
+	//			'vs_date',
+	//			'vs_expire_date',
+	//			'vs_options&'.self::ENABLED,
+	//			'vs_options&'.self::GUEST_VOTES,
+	//			'vs_options&&1&'.self::SHOW_RESULT_ALWAYS,
+	//			'vs_options&&1&'.self::SHOW_RESULT_VOTED,
+	//			'vs_options&&1&'.self::SHOW_RESULT_NEVER,
+	//			'vs_min',
+	//			'vs_max',
+	//			'vs_avg',
+	//			'vs_sum',
+	//			'vs_count',
+	//		);
+	//	}
 
-//	public function getEditableFormData(GWF_User $user)
-//	{
-//		return array();
-//	}
-//
-//	public function getEditableActions(GWF_User $user)
-//	{
-//		return array('edit', 'delete', 'recalc');
-//	}
-//
+	//	public function getEditableFormData(GWF_User $user)
+	//	{
+	//		return array();
+	//	}
+	//
+	//	public function getEditableActions(GWF_User $user)
+	//	{
+	//		return array('edit', 'delete', 'recalc');
+	//	}
+	//
 
 	####################
 	### GDO_Sortable ###
 	####################
-//	public function getSortableDefaultBy(GWF_User $user) { return 'vs_id'; }
-//	public function getSortableDefaultDir(GWF_User $user) { return 'ASC'; }
-//	public function getSortableFields(GWF_User $user)
-//	{
-//		return array(
-//			'vs_id',
-//			'vs_name',
-//			'vs_date',
-//			'vs_expire_date',
-//			'vs_options&'.self::ENABLED,
-//			'vs_options&'.self::GUEST_VOTES,
-//			'vs_options&&1&'.self::SHOW_RESULT_ALWAYS,
-//			'vs_options&&1&'.self::SHOW_RESULT_VOTED,
-//			'vs_options&&1&'.self::SHOW_RESULT_NEVER,
-//			'vs_min',
-//			'vs_max',
-//			'vs_avg',
-//			'vs_sum',
-//			'vs_count',
-//		);
-//	}
-//
-//	public function getDisplayableFields(GWF_User $user) { return array(); }
-//	public function displayColumn(GWF_Module $module, GWF_User $user, $field)
-//	{
-//		switch ($field)
-//		{
-//			case 'vs_id':
-//				return GWF_Button::edit($this->getEditHREF(), $this->getID());
-//			case 'vs_name':
-//				return GWF_Button::show($this->display('vs_name'), $this->getOverviewHREF());
-//			case 'vs_date':
-//			case 'vs_expire_date':
-//				return GWF_Time::displayDate(field);
-////			case 'vs_options&'.self::ENABLED:
-////				return GWF_Button::checkmark($this->isOptionEnabled(self::ENABLED), '', $this->getEditHREF());
-////			case 'vs_options&'.self::GUEST_VOTES:
-////			case 'vs_options&&1&'.self::SHOW_RESULT_ALWAYS:
-////			case 'vs_options&&1&'.self::SHOW_RESULT_VOTED:
-////			case 'vs_options&&1&'.self::SHOW_RESULT_NEVER:
-//
-//			case 'vs_min':
-//			case 'vs_max':
-//			case 'vs_avg':
-//			case 'vs_sum':
-//			case 'vs_count':
-//				return $this->getVar($field);
-//			default:
-//				return $field;
-//		}
-//	}
+	//	public function getSortableDefaultBy(GWF_User $user) { return 'vs_id'; }
+	//	public function getSortableDefaultDir(GWF_User $user) { return 'ASC'; }
+	//	public function getSortableFields(GWF_User $user)
+	//	{
+	//		return array(
+	//			'vs_id',
+	//			'vs_name',
+	//			'vs_date',
+	//			'vs_expire_date',
+	//			'vs_options&'.self::ENABLED,
+	//			'vs_options&'.self::GUEST_VOTES,
+	//			'vs_options&&1&'.self::SHOW_RESULT_ALWAYS,
+	//			'vs_options&&1&'.self::SHOW_RESULT_VOTED,
+	//			'vs_options&&1&'.self::SHOW_RESULT_NEVER,
+	//			'vs_min',
+	//			'vs_max',
+	//			'vs_avg',
+	//			'vs_sum',
+	//			'vs_count',
+	//		);
+	//	}
+	//
+	//	public function getDisplayableFields(GWF_User $user) { return array(); }
+	//	public function displayColumn(GWF_Module $module, GWF_User $user, $field)
+	//	{
+	//		switch ($field)
+	//		{
+	//			case 'vs_id':
+	//				return GWF_Button::edit($this->getEditHREF(), $this->getID());
+	//			case 'vs_name':
+	//				return GWF_Button::show($this->display('vs_name'), $this->getOverviewHREF());
+	//			case 'vs_date':
+	//			case 'vs_expire_date':
+	//				return GWF_Time::displayDate(field);
+	////			case 'vs_options&'.self::ENABLED:
+	////				return GWF_Button::checkmark($this->isOptionEnabled(self::ENABLED), '', $this->getEditHREF());
+	////			case 'vs_options&'.self::GUEST_VOTES:
+	////			case 'vs_options&&1&'.self::SHOW_RESULT_ALWAYS:
+	////			case 'vs_options&&1&'.self::SHOW_RESULT_VOTED:
+	////			case 'vs_options&&1&'.self::SHOW_RESULT_NEVER:
+	//
+	//			case 'vs_min':
+	//			case 'vs_max':
+	//			case 'vs_avg':
+	//			case 'vs_sum':
+	//			case 'vs_count':
+	//				return $this->getVar($field);
+	//			default:
+	//				return $field;
+	//		}
+	//	}
 
 	public function getEditHREF() { return GWF_WEB_ROOT . sprintf('index.php?mo=Votes&me=Staff&editvs=%s', $this->getID()); }
 	public function getShowHREF() { return GWF_WEB_ROOT . sprintf('index.php?mo=Votes&me=Staff&showvs=%s', $this->getID()); }
@@ -287,14 +287,14 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 
 	public function revertVote(GWF_VoteScoreRow $row, $ip, $userid)
 	{
-//		echo '<div>REVERT VOTE!</div>';
+		//		echo '<div>REVERT VOTE!</div>';
 		if (false === $this->countVote($row, -1)) {
-//			echo GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__));
+			//			echo GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__));
 			return false;
 		}
 
 		$vsid = $this->getID();
-//		$ip = (int) $ip;
+		//		$ip = (int) $ip;
 		if ($ip === 0) {
 			$userid = (int)$userid;
 			return $row->deleteWhere("vsr_vsid=$vsid AND vsr_uid=$userid");
@@ -359,11 +359,11 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 
 		# Revert Guest Vote with same IP
 		$ip = GWF_IP6::getIP(GWF_IP_QUICK);
-//		var_dump($ip);
+		//		var_dump($ip);
 		if (false !== ($vsr = GWF_VoteScoreRow::getByIP($vsid, $ip)))
 		{
-//			echo '<div>HAVE GUEST VOTE</div>';
-//			var_dump($vsr);
+			//			echo '<div>HAVE GUEST VOTE</div>';
+			//			var_dump($vsr);
 			if (!$vsr->isGuestVoteExpired(GWF_Module::getModule('Votes')->cfgGuestTimeout())) {
 				if (false === $this->revertVote($vsr, $ip, 0)) {
 					return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
@@ -374,7 +374,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 		# Revert Users Vote
 		if (false !== ($vsr = GWF_VoteScoreRow::getByUID($vsid, $userid)))
 		{
-//			echo '<div>HAVE OLD VOTE</div>';
+			//			echo '<div>HAVE OLD VOTE</div>';
 			if (false === $this->revertVote($vsr, 0, $userid)) {
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			}
@@ -423,7 +423,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 	############
 	public function getOnClick($score)
 	{
-//		$score = (int) $score;
+		//		$score = (int) $score;
 		$vsid = $this->getVar('vs_id');
 		return "gwfVoteScore($vsid, $score); return false;";
 	}

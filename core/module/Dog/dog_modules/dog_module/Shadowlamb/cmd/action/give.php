@@ -15,14 +15,14 @@ final class Shadowcmd_give extends Shadowcmd
 		if (false === ($target = Shadowfunc::getFriendlyTarget($player, $args[0])))
 		{
 			$player->msg('1028', array($args[0]));
-// 			$player->message(sprintf('%s is not here or the name is ambigous.', $args[0]));
+			// 			$player->message(sprintf('%s is not here or the name is ambigous.', $args[0]));
 			return false;
 		}
 
 		if ($target->getID() === $player->getID())
 		{
 			$player->msg('1061');
-// 			$player->message('Funny. You give something to yourself. Problem?');
+			// 			$player->message('Funny. You give something to yourself. Problem?');
 			return false;
 		}
 
@@ -34,29 +34,29 @@ final class Shadowcmd_give extends Shadowcmd
 		if ($amt < 1)
 		{
 			$player->msg('1038');
-// 			$player->message('Please give a positive amount of items.');
+			// 			$player->message('Please give a positive amount of items.');
 			return false;
 		}
 
 		if (false === ($item = $player->getInvItem($id)))
 		{
 			$player->msg('1029');
-// 			$player->message('You don`t have that item.');
+			// 			$player->message('You don`t have that item.');
 			return false;
 		}
 
-// 		if (false === $item->isItemTradeable())
-// 		{
-// 			$player->message('You are not allowed to trade this item.');
-// 			return false;
-// 		}
+		// 		if (false === $item->isItemTradeable())
+		// 		{
+		// 			$player->message('You are not allowed to trade this item.');
+		// 			return false;
+		// 		}
 
 		if ($item->isItemStackable())
 		{
 			if ($amt > $item->getAmount())
 			{
 				$player->msg('1040', array($item->getItemName()));
-// 				$player->message(sprintf('You only have %d %s.', $item->getAmount(), $item->getName()));
+				// 				$player->message(sprintf('You only have %d %s.', $item->getAmount(), $item->getName()));
 				return false;
 			}
 			$giveItem = SR_Item::createByName($item->getItemName(), $amt, true);
@@ -76,14 +76,14 @@ final class Shadowcmd_give extends Shadowcmd
 
 		$player->msg('5115', array($amt, $giveItem->displayFullName($player), $target->getName(), $busymsg));
 
-// 		$player->message(sprintf('You gave %d %s to %s.%s', $amt, $giveItem->getName(), $target->getName(), $busymsg));
+		// 		$player->message(sprintf('You gave %d %s to %s.%s', $amt, $giveItem->getName(), $target->getName(), $busymsg));
 
 		$target->giveItems(array($giveItem), $player->getName());
 
-// 		if ($target instanceof SR_TalkingNPC)
-// 		{
-// 			$target->onNPCGive($player, $items);
-// 		}
+		// 		if ($target instanceof SR_TalkingNPC)
+		// 		{
+		// 			$target->onNPCGive($player, $items);
+		// 		}
 
 		return true;
 	}

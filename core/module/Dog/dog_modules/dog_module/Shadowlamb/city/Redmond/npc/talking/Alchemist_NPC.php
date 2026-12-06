@@ -19,28 +19,28 @@ final class Redmond_Alchemist_NPC extends SR_TalkingNPC
 		{
 			return true;
 		}
-// 		$b = chr(2);
+		// 		$b = chr(2);
 		switch ($word)
 		{
 			case 'magic':
 				return $this->rply('magic');
-// 				$this->reply('Yeah, I even sell some magic potions and elixirs.');
+				// 				$this->reply('Yeah, I even sell some magic potions and elixirs.');
 
 			case 'chemistry':
 				$this->rply('chemistry');
-// 				$this->reply("You can buy similar things here for chemistry or even {$b}magic{$b} potions.");
+				// 				$this->reply("You can buy similar things here for chemistry or even {$b}magic{$b} potions.");
 				$player->giveKnowledge('words', 'Magic');
 				return true;
 
 			case 'hello':
 				return $this->rply('hello');
-// 				$this->reply("Hello, my name is carsten and I sell items for {$b}chemistry{$b} and similar stuff.");
-// 				break;
+				// 				$this->reply("Hello, my name is carsten and I sell items for {$b}chemistry{$b} and similar stuff.");
+				// 				break;
 
 			default:
 				return $this->rply('default', array($word));
-// 				$this->reply("What do you mean with $word?");
-// 				break;
+				// 				$this->reply("What do you mean with $word?");
+				// 				break;
 		}
 	}
 }

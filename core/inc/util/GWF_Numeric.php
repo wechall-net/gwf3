@@ -58,7 +58,7 @@ final class GWF_Numeric
 	 */
 	public static function baseConvertChar($value, $outBase)
 	{
-	//	$len = strlen($value);
+		//	$len = strlen($value);
 		$back = '';
 		while ($value != '0')
 		{

@@ -15,8 +15,8 @@ final class Shadowcmd_use extends Shadowcmd
 		if (false === ($item = $player->getItem($itemname)))
 		{
 			$player->msg('1029');
-// 			self::rply($player, '1029');
-// 			self::reply($player, "You don't have this item.");
+			// 			self::rply($player, '1029');
+			// 			self::reply($player, "You don't have this item.");
 			return false;
 		}
 

@@ -13,10 +13,10 @@ final class Language_Set extends GWF_Method
 		{
 			$this->module->setLanguage($iso);
 		}
-//		GWF_Session::commit();
+		//		GWF_Session::commit();
 		GWF_Website::redirectBack();
 		die();
-//		header(sprintf('Location: %s', GWF_Website::getRedirectURL()));
+		//		header(sprintf('Location: %s', GWF_Website::getRedirectURL()));
 	}
 }
 

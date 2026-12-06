@@ -66,7 +66,7 @@ abstract class SR_Weapon extends SR_Equipment
 		$iname = $this->getName();
 
 		# Debug
-//		Dog_Log::debug(sprintf('%s (ATK: %s HP: %s) vs. %s (DEF: %s HP: %s) = HITS: %s',$player->getName(),$atk,$player->getHP(),$target->getName(),$def,$target->getHP(),$hits));
+		//		Dog_Log::debug(sprintf('%s (ATK: %s HP: %s) vs. %s (DEF: %s HP: %s) = HITS: %s',$player->getName(),$atk,$player->getHP(),$target->getName(),$def,$target->getHP(),$hits));
 
 		# Miss
 		if ($hits < 1)
@@ -74,7 +74,7 @@ abstract class SR_Weapon extends SR_Equipment
 			$p->ntice('5230', array($pname, $tname, $iname, $busy));
 			$ep->ntice('5230', array($pname, $tname, $iname, $busy));
 			return true;
-// 			$msg .= ' but misses.';
+			// 			$msg .= ' but misses.';
 		}
 
 		# Hit
@@ -100,8 +100,8 @@ abstract class SR_Weapon extends SR_Equipment
 			$p->ntice('5231', array($pname, $tname, $iname, $busy));
 			$ep->ntice('5231', array($pname, $tname, $iname, $busy));
 			return true;
-// 			$msg .= sprintf(' but causes no damage.');
-// 			$hpmsg = sprintf(' %s/%s HP left.', round($target->getHP(), 1), round($target->get('max_hp'), 1));
+			// 			$msg .= sprintf(' but causes no damage.');
+			// 			$hpmsg = sprintf(' %s/%s HP left.', round($target->getHP(), 1), round($target->get('max_hp'), 1));
 		}
 
 		$target->dealDamage($damage);
@@ -147,7 +147,7 @@ abstract class SR_Weapon extends SR_Equipment
 			$member->giveNuyen($lny);
 			$member->msg('5234', array($pname, $tname, $iname, $damage, $busy, Shadowfunc::displayNuyen($lny), $lxp, $bold, $crit));
 			$member->giveXP($lxp);
-// 			$member->setOption(SR_Player::STATS_DIRTY, true);
+			// 			$member->setOption(SR_Player::STATS_DIRTY, true);
 		}
 
 		$p->givePartyXP($pxp);

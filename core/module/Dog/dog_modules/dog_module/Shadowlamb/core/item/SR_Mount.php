@@ -100,11 +100,11 @@ abstract class SR_Mount extends SR_Equipment
 		return $lock + $lock2;
 	}
 
-// 	public function getMountTuneup()
-// 	{
-// 		$mods = $this->getItemModifiersB();
-// 		return isset($mods['tuneup']) ? $mods['tuneup'] : 0;
-// 	}
+	// 	public function getMountTuneup()
+	// 	{
+	// 		$mods = $this->getItemModifiersB();
+	// 		return isset($mods['tuneup']) ? $mods['tuneup'] : 0;
+	// 	}
 
 	############
 	### Item ###
@@ -137,7 +137,7 @@ abstract class SR_Mount extends SR_Equipment
 		if (!$player->isMountEmpty())
 		{
 			$player->msg('1164');
-// 			$player->message('Your mount has to be empty to change it. Try #mount clean.');
+			// 			$player->message('Your mount has to be empty to change it. Try #mount clean.');
 			return false;
 		}
 		return parent::onItemEquip($player);
@@ -148,7 +148,7 @@ abstract class SR_Mount extends SR_Equipment
 		if (!$player->isMountEmpty())
 		{
 			$player->msg('1164');
-// 			$player->message('Your mount has to be empty to change it. Try #mount clean.');
+			// 			$player->message('Your mount has to be empty to change it. Try #mount clean.');
 			return false;
 		}
 		return parent::onItemUnequip($player);
@@ -163,10 +163,10 @@ abstract class SR_Mount extends SR_Equipment
 	 */
 	public function initHijackBy(SR_Player $player)
 	{
-// 		$player->setConst('_SL4_HIJACK', 0);
+		// 		$player->setConst('_SL4_HIJACK', 0);
 		$eta = $this->calcHijackTime($player);
 		$player->msg('5218', array($this->getOwner()->getName(), $this->getName(), GWF_Time::humanDuration($eta)));
-// 		$player->message(sprintf('You start to to crack the lock on %s\'s %s. Time penalty: %s', $this->getOwner()->getName(), $this->getName(), GWF_Time::humanDuration($eta)));
+		// 		$player->message(sprintf('You start to to crack the lock on %s\'s %s. Time penalty: %s', $this->getOwner()->getName(), $this->getName(), GWF_Time::humanDuration($eta)));
 		return $this->hijackBy($player, $eta);
 	}
 
@@ -181,7 +181,7 @@ abstract class SR_Mount extends SR_Equipment
 			return false;
 		}
 		$owner->msg('5219', array($player->getName(), $this->getName()));
-// 		$owner->message(sprintf("%s is trying to \X02crack the LOCK\X02 on your %s!", $player->getName(), $this->getName()));
+		// 		$owner->message(sprintf("%s is trying to \X02crack the LOCK\X02 on your %s!", $player->getName(), $this->getName()));
 
 		$party = $player->getParty();
 		if (false === ($loc = $party->getLocation()))
@@ -224,8 +224,8 @@ abstract class SR_Mount extends SR_Equipment
 				return true; # Polizia!
 			}
 			$player->msg('5220', array($this->getOwner()->getName(), $this->getName()));
-// 			$player->message(sprintf('You failed to crack the lock on %s\'s %s.', $this->getOwner()->getName(), $this->getName()));
-// 			$this->hijackBy($player, $eta);
+			// 			$player->message(sprintf('You failed to crack the lock on %s\'s %s.', $this->getOwner()->getName(), $this->getName()));
+			// 			$this->hijackBy($player, $eta);
 		}
 		return false;
 	}
@@ -238,7 +238,7 @@ abstract class SR_Mount extends SR_Equipment
 	{
 		$p = $player->getParty();
 		return $p->ntice('5221');
-// 		return $p->notice("You are done with cracking your target's lock.");
+		// 		return $p->notice("You are done with cracking your target's lock.");
 	}
 
 	/**
@@ -253,7 +253,7 @@ abstract class SR_Mount extends SR_Equipment
 		}
 		$p = $player->getParty();
 		$p->ntice('5222');
-// 		$p->notice('"Hey, what are you doing!!!" ... You spot a police officer approaching!');
+		// 		$p->notice('"Hey, what are you doing!!!" ... You spot a police officer approaching!');
 		SR_NPC::createEnemyParty('Seattle_BlackOp')->fight($p);
 		return true;
 	}
@@ -296,7 +296,7 @@ abstract class SR_Mount extends SR_Equipment
 		if (count($items) === 0)
 		{
 			$player->msg('5223', array($oname, $mname));
-// 			$player->message(sprintf('You managed to crack the lock on %s\'s %s but it seems empty.', $this->getOwner()->getName(), $this->getName()));
+			// 			$player->message(sprintf('You managed to crack the lock on %s\'s %s but it seems empty.', $this->getOwner()->getName(), $this->getName()));
 			return true;
 		}
 
@@ -319,10 +319,10 @@ abstract class SR_Mount extends SR_Equipment
 		}
 
 		$player->giveItems(array($item), "hijacking {$oname}");
-// 		$player->message(sprintf('You managed to crack the lock on %s\'s %s and stole a %s.', $this->getOwner()->getName(), $this->getName(), $item->getItemName()));
+		// 		$player->message(sprintf('You managed to crack the lock on %s\'s %s and stole a %s.', $this->getOwner()->getName(), $this->getName(), $item->getItemName()));
 
 		$owner->msg('5227', array($player->getName(), $item->getAmount(), $iname, $oname));
-// 		$owner->message(sprintf('%s stole %dx%s out of your %s.', $player->getName(), $item->getItemName(), $this->getName()));
+		// 		$owner->message(sprintf('%s stole %dx%s out of your %s.', $player->getName(), $item->getItemName(), $this->getName()));
 
 		return true;
 	}
