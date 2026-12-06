@@ -52,7 +52,7 @@ final class Dog_IRCPriv
 
 	public static function symbolToChar($symbol, $p='p')
 	{
-		if ($symbol === '') return $p;
+		if ($symbol === '') { return $p; }
 		return (false === ($index = array_search($symbol, self::$SYMBOLMAP))) ? $p : self::$CHARMAP[$index];
 	}
 

@@ -1,7 +1,7 @@
 <?php
 $year0 = 2008;
 $yearNow = (int)date('Y');
-$years = array(); for ($year = $year0; $year <= $yearNow; $year++) $years[] = $year;
+$years = array(); for ($year = $year0; $year <= $yearNow; $year++) { $years[] = $year; }
 $monthNames = array('UNK', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec');
 $months = array(1,2,3,4,5,6,7,8,9,10,11,12);
 $userT = GDO::table('GWF_User');

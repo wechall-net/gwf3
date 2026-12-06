@@ -179,7 +179,7 @@ final class HangmanGame {
 		$lowersol = mb_strtolower($this->solution, 'utf8');
 
 		if(!mb_stristr($lowersol, $char, false, 'utf8')) {
-			if($this->subLife() === 'lose') return;
+			if($this->subLife() === 'lose') { return; }
 			$this->sendOutput("That char doesn't match.");
 			$this->sendGrid();
 			$this->sendLivesLeft();
@@ -218,7 +218,7 @@ final class HangmanGame {
 		}
 		$solution = self::convertUmlaute($solution);
 		if(mb_strtolower($solution, 'utf8') != mb_strtolower($this->solution, 'utf8')) {
-			if($this->subLife() === "lose") return;
+			if($this->subLife() === "lose") { return; }
 			$this->sendOutput(sprintf('Sorry %s, that was not the correct solution.', $nick));
 			$this->lastNick = $nick;
 			$this->sendGrid();

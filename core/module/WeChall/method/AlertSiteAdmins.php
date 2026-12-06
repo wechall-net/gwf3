@@ -29,7 +29,7 @@ final class WeChall_AlertSiteAdmins extends GWF_Method
 		return new GWF_Form($this, $data);
 	}
 
-	public function validate_sites(Module_WeChall $m, $arg) { if (!$arg) return $m->lang('err_site'); return false; }
+	public function validate_sites(Module_WeChall $m, $arg) { if (!$arg) { return $m->lang('err_site'); } return false; }
 	public function validate_title(Module_WeChall $m, $arg) { return GWF_Validator::validateString($m, 'title', $arg, 3, 32); }
 	public function validate_message(Module_WeChall $m, $arg) { return GWF_Validator::validateString($m, 'message', $arg, 3, 32768); }
 

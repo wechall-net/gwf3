@@ -29,7 +29,7 @@ $t = microtime(true);
 
 # Attmepts
 global $DOG_RLOGIN_ATTEMPTS;
-if (!isset($DOG_RLOGIN_ATTEMPTS)) $DOG_RLOGIN_ATTEMPTS = array();
+if (!isset($DOG_RLOGIN_ATTEMPTS)) { $DOG_RLOGIN_ATTEMPTS = array(); }
 # TODO: Cleanup attempts.
 
 if (count($argv) !== 1)

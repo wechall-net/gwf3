@@ -33,11 +33,11 @@ if (!function_exists('fetchDefinitionE'))
 
 		$definition = trim(html_entity_decode(strip_tags(preg_replace('#<\s*?br\s*?/?\s*?>#', "\n", $arr[1][0])), ENT_QUOTES|ENT_HTML5));
 		$definition = strtr($definition, array("\r" => ' ', "\n" => ' '));
-		while(false !== strstr($definition, '  '))
-			$definition = str_replace('  ', ' ', $definition);
+		while(false !== strstr($definition, '  ')) {
+			$definition = str_replace('  ', ' ', $definition); }
 
-		if (strlen($definition) > 800)
-			$definition = substr($definition, 0 ,800).'...';
+		if (strlen($definition) > 800) {
+			$definition = substr($definition, 0 ,800).'...'; }
 
 		$output['definition'] = $definition;
 
@@ -46,14 +46,14 @@ if (!function_exists('fetchDefinitionE'))
 			$example = trim(html_entity_decode(strip_tags(preg_replace('#<\s*?br\s*?/?\s*?>#', "\n", $arr[2][0])), ENT_QUOTES|ENT_HTML5));
 			$example = strtr($example, array("\r" => ' | ', "\n" => ' | '));
 
-			while(false !== strstr($example, ' |  | '))
-				$example = str_replace(' |  | ', ' | ', $example);
-			while(false !== strstr($example, '  '))
-				$example = str_replace('  ', ' ', $example);
+			while(false !== strstr($example, ' |  | ')) {
+				$example = str_replace(' |  | ', ' | ', $example); }
+			while(false !== strstr($example, '  ')) {
+				$example = str_replace('  ', ' ', $example); }
 
 			$example = str_replace("\" ", "\"", $example);
 
-			if(strlen($example) > 800) $example = substr($example, 0, 800).'...';
+			if(strlen($example) > 800) { $example = substr($example, 0, 800).'...'; }
 				$output['example'] = $example;
 		}
 

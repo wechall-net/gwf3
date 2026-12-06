@@ -79,16 +79,16 @@ class GWF_SvnInfo {
 		$host = $urlinfo['host'];
 		$port = 0;
 
-		if (!empty($urlinfo['port']))
-			$port = $urlinfo['port'];
+		if (!empty($urlinfo['port'])) {
+			$port = $urlinfo['port']; }
 		$schema = $urlinfo['scheme'];
-		if ($schema == 'https' && empty($port))
-			$port = 443;
-		elseif (empty($port))
-			$port = 80;
+		if ($schema == 'https' && empty($port)) {
+			$port = 443; }
+		elseif (empty($port)) {
+			$port = 80; }
 
-		if ($schema == 'https')
-			$host = "ssl://".$host;
+		if ($schema == 'https') {
+			$host = "ssl://".$host; }
 
 		$fp = fsockopen($host, $port, $errorno, $errorstr, 10);
 
@@ -113,8 +113,8 @@ class GWF_SvnInfo {
 
 		$succ = fwrite($fp, implode("\r\n", $request) . "\r\n\r\n" . $this->_RequestData);
 
-		if (!$succ)
-			return '';
+		if (!$succ) {
+			return ''; }
 
 		// Read response
 		$response = '';
@@ -179,11 +179,11 @@ Repository
 		$nrentries = count($versionNames);
 		for ($i = 0; $i < $nrentries; $i++) {
 			$creatorName = "";
-			if (!empty($creatorNames[$i]))
-				$creatorName = $creatorNames[$i];
+			if (!empty($creatorNames[$i])) {
+				$creatorName = $creatorNames[$i]; }
 			$comment = "";
-			if (!empty($comments[$i]))
-				$comment = $comments[$i];
+			if (!empty($comments[$i])) {
+				$comment = $comments[$i]; }
 			$logentries[] = array(
 			'version-name' => $versionNames[$i],
 			'creator-displayname' => $creatorName,

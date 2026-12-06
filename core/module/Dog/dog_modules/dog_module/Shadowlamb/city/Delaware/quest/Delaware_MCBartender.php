@@ -21,8 +21,8 @@ final class Quest_Delaware_MCBartender extends SR_Quest
 	public function getDrinkData()
 	{
 		$data = $this->getQuestData();
-		if (!isset($data['S'])) $data['S'] = 0;
-		if (!isset($data['A'])) $data['A'] = 0;
+		if (!isset($data['S'])) { $data['S'] = 0; }
+		if (!isset($data['A'])) { $data['A'] = 0; }
 		return $data;
 	}
 

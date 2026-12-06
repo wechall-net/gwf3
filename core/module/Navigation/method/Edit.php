@@ -96,10 +96,10 @@ class Navigation_Edit extends GWF_Method
 		$navigation = GWF_Navigation::getByID($id);
 		$upid = $navigation->getID() - 1;
 
-		if($upid <= 1 || false === ($up = GWF_Navigation::getByID($upid)))
-			return false;
-		if(false === $up->increase('navi_position'))
-			return false;
+		if($upid <= 1 || false === ($up = GWF_Navigation::getByID($upid))) {
+			return false; }
+		if(false === $up->increase('navi_position')) {
+			return false; }
 		return $navigation->increase('navi_position', -1);
 	}
 	/**
@@ -112,8 +112,8 @@ class Navigation_Edit extends GWF_Method
 		$navigation = GWF_Navigation::getByID($id);
 		$upid = $navigation->getID() + 1;
 		$up = GWF_Navigation::getByID($upid);
-		if(false === $up->increase('navi_position', -1))
-			return false;
+		if(false === $up->increase('navi_position', -1)) {
+			return false; }
 		return $navigation->increase('navi_position');
 	}
 

@@ -77,8 +77,8 @@ final class GWF_Error
 	{
 		$messages = (array)$messages;
 
-		if (0 === count($messages))
-			return;
+		if (0 === count($messages)) {
+			return; }
 
 		self::log($type, $messages);
 

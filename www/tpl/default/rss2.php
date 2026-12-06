@@ -17,9 +17,9 @@
 <?php foreach ($tVars['items'] as $item) { $item instanceof GWF_RSSItem; ?>
 		<item>
 			<title><?php echo GWF_RSS::displayCData($item->getRSSTitle()); ?></title>
-<?php if ($link =  $item->getRSSLink()) echo sprintf('<link>%s</link>', GWF_HTML::display(Common::getAbsoluteURL($link, false))).PHP_EOL; ?>
+<?php if ($link =  $item->getRSSLink()) { echo sprintf('<link>%s</link>', GWF_HTML::display(Common::getAbsoluteURL($link, false))).PHP_EOL; } ?>
 			<description><?php echo GWF_RSS::displayCData($item->getRSSDescription()); ?></description>
-<?php if ($guid =  $item->getRSSGUID()) echo sprintf('<guid>%s</guid>', GWF_HTML::display(Common::getAbsoluteURL($guid, false))).PHP_EOL; ?>
+<?php if ($guid =  $item->getRSSGUID()) { echo sprintf('<guid>%s</guid>', GWF_HTML::display(Common::getAbsoluteURL($guid, false))).PHP_EOL; } ?>
 			<pubDate><?php echo GWF_RSS::displayDate($item->getRSSPubDate()); ?></pubDate>
 		</item>
 <?php } ?>
