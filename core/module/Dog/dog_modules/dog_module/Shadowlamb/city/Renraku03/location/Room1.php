@@ -4,7 +4,7 @@ final class PC_Renraku03_Box1 extends SR_Computer
 	public function getMaxAttempts() { return 3; }
 	public function getMinHits() { return 14; }
 	public function getComputerLevel(SR_Player $player) { return 1.5; }
-	
+
 	public function onHacked(SR_Player $player, $hits)
 	{
 		$nuyen = rand(200, 300);

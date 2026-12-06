@@ -12,12 +12,12 @@ final class Quest_Chicago_OwlJohnsonHourglass extends SR_Quest
 		$have_before = $this->getAmount();
 		$need = $this->getNeededAmount();
 		$have = $this->giveQuesties($player, $npc, 'Hourglass', $have_before, $need);
-		
+
 		if ($have > $have_before)
 		{
 			$this->saveAmount($have);
 		}
-		
+
 		if ($have >= $need)
 		{
 			$npc->reply('Haha, i knew you could do it!');
@@ -34,7 +34,7 @@ final class Quest_Chicago_OwlJohnsonHourglass extends SR_Quest
 		$need = $this->getNeededAmount();
 		$ny = $this->getRewardNuyen();
 		$dny = Shadowfunc::displayNuyen($ny);
-		
+
 		switch ($word)
 		{
 			case 'shadowrun':

@@ -13,12 +13,12 @@ final class Admin_Module extends GWF_Method
 	 * @var GWF_Module
 	 */
 	private $mod;
-	
+
 	##################
 	### GWF_Method ###
 	##################
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function getHTAccess()
 	{
 		return sprintf('RewriteRule ^%s/configure/([a-zA-Z]+)$ index.php?mo=Admin&me=Module&module=$1'.PHP_EOL, Module_Admin::ADMIN_URL_NAME);
@@ -29,10 +29,10 @@ final class Admin_Module extends GWF_Method
 		{
 			return $error;
 		}
-		
+
 		$nav = $this->module->templateNav();
 		$back = '';
-		
+
 		# Enable
 		if (false !== (Common::getPost('enable')))
 		{
@@ -42,19 +42,19 @@ final class Admin_Module extends GWF_Method
 		{
 			$back .= $this->onEnable('disabled');
 		}
-		
+
 		# Defaults
 		elseif (false !== (Common::getPost('defaults')))
 		{
 			$back .= $this->onDefaults();
 		}
-		
+
 		# Change Config
 		elseif (false !== (Common::getPost('update')))
 		{
 			$back .= $this->onUpdate();
 		}
-		
+
 		# Admin Section Wrap
 		elseif (false !== Common::getPost('admin_sect'))
 		{
@@ -68,24 +68,24 @@ final class Admin_Module extends GWF_Method
 				$back .= $this->module->error('err_no_admin_sect');
 			}
 		}
-		
+
 		# Form
 		return $nav.$back.$this->templateModule();
 	}
-	
+
 	private function sanitize()
 	{
 		if (false === ($this->mod = GWF_Module::loadModuleDB(Common::getGet('module'))))
 		{
 			return GWF_HTML::err('ERR_MODULE_MISSING', array(Common::displayGet('module')));
 		}
-		
+
 //		$this->mod->onInclude();
 		$this->mod->onLoadLanguage();
-		
+
 		return false;
 	}
-	
+
 	###################
 	### Config Form ###
 	###################
@@ -93,7 +93,7 @@ final class Admin_Module extends GWF_Method
 	{
 		$mod = $this->mod;
 		$m = $this->module;
-		
+
 		$data = array(
 			'modulename' => array(GWF_Form::SSTRING, $mod->getName(), $m->lang('th_modulename')),
 			'path' => array(GWF_Form::SSTRING, GWF_CORE_PATH.'module/'.$mod->getName(), $m->lang('th_path'), 30),
@@ -101,11 +101,11 @@ final class Admin_Module extends GWF_Method
 			'version_hd' => array(GWF_Form::SSTRING, $mod->getVersion(), $m->lang('th_version_hd')),
 			'div1' => array(GWF_Form::DIVIDER),
 		);
-		
+
 		# Modulevars
 		$data = array_merge($data, $this->getFormModuleVars($mod));
 		$data['div2'] = array(GWF_Form::DIVIDER);
-		
+
 		# Actions
 		$data['btns'] = array(GWF_Form::SUBMITS, array('update'=>$m->lang('btn_update')));#, 'defaults'=>$m->lang('btn_defaults')));
 		if ($mod->isEnabled())
@@ -116,15 +116,15 @@ final class Admin_Module extends GWF_Method
 		{
 			$data['enable'] = array(GWF_Form::SUBMIT, $m->lang('btn_enable'), $m->lang('th_disabled'));
 		}
-		
+
 		if ($mod->getAdminSectionURL() !== '#')
 		{
 			$data['admin_sect'] = array(GWF_Form::SUBMIT, $m->lang('btn_admin_section'), $m->lang('btn_admin_section'));
 		}
-		
+
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function getFormModuleVars(GWF_Module $mod)
 	{
 		$back = array();
@@ -149,7 +149,7 @@ final class Admin_Module extends GWF_Method
 		}
 		return $back;
 	}
-	
+
 	/**
 	 * @return GWF_Form
 	 */
@@ -161,11 +161,11 @@ final class Admin_Module extends GWF_Method
 			return false; 
 		}
 		$method instanceof Admin_Install;
-		
+
 		return $method->formInstall($this->mod);
 	}
-	
-	
+
+
 	private function getFormModuleVar(GWF_Module $mod, $name, array $def)
 	{
 		$tooltip = $this->getTooltip($mod, $name, $def);
@@ -177,10 +177,10 @@ final class Admin_Module extends GWF_Method
 			default:
 				return array(GWF_Form::STRING_NO_CHECK, $def['mv_value'], $mod->lang($helpkey), $tooltip);
 		}
-		
-		
+
+
 	}
-	
+
 	private function getTooltip(GWF_Module $mod, $varname, array $var)
 	{
 		switch($var['mv_type'])
@@ -218,7 +218,7 @@ final class Admin_Module extends GWF_Method
 
 		return $default_txt.$extend;
 	}
-	
+
 	################
 	### Template ###
 	################
@@ -236,11 +236,11 @@ final class Admin_Module extends GWF_Method
 			'form_install' => $form_install->templateY($this->module->lang('ft_install', array($modname)), $install_action),
 //			'url_install' => sprintf('%s%s/install/%s', GWF_WEB_ROOT, Module_Admin::ADMIN_URL_NAME, $seoname),
 //			'url_reinstall' => sprintf('%s%s/wipe/%s', GWF_WEB_ROOT, Module_Admin::ADMIN_URL_NAME, $seoname),
-		
+
 		);
 		return $this->module->templatePHP('module.php', $tVars);
 	}
-	
+
 	##############
 	### Update ###
 	##############
@@ -255,7 +255,7 @@ final class Admin_Module extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function updateVar($key, $value, array $vars, array $varsa)
 	{
 		$type = $varsa['mv_type'];
@@ -277,18 +277,18 @@ final class Admin_Module extends GWF_Method
 				return $this->module->lang('err_arg_type', array($transkey));
 			}
 		}
-		
+
 		if ($val == $varsa['mv_val'])
 		{
 			return '';
 		}
-		
+
 		if ($type === 'script')
 		{
 			unset($_POST['mv_'.$key]);
 			return $this->module->lang('err_arg_script', array($transkey));
 		}
-		
+
 		if (false === GDO::table('GWF_ModuleVar')->insertAssoc(array(
 			'mv_mid' => $this->mod->getID(),
 			'mv_key' => $key,
@@ -302,7 +302,7 @@ final class Admin_Module extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function onUpdate()
 	{
 		$form = $this->getForm();
@@ -310,7 +310,7 @@ final class Admin_Module extends GWF_Method
 		{
 			return $error;
 		}
-		
+
 		$moduleid = $this->mod->getID();
 		$errors = $messages = array();
 		$vars = GWF_ModuleLoader::getModuleVars($moduleid);
@@ -332,7 +332,7 @@ final class Admin_Module extends GWF_Method
 				continue;
 			}
 
-			
+
 			if (false !== ($error = $this->updateVar($key, $newval, $vars, $row)))
 			{
 				if ($error !== '')
@@ -346,7 +346,7 @@ final class Admin_Module extends GWF_Method
 				$messages[] = $this->module->lang('msg_update_var', array($transkey, GWF_HTML::display($newval)));
 			}
 		}
-		
+
 		$back = '';
 		$modname = $this->mod->display('module_name');
 		if (!empty($errors))
@@ -369,17 +369,17 @@ final class Admin_Module extends GWF_Method
 		{
 			return GWF_HTML::error('', $error);
 		}
-		
+
 		if ($this->mod->isCoreModule())
 		{
 			return $this->module->error('err_disable_core_module');
 		}
-		
+
 		if (false === $this->mod->saveOption(GWF_Module::ENABLED, $enum==='enabled'))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		if (false === GWF_ModuleLoader::reinstallHTAccess())
 		{
 			return GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__));
@@ -387,7 +387,7 @@ final class Admin_Module extends GWF_Method
 
 		return $this->module->message('msg_module_'.$enum, array($this->mod->display('module_name')));
 	}
-	
+
 	private function onDefaults()
 	{
 		$_POST['reinstall'] = true;

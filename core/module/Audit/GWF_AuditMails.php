@@ -10,12 +10,12 @@ final class GWF_AuditMails extends GDO
 			'am_email' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 255),
 		);
 	}
-	
+
 	public static function getEMail(GWF_AuditLog $log)
 	{
 		$username = GDO::escape($log->getVar('al_eusername'));
 		return self::table(__CLASS__)->selectVar('am_email', "am_username='$username'");
 	}
-	
+
 }
 ?>

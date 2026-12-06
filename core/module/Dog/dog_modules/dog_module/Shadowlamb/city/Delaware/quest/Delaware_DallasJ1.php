@@ -6,7 +6,7 @@ final class Quest_Delaware_DallasJ1 extends SR_Quest
 	public function getRewardXP() { return 4; }
 	public function getRewardNuyen() { return 1000; }
 	public function getNeededAmount() { return 1; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have_before = $this->getAmount();
@@ -23,7 +23,7 @@ final class Quest_Delaware_DallasJ1 extends SR_Quest
 // 			return $npc->reply('Bring me the gun so I can give it to our client.');
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();

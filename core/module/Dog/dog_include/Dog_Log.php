@@ -23,7 +23,7 @@ final class Dog_Log
 			GWF_Log::flush();
 		}
 	}
-	
+
 	public static function channel($channel, $message)
 	{
 		if ($channel !== false)
@@ -38,7 +38,7 @@ final class Dog_Log
 			}
 		}
 	}
-	
+
 	public static function user($user, $message)
 	{
 		if ($user !== false)
@@ -53,7 +53,7 @@ final class Dog_Log
 			}
 		}
 	}
-	
+
 	public static function critical($message)
 	{
 		$message = GWF_Debug::backtrace($message, false);
@@ -71,7 +71,7 @@ final class Dog_Log
 		GWF_Log::flush();
 		return false;
 	}
-	
+
 	public static function warn($message)
 	{
 		echo $message.PHP_EOL;
@@ -79,7 +79,7 @@ final class Dog_Log
 		GWF_Log::flush();
 		return false;
 	}
-	
+
 	#############
 	### Debug ###
 	#############
@@ -90,7 +90,7 @@ final class Dog_Log
 		GWF_Log::flush();
 		return true;
 	}
-	
+
 	/**
 	 * Output info about errorneous ircd message.
 	 */

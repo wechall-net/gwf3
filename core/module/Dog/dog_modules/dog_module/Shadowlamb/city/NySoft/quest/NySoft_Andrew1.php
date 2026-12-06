@@ -4,22 +4,22 @@ final class Quest_NySoft_Andrew1 extends SR_Quest
 	public function getRewardXP() { return 3; }
 	public function getRewardNuyen() { return 900; }
 	public function getQuestName() { return 'Surprise'; }
-	
+
 	public function getNeededAmount() { return 30; }
-	
+
 	public function getQuestDescription() { return sprintf('Bring %d/%d IDCards to Mr.Northwood, NySoft.', $this->getAmount(), $this->getNeededAmount()); }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have_before = $this->getAmount();
 		$need = $this->getNeededAmount();
 		$have_after = $this->giveQuesties($player, $npc, 'IDCard', $have_before, $need);
-		
+
 		if ($have_after > $have_before)
 		{
 			$this->saveAmount($have_after);
 		}
-			
+
 		if ($have_after >= $need)
 		{
 			$npc->reply('Well done chummer... take this little reward...');
@@ -31,7 +31,7 @@ final class Quest_NySoft_Andrew1 extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();

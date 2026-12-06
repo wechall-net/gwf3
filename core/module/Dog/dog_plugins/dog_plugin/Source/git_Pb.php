@@ -43,7 +43,7 @@ if (!(function_exists('dog_git_helper4')))
 				}
 			}
 		}
-		
+
 		else 
 		{
 			if (strpos($fullpath, $search) !== false)
@@ -76,7 +76,7 @@ switch (count($__DOG_GIT_RESULTS))
 {
 	case 0:
 		return $plugin->rply('err_file');
-		
+
 	case 1: case 2: case 3:
 		$out = '';
 		foreach ($__DOG_GIT_RESULTS as $result)
@@ -84,7 +84,7 @@ switch (count($__DOG_GIT_RESULTS))
 			$out .= ' | '.$url.$result;
 		}
 		return Dog::reply(substr($out, 3));
-		
+
 	default:
 		if (count($__DOG_GIT_RESULTS) > 10)
 		{

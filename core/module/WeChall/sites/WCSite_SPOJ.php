@@ -14,18 +14,18 @@ class WCSite_SPOJ extends WC_Site
 		}
 
 		$username = $stats[0];
-		
-		
+
+
 		$rank = intval($stats[1]);
 		$onsitescore = intval($stats[2]);
 		$maxscore = intval($stats[3]);
 		$usercount = intval($stats[4]);
 		$challcount = intval($stats[5]);
-		
+
 		if ($maxscore === 0 || $challcount === 0 || $usercount === 0) {
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		return array($onsitescore, $rank, -1, $maxscore, $usercount, $challcount);
 	}
 }

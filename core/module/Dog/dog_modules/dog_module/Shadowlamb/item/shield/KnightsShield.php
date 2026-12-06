@@ -13,6 +13,6 @@ final class Item_KnightsShield extends SR_Shield
 			'farm' => 0.7,
 		);
 	}
-	
+
 }
 ?>

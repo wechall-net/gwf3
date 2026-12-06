@@ -2,10 +2,10 @@
 abstract class SR_Grenade extends SR_Usable
 {
 	public abstract function onThrow(SR_Player $player, SR_Player $target);
-	
+
 	public function isItemFriendly() { return false; }
 	public function isItemOffensive() { return true; }
-	
+
 	public function onItemUse(SR_Player $player, array $args)
 	{
 		if (!$player->getParty()->isFighting())
@@ -14,7 +14,7 @@ abstract class SR_Grenade extends SR_Usable
 // 			$player->message('This item works only in combat.');
 			return false;
 		}
-		
+
 		if ( (count($args) === 0) || (false === ($target = $this->getOffensiveTarget($player, $args[0]))) )
 		{
 			$player->msg('1012');
@@ -22,12 +22,12 @@ abstract class SR_Grenade extends SR_Usable
 			return false;
 		}
 		$this->announceUsage($player, $target);
-		
+
 		$this->onThrow($player, $target);
-		
+
 		return true;
 	}
-	
+
 	/**
 	 * Compute the distances to an explosion.
 	 * Imagaine the game like this
@@ -45,20 +45,20 @@ abstract class SR_Grenade extends SR_Usable
 	{
 		$party = $target->getParty();
 		$members = $party->getMembers();
-		
+
 		$coords = array();
 		foreach ($members as $m)
 		{
 			$m instanceof SR_Player;
 			$coords[$m->getID()] = array($m->getX(), $m->getY());
 		}
-		
+
 		# Point of impact.
 		$g_x = $coords[$target->getID()][0] + Shadowfunc::diceFloat(-$inaccuracy, +$inaccuracy);
 		$g_y = $coords[$target->getID()][1] + Shadowfunc::diceFloat(-$inaccuracy, +$inaccuracy);
 
 // 		echo sprintf("Grenade has coords %.02f / %.02f\n", $g_x, $g_y);
-		
+
 		$back = array();
 		foreach ($coords as $uid => $data)
 		{

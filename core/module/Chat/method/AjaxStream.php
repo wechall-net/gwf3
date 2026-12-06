@@ -6,7 +6,7 @@ final class Chat_AjaxStream extends GWF_Method
 	{
 		return 'RewriteRule ^gwf_chat.php$ core/module/Chat/gwf_chat.php'.PHP_EOL;
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -17,12 +17,12 @@ final class Chat_AjaxStream extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		return $this->stream();
 	}
-	
+
 	private function stream()
 	{
 		set_time_limit(0);
@@ -30,12 +30,12 @@ final class Chat_AjaxStream extends GWF_Method
 		$times = array($t,$t,$t,$t);
 //		$msgtable = new GWF_ChatMsg(false);
 		$channel = '';
-		
+
 		while (true)
 		{
 			GWF_ChatOnline::setSessOnline($this->module);
 //			GWF_Session::updateLastActivity();
-			
+
 			$page = $this->module->getAjaxUpdates($times);
 			# --- Anything happened?
 			if ($page !== '')

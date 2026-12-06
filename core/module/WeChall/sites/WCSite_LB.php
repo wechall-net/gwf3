@@ -14,7 +14,7 @@ class WCSite_LB extends WC_Site
 		if ($maxscore == 0 || $challcount == 0 || $usercount == 0) {
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		return array($onsitescore, $rank, -1, $maxscore, $usercount, $challcount);
 	}
 }

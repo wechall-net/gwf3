@@ -22,7 +22,7 @@ $lang = array(
 	'btn_bundle' => 'Impacchetta',
 	'btn_missing' => 'Mancante',
 	'btn_code' => 'Invia codice sorgente',
-	
+
 	'ft_checker' => 'Controlla linguaggio',
 	'ft_bundle' => 'Impacchetta i file dei linguaggi',
 

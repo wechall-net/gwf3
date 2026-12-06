@@ -2,9 +2,9 @@
 final class Redmond_Barkeeper extends SR_TalkingNPC
 {
 	const TEMP_WORD = 'Redmond_Barkeeper_sr';
-	
+
 	public function getName() { return 'The barkeeper'; }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2);
@@ -15,7 +15,7 @@ final class Redmond_Barkeeper extends SR_TalkingNPC
 		$ns = Quest_Redmond_Barkeeper::NEED_SMALL_BEER;
 		$nl = Quest_Redmond_Barkeeper::NEED_LARGE_BEER;
 		$nb = Quest_Redmond_Barkeeper::NEED_BOOZE;
-		
+
 		switch ($word)
 		{
 			case 'yes':
@@ -32,7 +32,7 @@ final class Redmond_Barkeeper extends SR_TalkingNPC
 					$player->unsetTemp(self::TEMP_WORD);
 				}
 				break;
-				
+
 			case 'no':
 				if ($t === false)
 				{
@@ -46,7 +46,7 @@ final class Redmond_Barkeeper extends SR_TalkingNPC
 					$player->unsetTemp(self::TEMP_WORD);
 				}
 				break;
-				
+
 			case 'shadowrun':
 				if ($has === true)
 				{
@@ -91,7 +91,7 @@ final class Redmond_Barkeeper extends SR_TalkingNPC
 				}
 				break;
 		}
-		
+
 	}
 }
 ?>

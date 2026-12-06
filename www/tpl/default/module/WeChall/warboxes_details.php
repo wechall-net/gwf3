@@ -23,25 +23,25 @@ echo GWF_Table::displayHeaders1($headers, $tVars['sort_url']);
 foreach ($tVars['boxes'] as $box)
 {
 	$box instanceof WC_Warbox;
-	
+
 // 	var_dump($box);
-	
+
 	echo GWF_Table::rowStart();
-	
+
 // 	echo GWF_Table::column($pos);
 
 	echo GWF_Table::column($box->getID(), 'gwf_num');
-	
+
 	echo GWF_Table::column($box->getVar('wb_totalscore'), 'gwf_num');
-	
+
 	echo GWF_Table::column(GWF_HTML::anchor($box->getWebURL(), $box->getVar('wb_name')));
-	
+
 	echo GWF_Table::column(GWF_HTML::anchor($box->hrefDetails(), $box->getVar('wb_challs')), 'gwf_num');
-	
+
 	echo GWF_Table::column(GWF_HTML::anchor($box->hrefPlayers(), $box->getVar('wb_players')), 'gwf_num');
-	
+
 	echo GWF_Table::column($box->getVar('wb_status'));
-	
+
 // 	if ($box->getVar('flagcount') > 0)
 	{
 // 		echo GWF_Table::column(GWF_Button::forward($box->hrefFlags(), 'Enter Solutions'));
@@ -50,7 +50,7 @@ foreach ($tVars['boxes'] as $box)
 	{
 		echo GWF_Table::column();
 	}
-	
+
 	echo GWF_Table::rowEnd();
 // 	$pos++;
 }

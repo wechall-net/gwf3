@@ -16,12 +16,12 @@ final class Dog_Quote extends GDO
 			'quot_date' => array(GDO::DATE, GDO::NOT_NULL, 14),
 		);
 	}
-	
+
 	public function displayDate()
 	{
 		return GWF_Time::displayDate($this->getVar('quot_date'));
 	}
-	
+
 	/**
 	 * @param unknown_type $quot_id
 	 * @return Dog_Quote
@@ -30,12 +30,12 @@ final class Dog_Quote extends GDO
 	{
 		return self::table(__CLASS__)->getRow($quot_id);
 	}
-	
+
 	public static function getRandomID()
 	{
 		return self::table(__CLASS__)->selectVar('quot_id', '', 'rand()');
 	}
-	
+
 	/**
 	 * Search the quotes. Return array of matching IDs.
 	 * @param string $term
@@ -49,7 +49,7 @@ final class Dog_Quote extends GDO
 		}
 		return $quotes->selectColumn('quot_id', $conditions, 'quot_id');
 	}
-	
+
 	/**
 	 * Insert a new quote.
 	 * @param string $username

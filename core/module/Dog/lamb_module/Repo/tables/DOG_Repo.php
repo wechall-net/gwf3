@@ -7,7 +7,7 @@ final class Dog_Repo extends GDO
 	public static $TYPES = array('svn', 'git');
 
 	const NAME_MAXLEN = 15;
-	
+
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'dog_repos'; }
 	public function getOptionsName() { return 'repo_options'; }
@@ -23,24 +23,24 @@ final class Dog_Repo extends GDO
 			'repo_options' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	public static function isValidType($type)
 	{
 		return in_array($type, self::$TYPES, true);
 	}
-	
+
 	public static function isNameValid($name)
 	{
 		return strlen($name) <= self::NAME_MAXLEN;
 	}
-	
+
 	public static function repoExists($name, $url)
 	{
 		$name = self::escape($name);
 		$url = self::escape($url);
 		return self::table(__CLASS__)->selectVar('1', "repo_name='$name' OR repo_url='$url'") !== false;
 	}
-	
+
 	public function checkout()
 	{
 		$thread = new Repo_Checkout(Dog::getReplyObject(), $this);

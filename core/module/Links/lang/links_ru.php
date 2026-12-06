@@ -131,19 +131,19 @@ $lang = array(
 		PHP_EOL.
 		'С уважением,'.PHP_EOL.
 		'Скрипт '.GWF_SITENAME.PHP_EOL,
-		
+
 	# v2.01 (SEO)
 	'pt_search' => 'Поиск ссылок',
 	'md_search' => 'Поиск ссылок на сайте '.GWF_SITENAME.'.',
 	'mt_search' => 'Поиск, '.GWF_SITENAME.', Ссылки',
-		
+
 	# v2.02 (permitted)
 	'permtext_in_mod' => 'Эта ссылка находится на модерации',
 	'permtext_score' => 'Для просмотра ссылки требуется уровень не ниже %s',
 	'permtext_member' => 'Эта ссылка доступна только участникам',
 	'permtext_group' => 'Для просмотра ссылки нужно состоять в группе %s',
 	'cfg_show_permitted' => 'Показывать причину недоступности ссылки?',
-		
+
 	# v3.00 (fixes)
 	'cfg_link_check_amt' => 'Количество проверок UpDownChecker',
 	'cfg_link_check_int' => 'Интервал проверок UpDownChecker',

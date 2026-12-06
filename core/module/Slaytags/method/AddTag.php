@@ -2,7 +2,7 @@
 final class Slaytags_AddTag extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function execute()
 	{
 		$user = GWF_Session::getUser();
@@ -10,14 +10,14 @@ final class Slaytags_AddTag extends GWF_Method
 		{
 			return $this->module->error('err_add_tag');
 		}
-		
+
 		if (isset($_POST['add']))
 		{
 			return $this->onAddTag();
 		}
 		return $this->templateAddTag();
 	}
-	
+
 	private function templateAddTag()
 	{
 		$form = $this->formAddTag();
@@ -26,7 +26,7 @@ final class Slaytags_AddTag extends GWF_Method
 		);
 		return $this->module->template('add_tag.tpl', $tVars);
 	}
-	
+
 	private function formAddTag()
 	{
 		$data = array(
@@ -44,7 +44,7 @@ final class Slaytags_AddTag extends GWF_Method
 		}
 		return GWF_Validator::validateString($m, 'tag', $arg, 1, 63, true);
 	}
-	
+
 	private function onAddTag()
 	{
 		$form = $this->formAddTag();
@@ -52,21 +52,21 @@ final class Slaytags_AddTag extends GWF_Method
 		{
 			return $error.$this->templateAddTag();
 		}
-		
+
 		$user = GWF_Session::getUser();
-		
+
 		$uid = $user->isStaff() ? '0' : $user->getID();
-		
+
 		GDO::table('Slay_Tag')->insertAssoc(array(
 			'st_id' => 0,
 			'st_uid' => $uid,
 			'st_name' => $form->getVar('tag'),
 		), false);
-		
-		
+
+
 		$href = $this->module->getMethodURL('Tag', '&stid='.Common::getGetInt('stid', '0'));
 		return $this->module->message('msg_tag_added', array($href));
 	}
-	
+
 }
 ?>

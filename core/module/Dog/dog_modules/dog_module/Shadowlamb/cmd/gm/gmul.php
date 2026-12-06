@@ -13,7 +13,7 @@ final class Shadowcmd_gmul extends Shadowcmd
 			$player->message(Shadowhelp::getHelp($player, 'gmul'));
 			return false;
 		}
-		
+
 		# Args
 		if (false === ($target = Shadowrun4::getPlayerByShortName($args[0])))
 		{
@@ -25,7 +25,7 @@ final class Shadowcmd_gmul extends Shadowcmd
 			$player->msg('1018');
 			return false;
 		}
-		
+
 		# Valid cost?
 		$field = $args[1];
 		if (false === ($cost = Shadowcmd_lvlup::getKarmaCostFactor($field)))
@@ -33,7 +33,7 @@ final class Shadowcmd_gmul extends Shadowcmd
 			$player->msg('1024');
 			return false;
 		}
-		
+
 		# Gather data
 		if (false !== ($spell = $target->getSpell($field)))
 		{
@@ -46,14 +46,14 @@ final class Shadowcmd_gmul extends Shadowcmd
 			$is_spell = false;
 		}
 		$karma_back = $cost * $have_level;
-		
+
 		# Limit
 		if ($have_level <= 0)
 		{
 			$player->message('Lowered to 0 already!');
 			return false;
 		}
-		
+
 		# Apply
 		if ($is_spell === true)
 		{
@@ -64,9 +64,9 @@ final class Shadowcmd_gmul extends Shadowcmd
 			$target->increaseField($field, -1);
 		}
 		$target->increaseField('karma', $karma_back);
-		
+
 		$target->modify();
-		
+
 		# Announce
 		return $player->message(sprintf('%s reverted %s back to level %s and got %s karma back.', $target->getName(), $field, $have_level-1, $karma_back));
 	}

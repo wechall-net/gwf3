@@ -3,7 +3,7 @@ final class Quest_Seattle_IDS extends SR_Quest
 {
 // 	public function getQuestName() { return 'Malois'; }
 // 	public function getQuestDescription() { return 'Bring 3 Renraku ID Cards to the Elve in the Deckers Pub.'; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if (false == ($cards = $player->getInvItemByName('IDCard'))) {
@@ -21,7 +21,7 @@ final class Quest_Seattle_IDS extends SR_Quest
 // 		$npc->reply('By the way... I remember you from the experiments there...');
 		$this->onSolve($player);
 	}
-	
+
 	public function onQuestSolve(SR_Player $player)
 	{
 		$nuyen = 750;

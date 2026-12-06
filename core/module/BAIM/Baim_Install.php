@@ -5,7 +5,7 @@ final class Baim_Install
 	{
 		return self::createTempDir();
 	}
-	
+
 	private static function createTempDir()
 	{
 		if (Common::isDir(GWF_PATH.'extra/temp/baim')) {

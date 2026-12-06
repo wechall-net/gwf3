@@ -23,41 +23,41 @@ else
 	if ('' !== ($p->getVar('prof_about_me'))) {
 		echo GWF_Box::box($p->displayAboutMe());
 	}
-	
-	
+
+
 	echo '<div class="fl">';
 	echo '<table>';
-	
+
 	if ($u->hasAvatar()) {
 		echo wcProfile2($tLang->lang('th_user_avatar'), $u->displayAvatar());
 	}
 
 	echo wcProfile2($tLang->lang('th_user_name'), $u->displayUsername());
-	
+
 	$href_stats = GWF_WEB_ROOT.'stats/'.$u->urlencode('user_name');
 	echo wcProfile2(WC_HTML::lang('th_score'), GWF_HTML::anchor($href_stats, $u->getVar('user_level')));
-	
+
 	$href_grank = GWF_WEB_ROOT.'ranking/player/'.$u->urlencode2('user_name').'#rank_'.$rank;
 	echo wcProfile2(WC_HTML::lang('th_rank2'), GWF_HTML::anchor($href_grank, $rank));
-	
+
 	if ($u->getVar('user_countryid') !== '0') {
 		$cRank = WC_Regat::calcCountryRank($u);
 		$href_crank = GWF_WEB_ROOT.'country_ranking/player/'.$u->urlencode2('user_name').'#rank_'.$cRank;
 		echo wcProfile2(WC_HTML::lang('th_crank'), GWF_HTML::anchor($href_crank, $cRank));
 	}
-	
+
 	echo wcProfile2($tLang->lang('th_registered'), $u->displayRegdate());
-	
+
 	if ($u->isOnlineHidden()) {
 		$lastactivity = GWF_HTML::lang('unknown');
 	} else {
 		$lastactivity = $u->displayLastActivity();
 	}
 	echo wcProfile2($tLang->lang('th_last_active'), $lastactivity);
-	
+
 	echo wcProfile2($tLang->lang('th_views'), $p->getVar('prof_views'));
-	
-	
+
+
 	if ('' !== ($v = $p->display('prof_firstname'))) {
 		echo wcProfile2($tLang->lang('th_firstname'), $v);
 	}
@@ -81,7 +81,7 @@ else
 	}
 
 	wcProfile1('<hr/>');
-	
+
 	if (!$p->isContactHidden($user))
 	{
 		if (0 != ($v = $p->display('prof_icq'))) {
@@ -103,13 +103,13 @@ else
 			echo wcProfile2($tLang->lang('th_aim'), $v);
 		}
 	}
-	
+
 	if ('' !== ($v = $p->getVar('prof_website'))) {
 		echo wcProfile2($tLang->lang('th_website'), GWF_HTML::anchor($v, $v));
 	}
-	
+
 	echo wcProfileFavSites($u->getID());
-	
+
 	GWF_Module::getModule('PM')->onInclude();
 	if (false !== ($pmo = GWF_PMOptions::getPMOptions($u))) {
 		echo '<tr><td colspan="2">';
@@ -121,15 +121,15 @@ else
 		}
 		echo '</td></tr>'.PHP_EOL;
 	}
-	
+
 	echo '</table>';
 	echo '</div>';
-	
+
 	$by = Common::getGet('by', 'regat_solved');
 	$dir = Common::getGet('dir', 'DESC');
-	
+
 	$orderby = GDO::table('WC_Regat')->getMultiOrderby($by, $dir);
-		
+
 	$regats = WC_RegAt::getRegats($u->getID(), $orderby);
 	if (count($regats) > 0)
 	{
@@ -137,44 +137,44 @@ else
 		wcProfileRegats($regats, GWF_WEB_ROOT.'index.php?mo=Profile&amp;me=Profile&amp;username='.$u->urlencode('user_name').'&amp;by=%BY%&amp;dir=%DIR%');
 		echo '</div>';
 	}
-	
+
 	echo '<div class="cl"></div>';
-	
+
 	if ($u->getLevel() > 0)
 	{
 		echo '<hr/>';
 		echo wcProfileLastActivity($u, 10);
-		
+
 		echo '<hr/>';
 		echo '<div>';
 		echo wcProfileGraphRank($u);
 		echo wcProfileGraphScore($u);
 		echo '</div>';
 	}
-	
+
 	echo '<hr/>';
 	echo wcProfileFavLinks($u);
 
 	echo '<hr/>';
 	echo wcProfileOwnLinks($u);
-	
-	
+
+
 	if ($u->getLevel() > 0) {
 		$method = $wechall->getMethod('Challs');
-		
+
 		echo '<hr/>';
 		echo $method->templateChalls($wechall, $u->getID(), false, '', '', '', false, false);
-		
+
 		echo '<hr/>';
 		echo $method->templateChalls($wechall, false, $u->getID(), '', '', '', false, false);
 	}
-	
+
 	echo '<hr/>';
 	echo wcProfileGuestbook($u);
-	
+
 	echo '<hr/>';
 	echo wcProfileUsergroup($u, GWF_User::isLoggedIn());
-	
+
 }
 
 function wcProfileRegats(array $regats, $sort_url)
@@ -242,7 +242,7 @@ function wcProfileOwnLinks(GWF_User $user)
 	{
 		$links[] = $linksT->createClass($row);
 	}
-	
+
 	if (0 === ($count = count($links))) {
 		return '';
 	}
@@ -267,7 +267,7 @@ function wcProfileFavLinks(GWF_User $user)
 	$links = $linksT->getTableName();
 	$favs = GDO::table('GWF_LinksFavorite')->getTableName();
 	$votes = GDO::table('GWF_VoteScore')->getTableName();
-	
+
 	$userid = $user->getID();
 	$query = "SELECT $links.*, $votes.* FROM $links JOIN $favs ON lf_lid=link_id JOIN $votes ON vs_id=link_voteid WHERE lf_uid=$userid AND $conditions";
 	$db = gdo_db();
@@ -279,7 +279,7 @@ function wcProfileFavLinks(GWF_User $user)
 	{
 		$links[] = $linksT->createClass($row);
 	}
-	
+
 	if (0 === ($count = count($links))) {
 		return '';
 	}
@@ -292,9 +292,9 @@ function wcProfileUsergroup(GWF_User $user, $is_logged_in)
 	if (false === ($mod_ug = GWF_Module::getModule('Usergroups'))) {
 		return '';
 	}
-	
+
 	$mod_ug instanceof Module_Usergroups;
-	
+
 	$groups = $mod_ug->getGroups($user);
 
 	foreach ($groups as $group)
@@ -308,7 +308,7 @@ function wcProfileUsergroup(GWF_User $user, $is_logged_in)
 				echo sprintf('<h3>%s</h3>', WC_HTML::lang('pi_ug_register', array(GWF_WEB_ROOT.'register')));
 			}
 		} else {
-			
+
 		}
 	}
 	return '';
@@ -385,13 +385,13 @@ function wcProfileFavSites($userid)
 		wcProfile1('<hr/>').
 //		wcProfile1(WC_HTML::lang('th_favsites'));
 		sprintf('<tr><th colspan="2">%s</th></tr>', WC_HTML::lang('th_favsites'));
-	
+
 	foreach ($sites as $site)
 	{
 		$site instanceof WC_Site;
 		$back .= wcProfile1($site->getLink());
 	}
-	
+
 	return $back;
 }
 

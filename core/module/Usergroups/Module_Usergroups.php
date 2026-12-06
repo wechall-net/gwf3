@@ -25,7 +25,7 @@ final class Module_Usergroups extends GWF_Module
 //	public function cfgSubMenuGroup() { return $this->getModuleVar('ug_submenugroup', 'members'); }
 	public function cfgMaxGroups() { return $this->getModuleVarInt('ug_grp_per_usr', 1); }
 	public function cfgLevelPerGroup() { return $this->getModuleVarInt('ug_lvl_per_grp', 0); }
-	
+
 	public function onStartup()
 	{
 //		if (GWF_User::isLoggedIn())
@@ -44,7 +44,7 @@ final class Module_Usergroups extends GWF_Module
 //			}
 //		}
 	}
-	
+
 //	public function onAddMenu()
 //	{
 //		if ($this->cfgMenu())
@@ -71,7 +71,7 @@ final class Module_Usergroups extends GWF_Module
 //			}
 //		}
 //	}
-	
+
 //	private function getInvites()
 //	{
 //		$db = gdo_db();
@@ -94,7 +94,7 @@ final class Module_Usergroups extends GWF_Module
 //		$db->free($result);
 //		return $back;
 //	}
-	
+
 	###########
 	### API ###
 	###########
@@ -105,7 +105,7 @@ final class Module_Usergroups extends GWF_Module
 		{
 			return false;
 		}
-		
+
 		// Get or Create Usergroup Forum
 		if (false === ($board = GWF_ForumBoard::getByTitle('Usergroups'))) {
 			$options = GWF_ForumBoard::GUEST_VIEW;
@@ -114,24 +114,24 @@ final class Module_Usergroups extends GWF_Module
 				return false;
 			}
 		}
-		
+
 		return $board;
 	}
-	
+
 	public function hrefCreate() { return GWF_WEB_ROOT.'index.php?mo=Usergroups&me=Create'; }
 //	public function hrefEdit() { return GWF_WEB_ROOT.'index.php?mo=Usergroups&me=Edit'; }
-	
+
 	public function adjustFlags(GWF_Group $group)
 	{
 		if (false === ($mod_forum = GWF_Module::getModule('Forum'))) {
 			return false;
 		}
 		$mod_forum->onInclude();
-		
+
 		if (false === ($board = GWF_ForumBoard::getByID($group->getBoardID()))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		# Adjust Board and Thread Flags
 		$gid = 0;
 		$guestview = true;
@@ -161,46 +161,46 @@ final class Module_Usergroups extends GWF_Module
 			default:
 				return GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__));
 		}
-		
+
 		$board->saveGroupID($gid);
 		$board->saveGuestView($guestview);
-		
+
 	}
-	
+
 	public function canCreateGroup($user)
 	{
 		if ( ($user === false) || ($user->getID() === '0') || ($user->isBot()) )
 		{
 			return false;			
 		}
-		
+
 		// Not min level
 		if ($user->getLevel() < $this->cfgLevel())
 		{
 			return false;
 		}
-		
+
 		// Max Exceeded
 		if ($this->getNumGroups($user) >= $this->cfgMaxGroups())
 		{
 			return false;
 		}
-		
+
 		// Not enough points
 		if ($user->getLevel() < $this->levelForNextGroup($user))
 		{
 			return false;
 		}
-		
+
 		return true;
 	}
-	
+
 	private function getNumGroups($user)
 	{
 		$uid = $user->getID();
 		return GDO::table('GWF_Group')->countRows("group_founder=$uid");
 	}
-	
+
 	private function levelForNextGroup($user)
 	{
 		$level = $this->cfgLevel();
@@ -208,24 +208,24 @@ final class Module_Usergroups extends GWF_Module
 		$level += $numGroups * $this->cfgLevelPerGroup();
 		return $level;
 	}
-	
+
 	public function hasGroup($user)
 	{
 		return $this->getGroup($user) !== false;
 	}
-	
+
 	public function getGroup($user)
 	{
 		$userid = $user->getID();
 		return GDO::table('GWF_Group')->selectFirst("group_founder=$userid");
 	}
-	
+
 	public function getGroups($user)
 	{
 		$userid = $user->getID();
 		return GDO::table('GWF_Group')->selectObjects('*', "group_founder=$userid");
 	}
-	
+
 	public function selectJoinType($selected=0, $name='join')
 	{
 		$data = array(
@@ -251,9 +251,9 @@ final class Module_Usergroups extends GWF_Module
 		}
 		return GWF_Select::display($name, $data, intval($selected));
 	}
-	
+
 	public function validate_name($arg) { return GWF_Validator::validateUsername($this, 'name', $arg, false, ' '); }
-	
+
 	public function validate_join($arg)
 	{
 		switch ($arg)
@@ -266,7 +266,7 @@ final class Module_Usergroups extends GWF_Module
 			default: return $this->lang('err_join');
 		}
 	}
-	
+
 	public function validate_view($arg)
 	{
 		switch ($arg)
@@ -278,7 +278,7 @@ final class Module_Usergroups extends GWF_Module
 			default: return $this->lang('err_view');
 		}
 	}
-	
+
 	public function validate_username($arg)
 	{
 		$arg = $_POST['username'] = trim($arg);
@@ -289,8 +289,8 @@ final class Module_Usergroups extends GWF_Module
 		}
 		return false;
 	}
-	
-	
+
+
 	###############
 	### Buttons ###
 	###############

@@ -12,33 +12,33 @@ final class PrisonB2_ExitGuard extends SR_TalkingNPC
 				{
 					return $this->bribingTheGuard($player, $word, $args);					
 				}
-				
+
 			default:
 				return $this->reply("You are not allowed to be here. Please leave.");
 		}
 	}
-		
+
 	private function knowsAboutMalois(SR_Player $player)
 	{
 		$quest = SR_Quest::getQuest($player, 'Chicago_HotelWoman1');
 		return $quest->isDone($player);
 	}
-	
+
 	private function bribingTheGuard(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2);
 		$price = rand(2000, 8000);
 		$price = Shadowfunc::calcBuyPrice($price, $player);
-		
+
 		if (!isset($args[0]))
 		{
 			$this->reply('Every person has it\'s <price> parameter.');
 			$player->help('Use #talk bribe <amt> to try to bribe the guard.');
 			return true;
 		}
-		
+
 		$amt = (int)$args[0];
-		
+
 		if ($amt < $price)
 		{
 			$this->reply("{$b}Security !!!!{$b}");

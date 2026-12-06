@@ -16,7 +16,7 @@ final class Delaware_Commando extends SR_NPC
 	}
 
 	public function getNPCInventory() { return array('Ammo_7mm', 'Ammo_7mm', 'Ammo_7mm', 'Ammo_7mm', 'Ammo_7mm', 'Knife'); }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -33,7 +33,7 @@ final class Delaware_Commando extends SR_NPC
 			'base_hp' => rand(14, 18),
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		SR_Quest::getQuest($player, 'Troll_Forever')->onKillCommando($player);

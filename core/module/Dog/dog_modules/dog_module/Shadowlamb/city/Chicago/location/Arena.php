@@ -4,11 +4,11 @@ final class Chicago_Arena extends SR_Arena
 	public function getFoundPercentage() { return 5.0; }
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
-	
+
 	public function getNPCS(SR_Player $player) { return array('talk' => 'Chicago_ArenaGuy'); }
-	
+
 	public function getCommands(SR_Player $player) { return array('view', 'buy', 'challenge'); }
-	
+
 	public function getArenaEnemies(SR_Player $player)
 	{
 		return array(
@@ -18,7 +18,7 @@ final class Chicago_Arena extends SR_Arena
 			array(0x08, 'Chicago_AKillBot',     'A military comabat drone.', 5000),
 		);
 	}
-	
+
 	public function getStoreItems(SR_Player $player)
 	{
 		return array(

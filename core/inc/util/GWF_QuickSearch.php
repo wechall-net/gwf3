@@ -112,11 +112,11 @@ final class GWF_QuickSearch
 							break;
 					}
 					break;
-		
+
 				case self::SEARCH_NEAR:
 					echo "NEAR NOT SUPPORTED YET.";
 					break;
-		
+
 				case self::SEARCH_BRACKET_OPEN:
 // 					if ($prev[0] === self::SEARCH_TERM)
 // 					{
@@ -124,14 +124,14 @@ final class GWF_QuickSearch
 // 					}
 // 					$where[] = $sql;
 					break;
-		
+
 				case self::SEARCH_BRACKET_CLOSE:
 					break;
 				case self::SEARCH_OR:
 				case self::SEARCH_AND:
 					$where[] = $sql;
 					break;
-		
+
 				default:
 					if ($token[0] === self::SEARCH_NOT)
 					{
@@ -139,7 +139,7 @@ final class GWF_QuickSearch
 						$setprev = false;
 					}
 					break;
-		
+
 			}
 
 			if ($setprev === true)
@@ -172,7 +172,7 @@ final class GWF_QuickSearch
 				case '"':
 					$in_quote = !$in_quote;
 					break;
-		
+
 				case ' ':
 					if (!$in_quote)
 					{
@@ -187,7 +187,7 @@ final class GWF_QuickSearch
 						$cur .= ' ';
 					}
 					break;
-		
+
 				case '(': $bracket += 2;
 				case ')': $bracket -= 1;
 					break;
@@ -204,7 +204,7 @@ final class GWF_QuickSearch
 					}
 					$cur = '';
 					break;
-		
+
 				default:
 					$cur .= $term[$i];
 					break;
@@ -235,25 +235,25 @@ final class GWF_QuickSearch
 		{
 			case '':
 				return false;
-	
+
 			case ')':
 				return array(self::SEARCH_BRACKET_CLOSE, $txt);
-	
+
 			case '(':
 				return array(self::SEARCH_BRACKET_OPEN, $txt);
-	
+
 // 			case 'not':
 // 				return array(self::SEARCH_NOT, strtoupper($txt));
-	
+
 // 			case 'near':
 // 				return array(self::SEARCH_NEAR, strtoupper($txt));
-	
+
 // 			case 'and':
 // 				return array(self::SEARCH_AND, strtoupper($txt));
-	
+
 // 			case 'or':
 // 				return array(self::SEARCH_OR, strtoupper($txt));
-	
+
 			default:
 				return array(self::SEARCH_TERM, $txt);
 		}

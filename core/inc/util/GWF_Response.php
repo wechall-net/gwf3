@@ -380,7 +380,7 @@ final class GWF_Response
 
 		return $this->getContent();
 	}
-	
+
 	public function __toString()
 	{
 		return sprintf("%s %d %s\r\n%s\r\n\r\n%s", $this->SERVER['SERVER_PROTOCOL'], $this->status, $this->status, implode("\r\n", $this->header), $this->content);

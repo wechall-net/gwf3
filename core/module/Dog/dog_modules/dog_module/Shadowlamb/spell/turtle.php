@@ -2,15 +2,15 @@
 final class Spell_turtle extends SR_SupportSpell
 {
 	public function getSpellLevel() { return 2; }
-	
+
 	public function isOffensive() { return false; }
-	
+
 	public function getHelp() { return 'Temporarily increases the melee- and fireweapon armor of a friendly target.'; }
-	
+
 	public function getRequirements() { return array('magic'=>4); }
-	
+
 	public function getCastTime($level) { return Common::clamp(30-$level, 20, 40); }
-	
+
 	public function getManaCost(SR_Player $player, $level)
 	{
 		return $level + 6;

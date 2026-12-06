@@ -14,9 +14,9 @@ final class GWF_ForumOptions extends GDO
 	const SUBSCRIBE_OWN = 'own';
 	const SUBSCRIBE_ALL = 'all';
 	public static $SUBSCR_MODES = array(self::SUBSCRIBE_NONE, self::SUBSCRIBE_OWN, self::SUBSCRIBE_ALL);
-	
+
 	const HIDE_SUBSCR = 0x01;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -37,7 +37,7 @@ final class GWF_ForumOptions extends GDO
 			'fopt_posts' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	###################
 	### Convenience ###
 	###################
@@ -68,7 +68,7 @@ final class GWF_ForumOptions extends GDO
 		}
 		return $row;
 	}
-	
+
 	/**
 	 * Get User Options Row for a user.
 	 * @param GWF_User $user
@@ -81,7 +81,7 @@ final class GWF_ForumOptions extends GDO
 		}
 		return $row;
 	}
-	
+
 	/**
 	 * Get global user options for guests.
 	 * @return GWF_ForumOptions
@@ -90,7 +90,7 @@ final class GWF_ForumOptions extends GDO
 	{
 		return self::getUserOptionsByID('0');
 	}
-	
+
 	/**
 	 * Get a row of forum options
 	 * @param int $userid
@@ -103,7 +103,7 @@ final class GWF_ForumOptions extends GDO
 		}
 		return $row;
 	}
-	
+
 	/**
 	 * Create a new options row.
 	 * @param unknown_type $userid
@@ -127,11 +127,11 @@ final class GWF_ForumOptions extends GDO
 		}
 		return $row;
 	}
-	
+
 	public function saveSubscription($subscription) {
 		return $this->saveVar('fopt_subscr', $subscription);
 	}
-	
+
 	##########################
 	### Subsription Select ###
 	##########################
@@ -147,7 +147,7 @@ final class GWF_ForumOptions extends GDO
 		$back .= '</select>';
 		return $back;
 	}
-	
+
 	#####################
 	### Guest Options ###
 	#####################

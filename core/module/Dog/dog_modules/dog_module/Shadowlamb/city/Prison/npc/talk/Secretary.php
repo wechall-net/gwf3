@@ -4,9 +4,9 @@ final class Prison_Secretary extends SR_TalkingNPC
 	const TEMP_ID = 'PSTIDCARD';
 	const CONST_ID = 'MALOIS_ID';
 	const TEMP_VIS = 'PSTIDVIS';
-	
+
 	public function getName() { return 'The secretary'; }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2); # bold
@@ -26,10 +26,10 @@ final class Prison_Secretary extends SR_TalkingNPC
 				{
 					return $this->reply("How may i help you?");
 				}
-				
+
 				$player->setTemp(self::TEMP_ID, 1);
 				return $this->reply("Oh you want to visit a prisoner? May i see your ID Card then?");
-				
+
 			case 'yes':
 				if ($player->hasTemp(self::TEMP_ID))
 				{
@@ -37,18 +37,18 @@ final class Prison_Secretary extends SR_TalkingNPC
 					return $this->susanChecksYourID($player);
 				}
 				return $this->reply("Yes what?");
-			
+
 			case 'no': return $this->reply("Ok sire, have a nice day.");
-			
+
 			case 'negotiation': return $this->reply("Heh ... what do you want to negotiate?");
-			
+
 			case 'hello':
 			default:
 				return $this->reply("My name is Susan, how may i help you?");
-			
+
 		}
 	}
-	
+
 	private function susanChecksYourID(SR_Player $player)
 	{
 		if ($player->hasConst(self::CONST_ID))
@@ -63,7 +63,7 @@ final class Prison_Secretary extends SR_TalkingNPC
 			return $this->reply("Oh ... only family members may visit imprisoners ... unless you have a {$b}fakeid{$b} ^^ just kidding.");
 		}
 	}
-	
+
 	private function knowsAboutMalois(SR_Player $player)
 	{
 		$quest = SR_Quest::getQuest($player, 'Chicago_HotelWoman1');

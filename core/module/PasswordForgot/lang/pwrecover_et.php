@@ -12,7 +12,7 @@ $lang = array(
 
 	'pt_request' => 'Nõua uut parooli',
 	'pt_change' => 'Muuda parooli',
-	
+
 	'info_request' => 'Siin saad nõuda uut parooli enda kasutajale.<br/>Lihtsalt kinnita oma kasutajanimi <b>või</b> email, ja me saadame edasised õpetused su emailile.',
 	'info_change' => 'Sa saad nüüd sisestada parooli enda kasutajale, %s.',
 

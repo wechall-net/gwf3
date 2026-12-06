@@ -13,7 +13,7 @@ $lang = array(
 	'pi_history' => GWF_SITENAME.' Cronologia Chat',
 	'mt_history' => GWF_SITENAME.', Chat, Javascript, Tempo Reale, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
 	'md_history' => 'Cronologia Chat',
-	
+
 	# Buttons
 	'btn_history' => 'Mostra cronologia',
 
@@ -28,7 +28,7 @@ $lang = array(
 	'err_nick_syntax' => 'Il nome utente scelto è invalido.', # we could be more verbose
 	'err_nick_taken' => 'Il nome utente è già utilizzatto.',
 	'err_nick_tamper' => 'La preghiamo di non cambiare il suo nome utente, poichè non può farlo autonomamente!',
-	
+
 	# Messages
 	'msg_posted' => 'Messaggio inviato.',
 

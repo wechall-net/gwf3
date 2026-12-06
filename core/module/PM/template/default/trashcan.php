@@ -20,7 +20,7 @@ foreach ($tVars['pms'] as $pm)
 //	$is_sender = $pm->getSender()->getID() === $uid;
 //	$is_deleted = $pm->getReceiver()->
 //	$class =  $is_sender ? ($is_read ? 'gwf_pm_read' : 'gwf_pm_unread') : ($is_read ? 'gwf_pm_new' : 'gwf_pm_old');
-	
+
 	$data[] = array(
 		sprintf('<span class="%s" />', $pm->getHTMLClass()),
 		sprintf('%s', GWF_Time::displayDate($pm->getVar('pm_date'))),

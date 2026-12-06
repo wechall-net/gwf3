@@ -4,11 +4,11 @@ final class Quest_Troll_Forever extends SR_Quest
 // 	public function getQuestName() { return 'TrollForever'; }
 // 	public function getQuestDescription() { return sprintf('Kill %d/%d Commandos and return to Larry, the Troll chief.', $this->getAmount(), $this->getNeededAmount()); }
 	public function getQuestDescription() { return $this->lang('descr', array($this->getAmount(), $this->getNeededAmount())); }
-	
+
 	public function getRewardXP() { return 9; }
 	public function getRewardNuyen() { return 1500; }
 	public function getNeededAmount() { return 12; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if ($this->getAmount() >= $this->getNeededAmount())
@@ -24,7 +24,7 @@ final class Quest_Troll_Forever extends SR_Quest
 		}
 // 		return false;
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$dp = $this->displayRewardNuyen();
@@ -53,7 +53,7 @@ final class Quest_Troll_Forever extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function onKillCommando(SR_Player $player)
 	{
 		if ($this->isInQuest($player))

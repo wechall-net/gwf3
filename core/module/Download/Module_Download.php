@@ -13,7 +13,7 @@ final class Module_Download extends GWF_Module
 	public function getClasses() { return array('GWF_Download', 'GWF_DownloadToken'); }
 	public function onLoadLanguage() { return $this->loadLanguage('lang/dl'); }
 	public function onInstall($dropTable) { require_once 'GWF_DownloadInstall.php'; return GWF_DownloadInstall::install($this, $dropTable); }
-	
+
 	public function execute($methodname)
 	{
 		if (false !== ($mod = GWF_Module::loadModuleDB('Votes')))
@@ -26,7 +26,7 @@ final class Module_Download extends GWF_Module
 		}
 		return parent::execute($methodname);
 	}
-	
+
 	public function onInclude()
 	{
 		if (false !== ($mod = GWF_Module::loadModuleDB('Votes')))
@@ -35,7 +35,7 @@ final class Module_Download extends GWF_Module
 		}
 		return parent::onInclude();
 	}
-	
+
 	##############
 	### Config ###
 	##############
@@ -52,7 +52,7 @@ final class Module_Download extends GWF_Module
 	public function cfgModerated() { return $this->getModuleVarBool('dl_moderated', '1'); }
 	public function cfgModerators() { return $this->getModuleVar('dl_moderators', 'moderator'); }
 	public function cfgMinLevel() { return (int)$this->getModuleVarInt('dl_min_level', 0); }
-	
+
 	public function saveModuleVar($key, $value)
 	{
 		if (false === parent::saveModuleVar($key, $value)) {
@@ -84,7 +84,7 @@ final class Module_Download extends GWF_Module
 		}
 		return true;
 	}
-	
+
 	##################
 	### Convinient ###
 	##################
@@ -92,7 +92,7 @@ final class Module_Download extends GWF_Module
 	{
 		return GWF_WEB_ROOT.'index.php?mo=Download&me=Add';
 	}
-	
+
 	public function mayDownload($user, GWF_Download $download)
 	{
 		if ($user === false)
@@ -119,28 +119,28 @@ final class Module_Download extends GWF_Module
 		else
 		{
 			$user instanceof GWF_User;
-			
+
 			# Admin
 			if ($user->isAdmin())
 			{
 				return false;
 			}
-			
+
 			if (!$download->isEnabled())
 			{
 				return $this->error('err_disabled');
 			}
-			
+
 			if ($download->isAdult() && !$user->wantsAdult())
 			{
 				return $this->error('err_adult');
 			}
-			
+
 			# Level
 			if ($download->getVar('dl_level')>$user->getVar('user_level')) {
 				return $this->error('err_level', $download->getVar('dl_level'));
 			}
-			
+
 			# Group
 			$gid = $download->getVar('dl_gid');
 			if (false === ($group = GWF_Group::getByID($gid))) {
@@ -148,15 +148,15 @@ final class Module_Download extends GWF_Module
 			elseif ($gid > 0 && (!$user->isInGroupID($download->getVar('dl_gid')))) {
 				return $this->error('err_group', $group->display('group_name'));
 			}
-			
+
 			return false;
 		}
 	}
-	
+
 	public function mayUpload($user)
 	{
 		$level = $this->cfgMinLevel();
-		
+
 		if ($user === false)
 		{
 			return $level <= 0 ? $this->cfgAnonUp() : false;
@@ -178,25 +178,25 @@ final class Module_Download extends GWF_Module
 			}
 		}
 	}
-	
+
 	public function isModerated()
 	{
 		if (!$this->cfgModerated())
 		{
 			return false;
 		}
-		
+
 		$user = GWF_Session::getUser();
 		if ($user->isAdmin())
 		{
 			return false;
 		}
-		
+
 		if ($user->isInGroupName($this->cfgModerators()))
 		{
 			return false;
 		}
-		
+
 		return true;
 	}
 }

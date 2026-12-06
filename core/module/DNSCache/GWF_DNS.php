@@ -10,6 +10,6 @@ final class GWF_DNS extends GDO
 			'dns_ip' => GWF_IP6::gdoDefine(GWF_IP_EXACT, GDO::NOT_NULL, GDO::INDEX),
 		);
 	}
-	
+
 }
 ?>

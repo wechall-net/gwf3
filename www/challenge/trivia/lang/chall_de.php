@@ -30,7 +30,7 @@ $lang = array(
 		'Eliza hat das beim ersten Versuch geschafft.',
 		'Erzähl das deinem Frisör.',
 	),
-	
+
 	'winner' => array(
 		'Richtig',
 		'Jap',

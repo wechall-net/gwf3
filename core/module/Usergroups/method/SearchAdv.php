@@ -11,7 +11,7 @@ final class Usergroups_SearchAdv extends GWF_Method
 		}
 		return $this->templateForm();
 	}
-	
+
 	private function templateForm()
 	{
 		$form = $this->formSearch();
@@ -23,7 +23,7 @@ final class Usergroups_SearchAdv extends GWF_Method
 		);
 		return $this->module->templatePHP('search_adv.php', $tVars);
 	}
-	
+
 	private function formSearch()
 	{
 		$data = array(
@@ -45,21 +45,21 @@ final class Usergroups_SearchAdv extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public static function validate_gender(Module_Usergroups $m, $v) { return GWF_Gender::isValidGender($v) ? false : $m->lang('err_gender'); }
 	public static function validate_minlevel(Module_Usergroups $m, $v) { return GWF_Validator::validateInt($m, 'minlevel', $v, 0, PHP_INT_MAX, true); }
 	public static function validate_username(Module_Usergroups $m, $v) { return false; }
 	public static function validate_email(Module_Usergroups $m, $v) { return false; }
 	public static function validate_country(Module_Usergroups $m, $v) { return GWF_CountrySelect::validate_countryid($v, true); }
 	public static function validate_language(Module_Usergroups $m, $v) { return GWF_LangSelect::validate_langid($v, true); }
-	
+
 	private function onSearch()
 	{
 		$form = $this->formSearch();
 		if (false !== ($errors = $form->validate($this->module))) {
 			return $errors.$this->templateForm();
 		}
-		
+
 		# Copy to get
 		if ($_POST['username'] !== '') { $_GET['username'] = $_POST['username']; }
 		if ($_POST['minlevel'] > 0) { $_GET['minlevel'] = (int)$_POST['minlevel']; }
@@ -76,26 +76,26 @@ final class Usergroups_SearchAdv extends GWF_Method
 		if (isset($_POST['aim'])) { $_GET['aim'] = 1; }
 		if (isset($_POST['hasmail'])) { $_GET['hasmail'] = 1; }
 		if (isset($_POST['haswww'])) { $_GET['haswww'] = 1; }
-		
-		
+
+
 		return $this->onSearchB();
 	}
 
 	private function onSearchB()
 	{
 		$whitelist = array('user_name', 'user_countryid', 'prof_icq', 'prof_msn', 'prof_jabber', 'prof_skype', 'prof_yahoo', 'prof_aim');
-		
+
 		$ipp = 50;
-		
+
 		$db = gdo_db();
-		
+
 		if ('' === ($where = $this->getWhereQuery())) {
 			$where = "'1'='0'";
 		}
-		
+
 		$deleted = GWF_User::DELETED;
 		$where .= " AND user_options&$deleted=0";
-		
+
 		$users = GWF_TABLE_PREFIX.'user';
 		$profiles = GWF_TABLE_PREFIX.'profile';
 		$query = "SELECT COUNT(*) AS c FROM $users LEFT JOIN $profiles ON prof_uid=user_id WHERE $where";
@@ -103,19 +103,19 @@ final class Usergroups_SearchAdv extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 		$nRows = (int)$result['c'];
-		
+
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nRows);
 		$page = Common::clamp(Common::getGetInt('page', 1), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 		$limit = GDO::getLimit($ipp, $from);
-		
+
 		$by = GDO::getWhitelistedByS(Common::getGetString('by'), $whitelist, 'user_name');
 		$dir = GDO::getWhitelistedDirS(Common::getGetString('dir'), 'ASC');
-		
+
 		$_GET['search'] = 'yes';
-		
+
 		$query = "SELECT u.*, p.* FROM $users u LEFT JOIN $profiles p ON prof_uid=user_id WHERE $where ORDER BY $by $dir $limit";
-		
+
 		$form = $this->formSearch();
 		$tVars = array(
 			'result' => $db->queryAll($query, true),
@@ -125,7 +125,7 @@ final class Usergroups_SearchAdv extends GWF_Method
 		);
 		return $this->module->templatePHP('search_adv.php', $tVars);
 	}
-	
+
 	private function getPageMenuHREF()
 	{
 		unset($_GET['page']);
@@ -136,7 +136,7 @@ final class Usergroups_SearchAdv extends GWF_Method
 		}
 		return GWF_WEB_ROOT.'index.php?'.substr($back, 1).'&page=%PAGE%';
 	}
-	
+
 	private function getSortHREF()
 	{
 		$by = Common::getGetString('by');
@@ -151,36 +151,36 @@ final class Usergroups_SearchAdv extends GWF_Method
 		$_GET['by'] = $by; $_GET['dir'] = $dir;
 		return $back;
 	}
-	
+
 	private function getWhereQuery()
 	{
 		$where = '';
-		
+
 		if (isset($_GET['username'])) {
 			$v = GDO::escape($_GET['username']);
 			$where .= " AND user_name LIKE '%$v%'"; 
 		}
-		
+
 		if (isset($_GET['email'])) {
 			$v = GDO::escape($_GET['email']);
 			$where .= " AND (user_options&0x40 AND user_email LIKE '%$v%')"; 
 		}
-		
+
 		if (isset($_GET['country'])) {
 			$v = (int) $_GET['country'];
 			$where .= " AND user_countryid=$v"; 
 		}
-		
+
 		if (isset($_GET['language'])) {
 			$v = (int) $_GET['language'];
 			$where .= " AND (user_langid=$v OR user_langid2=$v)"; 
 		}
-		
+
 		if (isset($_GET['minlevel'])) {
 			$v = (int) $_GET['minlevel'];
 			$where .= " AND user_level>=$v";
 		}
-		
+
 		if (isset($_GET['gender'])) {
 			$v = GDO::escape($_GET['gender']);
 			$where .= " AND user_gender='$v'";
@@ -197,18 +197,18 @@ final class Usergroups_SearchAdv extends GWF_Method
 		if (isset($_GET['haswww'])) { $messi .= " OR prof_website!=''"; }
 		if (isset($_GET['hasmail'])) { $messi .= " OR user_options&0x40"; }
 		if ($messi !== '') { $where .= ' AND ('.substr($messi, 4).')'; }
-		
+
 		# Bail out
 		if ($where === '') {
 			return '';
 		}
-		
+
 		# Permission
 		$user = GWF_Session::getUser();
 		if ($user === false) { $where .= ' AND prof_options&0x10=0'; }
 		$level = $user === false ? '0' : $user->getVar('user_level');
 		$where .= " AND prof_level_all<=$level";
-		
+
 		return $where === '' ? '' : substr($where, 5);
 	}
 }

@@ -20,14 +20,14 @@ $lang = array(
 	'welcome_back' =>
 		'Bienvenido de nuevo a '.GWF_SITENAME.', %s.<br/><br/>'.
 		'Su última actividad fue %s desde la IP: %s.',
-		
+
 	'logout_info' => 'Está desconectado.',
 
 	# Admin Config
 	'cfg_captcha' => 'Usar Captcha',
 	'cfg_max_tries' => 'Intentos máximo para acceder',
 	'cfg_try_exceed' => 'Duración del bloqueo',
-	
+
 	'info_no_cookie' => 'Su navegador no soporta cookies o no las permite en '.GWF_SITENAME.', pero las cookies son necesarias para acceder.',
 	'th_bind_ip' => 'Vincular sesión a esta IP',
 	'tt_bind_ip' => 'Medida de seguridad para evitar robo de cookies.',
@@ -43,7 +43,7 @@ $lang = array(
 
 	'th_loghis_ip' => 'IP ',
 	'th_hostname' => 'Nombre Host',
-	
+
 	# v2.01 (clear hist)
 	'ft_clear' => 'Limpiar historial de acceso',
 	'btn_clear' => 'Limpiar',
@@ -62,7 +62,7 @@ $lang = array(
 		'Sincerely,'.
 		PHP_EOL.
 		'The '.GWF_SITENAME.' script',
-		
+
 	# monnino fixes
 	'cfg_send_alerts' => 'Send alerts',
 	'err_already_logged_in' => 'You are already logged in.',

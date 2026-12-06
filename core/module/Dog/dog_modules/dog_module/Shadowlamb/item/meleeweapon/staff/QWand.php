@@ -18,7 +18,7 @@ final class Item_QWand extends SR_MeleeWeapon
 			'wisdom' => 3.5,
 		);
 	}
-	
+
 	public function getItemRequirements()
 	{
 		return array(

@@ -60,20 +60,20 @@ function zreloadGetDebug()
 		var_dump($key);
 		var_dump($value);	
 	}
-	
+
 }
 
 # Show a shell
 function zreloadShowShell($shellid, $narrator, $level, $onfocus=true)
 {
 	global $prompt, $title;
-	
+
 	$sn = 'zreload_shell_'.$shellid;
 	if (!GWF_Session::exists($sn))
 	{
 		GWF_Session::set($sn, array());
 	}
-	
+
 ?>
 <div class="chall_rel_shell_wrap box">
 	<div class="chall_rel_shell_title"><?php echo sprintf('%s (Level %d)', $title, $level); ?></div>
@@ -116,10 +116,10 @@ function zreloadPrintShell($shellid)
 	{
 		GWF_Session::set($sn, array());
 	}
-	
+
 	$lines = GWF_Session::get($sn);
 	GWF_Session::set($sn, array_slice($lines, -ZRELOAD_NUM_LINES));
-	
+
 	$back = '';
 	foreach ($lines as $line)
 	{
@@ -147,7 +147,7 @@ function zreload($level)
 	{
 		$level = 1;
 	}
-	
+
 	# check shellid
 	global $zshellz, $allowcmd, $noresponse;
 	$allowcmd =true;
@@ -158,7 +158,7 @@ function zreload($level)
 	{
 		$shellid = ZRELOAD_LOCALHOST;
 	}
-	
+
 	if (!(array_key_exists($shellid, $zshellz)))
 	{
 		htmlDisplayError('Unknown Shell');
@@ -169,35 +169,35 @@ function zreload($level)
 		{
 			$input = preg_replace('/[ ]{2,}/', ' ', $input);
 		}
-		
+
 		zreload_do_before_actions();
-		
+
 		# append your input to level
 		if ($input !== false && $noresponse===false)
 		{
 			zreloadAppendToShell($shellid, $input, true);
 		}
-		
+
 		$answers = zshellzAnswers($level);
-		
+
 		if ($input !== false)
 		{
 			$solved = zreloadCheckInput($shellid, $input, $answers);
 		}
-		
+
 		$level = GWF_Session::get('zreload');
-		
+
 		if ($input && $solved)
 		{
 			zreloadNextLevel($level);
 			$level++;
 		}
-		
-		
+
+
 		$narrator = zshellzNarrator($level);
-		
+
 		zreloadShowShell($shellid, $narrator, $level, true);
-		
+
 	}
 }
 
@@ -246,31 +246,31 @@ function zreloadGetShellConfig($shellid){
 function zreloadAppendToShell($shellid, $input, $withPrompt=false, $withXSS=false)
 {
 	global $prompt, $noresponse;
-	
+
 	if ($withPrompt)
 	{
 //		$shellcfg = zreloadGetShellConfig($shellid);
 //		$prompt = $shellcfg[1];
 		$input = $prompt.' '.$input;
 	}
-	
+
 	if (!$withXSS)
 	{
 		$input = htmlspecialchars($input);
 #		$input = nl2br($input);
 	}
-	
+
 	$sessname = 'zreload_shell_'.$shellid;
-	
+
 	if (!GWF_Session::exists($sessname))
 	{
 		GWF_Session::set($sessname, array());
 	}
-	
+
 /*	if ($noresponse === true) {
 		$input = 'Authentication failed.';
 	}*/
-	
+
 	$input = explode(PHP_EOL, $input);
 	GWF_Session::set($sessname, array_merge(GWF_Session::get($sessname), $input));
 }
@@ -290,25 +290,25 @@ function zreloadClearShell($shellid)
 function zreloadCheckInput($shellid, $input, array $answers)
 {
 	global $allowcmd, $noresponse;
-	
+
 	$level = GWF_Session::get('zreload');
-	
+
 	# replace multi spaces.
 	$input = preg_replace('/[ ]{2,}/', ' ', $input);
 	$input_cmd = Common::substrUntil($input, ' ');
 	$function = 'zreload_func_'.$input_cmd;
-	
+
 	foreach ($answers as $answer)
 	{
 		$answer_cmd = Common::substrUntil($answer, ' ');
-		
-		
+
+
 		# DBG
 //		echo sprintf('Checking<br/>');
 //		echo $input.'<br/>';
 //		echo $answer.'<br/>';
 //		echo '<hr/>';
-		
+
 //		EVIL!	
 //		if ($level === 7  || $level ===8)
 //		{
@@ -320,7 +320,7 @@ function zreloadCheckInput($shellid, $input, array $answers)
 			return true;
 		}
 	}	
-	
+
 	foreach ($answers as $answer)
 	{
 		if ($input === 'ssh -L 222:164.109.44.69:22 10.2.2.2' && $level === 9)
@@ -328,7 +328,7 @@ function zreloadCheckInput($shellid, $input, array $answers)
 			$output = 'Almost, but think again :-) Or read the manual.';
 			break;
 		}
-		
+
 		elseif ($input_cmd === $answer_cmd && $allowcmd)
 		{
 			$output = 'Yes, you have to use '.$answer_cmd.'.';
@@ -363,9 +363,9 @@ function zreloadCheckInput($shellid, $input, array $answers)
 			}
 		}
 	}
-	
+
 	zreloadAppendToShell($shellid, $output);
-	
+
 	return false;
 }
 

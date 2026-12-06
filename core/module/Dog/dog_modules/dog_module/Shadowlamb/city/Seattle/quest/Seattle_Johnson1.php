@@ -6,7 +6,7 @@ final class Quest_Seattle_Johnson1 extends SR_Quest
 // 	public function getQuestName() { return 'TheContractor'; }
 // 	public function getQuestDescription() { return sprintf('Kill %s/%s TrollDeckers and return to Mr.Johnson in the Deckers Pub.', $this->getAmount(), $this->getNeededAmount()); }
 	public function getQuestDescription() { return $this->lang('descr', array($this->getAmount(), $this->getNeededAmount())); }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have = $this->getAmount();
@@ -21,7 +21,7 @@ final class Quest_Seattle_Johnson1 extends SR_Quest
 // 			$npc->reply(sprintf('My informants told me you only killed %s of %s TrollDeckers.', $have, $need));
 		}
 	}
-	
+
 	public function onQuestSolve(SR_Player $player)
 	{
 		$nuyen = 1000;
@@ -35,7 +35,7 @@ final class Quest_Seattle_Johnson1 extends SR_Quest
 		$player->giveNuyen($nuyen);
 		$player->giveXP($xp);
 	}
-	
+
 	public function onKilled(SR_Player $player)
 	{
 		if ($this->isInQuest($player))

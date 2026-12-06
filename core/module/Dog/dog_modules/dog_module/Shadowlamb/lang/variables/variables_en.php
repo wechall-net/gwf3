@@ -38,13 +38,13 @@ $lang = array(
 	'_animal' => '_A',
 	'_droid' => '_D2',
 	'_dragon' => '_DR',
-		
+
 
 	# Gender
 	'gender' => 'gender',
 	'male' => 'male',
 	'female' => 'female',
-		
+
 	# Effects
 	'alc' => 'alc',
 	'caf' => 'caf',
@@ -56,7 +56,7 @@ $lang = array(
 	'thirsty' => 'thirsty',
 	'poisoned' => 'poisoned',
 	'weight' => 'weight',
-		
+
 	# Combat stats
 	'max_hp'=>'max_hp',
 	'max_mp'=>'max_mp',
@@ -73,7 +73,7 @@ $lang = array(
 	'lock'=>'lock',
 	'transport'=>'transport',
 	'tuneup'=>'tuneup',
-	
+
 	# Attributes
 	'body'=>'body',
 	'magic'=>'magic',
@@ -133,7 +133,7 @@ $lang = array(
 	'belt' => 'Belt',
 	'gloves' => 'Gloves',
 	'piercing' => 'Piercing',
-		
+
 	# Words
 	'renraku' => 'renraku',
 	'hello' => 'hello',
@@ -147,7 +147,7 @@ $lang = array(
 	'redmond' => 'redmond',
 	'seattle' => 'seattle',
 	'delaware' => 'delaware',
-		
+
 	# Compare stuff
 	'Damage' => 'Damage',
 	'Type' => 'Type',
@@ -155,7 +155,7 @@ $lang = array(
 	'Range' => 'Range',
 	'Weight' => 'Weight',
 	'Level' => 'Level',
-		
+
 	# Spells
 	'berzerk' => 'berzerk',
 	'blow' => 'blow',

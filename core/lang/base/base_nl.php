@@ -108,7 +108,7 @@ $lang = array(
 		array('Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'),
 		array(4=>'Y', 6=>'M Y', 8=>'D, M j, Y', 10=>'M d, Y - H:00', 12=>'M d, Y - H:i', 14=>'M d, Y - H:i:s'),
 	),
-	
+
 	# GWF_Form
 	'th_captcha1' => '<a href="http://en.wikipedia.org/wiki/Captcha">Captcha</a>', #<br/>Klik op de afbeelding om te herladen',
 	'th_captcha2' => 'Schrijf de 5 letters van de afbeelding over',

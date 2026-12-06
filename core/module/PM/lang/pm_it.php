@@ -8,7 +8,7 @@ $lang = array(
 	'pt_guest' => 'PM da utenti non registrati su '.GWF_SITENAME,
 	'pi_guest' => 'Su '.GWF_SITENAME.' è possibile inviare un PM ad un altro utente senza essere connessi, ma quell\'utente non potrà rispondere. Tuttavia, può essere utilizzato per notificare un bug velocemente.',
 	'pi_trashcan' => 'Questo è il tuo Cestino, i messaggi non sono realmente cancellati, ma possono essere ripristinati.',
-	
+
 	# Buttons
 	'btn_ignore' => 'Inserisci %s nella tua Lista Ignorati',
 	'btn_ignore2' => 'Ignora',
@@ -78,7 +78,7 @@ $lang = array(
 
 	# Tooltips
 	'tt_pmo_auto_folder' => 'Se un utente le invia questo numero di messaggi, i suoi messaggi vengono messi in una cartella a parte automaticamente.',
-	
+
 	# Table Headers
 	'th_pmo_options&1' => 'Invia una E-Mail ad un nuovo PM',
 	'th_pmo_options&2' => 'Permetti agli utenti non registrati di inviarmi PM',
@@ -108,7 +108,7 @@ $lang = array(
 		'Benvenuto su'.GWF_SITENAME.''.PHP_EOL.
 		PHP_EOL.
 		'Speriamo che le piacca il nostro sito e si possa divertire.'.PHP_EOL,
-		
+
 	# New PM Email
 	'mail_subj' => GWF_SITENAME.': Nuovo PM da %s',
 	'mail_body' =>
@@ -134,7 +134,7 @@ $lang = array(
 		PHP_EOL.
 		'Cordiali saluti,'.PHP_EOL.
 		'Il Bot di '.GWF_SITENAME.PHP_EOL,
-		
+
 	# Admin Config
 	'cfg_pm_captcha' => 'Usa Captcha per gli utenti non registrati?',
 	'cfg_pm_causes_mail' => 'Permetti E-Mail per i PM?',
@@ -152,24 +152,24 @@ $lang = array(
 	'cfg_pm_re' => 'Pre-appendi Titolo',
 	'cfg_pm_limit_timeout' => 'Intervallo per Limite PM',
 	'cfg_pm_fname_len' => 'Lunghezza Massima Nome Cartella',
-	
+
 	# v2.01
 	'err_ignore_admin' => 'Non può aggiungere un amministratore alla sua Lista Ignorati.',
 	'btn_new_folder' => 'Nuova Cartella',
-		
+
 	# v2.02
 	'msg_mail_sent' => 'Una E-Mail contente il suo messaggio è stata inviata a %s.',
-		
+
 	# v2.03 SEO
 	'pt_pm' => 'PM ',
-		
+
 	# v2.04 fixes
 	'ft_new_folder' => 'Crea una nuova cartella',
 
 	# v2.05 (prev+next)
 	'btn_prev' => 'Messaggio precedente',
 	'btn_next' => 'Messaggio successivo',
-		
+
 	# v2.06 (icon titles+bots)
 	'gwf_pm_deleted' => 'L\'altro utente ha cancellato questo PM.',
 	'gwf_pm_read' => 'L\'altro utente ha letto questo PM.',
@@ -185,10 +185,10 @@ $lang = array(
 	'cfg_pm_delete' => 'Permetti cancellazioni PM?',
 	'ft_empty' => 'Svuota cestino',
 	'msg_empty' => 'Il suo cestino (%s messaggi) è stato svuotato.<br/>%s messaggi sono stati rimossi dal database.<br/>%s messaggi sono ancora in uso da altri utenti e non sono stati cancellati.',
-		
+
 	# v2.08 (GT)
 	'btn_translate' => 'Traduci con Google',
-		
+
 	# monnino fixes
 	'cfg_pm_limit_per_level' => 'Limite PM per livello',
 	'cfg_pm_own_bot' => 'Invia PM ',

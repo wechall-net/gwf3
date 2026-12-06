@@ -31,7 +31,7 @@ $lang = array(
 	'msg_tempbanned' => 'Der Benutzer %s wurde gebannt bis %s.',
 	'msg_warned' => 'Der Benutzer %s wurde verwarnt.',
 	'msg_marked_read' => 'Die Nachricht wurde als gelesen markiert.',
-	
+
 	# Info
 	'info_warning' => 'Sie wurden verwarnt!<br/>%s<br/><a href="%s">Klicken Sie hier um die Nachricht als gelesen zu markieren</a>.',
 	'info_tempban' => 'Ihr Benutzerkonto ist gesperrt bis %s!<br/>%s',

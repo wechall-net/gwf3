@@ -14,22 +14,22 @@ final class PM_Send extends GWF_Method
 			'RewriteRule ^pm/quote/reply/to/(\d+)/ index.php?mo=PM&me=Send&quote=$1'.PHP_EOL.
 			'RewriteRule ^pm/send/to/([^/]+)$ index.php?mo=PM&me=Send&to=$1'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if (false !== (Common::getPost('create'))) {
 			return $this->create();
 		}
-		
+
 		# IE Oo
 		if (false !== (Common::getPost('username'))) {
 			return $this->create();
 		}
-		
+
 		if (false !== ($error = $this->sanitize())) {
 			return $error;
 		}
-		
+
 
 		if (false !== (Common::getPost('preview'))) {
 			return $this->preview();
@@ -37,21 +37,21 @@ final class PM_Send extends GWF_Method
 		if (false !== (Common::getPost('send'))) {
 			return $this->send();
 		}
-		
+
 		if (false !== ($pmid = Common::getGet('reply'))) {
 			return $this->reply($pmid, false);
 		}
 		if (false !== ($pmid = Common::getGet('quote'))) {
 			return $this->reply($pmid, true);
 		}
-		
+
 		if (false !== ($username = Common::getGet('to'))) {
 			return $this->create2($username); # parameter username not needet: gizmore check this
 		}
-		
+
 		return GWF_HTML::err('ERR_PARAMETER', array( __FILE__, __LINE__, 'me'));
 	}
-	
+
 	/**
 	 * @var GWF_User
 	 */
@@ -62,12 +62,12 @@ final class PM_Send extends GWF_Method
 			return GWF_HTML::err('ERR_LOGIN_REQUIRED');
 		}
 		$this->user = GWF_User::getStaticOrGuest();
-		
+
 		if ($this->user->isBot())
 		{
 			return $this->module->error('err_bot');
 		}
-		
+
 		if (false !== ($uname = Common::getGet('to')))
 		{
 			if ( (false === ($this->rec = GWF_User::getByName($uname))) || ($this->rec->isDeleted()))
@@ -75,7 +75,7 @@ final class PM_Send extends GWF_Method
 				return GWF_HTML::err('ERR_UNKNOWN_USER');
 			}
 		}
-		
+
 		if (false !== ($pmid = Common::getGetString('reply', false)))
 		{
 			if (false === ($pm = GWF_PM::getByID($pmid)))
@@ -84,7 +84,7 @@ final class PM_Send extends GWF_Method
 			}
 			$this->rec = $pm->getSender();
 		}
-		
+
 		if (false !== ($pmid = Common::getGetString('quote', false)))
 		{
 			if (false === ($pm = GWF_PM::getByID($pmid)))
@@ -93,18 +93,18 @@ final class PM_Send extends GWF_Method
 			}
 			$this->rec = $pm->getSender();
 		}
-		
+
 		if ($this->rec === false)
 		{
 			return GWF_HTML::err('ERR_UNKNOWN_USER');
 		}
-		
+
 		if (false !== ($error = $this->module->validate_limits($this->user, $this->rec)))
 		{
 			return GWF_HTML::error('PM', $error);
 		}
-		
-		
+
+
 		if ($this->rec === false)
 		{
 			$pmid = max(Common::getGetInt('reply'), Common::getGetInt('quote'));
@@ -112,7 +112,7 @@ final class PM_Send extends GWF_Method
 				return $error;
 			}
 		}
-		
+
 		return false;
 	}
 
@@ -128,15 +128,15 @@ final class PM_Send extends GWF_Method
 		if (!$this->pm->canRead($this->user)) {
 			return $this->module->error('err_perm_read');
 		}
-		
+
 		$this->rec = $this->pm->getSender();
 		if ($this->rec->getID() === GWF_Session::getUserID()) {
 			$this->rec = $this->pm->getReceiver();
 		}
-		
+
 		return false;
 	}
-	
+
 	/**
 	 * @var GWF_User
 	 */
@@ -157,7 +157,7 @@ final class PM_Send extends GWF_Method
 		return $this->templateSend();
 	}
 
-	
+
 	private function reply($pmid)
 	{
 		if (false !== ($error = $this->sanitizePM($pmid))) {
@@ -165,7 +165,7 @@ final class PM_Send extends GWF_Method
 		}
 		return $this->templateSend();
 	}
-	
+
 	private function getForm()
 	{
 		$data = array(
@@ -180,7 +180,7 @@ final class PM_Send extends GWF_Method
 		$data['cmds'] = array(GWF_Form::SUBMITS, array('preview'=>$this->module->lang('btn_preview'),'send'=>$this->module->lang('btn_send')));
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function getFormTitle()
 	{
 		if ($this->pm === false)
@@ -194,7 +194,7 @@ final class PM_Send extends GWF_Method
 			return (Common::startsWith($old, $re)) ? $old : $re.$old;
 		}
 	}
-	
+
 	private function getFormMessage()
 	{
 		if ($this->pm === false)
@@ -214,7 +214,7 @@ final class PM_Send extends GWF_Method
 //			return $this->pm->display('pm_message');
 		}
 	}
-	
+
 	private function getSEOTitle()
 	{ 
 		if ($this->pm === false)
@@ -224,24 +224,24 @@ final class PM_Send extends GWF_Method
 		else
 		{
 			return $this->module->lang('ft_reply', array( $this->rec->display('user_name')));
-			
+
 		}
 	}
-	
+
 	private function templateSend($preview='')
 	{
 		$form = $this->getForm();
 		if ($this->pm !== false) {
 			$this->pm->markRead(GWF_Session::getUser());
 		}
-		
+
 		if ($this->pm === false) {
 			GWF_Javascript::focusElementByName('title');
 		}
 		else {
 			GWF_Javascript::focusElementByName('message');
 		}
-		
+
 		$tVars = array(
 			'reply_to' => $this->pm === false ? '' : $this->templatePM($this->pm),
 			'form' => $form->templateY($this->getSEOTitle()),
@@ -249,7 +249,7 @@ final class PM_Send extends GWF_Method
 		);
 		return $this->module->templatePHP('send.php', $tVars);
 	}
-	
+
 	private function templatePM(GWF_PM $pm)
 	{
 		$tVars = array(
@@ -261,12 +261,12 @@ final class PM_Send extends GWF_Method
 		);
 		return $this->module->templatePHP('show.php', $tVars);
 	}
-	
+
 	private function preview()
 	{
 		$form = $this->getForm();
 		$errors = $form->validate($this->module);
-		
+
 		$preview = $this->createNewPM($form);
 		$tVars = array(
 			'pm' => $preview,
@@ -278,7 +278,7 @@ final class PM_Send extends GWF_Method
 		$preview_t = $this->module->templatePHP('show.php', $tVars);
 		return $errors.$this->templateSend($preview_t);
 	}
-	
+
 	public function getReceiver()
 	{
 		return $this->rec;# === false ? $this->pm->getSender() : $this->rec->getID();
@@ -288,14 +288,14 @@ final class PM_Send extends GWF_Method
 	{
 		return GWF_PM::fakePM($this->user->getID(), $this->getReceiver()->getID(), $form->getVar('title'), $form->getVar('message'));
 	}
-	
+
 	private function send()
 	{
 		$form = $this->getForm();
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error.$this->templateSend();
 		}
-		
+
 		# Get reply to field
 		if (false !== ($otherid = Common::getGetInt('reply', false))) {
 		}
@@ -311,7 +311,7 @@ final class PM_Send extends GWF_Method
 			}
 		}
 		$result = $this->module->deliver($this->user->getID(), $this->getReceiver()->getID(), $form->getVar('title'), $form->getVar('message'), $parent1, $parent2);
-		
+
 		$mail = '';
 		switch ($result)
 		{
@@ -324,10 +324,10 @@ final class PM_Send extends GWF_Method
 			default:
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__.' - Code: '.$result));
 		}
-		
+
 		return $mail.$this->module->message('msg_sent');
 	}
-	
+
 	##################
 	### Validators ###
 	##################

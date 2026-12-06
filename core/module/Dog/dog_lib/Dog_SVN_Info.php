@@ -11,9 +11,9 @@ function dog_svn_info($key, $repo, $user='', $pass='', $displayurl='', $channels
 	{
 		return Dog_Log::debug('Fetching current revision failed.');
 	}
-	
+
 	$lastRevision = GWF_Settings::getSetting($key, $currentRevision);
-	
+
 	if ($currentRevision <= $lastRevision)
 	{
 		GWF_Settings::setSetting($key, $currentRevision);

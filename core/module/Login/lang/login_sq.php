@@ -2,7 +2,7 @@
 $lang = array(
 	'pt_login' => 'Lidhem me '.GWF_SITENAME,
 	'title_login' => 'Lidhem',
-	
+
 	'th_username' => 'Emri i përdoruesit',
 	'th_password' => 'Fjalëkalim',
 	'th_login' => 'Lidhem',
@@ -29,7 +29,7 @@ $lang = array(
 	'cfg_captcha' => 'përdorim Captcha?',	
 	'cfg_max_tries' => 'gjykimet maximale ne',	
 	'cfg_try_exceed' => 'kësaj kohe',
-	
+
 	'info_no_cookie' => 'Shfletuesi juaj nuk e përkrah cookie-t, ose nuk është i lejuar ato. Për të kyçeni këto janë të nevojshme, megjithatë.',
 
 	'th_bind_ip' => 'Sesioni limit për këtë IP',

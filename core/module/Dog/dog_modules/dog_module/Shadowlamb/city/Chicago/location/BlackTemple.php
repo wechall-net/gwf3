@@ -7,7 +7,7 @@ final class Chicago_BlackTemple extends SR_School
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
 	public function getHelpText(SR_Player $player) { return $this->lang($player, 'help'); }
-	
+
 	public function getStoreItems(SR_Player $player)
 	{
 		return array(
@@ -45,7 +45,7 @@ final class Chicago_BlackTemple extends SR_School
 // 			array('whirlwind', 9500+$p),
 		);
 	}
-	
+
 	public function onEnter(SR_Player $player)
 	{
 		parent::onEnter($player);

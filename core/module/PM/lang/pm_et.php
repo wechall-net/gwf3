@@ -9,7 +9,7 @@ $lang = array(
 	'pt_guest' => GWF_SITENAME.' Külalise privaatsõnum',
 	'pi_guest' => GWF_SITENAME.' lehel on samuti võimalik saata PS (privaatsõnum) ilma, et oleksite sisse loginud, kuid seljuhul pole võimalik teile tagasi saata sõnumit. See on aga selleks nii, et kiirelt edastada teade vea kohta.',
 	'pi_trashcan' => 'See on sinu Prügikast, sa ei saa tegelikult sõnumeid kustutada, kuid saad neid taastada.',
-	
+
 	# Buttons
 	'btn_ignore' => 'Pane %s oma Block-listi',
 	'btn_ignore2' => 'Ignoreeri',
@@ -79,7 +79,7 @@ $lang = array(
 
 	# Tooltips
 	'tt_pmo_auto_folder' => 'Kui üksainus kasutaja saadab sulle nii palju sõnumeid, siis ta sõnumite jaoks loodakse eraldi kaust automaatselt.',
-	
+
 	# Table Headers
 	'th_pmo_options&1' => 'Saada mulle email, kui on uusi PS\'e',
 	'th_pmo_options&2' => 'Luba külalistel mulle PS\'e saata',
@@ -109,7 +109,7 @@ $lang = array(
 		'Teretulemast '.GWF_SITENAME.''.PHP_EOL.
 		PHP_EOL.
 		'Me loodame, et Sulle meeldib meie sait ja et Sul saab siin meeldiv olema.'.PHP_EOL,
-		
+
 	# New PM Email
 	'mail_subj' => GWF_SITENAME.': Uus PS %s',
 	'mail_body' =>
@@ -135,7 +135,7 @@ $lang = array(
 		PHP_EOL.
 		'Parimate soovidega,'.PHP_EOL.
 		'The '.GWF_SITENAME.' Robot'.PHP_EOL,
-		
+
 	# Admin Config
 	'cfg_pm_captcha' => 'Kasuta captchat külalistele??',
 	'cfg_pm_causes_mail' => 'Luba emaile PS-s?',
@@ -153,14 +153,14 @@ $lang = array(
 	'cfg_pm_re' => 'Pealkiri',
 	'cfg_pm_limit_timeout' => 'PS limiidi aeg käes',
 	'cfg_pm_fname_len' => 'Maksimum kaustanime pikkus',
-	
+
 	# v2.01
 	'err_ignore_admin' => 'Sa ei saa panna admini oma ignore-listi.',
 	'btn_new_folder' => 'Uus kaust',
-		
+
 	# v2.02
 	'msg_mail_sent' => 'Email on saadetud %s sisaldades sinu esialgset sõnumit.',
-		
+
 	# v2.03 SEO
 	'pt_pm' => 'PS',
 

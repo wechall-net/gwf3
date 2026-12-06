@@ -10,7 +10,7 @@ final class GWF_ForumAttachment extends GDO
 	###############
 	const GUEST_VISIBLE = 0x01;
 	const GUEST_DOWNLOAD = 0x02;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -31,7 +31,7 @@ final class GWF_ForumAttachment extends GDO
 			'fatt_date' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S|GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 		);
 	}
-	
+
 	#############
 	### HREFs ###
 	#############
@@ -50,12 +50,12 @@ final class GWF_ForumAttachment extends GDO
 	{
 		return self::table(__CLASS__)->getRow($attach_id);
 	}
-	
+
 	public static function getAttachments($post_id)
 	{
 		return self::table(__CLASS__)->selectObjects('*', 'fatt_pid='.(int)$post_id, 'fatt_date ASC');
 	}
-	
+
 	###################
 	### Convenience ###
 	###################
@@ -67,7 +67,7 @@ final class GWF_ForumAttachment extends GDO
 	 * @return GWF_ForumPost
 	 */
 	public function getPost() { return GWF_ForumPost::getPost($this->getVar('fatt_pid')); }
-	
+
 	##################
 	### Permission ###
 	##################
@@ -78,7 +78,7 @@ final class GWF_ForumAttachment extends GDO
 		}
 		return true;
 	}
-	
+
 	public function canDownload($user)
 	{
 		if ($user === false) {

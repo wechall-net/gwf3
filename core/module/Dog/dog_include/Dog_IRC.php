@@ -8,7 +8,7 @@ interface Dog_IRC
 	public function sendQueue($sent, $throttle);
 	public function receive();
 	public function send($message);
-	
+
 	public function sendAction($to, $message);
 	public function sendRAW($message);
 	public function sendNOTICE($to, $message);

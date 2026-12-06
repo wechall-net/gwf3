@@ -3,7 +3,7 @@ final class Dog_Seen extends GDO
 {
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'dog_seen'; }
-	
+
 	public function getColumnDefines()
 	{
 		return array(
@@ -23,7 +23,7 @@ final class Dog_Seen extends GDO
 	public function getMessage() { return $this->getVar('dogseen_message'); }
 	public function getCID() { return $this->getVar('dogseen_cid'); }
 	public function getChannel() { return Dog_Channel::getByID($this->getCID()); }
-	
+
 	/**
 	 * @param Dog_User $user
 	 * @return Dog_Seen
@@ -32,7 +32,7 @@ final class Dog_Seen extends GDO
 	{
 		return self::table(__CLASS__)->getRow($user->getID());
 	}
-	
+
 	public static function record(Dog_User $user, $channel, $event, $message)
 	{
 		return self::table(__CLASS__)->insertAssoc(array(

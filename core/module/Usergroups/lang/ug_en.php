@@ -96,8 +96,8 @@ $lang = array(
 		'To accept this request you can visit the link below:'.PHP_EOL.
 		PHP_EOL.
 		'%s',
-		
-		
+
+
 	# V2.01 finish + your groups
 	'cfg_ug_menu' => 'Show in menu',
 	'cfg_ug_submenu' => 'Show in submenu',
@@ -110,10 +110,10 @@ $lang = array(
 
 	# V2.02 finish2
 	'btn_groups' => 'Usergroups',
-		
+
 	# V2.03 finish3
 	'btn_users' => 'Users',
-		
+
 	# v2.04
 	'invite_title' => 'Invitation to %s',
 	'invite_message' =>
@@ -123,7 +123,7 @@ $lang = array(
 		'To join his group, you can visit this page: %s'.PHP_EOL.
 		PHP_EOL.
 		'If you don`t want to join the group, you can ignore this PM, or deny the request by visiting this page: %s',
-		
+
 	# v2.05 (Jinx Edition)
 	'err_not_in_group' => 'The user %s is not in this group.',
 	'btn_unco' => 'Co-Leader',
@@ -142,14 +142,14 @@ $lang = array(
 	'th_vis_mem' => 'Always list members',
 	'tt_vis_grp' => 'If this option is enabled, the group is always visible in the group list.',
 	'tt_vis_mem' => 'If this option is enabled, the memberlist is always accessible. Note that you can hide users separately.',
-		
+
 	# v2.06 (delete usergroup BAAL)
 	'ft_del_group' => 'Do you really want to delete the usergroup %s?',
 	'th_del_groupname' => 'Retype groupname',
 	'tt_del_groupname' => 'Please type the name of the group to confirm.',
 	'btn_del_group' => 'Yes, I want to delete the usergroup %s!',
 	'msg_del_group' => 'The usergroup %s has been deleted. %s permissions have been revoked.',
-		
+
 	# v2.07 (Adv Search)
 	'btn_adv_search' => 'Advanced Search',
 	'ft_search_adv' => 'Advanced Usersearch',
@@ -165,7 +165,7 @@ $lang = array(
 	'th_haswww' => 'Website',
 	'th_gender' => 'Gender',
 	'err_minlevel' => 'Your specified minimum level is invalid.',
-		
+
 	# v2.08 (Quickjoin)
 	'btn_join' => 'Join',
 );

@@ -10,6 +10,6 @@ final class Vegas_ScrapyardGuy extends SR_TalkingNPC
 // 			'Vegas_DarkBonds',
 // 		);
 // 	}
-	
+
 }
 ?>

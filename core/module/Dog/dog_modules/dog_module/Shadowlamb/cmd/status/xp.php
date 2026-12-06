@@ -8,7 +8,7 @@ final class Shadowcmd_xp extends Shadowcmd
 	public static function execute(SR_Player $player, array $args)
 	{
 		$p = $player->getParty();
-		
+
 		$back = '';
 		$format = $player->lang('fmt_xp'); # 1-gizmore L14(177/288xp) KA(5.4/12xp)
 		foreach ($p->getMembers() as $member)
@@ -20,7 +20,7 @@ final class Shadowcmd_xp extends Shadowcmd
 				round($member->getBase('xp'), 2), $member->getXPPerKarma()
 			);
 		}
-		
+
 		return $player->msg('5308', array(ltrim($back, '|,; ')));
 	}
 }

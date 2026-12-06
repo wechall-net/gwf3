@@ -11,7 +11,7 @@ $lang = array(
 		'Fallirai lo stesso, poichè ho utilizzato [url=%6$s]htmlspecialchars()[/url] per prevenire un attacco XSS.'.PHP_EOL.
 		PHP_EOL.
 		'[i]Gizmore - March, 23th 2009[/i]',
-		
+
 	'input_title' => 'Casella di input',
 	'input_info' =>
 		'<form action="" method="post">'.PHP_EOL.
@@ -19,7 +19,7 @@ $lang = array(
 		'<div>Input: <input type="text" name="input" size="60" value="%1$s" /></div>'.PHP_EOL.
 		'<div><input type="submit" name="exploit" value="Sfruttalo" /></div>'.PHP_EOL.
 		'</form>'.PHP_EOL,
-	
+
 	'output_title' => 'Il tuo output',
 	'click_me' => 'Cliccami',
 	'output_info' =>
@@ -27,9 +27,9 @@ $lang = array(
 		'Usa il form sovrastante per sfruttare il link.<br/>'.PHP_EOL.
 		PHP_EOL.
 		'%1$s',
-		
+
 	'solve_note' => 'La tua soluzione è la stessa linea di codice, ma con un semplice rimedio per prevenire l\'attacco.',
-		
+
 	'fun_msg_1' => 'Si! L\'hai aggiustata!',
 	'fun_msg_2' => 'No, veramente, fai qualche modifica al codice prima di cliccare invio.',
 	'msg_close' => 'Sembri molto vicino :)',

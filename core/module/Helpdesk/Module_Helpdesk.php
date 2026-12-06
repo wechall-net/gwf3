@@ -8,7 +8,7 @@ final class Module_Helpdesk extends GWF_Module
 	# Config #
 	public function cfgMaxTitleLen() { return $this->getModuleVar('maxlen_title', '255'); }
 	public function cfgMaxMessageLen() { return $this->getModuleVar('maxlen_message', '2048'); }
-	
+
 	public function validate_message($arg) { return GWF_Validator::validateString($this, 'message', $arg, 8, $this->cfgMaxMessageLen(), false); }
 }
 ?>

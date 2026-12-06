@@ -30,7 +30,7 @@ $lang = array(
 	'solved_by_text' => 'Všichni lidé, kteří vyřešili %s, seřazeno podle data vyřešení.',
 	'newsrow_linkt' => 'Dnes připojené účty',
 	'newsrow_link' => '%s připojil svůj účet k %s a má vyřešeno %s%%.',
-	
+
 	# Quick Update
 	'th_quickupdate' => 'Rychlý update',
 
@@ -428,7 +428,7 @@ $lang = array(
 	'chall_help_desc' => 'Nápověda k hádance %s',
 	'chall_solution_desc' => 'Řešení pro hádanku %s',
 
-	
+
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': Připojení účtu k %s',
 	'mail_link_body' => 
@@ -443,7 +443,7 @@ $lang = array(
 		PHP_EOL.
 		'S pozdravem'.PHP_EOL.
 		'The WeChall Script',
-		
+
 	# Admin config
 	'cfg_wc_basescore' => 'WeChall`s own basescore',	
 	'cfg_wc_graph_w' => 'Global Graph Width',
@@ -460,8 +460,8 @@ $lang = array(
 	'cfg_wc_lpt' => 'Latest Players Time',
 	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',	
 
-	
-	
+
+
 	'pt_sitefav' => 'Tvoje oblíbené stránky s hádankami',
 	'pi_sitefav' => 'Zde si můžeš vybrat své oblíbené stránky, pro které se bude zobrazovat možnost rychlého přístupu v hlavičce, a také ve svém profilu',
 	'btn_fav_sites' => 'Oblíbené stránky',
@@ -470,27 +470,27 @@ $lang = array(
 	'ft_favsites' => 'Přidej oblíbenou stránku',
 	'th_sel_favsite' => 'Vyber stránku',
 	'btn_add_favsite' => 'Přidej',
-	
+
 	'pt_site_detail' => '%s detaily',
 	'mt_site_detail' => '%s, Challenge, Site, Details, Overview, WeChall',
 	'md_site_detail' => 'Detail %s stránky na WeChall',
-	
+
 	# Statgraph
 	'err_end_date' => 'Koncový den není platný',
 	'percentage' => 'Procento',
-	
+
 	# Join Box
 	'sites_join_t' => 'Jak přidat další stránku na WeChall',
 	'sites_join_b' => 
 		'Pokud jsi administrátor stránky s hádankami, prosím, čti <a href="%s">join.php</a>.<br/>'.
 		'Pokud chceš, aby se tvoje oblíbená stránka připojila, tak zkus kontaktovat její administrátory.<br/>'.
 		'Prosím nepište o WeChall na jejich veřejném fóru, raději napište email nebo pm.',
-		
+
 	# V4.01 (more stuff)
 	'menu_groups' => 'Skupiny',
 	'btn_site_masters' => 'Site Masters',
 	'cfg_wc_active_time' => 'Active User Time (Sidebar)', 
-	
+
 	# v4.02 (Freeze)
 	'err_frozen' => 'Tvůj účet je zmrazný. Není možné odpojit stránky.',
 	'err_site_ban' => 'Jsi oficiálně zakázán na %s. Nemůžeš se připojit.',
@@ -499,21 +499,21 @@ $lang = array(
 	'btn_unfreeze' => 'Remove',
 	'msg_frozen' => 'Uživatel %s je nyní označen jako zakázaný %s.',
 	'msg_unfrozen' => 'Uživatel %s už není zakázaný na %s.',
-	
+
 	# v4.03 (finish)
 	'scorefaq_box' => 'Jak se počítá <a href="%s">skóre</a> na WeChall',
 	'err_bot_challenge' => 'Boti nemohou řešit hádanky.',
-		
+
 	# v4.04 (fixes+stats)
 	'msg_linkmail_sent' => 'Email byl odeslán na emailovou adresu, která byla použitá při registraci na stránce. Pro přidání účtu, prosím, pokračuj instrukcemi v emailu.',
-	
+
 	'pt_stats' => 'Statistiky pro %s',
 	'md_stats' => GWF_SITENAME.' statistiky pro %s.',
 	'mt_stats' => GWF_SITENAME.', Stats, Statistiky, %s, Graphs',
 	'pt_stats2' => 'Statistiky pro %s vs %s',
 	'md_stats2' => GWF_SITENAME.' statistiky pro %s versus %s.',
 	'mt_stats2' => GWF_SITENAME.', Stats, Statistics, %s, versus, %s, Graphs',
-	
+
 	'stat_high' => 'Vysoké hodnocení',
 	'stat_med' => 'Střední hodnocení',
 	'stat_low' => 'Nízké hodnocení',
@@ -522,14 +522,14 @@ $lang = array(
 	'chk_icons' => 'Ikony',
 	'chk_values' => 'Hodnoty',
 	'chk_zoom' => 'Zoom',
-	
+
 	# v4.02
 	'btn_all_sites' => 'Všechny stránky',
 	'pt_sites_5' => 'Všechny stránky na '.GWF_SITENAME,
 	'pt_sites_5_tagged' => 'Stránky s %s hádankami na '.GWF_SITENAME,
 	'th_site_country_detail' => 'Země původu stránky',
 	'site_detail_uinfo' => '%s má skóre %s/%s na %s (%s%%). Pořadí %s na '.GWF_SITENAME.', skóre %s bodů.',
-		
+
 	# v4.03
 	'ft_signup' => 'Přihlášení',
 	'th_password' => 'Heslo',
@@ -538,13 +538,13 @@ $lang = array(
 	'btn_login' => 'Přihlaš se',
 	'bd_over' => 'Poslední %s',
 	'bd_soon' => 'Další %s',
-		
+
 	'btn_close' => 'Zavři',
 	'btn_guestbook' => 'Kniha hostů',
-		
+
 	# v4.04 
 	'err_site_down' => '%s je mimo provoz.',
-		
+
 	# v4.05 (Private History)
 	'ft_settings' => GWF_SITENAME.' nastavení',
 	'btn_set_settings' => 'Ulož nastavení',
@@ -562,37 +562,37 @@ $lang = array(
 	'userhist_ban' => 'Zakázán na %s (%s bodů)',
 	'userhist_unban' => 'Zrušen zákaz na %s',
 	'userhist_unknown' => 'Aktualizace účtu na %s',
-	
+
 	# v4.07 (More settings and join us)
 	'tt_no_xss' => 'Můžes se vyloučit z jistých dotazů prováděný přes WeChall API.',
 	'th_no_xss' => 'Skrýt před API',
 	'msg_no_xss_0' => 'Tvůj účet je nyní viditelný pro WeChall API.',
 	'msg_no_xss_1' => 'Tvůj účet je nyní strytý před WeChall API.',
 	'menu_join' => 'Připoj se',
-		
+
 	# v4.08 (XSS Pass)
 	'th_xss_pass' => 'API heslo',
 	'tt_xss_pass' => 'Je možné nastavit heslo pro volání API, pouze důvěryhodní úživatelé ho budou moci používat.',
 	'msg_xss_pass_0' => 'Odstranil jsi soukromé heslo k volání API.',
 	'msg_xss_pass_1' => 'Soukromé heslo k volání API bylo nastavené.<br/>K ochraně svého účtu od volání API je ještě třeba zaškrtnout příslušný checkbox.',
 	'err_api_block' => 'Než provedeš další požadavek je nutné nás kontaktovat pro získání klíče.',
-		
+
 	# v4.09 (onsiterank)
 	'th_site_has_osr' => 'Has OnSiteRank',
 	'btn_site_masters_old' => 'Old Masters',
 	'btn_site_details' => 'Detaily',
-		
+
 	# v4.10 (hardlink)
 	'msg_hardlinked' => 'Uživatel %s byl připojen %s s tímto jménem na stránce %s.',
 	'err_onsitename_taken' => 'Uživatelské jméno %s na %s je používáno uživatelem %s.',
-	
+
 	# v4.11
 	'err_solution_block' => 'Zadal jsi příliš mnoho odpovědí v příliš krátkém čase. Počkej %s před odesláním další odpovědi.',
 
 	'err_link_account_hts' => 'Kombinace uživatelského jména a emailu možná neexistuje na %1$s.<br/>Na %1$s je potřeba výslovně aktivovat wechall.<br/><a href="http://www.hackthissite.org/pages/user/affiliate.php">http://www.hackthissite.org/pages/user/affiliate.php</a>',
-	
+
 	'th_spc' => 'SnO',
-		
+
 	# v4.12
 	'msg_wmc_sol_inserted' => 'Tvoje řešení délky %s bylo uloženo do databáze.<br/>Nyní se můžeš <a href="%s">podívat na řešení</a> s délkou >= %1$s.',
 	'th_length' => 'Délka',
@@ -606,7 +606,7 @@ $lang = array(
 	'menu_stats2' => 'Statistiky',
 	'stat_vs' => 'Versus',
 	'btn_show_stats_none' => 'Žádné stránky',
-		
+
 	# v4.14
 	'ft_favcats' => 'Add a favorite category',
 	'th_sel_favcat' => 'Select a category',
@@ -623,7 +623,7 @@ $lang = array(
 	'err_site_powarg' => 'The powarg is invalid.',
 	'th_site_spc' => 'Basescore per chall',
 	'th_site_powarg' => 'pow() exponent',
-		
+
 	# v4.16 (multilang descr)
 	'th_is_default' => 'Is default?',
 	'btn_add' => 'Add',
@@ -652,12 +652,12 @@ $lang = array(
 	'msg_hide_score_1' => 'Your scores and percentages are now hidden in your profile.',
 	'msg_hide_score_0' => 'Your scores and percentages are now visible in your profile.',
 	'hidden' => 'Hidden',
-		
+
 	# v5.00 (fixes)
 	'msg_rem_favcat' => 'The category \'%s\' got removed from your favorite categories.',
 	'err_site_status' => 'The sites status is invalid.',
 	'menu_download' => 'Downloads',
-		
+
 	# WC5 (monnino fixes)
 	'th_site_color' => 'Site color',
 	'th_onsitename' => 'User OnSiteName',
@@ -732,7 +732,7 @@ $lang = array(
 	#5.07 warflags finish
 	'err_warbox' => 'The warbox is unknown to that site.',
 	'err_warflag' => 'This challenge is unknown or not in the scope.',
-	
+
 	#5.08 minifixes
 	'more_online' => 'more',
 

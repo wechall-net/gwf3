@@ -3,10 +3,10 @@ final class Quest_Troll_Feed extends SR_Quest
 {
 	const NEED_BACON = 4;
 	const NEED_BEER = 6;
-	
+
 	public function getRewardXP() { return 5; }
 	public function getRewardNuyen() { return 500; }
-	
+
 // 	public function getQuestName() { return 'TrollFeed'; }
 	public function getQuestDescription()
 	{
@@ -14,7 +14,7 @@ final class Quest_Troll_Feed extends SR_Quest
 		return $this->lang('descr', array($data['bacon'], self::NEED_BACON, $data['beer'], self::NEED_BEER));
 // 		return sprintf('Bring %d/%d Bacon and %d/%d LargeBeer to Larry, the TrollChief.', $data['bacon'], self::NEED_BACON, $data['beer'], self::NEED_BEER);
 	}
-	
+
 	private function getTrollFeedData()
 	{
 		$data = $this->getQuestData();
@@ -22,7 +22,7 @@ final class Quest_Troll_Feed extends SR_Quest
 		if (!isset($data['beer'])) { $data['beer'] = 0; }
 		return $data;
 	}
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$data = $this->getTrollFeedData();
@@ -46,7 +46,7 @@ final class Quest_Troll_Feed extends SR_Quest
 		}
 // 		return false;
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$dp = $this->displayRewardNuyen();

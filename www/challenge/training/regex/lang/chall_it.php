@@ -11,7 +11,7 @@ $lang = array(
 
 	'msg_next_level' => 'Corretto, vediamo se riesci a trovare un pattern per il prossimo problema.',
 	'msg_solved' => 'Ben fatto, questo è abbastanza per la primissima lezione sulle Espressioni Regolari. Missione compiuta.',
-	
+
 	# Levels
 	'info_1' =>
 		'Il tuo obiettivo in questa sfida è di imparare ad utilizzare le Espressioni Regolari.<br/>'.PHP_EOL.

@@ -5,9 +5,9 @@ final class Forum_AddAttach extends GWF_Method
 	 * @var GWF_ForumPost
 	 */
 	private $post;
-	
+
 	public function isLoginRequired() { return true; }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^forum/add/attachment/to/post/(\d+)/[^/]+$ index.php?mo=Forum&me=AddAttach&pid=$1'.PHP_EOL;
@@ -21,14 +21,14 @@ final class Forum_AddAttach extends GWF_Method
 		if (!$this->post->hasEditPermission()) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		if (false !== Common::getPost('add')) {
 			return $this->onAdd();
 		}
-		
+
 		return $this->templateAdd();
 	}
-	
+
 	private function formAdd()
 	{
 		$is_guest = $this->post->isOptionEnabled(GWF_ForumPost::GUEST_VIEW);
@@ -39,7 +39,7 @@ final class Forum_AddAttach extends GWF_Method
 		$data['add'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_add_attach'));
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function templateAdd()
 	{
 		$form = $this->formAdd();
@@ -48,7 +48,7 @@ final class Forum_AddAttach extends GWF_Method
 		);
 		return $this->module->templatePHP('add_attach.php', $tVars);
 	}
-	
+
 	public function validate_file($module, $arg) { return false; }
 
 	private function onAdd()
@@ -57,17 +57,17 @@ final class Forum_AddAttach extends GWF_Method
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error.$this->templateAdd();
 		}
-		
+
 		$file = $form->getVar('file');
 		$tmp = $file['tmp_name'];
-		
+
 		$postid = $this->post->getID();
 		$userid = GWF_Session::getUserID();
-		
+
 		$options = 0;
 		$options |= isset($_POST['guest_view']) ? GWF_ForumAttachment::GUEST_VISIBLE : 0;
 		$options |= isset($_POST['guest_down']) ? GWF_ForumAttachment::GUEST_DOWNLOAD : 0;
-		
+
 		# Put in db
 		$attach = new GWF_ForumAttachment(array(
 			'fatt_aid' => 0,
@@ -83,7 +83,7 @@ final class Forum_AddAttach extends GWF_Method
 		if (false === $attach->insert()) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$aid = $attach->getID();
 
 		# Copy file
@@ -94,10 +94,10 @@ final class Forum_AddAttach extends GWF_Method
 			return GWF_HTML::err('ERR_WRITE_FILE', $path);
 		}
 		@unlink($tmp);
-		
-		
+
+
 		$this->post->increase('post_attachments', 1);
-		
+
 		return $this->module->message('msg_attach_added', array($this->post->getShowHREF()));
 	}
 }

@@ -6,7 +6,7 @@
 final class GWF_TestErrors extends GWF_Method
 {
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function execute()
 	{
 		echo $wurstbude; # Test Notice

@@ -2,7 +2,7 @@
 final class Quest_Delaware_MCJohnson1 extends SR_Quest
 {
 	const KILLS_NEEDED = 17;
-	
+
 // 	public function getQuestName() { return 'Scene'; }
 	public function getQuestDescription()
 	{
@@ -16,7 +16,7 @@ final class Quest_Delaware_MCJohnson1 extends SR_Quest
 	}
 	public function getRewardXP() { return 10; }
 	public function getRewardNuyen() { return 1500; }
-	
+
 	public function getKillData()
 	{
 		$data = $this->getQuestData();
@@ -25,14 +25,14 @@ final class Quest_Delaware_MCJohnson1 extends SR_Quest
 		if (!isset($data['G'])) $data['G'] = 0;
 		return $data;
 	}
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$data = $this->getKillData();
 		$kh = $data['H'];
 		$kg = $data['G'];
 		$ke = $data['E'];
-		
+
 		if ( ($kh >= self::KILLS_NEEDED) && ($kg >= self::KILLS_NEEDED) && ($ke >= self::KILLS_NEEDED) )
 		{
 			$npc->reply($this->lang('thx'));
@@ -48,7 +48,7 @@ final class Quest_Delaware_MCJohnson1 extends SR_Quest
 // 			return $npc->reply(sprintf('Please kill %d more Hipster, %d more Emo and %d more Goth, then we talk again.', $nh, $ne, $ng));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$kn = self::KILLS_NEEDED;
@@ -72,17 +72,17 @@ final class Quest_Delaware_MCJohnson1 extends SR_Quest
 // 				$npc->reply("Lol if you can #ttj shadowrun <answer> me the number you get the job.");
 				return false;
 // 				break;
-				
+
 			case 'confirm':
 				$npc->reply($this->lang('confirm', array($dp)));
 // 				$npc->reply("I will pay you $dp.");
 				break;
-				
+
 			case 'yes':
 				$npc->reply($this->lang('yes'));
 // 				$npc->reply("Good luck hunting!");
 				break;
-				
+
 			case 'no':
 				$npc->reply($this->lang('no'));
 // 				$npc->reply('Hmm ok, maybe later.');
@@ -90,7 +90,7 @@ final class Quest_Delaware_MCJohnson1 extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function onAnswer(SR_TalkingNPC $npc, SR_Player $player, $answer)
 	{
 		if ($player->get('math') > 0)
@@ -99,7 +99,7 @@ final class Quest_Delaware_MCJohnson1 extends SR_Quest
 // 			$npc->reply('Haha ... With your insane math skills you don\'t even need to answer. Do you accept the job?');
 // 			return true;
 		}
-		
+
 		$solution = self::KILLS_NEEDED * 6;
 		if ($answer == $solution)
 		{

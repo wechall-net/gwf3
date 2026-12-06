@@ -23,13 +23,13 @@ class Item_Pockets extends SR_Mount
 		$qu = $player->get('quickness') * 0.05;
 		return $bo + $st + $qu;
 	}
-	
+
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
 			'tuneup' => $this->getPocketsTuneup($player),
 		);
 	}
-	
+
 }
 ?>

@@ -8,7 +8,7 @@ final class TrollHQ2_DiningRoom extends SR_SearchRoom
 	public function getAreaSize() { return 14; }
 	public function getSearchLevel() { return 9; }
 	public function getSearchMaxAttemps() { return 2; }
-	
+
 	public function getSearchLoot(SR_Player $player)
 	{
 		$amt = SR_PlayerVar::getVal($player, 'TR_HQ2_DR', 0);
@@ -16,7 +16,7 @@ final class TrollHQ2_DiningRoom extends SR_SearchRoom
 		{
 			return parent::getSearchLoot($player);
 		}
-		
+
 		SR_PlayerVar::setVal($player, 'TR_HQ2_DR', $amt+1);
 		return array(SR_Item::createByName('LargeBeer'));
 	}

@@ -1,5 +1,5 @@
 <?php
- 
+
 $lang = array(
 
 	# Errors
@@ -224,7 +224,7 @@ $lang = array(
 		PHP_EOL.
 		'Siirad tervitused'.PHP_EOL.
 		'The '.GWF_SITENAME.' Meeskond'.PHP_EOL,
-		
+
 	'submail_body_part' =>  # that`s the %s above
 		'Kellelt: %s'.PHP_EOL.
 		'Pealkiri: %s'.PHP_EOL.
@@ -233,7 +233,7 @@ $lang = array(
 		PHP_EOL.
 		'<hr/>'.PHP_EOL.
 		PHP_EOL,
-		
+
 	# v2.01 (last seen)
 	'last_seen' => 'Viimati nähtud: %s',
 
@@ -255,7 +255,7 @@ $lang = array(
 	'th_thread_pollid' => 'Sinu hääletus',
 	'pi_poll_add' => 'Siin sa saad määrata oma hääletuse oma teemadele või luua uus teema.<br/>Peale tegemist pead sa siin oma hääletuse uuesti teemale määrama.',
 	'sel_poll' => 'Märgi üks hääletus',
-		
+
 	# v2.05 (refinish)
 	'th_hidden' => 'Varjatud?',
 	'th_thread_viewcount' => 'Vaatamisi',
@@ -265,7 +265,7 @@ $lang = array(
 	'th_guest_view' => 'Külalistele nähtav?',
 	'pt_history' => 'Foorumi ajalugu - lehekülg %s / %s',
 	'btn_unread' => 'Uued teemad',
-		
+
 	# v2.06 (Admin Area)
 	'th_approve' => 'Kiida heaks',
 	'th_delete' => 'Kustuta',
@@ -273,7 +273,7 @@ $lang = array(
 	# v2.07 rerefinish
 	'btn_pm' => 'PM',
 	'permalink' => 'link',
-		
+
 	# v2.08 (attachment)
 	'cfg_postcount' => 'Postcount',
 	'msg_attach_added' => 'Your attachment has been uploaded. <a href="%s">Click here to return to your post.</a>',
@@ -313,7 +313,7 @@ $lang = array(
 	# v3.00 fixes 12
 	'info_hidden_attach_guest' => 'You need to login to see an attachment.',
 	'msg_cleanup' => 'I have deleted %s threads and %s posts that have been in moderation.',
-		
+
 	# v1.05 (subscriptions)
 	'submode' => 'Your global subscription mode is set to: &quot;%s&quot;.',
 	'submode_all' => 'The whole board',

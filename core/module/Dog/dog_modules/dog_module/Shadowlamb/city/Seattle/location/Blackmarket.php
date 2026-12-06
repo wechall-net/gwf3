@@ -25,15 +25,15 @@ final class Seattle_Blackmarket extends SR_Store
 	public function isPVP() { return true; }
 	public function getFoundPercentage()  { return 15; }
 	public function getNPCS(SR_Player $player) { return array('talk' => 'Seattle_BMGuy'); }
-	
+
 // 	public function getFoundText(SR_Player $player) { return "You spot a suspicous place. It looks like a market, but big trolls secure the area from Lonestar officers and unwelcome pedestrians."; }
 // 	public function getHelpText(SR_Player $player) { return "Use #view, #buy and #sell here. The items in the Blackmarket are a bit random. Use #talk to talk to the salesman."; }
 // 	public function getEnterText(SR_Player $player) { return "You enter the blackmarket. You move to a big bazaar-like shop. The owner is a big Troll."; }
-	
+
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
 	public function getHelpText(SR_Player $player) { return $this->lang($player, 'help'); }
-	
+
 	public function onEnter(SR_Player $player)
 	{
 		$p = $player->getParty();

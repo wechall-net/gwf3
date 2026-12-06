@@ -4,7 +4,7 @@ final class Forest_ArchElve extends SR_NPC
 	public function getNPCLevel() { return 25; }
 	public function getNPCPlayerName() { return 'ArchElve'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 12.00; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -15,14 +15,14 @@ final class Forest_ArchElve extends SR_NPC
 			'shield' => 'DemonShield',
 		);
 	}
-	
+
 	public function getNPCSpells()
 	{
 		return array(
 			'fireball' => 4,
 		);
 	}
-	
+
 	public function getNPCModifiers()
 	{
 		return array(

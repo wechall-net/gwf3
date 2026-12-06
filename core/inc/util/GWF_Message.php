@@ -57,7 +57,7 @@ class GWF_Message {
 			"help" => "[noparse]disable bb-decoding[/noparse]",
 			"script" => "bbInsert('[noparse]', '[/noparse]')",
 		),
-  	
+
 		'spoiler' => array(
 			'score' => 0,
 			'help' => '[spoiler]Invisible text that is shown with a click[/spoiler]',

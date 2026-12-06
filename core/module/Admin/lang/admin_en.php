@@ -8,10 +8,10 @@ $lang = array(
 	# Info
 	'install_info' => 'Some modules need update, you can <a href="%s">Update and Install all Modules</a> too.',
 	'info_methods' => 'Checking %s Methods in the Module...',
-	
+
 	# Select
 	'sel_group' => 'Select Usergroup',
-	
+
 	# Titles
 	'form_title' => 'Configure %s',
 	'ft_setup' => 'Set an additional Superuser Password',
@@ -130,7 +130,7 @@ $lang = array(
 	'th_group_memberc' => '#',
 	'th_group_join' => 'Join Option',
 	'th_group_view' => 'View Option',
-	
+
 	# Buttons
 	'btn_install' => 'Install',
 	'btn_reinstall' => 'Wipe DB',
@@ -176,7 +176,7 @@ $lang = array(
 	'err_no_admin_sect' => 'This module has no admin section.',
 	'err_module' => 'The module %s is unknown.',
 	'pi_install' => 'The module %s has %s database tables:<br/>%s',
-	
+
 	#v2.03 (creds+level)
 	'th_user_credits' => '$',
 	'th_user_level' => 'Level',
@@ -196,12 +196,12 @@ $lang = array(
 	'msg_edit_group' => 'The group has been edited.',
 	'msg_mod_del' => 'The module has been deleted from the database.',
 	'btn_delete' => 'Delete',
-		
+
 	#monnino fixes
 	'cfg_hide_web_spiders' => 'Hide Webspider',
 	'cfg_install_webspiders' => 'Install Webspider',
 	'btn_add' => 'Add group',
-	
+
 	#v2.09 (impersonation_alert)
 	'mailt_impersonation' => GWF_SITENAME.': %s logged in as %s',
 	'mailb_impersonation' =>

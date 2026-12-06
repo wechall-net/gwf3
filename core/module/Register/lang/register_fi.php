@@ -14,7 +14,7 @@ $lang = array(
 	'th_register' => 'Rekisteröidy',
 
 	'btn_register' => 'Rekisteröidy',
-	
+
 
 	'err_register' => 'Rekisteröintiprosessin aikana tapahtui virhe.',
 	'err_name_invalid' => 'Valitsemasi käyttäjänimi on virheellinen.',
@@ -25,7 +25,7 @@ $lang = array(
 	'err_email_invalid' => 'Sähköpostiosoitteesi on virheellinen.',
 	'err_email_taken' => 'Sähköpostiosoitteesi on jo käytössä.',
 	'err_activate' => 'Aktivoinnin aikana tapahtui virhe. Did you click the activation link twice?',
-		
+
 	'msg_activated' => 'Tunnuksesi on nyt aktivoitu. Ole hyvä ja yritä kirjautua sisään.',
 	'msg_registered' => 'Kiitos rekisteröitymisestä.',
 
@@ -82,7 +82,7 @@ $lang = array(
 
 	# v2.02 (Detect Country)
 	'cfg_reg_detect_country' => 'Tunnista maa aina automaattisesti',
-	
+
 	# v2.03 (Links)
 	'btn_login' => 'Kirjaudu sisään',
 	'btn_recovery' => 'Salasanan palautus',

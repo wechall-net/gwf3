@@ -30,9 +30,9 @@ final class GWF_Category extends GWF_Tree
 //	public function getID() { return $this->getVar('cat_id'); }
 //	public function getKey() { return $this->getVar('cat_name'); }
 //	public function getPID() { return $this->getVar('cat_pid'); }
-	
+
 	public function getGroup() { return $this->getVar('cat_group'); }
-	
+
 	public static function getAllCategoriesCached($orderby='cat_tree_key ASC', $group='')
 	{
 		static $cats;
@@ -42,14 +42,14 @@ final class GWF_Category extends GWF_Tree
 		}
 		return $cats;
 	}
-	
+
 	public static function getAllCategories($orderby='cat_tree_key ASC', $group='')
 	{
 		$where = $group === '' ? '' : "cat_group='".self::escape($group)."'";
 //		return self::table(__CLASS__)->selectObjects('*', $where, $orderby);
 		return self::table(__CLASS__)->selectAll('*', $where, $orderby, array('trans'), -1, -1, GDO::ARRAY_O);
 	}
-	
+
 	/**
 	 * @param $key string
 	 * @return GWF_Category
@@ -58,7 +58,7 @@ final class GWF_Category extends GWF_Tree
 	{
 		return self::table(__CLASS__)->getBy('cat_tree_key', $key);
 	}
-	
+
 	/**
 	 * @param $id int
 	 * @return GWF_Category
@@ -67,38 +67,38 @@ final class GWF_Category extends GWF_Tree
 	{
 		return self::table(__CLASS__)->getRow($id);
 	}
-	
+
 	public function loadTranslations()
 	{
 		$this->setVar('translations', $this->loadTranslationsB());
 	}
-	
+
 	public function loadTranslationsB()
 	{
 		return GDO::table('GWF_CategoryTranslation')->selectArrayMap('cl_langid, cl_translation', 'cl_catid='.$this->getID());
 	}
-	
+
 	public function getTranslations()
 	{
 		return $this->gdo_data['translations'];
 	}
-	
+
 	public function getTranslation($langid)
 	{
 		return isset($this->gdo_data['translations'][$langid]['cl_translation']) ? $this->gdo_data['translations'][$langid]['cl_translation'] : false;
 	}
-	
+
 	public static function keyExists($key)
 	{
 		return self::getByKey($key) !== false;
 	}
-	
+
 	public function saveTranslation($langid, $text)
 	{
 		$catid = $this->getID();
 		$langid = (int) $langid;
 		$text = (string) $text;
-		
+
 		$trans = self::table('GWF_CategoryTranslation');
 		if (false === ($t = $trans->getRow($catid, $langid))) {
 			$t = new GWF_CategoryTranslation(array(
@@ -109,11 +109,11 @@ final class GWF_Category extends GWF_Tree
 		} else {
 			$t->setVar('cl_translation', $text);
 		}
-		
+
 		if (false === $t->replace()) {
 			return false;
 		}
-		
+
 		$this->gdo_data['translations'][$langid] = array(
 			'cl_catid' => $catid,
 			'cl_langid' => $langid,
@@ -128,7 +128,7 @@ final class GWF_Category extends GWF_Tree
 		$len = self::KEY_LENGTH;
 		return preg_match('/^[a-zA-Z0-9_]{1,'.$len.'}$/D', $key) === 1;
 	}
-	
+
 //	public function getGDOInput($key, $value)
 //	{
 //		$key = GWF_HTML::display($key);
@@ -161,17 +161,17 @@ final class GWF_Category extends GWF_Tree
 //		$back .= '</select>';
 //		return $back;
 //	}
-	
+
 	public static function categoryExists($catid)
 	{
 		return self::getByID($catid) !== false;
 	}
-	
+
 	public function getEditHREF()
 	{
 		return sprintf('%scategory/edit/%d-%s', GWF_WEB_ROOT, $this->getID(), $this->getKey());
 	}
-	
+
 }
 
 ?>

@@ -2,7 +2,7 @@
 final class Chicago_OwlJohnson extends SR_TalkingNPC
 {
 	public function getName() { return 'Mr. Johnson'; }
-	
+
 	public function getNPCQuests(SR_Player $player)
 	{
 		return array(
@@ -11,14 +11,14 @@ final class Chicago_OwlJohnson extends SR_TalkingNPC
 			'Chicago_OwlJohnsonBackup',
 		);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		if (true === $this->onNPCQuestTalk($player, $word, $args))
 		{
 			return true;
 		}
-		
+
 		$b = chr(2); # bold
 		switch ($word)
 		{

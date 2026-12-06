@@ -62,7 +62,7 @@ $lang = array(
 	'err_no_options' => 'Tú olvidó especificar una opción para encuesta.',
 	'err_no_multi' => 'Sólo puede elegir una opción.',
 	'err_poll_off' => 'Esta encuesta está actualmente desactivada.',
-	
+
 	'msg_poll_edit' => 'Usted encuesta ha sido editado con éxito.',
 	'msg_mvote_added' => 'Usted encuesta ha sido agregado con éxito.',
 

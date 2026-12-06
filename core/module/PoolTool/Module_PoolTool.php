@@ -7,7 +7,7 @@ final class Module_PoolTool extends GWF_Module
 	 * @return Module_PoolTool
 	 */
 	public static function getInstance() { return self::$instance; }
-	
+
 	##################
 	### GWF_Module ###
 	##################

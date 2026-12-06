@@ -11,10 +11,10 @@ final class Dog_DiscordChannels extends GDO
             'dc_channel' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 24),
         );
     }
-    
+
     public function getGuild() { return $this->getVar('dc_guild'); }
     public function getChannel() { return $this->getVar('dc_channel'); }
-    
+
     public static function getOrCreateEntry($channelname, $guild, $channel)
     {
         $echannelname = GDO::escape($channelname);
@@ -30,7 +30,7 @@ final class Dog_DiscordChannels extends GDO
         $chan->insert();
         return $chan;
     }
-    
+
     /**
      * @param string $channel_name
      * @return self
@@ -40,12 +40,12 @@ final class Dog_DiscordChannels extends GDO
         $ename = ltrim(GDO::escape($channel_name), '#');
         return self::table(__CLASS__)->selectFirstObject('*', "dc_name='$ename'");
     }
-    
+
     public static function getEntryByGuildId($guildId)
     {
         return self::table(__CLASS__)->selectFirstObject('*', "dc_guild=" . GDO::quote($guildId));
     }
-    
+
     public static function getDogChannelByGuildId($server, $guildId)
     {
         $entry = self::getEntryByGuildId($guildId);

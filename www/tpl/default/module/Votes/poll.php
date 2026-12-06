@@ -28,7 +28,7 @@ foreach($o as $i => $opt)
 		$count = '???';
 		$format = '%s';
 	}
-	
+
 	if ( ($total == 0) || ($count === '???') ) {
 		$percent2 = 0;
 	}

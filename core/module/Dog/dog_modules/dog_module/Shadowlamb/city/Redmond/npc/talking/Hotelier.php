@@ -6,10 +6,10 @@ final class Redmond_Hotelier extends SR_RealNPC
 		return SR_AIExtension::merge(parent::getExtensions(), array(
 		));
 	}
-	
+
 	public function getName() { return 'The hotelier'; }
 	public function canNPCMeet(SR_Party $party) { return false; }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$c = Shadowrun4::SR_SHORTCUT;

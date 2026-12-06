@@ -24,7 +24,7 @@ $lang = array(
 		PHP_EOL.
 		'Cordiali saluti,'.PHP_EOL.
 		'Il Bot di WeChall!',
-		
+
 	'msg_mail_sent' => 'Abbiamo invitato una E-Mail crittata all\'indirizzo %1$s contenente la soluzione.',
 );
 ?>

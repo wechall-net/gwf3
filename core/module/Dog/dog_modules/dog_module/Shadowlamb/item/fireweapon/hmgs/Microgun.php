@@ -2,7 +2,7 @@
 final class Item_Microgun extends SR_HMG
 {
 	public function getItemLevel() { return 36; }
-	
+
 	public function getAttackTime() { return 45; }
 	public function getAmmoName() { return 'Ammo_4mm'; }
 	public function getBulletsMax() { return 30; }

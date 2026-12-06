@@ -35,7 +35,7 @@ $lang = array(
 	'%s'.PHP_EOL.
 	'Atentamente,'.PHP_EOL.
 	'El personal de '.GWF_SITENAME.'',
-	
+
 	'err_tos' => 'Debe aceptar el Acuerdo de Licencia del Usuario Final (EULA).',
 
 	'regmail_ptbody' =>
@@ -61,7 +61,7 @@ $lang = array(
 	'err_birthdate' => 'Fecha de nacimiento no válida.',
 	'err_minage' => 'Lo sentimos, pero no tiene edad suficiente para registrarse. Necesita tener al menos %s años.',
 	'err_ip_timeout' => 'Alguien registró una cuenta con esta IP recientemente.',
-	
+
 	'th_token' => 'Token',
 	'th_timestamp' => 'Tiempo de registro',
 	'th_ip' => 'Registrar IP',

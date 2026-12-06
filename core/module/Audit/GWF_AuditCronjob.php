@@ -11,7 +11,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		self::parseSudosh($module);
 		self::end('Audit');
 	}
-	
+
 	private static function parseSudosh(Module_Audit $module)
 	{
 		$filename = $module->cfgLogfile();
@@ -32,26 +32,26 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		{
 			self::parseSudoshB($module, $fh, $fh);
 		}
-		
+
 		@fclose($fh);
 		@fclose($fh2);
 	}
-	
+
 	private static function parseSudoshB(Module_Audit $module, $fh, $fh2)
 	{
 		while (false !== ($row = fgets($fh)))
 		{
 			self::parseSudoshRow($module, $row, $fh2);
 		}
-		
+
 		if (false === ftruncate($fh, 0))
 		{
 			self::error('Cannot ftruncate sudosh logs.');
 		}
 	}
-	
-	
-	
+
+
+
 	/**
 	 * Mar 24 18:06:54 176.58.89.195 -sudosh: 30623:test
 	 * 
@@ -97,7 +97,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 			return self::appendToLog($module, $id, $row2);
 		}
 	}
-	
+
 	private static function parseSudoCreated(Module_Audit $module, $row)
 	{
 		$data = explode(':', trim($row));
@@ -105,17 +105,17 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		{
 			return self::error('Invalid row: '.$row);
 		}
-		
+
 		$id = $data[1];
 		$filename = $data[2];
 		$filename = substr($filename, strrpos($filename, '/')+1);
 		$data = explode('-', $filename);
-		
+
 		if (count($data) !== 5)
 		{
 			return self::error('Invalid row: '.$row);
 		}
-		
+
 		$log = new GWF_AuditLog(array(
 			'al_id' => $id,
 			'al_eusername' => $data[0],
@@ -131,14 +131,14 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			return false;
 		}
-		
+
 		$filename = $log->getFileName();
 		if (false === GWF_File::touch($filename))
 		{
 			echo GWF_HTML::err('ERR_WRITE_FILE', array($filename));
 			return false;
 		}
-		
+
 		return self::sendMails($module, $log, 1);
 	}
 
@@ -156,7 +156,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		}
 
 		self::notice('Destroy session'.$log->getID());
-		
+
 		if (false === self::copySudoDestroyed($module, $log))
 		{
 			return false;
@@ -176,13 +176,13 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		{
 			return self::error('Cannot read file: '.$filename);
 		}
-		
+
 		if (false === $log->saveVar('al_data', ''))
 		{
 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			return false;
 		}
-		
+
 		$len = strlen($file);
 		$chunksize = 1024*1024; # 1MB
 		for ($i = 0; $i < $len; $i += $chunksize)
@@ -191,17 +191,17 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 			{
 				return false;
 			}
-			
+
 		}
-		
+
 		if (false === @unlink($filename))
 		{
 			return self::error('Cannot delete file: '.$filename);
 		}
-		
+
 		return true;
 	}
-	
+
 	private static function appendToDB(Module_Audit $module, GWF_AuditLog $log, $chunk)
 	{
 		# Remove invalid utf8. Bad fix
@@ -214,7 +214,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		}
 		return true;
 	}
-	
+
 	private static function appendToLog(Module_Audit $module, $id, $row)
 	{
 		$filename = GWF_AuditLog::getFilenameS($id);
@@ -222,17 +222,17 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		{
 			return self::error('Cannot open '.$filename);
 		}
-		
+
 		if (false === @fprintf($fh, '%s', $row))
 		{
 			return self::error('Cannot append to '.$filename);
 		}
-		
+
 		if (false === @fclose($fh))
 		{
 			return self::error('Cannot close '.$filename);
 		}
-		
+
 		return true;
 	}
 
@@ -243,8 +243,8 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 			return true;
 		}
 		$gid1 = GWF_Group::getByName('auditor')->getID();
-		
-		
+
+
 		if ($log->isRoot())
 		{
 			$gid2 = GWF_Group::getByName('sysmin')->getID();
@@ -259,14 +259,14 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		{
 			$where = "(ug_groupid={$gid1})";
 		}
-		
+
 		$users = GDO::table('GWF_UserGroup');
 		if (false === ($result = $users->select('DISTINCT(ug_userid),user.*', $where, '', array('user'))))
 		{
 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			return false;
 		}
-		
+
 		while (false !== ($user = $users->fetch($result, 'GWF_User')))
 		{
 			switch ($mode)
@@ -276,19 +276,19 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 					self::sendMailDone($module, $user, $log);
 					break;
 			}
-			
+
 		}
-		
+
 		$users->free($result);
-		
+
 		if ($mode == 2)
 		{
 			self::sendMailDoneUser($module, $log);
 		}
-		
+
 		return true;
 	}
-	
+
 	private static function sendMailGo(Module_Audit $module, GWF_User $user, GWF_AuditLog $log)
 	{
 		if ('' === ($email = $user->getValidMail()))
@@ -303,7 +303,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		$mail->setBody(self::getMailBodyGo($module, $user, $log));
 		return $mail->sendToUser($user);
 	}
-	
+
 	private static function sendMailDone(Module_Audit $module, GWF_User $user, GWF_AuditLog $log)
 	{
 		if ('' === ($email = $user->getValidMail()))
@@ -318,7 +318,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		$mail->setBody(self::getMailBodyDone($module, $user, $log));
 		return $mail->sendToUser($user);
 	}
-	
+
 	private static function sendMailDoneUser(Module_Audit $module, GWF_AuditLog $log)
 	{
 		if (false === ($email = GWF_AuditMails::getEMail($log)))
@@ -332,27 +332,27 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		$mail->setBody(self::getMailBodyUser($module, $log));
 		return $mail->sendAsHTML();
 	}
-	
+
 	private static function getMailSubjGo(Module_Audit $module, GWF_User $user, GWF_AuditLog $log)
 	{
 		return sprintf('Warchall Audit %d GO: %s_%s', $log->getID(), $log->getVar('al_eusername'), $log->getVar('al_username'));
 	}
-	
+
 	private static function getMailSubjDone(Module_Audit $module, GWF_User $user, GWF_AuditLog $log)
 	{
 		return sprintf('Warchall Audit %d DONE: %s_%s', $log->getID(), $log->getVar('al_eusername'), $log->getVar('al_username'));
 	}
-	
+
 	private static function getMailSubjUser(Module_Audit $module, GWF_AuditLog $log)
 	{
 		return sprintf('Warchall logfile %d', $log->getID());
 	}
-	
+
 	private static function getMailBodyGo(Module_Audit $module, GWF_User $user, GWF_AuditLog $log)
 	{
 		$url = Common::getAbsoluteURL($log->hrefReplay(), false);
 		$link = GWF_HTML::anchor($url, $url);
-		
+
 		return sprintf(
 			"Hello %s\n\nA user has just created a sudosh2-skullified session.\nReplay: %s\nFrom: %s-%s (%s)\n",
 			$user->getVar('user_name'),
@@ -365,7 +365,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 	{
 		$url = Common::getAbsoluteURL($log->hrefReplay(), false);
 		$link = GWF_HTML::anchor($url, $url);
-		
+
 		return sprintf(
 			"Hello %s\n\nThere is a new warchall script that needs audit\nReplay: %s\n\nFrom: %s-%s (%s)\n",
 			$user->getVar('user_name'),
@@ -378,13 +378,13 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 	{
 		$url = Common::getAbsoluteURL($log->hrefReplay(), false);
 		$link = GWF_HTML::anchor($url, $url);
-		
+
 		return sprintf(
 				"Hello %s\n\nTo review or share your logfiles on warchall, you may use these links:\nReplay: %s\n\nFrom: %s-%s (%s)\n",
 				$log->getVar('al_eusername'),
 				$link,
 				$log->getVar('al_eusername'), $log->getVar('al_username'), $log->displayDate());
-		
+
 	}
 }
 ?>

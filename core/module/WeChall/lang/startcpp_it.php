@@ -29,14 +29,14 @@ $lang = array(
 		'Ho scelto il binario per Windows senza MinGw. Altrimenti, è possibile scaricare il file che include anche MinGW, evitando di installare MinGW da soli.<br/>'.
 		'La prima volta che utilizzi Code::Blocks, verrai invitato a scegliere il compilatore di default. Qui devi scegliere: Gnu-GCC-Compiler (dovrebbe essere già selezionato).<br/>'.
 		'Se MinGW non viene riconosciuto, devi impostarlo manualmente (cosa altrettanto semplice), quindi non preoccuparti. Via in Menu-><i>Impostazioni->Compilatore e Debugger</i>, seleziona il compilatore gcc e modifica la toolchain executables (cambia il percorso con la directory in cui risiede MinGW).',
-		
+
 	'box_4_t' => 'Compilare il primo Hello World!',
 	'box_4_b' =>
 		'Ok: è ora di compilare il primo programma, per verificare se tutto è stato installato correttamente.<br/>'.
 		'Per fare ciò crea un nuovo progetto, una <b>Console Application</b>. Una console application creerà una finestra DOS.<br/>'.
 		'Controlla il menu <b>build</b>. Lì potrai ripulire i file compilati e compilarne di nuovi.<br/>'.
 		'Ti consiglio di selezionare <i>Build->Clean</i>, e successivamente <i>Build->Build and Run</i>. Il sorgente dovrebbe compilarsi senza errori, e mostrare la stringa &quot;Hello World!&quot; in a black dos box.',
-	
+
 	'box_5_t' => 'Imparare C/++',
 	'box_5_b' =>
 		'Se vuoi imparare C++, è buona cosa iniziare leggendo qualche libro.<br/>'.

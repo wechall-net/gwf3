@@ -4,9 +4,9 @@ final class Redmond_Soldier extends SR_HireNPC
 	public function getName() { return $this->getPartyID() > 0 ? parent::getName() : 'The Soldier'; }
 
 	public function getNPCPlayerName() { return Shadowfunc::getRandomName($this); }
-		
+
 	public function getNPCLevel() { return 7; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -27,14 +27,14 @@ final class Redmond_Soldier extends SR_HireNPC
 			'base_hp' => rand(12, 16),
 		);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$t = 'Redmond_Soldier_Hire';
-		
+
 		$price = 400 - Common::clamp($player->get('negotiation'), 0, 10) * 10;
 		$time = 600 * $player->get('charisma') * 60;
-		
+
 		$b = chr(2);
 		switch ($word)
 		{
@@ -53,7 +53,7 @@ final class Redmond_Soldier extends SR_HireNPC
 					$player->setTemp($t, 1);
 				}
 				break;
-				
+
 			case 'yes':
 				if ($player->hasTemp($t))
 				{
@@ -65,7 +65,7 @@ final class Redmond_Soldier extends SR_HireNPC
 					$msg = "Yes! Have a seat.";
 				}
 				break;
-				
+
 			case 'no':
 				if ($player->getTemp($t))
 				{
@@ -73,12 +73,12 @@ final class Redmond_Soldier extends SR_HireNPC
 				}
 				$msg = "Then not.";
 				break;
-				
+
 			default:
 				$msg = "What's up, chummer?";
 				break;
 		}
-		
+
 		$this->reply($msg);
 	}
 }

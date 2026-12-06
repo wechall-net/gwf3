@@ -8,7 +8,7 @@ $lang = array(
 	'pt_guest' => GWF_SITENAME.' Guest PM',
 	'pi_guest' => 'On '.GWF_SITENAME.' it is also possible to PM someone without being logged in, but it is not possible to contact you back. However, it can be used to report a bug quickly.',
 	'pi_trashcan' => 'This is your Trashcan, you can not really delete messages, but you can restore them.',
-	
+
 	# Buttons
 	'btn_ignore' => 'Put %s on your Ignore List',
 	'btn_ignore2' => 'Ignore',
@@ -78,7 +78,7 @@ $lang = array(
 
 	# Tooltips
 	'tt_pmo_auto_folder' => 'If a single user sends you this amount of private messages, his messages get put into an own folder automatically.',
-	
+
 	# Table Headers
 	'th_pmo_options&1' => 'EMail me on new PMs',
 	'th_pmo_options&2' => 'Allow Guests to PM me',
@@ -108,7 +108,7 @@ $lang = array(
 		'Welcome to '.GWF_SITENAME.''.PHP_EOL.
 		PHP_EOL.
 		'We hope you like our site and have fun with it.'.PHP_EOL,
-		
+
 	# New PM Email
 	'mail_subj' => GWF_SITENAME.': New PM from %s',
 	'mail_body' =>
@@ -134,7 +134,7 @@ $lang = array(
 		PHP_EOL.
 		'Kind Regards,'.PHP_EOL.
 		'The '.GWF_SITENAME.' Robot'.PHP_EOL,
-		
+
 	# Admin Config
 	'cfg_pm_captcha' => 'Use Captcha for Guests?',
 	'cfg_pm_causes_mail' => 'Allow EMail on PM?',
@@ -152,24 +152,24 @@ $lang = array(
 	'cfg_pm_re' => 'Prepend Title',
 	'cfg_pm_limit_timeout' => 'PM limit timeout',
 	'cfg_pm_fname_len' => 'Maximum Foldername Length',
-	
+
 	# v2.01
 	'err_ignore_admin' => 'You can not put an Admin on your ignore list.',
 	'btn_new_folder' => 'New Folder',
-		
+
 	# v2.02
 	'msg_mail_sent' => 'An email has been sent to %s containing your original message.',
-		
+
 	# v2.03 SEO
 	'pt_pm' => 'PM',
-		
+
 	# v2.04 fixes
 	'ft_new_folder' => 'Create a new folder',
 
 	# v2.05 (prev+next)
 	'btn_prev' => 'Previous message',
 	'btn_next' => 'Next message',
-		
+
 	# v2.06 (icon titles+bots)
 	'gwf_pm_deleted' => 'The other user deleted this pm.',
 	'gwf_pm_read' => 'The other user has read your pm.',
@@ -185,15 +185,15 @@ $lang = array(
 	'cfg_pm_delete' => 'Allow to delete PM?',
 	'ft_empty' => 'Empty your Trashcan',
 	'msg_empty' => 'Your trashcan (%s messages) has been cleaned up.<br/>%s messages has/have been deleted from the database.<br/>%s messages are still in use by the other user and have not been deleted.',
-		
+
 	# v2.08 (GT)
 	'btn_translate' => 'Translate with Google',
-		
+
 	# monnino fixes
 	'cfg_pm_limit_per_level' => 'PM limit per level',
 	'cfg_pm_own_bot' => 'PM own bot',
 	'th_reason' => 'Reason',
-		
+
 	# v2.09 (pmo_level)
 	'err_user_pmo_level' => 'This user requires you to have a userlevel of %s to send him PM.',
 	'th_pmo_level' => 'Min userlevel of sender',

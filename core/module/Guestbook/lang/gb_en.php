@@ -87,7 +87,7 @@ $lang = array(
 		PHP_EOL.
 		'You can automagically show this entry by visiting:'.PHP_EOL.
 		'%s'.PHP_EOL,
-		
+
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'EMail on new entry?',
 	'mails2_signed' => GWF_SITENAME.': Guestbook signed',
@@ -97,7 +97,7 @@ $lang = array(
 		'The %s guestbook got signed by %s (%s)'.PHP_EOL.
 		'Message:'.PHP_EOL.
 		'%s'.PHP_EOL,
-		
+
 	# v2.03 (Delete entry)
 	'btn_del_entry' => 'Delete entry',
 	'msg_e_deleted' => 'The entry got deleted.',
@@ -107,7 +107,7 @@ $lang = array(
 	'cfg_gb_nesting' => 'Allow nesting?',
 	'cfg_gb_submenu' => 'Show in submenu?',
 	'err_locked' => 'This guestbook is currently locked.',
-	
+
 	# v2.05 (showmail)
 	'th_opt_showmail' => 'Show EMail to public?',
 );

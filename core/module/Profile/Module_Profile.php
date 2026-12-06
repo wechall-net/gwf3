@@ -14,7 +14,7 @@ final class Module_Profile extends GWF_Module
 	public function onLoadLanguage() { return $this->loadLanguage('lang/profile'); }
 	public function getClasses() { return array('GWF_Profile', 'GWF_ProfileLink', 'GWF_ProfilePOI', 'GWF_ProfilePOIWhitelist'); }
 	public function onInstall($dropTable) { require_once 'GWF_ProfileInstall.php'; return GWF_ProfileInstall::onInstall($this, $dropTable); }
-	
+
 	##############
 	### Config ###
 	##############
@@ -29,7 +29,7 @@ final class Module_Profile extends GWF_Module
 	public function cfgMinPntPOIsAdd() { return $this->getModuleVarInt('pnt_add_pois', 250); }
 	public function cfgMinPntPOIsRead() { return $this->getModuleVarInt('pnt_show_pois', 250); }
 	public function cfgMapsApiKey() { return $this->getModuleVar('maps_api_key', ''); }
-	
+
 	public function cfgAllowedPOIs()
 	{
 		$level = GWF_User::getStaticOrGuest()->getLevel();
@@ -42,7 +42,7 @@ final class Module_Profile extends GWF_Module
 		}
 		return Common::clamp($allowed, $this->cfgMinPOIs(), $this->cfgMaxPOIs());
 	}
-	
+
 	public function canReadPOIs()
 	{
 		$user = GWF_User::getStaticOrGuest();
@@ -65,7 +65,7 @@ final class Module_Profile extends GWF_Module
 		}
 		return $lat;
 	}
-	
+
 	public function lon($varname='lon')
 	{
 		if (false === ($lon = Common::getGetString($varname, false)))

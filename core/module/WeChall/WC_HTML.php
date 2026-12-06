@@ -30,7 +30,7 @@ final class WC_HTML
 	public static $RIGHT_PANEL = true; # 0 auto, 1 enabled, 2 disabled.
 	public static $HEADER = true; # true or false
 	public static $FOOTER = true; # true or false
-	
+
 	public static function wantHeader()
 	{
 		return self::$HEADER === true;
@@ -41,14 +41,14 @@ final class WC_HTML
 		if (self::$HEADER === false) {
 			return '';
 		}
-		
+
 		if (false === ($module = GWF_Module::getModule('WeChall'))) {
 			return GWF_HTML::err('ERR_MODULE_MISSING', array('WeChall'));
 		}
-		
+
 // 		$logo_url = GWF_WEB_ROOT.'changes.txt';
 		$logo_url = GWF_WEB_ROOT.'about_wechall';
-		
+
 		return
 			'<header id="wc_head">'.PHP_EOL.
 				#'<div class="fr">'.self::displayHeaderLogin($module).'</div>'.PHP_EOL.
@@ -64,19 +64,19 @@ final class WC_HTML
 			'</header>'.PHP_EOL.
 			'<div class="cb"></div>'.PHP_EOL;
 	}
-	
+
 	private static function getFavSiteBar()
 	{
 		if ('0' === ($uid = GWF_Session::getUserID())) {
 			return '';
 		}
-		
+
 		$sites = WC_SiteFavorites::getFavoriteSites($uid);
-		
+
 		if (count($sites) === 0) {
 			return '';
 		}
-		
+
 		$data = array(array(self::lang('th_selfavsite2'), 0));
 		foreach ($sites as $site)
 		{
@@ -94,13 +94,13 @@ final class WC_HTML
 			'</form>'.
 			'</div>';
 	}
-	
+
 	private static function getQuickUpdateBar()
 	{
 		if ('0' === ($uid = GWF_Session::getUserID())) {
 			return '';
 		}
-		
+
 		$sites = WC_Site::getQuickUpdateSites($uid);
 		$back = '';
 		if (count($sites) > 0)
@@ -110,21 +110,21 @@ final class WC_HTML
 				$site instanceof WC_Site;
 				$back .= sprintf('<a href="%s">%s</a>', GWF_WEB_ROOT.'index.php?mo=WeChall&amp;me=LinkedSites&amp;quick_update='.$site->getVar('site_id'), $site->displayLogo(20, $site->getVar('site_name'), false) );
 			}
-			
+
 			return sprintf('<div id="wc_qupdatebar">%s: %s</div>', self::lang('th_quickupdate'), $back);
 		}
 		return '';
 	}
-	
+
 	public static function displayHeaderLogin()
 	{
 		if ( (GWF_Session::isLoggedIn()) ) #|| (!GWF_Session::haveCookies()) )
 		{
 			return '';
 		}
-		
+
 		$module = Module_WeChall::instance();
-		
+
 		$formhash = '_username_password_bind_ip';
 		$formhash = GWF_Password::getToken($formhash);
 		$username = $module->lang('th_user_name');
@@ -133,7 +133,7 @@ final class WC_HTML
 		$register = $module->lang('menu_register');
 		$forgot = $module->lang('btn_forgot_pw');
 		$login = $module->lang('btn_login');
-		
+
 		return
 		'<div id="header_login" class="wc_head_bigbox">'.PHP_EOL.
 		'<div class="wc_head_box">'.PHP_EOL.
@@ -149,23 +149,23 @@ final class WC_HTML
 		'<div><a href="'.GWF_WEB_ROOT.'recovery">'.$forgot.'</a></div>'.PHP_EOL.
 		'</form>'.PHP_EOL.
 		'</div></div>'.PHP_EOL;
-		
+
 	}
-	
+
 	public static function displayHeaderLoginBROKEN(Module_WeChall $module)
 	{
 		if ( (GWF_User::isLoggedIn()) || (!GWF_Session::haveCookies()) )
 		{
 			return '';
 		}
-		
+
 		if (false === ($mod_login = GWF_Module::loadModuleDB('Login', false, true)))
 		{
 			return '';
 		}
-		
+
 		$formhash = GWF_Password::getToken('_username_password_bind_ip_login');
-		
+
 		return 
 			'<form action="'.GWF_WEB_ROOT.'login" method="post" id="wc_toplogin">'.
 			'<div>'.GWF_CSRF::hiddenForm($formhash).'</div>'.
@@ -175,7 +175,7 @@ final class WC_HTML
 			'<input type="submit" name="login" value="'.$mod_login->lang('btn_login').'" />'.'</div>'.
 			'</form>';
 	}
-	
+
 	private static function getRevisionText(Module_WeChall $module)
 	{
 		if (file_exists("rev.txt")) {
@@ -184,7 +184,7 @@ final class WC_HTML
 		}
 		return 'REVISION_TXT';
 	}
-	
+
 	/**
 	 * Show the latest active sites
 	 * @param Module_WeChall $module
@@ -238,9 +238,9 @@ final class WC_HTML
 		$count = count($users);
 		$back = '';
 		$back .= '<div class="wc_head_bigbox">';
-		
+
 		$back .= '<div class="wc_head_title">'.$module->lang('head_users', array(GWF_WEB_ROOT.'users/with/All/by/user_regdate/DESC/page-1')).'</div>';
-		
+
 		$back .= '<div class="wc_head_box">';
 		for ($i = 0; $i < 4; $i++)
 		{
@@ -249,7 +249,7 @@ final class WC_HTML
 			$back .= sprintf('<a href="%s" title="%s">%s</a>', $user->getProfileHREF(), $module->lang('a_title', array($user->getVar('user_level'))), $user->displayUsername());
 		}
 		$back .= '</div>';
-		
+
 		$back .= '<div class="wc_head_box">';
 		for ($i = 4; $i < 8; $i++)
 		{
@@ -258,20 +258,20 @@ final class WC_HTML
 			$back .= sprintf('<a href="%s" title="%s">%s</a>', $user->getProfileHREF(), $module->lang('a_title', array($user->getVar('user_level'))), $user->displayUsername());
 		}
 		$back .= '</div>';
-		
+
 		$back .= '</div>';
 		return $back;
-		
-		
+
+
 //		var_dump($users);
 		$back = '';
 		foreach ($users as $user)
 		{
 			$back .= sprintf(', <a href="%s" title="%s">%s</a>', $user->getProfileHREF(), $module->lang('a_title', array($user->getVar('user_level'))), $user->displayUsername());
 		}
-		
+
 //		var_dump($back);
-		
+
 		return $module->lang('head_users', array(GWF_WEB_ROOT.'users/with/All/by/user_regdate/DESC/page-1')).'&nbsp;'.substr($back, 2);
 	}
 
@@ -282,7 +282,7 @@ final class WC_HTML
 //		$back .= '</div>';
 //		
 //	}
-	
+
 	public static function displayHeaderOnline(Module_WeChall $module, $max=20)
 	{
 		$sessions = GWF_Session::getOnlineSessions();
@@ -321,21 +321,21 @@ final class WC_HTML
 		}
 
 #        $text .= '<a href="/profile/WeChall" title="Anon#4338 - Support Crew">, WeChall(0xf01d)</a>'; # When we will be satisfied with world-media, we go 4338, if we are fed up and goto war, we go 4339.
-		
+
 // 		$back .= '<div class="wc_head_bigbox" style="max-width:30%;">';
 		$back .= '<div class="wc_head_bigbox" style="float:none;">';
 		$back .= '<div class="wc_head_title"><a href="'.GWF_WEB_ROOT.'users/with/All/by/user_lastactivity/DESC/page-1">'.$module->lang('head_online', array($online)).'</a></div>';
 		$back .= '<div class="wc_head_online">';
-		
-		
+
+
 		return $back.substr($text,2).$more.'</div></div>'.PHP_EOL;
 	}
-	
+
 	private static function onlineMoreAnchor(Module_WeChall $module)
 	{
 		return GWF_HTML::anchor(GWF_WEB_ROOT.'users/with/All/by/user_lastactivity/DESC/page-1', ', '.$module->lang('more_online').'…');
 	}
-	
+
 	##############
 	### Panels ###
 	##############
@@ -343,7 +343,7 @@ final class WC_HTML
 	{
 		return GWF_Session::getOrDefault('WC_LEFT_PANEL', self::$LEFT_PANEL) === true;
 	}
-	
+
 	public static function displayLeftPanel()
 	{
 		$wc = Module_WeChall::instance();
@@ -352,12 +352,12 @@ final class WC_HTML
 		}
 		return '<div class="fl">'.GWF_Button::add($wc->lang('btn_sidebar_off'), $wc->getMethodURL('Sidebar', '&leftpanel=1')).'</div>';
 	}
-	
+
 	public static function wantRightPanel()
 	{
 		return GWF_Session::getOrDefault('WC_RIGHT_PANEL', self::$RIGHT_PANEL) === true;
 	}
-	
+
 	public static function displayRightPanel()
 	{
 		$wc = Module_WeChall::instance();
@@ -367,7 +367,7 @@ final class WC_HTML
 		}
 		return '<div id="wc_right_panel">'.GWF_Button::add($wc->lang('btn_sidebar_off'), $wc->getMethodURL('Sidebar2', '&rightpanel=1')).'</div>';
 	}
-	
+
 	public static function displaySidebar2()
 	{
 		$wc = Module_WeChall::instance();
@@ -377,7 +377,7 @@ final class WC_HTML
 		}
 		return '<aside id="wc_sidebar"><div class="wc_side_box"><div class="wc_side_title"><div class="gwf_buttons_outer"><div class="gwf_buttons">'.GWF_Button::add($wc->lang('btn_sidebar_off'), $wc->getMethodURL('Sidebar2', '&rightpanel=1')).'</div></div></div></div></aside>';
 	}
-	
+
 	##############
 	### Footer ###
 	##############
@@ -385,7 +385,7 @@ final class WC_HTML
 	{
 		return self::$FOOTER;
 	}
-	
+
 	public static function displayFooter($debug=true)
 	{
 		$back = '';
@@ -407,7 +407,7 @@ final class WC_HTML
 		}
 		return $back;
 	}
-	
+
 	private static function debugFooter($precision=4)
 	{
 		$db = gdo_db();
@@ -422,13 +422,13 @@ final class WC_HTML
 		$mods = GWF_Module::getModulesLoaded();
 		return sprintf("<div>%d Queries (%d writes) in $f - PHP Time: $f - Total Time: $f. Memory: %s<br/>Modules loaded: %s</div>", $queries, $writes, $t_mysql, $t_php, $t_total, $mem, $mods).$bd;
 	}
-	
+
 	private static function displayFooterMenu(Module_WeChall $module)
 	{
 		return $module->templatePHP('wcfootermenu.php');
 // 		GWF_HTML::display(self::getRevisionText($module))
 	}
-	
+
 	############
 	### MENU ###
 	############
@@ -437,7 +437,7 @@ final class WC_HTML
 		if (false === ($module = GWF_Module::getModule('WeChall'))) {
 			return GWF_HTML::err('ERR_MODULE_MISSING', array('WeChall'));
 		}
-		
+
 		$back = '<nav id="wc_menu">';
 		$back .= '<ul>';
 		$back .= self::displayMenuLangSelect($module).PHP_EOL;
@@ -458,12 +458,12 @@ final class WC_HTML
 // 		$back .= self::displayMenuUserPages($module).PHP_EOL;
 		$back .= self::displayMenuAdmin($module).PHP_EOL;
 		$back .= self::displayMenuLogout($module).PHP_EOL;
-		
+
 		$back .= '</ul></nav>';
 		$back .= '<div class="cl"></div>';
 		return $back;
 	}
-	
+
 	public static function displayMenuLangSelect(Module_WeChall $module)
 	{
 //		return '<li id="wc_lang_sel">'.GWF_Website::getSwitchLangSelect(true).'</li>'.PHP_EOL;
@@ -483,7 +483,7 @@ final class WC_HTML
 		$sel = $module->isMethodSelected('About') ? ' class="wc_menu_sel"' : '';
 		return '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'about_wechall">'.$module->lang('menu_about').'</a></li>';
 	}
-	
+
 	public static function displayMenuLinks(Module_WeChall $module)
 	{
 		$sel = Common::getGet('mo') === 'Links' ? ' class="wc_menu_sel"' : '';
@@ -498,7 +498,7 @@ final class WC_HTML
 		}
 		return '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'links">'.$module->lang('menu_links').$app.'</a></li>';
 	}
-	
+
 	public static function getUnreadLinksCount($user)
 	{
 		$db = gdo_db();
@@ -511,12 +511,12 @@ final class WC_HTML
 			return (int) $result['c'];
 		}
 	}
-	
+
 	private static function getLinksUnreadConditions($user)
 	{
 		return sprintf('(%s) AND (%s)', self::getLinkPermQuery($user), self::getLinkUnreadQuery($user));
 	}
-	
+
 	private static function getLinkPermQuery($user)
 	{
 		$mod = 0x02;
@@ -535,7 +535,7 @@ final class WC_HTML
 			return "((link_score<=$level) AND ((link_gid=0) OR (link_gid=(SELECT ug_groupid FROM $ug WHERE ug_userid=$uid AND ug_groupid=link_gid))) AND (link_options&$private=0 OR link_user=$uid))";
 		}
 	}
-	
+
 	private static function getLinkUnreadQuery($user)
 	{
 		if (is_object($user) && $user->isUser())
@@ -553,7 +553,7 @@ final class WC_HTML
 			return "link_date>'$cut'";
 		}
 	}
-	
+
 	public static function displayMenuSites(Module_WeChall $module)
 	{
 		switch (Common::getGet('me','')) {
@@ -565,14 +565,14 @@ final class WC_HTML
 		$sel = $sel ? ' class="wc_menu_sel"' : '';
 		return '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'active_sites">'.$module->lang('menu_sites').'</a></li>';
 	}
-	
+
 	public static function displayMenuPapers(Module_WeChall $module)
 	{
 		$sel = Common::getGetString('mo') === 'PageBuilder';
 		$sel = $sel ? ' class="wc_menu_sel"' : '';
 		return '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'pages">'.$module->lang('menu_papers').'</a></li>';
 	}
-	
+
 	public static function getUnreadThreadCount($user)
 	{
 		if ('0' === ($uid = $user->getVar('user_id')))
@@ -582,7 +582,7 @@ final class WC_HTML
 		$threads = GWF_TABLE_PREFIX.'forumthread';
 		$grp = GWF_TABLE_PREFIX.'usergroup';
 		$permquery = "(thread_gid=0 OR (SELECT 1 FROM $grp WHERE ug_userid=$uid AND ug_groupid=thread_gid))";
-		
+
 		$data = $user->getUserData();
 		$stamp = isset($data['GWF_FORUM_STAMP']) ? $data['GWF_FORUM_STAMP'] : $user->getVar('user_regdate');
 		$regtimequery = sprintf('thread_lastdate>=\'%s\'', $stamp);
@@ -605,7 +605,7 @@ final class WC_HTML
 		$app = $count === 0 ? '' : '['.$count.']';
 		return '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'forum">'.$module->lang('menu_forum').$app.'</a></li>';
 	}
-	
+
 	public static function displayMenuRanking(Module_WeChall $module)
 	{
 		switch (Common::getGet('me',''))
@@ -618,7 +618,7 @@ final class WC_HTML
 		$sel = $sel ? ' class="wc_menu_sel"' : '';
 		return '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'ranking">'.$module->lang('menu_ranking').'</a></li>';
 	}
-	
+
 	public static function displayMenuRankingNSC(Module_WeChall $module)
 	{
 		switch (Common::getGet('me',''))
@@ -632,20 +632,20 @@ final class WC_HTML
 		$wc = WC_Site::getWeChall();
 		return '<li><a'.$sel.' href="'.$wc->hrefRanking().'">'.$module->lang('menu_ranking').'</a></li>';
 	}
-	
+
 	public static function displayMenuChallenges(Module_WeChall $module)
 	{
 		$sel = $module->isMethodSelected('Challs') ? ' class="wc_menu_sel"' : '';
 		return '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'challs">'.$module->lang('menu_challs').'</a></li>';
 	}
-	
+
 	public static function displayMenuChallengesNSC(Module_WeChall $module)
 	{
 		$sel = $module->isMethodSelected('Sites') ? ' class="wc_menu_sel"' : '';
 		$href = WC_Site::getWeChall()->hrefWarboxes();
 		return '<li><a'.$sel.' href="'.$href.'">'.$module->lang('menu_challs').'</a></li>';
 	}
-	
+
 	public static function displayMenuAccount(Module_WeChall $module)
 	{
 		if ( (false === ($user = GWF_Session::getUser())) ) {
@@ -663,7 +663,7 @@ final class WC_HTML
 		$sel = $account || $link_site || $forum_opts || $pm_opts || $own_profile || $favs ? ' class="wc_menu_sel"' : '';
 		return '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'linked_sites">'.$module->lang('menu_account').'</a></li>';
 	}
-	
+
 	public static function displayMenuPM(Module_WeChall $module)
 	{
 		if ( (false === ($user = GWF_Session::getUser())) || ($user->isWebspider()) ) {
@@ -683,7 +683,7 @@ final class WC_HTML
 		$result = $db->queryFirst($query, false);
 		return (int) $result['c'];
 	}
-	
+
 	public static function displayMenuStats(Module_WeChall $module)
 	{
 		if ( (false === ($user = GWF_Session::getUser())) || ($user->isWebspider()) )
@@ -695,14 +695,14 @@ final class WC_HTML
 		$href = GWF_WEB_ROOT.'stats/'.$user->urlencode('user_name');
 		return sprintf('<li><a'.$sel.' href="%s">%s</a></li>', $href, $module->lang('menu_stats'));
 	}
-	
+
 	public static function displayMenuStatsGuest(Module_WeChall $module)
 	{
 		$sel = Common::getGet('me') === 'Stats' ? ' class="wc_menu_sel"' : '';
 		$href = GWF_WEB_ROOT.'stats';
 		return sprintf('<li><a'.$sel.' href="%s">%s</a></li>', $href, $module->lang('menu_stats2'));
 	}
-	
+
 	public static function displayMenuDownload(Module_WeChall $module)
 	{
 		$user = GWF_User::getStaticOrGuest();
@@ -714,7 +714,7 @@ final class WC_HTML
 		$href =  GWF_WEB_ROOT.'downloads';
 		return sprintf('<li><a'.$sel.' href="%s">%s</a></li>', $href, $module->lang('menu_download'));
 	}
-	
+
 	public static function displayMenuLogout(Module_WeChall $module)
 	{
 		if (false !== ($user = (GWF_Session::getUser())))
@@ -729,12 +729,12 @@ final class WC_HTML
 			return '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'register">'.$module->lang('menu_register').'</a></li>';
 		}
 	}
-	
+
 	public static function displayMenuChat(Module_WeChall $module)
 	{
 		$sel = Common::getGet('mo')==='Chat' ? ' class="wc_menu_sel"' : '';
 		return '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'irc_chat">'.$module->lang('menu_chat').'</a></li>';
-		
+
 	}
 
 	public static function displayMenuGroups(Module_WeChall $module)
@@ -744,13 +744,13 @@ final class WC_HTML
 			return '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'my_groups">'.$module->lang('menu_groups').'</a></li>';
 		}
 	}
-	
+
 	public static function displayMenuUserPages(Module_WeChall $module)
 	{
 		$sel = Common::getGet('mo')==='Pagebuilder' ? ' class="wc_menu_sel"' : '';
 		return '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'pages">'.$module->lang('menu_userpages').'</a></li>';
 	}
-	
+
 	public static function displayMenuAdmin(Module_WeChall $module)
 	{
 		$sel = '';
@@ -762,24 +762,24 @@ final class WC_HTML
 		}
 		return GWF_User::isAdminS() ? '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'nanny">'.$module->lang('menu_admin').'</a></li>' : '';
 	}
-	
+
 	public static function lang($key, array $args=NULL)
 	{
 		return Module_WeChall::instance()->getLanguage()->lang($key, $args);
 	}
-	
+
 	public static function message($key, array $args=NULL)
 	{
 		$msg = Module_WeChall::instance()->getLanguage()->lang($key, $args);
 		return GWF_HTML::message('WeChall', $msg);
 	}
-	
+
 	public static function error($key, array $args=NULL)
 	{
 		$msg = Module_WeChall::instance()->getLanguage()->lang($key, $args);
 		return GWF_HTML::error('WeChall', $msg);
 	}
-	
+
 	public static function box($text, $title=false)
 	{
 		$back = '';
@@ -790,7 +790,7 @@ final class WC_HTML
 		$back .= '<div class="box">'.$text.'</div>';
 		return $back;
 	}
-	
+
 	public static function button($text, $href, $sel=false)
 	{
 		return GWF_Button::generic(self::lang($text), $href, 'generic', '', $sel);
@@ -812,11 +812,11 @@ final class WC_HTML
 	{
 		return Module_WeChall::instance()->templatePHP('wcaccountbuttons.php');
 	}
-	
+
 	public static function rankingPageButtons()
 	{
 // 		return Module_WeChall::instance()->templatePHP('wcrankingbuttons.php');
-		
+
 		echo '<nav>'.PHP_EOL;
 		echo '<div class="gwf_buttons_outer">'.PHP_EOL;
 		echo '<div class="gwf_buttons">'.PHP_EOL;
@@ -833,7 +833,7 @@ final class WC_HTML
 		echo '</div>'.PHP_EOL;
 		echo '</nav>'.PHP_EOL;
 	}
-	
+
 	public static function styleSelected()
 	{
 		return ' background: #ffb;';
@@ -850,7 +850,7 @@ final class WC_HTML
 		);
 		return $colors[Common::clamp(intval(round($percent/10)), 0, 10)];
 	}
-	
+
 	public static function displayMobileHeader()
 	{
 		$tVars = array(

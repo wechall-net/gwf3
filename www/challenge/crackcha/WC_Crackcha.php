@@ -16,11 +16,11 @@ final class WC_Crackcha extends GDO
 			'wccc_failed' => array(GDO::UINT, GDO::NOT_NULL),
 		);
 	}
-	
+
 	public static function insertCrackord(WC_Challenge $chall, $uid, $start, $time, $solved, $count)
 	{
 		if ($count === 0) { return true; }
-		
+
 		$failed = $count - $solved;
 		$rate = $count > 0 ? ($solved/$count*100) : 0;
 		$entry = new self(array(

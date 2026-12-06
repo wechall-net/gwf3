@@ -5,7 +5,7 @@
 final class Prison_Prisoner extends SR_TalkingNPC
 {
 	public function getName() { return 'The prisoner'; }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2); # bold
@@ -26,7 +26,7 @@ final class Prison_Prisoner extends SR_TalkingNPC
 			case 'no': return $this->reply("They're not supposed to show prison films in prison. Especially ones that are about escaping.");
 			case 'negotiation': return $this->reply("One of the many lessons that one learns in prison is, that things are what they are and will be what they will be.");
 			case 'hello': return $this->reply("Free and civilized societies do not hold prisoners incommunicado.");
-			
+
 			# DEFAULT PHRASE PLS! ;)
 			default:
 				return $this->reply("NOT IMPLEMENTED");

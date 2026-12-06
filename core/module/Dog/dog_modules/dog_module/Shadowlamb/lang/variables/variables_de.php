@@ -38,12 +38,12 @@ $lang = array(
 	'_animal' => '_T',
 	'_droid' => '_D2',
 	'_dragon' => '_DR',
-		
+
 	# Gender
 	'gender' => 'Geschlecht',
 	'male' => 'männlich',
 	'female' => 'weiblich',
-		
+
 	# Effects
 	'alc' => 'Alkohol',
 	'caf' => 'Koffein',
@@ -55,7 +55,7 @@ $lang = array(
 	'thirsty' => 'Durstig',
 	'poisoned' => 'Vergiftet',
 	'weight' => 'Gepäck',
-		
+
 	# Combat stats
 	'max_hp'=>'MaxHP',
 	'max_mp'=>'MaxMP',
@@ -72,7 +72,7 @@ $lang = array(
 	'lock'=>'Sicherheit',
 	'transport'=>'Transport',
 	'tuneup'=>'Tuning',
-	
+
 	# Attributes
 	'body'=>'Körper',
 	'magic'=>'Magie',
@@ -132,7 +132,7 @@ $lang = array(
 	'belt' => 'Gürtel',
 	'gloves' => 'Handschuhe',
 	'piercing' => 'Piercing',
-		
+
 	# Words
 	'renraku' => 'Renraku',
 	'hello' => 'Hallo',

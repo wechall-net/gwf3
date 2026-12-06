@@ -22,7 +22,7 @@ final class GWF_LinksCronjob extends GWF_Cronjob
 		if (false === ($result = $links->selectObjects('*', "link_lastcheck<$cut AND link_options&$dead=0", 'link_lastcheck DESC', $limit))) {
 			return self::error("Database error Links-1");
 		}
-		
+
 		if (0 === ($left = count($result))) {
 			return self::notice('No links to check.');
 		}
@@ -33,7 +33,7 @@ final class GWF_LinksCronjob extends GWF_Cronjob
 			self::checkLinkDown($module, $link);
 		}
 	}
-	
+
 	private static function checkLinkDown(Module_Links $module, GWF_Links $link)
 	{
 		# Get HREF
@@ -41,7 +41,7 @@ final class GWF_LinksCronjob extends GWF_Cronjob
 		if (strpos($href, '/') === 0) {
 			$href = 'http://'.GWF_DOMAIN.GWF_WEB_ROOT.substr($href, 1);
 		}
-		
+
 		if (GWF_HTTP::pageExists($href))
 		{
 			self::notice("Checking $href ... UP");
@@ -59,7 +59,7 @@ final class GWF_LinksCronjob extends GWF_Cronjob
 			}
 			$link->saveOption($bits, true);
 		}
-		
+
 		$link->saveVar('link_lastcheck', time());
 	}
 }

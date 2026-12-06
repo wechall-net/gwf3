@@ -4,7 +4,7 @@ function cron_level_6($entry, $fullpath, $args=NULL)
 {
 	$home = $fullpath;
 	$username = $entry;
-	
+
 	$filename = $home.'/level/6/solution.txt';
 	if (Common::isFile($filename))
 	{
@@ -17,7 +17,7 @@ function cron_level_6($entry, $fullpath, $args=NULL)
 			chmod($tmp, '0700');
 			chown($tmp, $username);
 			chgrp($tmp, $username);
-			
+
 			// Copy it to user home
 			rename($tmp, $solution);
 		}

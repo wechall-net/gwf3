@@ -17,9 +17,9 @@ require_once 'location/SR_SecondHandStore.php';
 abstract class SR_Location
 {
 	public static $LOCATION_COUNT = 0;
-	
+
 	private $name;
-	
+
 	public function __construct($name) { $this->name = $name; }
 	public function getAbstractClassName() { return __CLASS__; }
 	public function getName() { return $this->name; }
@@ -60,28 +60,28 @@ abstract class SR_Location
 		$realtime = Shadowrun4::getRealTime();
 		$hours = explode(':', date('h:i:s', $realtime));
 		$h = $hours[0]; $i = $hours[1]; $s = $hours[2];
-		
+
 		$hs = $this->getOpenHour();
 		$he = $hs + $this->getOpenHours();
 		$ms = $this->getOpenMin();
 		$me = $ms + $this->getOpenMins();
-		
+
 		$start = $hs * 60 + $ms;
 		$end = $he * 60 + $me + $start;
 		$now = $h * 60 + $i;
-		
+
 		if ( ($now >= $start) && ($now <= $end) )
 		{
 			return true;
 		}
-		
+
 		$hs = sprintf('%02d', $hs); $he = sprintf('%02d', $he);
 		$ms = sprintf('%02d', $ms); $me = sprintf('%02d', $me);
-		
+
 		$player->msg('1190', array($this->getName(), $h, $i, $hs, $ms, $he, $me));
 		return false;
 	}
-	
+
 	############
 	### Lang ###
 	############
@@ -105,17 +105,17 @@ abstract class SR_Location
 // 		# Nothing at all :O
 // 		return $this->getName();
 	}
-	
+
 	public function hasLang($key)
 	{
 		return Shadowlang::hasLangLocation($this, $key);
 	}
-	
+
 	public function lang(SR_Player $player, $key, $args=NULL)
 	{
 		return Shadowlang::langLocation($this, $player, $key, $args);
 	}
-	
+
 	public function partyMessage(SR_Player $player, $key, $args=NULL)
 	{
 		foreach ($player->getParty()->getMembers() as $member)
@@ -124,7 +124,7 @@ abstract class SR_Location
 			$member->message($this->lang($member, $key, $args));
 		}
 	}
-	
+
 	public function partyHelpMessage(SR_Player $player, $key, $args=NULL)
 	{
 		foreach ($player->getParty()->getMembers() as $member)
@@ -133,7 +133,7 @@ abstract class SR_Location
 			$member->help($this->lang($member, $key, $args));
 		}
 	}
-	
+
 	/**
 	 * We enter the location and are inside after we message the members.
 	 * @param SR_Player $player
@@ -145,14 +145,14 @@ abstract class SR_Location
 #		{
 #			return false;
 #		}
-		
+
 		$party = $player->getParty();
-		
+
 		# Messages
 		foreach ($party->getMembers() as $member)
 		{
 			$member instanceof SR_Player;
-			
+
 			if (false !== ($text = $this->getEnterText($member)))
 			{
 				$member->msg('5275', array($text,$this->getName()));
@@ -165,25 +165,25 @@ abstract class SR_Location
 
 		# Enter
 		$party->pushAction(SR_Party::ACTION_INSIDE, $this->getName());
-		
+
 		return true;
 	}
-	
+
 	public function diceLocate()
 	{
 		return Shadowfunc::dicePercent($this->getFoundPercentage());
 	}
-	
+
 	public function getNPCTalkCommands(SR_Player $player)
 	{
 		return array_keys($this->getNPCS($player));
 	}
-	
+
 	public function hasTalkCommand(SR_Player $player, $command)
 	{
 		return array_key_exists($command, $this->getNPCS($player));#  TalkCommands($player));
 	}
-	
+
 	/**
 	 * Magic method. All unknown commands are handled as talk commands.
 	 * @param string $name
@@ -205,11 +205,11 @@ abstract class SR_Location
 				}
 			}
 		}
-				
+
 		Dog_Log::error("ERROR: Unknown function '$name'.");
 		return false;
 	}
-	
+
 	public function onCleanComputers(SR_Party $party)
 	{
 		foreach ($this->getComputers() as $computer)
@@ -220,7 +220,7 @@ abstract class SR_Location
 			}
 		}
 	}
-	
+
 	/**
 	 * Validate location code for errors.
 	 */
@@ -230,17 +230,17 @@ abstract class SR_Location
 		{
 			return false;
 		}
-		
+
 		# Validate lang file
 // 		$player = Shadowrun4::getDummyPlayer();
 // 		$this->getEnterText($player);
 // 		$this->getHelpText($player);
 // 		$this->getFoundText($player);
 // 		$this->getName();
-		
+
 		return true;
 	}
-	
+
 	/**
 	 * Validate if all NPC exist.
 	 */
@@ -248,7 +248,7 @@ abstract class SR_Location
 	{
 		# Dummy player
 		$player = Shadowrun4::getDummyPlayer();
-		
+
 		# Validate talking NPCs
 		foreach ($this->getNPCS($player) as $tt => $classname)
 		{
@@ -258,10 +258,10 @@ abstract class SR_Location
 				return false;
 			}
 		}
-		
+
 		return true;
 	}
-	
+
 	public function on_exit(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
@@ -271,14 +271,14 @@ abstract class SR_Location
 		{
 			return false;
 		}
-	
+
 		$party->pushAction(SR_Party::ACTION_OUTSIDE);
 		$party->ntice('5020', array($party->getLocation()));
 // 		$party->notice(sprintf('You exit the %s.', $party->getLocation()));
 		return true;
 	}
-	
-	
+
+
 	public function getHelpTextNPCs(SR_Player $player)
 	{
 		$npcs = $this->getNPCS($player);
@@ -288,7 +288,7 @@ abstract class SR_Location
 		{
 			return false;
 		}
-		
+
 		# Single
 		if (count($npcs) === 1)
 		{
@@ -298,7 +298,7 @@ abstract class SR_Location
 			$npc->setChatPartner($player);
 			return ' '.$player->lang('hlp_talking1', array($cmd, $npc->getName()));
 		}
-		
+
 		# Multiple
 		$cmds = array();
 		foreach ($npcs as $cmd => $classname)

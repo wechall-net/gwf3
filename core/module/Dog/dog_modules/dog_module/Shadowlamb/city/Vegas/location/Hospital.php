@@ -2,14 +2,14 @@
 final class Vegas_Hospital extends SR_Hospital
 {
 	public function getHealPrice() { return 400; }
-	
+
 	public function getFoundPercentage() { return 95.00; }
-	
+
 	public function getStoreItems(SR_Player $player)
 	{
 		$back = array();
 		$rep = $player->get('reputation');
-		
+
 		$back[] = array('Headcomputer');
 		$back[] = array('SmartGoggles');
 		$back[] = array('Sporn');
@@ -22,7 +22,7 @@ final class Vegas_Hospital extends SR_Hospital
 		$back[] = array('WiredReflexes');
 		if ($rep >= 2) $back[] = array('WiredReflexesV2');
 		if ($rep >= 3) $back[] = array('WiredReflexesV3');
-		
+
 		return $back;
 	}
 }

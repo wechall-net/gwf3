@@ -6,7 +6,7 @@ class Quest_Delaware_Exams5 extends SR_Quest
 	public function getRewardXP() { return 2; }
 	public function getRewardNuyen() { return 300; }
 	public function getNeededAmount() { return 1; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if (false === ($auris = $player->getInvItemByName('Auris')))
@@ -14,18 +14,18 @@ class Quest_Delaware_Exams5 extends SR_Quest
 			return $npc->reply($this->lang('aww1'));
 // 			return $npc->reply('Oh, you don\'t have an Auris for me?');
 		}
-		
+
 		if (!$this->rightInTime($player))
 		{
 			return $npc->reply($this->lang('aww2'));
 // 			return $npc->reply('You got the Auris? :) ... Oh, it turned to stone already :(');
 		}
-		
+
 		$auris->useAmount($player, 1);
-		
+
 		$player->message($this->lang('hand'));
 // 		$player->message('You hand the pot of fluid Auris to the gnome ...');
-		
+
 		$npc->reply($this->lang('thx1'));
 // 		$npc->reply('Wow. Thank you so very very much.');
 		$npc->reply($this->lang('thx2'));
@@ -38,7 +38,7 @@ class Quest_Delaware_Exams5 extends SR_Quest
 		$this->onSolve($player);
 		return true;
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();
@@ -64,14 +64,14 @@ class Quest_Delaware_Exams5 extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function rightInTime(SR_Player $player)
 	{
 		$eta = $player->getConst('__AURIS_TIMEOUT');
 		$player->unsetConst('__AURIS_TIMEOUT');
 		return Shadowrun4::getTime() < $eta;
 	}
-	
+
 	public function resetTimer(SR_Player $player)
 	{
 		$time = Seattle::TIME_TO_DELAWARE + 60;

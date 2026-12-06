@@ -7,9 +7,9 @@ final class News_Admin extends GWF_Method
 	private $ipp;
 	private $by;
 	private $dir;
-	
+
 	public function getUserGroups() { return array(GWF_Group::STAFF, GWF_Group::ADMIN); }
-	
+
 	public function getHTAccess()
 	{
 		return 
@@ -27,14 +27,14 @@ final class News_Admin extends GWF_Method
 			),
 		);
 	}
-	
+
 	public function execute()
 	{
 		$this->sanitize();
-		
+
 		return $this->templateOverview();
 	}
-	
+
 	private function sanitize()
 	{
 		$news = GDO::table('GWF_News');
@@ -46,7 +46,7 @@ final class News_Admin extends GWF_Method
 		$this->dir = GDO::getWhitelistedDirS(Common::getGet('dir', 'DESC'), 'DESC');
 		$this->orderby = $news->getMultiOrderby($this->by, $this->dir);
 	}
-	
+
 	private function templateOverview()
 	{
 		$tVars = array(
@@ -58,7 +58,7 @@ final class News_Admin extends GWF_Method
 		);
 		return $this->module->templatePHP('admin.php', $tVars);
 	}
-	
+
 	private function getPageMenu()
 	{
 		$href = sprintf(GWF_WEB_ROOT.'news/admin/page/%%PAGE%%/by/%s/%s', $this->by, $this->dir);

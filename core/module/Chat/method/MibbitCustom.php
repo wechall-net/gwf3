@@ -5,7 +5,7 @@ final class Chat_MibbitCustom extends GWF_Method
 	{
 		return $this->templateMibbit();
 	}
-	
+
 	private function templateMibbit()
 	{
 		$tVars = array(

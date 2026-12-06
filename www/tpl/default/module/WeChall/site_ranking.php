@@ -51,7 +51,7 @@ foreach ($tVars['userdata'] as $user)
 		$same_rank = $rank;
 		$same_score = $solved;
 	}
-	
+
 	if ($has_osr === true)
 	{
 		$osr = $user->getVar('regat_onsiterank');
@@ -63,7 +63,7 @@ foreach ($tVars['userdata'] as $user)
 	else {
 		$onsiterank = '';
 	}
-	
+
 	echo GWF_Table::rowStart();
 	echo sprintf('<td>%s</td>', $same_rank );
 //	echo sprintf('<td>%s</td>', GWF_Country::displayFlagS($data['user_countryid']));
@@ -73,7 +73,7 @@ foreach ($tVars['userdata'] as $user)
 	echo sprintf('<td class="gwf_num">%s</td>', $user->getVar('regat_score'));
 	echo sprintf('<td class="gwf_num">%.02f%%</td>', $user->getVar('regat_solved')*100);
 	echo '<td>';
-	
+
 	echo $logo;
 	$username = $user->display('user_name');
 	foreach ($tVars['sites'] as $site)

@@ -13,7 +13,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 	const INBOX_NAME = 'Incoming';
 	const OUTBOX = 2;
 	const OUTBOX_NAME = 'Outgoing';
-	
+
 	###############
 	### Options ###
 	###############
@@ -40,14 +40,14 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 			'pm_owner' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
 			'pm_folder' => array(GDO::UINT|GDO::INDEX, self::INBOX),
 			'pm_parent' => array(GDO::UINT|GDO::INDEX, 0),
-		
+
 			'pm_to' => array(GDO::UINT, GDO::NOT_NULL),
 			'pm_from' => array(GDO::UINT, GDO::NOT_NULL),
 			'pm_otherid' => array(GDO::UINT, self::INBOX),
-			
+
 			'pm_title' => array(GDO::TEXT|GDO::CASE_I|GDO::UTF8),
 			'pm_message' => array(GDO::TEXT|GDO::CASE_I|GDO::UTF8),
-			
+
 			'pm_options' => array(GDO::UINT, 0),
 		);
 	}
@@ -58,12 +58,12 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 	 * @return GWF_User
 	 */
 	public function getSender() { return false === ($user = GWF_User::getByID($this->getVar('pm_from'))) ? GWF_Guest::getGuest() : $user; }
-	
+
 	/**
 	 * @return GWF_User
 	 */
 	public function getReceiver() { return false === ($user = GWF_User::getByID($this->getVar('pm_to'))) ? GWF_Guest::getGuest() : $user; }
-	
+
 	/**
 	 * @return GWF_User
 	 */
@@ -73,7 +73,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 	public function getOtherPM() { return self::getByID($this->getVar('pm_otherid')); }
 	public function isSender() { return $this->getVar('pm_from') === $this->getVar('pm_owner'); }	
 	public function isRecipient() { return $this->getVar('pm_to') === $this->getVar('pm_owner'); }	
-	
+
 	public function getFromID() { return $this->getSender()->getID(); }
 	public function getToID() { return $this->getReceiver()->getID(); }
 	public function displayDate() { return GWF_Time::displayDate($this->getVar('pm_date')); }
@@ -85,7 +85,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 	{
 		return GWF_Message::display($msg, true, $this->isOptionEnabled(self::SMILEYS), false, GWF_Message::getQuickSearchHighlights(Common::getRequest('term', '')));
 	}
-	
+
 	public function isGuestPM() { return $this->getFromID() === '0'; }
 	/**
 	 * @param int $pmid
@@ -96,7 +96,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 		$pmid = (int)$pmid;
 		return self::table(__CLASS__)->selectFirstObject('*', "pm_id=$pmid");
 	}
-	
+
 	public function getHTMLClass()
 	{
 		// I am the sender
@@ -114,7 +114,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 			else {
 				return 'gwf_pm_unread';
 			}
-			
+
 		}
 		// I am the receiver
 		else
@@ -122,13 +122,13 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 			return $this->isRead() ? 'gwf_pm_old' : 'gwf_pm_new';
 		}
 	}
-	
+
 	public static function getUnreadPMs(Module_PM $module, $userid)
 	{
 		$conditions = '(pm_options&1=0) AND (pm_to='.intval($userid).')';
 		return GDO::table('GWF_PM')->selectObjects('*', $conditions, 'pm_date DESC', $module->cfgPMPerPage());
 	}
-	
+
 	/**
 	 * Get the other user.
 	 * If param user is sender it will return receiver and vice versa.
@@ -146,22 +146,22 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 			return false;
 		}
 	}
-	
+
 	public function displaySignature()
 	{
 		if (false === ($pmo = GWF_PMOptions::getPMOptions($this->getSender()))) {
 			return '';
 		}
-		
+
 		if ('' === ($signature = $pmo->getVar('pmo_signature'))) {
 			return '';
 		}
-		
+
 //		$highlight = GDO::getQuickSearchHighlights(Common::getRequest('term'));
 		$highlight = array();
 		return '<div class="gwf_signature">'.GWF_Message::display($signature, true, true, true, $highlight).'</div>';
 	}
-	
+
 	/**
 	 * Get previous message.
 	 * @return GWF_PM
@@ -171,7 +171,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 		$uid = GWF_Session::getUserID();
 		return self::table(__CLASS__)->selectObjects('*', "pm_owner=$uid AND pm_id=".$this->getVar('pm_parent'), 'pm_date DESC');
 	}
-	
+
 	/**
 	 * Get next message.
 	 * @return GWF_PM
@@ -181,7 +181,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 		$uid = GWF_Session::getUserID();
 		return self::table(__CLASS__)->selectObjects('*', "pm_owner=$uid AND pm_parent=".$this->getVar('pm_id'), 'pm_date ASC');
 	}
-	
+
 	#############
 	### HREFs ###
 	#############
@@ -212,14 +212,14 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 		if (!$this->isSender()) {
 			return false;
 		}
-		
+
 		if ($this->isOtherRead()) {
 			return false;
 		}
-		
+
 		return true;
 	}
-	
+
 	public function canRead($user)
 	{
 		if ($user === false) {
@@ -227,7 +227,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 		}
 		return $user->getID() === $this->getOwnerID();
 	}
-	
+
 	#######################
 	### GDO_Displayable ###
 	#######################
@@ -284,21 +284,21 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 //	public function getSortableDefaultBy(GWF_User $user) { return 'pm_date'; }
 //	public function getSortableDefaultDir(GWF_User $user) { return 'DESC'; }
 //	public function getSortableFields(GWF_User $user) { return array('pm_options&'.self::READ, 'pm_date', 'pm_to', 'pm_from', 'pm_title', 'pm_options'); }
-	
+
 	######################
 	### GDO_Searchable ###
 	######################
 //	public function getSearchableActions(GWF_User $user) { return ''; }
 //	public function getSearchableFields(GWF_User $user) { return array('T_A.user_name', 'T_B.user_name', 'pm_title', 'pm_message'); }
 //	public function getSearchableFormData(GWF_User $user) { return ''; }
-	
+
 	#############
 	### Hooks ###
 	#############
 	public static function hookDeleteUser(GWF_User $user)
 	{
 		$uid = $user->getVar('user_id');
-		
+
 		$pms = self::table(__CLASS__);
 		$del = self::OWNER_DELETED;
 		if (false === ($pms->update("pm_options=pm_options|$del", "pm_owner=$uid"))) {
@@ -310,7 +310,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 		}
 		return '';
 	}
-	
+
 	################
 	### Creation ###
 	################
@@ -338,7 +338,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 			'pm_options' => 0,
 		));
 	}
-	
+
 	################
 	### Deletion ###
 	################
@@ -357,7 +357,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 		{
 			return false;
 		}
-		
+
 		# save it
 		$this->saveOption(self::OWNER_DELETED, $deleted);
 		$this->markRead($user, true);
@@ -368,7 +368,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 			$folder->increase('pmf_count', $deleted?-1:1);
 		}
 //		$this->saveOption($bit, $deleted);
-		
+
 		if (false !== ($other = $this->getOtherPM()))
 		{
 			$other->saveOption(self::OTHER_DELETED, $deleted);
@@ -382,13 +382,13 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 //		$$other->markRead($user, true);
 		return true;
 	}
-	
+
 	public function hasDeleted(GWF_User $user)
 	{
 		return $this->isOptionEnabled(self::OWNER_DELETED);
 //		return $this->isOptionEnabled($this->getSender()->getID() === $user->getID() ? self::FROM_DELETED : self::TO_DELETED);
 	}
-	
+
 	public function getHashcode()
 	{
 		$hash = '';
@@ -399,7 +399,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 		}
 		return substr(md5($hash), 0, 16);
 	}
-	
+
 	#################
 	### Mark Read ###
 	#################
@@ -410,23 +410,23 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 		if ($this->isRead() === $read) {
 			return true;
 		}
-		
+
 		if ($this->isRecipient())
 		{
 			if (false === $this->saveOption(self::READ, $read)) {
 				return false;
 			}
-			
+
 			if (false !== ($pm2 = $this->getOtherPM())) {
 				if (false === $pm2->saveOption(self::OTHER_READ, $read)) {
 					return false;
 				}
 			}			
 		}
-		
+
 		return true;
 	}
-	
+
 	############
 	### Move ###
 	############
@@ -434,29 +434,29 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 	{
 		return GWF_PMFolder::getByID($this->getVar('pm_folder'));
 	}
-	
+
 	public function move(GWF_User $user, GWF_PMFolder $folder)
 	{
 		if (false === ($old_folder = $this->getFolder($user))) {
 			return false;
 		}
-		
+
 		if ($old_folder->getID() === $folder->getID()) {
 			return false;
 		}
-		
+
 		if (false === $this->saveVar('pm_folder', $folder->getID())) {
 			return false;
 		}
-		
+
 		if (false === $folder->increase('pmf_count', 1)) {
 			return false;
 		}
-		
+
 		if (false === $old_folder->increase('pmf_count', -1)) {
 			return false;
 		}
-		
+
 		$this->markRead($user, true);
 
 		return true;

@@ -31,17 +31,17 @@ final class Vegas_Citizen extends SR_HireNPC
 			'base_hp' => rand(10, 18),
 		);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$key = 'Seattle_Citizen_Hire_'.$player->getID();
 		$key2 = 'Seattle_Citizen_Invite_'.$player->getID();
-		
+
 		$b = chr(2);
 		switch ($word)
 		{
 			case 'shadowrun':
-				
+
 				if ($this->getGender() === 'male')
 				{
 					$this->rply('job_male');
@@ -54,19 +54,19 @@ final class Vegas_Citizen extends SR_HireNPC
 				return true;
 
 			case 'no':
-				
+
 				return $this->rply('no_'.$this->getGender());
-				
+
 			case 'hire':
-				
+
 				if ($this->getGender() === 'female')
 				{
 					return $this->rply('hire_female');
 				}
-				
+
 				$ch = $player->get('charisma');
 				$re = $player->get('reputation');
-				
+
 				if ($player->getParty()->hasHireling())
 				{
 					$this->rply('two_hirelings');
@@ -87,13 +87,13 @@ final class Vegas_Citizen extends SR_HireNPC
 					$player->getParty()->popAction(true);
 				}
 				return true;
-				
+
 			case 'invite':
 				$quest = SR_Quest::getQuest($player, 'Vegas_Voices');
 				$quest instanceof Quest_Vegas_Voices;
 				$quest->onTryInvite($this, $player);
 				break;
-				
+
 			default:
 			case 'hello':
 				$this->rply('hello'.$this->getGender());

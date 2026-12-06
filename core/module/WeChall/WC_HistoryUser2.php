@@ -8,7 +8,7 @@ final class WC_HistoryUser2 extends GDO implements GWF_RSSItem
 {
 	public static $HISTORY_TYPES = array('link', 'unlink', 'gain', 'lost', 'ban', 'unban', 'unknown');
 	const NO_XSS = 0x01;
-	
+
 	###########
 	### RSS ###
 	###########
@@ -19,8 +19,8 @@ final class WC_HistoryUser2 extends GDO implements GWF_RSSItem
 // 	public function getRSSGUID() { return null; } #$this->getRSSLink(); }
 	public function getRSSGUID() { return $this->getRSSLink(); }
 	public function getRSSPubDate() { return GWF_Time::getDate(14, $this->getVar('userhist_date')); }
-	
-	
+
+
 	###########
 	### GDO ###
 	###########
@@ -32,22 +32,22 @@ final class WC_HistoryUser2 extends GDO implements GWF_RSSItem
 		return array(
 			'userhist_uid' => array(GDO::OBJECT|GDO::INDEX, GDO::NOT_NULL, array('GWF_User', 'userhist_uid', 'user_id')),
 			'userhist_date' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-		
+
 			'userhist_sid' => array(GDO::OBJECT|GDO::INDEX, GDO::NOT_NULL, array('WC_Site', 'userhist_sid', 'site_id')), # siteid can be 0
 			'userhist_percent' => array(GDO::UINT, GDO::NOT_NULL), # percent solved (same as onsitescore?)
 			'userhist_onsitescore' => array(GDO::UINT, GDO::NOT_NULL), # onsitescore
-		
+
 			'userhist_rank' => array(GDO::UINT, GDO::NOT_NULL),
 			'userhist_totalscore' => array(GDO::UINT, GDO::NOT_NULL),
-		
+
 			'userhist_gain_perc' => array(GDO::INT, GDO::NOT_NULL),
 			'userhist_gain_score' => array(GDO::INT, GDO::NOT_NULL),
 			'userhist_type' => array(GDO::ENUM, GDO::NOT_NULL, self::$HISTORY_TYPES),
-		
+
 			# v4.2
 			'userhist_onsiterank' => array(GDO::UINT, 0),
 			'userhist_options' => array(GDO::UINT, 0),
-		
+
 		);
 	}
 	public function getUser() { return $this->getVar('userhist_uid'); }
@@ -85,27 +85,27 @@ final class WC_HistoryUser2 extends GDO implements GWF_RSSItem
 			'userhist_sid' => $site->getID(),
 			'userhist_percent' => $perc_new,
 			'userhist_onsitescore' => $onsitescore_new,
-		
+
 			'userhist_rank' => WC_RegAt::calcExactRank($user),
 			'userhist_totalscore' => $user->getVar('user_level'),
-		
+
 			'userhist_gain_perc' => $perc_gain,
 			'userhist_gain_score' => $scoregain,
 			'userhist_type' => $type,
-		
+
 			'userhist_onsiterank' => $onsiterank,
 			'userhist_options' => $options,
-		
+
 		));
-		
+
 		if (WECHALL_DEBUG_SCORING)
 		{
 			echo WC_HTML::message('Inserting User History entry...');
 		}
-		
+
 		return $entry->insert();
 	}
-	
+
 	public static function getFirstDate($userid, $siteid)
 	{
 		$userid = (int) $userid;

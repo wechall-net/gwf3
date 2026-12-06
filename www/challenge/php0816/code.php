@@ -58,7 +58,7 @@ final class Common
 function php0816SetSourceFile($filename)
 {
 	$filename = (string) $filename;
-	
+
 	static $whitelist = array(
 		'test.php',
 		'index.php',
@@ -81,7 +81,7 @@ function php0816addHighlights($keywords)
 {
 	global $highlights;
 	if (!is_array($keywords)) { return true; }
-	
+
 	foreach($keywords as $k)
 	{
 		$highlights[] = $k;
@@ -110,16 +110,16 @@ function php0816execute($mode)
 function php0816Highlighter()
 {
 	global $highlights; # <-- global highlights :D
-	
+
 	# SOMEONE SAID THIS WILL FIX IT, BUT PEOPLE CAN STILL SEE solution.php :(  #
 	$filename = str_replace(array('/', '\\', '..'), '', Common::getGet('src'));#
-	
+
 	if (false === ($text = @file_get_contents($filename)))
 	{
 		echo '<div>File not Found: '.htmlspecialchars($filename, ENT_QUOTES).'</div>';
 		return false;
 	}
-	
+
 	$text = htmlspecialchars($text, ENT_QUOTES);
 
 	foreach ($highlights as $highlight)
@@ -127,7 +127,7 @@ function php0816Highlighter()
 		$stlye = 'color:#CD7F32; background-color:white; padding: 0 8px;'; 
 		$text = str_replace($highlight, '<b style="'.$stlye.'">'.$highlight.'</b>', $text);
 	}
-	
+
 	echo '<pre>'.$text.'</pre>';
 }
 

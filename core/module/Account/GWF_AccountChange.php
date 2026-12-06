@@ -6,10 +6,10 @@
 final class GWF_AccountChange extends GDO
 {
 	const TOKEN_LENGTH = 24;
-	
+
 	public function getTableName() { return GWF_TABLE_PREFIX.'accchange'; }
 	public function getClassName() { return __CLASS__; }
-	
+
 	public function getColumnDefines()
 	{
 		return array(
@@ -20,7 +20,7 @@ final class GWF_AccountChange extends GDO
 			'data' => array(GDO::BLOB),
 		);
 	}
-	
+
 	/**
 	 * @param $userid
 	 * @param $token
@@ -39,7 +39,7 @@ final class GWF_AccountChange extends GDO
 		}
 		return $row;
 	}
-	
+
 	/**
 	 * @param $userid int
 	 * @param $type string
@@ -49,24 +49,24 @@ final class GWF_AccountChange extends GDO
 	public static function createToken($userid, $type, $data=false)
 	{
 		$token = GWF_Random::randomKey(self::TOKEN_LENGTH);
-		
+
 		$gdodata = array(
 			'userid' => $userid,
 			'type' => $type,
 			'token' => $token,
 			'timestamp' => time(),
 		);
-		
+
 		if (is_string($data))
 		{
 			$gdodata['data'] = $data;
 		}
-		
+
 		$ac = new self($gdodata);
-		
+
 		return false === $ac->replace() ? false : $token;
 	}
-	
+
 	/**
 	 * @return GWF_AccountChange
 	 */
@@ -74,7 +74,7 @@ final class GWF_AccountChange extends GDO
 	{
 		return self::table(__CLASS__)->getRow($userid, $type);
 	}
-	
+
 	/**
 	 * @return GWF_User
 	 */

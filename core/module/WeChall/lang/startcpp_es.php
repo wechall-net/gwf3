@@ -32,7 +32,7 @@ $lang = array(
 		'Para ello debes crear un nuevo proyecto, una <b>Console Application</b>. Una aplicación de consola mostrará una ventana de línea de comandos.<br/>'.
 		'Revisa el menú <b>build</b>, allí puedes limpiar los proyectos compiladas, además de compilar nuevos.<br/>'.
 		'Te sugiero que selecciones <i>Build->Clean</i>, y luego <i>Build->Build and Run</i>. El código fuente deberá compilar sin errores, y mostrar la cadena &quot;Hello World!&quot; en una línea de comandos.',
-	
+
 	'box_5_t' => 'Aprendiendo C/++',
 	'box_5_b' =>
 		'Si quieres aprender C++, un buen comienzo es empezar leyendo un libro.<br/>'.

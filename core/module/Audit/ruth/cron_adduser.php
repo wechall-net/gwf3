@@ -29,20 +29,20 @@ if (false === ($result = $db->queryRead($query)))
 while (false !== ($row = $db->fetchAssoc($result)))
 {
 	$username = $row['username'];
-	
+
 	if (!preg_match('/^[a-z][-_a-z0-9]{0,31}$/iD', $username)) # letter + linux allows it 
 	{
 		GWF_Cronjob::error('Username invalid: '.$username);
 		continue;
 	}
-	
+
 	if ($username == 'wheel') {
 		$username .= '2';
 	}
-	
+
 	$create = false;
 	$crypt_pass = escapeshellarg($row['password']);
-	
+
 	if (false === ($uid = getUID($username)))
 	{
 		$nextuid = trim(file_get_contents($uidfile));
@@ -51,7 +51,7 @@ while (false !== ($row = $db->fetchAssoc($result)))
 		file_put_contents($uidfile, $uid);
 		$create = true;
 	}
-	
+
 	if ($uid > 3000)
 	{
 		if ($create)
@@ -62,16 +62,16 @@ while (false !== ($row = $db->fetchAssoc($result)))
 		{
 			system("/usr/sbin/usermod -p {$crypt_pass} {$username}");
 		}
-		
+
 		GWF_File::filewalker(GWF_CORE_PATH.'module/Audit/challs', 'setup_chall', true, true, $username);
-		
+
 		if ($create)
 		{
 			$dirname = "/home/user/{$username}/level";
 			chmod($dirname, 0705);
 			chown($dirname, $username);
 			chgrp($dirname, $username);
-	
+
 			$dirname = "/home/user/{$username}";
 			chmod($dirname, 0700);
 			chown($dirname, $username);

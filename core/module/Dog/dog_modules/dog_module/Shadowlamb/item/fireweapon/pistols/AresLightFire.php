@@ -11,9 +11,9 @@ final class Item_AresLightFire extends SR_Pistol
 	public function getItemWeight() { return 1150; }
 	public function getItemPrice() { return 550; }
 	public function getItemDescription() { return 'The cheapest pistol on the market. Not much damage but reliable.'; }
-	
+
 	public function getItemRequirements() { return array('firearms'=>0); }
-	
+
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
@@ -22,6 +22,6 @@ final class Item_AresLightFire extends SR_Pistol
 			'max_dmg' => 8,
 		);
 	}
-	
+
 }
 ?>

@@ -8,7 +8,7 @@ final class GWF_Error
 {
 	private static $static;
 	private $all;
-	
+
 	public function __construct()
 	{
 		$this->all = array(

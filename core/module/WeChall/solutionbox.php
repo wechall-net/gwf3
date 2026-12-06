@@ -4,7 +4,7 @@ function formSolutionbox(WC_Challenge $chall)
 	GWF_Javascript::focusElementByID('answer');
 
 	$form = formSolutionboxForm($chall);
-	
+
 	echo 
 		'<div id="wc_solutionbox">'.PHP_EOL.
 		$form->templateX(WC_HTML::lang('ft_solution', array($chall->display('chall_title')))).

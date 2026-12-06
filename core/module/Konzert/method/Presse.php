@@ -13,13 +13,13 @@ final class Konzert_Presse extends GWF_Method
 		$this->module->setNextHREF(GWF_WEB_ROOT.'hoehrproben.html');
 		return $this->templatePresse();
 	}
-	
+
 	private function templatePresse()
 	{
 		$l = new GWF_LangTrans($this->module->getModuleFilePath('lang/presse'));
-		
+
 		GWF_Website::setPageTitle($l->lang('page_title'));
-		
+
 		$tVars = array(
 			'title' => $l->lang('title'),
 			'subtitle' => $l->lang('subtitle'),

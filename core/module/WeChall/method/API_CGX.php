@@ -11,7 +11,7 @@
  */
 final class WeChall_API_CGX extends GWF_Method
 {
-	
+
 	public function execute()
 	{
 		if ($cgx = Common::getGetString('cgx'))
@@ -29,13 +29,13 @@ final class WeChall_API_CGX extends GWF_Method
 		$challs = WC_Challenge::table('WC_Challenge')->selectAll('chall_id, chall_title', "chall_title LIKE 'CGX%'");
 		$this->levenstheinChallenge($challs, $cgx);
 	}
-	
+
 	private function wccChallenge($wcc)
 	{
 		$challs = WC_Challenge::table('WC_Challenge')->selectAll('chall_id, chall_title');
 		$this->levenstheinChallenge($challs, $cgx);
 	}
-	
+
 	private function levenstheinChallenge(array $challs, $searchterm)
 	{
 		$data = array();
@@ -47,12 +47,12 @@ final class WeChall_API_CGX extends GWF_Method
 		}
 		$this->levenstheinChallengeB($data, $searchterm);
 	}
-	
+
 	private function levenstheinChallengeB($data, $searchterm)
 	{
 		$min = PHP_INT_MAX;
 		$minID = 0;
-		
+
 		foreach ($data as $id => $title)
 		{
 			$dist = levenshtein($searchterm, $title);
@@ -64,7 +64,7 @@ final class WeChall_API_CGX extends GWF_Method
 		}
 		$this->levenstheinChallengeC($minID);
 	}
-	
+
 	private function levenstheinChallengeC($id)
 	{
 		$challenge = WC_Challenge::getByID($id);

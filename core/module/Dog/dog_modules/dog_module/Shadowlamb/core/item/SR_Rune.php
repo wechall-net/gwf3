@@ -2,10 +2,10 @@
 class SR_Rune extends SR_Item
 {
 	public function displayType() { return 'Rune'; }
-	
+
 	public function isItemStackable() { return false; }
 	public function getItemDuration() { return 3600*24*120; } # 120 days
-	
+
 	const RUNE_MODIFIER = 0;
 	const RUNE_MIN_LEVEL = 1;
 	const RUNE_MAX_LEVEL = 2;
@@ -15,9 +15,9 @@ class SR_Rune extends SR_Item
 	const RUNE_BREAK_CHANCE = 6;
 	const RUNE_MIN_MODIFIER = 7;
 	const RUNE_MAX_MODIFIER = 8;
-	
+
 	const RUNE_PRICELESS = 0; # Priceless runes! (essence)
-	
+
 	################
 	### Runedata ###
 	################
@@ -63,20 +63,20 @@ class SR_Rune extends SR_Item
 		{
 			self::$RUNEDATA[$sp]      = array($sp,         8, 130,  60.00,  800.00,  18.00,  9.00,  0.5,    3.0);
 		}
-		
+
 		# Override essence
 		self::$RUNEDATA['essence']    = array('essence',   2000, 2000,   0.00,  500.00,  45.00, 25.00,  0.1,    1.0);
 	}
-	
+
 	public static function isMountModifier($key)
 	{
 		return in_array($key, array('lock', 'transport', 'tuneup'), true);
 	}
-	
+
 	public static function randModifier(SR_Player $player, $level)
 	{
 		$luck = $player->get('luck');
-		
+
 		$total = 0;
 		$possible = array();
 		$level = intval($level + $luck * 2);
@@ -98,21 +98,21 @@ class SR_Rune extends SR_Item
 			{
 				continue;
 			}
-			
+
 			$possible[] = array($data, $dc);
 			$total += $dc;
 		}
-		
+
 		if (count($possible) === 0)
 		{
 			return false;
 		}
-		
+
 		if (false === ($data = Shadowfunc::randomData($possible, $total, 0)))
 		{
 			return false;
 		}
-		
+
 		$minlvl = $data[self::RUNE_MIN_LEVEL];
 		$maxlvl = $data[self::RUNE_MAX_LEVEL];
 		$range = $maxlvl - $minlvl;
@@ -130,7 +130,7 @@ class SR_Rune extends SR_Item
 //		echo "RUNE POWER $min - $max: $power\n";
 		return array($data[self::RUNE_MODIFIER] => $power);
 	}
-	
+
 	public function calcTotalPrice() { return $this->getItemPriceStatted(); }
 	public static function calcPrice(array $modifiers) { return self::calcMod($modifiers, self::RUNE_PRICE); }
 	public static function calcFailChance(array $modifiers) { return self::calcMod($modifiers, self::RUNE_FAIL_CHANCE); }
@@ -162,7 +162,7 @@ class SR_Rune extends SR_Item
 						break;
 				}
 			}
-			
+
 			if (!isset($runedata[$k])) {
 				$result += self::RUNE_PRICELESS * $v * $i;
 			} else {
@@ -172,7 +172,7 @@ class SR_Rune extends SR_Item
 		}
 		return round($result, 2);
 	}
-	
+
 	###################
 	### Mount Runes ###
 	###################
@@ -180,12 +180,12 @@ class SR_Rune extends SR_Item
 	{
 		$have_mount = false;
 		$have_equip = false;
-		
+
 		$mods = array_merge(
 			$this->getItemModifiersA(Shadowrun4::getCurrentPlayer()),
 			$this->getItemModifiersB()
 		);
-		
+
 		foreach ($mods as $k => $v)
 		{
 			if (static::isMountModifier($k))
@@ -199,7 +199,7 @@ class SR_Rune extends SR_Item
 		}
 		return $have_mount && $have_equip;
 	}
-	
+
 	public function isMountRune()
 	{
 		foreach ($this->getItemModifiersB() as $k => $v)

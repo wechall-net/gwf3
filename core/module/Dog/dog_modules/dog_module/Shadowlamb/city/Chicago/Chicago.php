@@ -2,24 +2,24 @@
 final class Chicago extends SR_City
 {
 	const TIME_TO_VEGAS = 600;
-	
+
 	public function getImportNPCS()
 	{
 		return
 			array(
 				'Redmond_OrkLeader','Redmond_Ueberpunk',
 				'Redmond_Snowman',
-					
+
 				'Seattle_Cop','Seattle_BlackOp',
 				'Seattle_Ninja','Seattle_TrollDecker','Seattle_Samurai','Seattle_Shaolin','Seattle_Headhunter',
-					
+
 				'Delaware_Goblin','Delaware_Ork','Delaware_Troll',
 				'Delaware_Hipster','Delaware_Goth','Delaware_Emo',
 				'Delaware_Assassin', 'Delaware_Commando', 'Delaware_Headhunter', 'Delaware_Killer',
 
 				'Prison_GrayOp',
 			);
-			
+
 	}
 	public function getArriveText(SR_Player $player) { return 'You arrive in Chicago. After the racewars only slums are left.'; }
 	public function getMinLevel() { return 21; }
@@ -29,7 +29,7 @@ final class Chicago extends SR_City
 		$this->onEventWallet($party);
 		return false;
 	}
-	
+
 	public function getRespawnLocation(SR_Player $player)
 	{
 		if ( ($player->getNuyen() > 300) && ($player->hasKnowledge('places', 'Chicago_Hotel')) )
@@ -41,7 +41,7 @@ final class Chicago extends SR_City
 			return Shadowrun4::getCity('Delaware')->getRespawnLocation($player);
 		}
 	}
-	
+
 	public function onEventWallet(SR_Party $party)
 	{
 		foreach ($party->getMembers() as $member)

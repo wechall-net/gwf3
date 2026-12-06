@@ -12,18 +12,18 @@ $lang = array(
 
 	'pt_helpdesk' => 'Helpdesk ',
 	'pi_helpdesk' => 'Benvenuto all\'helpdesk. Si senta libero di crea nuovi tickets, per poter risolvere l\'errore che ha incontrato.',
-	
+
 	'pt_new_ticket' => 'Helpdesk - Crea un nuovo ticket',
 	'pi_new_ticket' => 'la preghiamo di inviarci quanti più dati possibili relativi all\'errore incontrato. Che cosa stava cercando di fare? Che cosa si aspettava accadesse?', 
 
 	'pt_faq' => 'FAQ (Domande frequenti)',
 	'pi_faq' => 'Visualizza le domande più frequenti che sono state generate dai ticket inviati all\'helpdesk.',
-	
+
 	'ft_new_ticket' => 'Crea un nuovo ticket',
 	'ft_reply' => 'Replica al ticket',
 	'ft_add_faq' => 'Aggiungi una domanda alle FAQ',
 	'ft_edit_faq' => 'Modifica una domanda delle FAQ',
-	
+
 	'btn_reply' => 'Replica',
 	'btn_new_ticket' => 'Nuovo Ticket',
 	'btn_my_tickets' => 'Il mio Tickets',
@@ -46,7 +46,7 @@ $lang = array(
 	'btn_edit_faq' => 'Modifica FAQ',
 	'btn_rem_faq' => 'Rimuovi FAQ',
 	'btn_gen_faq' => 'Genera FAQ',
-	
+
 	'err_token' => 'Il token non corrisponde.',
 	'err_not_open' => 'Il ticket non è aperto.',
 	'err_ticket' => 'Questo ticket è sconosciuto.',
@@ -62,7 +62,7 @@ $lang = array(
 	'err_answer' => 'La risposta deve avere una lunghezza compresa tra %s e %s caratteri.',
 	'err_faq' => 'L\'elemento delle FAQ non è stato trovato.',
 	'err_confirm_delete' => 'La preghiamo di selezionare la casella per la cancellazione per procedere con la cancellazione.',
-	
+
 	'msg_created' => 'Il suo ticket è stato creato.',
 	'msg_assigned' => 'Il Ticket #%s è ora assegnato a %s.',
 	'msg_raised' => 'La priorità è stato alzata di %s.',
@@ -82,7 +82,7 @@ $lang = array(
 	'msg_faq_add' => 'Una nuova domanda è stata aggiunta alle FAQ.',
 	'msg_faq_del' => 'La domanda è stata cancellata alle FAQ.',
 	'msg_faq_edit' => 'La domanda è stata modificata.',
-	
+
 	'th_tid' => '# ',
 	'th_prio' => 'Pri ',
 	'th_creator' => 'Creato da',
@@ -101,19 +101,19 @@ $lang = array(
 	'th_question' => 'Domanda',
 	'th_answer' => 'Risposta',
 	'th_confirm_del' => 'Cancella',
-	
+
 	'info_ticket_faq' => 'Questo utente permette l\'utilizzo del suo ticket nella FAQ.',
 	'info_ticket_nofaq' => 'Questo utente non permette l\'utilizzo del suo ticket nella FAQ.',
 	'info_ticket_infaq' => 'Questo ticket è visualizzato nelle FAQ.',
 	'info_ticket_noinfaq' => 'Questo ticket non è visualizzato nelle FAQ.',
 	'info_msg_faq' => 'Questo messaggio è visualizzato nelle FAQ.',
 	'info_msg_nofaq' => 'Questo messaggio non è visualizzato nelle FAQ.',
-	
+
 	'status_open' => 'Aperto',
 	'status_working' => 'In risoluzione',
 	'status_solved' => 'Chiuso',
 	'status_unsolved' => 'Irrisolvibile',
-	
+
 	### EMails ###
 	'subj_nt' => 'Nuovo ticket #%s su '.GWF_SITENAME,
 	'body_nt' =>
@@ -127,7 +127,7 @@ $lang = array(
 		PHP_EOL.
 		'Puoi richiedere di lavorare su questo ticket immediatamente visitando il link sottostante:'.PHP_EOL.
 		'%s'.PHP_EOL,
-		
+
 	'subj_nmu' => 'Ticket #%s su '.GWF_SITENAME,
 	'body_nmu' =>
 		'Caro %s, '.PHP_EOL.
@@ -157,7 +157,7 @@ $lang = array(
 		PHP_EOL.
 		'La preghiamo di impostare il messaggio come letto visitando il link sottostante:'.PHP_EOL.
 		'%s'.PHP_EOL,
-	
+
 	# monnino fixes
 	'cfg_maxlen_message' => 'Lunghezza massima messaggio',
 	'cfg_maxlen_title' => 'Lunghezza massima titolo',

@@ -8,7 +8,7 @@ $lang = array(
 		'%1$s<br/>'.PHP_EOL.
 		'<br/>'.PHP_EOL.
 		'<p style="color:#e5e5e5">Nützlicher Link: http://asciitable.com</p>'.PHP_EOL,
-		
+
 		'message' => 'Die Loesung lautet: %1$s',
 );
 ?>

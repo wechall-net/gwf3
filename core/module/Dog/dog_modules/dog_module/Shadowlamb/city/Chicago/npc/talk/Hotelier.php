@@ -2,7 +2,7 @@
 final class Chicago_Hotelier extends SR_TalkingNPC
 {
 	public function getName() { return 'The hotelier'; }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$price = 150;
@@ -19,12 +19,12 @@ final class Chicago_Hotelier extends SR_TalkingNPC
 			case 'alchemy': return $this->reply('Do not do illegal things in my rooms, chummers!');
 			case 'invite': return $this->reply('I am not into parties anymore.');
 			case 'malois': return $this->reply('The girl here is asking for that guy ... ya why?');
-				
+
 			case 'hello': 
 			case 'yes':
 			case 'no':
 			case 'negotiation':
-			
+
 			default:
 				return $this->reply("Hello. We offer a room to you for {$price} Nuyen per day and person. We hope you enjoy your stay.");
 		}

@@ -5,7 +5,7 @@ final class Redmond_Goblin extends SR_NPC
 	public function getNPCPlayerName() { return 'Goblin'; }
 	public function canNPCMeet(SR_Party $party) { return true; }
 	public function getNPCMeetPercent(SR_Party $party) { return 60.00; }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -17,7 +17,7 @@ final class Redmond_Goblin extends SR_NPC
 			'nuyen' => rand(10, 40),
 		);
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(

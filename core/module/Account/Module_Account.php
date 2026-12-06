@@ -49,7 +49,7 @@ final class Module_Account extends GWF_Module
 	public function cfgAvatarMaxHeight() { return $this->getModuleVarInt('avatar_max_y', 96); }
 	public function cfgUseAvatar() { return $this->getModuleVarBool('show_avatar', '1'); }
 	public function cfgShowCheckboxes() { return $this->getModuleVarBool('show_checkboxes', '1'); }
-	
+
 	public function onStartup()
 	{
 		if ($user = GWF_Session::getUser())

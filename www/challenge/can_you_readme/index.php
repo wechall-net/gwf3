@@ -36,25 +36,25 @@ require_once("challenge/html_foot.php");
 
 function checkSolution(WC_Challenge $chall)
 {
-	
+
 	if (false === ($correct = GWF_Session::getOrDefault('cyrm_solution')))
 	{
 		return htmlDisplayError($chall->lang('err_no_request'));
 	}
-	
+
 	$timediff = microtime(true) - GWF_Session::get('cyrm_timeout');
 	$taken = sprintf('%.03fs', $timediff);	
 	if ($correct !== ($answer = Common::getGetString('solution', '')))
 	{
 		return htmlDisplayError($chall->lang('err_wrong', array(htmlspecialchars($answer, ENT_QUOTES), $correct, $taken)));
 	}
-	
+
 	$maxtime = 2.5;
 	if ($timediff >= $maxtime)
 	{
 		return htmlDisplayError($chall->lang('err_slow', array($maxtime.'s', $taken)));
 	}
-	
+
 	return htmlDisplayMessage($chall->lang('msg_correct', array($taken)));
 }
 ?>

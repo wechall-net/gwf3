@@ -16,7 +16,7 @@ if (false !== Common::getGet('login'))
 {
 	$username = Common::getGetString('username', '');
 	$password = Common::getGetString('password', '');
-	
+
 	if (preg_match('/statistics|tables|columns|table_constraints|key_column_usage|partitions|schema_privileges|schemata|database|schema\(\)/i', $username.$password))
 	{
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('on_match'));
@@ -31,8 +31,8 @@ if (false !== Common::getGet('login'))
 		$db->setVerbose(false);
 		$db->setLogging(false);
 		$db->setEMailOnError(false);
-		
-		
+
+
 		$query = "SELECT * FROM {$secret['database']}.{$secret['table_name']} WHERE username='$username' AND password='$password'";
 		if (false === ($result = ($db->queryFirst($query, false))))
 		{

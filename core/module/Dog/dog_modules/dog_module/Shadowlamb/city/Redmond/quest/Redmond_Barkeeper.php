@@ -4,24 +4,24 @@ final class Quest_Redmond_Barkeeper extends SR_Quest
 	const NEED_SMALL_BEER = 12;
 	const NEED_LARGE_BEER = 6;
 	const NEED_BOOZE = 3;
-	
+
 	public function getRewardXP() { return 6; }
 	public function getRewardNuyen() { return 550; }
-	
+
 	public function getQuestDescription()
 	{
 		$data = $this->getQuestData();
 		$have_s = isset($data['S']) ? $data['S'] : 0;
 		$have_l = isset($data['L']) ? $data['L'] : 0;
 		$have_b = isset($data['B']) ? $data['B'] : 0;
-		
+
 		return $this->lang('descr', array(
 			$have_s, self::NEED_SMALL_BEER,
 			$have_l, self::NEED_LARGE_BEER,
 			$have_b, self::NEED_BOOZE
 		));
 	}
-	
+
 	public function onQuestSolve(SR_Player $player)
 	{
 		$player->message($this->lang('solve1'));
@@ -30,7 +30,7 @@ final class Quest_Redmond_Barkeeper extends SR_Quest
 // 		$player->message(sprintf('He hands you %s, and you also gained %d XP.', Shadowfunc::displayNuyen(self::REWARD_NY), self::REWARD_XP));
 		return true;
 	}
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$data = $this->getQuestData();

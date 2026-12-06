@@ -16,29 +16,29 @@ abstract class GDO_Database
 	#############
 	const DEBUG = 0; # very verbose log 
 	const DEBUG_PATH = 'db_query';
-	
+
 	protected $queries_writes = 0;
 	protected $queries_opened = 1;
 	protected $queries_closed = 1;
-	
+
 	public function getQueryWriteCount() { return $this->queries_writes; }
 	public function getQueriesOpened() { return $this->queries_opened; }
 	public function getQueriesClosed() { return $this->queries_closed; }
-	
+
 	private $logging = true;
 	public function isLogging() { return $this->logging; }
 	public function setLogging($bool) { $this->logging = $bool; }
-	
+
 	private $email = true;
 	public function setEMailOnError($bool) { $this->email = $bool; }
-	
+
 	private $verbose = GWF_USER_STACKTRACE;
 	public function isVerbose() { return $this->verbose === true; }
 	public function setVerbose($bool) { $this->verbose = $bool; }
-	
+
 	private $die = true;
 	public function setDieOnError($bool) { $this->die = $bool; }
-	
+
 	##############
 	### Timing ###
 	##############
@@ -46,7 +46,7 @@ abstract class GDO_Database
 	protected $query_time = 0.0;
 	public function getQueryCount() { return $this->query_count; }
 	public function getQueryTime() { return $this->query_time; }
-	
+
 	####################
 	### DB_Connector ###
 	####################
@@ -55,19 +55,19 @@ abstract class GDO_Database
 	public abstract function setCharset($charset);
 	public abstract function useDatabase($db);
 	public abstract function setupConnection(); 
-	
+
 	public abstract function transactionStart();
 	public abstract function transactionEnd();
 // 	public abstract function transactionRollback();
-	
+
 	public abstract function queryRead($query);
 	public abstract function queryWrite($query);
 	public abstract function free($result);
-	
+
 	public abstract function fetchRow($result);
 	public abstract function fetchAssoc($result);
 	public abstract function fetchObject($result);
-	
+
 	public abstract function autoIncrement($tablename);
 	public abstract function insertID();
 	public abstract function numRows($result);
@@ -75,7 +75,7 @@ abstract class GDO_Database
 
 	public abstract function escape($s);
 	public abstract function escapeIdentifier($s);
-	
+
 	public abstract function tableExists($tablename);
 	public abstract function truncateTable($tablename);
 	public abstract function dropTable($tablename);
@@ -84,9 +84,9 @@ abstract class GDO_Database
 	public abstract function createColumn($tablename, $columnname, array $define);
 	public abstract function renameTable($old_tablename, $new_tablename);
 	public abstract function changeColumn($tablename, $old_columnname, $new_columnname, array $define);
-	
+
 	public abstract function lock($string, $timeout=30);
-	
+
 	##############
 	### Errors ###
 	##############
@@ -96,7 +96,7 @@ abstract class GDO_Database
 		$query = $html ? htmlspecialchars($query) : $query;
 		return sprintf("GDO Error(%s): %s{$br}%s", $errno, $error, $query);
 	}
-	
+
 	/**
 	 * A database error occurred.
 	 * @param string $query
@@ -107,13 +107,13 @@ abstract class GDO_Database
 	{
 		$message_html = $this->getErrorMessage($query, $errno, $error, true);
 		$message_ajax = $this->getErrorMessage($query, $errno, $error, false);
-		
+
 		# Log the error.
 		if ($this->isLogging() && class_exists('GWF_Log'))
 		{
 			GWF_Log::logCritical($message_ajax);
 		}
-		
+
 		# Output error
 		if (PHP_SAPI === 'cli')
 		{
@@ -135,14 +135,14 @@ abstract class GDO_Database
 		{
 			$this->emailOnError($message_ajax);
 		}
-		
+
 		# Quit
 		if ($this->die)
 		{
 			die(1);
 		}
 	}
-	
+
 	private function emailOnError($message)
 	{
 		if (GWF_DEBUG_EMAIL & 1)
@@ -151,7 +151,7 @@ abstract class GDO_Database
 			GWF_Mail::sendDebugMail(GWF_SITENAME.': Database Error!', GWF_Debug::backtrace($message, false));
 		}
 	}
-	
+
 	###################
 	### Convenience ###
 	###################
@@ -174,7 +174,7 @@ abstract class GDO_Database
 		$this->free($result); 
 		return $row;
 	}
-	
+
 	/**
 	 * STUPID WeChall!
 	 * @deprecated

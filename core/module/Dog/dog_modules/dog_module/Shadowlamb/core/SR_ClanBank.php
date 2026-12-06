@@ -18,7 +18,7 @@ final class SR_ClanBank extends GDO
 			'sr4cb_iamt' => array(GDO::UINT, 1),
 		);
 	}
-	
+
 	public function getClanID() { return $this->getVar('sr4cb_cid'); }
 	public function getIName() { return $this->getVar('sr4cb_iname'); }
 	public function getAmt() { return $this->getVar('sr4cb_iamt'); }
@@ -27,7 +27,7 @@ final class SR_ClanBank extends GDO
 	{
 		return 0 === self::table(__CLASS__)->countRows("sr4cb_cid={$cid}");
 	}
-	
+
 	/**
 	 * Get a clanbank row by clanid and itemname.
 	 * @param int $cid
@@ -50,7 +50,7 @@ final class SR_ClanBank extends GDO
 	public static function push(SR_Clan $clan, $itemname, $amt, $weight)
 	{
 		$cid = $clan->getID();
-		
+
 		if (false !== ($row = self::getByCIDINAME($cid, $itemname)))
 		{
 			if (false === $row->increase('sr4cb_iamt', $amt))
@@ -69,10 +69,10 @@ final class SR_ClanBank extends GDO
 				return false;
 			}
 		}
-		
+
 		return $clan->increase('sr4cl_storage', $weight);
 	}
-	
+
 	/**
 	 * Remove items from the clan bank.
 	 * @param SR_Clan $clan
@@ -97,7 +97,7 @@ final class SR_ClanBank extends GDO
 				return false;
 			}
 		}
-		
+
 		return $clan->increase('sr4cl_storage', -$weight);
 	}
 }

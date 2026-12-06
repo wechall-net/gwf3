@@ -14,7 +14,7 @@ final class GWF_ForumCronjob extends GWF_Cronjob
 		self::fixCounters($module);
 		self::end('Forum');
 	}
-	
+
 	#######################
 	### Auto Moderation ###
 	#######################
@@ -85,29 +85,29 @@ final class GWF_ForumCronjob extends GWF_Cronjob
 //		}
 //		
 //	}
-	
+
 	###########################
 	### Email Subscriptions ###
 	###########################
 	private static function emailSubscription(Module_Forum $module)
 	{
 		self::log('Sending Forum EMail Subscriptions');
-		
+
 		$posts = new GWF_ForumPost(false);
 		$mail = GWF_ForumPost::MAIL_OUT;
 		$moderated = GWF_ForumPost::IN_MODERATION;
 		if (false === ($posts = $posts->selectObjects('*', "post_options&$mail AND (post_options&$moderated=0)"))) {
 			return self::error(GWF_HTML::lang('ERR_DATABASE', __FILE__, __LINE__));
 		}
-		
+
 		if (0 < ($amount = count($posts))) {
 			self::log(sprintf('Found %d new posts...', count($posts)));
 			return self::emailSubscriptionB($module, $posts);
 		}
-		
+
 		return true;
 	}
-	
+
 	private static function emailSubscriptionB(Module_Forum $module, array $posts)
 	{
 		$threaded = self::getThreaded($module, $posts);
@@ -118,16 +118,16 @@ final class GWF_ForumCronjob extends GWF_Cronjob
 			GWF_ForumSubscription::sendSubscription($module, $thread, $posts);
 		}
 	}
-	
+
 	private static function getThreaded(Module_Forum $module, array $posts)
 	{
 		$back = array();
 		foreach ($posts as $post)
 		{
 			$post instanceof GWF_ForumPost;
-			
+
 			$tid = $post->getThreadID();
-			
+
 			if (!(isset($back[$tid])))
 			{
 				if (false === ($t = $post->getThread()))
@@ -137,14 +137,14 @@ final class GWF_ForumCronjob extends GWF_Cronjob
 				}
 				$back[$tid] = array($t, array());
 			}
-			
+
 			$back[$tid][1][] = $post;
-			
+
 			$post->saveOption(GWF_ForumPost::MAIL_OUT, false);
 		}
 		return $back;
 	}
-	
+
 	##################
 	### Counterfix ###
 	##################
@@ -172,7 +172,7 @@ final class GWF_ForumCronjob extends GWF_Cronjob
 		}
 		return true;
 	}
-	
+
 }
 
 ?>

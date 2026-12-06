@@ -9,7 +9,7 @@ final class DOGMOD_ClaimNick extends Dog_Module
 	{
 		Dog_Timer::addTimer(array($this, 'claim'), null, 120);
 	}
-	
+
 	public function claim()
 	{
 		foreach (Dog::getServers() as $server)

@@ -8,12 +8,12 @@ final class Shadowcmd_gmlangfiles extends Shadowcmd
 		{
 			return $bot->reply(Shadowhelp::getHelp($player, 'Shadowcmd_gmlangfiles'));
 		}
-		
+
 		if (false === SR_Install::onCreateLangFiles())
 		{
 			return $bot->reply('An error occurred!');
 		}
-		
+
 		return $bot->reply('Lang files have been recreated. use .langflush to reload.');
 	}
 }

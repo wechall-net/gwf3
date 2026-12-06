@@ -7,11 +7,11 @@ final class Seattle_Renraku extends SR_Entrance
 // 	public function getEnterText(SR_Player $player) {}
 
 	public function getExitLocation() { return 'Renraku_Exit'; }
-	
+
 	public function onEnter(SR_Player $player)
 	{
 		$p = $player->getParty();
-		
+
 		foreach ($p->getMembers() as $member)
 		{
 			$member instanceof SR_Player;
@@ -21,7 +21,7 @@ final class Seattle_Renraku extends SR_Entrance
 				return true;
 			}
 		}
-		
+
 		return parent::onEnter($player);
 	}
 }

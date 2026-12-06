@@ -12,7 +12,7 @@ final class ShadowAI_mul extends SR_AICMD
 		{
 			return NULL;
 		}
-		
+
 		# ARG missing!
 		if (count($args) === 1)
 		{
@@ -26,7 +26,7 @@ final class ShadowAI_mul extends SR_AICMD
 		{
 			return $args[0] * $args[1];
 		}
-		
+
 		# Multiply all the decisions!
 		$decision instanceof SR_AIDecision;
 		$decision->setPreference($decision->getPreference() * $args[1]);

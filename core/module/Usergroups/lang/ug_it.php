@@ -96,8 +96,8 @@ $lang = array(
 		'Per accettare questa richiesta, visiti il link sottostante:'.PHP_EOL.
 		PHP_EOL.
 		'%s',
-		
-		
+
+
 	# V2.01 finish + your groups
 	'cfg_ug_menu' => 'Mostra nel menù',
 	'cfg_ug_submenu' => 'Mostra nel sottomenù',
@@ -110,10 +110,10 @@ $lang = array(
 
 	# V2.02 finish2
 	'btn_groups' => 'Gruppo utente',
-		
+
 	# V2.03 finish3
 	'btn_users' => 'Utenti',
-		
+
 	# v2.04
 	'invite_title' => 'Invito per %s',
 	'invite_message' =>
@@ -123,7 +123,7 @@ $lang = array(
 		'Per unirsi al suo gruppo, può visitare questo link: %s'.PHP_EOL.
 		PHP_EOL.
 		'Se non vuole unirsi al gruppo, può tranquillamente ignorare questo PM, o rifiutare la richiesta visitando questo link: %s',
-		
+
 	# v2.05 (Jinx Edition)
 	'err_not_in_group' => 'L\'utente %s non è in questo gruppo.',
 	'btn_unco' => 'Co-Leader ',
@@ -142,14 +142,14 @@ $lang = array(
 	'th_vis_mem' => 'Mostra sempre membri',
 	'tt_vis_grp' => 'Se questa opzione è attivata, il gruppo sarà sempre visibile nella lista dei gruppi.',
 	'tt_vis_mem' => 'Se questa opzione è attivata, la lista dei membri è sempre accessibile. Nota: può nascondere gli utenti singolarmente.',
-		
+
 	# v2.06 (delete usergroup BAAL)
 	'ft_del_group' => 'Vuole davvero cancellare questo gruppo %s?',
 	'th_del_groupname' => 'Ridigiti il nome del gruppo',
 	'tt_del_groupname' => 'Ridigiti il nome del gruppo per procedere con la cancellazione.',
 	'btn_del_group' => 'Si, voglio cancellare il gruppo %s!',
 	'msg_del_group' => 'Il gruppo utente %s è stato cancellato. %s permessi sono stati revocati.',
-		
+
 	# v2.07 (Adv Search)
 	'btn_adv_search' => 'Ricerca avanzata',
 	'ft_search_adv' => 'Ricerca utenti avanzata',
@@ -165,7 +165,7 @@ $lang = array(
 	'th_haswww' => 'Sito Web',
 	'th_gender' => 'Sesso',
 	'err_minlevel' => 'Il livello minimo specificato è invalido.',
-		
+
 	# v2.08 (Quickjoin)
 	'btn_join' => 'Join',
 );

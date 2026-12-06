@@ -69,7 +69,7 @@ function merge_clear_column(GDO_Database $db_from, GDO_Database $db_to, $classna
 function merge_table(GDO_Database $db_from, GDO_Database $db_to, $classname)
 {
 	GWF_Cronjob::notice(sprintf('Merging table %s', $classname));
-	
+
 	GDO::setCurrentDB($db_from);
 	$fromtable = GDO::table($classname);
 
@@ -115,15 +115,15 @@ function merge_fix_uid_blob(GDO_Database $db_from, GDO_Database $db_to, array &$
 {
 	GDO::setCurrentDB($db_from);
 	$table = GDO::table($classname);
-	
+
 	if (false === ($result = $table->select('*')))
 	{
 		echo GWF_Error::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		return false;
 	}
-	
+
 	$offset = $db_offsets['GWF_User'];
-	
+
 	while (false !== ($row = $table->fetch($result, GDO::ARRAY_O)))
 	{
 		$col = $row->getVar($colname);
@@ -147,13 +147,13 @@ function merge_fix_uname_blob(GDO_Database $db_from, GDO_Database $db_to, array 
 {
 	GDO::setCurrentDB($db_from);
 	$table = GDO::table($classname);
-	
+
 	if (false === ($result = $table->select('*')))
 	{
 		echo GWF_Error::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		return false;
 	}
-	
+
 	while (false !== ($row = $table->fetch($result, GDO::ARRAY_O)))
 	{
 		$col = $row->getVar($colname);

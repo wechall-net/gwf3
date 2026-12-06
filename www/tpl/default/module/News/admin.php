@@ -19,13 +19,13 @@ echo GWF_Table::start();
 foreach ($tVars['news'] as $item)
 {
 	$item instanceof GWF_News;
-	
+
 	$newsid = $item->getID();
 	$trans = $item->getTranslations();
 	$author = $item->displayAuthor();
 	$cat = $item->displayCategory();
 	$date = $item->displayDate();
-	
+
 	foreach ($trans as $langid => $t)
 	{
 		if ($item->isHidden())
@@ -36,7 +36,7 @@ foreach ($tVars['news'] as $item)
 		{
 			$icon = GWF_Button::add($lang_visible, $item->hrefDisable());
 		}
-		
+
 		echo GWF_Table::rowStart();
 		echo GWF_Table::column($date, 'gwf_date');
 		echo GWF_Table::column($author);

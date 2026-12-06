@@ -278,7 +278,7 @@ $lang = array(
 ##########################
 '0000' => 'You did not #start the game yet. Type #start race gender to begin playing.',
 '0001' => 'You need to login to play. Use ".login yourpass" with the bot in private.',
-		
+
 '1002' => 'You need at least level %s to shout.', # level
 '1004' => 'You have no %s quests.', # section
 '1006' => 'You do not meet the requirements: %s.', # statted-list

@@ -12,7 +12,7 @@ final class Register_Activate extends GWF_Method
 			'RewriteRule ^activate/([a-zA-Z0-9]+)$ index.php?mo=Register&me=Activate&token=$1&mail=yes'.PHP_EOL.
 			'RewriteRule ^quick_activate/([a-zA-Z0-9]+)$ index.php?mo=Register&me=Activate&token=$1'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if ('' !== ($token = Common::getGetString('token')))
@@ -20,7 +20,7 @@ final class Register_Activate extends GWF_Method
 			return self::onActivate($this->module, $token, (Common::getGet('mail')!==false));
 		}
 	}
-	
+
 	public static function onActivate(Module_Register $module, $token, $byEmail)
 	{
 		$ua = GDO::table('GWF_UserActivation');
@@ -33,7 +33,7 @@ final class Register_Activate extends GWF_Method
 		{
 			return $module->error('err_ip_timeout');
 		}
-		
+
 		$options = $byEmail === true ? GWF_User::MAIL_APPROVED : 0;
 		$username = $row->getVar('username');
 		$countryid = $row->getVar('countryid');
@@ -59,27 +59,27 @@ final class Register_Activate extends GWF_Method
 			'user_data' => '',
 			'user_credits' => '0.00',
 		));
-		
+
 		if (false === ($user->insert()))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		if (false === ($ua->deleteWhere(sprintf('username=\'%s\'', GDO::escape($username)))))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return self::onActivated($module, $user);
 	}
-	
+
 	private static function onActivated(Module_Register $module, GWF_User $user)
 	{
 		if (false === GWF_Hook::call(GWF_Hook::ACTIVATE, $user, array(true)))
 		{
 			return GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 		}
-		
+
 		if ($module->wantAutoLogin())
 		{
 			if (false === GWF_Session::onLogin($user))

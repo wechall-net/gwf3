@@ -2,9 +2,9 @@
 final class Redmond_Hellplayer extends SR_TalkingNPC
 {
 	const TEMP_WORD = 'Redmond_Helldrinker';
-	
+
 	public function getName() { return $this->langNPC('name'); }
-	
+
 	private function isReallyPissed(SR_Player $player)
 	{
 		$party = $player->getParty();
@@ -17,7 +17,7 @@ final class Redmond_Hellplayer extends SR_TalkingNPC
 // 		$party->message($player, ' pissed of the two pool players in the pub. They attack!');
 		SR_NPC::createEnemyParty('Redmond_ToughGuy','Redmond_ToughGuy')->fight($party, true);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2);
@@ -25,7 +25,7 @@ final class Redmond_Hellplayer extends SR_TalkingNPC
 		$quest = SR_Quest::getQuest($player, 'Redmond_Ueberpunk');
 		$done = $quest->isDone($player);
 		$has = $quest->isInQuest($player);
-		
+
 		switch ($word)
 		{
 			case 'yes':
@@ -40,7 +40,7 @@ final class Redmond_Hellplayer extends SR_TalkingNPC
 				}
 				$player->unsetTemp($t);
 				break;
-				
+
 			case 'no':
 				switch ($player->getTemp($t, 0))
 				{
@@ -58,7 +58,7 @@ final class Redmond_Hellplayer extends SR_TalkingNPC
 				}
 				$player->unsetTemp($t);
 				break;
-			
+
 			case 'punk': case 'punks':
 				switch ($player->getTemp($t, 0))
 				{
@@ -76,12 +76,12 @@ final class Redmond_Hellplayer extends SR_TalkingNPC
 					case 2: $this->isReallyPissed($player); $player->unsetTemp($t); break;
 				}
 				break;
-				
+
 			case 'biker': case 'bikers':
 				$this->rply('bikers');
 // 				$this->reply('Chummer, as you should notice most here are bikers. So what?');
 				break;
-				
+
 			case 'shadowrun':
 				if ($has === true)
 				{
@@ -101,12 +101,12 @@ final class Redmond_Hellplayer extends SR_TalkingNPC
 					$player->setTemp(self::TEMP_WORD, 3);
 				}
 				break;
-				
+
 			case 'pool':
 				$this->rply('pool');
 // 				$this->reply('You`re funney: http://en.wikipedia.org/wiki/Pool_%28cue_sports%29 - Read this, chummer.');
 				break;
-				
+
 			case 'hello': default:
 				if ($has === true)
 				{

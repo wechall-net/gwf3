@@ -9,7 +9,7 @@ final class Shadowcmd_gmq extends Shadowcmd
 			$bot->reply(Shadowhelp::getHelp($player, 'gmq'));
 			return false;
 		}
-		
+
 		$target = Shadowrun4::getPlayerByShortName($args[0]);
 		if ($target === -1)
 		{
@@ -21,13 +21,13 @@ final class Shadowcmd_gmq extends Shadowcmd
 			$player->message('The player is not in memory or unknown.');
 			return false;
 		}
-		
+
 		if (false === $target->isCreated())
 		{
 			$bot->reply(sprintf('The player %s has not started a game yet.', $args[0]));
 			return false;
 		}
-		
+
 		$questname = $args[1];
 		$quests = SR_Quest::getQuests();
 		if (false === array_key_exists($questname,$quests))
@@ -44,7 +44,7 @@ final class Shadowcmd_gmq extends Shadowcmd
 			return false;
 		}
 		$questname = $quest->getQuestName();
-		
+
 		if (count($args) === 2)
 		{
 			$old = $quest->getOptions();
@@ -66,7 +66,7 @@ final class Shadowcmd_gmq extends Shadowcmd
 
 			$quest->saveAmount($new);
 			$bot->reply(sprintf('Set amount of quest %s of %s from %d to %d.', $questname, $target->getUser()->getName(), $old, $new));
-			
+
 			return true;
 		}
 
@@ -87,7 +87,7 @@ final class Shadowcmd_gmq extends Shadowcmd
 				$bot->reply($msg);
 				return true;
 			}
-			
+
 			$new = $args[3];
 
 			if ($new === serialize(false))
@@ -102,7 +102,7 @@ final class Shadowcmd_gmq extends Shadowcmd
 			$quest->saveQuestData($new);
 			$new = $quest->getQuestDataBare();
 			$bot->reply(sprintf('Set data of quest %s of %s from %s to %s.', $questname, $target->getUser()->getName(), $old, $new));
-			
+
 			return true;
 		}
 

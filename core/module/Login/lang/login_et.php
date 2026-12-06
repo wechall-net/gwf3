@@ -3,7 +3,7 @@ $lang = array(
 
 	'pt_login' => 'Logi sisse'.GWF_SITENAME,
 	'title_login' => 'Logi sisse',
-	
+
 	'th_username' => 'Kasutajanimi',
 	'th_password' => 'Salasõna',
 	'th_login' => 'Logi sisse',
@@ -32,7 +32,7 @@ $lang = array(
 	'cfg_try_exceed' => 'selles ajavahemikus',
 
 	'info_no_cookie' => 'Teie brauser ei toeta küpsiseid või ei ole need lubatud '.GWF_SITENAME.', kuid küpsised peavad olema sisselogimiseks lubatud.',
-	
+
 	'th_bind_ip' => 'Piira sessioon sellele IP-le',
 	'tt_bind_ip' => 'Turvameetod, et ära hoida küpsiste vargust.',
 

@@ -25,7 +25,7 @@ final class GWF_Upload
 		}
 		return false;
 	}
-	
+
 	/**
 	 * Get a file from a post request, if successfully submitted. Return the file array from $_FILES on success. The returned array contains: error, size, type, name, tmp_name.
 	 * @param $var is the name of the $_FILES[key]
@@ -265,7 +265,7 @@ final class GWF_Upload
 			echo GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 			return false;
 		}
-	
+
 		# Create new Image
 		if (false === ($resized_img = imagecreatetruecolor($new_width, $new_height))) {
 			echo GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));

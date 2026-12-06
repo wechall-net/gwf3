@@ -18,7 +18,7 @@ final class TrollHQ2_TrollChief extends SR_TalkingNPC
 			'nuyen' => rand(100, 200),
 		);
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -28,7 +28,7 @@ final class TrollHQ2_TrollChief extends SR_TalkingNPC
 			'helmet' => 'SamuraiMask',
 		);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		if ($this->onNPCQuestTalk($player, $word))

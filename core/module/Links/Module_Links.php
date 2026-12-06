@@ -41,7 +41,7 @@ final class Module_Links extends GWF_Module
 	public function cfgWantCheck() { return $this->cfgCheckInterval() > 0; }
 	public function cfgCheckInterval() { return $this->getModuleVar('link_check_int', 0); }
 	public function cfgCheckAmount() { return $this->getModuleVarInt('link_check_amt', 5); }
-	
+
 	public function saveModuleVar($key, $value)
 	{
 		if (false === parent::saveModuleVar($key, $value)) {
@@ -52,9 +52,9 @@ final class Module_Links extends GWF_Module
 			if (false === ($mod_vote = GWF_Module::getModule('Votes'))) {
 				return true;
 			}
-			
+
 			$mod_vote->onInclude();
-			
+
 			$guest_votes = GWF_VoteScore::GUEST_VOTES;
 			switch ($value)
 			{
@@ -75,13 +75,13 @@ final class Module_Links extends GWF_Module
 		}
 		return true;
 	}
-	
+
 	#############
 	### HREFs ###
 	#############
 	public function hrefSearch() { return GWF_WEB_ROOT.'link/search'; }
 	public function hrefOverview() { return GWF_WEB_ROOT.'links/overview'; }
-	
+
 	###############
 	### Startup ###
 	###############
@@ -97,13 +97,13 @@ final class Module_Links extends GWF_Module
 //		}
 //		GWF_TopMenu::addMenu('links', $this->hrefOverview(), $append, $this->isSelected());
 //	}
-	
+
 	public function onAddHooks()
 	{
 		GWF_Hook::add(GWF_Hook::VOTED_SCORE, array(__CLASS__, 'hookVoted'));
 		GWF_Hook::add(GWF_Hook::DELETE_USER, array(__CLASS__, 'hookDeleteUser'));
 	}
-	
+
 
 	public function hookVoted(GWF_User $user, array $args)
 	{
@@ -119,7 +119,7 @@ final class Module_Links extends GWF_Module
 	{
 		return true;
 	}
-	
+
 	/**
 	 * Raw DB Menu Hack, to avoid include.
 	 * @param GWF_User $user
@@ -132,7 +132,7 @@ final class Module_Links extends GWF_Module
 //		}
 //		return sprintf('&nbsp;[%d]', $count);
 //	}
-	
+
 	public function countUnread($user)
 	{
 //		var_dump($this->getUnreadConditions($user));
@@ -152,12 +152,12 @@ final class Module_Links extends GWF_Module
 //		}
 //		return $count;
 	}
-	
+
 	public function getUnreadConditions($user)
 	{
 		return sprintf('(%s) AND (%s)', $this->getPermQuery($user), $this->getUnreadQuery($user));
 	}
-	
+
 	##################
 	### On Request ###
 	##################
@@ -166,7 +166,7 @@ final class Module_Links extends GWF_Module
 		GWF_Module::loadModuleDB('Votes')->onInclude();
 		return parent::execute($methodname);
 	}
-	
+
 	###############
 	### Queries ###
 	###############
@@ -186,7 +186,7 @@ final class Module_Links extends GWF_Module
 			return "link_date>'$cut'";
 		}
 	}
-	
+
 	public function getPermQuery($user)
 	{
 		$mod = 0x02;
@@ -205,7 +205,7 @@ final class Module_Links extends GWF_Module
 			return "((link_score<=$level) AND ((link_gid=0) OR (link_gid=(SELECT ug_groupid FROM $ug WHERE ug_userid=$uid AND ug_groupid=link_gid))) AND (link_options&$private=0 OR link_user=$uid))";
 		}
 	}
-	
+
 	#################
 	### Links API ###
 	#################
@@ -216,7 +216,7 @@ final class Module_Links extends GWF_Module
 		);
 		return $this->templatePHP('_cloud.php', $tVars);
 	}
-	
+
 	public function templateLinks(array $links, $sortURL, $by='', $dir='', $preview=false, $staff=false, $showWhenEmpty=false, $with_votes=true)
 	{
 		if (count($links) === 0 && !$showWhenEmpty) {
@@ -234,7 +234,7 @@ final class Module_Links extends GWF_Module
 		);
 		return $this->templatePHP('_links.php', $tVars);
 	}
-	
+
 	public function templateSearch()
 	{
 		$search = $this->getMethod('Search');

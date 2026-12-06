@@ -15,7 +15,7 @@ final class Dog_SlapStats extends GDO
 			'lss_count' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	public static function increaseStats($userid, $itemid, $scored)
 	{
 		$scored = $scored == 1 ? '1' : '0';

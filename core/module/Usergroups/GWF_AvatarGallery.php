@@ -15,12 +15,12 @@ final class GWF_AvatarGallery extends GDO
 			'ag_version' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	public static function getByID($userid)
 	{
 		return self::table(__CLASS__)->getRow($userid);
 	}
-	
+
 	public static function onViewed(GWF_User $user)
 	{
 		$userid = $user->getID();
@@ -37,19 +37,19 @@ final class GWF_AvatarGallery extends GDO
 			$row->setVar('ag_uid', $user);
 			return true;
 		}
-		
+
 		if ($row->getVar('ag_version') !== $av) {
 			return $row->saveVars(array(
 				'ag_hits' => 1,
 				'ag_version' => $av,
 			));
 		}
-		
+
 		return $row->increase('ag_hits', 1);
 	}
-	
-	
-	
+
+
+
 }
 
 ?>

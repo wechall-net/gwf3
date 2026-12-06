@@ -30,7 +30,7 @@ $uid = GWF_Session::getUserID();
 if (count($tVars['pms']) > 0)
 {
 	echo $tVars['pagemenu'];
-	
+
 	echo sprintf('<form id="gwf_pm_form" method="post" action="%s">', $tVars['form_action']);
 	echo GWF_Table::start();
 // 	echo '<thead><tr><th colspan="5">'.$tVars['folder']->display('pmf_name').'</th></tr></thead>'.PHP_EOL;

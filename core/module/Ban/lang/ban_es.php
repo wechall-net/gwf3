@@ -36,7 +36,7 @@ $lang = array(
 	'info_warning' => 'Has sido advertido!<br/>%s<br/><a href="%s">Clic aquí para marcarlo como leido</a>.',
 	'info_tempban' => 'Has sido vetado hasta %s!<br/>%s',
 	'info_permban' => 'Has sido vetado permanentemente:<br/>%s',
-	
+
 	# Admin Config
 	'cfg_ban_ipp' => 'Registros por página',
 

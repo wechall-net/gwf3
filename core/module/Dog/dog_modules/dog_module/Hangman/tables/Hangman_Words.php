@@ -28,17 +28,17 @@ final class Hangman_Words extends GDO
 			$iso = self::escape($iso);
 			$where = "hangman_iso='{$iso}'";
 		}
-		
+
 		if (false === ($row = self::table(__CLASS__)->selectRandom('hangman_text', $where, 1, NULL, GDO::ARRAY_N)))
 		{
 			return false;
 		}
-		
+
 		if (count($row) === 0)
 		{
 			return false;
 		}
-		
+
 		return $row[0][0];
 	}
 

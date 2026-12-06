@@ -56,7 +56,7 @@ function blightVuln($password)
 	{
 		return false;
 	}
-	
+
 	$db = blightDB();
 	$sessid = GWF_Session::getSession()->getID();
 	$query = "SELECT 1 FROM (SELECT password FROM blight WHERE sessid=$sessid) b WHERE password='$password'";
@@ -129,7 +129,7 @@ function blightAttemp()
 function blightGetHash()
 {
 	blightCountUp(); # 1 attemp
-	
+
 	$db = blightDB();
 	$sessid = GWF_Session::getSession()->getID();
 	$query = "SELECT password FROM blight WHERE sessid=$sessid";

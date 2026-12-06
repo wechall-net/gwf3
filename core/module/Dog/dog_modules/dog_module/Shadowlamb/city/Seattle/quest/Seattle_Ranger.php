@@ -3,9 +3,9 @@ final class Quest_Seattle_Ranger extends SR_Quest
 {
 	public function getRewardXP() { return 40; }
 	public function getRewardItems() { return array('SuperBow_of_attack:10'); }
-	
+
 	public function getNeededAmount() { return 1; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if ($this->getAmount() >= $this->getNeededAmount())
@@ -22,7 +22,7 @@ final class Quest_Seattle_Ranger extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)

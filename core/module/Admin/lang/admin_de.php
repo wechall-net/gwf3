@@ -8,10 +8,10 @@ $lang = array(
 	# Info
 	'install_info' => 'Einige Module benötigen ein Update. Sie können auch <a href="%s">alle Module updaten und installieren</a>.',
 	'info_methods' => 'Prüfe %s Funktionen dieses Moduls...',
-	
+
 	# Select
 	'sel_group' => 'Benutzergruppe wählen',
-	
+
 	# Titles
 	'form_title' => '%s konfigurieren',
 	'ft_setup' => 'Superuser Passwort für das Admin-Modul festlegen',
@@ -130,7 +130,7 @@ $lang = array(
 	'th_group_memberc' => '# ',
 	'th_group_join' => 'Beitritt durch',
 	'th_group_view' => 'Sichtbarkeit',
-	
+
 	# Buttons
 	'btn_install' => 'Installieren',
 	'btn_reinstall' => 'Datenbank Löschen',
@@ -201,7 +201,7 @@ $lang = array(
 	'cfg_hide_web_spiders' => 'Hide Webspider',
 	'cfg_install_webspiders' => 'Install Webspider',
 	'btn_add' => 'Add group',
-	
+
 	#v2.09 (impersonation_alert)
 	'mailt_impersonation' => GWF_SITENAME.': %s hat sich als %s authentifiziert',
 	'mailb_impersonation' =>

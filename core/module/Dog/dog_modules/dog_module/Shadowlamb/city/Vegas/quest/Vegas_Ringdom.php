@@ -9,26 +9,26 @@ final class Quest_Vegas_Ringdom extends SR_QuestMultiItem
 			'Earring' => 3,
 		);
 	}
-	
+
 	public function getRewardXP() { return 9; }
 	public function getRewardNuyen() { return 1800; }
 	public function getQuestDescription() { return $this->lang('descr', array($this->getQuestDescriptionStats())); }
-	
+
 	public function onQuestMIGiven($npc, SR_Player $player)
 	{
 		$npc->reply($this->lang('more'));
 	}
-	
+
 	public function onQuestMISolved($npc, SR_Player $player)
 	{
 		$npc->reply($this->lang('thx'));
 	}
-	
+
 	public function onQuestMIMore($npc, SR_Player $player)
 	{
 		$npc->reply($this->lang('more2'));
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)

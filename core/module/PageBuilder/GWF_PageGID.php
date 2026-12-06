@@ -14,7 +14,7 @@ final class GWF_PageGID extends GDO
 			'pgid_gid' => array(GDO::UINT|GDO::PRIMARY_KEY),
 		);
 	}
-	
+
 	/**
 	 * Update GID table for a page. This function is not sanitized!
 	 * @param GWF_Page $page
@@ -39,7 +39,7 @@ final class GWF_PageGID extends GDO
 		}
 		return true;
 	}
-	
+
 	public static function onDelete(GWF_Page $page)
 	{
 		return self::table(__CLASS__)->deleteWhere('pgid_oid='.$page->getID());

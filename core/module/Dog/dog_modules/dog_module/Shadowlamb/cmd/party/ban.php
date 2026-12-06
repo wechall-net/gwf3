@@ -15,7 +15,7 @@ class Shadowcmd_ban extends Shadowcmd
 // 			$bot->reply(Shadowhelp::getHelp($player, $bool===true?'ban':'unban'));
 			return false;
 		}
-		
+
 		$p = $player->getParty();
 		if (count($args) === 0)
 		{
@@ -33,14 +33,14 @@ class Shadowcmd_ban extends Shadowcmd
 // 			$bot->reply($msg);
 // 			return true;
 		}
-		
+
 		if (false === ($target = Shadowrun4::getPlayerByName($args[0])))
 		{
 			$player->msg('1017');
 // 			$bot->reply('This player is unknown or not in memory.');
 			return false;
 		}
-		
+
 		$args = array($target->getName());
 		$key = $bool === true ? '5067' : '5068';
 		if ($bool === true)

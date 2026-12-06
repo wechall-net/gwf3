@@ -56,7 +56,7 @@ final class WC5Dog_Solution extends GDO
 		$hash = substr(md5(DOG_PASSWORD.md5($pname).DOG_PASSWORD), 2, 16);
 		return sprintf('%s!%s!magic', $pname, $hash);
 	}
-	
+
 	public static function validateSolution4($code)
 	{
 		$code = strtolower($code);
@@ -64,21 +64,21 @@ final class WC5Dog_Solution extends GDO
 		{
 			return -1;
 		}
-		
+
 		$solution = self::getSolution4($playername);
 		if ($code !== $solution)
 		{
 			return 0;
 		}
-		
+
 		$table = GDO::table(__CLASS__);
-		
+
 		$epname = GDO::escape($playername);
 		if (false !== ($row = $table->selectFirst('1', "csl_player='$epname' AND csl_cnum=5")))
 		{
 			return -2;
 		}
-		
+
 		if (false === $table->insertAssoc(array(
 			'csl_player' => $playername,
 			'csl_cnum' => 5,
@@ -87,7 +87,7 @@ final class WC5Dog_Solution extends GDO
 		{
 			return -3;
 		}
-		
+
 		return 1;
 	}
 }

@@ -15,16 +15,16 @@ echo GWF_Table::displayHeaders2($headers);
 foreach ($tVars['modules'] as $module)
 {
 	$module instanceof GWF_Module;
-	
+
 	$owns = $client->ownsModule($module->getVar('module_name'));
 	$icon = $owns ? $icon_old : $icon_new;
-	
+
 	echo GWF_Table::rowStart();
 	echo sprintf('<td>%s</td>', $module->display('module_name'));
 	echo sprintf('<td>%s</td>', $module->getVersion());
 	echo sprintf('<td>%s</td>', Module_Payment::displayPrice($module->getPrice()));
 	echo sprintf('<td>%s</td>', $icon);
-	
+
 	echo GWF_Table::rowEnd();
 }
 echo GWF_Table::end();

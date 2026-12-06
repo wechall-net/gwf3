@@ -6,7 +6,7 @@ final class Shadowcmd_lvlup extends Shadowcmd
 	const KARMA_COST_ATTRIBUTE = 2;
 	const KARMA_COST_KNOWLEDGE = 2;
 	const KARMA_COST_SPELL = 2;
-	
+
 	# Max values
 	const MAX_VAL_SKILL = 36;
 	const MAX_VAL_SKILL_RUNNER = 60;
@@ -16,7 +16,7 @@ final class Shadowcmd_lvlup extends Shadowcmd
 	const MAX_VAL_KNOWLEDGE_RUNNER = 24;
 	const MAX_VAL_ATTRIBUTE = 16;
 	const MAX_VAL_ATTRIBUTE_RUNNER = 20;
-	
+
 	public static function execute(SR_Player $player, array $args)
 	{
 		$p = $player->getParty();
@@ -181,7 +181,7 @@ final class Shadowcmd_lvlup extends Shadowcmd
 		return $player->msg('5061', array($need, $f, $level, $level+1));
 // 		return $bot->reply(sprintf('You used %d karma and leveled up your %s from %d to %d.', $need, $f, $level, $level+1));
 	}
-	
+
 	public static function getKarmaCostFactor($field)
 	{
 		if ($field === 'essence')
@@ -206,41 +206,41 @@ final class Shadowcmd_lvlup extends Shadowcmd
 		}
 		return false;
 	}
-	
+
 	public static function getMaxLevel(SR_Player $player, $field)
 	{
 		$runner = $player->isRunner();
-		
+
 		if ($field === 'essence')
 		{
 			return 6;
 		}
-		
+
 		if (in_array($field, SR_Player::$SKILL))
 		{
 			return $runner ? self::MAX_VAL_SKILL_RUNNER : self::MAX_VAL_SKILL;
 		}
-		
+
 		elseif (in_array($field, SR_Player::$ATTRIBUTE))
 		{
 			return $runner ? self::MAX_VAL_ATTRIBUTE_RUNNER : self::MAX_VAL_ATTRIBUTE;
 		}
-		
+
 		elseif (in_array($field, SR_Player::$KNOWLEDGE))
 		{
 			return $runner ? self::MAX_VAL_KNOWLEDGE_RUNNER : self::MAX_VAL_KNOWLEDGE;
 		}
-		
+
 		elseif (false !== ($spell = SR_Spell::getSpell($field))) {
 			return $runner ? self::MAX_VAL_SPELL_RUNNER : self::MAX_VAL_SPELL;
 		}
-		
+
 		else
 		{
 			return false;
 		}
 	}
-	
+
 	public static function getKarmaCost($field, $level)
 	{
 		$cost = self::getKarmaCostFactor($field);

@@ -24,7 +24,7 @@ final class GWF_AuditLog extends GDO
 			'al_data' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NULL),
 		);
 	}
-	
+
 	public function getID() { return $this->getVar('al_id'); }
 	public function isRoot() { return ($this->getVar('al_eusername') === 'root') || ($this->getVar('al_username') === 'root'); } 
 	public function isScript() { return $this->getVar('al_type') === 'script'; }
@@ -47,7 +47,7 @@ final class GWF_AuditLog extends GDO
 			return json_encode($this->getFileData());
 		}
 	}
-	
+
 	public function getAjaxTimes()
 	{
 		if (false === ($log = $this->getTimesLog()))
@@ -56,7 +56,7 @@ final class GWF_AuditLog extends GDO
 		}
 		return $log->getAjaxScript();
 	}
-	
+
 	/**
 	 * Get the times counterpart.
 	 * @return GWF_AuditLog
@@ -67,7 +67,7 @@ final class GWF_AuditLog extends GDO
 		$rand = GDO::escape($this->getVar('al_rand'));
 		return self::table(__CLASS__)->selectFirstObject('*', "al_time_start={$time} AND al_rand='{$rand}' AND al_type='time'");
 	}
-	
+
 	/**
 	 * Get a log by ID.
 	 * @param int $id

@@ -21,7 +21,7 @@ foreach ($tVars['data'] as $row)
 	$user = $row->getUser();
 	$style = wcStyleForUser($user);
 //	$style = 'background: #'.$color.'!important;';
-	
+
 	echo GWF_Table::rowStart(false, '', '', $style);
 	echo GWF_Table::column($row->displayDate());
 	echo GWF_Table::column($row->displayUsername());
@@ -46,28 +46,28 @@ function wcStyleForUser($user)
 	}
 
 	$user->loadGroups();
-	
+
 	if ($user->isAdmin()) {
 		$color = $swap ? 'FF8' : 'EE7';
 		return "background-color: #$color!important; font-weight: bold;";
 	}
-	
+
 	if ($user->isInGroupName('siteadmin')) {
 		$color = $swap ? '8F8' : '6D6';
 		return "background: #$color!important; font-weight: bold;";
 	}
-	
+
 	if ($user->isInGroupName('moderator')) {
 		$color = $swap ? 'F88' : 'F77';
 		return "background: #$color!important; font-weight: bold;";
 	}
-	
+
 	if ($user->isInGroupName('betatester')) {
 		$color = $swap ? '77F' : '66F';
 		return "background: #$color!important; font-weight: bold; color: #FFF;";
 	}
-	
-	
+
+
 	$color = $swap ? 'AAF' : 'CCF';
 	return "background: #$color!important;";
 }

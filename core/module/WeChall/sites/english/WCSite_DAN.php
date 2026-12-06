@@ -13,18 +13,18 @@ class WCSite_DAN extends WC_Site
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		$onsiterank = intval($stats[1]);
 		$onsitescore = intval($stats[2]);
 		$maxscore = intval($stats[3]);
 		$challcount = $maxscore;
 		$usercount = intval($stats[4]);
-		
+
 		if ($onsiterank === 0 || $challcount === 0 || $usercount === 0)
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		return array($onsitescore, $onsiterank, $onsitescore, $maxscore, $usercount, $challcount);
 	}
 }

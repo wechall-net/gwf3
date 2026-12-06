@@ -20,7 +20,7 @@ final class Shadowcmd_gms extends Shadowcmd
 			$bot->reply('The player '.$args[0].' is not in memory.');
 			return false;
 		}
-		
+
 		$player->message(Shadowfunc::getStatus($npc, '5301'));
 		$player->message(Shadowfunc::getEquipment($npc, '5303'));
 		$player->message(Shadowfunc::getAttributes($npc, '5304'));

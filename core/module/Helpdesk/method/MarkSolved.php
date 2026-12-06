@@ -6,18 +6,18 @@ final class Helpdesk_MarkSolved extends GWF_Method
 		if (false === ($ticket = GWF_HelpdeskTicket::getByID(Common::getGetString('ticket')))) {
 			return $this->module->error('err_ticket');
 		}
-		
+
 		if (false === ($message = GWF_HelpdeskMsg::getByID(Common::getGetString('message')))) {
 			return $this->module->error('err_tmsg');
 		}
-		
+
 		if ($message->getHashcode() !== Common::getGetString('token')) {
 			return $this->module->error('err_token');
 		}
-		
+
 		return $this->onMarkSolved($ticket, $message);
 	}
-	
+
 	public function onMarkSolved(GWF_HelpdeskTicket $ticket, GWF_HelpdeskMsg $message)
 	{
 		if (false === $ticket->saveVars(array(

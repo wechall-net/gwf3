@@ -60,7 +60,7 @@ class WCSite_RZT extends WC_Site
 		$maxscore = intval($stats['maxscore']);
 
 		$usercount = intval($stats['totalplayers']);
-		
+
 		$challcount = intval($stats['totalchallenges']);
 
 		if ($onsitescore < 0 or $onsitescore > $maxscore or $usercount === 0 or $challssolved < 0 or $challssolved > $challcount)

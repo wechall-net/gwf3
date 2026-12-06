@@ -42,7 +42,7 @@ if (false !== ($user = unserialize(Common::getCookie('serial_user', ''))))
 {
 	# Show welcome screen
 	echo GWF_HTML::message('Serial Challenger', $chall->lang('msg_wb', array(htmlspecialchars($user->getUsername()), $user->getPassword(), $user->getUserlevel())));
-	
+
 	# Show logout form
 	echo $form_logout->serial_formz()->templateY($chall->lang('ft_logout'));
 }

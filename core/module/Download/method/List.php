@@ -21,29 +21,29 @@ final class Download_List extends GWF_Method
 //		if ((false === ($user = GWF_Session::getUser())) && (!$this->module->cfgAnonDown())) {
 //			return GWF_HTML::err('ERR_NO_PERMISSION');
 //		}
-		
+
 		if (false !== ($mod_pay = GWF_Module::getModule('Payment'))) {
 			$mod_pay->onInclude();
 		}
-		
+
 		return $this->templateList($user);
 	}
-	
+
 	private function templateList($user)
 	{
 		$dl = GDO::table('GWF_Download');
 		$permquery = GWF_Download::getPermissionQueryList($user);
-		
+
 		$ipp = $this->module->cfgIPP();
 		$nItems = $dl->countRows($permquery);
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(intval(Common::getGet('page', 1)), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		
+
 		$by = Common::getGet('by', 'dl_id');
 		$dir = Common::getGet('dir', 'ASC');
 		$orderby = $dl->getMultiOrderby($by, $dir);
-		
+
 		$tVars = array(
 			'href_add' => $this->module->hrefAdd(),
 			'may_upload' => $this->module->mayUpload($user),

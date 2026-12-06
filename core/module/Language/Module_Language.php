@@ -12,7 +12,7 @@ final class Module_Language extends GWF_Module
 		require_once 'InstallLanguages.php';
 		return InstallLanguages::onInstall($this, $dropTable);
 	}
-	
+
 	public function setLanguage($iso)
 	{
 		if (false === ($lang = GWF_Language::getByISO($iso))) {
@@ -21,7 +21,7 @@ final class Module_Language extends GWF_Module
 		GWF_Language::setCurrentLanguage($lang);
 		return true;
 	}
-	
+
 	public function getSwitchLangSelect()
 	{
 		$langs = GWF_Language::getSupportedLanguages();

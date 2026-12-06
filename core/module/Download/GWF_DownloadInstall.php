@@ -22,7 +22,7 @@ final class GWF_DownloadInstall
 			self::dropVotes($module, $dropTable).
 			self::installDlDirs($module, $dropTable);
 	}
-	
+
 	private static function dropVotes($module, $dropTable)
 	{
 		if ($dropTable)
@@ -34,11 +34,11 @@ final class GWF_DownloadInstall
 		}
 		return '';
 	}
-	
+
 	private static function installDlDirs($module, $dropTable)
 	{
 		$dir = 'dbimg/dl';
-		
+
 		if (is_dir($dir))
 		{
 			if (false === GWF_HTAccess::protect($dir))
@@ -50,7 +50,7 @@ final class GWF_DownloadInstall
 				return '';
 			}
 		}
-		
+
 		if (false === mkdir($dir) || false === chmod($dir, GWF_CHMOD))
 		{
 			return GWF_HTML::err('ERR_WRITE_FILE', array( $dir));
@@ -60,7 +60,7 @@ final class GWF_DownloadInstall
 		{
 			return GWF_HTML::err('ERR_WRITE_FILE', array( $dir.'/.htaccess'));
 		}
-		
+
 		return '';
 	}
 }

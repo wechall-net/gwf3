@@ -15,13 +15,13 @@ final class WeChall_SiteMasters extends GWF_Method
 			'RewriteRule ^old_site_masters/by/page-(\d+)$ index.php?mo=WeChall&me=SiteMasters&page=$1&old=1'.PHP_EOL.
 			'RewriteRule ^old_site_masters/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=SiteMasters&by=$1&dir=$2&page=$3&old=1'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteDescr.php';
 		return $this->masterTable(Common::getGet('old')==='1');
 	}
-	
+
 	public function masterTable($old)
 	{
 		$masters = GDO::table('WC_SiteMaster');

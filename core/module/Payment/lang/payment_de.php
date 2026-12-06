@@ -31,7 +31,7 @@ $lang = array(
 	# Messages
 	'msg_paid' => 'Thank you for your purchase. Your order has been executed successfully.',
 	'msg_executed' => 'The order has been executed manually.',
-	
+
 	# Buttons
 	'btn_show_cart' => 'Go to your Shopping Cart',
 	'btn_add_to_cart' => 'Add to Shopping Cart',

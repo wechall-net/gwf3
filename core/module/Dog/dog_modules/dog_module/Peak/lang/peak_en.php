@@ -5,7 +5,7 @@ $lang = array(
 	'peakshow_0' => 'The peakshow is disabled',
 	'peakshow_1' => 'The peakshow is enabled',
 	'best_peak' => 'The most populated channel ever was %s on %s with %d users on %s, %s ago.',
-		
+
 	'help_peak' => 'Show the highest usercount in this channel ever. Enable announcements with ".confc Peak peakshow 1".',
 	'help_peakmaster' => 'Show the channel with the highest usercount ever.',
 );

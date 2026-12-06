@@ -9,7 +9,7 @@ class WCSite_PHM extends WC_Site
 	{
 		$result = str_replace("\xEF\xBB\xBF", '', $result); # BOM
 		$result = trim($result);
-		
+
 		$stats = explode(":", $result);
 		if (count($stats) !== 7)
 		{
@@ -25,14 +25,14 @@ class WCSite_PHM extends WC_Site
 		$challssolved = intval($stats[$i++]);
 		$challcount = intval($stats[$i++]);
 		$usercount = intval($stats[$i++]);
-		
+
 		if ($maxscore === 0 || $challcount === 0 || $usercount === 0)
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		return array($onsitescore, $rank, $challssolved, $maxscore, $usercount, $challcount);
 	}
-	
+
 }
 ?>

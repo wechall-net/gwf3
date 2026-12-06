@@ -55,7 +55,7 @@ $lang = array(
 		PHP_EOL.
 		'Regards,'.PHP_EOL.
 		'The '.GWF_SITENAME.' script',
-		
+
 	# Notice #
 	'subj_cmt' => GWF_SITENAME.': New comment',
 	'body_cmt' =>
@@ -72,7 +72,7 @@ $lang = array(
 		PHP_EOL.
 		'Regards,'.PHP_EOL.
 		'The '.GWF_SITENAME.' script',
-		
+
 	#monnino fixes
 	'cfg_guest_captcha' => 'Captcha for Guests?',
 	'cfg_member_captcha' => 'Captcha for Members?',

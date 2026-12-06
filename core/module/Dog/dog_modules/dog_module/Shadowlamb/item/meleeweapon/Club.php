@@ -15,6 +15,6 @@ final class Item_Club extends SR_MeleeWeapon
 			'max_dmg' => 6.5,
 		);
 	}
-	
+
 }
 ?>

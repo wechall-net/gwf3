@@ -3,7 +3,7 @@ final class Delaware_Hotelier extends SR_TalkingNPC
 {
 	public function getName() { return $this->langNPC('name'); }
 // 	public function getName() { return 'The hotelier'; }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$price = 80;

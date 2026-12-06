@@ -8,7 +8,7 @@ final class Usergroups_Search extends GWF_Method
 		}
 		return $this->templateUsers();
 	}
-	
+
 	private function getFormQuick()
 	{
 		$data = array(
@@ -17,7 +17,7 @@ final class Usergroups_Search extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function templateUsers($term='')
 	{
 		$ipp = $this->module->cfgIPP();
@@ -26,7 +26,7 @@ final class Usergroups_Search extends GWF_Method
 		$by = Common::getGet('by', '');
 		$dir = Common::getGet('dir', '');
 		$orderby = $usertable->getMultiOrderby($by, $dir);
-		
+
 		if ($term === '')
 		{
 			$users = array();
@@ -44,7 +44,7 @@ final class Usergroups_Search extends GWF_Method
 			$from = GWF_PageMenu::getFrom($page, $ipp);
 			$users = $usertable->selectObjects('*', $conditions, $orderby, $ipp, $from);
 		}
-		
+
 		$href_pagemenu = GWF_WEB_ROOT.'index.php?mo=Usergroups&me=Search&term='.urlencode($term).'&by='.urlencode($by).'&dir='.urlencode($dir).'&page=%PAGE%';
 		$tVars = array(
 			'form' => $form->templateX(false, false),#$this->module->lang('ft_search_quick')),

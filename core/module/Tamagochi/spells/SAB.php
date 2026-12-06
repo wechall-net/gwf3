@@ -6,7 +6,7 @@
 class SAB extends TGC_Spell
 {
 	public function getCodename() { return 'Cockroach'; }
-	
+
 	public function getMinPower() { return 2; }
 
 	public function canTargetSelf() { return true; }

@@ -35,7 +35,7 @@ final class GWF_Callback
 			return $unknown_is_true;
 		}
 	}
-	
+
 	/**
 	 * return human readable callback name.
 	 * @param mixed $callback

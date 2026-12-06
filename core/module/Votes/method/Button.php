@@ -9,16 +9,16 @@ final class Votes_Button extends GWF_Method
 	{
 		return 'RewriteRule ^votes/button/([0-9]+)/([0-9]+)/of/([0-9]+)\.(gif|jpg|png)$ index.php?mo=Votes&me=Button&size=$1&num=$2&of=$3&ext=$4&no_session=true'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		GWF3::setConfig('store_last_url', false);
-		
+
 		if (false !== ($error = $this->sanitize()))
 		{
 			return $error;
 		}
-		
+
 		return $this->imageButton();
 	}
 
@@ -34,7 +34,7 @@ final class Votes_Button extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function imageButton()
 	{
 		$cs = $this->size;
@@ -49,7 +49,7 @@ final class Votes_Button extends GWF_Method
 		$white = imagecolorallocate($image, 0xff, 0xff, 0xff);
 		imagefilledellipse($image, $cx, $cy, $cs, $cs, $white);
 		imagefilledellipse($image, $cx, $cy, $cs-1, $cs-1, $color);
-		
+
 		header('Content-Type: image/'.$this->ext);
 		switch ($this->ext)
 		{
@@ -61,7 +61,7 @@ final class Votes_Button extends GWF_Method
 		imagedestroy($image);
 		die(0);
 	}
-	
+
 	private function getColor($image, $mincolor=0xffff0000, $maxcolor=0xff00ff00)
 	{
 		return GWF_Color::interpolateBound($image, 1, $this->of, $this->num, $mincolor, $maxcolor); #, $max, $value)

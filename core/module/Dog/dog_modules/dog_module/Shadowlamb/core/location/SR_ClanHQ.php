@@ -6,31 +6,31 @@
 abstract class SR_ClanHQ extends SR_Location
 {
 	public function getAbstractClassName() { return __CLASS__; }
-	
+
 	const CONFIRM_PHRASE = 'IAMSURE';
 
 	const COST_SLOGAN = 200;
-	
+
 	const LVL_CREATE = 10;
 	const COST_CREATE = 10000;
-	
+
 	const ADD_WEALTH = 10000;
 	const COST_WEALTH = 500;
-	
+
 	const ADD_MEMBERS = 1;
 	const COST_MEMBERS = 1000;
-	
+
 	const ADD_STORAGE = 1000;
 	const COST_STORAGE = 500;
-	
+
 	const COST_PUSHY = 40;
 	const COST_POPY = 80;
-	
+
 	const COST_PUSHI = 10;
 	const COST_POPI = 30;
-	
+
 	public function getFoundPercentage() { return 65.0; }
-	
+
 	public function getFoundText(SR_Player $player) { return $player->lang('stub_found_clanhq'); }
 	public function getEnterText(SR_Player $player) { return $player->lang('stub_enter_clanhq'); }
 	public function getHelpText(SR_Player $player) { return $player->lang('hlp_clan_enter'); }
@@ -48,7 +48,7 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message(sprintf('You are not in a clan.'));
 			return false;
 		}
-		
+
 		if ($clan->getMembercount() === 1)
 		{
 			if (!$clan->isStorageEmpty())
@@ -64,18 +64,18 @@ abstract class SR_ClanHQ extends SR_Location
 				return false;
 			}
 		}
-		
+
 		if (false === $clan->kick($player))
 		{
 			$player->message('DB ERROR 1');
 			return false;
 		}
-		
+
 		$player->msg('5165', array($clan->getName()));
 // 		$player->message(sprintf('You have left the "%s" clan.', $clan->getName()));
 		return true;
 	}
-	
+
 	public function on_request(SR_Player $player, array $args)
 	{
 		if (false !== ($clan = SR_Clan::getByPlayer($player)))
@@ -84,13 +84,13 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message(sprintf('You are already in the clan "%s".', $clan->getName()));
 			return false;
 		}
-		
+
 		if (count($args) === 0)
 		{
 			$player->message(Shadowhelp::getHelp($player, 'clan_request'));
 			return false;
 		}
-		
+
 		if (
 			(false === ($clan = SR_Clan::getByName($args[0])))
 			&& (false === ($clan = SR_Clan::getByPName($args[0])))
@@ -100,7 +100,7 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message('This clan or player is unknown.');
 			return false;
 		}
-		
+
 		if ($clan->isAbandoned())
 		{
 			$player->msg('1195');
@@ -113,7 +113,7 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message(sprintf('This clan has reached it\'s member limit of %d.', $clan->getMaxMembercount()));
 			return false;
 		}
-		
+
 		if ($clan->isModerated())
 		{
 			if (SR_ClanRequests::hasOpenRequests($player))
@@ -138,7 +138,7 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message("You don't have a clan, chummer!");
 			return false;
 		}
-		
+
 		# Show requests
 		if (count($args) === 0)
 		{
@@ -148,7 +148,7 @@ abstract class SR_ClanHQ extends SR_Location
 		{
 			return $this->showRequests($player, $clan, (int)$args[0]);
 		}
-		
+
 		$leader = $clan->getLeader();
 		if ($leader->getID() !== $player->getID())
 		{
@@ -156,7 +156,7 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message("You don't lead this clan, chummer!");
 			return false;
 		}
-		
+
 		# Accept
 		if (false === ($joiner = SR_ClanRequests::getRequest($player, $clan, $args[0])))
 		{
@@ -164,28 +164,28 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message(sprintf('%s did not request to join your clan.', $args[0]));
 			return false;
 		}
-		
+
 		if ($clan->isFullMembers())
 		{
 			$player->msg('1126', array($clan->getMaxMembercount()));
 // 			$player->message(sprintf("Your clan has reached it's limit of %s members. You can purchase more slots via the #manage function.", $clan->getMaxMembercount()));
 			return false;
 		}
-		
+
 		if (false === $clan->join($joiner))
 		{
 			$player->message('DB ERROR 4');
 			return false;
 		}
-		
+
 		SR_ClanRequests::clearRequests($joiner);
-		
+
 		$joiner->msg('5166', array($leader->displayName(), $clan->getName()));
 // 		$joiner->message(sprintf('%s has accepted your join request for the %s clan.', $leader->displayName(), $clan->getName()));
-		
+
 		return true;
 	}
-	
+
 	private function showRequests(SR_Player $player, SR_Clan $clan, $page=1)
 	{
 		$ipp = 10;
@@ -194,7 +194,7 @@ abstract class SR_ClanHQ extends SR_Location
 		$nItems = $table->countRows("sr4cr_cid={$cid}");
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		
+
 		$page = (int)$page;
 		if ( ($page < 1) || ($page > $nPages) )
 		{
@@ -202,26 +202,26 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message('This page is empty.');
 			return false;
 		}
-		
+
 		if (false === ($result = $table->selectAll('sr4cr_pname', "sr4cr_cid={$cid}", '', NULL, $ipp, $from, GDO::ARRAY_N)))
 		{
 			$player->message('DB ERROR 1');
 			return false;
 		}
-		
+
 		$message = '';
-		
+
 		foreach ($result as $row)
 		{
 			$message .= ', '.$row[0];
 		}
-		
+
 		$player->msg('5167', array($page, $nPages, substr($message, 2)));
 // 		$player->message(sprintf('Clan join requests page %d/%d: %s.', $page, $nPages, substr($message, 2)));
-		
+
 		return true;
 	}
-	
+
 	public function on_create(SR_Player $player, array $args)
 	{
 		if (false !== ($clan = SR_Clan::getByPlayer($player)))
@@ -230,27 +230,27 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message(sprintf('You are already in the "%s" clan, chummer.', $clan->getName()));
 			return false;
 		}
-		
+
 // 		printf('PID: %s', $player->getID());
-		
+
 // 		return true;
-		
+
 		$dcost = Shadowfunc::displayNuyen(self::COST_CREATE);
-		
+
 		if ($player->getBase('level') < self::LVL_CREATE)
 		{
 			$player->msg('1127', array(self::LVL_CREATE));
 // 			$player->message(sprintf('You do not have the minimum level of %s to create a clan.', self::LVL_CREATE));
 			return false;
 		}
-		
+
 		if (false === $player->hasNuyen(self::COST_CREATE))
 		{
 			$player->msg('1063', array($dcost, $player->displayNuyen()));
 // 			$player->message(sprintf('It cost %s to create a clan, but you only got %s.', $dcost, $player->displayNuyen()));
 			return false;
 		}
-		
+
 		$name = implode(' ', $args);
 		if (strlen($name) > SR_Clan::MAX_NAME_LEN)
 		{
@@ -271,19 +271,19 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message('A clan with this name already exists.');
 			return false;
 		}
-		
+
 		if (false === ($clan = SR_Clan::create($player, $name)))
 		{
 			$player->message('DB ERROR 5');
 			return false;
 		}
-		
+
 		if (false === $player->giveNuyen(-self::COST_CREATE))
 		{
 			$player->message('DB ERROR 6');
 			return false;
 		}
-		
+
 		$player->msg('5168', array($clan->getName()));
 // 		$player->message(sprintf('Congratulations. You formed a new clan named "%s".', $clan->getName()));
 		return true;
@@ -297,13 +297,13 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message("You don't have a clan, chummer!");
 			return false;
 		}
-		
+
 		if (count($args) === 0)
 		{
 			$player->message(Shadowhelp::getHelp($player, 'clan_manage'));
 			return false;
 		}
-		
+
 		switch ($args[0])
 		{
 			case 'buywealth': return $this->onBuyWealth($player, $clan, $args);
@@ -315,7 +315,7 @@ abstract class SR_ClanHQ extends SR_Location
 				return false;
 		}
 	}
-	
+
 	private function onSetSlogan(SR_Player $player, SR_Clan $clan, array $args)
 	{
 		if ($clan->getLeaderID() != $player->getID())
@@ -324,43 +324,43 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message("You don't lead this clan, chummer!");
 			return false;
 		}
-		
+
 		array_shift($args);
 		$slogan = implode(' ', $args);
-		
+
 		$cost = self::COST_SLOGAN;
 		$dcost = Shadowfunc::displayNuyen($cost);
-		
+
 		if (false === $player->hasNuyen($cost))
 		{
 			$player->msg('1063', array($dcost, $player->displayNuyen()));
 // 			$player->message(sprintf('It cost %s to set a slogan for your clan, but you only have %s.', $dcost, $player->displayNuyen()));
 			return false;
 		}
-		
+
 		if (strlen($slogan) > 196)
 		{
 			$player->msg('1130', array(196));
 // 			$player->message(sprintf('Your slogan exceeds the maxlength of %s characters.', 196));
 			return false;
 		}
-		
+
 		if (false === $clan->saveVar('sr4cl_slogan', $slogan))
 		{
 			$player->message('DB ERROR 6');
 			return false;
 		}
-		
+
 		$player->msg('5169', array($dcost));
 // 		$player->message(sprintf('You paid the fee of %s and set a new slogan for your clan.', $dcost));
 		return true;
 	}
-	
+
 	private function onBuyWealth(SR_Player $player, SR_Clan $clan, array $args)
 	{
 		$dadd = Shadowfunc::displayNuyen(self::ADD_WEALTH);
 		$dcost = Shadowfunc::displayNuyen(self::COST_WEALTH);
-		
+
 		if ( (count($args) !== 2) || ($args[1] !== self::CONFIRM_PHRASE) )
 		{
 			return $player->msg('5170', array($clan->displayMaxNuyen(), $dadd, $dcost, self::CONFIRM_PHRASE));
@@ -370,14 +370,14 @@ abstract class SR_ClanHQ extends SR_Location
 // 			));
 // 			return true;
 		}
-		
+
 		if ($clan->isMaxWealth())
 		{
 			$player->msg('5171', array($clan->displayNuyen(), $clan->displayMaxNuyen()));
 // 			$player->message(sprintf('Your clan has already reached the maximum of %s/%s.', $clan->displayNuyen(), $clan->displayMaxNuyen()));
 			return false;
 		}
-		
+
 		if (false === $player->hasNuyen(self::COST_WEALTH))
 		{
 			$player->msg('1063', array($dcost, $player->displayNuyen()));
@@ -386,26 +386,26 @@ abstract class SR_ClanHQ extends SR_Location
 // 			));
 			return false;
 		}
-		
+
 		if (false === $player->giveNuyen(-self::COST_WEALTH))
 		{
 			$player->message('DB ERROR 2');
 			return false;
 		}
-		
+
 		if (false === $clan->addWealth(self::ADD_WEALTH))
 		{
 			$player->message('DB ERROR 2');
 			return false;
 		}
-		
+
 		$player->msg('5172', array($dcost, $clan->displayNuyen(), $clan->displayMaxNuyen()));
-		
+
 // 		$player->message(sprintf(
 // 			'You paid %s and your clan now has a max wealth of %s/%s.',
 // 			$dcost, $clan->displayNuyen(), $clan->displayMaxNuyen()
 // 		));
-		
+
 		return SR_ClanHistory::onAddWealth($clan, $player);
 	}
 
@@ -413,7 +413,7 @@ abstract class SR_ClanHQ extends SR_Location
 	{
 		$dadd = Shadowfunc::displayWeight(self::ADD_STORAGE);
 		$dcost = Shadowfunc::displayNuyen(self::COST_STORAGE);
-		
+
 		if ( (count($args) !== 2) || ($args[1] !== self::CONFIRM_PHRASE) )
 		{
 			return $player->msg('5170', array($clan->displayMaxStorage(), $dadd, $dcost, self::CONFIRM_PHRASE));
@@ -423,14 +423,14 @@ abstract class SR_ClanHQ extends SR_Location
 // 			));
 // 			return true;
 		}
-		
+
 		if ($clan->getMaxStorage() >= SR_Clan::MAX_STORAGE)
 		{
 			$player->msg('5171', array($clan->displayNuyen(), $clan->displayMaxNuyen()));
 // 			$player->message(sprintf('Your clan has already reached the maximum of %s/%s storage.', $clan->displayStorage(), $clan->displayMaxStorage()));
 			return false;
 		}
-		
+
 		if (false === $player->hasNuyen(self::COST_STORAGE))
 		{
 			$player->msg('1063', array($dcost, $player->displayNuyen()));
@@ -439,26 +439,26 @@ abstract class SR_ClanHQ extends SR_Location
 // 			));
 			return false;
 		}
-		
+
 		if (false === $player->giveNuyen(-self::COST_STORAGE))
 		{
 			$player->message('DB ERROR 2');
 			return false;
 		}
-		
+
 		if (false === $clan->addStorage(self::ADD_STORAGE))
 		{
 			$player->message('DB ERROR 2');
 			return false;
 		}
-		
+
 		$player->msg('5172', array($dcost, $clan->displayStorage(), $clan->displayMaxStorage()));
-		
+
 // 		$player->message(sprintf(
 // 			'You paid %s and your clan has now a max storage of %s/%s.',
 // 			$dcost, $clan->displayStorage(), $clan->displayMaxStorage()
 // 		));
-		
+
 		return SR_ClanHistory::onAddStorage($clan, $player);
 	}
 
@@ -466,7 +466,7 @@ abstract class SR_ClanHQ extends SR_Location
 	{
 		$dadd = self::ADD_MEMBERS;
 		$dcost = Shadowfunc::displayNuyen(self::COST_MEMBERS);
-		
+
 		if ( (count($args) !== 2) || ($args[1] !== self::CONFIRM_PHRASE) )
 		{
 			return $player->msg('5170', array($clan->displayMaxMembercount(), $dadd, $dcost, self::CONFIRM_PHRASE));
@@ -476,14 +476,14 @@ abstract class SR_ClanHQ extends SR_Location
 // 			));
 			return true;
 		}
-		
+
 		if ($clan->getMaxMembercount() >= SR_Clan::MAX_MEMBERCOUNT)
 		{
 			$player->msg('5171', array($clan->getMembercount(), $clan->displayMaxMembercount()));
 // 			$player->message(sprintf('Your clan has already reached the maximum of %s/%s storage.', $clan->displayStorage(), $clan->displayMaxStorage()));
 			return false;
 		}
-		
+
 		if (false === $player->hasNuyen(self::COST_MEMBERS))
 		{
 			$player->msg('1063', array($dcost, $player->displayNuyen()));
@@ -492,25 +492,25 @@ abstract class SR_ClanHQ extends SR_Location
 // 			));
 			return false;
 		}
-		
+
 		if (false === $player->giveNuyen(-self::COST_MEMBERS))
 		{
 			$player->message('DB ERROR 2');
 			return false;
 		}
-		
+
 		if (false === $clan->addMembercount(self::ADD_MEMBERS))
 		{
 			$player->message('DB ERROR 2');
 			return false;
 		}
-		
+
 		$player->msg('5172', array($dcost, $clan->getMembercount(), $clan->displayMaxMembercount()));
 // 		$player->message(sprintf(
 // 			'You paid %s and your clan has now of %s/%s members.',
 // 			$dcost, $clan->getMembercount(), $clan->getMaxMembercount()
 // 		));
-		
+
 		return SR_ClanHistory::onAddMembers($clan, $player);
 	}
 
@@ -522,13 +522,13 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message('You are not in a clan.');
 			return false;
 		}
-		
+
 		if (count($args) !== 1)
 		{
 			$player->message(Shadowhelp::getHelp($player, 'clan_pushy'));
 			return false;
 		}
-		
+
 		$amt = (int)$args[0];
 		if ($amt <= 0)
 		{
@@ -536,7 +536,7 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message('Please push a positive amount of nuyen.');
 			return false;
 		}
-		
+
 		$damt = Shadowfunc::displayNuyen($amt);
 		$dfee = Shadowfunc::displayNuyen(self::COST_PUSHY);
 		$totalneed = $amt + self::COST_PUSHY;
@@ -548,19 +548,19 @@ abstract class SR_ClanHQ extends SR_Location
 // 			));
 			return false;
 		}
-		
+
 		$max = $clan->getMaxNuyen();
 		$have = $clan->getNuyen();
 		$can = $max-$have;
-		
+
 		if ($can === 0)
 		{
 			$player->msg('5171', array($clan->displayNuyen(), $clan->displayMaxNuyen()));
 // 			$player->message(sprintf('Your clan already holds the maximum of %s/%s.', $clan->displayNuyen(), $clan->displayMaxNuyen()));
 			return false;
 		}
-		
-		
+
+
 		$amt = min($can, $amt);
 		$totalneed = $amt + self::COST_PUSHY;
 		if (false === $clan->increase('sr4cl_money', $amt))
@@ -568,18 +568,18 @@ abstract class SR_ClanHQ extends SR_Location
 			$player->message('DB ERROR 7');
 			return false;
 		}
-		
+
 		if (false === $player->giveNuyen(-$totalneed))
 		{
 			$player->message('DB ERROR 8');
 			return false;
 		}
-		
+
 		$player->msg('5173', array($dfee, Shadowfunc::displayNuyen($amt), $clan->displayNuyen(), $clan->displayMaxNuyen()));
 // 		$player->message(sprintf('You pay the fee of %s and push %s to the clan bank, which now holds %s/%s.',
 // 			$dfee, Shadowfunc::displayNuyen($amt), $clan->displayNuyen(), $clan->displayMaxNuyen()
 // 		));
-		
+
 		return SR_ClanHistory::onPushy($clan, $player, $amt);
 	}
 
@@ -606,9 +606,9 @@ abstract class SR_ClanHQ extends SR_Location
 		$damt = Shadowfunc::displayNuyen($amt);
 		$dfee = Shadowfunc::displayNuyen(self::COST_POPY);
 		$totalneed = $amt + self::COST_POPY;
-		
+
 		$have = $clan->getNuyen();
-		
+
 		if ($have < $totalneed)
 		{
 			$player->msg('1131', array($damt, $dfee, Shadowfunc::displayNuyen($totalneed), $clan->displayNuyen()));
@@ -617,19 +617,19 @@ abstract class SR_ClanHQ extends SR_Location
 // 			));
 			return false;
 		}
-		
+
 		if (false === $clan->increase('sr4cl_money', -$totalneed))
 		{
 			$player->message('DB ERROR 7');
 			return false;
 		}
-		
+
 		if (false === $player->giveNuyen($amt))
 		{
 			$player->message('DB ERROR 8');
 			return false;
 		}
-		
+
 		$player->msg('5174', array(Shadowfunc::displayNuyen($totalneed), $dfee, $damt, $clan->displayNuyen(), $clan->displayMaxNuyen()));
 // 		$player->message(sprintf('You pop %s(-%s)=%s out of the clan bank, which now holds %s/%s.',
 // 			Shadowfunc::displayNuyen($totalneed), $dfee, $damt, $clan->displayNuyen(), $clan->displayMaxNuyen()
@@ -637,7 +637,7 @@ abstract class SR_ClanHQ extends SR_Location
 
 		return SR_ClanHistory::onPopy($clan, $player, $totalneed);
 	}
-	
+
 	public function on_push(SR_Player $player, array $args)
 	{
 		if (false === ($clan = SR_Clan::getByPlayer($player)))
@@ -651,7 +651,7 @@ abstract class SR_ClanHQ extends SR_Location
 			$player->message(Shadowhelp::getHelp($player, 'clan_push'));
 			return false;
 		}
-		
+
 		$fee = self::COST_PUSHI;
 		$dfee = Shadowfunc::displayNuyen($fee);
 		if (false === $player->hasNuyen($fee))
@@ -660,7 +660,7 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message(sprintf('The fee to push items in the bank is %s, but you only have %s.', $dfee, $player->displayNuyen()));
 			return false;
 		}
-		
+
 		$amt = isset($args[1]) ? ((int)$args[1]) : 1;
 		if ($amt <= 0)
 		{
@@ -668,7 +668,7 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message('Please push a positive amount of items.');
 			return false;
 		}
-		
+
 		if (false === ($item = $player->getInvItem($args[0])))
 		{
 			$player->message('1029');
@@ -676,7 +676,7 @@ abstract class SR_ClanHQ extends SR_Location
 			return false;
 		}
 		$itemname = $item->getItemName();
-		
+
 		if ($item->isItemStackable())
 		{
 			if ($item->getAmount() < $amt)
@@ -694,13 +694,13 @@ abstract class SR_ClanHQ extends SR_Location
 // 				));
 				return false;
 			}
-			
+
 			if (false === $item->useAmount($player, $amt))
 			{
 				$player->message('DB ERROR 1');
 				return false;
 			}
-			
+
 			if (false === $this->putIntoBank($player, $clan, $itemname, $amt, $weight))
 			{
 				$player->message('DB ERROR 2');
@@ -716,7 +716,7 @@ abstract class SR_ClanHQ extends SR_Location
 // 				$player->message(sprintf('You try to push %s %s but you only have %s.', $amt, $itemname, count($items)));
 				return false;
 			}
-			
+
 			$weight = $item->getItemWeight() * $amt;
 			if (false === $clan->canHoldMore($weight))
 			{
@@ -727,7 +727,7 @@ abstract class SR_ClanHQ extends SR_Location
 // 				));
 				return false;
 			}
-			
+
 			$weight2 = $item->getItemWeight();
 			foreach ($items as $item2)
 			{
@@ -736,28 +736,28 @@ abstract class SR_ClanHQ extends SR_Location
 				{
 					$player->message('DB ERROR 3');
 				}
-				
+
 				elseif (false === $item2->deleteItem($player))
 				{
 					$player->message('DB ERROR 33');
 				}
 			}
 		}
-		
+
 		if (false === $player->giveNuyen(-$fee))
 		{
 			$player->message('DB ERROR 44');
 		}
-		
+
 		$player->msg('5173',array($dfee, "{$amt}x{$itemname}", $clan->displayStorage(), $clan->displayMaxStorage()));
 // 		$message = sprintf(
 // 			'You pay the fee of %s and put %s of your %s into the clan bank, which now holds %s/%s.',
 // 			$dfee, $amt, $itemname, $clan->displayStorage(), $clan->displayMaxStorage());
 // 		$player->message($message);
-		
+
 		return SR_ClanHistory::onPushi($clan, $player, $itemname, $amt);
 	}
-	
+
 	private function putIntoBank(SR_Player $player, SR_Clan $clan, $itemname, $amt, $weight)
 	{
 		return SR_ClanBank::push($clan, $itemname, $amt, $weight);
@@ -784,7 +784,7 @@ abstract class SR_ClanHQ extends SR_Location
 			return false;
 		}
 		$itemname = $args[0];
-		
+
 		if (false === ($row = SR_ClanBank::getByCIDINAME($clan->getID(), $itemname)))
 		{
 			$player->msg('1133');
@@ -792,7 +792,7 @@ abstract class SR_ClanHQ extends SR_Location
 			return false;
 		}
 		$itemname = $row->getIName();
-		
+
 		$fee = self::COST_POPI;
 		$dfee = Shadowfunc::displayNuyen($fee);
 		if (false === $player->hasNuyen($fee))
@@ -801,20 +801,20 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message(sprintf('The fee to pop items from the clanbank is %s, but you only have %s.', $dfee, $player->displayNuyen()));
 			return false;
 		}
-		
+
 		if ($row->getAmt() < $amt)
 		{
 			$player->msg('1134', array($itemname));
 // 			$player->message(sprintf('You try to take %s %s out of the clan bank, but there are only %s.', $amt, $itemname, $row->getAmt()));
 			return false;
 		}
-		
+
 		if (false === ($item = SR_Item::createByName($itemname, 1, false)))
 		{
 			$player->message('DB ERROR 1');
 			return false;
 		}
-		
+
 		if ($item->isItemStackable())
 		{
 			if (false === ($item2 = SR_Item::createByName($itemname, $amt)))
@@ -845,19 +845,19 @@ abstract class SR_ClanHQ extends SR_Location
 				return false;
 			}
 		}
-		
+
 		if (false === $player->giveNuyen(-$fee))
 		{
 			$player->message('DB ERROR 44');
 		}
-		
+
 		$weight = $item->getItemWeight() * $amt;
-		
+
 		if (false === $row->pop($clan, $amt, $weight))
 		{
 			$player->message('DB ERROR 55');
 		}
-		
+
 		$player->msg('5174', array(
 			$dfee, "{$amt}x{$itemname}", $clan->displayStorage(), $clan->displayMaxStorage()
 		));
@@ -865,7 +865,7 @@ abstract class SR_ClanHQ extends SR_Location
 // 			'You pay the fee of %s and pop %s %s out of the clanbank. %s/%s storage left.',
 // 			$dfee, $amt, $itemname, $clan->displayStorage(), $clan->displayMaxStorage()
 // 		);
-		
+
 		return SR_ClanHistory::onPopi($clan, $player, $itemname, $amt);
 	}
 
@@ -877,31 +877,31 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message("You don't have a clan, chummer!");
 			return false;
 		}
-		
+
 		if ($clan->getLeaderID() != $player->getID())
 		{
 			$player->msg('1124');
 // 			$player->message("You don't lead this clan, chummer!");
 			return false;
 		}
-		
+
 		if (count($args) !== 1)
 		{
 			$player->message(Shadowhelp::getHelp($player, 'clan_toggle'));
 			return false;
 		}
-		
+
 		switch ($args[0])
 		{
 			case 'm': case 'moderation':
 				return $this->onToggle($player, $clan, SR_Clan::MODERATED, 'moderation');
-				
+
 			default:
 				$player->message(Shadowhelp::getHelp($player, 'clan_toggle'));
 				return false;
 		}
 	}
-	
+
 	private function onToggle(SR_Player $player, SR_Clan $clan, $bit, $text)
 	{
 		if ($clan->isOptionEnabled($bit))
@@ -927,7 +927,7 @@ abstract class SR_ClanHQ extends SR_Location
 		return $bot->rply('5175', array($player->lang('ct_'.$text), $player->lang($switch)));
 // 		return $bot->reply(sprintf('Your clan\'s %s option has been %s.', $text, $switch));
 	}
-	
+
 	public function on_view(SR_Player $player, array $args)
 	{
 		if (false === ($clan = SR_Clan::getByPlayer($player)))
@@ -936,13 +936,13 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message("You don't have a clan, chummer!");
 			return false;
 		}
-		
+
 		if (count($args) === 0)
 		{
 			$player->message(Shadowhelp::getHelp($player, 'clan_view'));
 			return false;
 		}
-		
+
 		if ( (count($args) === 1) && (Common::isNumeric($args[0])) )
 		{
 			return $this->onViewPage($clan, $player, (int)$args[0]);
@@ -958,7 +958,7 @@ abstract class SR_ClanHQ extends SR_Location
 			return false;
 		}
 	}
-	
+
 	private function onViewPage(SR_Clan $clan, SR_Player $player, $page)
 	{
 		$ipp = 10;
@@ -996,7 +996,7 @@ abstract class SR_ClanHQ extends SR_Location
 // 		$text = count($out) === 0 ? 'The bank is empty.' : implode(', ', $out);
 // 		return $bot->reply(sprintf('ClanBank page %d/%d: %s.', $page, $nPages, $text));
 	}
-	
+
 	private function onViewItems(SR_Clan $clan, SR_Player $player, $arg, $page)
 	{
 		$ipp = 10;
@@ -1048,7 +1048,7 @@ abstract class SR_ClanHQ extends SR_Location
 		return $bot->rply('5176', array($page, $nPages, substr($out, 2)));
 // 		return $bot->reply(sprintf('ClanBank page %d/%d: %s.', $page, $nPages, implode(', ', $out)));
 	}
-	
+
 	private function onViewItem(SR_Clan $clan, SR_Player $player, $itemname, $amt)
 	{
 		if (false === ($item = SR_Item::createByName($itemname, $amt, false)))
@@ -1059,7 +1059,7 @@ abstract class SR_ClanHQ extends SR_Location
 		$bot = Shadowrap::instance($player);
 		return $bot->reply($item->getItemInfo($player));
 	}
-	
+
 	public static function onClanMessage(SR_Player $player, array $args)
 	{
 		if (false === ($clan = SR_Clan::getByPlayer($player)))
@@ -1068,19 +1068,19 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message('You are not in a clan, chummer.');
 			return false;
 		}
-		
+
 		if ('' === ($message = implode(' ', $args)))
 		{
 			$player->message(Shadowhelp::getHelp($player, 'clan_message'));
 			return false;
 		}
-		
+
 		foreach (SR_ClanMembers::getOnlineMembers($clan->getID()) as $member)
 		{
 			$member instanceof SR_Player;
 			$member->message($message);
 		}
-		
+
 		return SR_ClanHistory::onMessage($clan, $player, $message);
 	}
 }

@@ -13,7 +13,7 @@ $lang = array(
 	'pi_history' => GWF_SITENAME.' jututoa ajalugu',
 	'mt_history' => GWF_SITENAME.', Jututuba, Javascript, Realtime, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
 	'md_history' => 'Jututoa ajalugu',
-	
+
 	# Buttons
 	'btn_history' => 'Näita ajalugu',
 
@@ -28,7 +28,7 @@ $lang = array(
 	'err_nick_syntax' => 'Sinu valitud kasutajanimi on vigane.', # me suudame ennast paremini väljendada
 	'err_nick_taken' => 'Sinu valitud kasutajanimi on juba kasutuses.',
 	'err_nick_tamper' => 'Palun ära üritagi oma "külalise" nime muuta!',
-	
+
 	# Messages
 	'msg_posted' => 'Sõnum saadetud.',
 

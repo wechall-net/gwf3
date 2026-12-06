@@ -31,7 +31,7 @@ final class SR_BazarItem extends GDO
 		$iname = GDO::escape($iname);
 		return self::table(__CLASS__)->selectFirstObject('*', "sr4ba_pname='{$pname}' AND sr4ba_iname='{$iname}'");
 	}
-	
+
 	public static function insertBazarItem($pname, $iname, $price, $amt=1)
 	{
 		return self::table(__CLASS__)->insertAssoc(array(
@@ -42,7 +42,7 @@ final class SR_BazarItem extends GDO
 			'sr4ba_iamt' => $amt,
 		));
 	}
-	
+
 	/**
 	 * Create an item from the stored name.
 	 * @return SR_Item
@@ -51,7 +51,7 @@ final class SR_BazarItem extends GDO
 	{
 		return SR_Item::createByName($this->getVar('sr4ba_iname'), 1, false);
 	}
-	
+
 	public function onPurchased($amt)
 	{
 		$have = $this->getVar('sr4ba_iamt');
@@ -65,9 +65,9 @@ final class SR_BazarItem extends GDO
 	public function onPayOwner(SR_Player $buyer, $amt)
 	{
 		$price = $this->getVar('sr4ba_price') * $amt;
-		
+
 		$pname = $this->getVar('sr4ba_pname');
-		
+
 		if (false === ($seller = Shadowrun4::getPlayerByName($pname)))
 		{
 			if (false === ($seller = SR_Player::getByLongName($pname)))
@@ -75,20 +75,20 @@ final class SR_BazarItem extends GDO
 				return false;
 			}
 		}
-		
+
 		if (false === $seller->giveBankNuyen($price))
 		{
 			return false;
 		}
-		
+
 		$iname = $this->getVar('sr4ba_iname');
-		
+
 		$seller->msg('5035', array(Shadowfunc::displayNuyen($price), $amt, $iname, $buyer->getName()));
 // 		$seller->message(sprintf('%s have been booked to your bank account for selling %s %s to %s.', Shadowfunc::displayNuyen($price), $amt, $iname, $buyer->getName()));
-		
+
 		return true;
 	}
-	
+
 	public static function getUsedSlots($pname)
 	{
 		$pname = self::escape($pname);

@@ -14,12 +14,12 @@ final class GWF_ProfilePOI extends GDO
 			'pp_lat' => array(GDO::DECIMAL, GDO::NOT_NULL, array(3,8)),
 			'pp_lon' => array(GDO::DECIMAL, GDO::NOT_NULL, array(3,8)),
 			'pp_descr' => array(GDO::VARCHAR|GDO::CASE_I|GDO::UTF8, GDO::NULL, 128),
-				
+
 			'users' => array(GDO::JOIN, GDO::NULL, array('GWF_User', 'pp_uid', 'user_id')),
 			'profiles' => array(GDO::JOIN, GDO::NULL, array('GWF_Profile', 'pp_uid', 'prof_uid')),
 		);
 	}
-	
+
 	public static function getPOICount($userid)
 	{
 		return GDO::table(__CLASS__)->countRows("pp_uid=$userid");
@@ -29,11 +29,11 @@ final class GWF_ProfilePOI extends GDO
 	{
 		return $id == 0 ? true : self::table(__CLASS__)->countRows("pp_id = $id AND pp_uid=$userid") === 1;
 	}
-	
+
 	public static function wherePermissions()
 	{
 		$user = GWF_User::getStaticOrGuest();
-		
+
 		if ($user->isAdmin())
 		{
 			return '1';
@@ -50,7 +50,7 @@ final class GWF_ProfilePOI extends GDO
 		$wherealive = "(pp_uid=0 OR (user_options&$user_deleted=0))";
 		$wherescore = "prof_options&$white_on=0 AND prof_poi_score<=$level";
 		$wherewhite = "prof_options&$white_on AND (SELECT 1 FROM $whitelist WHERE pw_uida=pp_uid AND pw_uidb=$uid)";
-		
+
 		return "$wherealive AND ($whereguest OR $whereown OR $wherescore OR $wherewhite)";
 	}
 

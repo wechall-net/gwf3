@@ -5,7 +5,7 @@ $lang = array(
 
 	'pt_login' => 'Se connecter à '.GWF_SITENAME,
 	'title_login' => 'Connexion',
-	
+
 	'th_username' => 'Pseudo',
 	'th_password' => 'Mot de Passe',
 	'th_login' => 'Se connecter',
@@ -34,7 +34,7 @@ $lang = array(
 	'cfg_try_exceed' => 'pendant cette Durée',
 
 	'info_no_cookie' => 'Votre Naviguateur ne supporte pas les cookies ou ne les accepte pas pour '.GWF_SITENAME.', mais les cookies sont nécessaires pour la connexion.',
-	
+
 	'th_bind_ip' => 'Restreindre la session à cette IP',
 	'tt_bind_ip' => 'Une mesure de sécurité pour prévenir le vol de cookie.',
 

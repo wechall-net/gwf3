@@ -6,10 +6,10 @@ final class Quest_Seattle_Johnson2 extends SR_Quest
 // 	public function getQuestName() { return 'TheContractor2'; }
 // 	public function getQuestDescription() { return sprintf('Bring %s/%s IDCards to Mr.Johnson in the Deckers Pub.', $this->getAmount(), $this->getNeededAmount()); }
 	public function getQuestDescription() { return $this->lang('descr', array($this->getAmount(), $this->getNeededAmount())); }
-	
+
 	private $xp = 10;
 	private $nuyen = 3500;
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have = $this->getAmount();

@@ -15,7 +15,7 @@ final class Quest_Redmond_AresDwarf_II extends SR_Quest
 // 		$player->message(sprintf('The dwarf cheers and hands you %s. You also gained %s XP.', Shadowfunc::displayNuyen($ny), $xp));
 // 		$player->giveXP($xp);
 // 		$player->giveNuyen($ny);
-		
+
 		if (false !== ($scalps = $player->getInvItemByName('PunkScalp')))
 		{
 			$scalps->deleteItem($player);
@@ -28,14 +28,14 @@ final class Quest_Redmond_AresDwarf_II extends SR_Quest
 			$this->onSolveDuo($player);
 		}
 	}
-	
+
 	public function onSolveDuo(SR_Player $player)
 	{
 		$this->msg('solve2a');
 		$this->msg('solve2b');
 // 		$player->message('The dwarfs look very pleased.');
 // 		$player->message('"Thank you so much", Aron says, "For your help we have thought of a special reward..."');
-		
+
 		$max = $player->isRunner() ? Shadowcmd_lvlup::MAX_VAL_SKILL_RUNNER : Shadowcmd_lvlup::MAX_VAL_SKILL;
 		if ($player->getBase('melee') > $max)
 		{
@@ -51,8 +51,8 @@ final class Quest_Redmond_AresDwarf_II extends SR_Quest
 // 			$player->modify();
 		}
 		return true;
-		
+
 	}
-	
+
 } 
 ?>

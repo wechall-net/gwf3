@@ -14,7 +14,7 @@ final class SR_BountyStats extends GDO
 			'sr4bs_income' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	##############
 	### Static ###
 	##############
@@ -35,7 +35,7 @@ final class SR_BountyStats extends GDO
 		));
 		return false === $row->insert() ? false : $row;
 	}
-	
-	
+
+
 }
 ?>

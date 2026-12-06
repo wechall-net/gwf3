@@ -4,7 +4,7 @@ class GWF_DebugInfo
 	public static function getTimings($with_diskspace=true)
 	{
 		global $SINGLE_GDO_DB;
-		
+
 		$t_sql = $queries = 0;
 		if ($SINGLE_GDO_DB)
 		{

@@ -5,13 +5,13 @@ final class Item_ScorpionSting extends SR_NinjaWeapon
 	public function getItemRange() { return 2.2; }
 	public function getItemWeight() { return 0; }
 	public function getItemDescription() { return 'Giant sting of a giant scorpion. Seriosly harms and poisons you.'; }
-	
+
 	public function isItemLootable() { return false; }
 	public function isItemDropable() { return false; }
 	public function isItemSellable() { return false; }
 	public function isItemTradeable() { return false; }
 	public function isItemStattable() { return false; }
-	
+
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
@@ -36,7 +36,7 @@ final class Item_ScorpionSting extends SR_NinjaWeapon
 		{
 			$modifiers = array('hp' => $per_sec);
 			$target->addEffects(new SR_Effect($duration, $modifiers));
-	
+
 			$target->msg('5294', array(sprintf('%.02f', $per_sec), GWF_Time::humanDuration($duration)));
 		}
 	}

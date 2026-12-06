@@ -96,8 +96,8 @@ $lang = array(
 		'Um den Benutzer aufzunehmen, rufen sie bitte den folgenden Link auf:'.PHP_EOL.
 		PHP_EOL.
 		'%s',
-		
-		
+
+
 	# V2.01 finish + your groups
 	'cfg_ug_menu' => 'Im Menü Anzeigen',
 	'cfg_ug_submenu' => 'Im Untermenü Anzeigen',
@@ -110,10 +110,10 @@ $lang = array(
 
 	# V2.02 finish2
 	'btn_groups' => 'Gruppen',
-		
+
 	# V2.03 finish3
 	'btn_users' => 'Benutzer',
-		
+
 	# v2.04
 	'invite_title' => 'Einladung in die Gruppe %s',
 	'invite_message' =>
@@ -123,7 +123,7 @@ $lang = array(
 		'Um dieser Gruppe beizutreten, rufe bitte folgende Seite auf: %s'.PHP_EOL.
 		PHP_EOL.
 		'Falls Du nicht dieser Gruppe beitreten möchtest, ignoriere diese Nachricht, oder rufe diese Seite auf: %s',
-		
+
 	# v2.05 (Jinx Edition)
 	'err_not_in_group' => 'Der Benutzer %s ist nicht in dieser Gruppe.',
 	'btn_unco' => 'Co-Leader ',
@@ -142,14 +142,14 @@ $lang = array(
 	'th_vis_mem' => 'Mitlglieder immer sichtbar',
 	'tt_vis_grp' => 'Falls diese Einstellung aktiviert ist, ist diese Gruppe immer in der Gruppenliste sichtbar.',
 	'tt_vis_mem' => 'Falls diese Einstellung aktiviert ist, ist die Mitgliederliste für alle sichtbar.',
-		
+
 	# v2.06 (delete usergroup BAAL)
 	'ft_del_group' => 'Do you really want to delete the usergroup %s?',
 	'th_del_groupname' => 'Retype groupname',
 	'tt_del_groupname' => 'Please type the name of the group to confirm.',
 	'btn_del_group' => 'Yes, I want to delete the usergroup %s!',
 	'msg_del_group' => 'The usergroup %s has been deleted. %s permissions have been revoked.',
-		
+
 	# v2.07 (Adv Search)
 	'btn_adv_search' => 'Advanced Search',
 	'ft_search_adv' => 'Advanced Usersearch',

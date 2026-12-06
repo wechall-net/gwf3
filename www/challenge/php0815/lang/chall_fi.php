@@ -16,7 +16,7 @@ $lang = array(
 	'0815_solved' => 'Onnittelut, Eihän ollutkaan liian vaikeaa, vai oliko?br/>Sinun opetus on<b>jklle totuttu rooli juttuja oikein!</b>',
 
 	'08155' => 'Hauska ratkaisu. Yuo ratkaisu kyllä toimisi, mutta sen voi tehdä myös 6 merkkiä pienemmällä määrällä. Pystyt kyllä varmasti parempaankin!',
-	
+
 	'08156' => 'Interesting idea. It would indeed kinda work, but the shortest solution is only 2 chars.',
 );
 

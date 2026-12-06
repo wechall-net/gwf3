@@ -4,7 +4,7 @@ $lang = array(
 
 	'pt_login' => 'Belépés '.GWF_SITENAME,
 	'title_login' => 'Belépés',
-	
+
 	'th_username' => 'Felhasználói név',
 	'th_password' => 'Jelszó',
 	'th_login' => 'Belépés',
@@ -33,7 +33,7 @@ $lang = array(
 	'cfg_try_exceed' => 'a megadott időtartamon belül.',
 
 	'info_no_cookie' => 'A böngésződ vagy nem támogatja a sütiket, nincs engedélyezve a(z) '.GWF_SITENAME.' oldal számára, pedig a sütik nélkül nem tudod használni az oldalt.',
-	
+
 	'th_bind_ip' => 'Munkamenet korlátozása erre az IP-re.',
 	'tt_bind_ip' => 'Biztonsági intézkedés a süti lopás ellen.',
 

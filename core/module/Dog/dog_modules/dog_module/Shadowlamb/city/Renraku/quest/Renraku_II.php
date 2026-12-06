@@ -3,14 +3,14 @@ final class Quest_Renraku_II extends SR_Quest
 {
 // 	public function getQuestName() { return 'TheOffice'; }
 // 	public function getQuestDescription() { return 'Find out what happened to you and other players during the Renraku experiments.'; }
-	
+
 	public function checkQuestB(SR_Player $player)
 	{
 		if ($this->isDone($player))
 		{
 			return;
 		}
-		
+
 		$data = $this->getQuestData();
 		if ( (isset($data['H1'])) && (isset($data['H2'])) && (isset($data['H3'])) )
 		{
@@ -19,14 +19,14 @@ final class Quest_Renraku_II extends SR_Quest
 			$quest3->accept($player);
 		}
 	}
-	
+
 	private function saveHackData($key)
 	{
 		$data = $this->getQuestData();
 		$data[$key] = 1;
 		return $this->saveQuestData($data);
 	}
-	
+
 	public function onHackedOne(SR_Player $player)
 	{
 		$player->message($this->lang('file1_a'));
@@ -45,7 +45,7 @@ final class Quest_Renraku_II extends SR_Quest
 			$this->checkQuestB($player);
 		}
 	}
-	
+
 	public function onHackedTwo(SR_Player $player)
 	{
 		$player->message($this->lang('file2_a'));
@@ -61,7 +61,7 @@ final class Quest_Renraku_II extends SR_Quest
 			$this->checkQuestB($player);
 		}
 	}
-	
+
 	public function onHackedThree(SR_Player $player)
 	{
 		$player->message($this->lang('file3_a'));

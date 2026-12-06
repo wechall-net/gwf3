@@ -7,9 +7,9 @@ final class Admin_Users extends GWF_Method
 	private $nUsers = 0;
 	private $upp = 1;
 	private $orderby = ''; #'user_regdate DESC';
-	
+
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -20,16 +20,16 @@ final class Admin_Users extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		if (false !== ($error = $this->sanitize())) {
 			return $error;
 		}
-		
+
 		return $this->module->templateNav().$this->templateUserTable();
 	}
-	
+
 	private function sanitize()
 	{
 		$users = GDO::table('GWF_User');
@@ -40,10 +40,10 @@ final class Admin_Users extends GWF_Method
 		$this->orderby = $users->getMultiOrderby(Common::getGet('by'), Common::getGet('dir'));
 		$this->nPages = GWF_PageMenu::getPagecount($this->upp, $this->nUsers);
 		$this->page = Common::clamp((int)Common::getGet('page', 1), 1, $this->nPages);
-		
+
 		return false;
 	}
-	
+
 	private function templateUserTable()
 	{
 //		$href = sprintf('%s/users/by/%s/%s/page-%%PAGE%%', Module_Admin::ADMIN_URL_NAME, $this->by, $this->dir);
@@ -66,12 +66,12 @@ final class Admin_Users extends GWF_Method
 //		$by = $this->by.' '.$this->dir;
 		return $users->selectObjects("*", "", $this->orderby, $this->upp, GWF_PageMenu::getFrom($this->page, $this->upp));
 	}
-	
+
 	private function getTableSortURL()
 	{
 		return GWF_WEB_ROOT.'index.php?mo=Admin&me=Users&by=%BY%&dir=%DIR%&page=1';
 	}
-	
+
 	private function getSearchForm()
 	{
 		require 'UserSearch.php';

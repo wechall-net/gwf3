@@ -16,13 +16,13 @@ function wcProfileFavSites($userid)
 	$back = 
 		gwfProfileRow('<hr/>').
 		sprintf('<tr><th colspan="2">%s</th></tr>', WC_HTML::lang('th_favsites'));
-	
+
 	foreach ($sites as $site)
 	{
 		$site instanceof WC_Site;
 		$back .= gwfProfileRow($site->getLink());
 	}
-	
+
 	return $back;
 }
 
@@ -140,7 +140,7 @@ function wcProfileFavLinks(GWF_User $user, Module_Links $mod_links)
 	$links = $linksT->getTableName();
 	$favs = GDO::table('GWF_LinksFavorite')->getTableName();
 	$votes = GDO::table('GWF_VoteScore')->getTableName();
-	
+
 	$userid = $user->getID();
 	$query = "SELECT $links.*, $votes.* FROM $links JOIN $favs ON lf_lid=link_id JOIN $votes ON vs_id=link_voteid WHERE lf_uid=$userid AND $conditions";
 	$db = gdo_db();
@@ -152,7 +152,7 @@ function wcProfileFavLinks(GWF_User $user, Module_Links $mod_links)
 	{
 		$links[] = new GWF_Links($row);#$linksT->createClass($row);
 	}
-	
+
 	if (0 === ($count = count($links))) {
 		return '';
 	}
@@ -187,7 +187,7 @@ function wcProfileOwnLinks(GWF_User $user, Module_Links $mod_links)
 	{
 		$links[] = new GWF_Links($row);# $linksT->createClass($row);
 	}
-	
+
 	if (0 === ($count = count($links))) {
 		return '';
 	}
@@ -202,7 +202,7 @@ function wcProfileGuestbook(GWF_User $user)
 	if ( (false === gdo_db()->queryFirst("SELECT 1 FROM $gb WHERE gb_uid=$userid AND gb_options&1=0"))) {
 		return '';
 	}
-	
+
 	if (false === ($mod_gb = GWF_Module::getModule('Guestbook'))) {
 		return '';
 	}
@@ -221,8 +221,8 @@ function wcProfileUsergroup(GWF_User $user, $is_logged_in)
 	if ( (false === gdo_db()->queryFirst("SELECT 1 FROM $ug WHERE ug_userid=$userid"))) {
 		return '';
 	}
-	
-	
+
+
 	if (false === ($mod_ug = GWF_Module::loadModuleDB('Usergroups'))) {
 		return '';
 	}
@@ -239,7 +239,7 @@ function wcProfileUsergroup(GWF_User $user, $is_logged_in)
 				echo sprintf('<h3>%s</h3>', WC_HTML::lang('pi_ug_register', array(GWF_WEB_ROOT.'register')));
 			}
 		} else {
-			
+
 		}
 	}
 	return '';

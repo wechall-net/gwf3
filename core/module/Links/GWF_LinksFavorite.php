@@ -18,7 +18,7 @@ final class GWF_LinksFavorite extends GDO
 	{
 		return $this->getVar('lf_lid');
 	}
-	
+
 	#####################
 	### Mark Favorite ###
 	#####################
@@ -27,16 +27,16 @@ final class GWF_LinksFavorite extends GDO
 		$userid = $user->getID();
 		$linkid = $link->getID();
 		$is_fav = self::table(__CLASS__)->getRow($userid, $linkid) !== false;
-		
+
 		if ($is_fav === $bool) {
 			return true;
 		}
-		
+
 		$row = new self(array(
 			'lf_uid' => $userid,
 			'lf_lid' => $linkid,
 		));
-		
+
 		if ($bool) {
 			if (!$row->replace()) {
 				return false;
@@ -46,15 +46,15 @@ final class GWF_LinksFavorite extends GDO
 				return false;
 			}
 		}
-		
+
 		if (false === $link->increase('link_favcount', $bool ? 1 : -1)) {
 			return false;
 		}
-		
+
 		if (false === $link->onCalcPopularity()) {
 			return false;
 		}
-		
+
 		return true;
 	}
 }

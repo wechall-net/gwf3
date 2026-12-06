@@ -7,12 +7,12 @@
 final class Admin_Cronjob extends GWF_Method
 {
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function execute()
 	{
 		return $this->module->templateNav().$this->templateCronjob();
 	}
-	
+
 	private function templateCronjob()
 	{
 		$tVars = array(
@@ -20,7 +20,7 @@ final class Admin_Cronjob extends GWF_Method
 		);
 		return $this->module->template('cronjob.tpl', $tVars);
 	}
-	
+
 	private function onCronjob()
 	{
 		ob_start();

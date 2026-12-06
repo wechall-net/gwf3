@@ -26,11 +26,11 @@ final class Seattle_Citizen1 extends SR_HireNPC
 			'base_hp' => rand(8, 16),
 		);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$key = 'Seattle_Citizen_Hire_'.$player->getID();
-		
+
 		$b = chr(2);
 		switch ($word)
 		{
@@ -42,12 +42,12 @@ final class Seattle_Citizen1 extends SR_HireNPC
 			case 'no':
 				$this->reply("Sure, you are not a runner... Though you look like a runner to me.");
 				break;
-				
+
 			case 'hire':
-				
+
 				$ch = $player->get('charisma');
 				$re = $player->get('reputation');
-				
+
 				if ($player->getParty()->hasHireling()) {
 					$this->reply('You already have a hireling. So I say no anway.');
 				}
@@ -67,19 +67,19 @@ final class Seattle_Citizen1 extends SR_HireNPC
 					$this->reply("Ok, let's go!");
 				}
 				break;
-				
+
 			case 'invite':
 				$quest = SR_Quest::getQuest($player, 'Seattle_Barkeeper');
 				$quest instanceof Quest_Seattle_Barkeeper;
 				$quest->onTryInvite($this, $player);
 				break;
-				
+
 			case 'temple':
 				$quest = SR_Quest::getQuest($player, 'Redmond_Temple');
 				$quest instanceof Quest_Redmond_Temple;
 				$quest->onMerchandize($this, $player);
 				break;
-				
+
 			default:
 			case 'hello':
 				$this->reply("Hello chummer. Are you on a {$b}Shadowrun{$b}?");

@@ -3,13 +3,13 @@ final class Quest_Seattle_GJohnson4 extends SR_Quest
 {
 	const REWARD_XP = 4;
 	const REWARD_NUYEN = 2500;
-	
+
 	public function getNeededAmount() { return 3; }
-	
+
 // 	public function getQuestName() { return 'Hardware'; }
 // 	public function getQuestDescription() { return sprintf('Bring %s/%s ElectronicParts to Mr.Johnson in the Garage Pub.', $this->getAmount(), $this->getNeededAmount()); }
 	public function getQuestDescription() { return $this->lang('descr', array($this->getAmount(), $this->getNeededAmount())); }
-	
+
 	public function giveElectronicParts(SR_Player $player)
 	{
 		if (!$this->isInQuest($player))
@@ -21,18 +21,18 @@ final class Quest_Seattle_GJohnson4 extends SR_Quest
 		{
 			$data['DROPPED'] = 0;
 		}
-		
+
 		if ($data['DROPPED'] >= $this->getNeededAmount())
 		{
 			return array();
 		}
-		
+
 		$data['DROPPED']++;
 		$this->saveQuestData($data);
-		
+
 		return array(SR_Item::createByName('ElectronicParts'));
 	}
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if ($this->isDone($player))
@@ -43,7 +43,7 @@ final class Quest_Seattle_GJohnson4 extends SR_Quest
 		$have = $this->getAmount();
 		$have = $this->giveQuesties($player, $npc, 'ElectronicParts', $have, $need);
 		$this->saveAmount($have);
-		
+
 		if ($have >= $need)
 		{
 			$npc->reply($this->lang('thx1'));
@@ -64,7 +64,7 @@ final class Quest_Seattle_GJohnson4 extends SR_Quest
 			return true;
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$ny = Shadowfunc::displayNuyen(self::REWARD_NUYEN);
@@ -78,15 +78,15 @@ final class Quest_Seattle_GJohnson4 extends SR_Quest
 // 				$npc->reply('A contractor needs to get some ElectronicParts stolen from a ship delivery in the harbor.)');
 // 				$npc->reply(sprintf('You would need to bring me %s ElectronicParts to get the job done. What do you say?', $this->getNeededAmount()));
 				break;
-			
+
 			case 'confirm':
 // 				$npc->reply(sprintf('I will pay you %s for this run.', $ny));
 // 				break;
-				
+
 			case 'yes':
 // 				$npc->reply(sprintf('See you around, chummer.'));
 // 				break;
-				
+
 			case 'no':
 // 				$npc->reply(sprintf('See you around, chummer.'));
 				$npc->reply($this->lang($word));

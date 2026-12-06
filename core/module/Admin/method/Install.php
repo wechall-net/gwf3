@@ -3,7 +3,7 @@
 final class Admin_Install extends GWF_Method
 {
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function getHTAccess()
 	{
 		return 
@@ -11,7 +11,7 @@ final class Admin_Install extends GWF_Method
 			sprintf('RewriteRule ^%s/install/([a-zA-Z]+)$ index.php?mo=Admin&me=Install&module=$1&drop=0'.PHP_EOL, Module_Admin::ADMIN_URL_NAME).
 			sprintf('RewriteRule ^%s/wipe/([a-zA-Z]+)$ index.php?mo=Admin&me=Install&module=$1&drop=1'.PHP_EOL, Module_Admin::ADMIN_URL_NAME);
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -22,11 +22,11 @@ final class Admin_Install extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		$nav = $this->module->templateNav();
-		
+
 		if ('true' === Common::getGetString('all')) {
 			return $nav.$this->onInstallAll();
 		}
@@ -48,14 +48,14 @@ final class Admin_Install extends GWF_Method
 		if (false !== Common::getPost('delete2')) {
 			return $nav.$this->onDeleteModule();
 		}
-		
+
 		if (false !== ($modulename = Common::getGetString('module'))) {
 			return $nav.$this->onInstall($modulename, false);
 		}
-		
+
 		return GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__));
 	}
-	
+
 	public function formInstall(GWF_Module $mod)
 	{
 		$data = array(
@@ -66,9 +66,9 @@ final class Admin_Install extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function validate_modulename(Module_Admin $m, $arg) { return false; }
-	
+
 	public function formReInstall(GWF_Module $mod)
 	{
 		$data = array(
@@ -80,22 +80,22 @@ final class Admin_Install extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function onTemplateReinstall($dropTable)
 	{
 		$arg = Common::getPost('modulename', '');
 		if (false === ($post_module = GWF_ModuleLoader::loadModuleFS($arg))) {
 			return $this->module->error('err_module', array(htmlspecialchars($arg)));
 		}
-		
+
 		$form = $this->formReInstall($post_module);
 		$tVars = array(
 			'form' => $form->templateY($this->module->lang('ft_reinstall', array($post_module->display('module_name')), GWF_WEB_ROOT.Module_Admin::ADMIN_URL_NAME.'/install/'.$post_module->urlencode('module_name'))),
 		);
 		return $this->module->template('install.tpl', $tVars);
 	}
-	
-	
+
+
 	public function onResetModule()
 	{
 		$arg = Common::getPost('modulename', '');
@@ -114,7 +114,7 @@ final class Admin_Install extends GWF_Method
 			$this->module->message('msg_defaults').
 			$this->onInstall($post_module->getName(), false);
 	}
-			
+
 	public function onInstallModuleSafe($dropTable)
 	{
 		$arg = Common::getPost('modulename', '');
@@ -127,7 +127,7 @@ final class Admin_Install extends GWF_Method
 		}
 		return $this->onInstall($form->getVar('modulename'), $dropTable);
 	}
-	
+
 	public function onInstall($modulename, $dropTable)
 	{
 		if (false === ($modules = GWF_ModuleLoader::loadModulesFS())) {
@@ -138,23 +138,23 @@ final class Admin_Install extends GWF_Method
 		}
 		$install = $modules[$modulename];
 		$install instanceof GWF_Module;
-		
+
 		$errors = GWF_ModuleLoader::installModule($install, $dropTable);
-		
+
 		if ($errors !== '') {
 			return $errors.$this->module->error('err_install').$this->module->requestMethodB('Modules');
 		}
-		
+
 //		if (false === ($install->saveOption(GWF_Module::ENABLED, true))) {
 //			return 
 //				GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).
 //				$this->module->message('err_install').$this->module->requestMethodB('Modules');
 //		}
-		
+
 		GWF_ModuleLoader::installHTAccess($modules);
-		
+
 		$msg = $dropTable === true ? 'msg_wipe' : 'msg_install';
-		
+
 		return 
 			$this->module->message($msg, array(GWF_HTML::display($modulename))).
 			$this->module->message('msg_installed', array(Module_Admin::getEditURL($modulename), GWF_HTML::display($modulename)));
@@ -169,12 +169,12 @@ final class Admin_Install extends GWF_Method
 			$m instanceof GWF_Module;
 			$back .= GWF_ModuleLoader::installModule($m, false);
 		}
-		
+
 		GWF_ModuleLoader::installHTAccess($modules);
-		
+
 		return $this->module->message('msg_install_all', array($this->module->getMethodURL('Modules'))).$back;
 	}
-	
+
 	public function onDeleteModule()
 	{
 		$arg = Common::getPost('modulename', '');
@@ -185,19 +185,19 @@ final class Admin_Install extends GWF_Method
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error.$this->onTemplateReinstall(false);
 		}
-		
+
 		if (0 == ($mid = $post_module->getID())) {
 			return GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__)).$this->onTemplateReinstall(false);
 		}
-		
+
 		if (false === GDO::table('GWF_Module')->deleteWhere("module_id={$mid}")) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->onTemplateReinstall(false);
 		}
-		
+
 		if (false === GDO::table('GWF_ModuleVar')->deleteWhere("mv_mid={$mid}")) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->onTemplateReinstall(false);
 		}
-		
+
 		return $this->module->message('msg_mod_del');
 	}
 }

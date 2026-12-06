@@ -6,7 +6,7 @@ final class Quest_Delaware_MCJohnson2 extends SR_Quest
 	public function getNeededAmount() { return 1; }
 	public function getRewardXP() { return 8; }
 	public function getRewardNuyen() { return 2500; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if ($this->giveQuesties($player, $npc, 'Emerald', 0, 1))
@@ -21,7 +21,7 @@ final class Quest_Delaware_MCJohnson2 extends SR_Quest
 // 			return $npc->reply('My client is still waiting for the gem.');
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 //		$kn = self::KILLS_NEEDED;
@@ -36,7 +36,7 @@ final class Quest_Delaware_MCJohnson2 extends SR_Quest
 				$npc->reply($this->lang('sr3'));
 // 				$npc->reply("Do you think you can do it?");
 				break;
-				
+
 			case 'confirm':
 				$npc->reply($this->lang('confirm', array($dp)));
 // 				$npc->reply("I will pay you $dp.");

@@ -13,7 +13,7 @@ final class PM_FolderAction extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		$back = '';
@@ -23,7 +23,7 @@ final class PM_FolderAction extends GWF_Method
 
 		return $back.$this->module->requestMethodB('Overview');
 	}
-	
+
 	public function onDeleteFolder($folderid)
 	{
 		# Permission
@@ -49,8 +49,8 @@ final class PM_FolderAction extends GWF_Method
 //			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 //		}
 //		$count += $pms->affectedRows();
-		
-		
+
+
 		if ($folderid > 2)
 		{
 			# Delete Folder
@@ -62,7 +62,7 @@ final class PM_FolderAction extends GWF_Method
 		# Done
 		return $this->module->message('msg_folder_deleted', array($folder->display('pmf_name'), $count));
 	}
-	
+
 	##
 	private function onDeleteFolders()
 	{
@@ -74,7 +74,7 @@ final class PM_FolderAction extends GWF_Method
 		if (false !== ($error = GWF_Form::validateCSRF_WeakS())) {
 			return GWF_HTML::error('PM', $error, false);
 		}
-		
+
 		$back = '';
 		foreach (Common::getPostArray('folder', array()) as $folderid => $stub)
 		{

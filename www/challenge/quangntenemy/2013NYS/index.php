@@ -31,7 +31,7 @@ if (Common::getGetString('letterbox') === 'santa.php')
 	{
 		echo GWF_HTML::error('Happy Holidays', $chall->lang('err_no_mail'), false);
 	}
-	
+
 	else
 	{
 		$mail = new GWF_Mail();

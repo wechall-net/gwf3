@@ -15,7 +15,7 @@ final class Vegas_Millionaire extends SR_RealNPC
 			$this->giveMillions($player);
 		}
 	}
-	
+
 	private function giveMillions(SR_Player $player)
 	{
 		$this->say($player, 'here');

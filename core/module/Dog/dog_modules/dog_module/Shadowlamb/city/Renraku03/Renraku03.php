@@ -12,7 +12,7 @@ final class Renraku03 extends SR_Dungeon
 			'Renraku04_Security',
 		);
 	}
-	
+
 	public function getRespawnLocation(SR_Player $player)
 	{
 		return Shadowrun4::getCity('Seattle')->getRespawnLocation($player);

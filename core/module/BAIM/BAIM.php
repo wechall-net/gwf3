@@ -4,7 +4,7 @@ final class BAIM
 	public static function displayMenu()
 	{
 		$module = Module_BAIM::getInstance();
-		
+
 		return
 			'<div id="baimmenu">'.
 			self::menuNews($module).
@@ -17,7 +17,7 @@ final class BAIM
 			self::menuSignup($module).
 			'</div>';
 	}
-	
+
 	private static function menuNews(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'News';
@@ -25,7 +25,7 @@ final class BAIM
 		$href = GWF_WEB_ROOT.'news';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_news'));
 	}
-	
+
 	private static function menuDownload(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Download';
@@ -33,7 +33,7 @@ final class BAIM
 		$href = GWF_WEB_ROOT.'downloads';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_dl'));
 	}
-	
+
 	private static function menuLinks(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Links';
@@ -41,7 +41,7 @@ final class BAIM
 		$href = GWF_WEB_ROOT.'links';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_links'));
 	}
-	
+
 	private static function menuGuestbook(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Guestbook';
@@ -67,7 +67,7 @@ final class BAIM
 		}
 		return $back;
 	}
-	
+
 	private static function menuRegister(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Register';
@@ -75,7 +75,7 @@ final class BAIM
 		$href = GWF_WEB_ROOT.'register';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_register'));
 	}
-	
+
 	private static function menuLogin(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Login';
@@ -99,7 +99,7 @@ final class BAIM
 		$href = GWF_WEB_ROOT.'nanny';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_admin'));
 	}
-	
+
 	private static function menuForum(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Forum';
@@ -107,7 +107,7 @@ final class BAIM
 		$href = GWF_WEB_ROOT.'forum';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_forum').self::menuForumAppend($module));
 	}
-	
+
 	private static function menuForumAppend(Module_BAIM $module)
 	{
 		if (false === ($user = GWF_Session::getUser())) {
@@ -135,7 +135,7 @@ final class BAIM
 		$href = GWF_WEB_ROOT.'irc_chat';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_chat'));
 	}
-	
+
 	private static function menuPM(Module_BAIM $module)
 	{
 		if (!GWF_Session::isLoggedIn())
@@ -147,7 +147,7 @@ final class BAIM
 		$href = GWF_WEB_ROOT.'pm';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_pm').self::menuPMAppend($module));
 	}
-	
+
 	private static function menuPMAppend(Module_BAIM $module)
 	{
 		if ('0' === ($uid = GWF_Session::getUserID())) {
@@ -162,7 +162,7 @@ final class BAIM
 		}
 		return '['.$result['c'].']';
 	}
-	
+
 	private static function menuAccount(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Account';
@@ -170,7 +170,7 @@ final class BAIM
 		$href = GWF_WEB_ROOT.'account';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_account'));
 	}
-	
+
 	public static function accountButtons()
 	{
 		$module = Module_BAIM::getInstance();

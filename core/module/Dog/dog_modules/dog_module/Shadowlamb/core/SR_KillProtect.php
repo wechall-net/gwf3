@@ -7,9 +7,9 @@ final class SR_KillProtect extends GDO
 	const KILL_TIMEOUT_MAX = 86400; # Max value for timeout (24h)
 	const KILL_TIMEOUT_ADD = 600; # Add this to timeout, on a per level diff basis. (10min)
 	const KILL_TIMEOUT_AVG = 10800; # Base value for timeout (3h)
-	
+
 	private static $CACHE = array();
-	
+
 	###########
 	### GDO ###
 	###########
@@ -23,23 +23,23 @@ final class SR_KillProtect extends GDO
 			'sr4kp_srtime' => array(GDO::UINT, GDO::NOT_NULL),
 		);
 	}
-	
+
 	private static function getCut()
 	{
 		return Shadowrun4::getTime();
 	}
-	
+
 	private static function cleanup()
 	{
 		$cut = self::getCut();
 		self::table(__CLASS__)->deleteWhere("sr4kp_srtime<={$cut}");
 	}
-	
+
 	private static function refreshCache()
 	{
 		self::$CACHE = self::table(__CLASS__)->selectColumn('CONCAT(sr4kp_killer,":",sr4kp_victim,":",sr4kp_srtime)');
 	}
-	
+
 	/**
 	 * Check the database for a recent kill.
 	 * @param SR_Player $killer
@@ -52,7 +52,7 @@ final class SR_KillProtect extends GDO
 		{
 			return false;
 		}
-		
+
 		foreach (self::$CACHE as $entry)
 		{
 			$search = $killer->getID().':'.$victim->getID().':';
@@ -62,10 +62,10 @@ final class SR_KillProtect extends GDO
 				return (int)substr($entry, strlen($search));
 			}
 		}
-		
+
 		return false;
 	}
-	
+
 	/**
 	 * Check if we have a time based kill protection.
 	 * @param SR_Player $killer
@@ -77,7 +77,7 @@ final class SR_KillProtect extends GDO
 		self::refreshCache();
 		return self::isKillProtectedB($killer, $victim);
 	}
-	
+
 	public static function onKilled(SR_Player $killer, SR_Player $victim)
 	{
 		return self::table(__CLASS__)->insertAssoc(array(
@@ -86,7 +86,7 @@ final class SR_KillProtect extends GDO
 			'sr4kp_srtime' => Shadowrun4::getTime() + self::getKillTime($killer, $victim),
 		));
 	}
-	
+
 	private static function getKillTime(SR_Player $killer, SR_Player $victim)
 	{
 		$kl = $killer->get('level');
@@ -97,7 +97,7 @@ final class SR_KillProtect extends GDO
 		$time = Common::clamp($time, self::KILL_TIMEOUT_MIN, self::KILL_TIMEOUT_MAX);
 		return round($time);
 	}
-	
+
 	/**
 	 * Check if we have a time based kill protection.
 	 * @param SR_Party $attackers
@@ -120,7 +120,7 @@ final class SR_KillProtect extends GDO
 		}
 		return false;
 	}
-	
+
 	public static function isKillProtectedRealNPCParty(SR_Party $defenders)
 	{
 		$leader = $defenders->getLeader();
@@ -130,7 +130,7 @@ final class SR_KillProtect extends GDO
 		}
 		return false;
 	}
-	
+
 	/**
 	 * Check if the party sum levels match nicely.
 	 * @param SR_Party $attackers
@@ -145,7 +145,7 @@ final class SR_KillProtect extends GDO
 		{
 			return false;
 		}
-		
+
 		# A member has bounty or bad karma
 		foreach ($defenders->getMembers() as $defender)
 		{
@@ -159,16 +159,16 @@ final class SR_KillProtect extends GDO
 				return false;
 			}
 		}
-		
+
 		# Check party sums for effective level.
 		$al = $attackers->getSum('level', false);
 		$dl = $defenders->getSum('level', false);
-		
+
 		# Clamp to the level where game gets hard.
 		$clamp = self::MAX_LEVEL_DIFF + self::DISABLE_LEVEL_DIFF;
 		$al = Common::clamp($al, 0, $clamp);
 		$dl = Common::clamp($dl, 0, $clamp);
-		
+
 		$dif = $al - $dl;
 		if ($dif > self::MAX_LEVEL_DIFF)
 		{
@@ -180,11 +180,11 @@ final class SR_KillProtect extends GDO
 			# Protected by level
 			return true;
 		}
-		
+
 		# No protection
 		return false;
 	}
-	
+
 	/**
 	 * Check if the player levels match nicely.
 	 * @param SR_Party $attackers

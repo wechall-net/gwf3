@@ -1,7 +1,7 @@
 <?php
 
 $lang = array(
-	
+
 	# Messages
 	'msg_news_added' => 'A hír-ele, sikeresen hozzá lett adva.',
 	'msg_translated' => 'Lefordítottad a hírt erről a nyelvről: \'%s\' erre: %s. Szép munka.',
@@ -78,7 +78,7 @@ $lang = array(
 	'type_none' => 'Válassz formátumot',
 	'type_text' => 'Egyszerű szöveges',
 	'type_html' => 'Egyszerű HTML',
-				
+
 	# Sign
 	'sign_title' => 'Felíratkozás a hírújságra',
 	'sign_info_login' => 'Még nem jelentkeztél be, így nem tudjuk, előfizettél-e a hírlevélre, vagy sem.',
@@ -88,7 +88,7 @@ $lang = array(
 	'ft_sign' => 'Feliratkozás hírlevélre',
 	'btn_sign' => 'Feliratkozás',
 	'btn_unsign' => 'Leiratkozás a hírlevelekről',
-		
+
 	# Edit
 	'ft_edit' => 'Hír szerkesztése (itt: %s)',
 	'btn_edit' => 'Szerkesztés',
@@ -101,7 +101,7 @@ $lang = array(
 	'ft_add' => 'Hír felvétele',
 	'btn_add' => 'Hír hozzáadása',
 	'btn_preview' => 'Előnézet (Első!)',
-		
+
 	# Admin Config
 	'cfg_newsletter_guests' => 'Engedélyezd a hírújság előfizetást a vendégek számára',
 	'cfg_news_per_adminpage' => 'Hírek száma admin oldalanként',
@@ -110,10 +110,10 @@ $lang = array(
 	'cfg_newsletter_mail' => 'Hírújság levél feladója',
 	'cfg_newsletter_sleep' => 'Aludj el N milliszekundumra minden e-mail után',
 	'cfg_news_per_feed' => 'Hírek száma oldalanként',
-		
+
 	# RSS2 Feed
 	'rss_title' => 'WeChall Hírek - hírharsona',
-		
+
 	# V2.03 (News + Forum)
 	'cfg_news_in_forum' => 'Hírek küldése a fórumba',
 	'board_lang_descr' => 'Hírek itt: %s',

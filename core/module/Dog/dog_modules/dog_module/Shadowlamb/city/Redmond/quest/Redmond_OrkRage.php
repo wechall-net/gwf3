@@ -2,11 +2,11 @@
 final class Quest_Redmond_OrkRage extends SR_Quest
 {
 	public function getQuestDescription() { return $this->lang('descr', array($this->getAmount(), $this->getNeededAmount())); }
-	
+
 	public function getNeededAmount() { return 12; }
 	public function getRewardXP() { return 6; }
 	public function getRewardNuyen() { return 600; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if ($this->getAmount() >= $this->getNeededAmount())
@@ -19,7 +19,7 @@ final class Quest_Redmond_OrkRage extends SR_Quest
 			$npc->reply($this->lang('more', array($this->getAmount(), $this->getNeededAmount())));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)
@@ -37,7 +37,7 @@ final class Quest_Redmond_OrkRage extends SR_Quest
 				return $npc->reply($this->lang('no'));
 		}
 	}
-	
+
 	public function onKilled(SR_Player $player)
 	{
 		$this->increaseAmount(1);

@@ -37,7 +37,7 @@ $threads = array_reverse($threads);
 foreach ($threads as $row)
 {
 	$censor = $row['groupid'] > 0;
-	
+
 	echo $row['threadid'];
 	echo '::';
 	echo $row['datestamp'];

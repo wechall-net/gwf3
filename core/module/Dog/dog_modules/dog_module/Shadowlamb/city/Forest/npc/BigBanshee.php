@@ -4,7 +4,7 @@ final class Forest_BigBanshee extends SR_NPC
 	public function getNPCLevel() { return 32; }
 	public function getNPCPlayerName() { return 'Undine'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 50.00; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -16,7 +16,7 @@ final class Forest_BigBanshee extends SR_NPC
 			'shield' => 'DemonShield',
 		);
 	}
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -36,14 +36,14 @@ final class Forest_BigBanshee extends SR_NPC
 			'wisdom' => rand(6, 12),
 		);
 	}
-	
+
 	public function getNPCSpells()
 	{
 		return array(
 			'poison_dart' => 6,
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		return array();

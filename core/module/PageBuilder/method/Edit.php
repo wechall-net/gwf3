@@ -6,41 +6,41 @@
 final class PageBuilder_Edit extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	/**
 	 * @var GWF_Page
 	 */
 	private $page; # this page
-	
+
 	/**
 	 * @var GWF_User
 	 */
 	private $user; # session user
-	
+
 	private $is_owner = false;  # Owns this page
 	private $is_oowner = false; # Owns root page
 	private $is_author = false; # Has author privs
-	
+
 	public function execute()
 	{
 		if (false === ($page = GWF_Page::getByID(Common::getGetString('pageid'))))
 		{
 			return $this->module->error('err_page');
 		}
-		
+
 		$user = GWF_User::getStaticOrGuest();
 		$this->is_author = $this->module->isAuthor($user);
 		$this->is_owner = $this->is_author || $page->isOwner($user);
-		
+
 		if (!$this->is_owner && !$this->is_author)
 		{
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		$this->page = $page;
 		$this->user = $user;
 		$this->is_oowner = $this->is_author ? true : $page->getOtherPage()->isOwner($user);
-		
+
 		$back = '';
 		if (isset($_POST['edit']))
 		{
@@ -64,10 +64,10 @@ final class PageBuilder_Edit extends GWF_Method
 			require_once GWF_CORE_PATH.'module/PageBuilder/PB_Uploader.php';
 			$back .= PB_Uploader::onUpload($this->module).$this->templateEdit();
 		}
-		
+
 		return $back.$this->templateEdit();
 	}
-	
+
 	private function templateEdit()
 	{
 		$form = $this->formEdit();
@@ -80,10 +80,10 @@ final class PageBuilder_Edit extends GWF_Method
 	private function formEdit()
 	{
 		$mod_cat = GWF_Module::loadModuleDB('Category', true, true);
-		
+
 		$page = $this->page;
 		$user = $this->user;
-		
+
 		$data = array();
 		$data['url'] = array(GWF_Form::STRING, $page->getVar('page_url'), $this->module->lang('th_url'));
 // 		if ($this->is_author)
@@ -132,8 +132,8 @@ final class PageBuilder_Edit extends GWF_Method
 		{
 			$data['content'] = array(GWF_Form::MESSAGE_NOBB, $page->getVar('page_content'), $this->module->lang('th_content'));
  		}
- 		
- 		
+
+
  		$buttons = array(
 			'edit' => $this->module->lang('btn_edit'),
  			'translate'=> $this->module->lang('btn_translate'),
@@ -144,10 +144,10 @@ final class PageBuilder_Edit extends GWF_Method
  		}
  		$buttons['delete'] = $this->module->lang('btn_delete');
 		$data['buttons'] = array(GWF_Form::SUBMITS, $buttons);
-		
+
  		return new GWF_Form($this, $data);
 	}
-	
+
 	private function onEdit()
 	{
 		$form = $this->formEdit();
@@ -155,12 +155,12 @@ final class PageBuilder_Edit extends GWF_Method
 		{
 			return $error;
 		}
-		
+
 		$page = $this->page;
-		
+
 		$gstring = $this->buildGroupString();
 		$tags = ','.trim(trim($form->getVar('tags')), ',').',';
-		
+
 		$data = array();
 		if ($page->getVar('page_url') !== ($url = $form->getVar('url')))
 		{
@@ -182,7 +182,7 @@ final class PageBuilder_Edit extends GWF_Method
 		{
 			$data['page_content'] = $content;
 		}
-		
+
 		if ($this->is_author)
 		{
 			if ($page->getVar('page_inline_css') !== ($css = $form->getVar('inline_css')))
@@ -201,12 +201,12 @@ final class PageBuilder_Edit extends GWF_Method
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
-		
+
 		if (isset($_POST['home_page']) && $this->is_author)
 		{
 			$this->module->setHomePage($page->getOtherID());
 		}
-		
+
 		if ($this->is_author)
 		{
 			if (false === ($this->setAuthorOptions($page)))
@@ -214,14 +214,14 @@ final class PageBuilder_Edit extends GWF_Method
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
-		
+
 		if ($this->is_oowner)
 		{
 			if (false === ($this->setRootOptions($page, $gstring)))
 			{
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
-					
+
 			if ($gstring !== $page->getVar('page_groups'))
 			{
 				if (false === GWF_PageGID::updateGIDs($page, $gstring))
@@ -230,7 +230,7 @@ final class PageBuilder_Edit extends GWF_Method
 				}
 			}
 		}
-		
+
 		if ($this->is_owner)
 		{
 			if (false === ($this->setOwnerOptions($page)))
@@ -238,27 +238,27 @@ final class PageBuilder_Edit extends GWF_Method
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
-		
+
 		if (false === GWF_PageTags::updateTags($page, $tags, $page->getVar('page_lang')))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
 		}
-		
+
 		if (false === $this->module->writeHTA())
 		{
 			return GWF_HTML::err('ERR_GENERAL', array(__FILE__,__LINE__));
 		}
-		
-		
+
+
 		# No content change
 		if (!$content_changed)
 		{
 			return $this->module->message('msg_edited', array(GWF_WEB_ROOT.$page->display('page_url'), $page->display('page_title')));
 		}
-		
+
 		# Content changed!
 		echo GWF_Error::message('PageBuilder', 'Content changed!');
-				
+
 		# If author mode we directly push
 		if ($this->is_author)
 		{
@@ -268,7 +268,7 @@ final class PageBuilder_Edit extends GWF_Method
 			}
 			return $this->module->message('msg_edited', array(GWF_WEB_ROOT.$page->getVar('page_url'), $page->getVar('page_title')));
 		}
-		
+
 		# Else we gonna send moderation mails
 		if (false === $page->saveOption(GWF_Page::LOCKED, true))
 		{
@@ -277,7 +277,7 @@ final class PageBuilder_Edit extends GWF_Method
 		$this->module->sendModMails($page);
 		return $this->module->message('msg_edit_locked');
 	}
-	
+
 	public function validate_title($m, $arg) { return GWF_Validator::validateString($m, 'title', $arg, 4, 255, false); }
 	public function validate_descr($m, $arg) { return GWF_Validator::validateString($m, 'descr', $arg, 4, 255, false); }
 	public function validate_tags($m, $arg) { return GWF_Validator::validateString($m, 'tags', $arg, 4, 255, false); }
@@ -311,7 +311,7 @@ final class PageBuilder_Edit extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function buildGroupString()
 	{
 		if (!isset($_POST['groups']))
@@ -328,12 +328,12 @@ final class PageBuilder_Edit extends GWF_Method
 		}
 		return $back === '' ? $back : substr($back, 1);
 	}
-	
+
 	private function getSelectedGroups(GWF_Page $page)
 	{
 		return explode(',', $page->getVar('page_groups'));
 	}
-	
+
 	/**
 	 * Set option bits that may only be set by authors.
 	 * @param GWF_Page $page
@@ -350,19 +350,19 @@ final class PageBuilder_Edit extends GWF_Method
 		{
 			return false;
 		}
-		
+
 		# Set the new bits.
 		$bits = 0;
 		$bits |= isset($_POST['index']) ? GWF_Page::INDEXED : 0;
 		$bits |= isset($_POST['follow']) ? GWF_Page::FOLLOW : 0;
 		$bits |= isset($_POST['sitemap']) ? GWF_Page::IN_SITEMAP : 0;
-		
+
 		$page->setOption($bits, true);
-		
+
 		# Fire the sql
 		return GDO::table('GWF_Page')->update("page_options=page_options|{$bits}", "page_otherid={$otherid}");
 	}
-	
+
 	/**
 	 * Set options that may be set by the owner of the root page, like group and stuff.
 	 * @param GWF_Page $page
@@ -381,23 +381,23 @@ final class PageBuilder_Edit extends GWF_Method
 		{
 			return false;
 		}
-		
+
 		# Set the new bits.
 		$bits = 0;
 		$bits |= isset($_POST['noguests']) ? GWF_Page::LOGIN_REQUIRED : 0;
 		$bits |= isset($_POST['show_similar']) ? GWF_Page::SHOW_SIMILAR : 0;
 		$bits |= isset($_POST['show_modified']) ? GWF_Page::SHOW_MODIFIED : 0;
 		$bits |= isset($_POST['show_trans']) ? GWF_Page::SHOW_TRANS : 0;
-		
+
 		$page->setOption($bits, true);
-		
+
 		$page->setVar('page_groups', $gstring);
 		$gstring = GDO::escape($gstring);
-		
+
 		# Fire the sql
 		return GDO::table('GWF_Page')->update("page_groups='{$gstring}', page_options=page_options|{$bits}", "page_otherid={$otherid}");
 	}
-	
+
 	/**
 	 * Set bits the owner is allowed to set.
 	 * @param GWF_Page $page
@@ -414,13 +414,13 @@ final class PageBuilder_Edit extends GWF_Method
 		{
 			return false;
 		}
-		
+
 		$bits = 0;
 		$bits |= $_POST['type'];
 		$bits |= isset($_POST['show_author']) ? GWF_Page::SHOW_AUTHOR : 0;
 		$bits |= isset($_POST['show_comments']) ? GWF_Page::COMMENTS : 0;
 		$bits |= isset($_POST['enabled']) ? GWF_Page::ENABLED : 0;
-		
+
 		return $page->saveOption($bits, true);
 	}
 
@@ -433,7 +433,7 @@ final class PageBuilder_Edit extends GWF_Method
 		$href_delete = GWF_WEB_ROOT.sprintf('index.php?mo=PageBuilder&me=Moderate&token=%s&pageid=%s&action=delete', $this->page->getHashcode(), $this->page->getID());
 		return $this->module->message('msg_del_confirm', array($href_delete));
 	}
-	
+
 	private function onUnlock()
 	{
 		if (!$this->is_author)

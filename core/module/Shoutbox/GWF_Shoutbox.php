@@ -20,7 +20,7 @@ final class GWF_Shoutbox extends GDO
 			'shout_message' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
 		);
 	}
-	
+
 	##################
 	### Convinient ###
 	##################
@@ -32,8 +32,8 @@ final class GWF_Shoutbox extends GDO
 	public function getUID() { return $this->getUser()->getID(); }
 	public function getUser() { return $this->getVar('shout_uid'); }
 	public function isGuestShout() { return $this->getUID() === '0'; }
-	
-	
+
+
 	###############
 	### Display ###
 	###############
@@ -47,12 +47,12 @@ final class GWF_Shoutbox extends GDO
 		}
 		return GWF_HTML::anchor(GWF_WEB_ROOT.'profile/'.urlencode($uname), GWF_HTML::display($uname));
 	}
-	
+
 	public function displayMessage()
 	{
 		return GWF_Message::display($this->getVar('shout_message'), false, true, false);
 	}
-	
+
 	public function displayDate()
 	{
 		return GWF_Time::displayDate($this->getVar('shout_date'));
@@ -68,7 +68,7 @@ final class GWF_Shoutbox extends GDO
 	{
 		return self::table(__CLASS__)->getRow($shoutid);
 	}
-	
+
 	public static function generateUsername()
 	{
 		if (false !== ($user = GWF_Session::getUser())) {

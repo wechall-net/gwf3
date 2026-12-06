@@ -14,10 +14,10 @@ final class Votes_Polls extends GWF_Method
 		if (false !== ($pollid = Common::getGet('show'))) {
 			return $this->templatePoll($pollid);
 		}
-		
+
 		return $this->templatePolls();
 	}
-	
+
 	private function templatePolls()
 	{
 		$ipp = 25;
@@ -28,18 +28,18 @@ final class Votes_Polls extends GWF_Method
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(intval(Common::getGet('page')), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		
+
 		$by = Common::getGet('by', 'vm_date');
 		$dir = Common::getGet('dir', 'DESC');
 		$orderby = $t->getMultiOrderby($by, $dir);
-		
+
 		$polls = $t->selectObjects('*', $conditions, $orderby, $ipp, $from);
 		foreach ($polls as $poll)
 		{
 			$poll instanceof GWF_VoteMulti;
 			$poll->loadVoteOptions();
 		}
-		
+
 		$tVars = array(
 			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'poll_overview/by/'.urlencode($by).'/'.urlencode($dir).'/page-%PAGE%'),
 			'polls' => $polls,
@@ -55,7 +55,7 @@ final class Votes_Polls extends GWF_Method
 		if (false === ($poll = GWF_VoteMulti::getByID($pollid))) {
 			return $this->module->error('err_poll').$this->templatePolls();
 		}
-		
+
 		return $poll->showResults(300);
 	}
 }

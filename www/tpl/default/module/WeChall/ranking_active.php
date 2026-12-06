@@ -23,7 +23,7 @@ $ontxt = ' on ';
 foreach ($tVars['userdata'] as $user)
 {
 	$user instanceof GWF_User;
-	
+
 	$sum = $user->getVar('user_level');
 	if ($sum !== $lastSum) {
 		$showRank = $rank;
@@ -31,14 +31,14 @@ foreach ($tVars['userdata'] as $user)
 	} else {
 		$showRank = $sameRank;
 	}
-	
+
 	$style = $hlrank == $rank ? WC_HTML::styleSelected() : '';
 	echo GWF_Table::rowStart(true, '', '', $style);
 	echo sprintf('<td>%d</td>', $rank).PHP_EOL;
 	echo sprintf('<td>%s</td>', $user->displayCountryFlag()).PHP_EOL;
 	echo sprintf('<td>%s</td>', $user->displayProfileLink()).PHP_EOL;
 	echo sprintf('<td class="gwf_num">%s</td>', $user->getVar('user_level')).PHP_EOL;
-	
+
 	$username = $user->displayUsername();
 	echo '<td>';
 	foreach ($tVars['sites'] as $site)
@@ -58,7 +58,7 @@ foreach ($tVars['userdata'] as $user)
 			echo '<span class="stublogo"></span>';
 		}
 		//		echo $site->displayLogoU($user, $solved, 2, 32, true);
-		
+
 	}
 	echo '</td>'.PHP_EOL;
 	echo GWF_Table::rowEnd();

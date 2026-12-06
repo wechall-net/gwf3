@@ -10,7 +10,7 @@ abstract class SR_FireWeapon extends SR_Weapon
 	public function getItemRange() { return 20.0; }
 	public function getItemEquipTime() { return $this->getItemUsetime(); }
 	public function getItemUnequipTime() { return 25; }
-	
+
 	public function getItemModifiersW(SR_Player $player)
 	{
 //		$fir = Common::clamp($player->get('firearms')); # (fir),
@@ -28,18 +28,18 @@ abstract class SR_FireWeapon extends SR_Weapon
 //			'max_dmg' => round($fir*0.1 + $sub*0.8 + $nin*0.1, 1), # 1.0
 		);
 	}
-	
+
 	public function displayRequirements(SR_Player $player)
 	{
 		return $this->displayRequireAmmo($player).parent::displayRequirements($player);
 	}
-	
+
 	private function displayRequireAmmo(SR_Player $player)
 	{
 		$b = chr(2);
 		return sprintf(" {$b}Ammo{$b}: %s, %s/%s bullets per shot.", $this->getAmmoName(), $this->getBulletsPerShot(), $this->getBulletsMax());
 	}
-	
+
 	public function onReload(SR_Player $player)
 	{
 		if (false === ($ammo = $player->getItemByName($this->getAmmoName())))
@@ -50,23 +50,23 @@ abstract class SR_FireWeapon extends SR_Weapon
 			$player->modify();
 			return true;
 		}
-		
+
 		$p = $player->getParty();
-		
+
 		$now = $this->getAmmo();
 		$max = $this->getBulletsMax();
 		$avail = $ammo->getAmount();
 		$put = Common::clamp($max-$now, 0, $avail);
-		
+
 		if ($put == 0)
 		{
 			$player->msg('1156');
 // 			$player->message('Your weapon is already loaded.');
 			return false;
 		}
-		
+
 //		Dog_Log::debug(sprintf('%s reloads his %s: Nee'))
-		
+
 		$ammo->useAmount($player, $put);
 		$this->increase('sr4it_ammo', $put);
 
@@ -90,12 +90,12 @@ abstract class SR_FireWeapon extends SR_Weapon
 			$player->msg('5207', array($put, $this->getName()));
 // 			$bot->reply($message);
 		}
-		
-		
+
+
 		return true;
 	}
-	
-	
+
+
 	public function onAttack(SR_Player $player, $arg)
 	{
 		if (!$this->isLoaded())
@@ -103,12 +103,12 @@ abstract class SR_FireWeapon extends SR_Weapon
 			$this->onReload($player);
 			return true;
 		}
-		
+
 		if (false === $this->onAttackB($player, $arg, 'farm'))
 		{
 			return false;
 		}
-		
+
 		return true;
 	}
 }
@@ -125,7 +125,7 @@ abstract class SR_Bow extends SR_FireWeapon
 	public function getBulletsPerShot() { return 1; }
 	public function getItemSubType() { return 'bows'; }
 	public function displayType() { return 'Bow'; }
-	
+
 	public function getItemModifiersW(SR_Player $player)
 	{
 //		$fir = Common::clamp($player->get('firearms'));
@@ -143,7 +143,7 @@ abstract class SR_Bow extends SR_FireWeapon
 //			'max_dmg' => round($fir*0.1 + $sub*0.8 + $nin*0.2, 1), # 1.1
 		);
 	}
-	
+
 }
 
 abstract class SR_Pistol extends SR_FireWeapon

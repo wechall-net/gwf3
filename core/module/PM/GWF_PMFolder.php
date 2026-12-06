@@ -18,7 +18,7 @@ final class GWF_PMFolder extends GDO
 	}
 	public function getID() { return $this->getVar('pmf_id'); }
 	public function isRealBox() { return $this->getID() > 2; }
-	
+
 	######################
 	### Static Getters ###
 	######################
@@ -36,7 +36,7 @@ final class GWF_PMFolder extends GDO
 			default: return self::table(__CLASS__)->selectFirstObject('*', "pmf_id=$folderid");
 		}
 	}
-	
+
 	public static function getByName($name, $user=true)
 	{
 		if ($user === true) { $user = GWF_Session::getUser(); }
@@ -44,7 +44,7 @@ final class GWF_PMFolder extends GDO
 		$name = GDO::escape($name);
 		return self::table(__CLASS__)->selectFirst('1', "pmf_name='$name' AND pmf_uid=$uid") !== false;
 	}
-	
+
 	public static function getFolders($userid, $orderby='pmf_name ASC')
 	{
 		return array_merge(
@@ -53,7 +53,7 @@ final class GWF_PMFolder extends GDO
 //			GDO::table('GWF_PMFolder')->select('pmf_uid='.intval($userid), $orderby)
 		);
 	}
-	
+
 	#############
 	### HREFs ###
 	#############
@@ -61,7 +61,7 @@ final class GWF_PMFolder extends GDO
 	{
 		return GWF_WEB_ROOT.sprintf('pm/folder/%d/%s/by/pm_date/DESC/page-1', $this->getID(), $this->urlencodeSEO('pmf_name'));
 	}
-	
+
 	################
 	### Creation ###
 	################
@@ -73,7 +73,7 @@ final class GWF_PMFolder extends GDO
 			'pmf_count' => 0,
 		));
 	}
-	
+
 	public static function insertFolder($userid, $foldername)
 	{
 		$folder = self::fakeFolder($userid, $foldername);
@@ -82,14 +82,14 @@ final class GWF_PMFolder extends GDO
 		}
 		return $folder;
 	}
-	
+
 	#######################
 	### Default Folders ###
 	#######################
 	public static function getDefaultFolders()
 	{
 		$cache = true;
-		
+
 		if ($cache !== true) {
 			return $cache;
 		}
@@ -99,7 +99,7 @@ final class GWF_PMFolder extends GDO
 		);
 		return $cache;
 	}
-	
+
 	public static function getInBox()
 	{
 		static $cache = true;
@@ -117,7 +117,7 @@ final class GWF_PMFolder extends GDO
 		}
 		return $cache;
 	}
-	
+
 	public static function getOutBox()
 	{
 		static $cache = true;
@@ -135,7 +135,7 @@ final class GWF_PMFolder extends GDO
 		}
 		return $cache;
 	}
-	
+
 	##############
 	### Select ###
 	##############
@@ -143,7 +143,7 @@ final class GWF_PMFolder extends GDO
 	{
 		return self::getSelect($module, GWF_Session::getUser(), $selected, $name);
 	}
-	
+
 	public static function getSelect(Module_PM $module, GWF_User $user, $selected='0', $name='folders')
 	{
 		$folders = self::getFolders($user->getID());
@@ -157,7 +157,7 @@ final class GWF_PMFolder extends GDO
 		$back .= '</select>';
 		return $back;
 	}
-	
+
 	###########################
 	### Repair Folder Count ###
 	###########################

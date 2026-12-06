@@ -18,6 +18,6 @@ final class Item_FineStaff extends SR_MeleeWeapon
 			'wisdom' => 2.5,
 		);
 	}
-	
+
 }
 ?>

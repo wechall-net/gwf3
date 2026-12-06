@@ -18,7 +18,7 @@ final class Forum_Search extends GWF_Method
 			),
 		);
 	}
-	
+
 	public function execute()
 	{
 		$this->pagemenu = '';
@@ -39,12 +39,12 @@ final class Forum_Search extends GWF_Method
 //	{
 //		return GWF_FormGDO::getSearchForm($this->module, $this, GDO::table('GWF_ForumPost'), GWF_User::getStaticOrGuest(), true);
 //	}
-	
+
 	public function getFormQuick()
 	{
 		return GWF_QuickSearch::getQuickSearchForm($this->module, $this);
 	}
-	
+
 	public function templateSearch($result=array(), $term='')
 	{
 		$tVars = array(
@@ -57,7 +57,7 @@ final class Forum_Search extends GWF_Method
 		);
 		return $this->module->templatePHP('search.php', $tVars);
 	}
-	
+
 	##############
 	### Search ###
 	##############
@@ -71,7 +71,7 @@ final class Forum_Search extends GWF_Method
 		{
 			$conditions = '0';
 		}
-		
+
 		$permQuery = GWF_ForumPost::getPermQuery();
 		$conditions .= ' AND ('.$permQuery.')';
 		$by = Common::getGet('by', 'post_date');

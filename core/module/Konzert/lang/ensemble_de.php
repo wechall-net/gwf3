@@ -13,10 +13,10 @@ $lang = array(
 			'Sopran-Piano-Geige-Kontrabass-Schlagzeug',
 			'Auch umfangreichere Besetzung möglich!',
 		),
-		
+
 	'other' =>
 		'<b class="inline_head">E</b><span class="inline_head">insetzbar:</span> Tages-, Wochenengagement, Galaveranstaltungen, Empfänge, Firmenanlässe, private Festivitäten, Eventveranstaltungen, Hochzeiten, usw.',
-		
+
 	't1' => 'Baptiste Pawlik und Melanie Gobbo',
 	't2' => 'Melissa Pawlik, Baptiste Pawlik und Melanie Gobbo',
 	'altimg1' => 'Foto von Baptiste Pawlik und Melanie Gobbo',

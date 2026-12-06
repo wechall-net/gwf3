@@ -3,7 +3,7 @@ final class WeChall_MathSolutions extends GWF_Method
 {
 	const DEFAULT_BY = 'wmc_date';
 	const DEFAULT_DIR = 'ASC';
-	
+
 	public function execute()
 	{
 		if (false === ($chall = WC_Challenge::getByID(Common::getGetString('cid')))) {
@@ -12,7 +12,7 @@ final class WeChall_MathSolutions extends GWF_Method
 		$user = GWF_User::getStaticOrGuest();
 		$token = Common::getGetString('token');
 		$length = Common::clamp(Common::getGetInt('length'), 1);
-		
+
 		require_once GWF_CORE_PATH.'module/WeChall/WC_ChallSolved.php';
 		require_once GWF_CORE_PATH.'module/WeChall/WC_MathChall.php';
 		if (!WC_ChallSolved::hasSolved($user->getID(), $chall->getID())) {
@@ -20,10 +20,10 @@ final class WeChall_MathSolutions extends GWF_Method
 				return $this->module->error('err_token');
 			}
 		}
-		
+
 		return $this->templateSolutions($chall, $user, $length, $token);
 	}
-	
+
 	private function templateSolutions(WC_Challenge $chall, GWF_User $user, $length, $token)
 	{
 		$tt = $this->module->lang('pt_wmc_sol', array($chall->display('chall_title'), $length));

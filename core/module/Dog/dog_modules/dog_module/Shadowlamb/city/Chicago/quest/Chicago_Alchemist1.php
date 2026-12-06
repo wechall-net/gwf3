@@ -11,13 +11,13 @@ final class Quest_Chicago_Alchemist1 extends SR_Quest
 		$have_before = $this->getAmount();
 		$need = $this->getNeededAmount();
 		$have = $this->giveQuesties($player, $npc, 'FairyStaff', $have_before, $need);
-		
+
 		if ($have > $have_before)
 		{
 			$npc->reply('Thank you a lot, chummer.');
 			$this->saveAmount($have);
 		}
-		
+
 		if ($have >= $need)
 		{
 			$npc->reply('Ok chummer, i will now tell you howto #brew potions.');
@@ -29,7 +29,7 @@ final class Quest_Chicago_Alchemist1 extends SR_Quest
 				$player->modify();
 			}
 			$this->onSolve($player);
-			
+
 			$npc->reply('You know what ... i give you 4 WaterBottles for a startup.');
 			$player->giveItems(array(SR_Item::createByName('WaterBottle', 4)));
 		}
@@ -38,7 +38,7 @@ final class Quest_Chicago_Alchemist1 extends SR_Quest
 			$npc->reply(sprintf('I still need %d Fairy Staffs for my experiments.', $need-$have));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();

@@ -14,32 +14,32 @@ final class GWF_ForumBoard extends GDO
 	const GUEST_VIEW = 0x10;
 	const INVISIBLE = 0x20;
 	const DELETED = 0x40;
-	
+
 	###########
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'forumboard'; }
 	public function getOptionsName() { return 'board_options'; }
-	
+
 	public function getColumnDefines()
 	{
 		return array(
 			'board_bid' => array(GDO::AUTO_INCREMENT), // Board ID
 			'board_pid' => array(GDO::INT|GDO::UNSIGNED|GDO::INDEX, 0), // Parent ID
 			'board_gid' => array(GDO::INT|GDO::UNSIGNED, 0), // Group ID
-		
+
 			'board_pos' => array(GDO::UINT, GDO::NULL), // Position/order
 			'board_options' => array(GDO::UINT, 0), 
-		
+
 			'board_title' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, true),
 			'board_descr' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, true),
-		
+
 			'board_postcount' => array(GDO::UINT, 0),
 			'board_threadcount' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	# Convenience
 	public function getID() { return $this->getVar('board_bid'); }
 	public function getGroupID() { return $this->getVar('board_gid'); }
@@ -54,7 +54,7 @@ final class GWF_ForumBoard extends GDO
 	public function isInvisible() { return $this->isOptionEnabled(self::INVISIBLE); }
 	public function setVisible($bool) { return $this->setInvisible(!$bool); }
 	public function setInvisible($bool) { return $this->saveOption(self::INVISIBLE, $bool); }
-	
+
 	/**
 	 * Query a board by ID
 	 * @param int $bid
@@ -64,7 +64,7 @@ final class GWF_ForumBoard extends GDO
 	{
 		return self::table(__CLASS__)->getRow($bid);
 	}
-	
+
 	/**
 	 * Get a forum board by title. (Kinda very hacky, because of duplicate titles!)
 	 * @param unknown_type $bid
@@ -75,13 +75,13 @@ final class GWF_ForumBoard extends GDO
 		$title = self::escape($title);
 		return self::table(__CLASS__)->selectFirstObject('*', "board_title='$title' AND board_bid>1");
 	}
-	
-	
+
+
 	### Childcache
 	private $childs = array();
 	public function getChilds() { return $this->childs; }
 	public function addChild(GWF_ForumBoard $board) { $this->childs[] = $board; }
-	
+
 	#############
 	### HREFS ###
 	#############
@@ -89,32 +89,32 @@ final class GWF_ForumBoard extends GDO
 	{
 		return sprintf('%sforum/add/board/%s/%s', GWF_WEB_ROOT, $this->getVar('board_bid'), $this->urlencode('board_title'));
 	}
-	
+
 	public function getAddThreadHREF()
 	{
 		return sprintf('%sforum/add/thread/%s/%s', GWF_WEB_ROOT, $this->getVar('board_bid'), $this->urlencode('board_title'));
 	}
-	
+
 	public function getEditBoardHREF()
 	{
 		return sprintf('%sforum/edit/board/%s/%s', GWF_WEB_ROOT, $this->getVar('board_bid'), $this->urlencode('board_title'));
 	}
-	
+
 	public function getShowBoardHREF()
 	{
 		return GWF_WEB_ROOT.'forum-b'.$this->getVar('board_bid').'/'.$this->urlencodeSEO('board_title').'.html';
 	}
-	
+
 	public function getMoveUpHREF()
 	{
 		return GWF_WEB_ROOT.sprintf('index.php?mo=Forum&me=Move&up=%s&bid=%s', $this->getVar('board_bid'), Common::getGet('bid', '1'));
 	}
-	
+
 	public function getMoveDownHREF()
 	{
 		return GWF_WEB_ROOT.sprintf('index.php?mo=Forum&me=Move&down=%s&bid=%s', $this->getVar('board_bid'), Common::getGet('bid', '1'));
 	}
-	
+
 	###################
 	### Cached Init ###
 	###################
@@ -136,14 +136,14 @@ final class GWF_ForumBoard extends GDO
 			{
 				return false;
 			}
-			
+
 			# Put in keys :/
 			self::$boardcache = array();
 			foreach ($all as $board)
 			{
 				self::addBoardToCache($board);
 			}
-			
+
 			# Assign childs
 			foreach (self::$boardcache as $board)
 			{
@@ -157,12 +157,12 @@ final class GWF_ForumBoard extends GDO
 					}
 				}
 			}
-			
+
 			$inited = true;
 		}
 		return $inited === true;
 	}
-	
+
 	/**
 	 * Add a board to the boardcache.
 	 * We need a lot of boards mostly, so it`s not too bad to cache em.
@@ -173,18 +173,18 @@ final class GWF_ForumBoard extends GDO
 	{
 		self::$boardcache[$board->getID()] = $board;
 	}
-	
+
 	public static function getBoards()
 	{
 		return self::$boardcache;
 	}
-	
+
 	public function getBoardPage($page, $bpp)
 	{
 		$back = array_slice($this->getChilds(), GWF_PageMenu::getFrom($page, $bpp), $bpp, true);
 		return $back;
 	}
-	
+
 	/**
 	 * @param $boardid int
 	 * @return GWF_ForumBoard
@@ -194,12 +194,12 @@ final class GWF_ForumBoard extends GDO
 // 		$boardid = (int) $boardid;
 		return isset(self::$boardcache[$boardid]) ? self::$boardcache[$boardid] : false;
 	}
-	
+
 	public static function getRoot()
 	{
 		return self::getBoard(1);
 	}
-	
+
 	/**
 	 * @return GWF_ForumBoard
 	 */
@@ -210,7 +210,7 @@ final class GWF_ForumBoard extends GDO
 		}
 		return self::$boardcache[$pid];
 	}
-	
+
 	#######################
 	### Static Creation ###
 	#######################
@@ -227,30 +227,30 @@ final class GWF_ForumBoard extends GDO
 	{
 		$pos = self::getBoards();
 		$pos = $pos ? (count($pos) + 1) : 1;
-		
+
 		$board = new self(array(
 			'board_bid' => 0,
 			'board_pid' => $parentid,
 			'board_gid' => $groupid,
-		
+
 			'board_pos' => $pos,
 			'board_options' => $options, 
-		
+
 			'board_title' => $title,
 			'board_descr' => $descr,
-		
+
 			'board_postcount' => 0,
 			'board_threadcount' => 0,
 		));
 		if (false === ($board->insert())) {
 			return false;
 		}
-		
+
 		self::addBoardToCache($board);
-		
+
 		return $board;
 	}
-	
+
 	#######################
 	### Get Thread Page ###
 	#######################
@@ -264,7 +264,7 @@ final class GWF_ForumBoard extends GDO
 	{
 		return GWF_ForumThread::getThreadPage($this->getID(), $count, $page, $orderby);
 	}
-	
+
 	###################
 	### Permissions ###
 	###################
@@ -275,7 +275,7 @@ final class GWF_ForumBoard extends GDO
 	public static function getPermQuery()
 	{
 		$visible = GWF_User::isInGroupS('moderator') ? '' : " AND board_options&".self::INVISIBLE."=0";
-		
+
 		if ('0' === ($uid = GWF_Session::getUserID()))
 		{
 			return 'board_gid=0 and board_options&'.self::GUEST_VIEW.$visible;
@@ -287,7 +287,7 @@ final class GWF_ForumBoard extends GDO
 			return "((board_gid=0) OR (SELECT 1 FROM $grp WHERE ug_userid=$uid AND ug_groupid=board_gid))$visible";
 		}
 	}
-		
+
 	/**
 	 * Check if new threads are allowed in this board for current user.
 	 * @return boolean
@@ -300,7 +300,7 @@ final class GWF_ForumBoard extends GDO
 		if ($this->isOptionEnabled(self::LOCKED)) {
 			return false;
 		}
-		
+
 		if (false === ($user = GWF_Session::getUser()))
 		{
 			if (!$this->isGuestPostAllowed()) {
@@ -312,7 +312,7 @@ final class GWF_ForumBoard extends GDO
 		}
 		return $this->hasPermissionS();
 	}
-	
+
 	/**
 	 * Check Board Permission by Cache.
 	 * @return true or false
@@ -320,30 +320,30 @@ final class GWF_ForumBoard extends GDO
 	public function hasPermissionS()
 	{
 		$user = GWF_Session::getUser();
-		
+
 //		if ($user !== false && $user->isWebspider()) {
 //			return false;
 //		}
-		
+
 		if ('0' === ($gid = $this->getGroupID())) {
 			return true;
 		}
-		
+
 		if ($user === false) {
 			return false;
 		}
-		
+
 		if ($user->isAdmin()) {
 			return true;
 		}
-		
+
 		if ($user->isInGroupID($gid)) {
 			return true;
 		}
-		
+
 		return false;
 	}
-	
+
 	##################
 	### Board Tree ###
 	##################
@@ -360,7 +360,7 @@ final class GWF_ForumBoard extends GDO
 		}
 		return $this->bt_cache;
 	}
-	
+
 	/**
 	 * Get a forum board tree.
 	 * like foo->bar->blub
@@ -377,7 +377,7 @@ final class GWF_ForumBoard extends GDO
 		}
 		return array_reverse($back, false);
 	}
-	
+
 	##############
 	### Delete ###
 	##############
@@ -392,7 +392,7 @@ final class GWF_ForumBoard extends GDO
 		if (false === ($threads = GDO::table('GWF_ForumThread')->selectObjects('*', "thread_bid={$bid}"))) {
 			return false;
 		}
-		
+
 		foreach ($threads as $thread)
 		{
 			if (false === $thread->deleteThread())
@@ -400,15 +400,15 @@ final class GWF_ForumBoard extends GDO
 				$back = false;
 			}
 		}
-		
+
 		if (false === $this->saveOption(self::DELETED, true))
 		{
 			$back = false;
 		}
-		
+
 		return $back;
 	}
-	
+
 	##################
 	### Postcounts ###
 	##################
@@ -422,7 +422,7 @@ final class GWF_ForumBoard extends GDO
 	{
 		$threadcount = (int) $threadcount;
 		$postcount = (int) $postcount;
-		
+
 		$current = $this;
 		while ($current !== false)
 		{
@@ -440,7 +440,7 @@ final class GWF_ForumBoard extends GDO
 		}
 		return true;
 	}
-	
+
 	############
 	### Move ###
 	############
@@ -463,7 +463,7 @@ final class GWF_ForumBoard extends GDO
 		}
 		return true;
 	}
-	
+
 	/**
 	 * Change guest view option for board,threads,posts
 	 * @param boolean $bool
@@ -486,10 +486,10 @@ final class GWF_ForumBoard extends GDO
 			$thread->saveGuestView($bool);
 		}
 		$threads->free($result);
-		
+
 		return true;
 	}
-	
+
 	/**
 	 * Change GroupID deep for board,threads,posts.
 	 * @param int $gid
@@ -499,7 +499,7 @@ final class GWF_ForumBoard extends GDO
 	{
 		// Save for board
 		$this->saveVar('board_gid', $gid);
-		
+
 		// Save for threads
 		$bid = $this->getID();
 		$threads = GDO::table('GWF_ForumThread');
@@ -514,7 +514,7 @@ final class GWF_ForumBoard extends GDO
 		$threads->free($result);
 		return true;
 	}
-	
+
 	#######################
 	### Subscribe board ###
 	#######################
@@ -536,7 +536,7 @@ final class GWF_ForumBoard extends GDO
 	{
 		return GWF_ForumSubscrBoard::hasSubscribed(GWF_Session::getUserID(), $this->getID());
 	}
-	
+
 	public function getSubscribeHREF()
 	{
 		return GWF_WEB_ROOT.'index.php?mo=Forum&me=SubscribeBoard&subscribe='.$this->getID();

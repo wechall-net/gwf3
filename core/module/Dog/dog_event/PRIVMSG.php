@@ -32,7 +32,7 @@ if (!$user->isBot())
 			{
 				return;
 			}
-	
+
 			Dog::setTriggered();
 			$trigger = substr($trigger, 1);
 			if (false !== ($plug = Dog_Plugin::getPlug($trigger)))
@@ -54,7 +54,7 @@ if (!$user->isBot())
 					$plug->execute();
 				}
 			}
-			
+
 			elseif (false !== ($mod = Dog_Module::getByTrigger($trigger)))
 			{
 				if (!$mod->hasScopeFor($trigger, $serv, $chan))
@@ -74,19 +74,19 @@ if (!$user->isBot())
 					$mod->execute($trigger);
 				}
 			}
-			
+
 			else
 			{
 // 				Dog::rply('err_command');
 			}
 		}
 	}
-	
+
 	elseif ( (Common::startsWith($msg, "\X01")) && (Common::endsWith($msg, "\X01")) )
 	{
 		require 'CTCP.php';
 	}
-	
+
 	else
 	{
 		$msg = preg_replace('[^a-z]', '', $msg);

@@ -13,16 +13,16 @@ final class Dog_Var
 {
 	const SCOPES = 'gscu';         # global server channel user
 	const TYPES  = 'bifsvx';       # boolean integer float string vector script
-	
+
 	private $name;
 	private $scope; # gscu
 	private $priv;  # prvhosafix    # public registered voice halfop op staff founder admin xowner      # @see Dog_IRCPriv
 	private $type;  # bifsvx
 	private $default;
-	
+
 	private $module; # Set to modulename, if a modulevar
 	private $plugin; # Set to pluginname, if a plugvar
-	
+
 	public function __construct($name, $scope, $priv, $type, $default, $module=NULL, $plugin=NULL)
 	{
 		$this->name = $name;
@@ -33,7 +33,7 @@ final class Dog_Var
 		$this->module = $module;
 		$this->plugin = $plugin;
 	}
-	
+
 	public function getName() { return $this->name; }
 	public function displayName() { return $this->module.$this->plugin; }
 	public function getScope() { return $this->scope; }
@@ -43,7 +43,7 @@ final class Dog_Var
 	public function displayType() { return self::displayTypeS($this->type); }
 
 	public function inScope($scope) { return empty($scope) ? true : $this->scope === $scope; }
-	
+
 	public function hasPermission(Dog_Server $server, $channel, Dog_User $user)
 	{
 		$c = $this->priv;
@@ -56,7 +56,7 @@ final class Dog_Var
 			default: return Dog_Log::critical('Invalid scope in hasPermission()!');
 		}
 	}
-	
+
 	public function getValue()
 	{
 		$key = $this->name;
@@ -87,7 +87,7 @@ final class Dog_Var
 		}
 		return $def;
 	}
-	
+
 	public function setValue($value)
 	{
 		$key = $this->name;
@@ -118,11 +118,11 @@ final class Dog_Var
 		}
 		return false;
 	}
-	
+
 	##############
 	### Static ###
 	##############
-	
+
 	/**
 	 * Parse config vars from a ####conf string.
 	 * Returns array of Dog_Var
@@ -141,28 +141,28 @@ final class Dog_Var
 				Dog_Log::critical(sprintf('Empty config name in %s:%s.', $i-1, $string));
 				return $back;
 			}
-			
+
 			$scope = @substr(strtolower(trim($csv[$i++])), 0, 1);
 			if (strpos(self::SCOPES, $scope) === false)
 			{
 				Dog_Log::critical(sprintf('Invalid config scope "%s" in %s:%s.', $scope, $i-1, $string));
 				return $back;
 			}
-			
+
 			$priv = @substr(strtolower(trim($csv[$i++])), 0, 1);
 			if (strpos(Dog_IRCPriv::allChars(), $priv) === false)
 			{
 				Dog_Log::critical(sprintf('Invalid config privilege "%s" in %s:%s.', $priv, $i-1, $string));
 				return $back;
 			}
-			
+
 			$type = @substr(strtolower(trim($csv[$i++])), 0, 1);
 			if (strpos(self::TYPES, $type) === false)
 			{
 				Dog_Log::critical(sprintf('Invalid config type "%s" in %s:%s.', $type, $i-1, $string));
 				return $back;
 			}
-			
+
 			if ('' === ($default = trim($csv[$i++])))
 			{
 				Dog_Log::critical(sprintf('Empty default value in %s:%s.', $i-1, $string));
@@ -173,20 +173,20 @@ final class Dog_Var
 				Dog_Log::critical(sprintf('Invalid default value in %s:%s.', $i-1, $string));
 				return $back;
 			}
-			
+
 			if ( ('' !== ($e1 = $csv[$i++])) || ('' !== ($e1 = $csv[$i++])) )
 			{
 				Dog_Log::critical('Invalid ####conf format. There have to be three consecutive comma to separate vars.');
 				return $back;
 			}
-			
+
 			# Yay \o/
 			$back[] = new self($name, $scope, $priv, $type, $default, $module, $plugin);
 		}
-		
+
 		return $back;
 	}
-	
+
 	##################
 	### Validation ###
 	##################
@@ -220,7 +220,7 @@ final class Dog_Var
 	{
 		return $value === '1';
 	}
-	
+
 	###############
 	### Display ###
 	###############
@@ -228,7 +228,7 @@ final class Dog_Var
 	{
 		return Dog_Lang::lang("vart_$type");
 	}
-	
+
 	public static function showVarNames(array $vars, $scope=NULL)
 	{
 		$serv = Dog::getServer();
@@ -243,10 +243,10 @@ final class Dog_Var
 				$back[] = $var->getName();
 			}
 		}
-		
+
 		return count($back) ? implode(', ', $back) : Dog::lang('none');
 	}
-	
+
 	/**
 	 * Fetch var from array.
 	 * @param array $vars
@@ -276,7 +276,7 @@ final class Dog_Var
 		$help = $help === "conf_$varname" ? '??' : $help;
 		Dog::rply('msg_showvar', array($lang_handler->getName(), $varname, $help, $var->getValue()));
 	}
-	
+
 	public static function setVar(array $vars, $varname, $value, $scope=NULL)
 	{
 		if (false === ($var = self::getVar($vars, $varname, $scope)))

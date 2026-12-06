@@ -13,7 +13,7 @@ final class Module_PaymentPaypal extends GWF_PaymentModule
 	public function onRequest() { $this->cfgDefineSettings(); return parent::onRequest(); }
 	public function onLoadLanguage() { return $this->loadLanguage('lang/paypal'); }
 //	public function getDefaultAutoLoad() { return true; }
-	
+
 	public function onInstall($dropTable)
 	{
 		return parent::onInstall($dropTable).
@@ -29,7 +29,7 @@ final class Module_PaymentPaypal extends GWF_PaymentModule
 				'PAYPAL_PROXY_PORT' => array('8080', 'int', 1, 65535),
 			));
 	}
-	
+
 	public function cfgDefineSettings()
 	{
 		if (!defined('PAYPAL_VERSION'))
@@ -45,19 +45,19 @@ final class Module_PaymentPaypal extends GWF_PaymentModule
 			define('PAYPAL_PROXY_PORT', $this->getModuleVar('PAYPAL_PROXY_PORT', '8080'));
 		}
 	}
-	
+
 	public function onStartup()
 	{
 		GWF_PaymentModule::registerPaymentModule($this);
 		$this->cfgDefineSettings();
 	}
-	
+
 	public function execute($methodname)
 	{
 		GWF_Module::loadModuleDB('Payment')->onInclude();
 		return parent::execute($methodname);
 	}
-	
+
 	#########################
 	### GWF_PaymentModule ###
 	#########################
@@ -73,12 +73,12 @@ final class Module_PaymentPaypal extends GWF_PaymentModule
 		);
 		return $this->templatePHP('paybutton.php', $tVars);
 	}
-	
+
 	private function getHiddenData(GWF_Module $module, GWF_Order $order, GWF_Orderable $gdo, GWF_User $user)
 	{
 		return GWF_Form::hidden('gwf_token', $order->getOrderToken());
 	}
-	
+
 	public function displayPaysiteButton3(GWF_Module $module, GWF_Order $order, GWF_Orderable $gdo, GWF_User $user)
 	{
 		$tVars = array(

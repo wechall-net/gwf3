@@ -100,7 +100,7 @@ $lang = array(
 	'df10' => 'M d, Y - H:00', # January 09, 2009 - 23:00
 	'df12' => 'M d, Y - H:i',  # January 09, 2009 - 23:59
 	'df14' => 'M d, Y - H:i:s',# January 09, 2009 - 23:59:59
-	
+
 	'datecache' => array(
 		array('Jan','Feb','Mar','Apr','Mai','Jun','Jul','Aug','Sep','Oct','Nov','Dec'),
 		array('Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'),

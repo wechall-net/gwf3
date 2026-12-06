@@ -10,7 +10,7 @@ final class Login_Logout extends GWF_Method
 			'RewriteRule ^logout$ index.php?mo=Login&me=Logout'.PHP_EOL;
 //			'RewriteRule ^ausloggen$ index.php?mo=Login&me=Logout'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if (false === GWF_Session::getUser())

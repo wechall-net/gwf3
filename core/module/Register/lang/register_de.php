@@ -14,7 +14,7 @@ $lang = array(
 	'th_register' => 'Registrieren',
 
 	'btn_register' => 'Registrieren',
-	
+
 	'err_register' => 'Ein Fehler ist beim registrieren aufgetreten.',
 	'err_name_invalid' => 'Ihr Nickname ist ungültig.',
 	'err_name_taken' => 'Der gewählte Nickname ist bereits vergeben.',

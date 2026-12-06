@@ -19,10 +19,10 @@ final class WeChall_Ranking extends GWF_Method
 		if (false !== ($username = Common::getGet('username'))) {
 			return $this->templateRankingU($username);
 		}
-		
+
 		return $this->templateRanking(GWF_Session::getUser());
 	}
-	
+
 	private function templateRankingU($username)
 	{
 		if (false === ($user = GWF_User::getByName($username))) {
@@ -30,7 +30,7 @@ final class WeChall_Ranking extends GWF_Method
 		}
 		return $this->templateRanking($user);
 	}
-	
+
 	private function templateRanking($user)
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
@@ -38,25 +38,25 @@ final class WeChall_Ranking extends GWF_Method
 		$ipp = $this->module->cfgItemsPerPage();
 		$nItems = $users->countRows("user_level>0");
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
-		
+
 		if (false === ($page = Common::getGet('page'))) {
 			list($page, $rank) = $this->getPageForSession($ipp, $user);
 		} else {
 			$page = Common::clamp(intval($page), 1, $nPages);
 			$rank = $user === false || $user->isOptionEnabled(0x10000000) ? 1 : WC_RegAt::calcExactRank($user);
 		}
-		
+
 //		var_dump($page);
 //		var_dump($rank);
-		
+
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 		$href = GWF_WEB_ROOT.'ranking/page-%PAGE%';
-		
+
 		GWF_Website::setPageTitle($this->module->lang('pt_ranking', array($page)));
 		GWF_Website::setMetaTags($this->module->lang('mt_ranking'));
-		
+
 		$userdata = $this->selectUsers($ipp, $from);
-		
+
 		$tVars = array(
 			'rank' => $from+1,
 			'highlight_rank' => $rank,
@@ -67,7 +67,7 @@ final class WeChall_Ranking extends GWF_Method
 		);
 		return $this->module->templatePHP('ranking.php', $tVars);
 	}
-	
+
 	public function getPageForSession($ipp, $user)
 	{
 		if ($user === false || $user->isWebspider() || $user->isOptionEnabled(0x10000000)) {
@@ -77,10 +77,10 @@ final class WeChall_Ranking extends GWF_Method
 		$page = GWF_PageMenu::getPageForPos($rank, $ipp);
 		return array($page, WC_RegAt::calcRank($user));
 	}
-			
-			
-			
-			
+
+
+
+
 	/**
 	 * Select Users For Global Ranking.
 	 * @param int $count
@@ -99,7 +99,7 @@ final class WeChall_Ranking extends GWF_Method
 		if (false === ($result = $db->queryRead($query))) {
 			return $back;
 		}
-		
+
 		$current = false;
 		while (false !== ($row = $db->fetchAssoc($result)))
 		{
@@ -120,9 +120,9 @@ final class WeChall_Ranking extends GWF_Method
 			$current->setVar('nlinks', $current->getVar('nlinks') + $row['nlinks']);
 //			var_dump($current->getGDOData());
 		}			
-		
+
 		$db->free($result);
-		
+
 //		var_dump($back);
 		return $back;
 	}

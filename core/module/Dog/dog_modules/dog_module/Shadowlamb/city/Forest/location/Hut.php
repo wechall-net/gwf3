@@ -6,7 +6,7 @@ final class Forest_Hut extends SR_Store
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
 
 	public function getFoundPercentage() { return 30; }
-	
+
 	/**
 	 * Get the items available at the store.
 	 * @param SR_Player $player

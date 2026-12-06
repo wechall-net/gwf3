@@ -7,7 +7,7 @@
 final class Guestbook_Moderate extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^guestbook/edit/(\d+)$ index.php?mo=Guestbook&me=Moderate&gbid=$1'.PHP_EOL;
@@ -22,7 +22,7 @@ final class Guestbook_Moderate extends GWF_Method
 		if (false === ($gb->canModerate(GWF_Session::getUser()))) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		# Toggle Moderation Flag
 		if (false !== ($state = Common::getGet('set_moderation'))) {
 			return $this->onSetModeration($gb, Common::getGet('gbmid', 0), $state > 0);
@@ -31,12 +31,12 @@ final class Guestbook_Moderate extends GWF_Method
 		if (false !== ($state = Common::getGet('set_public'))) {
 			return $this->onSetPublic($gb, Common::getGet('gbmid', 0), $state > 0);
 		}
-		
+
 		# Edit Guestbook
 		if (false !== (Common::getPost('edit'))) {
 			return $this->onEdit($gb).$this->templateEditGB($gb);
 		}
-		
+
 		# Edit Single Entry
 		if (false !== (Common::getPost('edit_entry'))) {
 			return $this->onEditEntry($gb, Common::getGet('gbmid', 0), false);
@@ -47,7 +47,7 @@ final class Guestbook_Moderate extends GWF_Method
 		if (false !== (Common::getGet('edit_entry'))) {
 			return $this->templateEditEntry($gb, Common::getGet('gbmid', 0));
 		}
-		
+
 		return $this->templateEditGB($gb);
 	}
 
@@ -59,11 +59,11 @@ final class Guestbook_Moderate extends GWF_Method
 		);
 		return $this->module->template('edit_gb.tpl', $tVars);
 	}
-	
+
 	public function getForm(GWF_Guestbook $gb)
 	{
 		$data = array();
-		
+
 		$data['title'] = array(GWF_Form::STRING, $gb->getVar('gb_title'), $this->module->lang('th_gb_title'));
 		$data['locked'] = array(GWF_Form::CHECKBOX, $gb->isLocked(), $this->module->lang('th_gb_locked'));
 		$data['moderated'] = array(GWF_Form::CHECKBOX, $gb->isModerated(), $this->module->lang('th_gb_moderated'));
@@ -81,7 +81,7 @@ final class Guestbook_Moderate extends GWF_Method
 		$data['edit'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_edit_gb'));
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function validate_title(Module_Guestbook $m, $arg)
 	{
 		$arg = $_POST['title'] = trim($arg);
@@ -92,7 +92,7 @@ final class Guestbook_Moderate extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	public function validate_descr(Module_Guestbook $m, $arg)
 	{
 		$arg = $_POST['descr'] = trim($arg);
@@ -103,14 +103,14 @@ final class Guestbook_Moderate extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	public function onEdit(GWF_Guestbook $gb)
 	{
 		$form = $this->getForm($gb);
 		if (false !== ($errors = $form->validate($this->module))) {
 			return $errors;
 		}
-		
+
 		$gb->saveVars(array(
 			'gb_title' => $form->getVar('title'),
 			'gb_descr' => $form->getVar('descr'),
@@ -127,10 +127,10 @@ final class Guestbook_Moderate extends GWF_Method
 		if ($this->module->cfgNesting()) {
 			$gb->saveOption(GWF_Guestbook::ALLOW_NESTING, isset($_POST['nesting']));
 		}
-		
+
 		return $this->module->message('msg_gb_edited');
 	}
-	
+
 	##################
 	### Edit Entry ###
 	##################
@@ -143,7 +143,7 @@ final class Guestbook_Moderate extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function templateEditEntry(GWF_Guestbook $gb, $gbmid)
 	{
 		if (false === ($gbm = GWF_GuestbookMSG::getByID($gbmid))) {
@@ -152,7 +152,7 @@ final class Guestbook_Moderate extends GWF_Method
 		if ($gbm->getVar('gbm_gbid') !== $gb->getID()) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		$form = $this->getEntryForm($gb, $gbm);
 		$tVars = array(
 			'form' => $form->templateY($this->module->lang('ft_edit_entry')),
@@ -168,16 +168,16 @@ final class Guestbook_Moderate extends GWF_Method
 		if ($gbm->getVar('gbm_gbid') !== $gb->getID()) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 //		if (false === $gbm->mayEdit(GWF_Session::getUser())) {
 //			return GWF_HTML::err('ERR_NO_PERMISSION');
 //		}
-		
+
 		$form = $this->getEntryForm($gb, $gbm);
 		if (false !== ($errors = $form->validate($this->module))) {
 			return $errors.$this->templateEditEntry($gb, $gbmid);
 		}
-		
+
 		if ($delete)
 		{
 			if (false === $gbm->delete()) {
@@ -193,7 +193,7 @@ final class Guestbook_Moderate extends GWF_Method
 			return $this->module->message('msg_gbm_edited');
 		}
 	}
-	
+
 	public function validate_message(Module_Guestbook $m, $arg)
 	{
 		$arg = $_POST['message'] = trim($arg);
@@ -204,7 +204,7 @@ final class Guestbook_Moderate extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	#########################
 	### Toggle Moderation ###
 	#########################
@@ -223,7 +223,7 @@ final class Guestbook_Moderate extends GWF_Method
 
 		return $this->module->message('msg_gbm_mod_'.($state ? '1' : '0'));
 	}
-	
+
 	#####################
 	### Toggle Public ###
 	#####################
@@ -244,7 +244,7 @@ final class Guestbook_Moderate extends GWF_Method
 
 		return $this->module->message('msg_gbm_pub_'.($state ? '1' : '0'));
 	}
-	
+
 }
 
 ?>

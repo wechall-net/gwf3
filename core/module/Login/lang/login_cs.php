@@ -4,7 +4,7 @@ $lang = array(
 
 	'pt_login' => 'Přihlášení do '.GWF_SITENAME,
 	'title_login' => 'Přihášení',
-	
+
 	'th_username' => 'Uživatelské jméno',
 	'th_password' => 'Heslo',
 	'th_login' => 'Přihlášení',
@@ -33,7 +33,7 @@ $lang = array(
 	'cfg_try_exceed' => 'within this Duration',
 
 	'info_no_cookie' => 'Tvůj prohlížeč nepodporuje cookies nebo nejsou povoleny pro '.GWF_SITENAME.', cookies jsou potřeba pro přihlášení.',
-	
+
 	'th_bind_ip' => 'Omezení Session na tuto IP',
 	'tt_bind_ip' => 'Zabezpečení, které má bránit krádeži cookie.',
 

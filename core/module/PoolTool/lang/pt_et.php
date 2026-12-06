@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	
+
 	# Menu
 	'menu_dl' => 'Allalaadimised',
 	'menu_about' => 'Meist',

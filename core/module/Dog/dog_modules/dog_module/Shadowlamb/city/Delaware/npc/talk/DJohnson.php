@@ -9,12 +9,12 @@ final class Delaware_djohnson extends SR_TalkingNPC
 		{
 			return true;
 		}
-		
+
 		if ($this->onNPCQuestTalk($player, $word))
 		{
 			return true;
 		}
-		
+
 // 		$b = chr(2);
 		switch ($word)
 		{
@@ -25,15 +25,15 @@ final class Delaware_djohnson extends SR_TalkingNPC
 				}
 				return $this->rply('bounty');
 // 				return $this->reply('You want to become a bountyhunter?');
-				
+
 			case 'renraku':
 				return $this->rply('renraku');
 // 				return $this->reply('I think we are currently not contracting with Renraku.');
-				
+
 			case 'malois':
 				return $this->rply('malois');
 // 				return $this->reply('Listen chummer, it is not your business, and i would not put my hands in corp business like Renraku.');
-				
+
 			default:
 				return $this->rply('default');
 // 				$this->reply("Yo chummer");

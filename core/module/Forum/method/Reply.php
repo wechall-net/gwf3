@@ -6,15 +6,15 @@ final class Forum_Reply extends GWF_Method
 	 * @var GWF_ForumThread
 	 */
 	private $thread;
-	
+
 	/**
 	 * @var GWF_ForumPost
 	 */
 	private $post;
-	
+
 	private $replyThread = false;
 	private $quoted = false;
-	
+
 	##############
 	### Method ###
 	##############
@@ -25,31 +25,31 @@ final class Forum_Reply extends GWF_Method
 			'RewriteRule ^forum/reply/to/post/([0-9]+)/[^/]+$ index.php?mo=Forum&me=Reply&pid=$1'.PHP_EOL.
 			'RewriteRule ^forum/reply/to/thread/([0-9]+)/[^/]+$ index.php?mo=Forum&me=Reply&tid=$1'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if (false !== ($error = $this->sanitize())) {
 			return $error;
 		}
-		
+
 		if (false !== (Common::getPost('submit_preview'))) {
 			return $this->onPreview();
 		}
-		
+
 		if (false !== (Common::getPost('submit_reply'))) {
 			return $this->onReply();
 		}
-		
+
 		return $this->templateLastPosts().$this->templateReply();
 	}
-	
+
 	################
 	### Sanitize ###
 	################
 	private function sanitize()
 	{
 		$this->quoted = Common::getGet('quote') !== false;
-		
+
 		if (false === ($pid = Common::getGet('pid'))) {
 			if (false === ($this->thread = $this->module->getCurrentThread())) {
 				return $this->module->error('err_post');
@@ -67,7 +67,7 @@ final class Forum_Reply extends GWF_Method
 				return $this->module->error('err_post');
 			}
 		}
-		
+
 		# Check Permission
 		$user = GWF_Session::getUser();
 		if (!$this->thread->hasReplyPermission($user, $this->module)) {
@@ -79,7 +79,7 @@ final class Forum_Reply extends GWF_Method
 			}
 			return $this->module->error('err_reply_perm', array($a));
 		}
-		
+
 		if (false !== ($last_post = $this->thread->getLastPost()))
 		{
 			if ($last_post->getPosterID() === GWF_Session::getUserID()) {
@@ -90,10 +90,10 @@ final class Forum_Reply extends GWF_Method
 				}
 			}
 		}
-		
+
 		return false;
 	}
-	
+
 	############
 	### Form ###
 	############
@@ -114,7 +114,7 @@ final class Forum_Reply extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function getReplyTitle()
 	{
 		$title = $this->replyThread === true ? $this->thread->getVar('thread_title') : $this->post->getVar('post_title');
@@ -125,7 +125,7 @@ final class Forum_Reply extends GWF_Method
 		return $title;
 		#return GWF_HTML::display($title);
 	}
-	
+
 	private function getQuotedMessage()
 	{
 		$msg = $this->post->getVar('post_message');
@@ -133,7 +133,7 @@ final class Forum_Reply extends GWF_Method
 		$date = $this->post->getVar('post_date'); # displayPostDate();
 		return sprintf('[quote=%s date=%s]%s[/quote]', $uname, $date, PHP_EOL.$msg.PHP_EOL).PHP_EOL;
 	}
-	
+
 	################
 	### Template ###
 	################
@@ -142,14 +142,14 @@ final class Forum_Reply extends GWF_Method
 		$form = $this->getForm();
 
 		$url = $_SERVER['REQUEST_URI'].'#form';
-		
+
 		$tVars = array(
 			'form' => $form->templateY($this->module->lang('ft_reply'), $url),
 			'preview' => $preview,
 		);
 		return $this->module->templatePHP('reply.php', $tVars);
 	}
-	
+
 	private function templateLastPosts()
 	{
 		$tVars = array(
@@ -166,7 +166,7 @@ final class Forum_Reply extends GWF_Method
 		);
 		return $this->module->templatePHP('show_thread.php', $tVars);
 	}
-	
+
 	###############
 	### Preview ###
 	###############
@@ -182,7 +182,7 @@ final class Forum_Reply extends GWF_Method
 		$options = 0;
 		$options |= Common::getPost('bbcode') === false ? 0 : GWF_ForumPost::DISABLE_BB;
 		$options |= Common::getPost('smileys') === false ? 0 : GWF_ForumPost::DISABLE_SMILE;
-		
+
 		$tVars = array(
 			'thread' => GWF_ForumThread::fakeThread($user, $title),
 			'posts' => array(GWF_ForumPost::fakePost($user, $title, $message, $options, 0, 0, true, true)),
@@ -195,14 +195,14 @@ final class Forum_Reply extends GWF_Method
 			'can_thank' => false,
 			'term' => '',
 		);
-		
+
 		return $error.
 			$this->templateLastPosts().
 			'<a name="form"></a>'.
 			$this->module->templatePHP('show_thread.php', $tVars).
 			$this->templateReply(true);
 	}
-	
+
 	#############
 	### Reply ###
 	#############
@@ -212,11 +212,11 @@ final class Forum_Reply extends GWF_Method
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error.$this->templateReply();
 		}
-		
+
 		# Gather vars
 		$user = GWF_Session::getUser();
 		$is_mod = $user === false && $this->module->isGuestPostModerated();
-		
+
 		$title = $form->getVar('title');
 		$message = $form->getVar('message');
 		$options = 0;
@@ -225,26 +225,26 @@ final class Forum_Reply extends GWF_Method
 		$options |= $is_mod ? GWF_ForumPost::IN_MODERATION : 0;
 //		$options |= Common::getPost('guest_view') === false ? 0 : $this->thread->isGuestView();
 		$options |= $this->thread->isGuestView() ? GWF_ForumPost::GUEST_VIEW : 0;
-		
+
 		$threadid = $this->thread->getID();
 		$groupid = $this->thread->getGroupID();
-		
+
 		# Post it
 		$post = GWF_ForumPost::fakePost($user, $title, $message, $options, $threadid, $groupid);
 		if (false === ($post->insert())) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
-		
+
+
 		if (!$is_mod)
 		{
 			if (false === $post->onApprove($this->module)) {
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 //			$this->thread->increase('thread_postcount', 1); # Increase cache :/
-			
+
 			$this->module->cachePostcount();
-			
+
 			return $this->module->message('msg_posted', array($post->getThread()->getLastPageHREF()));
 		}
 		else
@@ -253,13 +253,13 @@ final class Forum_Reply extends GWF_Method
 			return $this->module->message('msg_posted_mod', array($this->thread->getLastPageHREF()));
 		}
 	}
-	
+
 	##################
 	### Validators ###
 	##################
 	public function validate_title(Module_Forum $module, $arg) { return $this->module->validate_title($arg); }
 	public function validate_message(Module_Forum $module, $arg) { return $this->module->validate_message($arg); }
-	
+
 }
 
 ?>

@@ -26,21 +26,21 @@ final class GWF_Profile extends GDO
 			'prof_views' => array(GDO::UINT, 0),
 			'prof_about_me' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
 			'prof_options' => array(GDO::UINT, 0),
-		
+
 			'prof_website' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-		
+
 			'prof_level_all' => array(GDO::UINT, 0),
 			'prof_level_contact' => array(GDO::UINT, 0),
-		
+
 			'prof_firstname' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NULL, 63),
 			'prof_lastname' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NULL, 63),
 			'prof_street' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NULL, 63),
 			'prof_zip' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NULL, 16),
 			'prof_city' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NULL, 63),
-		
+
 			'prof_tel' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NULL, 32),
 			'prof_mobile' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NULL, 32),
-		
+
 			'prof_icq' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, GDO::NULL, 16),
 			'prof_msn' => array(GDO::VARCHAR|GDO::CASE_I|GDO::ASCII, '', GWF_User::EMAIL_LENGTH),
 			'prof_jabber' => array(GDO::VARCHAR|GDO::CASE_I|GDO::ASCII, '', GWF_User::EMAIL_LENGTH),
@@ -48,11 +48,11 @@ final class GWF_Profile extends GDO
 			'prof_yahoo' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NULL, 63),
 			'prof_aim' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NULL, 63),
 			'prof_irc' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NULL, 255),
-				
+
 			'prof_poi_score' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	##################
 	### Convinient ###
 	##################
@@ -71,7 +71,7 @@ final class GWF_Profile extends GDO
 	###############
 	### Display ###
 	###############
-	
+
 	#####################
 	### Static Getter ###
 	#####################
@@ -90,7 +90,7 @@ final class GWF_Profile extends GDO
 			return $row;
 		}
 	}
-	
+
 	/**
 	 * Create a clean profile.
 	 * @param int $userid

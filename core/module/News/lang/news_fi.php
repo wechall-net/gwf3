@@ -77,7 +77,7 @@ $lang = array(
 	'type_none' => 'Valitse formaatti',
 	'type_text' => 'Normaali tekstit',
 	'type_html' => 'Normaali HTML',
-		
+
 	# Sign
 	'sign_title' => 'Liity uutiskirjeeseen',
 	'sign_info_login' => 'Et ole kirjautunut sisään, joten emme tiedä oletko kirjautunut uutiskirjeeseen.',
@@ -87,7 +87,7 @@ $lang = array(
 	'ft_sign' => 'Liity uutiskirjeeseen',
 	'btn_sign' => 'Liity uutiskirjeeseen',
 	'btn_unsign' => 'Eroa uutiskirjeestä',
-		
+
 	# Edit
 	'ft_edit' => 'Muokkaa uutisia (-> %s)',
 	'btn_edit' => 'Muokkaa',
@@ -100,7 +100,7 @@ $lang = array(
 	'ft_add' => 'Lisää uutinen',
 	'btn_add' => 'Lisää uutinen',
 	'btn_preview' => 'Esikatsele (Ensin!)',
-		
+
 	# Admin Config
 	'cfg_newsletter_guests' => 'Salli vieraiden liittyä uutiskirjeeseen',
 	'cfg_news_per_adminpage' => 'Uutisia per ylläpitäjän sivu',
@@ -109,10 +109,10 @@ $lang = array(
 	'cfg_newsletter_mail' => 'Uutiskirjeen lähettäjä',
 	'cfg_newsletter_sleep' => 'Odota hetki ennen seuraavaa kirjettä',
 	'cfg_news_per_feed' => 'Uutisia per tilaussivu',
-	
+
 	# RSS2 Feed
 	'rss_title' => GWF_SITENAME.' Tilaa uutiset',
-		
+
 	# V2.03 (Uutiset + Foorumi)
 	'cfg_news_in_forum' => 'Lähetä uutisia foorumille',
 	'board_lang_descr' => 'Uutisia -> %s',
@@ -120,7 +120,7 @@ $lang = array(
 	'th_hidden' => 'Piiloitettu',
 	'th_visible' => 'Näkyvissä',
 	'btn_forum' => 'Juttele foorumilla',
-		
+
 	# V3.00 (fixes)
 	'rss_img_title' => GWF_SITENAME.' Logo',
 	'cfg_news_comments' => 'Enable comments',

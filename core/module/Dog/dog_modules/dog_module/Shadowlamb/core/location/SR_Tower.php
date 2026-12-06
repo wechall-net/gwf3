@@ -7,14 +7,14 @@
 abstract class SR_Tower extends SR_Location
 {
 	public function getAbstractClassName() { return __CLASS__; }
-	
+
 	################
 	### Location ###
 	################
 	public function getAreaSize() { return 3; }
 	public function isPVP() { return true; }
 	public function hasATM() { return false; }
-	
+
 	#############
 	### Tower ###
 	#############
@@ -37,17 +37,17 @@ abstract class SR_Tower extends SR_Location
 // 		$party->giveKnowledge('places', $target);
 // 		return true;
 // 	}
-	
+
 	public function teleportInside(SR_Player $player, $target, $eta=10)
 	{
 		return $this->beam($player, $target, SR_Party::ACTION_INSIDE);
 	}
-	
+
 	public function teleportOutside(SR_Player $player, $target, $eta=10)
 	{
 		return $this->beam($player, $target, SR_Party::ACTION_OUTSIDE);
 	}
-	
+
 	/**
 	 * Beam a party to a target location.
 	 * @param SR_Player $player
@@ -62,11 +62,11 @@ abstract class SR_Tower extends SR_Location
 			Dog_Log::error('Unknown $target "'.$target.'" for '.__METHOD__.' in '.__FILE__.' line '.__LINE__.'.');
 			return false;
 		}
-		
+
 		$party = $player->getParty();
 		$party->pushAction($action, $target);
 		$party->giveKnowledge('places', $target);
-		
+
 		return true;
 	}
 }

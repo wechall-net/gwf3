@@ -6,7 +6,7 @@ final class WC_Cronjob extends GWF_Cronjob
 
 		require_once 'WC_API_Block.php';
 		WC_API_Block::cleanup();
-		
+
 		require_once 'WC_SolutionBlock.php';
 		WC_SolutionBlock::cleanup();
 

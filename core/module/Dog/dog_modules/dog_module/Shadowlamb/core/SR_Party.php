@@ -5,16 +5,16 @@ final class SR_Party extends GDO
 	const XP_PER_LEVEL = 50;
 	const X_COORD_INI = 2;
 	const X_COORD_INC = 4; # increment X coord per member enum, like X = 2, 6, 10, 14, and so on.
-	
+
 	const NPC_PARTY = 0x01;
 	const BAN_ALL = 0x02;
-	
+
 	const LOOT_CYCLE = 0x10;
 	const LOOT_KILL = 0x20;
 	const LOOT_RAND = 0x40;
 	const LOOT_USER = 0x80;
 	const LOOT_BITS = 0xF0;
-	
+
 	public static $ACTIONS = array('delete','talk','fight','inside','outside','sleep','travel','explore','goto','hunt','hijack');
 	private static $ACTIONS_LEAVE = array('delete', 'fight', 'outside', 'travel', 'explore', 'goto', 'hunt');
 	const ACTION_DELETE = 'delete';
@@ -28,17 +28,17 @@ final class SR_Party extends GDO
 	const ACTION_GOTO = 'goto';
 	const ACTION_HUNT = 'hunt';
 	const ACTION_HIJACK = 'hijack';
-	
+
 	private $loot_user = -1;
 	private $loot_cycle = -1;
 	private $deleted = false;
 	private $members = array();
 	private $distance = array();
-	
+
 	private $timestamp = 0; # last event.
 	private $direction = 1; # forward
 	private $max_dist = 0; # combat max dist
-	
+
 	###########
 	### GDO ###
 	###########
@@ -52,11 +52,11 @@ final class SR_Party extends GDO
 			'sr4pa_name' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NULL, 63),
 			'sr4pa_members' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, '', 255),
 			'sr4pa_contact_eta' => array(GDO::UINT, 0),
-		
+
 			'sr4pa_action' => array(GDO::ENUM, 'delete', self::$ACTIONS),
 			'sr4pa_target' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, NULL, 255),
 			'sr4pa_eta' => array(GDO::UINT, 0),
-		
+
 			'sr4pa_last_action' => array(GDO::ENUM, 'delete', self::$ACTIONS),
 			'sr4pa_last_target' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, NULL, 255),
 			'sr4pa_last_eta' => array(GDO::UINT, 0),
@@ -64,13 +64,13 @@ final class SR_Party extends GDO
 			'sr4pa_options' => array(GDO::UINT, 0),
 			'sr4pa_ban' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 			'sr4pa_distance' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, '', 255),
-		
+
 			'sr4pa_xp' => array(GDO::UINT, 0),
 			'sr4pa_xp_total' => array(GDO::UINT, 0),
 			'sr4pa_level' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	###################
 	### Contact ETA ###
 	###################
@@ -78,12 +78,12 @@ final class SR_Party extends GDO
 	{
 		return $this->getVar('sr4pa_contact_eta') <= Shadowrun4::getTime();
 	}
-	
+
 	public function setContactEta($seconds)
 	{
 		return $this->saveVar('sr4pa_contact_eta', Shadowrun4::getTime()+$seconds);
 	}
-	
+
 	###################
 	### Convinienve ###
 	###################
@@ -111,7 +111,7 @@ final class SR_Party extends GDO
 	public function setDeleted($b) { $this->deleted = $b; }
 	public function getTimestamp() { return $this->timestamp; }
 	public function setTimestamp($time) { $this->timestamp = $time; }
-	
+
 	/**
 	 * Get the enum for a party member.
 	 * @param SR_Player $player
@@ -121,7 +121,7 @@ final class SR_Party extends GDO
 	{
 		return $player->getEnum();
 	}
-	
+
 	public function getMemberByEnum($n)
 	{
 		$n = (int)$n;
@@ -135,7 +135,7 @@ final class SR_Party extends GDO
 		}
 		return false;
 	}
-	
+
 	/**
 	 * Get an NPC by classname.
 	 * @param string $classname
@@ -152,7 +152,7 @@ final class SR_Party extends GDO
 		}
 		return false;
 	}
-	
+
 	/**
 	 * Get a party member by argument.
 	 * @param string $arg
@@ -162,7 +162,7 @@ final class SR_Party extends GDO
 	{
 		return Shadowfunc::getTarget($this->getMembers(), $arg, true);
 	}
-	
+
 	public function hasHireling()
 	{
 		if (!$this->getLeader()->isNPC())
@@ -177,7 +177,7 @@ final class SR_Party extends GDO
 		}		
 		return false;
 	}
-	
+
 	public function isDone($sr_time)
 	{
 		if ('0' === ($eta = $this->getETA()))
@@ -186,7 +186,7 @@ final class SR_Party extends GDO
 		}
 		return $eta <= $sr_time;
 	}
-	
+
 	/**
 	 * @return SR_Player
 	 */
@@ -198,7 +198,7 @@ final class SR_Party extends GDO
 		}
 		return false;
 	}
-	
+
 	/**
 	 * Get the current city name.
 	 * @return string
@@ -212,7 +212,7 @@ final class SR_Party extends GDO
 	 * @return SR_City
 	 */
 	public function getCityClass() { return Shadowrun4::getCity($this->getCity()); }
-	
+
 	/**
 	 * Get the current location Full_Name.
 	 * @param string $action
@@ -247,7 +247,7 @@ final class SR_Party extends GDO
 				return false;
 		}
 	}
-	
+
 	/**
 	 * Get the current location class for a party.
 	 * @param string $where
@@ -264,21 +264,21 @@ final class SR_Party extends GDO
 	public function getETA() { return $this->getVar('sr4pa_eta'); }
 	public function getLastETA() { return (0 === ($last_eta = (int)$this->getVar('sr4pa_last_eta'))) ? 0 : $last_eta - $this->getETA() + Shadowrun4::getTime(); }
 	public function setETA($eta) { return $this->saveVar('sr4pa_eta', $eta+Shadowrun4::getTime()); }
-	
+
 	/**
 	 * @return SR_Player
 	 */
 	public function getHuntTarget($last=false) { return Shadowrun4::getPlayerByName($this->getHuntTargetName($last)); }
 	public function getHuntTargetCity($last=false) { return Common::substrFrom($this->getTarget($last), ' in '); }
 	public function getHuntTargetName($last=false) { return Common::substrUntil($this->getTarget($last), ' in '); }
-	
+
 	/**
 	 * @return SR_Player
 	 */
 	public function getHijackTarget($last=false) { return Shadowrun4::getPlayerByName($this->getHijackTargetName($last)); }
 	public function getHijackTargetCity($last=false) { return Common::substrFrom($this->getTarget($last), ' at '); }
 	public function getHijackTargetName($last=false) { return Common::substrUntil($this->getTarget($last), ' at '); }
-	
+
 	/**
 	 * @return SR_Party
 	 */
@@ -292,7 +292,7 @@ final class SR_Party extends GDO
 			'sr4pa_eta' => $party->getETA(),
 		));
 	}
-	
+
 	public function clonePreviousAction(SR_Party $party)
 	{
 		return $this->saveVars(array(
@@ -301,7 +301,7 @@ final class SR_Party extends GDO
 			'sr4pa_last_eta' => $party->getVar('sr4pa_last_eta'),
 		));
 	}
-	
+
 	private function callAIFunc($function_name, array $args=null)
 	{
 		foreach ($this->getMembers() as $member)
@@ -312,7 +312,7 @@ final class SR_Party extends GDO
 			}
 		}
 	}
-	
+
 	private function callAIChangeAction($function_name, $old_action, $new_action, $old_target, $new_target, $old_eta, $new_eta)
 	{
 		$this->callAIFunc($function_name, array(
@@ -324,26 +324,26 @@ final class SR_Party extends GDO
 			'new_eta' => $new_eta,
 		));
 	}
-	
+
 	public function pushAction($action, $target=NULL, $eta=-1)
 	{
 		$with_events = $action !== self::ACTION_DELETE;
-		
+
 		# Diff Commands
 		if ($with_events)
 		{
 			$old_cmds = $this->getCurrentCommands();
 		}
-		
+
 		if ($target === NULL)
 		{
 			$target = $this->getTarget();
 		}
-		
+
 		$eta = $eta >= 0 ? round(Shadowrun4::getTime() + $eta) : 0;
-		
+
 		$this->timestamp = time();
-		
+
 // 		$this->setMemberOptions(SR_Player::PARTY_DIRTY|SR_Player::CMD_DIRTY, true);
 
 		$old_action = $this->getAction();
@@ -364,7 +364,7 @@ final class SR_Party extends GDO
 		{
 			return false;
 		}
-		
+
 		# Event stuff
 		if ( ($with_events) && ($this->isHuman()) )
 		{
@@ -373,13 +373,13 @@ final class SR_Party extends GDO
 			{
 				$this->onPartyArrived($old_action);
 			}
-			
+
 			# Announce leaving a location.
 			if ( ($old_action === self::ACTION_INSIDE) || ($old_action === self::ACTION_OUTSIDE) )
 			{
 				$this->onPartyLeft($old_location, $old_action);
 			}
-			
+
 			# Fire city left events
 			if ($oldcity !== false)
 			{
@@ -392,23 +392,23 @@ final class SR_Party extends GDO
 					}
 				}
 			}
-			
+
 			# Diff Commands
 			$new_cmds = $this->getCurrentCommands();
 			$this->sendCommandDiffs($old_cmds, $new_cmds);
-			
+
 			# Auto Look
 			if ( ($action === self::ACTION_INSIDE) || ($action === self::ACTION_OUTSIDE) )
 			{
 				$this->sendAutoLook();
 			}
 		}
-		
+
 		$this->callAIChangeAction('ai_change_action', $old_action, $action, $old_target, $target, $old_eta, $eta);
-		
+
 		return true;
 	}
-	
+
 	private function getCurrentCommands()
 	{
 		$back = array();
@@ -422,7 +422,7 @@ final class SR_Party extends GDO
 		}
 		return $back;
 	}
-	
+
 	private function sendCommandDiffs(array &$old_cmds, array &$new_cmds)
 	{
 		foreach ($old_cmds as $pid => $ocmds)
@@ -431,7 +431,7 @@ final class SR_Party extends GDO
 			$this->sendCommandDiffsB($this->getMemberByPID($pid), $ocmds, $ncmds);
 		}
 	}
-	
+
 	private function sendCommandDiffsB(SR_Player $player, array &$old_cmds, array &$new_cmds)
 	{
 		$out = '';
@@ -442,7 +442,7 @@ final class SR_Party extends GDO
 				$out .= ',-'.$cmd;
 			}
 		}
-		
+
 		foreach ($new_cmds as $cmd)
 		{
 			if (!in_array($cmd, $old_cmds))
@@ -450,13 +450,13 @@ final class SR_Party extends GDO
 				$out .= ',+'.$cmd;
 			}
 		}
-		
+
 		if (strlen($out) > 0)
 		{
 			$player->msg('9000', array(substr($out, 1)));
 		}
 	}
-	
+
 	private function sendAutoLook()
 	{
 		foreach ($this->members as $member)
@@ -468,7 +468,7 @@ final class SR_Party extends GDO
 			}
 		}
 	}
-	
+
 	/**
 	 * Announce when a party arrives somewhere.
 	 * @param string $action
@@ -478,11 +478,11 @@ final class SR_Party extends GDO
 		if (false !== ($location = $this->getLocationClass()))
 		{
 			$action = $this->getAction();
-			
+
 			if ($action === self::ACTION_INSIDE)
 			{
 				$location->onEnterLocation($this);
-			
+
 				# %2$s walk(s) by and enter(s) the %1$s.
 				$this->onPartyArrivedLeftEvents($location, array('outside'), '5281');
 				# %2$s just entered the %1$s.
@@ -495,7 +495,7 @@ final class SR_Party extends GDO
 			}
 		}
 	}
-	
+
 	/**
 	 * Announce when a party arrives somewhere.
 	 * @param string $action
@@ -525,25 +525,25 @@ final class SR_Party extends GDO
 			}
 		}
 	}
-	
+
 	private function onPartyArrivedLeftEvents(SR_Location $location, array $actions, $key)
 	{
 		$loc = $location->getName();
 		$args = array('___LOCNAME', $this->displayMembers(false, true));
-		
+
 		foreach (Shadowrun4::getParties() as $p)
 		{
 			$p instanceof SR_Party;
-			
+
 			if ( ($p->getID() === $this->getID()) || (!in_array($p->getAction(), $actions, true)) || ($p->getLocation() !== $loc) )
 			{
 				continue;
 			}
-			
+
 			foreach ($p->getMembers() as $member)
 			{
 				$member instanceof SR_Player;
-				
+
 				if (!$member->isOptionEnabled(SR_Player::NO_AUTO_LOOK))
 				{
 					$args[0] = $location->displayName($member);
@@ -551,14 +551,14 @@ final class SR_Party extends GDO
 				}
 			}
 		}
-		
+
 	}
-	
+
 	public function popAction($announce=false)
 	{
 		$new_eta = $this->getLastETA();
 		$this->callAIChangeAction('change_action', $this->getAction(), $this->getLastAction(), $this->getTarget(), $this->getLastTarget(), $this->getETA(), $new_eta);
-		
+
 		# Diff Commands
 		$old_cmds = $this->getCurrentCommands();
 		if (false === $this->saveVars(array(
@@ -571,11 +571,11 @@ final class SR_Party extends GDO
 		))) {
 			return false;
 		}
-		
+
 		$this->onCleanupHirelings();
 
 // 		$this->setMemberOptions(SR_Player::PARTY_DIRTY|SR_Player::CMD_DIRTY, true);
-		
+
 		if ($announce === true)
 		{
 			foreach ($this->members as $member)
@@ -585,29 +585,29 @@ final class SR_Party extends GDO
 			}
 // 			$this->notice('You continue '.$this->displayAction());
 		}
-		
-			
+
+
 		# Diff Commands
 		$new_cmds = $this->getCurrentCommands();
 		$this->sendCommandDiffs($old_cmds, $new_cmds);
-		
+
 		# Auto Look
 		$action = $this->getAction();
 		if ( ($action === self::ACTION_INSIDE) || ($action === self::ACTION_OUTSIDE) )
 		{
 			$this->sendAutoLook();
 		}
-		
+
 		if ($action === self::ACTION_INSIDE)
 		{
 			$this->getLocationClass()->onEnterLocation($this);
 		}
-		
+
 		$this->timestamp = time();
-		
+
 		return true;
 	}
-	
+
 	private function onCleanupHirelings()
 	{
 		foreach ($this->members as $member)
@@ -623,7 +623,7 @@ final class SR_Party extends GDO
 			}
 		}
 	}
-	
+
 	public function setMemberOptions($bits, $bool)
 	{
 		foreach ($this->members as $member)
@@ -631,7 +631,7 @@ final class SR_Party extends GDO
 			$member->setOption($bits, $bool);
 		}
 	}
-	
+
 	/**
 	 * @param string $name
 	 * @return SR_Player
@@ -640,7 +640,7 @@ final class SR_Party extends GDO
 	{
 		return Shadowfunc::getTarget($this->getMembers(), $name, false);
 	}
-	
+
 	/**
 	 * Get a member by PlayerID.
 	 * @param int $pid
@@ -657,7 +657,7 @@ final class SR_Party extends GDO
 		}
 		return false;
 	}
-	
+
 	public function addUser(SR_Player $player, $update=true)
 	{
 		$pid = $player->getID();
@@ -671,7 +671,7 @@ final class SR_Party extends GDO
 			$this->recomputeEnums();
 		}
 	}
-	
+
 	public function mergeParty(SR_Party $p)
 	{
 		foreach ($p->getMembers() as $player)
@@ -683,16 +683,16 @@ final class SR_Party extends GDO
 		$this->updateMembers();
 		$this->recomputeEnums();
 	}
-	
+
 	public function kickUser(SR_Player $player, $update=true)
 	{
 		$pid = $player->getID();
-		
+
 		if (!isset($this->members[$pid]))
 		{
 			return false;
 		}
-		
+
 		$was_leader = $this->isLeader($player);
 
 		unset($this->members[$pid]);
@@ -732,7 +732,7 @@ final class SR_Party extends GDO
 		}
 		return true;
 	}
-	
+
 	public function updateMembers()
 	{
 		$this->timestamp = time();
@@ -742,7 +742,7 @@ final class SR_Party extends GDO
 			'sr4pa_distance' => implode(',', array_values($this->distance)),
 		));
 	}
-	
+
 	public function sharesLocation(SR_Party $p)
 	{
 		if (!$this->isAtLocation())
@@ -751,7 +751,7 @@ final class SR_Party extends GDO
 		}
 		return ($p->getAction() === $this->getAction()) && ($p->getTarget() === $this->getTarget());
 	}
-	
+
 	public function setLeader(SR_Player $player)
 	{
 		if ($player->getPartyID() !== $this->getID())
@@ -778,7 +778,7 @@ final class SR_Party extends GDO
 		$this->recomputeEnums();
 		return true;
 	}
-	
+
 	###########
 	### Ban ###
 	###########
@@ -787,7 +787,7 @@ final class SR_Party extends GDO
 		$this->saveOption(self::BAN_ALL, $bool);
 		$this->saveVar('sr4pa_ban', NULL);
 	}
-	
+
 	public function hasBanned(SR_Player $player)
 	{
 		if ($this->isOptionEnabled(self::BAN_ALL)) {
@@ -799,7 +799,7 @@ final class SR_Party extends GDO
 		$pid = $player->getID();
 		return strpos(",$pid,", $bans) !== false;
 	}
-	
+
 	public function ban(SR_Player $player)
 	{
 		if ($this->hasBanned($player)) {
@@ -813,7 +813,7 @@ final class SR_Party extends GDO
 		}
 		return $this->saveVar('sr4pa_ban', $bans);
 	}
-	
+
 	public function unban(SR_Player $player)
 	{
 		if (!$this->hasBanned($player)) {
@@ -825,7 +825,7 @@ final class SR_Party extends GDO
 		$s = $bans === '' ? NULL : $bans;
 		return $this->saveVar('sr4pa_ban', $s);
 	}
-	
+
 	#############
 	### Fight ###
 	#############
@@ -840,13 +840,13 @@ final class SR_Party extends GDO
 			Dog_Log::error('Party should not fight itself!');
 			return false;
 		}
-		
+
 		if ($party->getMemberCount() === 0)
 		{
 			Dog_Log::error('Cannot fight empty party!');
 			return false;
 		}
-		
+
 		if ($party->getAction() === self::ACTION_DELETE)
 		{
 			$party->cloneAction($this);
@@ -855,7 +855,7 @@ final class SR_Party extends GDO
 		{
 			$this->cloneAction($party);
 		}
-		
+
 		$this->pushAction(self::ACTION_FIGHT, $party->getID(), 0);
 		$party->pushAction(self::ACTION_FIGHT, $this->getID(), 0);
 		$this->initNPCb($party);
@@ -874,7 +874,7 @@ final class SR_Party extends GDO
 // 		$party->setMemberOptions(SR_Player::PARTY_DIRTY, true);
 		return true;
 	}
-	
+
 	private function initNPCb(SR_Party $ep)
 	{
 		if (!$this->isHuman())
@@ -886,7 +886,7 @@ final class SR_Party extends GDO
 			$this->initNPCc($ep, $this);
 		}
 	}
-	
+
 	private function initNPCc(SR_Party $p, SR_Party $ep)
 	{
 		foreach ($p->getMembers() as $member)
@@ -895,7 +895,7 @@ final class SR_Party extends GDO
 			$member->onInitNPC($ep);
 		}
 	}
-	
+
 	public function talk(SR_Party $party, $announce=true)
 	{
 		if ($party->getMemberCount() === 0)
@@ -923,11 +923,11 @@ final class SR_Party extends GDO
 // 		$this->setMemberOptions(SR_Player::PARTY_DIRTY, true);
 // 		$party->setMemberOptions(SR_Player::PARTY_DIRTY, true);
 	}
-	
+
 	private function initFightBusy($neg=1)
 	{
 		$this->direction = $neg > 0 ? -1 : +1;
-		
+
 		foreach ($this->members as $member)
 		{
 			$member instanceof SR_Player;
@@ -963,7 +963,7 @@ final class SR_Party extends GDO
 		}
 		$this->max_dist = Common::clamp(round($this->max_dist/2, 1), 1.0, 99999.9);
 	}
-	
+
 	##############
 	### Static ###
 	##############
@@ -979,26 +979,26 @@ final class SR_Party extends GDO
 		{
 			return false;
 		}
-		
+
 		$party instanceof SR_Party;
-		
+
 		if (false === $party->initMembers())
 		{
 			return false;
 		}
-		
+
 		if ($fire_events)
 		{
 			$party->onPartyArrived();
 		}
-		
+
 		return $party;
 	}
-	
+
 	public function initMembers()
 	{
 		$dist = explode(',', $this->getVar('sr4pa_distance'));
-		
+
 		foreach (explode(',', $this->getVar('sr4pa_members')) as $i => $playerid)
 		{
 			if (false !== ($player = Shadowrun4::getPlayerByPID($playerid)))
@@ -1007,19 +1007,19 @@ final class SR_Party extends GDO
 				$this->distance[$player->getID()] = $dist[$i];
 			}
 		}
-		
+
 		$this->recomputeEnums();
-		
+
 		if (false === $this->updateMembers())
 		{
 			return false;
 		}
-		
+
 		$this->setupMaxDist();
-		
+
 		return true;
 	}
-	
+
 	/**
 	 * @return SR_Party
 	 */
@@ -1043,14 +1043,14 @@ final class SR_Party extends GDO
 			'sr4pa_xp_total' => 0,
 			'sr4pa_level' => 0,
 		));
-		
+
 		if (false === ($party->insert()))
 		{
 			return false;
 		}
-		
+
 		Shadowrun4::addParty($party);
-		
+
 		return $party;
 	}
 
@@ -1071,7 +1071,7 @@ final class SR_Party extends GDO
 		Shadowrun4::removeParty($this);
 	}
 
-	
+
 	###############
 	### Message ###
 	###############
@@ -1083,7 +1083,7 @@ final class SR_Party extends GDO
 		}
 		return true;
 	}
-	
+
 	/**
 	 * Notice a raw message to all members.
 	 * @param string $message
@@ -1103,7 +1103,7 @@ final class SR_Party extends GDO
 		}
 		return true;
 	}
-	
+
 	/**
 	 * Language setting aware notice.
 	 * @see self::notice
@@ -1125,7 +1125,7 @@ final class SR_Party extends GDO
 		}
 		return true;
 	}
-	
+
 	/**
 	 * @deprecated
 	 * @param SR_Player $player
@@ -1135,7 +1135,7 @@ final class SR_Party extends GDO
 	{
 		$this->notice($player->getEnum().'-'.$player->getName().$message);
 	}
-	
+
 	#################
 	### Knowledge ###
 	#################
@@ -1151,7 +1151,7 @@ final class SR_Party extends GDO
 		}
 		return true;
 	}
-	
+
 	#################
 	### Quest NPC ###
 	#################
@@ -1170,7 +1170,7 @@ final class SR_Party extends GDO
 		}
 		return false;
 	}
-	
+
 	public function hasNPCClassed($classname)
 	{
 		foreach ($this->members as $member)
@@ -1182,7 +1182,7 @@ final class SR_Party extends GDO
 		}
 		return false;
 	}
-	
+
 	#################
 	### Temp Vars ###
 	#################
@@ -1194,7 +1194,7 @@ final class SR_Party extends GDO
 			$member->setTemp($key, $value);
 		}
 	}
-	
+
 	public function unsetTemp($key)
 	{
 		foreach ($this->members as $member)
@@ -1203,7 +1203,7 @@ final class SR_Party extends GDO
 			$member->unsetTemp($key);
 		}
 	}
-	
+
 	public function hasTemp($key)
 	{
 		foreach ($this->members as $member)
@@ -1216,7 +1216,7 @@ final class SR_Party extends GDO
 		}
 		return false;
 	}
-	
+
 	public function getTemp($key, $default=false)
 	{
 		foreach ($this->members as $member)
@@ -1229,7 +1229,7 @@ final class SR_Party extends GDO
 		}
 		return $default;
 	}
-	
+
 	##################
 	### Const Vars ###
 	##################
@@ -1241,7 +1241,7 @@ final class SR_Party extends GDO
 			$member->setConst($key, $value);
 		}
 	}
-	
+
 	public function unsetConst($key)
 	{
 		foreach ($this->members as $member)
@@ -1250,7 +1250,7 @@ final class SR_Party extends GDO
 			$member->unsetConst($key);
 		}
 	}
-	
+
 	public function hasConst($key)
 	{
 		foreach ($this->members as $member)
@@ -1263,7 +1263,7 @@ final class SR_Party extends GDO
 		}
 		return false;
 	}
-	
+
 	public function getConst($key, $default=false)
 	{
 		foreach ($this->members as $member)
@@ -1276,7 +1276,7 @@ final class SR_Party extends GDO
 		}
 		return $default;
 	}
-	
+
 	#############
 	### Stats ###
 	#############
@@ -1294,7 +1294,7 @@ final class SR_Party extends GDO
 		}
 		return $min;
 	}
-	
+
 	public function getMax($field, $base=false)
 	{
 		$max = -1;
@@ -1309,7 +1309,7 @@ final class SR_Party extends GDO
 		}
 		return $max;
 	}
-	
+
 	public function getSum($field, $base=false)
 	{
 		$sum = 0;
@@ -1321,7 +1321,7 @@ final class SR_Party extends GDO
 		}
 		return $sum;
 	}
-	
+
 	################
 	### Distance ###
 	################
@@ -1352,7 +1352,7 @@ final class SR_Party extends GDO
 		$busy = $player->busy(25);
 		$name = $player->displayNameNB();
 		$tn = $target->displayNameNB();
-		
+
 		$ep = $this->getEnemyParty();
 		$args = array($name, abs($move), $tn, $new_d, $busy);
 		$this->ntice('5097', $args);
@@ -1362,7 +1362,7 @@ final class SR_Party extends GDO
 // 		$this->getEnemyParty()->notice(sprintf('%s moves %.01f meters towards %s and is now on position %.01f meters.', $name, abs($move), $tn, $new_d));
 		return true;
 	}
-	
+
 	###############
 	### FW / BW ###
 	###############
@@ -1375,10 +1375,10 @@ final class SR_Party extends GDO
 		$new_d = 0;
 		$this->movePlayerB($pid, $by, $new_d);
 		$busy = $busy > 0 ? ', '.Shadowfunc::displayBusy($player->busy($busy)) : '.';
-		
+
 		$by = round($by, 1);
 		$new_d = round($new_d, 1);
-		
+
 		$ep = $this->getEnemyParty();
 		$pname = $player->getName();
 		$this->ntice('5090', array($pname, abs($by), $fwbw, $new_d, $busy));
@@ -1388,7 +1388,7 @@ final class SR_Party extends GDO
 // 		$this->getEnemyParty()->message($player, $message);
 		return true;
 	}
-	
+
 	public function movePlayer(SR_Player $player, $forward=true, $metres=0)
 	{
 		$dir = $forward ? 1 : -1;
@@ -1396,7 +1396,7 @@ final class SR_Party extends GDO
 		$new_d = 0;
 		return $this->movePlayerB($player->getID(), $by, $new_d);
 	}
-	
+
 	private function movePlayerB($pid, &$by, &$new_d)
 	{
 		$max = $this->max_dist;
@@ -1406,29 +1406,29 @@ final class SR_Party extends GDO
 		$this->distance[$pid] = $new_d;
 		return $this->updateMembers();
 	}
-	
-	
+
+
 	############
 	### Flee ###
 	############
 	public function flee(SR_Player $player)
 	{
 		$ep = $this->getEnemyParty();
-		
+
 		$q1 = $player->get('quickness');
 		$q2 = $ep->getMax('quickness');
-		
+
 		$min1 = 0;
 		$max1 = $q1 * 8 + $player->get('luck');
 		$r1 = rand($min1, $max1);
-		
+
 		$min2 = 10 + 10 * $ep->getMemberCount();
 		$max2 = $min2 + $q2 + $ep->getMax('luck');
 		$r2 = rand($min2, $max2);
-		
+
 		return $r1 >= $r2;
 	}
-	
+
 	/**
 	 * Calculate the smallest distance the player has from any enemy.
 	 * @param $player
@@ -1447,7 +1447,7 @@ final class SR_Party extends GDO
 		}
 		return $back;
 	}
-	
+
 	###############
 	### Display ###
 	###############
@@ -1456,51 +1456,51 @@ final class SR_Party extends GDO
 		$duration = $this->getETA()-Shadowrun4::getTime();
 		return $duration <= 0 ? '0s' : GWF_Time::humanDuration($duration);
 	}
-	
+
 	public function displayLastETA()
 	{
 		$duration = $this->getVar('sr4pa_last_eta') - $this->getETA();# + Shadowrun4::getTime();
 //		$duration = $this->getVar('sr4pa_last_eta') - Shadowrun4::getTime();
 		return $duration <= 0 ? '0s' : GWF_Time::humanDuration($duration);
 	}
-	
+
 	public function displayContactETA()
 	{
 		$duration = $this->getVar('sr4pa_contact_eta')-Shadowrun4::getTime();
 		return $duration <= 0 ? '0s' : GWF_Time::humanDuration($duration);
 	}
-	
+
 	public function displayAction(SR_Player $player)
 	{
 		return $this->displayActionB($player, $this->getAction(), $this->displayETA());
 	}
-	
+
 	private function displayActionB(SR_Player $player, $action, $display_eta)
 	{
 		$b = chr(2);
 // 		$action = $this->getAction();
-		
+
 		switch ($action)
 		{
 			case 'delete':
 				return $player->lang('pa_delete');
-				
+
 			case 'talk':
 				$ep = $this->getEnemyParty();
 				$epm = $ep === false ? $player->lang('empty_party') : $ep->displayMembers();
 				return $player->lang('pa_talk', array(
 						$epm, $this->displayContactETA(), $this->displayLastAction($player)));
 // 				return sprintf("{$b}talking{$b} to %s. %s remaining.%s", $epm, $this->displayContactETA(), $this->displayLastAction());
-			
+
 			case 'fight':
 				return $player->lang('pa_fight', array(
 					$this->getEnemyParty()->displayMembers(true, true), $this->displayLastAction($player)));
 // 				return sprintf("{$b}fighting{$b} against %s.%s", $this->getEnemyParty()->displayMembers(true), $this->displayLastAction());
-			
+
 			case 'inside':
 				return $player->lang('pa_inside', array($this->getLocation()));
 // 				return sprintf("{$b}inside{$b} %s.", $this->getLocation());
-				
+
 			case 'outside':
 				$city = $this->getCityClass();
 				if ($this->isAtLocation() || (!$city->isDungeon()))
@@ -1513,40 +1513,40 @@ final class SR_Party extends GDO
 					return $player->lang('pa_outside2', array($this->getLocation()));
 // 					return sprintf("somewhere inside %s.", $this->getLocation());
 				}
-				
+
 			case 'sleep':
 				return $player->lang('pa_sleep', array($this->getLocation()));
 // 				return sprintf("{$b}sleeping{$b} inside %s.", $this->getLocation());
-				
+
 			case 'travel':
 				return $player->lang('pa_travel', array($this->getTarget(), $display_eta));
 // 				return sprintf("{$b}travelling{$b} to %s. %s remaining.", $this->getTarget(), $this->displayETA());
-			
+
 			case 'explore':
 				return $player->lang('pa_explore', array($this->getLocation(), $display_eta));
 // 				return sprintf("{$b}exploring{$b} %s. %s remaining.", $this->getLocation(), $this->displayETA());
-			
+
 			case 'goto':
 				return $player->lang('pa_goto', array($this->getLocation(), $display_eta));
 // 				return sprintf("{$b}going{$b} to %s. %s remaining.", $this->getLocation(), $this->displayETA());
-			
+
 			case 'hunt':
 //                $display_target = SR_Player::getByID($this->getTarget())->displayName();
                 $display_target = $this->getTarget();
 				return $player->lang('pa_hunt', array($display_target, $display_eta));
 // 				return sprintf("{$b}hunting{$b} %s. %s remaining.", $this->getTarget(), $this->displayETA());
-			
+
 			case 'hijack':
 //                $display_target = SR_Player::getByID($this->getTarget())->displayName();
                 $display_target = $this->getTarget();
 				return $player->lang('pa_hijack', array($display_target, $this->getLocation(), $display_eta));
 // 				return sprintf("{$b}hijacking{$b} %s at %s. %s remaining.", $this->getTarget(), $this->getLocation(), $this->displayETA());
-			
+
 			default:
 				return 'UNKNOWN PARTY ACTION IS UNKNOWN.';
 		}
 	}
-	
+
 	public function displayLastAction(SR_Player $player)
 	{
 		$action = $this->getLastAction();
@@ -1560,7 +1560,7 @@ final class SR_Party extends GDO
 				return $this->displayActionB($player, $action, $this->displayLastETA());
 		}
 	}
-	
+
 	public function displayMembers($with_distance=false, $with_levels=false)
 	{
 		if ($this->getMemberCount() === 0)
@@ -1581,7 +1581,7 @@ final class SR_Party extends GDO
 		}
 		return substr($back, 2);
 	}
-	
+
 	#############
 	### Timer ###
 	#############
@@ -1597,7 +1597,7 @@ final class SR_Party extends GDO
 		}
 		return false;
 	}
-	
+
 	public function timer($sr_time)
 	{
 		foreach ($this->members as $player)
@@ -1606,11 +1606,11 @@ final class SR_Party extends GDO
 			Shadowcmd::$CURRENT_PLAYER = $player;
 			$player->effectsTimer();
 		}
-		
+
 		$done = $this->isDone($sr_time);
 		call_user_func(array($this, 'on_'.$this->getAction()), $done);
 	}
-	
+
 	public function on_delete($done)
 	{
 		foreach ($this->getMembers() as $member)
@@ -1625,8 +1625,8 @@ final class SR_Party extends GDO
 		}
 		$this->deleteParty();
 	}
-	
-	
+
+
 	public function on_talk($done)
 	{
 		$this->timestamp = time();
@@ -1641,7 +1641,7 @@ final class SR_Party extends GDO
 			$this->setContactEta(20);
 		}
 	}
-	
+
 	public function on_fight($done)
 	{
 		if (false === ($ep = $this->getEnemyParty())) {
@@ -1653,7 +1653,7 @@ final class SR_Party extends GDO
 			foreach ($this->members as $player)
 			{
 				$player instanceof SR_Player;
-				
+
 				# Make sure player hasn't left because of something like #cast bunny.
 				if ( $player->getParty() !== $this )
 				{
@@ -1670,7 +1670,7 @@ final class SR_Party extends GDO
 			}
 		}
 	}
-	
+
 	public function giveLoot($xp, $nuyen)
 	{
 		$mc = $this->getMemberCount();
@@ -1683,7 +1683,7 @@ final class SR_Party extends GDO
 			$member->giveNuyen($nuyen);
 		}
 	}
-	
+
 	public function onFightDone()
 	{
 		if ($this->isHuman())
@@ -1699,7 +1699,7 @@ final class SR_Party extends GDO
 			$this->deleteParty();
 		}
 	}
-	
+
 	private function reloadAfterFight()
 	{
 		foreach ($this->members as $member)
@@ -1712,7 +1712,7 @@ final class SR_Party extends GDO
 			}
 		}
 	}
-	
+
 	private function iExecAnyway()
 	{
 		foreach ($this->getMembers() as $member)
@@ -1721,12 +1721,12 @@ final class SR_Party extends GDO
 			$member->iExecAnyway();
 		}
 	}
-	
+
 	public function on_inside($done) {}
 	public function on_outside($done) {}
 // 	public function on_inside($done) { if (!$this->isHuman()) { $this->pushAction(self::ACTION_DELETE); } }
 // 	public function on_outside($done) { if (!$this->isHuman()) { $this->pushAction(self::ACTION_DELETE); } }
-	
+
 	public function on_sleep($done)
 	{
 		$this->timestamp = time();
@@ -1735,14 +1735,14 @@ final class SR_Party extends GDO
 		{
 			$player instanceof SR_Player;
 			if ($player->hasFullHPMP() && (!$player->isSleepy())) { $sleeping--; continue; }
-			
+
 			$body = Common::clamp($player->getBase('body'), 1);
 			$magic = Common::clamp($player->getBase('magic'), 1);
 			$player->healHP($body/10);
 			$player->healMP($magic/10);
-			
+
 			SR_Feelings::sleep($player);
-			
+
 			if ($player->hasFullHPMP() && (!$player->isSleepy()))
 			{
 				$sleeping--;
@@ -1755,8 +1755,8 @@ final class SR_Party extends GDO
 			$this->ntice('5002'); # You are ready to go.
 		}
 	}
-	
-	
+
+
 	public function on_travel($done)
 	{
 		$this->timestamp = time();
@@ -1771,28 +1771,28 @@ final class SR_Party extends GDO
 			$this->getCityClass()->onArrive($this);
 		}
 	}
-	
+
 	public function on_explore($done)
 	{
 		$this->timestamp = time();
 		$city = $this->getCityClass();
 		$city->onExplore($this, $done);
 	}
-	
+
 	public function on_goto($done)
 	{
 		$this->timestamp = time();
 		$city = $this->getCityClass();
 		$city->onGoto($this, $done);
 	}
-	
+
 	public function on_hunt($done)
 	{
 		$this->timestamp = time();
 		$city = $this->getCityClass();
 		$city->onHunt($this, $done);
 	}
-	
+
 	public function on_hijack($done)
 	{
 		$this->timestamp = time();
@@ -1805,12 +1805,12 @@ final class SR_Party extends GDO
 			$city->onHijack($this, $done);
 		}
 	}
-	
+
 	public function getRandomMember()
 	{
 		return $this->members[array_rand($this->getMembers())];
 	}
-	
+
 	#################
 	### Loot Mode ###
 	#################
@@ -1837,7 +1837,7 @@ final class SR_Party extends GDO
 		$killer = array_slice($this->members, $this->loot_cycle, 1);
 		return $killer[0];
 	}
-	
+
 	public function getKillerUser(SR_Player $player)
 	{
 		if (false === ($killer = $this->getMemberByPID($this->loot_user))) {
@@ -1845,7 +1845,7 @@ final class SR_Party extends GDO
 		}
 		return $killer;
 	}
-	
+
 	###################
 	### Party Level ###
 	###################
@@ -1856,38 +1856,38 @@ final class SR_Party extends GDO
 	public function givePartyXP($xp)
 	{
 		$xp_gain = (int)round($xp*100);
-		
+
 		if ($xp_gain <= 0)
 		{
 			return true;
 		}
-		
+
 		$xpl = self::XP_PER_LEVEL*100;
 		$xp = $this->getVar('sr4pa_xp') + $xp_gain;
 		$data = array('sr4pa_xp_total'=>$this->getVar('sr4pa_xp_total')+$xp);
 		$gain = (int)($xp/$xpl);
-		
+
 		if ($gain > 0)
 		{
 			$data['sr4pa_level'] = $this->getVar('sr4pa_level') + $gain;
 			$xp = $xp % $xpl;
 		}
 		$data['sr4pa_xp'] = $xp;
-		
+
 		if (false === ($this->saveVars($data)))
 		{
 			return false;
 		}
-		
+
 		if ($gain > 0)
 		{
 			$this->ntice('5003', array($this->getPartyLevel()));
 // 			$this->notice(sprintf('The party advanced to level %s.', $this->getPartyLevel()));
 		}
-		
+
 		return true;
 	}
-	
+
 	#############
 	### Mount ###
 	#############
@@ -1901,7 +1901,7 @@ final class SR_Party extends GDO
 		}
 		return $back;
 	}
-	
+
 	private function filterSmallMounts($mounts)
 	{
 		$mc = $this->getMemberCount();
@@ -1915,12 +1915,12 @@ final class SR_Party extends GDO
 		}
 		return array_values($mounts);
 	}
-	
+
 	public static function sort_mount_eta_asc($a, $b)
 	{
 		$b->getMountTime(1000) - $a->getMountTime(1000);
 	}
-	
+
 	/**
 	 * Get the best available mount for this party.
 	 * @return SR_Mount
@@ -1929,9 +1929,9 @@ final class SR_Party extends GDO
 	{
 		$mounts = $this->getMounts();
 		$mounts = $this->filterSmallMounts($mounts);
-		
+
 		usort($mounts, array(__CLASS__, 'sort_mount_eta_asc'));
-		
+
 		return $mounts[0];
 	}
 
@@ -1946,9 +1946,9 @@ final class SR_Party extends GDO
 	public function getCriticalMount()
 	{
 		$mounts = $this->getMounts();
-		
+
 		$mc = $this->getMemberCount();
-		
+
 		usort($mounts, array(__CLASS__, 'sort_mount_eta_asc'));
 
 		/**
@@ -1964,7 +1964,7 @@ final class SR_Party extends GDO
 
 		return $mounts[$critical];
 	}
-	
+
 	################
 	### New Enum ###
 	################

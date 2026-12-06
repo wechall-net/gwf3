@@ -5,18 +5,18 @@ final class Quest_Seattle_BD4 extends SR_Quest
 	const REWARD_NUYEN = 2000;
 
 	public function getNeededAmount() { return 7; }
-	
+
 // 	public function getQuestName() { return 'PoorSmithRevenge'; }
 // 	public function getQuestDescription() { return sprintf('Bring %s/%s Tenugui to the Seattle Blacksmith.', $this->getAmount(), $this->getNeededAmount()); }
 	public function getQuestDescription() { return $this->lang('descr', array($this->getAmount(), $this->getNeededAmount())); }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if ($this->isDone($player))
 		{
 			return false;
 		}
-		
+
 		$need = $this->getNeededAmount();
 		$have = $this->getAmount();
 		$have = $this->giveQuesties($player, $npc, 'Tenugui', $have, $need);
@@ -53,7 +53,7 @@ final class Quest_Seattle_BD4 extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)

@@ -8,7 +8,7 @@ final class Item_ON_Ring extends SR_Ring
 	public function getItemModifiersB()
 	{
 		$mods = parent::getItemModifiersB();
-		
+
 		if (is_array($mods))
 		{
 			foreach ($mods as $k => $v)

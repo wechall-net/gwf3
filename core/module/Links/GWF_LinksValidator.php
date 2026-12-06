@@ -5,13 +5,13 @@ final class GWF_LinksValidator
 	{
 		return GWF_Validator::validateGroupID($module, 'gid', $arg, true, true);
 	}
-	
+
 	public static function validate_score(Module_Links $module, $arg)
 	{
 		$arg = (int) $arg;
 		return $arg >= 0 ? false : $module->lang('err_score');
 	}
-	
+
 	public static function validate_href(Module_Links $module, $arg, $check_dups)
 	{
 		$arg = trim($arg);
@@ -33,7 +33,7 @@ final class GWF_LinksValidator
 		}
 		return false;
 	}
-	
+
 	public static function validate_descr1(Module_Links $module, $arg)
 	{
 		$arg = trim($arg);
@@ -49,7 +49,7 @@ final class GWF_LinksValidator
 		}
 		return false;
 	}
-	
+
 	public static function validate_descr2(Module_Links $module, $arg)
 	{
 		$arg = trim($arg);
@@ -65,7 +65,7 @@ final class GWF_LinksValidator
 		}
 		return false;
 	}
-	
+
 	public static function validate_tags(Module_Links $module, $arg)
 	{
 		$errors = array();
@@ -80,7 +80,7 @@ final class GWF_LinksValidator
 			if (strlen($tag) === 0) {
 				continue;
 			}
-			
+
 			if (false === GWF_LinksTag::getByName($tag))
 			{
 				if (self::isValidTagName($tag, $minlen, $maxlen))
@@ -98,26 +98,26 @@ final class GWF_LinksValidator
 				$taken[] = $tag;
 			}
 		}
-		
+
 		if (count($taken) === 0) {
 			$errors[] = $module->lang('err_no_tag');
 		}
-		
+
 		$_POST['link_tags'] = implode(',', $taken);
-		
+
 		if (count($errors) === 0) {
 			return false;
 		}
-		
+
 		return implode('<br/>', $errors);
 	}
-	
+
 	private static function isValidTagName($tag, $minlen, $maxlen)
 	{
 		$len = strlen($tag);
 		return $len >= $minlen && $len <= $maxlen;
 	}
-	
+
 	##################
 	### Permission ###
 	##################
@@ -130,7 +130,7 @@ final class GWF_LinksValidator
 			return GWF_Links::mayGuestAddLink($module);
 		}
 	}
-	
+
 	public static function mayAddTag(Module_Links $module, $user)
 	{
 		if (is_object($user)) {
@@ -140,11 +140,11 @@ final class GWF_LinksValidator
 			return GWF_Links::mayGuestAddTag($module);
 		}
 	}
-	
+
 	################
 	### Language ###
 	################
-	
+
 	public static function vaildate_language (Module_Links $module, $arg) 
 	{
 		return GWF_LangSelect::validate_langid($arg,false,GWF_LangSelect::TYPE_SUPPORTED);

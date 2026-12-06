@@ -3,13 +3,13 @@ final class Quest_Seattle_GJohnson1 extends SR_Quest
 {
 	const REWARD_XP = 4;
 	const REWARD_NUYEN = 2000;
-	
+
 	public function getNeededAmount() { return 20; }
-	
+
 // 	public function getQuestName() { return 'KillKill'; }
 // 	public function getQuestDescription() { return sprintf('Kill %s/%s Killers and return to Mr.Johnson in the Garage Pub.', $this->getAmount(), $this->getNeededAmount()); }
 	public function getQuestDescription() { return $this->lang('descr', array($this->getAmount(), $this->getNeededAmount())); }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if ($this->isDone($player))
@@ -18,7 +18,7 @@ final class Quest_Seattle_GJohnson1 extends SR_Quest
 		}
 		$need = $this->getNeededAmount();
 		$have = $this->getAmount();
-		
+
 		if ($have >= $need)
 		{
 			$npc->reply($this->lang('thx1'));
@@ -39,7 +39,7 @@ final class Quest_Seattle_GJohnson1 extends SR_Quest
 			return true;
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)
@@ -52,18 +52,18 @@ final class Quest_Seattle_GJohnson1 extends SR_Quest
 // 				$npc->reply(sprintf('Please kill %s killers and come back.', $this->getNeededAmount()));
 // 				$npc->reply('Do you accept?');
 				break;
-			
+
 			case 'confirm':
 				$ny = Shadowfunc::displayNuyen(self::REWARD_NUYEN);
 				$npc->reply($this->lang('confirm', array($ny)));
 // 				$npc->reply(sprintf('I will pay you %s for this run.', $ny));
 				break;
-				
+
 			case 'yes':
 				$npc->reply($this->lang('yes'));
 // 				$npc->reply(sprintf('See you around, chummer.'));
 				break;
-				
+
 			case 'no':
 				$npc->reply($this->lang('no'));
 // 				$npc->reply(sprintf('See you around, chummer.'));

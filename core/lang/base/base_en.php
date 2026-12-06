@@ -191,10 +191,10 @@ $lang = array(
 	# 2.05 Bits
 	'yes' => 'Yes',
 	'no' => 'No',
-	
+
 	# 2.06 spoiler
 	'bbspoiler_info' => 'Click for spoiler',
-	
+
 	# 3.00 Filesize
 	'filesize' => array('B','KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'YB', 'ZB'),
 	'err_bb_level' => 'You need a userlevel of %s to see this content.',

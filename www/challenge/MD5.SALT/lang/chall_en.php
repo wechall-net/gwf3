@@ -16,7 +16,7 @@ $lang = array(
 	'err_username' => 'This username is unknown',
 	'err_password' => 'Your password is wrong!',
 	'err_fool' => 'You are not allowed to register here with your real wechall password. Next time think twice about re-using passwords!',
-	
+
 	'msg_registered' => 'You registered successfully as %1$s.',
 	'msg_checking' => 'Hello %1$s... checking your credentials...',
 	'msg_welcome_back' => 'Welcome back %1$s, you are now logged in.',

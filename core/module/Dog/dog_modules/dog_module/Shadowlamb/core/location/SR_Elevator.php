@@ -3,7 +3,7 @@ require_once 'SR_Entrance.php';
 abstract class SR_Elevator extends SR_Entrance
 {
 	public function getAbstractClassName() { return __CLASS__; }
-	
+
 	#############
 	### Const ###
 	#############
@@ -14,7 +14,7 @@ abstract class SR_Elevator extends SR_Entrance
 	const FLOOR_BITS = 0x007FFFFF;
 	const CELLAR_BITS = 0x7F800000;
 	const PARTERE_BITS = 0x00000001;
-	
+
 	############
 	### Bits ###
 	############
@@ -58,7 +58,7 @@ abstract class SR_Elevator extends SR_Entrance
 	public function getElevatorMaxKG() { return 250; }
 	public function getElevatorDefaultFlags() { return self::PARTERE_BITS; }
 	public abstract function getElevatorCity();
-	
+
 	################
 	### Location ###
 	################
@@ -74,7 +74,7 @@ abstract class SR_Elevator extends SR_Entrance
 	public function getCommands(SR_Player $player) { return array('up','down','floor'); }
 	public function onEnter(SR_Player $player) { return $this->onEnterSearchRoom($player); }
 	public function getExitLocation() { false; }
-	
+
 	#############
 	### Flags ###
 	#############
@@ -82,17 +82,17 @@ abstract class SR_Elevator extends SR_Entrance
 	{
 		return 'SL_ELEV_'.$this->getElevatorCity();#.'_'.$this->getShortName();
 	}
-	
+
 	public function getElevatorFlags(SR_Player $player)
 	{
 		return SR_PlayerVar::getVal($player, $this->getElevatorKey(), $this->getElevatorDefaultFlags());
 	}
-	
+
 	public function setElevatorFlagsDefault(SR_Party $party)
 	{
 		return $this->setElevatorFlagsParty($party, $this->getElevatorDefaultFlags(), true);
 	}
-	
+
 	public function setElevatorFlagsParty(SR_Party $party, $floors=self::ALL_BITS, $bool=false)
 	{
 		foreach ($party->getMembers() as $member)
@@ -104,29 +104,29 @@ abstract class SR_Elevator extends SR_Entrance
 		}
 		return true;
 	}
-	
+
 	public function setElevatorFlags(SR_Player $player, $bits, $bool=true)
 	{
 		$old = $this->getElevatorFlags($player);
 		$new = $bool ? $old | $bits : $old & (~$bits);
 		return SR_PlayerVar::setVal($player, $this->getElevatorKey(), $new);
 	}
-	
+
 	##############
 	### Floors ###
 	##############
 	private function getElevatorFloorN($n)
 	{
 		$cityname = $this->getElevatorCityNameN($n);
-		
+
 		if (false === ($city = Shadowrun4::getCity($cityname)))
 		{
 			return false;
 		}
-		
+
 		return $city->getLocation($cityname.'_'.$this->getShortName());
 	}
-	
+
 	private function getElevatorCityNameN($n)
 	{
 		$c = $this->getElevatorCity();
@@ -143,7 +143,7 @@ abstract class SR_Elevator extends SR_Entrance
 			return sprintf('%s%02d', $c, $n+1);
 		}
 	}
-	
+
 	private function getElevatorN()
 	{
 		$c = $this->getElevatorCity();
@@ -161,7 +161,7 @@ abstract class SR_Elevator extends SR_Entrance
 			return intval($floor, 10)-1;
 		}
 	}
-	
+
 	private function getElevatorNFromArg(SR_Player $player, $arg)
 	{
 		if ( ($arg[0]==='E') || ($arg[0]==='e') || ($arg==='0') )
@@ -180,23 +180,23 @@ abstract class SR_Elevator extends SR_Entrance
 		}
 		return $multi * (intval($arg, 10)-1);
 	}
-	
+
 	private function hasElevatorPermN(SR_Player $player, $n)
 	{
 		return $this->hasElevatorPermBit($player, $this->getElevatorBitN($player, $n));
 	}
-	
+
 	private function hasElevatorPermBit(SR_Player $player, $bit)
 	{
 		$bits = $this->getElevatorFlags($player);
 		return ($bits & $bit) === $bit;
 	}
-	
+
 	private function getElevatorBitN(SR_Player $player, $n)
 	{
 		return $n < 0 ? self::FLOOR_C1 << (abs($n) - 1) : pow(2, $n);
 	}
-	
+
 	private function getElevatorButtonFromN($n)
 	{
 		if ($n == 0)
@@ -212,7 +212,7 @@ abstract class SR_Elevator extends SR_Entrance
 			return sprintf('C%01d', abs($n));
 		}
 	}
-	
+
 	###############
 	### Elevate ###
 	###############
@@ -229,7 +229,7 @@ abstract class SR_Elevator extends SR_Entrance
 // 			$player->message('Somehow the elevator is blocking this floor for you.');
 			return false;
 		}
-		
+
 		if ($floor->getName() === $this->getName())
 		{
 			$player->msg('1136');
@@ -238,21 +238,21 @@ abstract class SR_Elevator extends SR_Entrance
 		}
 
 		$eta = $this->getElevatorTime();
-		
+
 		$player->getParty()->ntice('5177', array($btn, Shadowfunc::displayETA($eta)));
-		
+
 		if (false === $this->teleportInside($player, $floor->getName(), $eta))
 		{
 			$player->message('Error!');
 			return false;
 		}
-		
+
 // 		$message = 'Your party pushes the '.$btn.' button and the elevator starts to move. '.Shadowfunc::displayETA($eta);
 // 		return $player->getParty()->notice($message);
 
 		return true;
 	}
-	
+
 	################
 	### Commands ###
 	################
@@ -266,7 +266,7 @@ abstract class SR_Elevator extends SR_Entrance
 	{
 		return $this->onElevate($player, $this->getElevatorN()+1, 'up');
 	}
-	
+
 	/**
 	 * Move the party one floor down.
 	 * @param SR_Player $player
@@ -277,7 +277,7 @@ abstract class SR_Elevator extends SR_Entrance
 	{
 		return $this->onElevate($player, $this->getElevatorN()-1, 'down');
 	}
-	
+
 	/**
 	 * Move the party to a specific floor.
 	 * @param SR_Player $player
@@ -300,7 +300,7 @@ abstract class SR_Elevator extends SR_Entrance
 			$player->message(Shadowhelp::getHelp($player, 'floor'));
 		}
 	}
-	
+
 	/**
 	 * Show current and available floors.
 	 * @param SR_Player $player

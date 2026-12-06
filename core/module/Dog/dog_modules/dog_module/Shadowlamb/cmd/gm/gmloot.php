@@ -21,23 +21,23 @@ final class Shadowcmd_gmloot extends Shadowcmd
 			$player->message('The player is not in memory or unknown.');
 			return false;
 		}
-		
+
 		if (false === $target->isCreated())
 		{
 			$bot->reply(sprintf('The player %s has not started a game yet.', $args[0]));
 			return false;
 		}
-		
-		
+
+
 		if (Common::isNumeric($args[1]))
 		{
 			$target->giveItems(Shadowfunc::randLoot($target, $args[1]), 'gmloot');
 		}
 		else
 		{
-			
+
 		}
-		
+
 		return true;
 	}
 }

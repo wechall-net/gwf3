@@ -8,14 +8,14 @@ final class Redmond_Subway extends SR_Subway
 // 	public function getHelpText(SR_Player $player) { return "Use #talk <topic> to talk to the passenger."; }
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
 	public function getHelpText(SR_Player $player) { return $this->lang($player, 'help'); }
-	
+
 	public function getSubwayTargets(SR_Player $player)
 	{
 		return array(
 			array('Seattle_Subway', 100, Redmond::TIME_TO_SEATTLE, 8),
 		);
 	}
-	
+
 	public function onEnter(SR_Player $player)
 	{
 		parent::onEnter($player);

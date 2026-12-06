@@ -2,9 +2,9 @@
 final class Chicago_BMGuy extends SR_TalkingNPC
 {
 	public function getName() { return 'Helios'; }
-	
+
 	public function getNPCPlayerName() { return 'Helios'; }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2); # bold

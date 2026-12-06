@@ -25,17 +25,17 @@ echo GWF_Table::displayHeaders1($headers, $tVars['sort_url']);
 foreach ($tVars['solvers'] as $row)
 {
 	echo GWF_Table::rowStart();
-	
+
 	echo GWF_Table::column($pos, 'gwf_num');
-	
+
 	echo GWF_Table::column(GWF_Country::displayFlagS($row['user_countryid']));
-	
+
 	echo GWF_Table::column(GWF_User::displayProfileLinkS($row['user_name']));
-	
+
 	echo GWF_Table::column(GWF_Time::displayDate($row['wf_solved_at']), 'gwf_date');
-	
+
 	echo GWF_Table::rowEnd();
-	
+
 	$pos++;
 }
 

@@ -24,12 +24,12 @@ $unknown = $priv === true ? WC_HTML::lang('unknown') : '';
 foreach ($tVars['data'] as $row)
 {
 	$row instanceof WC_HistoryUser;
-	
+
 //	$sid = $row->getVar('userhist_sid');
 //	if (!(isset($sitecache[$sid]))) {
 //		$sitecache[$sid] = WC_Site::getByID($sid);
 //	}
-	
+
 	echo GWF_Table::rowStart();
 	echo sprintf('<td>%s</td>', $row->getSite()->displayName()).PHP_EOL;
 	echo sprintf('<td class="gwf_num">%s</td>', $row->displayPercent());

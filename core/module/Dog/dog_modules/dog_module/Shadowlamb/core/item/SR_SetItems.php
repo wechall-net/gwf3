@@ -10,7 +10,7 @@ final class SR_SetItems
 			array('defense' => 0.2),
 			array('TinfoilGloves', 'TinfoilBelt', 'TinfoilCap', 'TinfoilSandals'),
 		),
-		
+
 		'BikerSet' => array(
 			array('defense' => 0.5),
 			array('BikerJacket', 'BikerBelt', 'BikerBoots', 'BikerGloves', 'BikerHelmet', 'BikerLegs'),
@@ -25,28 +25,28 @@ final class SR_SetItems
 			array('quickness' => 1.5, 'ninja' => 5.0, 'sharpshooter' => 6.0),
 			array('NinjaCloak', 'UwaObi', 'ChikaTabi', 'Yugake', 'Hakama', array('NinjaSword', 'Ninjato', 'Ninjaken', 'KusariGama')),
 		),
-			
+
 		'MagicSet' => array(
 			array('spellatk' => 4.0, 'spelldef' => 1.8, 'intelligence' => 4.0),
 			array(array('WizardCloak', 'WizardRobe'), 'WizardGloves', 'WizardHat'),
 		),
-			
+
 		'SireneSet' => array(
 			array('intelligence' => 3.0, 'spellatk' => 1.5),
 			array('SireneSkin', 'SireneLegs'),
 		),
-			
+
 		'DemonSet' => array(
 			array('attack' => 25.0),
 			array('DemonVest', 'DemonBoots', 'DemonGloves', 'DemonHelmet', 'DemonLegs', array('DemonAxe', 'DemonSword'), 'DemonShield'),
 		),
 	);
-	
+
 	public static function getSets() { return self::$SETS; }
 	public static function getSetNames() { return array_keys(self::$SETS); }
 	public static function getModifiersForSet($set) { return self::$SETS[$set][0]; }
 	public static function getItemsForSet($set) { return self::$SETS[$set][1]; }
-	
+
 	public static function getSetByName($substr)
 	{
 		foreach (self::$SETS as $name => $set)
@@ -59,7 +59,7 @@ final class SR_SetItems
 
 		return false;
 	}
-	
+
 	public static function getSetForItem($substr)
 	{
 		foreach (self::$SETS as $name => $set)
@@ -82,7 +82,7 @@ final class SR_SetItems
 				}
 			}
 		}
-		
+
 		return false;
 	}
 
@@ -108,10 +108,10 @@ final class SR_SetItems
 	            }
 	        }
 	    }
-	    
+
 	    return false;
 	}
-	
+
 	public static function getSetsForPlayer(SR_Player $player)
 	{
 		$back = array();
@@ -124,7 +124,7 @@ final class SR_SetItems
 		}
 		return $back;
 	}
-	
+
 	public static function applyModifiers(SR_Player $player)
 	{
 		$sets = self::getSetsForPlayer($player);
@@ -133,12 +133,12 @@ final class SR_SetItems
 			self::applySet($player, $set);
 		}
 	}
-	
+
 	public static function hasSet(SR_Player $player, $set)
 	{
 		return self::hasSetB($player, $set, self::getItemsForSet($set));
 	}
-	
+
 	private static function hasSetB(SR_Player $player, $set, array $items)
 	{
 		foreach ($items as $items2)
@@ -166,12 +166,12 @@ final class SR_SetItems
 		}
 		return true;
 	}
-	
+
 	private static function applySet(SR_Player $player, $set)
 	{
 		$player->applyModifiers(self::getModifiersForSet($set));
 	}
-	
+
 	###########################
 	### Validate on startup ###
 	###########################
@@ -182,7 +182,7 @@ final class SR_SetItems
 			self::validateSet($set, $data[0], $data[1]);
 		}
 	}
-	
+
 	private static function validateSet($set, array $mods, array $items)
 	{
 		foreach ($mods as $mod => $val)
@@ -192,7 +192,7 @@ final class SR_SetItems
 				die(sprintf("The ItemSet %s has an invalid bonus modifier: %s.\n", $set, $mod));
 			}
 		}
-		
+
 		foreach ($items as $items2)
 		{
 			if (is_array($items2))

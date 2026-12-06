@@ -3,11 +3,11 @@ require_once Shadowrun4::getShadowDir().'city/Renraku/location/Elevator.php';
 final class Renraku04_Elevator extends Renraku_Elevator
 {
 	public function getExitLocation() { return false; }
-	
+
 	public function onLeaveLocation(SR_Party $party)
 	{
 		$errors = '';
-		
+
 		foreach ($party->getMembers() as $member)
 		{
 			$member instanceof SR_Player;
@@ -22,7 +22,7 @@ final class Renraku04_Elevator extends Renraku_Elevator
 				$item->useAmount($member, 1);
 			}
 		}
-		
+
 		if ($errors !== '')
 		{
 			$this->partyMessage($party->getLeader(), 'nocard', array(substr($errors, 2)));
@@ -33,6 +33,6 @@ final class Renraku04_Elevator extends Renraku_Elevator
 			}
 		}
 	}
-	
+
 }
 ?>

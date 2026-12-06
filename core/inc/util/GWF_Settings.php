@@ -44,7 +44,7 @@ final class GWF_Settings extends GDO
 		$var = GDO::escape($var);
 		return self::table(__CLASS__)->deleteWhere("set_key='$var'");
 	}
-	
+
 	######################
 	### Cached version ###
 	######################

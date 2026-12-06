@@ -7,13 +7,13 @@
 	$user = $post->getUser();
 	$opts = $post->getUserOptions(true);
 	$pid = $post->getID();
-	
+
 	$wc = Module_WeChall::instance();
 	$wc->includeClass('WC_RegAt');
-	
+
 	$trd = isset($trd) ? 1-$trd : 1;
 	$term = '';
-	
+
 	if (!is_array($tVars['term'])) {
 		$tVars['term'] = $tVars['term'] === '' ? array() : explode('+', $tVars['term']);
 	}
@@ -22,7 +22,7 @@
 	# Broken because $user has empty ID or something :(
 	# TODO: Inspect database and what causes the crash here.
 // 	$class = 'gwf_' . $user->isAdmin() ? 'admin' : ($user->isStaff() ? 'staff' : ($user->isGuest() ? 'guest' : ($user->isBot() ? 'bot' : ($user->isWebspider() ? 'webspider' : 'user'))));
-	
+
 #echo GWF_Table::rowStartB();
 ?>
 <div class="gwf_post" id="post<?php echo $post->getID(); ?>">
@@ -156,7 +156,7 @@ if ($actions) {
 			}
 			$action_div = GWF_HTML::div($buttons, 'gwf_buttons');
 		} 
-		
+
 		echo GWF_HTML::div($edit_by.$action_div, 'gwf_post_foot');
 		?>
 <?php # echo GWF_Table::rowEnd(); ?>

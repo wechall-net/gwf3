@@ -2,7 +2,7 @@
 abstract class SR_Blacksmith extends SR_Store
 {
 	public function getAbstractClassName() { return __CLASS__; }
-	
+
 	public abstract function getSimulationPrice();
 	public abstract function getUpgradePrice();
 	public abstract function getUpgradePercentPrice();
@@ -21,7 +21,7 @@ abstract class SR_Blacksmith extends SR_Store
 	public function getHelpText(SR_Player $player) { return $player->lang('hlp_blacksmith'); }
 	public function getFoundText(SR_Player $player) { return $player->lang('stub_found_blacksmith'); }
 	public function getEnterText(SR_Player $player) { return $player->lang('stub_enter_blacksmith', array($this->getCity())); }
-	
+
 	public function calcUpgradePrice(SR_Player $player, $item_price)
 	{
 		return Shadowfunc::calcBuyPrice(($item_price*($this->getUpgradePercentPrice()/100))+$this->getUpgradePrice(), $player);
@@ -47,18 +47,18 @@ abstract class SR_Blacksmith extends SR_Store
 	{
 		return Shadowfunc::calcBuyPrice(($item_price*($this->getSplitPercentPrice($player)/100))+$this->getSplitPrice($player), $player);
 	}
-	
+
 	public function getUpgradeFailModifier() { return 3.0; }
 	public function getUpgradeBreakModifier() { return 1.2; }
-	
+
 	public function getOpenHour() { return 6; }
 	public function getOpenHours() { return 18; }
-	
+
 	#############
 	### Clean ###
 	#############
 	private static $CLEAN_CONFIRM = array();
-	
+
 	public function on_clean(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
@@ -83,18 +83,18 @@ abstract class SR_Blacksmith extends SR_Store
 // 			$bot->reply('You can only clean statted items.');
 			return false;
 		}
-		
+
 		$itemname = $item->getItemName();
 		$price = $this->calcCleanPrice($player, $item->getItemPriceStatted());
 		$p = Shadowfunc::displayNuyen($price);
-		
+
 		if (!$player->hasNuyen($price))
 		{
 			$bot->rply('1063', array($p, $player->displayNuyen()));
 			return false;
 		}
-		
-		
+
+
 		# Confirm
 		$pid = $player->getID();
 		if ($args[0] !== $itemname)
@@ -186,10 +186,10 @@ abstract class SR_Blacksmith extends SR_Store
 // 			$bot->reply('You can only break equipment.');
 			return false;
 		}
-		
+
 		$itemname = $item->getItemName();
 		$ditemname = $item->displayFullName($player);
-		
+
 		$price = $this->calcBreakPrice($player, $item->getItemPriceStatted());
 		$p = Shadowfunc::displayNuyen($price);
 		if (false === ($player->hasNuyen($price)))
@@ -214,14 +214,14 @@ abstract class SR_Blacksmith extends SR_Store
 				unset(self::$BREAK_CONFIRM[$uid]);
 			}
 		}
-		
+
 		if (false === $player->giveNuyen(-$price))
 		{
 			$player->message('DB ERROR 12');
 			return false;
 		}
-		
-		
+
+
 		$modifiers = $item->getItemModifiersB();
 		//		$item->saveVar('sr4it_modifiers', NULL);
 		//		$item->initModifiersB();
@@ -246,7 +246,7 @@ abstract class SR_Blacksmith extends SR_Store
 			$v = Shadowfunc::diceFloat($min, $max, 1);
 			//			$v -= 0.2;
 			if ($v <= 0.01) { continue; }
-				
+
 			$rn = sprintf('Rune_of_%s:%s', $k, $v);
 			if (false === ($rune = SR_Item::createByName($rn))) {
 				continue;
@@ -275,14 +275,14 @@ abstract class SR_Blacksmith extends SR_Store
 	private static $UPGRADE_CONFIRM = array();
 	public function on_upgrade(SR_Player $player, array $args) { return $this->onUpgradeB($player, $args, false); }
 	public function on_safeupgrade(SR_Player $player, array $args) { return $this->onUpgradeB($player, $args, true); }
-	
+
 	public function onUpgradeB(SR_Player $player, array $args, $safe)
 	{
 		$pid = $player->getID();
 		$safebit = $safe ? 'X' : 'Y';
 		$old_msg = isset(self::$UPGRADE_CONFIRM[$pid.$safebit]) ? self::$UPGRADE_CONFIRM[$pid.$safebit] : '';
 		unset(self::$UPGRADE_CONFIRM[$pid.$safebit]);
-		
+
 		$bot = Shadowrap::instance($player);
 		if (count($args) !== 2)
 		{
@@ -296,7 +296,7 @@ abstract class SR_Blacksmith extends SR_Store
 // 			$bot->reply('You don`t have that item.');
 			return false;
 		}
-		
+
 		if ($item instanceof SR_Mount){ /* thx noother */ } # allowed
 		elseif ( (!($item instanceof SR_Equipment)) || (!($item->isItemStattable())) ) # not allowed
 		{
@@ -329,7 +329,7 @@ abstract class SR_Blacksmith extends SR_Store
 // 			$bot->reply('This item can not get this rune applied to it.');
 			return false;
 		}
-		
+
 		# Check if equipped mount is loaded with items. (thx tehron)
 		if ($item instanceof SR_Mount)
 		{
@@ -343,7 +343,7 @@ abstract class SR_Blacksmith extends SR_Store
 				}
 			}
 		}
-		
+
 		if (false === SR_Item::canMergeModifiersLength($item, $rune))
 		{
 			$bot->rply('1165');
@@ -352,7 +352,7 @@ abstract class SR_Blacksmith extends SR_Store
 		}
 
 		$mods = SR_Item::mergeModifiers($item->getItemModifiersB(), $rune->getItemModifiersB());
-		
+
 		$luck = $player->get('luck');
 		$luck = Common::clamp($luck, 0, 30);
 		$luckmod = 0.35;
@@ -361,16 +361,16 @@ abstract class SR_Blacksmith extends SR_Store
 		$break = SR_Rune::calcBreakChance($mods) * $luckmod * $this->getUpgradeBreakModifier();
 		$price_u = $this->calcUpgradePrice($player, $rune->getItemPriceStatted());
 		$dpu = Shadowfunc::displayNuyen($price_u);
-		
+
 		$fail = round(Common::clamp($fail, 5, 85), 2);
 		$break = round(Common::clamp($break, 1, 50), 2);
-		
+
 		if ($safe)
 		{
 			$fail -= 5;
 			$break = 0;
 		}
-		
+
 		## Confirm
 		$msg = implode(' ', $args);
 		if ($msg !== $old_msg)
@@ -384,14 +384,14 @@ abstract class SR_Blacksmith extends SR_Store
 // 				Shadowfunc::displayNuyen($price_u), $item->getItemName(), $rune->getItemName(), $fail, $break
 // 			));
 		}
-		
+
 		if (!$player->hasNuyen($price_u))
 		{
 			$bot->rply('1063', array($dpu, $player->displayNuyen()));
 // 			$bot->reply(sprintf('The smith says: "I am sorry chummer, the upgrade would cost you %s."', $dpu));
 			return false;
 		}
-		
+
 		# Safe mode
 		if ($safe)
 		{
@@ -408,13 +408,13 @@ abstract class SR_Blacksmith extends SR_Store
 			}
 		}
 
-			
-			
+
+
 		$player->msg('5212');
 // 		$player->message('The smith takes your items and goes to work...');
  		$player->removeItem($rune);
  		$rune->delete();
- 		
+
 		if (Shadowfunc::dicePercent($fail))
 		{
 			if (Shadowfunc::dicePercent($break))
@@ -454,12 +454,12 @@ abstract class SR_Blacksmith extends SR_Store
 				$player->equip($item);
 			}
 		}
-			
+
 		$player->modify();
-			
+
 		return true;
 	}
-	
+
 	private function checkCombination(SR_Player $player, SR_Item $item, SR_Rune $rune)
 	{
 		if ($rune->isMixedRune())
@@ -468,9 +468,9 @@ abstract class SR_Blacksmith extends SR_Store
 // 			$player->message('The rune has mixed mount and equipment modifiers. You have to split it first.');
 			return false;
 		}
-	
+
 		$mr = $rune->isMountRune();
-	
+
 		if ($rune->isMountRune())
 		{
 			if (!($item instanceof SR_Mount))
@@ -489,10 +489,10 @@ abstract class SR_Blacksmith extends SR_Store
 				return false;
 			}
 		}
-	
+
 		return true;
 	}
-	
+
 	#############
 	### Split ###
 	#############
@@ -599,7 +599,7 @@ abstract class SR_Blacksmith extends SR_Store
 		return $bot->rply('5217', array($dp, $ditemname, GWF_Array::implodeHuman($names)));
 // 		return $bot->reply(sprintf('You pay %s and split your %s into %s.', $dp, $itemname, GWF_Array::implodeHuman($names)));
 	}
-	
+
 	public function onEnterLocation(SR_Party $party)
 	{
 		foreach ($party->getMembers() as $player)

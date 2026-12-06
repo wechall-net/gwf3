@@ -28,27 +28,27 @@ final class WeChall_Warbox extends GWF_Method
 			}
 			return WC_WarToken::isValidWarToken($username, $token) ? '1' : '0';
 		}
-		
+
 		# GET CONFIG
 		if (isset($_GET['CONFIG']))
 		{
 			return $this->genConfig();
 		}
-		
+
 		if (!GWF_Session::isLoggedIn())
 		{
 			return GWF_HTML::err('ERR_LOGIN_REQUIRED');
 		}
-			
+
 		# GEN AND SHOW
 		return $this->templateToken();
 	}
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^warboxes/?$ /index.php?mo=WeChall&me=Warbox'.PHP_EOL;
 	}
-	
+
 	private function templateToken()
 	{
 		$user = GWF_Session::getUser();
@@ -68,12 +68,12 @@ final class WeChall_Warbox extends GWF_Method
 		);
 		return $this->module->templatePHP('wartoken.php', $tVars);
 	}
-	
+
 	private function getEpochUser()
 	{
 		return GWF_User::getByName('epoch_qwert');
 	}
-	
+
 	private function getWarboxes($all=false)
 	{
 		$table = GDO::table('WC_Warbox');
@@ -106,7 +106,7 @@ final class WeChall_Warbox extends GWF_Method
 // 		}
 // 		return $back;
 	}
-	
+
 	private function genConfig()
 	{
 		$vars = array(
@@ -137,12 +137,12 @@ final class WeChall_Warbox extends GWF_Method
 			}
 			$output .= GWF_Array::toCSV($data)."\n";
 		}
-			
+
 // 		$format = '%5s, %15s, %5s, %2s, %64s, %24s, %s'."\n";
 // 		$output = vsprintf('#'.$format, explode(',', 'CLS,IP,prt,RS,warhost,displayname,webhost'));
 // 		foreach ($this->getWarboxes(true) as $warbox)
 // 		{
-			
+
 // 			$warbox instanceof WC_Warbox;
 // 			$output .= sprintf(' '.$format,
 // 				$warbox->getVar('site_classname'), $warbox->getWarIP(),

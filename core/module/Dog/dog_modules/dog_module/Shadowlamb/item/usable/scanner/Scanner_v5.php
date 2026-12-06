@@ -6,7 +6,7 @@ class Item_Scanner_v5 extends Item_Scanner_v4
 	public function getItemPrice() { return 2000; }
 	public function getItemUsetime() { return 15; } 
 	public function getItemWeight() { return 450; }
-	
+
 	public function onItemUse(SR_Player $player, array $args)
 	{
 		if (false === ($target = $this->getScannerTarget($player, $args))) {
@@ -19,7 +19,7 @@ class Item_Scanner_v5 extends Item_Scanner_v4
 		$this->onScanLevel4($player, $target);
 		$this->onScanLevel5($player, $target);
 	}
-	
+
 	public function onScanLevel5(SR_Player $player, SR_Player $target)
 	{
 		$message = Shadowfunc::getSpells($target, '5307');
@@ -32,6 +32,6 @@ class Item_Scanner_v5 extends Item_Scanner_v4
 			Shadowrap::instance($player)->reply($message);
 		}
 	}
-	
+
 }
 ?>

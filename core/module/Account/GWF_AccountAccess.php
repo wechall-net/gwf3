@@ -22,28 +22,28 @@ final class GWF_AccountAccess extends GDO
 			'accacc_user' => array(GDO::JOIN, GDO::NULL, array('GWF_User', 'accacc_uid', 'user_id')),
 		);
 	}
-	
+
 	public function displayDate()
 	{
 		return GWF_Time::displayTimestamp($this->getVar('accacc_time'));
 	}
-	
+
 	public function displayIP()
 	{
 		return GWF_IP6::displayIP($this->getVar('accacc_ip'), GWF_IP_EXACT);
 	}
-	
+
 	public function displayHex($data)
 	{
 		$back = unpack('H*', $data);
 		return array_pop($back);
 	}
-	
+
 	public function displayUAHex()
 	{
 		return $this->displayHex($this->getVar('accacc_ua'));
 	}
-	
+
 	public function displayISPHex()
 	{
 		return $this->displayHex($this->getVar('accacc_isp'));
@@ -57,27 +57,27 @@ final class GWF_AccountAccess extends GDO
 		}
 		return self::hash($isp);
 	}
-	
+
 	private static function uahash()
 	{
 		return self::hash(preg_replace('/\d/', '', $_SERVER['HTTP_USER_AGENT']));
 	}
-	
+
 	private static function hash_check($field, $hash, $quote='"')
 	{
 		return $hash === null ? $field.' IS NULL' : $field.'='.$quote.GDO::escape($hash).$quote;
 	}
-	
+
 	private static function hash($value)
 	{
 		return $value === null ? null : md5($value, true);
 	}
-	
+
 	public static function onAccess(Module_Account $module, GWF_User $user)
 	{
 		$alert = false;
 		$table = self::table(__CLASS__);
-		
+
 		# Check UA
 		$ua = self::uahash();		
 		if ($user->isOptionEnabled(GWF_User::ALERT_UAS))
@@ -87,7 +87,7 @@ final class GWF_AccountAccess extends GDO
 				$alert = true;
 			}
 		}
-		
+
 		# Check exact IP
 		$ip = GWF_IP6::getIP(GWF_IP_EXACT);
 		if ($user->isOptionEnabled(GWF_User::ALERT_IPS))
@@ -97,7 +97,7 @@ final class GWF_AccountAccess extends GDO
 				$alert = true;
 			}
 		}
-		
+
 		$isp = null;
 		if ($user->isOptionEnabled(GWF_User::ALERT_ISPS))
 		{
@@ -107,12 +107,12 @@ final class GWF_AccountAccess extends GDO
 				$alert = true;
 			}
 		}
-		
+
 		if ($alert === true)
 		{
 			self::sendAlertMail($module, $user, 'record_alert');
 		}
-		
+
 		$data = array(
 			'accacc_uid' => $user->getID(),
 			'accacc_ip' => $ip,
@@ -122,7 +122,7 @@ final class GWF_AccountAccess extends GDO
 		);
 		$table->insertAssoc($data);
 	}
-	
+
 	public static function sendAlertMail(Module_Account $module, GWF_User $user, $record_alert='record_alert')
 	{
 		if ($receive_mail = $user->getValidMail())
@@ -147,5 +147,5 @@ final class GWF_AccountAccess extends GDO
 			$mail->sendToUser($user);
 		}
 	}
-	
+
 }

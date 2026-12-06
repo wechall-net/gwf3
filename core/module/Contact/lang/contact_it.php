@@ -52,7 +52,7 @@ $lang = array(
 
 	# V2.01 (List Admins)
 	'list_admins' => 'Amministratori: %s.',
-	
+
 	'cfg_captcha_member' => 'Mostra Captcha per i membri?',
 );
 ?>

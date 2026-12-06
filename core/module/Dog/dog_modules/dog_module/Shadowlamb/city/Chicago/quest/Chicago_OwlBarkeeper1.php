@@ -6,19 +6,19 @@ final class Quest_Chicago_OwlBarkeeper1 extends SR_Quest
 	public function getQuestDescription() { return sprintf('Bring %d/%d cans of Coke to the Barkeeper in the OwlsClub, Chicago.', $this->getAmount(), $this->getNeededAmount()); }
 	public function getRewardXP() { return 4; }
 	public function getRewardNuyen() { return 4000; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have_before = $this->getAmount();
 		$need = $this->getNeededAmount();
 		$have = $this->giveQuesties($player, $npc, 'Coke', $have_before, $need);
-		
+
 		if ($have > $have_before)
 		{
 			$npc->reply('Thanks chummer.');
 			$this->saveAmount($have);
 		}
-		
+
 		if ($have >= $need)
 		{
 			$npc->reply('Great ... here is your money chummer.');
@@ -29,14 +29,14 @@ final class Quest_Chicago_OwlBarkeeper1 extends SR_Quest
 			return $npc->reply(sprintf('I still want %d cans of coke.', $need-$have));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();
 		$ny = $this->getRewardNuyen();
 		$dn = $this->displayRewardNuyen();
 		$dpb = Shadowfunc::displayNuyen($ny/$need);
-		
+
 		switch ($word)
 		{
 			case 'shadowrun':

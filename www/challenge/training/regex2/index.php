@@ -31,19 +31,19 @@ if (isset($_POST['submit']))
 {
 	# Check it!
 	$error = ludde_is_satisfied($chall);
-	
+
 	# Oooops!
 	if ($error === true)
 	{
 		$chall->onChallengeSolved(GWF_Session::getUserID());
 	}
-	
+
 	# All normal and ok
 	elseif ($error === false)
 	{
 		echo GWF_HTML::message(GWF_PAGE_TITLE, $chall->lang('msg_ok', array($_POST['username'])), false);
 	}
-	
+
 	# Error!
 	else
 	{
@@ -59,25 +59,25 @@ function ludde_is_satisfied(WC_Challenge $chall)
 	{
 		return $chall->lang('err_missing_var');
 	}
-	
+
 	# Submitted a string?
 	if (!is_string($_POST['username']))
 	{
 		return $chall->lang('err_var_type');
 	}
-	
+
 	# Valid username?
 	if (!preg_match('/^[a-zA-Z]{1,16}$/', $_POST['username']))
 	{
 		return $chall->lang('err_illegal_username', array(1, 16));
 	}
-	
+
 	# WTF! WTF! WTF!
 	if (strlen($_POST['username']) > 16)
 	{
 		return true;
 	}
-	
+
 	# Normal, OK and no error :)
 	return false; 
 }

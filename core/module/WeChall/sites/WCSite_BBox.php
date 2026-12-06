@@ -14,7 +14,7 @@ class WCSite_BBox extends WC_Site
 		$maxscore = intval($stats[1]);
 		$usercount = intval($stats[2]);
 		$onsiterank = isset($stats[3]) ? intval($stats[3]) : -1;
-		
+
 		$challcount = $maxscore;
 		if ($maxscore === 0 || $challcount === 0 || $usercount === 0)
 		{

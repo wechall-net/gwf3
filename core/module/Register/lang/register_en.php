@@ -14,7 +14,7 @@ $lang = array(
 	'th_register' => 'Register',
 
 	'btn_register' => 'Register',
-	
+
 
 	'err_register' => 'An error occurred during the registration process.',
 	'err_name_invalid' => 'Your chosen username is invalid.',
@@ -25,7 +25,7 @@ $lang = array(
 	'err_email_invalid' => 'Your email is invalid.',
 	'err_email_taken' => 'Your email is already taken.',
 	'err_activate' => 'An error occurred during activation. Did you click the activation link twice?',
-		
+
 	'msg_activated' => 'Yoru account is now activated. Please try to login now.',
 	'msg_registered' => 'Thank you for registering.',
 

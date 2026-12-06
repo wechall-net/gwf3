@@ -7,13 +7,13 @@ final class GWF_NewsCronjob extends GWF_Cronjob
 		self::sendNewsletters($module);
 		self::end('News');
 	}
-	
+
 	private static function sendNewsletters(Module_News $module)
 	{
 		require_once GWF_CORE_PATH.'module/News/GWF_Newsletter.php';
 		$news = GDO::table('GWF_News');
 		$newsletter = GDO::table('GWF_Newsletter');
-		
+
 		$mailme = GWF_News::MAIL_ME;
 		$mailed = GWF_News::MAILED;
 		$items = $news->selectObjects('*', "news_options&$mailme AND news_options&$mailed=0", "news_date ASC");
@@ -21,11 +21,11 @@ final class GWF_NewsCronjob extends GWF_Cronjob
 		if ($item_count === 0) {
 			return;
 		}
-		
+
 		$dest_count = $newsletter->countRows();
-		
+
 		self::notice("Sending $item_count NewsItems to $dest_count EMails ...");
-		
+
 		foreach ($items as $item)
 		{
 			self::sendNewsletter($module, $item);
@@ -41,18 +41,18 @@ final class GWF_NewsCronjob extends GWF_Cronjob
 		$sender_mail = $module->cfgSender();
 		$micros = $module->cfgSleepMillis() * 1000;
 //		$newsletter = GDO::table('GWF_Newsletter');
-		
-		
+
+
 		$db = gdo_db();
 		$nlt = GWF_TABLE_PREFIX.'newsletter';
 		$query = "SELECT * FROM $nlt";
 		if (false === ($result = $db->queryRead($query))) {
 			return;
 		}
-		
+
 //		self::log('Sender email is: '.$sender_mail);
-		
-		
+
+
 //		$recs = $newsletter->selectAll();
 //		$recs = $newsletter->queryAll();
 		while (false !== ($row = $db->fetchAssoc($result)))
@@ -121,9 +121,9 @@ final class GWF_NewsCronjob extends GWF_Cronjob
 
 //			return;
 		}
-		
+
 		$db->free($result);
-		
+
 		$item->saveOption(GWF_News::MAILED, true);
 	}
 }

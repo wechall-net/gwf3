@@ -30,20 +30,20 @@ final class Seattle_TrollDecker extends SR_NPC
 			'base_hp' => rand(3, 9),
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$quest = SR_Quest::getQuest($player, 'Seattle_Johnson1');
 		$quest instanceof Quest_Seattle_Johnson1;
 		$quest->onKilled($player);
-		
+
 		if (rand(1,3) === 1)
 		{
 			return array('IDCard');
 		}
-		
+
 		return array();
 	}
-	
+
 }
 ?>

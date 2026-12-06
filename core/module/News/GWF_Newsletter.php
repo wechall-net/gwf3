@@ -10,7 +10,7 @@ final class GWF_Newsletter extends GDO
 	const WANT_TEXT = 0x02;
 	const TYPE_FIELDS = 0x03;
 	const WANT_REMINDER = 0x04;
-	
+
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'newsletter'; }
 	public function getOptionsName() { return 'nl_options'; }
@@ -30,7 +30,7 @@ final class GWF_Newsletter extends GDO
 	public function getOptions() { return (int) $this->getVar('nl_options'); }
 	public function isHTML() { return $this->getType() === self::WANT_HTML; }
 	public function getLangID() { return $this->getInt('nl_langid'); }
-	
+
 	public function getType()
 	{
 		$mask = $this->getOptions() & self::TYPE_FIELDS;
@@ -41,7 +41,7 @@ final class GWF_Newsletter extends GDO
 			default: return 0;
 		}
 	}
-	
+
 	/**
 	 * @return GWF_User
 	 */
@@ -49,7 +49,7 @@ final class GWF_Newsletter extends GDO
 	{
 		return GWF_User::getByID($this->getVar('nl_userid'));
 	}
-	
+
 	public function getUsername()
 	{
 		if (false === ($user = $this->getUser())) {
@@ -59,17 +59,17 @@ final class GWF_Newsletter extends GDO
 			return $user->getVar('user_name');
 		}
 	}
-	
+
 	public function hasBeenMailed($newsid)
 	{
 		return strpos($this->getVar('nl_mailed_ids'), ':'.intval($newsid).':') !== false;
 	}
-	
+
 	public function setBeenMailed($newsid)
 	{
 		return $this->saveVar('nl_mailed_ids', $this->getVar('nl_mailed_ids').intval($newsid).':');
 	}
-	
+
 	### 
 /*	public function getNewsletterRow($user)
 	{
@@ -89,7 +89,7 @@ final class GWF_Newsletter extends GDO
 			'nl_langid' => GWF_Language::getCurrentID(),
 		));
 	}*/
-	
+
 	###############
 	### Preview ###
 	###############
@@ -108,7 +108,7 @@ final class GWF_Newsletter extends GDO
 	### Validation ###
 	##################
 	public function validate_email(Module_News $module, $email) { return GWF_Validator::validateEMail($module, 'email', $email, true, false); }
-	
+
 	public function validate_type(Module_News $module, $type)
 	{
 		switch ((int) $type)
@@ -121,28 +121,28 @@ final class GWF_Newsletter extends GDO
 				return $module->lang('err_type');
 		}
 	}
-	
+
 	public function validate_langid(Module_News $module, $langid)
 	{
 		return GWF_Language::isSupported($langid) ? false : $module->lang('err_langtrans');
 	}
-	
+
 	public function saveType($type)
 	{
 		$opt = $this->getOptions();
-		
+
 		$opt = $opt & (~self::TYPE_FIELDS);
-		
+
 		$opt |= $type;
-		
+
 		return $this->saveVar('nl_options', $opt);
 	}
-	
+
 	public function getEmailType()
 	{
 		return $this->isOptionEnabled(self::WANT_HTML) ? self::WANT_HTML : self::WANT_TEXT;
 	}
-	
+
 	public static function getEmailTypeForUser($user)
 	{
 		if (false === ($row = self::getRowForUser($user))) {
@@ -150,7 +150,7 @@ final class GWF_Newsletter extends GDO
 		}
 		return $row->getEmailType();
 	}
-	
+
 	/**
 	 * @param $user
 	 * @return GWF_Newsletter
@@ -168,12 +168,12 @@ final class GWF_Newsletter extends GDO
 		}
 		return self::table(__CLASS__)->getBy('nl_userid', $user->getID());
 	}
-	
+
 	public static function userWantsNewsletter(GWF_User $user)
 	{
 		return self::getEmailTypeForUser($user) !== 0;
 	}
-	
+
 	/**
 	 * @param $html boolean html or text (html=true, text=false)
 	 * @param $langid int the language of the newsletter.
@@ -185,7 +185,7 @@ final class GWF_Newsletter extends GDO
 		$flag = $html ? self::WANT_HTML : self::WANT_TEXT;
 		return $newsletters->selectObjects('*', "nl_options&$flag");
 	}
-	
+
 	public static function getTypeSelect(Module_News $module, $key)
 	{
 		if (false === ($user = GWF_Session::getUser())) {
@@ -194,7 +194,7 @@ final class GWF_Newsletter extends GDO
 		else {
 			$email = $user->getValidMail();
 		}
-		
+
 		$newsletter = new self(false);
 		if (false === ($nl = $newsletter->getRow($email))) {
 			$type = Common::getPost('type');
@@ -202,31 +202,31 @@ final class GWF_Newsletter extends GDO
 		else {
 			$type = $nl->getEmailType();
 		}
-		
+
 		return self::getTypeSelectB($module, $key, $type);
 	}
-	
+
 	public static function getTypeSelectB(Module_News $module, $key, $value=0)
 	{
 		$key = GWF_HTML::display($key);
 		$value = (int) $value;
-		
+
 		$back = sprintf('<select name="%s">'.PHP_EOL, $key);
-		
+
 		$sel = GWF_HTML::selected($value === 0);
 		$back .= sprintf('<option value="%d"%s>%s</option>'.PHP_EOL, 0, $sel, $module->lang('type_none'));
-		
+
 		$sel = GWF_HTML::selected($value === self::WANT_TEXT);
 		$back .= sprintf('<option value="%d"%s>%s</option>'.PHP_EOL, self::WANT_TEXT, $sel, $module->lang('type_text'));
-		
+
 		$sel = GWF_HTML::selected($value === self::WANT_HTML);
 		$back .= sprintf('<option value="%d"%s>%s</option>'.PHP_EOL, self::WANT_HTML, $sel, $module->lang('type_html'));
-		
+
 		$back .= '</select>'.PHP_EOL;
-		
+
 		return $back;
 	}
-	
+
 	##################
 	### Convinient ###
 	##################
@@ -235,7 +235,7 @@ final class GWF_Newsletter extends GDO
 		$nl = new self(false);
 		return $nl->getRow($email);
 	}
-	
+
 	#####################
 	### Unsign Anchor ###
 	#####################
@@ -245,7 +245,7 @@ final class GWF_Newsletter extends GDO
 		$href = Common::getAbsoluteURL($href, false);
 		return GWF_HTML::anchor($href, $href);
 	}
-	
+
 	public function getUnsignHREF()
 	{
 		return GWF_WEB_ROOT.sprintf('newsletter/unsubscribe/%s/%s', $this->getEmail(), $this->getToken());
@@ -260,7 +260,7 @@ final class GWF_Newsletter extends GDO
 		$newmail = self::escape($newmail);
 		return self::table(__CLASS__)->update("nl_email='{$newmail}'", "nl_email='{$oldmail}'");
 	}
-	
+
 }
 
 ?>

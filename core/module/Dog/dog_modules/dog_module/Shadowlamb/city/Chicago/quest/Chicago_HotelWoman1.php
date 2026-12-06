@@ -16,7 +16,7 @@ final class Quest_Chicago_HotelWoman1 extends SR_Quest
 		$npc->reply('Oh i was afraid something happened to him ... thank you so very much ... i think i have to speak to the authorities then.');
 		return $this->onSolve($player);
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)

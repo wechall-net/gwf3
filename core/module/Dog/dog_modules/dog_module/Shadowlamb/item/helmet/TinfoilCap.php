@@ -14,6 +14,6 @@ final class Item_TinfoilCap extends SR_Helmet
 			'farm' => 0.1,
 		);
 	}
-	
+
 }
 ?>

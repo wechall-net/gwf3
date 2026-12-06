@@ -14,7 +14,7 @@ final class Shadowcmd_gmm extends Shadowcmd
 		}
 		return self::sendGlobalMessage("\X02[Shadowlamb]\X02 ".implode(' ', $args));
 	}
-	
+
 	public static function sendGlobalMessage($message)
 	{
 		return Shadowshout::sendGlobalMessage($message);		

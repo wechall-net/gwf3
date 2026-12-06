@@ -17,7 +17,7 @@ final class SR_ClanHistory extends GDO
 	const ADD_MEMBERS = 9;
 	const ADD_WEALTH = 10;
 	const ADD_STORAGE = 11;
-	
+
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_clan_history'; }
 	public function getColumnDefines()
@@ -32,7 +32,7 @@ final class SR_ClanHistory extends GDO
 			'sr4ch_amt' => array(GDO::UINT, GDO::NOT_NULL),
 		);
 	}
-	
+
 	public function getID() { return $this->getVar('sr4ch_id'); }
 	public function getClanID() { return $this->getVar('sr4ch_cid'); }
 	public function getTime() { return $this->getVar('sr4ch_time'); }
@@ -41,7 +41,7 @@ final class SR_ClanHistory extends GDO
 	public function getIName() { return $this->getVar('sr4ch_iname'); }
 	public function getAmt() { return $this->getVar('sr4ch_amt'); }
 	public function getMessage(SR_Player $player) { return self::getHistMessage($player, $this->getTime(), $this->getPName(), $this->getAction(), $this->getIName(), $this->getAmt()); }
-	
+
 	/**
 	 * Get a row by ID.
 	 * @param int $id
@@ -51,7 +51,7 @@ final class SR_ClanHistory extends GDO
 	{
 		return self::table(__CLASS__)->getRow($id);
 	}
-	
+
 	/**
 	 * Get text message for an event.
 	 * @param int $time
@@ -94,12 +94,12 @@ final class SR_ClanHistory extends GDO
 		}
 		return $player->lang($key, $args);
 	}
-	
+
 	public static function insertAndSend(SR_Clan $clan, SR_ClanHistory $event)
 	{
 		return false === $event->insert() ? false : self::sendEvent($clan, $event);
 	}
-	
+
 	public static function sendEvent(SR_Clan $clan, SR_ClanHistory $event)
 	{
 		foreach ($clan->getOnlineMembers() as $member)
@@ -109,7 +109,7 @@ final class SR_ClanHistory extends GDO
 		}
 		return true;
 	}
-	
+
 	###############
 	### Helpers ###
 	###############
@@ -154,7 +154,7 @@ final class SR_ClanHistory extends GDO
 		));
 		return self::insertAndSend($clan, $event);
 	}
-	
+
 	public static function onPart(SR_Clan $clan, SR_Player $player)
 	{
 		$event = new self(array(
@@ -182,7 +182,7 @@ final class SR_ClanHistory extends GDO
 		));
 		return self::insertAndSend($clan, $event);
 	}
-	
+
 	public static function onPushy(SR_Clan $clan, SR_Player $player, $amt)
 	{
 		$event = new self(array(
@@ -196,7 +196,7 @@ final class SR_ClanHistory extends GDO
 		));
 		return self::insertAndSend($clan, $event);
 	}
-	
+
 	public static function onPopy(SR_Clan $clan, SR_Player $player, $amt)
 	{
 		$event = new self(array(
@@ -210,7 +210,7 @@ final class SR_ClanHistory extends GDO
 		));
 		return self::insertAndSend($clan, $event);
 	}
-	
+
 	public static function onPushi(SR_Clan $clan, SR_Player $player, $iname, $amt)
 	{
 		$event = new self(array(
@@ -224,7 +224,7 @@ final class SR_ClanHistory extends GDO
 		));
 		return self::insertAndSend($clan, $event);
 	}
-	
+
 	public static function onPopi(SR_Clan $clan, SR_Player $player, $iname, $amt)
 	{
 		$event = new self(array(
@@ -238,7 +238,7 @@ final class SR_ClanHistory extends GDO
 		));
 		return self::insertAndSend($clan, $event);
 	}
-	
+
 	public static function onAddMembers(SR_Clan $clan, SR_Player $player)
 	{
 		$event = new self(array(
@@ -252,7 +252,7 @@ final class SR_ClanHistory extends GDO
 		));
 		return self::insertAndSend($clan, $event);
 	}
-	
+
 	public static function onAddWealth(SR_Clan $clan, SR_Player $player)
 	{
 		$event = new self(array(
@@ -266,7 +266,7 @@ final class SR_ClanHistory extends GDO
 		));
 		return self::insertAndSend($clan, $event);
 	}
-	
+
 	public static function onAddStorage(SR_Clan $clan, SR_Player $player)
 	{
 		$event = new self(array(

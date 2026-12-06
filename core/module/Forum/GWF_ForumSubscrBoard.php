@@ -11,7 +11,7 @@ final class GWF_ForumSubscrBoard extends GDO
 	###########
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'forumsubscrboard'; }
-	
+
 	public function getColumnDefines()
 	{
 		return array(
@@ -29,17 +29,17 @@ final class GWF_ForumSubscrBoard extends GDO
 		}
 		return true;
 	}
-	
+
 	public static function unsubscribe($userid, $boardid)
 	{
 		return self::table(__CLASS__)->deleteWhere(sprintf('subscr_uid=%d AND subscr_bid=%d', $userid, $boardid));
 	}
-	
+
 	private static function hasSubscribedB($userid, $boardid)
 	{
 		return self::table(__CLASS__)->selectVar('1', sprintf('subscr_uid=%d AND subscr_bid=%d', $userid, $boardid)) === '1';
 	}
-	
+
 	public static function hasSubscribed($userid, $boardid)
 	{
 		$curr = GWF_ForumBoard::getBoard($boardid);
@@ -53,6 +53,6 @@ final class GWF_ForumSubscrBoard extends GDO
 		}
 		return false;
 	}
-	
+
 }
 ?>

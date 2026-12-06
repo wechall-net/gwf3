@@ -4,7 +4,7 @@ final class Forest_Ghoul extends SR_NPC
 	public function getNPCLevel() { return 23; }
 	public function getNPCPlayerName() { return 'Ghoul'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 12.00; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -15,7 +15,7 @@ final class Forest_Ghoul extends SR_NPC
 			'boots' => 'ChainBoots',
 		);
 	}
-	
+
 	public function getNPCModifiers()
 	{
 		return array(

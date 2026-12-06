@@ -7,7 +7,7 @@ final class Quest_Delaware_DallasJ2 extends SR_Quest
 	public function getRewardXP() { return 3; }
 	public function getRewardNuyen() { return 1500; }
 	public function getNeededAmount() { return 10; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have = $this->getAmount();
@@ -24,7 +24,7 @@ final class Quest_Delaware_DallasJ2 extends SR_Quest
 // 			return $npc->reply(sprintf('Please kill %d more Goblins.', $need-$have));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();

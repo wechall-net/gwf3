@@ -24,11 +24,11 @@ final class Spell_icedorn extends SR_OffensiveSpell
 		$target->busy($seconds);
 		$ef = Shadowfunc::diceFloat(0.1, $level, 1);
 		$target->addEffects(new SR_Effect($seconds, array('frozen'=>$ef), SR_Effect::MODE_ONCE_EXTEND));
-		
+
 		$min = 0.50 + $level*0.3;
 		$max = $min + $level*0.8 + $hits*0.25;
 		$damage = Shadowfunc::diceFloat($min, $max);
-		
+
 		return $this->spellDamageSingleTarget($player, $target, $level, '10040', $damage, $seconds);
 	}
 }

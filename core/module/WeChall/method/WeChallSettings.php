@@ -3,14 +3,14 @@
 final class WeChall_WeChallSettings extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function getHTAccess()
 	{
 		return
 			'RewriteRule ^wechall_settings$ index.php?mo=WeChall&me=WeChallSettings'.PHP_EOL.
 			'RewriteRule ^favorite_sites/remove/(\d+)$ index.php?mo=WeChall&me=WeChallSettings&remove=$1'.PHP_EOL;
 	}
-	
+
 //	public function getHTAccess()
 //	{
 //		return
@@ -23,31 +23,31 @@ final class WeChall_WeChallSettings extends GWF_Method
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteFavorites.php';
 		require_once GWF_CORE_PATH.'module/WeChall/WC_FavCats.php';
-		
+
 		if (false !== (Common::getPost('add_fav'))) {
 			return $this->onMarkFavorite().$this->templateFavSites();
 		}
-		
+
 		if (false !== Common::getPost('add_favcat')) {
 			return $this->onAddFavCat().$this->templateFavSites();
 		}
-		
+
 		if (false !== ($sid = Common::getPost('quickjump'))) {
 			return $this->onQuickjump($sid);
 		}
-		
+
 		if (false !== Common::getPost('set_settings')) {
 			return $this->onSetSettings();
 		}
-		
+
 		if (false !== ($cat = Common::getGetString('remcat', false))) {
 			return $this->onRemFavCat($cat).$this->templateFavSites();
 		}
-		
+
 		if (false !== ($sid = Common::getGet('remove'))) {
 			return $this->onRemoveFavorite($sid).$this->templateFavSites();
 		}
-		
+
 		return
 			$this->templateFavSites();
 	}
@@ -79,7 +79,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function getFormFavcat($userid)
 	{
 		$data = array(
@@ -88,7 +88,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function getFavcatSelect($userid)
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteCats.php';
@@ -103,7 +103,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 		}
 		return GWF_Select::display('favcat', $data, '0');
 	}
-	
+
 	private function getSelect($userid)
 	{
 		$data = array(array('0', $this->module->lang('th_sel_favsite')));
@@ -114,7 +114,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 		}
 		return GWF_Select::display('favsite', $data, '0');
 	}
-	
+
 	private $site;
 	public function validate_favsite(Module_WeChall $module, $arg)
 	{
@@ -123,7 +123,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function onMarkFavorite()
 	{
 		$userid = GWF_Session::getUserID();
@@ -131,7 +131,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 		if (false !== ($err = $form->validate($this->module))) {
 			return $err;
 		}
-		
+
 		WC_SiteFavorites::setFavorite($userid, $this->site->getID(), true);
 
 		return $this->module->message('msg_marked_fav', array($this->site->displayName()));
@@ -142,14 +142,14 @@ final class WeChall_WeChallSettings extends GWF_Method
 		if (false === ($site = WC_Site::getByID($sid))) {
 			return $this->module->error('err_site');
 		}
-		
+
 		$userid = GWF_Session::getUserID();
-		
+
 		WC_SiteFavorites::setFavorite($userid, $site->getID(), false);
-		
+
 		return $this->module->message('msg_unmarked_fav', array($site->displayName()));
 	}
-	
+
 	private function onQuickjump($sid)
 	{
 		if (false === ($url = Common::getPost('favsites'))) {
@@ -158,7 +158,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 		header('Location: '.$url);
 		die();
 	}
-	
+
 	########################
 	### WeChall Settings ###
 	########################
@@ -167,7 +167,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 		$user = GWF_Session::getUser();
 		$data = $user->getUserData();
 		$old_pass = isset($data['WC_NO_XSS_PASS']) ? $data['WC_NO_XSS_PASS'] : '';
-		
+
 		$data = array(
 			'priv_history' => array(GWF_Form::CHECKBOX, isset($data['WC_PRIV_HIST']), $this->module->lang('th_priv_history'), $this->module->lang('tt_priv_history')),
 			'cross_site' => array(GWF_Form::CHECKBOX, isset($data['WC_NO_XSS']), $this->module->lang('th_no_xss'), $this->module->lang('tt_no_xss')),
@@ -179,7 +179,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function templateWeChallSettings()
 	{
 		$form = $this->formWCSettings();
@@ -190,14 +190,14 @@ final class WeChall_WeChallSettings extends GWF_Method
 	{
 		return false;
 	}
-	
+
 	private function onSetSettings()
 	{
 		$form = $this->formWCSettings();
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error.$this->templateFavSites();
 		}
-		
+
 		$back = '';
 		$changed = 0;
 		$user = GWF_Session::getUser();
@@ -217,7 +217,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 			}
 			$changed = 1;
 		}
-		
+
 		# Cross Site Scripts
 		$new_xss = isset($_POST['cross_site']);
 		$old_xss = isset($data['WC_NO_XSS']);
@@ -230,7 +230,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 				$back .= $this->module->message('msg_no_xss_0');
 				$set = "userhist_options=userhist_options-$noxss";
 				$where = "userhist_options&$noxss AND ";
-				
+
 			} else {
 				$data['WC_NO_XSS'] = 1;
 				$back .= $this->module->message('msg_no_xss_1');
@@ -242,7 +242,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 				$back .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
-		
+
 		# XSS Pass
 		$old_pass = isset($data['WC_NO_XSS_PASS']) ? $data['WC_NO_XSS_PASS'] : '';
 		$new_pass = $form->getVar('cross_pass', '');
@@ -277,11 +277,11 @@ final class WeChall_WeChallSettings extends GWF_Method
 				$user->saveOption(0x10000000, true);
 				GDO::table('WC_RegAt')->update('regat_options=regat_options|4', "regat_uid=$uid");
 				$back .= $this->module->message('msg_hide_rank_1');
-				
+
 			}
 			$changed = 1;
 		}
-		
+
 		# Hide Scores
 		$old_hide_score = isset($data['WC_HIDE_SCORE']);
 		$new_hide_score = isset($_POST['hide_score']);
@@ -296,8 +296,8 @@ final class WeChall_WeChallSettings extends GWF_Method
 			}
 			$changed = 1;
 		}
-		
-		
+
+
 		# Save Changes
 		if ($changed === 1)
 		{
@@ -305,10 +305,10 @@ final class WeChall_WeChallSettings extends GWF_Method
 				$back .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
-		
+
 		return $back.$this->templateFavSites();
 	}
-	
+
 	public function validate_favcat($m, $v) { return WC_SiteCats::isValidCatName($v) ? false : $m->lang('err_cat'); }
 	private function onAddFavCat()
 	{
@@ -317,15 +317,15 @@ final class WeChall_WeChallSettings extends GWF_Method
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error;
 		}
-		
+
 		$cat = $form->getVar('favcat');
 		if (false === WC_FavCats::insertFavCat($userid, $cat)) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_add_favcat', array(htmlspecialchars($cat)));
 	}
-	
+
 	private function onRemFavCat($cat)
 	{
 		$userid = GWF_Session::getUserID();

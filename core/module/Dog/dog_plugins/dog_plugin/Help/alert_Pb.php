@@ -57,7 +57,7 @@ if (!function_exists('dog_plugin_alert_func4'))
 		Dog::setScope($scope);
 		Dog::reply($args[1]);
 		$DOG_PLUG_ALERT_TIMERS[$scope->getUser()->getID()]--;
-		
+
 	}
 }
 

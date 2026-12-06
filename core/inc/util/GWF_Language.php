@@ -46,7 +46,7 @@ final class GWF_Language extends GDO
 		}
 		return $CACHE[$iso];
 	}
-	
+
 	public static function displayNameByISO($iso)
 	{
 		return (false === ($l = self::getByISO($iso))) ? 'UNKNOWN' : $l->displayNameISO($iso);
@@ -113,7 +113,7 @@ final class GWF_Language extends GDO
 		self::$ISO = $lang->getVar('lang_iso');
 		return true;
 	}
-	
+
 
 	public static function init()
 	{
@@ -122,7 +122,7 @@ final class GWF_Language extends GDO
 		{
 			return true;
 		}
-		
+
 		# IN URL
 		if (isset($_SERVER['REQUEST_URI']))
 		{

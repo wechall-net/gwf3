@@ -22,7 +22,7 @@ final class GWF_IRCUtil
 	const PINK = '13';
 	const GREY = '14';
 	const LIGHT_GREY = '15';
-	
+
 	##############
 	### States ###
 	##############
@@ -48,17 +48,17 @@ final class GWF_IRCUtil
 	{
 		self::$COLORS = self::$COLORS && $yes ? true : false;
 	}
-	
+
 	public static function bold($s, $b=true)
 	{
 		return $b && self::$BOLD ? $s : "\X02{$s}\X02";
 	}
-	
+
 	public static function boldcolor($s, $b=true, $fg=true, $bg=true)
 	{
 		return self::bold(self::color($s, $fg, $bg), $b);
 	}
-	
+
 	public static function color($s, $fg=true, $bg=true)
 	{
 		$col = '';
@@ -72,12 +72,12 @@ final class GWF_IRCUtil
 		}
 		return $col === '' ? $s : "\X03{$col}{$s}\X03";
 	}
-	
+
 	public static function parseCleanState($s)
 	{
 		return self::parseClean($s, self::$BOLD, self::$COLORS);
 	}
-	
+
 	public static function parseClean($s, $bold=true, $color=true)
 	{
 		if (!$bold)

@@ -86,7 +86,7 @@ final class GWF_Navigations extends GDO
 	{
 		return self::table(__CLASS__)->selectAll('*', '', '', NULL, '-1', '-1', GDO::ARRAY_O);
 	}
-	
+
 	/**
 	 * get a Navigations thread by name
 	 * @param String $name

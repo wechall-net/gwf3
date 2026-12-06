@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'name' => 'Joe',
-		
+
 	'shadowrun' => 'I don´t need more help, unless you like a job as a farmer.',
 	'renraku' => 'They still try buy my farm ... but i fulfill my families profession.',
 	'hello' => 'Hello chummer, what´s up?',

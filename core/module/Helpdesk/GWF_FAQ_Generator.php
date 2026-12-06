@@ -7,23 +7,23 @@ final class GWF_FAQ_Generator
 		self::addNewFAQ($module).
 		self::remOldFAQ($module);
 	}
-	
+
 	private static function addNewFAQ(Module_Helpdesk $module)
 	{
 		$faq = GWF_HelpdeskTicket::VISIBLE_FAQ;
 		if (false === ($tickets = GDO::table('GWF_HelpdeskTicket')->selectAll('*', "hdt_options&$faq"))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$back = '';
 		foreach ($tickets as $ticket)
 		{
 			$back .= self::addNewFAQTicket($module, $ticket);
 		}
-		
+
 		return $back;
 	}
-	
+
 	private static function addNewFAQTicket(Module_Helpdesk $module, array $ticket)
 	{
 		if (false === ($faq = GDO::table('GWF_HelpdeskFAQ')->getByTID($ticket['hdt_id']))) {
@@ -46,10 +46,10 @@ final class GWF_FAQ_Generator
 		}
 		return '';
 	}
-	
+
 	private static function remOldFAQ(Module_Helpdesk $module)
 	{
-		
+
 	}
 }
 ?>

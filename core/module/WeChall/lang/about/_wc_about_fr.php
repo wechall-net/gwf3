@@ -27,6 +27,6 @@ $lang = array(
 			'<p>J\'espère que nous pourrons entraîner d\'autres personnes à apprécier les sites de challenges, et fournir un point de départ pour les personnes n\'ayant jamais essayé.</p>',
 
 	),
-	
+
 );
 ?>

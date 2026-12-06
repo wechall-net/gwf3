@@ -23,7 +23,7 @@ $lang = array(
 	'msg_trans_added' => 'A new %s translation for the key %s has been added: %s.',
 
 	'th_sel' => 'Select a category',
-	
+
 	#monnino fixes
 	'ft_add' => 'Add category',
 	'btn_add' => 'Add category',

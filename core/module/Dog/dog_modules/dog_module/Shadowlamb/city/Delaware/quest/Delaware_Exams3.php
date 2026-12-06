@@ -7,20 +7,20 @@ final class Quest_Delaware_Exams3 extends SR_Quest
 	public function getRewardXP() { return 1; }
 	public function getRewardNuyen() { return 500; }
 	public function getNeededAmount() { return 2; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have_before = $this->getAmount();
 		$need = $this->getNeededAmount();
 		$have = $this->giveQuesties($player, $npc, 'ElvenStaff', $have_before, $need);
-		
+
 		if ($have > $have_before)
 		{
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply('Wow you are doing a great job. Thank you! :O');
 			$this->saveAmount($have);
 		}
-		
+
 		if ($have >= $need)
 		{
 			$npc->reply($this->lang('thx2'));
@@ -32,10 +32,10 @@ final class Quest_Delaware_Exams3 extends SR_Quest
 			$npc->reply($this->lang('more', array($need-$have)));
 // 			$npc->reply(sprintf('I still need %d ElvenStaff for my experiments.', $need-$have));
 		}
-		
+
 		return true;
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();

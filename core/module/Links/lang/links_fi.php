@@ -20,7 +20,7 @@ $lang = array(
 	'cfg_link_vote_max' => 'maksimi äänestys pisteet',
 	'cfg_link_vote_min' => 'pienin mahdollinen äänestys pisteet',
 	'cfg_link_guests_unread' => 'Kesto linkki ilmestyy uusi vieraille',
-	
+
 	# Info`s
 //	'pi_links' => '',
 	'info_tag' => 'Määritä vähintään yksi Tag. Erilliset Tunnisteet pilkulla. Kokeile käyttää olemassa olevia tageja:',
@@ -132,19 +132,19 @@ $lang = array(
 		PHP_EOL.
 		'Kind Regards,'.PHP_EOL.
 		'The '.GWF_SITENAME.' Script'.PHP_EOL,
-		
+
 	# v2.01 (SEO)
 	'pt_search' => 'Haku linkit',
 	'md_search' => 'haku linkit sivulla '.GWF_SITENAME.' website.',
 	'mt_search' => 'Hae,'.GWF_SITENAME.',Links',
-		
+
 	# v2.02 (permitted)
 	'permtext_in_mod' => 'Tämä linkki on moderatiossa',
 	'permtext_score' => 'Tarvitset käyttäjä levelin %s nähdäksesi tämän linkin',
 	'permtext_member' => 'tämä linkki on vain käyttäjille',
 	'permtext_group' => 'sinun pitää olla %s ryhmässä nähdäksesi linkin',
 	'cfg_show_permitted' => 'Näytä kiellettyjen linkkejä syy?',
-		
+
 	# v3.00 (fixes)
 	'cfg_link_check_amt' => 'UpDownChecker Amount',
 	'cfg_link_check_int' => 'UpDownChecker Interval',

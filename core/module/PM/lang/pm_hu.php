@@ -9,7 +9,7 @@ $lang = array(
 	'pt_guest' => GWF_SITENAME.' Vendég privát üzenet',
 	'pi_guest' => GWF_SITENAME.'-on lehetséges, hogy privát üzenetet küldj valakinek anélkül, hogy be lennél jelentkezve, de ilyenkor természetesen nem tud majd visszajelezni. De arra jó, hogy egy hibát gyorsan be lehessen jelenteni.',
 	'pi_trashcan' => 'Ez itt a szemetesed, üzeneteket nem tudsz törölni, de vissza tudod állítani őket.',
-	
+
 	# Buttons
 	'btn_ignore' => 'Tedd %s -et a "figyelmen kívül hagyottak" listájára',
 	'btn_ignore2' => 'Hagyd figyelmen kívül',
@@ -79,7 +79,7 @@ $lang = array(
 
 	# Tooltips
 	'tt_pmo_auto_folder' => 'Ha egy felhasználó legalább ennyi üzenetet küld neked, helyezd át a leveleket egy automatikus mappába.',
-	
+
 	# Table Headers
 	'th_pmo_options&1' => 'E-mail értesítés új privát üzenet esetén',
 	'th_pmo_options&2' => 'Privát üzenetet küldhetnek a vendégek is',
@@ -109,7 +109,7 @@ $lang = array(
 		'Üdvözlünk a(z) '.GWF_SITENAME.' oldalán.'.PHP_EOL.
 		PHP_EOL.
 		'Reméljük tetszik az oldal, és sok örömet okoz majd.'.PHP_EOL,
-		
+
 	# New PM Email
 	'mail_subj' => GWF_SITENAME.': Új privát üzeneted érkezett, melynek feladója: %s',
 	'mail_body' =>
@@ -135,7 +135,7 @@ $lang = array(
 		PHP_EOL.
 		'Baráti üdvözlettel,'.PHP_EOL.
 		'A(z) '.GWF_SITENAME.' levelező-programja.'.PHP_EOL,
-		
+
 	# Admin Config
 	'cfg_pm_captcha' => 'Captcha használata vendégek számára?',
 	'cfg_pm_causes_mail' => 'E-mal engedélyezése a privát üzeneteken?',
@@ -157,20 +157,20 @@ $lang = array(
 	# v2.01
 	'err_ignore_admin' => 'Nem tudod az admint figyelmen kívül hagyni.',
 	'btn_new_folder' => 'Új mappa',
-		
+
 	# v2.02
 	'msg_mail_sent' => 'Egy e-mailt küldtünk, címzett: %s . A levél tartalmazza az eredeti üzenetedet.',
-				
+
 	# v2.03 SEO
 	'pt_pm' => 'Privát Üzenet',
-		
+
 	# v2.04 fixes
 	'ft_new_folder' => 'Új mappa létrehozása',
 
 	# v2.05 (prev+next)
 	'btn_prev' => 'Előző üzenet',
 	'btn_next' => 'Következő üzenet',
-		
+
 	# v2.06 (icon titles+bots)
 	'gwf_pm_deleted' => 'A másik felhasználó törölte ezt a privát üzenetet.',
 	'gwf_pm_read' => 'A másik felhasználó elolvasta a privát üzenetedet.',

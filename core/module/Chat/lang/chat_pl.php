@@ -12,7 +12,7 @@ $lang = array(
 	'pi_history' => GWF_SITENAME.' historia chatu',
 	'mt_history' => GWF_SITENAME.', Chat, Javascript, Realtime, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
 	'md_history' => 'Historia Chatu',
-	
+
 	# Buttons
 	'btn_history' => 'Pokaż Historię',
 
@@ -27,7 +27,7 @@ $lang = array(
 	'err_nick_syntax' => 'Wybrany nick jest niepoprawny.', # we could be more verbose
 	'err_nick_taken' => 'Wybrany nick jest obecnie w użyciu.',
 	'err_nick_tamper' => 'Nie próbuj zmienić swojego nicku jako gość!',
-	
+
 	# Messages
 	'msg_posted' => 'Wiadomość została wysłana.',
 

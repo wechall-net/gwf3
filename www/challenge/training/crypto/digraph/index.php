@@ -25,9 +25,9 @@ require_once("challenge/html_foot.php");
 function crypto_dig1_ciphertext(WC_Challenge $chall)
 {
 	global $SOLUTION;
-	
+
 	WC_CryptoChall::checkPlaintext($chall->lang('plaintext'), true);
-	
+
 	$solution = WC_CryptoChall::generateSolution($SOLUTION, true,  true);
 	$pt = $chall->lang('plaintext', array($solution));
 	$ct = crypto_dig1_encrypt($pt);

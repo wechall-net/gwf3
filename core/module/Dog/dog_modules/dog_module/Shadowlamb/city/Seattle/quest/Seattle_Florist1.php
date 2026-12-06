@@ -2,16 +2,16 @@
 final class Quest_Seattle_Florist1 extends SR_Quest
 {
 	public function getQuestDescription() { return $this->lang('descr', array(Shadowlang::displayItemnameS('BlackOrchid'), Shadowlang::displayItemnameS('WhiteOrchid'))); }
-	
+
 	public function getTrigger() { return 'love'; }
 	public function getQuestTriggers() { return array('loved', 'banshee', 'banshees', 'blackorchid', 'blackorchids', 'orchid', 'orchids'); }
-	
+
 	public function getRewardXP() { return 10; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$given = $this->giveQuesties($player, $npc, 'BlackOrchid', 0, 1);
-		
+
 		if ($given > 0)
 		{
 			if (rand(0,4) === 0)
@@ -33,15 +33,15 @@ final class Quest_Seattle_Florist1 extends SR_Quest
 		{
 			$npc->reply($this->lang('more'));
 		}
-		
+
 		return true;
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		echo "HERE\n";
 		$temp = 'QT_LILLY';
-		
+
 		switch ($word)
 		{
 			default:
@@ -64,7 +64,7 @@ final class Quest_Seattle_Florist1 extends SR_Quest
 					default:
 						return $npc->reply($this->lang('confirm'));
 				}
-				
+
 			case 'confirm': return $npc->reply($this->lang('confirm'));
 			case 'yes': return $npc->reply($this->lang('yes'));
 			case 'no': return $npc->reply($this->lang('no'));

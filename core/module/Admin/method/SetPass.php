@@ -7,11 +7,11 @@
 final class Admin_SetPass extends GWF_Method
 {
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function execute()
 	{
 		$nav = $this->module->templateNav();
-	
+
 		if (Common::getPost('setup') !== false)
 		{
 			return $nav.$this->onSetup();
@@ -27,7 +27,7 @@ final class Admin_SetPass extends GWF_Method
 	{
 		return false;
 	}
-	
+
 	public function getFormSetup()
 	{
 		$data = array(
@@ -36,7 +36,7 @@ final class Admin_SetPass extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function templateSetup()
 	{
 		$form = $this->getFormSetup();
@@ -45,7 +45,7 @@ final class Admin_SetPass extends GWF_Method
 		);
 		return $this->module->templatePHP('setup.php', $tVars);
 	}
-	
+
 	public function onSetup()
 	{
 		$form = $this->getFormSetup();
@@ -53,14 +53,14 @@ final class Admin_SetPass extends GWF_Method
 		{
 			return $error.$this->templatePrompt();
 		}
-	
+
 		$plain = $newpass = $form->getVar('new_pass');
 		if ($newpass !== '')
 		{
 			$newpass = GWF_Password::hashPasswordS($newpass);
 		}
 		$this->module->cfgSaveSuperhash($newpass);
-	
+
 		$key = $newpass === '' ? 'msg_pass_cleared' : 'msg_pass_set';
 		return $this->module->message($key, array($plain));
 	}

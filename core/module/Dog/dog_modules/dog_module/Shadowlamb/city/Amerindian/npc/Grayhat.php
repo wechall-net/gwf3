@@ -22,7 +22,7 @@ final class Amerindian_Grayhat extends SR_NPC
 			'base_mp' => rand(20, 60),
 			'nuyen' => rand(50, 120),
 			'distance' => rand(8, 12),
-		
+
 			'body' => rand(2, 3),
 			'magic' => rand(6, 10),
 			'strength' => rand(2, 4),
@@ -32,7 +32,7 @@ final class Amerindian_Grayhat extends SR_NPC
 			'wisdom' => rand(8, 12),
 		);
 	}
-	
+
 	public function getNPCSpells()
 	{
 		return array(

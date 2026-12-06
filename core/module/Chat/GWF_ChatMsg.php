@@ -42,7 +42,7 @@ final class GWF_ChatMsg extends GDO
 		}
 		return $msg;
 	}
-	
+
 	#####################
 	### Cleanup Table ###
 	#####################
@@ -55,7 +55,7 @@ final class GWF_ChatMsg extends GDO
 //		$msgs = new self(false);
 //		return $msgs->deleteWhere("chatmsg_to LIKE 'G#%' AND chtmsg_time<$cut");
 	}
-	
+
 	####################
 	### Fake Message ###
 	####################

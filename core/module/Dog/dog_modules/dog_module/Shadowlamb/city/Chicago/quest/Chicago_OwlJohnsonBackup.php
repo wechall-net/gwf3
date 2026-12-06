@@ -12,12 +12,12 @@ final class Quest_Chicago_OwlJohnsonBackup extends SR_Quest
 		$have_before = $this->getAmount();
 		$need = $this->getNeededAmount();
 		$have = $this->giveQuesties($player, $npc, 'NySoftBackup', $have_before, $need);
-		
+
 		if ($have > $have_before)
 		{
 			$this->saveAmount($have);
 		}
-		
+
 		if ($have >= $need)
 		{
 			$npc->reply('Impressive, you are of great value for the movement.');
@@ -34,7 +34,7 @@ final class Quest_Chicago_OwlJohnsonBackup extends SR_Quest
 		$need = $this->getNeededAmount();
 		$ny = $this->getRewardNuyen();
 		$dny = Shadowfunc::displayNuyen($ny);
-		
+
 		switch ($word)
 		{
 			case 'shadowrun':

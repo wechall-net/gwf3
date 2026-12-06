@@ -10,17 +10,17 @@ final class Redmond_SecondHandDwarf extends SR_TalkingNPC
 			case 'negotiation':
 // 				$this->reply('Of course we can argue about the price a bit... But not too much.');
 // 				break;
-				
+
 			case 'yes':
 // 				$this->reply("Yes, please use {$c}view to see what we have in stock.");
 // 				break;
-			
+
 			case 'no':
 // 				$this->reply("Please use {$c}view to see what we have in stock.");
 // 				break;
-				
+
 				return $this->rply($word);
-				
+
 // 			case 'hello':
 			default:
 				return $this->rply('hello');

@@ -20,7 +20,7 @@ $lang = array(
 	'cfg_link_vote_max' => 'Votescore max',
 	'cfg_link_vote_min' => 'Votescore min',
 	'cfg_link_guests_unread' => 'Duration a link appears new for Guests',
-	
+
 	# Info`s
 //	'pi_links' => '',
 	'info_tag' => 'Specify at least one Tag. Separate Tags by comma. Try use existing tags:',
@@ -133,19 +133,19 @@ $lang = array(
 		PHP_EOL.
 		'Kind Regards,'.PHP_EOL.
 		'The '.GWF_SITENAME.' Script'.PHP_EOL,
-		
+
 	# v2.01 (SEO)
 	'pt_search' => 'Search links',
 	'md_search' => 'Search links on the '.GWF_SITENAME.' website.',
 	'mt_search' => 'Search,'.GWF_SITENAME.',Links',
-		
+
 	# v2.02 (permitted)
 	'permtext_in_mod' => 'This link is in moderation',
 	'permtext_score' => 'You need a userlevel of %s to see this link',
 	'permtext_member' => 'This link is only for members',
 	'permtext_group' => 'You need to be in the %s group to see this link',
 	'cfg_show_permitted' => 'Show forbidden links reason?',
-		
+
 	# v3.00 (fixes)
 	'cfg_link_check_amt' => 'UpDownChecker Amount',
 	'cfg_link_check_int' => 'UpDownChecker Interval',

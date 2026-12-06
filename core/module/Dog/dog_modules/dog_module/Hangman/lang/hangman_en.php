@@ -10,9 +10,9 @@ $lang = array(
 	'err_wordlen' => 'The word has to be %d up to %d chars in length.',
 	'err_alpha' => 'Only alphabetical letters are allowed.',
 	'err_dup' => 'This word was already in the database.',
-		
+
 	'msg_added' => 'Inserted word %s. (ID:%d)',
 	'msg_deleted' => 'Deleted word %s. (ID:%d)',
-		
+
 );
 ?>

@@ -29,7 +29,7 @@ final class Seattle_AElite extends SR_NPC
 			'base_hp' => 30,
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$nuyen = 1200;

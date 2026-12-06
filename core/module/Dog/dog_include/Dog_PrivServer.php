@@ -16,22 +16,22 @@ final class Dog_PrivServer extends GDO
 			'priv_privs' => array(GDO::UINT, GDO::NOT_NULL),
 		);
 	}
-	
+
 	public static function displayPrivs(Dog_Server $server, Dog_User $user)
 	{
 		return Dog_IRCPriv::displayBits(self::getPermbits($server, $user));
 	}
-	
+
 	public static function hasPermChar(Dog_Server $server, Dog_User $user, $char)
 	{
 		return self::hasPermBits($server, $user, Dog_IRCPriv::charToBit($char));
 	}
-	
+
 	public static function hasPermBits(Dog_Server $server, Dog_User $user, $bits, $needlogin=true)
 	{
 		return (self::getPermbits($server, $user, $needlogin) & $bits) >= $bits;
 	}
-	
+
 	public static function getPermbits(Dog_Server $server, Dog_User $user, $needlogin=true)
 	{
 		$bits = $user->isRegistered() ? Dog_IRCPriv::REGBIT : 0;
@@ -54,7 +54,7 @@ final class Dog_PrivServer extends GDO
 		}
 		return $bits;
 	}
-	
+
 	public static function setPermbits(Dog_Server $server, Dog_User $user, $bits)
 	{
 		self::flushPermcache($server, $user);
@@ -64,12 +64,12 @@ final class Dog_PrivServer extends GDO
 			'priv_privs' => $bits,
 		));
 	}
-	
+
 	public static function flushPermcache(Dog_Server $server, Dog_User $user)
 	{
 		$user->unsetVar("dsp_{$server->getID()}");
 	}
-	
+
 	/**
 	 * Grant all permission on a server to a user.
 	 * @param int $sid

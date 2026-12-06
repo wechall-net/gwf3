@@ -80,7 +80,7 @@ $lang = array(
 		PHP_EOL.
 		'Tervehdys'.PHP_EOL.
 		GWF_SITENAME.'  Henkilöstö',
-				
+
 	# CHANGE MAIL B
 	'chmailb_subj' => GWF_SITENAME.': Vahvista sähköpostiosoitteesi',
 	'chmailb_body' => 
@@ -91,7 +91,7 @@ $lang = array(
 		PHP_EOL.
 		'Tervehdys'.PHP_EOL.
 		GWF_SITENAME.' Henkilöstö',
-		
+
 	# CHANGE DEMO
 	'chdemo_subj' => GWF_SITENAME.': Muuta Väestörakenteen Asetukset',
 	'chdemo_body' =>
@@ -116,15 +116,15 @@ $lang = array(
 	'th_allow_email' => 'Sallin ihmisten lähettää sähköpostia',
 	'msg_allow_email_on' => 'Ihmiset voivat nyt lähettää sinulle sähköpostia pilaamatta sähköpostiosoittettasi.',
 	'msg_allow_email_off' => 'Sähköpostitse tavoittaminen otettu pois.',
-		
+
 	'th_show_bday' => 'Näytä syntymäpäivä',
 	'msg_show_bday_on' => 'Sinun syntymäpäivä on nyt ilmoittanut jäsenille, jotka haluavat sitä.',
 	'msg_show_bday_off' => 'Sinun syntymäpäivää ei ilmoiteta.',
-		
+
 	'th_show_obday' => 'Näytä muut syntymäpäivät',
 	'msg_show_obday_on' => 'Näät nytten muitten syntymäpäivät.',
 	'msg_show_obday_off' => 'Sivuutat syntymäpäivä ilmoitukset nyt.',
-		
+
 	# v2.02 Account Deletion
 	'pt_accrm' => 'Poista tili',
 	'mt_accrm' => 'Poista tilisi '.GWF_SITENAME,

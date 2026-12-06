@@ -27,20 +27,20 @@ final class Shadowcmd_gmi extends Shadowcmd
 			$player->message('Please specify a positive amount.');
 			return false;
 		}
-		
+
 		if (false === $target->isCreated())
 		{
 			$bot->reply(sprintf('The player %s has not started a game yet.', $args[0]));
 			return false;
 		}
-		
+
 		if (false === ($item = SR_Item::createByName($args[1],false)))
 		{
 			$bot->reply(sprintf('The item %s could not be created.', $args[1]));
 			return false;
 		}
 		$items = array($item);
-		
+
 		if ($amount !== false)
 		{
 			if (!$item->isItemStackable())
@@ -60,10 +60,10 @@ final class Shadowcmd_gmi extends Shadowcmd
 				$item->saveVar('sr4it_amount', $amount);
 			}
 		}
-		
+
 		$b = chr(2);
 		$target->giveItems($items, sprintf("{$b}[GM]_%s{$b}", $player->getName()));
-		
+
 		return true;
 	}
 }

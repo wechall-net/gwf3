@@ -14,7 +14,7 @@ final class Shadowcmd_giveny extends Shadowcmd
 			$player->message(Shadowhelp::getHelp($player, 'giveny'));
 			return false;
 		}
-		
+
 		if (false === ($target = Shadowfunc::getFriendlyTarget($player, $args[0])))
 		{
 			$player->msg('1028', array($args[0]));
@@ -24,7 +24,7 @@ final class Shadowcmd_giveny extends Shadowcmd
 
 		return self::giveNuyen($player, $target, 'nuyen', $args[1]);
 	}
-	
+
 	public static function giveNuyen(SR_Player $player, SR_Player $target, $what, $amt)
 	{
 		if ($amt <= 0)
@@ -33,7 +33,7 @@ final class Shadowcmd_giveny extends Shadowcmd
 // 			$player->message(sprintf('You can only give away a positive amount of %s.', $what));
 			return false;
 		}
-		
+
 		$have = $player->getBase($what);
 		if ($amt > $have)
 		{
@@ -49,24 +49,24 @@ final class Shadowcmd_giveny extends Shadowcmd
 //			$player->message(sprintf('Maximum you can give is %s', Shadowfunc::displayNuyen($have-SR_Player::START_NUYEN)));
 //			return false;
 //		}
-			
+
 		if (false === $target->alterField($what, $amt))
 		{
 			$player->message('Database error in giveNyKa()... 1');
 			return false;
 		}
-		
+
 		if (false === $player->alterField($what, -$amt))
 		{
 			$player->message('Database error II in giveNyKa()... 2');
 			return false;
 		}
-		
+
 		$target->msg('5118', array(Shadowfunc::displayNuyen($amt), $player->getName()));
 		$player->msg('5119', array(Shadowfunc::displayNuyen($amt), $target->getName()));
 // 		$target->message(sprintf('You received %s %s from %s.', $amt, $what, $player->getName()));
 // 		$player->message(sprintf('You gave %s %s %s.', $target->getName(), $amt, $what));
-		
+
 		return true;
 	}
 }

@@ -30,7 +30,7 @@ final class SR_PlayerStats extends GDO
 			'sr4ps_kill_runner' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	public static function getOrCreateStats(SR_Player $player)
 	{
 		if (false === ($stats = self::table(__CLASS__)->getBy('sr4ps_pid', $player->getID())))
@@ -39,7 +39,7 @@ final class SR_PlayerStats extends GDO
 		}
 		return $stats;
 	}
-	
+
 	public static function createStats(SR_Player $player)
 	{
 		$stats = new self(array(
@@ -63,15 +63,15 @@ final class SR_PlayerStats extends GDO
 			'sr4ps_kill_human' => 0,
 			'sr4ps_kill_runner' => 0,
 		));
-		
+
 		if (false === ($stats->replace()))
 		{
 			return false;
 		}
-		
+
 		return $stats;
 	}
-	
+
 	public static function onKill(SR_Player $killer, SR_Player $victim)
 	{
 		if (!$killer->isHuman())
@@ -97,7 +97,7 @@ final class SR_PlayerStats extends GDO
 				$column = 'human';
 			}
 		}
-		
+
 		if (false === ($stats = self::getOrCreateStats($killer)))
 		{
 			return false;

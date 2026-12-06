@@ -5,30 +5,30 @@ final class Shadowcmd_look extends Shadowcmd
 	{
 		return self::executeLook($player, true);
 	}
-	
+
 	public static function executeLook(SR_Player $player, $command_mode=true)
 	{
 		$bot = Shadowrap::instance($player);
 		$p = $player->getParty();
 		$pid = $player->getPartyID();
-		
+
 		$format = $player->lang('fmt_list');
-		
+
 		$back = '';
 		foreach (Shadowrun4::getParties() as $party)
 		{
 			$party instanceof SR_Party;
-			
+
 			if ($party->getID() === $pid)
 			{
 				continue;
 			}
-			
+
 			if (!$party->sharesLocation($p))
 			{
 				continue;
 			}
-			
+
 			foreach ($party->getMembers() as $member)
 			{
 				$member instanceof SR_Player;
@@ -38,7 +38,7 @@ final class Shadowcmd_look extends Shadowcmd
 				}
 			}
 		}
-		
+
 		if ($back === '')
 		{
 			# You see no other players.
@@ -46,7 +46,7 @@ final class Shadowcmd_look extends Shadowcmd
 		}
 
 // 		$player->setOption(SR_Player::RESPONSE_PLAYERS);
-		
+
 		# You see these players: %s.
 		if ($command_mode)
 		{
@@ -56,7 +56,7 @@ final class Shadowcmd_look extends Shadowcmd
 		{
 			$player->msg('5121', array(ltrim($back, ',; ')));
 		}
-		
+
 		return true;
 	}
 }

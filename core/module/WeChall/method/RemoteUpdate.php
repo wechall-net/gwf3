@@ -18,14 +18,14 @@ final class WeChall_RemoteUpdate extends GWF_Method
 		$server = htmlspecialchars($_SERVER['SERVER_NAME'], ENT_QUOTES);
 		$unknownsite = 'Join us: '.Common::getAbsoluteURL('join_us');# "Join us: http://$server/join.php";
 		$unknownuser = 'Register at '.Common::getAbsoluteURL('register').' for global ranking. Please note that the username is case sensitive for remoteupdates.';
-		
+
 		// flag for images. 0=normal text, 1=default image, we can assign different image styles to higher numbers
 		$img = (int) Common::getGet('img', 0);
 		if ($img === 1)
 		{
 			header("Content-Type: image/png");
 		}
-		
+
 		if (false === ($sitename = Common::getRequest('sitename')))
 		{
 			$this->outDie($syntax);
@@ -38,23 +38,23 @@ final class WeChall_RemoteUpdate extends GWF_Method
 		{
 			$this->outDie('Doh! Not literally!');
 		}
-		
+
 		if ( (false === ($site = WC_Site::getByName($sitename))) && (false === ($site = WC_Site::getByClassName($sitename))) )
 		{
 			$this->outExit($unknownsite);
 		}
-		
+
 		$this->module->includeClass('WC_RegAt');
 		if (false === ($user = WC_RegAt::getUserByOnsiteName($onsitename, $site->getID())))
 		{
 			$this->outExit($unknownuser);
 		}
-		
+
 		# Update him
 		$result = $site->onUpdateUser($user);
-		
+
 		$site->saveOption(WC_Site::AUTO_UPDATE, true);
-		
+
 		# Output result
 		switch ($img)
 		{
@@ -67,7 +67,7 @@ final class WeChall_RemoteUpdate extends GWF_Method
 	{
 		die($result->display('WeChall'));
 	}
-	
+
 	private function outDie($text)
 	{
 		global $img;
@@ -76,7 +76,7 @@ final class WeChall_RemoteUpdate extends GWF_Method
 			case 1: $this->imgDisplayText($text, 3, false, 0xff, 0x00, 0x00); die;
 		}
 	}
-	
+
 	private function outExit($text)
 	{
 		global $img;
@@ -85,8 +85,8 @@ final class WeChall_RemoteUpdate extends GWF_Method
 			case 1: $this->imgDisplayText($text); exit;
 		}
 	}
-	
-	
+
+
 	# Output a string as an image (type 1)
 	private function imgDisplayText($text, $font_size=2, $border=true, $r=0x00, $g=0x00, $b=0x55, $padding=3)
 	{

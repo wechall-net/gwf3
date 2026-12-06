@@ -8,7 +8,7 @@ final class Quest_Troll_Support extends SR_Quest
 	public function getRewardXP() { return 7; }
 	public function getRewardNuyen() { return 800; }
 	public function getNeededAmount() { return 10; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if ($this->getAmount() >= $this->getNeededAmount())
@@ -24,7 +24,7 @@ final class Quest_Troll_Support extends SR_Quest
 		}
 		return false;
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$dp = $this->displayRewardNuyen();
@@ -53,7 +53,7 @@ final class Quest_Troll_Support extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function onKillHeadHunter(SR_Player $player)
 	{
 		if ($this->isInQuest($player))

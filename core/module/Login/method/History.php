@@ -2,7 +2,7 @@
 final class Login_History extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function execute()
 	{
 		require_once GWF_CORE_PATH.'module/Login/GWF_LoginCleared.php';
@@ -12,7 +12,7 @@ final class Login_History extends GWF_Method
 		}
 		return $this->templateHistory();
 	}
-	
+
 	private function templateHistory()
 	{
 		$userid = GWF_Session::getUser()->getID();
@@ -27,20 +27,20 @@ final class Login_History extends GWF_Method
 		$dir = Common::getGet('dir', 'DESC');
 		$orderby = $history->getMultiOrderby($by, $dir);
 		$form = $this->formDelete();
-		
+
 		$headers = array(
 			array($this->module->lang('th_loghis_time'), 'loghis_time'),
 			array($this->module->lang('th_loghis_ip'), 'loghis_ip'),
 			array($this->module->lang('th_hostname')),
 		);
-		
+
 		if (false !== ($c = GWF_LoginCleared::getCleared($userid))) {
 			$cleared = $this->module->lang('info_cleared', array($c->displayDate(), $c->displayIP(), $c->displayHost()));
 		} else {
 			$cleared = '';
 		}
-		
-		
+
+
 		$tVars = array(
 			'tablehead' => GWF_Table::displayHeaders2($headers),
 			'history' => $history->selectObjects('*', $conditions, $orderby, $ipp, $from),
@@ -51,7 +51,7 @@ final class Login_History extends GWF_Method
 		);
 		return $this->module->template('history.tpl', $tVars);
 	}
-	
+
 	private function formDelete()
 	{
 		$data = array(
@@ -66,17 +66,17 @@ final class Login_History extends GWF_Method
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error;
 		}
-		
+
 		$userid = GWF_Session::getUserID();
-		
+
 		if (false === GWF_LoginCleared::updateCleared($userid)) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		if (false === GDO::table('GWF_LoginHistory')->deleteWhere("loghis_uid=$userid")) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_cleared');
 	}
 }

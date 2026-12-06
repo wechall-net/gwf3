@@ -11,7 +11,7 @@ final class GWF_AutoConfig
 		error_reporting(E_ALL);
 
 		define('GWF_AUTO_CONFIG', true);
-		
+
 		$self = substr($_SERVER['REQUEST_URI'], 0, strrpos($_SERVER['REQUEST_URI'], '/install/')+1);
 
 		define('GWF_DOMAIN', $_SERVER['HTTP_HOST']);

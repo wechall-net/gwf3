@@ -5,7 +5,7 @@ final class Redmond_Ork extends SR_NPC
 	public function getNPCPlayerName() { return 'AngryOrk'; }
 	public function canNPCMeet(SR_Party $party) { return true; }
 	public function getNPCMeetPercent(SR_Party $party) { return 60.00; }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -17,7 +17,7 @@ final class Redmond_Ork extends SR_NPC
 			'nuyen' => rand(30, 70),
 		);
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -26,7 +26,7 @@ final class Redmond_Ork extends SR_NPC
 			'boots' => 'Sneakers',
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		# check for the first killed ork 
@@ -40,7 +40,7 @@ final class Redmond_Ork extends SR_NPC
 				$quest->setOrk($member);
 			}
 		}
-		
+
 		# OrkRage
 		$quest = SR_Quest::getQuest($player, 'Redmond_OrkRage');
 		$quest instanceof Quest_Redmond_OrkRage;
@@ -48,7 +48,7 @@ final class Redmond_Ork extends SR_NPC
 		{
 			$quest->onKilled($player);
 		}
-		
+
 		return array();
 	}
 }

@@ -16,6 +16,6 @@ final class Item_ElvenCap extends SR_Helmet
 			'magic' => 0.2,
 		);
 	}
-	
+
 }
 ?>

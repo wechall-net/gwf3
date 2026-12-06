@@ -5,7 +5,7 @@ class SR_AI_dropper extends SR_AIExtension
 	{
 		return $npc->get('weight') / $member->get('max_weight') > 1.2;
 	}
-	
+
 	public function ai_goal(SR_RealNPC $npc)
 	{
 		if (self::isDropOverweight($npc))

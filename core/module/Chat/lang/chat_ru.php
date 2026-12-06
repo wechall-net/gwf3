@@ -13,7 +13,7 @@ $lang = array(
 	'pi_history' => 'История чата '.GWF_SITENAME,
 	'mt_history' => GWF_SITENAME.', Chat, Javascript, Realtime, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
 	'md_history' => 'История чата',
-	
+
 	# Buttons
 	'btn_history' => 'Показать историю',
 

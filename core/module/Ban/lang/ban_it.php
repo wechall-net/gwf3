@@ -31,7 +31,7 @@ $lang = array(
 	'msg_tempbanned' => 'L\'utente %s è stato bannato fino al %s.',
 	'msg_warned' => 'L\'utente %s è stato avvertito.',
 	'msg_marked_read' => 'Il messaggio è stato contrassegnato come letto.',
-	
+
 	# Info
 	'info_warning' => 'Ha ricevuto un avvertimento!<br/>%s<br/><a href="%s">Clicca qui per contrassegnare come letto</a>.',
 	'info_tempban' => 'E\' stato bannato fino al %s!<br/>%s',

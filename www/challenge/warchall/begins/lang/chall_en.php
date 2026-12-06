@@ -16,7 +16,7 @@ $lang = array(
 	'err_score' => 'You only have %s points, but to create an SSH account you need %s points.',
 	'err_unix_username' => 'Your wechall username can not get converted into a unix username for warchall.<br/>Only a-zA-Z is allowed. :(',
 	'err_retype' => 'You did not retype your password correctly.',
-	
+
 	'ft_create_ssh_account' => '(RE)SET your SSH account',
 	'th_password' => 'Password',
 	'th_password2' => 'Retype',
@@ -24,7 +24,7 @@ $lang = array(
 
 	'msg_creating_account' =>
 		'Ok Challenger, in about 1 minute you should be able to login via <b>ssh -p 19198 %s@warchall.net</b><br/>Use the password you entered in the form. Note that your username is converted to lowercase.<br/><br/>Happy Challenging!<br/>The warchall team',
-	
+
 	'ft_setup_email' => 'Enable logfile EMails',
 	'btn_setmail' => 'Toggle',
 	'msg_nomails' => 'You should not receive logfile mails anymore.',

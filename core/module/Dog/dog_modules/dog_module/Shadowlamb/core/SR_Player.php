@@ -3,7 +3,7 @@ class SR_Player extends GDO
 {
 	const MAX_SD = 20.0;
 	const MAX_WEIGHT_MALUS = 0.25; # 25%
-		
+
 	const BASE_HP = 4;
 	const BASE_HP_NPC = 1;
 	const BASE_MP = 0;
@@ -14,22 +14,22 @@ class SR_Player extends GDO
 	const MP_REFRESH_MULTI = 0.02;
 	const HP_REFRESH_TIMER = 300;
 	const MP_REFRESH_TIMER = 240;
-	
+
 	const XP_PER_KARMA = 4;
 	const XP_PER_KARMA_RAISE = 0.5;
 	const XP_PER_LEVEL = 30;
 	const XP_PER_LEVEL_RAISE = 9;
-	
+
 	const WEIGHT_BASE = 6500;
 	const WEIGHT_PER_STRENGTH = 1500;
-	
+
 	const RUNE_MULTIPLIER = 6;
 	const ATTACK_TIME_SECONDS = 0.4;
-	
+
 	# Human Starter
 	const START_HP = 4;
 	const START_NUYEN = 0;
-	
+
 	# Options
 	const CREATED = 0x00001;
 	const HELP = 0x00002;
@@ -44,14 +44,14 @@ class SR_Player extends GDO
 	const NO_RL = 0x400000; # No RequestLeader
 	const NO_REFRESH_MSGS = 0x800000;
 	const NO_AUTO_LOOK = 0x1000000;
-	
+
 	# Timing
 	const FIGHT_INIT_BUSY = 15;
 	const GIVE_TIME = 45;
 // 	const UNEQUIP_TIME = 20;
 	const FORWARD_TIME = 35;
 	const BACKWARD_TIME = 45;
-	
+
 	# WWW hack
 	const WWW_OUT = 0x00010;
 	const INV_DIRTY = 0x00020;
@@ -81,7 +81,7 @@ class SR_Player extends GDO
 	public static $EQUIPMENT = array('am'=>'amulet','ar'=>'armor','bo'=>'boots','ea'=>'earring','he'=>'helmet','le'=>'legs','ri'=>'ring','sh'=>'shield','we'=>'weapon','mo'=>'mount','gl'=>'gloves','be'=>'belt','pi'=>'piercing');
 	public static $WORDS = array('Renraku','Hello','Yes','No','Shadowrun','Hire','Blackmarket','Cyberware','Magic','Redmond','Seattle','Delaware');
 	public static $NPC_RACES = array('droid','dragon','animal');
-	
+
 	/**
 	 * Bonus values for races.
 	 */
@@ -105,7 +105,7 @@ class SR_Player extends GDO
 		'droid' =>     array('body'=>0,'magic'=>0, 'strength'=> 0,'quickness'=>0,'wisdom'=>0,'intelligence'=>0,'charisma'=>-3,'attack'=>10,'reputation'=>0, 'essence'=>0),
 		'dragon' =>    array('body'=>8,'magic'=>8, 'strength'=> 8,'quickness'=>0,'wisdom'=>8,'intelligence'=>8,'charisma'=> 0,'attack'=>15,'reputation'=>12,'essence'=>2),
 	);
-	
+
 	/**
 	 * Base values for races.
 	 */
@@ -129,12 +129,12 @@ class SR_Player extends GDO
 		'droid' =>     array('base_hp'=>0, 'base_mp'=>0, 'body'=>0,'magic'=> 0,'strength'=> 0,'quickness'=>0,'wisdom'=> 0,'intelligence'=> 0,'charisma'=> 0,'luck'=>0,'height'=>160,'age'=>   2,'bmi'=> 70), # droid
 		'dragon' =>    array('base_hp'=>0, 'base_mp'=>0, 'body'=>8,'magic'=> 8,'strength'=>12,'quickness'=>3,'wisdom'=>12,'intelligence'=>12,'charisma'=> 0,'luck'=>0,'height'=>500,'age'=>6000,'bmi'=>400), # dragon
 	);
-	
+
 	public static $GENDER = array(
 		'male' => array('strength'=>1,'wisdom'=>1),
 		'female' => array('charisma'=>2,'intelligence'=>1),
 	);
-	
+
 	###########
 	### GDO ###
 	###########
@@ -177,7 +177,7 @@ class SR_Player extends GDO
 			'sr4pl_bounty' => array(GDO::UINT, 0),
 			'sr4pl_bounty_done' => array(GDO::UINT, 0),
 			'sr4pl_quests_done' => array(GDO::UINT, 0),
-		
+
 			# Nuyen
 			'sr4pl_nuyen' => array(GDO::DECIMAL, 0.0, array(16,2)),
 			'sr4pl_bank_nuyen' => array(GDO::DECIMAL, 0.0, array(16,2)),
@@ -197,7 +197,7 @@ class SR_Player extends GDO
 			'sr4pl_combat_ai' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 			'sr4pl_game_ai' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 		);
-		
+
 		foreach (self::$FEELINGS as $key) { $back['sr4pl_'.$key] = array(GDO::MEDIUMINT, 10000); }
 		foreach (self::$ATTRIBUTE as $key) { $back['sr4pl_'.$key] = array(GDO::INT, 0); }
 // 		foreach (self::$EQUIPMENT as $key) { $back['sr4pl_'.$key] = array(GDO::UINT, 0); }
@@ -205,10 +205,10 @@ class SR_Player extends GDO
 		foreach (self::$KNOWLEDGE as $key) { $back['sr4pl_'.$key] = array(GDO::INT, -1); }
 		return $back;
 	}
-	
+
 	# Oops
 	public function getNPCModifiersB() { return array(); }
-	
+
 	###################
 	### Convenience ###
 	###################
@@ -297,7 +297,7 @@ class SR_Player extends GDO
 // 	{
 // 		$this->chat_tree = $tree;
 // 	}
-	
+
 	public function getChatTree(SR_RealNPC $npc, $quest=false)
 	{
 		$classname = $npc->getClassName();
@@ -316,26 +316,26 @@ class SR_Player extends GDO
 		}
 		return $this->chat_tree[$classname];
 	}
-	
+
 	public function setChatTree(SR_RealNPC $npc, $array)
 	{
 		$classname = $npc->getClassName();
 		return $this->chat_tree[$classname] = $array;
 	}
-	
+
 	public function pushChatTree(SR_RealNPC $npc, $word)
 	{
 		$classname = $npc->getClassName();
 		return $this->chat_tree[$classname][] = $word;
 	}
-	
+
 	############
 	### Enum ###
 	############
 	private $enum = 0;
 	public function getEnum() { return $this->enum; }
 	public function setEnum($enum) { $this->enum = $enum; }
-	
+
 	############
 	### Race ###
 	############
@@ -343,7 +343,7 @@ class SR_Player extends GDO
 	public function getRaceBonus() { $r = $this->getRace(); return isset(self::$RACE[$r]) ? self::$RACE[$r] : array(); }
 	public function getRaceBaseVar($key, $default=false) { $d = self::getRaceBase(); return isset($d[$key]) ? $d[$key] : $default; }
 	public function getRaceBonusVar($key, $default=false) { $d = self::getRaceBonus(); return isset($d[$key]) ? $d[$key] : $default; }
-	
+
 	/**
 	 * @return Dog_User
 	 */
@@ -378,7 +378,7 @@ class SR_Player extends GDO
                 self::initInventories($dummy);
                 return $dummy;
 	}
-		
+
 	#################
 	### Temp vars ###
 	#################
@@ -390,7 +390,7 @@ class SR_Player extends GDO
 	public function unsetTemp($key) { unset($this->sr4_temp_vars[$key]); }
 	public function unsetTemps($keys) { foreach ($keys as $key) $this->unsetTemp($key); }
 	public function increaseTemp($key, $by) { $this->setTemp($key, $this->getTemp($key,0)+$by); }
-	
+
 	##################
 	### Const vars ###
 	##################
@@ -402,7 +402,7 @@ class SR_Player extends GDO
 	public function unsetConst($key) { unset($this->sr4_const_vars[$key]); $this->updateConstVars(); }
 	public function increaseConst($key, $by) { $old = $this->hasConst($key) ? $this->getConst($key) : 0; $this->setConst($key, $old+$by); }
 	public function decreaseConst($key, $by) { $old = $this->hasConst($key) ? $this->getConst($key) : 0; $new = $old+$by; if ($new == 0) { $this->unsetConst($key); } else { $this->setConst($key, $new); } }
-	
+
 	###############
 	### AI vars ###
 	###############
@@ -415,7 +415,7 @@ class SR_Player extends GDO
 	{
 		$this->sr4_view = new SR_AIView($this, $this);
 	}
-	
+
 	##############
 	### Remote ###
 	##############
@@ -423,7 +423,7 @@ class SR_Player extends GDO
 	public function setRemotePlayer(SR_Player $player) { $pid = $player->getID(); $this->remote_pid = $pid === $this->getID() ? 0 : $pid; }
 	public function unsetRemotePlayer() { $this->remote_pid = 0; }
 	public function getRemotePlayer() { return $this->remote_pid === 0 ? false : Shadowrun4::getPlayerByPID($this->remote_pid); }
-	
+
 	#################
 	### Validator ###
 	#################
@@ -458,7 +458,7 @@ class SR_Player extends GDO
 		}
 		return $races;
 	}
-	
+
 	##############
 	### Static ###
 	##############
@@ -471,12 +471,12 @@ class SR_Player extends GDO
     	self::$ALL = array_merge(self::$ATTRIBUTE, self::$SKILL, self::$COMBAT_STATS, self::$MAGIC_STATS, self::$MOUNT_STATS, self::$KNOWLEDGE);
     	self::$REV_ALL = array_flip(self::$ALL);
     }
-    
+
     public static function getAllModifiers()
     {
     	return self::$ALL;
     }
-	
+
 	public static function getByID($player_id)
 	{
 		echo "SR_Player::getByID($player_id);\n";
@@ -488,7 +488,7 @@ class SR_Player extends GDO
 		if (false === ($result = $db->queryFirst("SELECT p.* FROM $players p WHERE sr4pl_id=$player_id", true))) {
 			return false;
 		}
-		
+
 		if (NULL !== ($classname = $result['sr4pl_classname']))
 		{
 			$player = new $classname($result);
@@ -503,13 +503,13 @@ class SR_Player extends GDO
 		}
 		return self::reloadPlayer($player);
 	}
-	
+
 	public static function getByUID($userid)
 	{
 		$userid = (int) $userid;
 		return self::reloadPlayer(self::table(__CLASS__)->selectFirstObject('*', "sr4pl_uid={$userid}"));
 	}
-	
+
 	public static function getByLongName($username)
 	{
 		if (0 === ($sid = (int)Common::regex('/^.+\\{(\\d+)\\}$/', $username)))
@@ -524,7 +524,7 @@ class SR_Player extends GDO
 		}
 		return self::reloadPlayer($player);
 	}
-	
+
 	/**
 	 * @return SR_Player
 	 */
@@ -538,7 +538,7 @@ class SR_Player extends GDO
 		$player = new $name($player);
 		return self::reloadPlayer($player);
 	}
-	
+
 	public function initRaceGender()
 	{
 		foreach (SR_Item::mergeModifiers(self::$RACE_BASE[$this->getRace()], array('essence'=>6.0)) as $k => $v)
@@ -552,7 +552,7 @@ class SR_Player extends GDO
 		}
 		return $this->saveVars($mods);
 	}
-	
+
 	public static function reloadPlayer($player)
 	{
 		if ($player === false)
@@ -561,12 +561,12 @@ class SR_Player extends GDO
 			return false;
 		}
 		$player instanceof SR_Player;
-		
+
 		if (NULL !== ($classname = $player->getVar('sr4pl_classname')))
 		{
 			$player->setNPCClassName($classname);
 		}
-		
+
 		foreach (self::$EQUIPMENT as $e)
 		{
 			$player->reloadEquipment($e);
@@ -586,7 +586,7 @@ class SR_Player extends GDO
 		$player->sr4_mount_inv = new SR_Inventory('mount_inv', $player);
 		$player->sr4_bank = new SR_Inventory('bank', $player, 10000);
 	}
-	
+
 	public function reloadConstVars()
 	{
 		if (NULL === ($s = $this->getVar('sr4pl_const_vars')))
@@ -604,7 +604,7 @@ class SR_Player extends GDO
 		$s = count($this->sr4_const_vars) === 0 ? NULL : serialize($this->sr4_const_vars);
 		return $this->saveVar('sr4pl_const_vars', $s);
 	}
-	
+
 	private function reloadEquipment($key)
 	{
 		if (false !== ($data = GDO::table('SR_Item')->selectFirst('*', "sr4it_uid={$this->getID()} AND sr4it_position='{$key}'")))
@@ -632,13 +632,13 @@ class SR_Player extends GDO
 		$items->free($result);
 		return $back;
 	}
-	
+
 	private function reloadEffects()
 	{
 		$e = $this->getVar('sr4pl_effects');
 		$this->sr4_effects = empty($e) ? array() : unserialize($e);
 	}
-	
+
 	public static function getPlayerData($userid=0, $serverid=0)
 	{
 		$back = array(
@@ -694,14 +694,14 @@ class SR_Player extends GDO
 		foreach (self::$KNOWLEDGE as $key) { $back['sr4pl_'.$key] = -1; }
 		return $back;
 	}
-	
+
 	private static function applyStartData($data)
 	{
 		$data['sr4pl_nuyen'] = self::START_NUYEN;
 		$data['sr4pl_base_hp'] = $data['sr4pl_hp'] = self::START_HP;
 		return $data;
 	}
-	
+
 	public static function createHuman(Dog_User $user)
 	{
 		$data = self::applyStartData(self::getPlayerData($user->getID(), $user->getSID()));
@@ -720,7 +720,7 @@ class SR_Player extends GDO
 		$party->pushAction('outside', 'Redmond');
 		return $human;
 	}
-	
+
 	public static function getPlayer(Dog_User $user)
 	{
 		if (false === ($player = self::getByUID($user->getID())))
@@ -729,7 +729,7 @@ class SR_Player extends GDO
 		}
 		return $player;
 	}
-	
+
 	#################
 	### Messaging ###
 	#################
@@ -740,7 +740,7 @@ class SR_Player extends GDO
 			$this->message($message);
 		}
 	}
-	
+
 	public function hlp($key, $args=NULL)
 	{
 		if ($this->isOptionEnabled(self::HELP))
@@ -748,27 +748,27 @@ class SR_Player extends GDO
 			$this->msg('5030', array($this->lang($key, $args)));
 		}
 	}
-	
+
 	public function message($message)
 	{
 		if (false !== ($remote = $this->getRemotePlayer()))
 		{
 			return $remote->message($message);
 		}
-		
+
 		if (false === ($user = $this->getUser()))
 		{
 		    return Dog_Log::error('User does not exist: '.$this->getName());
 		}
-		
+
 		$user->setUIStates();
-		
+
 		$username = $user->getName();
 		if (false === ($server = $user->getServer()))
 		{
 			return Dog_Log::error(sprintf('User %s does not have a server: %s', $username, $message));
 		}
-		
+
 		if (($channel = Dog::getChannel()) !== false) {
 			$server->sendPRIVMSG($channel->getName(), $message);
 		}
@@ -788,10 +788,10 @@ class SR_Player extends GDO
 		{
 			$server->sendNOTICE($username, $message);
 		}
-		
+
 		return true;
 	}
-	
+
 	private function onMessageTell($message)
 	{
 		return SR_Tell::tell($this->getID(), $message);
@@ -801,25 +801,25 @@ class SR_Player extends GDO
 	### INGAME ###
 	##############
 	private $sr4_data_modified = array();
-	
+
 	private $sr4_effects = array();
 	private $sr4_inventory;
 	private $sr4_cyberware;
 	private $sr4_equipment = array();
 	private $sr4_mount_inv;
 	private $sr4_bank;
-	
+
 	public function get($field) { return $this->sr4_data_modified[$field]; }
 	public function getBase($field) { return $this->getVar('sr4pl_'.$field); }
 	public function saveBase($field, $value) { return $this->saveVar('sr4pl_'.$field, $value); }
-	
+
 	/**
 	 * @return SR_Party
 	 */
 	public function getParty($events=true) { return Shadowrun4::getParty($this->getPartyID(), $events); }
 	public function getPartyID() { return $this->getInt('sr4pl_partyid'); }
 	public function hasParty() { return $this->hasVar('sr4pl_partyid') && ($this->getPartyID() > 0); }
-	
+
 	/**
 	 * @return SR_Party
 	 */
@@ -842,7 +842,7 @@ class SR_Player extends GDO
 		SR_PlayerVar::deletePlayer($this);
 		$this->delete();
 	}
-	
+
 	public function respawn()
 	{
 		$this->sr4_effects = array();
@@ -872,7 +872,7 @@ class SR_Player extends GDO
 		$this->heal('hp', 20);
 		$this->heal('mp', 10);
 	}
-	
+
 	##############
 	### Modify ###
 	##############
@@ -916,7 +916,7 @@ class SR_Player extends GDO
 //		$this->modifyParty(); # DEADLOCK!
 //		$this->modifyClamp();
 	}
-	
+
 //	private function modifyClamp()
 //	{
 //	}
@@ -929,7 +929,7 @@ class SR_Player extends GDO
 	{
 		$this->sr4_data_modified['max_hp'] = round($this->sr4_data_modified['max_hp'], 2);
 		$this->sr4_data_modified['max_mp'] = round($this->sr4_data_modified['max_mp'], 2);
-		
+
 		if ($this->isLocked())
 		{
 			$this->modifyLevelLocked();
@@ -938,28 +938,28 @@ class SR_Player extends GDO
 		{
 			$this->modifyLevelInventory();
 		}
-		
+
 		$this->sr4_data_modified['attack'] = round(Common::clamp($this->sr4_data_modified['attack'], 0.1), 2);
 		$this->sr4_data_modified['defense'] = round(Common::clamp($this->sr4_data_modified['defense'], 0.1), 2);
 	}
-	
+
 	private function modifyLevelLocked()
 	{
 		$this->modifyLevelItems($this->sr4_equipment);
 	}
-	
+
 	private function modifyLevelInventory()
 	{
 		$this->modifyLevelItems(array_merge($this->sr4_equipment, $this->sr4_inventory->getArrayRef()));
 	}
-	
+
 	private function modifyLevelItems(array $items)
 	{
 		$eq = self::$EQUIPMENT;
 		unset($eq['mo']);
-		
+
 		$max = array();
-		
+
 		foreach ($items as $item)
 		{
 			$item instanceof SR_Item;
@@ -977,16 +977,16 @@ class SR_Player extends GDO
 				}
 			}
 		}
-		
+
 		$add = array_sum($max);
-		
+
 		$add /= 4;
-		
+
 		$add = round($add);
-		
+
 		$this->sr4_data_modified['level'] += $add;
 	}
-	
+
 	private function modifyOverload()
 	{
 		$load = $this->get('weight') / $this->get('max_weight'); # 1.0 == 100.0%-load == 0.00%-overload
@@ -1001,7 +1001,7 @@ class SR_Player extends GDO
 			$this->sr4_data_modified['defense'] = round($this->sr4_data_modified['defense'] * $perc, 1); 
 		}
 	}
-	
+
 	private function modifyQuests()
 	{
 		$this->sr4_data_modified['reputation'] += $this->getBase('quests_done') * 0.1;
@@ -1015,7 +1015,7 @@ class SR_Player extends GDO
 //			$this->sr4_data_modified['luck'] += $this->getParty()->getPartyLevel() * 0.02;
 //		}
 //	}
-		
+
 	private function modifyInventory()
 	{
 		foreach ($this->sr4_inventory->getArrayRef() as $item)
@@ -1024,7 +1024,7 @@ class SR_Player extends GDO
 			$this->sr4_data_modified['weight'] += $item->getItemWeightStacked();
 		}
 	}
-	
+
 	private function initModify()
 	{
 		$this->sr4_data_modified = array(
@@ -1054,7 +1054,7 @@ class SR_Player extends GDO
 			}
 		}
 	}
-	
+
 	private function initModifyStats(array $keys, $v=0)
 	{
 		foreach ($keys as $key)
@@ -1062,7 +1062,7 @@ class SR_Player extends GDO
 			$this->sr4_data_modified[$key] = $v;
 		}
 	}
-	
+
 	private function modifyMaxima()
 	{
 		if ($this->isHuman())
@@ -1078,17 +1078,17 @@ class SR_Player extends GDO
 			$basehp = self::BASE_HP_NPC;
 			$this->applyModifiers($this->getNPCModifiersB());
 		}
-		
+
 		$this->sr4_data_modified['max_hp'] += $this->get('body') * $this->get('hp_per_body') + $this->get('base_hp') + $basehp;
 		$this->sr4_data_modified['max_weight'] += $this->get('strength') * self::WEIGHT_PER_STRENGTH + self::WEIGHT_BASE;
 	}
-	
+
 	private function modifyCombat()
 	{
 		$this->applyModifiers($this->getWeapon()->getItemModifiersW($this));
 		$this->sr4_data_modified['defense'] += round(($this->get('quickness')/4), 1);
 	}
-	
+
 	private function initModifyArray(array $fields)
 	{
 		foreach ($fields as $f)
@@ -1096,7 +1096,7 @@ class SR_Player extends GDO
 			$this->sr4_data_modified[$f] = $this->gdo_data['sr4pl_'.$f];
 		}
 	}
-	
+
 	private function modifyRace()
 	{
 		$race = $this->getRace();
@@ -1109,7 +1109,7 @@ class SR_Player extends GDO
 		}
 		$this->applyModifiers(self::$RACE[$race]);
 	}
-	
+
 	private function modifyGender()
 	{
 		$gender = $this->getGender();
@@ -1122,7 +1122,7 @@ class SR_Player extends GDO
 		}
 		$this->applyModifiers(self::$GENDER[$gender]);
 	}
-	
+
 	private function modifyItems(array $items)
 	{
 		foreach ($items as $item)
@@ -1130,12 +1130,12 @@ class SR_Player extends GDO
 			$this->modifyItem($item);
 		}
 	}
-	
+
 	private function modifyItem(SR_Item $item)
 	{
 		$this->applyModifiers($item->getItemModifiersAndWeight($this));
 	}
-	
+
 	private function modifyEffectsOnce()
 	{
 		$changed = false;
@@ -1146,7 +1146,7 @@ class SR_Player extends GDO
 			{
 				continue;
 			}
-			
+
 			if ($effect->isOver()) {
 				unset($this->sr4_effects[$i]);
 				$changed = true;
@@ -1159,7 +1159,7 @@ class SR_Player extends GDO
 			$this->updateEffects();
 		}
 	}
-	
+
 	private function modifyEffectsRepeat()
 	{
 		$changed = false;
@@ -1169,7 +1169,7 @@ class SR_Player extends GDO
 			if ($effect->getMode() !== SR_Effect::MODE_REPEAT) {
 				continue;
 			}
-			
+
 			if ($effect->isOver()) {
 				unset($this->sr4_effects[$i]);
 				$changed = true;
@@ -1182,7 +1182,7 @@ class SR_Player extends GDO
 			$this->updateEffects();
 		}
 	}
-	
+
 	public function applyModifiers(array $modifiers)
 	{
 		foreach ($modifiers as $key => $value)
@@ -1191,7 +1191,7 @@ class SR_Player extends GDO
 // 			{
 // 				$value *= 1000;
 // 			}
-			
+
 			if ($key === 'hp')
 			{
 				$this->healHP($value);
@@ -1213,7 +1213,7 @@ class SR_Player extends GDO
 			}
 		}
 	}
-	
+
 	##############
 	### Spells ###
 	##############
@@ -1221,7 +1221,7 @@ class SR_Player extends GDO
 	{
 		return $this->sr4_data_modified[$spellname];
 	}
-	
+
 	/**
 	 * Get the players spells. Returns spell=>level assoc array.
 	 * @return array
@@ -1239,7 +1239,7 @@ class SR_Player extends GDO
 		}
 		return $back;
 	}
-	
+
 	public function saveSpellData(array $data)
 	{
 		$s = '';
@@ -1249,7 +1249,7 @@ class SR_Player extends GDO
 		}
 		return $this->saveVar('sr4pl_known_spells', $s.',');
 	}
-	
+
 	public function setSpellData(array $data)
 	{
 		$s = '';
@@ -1259,20 +1259,20 @@ class SR_Player extends GDO
 		}
 		return $this->setVar('sr4pl_known_spells', $s.',');
 	}
-	
+
 	public function getSpellBaseLevel($spellname)
 	{
 		$data = $this->getSpellData();
 		return isset($data[$spellname]) ? $data[$spellname] : -1;
 	}
-	
+
 	public function levelupSpell($spellname, $by=1)
 	{
 		if (false === SR_Spell::getSpell($spellname))
 		{
 			return false;
 		}
-		
+
 		$data = $this->getSpellData();
 		if (isset($data[$spellname]))
 		{
@@ -1282,24 +1282,24 @@ class SR_Player extends GDO
 		{
 			$data[$spellname] = 0;
 		}
-		
+
 		$value = $data[$spellname];
-		
+
 		if (false === $this->saveSpellData($data))
 		{
 			return false;
 		}
-		
+
 		$this->modify();
-		
+
 		return $this->msg('5285', array(Shadowfunc::translateVariable($this, $spellname), $value, $by, Shadowcmd_lvlup::getMaxLevel($this, $spellname), Shadowcmd_lvlup::getKarmaCost($spellname, $value)));
 	}
-	
+
 	public function levelupField($field, $by=1)
 	{
 		return $this->levelupFieldTo($field, $this->getBase($field)+$by);
 	}
-	
+
 	public function levelupFieldTo($field, $value)
 	{
 		$value = (int)$value;
@@ -1309,12 +1309,12 @@ class SR_Player extends GDO
 		{
 			return false;
 		}
-		
+
 		$this->modify();
-		
+
 		return $this->msg('5285', array(Shadowfunc::translateVariable($this, $field), $value, $by, Shadowcmd_lvlup::getMaxLevel($this, $field), Shadowcmd_lvlup::getKarmaCost($field, $value)));
 	}
-	
+
 	/**
 	 * Get a spell from argument. Enum or spellname. 
 	 * @param string $arg
@@ -1331,7 +1331,7 @@ class SR_Player extends GDO
 			return $this->getSpellByName($arg);
 		}
 	}
-	
+
 	public function getSpellByEnum($n)
 	{
 		if ($n < 1)
@@ -1344,12 +1344,12 @@ class SR_Player extends GDO
 			return false;
 		}
 		$back = array_slice(array_keys($spells), $n-1, 1);
-		
+
 		$spell = SR_Spell::getSpell($back[0]);
 		$spell->setCaster($this);
 		return $spell;
 	}
-	
+
 	public function getSpellByName($sn)
 	{
 		$sn = strtolower($sn);
@@ -1362,7 +1362,7 @@ class SR_Player extends GDO
 		$spell->setCaster($this);
 		return $spell;
 	}
-	
+
 	#################
 	### Equipment ###
 	#################
@@ -1373,17 +1373,17 @@ class SR_Player extends GDO
 	{
 		return isset($this->sr4_equipment['weapon']) ? $this->sr4_equipment['weapon'] : Item_Fists::staticFists();
 	}
-	
+
 	public function hasEquipment($field)
 	{
 		return isset($this->sr4_equipment[$field]);
 	}
-	
+
 	public function hasWeapon()
 	{
 		return $this->hasEquipment('weapon');
 	}
-	
+
 	/**
 	 * Get currently equipped item.
 	 * @param string $field
@@ -1393,7 +1393,7 @@ class SR_Player extends GDO
 	{
 		return $this->sr4_equipment[$field];
 	}
-	
+
 	public function getAllEquipment($with_fists=true)
 	{
 		$back = array();
@@ -1405,7 +1405,7 @@ class SR_Player extends GDO
 		ksort($back);
 		return $back;
 	}
-	
+
 	public function hasEquipped($itemname)
 	{
 		foreach ($this->sr4_equipment as $item)
@@ -1418,7 +1418,7 @@ class SR_Player extends GDO
 		}
 		return false;
 	}
-	
+
 	public function equip(SR_Equipment $item)
 	{
 		$type = $item->getItemType();
@@ -1426,7 +1426,7 @@ class SR_Player extends GDO
 		$this->sr4_equipment[$type] = $item;
 		return $item->changePosition($type);
 	}
-	
+
 	public function unequip(SR_Equipment $item, $announce=true)
 	{
 		$field = $item->getItemType();
@@ -1435,7 +1435,7 @@ class SR_Player extends GDO
 			return false;
 		}
 		unset($this->sr4_equipment[$field]);
-		
+
 // 		$field = $item->getItemType();
 // 		$itemid = $item->getID();
 // 		# Can unequip?
@@ -1443,14 +1443,14 @@ class SR_Player extends GDO
 // 		{
 // 			return false;
 // 		}
-		
+
 // 		$this->sr4_inventory[$itemid] = $item;
-		
+
 // 		if (false === $this->updateInventory())
 // 		{
 // 			return false;
 // 		}
-		
+
 // 		if (false === $this->updateEquipment($field, NULL))
 // 		{
 // 			return false;
@@ -1458,7 +1458,7 @@ class SR_Player extends GDO
 
 		# Busy has to be set.
 		$busy = $this->isFighting() ? $this->busy($item->getItemUnequipTime()) : 0;
-		
+
 		if ($announce)
 		{
 			if ($this->isFighting())
@@ -1473,17 +1473,17 @@ class SR_Player extends GDO
 // 		$this->setOption(SR_Player::EQ_DIRTY|SR_Player::INV_DIRTY|SR_Player::STATS_DIRTY);
 		return true;
 	}
-	
+
 	public function setEquipment($field, SR_Item $item)
 	{
 		$this->sr4_equipment[$field] = $item;
 	}
-	
+
 	public function unsetEquipment($field)
 	{
 		unset($this->sr4_equipment[$field]);
 	}
-	
+
 // 	public function updateEquipment($field, $item=NULL)
 // 	{
 // 		if ($item === NULL)
@@ -1496,7 +1496,7 @@ class SR_Player extends GDO
 // 			$this->sr4_equipment[$field] = $item;
 // 			$itemid = $item->getID();
 // 		}
-		
+
 // 		return $this->saveVar('sr4pl_'.$field, $itemid);
 // 	}
 
@@ -1517,7 +1517,7 @@ class SR_Player extends GDO
 	{
 		return $this->sr4_effects;
 	}
-	
+
 	public function addEffects($effect)
 	{
 		foreach (func_get_args() as $ef)
@@ -1527,7 +1527,7 @@ class SR_Player extends GDO
 		$this->updateEffects();
 		$this->modify();
 	}
-	
+
 	private function addEffect(SR_Effect $effect)
 	{
 		if ($effect->getMode() === SR_Effect::MODE_ONCE_EXTEND)
@@ -1539,7 +1539,7 @@ class SR_Player extends GDO
 			$this->sr4_effects[] = $effect;
 		}
 	}
-	
+
 	private function extendEffect(SR_Effect $effect)
 	{
 		$kk = $effect->getModifiersRaw();
@@ -1562,7 +1562,7 @@ class SR_Player extends GDO
 		$this->sr4_effects[] = $effect;
 		return true;
 	}
-	
+
 	private function updateEffects()
 	{
 		if (count($this->sr4_effects) === 0)
@@ -1574,7 +1574,7 @@ class SR_Player extends GDO
 			return $this->saveVar('sr4pl_effects', serialize($this->sr4_effects));
 		}
 	}
-	
+
 //	public function effectsReset()
 //	{
 //		$this->sr4_effects = array();
@@ -1595,26 +1595,26 @@ class SR_Player extends GDO
 				$modified = true;
 				$changed = true;
 			}
-			
+
 			elseif ($effect->getMode() === SR_Effect::MODE_REPEAT)
 			{
 				$modified = true;
 			}
 		}
-		
+
 		if ($changed === true)
 		{
 			$this->updateEffects();
 		}
-		
+
 		if ($modified === true)
 		{
 			$this->modify();
 		}
-		
+
 		return true;
 	}
-	
+
 	public function refreshMPTimer()
 	{
 		if (!$this->getParty()->isSleeping() && $this->isFeelingFine())
@@ -1634,7 +1634,7 @@ class SR_Player extends GDO
 		}
 		return true;
 	}
-	
+
 	public function getMPGain()
 	{
 		$multi = $this->isFighting() ? 0.20 : 1.00;
@@ -1642,7 +1642,7 @@ class SR_Player extends GDO
 		$ma += ($this->get('orcas')+1) * 20;
 		return round(self::MP_REFRESH_MULTI*$ma*$multi, 2);
 	}
-	
+
 	public function refreshHPTimer()
 	{
 		if (!$this->getParty()->isSleeping() && $this->isFeelingFine())
@@ -1662,13 +1662,13 @@ class SR_Player extends GDO
 		}
 		return true;
 	}
-	
+
 	public function getHPGain()
 	{
 		$multi = $this->isFighting() ? 0.20 : 1.00;
 		return round(self::HP_REFRESH_MULTI*$this->get('elephants')*$multi, 2);
 	}
-	
+
 	############
 	### Item ###
 	############
@@ -1679,19 +1679,19 @@ class SR_Player extends GDO
 	public function getItem($itemname, $shortcuts=true)
 	{
 		$itemname = strtolower($itemname);
-		
+
 		# ex 1
 		if (is_numeric($itemname))
 		{
 			return $this->getItemByInvID($itemname);
 		}
-		
+
 		# ex ar
 		if (array_key_exists($itemname, self::$EQUIPMENT))
 		{
 			$itemname = self::$EQUIPMENT[$itemname];
 		}
-		
+
 		# ex armor
 		if (in_array($itemname, self::$EQUIPMENT, true))
 		{
@@ -1704,31 +1704,31 @@ class SR_Player extends GDO
 				return Item_Fists::staticFists();
 			}
 		}
-		
+
 		return $this->getItemByName($itemname, $shortcuts);
 	}
-	
+
 	public function getBankItemByID($id)
 	{
 		return $this->sr4_bank->getItemByGroupedIndex(((int)$id)-1);
 	}
-	
+
 	public function getMountInvItemByID($id)
 	{
 		return $this->sr4_mount_inv->getItemByGroupedIndex(((int)$id)-1);
 	}
-	
+
 	public function getItemByInvID($invid)
 	{
 		return $this->sr4_inventory->getItemByGroupedIndex(((int)$invid)-1);
 	}
-	
+
 	public function getAllItems()
 	{
 		$fists = $this->hasWeapon() ? array() : array(Item_Fists::staticFists());
 		return array_merge($this->sr4_cyberware->getArrayRef(), $this->sr4_inventory->getArrayRef(), $this->sr4_equipment, $fists);
 	}
-	
+
 	/**
 	 * @param string $itemname
 	 * @return SR_Item
@@ -1737,7 +1737,7 @@ class SR_Player extends GDO
 	{
 		return $this->getItemByNameB($itemname, $this->getAllItems(), $shortcuts);
 	}
-	
+
 	/**
 	 * @param string $itemname
 	 * @return SR_Item
@@ -1748,7 +1748,7 @@ class SR_Player extends GDO
 			? $this->sr4_inventory->getItemByGroupedIndex(((int)$arg)-1)
 			: $this->getInvItemByName($arg, $shortcuts, $verbose);
 	}
-	
+
 	/**
 	 * Get multiple items(equipment) with the same itemname.
 	 * @param string $arg
@@ -1758,9 +1758,9 @@ class SR_Player extends GDO
 	public function getItems(array $items, $arg, $max=-1)
 	{
 		$max = $max < 0 ? PHP_INT_MAX : intval($max);
-		
+
 		$back = array();
-		
+
 		# Convert id to itemname
 		if (Common::isNumeric($arg))
 		{
@@ -1770,7 +1770,7 @@ class SR_Player extends GDO
 			}
 			$arg = $item->getItemName();
 		}
-		
+
 		# Collect by itemname
 		foreach (array_reverse($items) as $item)
 		{
@@ -1784,20 +1784,20 @@ class SR_Player extends GDO
 				}
 			}
 		}
-		
+
 		return $back;
 	}
-	
+
 	public function getInvItems($arg, $max=-1)
 	{
 		return $this->sr4_inventory->getItemsByItemName($arg,$max===-1?false:$max);
 	}
-	
+
 	public function getMountItems($arg, $max=-1)
 	{
 		return $this->sr4_mount_inv->getItemsByItemName($arg,$max===-1?false:$max);
 	}
-	
+
 	/**
 	 * Get total amount of an item you have in inventory. Safe for equipment and stackables.
 	 * @param string $itemname
@@ -1807,7 +1807,7 @@ class SR_Player extends GDO
 	{
 		return $this->sr4_inventory->countByItemName($itemname);
 	}
-	
+
 	/**
 	 * @param string $itemname
 	 * @return SR_Item
@@ -1821,7 +1821,7 @@ class SR_Player extends GDO
 			return $this->sr4_inventory->getItemByName($itemname, $this);
 		}
 	}
-	
+
 	/**
 	 * Get an item from an array.
 	 * @param string $itemname
@@ -1841,9 +1841,9 @@ class SR_Player extends GDO
 				return $back[0];
 			}
 		}
-		
+
 		$itemname = strtolower($itemname);
-		
+
 		# Full name match
 		foreach (array_reverse($items) as $item)
 		{
@@ -1854,7 +1854,7 @@ class SR_Player extends GDO
 				return $item;
 			}
 		}
-		
+
 		# Full base name match
 		foreach (array_reverse($items) as $item)
 		{
@@ -1864,18 +1864,18 @@ class SR_Player extends GDO
 				return $item;
 			}
 		}
-		
+
 		# Try shortcuts
 		return (strlen($itemname) > 2) && ($shortcuts === true)
 			? $this->getItemByShortNameB($itemname, $items, $verbose)
 			: false;
 	}
-	
+
 	public function getInvItemByShortName($itemname)
 	{
 		return $this->sr4_inventory->getItemBySubstring($itemname, $this, false);
 	}
-	
+
 	/**
 	 * Try to get an item by abbreviation.
 	 * @param string $itemname
@@ -1885,16 +1885,16 @@ class SR_Player extends GDO
 	public function getItemByShortNameB($itemname, array $items, $verbose=true)
 	{
 		$itemname = strtolower($itemname);
-		
+
 		$hits = array();
-		
+
 		foreach (array_reverse($items) as $item)
 		{
 			$item instanceof SR_Item;
 
 			$iname = strtolower($item->getItemName());
 			$diname = strtolower($item->displayFullName($this));
-			
+
 			if ( (strpos($iname, $itemname) !== false) || (strpos($diname, $itemname) !== false) )
 			{
 				if (!isset($hits[$iname]))
@@ -1903,20 +1903,20 @@ class SR_Player extends GDO
 				}
 			}
 		}
-		
+
 		if (count($hits) === 1)
 		{
 			return array_pop($hits);
 		}
-		
+
 		if ( (count($hits) > 1) && ($verbose) )
 		{
 			$this->msg('1179'); # Ambigious
 		}
-		
+
 		return false;
 	}
-	
+
 	#################
 	### Cyberware ###
 	#################
@@ -1924,22 +1924,22 @@ class SR_Player extends GDO
 	{
 		return $this->sr4_cyberware->getArrayRef();
 	}
-	
+
 	public function hasCyberware($itemname)
 	{
 		return $this->sr4_cyberware->getItemByItemName($itemname) !== false;
 	}
-	
+
 	public function addCyberware(SR_Cyberware $item)
 	{
 		return $this->sr4_cyberware->addItem($item);
 	}
-	
+
 	public function removeCyberware(SR_Cyberware $item)
 	{
 		return $this->sr4_cyberware->removeItem($item) && $item->delete();
 	}
-	
+
 	#################
 	### Cyberdeck ###
 	#################
@@ -1960,7 +1960,7 @@ class SR_Player extends GDO
 		}
 		return $deck;
 	}
-	
+
 	#################
 	### Inventory ###
 	#################
@@ -1968,12 +1968,12 @@ class SR_Player extends GDO
 	{
 		return $this->sr4_inventory;
 	}
-	
+
 	public function &getInventoryItems() // XXX remove?
 	{
 		return $this->sr4_inventory->getArrayRef();
 	}
-	
+
 	/**
 	 * Swap the position of 2 items.
 	 * @author digitalseraphim
@@ -1985,7 +1985,7 @@ class SR_Player extends GDO
 	{
 		return $this->sr4_inventory->swapItems($item1, $item2, $this);
 	}
-	
+
 	/**
 	 * Give items to a player. If 0 items are given, nothing is done and true is returned.
 	 * If the from argument is empty, no message is sent.
@@ -2003,7 +2003,7 @@ class SR_Player extends GDO
 		{
 			return true;
 		}
-		
+
 		// assemble givelist before giving items, because stackable items' amount might be modified by giving them! (tehron)
 		$givelist = $this->getGiveItemList($items);
 
@@ -2016,13 +2016,13 @@ class SR_Player extends GDO
 				return false;
 			}
 		}
-		
+
 // 		if (false === $this->updateInventory())
 // 		{
 // 			Dog_Log::error(sprintf("Could not give items to %s.", $this->getName()));
 // 			return false;
 // 		}
-		
+
 		# Always sync clients
 		if ($from === '')
 		{
@@ -2032,7 +2032,7 @@ class SR_Player extends GDO
 		{
 			$this->msg('5274', array($givelist, $from));
 		}
-		
+
 		# Announce to party
 		foreach ($this->getParty()->getMembers() as $member)
 		{
@@ -2042,9 +2042,9 @@ class SR_Player extends GDO
 				$member->msg('5116', array($this->getName(), $member->getGiveItemList($items), $from));
 			}
 		}
-		
+
 		$this->modify();
-		
+
 		return true;
 	}
 
@@ -2078,10 +2078,10 @@ class SR_Player extends GDO
 		{
 			$back .= sprintf($format, $data[1], $data[0]->displayFullName($this));
 		}
-		
+
 		return ltrim($back, ',; ');
 	}
-	
+
 	public function giveItem(SR_Item $item)
 	{
 		return $this->sr4_inventory->addItem($item);
@@ -2117,12 +2117,12 @@ class SR_Player extends GDO
 
 		return true;
 	}
-	
+
 	public function removeFromInventory(SR_Item $item, $modify=true)
 	{
 		return $this->removeFromPlayer($item, $modify);
 	}
-	
+
 	public function removeFromPlayer(SR_Item $item, $modify=true)
 	{
 		$this->sr4_bank->removeItem($item);
@@ -2135,15 +2135,15 @@ class SR_Player extends GDO
 			$this->modify();
 		}
 		return true;
-		
+
 	}
-	
+
 	public function deleteFromInventory(SR_Item $item, $modify=true)
 	{
 		$this->removeFromInventory($item, $modify);
 		return $item->delete();
 	}
-	
+
 	public function removeItem(SR_Item $item)
 	{
 		if ($item->isEquipped($this))
@@ -2160,7 +2160,7 @@ class SR_Player extends GDO
 			$this->cached_can_spy = NULL;
 		}
 	}
-	
+
 	#############
 	### Mount ###
 	#############
@@ -2172,29 +2172,29 @@ class SR_Player extends GDO
 	{
 		return $this->hasEquipment('mount') ? $this->getEquipment('mount') : $this->getPockets();
 	}
-	
+
 	public function getPockets()
 	{
 		$pockets = SR_Item::getItem('Pockets');
 		$pockets->setOwnerID($this->getID());
 		return $pockets;
 	}
-	
+
 	public function putInMountInv(SR_Item $item)
 	{
 		return $this->sr4_mount_inv->addItem($item);
 	}
-	
+
 	public function isMountEmpty()
 	{
 		return $this->sr4_mount_inv->getNumItems() === 0;
 	}
-	
+
 	public function getMountInv()
 	{
 		return $this->sr4_mount_inv;
 	}
-	
+
 	public function &getMountInvItems() // XXX remove?
 	{
 		return $this->sr4_mount_inv->getArrayRef();
@@ -2204,7 +2204,7 @@ class SR_Player extends GDO
 	{
 		return $this->sr4_mount_inv->removeItem($item);
 	}
-	
+
 	/**
 	 * Get a mount_inv item by mount_inv_id or itemname.
 	 * @param string|int $arg
@@ -2214,12 +2214,12 @@ class SR_Player extends GDO
 	{
 		return $this->sr4_mount_inv->getItem($arg, $this);
 	}
-	
+
 	public function getCyberwareItem($arg)
 	{
 		return $this->sr4_cyberware->getItem($arg, $this);
 	}
-	
+
 	############
 	### Bank ###
 	############
@@ -2227,28 +2227,28 @@ class SR_Player extends GDO
 	{
 		return $this->sr4_bank->addItem($item);
 	}
-	
+
 	public function getBank()
 	{
 		return $this->sr4_bank;
 	}
-	
+
 	public function &getBankItems() // XXX remove?
 	{
 		return $this->sr4_bank->getArrayRef();
 	}
-	
+
 	public function getBankItemsByItemName($itemname, $max=false)
 	{
 		return $this->sr4_bank->getItemsByItemName($itemname, $max);
 	}
-	
-	
+
+
 	public function removeFromBank(SR_Item $item)
 	{
 		return $this->sr4_bank->removeItem($item);
 	}
-	
+
 	/**
 	 * Get a bank item by bank_id or (partial) itemname.
 	 * @param string|int $arg
@@ -2258,7 +2258,7 @@ class SR_Player extends GDO
 	{
 		return $this->sr4_bank->getItem($arg, $this);
 	}
-	
+
 	#############
 	### Nuyen ###
 	#############
@@ -2266,7 +2266,7 @@ class SR_Player extends GDO
 	{
 		return $ny < 0 ? false : $this->getBase('nuyen') >= $ny;
 	}
-	
+
 	public function pay($nuyen)
 	{
 		if ($nuyen <= 0)
@@ -2275,12 +2275,12 @@ class SR_Player extends GDO
 		}
 		return $this->hasNuyen($nuyen) ? $this->giveNuyen(-$nuyen) : false;
 	}
-	
+
 	public function alterField($field, $by)
 	{
 		return $this->updateField($field, $this->getBase($field)+$by);
 	}
-	
+
 	###############
 	### Known X ###
 	###############
@@ -2288,7 +2288,7 @@ class SR_Player extends GDO
 	{
 		return $this->getVar('sr4pl_known_'.$field);
 	}
-	
+
 	public function getKnowledgeByID($field, $id)
 	{
 		$k = explode(',', trim($this->getVar('sr4pl_known_'.$field), ','));
@@ -2298,7 +2298,7 @@ class SR_Player extends GDO
 		}
 		return $k[$id-1];
 	}
-	
+
 	public function getKnowledgeByArg($field, $arg)
 	{
 		if (is_numeric($arg))
@@ -2314,25 +2314,25 @@ class SR_Player extends GDO
 		}
 		return $arg;
 	}
-	
+
 	public function hasKnowledge($field, $knowledge)
 	{
 		return stripos($this->getKnowledge($field), ",$knowledge,") !== false;
 	}
-	
+
 	public function giveKnowledge($field, $knowledge, $announce=true)
 	{
 		static $txt = array('places'=>'location', 'words'=>'word');
 		$b = chr(2);
 		$args = func_get_args();
 		$field = array_shift($args);
-		
+
 		if (!isset($txt[$field]))
 		{
 			Dog_Log::error("WARNING: Unknown knowledge type: {$field}");
 			return false;
 		}
-		
+
 		foreach ($args as $knowledge)
 		{
 			if ($this->hasKnowledge($field, $knowledge))
@@ -2344,7 +2344,7 @@ class SR_Player extends GDO
 			{
 				return false;
 			}
-			
+
 // 			if ($field === 'places')
 // 			{
 // 				$this->setOption(self::LOCATION_DIRTY, true);
@@ -2353,7 +2353,7 @@ class SR_Player extends GDO
 // 			{
 // 				$this->setOption(self::WORDS_DIRTY, true);
 // 			}
-			
+
 			if ($announce)
 			{
 				$this->msg('5250', array($this->lang('ks_'.$field), $knowledge, $field));
@@ -2362,7 +2362,7 @@ class SR_Player extends GDO
 		}
 		return true;
 	}
-	
+
 	public function removeKnowledge($field, $knowledge)
 	{
 		$knowledge = strtolower($knowledge);
@@ -2382,7 +2382,7 @@ class SR_Player extends GDO
 // 		$this->message(sprintf('You surely forgot about the %s: %s.', $field, $knowledge));
 // 		return true;
 	}
-	
+
 	############
 	### Heal ###
 	############
@@ -2417,7 +2417,7 @@ class SR_Player extends GDO
 		$this->updateField($field, $new);
 		return $new-$old;
 	}
-	
+
 	/**
 	 * Deal damage to a target.
 	 * @see healHP()
@@ -2427,7 +2427,7 @@ class SR_Player extends GDO
 	{
 		return $this->healHP(-$damage);
 	}
-	
+
 	#############
 	### XP/NY ###
 	#############
@@ -2435,12 +2435,12 @@ class SR_Player extends GDO
 	{
 		return $this->getBase('level') * self::XP_PER_KARMA_RAISE + self::XP_PER_KARMA;
 	}
-	
+
 	public function getXPPerLevel()
 	{
 		return $this->getBase('level') * self::XP_PER_LEVEL_RAISE + self::XP_PER_LEVEL;
 	}
-	
+
 	public function giveKarma($karma)
 	{
 		if (false === ($this->alterField('karma', $karma))) {
@@ -2451,16 +2451,16 @@ class SR_Player extends GDO
 		}
 		return true;
 	}
-	
+
 	public function giveXP($xp)
 	{
 		$b = chr(2);
-		
+
 		if ($xp <= 0)
 		{
 			return false;
 		}
-		
+
 		if (false === ($this->alterField('xp', $xp))) {
 			return false;
 		}
@@ -2470,7 +2470,7 @@ class SR_Player extends GDO
 		if (false === ($this->alterField('xp_level', $xp))) {
 			return false;
 		}
-		
+
 		$level = 0;
 		$karma = 0;
 		while ($this->getBase('xp_level') >= ($xppl = $this->getXPPerLevel()))
@@ -2484,51 +2484,51 @@ class SR_Player extends GDO
 			$this->getParty()->notice(sprintf("{$b}%s{$b} reached {$b}level %s(+%d){$b}.", $this->getName(), $this->getBase('level'), $level));
 			$karma += $this->getBase('level');
 		}
-		
+
 		while ($this->getBase('xp') >= ($xppk = $this->getXPPerKarma()))
 		{
 			$this->alterField('xp', -$xppk);
 			$karma++;
 		}
-		
+
 		if ($karma > 0)
 		{
 			$this->giveKarma($karma);
 			$this->msg('5251', array($this->getBase('karma'), $karma, Shadowcmd::translate('lvlup')));
 // 			$this->message(sprintf("You now have {$b}%d(+%d) karma{$b}. With karma you can #lvlup.", $this->getBase('karma'), $karma));
 		}
-		
+
 		if ( ($karma > 0) || ($level > 0) )
 		{
 			$this->modify();
 		}
 	}
-	
+
 	public function giveNuyen($nuyen)
 	{
 		return $this->alterField('nuyen', round($nuyen, 2));
 	}
-	
+
 	public function giveNuyenEvent($nuyen)
 	{
 		if (!$this->giveNuyen($nuyen))
 		{
 			return false;
 		}
-		
+
 		if ($this->getLangISO() === 'bot')
 		{
 			$this->msg('5290', array(Shadowfunc::displayNuyen($nuyen)));
 		}
-		
+
 		return true;
 	}
-	
+
 	public function giveBankNuyen($nuyen)
 	{
 		return $this->alterField('bank_nuyen', round($nuyen, 2));
 	}
-	
+
 	public function resetXP()
 	{
 		$xp = $this->getBase('xp');
@@ -2538,7 +2538,7 @@ class SR_Player extends GDO
 		$this->msg('5253', array(round($xp, 2)));
 // 		$this->message(sprintf('You lost %.02f XP!', $xp));
 	}
-	
+
 	##############
 	### Update ###
 	##############
@@ -2550,33 +2550,33 @@ class SR_Player extends GDO
 //		$this->modify();
 		return true;
 	}
-	
+
 	public function increaseField($field, $by=1)
 	{
 		return $this->increase('sr4pl_'.$field, $by);
 	}
-	
+
 	##############
 	### Combat ###
 	##############
-	
+
 	private $combat_eta = 0;
 	private $combat_stack = '';
 	private $old_combat_stack = '';
 	private $combat_target = 0;
-	
+
 	public function calcBusyTime($seconds)
 	{
 		$q = $this->get('quickness');
 		$seconds -= $q / 2;
 		$seconds += rand(1, 10) - 5;
-		
+
 		$f = $this->get('frozen') * 10;
 //		printf(" ---- Freeze busy: %s\n", $f);
 		$seconds += $f;
 		return round(Common::clamp($seconds, 4));
 	}
-	
+
 	public function busy($seconds)
 	{
 		$total = Common::clamp($this->getBusyLeft(), 0);
@@ -2584,22 +2584,22 @@ class SR_Player extends GDO
 		$this->setCombatETA($total);
 		return $total;
 	}
-	
+
 	public function setCombatETA($seconds)
 	{
 		$this->combat_eta = Shadowrun4::getTime() + $seconds;
 	}
-	
+
 	public function isBusy()
 	{
 		return $this->combat_eta > Shadowrun4::getTime();
 	}
-	
+
 	public function getBusyLeft()
 	{
 		return $this->combat_eta - Shadowrun4::getTime();
 	}
-	
+
 	protected function cmdAttackRandom()
 	{
 		if (false === ($ep = $this->getEnemyParty()))
@@ -2611,7 +2611,7 @@ class SR_Player extends GDO
 		{
 			return '# 1';
 		}
-		
+
 		$target = $targets[array_rand($targets)];
 		return '# '.$target->getEnum();
 	}
@@ -2642,13 +2642,13 @@ class SR_Player extends GDO
 
 		$this->combat_stack = $message;
 	}
-	
+
 	public function initCombatStack()
 	{
 		$this->combat_stack = '';
 		$this->old_combat_stack = '';
 	}
-		
+
 	public function combatTimer()
 	{
 		if ($this->isBusy())
@@ -2685,7 +2685,7 @@ class SR_Player extends GDO
 
 		return !$p->isFighting(); # Did this player kill the last enemy?
 	}
-	
+
 	private function isLockingCommand($command)
 	{
 		$c = strtolower($command);
@@ -2711,7 +2711,7 @@ class SR_Player extends GDO
 // 		}
 		return false;
 	}
-	
+
 	private function keepCombatStack($bool, $stack)
 	{
 		if ($bool === false)
@@ -2720,12 +2720,12 @@ class SR_Player extends GDO
 		}
 		return $this->isLockingCommand($stack);
 	}
-	
+
 	public function getLootXP()
 	{
 		return round($this->getBase('strength')/2 + $this->getBase('quickness')/4 + 0.5, 1);
 	}
-	
+
 	public function getLootNuyen()
 	{
 		$back = round($this->getBase('nuyen') / 8, 2);
@@ -2733,18 +2733,18 @@ class SR_Player extends GDO
 // 		$this->message(sprintf('You lost %s!', Shadowfunc::displayNuyen($back)));
 		return $back;
 	}
-	
+
 	public function gotKilledBy(SR_Player $killer)
 	{
 		SR_PlayerStats::onKill($killer, $this);
-		
+
 		if ($this->isHuman())
 		{
 			$this->announceKilled($killer);
 		}
-		
+
 // 		$killer = $killer->getParty()->getKiller($killer);
-		
+
 		if ($killer->isHuman())
 		{
 			$this->gotKilledByHuman($killer);
@@ -2753,10 +2753,10 @@ class SR_Player extends GDO
 		{
 			$this->gotKilledByNPC($killer);
 		}
-		
+
 		$this->respawn();
 	}
-	
+
 	public function gotKilledByNPC(SR_Player $killer)
 	{
 // 		$this->looseItem($killer);
@@ -2771,7 +2771,7 @@ class SR_Player extends GDO
 		}
 // 		$this->announceKilled($killer);
 	}
-	
+
 	private function looseItem(SR_Player $killer)
 	{
 		Dog_Log::debug(sprintf('%s could loose an item!', $this->getName()));
@@ -2799,7 +2799,7 @@ class SR_Player extends GDO
 // 			$this->message(sprintf('You lost your %s.', $item->getItemName()));
 		}
 	}
-	
+
 	public function gotKilledByHuman(SR_Player $killer)
 	{
 		SR_Bounty::onKilledByHuman($killer, $this);
@@ -2817,7 +2817,7 @@ class SR_Player extends GDO
 		}
 // 		return $this->gotKilledByNPC($killer);
 	}
-	
+
 	private function announceKilled(SR_Player $killer)
 	{
 		$famous = $this->isRunner() ? 'famous' : 'newbie';
@@ -2826,7 +2826,7 @@ class SR_Player extends GDO
 		$message = sprintf('[Shadowlamb] - The %s runner %s got killed by the %s %s %s', $famous, $this->getName(), $famous2, $npchuman, $killer->getName());
 		Shadowshout::sendGlobalMessage($message);
 	}
-	
+
 	public function itemDurationTimer()
 	{
 		foreach ($this->getAllItems() as $item)
@@ -2838,12 +2838,12 @@ class SR_Player extends GDO
 			}
 		}
 	}
-	
+
 	public function getCritPermille()
 	{
 		return Common::clamp(28 + $this->get('sharpshooter') * 7);		
 	}
-	
+
 	public function iExecAnyway()
 	{
 		$anyway = array(

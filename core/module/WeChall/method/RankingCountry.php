@@ -20,19 +20,19 @@ final class WeChall_RankingCountry extends GWF_Method
 		if (false !== ($cid = Common::getGet('cid'))) {
 			return $this->templateSingle($cid, GWF_Session::getUser());
 		}
-		
+
 		GWF_Website::setPageTitle($this->module->lang('pt_csrank'));
 		GWF_Website::setMetaTags($this->module->lang('mt_csrank'));
 		GWF_Website::setMetaDescr($this->module->lang('md_csrank'));
 		return $this->templateRanking();
 	}
-	
+
 	private function templateRanking()
 	{
 		$whitelist = array('countryname','totalscore','users','avg','top3','topuser','spc');
 		$by = GDO::getWhitelistedByS(Common::getGet('by', 'avg'), $whitelist, 'avg');
 		$dir = GDO::getWhitelistedDirS(Common::getGet('dir', 'DESC'), 'DESC');
-		
+
 		$users = GWF_TABLE_PREFIX.'user';
 		$countries = GWF_TABLE_PREFIX.'country';
 		$hide_ranking = 'user_options&0x10000000=0';
@@ -61,13 +61,13 @@ final class WeChall_RankingCountry extends GWF_Method
 			"GROUP BY  `c`.`country_id` ".
 //   			"HAVING users >= 3 ".
 			"ORDER BY $by $dir";
-		
+
 		$db = gdo_db();
-		
+
 		if (false === ($result = $db->queryAll($query))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$tVars = array(
 			'highlight_country' => $this->getHighlightCountry(), 
 			'data' => $result,
@@ -75,7 +75,7 @@ final class WeChall_RankingCountry extends GWF_Method
 		);
 		return $this->module->templatePHP('ranking_countries.php', $tVars);
 	}
-	
+
 	private function getHighlightCountry()
 	{
 		if (
@@ -90,7 +90,7 @@ final class WeChall_RankingCountry extends GWF_Method
 			return $cid;
 		}
 	}
-	
+
 	#############################
 	### Single Country Detail ###
 	#############################
@@ -101,7 +101,7 @@ final class WeChall_RankingCountry extends GWF_Method
 		}
 		return $this->templateSingle($user->getCountryID(), $user);
 	}
-	
+
 	private function templateSingle($cid, $user)
 	{
 		if (false === ($country = GWF_Country::getByID($cid))) {
@@ -113,19 +113,19 @@ final class WeChall_RankingCountry extends GWF_Method
 		$ipp = 50;
 		$nItems = GDO::table('GWF_User')->countRows("user_countryid=$cid");
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
-		
+
 		list($page, $hlrank) = $this->getSinglePageRank($cid, $ipp, $user);
 
 		$page = Common::clamp($page, 1, $nPages);
 		$rank = ($page-1) * $ipp + 1;
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		
+
 		$cname = $country->display('country_name');
 
 		GWF_Website::setPageTitle($this->module->lang('pt_crank', array($cname, $page)));
 		GWF_Website::setMetaTags($this->module->lang('mt_crank', array($cname, $cname)));
 		GWF_Website::setMetaDescr($this->module->lang('md_crank', array($cname, $page)));
-		
+
 		$tVars = array(
 			'country' => $country,
 			'cid' => $cid,
@@ -138,14 +138,14 @@ final class WeChall_RankingCountry extends GWF_Method
 		);
 		return $this->module->templatePHP('ranking_country.php', $tVars);
 	}
-	
+
 	private function getDataForCountry(GWF_Country $country, $ipp, $from)
 	{
 		$cid = $country->getID();
 		$deleted = GWF_User::DELETED;
 		return GDO::table('GWF_User')->selectObjects('*', "user_countryid=$cid AND user_options&0x10000002=0 AND user_options&$deleted=0", "user_level DESC ", $ipp, $from);
 	}
-	
+
 	private function getSinglePageRank($cid, $ipp, $user)
 	{
 		# Guest or not your country
@@ -153,13 +153,13 @@ final class WeChall_RankingCountry extends GWF_Method
 		{
 			return array(Common::getGet('page', 1), 1);
 		}
-		
+
 		# Requested a page, so use it
 		if (false !== ($page = Common::getGet('page')))
 		{
 			return array($page, 1);
 		}
-		
+
 		# Oh, auto-page detection for the user!
 		$rank = WC_RegAt::calcExactCountryRank($user);
 		$page = GWF_PageMenu::getPageForPos($rank, $ipp);

@@ -10,16 +10,16 @@ abstract class TGC_Spell
 	public $effect;   // %3$s
 	public $duration; // %4$s
 	public $mid;
-	
+
 	private static $m;
-	
+
 	#################
 	### Interface ###
 	#################
 	public abstract function getCodename(); # %1$s SpellName
 
 	public function getMinPower() { return 1; }
-	
+
 	public function getCode() { return ''; } # JS Code
 
 	public function canTargetSelf() { return false; }
@@ -27,11 +27,11 @@ abstract class TGC_Spell
 
 	public function beforeCast() {}
 	public function afterCast() {}
-	
+
 	public function ownMessage() { return self::$m->lang('spell_'.$this->getCodenameLowercase().'_own', array($this->getCodename(), $this->power, $this->effect, $this->duration)); }
 	public function meMessage() { return self::$m->lang('spell_'.$this->getCodenameLowercase().'_me', array($this->power, $this->power, $this->effect, $this->duration)); }
 	public function otherMessage() { return self::$m->lang('spell_'.$this->getCodenameLowercase().'_other', array($this->power, $this->power, $this->effect, $this->duration)); }
-	
+
 	##############
 	### Getter ###
 	##############
@@ -39,14 +39,14 @@ abstract class TGC_Spell
 	public function getSkill() { return $this->type === 'BREW' ? 'priest' : 'wizard'; }
 	public function getSpellName() { return implode('', array_slice($this->runes, 1)); }
 	public function getCodenameLowercase() { return strtolower($this->getCodename()); }
-	
+
 	###############
 	### Factory ###
 	###############
 	public static function factory(TGC_Player $player, TGC_Player $target, $type, $runes, $mid)
 	{
 		self::$m = Module_Tamagochi::instance();
-		
+
 		$runes = explode(',', preg_replace('/[^A-Z,]/', '', $runes));
 		$withoutFirst = array_slice($runes, 1);
 		$classname = implode('', $withoutFirst);
@@ -71,7 +71,7 @@ abstract class TGC_Spell
 			return false;
 		}
 	}
-	
+
 	public function __construct(TGC_Player $player, TGC_Player $target, $type, $runes, $mid)
 	{
 		$this->player = $player;
@@ -79,10 +79,10 @@ abstract class TGC_Spell
 		$this->type = $type;
 		$this->runes = $this->parseRunes($runes);
 		$this->mid = $mid;
-		
+
 		$this->dicePower();
 	}
-	
+
 	private function parseRunes($runes)
 	{
 		$back = array();
@@ -102,7 +102,7 @@ abstract class TGC_Spell
 		}
 		return $back;
 	}
-	
+
 	private function validRune($rune, $row)
 	{
 		$len = count(TGC_Const::$RUNES[$row]);
@@ -115,14 +115,14 @@ abstract class TGC_Spell
 		}
 		return false;
 	}
-	
+
 	public function dicePower()
 	{
 		$this->power = TGC_Logic::dice(1, 20 * $this->level * $this->player->wizardLevel());
 		$this->effect = round($this->power / 10.0);
 		$this->duration = 10 + $this->power;
 	}
-	
+
 	#################
 	### Cast Dice ###
 	#################
@@ -135,12 +135,12 @@ abstract class TGC_Spell
 		echo "MIN POWER: $minPower\n";
 		return $this->power >= $minPower;
 	}
-	
+
 	private function giveXP($multi=1.0)
 	{
 		$this->player->giveXP($this->getSkill(), round($this->power * $multi));
 	}
-	
+
 	############
 	### Cast ###
 	############
@@ -157,12 +157,12 @@ abstract class TGC_Spell
 				'code' => $code,
 		), $json));
 	}
-	
+
 	public function brew()
 	{
 		$this->player->sendError('ERR_NO_BREW');
 	}
-	
+
 	public function cast()
 	{
 		$this->spell();
@@ -209,7 +209,7 @@ abstract class TGC_Spell
 			$this->afterCast();
 		}
 	}
-	
+
 
 ######
 
@@ -217,7 +217,7 @@ abstract class TGC_Spell
 	{
 		$this->nothingHappens();
 	}
-	
+
 	public function nothingHappens()
 	{
 		if ($this->player === $this->target)
@@ -230,7 +230,7 @@ abstract class TGC_Spell
 			$this->targetCast($this->getCodename(), self::$m->lang('spell_nothing_other', array($this->getCodename())));
 		}
 	}
-	
+
 	public function executeDefaultCast($json=array())
 	{
 		if ($this->player === $this->target)
@@ -243,25 +243,25 @@ abstract class TGC_Spell
 			$this->targetCast($this->getCodename(), $this->otherMessage(), $this->getCode(), $json);
 		}
 	}
-	
+
 	public function ownCast($codename, $message=null, $code='', $json=array())
 	{
 		$payload = $this->defaultPayload($json, $message, $code);
 		$this->player->sendCommand($this->type, TGC_Commands::payload($payload, $this->mid));
-	
+
 	}
-	
+
 	public function playerCast($codename, $message=null, $code='', $json=array())
 	{
 		return $this->ownCast($codename, $message, $code, $json);
-	
+
 	}
-	
+
 	public function targetCast($codename, $message=null, $code='', $json=array())
 	{
 		$payload = $this->defaultPayload($json, $message, $code);
 		$this->target->sendCommand($this->type, TGC_Commands::payload($payload, $this->mid));
-	
+
 	}
-	
+
 }

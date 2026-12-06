@@ -10,7 +10,7 @@ $lang = array(
 
 	'pt_request' => 'Neues Passwort anfordern',
 	'pt_change' => 'Ändern Sie Ihr Passwort',
-	
+
     'info_request' => 'Hier können Sie ein neues Passwort für Ihr Konto anfordern.<br/>Übermitteln Sie Ihren Nutzernamen <b>oder</b> Ihre E-Mail und Sie erhalten eine E-Mail mit Anweisungen.',
     'info_change' => 'Geben Sie jetzt Ihr gewünschtes Passwort für Ihr Konto ein, %s.',
 
@@ -41,7 +41,7 @@ $lang = array(
 
 	# v2.01 (fixes)
 	'err_weak_pass' => 'Ihr Passwort ist zu kurz. Es muss mindestens %s Zeichen lang sein.',
-		
+
 	#monnino fixes
 	'cfg_captcha' => 'Captcha verwenden?',
 	'cfg_mail_sender' => 'E-Mail Absender',

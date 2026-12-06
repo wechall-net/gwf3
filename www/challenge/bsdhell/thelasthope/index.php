@@ -17,7 +17,7 @@ if (strcasecmp(Common::getPost('answer'), 'username_password') === 0)
 		GWF_Counter::saveCounter('WC_BSD_LH_DOLT', $count);
 		GWF_Session::set('WC_BSD_LH_DOLT', '1');
 	}
-	
+
 	echo GWF_HTML::message('The Last Hope', $chall->lang('msg_literal'), false);
 	echo GWF_HTML::error('The Last Hope', $chall->lang('err_literal', array($count)), false);
 }

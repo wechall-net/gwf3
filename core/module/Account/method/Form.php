@@ -6,12 +6,12 @@
 final class Account_Form extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^account/?$ index.php?mo=Account&me=Form'.PHP_EOL;
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -22,7 +22,7 @@ final class Account_Form extends GWF_Method
 			),
 		);
 	}
-	
+
 	public function execute()
 	{
 		if (isset($_POST['delete'])) {
@@ -45,14 +45,14 @@ final class Account_Form extends GWF_Method
 		}
 		return $this->templateForm();
 	}
-	
+
 	private function templateForm()
 	{
 		$form = $this->getForm();
 		$tVars = array(
 			'form' => $form->templateY($this->module->lang('form_title')),
 		);
-		
+
 		if (function_exists('gnupg_init'))
 		{
 			$formGPG = $this->getFormGPG();
@@ -62,10 +62,10 @@ final class Account_Form extends GWF_Method
 		{
 			$tVars['form_gpg'] = '';
 		}
-		
+
 		return $this->module->template('form.tpl', $tVars);
 	}
-	
+
 	################
 	### The Form ###
 	################
@@ -73,18 +73,18 @@ final class Account_Form extends GWF_Method
 	{
 		$user = GWF_Session::getUser();
 		$user_email = $user->getVar('user_email');
-		
+
 		# SECURITY
 		$data = array(
 			'username' => array(GWF_Form::SSTRING, $user->getVar('user_name'), $this->module->lang('th_username')),
 			'email' => array(GWF_Form::STRING, $user_email, $this->module->lang('th_email')),
 		);
-		
+
 		### Email set but not approved.
 		if ($user_email !== '' && !$user->hasValidMail()) {
 			$data['approvemail'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_approvemail'), $this->module->lang('th_approvemail'));
 		}
-		
+
 		// DEMOGRAPHICS
 		$data['div1'] = array(GWF_Form::HEADLINE, $this->module->lang('th_demo', array(GWF_Time::humanDuration($this->module->cfgChangeTime()), 1)));
 		$data['countryid'] = array(GWF_Form::SELECT, $user->getCountrySelect('countryid'), $this->module->lang('th_countryid'));
@@ -97,9 +97,9 @@ final class Account_Form extends GWF_Method
 		}
 		// OPTIONS
 		$data['div2'] = array(GWF_Form::HEADLINE, $this->module->lang('th_flags'));
-		
+
 		$data['email_fmt'] = array(GWF_Form::SELECT, $this->selectEMailFormat($user), $this->module->lang('th_email_fmt'));
-		
+
 		if ($this->module->cfgShowCheckboxes())
 		{
 			$data['online'] = array(GWF_Form::CHECKBOX, $user->isOptionEnabled(GWF_User::HIDE_ONLINE), $this->module->lang('th_online'));
@@ -112,15 +112,15 @@ final class Account_Form extends GWF_Method
 			$data['show_email'] = array(GWF_Form::CHECKBOX, $user->isOptionEnabled(GWF_User::SHOW_EMAIL), $this->module->lang('th_show_email'));
 			$data['allow_email'] = array(GWF_Form::CHECKBOX, $user->isOptionEnabled(GWF_User::ALLOW_EMAIL), $this->module->lang('th_allow_email'));
 		}
-		
-		
+
+
 		if ($this->module->cfgShowAdult())
 		{
 			if (GWF_Time::getAge($user->getVar('user_birthdate')) >= $this->module->cfgAdultAge()) {
 				$data['adult'] = array(GWF_Form::CHECKBOX, $user->isOptionEnabled(GWF_User::WANTS_ADULT), $this->module->lang('th_adult'));
 			}
 		}
-				
+
 		if ($this->module->cfgUseAvatar())
 		{
 			// Avatar
@@ -134,9 +134,9 @@ final class Account_Form extends GWF_Method
 				$data['avatar'] = array(GWF_Form::FILE_OPT, '', $this->module->lang('th_avatar'));
 			}
 		}
-		
+
 		$data['divpw'] = array(GWF_Form::HEADLINE, $this->module->lang('th_change_pw', array( 'recovery')));
-		
+
 		// BTN
 		$buttons = array('change'=>$this->module->lang('btn_submit'),'delete'=>$this->module->lang('btn_delete'));
 //		$data['change'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_submit'), '');
@@ -156,7 +156,7 @@ final class Account_Form extends GWF_Method
 		$selected = $user->isOptionEnabled(GWF_User::EMAIL_TEXT) ? GWF_User::EMAIL_TEXT : 0;
 		return GWF_Select::display('email_fmt', $data, $selected);
 	}
-	
+
 	private function onChange()
 	{
 		$back = '';
@@ -165,14 +165,14 @@ final class Account_Form extends GWF_Method
 		if (false !== ($errors = $form->validate($this->module))) {
 			return $errors;
 		}
-		
+
 		# Upload Avatar
 		if (false !== ($file = $form->getVar('avatar'))) {
 			$back .= $this->saveAvatar($file);
 			Common::unlink($file['tmp_name']);
 		}
 
-		
+
 		# Flags
 		if ($this->module->cfgShowAdult() && GWF_Time::getAge($user->getVar('user_birthdate')) > $this->module->cfgAdultAge()) {
 			$back .= $this->changeFlag($user, 'adult', GWF_USER::WANTS_ADULT);
@@ -196,8 +196,8 @@ final class Account_Form extends GWF_Method
 		$back .= $this->changeFlag($user, 'alert_uas', GWF_USER::ALERT_UAS);
 		$back .= $this->changeFlag($user, 'alert_ips', GWF_USER::ALERT_IPS);
 		$back .= $this->changeFlag($user, 'alert_isps', GWF_USER::ALERT_ISPS);
-		
-		
+
+
 		# Email Format
 		$newfmt = (int) $_POST['email_fmt'];
 		$oldfmt = $user->isOptionEnabled(GWF_User::EMAIL_TEXT) ? GWF_User::EMAIL_TEXT : 0;
@@ -205,7 +205,7 @@ final class Account_Form extends GWF_Method
 			$user->saveOption(GWF_User::EMAIL_TEXT, $newfmt > 0);
 			$back .= $this->module->message('msg_email_fmt_'.$newfmt);
 		}
-		
+
 		# Change EMAIL
 		$newmail =$form->getVar('email');
 		$oldmail = $user->getVar('user_email');
@@ -213,8 +213,8 @@ final class Account_Form extends GWF_Method
 			require_once 'ChangeEmail.php';
 			$back .= Account_ChangeEmail::changeEmail($this->module, $user, $newmail);
 		}
-		
-		
+
+
 		# Change Demo
 		$demo_changed = false;
 
@@ -234,7 +234,7 @@ final class Account_Form extends GWF_Method
 		$newbirthdate = $form->getVar('birthdate');
 		if ($newbirthdate === '') { $newbirthdate = '00000000'; }
 		if ($oldbirthdate != $newbirthdate) { $demo_changed = true; }
-		
+
 		if ($demo_changed)
 		{
 			$data = array(
@@ -247,10 +247,10 @@ final class Account_Form extends GWF_Method
 			require_once 'ChangeDemo.php';
 			$back .= Account_ChangeDemo::requestChange($this->module, $user, $data);
 		}
-		
+
 		return $back;
 	}
-	
+
 	private function changeFlag(GWF_User $user, $flagname, $bits)
 	{
 		$newFlag = Common::getPost($flagname) !== false;
@@ -262,7 +262,7 @@ final class Account_Form extends GWF_Method
 		}
 		return $this->module->message('msg_'.$flagname.($newFlag?'_on':'_off'));
 	}
-	
+
 	##############
 	### Avatar ###
 	##############
@@ -270,7 +270,7 @@ final class Account_Form extends GWF_Method
 	{
 		$user = GWF_Session::getUser();
 		$path = sprintf('dbimg/avatar/%d', $user->getID());
-		
+
 		if (Common::isFile($path))
 		{
 			if (false === (@unlink($path)))
@@ -278,35 +278,35 @@ final class Account_Form extends GWF_Method
 				return $this->module->error('err_delete_avatar');
 			}
 		}
-		
+
 		$user->saveOption(GWF_User::HAS_AVATAR, false);
-		
+
 		return $this->module->message('msg_deleted_avatar');
 	}
-	
+
 	private function saveAvatar(array $file)
 	{
 		if (!GWF_Upload::isImageFile($file)) {
 			return $this->module->error('err_no_image');
 		}
-		
+
 		if (false === GWF_Upload::resizeImage($file, $this->module->cfgAvatarMaxWidth(), $this->module->cfgAvatarMaxHeight(), $this->module->cfgAvatarMinWidth(), $this->module->cfgAvatarMinHeight())) {
 			return $this->module->error('err_no_image');
 		}
-		
+
 		$user = GWF_Session::getUser();
 		$uid = $user->getID();
-		
+
 		if (false === ($file = GWF_Upload::moveTo($file, 'dbimg/avatar/'.$uid))) {
 			return $this->module->error('err_write_avatar');
 		}
-		
+
 		$user->saveOption(GWF_User::HAS_AVATAR, true);
 		$user->increase('user_avatar_v', 1);
-		
+
 		return $this->module->message('msg_avatar_saved');
 	}
-	
+
 	##################
 	### Validators ###
 	##################
@@ -318,25 +318,25 @@ final class Account_Form extends GWF_Method
 		{
 			return false;
 		}
-		
+
 		if (!GWF_Validator::isValidEmail($arg))
 		{
 			return $this->module->lang('err_email_invalid');
 		}
-		
+
 		if (GWF_User::getByEmail($arg) !== false)
 		{
 			return $this->module->lang('err_email_taken');
 		}
-		
+
 		return false;		
 	}
-	
+
 	public function validate_countryid(Module_Account $module, $arg)
 	{
 		return GWF_CountrySelect::validate_countryid($arg, true);
 	}
-	
+
 	public function validate_langid(Module_Account $module, $arg)
 	{
 		if (false === GWF_LangSelect::isValidLanguage($arg, true)) {
@@ -344,7 +344,7 @@ final class Account_Form extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	public function validate_langid2(Module_Account $module, $arg)
 	{
 		if (false === GWF_LangSelect::isValidLanguage($arg, true)) {
@@ -352,7 +352,7 @@ final class Account_Form extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	public function validate_birthdate(Module_Account $module, $arg)
 	{
 		if (false === GWF_Time::isValidDate($arg, true, 8)) {
@@ -360,7 +360,7 @@ final class Account_Form extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	public function validate_gender(Module_Account $module, $arg)
 	{
 		if (false === (GWF_Gender::isValidGender($arg))) {
@@ -368,7 +368,7 @@ final class Account_Form extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	public function validate_email_fmt(Module_Account $module, $arg)
 	{
 		$v = (int) $arg;
@@ -377,16 +377,16 @@ final class Account_Form extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function onApproveMail()
 	{
 		$form = $this->getForm();
-		
+
 		$user = GWF_Session::getUser();
 		if ('' === ($email = $user->getVar('user_email'))) {
 			return $this->module->error('err_no_mail_to_approve');
 		}
-		
+
 		if ($user->hasValidMail()) {
 			return $this->module->error('err_already_approved');
 		}
@@ -394,9 +394,9 @@ final class Account_Form extends GWF_Method
 		require_once 'ChangeEmail.php';
 		return Account_ChangeEmail::changeEmail($this->module, $user, $email);
 	}
-	
+
 	public function validate_gpg_paste(Module_Account $module, $arg) { return false; }
-	
+
 	###########
 	### GPG ###
 	###########
@@ -405,7 +405,7 @@ final class Account_Form extends GWF_Method
 		if (false === ($old_key = GWF_PublicKey::getKeyForUID(GWF_Session::getUserID()))) {
 			$old_key = '';
 		}
-		
+
 		$buttons = array('setup_gpg'=>$this->module->lang('btn_setup_gpg'), 'remove_gpg'=>$this->module->lang('btn_remove_gpg'));
 		$data = array(
 			'gpg_file' => array(GWF_Form::FILE_OPT, '', $this->module->lang('th_gpg_key'), $this->module->lang('tt_gpg_key')),
@@ -414,24 +414,24 @@ final class Account_Form extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function onSetupGPG()
 	{
 		$form = $this->getFormGPG();
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error;
 		}
-		
+
 		$user = GWF_Session::getUser();
 		$outfile = GWF_PATH.'extra/temp/gpg/'.$user->getVar('user_id');
 //		if (!is_writable($outfile)) {
 //			return GWF_HTML::err('ERR_WRITE_FILE', array($outfile));
 //		}
-		
+
 		if (false !== ($row = GWF_PublicKey::getKeyForUser($user))) {
 			return $this->module->error('err_gpg_fine');
 		}
-		
+
 		$file_content = '';
 		if (false !== ($file = $form->getVar('gpg_file')))
 		{
@@ -440,28 +440,28 @@ final class Account_Form extends GWF_Method
 			}
 		}
 		else { $file_content = $form->getVar('gpg_paste'); }
-		
+
 		$file_content = trim($file_content);
-		
+
 //		if ($file_content === '') {
 //			return $this->module->error('err_gpg_setup');
 //		}
-		
+
 		if (strpos($file_content, '-----BEGIN ') !== 0) {
 			return $this->module->error('err_gpg_raw');
 		}
-		
+
 		if (false === file_put_contents($outfile, $file_content, GWF_CHMOD)) {
 			return GWF_HTML::err('ERR_WRITE_FILE', array( $outfile)).'(PUTTING)';
 		}
-		
+
 		if (false === ($fingerprint = GWF_PublicKey::grabFingerprint($file_content))) {
 			return $this->module->error('err_gpg_key');
 		}
-		
+
 		return $this->sendGPGMail($user, $fingerprint);
 	}
-	
+
 	private function sendGPGMail(GWF_User $user, $fingerprint)
 	{
 		if ('' === ($email = $user->getValidMail())) {
@@ -478,33 +478,33 @@ final class Account_Form extends GWF_Method
 		}
 		return $this->module->message('msg_mail_sent');
 	}
-	
+
 	private function getGPGMailBody(GWF_User $user, $fingerprint)
 	{
 		$href = Common::getAbsoluteURL(sprintf('index.php?mo=Account&me=SetupGPGKey&userid=%s&token=%s', $user->getVar('user_id'), $fingerprint), true);
 		$link = GWF_HTML::anchor($href, $href);
 		return $this->module->langUser($user, 'mailb_gpg', array($user->displayUsername(), $link));
 	}
-	
+
 	private function onRemoveGPG()
 	{
 		$_POST = array();
-		
+
 		$user = GWF_Session::getUser();
 		$userid = $user->getID();
-		
+
 		if (false === GWF_PublicKey::getKeyForUID($userid)) {
 			return $this->module->error('err_gpg_del');
 		}
-		
+
 		if (false === GWF_PublicKey::removeKey($userid)) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		if (false === $user->saveOption(GWF_User::EMAIL_GPG, false)) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_gpg_del');
 	}
 }

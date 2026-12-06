@@ -3,13 +3,13 @@
 final class Category_Admin extends GWF_Method
 {
 	public function getUserGroups() { return array(GWF_Group::STAFF, GWF_Group::ADMIN); }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^category/admin/?$ index.php?mo=Category&me=Admin'.PHP_EOL;
 //		return $this->getHTAccessMethod();
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -20,12 +20,12 @@ final class Category_Admin extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		return $this->templateAdmin();
 	}
-	
+
 	public function templateAdmin()
 	{
 		$tVars = array(

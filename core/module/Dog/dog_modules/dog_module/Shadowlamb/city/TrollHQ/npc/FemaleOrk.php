@@ -5,7 +5,7 @@ final class TrollHQ_FemaleOrk extends SR_TalkingNPC
 	public function getNPCPlayerName() { return 'Ork'; }
 	public function canNPCMeet(SR_Party $party) { return true; }
 	public function getNPCMeetPercent(SR_Party $party) { return 60.00; }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -20,7 +20,7 @@ final class TrollHQ_FemaleOrk extends SR_TalkingNPC
 			'nuyen' => rand(20, 40),
 		);
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -31,7 +31,7 @@ final class TrollHQ_FemaleOrk extends SR_TalkingNPC
 			'legs' => 'Trousers',
 		);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$player->message($this->langNPC('grunt'));

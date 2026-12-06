@@ -17,7 +17,7 @@ $lang = array(
 	'msg_logged_in' => 'Willkommen zurück, User. Du wärst nun nach %s Anfragen erfolgreich eingeloggt.',
 	'msg_consec_success' => 'Wow, du hast es geschafft den richtigen Hash zu extrahieren. Du benötigst nun %s weitere(n) Erfolg(e) um das Challenge zu knacken.',
 	'msg_old_pass' => 'Schade, dass du so schnell aufgibst. Als kleine Hilfe decken wir deinen Hash nun auf: %s.',
-		
+
 	'err_too_slow' => 'Du warst zu langsam für diesen Hash. Das geht auch schneller!',
 	'err_login' => 'Dein Passwort ist falsch, User. Dies war deine %s. Anfrage!',
 	'err_attempt' => 'Es tut uns leid, aber du hast %s Anfragen benötigt um den Hash zu extrahieren. Das Limit ist aber %s.',

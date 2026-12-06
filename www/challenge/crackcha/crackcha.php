@@ -8,7 +8,7 @@ function crackcha_reset(WC_Challenge $chall)
 	GWF_Session::set('WCC_CRACKCHA_COUNT', 0);
 	GWF_Session::set('WCC_CRACKCHA_SOLVED', 0);
 	GWF_Session::remove('WCC_CRACKCHA_CHARS');
-	
+
 	return $chall->lang('msg_reset', array(WCC_CRACKCHA_TIME, WCC_CRACKCHA_NEED));
 }
 
@@ -65,7 +65,7 @@ function crackcha_next(WC_Challenge $chall)
 			return;
 		}
 	}
-	
+
 	require_once GWF_CORE_PATH.'inc/3p/Class_Captcha.php';
 	$chars = GWF_Random::randomKey(5, GWF_Random::ALPHAUP);
 	crackcha_increase_count();
@@ -82,18 +82,18 @@ function crackcha_answer(WC_Challenge $chall)
 		echo $chall->lang('err_no_answer');
 		return;
 	}
-	
+
 	if (false === ($solution = GWF_Session::getOrDefault('WCC_CRACKCHA_CHARS', false))) {
 		echo $chall->lang('err_no_problem');
 		return;
 	}
-	
+
 	if ($answer === $solution)
 	{
 		crackcha_increase_solved();
-		
+
 		echo $chall->lang('msg_success', array(GWF_Session::getOrDefault('WCC_CRACKCHA_SOLVED', 0), WCC_CRACKCHA_NEED));
-		
+
 		if (crackcha_solved())
 		{
 			GWF_Module::loadModuleDB('Forum', true, true);
@@ -105,9 +105,9 @@ function crackcha_answer(WC_Challenge $chall)
 	{
 		echo $chall->lang('msg_failed', array($answer, $solution));
 	}
-	
+
 	GWF_Session::remove('WCC_CRACKCHA_CHARS');
-	
+
 }
 
 ?>

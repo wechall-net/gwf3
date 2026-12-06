@@ -25,6 +25,6 @@ $lang = array(
 	# Solved!
 	'note_solved' => 'Sehr gut gemacht.<br/>Dein Account wurde gelöscht um zufälliges Lösen zu verhindern.',
 
-	
+
 );
 ?>

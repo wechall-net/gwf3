@@ -6,7 +6,7 @@ $lang = array(
 	'dig1' => '%s scava nel terreno della foresta. Dopo alcuni minuti, rinuncia all\'impresa, non avendo trovato altro che terra.',
 	'dig2' => '%s scava nel terreno della foresta. "Stai rovinando la foresta!" ti urla una voce squillante. Ti giri ed alcune banshees adirate ti attaccano.',
 	'dig3' => '%s scava nel terreno della foresta e scopre un piccolo scrigno. Dopo averla aperta, scopri un bellissimo anello.',
-		
+
 	'from_chest' => 'aprendo lo scrigno',
 );
 ?>

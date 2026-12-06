@@ -8,7 +8,7 @@
 final class GWF_LogIP extends GDO
 {
 	const UA_HASH_LEN = 16;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -23,7 +23,7 @@ final class GWF_LogIP extends GDO
 			'iplog_time' => array(GDO::TIME),
 		);
 	}
-	
+
 	/**
 	 * Hash the useragent roughly.
 	 * @return string
@@ -32,7 +32,7 @@ final class GWF_LogIP extends GDO
 	{
 		return strtoupper(substr(md5(GWF_IP6::getUserAgent()), 0, self::UA_HASH_LEN));
 	}
-	
+
 	/**
 	 * Log the current UID+IP+UA
 	 * Enter description here ...

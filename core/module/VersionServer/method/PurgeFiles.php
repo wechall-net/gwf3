@@ -9,7 +9,7 @@ final class VersionServer_PurgeFiles extends GWF_Method
 		}
 		return $this->templatePurge();
 	}
-	
+
 	private function formPurge()
 	{
 		$data = array(
@@ -33,17 +33,17 @@ final class VersionServer_PurgeFiles extends GWF_Method
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error.$this->templatePurge();
 		}
-		
+
 		$table = GDO::table('GWF_VersionFiles');
 		if (false === $table->truncate()) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		GWF_VersionFiles::populateAll();
-		
+
 		return $this->module->message('msg_purged', array($table->countRows(), GWF_Upload::humanFilesize(GWF_VersionFiles::getSizeUnpacked())));
 	}
-	
+
 }
 
 ?>

@@ -15,7 +15,7 @@ final class PrisonB2_Cell5 extends SR_SearchRoom
 			return 'You enter the cell.';
 		}
 	}
-	
+
 	public function getHelpText(SR_Player $player)
 	{
 		if ($this->isMaloisHere($player))
@@ -24,7 +24,7 @@ final class PrisonB2_Cell5 extends SR_SearchRoom
 		}
 		return parent::getHelpText($player);
 	}
-	
+
 	public function getNPCS(SR_Player $player)
 	{
 		if ($this->isMaloisHere($player))
@@ -36,7 +36,7 @@ final class PrisonB2_Cell5 extends SR_SearchRoom
 			return array();
 		}
 	}
-	
+
 	private function isMaloisHere(SR_Player $player)
 	{
 		if (false === ($party = $player->getParty()))

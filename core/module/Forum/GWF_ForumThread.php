@@ -12,9 +12,9 @@ final class GWF_ForumThread extends GDO
 	const GUEST_VIEW = 0x10;
 	const INVISIBLE = 0x20;
 	const DELETED = 0x40;
-	
+
 	const STAMP_NAME = 'GWF_FORUM_STAMP';
-	
+
 	###########
 	### GDO ###
 	###########
@@ -49,7 +49,7 @@ final class GWF_ForumThread extends GDO
 			'thread_unread' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 
 			'thread_pollid' => array(GDO::UINT, 0), # GWF_VoteMulti
-		
+
 			'thread_force_unread' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 		);
 	}
@@ -74,7 +74,7 @@ final class GWF_ForumThread extends GDO
 	public function hasPoll() { return $this->getPollID() !== '0'; }
 	public function getPollID() { return $this->getVar('thread_pollid', '0'); }
 	public function getPoll() { return GWF_VoteMulti::getByID($this->getPollID()); }
-	
+
 	public function setVisible($visible=true) { return $this->saveOption(self::INVISIBLE, !$visible); }
 	public function isInvisible() { return $this->isOptionEnabled(self::INVISIBLE); }
 
@@ -97,7 +97,7 @@ final class GWF_ForumThread extends GDO
 	{
 		return self::table(__CLASS__)->getRow($thread_id);
 	}
-	
+
 	/**
 	 * Get a thread by title.
 	 * @param string $title
@@ -108,7 +108,7 @@ final class GWF_ForumThread extends GDO
 		$title = self::escape($title);
 		return self::table(__CLASS__)->selectFirst("thread_title='$title'");
 	}
-	
+
 	#############
 	### HREFs ###
 	#############
@@ -134,7 +134,7 @@ final class GWF_ForumThread extends GDO
 		$last_page = GWF_PageMenu::getPagecount($module->getPostsPerThread(), $this->getPostCount());
 		return $this->getPageHREF($last_page, '', $censored).'#post'.$this->getVar('thread_lastpost');
 	}
-	
+
 	public function getPageHREF($page, $term='', $censored=false)
 	{
 		$page = $page == 1 ? '' : '-p'.intval($page,10);
@@ -238,7 +238,7 @@ final class GWF_ForumThread extends GDO
 		{
 			return false;
 		}
-		
+
 		# No guest posts
 		if ($user === false)
 		{
@@ -289,13 +289,13 @@ final class GWF_ForumThread extends GDO
 		{
 			return true;
 		}
-		
+
 		$gid = $this->getGroupID();
 		if (!$user->isInGroupID($gid))
 		{
 			return false;
 		}
-		
+
 		$ugo = $user->getUserGroupOptions($gid);
 		if (($ugo &(GWF_UserGroup::MODERATOR|GWF_UserGroup::CO_LEADER|GWF_UserGroup::LEADER)) > 0) {
 			return true;
@@ -353,11 +353,11 @@ final class GWF_ForumThread extends GDO
 			if ($user->isInGroupName('moderator')) {
 				return true;
 			}
-				
+
 			if (false === ($fp = $this->getFirstPost(true))) {
 				return false;
 			}
-				
+
 			if ($user->getID() === $fp->getUserID(false)) {
 				return true;
 			}
@@ -448,9 +448,9 @@ final class GWF_ForumThread extends GDO
 			$userid = $user->getID();
 			$username = $user->getVar('user_name');
 		}
-		
+
 		$date = is_bool($date) ? GWF_Time::getDate(GWF_Date::LEN_SECOND) : $date;
-		
+
 		return new self(array(
 			'thread_tid' => 0,
 			'thread_bid' => $boardid,
@@ -477,7 +477,7 @@ final class GWF_ForumThread extends GDO
 			'thread_unread' => $user === false ? ':' : ':'.$user->getID().':',
 
 			'thread_pollid' => 0,
-		
+
 			'thread_force_unread' => ':',
 		));
 	}
@@ -575,7 +575,7 @@ final class GWF_ForumThread extends GDO
 			return true;
 		}
 		$user instanceof GWF_User;
-		
+
 		$uid = $user->getVar('user_id');
 		if (strpos($this->getVar('thread_force_unread'), ":$uid:") !== false) {
 			return false;
@@ -585,10 +585,10 @@ final class GWF_ForumThread extends GDO
 		if ($stamp > $this->getVar('thread_lastdate')) {
 			return true;
 		}
-		
+
 		return strpos($this->getVar('thread_unread'), ":$uid:") !== false;
 	}
-	
+
 	private static function getReadStamp(GWF_User $user)
 	{
 		$data = $user->getUserData();
@@ -643,7 +643,7 @@ final class GWF_ForumThread extends GDO
 		}
 		return '';
 	}
-	
+
 	######################
 	### Latest Threads ###
 	######################
@@ -683,7 +683,7 @@ final class GWF_ForumThread extends GDO
 			return false;
 		}
 
-		
+
 		# Do we have a post?
 		if (false !== ($post = $this->getFirstPost(true)))
 		{
@@ -694,7 +694,7 @@ final class GWF_ForumThread extends GDO
 					return false;
 				}
 			}
-	
+
 			if (false !== ($opts = $post->getUserOptions(false))) {
 				if (false === $opts->increasePosts($postcount)) {
 					echo GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
@@ -703,7 +703,7 @@ final class GWF_ForumThread extends GDO
 			}
 		}
 
-		
+
 		# Do we have a board?
 		if (false !== ($board = $this->getBoard()))
 		{
@@ -808,7 +808,7 @@ final class GWF_ForumThread extends GDO
 		return true;
 
 	}
-	
+
 	/**
 	 * Change groupid for thread,post
 	 * @param unknown_type $bool
@@ -844,7 +844,7 @@ final class GWF_ForumThread extends GDO
 		if ($title === '' && $message === '') {
 			return false;
 		}
-		
+
 		// insert thread
 		$postcount = $message === '' ? 0 : 1;
 		$thread = self::fakeThread($user, $title, $bid, $gid, $postcount, $options);
@@ -861,11 +861,11 @@ final class GWF_ForumThread extends GDO
 				return false;
 			}
 		}
-		
+
 		$thread->onApprove(false, $postcount);
-		
+
 		Module_Forum::getInstance()->cachePostcount();
-		
+
 		return $thread;
 	}
 
@@ -886,7 +886,7 @@ final class GWF_ForumThread extends GDO
 		$order = "thread_lastdate<'$date' OR (thread_lastdate='$date' AND thread_tid<$tid)";
 		return self::table(__CLASS__)->selectFirstObject('*', "thread_bid=$bid AND ($permissions) AND ($order)", $orderby);
 	}
-	
+
 	/**
 	 * Get the next thread in the same board ordered by firstpostdate 
 	 * @return GWF_ForumThread

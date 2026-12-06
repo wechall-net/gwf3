@@ -4,13 +4,13 @@ final class Chat_Ajax_OLD extends GWF_Method
 {
 	private static $SESS_AJAX_PUB = 'GWF_CHAT_AJAX1';
 	private static $SESS_AJAX_PRIV = 'GWF_CHAT_AJAX2';
-	
+
 	public function execute()
 	{
 		if (false !== Common::getGet('stream')) {
 			return $this->startStream();
 		}
-		
+
 		if (false !== (Common::getGet('newprivmsg'))) {
 			return $this->onNewPrivmsg();
 		}
@@ -24,20 +24,20 @@ final class Chat_Ajax_OLD extends GWF_Method
 			return $this->onGetOnline();
 		}
 	}
-	
+
 	private function onNewPrivmsg()
 	{
 		if (false === ($nick = $this->module->getNickname())) {
 			return;
 		}
-		
+
 		$msgs = new GWF_ChatMsg(false);
 		$nick = $msgs->escape($nick);
 		if (false === ($cut = GWF_Session::getOrDefault(self::$SESS_AJAX_PRIV, time()))) {
 			return;
 		}
 		$new = $msgs->selectAll('*', "(chatmsg_to='$nick' OR (chatmsg_from='$nick' AND chatmsg_to!='')) AND chatmsg_time>=$cut", 'chatmsg_time ASC');
-		
+
 		foreach ($new as $msg)
 		{
 			$this->echoMessage($msg);
@@ -45,7 +45,7 @@ final class Chat_Ajax_OLD extends GWF_Method
 
 		GWF_Session::set(self::$SESS_AJAX_PRIV, time());
 	}
-	
+
 	/**
 	 * Send multiple messages, priv or chanel
 	 * @param array $msgs 
@@ -60,7 +60,7 @@ final class Chat_Ajax_OLD extends GWF_Method
 		}
 	}
 
-	
+
 	/**
 	 * @param $message message
 	 * @param $privmsg boolean
@@ -78,7 +78,7 @@ final class Chat_Ajax_OLD extends GWF_Method
 		echo $message->displayMessage();
 		echo PHP_EOL;
 	}
-	
+
 	private function onNewPubmsg($timestamp)
 	{
 		if (false === ($cut = GWF_Session::getOrDefault(self::$SESS_AJAX_PUB, time()))) {
@@ -91,10 +91,10 @@ final class Chat_Ajax_OLD extends GWF_Method
 		{
 			$this->echoMessage($msg);
 		}
-		
+
 		GWF_Session::set(self::$SESS_AJAX_PUB, time());
 	}
-	
+
 	private function onGetOnline()
 	{
 		GWF_Javascript::streamHeader();
@@ -116,16 +116,16 @@ final class Chat_Ajax_OLD extends GWF_Method
 				$sent_stuff = true;
 			}
 			$last = time();
-			
+
 			if ($sent_stuff) {
 				flush();
 			}
-			
+
 			usleep(500000);
 		}
 	}
-	
-	
+
+
 	private function streamMessageJoin($c, array $array)
 	{
 		foreach ($array as $online)
@@ -133,13 +133,13 @@ final class Chat_Ajax_OLD extends GWF_Method
 			printf('%s%s'.PHP_EOL, $c, $online->display('chaton_name'));
 		}
 	}
-	
+
 	private function startStream()
 	{
 		#GWF_ChatOnline::setSessOnline();
-		
+
 		GWF_Javascript::streamHeader();
-		
+
 		$times = array(
 			time(),
 			time(),
@@ -147,19 +147,19 @@ final class Chat_Ajax_OLD extends GWF_Method
 			time(),
 		);
 
-		
+
 		$i = 0;
 		while($i < 10)
 		{
 			echo '+Foo'.PHP_EOL;
-			
+
 			flush();
 //			GWF_Javascript::flush();
 			sleep(2);
 			$i++;
 			continue;
 			$stuff_sent = false;
-			
+
 			# Get Kick Messages
 			$kicked = GWF_ChatOnline::getKicked($times[0]);
 			if (count($kicked) > 0)
@@ -168,7 +168,7 @@ final class Chat_Ajax_OLD extends GWF_Method
 				$this->streamMessageJoin('-', $kicked);
 				$times[0] = time();
 			}
-			
+
 			# Get Join Messages
 			$joined = GWF_ChatOnline::getJoined($times[1]);
 			if (count($joined) > 0)
@@ -177,7 +177,7 @@ final class Chat_Ajax_OLD extends GWF_Method
 				$this->streamMessageJoin('+', $joined);
 				$times[1] = time();
 			}
-			
+
 			# Get Public Channel Messages
 			$msgs = new GWF_ChatMsg(false);
 			$channel = '';
@@ -189,7 +189,7 @@ final class Chat_Ajax_OLD extends GWF_Method
 				$this->echoMessages($pubmsg, false);
 				$times[2] = time();
 			}
-			
+
 			# Get Private Messages
 			if (false !== ($nick = $this->module->getNickname())) {
 				$last = $times[3];
@@ -201,7 +201,7 @@ final class Chat_Ajax_OLD extends GWF_Method
 					$times[3] = time();
 				}
 			}
-			
+
 //			if (!$stuff_sent)
 //			{
 //				usleep(1000000);
@@ -217,12 +217,12 @@ final class Chat_Ajax_OLD extends GWF_Method
 
 			GWF_Javascript::flush();
 //			flush();
-			
+
 			sleep(1);
 		}
-		
+
 		GWF_ChatOnline::setSessOffline($this->module);
-		
+
 		die();
 	}
 }

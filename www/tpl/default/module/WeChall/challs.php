@@ -107,10 +107,10 @@ foreach ($challs as $chall)
 	{
 		continue;
 	}
-	
+
 	$cid = $chall->getID();
 	$solved = isset($solved_bits[$cid]);
-	
+
 	if ($solved)
 	{
 		$icon = $solved_bits[$cid]['csolve_options']&1 ? $icon_voted : $icon_vote;
@@ -119,10 +119,10 @@ foreach ($challs as $chall)
 	{
 		$icon = $icon_novote;
 	}
-	
+
 	$edit = $is_admin ? GWF_Button::edit($chall->getEditHREF(), $txt_edit) : '';
 	$href_votes = $chall->hrefVotes();
-	
+
 	echo GWF_Table::rowStart();
 	echo '<td class="gwf_num">'.$chall->getVar('chall_score').'</td>'.PHP_EOL;
 	echo '<td class="nowrap" colspan="2">'.$edit.$chall->displayLink($tVars['show_colors'] ? $solved : NULL).'</td>'.PHP_EOL;

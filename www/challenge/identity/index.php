@@ -25,11 +25,11 @@ if (false !== ($user = GWF_Session::getUser()))
 			$chall->onCheckSolution();
 			$_POST['answer'] = $pre;
 		}
-		
+
 		$gizmore = GWF_User::getByName('gizmore');
 		$profile = $gizmore->displayProfileLink();
 		echo GWF_Box::box($chall->lang('info', array($profile)), $title);
-		
+
 		require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
 		echo formSolutionbox($chall);
 	}
@@ -55,7 +55,7 @@ function identity_filter(WC_Challenge $chall)
 	{
 		return;
 	}
-	
+
 	$answer = $_POST['answer'];
 	$answer = str_replace(array(' ',','), '', $answer);
 	$answer = strtolower($answer);
@@ -65,7 +65,7 @@ function identity_filter(WC_Challenge $chall)
 	{
 		echo GWF_HTML::error($chall->lang('title'), $chall->lang('err_home_phone'));
 	}
-	
+
 	$_POST['answer'] = $answer;
 }
 ?>

@@ -35,7 +35,7 @@ class GWF3
 	);
 	public static function setConfig($key, $v) { self::$CONFIG[$key] = $v; }
 	public static function getConfig($key) { return self::$CONFIG[$key]; }
- 	
+
 	/**
 	 * @param array $config
 	 * @param string $basepath = dirname(__FILE__)
@@ -116,18 +116,18 @@ class GWF3
 	public function init()
 	{
 		$config = &self::$CONFIG;
-		
+
 		if (true === $config['start_debug'])
 		{
 			GWF_Debug::enableErrorHandler();
 			GWF_Debug::setMailOnError((GWF_DEBUG_EMAIL & 2) > 0);
 		}
-		
+
 		if (true === $config['kick_banned_ip'])
 		{
 			$this->onKickBannedIP();
 		}
-		
+
 		if (true === defined('GWF_WEBSITE_DOWN'))
 		{
 			$this->setConfig('load_module', false);
@@ -136,12 +136,12 @@ class GWF3
 		}
 
 // 		$db = gdo_db();
-		
+
 		if (false === $config['no_session'])
 		{
 			$this->onStartSession($config['blocking']);
 		}
-		
+
 		if (true === $config['website_init']) 
 		{ 
 			$db = gdo_db();
@@ -152,22 +152,22 @@ class GWF3
 		{
 			GWF_Website::addSecurityHeader();
 		}
-		
+
 		if (true === $config['do_logging'])
 		{
 			$this->onStartLogging($config['no_session']);
 		}
-		
+
 		if (true === $config['autoload_modules']) 
 		{ 
 			$this->onAutoloadModules(); 
 		}
-		
+
 		if (true === $config['get_user'])
 		{		
 			GWF_Template::addMainTvars(array('user' => (self::$user = GWF_User::getStaticOrGuest())));
 		}
-		
+
 		if (true === $config['load_module']) 
 		{ 
 			$this->onLoadModule(); 
@@ -202,7 +202,7 @@ class GWF3
 		{
 			$this->onSessionCommit(self::getConfig('store_last_url'));
 		}
-		
+
 		if ( self::getConfig('load_module') && self::$MODULE && self::$MODULE->isEnabled() )
 		{
 			$db = gdo_db();
@@ -216,7 +216,7 @@ class GWF3
 			GWF_Log::flush();
 		}
 	}
-		
+
 	/**
 	 * This is always required!
 	 * We include all basic required files here. (optimize?)
@@ -226,10 +226,10 @@ class GWF3
 	{
 		# The GWF autoloader
 		spl_autoload_register(array(__CLASS__, 'onAutoloadClass'));
-		
+
 		# Require the util/Common.php
 		require_once 'core/inc/util/Common.php';
-		
+
 //		$path = dirname(__FILE__).'/';		
 //		if (true === GWF_ServerInfo::isWindows()) // replace by original code!?
 //		{
@@ -240,7 +240,7 @@ class GWF3
 		define('GWF_PATH', __DIR__.'/');
 		define('GWF_EXTRA_PATH', GWF_PATH.'extra/');
 		define('GWF_CORE_PATH', GWF_PATH.'core/');
-	
+
 		# Require the database
 		require_once GWF_CORE_PATH.'inc/GDO/GDO.php';
 	}
@@ -270,7 +270,7 @@ class GWF3
 			require_once GWF_CORE_PATH.'inc/util/'.$classname.'.php';
 		}
 	}
-	
+
 	/**
 	 * Load a config file.
 	 * @deprecated
@@ -474,7 +474,7 @@ class GWF3
 		{
 			GWF_Log::logRequest();
 		}
-		
+
 		# Display the page
 		if (true === isset($_GET['ajax']))
 		{
@@ -509,7 +509,7 @@ class GWF3
 	public static function getUser() { return self::$user; }
 	public static function setDesign($design) { self::$DESIGN = $design; }
 	public static function getDesign() { return self::$DESIGN; }
-	
+
 	public function __toString()
 	{
 		$module = Common::displayGet('mo', GWF_DEFAULT_MODULE);

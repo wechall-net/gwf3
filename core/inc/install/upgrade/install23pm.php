@@ -17,7 +17,7 @@ if (false === ($result = $db->queryRead("SELECT * FROM $tmp_name"))) {
 while (false !== ($row = $db->fetchAssoc($result)))
 {
 	$o = (int)$row['pm_options'];
-	
+
 	# Sender
 	$from_opts = $o&0x04; # smileys
 //	$from_opts |= $o&0x01 ? GWF_PM::READ : 0; # other read
@@ -32,18 +32,18 @@ while (false !== ($row = $db->fetchAssoc($result)))
 		'pm_owner' => $row['pm_from'],
 		'pm_folder' => $row['pm_from_folder'],
 		'pm_parent' => $row['pm_in_reply'],
-	
+
 		'pm_to' => $row['pm_to'],
 		'pm_from' => $row['pm_from'],
 		'pm_otherid' => 0,
- 
+
 		'pm_title' => $row['pm_title'],
 		'pm_message' => $row['pm_message'],
-		
+
 		'pm_options' => $from_opts,
 	));
 	$from->insert();
-	
+
 	$to_opts = 0;
 	$to_opts |= $o&0x01 ? GWF_PM::READ : 0; # meme read
 	$to_opts |= $o&0x04; # smileys
@@ -55,18 +55,18 @@ while (false !== ($row = $db->fetchAssoc($result)))
 		'pm_owner' => $row['pm_to'],
 		'pm_folder' => $row['pm_to_folder'],
 		'pm_parent' => $row['pm_in_reply'],
-	
+
 		'pm_to' => $row['pm_to'],
 		'pm_from' => $row['pm_from'],
 		'pm_otherid' => $from->getID(),
 
 		'pm_title' => $row['pm_title'],
 		'pm_message' => $row['pm_message'],
-		
+
 		'pm_options' => $to_opts,
 	));
 	$to->insert();
-	
+
 	$from->saveVar('pm_otherid', $to->getID());
 }
 

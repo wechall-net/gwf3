@@ -14,6 +14,6 @@ $lang = array(
 	'th_username' => 'Username',
 	'th_password' => 'Password',
 	'btn_send' => 'Send', 
-	
+
 );
 ?>

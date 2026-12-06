@@ -190,7 +190,7 @@ function warscore_function($socket, $pid)
 	gdo_db();
 	GWF_Debug::setDieOnError(false);
 	GWF_HTML::init();
-	
+
 	if (false === ($wechall = GWF_Module::loadModuleDB('WeChall', true, true, true)))
 	{
 		warscore_error($socket, 'Cannot load WeChall!');
@@ -246,7 +246,7 @@ function warscore_function($socket, $pid)
 	warscore_debug("IP=$client_ip, port=$client_port");
 
 	warscore_find_warboxes($socket, $client_ip, $boxes);
-	
+
 	if (false === ($first_line = fgets($socket)))
 	{
 		warscore_error($socket, 'No data received!');
@@ -272,7 +272,7 @@ function warscore_function($socket, $pid)
 		warscore_error($socket, 'No username sent!');
 	}
 	warscore_debug('GOT USERNAME: '.$username);
-	
+
 	if (false === ($token = Common::substrUntil(fgets($socket), "\n", false)))
 	{
 		warscore_error($socket, 'No token sent!');
@@ -292,19 +292,19 @@ function warscore_v2($socket, $boxes, $client_port)
 	}
 
 	warscore_debug('GOT VERSION: '.trim($version));
-	
+
 	if ($version !== "WARSOLVEv2\n")
 	{
 		warscore_error($socket, 'Unsupported version received!');
 	}
-	
+
 	warscore_debug('PROTOCOL VERSION 2');
-	
+
 	if (false === ($json = fgets($socket)))
 	{
 		warscore_error($socket, 'No JSON data received!');
 	}
-	
+
 	warscore_debug('GOT JSON: '.trim($json));
 
 	if (null === ($data = json_decode($json, true, 2)))
@@ -344,7 +344,7 @@ function warscore_v2($socket, $boxes, $client_port)
 	{
 		warscore_check_level_password($socket, $box, $user, $level, $password_hash);
 	}
-	
+
 	warscore_error($socket, 'Unknown level for this Warbox!');
 }
 
@@ -358,7 +358,7 @@ function warscore_find_warboxes($socket, $box_ip, &$boxes)
 
 	warscore_debug("GOT N BOXES: ".count($boxes));
 } 
-	
+
 function warscore_verify_user_and_token($socket, $username, $token, &$gwf_user)
 {
 	if (false === ($gwf_user = GWF_User::getByName($username)))
@@ -367,12 +367,12 @@ function warscore_verify_user_and_token($socket, $username, $token, &$gwf_user)
 	}
 
 	warscore_debug("GOT GWF_USER");
-	
+
 	if (!WC_WarToken::isValidWarToken($gwf_user, $token))
 	{
 		warscore_error($socket, 'Invalid Token!');
 	}
-	
+
 	warscore_debug("TOKEN IS VALID");
 
 	return true;
@@ -434,14 +434,14 @@ function warscore_identd($socket, WC_Warbox $box, GWF_User $user, $identd_ip, $i
 			}
 		}
 	}
-	
+
 	socket_close($socket2);
 }
 
 function warscore_ident_success($socket, WC_Warbox $box, GWF_User $user, $level)
 {
 	$boxes = WC_Warbox::getByIPAndPort($box->getVar('wb_ip'), $box->getVar('wb_port'));
-	
+
 	foreach ($boxes as $box)
 	{
 		$box instanceof WC_Warbox;
@@ -451,7 +451,7 @@ function warscore_ident_success($socket, WC_Warbox $box, GWF_User $user, $level)
 			return;
 		}
 	}
-	
+
 	warscore_error($socket, 'This login is not part of the wargame!');
 }
 
@@ -504,21 +504,21 @@ function warscore_levelup_single($socket, WC_Warbox $box, GWF_User $user, $level
 	{
 		return false;
 	}
-	
+
 	if (WC_Warflags::hasSolved($warchall, $user))
 	{
 		return false;
 	}
-	
+
 	if (!WC_Warflags::insertSuccess($warchall, $user))
 	{
 		return false;
 	}
-	
+
 	$warchall->setLastSolver($user);
-	
+
 	$warchall->recalcSolvers();
-	
+
 	return true;
 }
 
@@ -533,12 +533,12 @@ function warscore_levelup_multi($socket, WC_Warbox $box, GWF_User $user, $level)
 	{
 		return false;
 	}
-	
+
 	if (0 >= ($levelnum = warscore_get_level_num($level)))
 	{
 		return warscore_levelup_single($socket, $box, $user, $level);
 	}
-	
+
 	$changed = false;
 	foreach ($warchalls as $warchall)
 	{
@@ -613,7 +613,7 @@ while(true)
 	}
 
 	$pid = pcntl_fork();
-	
+
 	if ($pid == -1)
 	{
 		warscore_die('fork failed');

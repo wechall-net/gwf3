@@ -61,7 +61,7 @@ class Navigation_Admin extends GWF_Method
 	private function onEdit(array $delete)
 	{
 		$back = '';
-		
+
 		foreach ($delete as $id)
 		{
 			$id = (int)$id;
@@ -84,8 +84,8 @@ class Navigation_Admin extends GWF_Method
 		$tVars = array(
 			'navigations' => GWF_Navigations::getNavigations(),
 		);
-		
+
 		return $this->module->template($this->_tpl, $tVars);
 	}
-	
+
 }

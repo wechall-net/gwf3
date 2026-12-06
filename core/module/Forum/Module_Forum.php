@@ -20,13 +20,13 @@ final class Module_Forum extends GWF_Module
 		}
 		return $instance; 
 	}
-	
+
 	############
 	### Vars ###
 	############
 	private $unread_threads = 0;
 	public function getUnreadThreadCount() { return $this->unread_threads; }
-	
+
 	###########################
 	### Shared Request Vars ###
 	###########################
@@ -48,7 +48,7 @@ final class Module_Forum extends GWF_Module
 	public function getBoardID() { return $this->board->getID(); }
 	public function getThreadID() { return $this->thread->getID(); }
 	public function getPostID() { return $this->post->getID(); }
-	
+
 	public function setCurrentBoard(GWF_ForumBoard $board) { $this->board = $board; $this->board_id = $_GET['bid'] = $board->getID(); }
 
 	/**
@@ -63,7 +63,7 @@ final class Module_Forum extends GWF_Module
 	 * @return GWF_ForumPost
 	 */
 	public function getCurrentPost() { return $this->post; }
-	
+
 	##############
 	### Module ###
 	##############
@@ -73,7 +73,7 @@ final class Module_Forum extends GWF_Module
 	public function onCronjob() { require_once 'GWF_ForumCronjob.php'; return GWF_ForumCronjob::onCronjob($this); }
 	public function onInstall($dropTable) { require_once 'GWF_ForumInstall.php'; return GWF_ForumInstall::onInstall($this, $dropTable); }
 	public function onMerge(GDO_Database $db_from, GDO_Database $db_to, array &$db_offsets, $prefix, $prevar) { require_once 'Merge_Forum.php'; return Merge_Forum::onMerge($db_from, $db_to, $db_offsets, $prefix, $prevar); }
-	
+
 	public function getClasses()
 	{
 		return array(
@@ -88,14 +88,14 @@ final class Module_Forum extends GWF_Module
 			'GWF_ForumVisitors',
 		);
 	}
-	
+
 	public function onAddHooks()
 	{
 		GWF_Hook::add(GWF_Hook::CHANGE_UNAME, array(__CLASS__, 'hookRenameUser'));
 		GWF_Hook::add(GWF_Hook::DELETE_USER, array(__CLASS__, 'hookDeleteUser'));
 		GWF_Hook::add(GWF_Hook::ADD_TO_GROUP, array(__CLASS__, 'hookAddToGroup'));
 	}
-	
+
 //	public function onAddMenu()
 //	{
 //		$append = '';
@@ -110,7 +110,7 @@ final class Module_Forum extends GWF_Module
 //		
 //		GWF_TopMenu::addMenu('forum', GWF_WEB_ROOT.'forum', $append, $this->isSelected());
 //	}
-	
+
 	#############
 	### Hooks ###
 	#############
@@ -120,21 +120,21 @@ final class Module_Forum extends GWF_Module
 		GWF_ForumThread::hookRenameUser($user, $args[0]);
 		GWF_ForumPost::hookRenameUser($user, $args[0]);
 	}
-	
+
 	public function hookDeleteUser(GWF_User $user, array $args)
 	{
 		$this->onInclude();
 		GWF_ForumThread::hookDeleteUser($user);
 		GWF_ForumPost::hookDeleteUser($user);
 	}
-	
+
 	public function hookAddToGroup(GWF_User $user, array $args)
 	{
 		list($gid, $groupname) = $args;
 		$this->onInclude();
 		GWF_ForumThread::hookAddToGroup($user, $gid);
 	}
-	
+
 	##############
 	### Config ###
 	##############
@@ -167,14 +167,14 @@ final class Module_Forum extends GWF_Module
 	public function cfgPostTimeout() { return $this->getModuleVar('post_timeout'); }
 	public function cfgPostMinLevel() { return $this->getModuleVar('post_min_level'); }
 	public function cfgOldURLS() { return $this->getModuleVarBool('gwf2_rewrites', false); }
-	
+
 	##################
 	### On Request ###
 	##################
 	public function onRequestInit()
 	{
 		GWF_ForumBoard::init();
-		
+
 		# Init by Post
 		if (0 !== ($this->post_id = (int)Common::getGet('pid', 0))) {
 			if (false === ($this->post = GWF_ForumPost::getPost($this->post_id))) {
@@ -187,7 +187,7 @@ final class Module_Forum extends GWF_Module
 				}
 			} 
 		}
-		
+
 		# Init by Thread
 		elseif (0 !== ($this->thread_id = (int) Common::getGet('tid', 0))) {
 			if (false === ($this->thread = GWF_ForumThread::getThread($this->thread_id))) {
@@ -197,7 +197,7 @@ final class Module_Forum extends GWF_Module
 				$this->board_id = $this->board->getID();
 			}
 		}
-		
+
 		# Init by Board
 		else
 		{
@@ -211,19 +211,19 @@ final class Module_Forum extends GWF_Module
 				}
 			}
 		}
-		
+
 		if (($this->thread_id !== 0) && (0 < ($cut = $this->cfgWatchTimeout()))) {
 			GWF_ForumVisitors::setWatching($this->thread, $cut);
 		}
 	}
-	
+
 	public function execute($methodname)
 	{
 		$this->onRequestInit();
 		$back = parent::execute($methodname);
 		return $back;
 	}
-	
+
 	###############
 	### Selects ###
 	###############
@@ -231,7 +231,7 @@ final class Module_Forum extends GWF_Module
 	{
 		return GWF_GroupSelect::single($name, $selected, true, false);
 	}
-	
+
 	##################
 	### Validators ###
 	##################
@@ -242,7 +242,7 @@ final class Module_Forum extends GWF_Module
 		}
 		return false;
 	}
-	
+
 	public function validate_groupid($arg)
 	{
 		$arg = (int) $arg;
@@ -254,7 +254,7 @@ final class Module_Forum extends GWF_Module
 		}
 		return false;
 	}
-	
+
 	public function validate_title($arg)
 	{
 		$arg = trim($arg);
@@ -268,7 +268,7 @@ final class Module_Forum extends GWF_Module
 			return false;
 		}
 	}
-	
+
 	public function validate_descr($arg)
 	{
 		$arg = trim($arg);
@@ -310,7 +310,7 @@ final class Module_Forum extends GWF_Module
 			return false;
 		}
 	}
-	
+
 	public function validate_thread($arg)
 	{
 		if (false === (GWF_ForumThread::getThread($arg))) {
@@ -318,7 +318,7 @@ final class Module_Forum extends GWF_Module
 		}
 		return false;
 	}
-	
+
 	##################
 	### Permission ###
 	##################
@@ -332,7 +332,7 @@ final class Module_Forum extends GWF_Module
 		if (false !== ($error = $this->isPostTimeout())) {
 			return $error;
 		}
-		
+
 		if (false === ($board = $this->getCurrentBoard())) {
 			return $this->error('err_board');
 		}
@@ -340,17 +340,17 @@ final class Module_Forum extends GWF_Module
 		if ($board->isLocked()) {
 			return $this->error('err_board_locked');
 		}
-		
+
 		if (!$board->isThreadAllowed()) {
 			return $this->error('err_no_thread_allowed');
 		}
-		
+
 		if (!$board->hasPermissionS()) {
 			return $this->error('err_board_perm');
 		}
-		
+
 		$user = GWF_Session::getUser();
-		
+
 		# Logged in?
 		if ($user !== false)
 		{
@@ -373,14 +373,14 @@ final class Module_Forum extends GWF_Module
 		if (!$this->isGuestPostAllowed()) {
 			return $this->error('err_no_guest_post');
 		}
-		
+
 		if (!$board->isGuestPostAllowed()) {
 			return $this->error('err_no_guest_post');
 		}
-		
+
 		return false;
 	}
-	
+
 	private function isPostTimeout()
 	{
 		if (0 == ($timeout = $this->cfgPostTimeout()))
@@ -392,17 +392,17 @@ final class Module_Forum extends GWF_Module
 		{
 			return false; # No posts yet
 		}
-		
+
 		$elapsed = time() - $lastpost;
 		if ($elapsed >= $timeout)
 		{
 			return false; # In limit
 		}
-		
+
 		$wait = $timeout - $elapsed;
 		return $this->error('err_post_timeout', array(GWF_Time::humanDuration($wait)));
 	}
-	
+
 	private function getLastPostTime($user)
 	{
 		if (false === ($result = GDO::table('GWF_ForumPost')->selectVar('MAX(post_date)')))
@@ -411,7 +411,7 @@ final class Module_Forum extends GWF_Module
 		}
 		return GWF_Time::getTimestamp($result);
 	}
-	
+
 	############################
 	### Convinent Forum Tree ###
 	############################
@@ -432,7 +432,7 @@ final class Module_Forum extends GWF_Module
 		}
 		return implode($imploder, $back);
 	}
-	
+
 	#######################
 	### Cache Postcount ###
 	#######################
@@ -446,8 +446,8 @@ final class Module_Forum extends GWF_Module
 		$posts = GWF_TABLE_PREFIX.'forumpost';
 		return GDO::table('GWF_ForumOptions')->update("fopt_posts=(SELECT COUNT(*) FROM $posts WHERE post_uid=fopt_uid AND post_options&$mod=0)");
 	}
-	
-	
+
+
 }
 
 ?>

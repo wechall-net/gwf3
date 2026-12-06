@@ -9,7 +9,7 @@ final class AES
 {
     const IV = 'MyHomeIsMyCastleIamhungrywhereisi'; # <-- 32 chars
     const CIPHER = 'aes-256-cbc';
-    
+
     /**
      * Encrypt with AES256 using the default IV.
      * @param string $data
@@ -19,7 +19,7 @@ final class AES
     {
         return self::encrypt4($data, $key, self::IV);
     }
-    
+
     /**
      * Encrypt with AES256. Use sha256($iv) as IV. It is recommended to call this with a funny IV over the above.
      * @param string $data
@@ -33,7 +33,7 @@ final class AES
         $iv = substr($iv, 0, $iv_size);
         return openssl_encrypt($data, self::CIPHER, $key, null, $iv);
     }
-    
+
     /**
      * Encrypt with AES256. Use sha256($password) as key. Use a random IV and prepend to the output.
      * This is probably the function you are looking for.
@@ -49,7 +49,7 @@ final class AES
         $encrypted = base64_encode($iv).openssl_encrypt($data, self::CIPHER, $key, null, $iv);
         return $encrypted;
     }
-    
+
     /**
      * Decrypt data encrypted with with the encryptIV function above.
      * @param string $data
@@ -66,7 +66,7 @@ final class AES
         $data = substr($data, $iv64);
         return openssl_decrypt($data, self::CIPHER, $key, null, $iv);
     }
-    
+
     /**
      * Decrypt with AES256 using the default IV.
      * @param string $data
@@ -76,7 +76,7 @@ final class AES
     {
         return self::decrypt4($data, $key, self::IV);
     }
-    
+
     /**
      * Decrypt with AES256. Use sha256($iv) as IV.
      * @param string $data
@@ -90,6 +90,6 @@ final class AES
         $iv = substr($iv, 0, $iv_size);
         return openssl_decrypt($data, self::CIPHER, $key, null, $iv);
     }
-    
+
 }
 

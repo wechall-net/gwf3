@@ -32,7 +32,7 @@ $lang = array(
 		'Eliza did solve it on the first go.',
 		'Tell me more about that.',
 	),
-	
+
 	'winner' => array(
 		'Good.',
 		'Yeah!',

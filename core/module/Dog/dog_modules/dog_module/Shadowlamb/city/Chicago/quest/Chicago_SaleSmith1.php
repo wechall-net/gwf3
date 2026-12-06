@@ -13,7 +13,7 @@ final class Quest_Chicago_SaleSmith1 extends SR_Quest
 		$data = $this->getQuestData();
 		return count($data) ? $data : array(0,self::NEED_SCAN1, 0,self::NEED_SCAN2, 0,self::NEED_CREDS);
 	}
-	
+
 	public function getQuestDescription()
 	{
 		list($h1,$n1,$h2,$n2,$hc,$nc)=$this->getTheQuestData();
@@ -22,26 +22,26 @@ final class Quest_Chicago_SaleSmith1 extends SR_Quest
 			$h1,$n1, $h2,$n2, $hc,$nc
 		);
 	}
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		list($h1,$n1,$h2,$n2,$hc,$nc)=$this->getTheQuestData();
-		
+
 		$have_before = $h1 + $h2 + $hc;
-	
+
 		$h1 = $this->giveQuesties($player, $npc, 'Scanner_v1', $h1, $n1);
 		$h2 = $this->giveQuesties($player, $npc, 'Scanner_v2', $h2, $n2);
 		$hc = $this->giveQuesties($player, $npc, 'Credstick', $hc, $nc);
-	
+
 		$have_after = $h1 + $h2 + $hc;
-		
+
 		$this->saveQuestData(array($h1,$n1,$h2,$n2,$hc,$nc));
-		
+
 		if ($have_after > $have_before)
 		{
 			$npc->reply('Thanks!');
 		}
-	
+
 		if ( ($h1 >= $n1) && ($h2 >= $n2) && ($hc >= $nc) )
 		{
 			$npc->reply('Thank you ... Here, i can only compensate you with a few items.');
@@ -52,13 +52,13 @@ final class Quest_Chicago_SaleSmith1 extends SR_Quest
 			$npc->reply(sprintf('Please bring me also %d ScannerV1, %d ScannerV2, %d Credstick(s).', ($n1-$h1), ($n2-$h2), ($nc-$hc)));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();
 		$ny = $this->getRewardNuyen();
 		$dny = Shadowfunc::displayNuyen($ny);
-		
+
 		switch ($word)
 		{
 			case 'shadowrun':

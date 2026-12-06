@@ -7,7 +7,7 @@ final class Quest_Vegas_HiJack extends SR_QuestMultiItem
 			'Cigar' => 30,
 		);
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)
@@ -29,7 +29,7 @@ final class Quest_Vegas_HiJack extends SR_QuestMultiItem
 		}
 		return true;
 	}
-	
-	
+
+
 }
 ?>

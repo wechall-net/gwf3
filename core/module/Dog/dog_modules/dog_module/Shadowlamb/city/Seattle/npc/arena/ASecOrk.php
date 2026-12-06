@@ -29,7 +29,7 @@ final class Seattle_ASecOrk extends SR_NPC
 			'base_hp' => 28,
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$nuyen = 600;

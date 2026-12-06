@@ -5,14 +5,14 @@ final class Renraku extends SR_Dungeon
 	public function getArriveText(SR_Player $player) { return 'You enter the Renraku office. "Stay calm", you think by yourself.'; }
 	public function getGotoTime() { return 120; }
 	public function getExploreTime() { return 160; }
-	
+
 	public function getImportNPCS()
 	{
 		return array(
 			'Renraku04_Security',
 		);
 	}
-	
+
 	/**
 	 * Get the renraku main elevator.
 	 * @return Renraku_Elevator
@@ -21,7 +21,7 @@ final class Renraku extends SR_Dungeon
 	{
 		return $this->getLocation('Elevator');
 	}
-	
+
 	/**
 	 * @param SR_Party $party
 	 */

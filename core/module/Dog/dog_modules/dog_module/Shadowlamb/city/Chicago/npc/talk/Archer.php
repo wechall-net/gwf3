@@ -2,7 +2,7 @@
 final class Chicago_Archer extends SR_TalkingNPC
 {
 	public function getName() { return 'Jonas'; }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2); # bold

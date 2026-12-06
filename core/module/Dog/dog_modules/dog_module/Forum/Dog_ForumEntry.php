@@ -8,7 +8,7 @@ final class Dog_ForumEntry
 	private $username;
 	private $title;
 	private $boardid;
-	
+
 	public function __construct(array $data)
 	{
 		$this->threadid = $data[0];
@@ -23,7 +23,7 @@ final class Dog_ForumEntry
 			$this->url = 'http://'.$this->url;
 		}
 	}
-	
+
 	public function getThreadID() { return $this->threadid; }
 	public function getLastDate() { return $this->lastdate; }
 	public function getGroupID() { return $this->gid; }
@@ -31,7 +31,7 @@ final class Dog_ForumEntry
 	public function getUserName() { return $this->username; }
 	public function getTitle() { return $this->title; }
 	public function getBoardID() { return $this->boardid; }
-	
+
 	public function display()
 	{
 		return "";

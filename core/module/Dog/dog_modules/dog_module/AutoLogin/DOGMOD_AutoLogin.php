@@ -9,12 +9,12 @@ final class DOGMOD_AutoLogin extends Dog_Module
 {
 	private $tried = array();
 	private $status = array();
-	
+
 	public function event_001()
 	{
 		$this->probeServer();
 	}
-	
+
 	public function event_privmsg()
 	{
 		if (Dog::isTriggered())
@@ -22,7 +22,7 @@ final class DOGMOD_AutoLogin extends Dog_Module
 			$this->onTryAutoLogin();
 		}
 	}
-	
+
 	public function onTryAutoLogin()
 	{
 		$user = Dog::getUser();
@@ -37,7 +37,7 @@ final class DOGMOD_AutoLogin extends Dog_Module
 	{
 		$this->event_330();
 	}
-	
+
 	public function event_330()
 	{
 		if (false !== ($user = Dog::getUserByArg(Dog::argv(1))))
@@ -45,7 +45,7 @@ final class DOGMOD_AutoLogin extends Dog_Module
 			$this->onAutoLogin($user);
 		}
 	}
-	
+
 	public function event_notice()
 	{
 		if (false !== ($user = Dog::getUser()))
@@ -69,7 +69,7 @@ final class DOGMOD_AutoLogin extends Dog_Module
 			}
 		}
 	}
-	
+
 	private function onAutoLogin(Dog_User $user)
 	{
 		if ($user->isRegistered() && (!$user->isLoggedIn()))
@@ -79,7 +79,7 @@ final class DOGMOD_AutoLogin extends Dog_Module
 			$user->sendNOTICE($this->lang('logged_in'));
 		}
 	}
-	
+
 	private function probingNickservStatus(Dog_Server $server, $nickname, $status)
 	{
 		if (  ($nickname === $server->getNick()->getName())
@@ -88,7 +88,7 @@ final class DOGMOD_AutoLogin extends Dog_Module
 			$this->status[] = $server->getID();
 		}
 	}
-	
+
 	private function probeServer()
 	{
 		$server = Dog::getServer();
@@ -99,7 +99,7 @@ final class DOGMOD_AutoLogin extends Dog_Module
 	{
 		$server->sendPRIVMSG('NickServ', 'STATUS '.$username);
 	}
-	
+
 	private function triedAutoLogin($userid)
 	{
 		if (in_array($userid, $this->tried, true))
@@ -109,7 +109,7 @@ final class DOGMOD_AutoLogin extends Dog_Module
 		$this->tried[] = $userid;
 		return false;
 	}
-	
+
 	private function tryAutoLogin(Dog_Server $server, Dog_User $user)
 	{
 		if ($user->isRegistered())

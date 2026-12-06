@@ -12,7 +12,7 @@ $lang = array(
 	'pi_history' => GWF_SITENAME.' Chatti Historia',
 	'mt_history' => GWF_SITENAME.', Chat, Javascript, Realtime, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
 	'md_history' => 'Chatti Historia',
-	
+
 	# Buttons
 	'btn_history' => 'Näytä Historia',
 
@@ -27,7 +27,7 @@ $lang = array(
 	'err_nick_syntax' => 'Sinun käyttäjänimi ei kelpaa.', # we could be more verbose
 	'err_nick_taken' => 'Valitsemasi käyttäjänimi onjo käytössä.',
 	'err_nick_tamper' => 'Älä yritä vaihtaa vieras nimeäsi idiootti!',
-	
+
 	# Messages
 	'msg_posted' => 'Viestisi on lähetetty.',
 

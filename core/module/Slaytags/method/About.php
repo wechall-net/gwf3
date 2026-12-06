@@ -10,7 +10,7 @@ final class Slaytags_About extends GWF_Method
 	{
 		return $this->templateAbout();
 	}
-	
+
 	private function templateAbout()
 	{
 		$tVars = array(

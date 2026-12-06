@@ -7,7 +7,7 @@ final class Forest_SmallZombieBear extends SR_NPC
 	{
 		foreach ($party->getMembers() as $player)
 		{
-			
+
 			$quest = SR_Quest::getQuest($player, 'Seattle_Ranger');
 			if ($quest->getAmount() > 0)
 			{
@@ -16,14 +16,14 @@ final class Forest_SmallZombieBear extends SR_NPC
 		}
 		return 0;
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
 			'weapon' => 'Claws',
 		);
 	}
-	
+
 	public function getNPCModifiers()
 	{
 		return array(

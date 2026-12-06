@@ -15,7 +15,7 @@ final class GWF_ZipArchive extends ZipArchive
 	protected $_totalFilesCounter = 0;
 	protected $_newAddedFilesCounter = 0;
 	protected $_newAddedFilesSize = 1000;
-   
+
 	/**
 	 * returns the name of the archive file.
 	 *
@@ -25,7 +25,7 @@ final class GWF_ZipArchive extends ZipArchive
 	{
 		return $this->_archiveFileName;
 	}
-	
+
 	public function getTotalFilesCounter()
 	{
 		return $this->_totalFilesCounter;
@@ -118,11 +118,11 @@ final class GWF_ZipArchive extends ZipArchive
 				return false;
 			}
 		}
-		
+
 		if (!file_exists($filename)) {
 			die('File not found:'.$filename);
 		}
-		
+
 		if ( func_num_args() > 1 )
 		{
 			$localname = func_get_arg(1);
@@ -135,13 +135,13 @@ final class GWF_ZipArchive extends ZipArchive
 		}
 		else
 		{
-			
+
 			$added = parent::addFile($filename);
 			if ($added) {
 				$this->_newAddedFilesCounter++;
 				$this->_totalFilesCounter++;
 			}
-			
+
 			return $added;
 		}
 	}

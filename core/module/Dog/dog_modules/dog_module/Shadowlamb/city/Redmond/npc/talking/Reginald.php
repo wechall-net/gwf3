@@ -2,12 +2,12 @@
 final class Redmond_Reginald extends SR_TalkingNPC
 {
 	public function getName() { return 'Reginald'; }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2);
 		$quest = SR_Quest::getQuest($player, 'Redmond_Orks');
-		
+
 		if ($quest->isDone($player))
 		{
 			if ($word === 'shadowrun')
@@ -21,7 +21,7 @@ final class Redmond_Reginald extends SR_TalkingNPC
 // 				$this->reply("Welcome back my friend! Thank you again for your help. Take a seat and have a drink :)");
 			}
 		}
-		
+
 		elseif ($quest->isAccepted($player))
 		{
 			if (1 === $quest->giveQuesties($player, $this, 'Reginalds_Bracelett', 0, 1, true))
@@ -35,9 +35,9 @@ final class Redmond_Reginald extends SR_TalkingNPC
 				$this->rply('aww1');
 // 				$this->reply("I see you don`t have the bracelett for me :( ... But there is no need to hurry :)");
 			}
-			
+
 		}
-		
+
 		elseif ($player->hasTemp('reginald_yes'))
 		{
 			if ($word === 'yes')
@@ -57,7 +57,7 @@ final class Redmond_Reginald extends SR_TalkingNPC
 // 				$this->reply("You would do us a favor when you kill the OrkLeader :(");
 			}
 		}
-		
+
 		elseif ($player->hasTemp('reginald_hello'))
 		{
 			if ($word === 'yes')
@@ -88,7 +88,7 @@ final class Redmond_Reginald extends SR_TalkingNPC
 // 				$this->reply("Hello my name is Reginald. Are you a {$b}shadowrun{$b}ner?");
 			}
 		}
-		
+
 		else
 		{
 			$this->rply('hello');

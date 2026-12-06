@@ -15,12 +15,12 @@ final class WC_Warchalls extends GDO
 			'wc_solved_at' => array(GDO::DATE, GDO::NOT_NULL, 14),
 		);
 	}
-	
+
 	public function getSolverCount(WC_Warchall $warchall)
 	{
 		return self::table(__CLASS__)->selectVar('COUNT(*)', "wc_wcid={$warchall->getID()}");
 	}
-	
+
 	public static function hasSolved(GWF_User $user, WC_Warchall $chall)
 	{
 		return self::table(__CLASS__)->selectVar('1', "wc_wcid={$chall->getID()} AND wc_uid={$user->getID()}") !== false;

@@ -30,7 +30,7 @@ $lang = array(
 	'solved_by_text' => 'Alle Benutzer die %s gelöst haben, in historischer Reihenfolge.',
 	'newsrow_linkt' => 'Heutiges Linken von Accounts',
 	'newsrow_link' => '%s hat sein/ihr Konto mit %s gelinkt. %s%% gelöst.',
-	
+
 	# Quick Update
 	'th_quickupdate' => 'Schnellupdate',
 
@@ -184,7 +184,7 @@ $lang = array(
 	'menu_stats' => 'Stats',
 	'menu_chat' => 'Chat',
 	'menu_admin' => 'Admin',
-	
+
 	# Right Panel
 	'rp_stats' => 'Statistiken',
 	'rp_sitecount' => '%s Seiten',
@@ -431,7 +431,7 @@ $lang = array(
 	'chall_help_desc' => 'Hilfe zu %s',
 	'chall_solution_desc' => 'Lösungen von %s',
 
-	
+
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': Konto zu %s verlinken',
 	'mail_link_body' => 
@@ -446,7 +446,7 @@ $lang = array(
 		PHP_EOL.
 		'Freundliche Grüße'.PHP_EOL.
 		'WeChall',
-		
+
 	# Admin config
 	'cfg_wc_basescore' => 'WeChall`s eigene Basispunkte',	
 	'cfg_wc_graph_w' => 'Global Graph Width',	# ?
@@ -463,8 +463,8 @@ $lang = array(
 	'cfg_wc_lpt' => 'Latest Players Time',		# ?
 	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',	#?
 
-	
-	
+
+
 	'pt_sitefav' => 'Ihre bevorzugten Challenge Seiten',
 	'pi_sitefav' => 'Hier können Sie Ihre bevorzugten Seiten auswählen, welche zum Schnellen Besuchen im oberen Menü, sowie auf ihrem Profil eingeblendet werden.',
 	'btn_fav_sites' => 'Bevorzugte Seiten',
@@ -473,27 +473,27 @@ $lang = array(
 	'ft_favsites' => 'Bevorzugte Seite hinzufügen',
 	'th_sel_favsite' => 'Wählen Sie eine Seite',
 	'btn_add_favsite' => 'Hinzufügen',
-	
+
 	'pt_site_detail' => '%s Details',
 	'mt_site_detail' => '%s, Challenge, Site, Details, Overview, WeChall',
 	'md_site_detail' => 'Details der %s challenge seite auf WeChall',
-	
+
 	# Statgraph
 	'err_end_date' => 'Das Enddatum ist ungültig.',
 	'percentage' => 'Fortschritt (in %)',
-	
+
 	# Join Box
 	'sites_join_t' => 'Wie können neue Seiten bei WeChall aufgenommen werden?',
 	'sites_join_b' => 
 		'Wenn Sie ein Challenge Seiten Administrator sind, lesen Sie bitte <a href="%s">join.php</a>.<br/>'.
 		'Wenn Sie Ihre Lieblingsseite hier sehen möchten, kontaktieren Sie deren Admins.<br/>'.
 		'Bitte schreiben Sie aber nicht direkt in deren öffentliches Forum, sondern kontaktieren Sie die Admins direkt per EMail oder PM.',
-		
+
 	# V4.01 (more stuff)
 	'menu_groups' => 'Gruppen',
 	'btn_site_masters' => 'Site Masters',		# meh? so lassen?
 	'cfg_wc_active_time' => 'Active User Time (Sidebar)',  # ?
-	
+
 	# v4.02 (Freeze)
 	'err_frozen' => 'Ihr Konto wurde eingefroren, Sie können keine Seiten un-linken.',
 	'err_site_ban' => 'Sie sind offiziell von %s gebanned. Sie können deshalb nicht verlinken.',
@@ -502,21 +502,21 @@ $lang = array(
 	'btn_unfreeze' => 'Entfernen',
 	'msg_frozen' => 'Der Benutzer %s ist jetzt von %s gebanned.',
 	'msg_unfrozen' => 'Der Benutzer %s ist nicht mehr von  %s gebanned.',
-	
+
 	# v4.03 (finish)
 	'scorefaq_box' => 'Wie die <a href="%s">Punkteberechnung</a> auf WeChall funktioniert',
 	'err_bot_challenge' => 'Bots dürfen keine Challenges lösen.',
-		
+
 	# v4.04 (fixes+stats)
 	'msg_linkmail_sent' => 'Eine EMail wurde an Ihre EMail Adresse auf der Seite gesendet. Bitte folgen Sie den Anweisungen darin um Ihr Konto zu verlinken.',
-	
+
 	'pt_stats' => 'Stats für %s',
 	'md_stats' => GWF_SITENAME.' Statistiken für %s.',
 	'mt_stats' => GWF_SITENAME.', Stats, Statistics, %s, Graphs',
 	'pt_stats2' => 'Stats für %s vs %s',
 	'md_stats2' => GWF_SITENAME.' Statistiken für %s versus %s.',
 	'mt_stats2' => GWF_SITENAME.', Stats, Statistics, %s, versus, %s, Graphs',
-	
+
 	'stat_high' => 'hoher Rang',
 	'stat_med' => 'mittlerer Rang',
 	'stat_low' => 'niedriger Rang',
@@ -525,14 +525,14 @@ $lang = array(
 	'chk_icons' => 'Icons',
 	'chk_values' => 'Werte',
 	'chk_zoom' => 'Zoom',
-	
+
 	# v4.02
 	'btn_all_sites' => 'Alle Seiten',
 	'pt_sites_5' => 'Alle Seiten auf '.GWF_SITENAME,
 	'pt_sites_5_tagged' => 'Seiten mit %s Challenges auf '.GWF_SITENAME,
 	'th_site_country_detail' => 'Land',
 	'site_detail_uinfo' => '%s hat eine Punktzahl von  %s/%s auf %s (%s%%). Rang %s auf '.GWF_SITENAME.', mit %s Punkten.',
-		
+
 	# v4.03
 	'ft_signup' => 'Registrieren',
 	'th_password' => 'Passwort',
@@ -541,13 +541,13 @@ $lang = array(
 	'btn_login' => 'Anmelden',
 	'bd_over' => 'Letzten %s',
 	'bd_soon' => 'Nächsten %s',
-		
+
 	'btn_close' => 'Schliessen',
 	'btn_guestbook' => 'Gästebuch',
-		
+
 	# v4.04 
 	'err_site_down' => '%s ist zur Zeit offline.',
-		
+
 	# v4.05 (Private History)
 	'ft_settings' => GWF_SITENAME.' Einstellungen',
 	'btn_set_settings' => 'Einstellungen speichern',
@@ -565,35 +565,35 @@ $lang = array(
 	'userhist_ban' => 'Wurde auf %s gebanned (%s Punkte)',
 	'userhist_unban' => 'Ban wurde aufgehoben auf %s',
 	'userhist_unknown' => 'Hat sein/ihr Konto auf %s aktualisiert',
-	
+
 	# v4.07 (More settings and join us)
 	'tt_no_xss' => 'Sie können sich selbst von einigen Abfragen über die WeChall API ausnehmen.',
 	'th_no_xss' => 'Vor API verstecken',
 	'msg_no_xss_0' => 'Ihre Daten sind jetzt für die WeChall API sichtbar.',
 	'msg_no_xss_1' => 'Ihre Daten sind jetzt für die WeChall API unsichtbar.',
 	'menu_join' => 'Trete uns bei',
-		
+
 	# v4.08 (XSS Pass)
 	'th_xss_pass' => 'API Passwort',
 	'tt_xss_pass' => 'Sie können ein Passwort für API Aufrufe setzen, so dass einzelne Personen sie immer benutzen können.',
 	'msg_xss_pass_0' => 'Sie haben ihr privates API Passwort gelöscht.',
 	'msg_xss_pass_1' => 'Ihr privates API Passwort wurde gesetzt.<br/>Um Ihr Konto vor API Aufrufen zu schützen müssen Sie zusätzlich die Box ankreuzen.',
 	'err_api_block' => 'Bitte warten Sie eine Weile vor der nächsten Anfrage. Wenn Sie mehr Anfragen benötigen, kontaktieren Sie uns bitte.',
-		
+
 	# v4.09 (onsiterank)
 	'th_site_has_osr' => 'Hat eigene Rangliste',
 	'btn_site_masters_old' => 'Old Masters',	# ?
 	'btn_site_details' => 'Details',
-	
+
 	# v4.10 (hardlink)
 	'msg_hardlinked' => 'Der Benutzer %s wurde zu %s mit dem Namen %s verlinkt.',
 	'err_onsitename_taken' => 'Der Benutzername %s auf %s wird schon von %s benutzt.',
-	
+
 	# v4.11
 	'err_solution_block' => 'Sie haben zu viele Antworten in zu kurzer Zeit eingegeben. Bitte warten Sie %s bis Sie es das nächste Mal versuchen.',
 	'err_link_account_hts' => 'Die Username/EMail Kombination scheint auf %1$s nicht zu existieren.<br/>Auf %1$s müssen Sie WeChall für Ihr Konto explizit aktivieren.<br/><a href="http://www.hackthissite.org/pages/user/affiliate.php">http://www.hackthissite.org/pages/user/affiliate.php</a>',
 	'th_spc' => 'SpC',
-		
+
 	# v4.12
 	'msg_wmc_sol_inserted' => 'Ihre Lösung mit der Länge %s wurde in die Datenbank eingefügt.<br/>Sie können jetzt <a href="%s">alle Lösungen</a> länger als %1$s ansehen.',
 	'th_length' => 'Länge',
@@ -607,7 +607,7 @@ $lang = array(
 	'menu_stats2' => 'Stats',
 	'stat_vs' => 'Versus',
 	'btn_show_stats_none' => 'Keine Seiten',
-		
+
 	# v4.14
 	'ft_favcats' => 'Eine bevorzugte Kategorie hinzufügen',
 	'th_sel_favcat' => 'Kategorie auswählen',
@@ -618,13 +618,13 @@ $lang = array(
 	'th_favcats' => 'Bevorzugte Kategorien',
 	'btn_site_history' => 'Verlauf',
 	'btn_site_rank' => 'Seiten Rang',
-		
+
 	# v4.15
 	'err_site_spc' => 'Die Punkte pro Challenge sind ungültig.',
 	'err_site_powarg' => 'The powarg is invalid.',	# your argument is invalid...
 	'th_site_spc' => 'Basispunkte pro Challenge',
 	'th_site_powarg' => 'pow() exponent',	# wtf..
-		
+
 	# v4.16 (multilang descr)
 	'th_is_default' => 'Standard?',
 	'btn_add' => 'Hinzufügen',
@@ -733,7 +733,7 @@ $lang = array(
 	#5.07 warflags finish
 	'err_warbox' => 'Diese Warbox gibt es nicht auf dieser Seite.',
 	'err_warflag' => 'Unbekanntes Challenge oder falsche Warbox.',
-		
+
 	#5.08 minifixes
 	'more_online' => 'mehr',
 
@@ -746,7 +746,7 @@ $lang = array(
 
 	#5.11 ActiveSiteRanking
 	'pi_activerank' => 'This new ranking only sums active sites. It has a reduced functionality at the moment, for example no correct highlighting, and no profile or other pages link here.',
-		
+
 	# 5.12 SiteAdmin alerts
 	'btn_alert_site_admins' => 'Alert Site Admins',
 	'ft_alert_site_admins' => 'Send an email to site admins',

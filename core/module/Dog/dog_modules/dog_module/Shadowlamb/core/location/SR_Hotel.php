@@ -2,7 +2,7 @@
 abstract class SR_Hotel extends SR_Location
 {
 	public function getAbstractClassName() { return __CLASS__; }
-	
+
 	public function isHijackable() { return false; }
 	public function isPVP() { return false; }
 	public function getSleepPrice(SR_Player $player) { return 0; }
@@ -15,7 +15,7 @@ abstract class SR_Hotel extends SR_Location
 		$n = $player->getParty()->getMemberCount();
 		return Shadowfunc::calcBuyPrice($n*$p, $player);
 	}
-	
+
 	public function getHelpText(SR_Player $player)
 	{
 		return $player->lang('hlp_hotel', array($this->displaySleepPrice($player)));
@@ -23,7 +23,7 @@ abstract class SR_Hotel extends SR_Location
 // 		$c = Shadowrun4::SR_SHORTCUT;
 // 		return sprintf('You can pay %s to %ssleep here and restore your party`s HP/MP.', $price, $c); 
 	}
-	
+
 	public function on_sleep(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);

@@ -18,7 +18,7 @@ final class TrollHQ2_TrollShamane extends SR_TalkingNPC
 			'nuyen' => rand(100, 200),
 		);
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -29,14 +29,14 @@ final class TrollHQ2_TrollShamane extends SR_TalkingNPC
 			'shield' => 'LargeShield',
 		);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		if ($this->onNPCQuestTalk($player, $word))
 		{
 			return true;
 		}
-		
+
 		switch ($word)
 		{
 			case 'larry':

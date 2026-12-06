@@ -11,7 +11,7 @@ final class SR_ClanRequests extends GDO
 			'sr4cr_pname' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, GDO::NOT_NULL, 63),
 		);
 	}
-	
+
 	/**
 	 * Check if a player is applying to some clan.
 	 * @param SR_Player $player
@@ -21,13 +21,13 @@ final class SR_ClanRequests extends GDO
 		$pid = $player->getID();
 		return self::table(__CLASS__)->countRows("sr4cr_pid={$pid}") > 0;
 	}
-	
+
 	public static function clearRequests(SR_Player $player)
 	{
 		$pid = $player->getID();
 		return self::table(__CLASS__)->deleteWhere("sr4cr_pid={$pid}");
 	}
-	
+
 	/**
 	 * Get the player for a join request.
 	 * @param SR_Player $leader
@@ -51,6 +51,6 @@ final class SR_ClanRequests extends GDO
 		}
 		return $player;
 	}
-	
+
 }
 ?>

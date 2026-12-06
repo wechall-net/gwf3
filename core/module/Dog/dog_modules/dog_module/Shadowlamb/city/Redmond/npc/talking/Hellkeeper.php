@@ -2,7 +2,7 @@
 final class Redmond_Hellkeeper extends SR_TalkingNPC
 {
 	public function getName() { return $this->langNPC('name'); }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2);

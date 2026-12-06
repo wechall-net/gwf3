@@ -6,12 +6,12 @@ final class Dog_ScumGame
 
 	private $history = NULL;
 	private $stats = NULL;
-	
+
 	/**
 	 * @var Dog_Channel
 	 */
 	private $channel = false;
-	
+
 	private $decksize = 1;
 	private $inited  = false;         # A game was initiated.
 	private $started = false;         # The game is running.
@@ -29,7 +29,7 @@ final class Dog_ScumGame
 	{
 		$this->channel = $channel;
 	}
-	
+
 	public function resetGame()
 	{
 		$this->decksize = 1;
@@ -45,7 +45,7 @@ final class Dog_ScumGame
 		$this->winners = array();
 		$this->cmdtime = time();
 	}
-	
+
 	###############
 	### Getters ###
 	###############
@@ -74,7 +74,7 @@ final class Dog_ScumGame
 	public function getCards(Dog_User $user) { return $this->cards[array_search($user->getName(), $this->players)]; }
 	public function displayCards(Dog_User $user) { return implode(', ', $this->getCards($user)); }
 	public function output($message) {  $message = trim($message); if ($message !== '') $this->channel->sendPRIVMSG($message); }
-	
+
 	############
 	### Sort ###
 	############
@@ -86,7 +86,7 @@ final class Dog_ScumGame
 			if ($b == $value) { return 1; }
 		}
 	}
-	
+
 	#############
 	### Logic ###
 	#############
@@ -95,13 +95,13 @@ final class Dog_ScumGame
 		$this->inited = true;
 		$this->cmdtime = time();
 	}
-	
+
 	public function start()
 	{
 		$this->started = true;
 		$this->cmdtime = time();
 		$this->pc_start = count($this->players);
-		
+
 		# History
 		$this->history = new Dog_ScumHistory(array(
 			'scumh_id' => 0,
@@ -109,13 +109,13 @@ final class Dog_ScumGame
 			'scumh_channel' => $this->getChannel()->getID(),
 			'scumh_players' => implode(',', $this->players),
 		));
-		
+
 		# Random Beginner
 		shuffle($this->players);
-		
+
 		# Fill history
 		$this->history->setVar('scumh_order', implode(',', $this->players));
-		
+
 		# Create Card-Deck
 		$pc = $this->getPlayerCountStart();
 		$one_deck = array_merge(self::$card_numbers, self::$card_numbers, self::$card_numbers, self::$card_numbers);
@@ -124,10 +124,10 @@ final class Dog_ScumGame
 		for ($i = 0; $i < $this->decksize; $i++) {
 			$all_cards = array_merge($all_cards, $one_deck);
 		}
-		
+
 		# Shuffle the deck
 		shuffle($all_cards);
-		
+
 		# Give cards
 		$history_csv = '';
 		foreach ($this->players as $i => $name)
@@ -135,13 +135,13 @@ final class Dog_ScumGame
 			$this->cards[$i] = array_slice($all_cards, $i*8, 8);
 			usort($this->cards[$i], array($this, 'cardsort'));
 			$this->icards[$i] = $this->cards[$i];
-			
+
 			$this->getServer()->sendNOTICE($name, sprintf('Your cards: %s', implode(', ', $this->cards[$i])));
 			$history_csv .= ';'.implode(',', $this->cards[$i]);
 	  	}
 	  	$this->history->setVar('scumh_cards', substr($history_csv, 1));
 	}
-	
+
 	############
 	### Play ###
 	############
@@ -158,12 +158,12 @@ final class Dog_ScumGame
 			$this->current_cards = array();
 		}
 		else { $msg .= " ".$this->players[$this->current]."'s turn."; }
-		
+
 		$this->output($msg);
-		
+
 		return '';
 	}
-	
+
 	public function play(Dog_User $user, $message)
 	{
 		$this->cmdtime = time();
@@ -175,16 +175,16 @@ final class Dog_ScumGame
 		$cards = preg_split('/[, ]+/', $message);
 		$pn = $this->current;
 		$cc = $this->current_cards;
-		
+
 		# Identical cards?
 		if (count(array_unique($cards)) !== 1) { return 'You have to play only 1 kind of a card.'; }
-		
+
 		# Player has these cards?
 		$acv = array_count_values($this->cards[$pn]);
 		$check = $cards[0];
 		if (is_numeric($check)) { $check = (int)$check; }
 		if ( (!isset($acv[$check])) || (count($cards) > $acv[$check]) ) { return 'You don\'t have the right cards.'; }
-		
+
 		# Cards are on table.
 		if (count($cc) > 0)
 		{
@@ -197,7 +197,7 @@ final class Dog_ScumGame
 				return sprintf('You have to play higher cards than %s.', implode(" ", $cc));
 			}
 		}
-		
+
 		#########################
 		# All ok => play cards:
 		foreach ($cards as $card)
@@ -214,7 +214,7 @@ final class Dog_ScumGame
 		if ($cards_left === 0)
 		{ 
 			$this->player_finished($user->getName());
-			
+
 			if (!($this->started)) {
 				return '';
 			}
@@ -224,7 +224,7 @@ final class Dog_ScumGame
 			else {
 				$this->current_cards = $cards;
 			}
-			
+
 			$this->beginner = $this->current;
 			$this->output(sprintf('%s`s turn.', $this->players[$this->current]));
 		}
@@ -233,7 +233,7 @@ final class Dog_ScumGame
 		else if ($cards[0] == "A") {
 			$this->player_wins_round();
 		}
-		
+
 		# Player raised current cards:
 		else {
 			$this->current_cards = $cards;
@@ -241,7 +241,7 @@ final class Dog_ScumGame
 			$this->next_player();
 			$this->output(sprintf('%s`s turn.', $this->players[$this->current]));
 		}
-		
+
 		return '';
 	}
 
@@ -254,7 +254,7 @@ final class Dog_ScumGame
 			$this->current = 0;
 		}
 	}
-	
+
 	private function player_finished($name)
 	{
 		$rank = count($this->winners);
@@ -281,7 +281,7 @@ final class Dog_ScumGame
 		$this->next_player();
 		$this->beginner = $this->current;
 	}
-	
+
 	private function player_wins_round()
 	{
 		$name = $this->players[$this->current];
@@ -289,7 +289,7 @@ final class Dog_ScumGame
 		$this->current_cards = array();
 		$this->output("$name wins this round. $name's turn.");
 	}
-	
+
 	private function game_over()
 	{
 		Dog_ScumStats::updateScumStats($this);
@@ -297,6 +297,6 @@ final class Dog_ScumGame
 		$this->history->insert();
 		$this->resetGame();
 	}
-	
+
 }
 ?>

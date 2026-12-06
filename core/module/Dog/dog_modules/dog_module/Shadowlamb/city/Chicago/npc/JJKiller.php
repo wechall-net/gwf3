@@ -4,7 +4,7 @@ final class Chicago_JJKiller extends SR_NPC
 	public function getNPCLevel() { return 19; }
 	public function getNPCPlayerName() { return 'KillerPuppet'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 43.00; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -15,9 +15,9 @@ final class Chicago_JJKiller extends SR_NPC
 			'weapon' => 'Knife',
 		);
 	}
-	
+
 	public function getNPCInventory() { return array('Pizza'); }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(

@@ -74,7 +74,7 @@ if ($argc === 0)
 	}
 	$user = Dog::getUser();
 	$user->sendNOTICE(substr($out, 1));
-	
+
 	# Plugins
 	$out = '';
 	$plugdir = Dog_Plugin::getPlugDir();

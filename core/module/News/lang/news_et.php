@@ -1,7 +1,7 @@
 <?php
 
 $lang = array(
-	
+
 	# Messages
 	'msg_news_added' => 'Uudised on edukalt lisatud.',
 	'msg_translated' => 'Sa tõlkisid uudiste ühiku \'%s\'  %s lingiks. Tubli töö.',
@@ -81,7 +81,7 @@ $lang = array(
 	'type_none' => 'Vali formaat',
 	'type_text' => 'Lihtne tekst',
 	'type_html' => 'Lihtne HTML',
-		
+
 	# Sign
 	'sign_title' => 'Telli uudisteleht',
 	'sign_info_login' => 'Sa ei ole sisse logitud, seega ei saa me avastada, kui sa tellisid uudistelehe.',
@@ -91,7 +91,7 @@ $lang = array(
 	'ft_sign' => 'Telli uudisteleht',
 	'btn_sign' => 'Telli uudisteleht',
 	'btn_unsign' => 'Ära telli uudistelehte',
-		
+
 	# Edit
 	'ft_edit' => 'Muuda uudiste seadeid (in %s)',
 	'btn_edit' => 'Muuda',
@@ -104,7 +104,7 @@ $lang = array(
 	'ft_add' => 'Lisa uudiste ühik',
 	'btn_add' => 'Lisa uudis',
 	'btn_preview' => 'Eelvaade (Esimesena!)',
-		
+
 	# Admin Config
 	'cfg_newsletter_guests' => 'Luba uudistelehele registreerimist külalistele',
 	'cfg_news_per_adminpage' => 'Uudiseid admini lehe kohta',
@@ -113,10 +113,10 @@ $lang = array(
 	'cfg_newsletter_mail' => 'Uudistelehe meilisaatja',
 	'cfg_newsletter_sleep' => 'Maga peale igat meili',
 	'cfg_news_per_feed' => 'Uudiseid ette antud lehe kohta',
-	
+
 	# RSS2 Feed
 	'rss_title' => GWF_SITENAME.' Ette antud uudised',
-		
+
 	# V2.03 (News + Forum)
 	'cfg_news_in_forum' => 'Post news in forum',
 	'board_lang_descr' => 'News in %s',

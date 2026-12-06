@@ -8,7 +8,7 @@ final class Shadowcmd_gmt extends Shadowcmd
 			$bot->reply(Shadowhelp::getHelp($player, 'gmt'));
 			return false;
 		}
-		
+
 		$target = Shadowrun4::getPlayerByShortName($args[0]);
 		if ($target === -1)
 		{
@@ -25,7 +25,7 @@ final class Shadowcmd_gmt extends Shadowcmd
 			$bot->reply(sprintf('The player %s has not started a game yet.', $args[0]));
 			return false;
 		}
-		
+
 		# Check for valid enemies.
 		$npcnames = explode(',', $args[1]);
 		foreach ($npcnames as $i => $npcname)
@@ -37,7 +37,7 @@ final class Shadowcmd_gmt extends Shadowcmd
 			}
 			$npcnames[$i] = $npc->getNPCClassName();
 		}
-		
+
 		# Prepare for action cases
 		$p = $target->getParty();
 		$a = $p->getAction();
@@ -53,7 +53,7 @@ final class Shadowcmd_gmt extends Shadowcmd
 			case SR_Party::ACTION_FIGHT:
 				$ep = $p->getEnemyParty(); # Stack and re-init the fight :)
 				break;
-				
+
 			# Nothing todo here
 			case SR_Party::ACTION_INSIDE:
 			case SR_Party::ACTION_OUTSIDE:
@@ -70,14 +70,14 @@ final class Shadowcmd_gmt extends Shadowcmd
 				$bot->reply('Cannot #gmt because target action is '.$a.'!');
 				return false;
 		}
-	
+
 		# Generate NPCs
 		if (false === ($ep2 = SR_NPC::createEnemyParty($npcnames)))
 		{
 			$bot->reply('cannot create party! check logs');
 			return false;
 		}
-		
+
 		# Merge?
 		if ($ep === NULL)
 		{
@@ -87,7 +87,7 @@ final class Shadowcmd_gmt extends Shadowcmd
 		{
 			$ep->mergeParty($ep2);
 		}
-		
+
 		# Delegate new actions
 		if ($p->isFighting())
 		{
@@ -105,7 +105,7 @@ final class Shadowcmd_gmt extends Shadowcmd
 			# Init a fight
 			$p->fight($ep, true);
 		}
-		
+
 		# That's it!
 		return $bot->reply('The party now encountered some enemies!');
 	}

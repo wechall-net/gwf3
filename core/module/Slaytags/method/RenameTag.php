@@ -5,21 +5,21 @@ final class Slaytags_RenameTag extends GWF_Method
 	 * @var Slay_Tag
 	 */
 	private $tag;
-	
+
 	public function getUserGroups() { return array(GWF_Group::ADMIN, GWF_Group::STAFF); }
-	
+
 	public function execute()
 	{
 		$this->module->includeClass('Slay_TagSelect');
 		$back = '';
-		
+
 		if (isset($_POST['rename_tag']))
 		{
 			$back = $this->onRenameTag();
 		}
 		return $back.$this->templateRenameTag();
 	}
-	
+
 	private function formRenameTag()
 	{
 		$data = array(
@@ -29,7 +29,7 @@ final class Slaytags_RenameTag extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function templateRenameTag()
 	{
 		$form = $this->formRenameTag();
@@ -38,7 +38,7 @@ final class Slaytags_RenameTag extends GWF_Method
 		);
 		return $this->module->template('rename_tag.tpl', $tVars);
 	}
-	
+
 	private function onRenameTag()
 	{
 		$form = $this->formRenameTag();
@@ -46,24 +46,24 @@ final class Slaytags_RenameTag extends GWF_Method
 		{
 			return $error;
 		}
-		
+
 		if (false === $this->tag->saveVars(array(
 			'st_name' => $form->getVar('tag_new'),
 		)))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_renamed_tag');
 	}
-	
+
 	public function validate_tag_old($m, $arg)
 	{
 		if (false === ($this->tag = Slay_Tag::getByID($arg)))
 		{
 			return $m->lang('err_unknown_tag');
 		}
-		
+
 		return false;
 	} 
 
@@ -73,7 +73,7 @@ final class Slaytags_RenameTag extends GWF_Method
 		{
 			return $m->lang('err_tag_exists');
 		}
-		
+
 		return false;
 	}
 }

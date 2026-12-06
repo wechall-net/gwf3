@@ -6,9 +6,9 @@ $lang = array(
 	'th_time_start' => 'Inizio',
 	'th_time_rand' => 'Fine',
 	'th_rand' => 'SALT ',
-		
+
 	'err_log' => 'Non è stato possibile trovare il replay.',
-		
+
 	'cfg_logfile' => 'Percorso file di log',
 );
 ?>

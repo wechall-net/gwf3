@@ -80,7 +80,7 @@ $lang = array(
 		PHP_EOL.
 		'Parimate soovidega,'.PHP_EOL.
 		'The '.GWF_SITENAME.' staff',
-				
+
 	# CHANGE MAIL B
 	'chmailb_subj' => GWF_SITENAME.': Kinnita oma Email',
 	'chmailb_body' => 
@@ -91,7 +91,7 @@ $lang = array(
 		PHP_EOL.
 		'Parimate soovidega'.PHP_EOL.
 		'The '.GWF_SITENAME.' staff',
-		
+
 	# CHANGE DEMO
 	'chdemo_subj' => GWF_SITENAME.': Muuda demograafilisi seadeid',
 	'chdemo_body' =>
@@ -116,15 +116,15 @@ $lang = array(
 	'th_allow_email' => 'Luba teistel endale Emaile saata',
 	'msg_allow_email_on' => 'Teised kasutajad saavad nüüd saata sulle emaili ilma seda rikkumata.',
 	'msg_allow_email_off' => 'EMail kontakt välja lülitatud.',
-		
+
 	'th_show_bday' => 'Näita teistele oma sünnipäeva',
 	'msg_show_bday_on' => 'Sinu sünnipäev on nüüd näha teistele.',
 	'msg_show_bday_off' => 'Sinu sünnipäeva pole enam näha.',
-		
+
 	'th_show_obday' => 'Näita teiste kasutajate sünnipäevi',
 	'msg_show_obday_on' => 'Sa saad nüüd näha teiste sünnipäevi.',
 	'msg_show_obday_off' => 'Sa ei saa näha teiste sünnipäevi enam.',
-		
+
 	# v2.02 Account Deletion
 	'pt_accrm' => 'Kustuta oma kasutaja',
 	'mt_accrm' => 'Kustuta oma kasutaja lehelt '.GWF_SITENAME,
@@ -181,7 +181,7 @@ $lang = array(
 		PHP_EOL.
 		'Kind Regards,'.PHP_EOL.
 		'The '.GWF_SITENAME.' staff',
-		
+
 	# v2.04 Change Password
 	'th_change_pw' => '<a href="%s">Change your password</a>',
 	'err_gpg_raw' => GWF_SITENAME.' does only support ascii armor format for your public GPG key.',

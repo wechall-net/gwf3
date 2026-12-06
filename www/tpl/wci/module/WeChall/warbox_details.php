@@ -49,16 +49,16 @@ function solving_form($tVars, WC_Warflag $flag)
 foreach ($tVars['data'] as $flag)
 {
 	$flag instanceof WC_Warflag;
-	
+
 	$solved = $flag->getVar('wf_solved_at') !== NULL;
-	
+
 	echo GWF_Table::rowStart();
-	
+
 	echo GWF_Table::column($flag->getVar('wf_order'), 'gwf_num');
-	
+
 	echo GWF_Table::column($flag->getVar('wf_score'), 'gwf_num');
-	
-	
+
+
 	$class = $solved ? 'wc_chall_solved_1' : 'wc_chall_solved_0';
 	if ('' === ($url = $flag->getVar('wf_url')))
 	{
@@ -68,13 +68,13 @@ foreach ($tVars['data'] as $flag)
 	{
 		echo GWF_Table::column(GWF_HTML::anchor($url, $flag->getVar('wf_title'), NULL, $class));
 	}
-	
+
 	echo GWF_Table::column(GWF_HTML::anchor($flag->hrefSolvers(), $flag->getVar('wf_solvers')), 'gwf_num');
-	
+
 	echo GWF_Table::column($flag->displayLastSolvedBy());
-	
+
 	echo GWF_Table::column($flag->displayLastSolvedDate(), 'gwf_date');
-	
+
 	if ($logged_in)
 	{
 		if (!$flag->isWarflag())
@@ -98,8 +98,8 @@ foreach ($tVars['data'] as $flag)
 // 	{
 // 		echo GWF_Table::column();
 // 	}
-	
-	
+
+
 	echo GWF_Table::rowEnd();
 }
 

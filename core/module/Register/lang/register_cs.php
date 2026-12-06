@@ -14,7 +14,7 @@ $lang = array(
 	'th_register' => 'Registrace',
 
 	'btn_register' => 'Registrovat',
-	
+
 
 	'err_register' => 'Během registračního procesu došlo k chybě.',
 	'err_name_invalid' => 'Vybrané uživatelské jméno je neplatné.',
@@ -25,7 +25,7 @@ $lang = array(
 	'err_email_invalid' => 'Zadaný email je neplatný.',
 	'err_email_taken' => 'Zadaný email se už používá.',
 	'err_activate' => 'Během aktivace došlo k chybě. Did you click the activation link twice?',
-		
+
 	'msg_activated' => 'Tvůj účet je aktivován. Nyní je možné se přihlásit.',
 	'msg_registered' => 'Děkujeme za registraci.',
 

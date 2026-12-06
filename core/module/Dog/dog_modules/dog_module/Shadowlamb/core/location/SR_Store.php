@@ -2,20 +2,20 @@
 abstract class SR_Store extends SR_Location
 {
 	public function getAbstractClassName() { return __CLASS__; }
-	
+
 	const BAD_KARMA_STEAL_PRISON = 0.4;
 	const BAD_KARMA_STEAL_COMBAT = 0.2;
-	
+
 	const CONFIRM_BUY_ID = 'STORE_CONFIRM_BUY_ID';
-	
+
 	public function allowShopBuy(SR_Player $player) { return true; }
 	public function allowShopSell(SR_Player $player) { return true; }
 	public function allowShopSellAll(SR_Player $player) { return true; }
 	public function allowShopSteal(SR_Player $player) { return $player->getBase('thief') > 0; }
-	
+
 	private $lastPurchasedItem = NULL;
 	public function getLastPurchasedItemName() { return $this->lastPurchasedItem; }
-	
+
 	public function getCommands(SR_Player $player)
 	{
 		$back = array();
@@ -39,7 +39,7 @@ abstract class SR_Store extends SR_Location
 		}
 		return $back;
 	}
-	
+
 	public function getHelpText(SR_Player $player)
 	{
 		$c = Shadowrun4::SR_SHORTCUT; 
@@ -58,24 +58,24 @@ abstract class SR_Store extends SR_Location
 // 			return "In shops you can use {$c}view, {$c}buy and {$c}sell.";
 // 		}
 	}
-	
+
 	public function getFoundText(SR_Player $player)
 	{
 		return $player->lang('stub_found_store');
 	}
-	
+
 	public function getEnterText(SR_Player $player)
 	{
 		return $player->lang('stub_enter_store', array($this->getCity()));
 	}
-	
+
 	/**
 	 * Get the items available at the store.
 	 * @param SR_Player $player
 	 * @return array(array(name, availperc, price, amount))
 	 */
 	public abstract function getStoreItems(SR_Player $player);
-	
+
 	/**
 	 * Filter Store Items through availability.
 	 * @param SR_Player $player
@@ -87,15 +87,15 @@ abstract class SR_Store extends SR_Location
 		{
 			return $player->getTemp($key);
 		}
-		
+
 		$rep = Common::clamp($player->get('reputation'), 0, 25) * 0.5;
 		$items = $this->getStoreItems($player);
-		
+
 		if (!is_array($items))
 		{
 			return array();
 		}
-		
+
 		$back = array();
 		$unique = false;
 		foreach ($items as $i => $data)
@@ -111,20 +111,20 @@ abstract class SR_Store extends SR_Location
 				$unique = true;
 			}
 		}
-		
+
 		if ($unique === true)
 		{
 			$player->setTemp($key, $back);
 		}
-		
+
 		return $back;
 	}
-	
+
 	public function getStoreItemsKey()
 	{
 		return sprintf('%s_ITEMS', $this->getName());
 	}
-	
+
 	public function onEnter(SR_Player $player)
 	{
 		$p = $player->getParty();
@@ -141,7 +141,7 @@ abstract class SR_Store extends SR_Location
 		$price = $item->getItemPrice() * 0.10 * $amt;
 		return Shadowfunc::calcSellPrice($price, $player);
 	}
-	
+
 	public function getStoreItem(SR_Player $player, $itemname)
 	{
 		$items = $this->getStoreItemsC($player);
@@ -155,7 +155,7 @@ abstract class SR_Store extends SR_Location
 			return $player->getItemByNameB($itemname, $items);
 		}
 	}
-	
+
 	private function createItemFromData(SR_Player $player, array $data, $amount=false)
 	{
 		$avail = isset($data[1]) ? $data[1] : 100.0;
@@ -172,7 +172,7 @@ abstract class SR_Store extends SR_Location
 		$item->setStorePrice($price);
 		return $item;
 	}
-	
+
 	############
 	### View ###
 	############
@@ -186,7 +186,7 @@ abstract class SR_Store extends SR_Location
 		$items = $this->getStoreItemsC($player);
 		return Shadowfunc::genericViewS($player, $items, $args, $text);
 	}
-	
+
 	public function getStoreItemsC(SR_Player $player)
 	{
 		$back = array();
@@ -197,7 +197,7 @@ abstract class SR_Store extends SR_Location
 		}
 		return $back;
 	}
-	
+
 	public function on_viewi(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
@@ -233,9 +233,9 @@ abstract class SR_Store extends SR_Location
 			$bot->rply('1140'); # no such item
 			return false;
 		}
-		
+
 		$itemname = $dummyitem->getItemName();
-		
+
 		# Amt
 		$amt = (count($args) == 2) ? ((int) $args[1]) : 1;
 		if ($amt < 1)
@@ -248,12 +248,12 @@ abstract class SR_Store extends SR_Location
 			$bot->rply('1175'); # more than offered
 			return false;
 		}
-		
+
 		# Calc price
 		$total_amount = $amt * $dummyitem->getAmount();
 		$price = $amt * $dummyitem->getStorePrice();
 		$dprice = Shadowfunc::displayNuyen($price);
-		
+
 		# Confirm?
 		if ($confirm)
 		{
@@ -270,14 +270,14 @@ abstract class SR_Store extends SR_Location
 				$player->unsetTemp(self::CONFIRM_BUY_ID);
 			}
 		}
-		
+
 		if (false === ($player->pay($price)))
 		{
 			$bot->rply('1063', array($dprice, $player->displayNuyen()));
 // 			$bot->reply(sprintf('You can not afford %s. You need %s but only have %s.', $item->getItemName(), Shadowfunc::displayNuyen($price), Shadowfunc::displayNuyen($player->getBase('nuyen'))));
 			return false;
 		}
-		
+
 		# Insert the items
 		if ( $dummyitem->isItemStackable() )
 		{
@@ -304,7 +304,7 @@ abstract class SR_Store extends SR_Location
 		}
 
 		$this->lastPurchasedItem = $dummyitem->getItemName();
-		
+
 		# Give to player
 		$player->giveItems($items);
 		$player->modify();
@@ -314,7 +314,7 @@ abstract class SR_Store extends SR_Location
 // 		$bot->reply(sprintf('You paid %s and bought %s. Inventory ID: %d.', Shadowfunc::displayNuyen($price), $item->getItemName(), $item->getInventoryID()));
 		return true;
 	}
-	
+
 	############
 	### Sell ###
 	############
@@ -327,10 +327,10 @@ abstract class SR_Store extends SR_Location
 			$bot->reply(Shadowhelp::getHelp($player, 'sellall'));
 			return false;
 		}
-		
+
 		$min = 1;
 		$max = $player->getInventory()->getNumGrouped();
-		
+
 		if (preg_match('/^\\d*-?\\d*$/', $args[0]))
 		{
 			$lims = explode('-',$args[0]);
@@ -350,13 +350,13 @@ abstract class SR_Store extends SR_Location
 			$bot->reply(Shadowhelp::getHelp($player, 'sellall'));
 			return false;
 		}
-		
+
 		if ( ($from > $to) || ($from < 1) || ($to > $max) )
 		{
 			$bot->rply('1194');
 			return false;
 		}
-		
+
 		$inv = $player->getInventory()->getItemsByGroupedIndex($from-1, $to);
 
 		$sold = 0;
@@ -400,7 +400,7 @@ abstract class SR_Store extends SR_Location
 		$msg_args[] = Shadowfunc::displayWeight($player->get('max_weight'));
 		return $bot->rply($msg_code, $msg_args);
 	}
-	
+
 	public function on_sell(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
@@ -517,20 +517,20 @@ abstract class SR_Store extends SR_Location
 		}
 		return parent::checkLocation();
 	}
-	
+
 	################
 	### Stealing ###
 	################
 	public function on_steal(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
-		
+
 		if (count($args) !== 1)
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'steal'));
 			return false;
 		}
-		
+
 		if (false === ($item = $this->getStoreItem($player, $args[0])))
 		{
 			$bot->rply('1140');
@@ -538,39 +538,39 @@ abstract class SR_Store extends SR_Location
 			return false;
 		}
 		$itemname = $item->getItemName();
-		
+
 		# Steal difficulty
 		$difficulty = $item->getItemLevel();
-		
+
 		if ($difficulty < 0)
 		{
 			return $this->onStealOops($player, $itemname);
 		}
-		
+
 		# Your skill
 		$qu = $player->get('quickness');
 		$th = $player->get('thief');
 		$skill = $qu + $th*2;
-		
+
 		# DEBUG
 		printf("Dicing DIFF %.02f against SKILL %.02f ...\n", $difficulty, $skill);
-		
+
 		# Dice diff
 		$min = $difficulty + 2;
 		$max = $min * 2 + 1;
 		$dice_diff = Shadowfunc::diceFloat($min, $max, 2);
-		
+
 		# Dice skill
 		$min = 1;
 		$max = $min + $skill + 1;
 		$dice_skill = Shadowfunc::diceFloat($min, $max, 2);
-		
+
 		$bot->rply('5192', array($item->getItemName()));
 // 		$bot->reply(sprintf('You attempt to steal %s...', $item->getItemName()));
-		
+
 		# On succes we have a negative value.
 		$difference = $dice_diff - $dice_skill;
-		
+
 		if ($difference < (-$difficulty))
 		{
 			# Yay!
@@ -596,31 +596,31 @@ abstract class SR_Store extends SR_Location
 			# Oops im being watched! :)
 			return $this->onStealOops($player, $itemname);
 		}
-		
+
 		$bot->reply('WRONG CODE IS WRONG!');
 		return false;
 	}
-	
+
 	protected function onStealSuccess(SR_Player $player, $itemname)
 	{
 		$bot = Shadowrap::instance($player);
-		
+
 		if (false === ($item = SR_Item::createByName($itemname)))
 		{
 			return $bot->reply('DB ERROR!');
 		}
-		
+
 		$bot->rply('5193', array($itemname));
 // 		$bot->reply(sprintf('You were lucky and able to steal %s.', $itemname));
-		
+
 		if (false === $player->giveItems(array($item), 'stealing'))
 		{
 			return $bot->reply('DB ERROR 2!');
 		}
-		
+
 		return true;
 	}
-	
+
 	private function onStealNothing(SR_Player $player, $itemname)
 	{
 		$bot = Shadowrap::instance($player);
@@ -634,7 +634,7 @@ abstract class SR_Store extends SR_Location
 		$bot->rply('5195');
 // 		$bot->reply('You are out of luck ... the shop owner silently called the cops and you are put into Delaware Prison.');
 		SR_BadKarma::addBadKarma($player, self::BAD_KARMA_STEAL_PRISON);
-		
+
 		$p = $player->getParty();
 		$p->kickUser($player);
 		$np = SR_Party::createParty();
@@ -651,7 +651,7 @@ abstract class SR_Store extends SR_Location
 		$bot->rply('5196');
 // 		$bot->reply('You are out of luck ... the shop owner silently called the cops ...');
 		SR_BadKarma::addBadKarma($player, self::BAD_KARMA_STEAL_COMBAT);
-		
+
 		$p = $player->getParty();
 		$p->kickUser($player);
 		$np = SR_Party::createParty();
@@ -668,13 +668,13 @@ abstract class SR_Store extends SR_Location
 		$bot->rply('5197');
 // 		return $bot->reply('The shop owner is watching ... you better wait a bit.');
 	}
-	
+
 	public function onCityExit(SR_Party $party)
 	{
 		parent::onCityExit($party);
 		$party->unsetTemp($this->getStoreItemsKey());
 	}
-	
+
 	public function onLeaveLocation(SR_Party $party)
 	{
 		parent::onLeaveLocation($party);

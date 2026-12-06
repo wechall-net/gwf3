@@ -10,17 +10,17 @@ final class WCSite_TT1 extends WC_Site
 		if (count($data) !== 5) {
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		$title = $data[0];
 		$score = intval($data[1]);
-		
+
 		$challcount = isset($data[4]) ? intval($data[4]) : $this->getVar('challcount');
 		$usercount = isset($data[3]) ? intval($data[3]) : $this->getVar('usercount');
-		
+
 		if ($data[1] < 0 || $data[1] > $data[2] || $challcount == 0 || $usercount == 0) {
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		return array($data[1], $data[0], -1, $data[2], $usercount, $challcount);
 	}
 }

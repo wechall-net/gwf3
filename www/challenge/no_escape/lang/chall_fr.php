@@ -8,7 +8,7 @@ $lang = array(
 		'Encore une fois, on vous donne <a href="%1$s">le code source</a>, ainsi que la <a href="%2$s">version surlignée</a>.<br/>'.
 		'<br/>'.
 		'Bonne chance!',
-	
+
 	'th_name' => 'Candidat',
 	'th_count' => 'Décompte des voix',
 	'th_vote' => 'Votez!',

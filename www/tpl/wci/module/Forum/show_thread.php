@@ -30,12 +30,12 @@ if ($title)
 if ($actions)
 {
 	$buttons = '';
-		
+
 	if (false !== ($prev = $t->getPrevThread())) {
 		$href = $prev->getPageHREF(1);
 		$buttons .= GWF_Button::prev($href, $prev->getVar('thread_title'));
 	}
-	
+
 //	if ($tVars['page'] === 1) {
 		if ($t->hasPoll()) {
 			if (false !== ($mod_votes = GWF_Module::loadModuleDB('Votes'))) {
@@ -44,7 +44,7 @@ if ($actions)
 			}			
 		}
 //	}
-	
+
 //	else
 	if ($t->mayAddPoll(GWF_Session::getUser())) {
 		$buttons .= GWF_Button::generic($tLang->lang('btn_add_poll'), $tVars['href_add_poll']);
@@ -54,7 +54,7 @@ if ($actions)
 		$href = $next->getPageHREF(1);
 		$buttons .= GWF_Button::next($href, $next->getVar('thread_title'));
 	}
-		
+
 	if ($buttons !== '')
 	{
 		echo GWF_Button::wrap($buttons);
@@ -76,7 +76,7 @@ echo '</div>'.PHP_EOL;
 if ($actions)
 {
 	$buttons = '';
-	
+
 	if ($tVars['reply']) {
 		$buttons .= GWF_Button::generic($tLang->lang('btn_reply'), $t->getReplyHREF());
 	}

@@ -23,7 +23,7 @@ final class Seattle_TomRiddle extends SR_TalkingNPC
 // 				return $this->reply('Aaaaargh');
 		}
 	}
-	
+
 	public function onSolveCrypto(SR_Player $player, $word, array $args)
 	{
 		if (count($args) !== 1)
@@ -46,7 +46,7 @@ final class Seattle_TomRiddle extends SR_TalkingNPC
 			return true;
 		}
 		$answer = $args[0];
-		
+
 		switch($answer)
 		{
 			case 'hummingbird':
@@ -59,7 +59,7 @@ final class Seattle_TomRiddle extends SR_TalkingNPC
 // 				return $this->reply('Sweet let me try it on my safe ... Darn wrong.');
 		}
 	}
-	
+
 	public function onQuestSolved(SR_Player $player, $word, array $args)
 	{
 		$val = SR_PlayerVar::getVal($player, 'TOMRIDDLE', '0');
@@ -68,16 +68,16 @@ final class Seattle_TomRiddle extends SR_TalkingNPC
 			return $this->rply('thx');
 // 			return $this->reply('Thank you. I will never forget the password again.');
 		}
-		
+
 		$this->rply('wow');
 // 		$this->reply('Let me try it ... Oh gosh ... It works! Thank you so much ... Take this:');
-		
+
 		SR_PlayerVar::setVal($player, 'TOMRIDDLE', '1');
 		$nuyen = 300;
 		$player->giveNuyen($nuyen);
 		$player->message($this->langNPC('reward', array(Shadowfunc::displayNuyen($nuyen))));
 // 		$player->message(sprintf('Tom hands you %s.', Shadowfunc::displayNuyen($nuyen)));
-		
+
 		if ($player->getBase('crypto') < 0)
 		{
 			$player->message($this->langNPC('learned'));
@@ -87,6 +87,6 @@ final class Seattle_TomRiddle extends SR_TalkingNPC
 		}
 		return true;
 	}
-	
+
 }
 ?>

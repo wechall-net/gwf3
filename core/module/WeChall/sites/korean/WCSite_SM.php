@@ -12,7 +12,7 @@ class WCSite_SM extends WC_Site
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($page), $this->displayName())));
 		}
-	
+
 		$i = 0;
 		$username = $result[$i++];
 		$rank = $result[$i++];
@@ -21,12 +21,12 @@ class WCSite_SM extends WC_Site
 		$challssolved = $result[$i++];
 		$challcount = $result[$i++];
 		$usercount = $result[$i++];
-	
+
 		if ($maxscore === 0 || $challcount === 0)
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-	
+
 		return array($score, $rank, $challssolved, $maxscore, $usercount, $challcount);
 	}
 }

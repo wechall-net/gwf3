@@ -2,30 +2,30 @@
 final class Delaware_Priest extends SR_TalkingNPC
 {
 	public function getName() { return 'The priest'; }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		switch ($word)
 		{
 			case 'sins':
 				return $this->praySins($player, $args);
-			
+
 			case 'hello':
 				return $this->rply('hello');
 // 				return $this->reply("Do you want to pray for your \X02sins\X02?");
-			
+
 			default:
 				return $this->rply('default');
 // 				return $this->reply('What leads you here, son?');
 		}
 	}
-	
+
 	private function calcPrice(SR_Player $player, $badkarma)
 	{
 		$price = ($badkarma+1) * 4000;
 		return Shadowfunc::calcBuyPrice($price, $player);
 	}
-	
+
 	private function praySins(SR_Player $player, array $args)
 	{
 		if (1 > ($badkarma = $player->getBase('bad_karma')))

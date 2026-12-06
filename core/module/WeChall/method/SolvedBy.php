@@ -6,7 +6,7 @@ final class WeChall_SolvedBy extends GWF_Method
 		return
 			'RewriteRule ^challenge_solvers_for/(\d+)/[^/]+$ index.php?mo=WeChall&me=SolvedBy&cid=$1'.PHP_EOL.
 			'RewriteRule ^challenge_solvers_for/(\d+)/[^/]+/page-(\d+)$ index.php?mo=WeChall&me=SolvedBy&cid=$1&page=$2'.PHP_EOL;
-		
+
 	}
 
 	public function execute()
@@ -14,7 +14,7 @@ final class WeChall_SolvedBy extends GWF_Method
 		if (false === ($chall = WC_Challenge::getByID(Common::getGet('cid')))) {
 			return $this->module->error('err_challenge');
 		}
-		
+
 		$ipp = 50;
 		$nItems = $chall->getVar('chall_solvecount');
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);

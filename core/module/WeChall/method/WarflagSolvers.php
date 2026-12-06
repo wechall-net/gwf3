@@ -5,33 +5,33 @@ final class WeChall_WarflagSolvers extends GWF_Method
 	 * @var WC_Warflag
 	 */
 	private $flag;
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^(\d+)-solvers-for- /index.php?mo=WeChall&me=WarflagSolvers&flag=$1'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		$this->module->includeClass('WC_Warbox');
 		$this->module->includeClass('WC_Warflag');
 		$this->module->includeClass('WC_Warflags');
 		$this->module->includeClass('sites/warbox/WCSite_WARBOX');
-		
+
 		if (false === ($this->flag = WC_Warflag::getByID(Common::getGetString('flag'))))
 		{
 			return $this->module->error('err_warflag');
 		}
-		
+
 		return $this->templateSolvers();
 	}
-	
+
 	private function templateSolvers()
 	{
 		$box = $this->flag->getWarbox();
 		$_GET['sid'] = $box->getSiteID();
 		$_GET['bid'] = $box->getID();
-		
+
 		$fid = $this->flag->getID();
 		$table = GDO::table('WC_Warflags');
 

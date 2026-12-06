@@ -19,22 +19,22 @@ final class Shadowhelp
 			'bmi' => 'body_mass',
 			'die' => 'death',
 		);
-		
+
 		$shortcuts = array_merge($shortcuts, Shadowcmd::getCommandShortcutMap(), SR_Player::$ATTRIBUTE, SR_Player::$SKILL, SR_Player::$KNOWLEDGE, SR_Player::$MOUNT_STATS);
-		
+
 		if (true === isset($shortcuts[$word]))
 		{
 			return $shortcuts[$word];
 		}
-		
+
 		return $word;
 	}
-	
+
 	public static function getAllHelp($player=NULL)
 	{
 		$sell_rate = $player === NULL ? 10 : Shadowfunc::calcSellPrice(100/10, $player);
 		$buy_rate = $player === NULL ? 100 : Shadowfunc::calcBuyPrice(100, $player);
-		
+
 		# XP karma
 		$xp = $player === NULL ? 0 : round($player->getBase('xp'), 2);
 		$xppk = $player === NULL ? SR_Player::XP_PER_KARMA : $player->getXPPerKarma();
@@ -43,32 +43,32 @@ final class Shadowhelp
 		$xppl = $player === NULL ? SR_Player::XP_PER_LEVEL : $player->getXPPerLevel();
 		# XP total
 		$xpt = $player === NULL ? 0 : round($player->getBase('xp_total'), 2);
-		
+
 		$ele = $player === NULL ? 0 : $player->get('elephants');
 		$ele_gain = $player === NULL ? 0 : $player->getHPGain();
 		$ele_time = GWF_Time::humanDuration(SR_Player::HP_REFRESH_TIMER); 
-		
+
 		$orca = $player === NULL ? 0 : $player->get('orcas');
 		$orca_gain = $player === NULL ? 0 : $player->getMPGain();
 		$orca_time = GWF_Time::humanDuration(SR_Player::MP_REFRESH_TIMER); 
-		
+
 		$crit = $player === NULL ? 0 : sprintf('%.01f', $player->getCritPermille()/10); # permille -> percent
-		
+
 		$bad_karma = $player === NULL ? '' : sprintf(' Your current character has %.02f bad_karma.', $player->getBase('bad_karma')+SR_PlayerVar::getVal($player, '__SLBADKARMA', 0.00));
-		
+
 		$hjbk = SR_Mount::HIJACK_BAD_KARMA;
 
 		$all_ny = GDO::table('SR_Player')->selectVar('SUM(sr4pl_nuyen+sr4pl_bank_nuyen)');
 		$all_ny += GDO::table('SR_Clan')->selectVar('SUM(sr4cl_money)');
 		$all_ny = Shadowfunc::displayNuyen($all_ny);
-		
+
 		$latency_seconds = sprintf('%.01f', SR_Player::ATTACK_TIME_SECONDS);
-		
+
 		$eqs = implode('|', array_keys(SR_Player::$EQUIPMENT));
 		$back = array(
 			'root' => "Check out these topics",
 			array(
-			
+
 				'beginners' => 'First steps',
 				array(
 					'get_started' => 'First you should #talk to the hotelier. Then you should #equip clothes. Then you should #party up with players and #join their parties. Then you should #explore the first city.',
@@ -77,7 +77,7 @@ final class Shadowhelp
 					'first_talk' => 'You should #talk to the hotelier first. Use #talk <word|kw_id> to ask for something in particular. You will get your first_equipment.',
 					'first_equipment' => 'The hotelier will give you some items. Check your #inventory and #equip them, so you are ready to #explore.',
 				),
-				
+
 				'attributes' => "Player Command. Usage: #(a)ttributes. Attributes",
 				array(
 					'body' => "The body attribute raises your max_hp by ".SR_Player::HP_PER_BODY.'.',
@@ -91,7 +91,7 @@ final class Shadowhelp
 					'reputation' => "Reputation determines how famous you are amongst the world of Shadowlamb. Some quests require a minimum reputation.",
 					'essence' => "Essence describes how wasted your body and mind is. Every player starts with an essence of 6. You cannot lvlup your essence. Although it is known that some rare runes can increase your essence. Essence is essential for magic, similar to intelligence.",
 				),
-				
+
 				'skills' => 'Player Command. Usage: #(sk)ills. Show your learned Skills',
 				array(
 					'melee' => 'The melee skill will increase your attack for melee weapons.',
@@ -114,7 +114,7 @@ final class Shadowhelp
 					'thief' => 'The thief skill will increase your chance on thieving items of shops and not getting caught. It also increases the chance of a successful #hijack.',
 					'alchemy' => 'The alchemy skill improves the power of your AlchemicPotions. An AlchemicPotion is a spell in a bottle. Alchemic_Potion_of_spell. The other attributes equal the stats that are used when casting the spell from the bottle.',
 				),
-				
+
 				'knowledge' => 'Your character can gather special knowledge during the game (unused)',
 				array(
 					'math' => 'Math knowledge will be helpful in some quests.',
@@ -123,7 +123,7 @@ final class Shadowhelp
 					'indian_culture' => 'It will be useful to know about the amerindian culture in the 5th area.',
 					'indian_language' => 'It will be useful to know about the amerindian language in the 5th area.',
 				),
-				
+
 				'combat' => 'Combat topics',
 				array(
 					'combat1' => "In combat you have a one-item-stack. When your busytime is over your last command gets executed. The default command is #attack <random>.",
@@ -137,19 +137,19 @@ final class Shadowhelp
 					'death' => "When you die you might loose a random item. Also you will loose XP and nuyen you might have in your pocket. You will respawn in your nearest respawn location which is mostly a Hotel.",
 					'combat_lock' => 'In combat some commands lock your current target. The default command is attack random, which will also lock this target.',
 				),
-				
+
 				'your_status' => 'Your character status',
 				array(
-				
+
 					'gender' => 'Your gender',
 					array(
 						'male' => 'Males have a slight strength and body bonus.',
 						'female' => 'Females have a slight intelligence and charisma bonus.',
 					),
-				
+
 					'race' => 'There two major types of races',
 					array(
-					
+
 						'player_races' => 'Available player_races',
 						array(
 							'fairy' => 'The fairy is small, weak and very hard to play. It is meant to be a party character.'.self::helpRace('fairy'),
@@ -167,21 +167,21 @@ final class Shadowhelp
 							'troll' => 'The population of trolls has increased by 140% in the last year.'.self::helpRace('troll'),
 							'gremlin' => 'The gremlin is not meant to be played because it cannot swim.'.self::helpRace('gremlin')
 						),
-						
+
 						'npc_races' => 'NPC only races',
 						array(
 							'droid' => 'An electronical device that makes your life harder.',
 							'dragon' => 'A mysterious creature from the very same planet.',
 						),
 					),
-					
+
 					'asl' => 'Player command. Usage: #asl [<age|bmi|height>]. Use #aslset to setup your asl. Show your',
 					array(
 						'age' => 'Your character\'s age, in years.',
 						'body_mass' => 'Your characters body_mass in gramm.',
 						'height' => 'Your character\'s height in centimeters.',
 					),
-					
+
 					'level' => 'Player command. Show the party- and memberlevels. Your level determines what mobs you can encounter. Collect '.$xppl.' XP to levelup.',
 					'hp' => "HP are your hitpoints. Use #hp to see all party HP. You can refresh hitpoints in Hotel, or by healing items and spells.",
 					'max_hp' => 'The maximum amount of HP your character can have. You can increase this with the body attribute or rune modifiers.',
@@ -202,7 +202,7 @@ final class Shadowhelp
 					'max_weight' => 'The max_weight you can carry. If you exceed your max_weight you get a malus on your attack and defense or cannot move at all.',
 					'nuyen' => NULL,
 					'bad_karma' => "Bad karma determines how evil your character is. If you have bad karma you might encounter Polizia, also known as BlackOps. These will annoy the bad guys during their journey.$bad_karma",
-					
+
 					'special_stats' => 'There are some special stats too',
 					array(
 						'casting' => 'Similar to the magic attribute, this skill increases your MP, but does not increase your MP refreshing.',
@@ -214,22 +214,22 @@ final class Shadowhelp
 						'attack_time' => "A special rune that only affects weapons. It reduces your busytime for attacks by {$latency_seconds}.",
 					),
 				),
-				
+
 				'effects' => 'Known effects',
 				array(
 					'alc' => 'The alcohol effect determines how drunk a character is. If a character is too drunk, it might do random actions in combat.',
 					'caf' => 'The caffeine effect determines how caffeinated a character is. If a character is too caffeinated it cannot sleep.',
 				),
-				
+
 //				'items' => "There are ".SR_Item::getTotalItemCount()." items",
 //				self::getItemTree($player),
-				
+
 				'all_spells' => 'There are '.SR_Spell::getTotalSpellCount().' spells',
 				self::getSpellTree($player),
-				
+
 				'all_cmds' => 'There are a lot of commands',
 				array(
-				
+
 //					'www_cmds' => 'Wrapper Commands for the WWW',
 //					array(
 //						'helo' => 'Will make the www client join the irc network ... Kinda',
@@ -251,7 +251,7 @@ final class Shadowhelp
 						'ban' => 'Leader command. Usage: #ban [<player>]. Ban all or one player from your party. If no argument is given you ban all players.',
 						'unban' => 'Leader command. Usage: #unban [<player>]. Unban all or one player from your party. If no argument is given your party will be open to all players again.',
 					),
-					
+
 					'guest_cmds' => 'These commands always work',
 					array(
 						'start' => 'Player command. The first command you have to type in Shadowlamb. Usage: #start <race> <gender>. Each race has a different bonus. The human is medium. Left from it has more magic. Right from it has more melee.',
@@ -264,7 +264,7 @@ final class Shadowhelp
 						'bounty' => 'Usage: #bounty [<player>]. Shows bounty set for player. Bounties can be set by talking to certain NPCs.',
 						'bounties' => 'Usage: #bounties [<page>]. Lists all current bounties. Bounties can be set by talking to certain NPCs.',
 					),
-					
+
 					'gm_cmds' => '"Game Master" commands for debugging and cheating',
 					array(
 						'gm' => 'GM command. Usage: #gm <username> <field> [<value>].',
@@ -282,7 +282,7 @@ final class Shadowhelp
 						'gmt' => "GM command. Usage: #gmt <username> <enemy,enemy,...>. Attack a party with enemies for debugging purposes.",
 						'gmload' => "GM command. Usage: #gmload <username>. Load a player into memory.",
 					),
-						
+
 					'status_cmds' => 'Commands for player information',
 					array(
 						'commands' => "Player command. Usage: #(c)ommands. List your currently available commands. These are ordered by always,leader,special,location and change depending on your current location and party action. The currently special location commands are listed to the most right in bold.",
@@ -310,7 +310,7 @@ final class Shadowhelp
 								'transport' => 'Transport runes can only be applied to a mount and increase the max weight it can store.',
 							),
 						),
-				
+
 						'sets' => 'Player command: Usage: #sets [<setpage|item_name|setname>]. Show all sets or list items and boni for an itemset.',
 						'party' => 'Player command. Usage. #(p)arty. View your party status.',
 						'inventory' => 'Player command. Usage: #(i)nventory [<page|search>] <[page]>. View or search your inventory. See',
@@ -339,7 +339,7 @@ final class Shadowhelp
 						'level' => NULL,
 						'party_level' => 'A higher party level increases the drop chance for items.',
 					),
-					
+
 					'chat_cmds' => 'Commands for chat and talk',
 					array(
 						'clan_message' => 'Player command. Usage: #(c)lan_(m)essage <your message ...>. Send a message to all your clan members. See: #help chat_cmds.',
@@ -350,7 +350,7 @@ final class Shadowhelp
 						'whisper' => "Player command. Usage: #(w)hisper <player> <the message>. Send a message to another player. This works across networks. See: #help chat_cmds.",
 						'whisper_back' => "Player command. Usage: #(w)hisper_(b)ack <the message>. Send a message back to the player who whispered you. See: #help chat_cmds.",
 					),
-					
+
 					'combat_cmds' => 'Commands work in combat',
 					array(
 						'idle' => "Combat command. Usage: #idle. Do nothing.",
@@ -360,7 +360,7 @@ final class Shadowhelp
 						'attack' => "Combat command. Usage: #attack|## [<enemy_name|enemy_enum>]. Select your target to attack with your weapon. Attack will lock your target, so you don't need to type attack all the time. See #help busytime and #help combat. See atk to see what the atk stat does.",
 						'set_distance' => 'Player command. Usage: #(s)et_(d)istance/#sd <meters>. Set your default combat distance. The max distance is '.SR_Player::MAX_SD.'.',
 					),
-					
+
 					'action_cmds' => 'Action commands',
 					array(
 						'npc' => 'Leader command. Usage: #npc <thenpc> <the remote command>. Execute a command in the name of your NPC. Example: #npc 2 status.',
@@ -378,7 +378,7 @@ final class Shadowhelp
 						'givekw' => 'Player command. Usage: #givekw [<player_name>] <#(kw)_id|word>. Tell a player in your location about a known word. See #give, #givekp and #giveny. If no player is specified, it will tell all your party members about it.',
 						'giveny' => 'Player command. Usage: #giveny <player_name> <nuyen>. Give a player in your location some nuyen. See #give, #givekp and #givekw.',
 					),
-					
+
 					'option_cmds' => 'Commands that change your player and client options',
 					array(
 						'redmond_reset' => 'Player command. Usage: #redmond. If idle you can teleport to Redmond_Hotel. This will cost some XP from the karmapool and part your current party.',
@@ -387,7 +387,7 @@ final class Shadowhelp
 						'disable' => 'Player command. Usage: #disable <help|notice|privmsg|lock|bot>. Toggle user interface options for your player.',
 						'running_mode' => "Player command. Usage: #(r)unning_(m)ode. Use it twice to convert your character into a real runner. This means raised max stats, but permanent death. The permdeath rule applies only when killed by NPC or other Runners / RM Players.",
 					),
-					
+
 					'move_cmds' => 'Commands that change the party location or action',
 					array(
 						'explore' => 'Leader command. Usage: #(exp)lore. Start to explore the current city. When the explore time is over, you find a new #kp. When you have found a new known_place, you are outside of it. Use #(en)ter to enter it.',
@@ -398,7 +398,7 @@ final class Shadowhelp
 						'sleep' => "Leader command. Usage: #sleep. In Hotels and some other locations, you can sleep to rest and restore your HP and MP.",
 						'stop' => "Leader command. Usage: #stop. The leader can interrupt a moving party with the stop command. Your #(exp)lore and #(g)oto timers will reset.",
 					),
-					
+
 					'party_cmds' => 'Party commands',
 					array(
 						'request_leader' => 'Player command. Usage: #(r)equest_(l)eader. Request leadership in case the current leader is away.',
@@ -407,18 +407,18 @@ final class Shadowhelp
 						'info' => "Player command. Usage: #info. Show the info text of your current location.",
 						'clan' => 'Player command. Usage: #clan [<player|historypage|!(m)embers>] [<memberpage>]. Show clan info for a player or browse the clan history or member pages.',
 					),
-					
+
 					'mount_cmds' => 'Mount commands',
 					array(
 						'mount' => 'Player command. Usage #(mo)unt [<push|pop|clean>] [<item>]. Show your mount or push and pop items from it. Items in your mount can be stolen via #hijack from other players.',
 						'mounts' => 'Player command. Usage #(mo)unt(s). Show all the mounts in your party.',
 					),
-					
+
 					'location_cmds' => 'All location commands',
 					array(
-					
+
 						'look' => "Location command. Usage: #(lo)ok. Look around to spot other players in your current location. You can see players from other servers too.",
-					
+
 						'shop_cmds' => 'Store commands',
 						array(
 							'buy' => 'Location command. Usage: #(bu)y <view_id|item_name> [<amount>]. In shops you can buy items with this command. The price depends on your negotiation.',
@@ -429,13 +429,13 @@ final class Shadowhelp
 							'view' => 'Location command. Usage: #(v)iew [<pattern>] [<page>]. In shops and alike you can use view to list or search items stored there.',
  							'viewi' => 'Location command: Usage: #(v)iew(i) <view_id>. In shop and alike you can use viewi to examine items stored there.',
 						),
-							
+
 						'alchemist_cmds' => 'Alchemist commands',
 						array(
 							'recipes' => 'Location command. Usage: #recipes [<recipe>]. Show all the recipes here that you can create with #recipe, or show the details of a single recipe.',
 							'recipe' => 'Location command. Usage: #recipe <recipe>. Create a recipe from it\'s ingredients.',
 						),
-						
+
 						'bank_cmds' => 'Bank commands',
 						array(
 							'push' => 'Location command. Usage: #push <inv_id|item_name> [<amount>]. With this command you can store your items in banks for a fee. See also: #pushall.',
@@ -446,7 +446,7 @@ final class Shadowhelp
 							'popy' => "Location command. Usage: #popy <amount>. In banks you can store items and nuyen to keep them safe for later usage.",
 							'bank_search' => 'Location command. Usage: #search <term> [<page>]. Search your bank for items.',
 						),
-						
+
 						'bazar_cmds' => 'Bazar commands',
 						array(
 							'bazar_view' => 'Bazar command. Usage #(v)iew [<player>] [<item>]. Browse the bazar.',
@@ -467,19 +467,19 @@ final class Shadowhelp
 							'upgrade' => 'Location command. Usage: #upgrade <item> <rune>. Apply a rune on your equipment. This may fail or even destroy the item.',
 							'safeupgrade' => 'Location command. Usage: #safeupgrade <item> <rune>. Apply a rune on your equipment. This uses one amount of MagicOil and may still fail. However, breakchances are zero for this command.',
 						),
-							
+
 						'piercer_cmds' => 'Piercer commands',
 						array(
 							'pierce' => 'Location command. Usage: #pierce <rune>. Apply a rune to your body. This rune cannot be upgraded further and is lost on #unpierce.',
 							'unpierce' => 'Location command. Usage: #unpierce. Remove your piercing which will be lost forever.',
 						),
-						
+
 						'school_cmds' => 'School and Temple commands',
 						array(
 							'courses' => 'Location command. Usage: #courses. In schools you can show available courses to learn.',
 							'learn' => 'Location command. Usage: #learn <course>. In schools you can learn new skills and spells.',
 						),
-						
+
 						'hospital_cmds' => 'Hospital commands',
 						array(
 							'implant' => 'Hospital command. Usage #implant <view_id|item>. In hospitals you can implant cyberware. Cyberware will cost essence, which is important for magic spells.',
@@ -487,7 +487,7 @@ final class Shadowhelp
 							'heal_cmd' => 'Hospital command. Usage #heal. In hospitals you can quickly get healed for a small fee.',
 							'surgery' => 'Hospital command. Usage #surgery [<section>]. Revert some lvlup into karma or change your class or gender. This is a quite costly process and could even cost you some cost essence.',
 						),
-						
+
 						'subway_cmds' => 'Subway commands',
 						array(
 							'travel' => 'Location command. Usage: #travel [<target>]. In subways you can travel to other cities. When no argument is given, the available targets are shown.',
@@ -497,13 +497,13 @@ final class Shadowhelp
 						array(
 							'sleep' => NULL,#'Location command. Usage: #sleep. In hotels you can sleep to recover your parties HP and MP. In some hotels this cost some nuyen.',
 						),
-						
+
 						'dungeon_cmds' => 'Dungeon commands',
 						array(
 							'leave' => 'Location command. Usage: #leave. In most dungeons you can goto an exit and issue leave there to leave the dungeon.',
 							'search' => 'Location command. Usage: #search. In some dungeon rooms you can use #search to search for hidden items.',
 						),
-							
+
 						'clan_cmds' => 'ClanHQ commands',
 						array(
 							'clan_create' => 'Player command: Usage: #create <name>. Create your clan.',
@@ -520,16 +520,16 @@ final class Shadowhelp
 						),
 					),
 				),
-				
+
 				'various' => 'I know about',
 				array(
-						
+
 					'tips' => 'Tips',
 					array(
 						'Tip1' => 'Bold words in the #help pages are topics that have an own help page, but the word might not be related to the context it appears in.',
 						'Tip2' => 'The commands in #c and #cc change according to your current action/location.',
 					),
-						
+
 					'notations' => 'Notations',
 					array(
 						'level_notation' => 'Attributes, skills, spells and similar have the N(M) notation. N is the base level and (M) is the adjusted level. 2(3) means +1 on that field with an effective value of 3.',
@@ -539,7 +539,7 @@ final class Shadowhelp
 							'npc_notation' => 'The notation for NPC/Mobs are Nickname[<player_id>]. @see human_notation.',
 						),
 					),
-				
+
 					'action' => 'Each #(p)arty has an action',
 					array(
 						'action_delete' => 'This means the party is going to be deleted from database.',
@@ -553,7 +553,7 @@ final class Shadowhelp
 						'action_goto' => 'This means the party is going to a location in the current city.',
 						'action_hunt' => 'This means the party is hunting another human player.',
 					),
-					
+
 					'location' => "Each (p)arty has a location. There are multiple cities and dungeons with lots of locations. You can #(g)oto your #known_places and #(exp)lore your current city to find more. Check your #kp to see all your known places in the current city. Cities",
 					self::getLocationTree(),
 
@@ -564,7 +564,7 @@ final class Shadowhelp
 						'clones' => 'You are allowed to have multiple characters, aka. Clones. For clones, the same rules as for bots apply.',
 						'cheating' => 'If you get caught all your characters will be deleted. Do not whine! You have been warned!',
 					),
-				
+
 					'features' => 'Features',
 					array(
 						'crafting' => 'Crafting System',
@@ -572,16 +572,16 @@ final class Shadowhelp
 							'runes' => "You can runecraft items at the Blacksmith, but you need to solve the blacksmith quest first.",
 							'statted' => "Statted means crafted, like Cap_of_strength:1. The more modifiers the more complex is your item. The higher the modifiers, the more complex is your item. Adding a new modifier is more complex than increasing the power of the same modifiers.",
 						),
-							
+
 						'pvp' => 'PVP, or Player Vs Player, means attacking other humans. Most locations are non pvp, and you cannot #fight there. Dungeons usually have pvp enabled. Please note that outside of locations, pvp generally works. See also',
 						array(
 							'kill_protection' => 'Players or parties can be protected from pvp attacks when levels differ too much or they have been recently killed by the same attacker.',
 						),
-							
+
 // 						'items' => SR_Item::getTotalItemCount().' items: ',
 // 						self::getItemTree($player),
 					),
-						
+
 					'selection' => 'Selection',
 					array(
 						'enum' => 'To select items, words, places and spells, you can use the id from their respective status_commands; #inventory, #known_words, #known_places, #known_spells.',
@@ -600,13 +600,13 @@ final class Shadowhelp
 						'shortcuts' => 'Most often you can use IDs and shortcut names to reference things. If you use shortcuts in names please use at least 3 characters.',
 						'item_name' => 'Specify an item by name. You can use abbreviations, like lglo for TinfoilGloves, but an abbreviation has to be at least 3 characters in length.',
 					),
-					
+
 					'events' => 'Events',
 					array(
 						'meet' => 'When you meet people or NPC on streets, you are in talk mode. Use #say to talk to the party you met. You can also use #join, #fight, #give or any other command you can imagine.',
 						'encounter' => 'When you encounter an enemy party, you start to combat them. In combat you can do any cmd, and the default is to attack a random target, which locks this choice.',
 					),
-					
+
 					'teachers' => 'The teachers',
 					array(
 						'caesum' => 'Caesum is the founder of the \'School of Cryptography and applied Math\' in Seattle.',
@@ -625,7 +625,7 @@ final class Shadowhelp
 						'more_teachers' => 'Erik, MiB, Tsutomu, epoch_qwert, Mawekl, InfoMirmo, Caesum, Edge, Sphinx, TheBlackSheep, ChaosDreamer, quangtenemy, matrixman, wb7331, Z, and a lot more!',
 						'way_more_teachers' => 'TheHiveMind, Jinx, Garfield, jjk, dalfor, Jander, Kender, Inferno, digitalseraphim, spaceone!',
 					),
-					
+
 					'options' => 'Player and interface options',
 					array(
 						'help_option' => 'You can dis/enable this option to receive some basic help messages or not.',
@@ -637,7 +637,7 @@ final class Shadowhelp
 						'norefresh_option' => 'You can enable this option to suppress HP/MP refreshing messages.',
 						'noautolook_option' => 'You can enable this option to suppress auto look, and arrival / leave messages.',
 					),
-					
+
 					'glossary' => 'Some glossary of terms and keywords used',
 					array(
 						'decker' => "In the Shadowrun(tm) world, a decker is a hacker, who directly connects to computersystem using cyberdecks.",
@@ -648,7 +648,7 @@ final class Shadowhelp
 		);
 		return $back;
 	}
-	
+
 //	private static function getItemTree($player)
 //	{
 //		$back = array('all_items' => 'to be done');
@@ -660,7 +660,7 @@ final class Shadowhelp
 		$back = array();
 		$spells = SR_Spell::getSpells();
 		ksort($spells);
-		
+
 		foreach ($spells as $name => $spell)
 		{
 			$spell instanceof SR_Spell;
@@ -675,13 +675,13 @@ final class Shadowhelp
 		}
 		return $back;
 	}
-	
+
 	private static function getSpellHelpGuest(SR_Spell $spell)
 	{
 		return sprintf('%s %s. %s', $spell->displayType(), $spell->displayClass(), $spell->getHelp());
-		
+
 	}
-	
+
 	private static function getSpellHelp(SR_Spell $spell, SR_Player $player)
 	{
 		$maxlevel = $spell->getLevel($player);
@@ -693,25 +693,25 @@ final class Shadowhelp
 		$costs = substr($costs, 2);
 		return sprintf('%s %s. %s %s.', $spell->displayType(), $spell->displayClass(), $spell->getHelp(), $costs);
 	}
-	
+
 	###############
 	### Trigger ###
 	###############
 	private static function getHelpRec($topic, &$root, &$results)
 	{
 		$len = count($root);
-		
+
 		for ($i = 0; $i < $len; $i++)
 		{
 			$item1 = array_slice($root, $i, 1, true);
 			$key1 = key($item1);
 			$item1 = $item1[$key1];
-			
+
 			if (is_array($item1))
 			{
 				self::getHelpRec($topic, $item1, $results);
 			}
-			
+
 			elseif ( (strtolower($key1) === $topic) && ($item1 !== NULL) )
 			{
 				$item2 = '';
@@ -721,12 +721,12 @@ final class Shadowhelp
 					$key2 = key($item2);
 					$item2 = $item2[$key2];
 				}
-				
+
 				$results[] = array($item1, $item2);
 			}
 		}
 	}
-	
+
 	private static function collectKeysRec(&$root, &$keywords)
 	{
 		foreach ($root as $key => $value)
@@ -744,32 +744,32 @@ final class Shadowhelp
 			}
 		}
 	}
-	
+
 	public static function sort_strlen($a, $b)
 	{
 		return strlen($b) - strlen($a);
 	}
-	
+
 	public static function getHelp(SR_Player $player, $topic)
 	{
 		$bot = Shadowrap::instance($player);
-		
+
 		if (false !== ($quest = SR_Quest::getQuestWithoutCity($player, $topic)))
 		{
 			return $quest->getQuestDescription();
 		}
-		
+
 		if (false !== ($item = SR_Item::getItemCI($topic)))
 		{
 			return $item->getItemInfo($player);
 		}
-		
+
 		# Shortcuts
 		$topic = self::unshortcut($topic);
-		
+
 		# Build tree
 		$help = self::getAllHelp($player);
-		
+
 		# Collect results
 		$results = array();
 		self::getHelpRec($topic, $help, $results);
@@ -777,7 +777,7 @@ final class Shadowhelp
 		{
 			return 'This help topic is unknown.';
 		}
-		
+
 		# Display
 		$back = '';
 		$keywords = self::getHighlightKeywords();
@@ -789,16 +789,16 @@ final class Shadowhelp
 		}
 		return substr($back, 1);
 	}
-	
+
 	private static function getHighlightKeywords()
 	{
 		return array('example');
 	}
-	
+
 	private static function displayResult(Shadowrap $bot, array $two_items, array &$keywords)
 	{
 		list($text, $item) = $two_items;
-		
+
 		$keys = array();
 		if (is_array($item))
 		{
@@ -818,10 +818,10 @@ final class Shadowhelp
 		{
 			$text = preg_replace("/([^a-z0-9_])({$keyword})([^a-z0-9_])/i", "$1{$b}$2{$b}$3", $text);
 		}
-		
+
 		return $text;
 	}
-	
+
 	private static function helpRace($race)
 	{
 		$base = SR_Player::$RACE_BASE[$race];
@@ -831,23 +831,23 @@ final class Shadowhelp
 		foreach ($bonus as $k => $v) { $out[$k] = array(0, 0); }
 		foreach ($base as $k => $v) { $out[$k] = array($v, $v); }
 		foreach ($bonus as $k => $v) { $out[$k][1] += $v; }
-		
+
 		unset($out['height']);
 		unset($out['age']);
 		unset($out['bmi']);
-		
+
 		$erace = GDO::escape($race);
 		$pop = GDO::table('SR_Player')->selectVar('COUNT(*)', "sr4pl_race='$erace'");
-		
+
 		$back = sprintf(', Population(%d)', $pop);
 		foreach ($out as $k => $data)
 		{
 			$back .= sprintf(', %s: %s(%s)', $k, $data[0], $data[1]);
 		}
-		
+
 		return sprintf(' Stats: %s.', substr($back, 2));
 	}
-	
+
 	private static function getLocationTree()
 	{
 		$back = array();
@@ -859,7 +859,7 @@ final class Shadowhelp
 		}
 		return $back;
 	}
-	
+
 	private static function getLocationTreeB($cityname)
 	{
 		if (false === $city = Shadowrun4::getCity($cityname))
@@ -867,11 +867,11 @@ final class Shadowhelp
 			echo 'Unknown City in get location tree: '.$cityname.PHP_EOL;
 			return array();
 		}
-		
+
 		$player = Shadowrun4::getCurrentPlayer();
-		
+
 		$back = array();
-		
+
 		foreach ($city->getLocations() as $location)
 		{
 			$location instanceof SR_Location;

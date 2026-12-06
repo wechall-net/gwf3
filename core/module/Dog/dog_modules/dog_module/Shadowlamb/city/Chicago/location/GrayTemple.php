@@ -7,7 +7,7 @@ final class Chicago_GrayTemple extends SR_School
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
 	public function getHelpText(SR_Player $player) { return $this->lang($player, 'help'); }
-	
+
 	public function getStoreItems(SR_Player $player)
 	{
 		return array(
@@ -15,7 +15,7 @@ final class Chicago_GrayTemple extends SR_School
 			array('AlchemicPotion_of_teleport:2', 100.0, 4999.0),
 		);
 	}
-	
+
 	public function getFields(SR_Player $player)
 	{
 		$p = $player->getTemp(Seattle_Shamane::TEMP_PISSED, 0) * 250;
@@ -46,7 +46,7 @@ final class Chicago_GrayTemple extends SR_School
 // 			array('whirlwind', 9500+$p),
 		);
 	}
-	
+
 	public function onEnter(SR_Player $player)
 	{
 		parent::onEnter($player);
