@@ -29,14 +29,14 @@ final class Dog_News extends GDO
 
 	public static function getByTitle($feed_id, $title)
 	{
-		$feed_id = (int) $feed_id;
+		$feed_id = (int)$feed_id;
 		$title = self::escape($title);
 		return self::table(__CLASS__)->selectFirstObject('*', "ln_fid=$feed_id AND ln_title='$title'");
 	}
 
 	public static function getByURL($feed_id, $url)
 	{
-		$feed_id = (int) $feed_id;
+		$feed_id = (int)$feed_id;
 		$url = self::escape($url);
 		return self::table(__CLASS__)->selectFirstObject('*', "ln_fid=$feed_id AND ln_url='$url'");
 	}

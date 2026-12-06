@@ -3,7 +3,7 @@
 if (!isset($_GET['datestamp']) || !isset($_GET['limit'])) {
 	die('Error: Missing arg datestamp or limit.');
 }
-$limit = (int) $_GET['limit'];
+$limit = (int)$_GET['limit'];
 if ($limit > 10 || $limit < 1) {
 	die('Error: Limit has to be between 1 and 10.');
 }

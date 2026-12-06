@@ -36,8 +36,8 @@ final class GWF_VoteScoreRow extends GDO
 	 */
 	public static function getByUID($vsid, $uid)
 	{
-		$vsid = (int) $vsid;
-		$uid = (int) $uid;
+		$vsid = (int)$vsid;
+		$uid = (int)$uid;
 		return self::table(__CLASS__)->selectFirstObject('*', "vsr_vsid=$vsid AND vsr_uid=$uid");
 	}
 
@@ -48,7 +48,7 @@ final class GWF_VoteScoreRow extends GDO
 	 */
 	public static function getByIP($vsid, $ip)
 	{
-		$vsid = (int) $vsid;
+		$vsid = (int)$vsid;
 		$ip = self::escape($ip);
 		return self::table(__CLASS__)->selectFirstObject('*', "vsr_vsid=$vsid AND vsr_ip='$ip'");
 	}

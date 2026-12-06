@@ -18,7 +18,7 @@ final class GWF_ChatMsg extends GDO
 #			'chatmsg_options' => array(GDO::UINT, 0),
 		);
 	}
-	public function getID() { return (int) $this->getVar('chatmsg_id'); }
+	public function getID() { return (int)$this->getVar('chatmsg_id'); }
 	public function displayFrom() { return GWF_HTML::display($this->getVar('chatmsg_from')); }
 	public function displayTo() { return GWF_HTML::display($this->getVar('chatmsg_to')); }
 	public function displayMessage()

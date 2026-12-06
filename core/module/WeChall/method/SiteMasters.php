@@ -30,7 +30,7 @@ final class WeChall_SiteMasters extends GWF_Method
 		$nItems = $masters->countRows($conditions);
 		$ipp = $this->module->cfgItemsPerPage();
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
-		$page = (int) Common::clamp(intval(Common::getGet('page', 1)), 1, $nPages);
+		$page = (int)Common::clamp(intval(Common::getGet('page', 1)), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 		$by = Common::getGet('by', 'sitemas_date');
 		$dir = Common::getGet('dir', 'DESC');

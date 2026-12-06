@@ -62,8 +62,8 @@ final class WeChall_Challs extends GWF_Method
 		require_once GWF_CORE_PATH.'module/WeChall/WC_ChallSolved.php';
 		$challs = GDO::table('WC_Challenge');
 
-		$for_userid = (int) $for_userid;
-		$from_userid = (int) $from_userid;
+		$for_userid = (int)$for_userid;
+		$from_userid = (int)$from_userid;
 
 		$solved_bits = $for_userid > 0 ? WC_ChallSolved::getSolvedForUser($for_userid, true) : array();
 		if ((count($solved_bits) === 0) && (!$show_empty) && $from_userid === 0) {

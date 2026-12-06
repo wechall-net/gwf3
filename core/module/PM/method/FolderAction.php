@@ -27,7 +27,7 @@ final class PM_FolderAction extends GWF_Method
 	public function onDeleteFolder($folderid)
 	{
 		# Permission
-		$folderid = (int) $folderid;
+		$folderid = (int)$folderid;
 		if ( (false === ($folder = GWF_PMFolder::getByID($folderid)))
 			|| ($folder->getVar('pmf_uid') !== $this->user->getID()) )
 		{

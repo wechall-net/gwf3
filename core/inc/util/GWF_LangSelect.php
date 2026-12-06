@@ -64,7 +64,7 @@ final class GWF_LangSelect
 	public static function isValidLanguage($langid, $allow_zero=false, $bitmask=self::TYPE_ALL)
 	{
 		$min = $allow_zero === true ? -1 : 0;
-		if ($min >= ($langid = (int) $langid))
+		if ($min >= ($langid = (int)$langid))
 		{
 			return false;
 		}

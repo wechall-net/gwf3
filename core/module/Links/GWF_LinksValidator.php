@@ -8,7 +8,7 @@ final class GWF_LinksValidator
 
 	public static function validate_score(Module_Links $module, $arg)
 	{
-		$arg = (int) $arg;
+		$arg = (int)$arg;
 		return $arg >= 0 ? false : $module->lang('err_score');
 	}
 

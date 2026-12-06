@@ -79,7 +79,7 @@ final class GWF_Ban extends GDO
 	 */
 	public static function getUnread($userid)
 	{
-		$userid = (int) $userid;
+		$userid = (int)$userid;
 		$now = GWF_Time::getDate(GWF_Date::LEN_SECOND);
 		return self::table(__CLASS__)->selectObjects('*', "ban_uid=$userid AND ban_options&4=0 AND (ban_ends='' OR ban_ends>'$now') ", 'ban_date ASC');
 	}

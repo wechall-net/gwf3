@@ -13,7 +13,7 @@ final class GWF_LangMap extends GDO
 
 	public static function getPrimaryLangID($countryid)
 	{
-		if (0 === ($countryid = (int) $countryid))
+		if (0 === ($countryid = (int)$countryid))
 		{
 			return 0;
 		}
@@ -26,7 +26,7 @@ final class GWF_LangMap extends GDO
 
 	public static function getPrimaryCountryID($langid)
 	{
-		if (0 === ($langid = (int) $langid))
+		if (0 === ($langid = (int)$langid))
 		{
 			return 0;
 		}

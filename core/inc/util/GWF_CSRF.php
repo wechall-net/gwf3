@@ -147,7 +147,7 @@ final class GWF_CSRF
 				}
 				elseif ($id === $token)
 				{
-					$back = (string) $d[1];
+					$back = (string)$d[1];
 					unset($tokens[$id]);
 					unset($array[self::TOKEN_NAME]);
 					return $back;

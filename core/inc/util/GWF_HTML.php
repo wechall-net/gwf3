@@ -55,7 +55,7 @@ final class GWF_HTML
 	 */
 	public static function error($title, $messages, $log=true)
 	{
-		$messages = (array) $messages;
+		$messages = (array)$messages;
 
 		if (count($messages) === 0) return '';
 

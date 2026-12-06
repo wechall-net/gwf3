@@ -30,8 +30,8 @@ final class Dog_SlapHistory extends GDO
 
 	public static function maySlap($slapper_id, $target_id, $timeout)
 	{
-		$slapper_id = (int) $slapper_id;
-		$target_id = (int) $target_id;
+		$slapper_id = (int)$slapper_id;
+		$target_id = (int)$target_id;
 
 		# No row yet
 		if (false === ($row = self::table(__CLASS__)->selectFirstObject('*', "lsh_slapper=$slapper_id AND lsh_target=$target_id", 'lsh_date DESC')))
@@ -53,7 +53,7 @@ final class Dog_SlapHistory extends GDO
 	public static function maySlapMore($slapper_id, $timeout, $allowed)
 	{
 		echo "maySlapMore($slapper_id, $timeout, $allowed\n";
-		$slapper_id = (int) $slapper_id;
+		$slapper_id = (int)$slapper_id;
 		$timeout = GWF_Time::getDate(14, time()-$timeout);
 		echo "maySlapMore($slapper_id, $timeout, $allowed\n";
 

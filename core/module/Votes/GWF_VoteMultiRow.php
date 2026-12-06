@@ -33,7 +33,7 @@ final class GWF_VoteMultiRow extends GDO
 
 	public static function getVoteRowGuest($pollid, $ip)
 	{
-		$pollid = (int) $pollid;
+		$pollid = (int)$pollid;
 		$ip = self::escape($ip);
 		return self::table(__CLASS__)->selectFirstObject('*', "vmr_vmid=$pollid AND vmr_ip='$ip'");
 	}

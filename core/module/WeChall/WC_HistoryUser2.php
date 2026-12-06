@@ -105,15 +105,15 @@ final class WC_HistoryUser2 extends GDO implements GWF_RSSItem
 
 	public static function getFirstDate($userid, $siteid)
 	{
-		$userid = (int) $userid;
-		$siteid = (int) $siteid;
+		$userid = (int)$userid;
+		$siteid = (int)$siteid;
 		return self::table(__CLASS__)->selectVar('MIN(userhist_date)', "userhist_uid=$userid AND userhist_sid=$siteid");
 	}
 
 	public static function getMasterDate($userid, $siteid)
 	{
-		$userid = (int) $userid;
-		$siteid = (int) $siteid;
+		$userid = (int)$userid;
+		$siteid = (int)$siteid;
 		return self::table(__CLASS__)->selectVar('MIN(userhist_date)', "userhist_uid=$userid AND userhist_sid=$siteid AND userhist_percent>=10000");
 	}
 
@@ -125,8 +125,8 @@ final class WC_HistoryUser2 extends GDO implements GWF_RSSItem
 	 */
 	public static function getFirstRow($userid, $siteid)
 	{
-		$userid = (int) $userid;
-		$siteid = (int) $siteid;
+		$userid = (int)$userid;
+		$siteid = (int)$siteid;
 		return self::table(__CLASS__)->selectFirstObject('*', "userhist_uid=$userid AND userhist_sid=$siteid", "userhist_date ASC");
 	}
 }

@@ -219,7 +219,7 @@ final class Register_Form extends GWF_Method
 
 	public function validate_countryid(Module_Register $module, $arg)
 	{
-		$countryid = (int) $arg;
+		$countryid = (int)$arg;
 		if ($countryid !== 0)
 		{
 			if (GWF_Country::getByID($countryid) === false)

@@ -798,7 +798,7 @@ final class WC_Challenge extends GDO
 		{
 			$userid = GWF_Session::getUserID();
 		}
-		$userid = (int) $userid;
+		$userid = (int)$userid;
 
 		if ($userid === 0) {
 			echo WC_HTML::message('msg_correct_guest');

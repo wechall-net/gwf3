@@ -19,5 +19,5 @@ if (!is_numeric($message))
 	return;
 }
 
-$timestamp = (int) $message;
+$timestamp = (int)$message;
 $plugin->rply('conv', array($timestamp, GWF_Time::displayTimestamp($timestamp, Dog::getLangISO(), 'Invalid date')));

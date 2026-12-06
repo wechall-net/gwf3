@@ -100,7 +100,7 @@ final class News_Sign extends GWF_Method
 		}
 
 		$email = $form->getVar('email');
-		$type = (int) $form->getVar('type');
+		$type = (int)$form->getVar('type');
 		$langid = $form->getVar('langid');
 
 		$newsletter = new GWF_Newsletter(false);

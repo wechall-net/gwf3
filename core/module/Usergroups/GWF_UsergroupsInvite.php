@@ -78,8 +78,8 @@ final class GWF_UsergroupsInvite extends GDO
 
 	private static function getTypeRow($userid, $groupid, $type)
 	{
-		$userid = (int) $userid;
-		$groupid = (int) $groupid;
+		$userid = (int)$userid;
+		$groupid = (int)$groupid;
 		return self::table(__CLASS__)->selectFirstObject('*', "ugi_uid=$userid AND ugi_gid=$groupid AND ugi_type='$type'");
 	}
 

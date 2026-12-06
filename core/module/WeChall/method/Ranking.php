@@ -87,8 +87,8 @@ final class WeChall_Ranking extends GWF_Method
 	private function selectUsers($count, $from)
 	{
 		$db = gdo_db();
-		$count = (int) $count;
-		$from = (int) $from;
+		$count = (int)$count;
+		$from = (int)$from;
 		$regat = GDO::table('WC_RegAt')->getTableName();
 		$users = GDO::table('GWF_User')->getTableName();
 		$query = "SELECT user_id,user_name,user_level,SUM(regat_score) AS lts, COUNT(regat_score) AS nlinks, regat_langid,user_countryid FROM $regat AS B JOIN (SELECT user_id,user_name,user_level,user_countryid FROM $users WHERE user_options&0x10000000=0 ORDER BY user_level DESC, user_id ASC LIMIT $from, $count) AS C ON user_id=regat_uid GROUP by user_id,regat_langid ORDER BY user_level DESC, user_id ASC";

@@ -68,7 +68,7 @@ final class News_Add extends GWF_Method
 
 	public function validate_catid(Module_News $module, $catid)
 	{
-		$catid = (int) $catid;
+		$catid = (int)$catid;
 		if ($catid === 0) {
 			return false;
 		}

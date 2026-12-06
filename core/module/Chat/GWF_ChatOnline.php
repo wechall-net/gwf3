@@ -122,13 +122,13 @@ final class GWF_ChatOnline extends GDO
 
 	public static function getJoined($cut)
 	{
-		$cut = (int) $cut;
+		$cut = (int)$cut;
 		return self::table(__CLASS__)->selectAll('*', "chaton_timejoin>{$cut}");
 	}
 
 	public static function getKicked($cut)
 	{
-		$cut = (int) $cut;
+		$cut = (int)$cut;
 		return self::table(__CLASS__)->selectAll('*', "chaton_timeleft>{$cut}");
 	}
 }

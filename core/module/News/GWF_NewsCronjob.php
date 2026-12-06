@@ -36,7 +36,7 @@ final class GWF_NewsCronjob extends GWF_Cronjob
 	{
 		$ft = $item->getFirstTranslation();
 		$ts = $item->getTranslations();
-		$first_id = (int) $ft['newst_langid'];
+		$first_id = (int)$ft['newst_langid'];
 		$newsid = $item->getID();
 		$sender_mail = $module->cfgSender();
 		$micros = $module->cfgSleepMillis() * 1000;

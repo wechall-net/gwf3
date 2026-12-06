@@ -31,8 +31,8 @@ final class News_Edit extends GWF_Method
 			return $this->onQuickTranslate();
 		}
 
-		$newsid = (int) Common::getGet('newsid', '0');
-		$langid = (int) Common::getGet('langid', '0');
+		$newsid = (int)Common::getGet('newsid', '0');
+		$langid = (int)Common::getGet('langid', '0');
 		if (false === ($news = GWF_News::getNewsItem($newsid))) {
 			return $this->module->error('err_news');
 		}
@@ -111,7 +111,7 @@ final class News_Edit extends GWF_Method
 	public function validate_langid(GWF_Module $module, $arg)
 	{
 		return false;
-		$langid = (int) $arg;
+		$langid = (int)$arg;
 		return GWF_Language::isLangIDSupported($langid) ? false : $this->module->error('err_lang_src');
 	}
 
@@ -205,12 +205,12 @@ final class News_Edit extends GWF_Method
 	#################
 	private function onQuickTranslate()
 	{
-		$newsid = (int) Common::getPost('newsid', 0);
+		$newsid = (int)Common::getPost('newsid', 0);
 		if (false === ($news = GWF_News::getByID($newsid))) {
 			return $this->module->error('err_news');
 		}
 
-		$translateID = (int) Common::getPost('translate', 0);
+		$translateID = (int)Common::getPost('translate', 0);
 		if (false === ($lang = GWF_Language::getByID($translateID))) {
 			return $this->module->error('err_lang_dest');
 		}
@@ -400,7 +400,7 @@ final class News_Edit extends GWF_Method
 	 */
 	private function getNewsForumLang(GWF_Language $lang, $pid)
 	{
-		$pid = (int) $pid;
+		$pid = (int)$pid;
 		$title = $lang->escaped('lang_nativename');
 		// found old board
 		if (false !== ($board = GDO::table('GWF_ForumBoard')->selectFirst("board_pid=$pid AND board_title='$title'"))) {

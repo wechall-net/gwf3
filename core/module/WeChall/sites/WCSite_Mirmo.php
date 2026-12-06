@@ -17,10 +17,10 @@ class WCSite_Mirmo extends WC_Site
 		}
 
 		$rank = (int)$data[0];
-		$score = (int) $data[1];
+		$score = (int)$data[1];
 		$maxscore = (int)$data[2];
-		$users = (int) $data[3];
-		$challs = (int) $data[4];
+		$users = (int)$data[3];
+		$challs = (int)$data[4];
 
 		if ($score > $maxscore || $score < 0 || $maxscore == 0 || $users == 0) {
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));

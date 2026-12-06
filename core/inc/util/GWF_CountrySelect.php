@@ -55,7 +55,7 @@ final class GWF_CountrySelect
 	public static function isValidCountry($cid, $allow_zero=false)
 	{
 		$min = $allow_zero === true ? -1 : 0;
-		if ($min >= ($cid = (int) $cid))
+		if ($min >= ($cid = (int)$cid))
 		{
 			return false;
 		}

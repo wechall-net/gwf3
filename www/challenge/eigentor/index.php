@@ -12,7 +12,7 @@ $chall->showHeader();
 
 if (isset($_POST['answer']))
 {
-    $answer = (string) $_POST['answer'];
+    $answer = (string)$_POST['answer'];
     $url = "https://es-land.net/torchallenge;trytoken.json?token=".$answer;
     $result = GWF_HTTP::getFromURL($url);
     $response = json_decode($result, true);

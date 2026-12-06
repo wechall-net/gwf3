@@ -128,7 +128,7 @@ abstract class TGC_Spell
 	#################
 	private function failedOfDifficulty()
 	{
-		$minPower = (int) Common::Clamp($this->getMinPower(), 1);
+		$minPower = (int)Common::Clamp($this->getMinPower(), 1);
 		$minPower = 20 * $this->level + $minPower;
 		echo "LEVEL: $this->level\n";
 		echo "POWER: $this->power\n";

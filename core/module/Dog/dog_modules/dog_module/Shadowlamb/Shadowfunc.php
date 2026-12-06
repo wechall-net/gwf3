@@ -274,7 +274,7 @@ final class Shadowfunc
 		$p = pow(10, $precision);
 		$min *= $p;
 		$max *= $p;
-		$back = round(rand((int) $min, (int) $max) / $p, $precision);
+		$back = round(rand((int)$min, (int)$max) / $p, $precision);
 // 		echo "diceFloat($min, $max) = $back\n";
 		return $back;
 	}
@@ -304,7 +304,7 @@ final class Shadowfunc
 	{
 		$defense = Common::clamp($defense, 1);
 		$dicesB = $dices / $defense;
-		$hits = rand(0, (int) $dicesB);
+		$hits = rand(0, (int)$dicesB);
 		printf("Shadowfunc::dicePoolB(dices=%s, defense=%s) === %s hits\n", $dices, $defense, $hits);
 		return $hits;
 	}
@@ -1488,14 +1488,14 @@ final class Shadowfunc
 		if (count($args) === 2)
 		{
 			$pattern = $args[0];
-			$page = (int) $args[1];
+			$page = (int)$args[1];
 		}
 		elseif (count($args) === 1)
 		{
 			if (Common::isNumeric($args[0]))
 			{
 				$pattern = NULL;
-				$page = (int) $args[0];
+				$page = (int)$args[0];
 			}
 			else
 			{
@@ -1526,7 +1526,7 @@ final class Shadowfunc
 			}
 		}
 
-		$num_pages = (int) (($num_items+$ipp-1)/$ipp);
+		$num_pages = (int)(($num_items+$ipp-1)/$ipp);
 
 		# Display page
 		if (count($items) === 0)

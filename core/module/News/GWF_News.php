@@ -134,7 +134,7 @@ final class GWF_News extends GDO
 
 	public static function getNews($amount, $catid=0, $page=1, $orderby='news_date DESC', $hidden=true)
 	{
-		$catid = (int) $catid;
+		$catid = (int)$catid;
 		$catid = GWF_Category::categoryExists($catid) ? $catid : 0;
 		$catQuery = $catid === 0 ? '1' : "news_catid='$catid'";
 		$hiddenQuery = $hidden === true ? '1' : 'news_options&1=0';

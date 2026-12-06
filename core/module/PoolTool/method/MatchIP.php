@@ -53,7 +53,7 @@ final class PoolTool_MatchIP extends GWF_Method
 
 	private function getHourSelect($name)
 	{
-		$selected = (int) Common::getPost($name, 0);
+		$selected = (int)Common::getPost($name, 0);
 		$data = array();
 		for ($i = 0; $i < 24; $i++)
 		{
@@ -120,7 +120,7 @@ final class PoolTool_MatchIP extends GWF_Method
 	public function validate_ips(Module_PoolTool $m, $arg) { return false; }
 	public function validate_hour_a(Module_PoolTool $m, $arg)
 	{
-		$_POST['hour_a'] = $arg = (int) $arg;
+		$_POST['hour_a'] = $arg = (int)$arg;
 		if ($arg < 0 || $arg > 23) {
 			return $m->lang('err_hour_a');
 		}
@@ -129,7 +129,7 @@ final class PoolTool_MatchIP extends GWF_Method
 
 	public function validate_hour_b(Module_PoolTool $m, $arg)
 	{
-		$_POST['hour_b'] = $arg = (int) $arg;
+		$_POST['hour_b'] = $arg = (int)$arg;
 		if ($arg < 0 || $arg > 23) {
 			return $m->lang('err_hour_b');
 		}

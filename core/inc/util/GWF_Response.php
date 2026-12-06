@@ -342,7 +342,7 @@ final class GWF_Response
 	public function addContent($content) {$this->content .= $content; }
 	public function addHeader($header)
 	{
-		foreach ((array) $header as $head)
+		foreach ((array)$header as $head)
 		{
 			$this->header[] = $head;
 		}
