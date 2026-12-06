@@ -23,7 +23,6 @@ if (isset($_POST['answer']))
 	$_POST['answer'] = '';
 }
 
-
 echo GWF_Box::box($chall->lang('info', [$signs]), $chall->lang('title'));
 
 formSolutionbox($chall);

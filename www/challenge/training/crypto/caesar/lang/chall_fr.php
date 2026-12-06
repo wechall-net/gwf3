@@ -1,7 +1,6 @@
 <?php
 # (thx SN4K37)
 $lang = array(
-
 	'title' => 'Crypto - Caesar I',
 	'info' =>
 		'Comme sur la plupart des sites de challenges, il y a des challenges de crypto pour débutant, et souvent  vous démarrez avec le bon vieux <a href="http://en.wikipedia.org/wiki/Caesar_cipher">cryptage caesar</a>.<br/>'.

@@ -147,5 +147,4 @@ final class GWF_AccountAccess extends GDO
 			$mail->sendToUser($user);
 		}
 	}
-
 }

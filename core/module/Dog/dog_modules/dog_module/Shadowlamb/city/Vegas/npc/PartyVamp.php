@@ -47,6 +47,5 @@ final class Vegas_PartyVamp extends SR_NPC
 // 	{
 // 		return array();
 // 	}
-
 }
 ?>

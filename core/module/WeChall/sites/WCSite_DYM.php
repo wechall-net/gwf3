@@ -22,6 +22,5 @@ class WCSite_DYM extends WC_Site
 
 		return array($score, $rank, -1, $maxscore, $users, $challs);
 	}
-
 }
 ?>

@@ -132,7 +132,6 @@ final class Quest_Delaware_Seraphim1 extends SR_Quest
 						$player->setTemp($key, 1);
 						return $npc->reply($this->lang('doc_haha_ok'));
 // 						return $npc->reply("Haha ok :)");
-
 				}
 
 			case 'hand':

@@ -29,8 +29,6 @@ if ('christmas' === Common::getGetString('highlight'))
 	echo GWF_Box::box(GWF_Message::display($msg));
 }
 
-
-
 # __This is the challenge:
 if (isset($_POST['username']))
 {
@@ -44,8 +42,6 @@ echo sprintf('<div><input type="submit" name="deadcode" value="Submit" /></div>'
 echo sprintf('</form>').PHP_EOL;
 echo '</div>'.PHP_EOL;
 # __End of challenge
-
-
 
 # Print Challenge Footer
 echo $chall->copyrightFooter();

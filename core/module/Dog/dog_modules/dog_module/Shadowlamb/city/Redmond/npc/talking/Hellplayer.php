@@ -119,6 +119,6 @@ final class Redmond_Hellplayer extends SR_TalkingNPC
 				}
 				break;
 		}
-	}	
+	}
 }
 ?>

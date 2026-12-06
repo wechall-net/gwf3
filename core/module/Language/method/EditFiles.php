@@ -45,7 +45,6 @@ final class Language_EditFiles extends GWF_Method
 		return array($fullpath, $this->isBranched($fullpath), GWF_LangFile::getByPath($fullpath, true), $iso, basename($fullpath));
 	}
 
-
 	private function gatherFilesRec($path)
 	{
 		if (false === ($dir = dir($path)))

@@ -126,7 +126,6 @@ abstract class SR_Equipment extends SR_Usable
 		return true;
 	}
 
-
 	public function onItemUse(SR_Player $player, array $args)
 	{
 		$player->msg('1155');

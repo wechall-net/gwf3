@@ -45,7 +45,6 @@ final class SR_AIView implements ArrayAccess
 
 	public function offsetGet(mixed $offset): mixed
 	{
-
 		return $this->vars[$offset];
 	}
 

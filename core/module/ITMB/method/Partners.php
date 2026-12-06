@@ -22,6 +22,4 @@ final class ITMB_Partners extends GWF_Method
 		$tVars = array();
 		return $this->module->templatePHP('partners.php', $tVars);
 	}
-
-
 }

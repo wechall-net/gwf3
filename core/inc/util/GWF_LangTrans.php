@@ -9,7 +9,6 @@ final class GWF_LangTrans
 	private $trans = array();
 	public static function getBrowserISO() { return GWF_Language::getCurrentISO(); }
 
-
 	/**
 	 * Construct a langfile for a basepath.
 	 * @param string $path
@@ -19,7 +18,6 @@ final class GWF_LangTrans
 		$this->base_path = $path;
 		$this->loadLanguage(self::getBrowserISO());
 	}
-
 
 	/**
 	 * Get the whole lang file for an iso and basefile.
@@ -32,7 +30,6 @@ final class GWF_LangTrans
 		$this->loadLanguage($iso);
 		return isset($this->trans[$iso]) ? $this->trans[$iso] : false;
 	}
-
 
 	/**
 	 * Translate an item for the browser ISO.
@@ -67,7 +64,6 @@ final class GWF_LangTrans
 			: $back.'['.$key.']' . ( is_array($args) ? '('.htmlspecialchars(implode(',', $args)).')' : '' );
 	}
 
-
 	/**
 	 * Get the translation for a user.
 	 * A user can have two languages set, and there is browser lang as third fallback;
@@ -96,7 +92,6 @@ final class GWF_LangTrans
 		return $this->translate(self::getBrowserISO(), $key, $args);
 	}
 
-
 	/**
 	 * Get the translation for an ISO Language.
 	 * @param string $iso
@@ -112,7 +107,6 @@ final class GWF_LangTrans
 		}
 		return $this->translate($iso, $key, $args);
 	}
-
 
 	/**
 	 * Get the translation for the admin language.
@@ -130,8 +124,6 @@ final class GWF_LangTrans
 		return $this->translate(GWF_LANG_ADMIN, $key, $args);
 	}
 
-
-
 	/**
 	 * Translate an item.
 	 * @param string $iso
@@ -147,7 +139,6 @@ final class GWF_LangTrans
 		}
 		return $this->replaceArgs($this->trans[$iso][$key], $args);
 	}
-
 
 	/**
 	 * Replace the item with values.
@@ -165,7 +156,6 @@ final class GWF_LangTrans
             return htmlspecialchars($key).(is_array($args) ? ': '.GWF_Array::implode(',', $args) : '');
         }
 	}
-
 
 	/**
 	 * Load a language for this basefile by ISO.

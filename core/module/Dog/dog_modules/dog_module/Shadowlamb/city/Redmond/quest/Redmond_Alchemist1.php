@@ -63,7 +63,7 @@ final class Quest_Redmond_Alchemist1 extends SR_Quest
 				return $npc->reply($this->lang('funny'));
 
 			default:
-				return false;				
+				return false;
 		}
 	}
 }

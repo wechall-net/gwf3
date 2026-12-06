@@ -15,7 +15,6 @@ final class PM_AutoFolder extends GWF_Method
 		if (false !== ($pmid = Common::getGet('pmid'))) {
 			return $this->autoFolder($pmid);
 		}
-
 	}
 
 	public function autoFolder($pmid)

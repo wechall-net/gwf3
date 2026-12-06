@@ -59,7 +59,6 @@ final class GWF_InstallWizard
 		$back .= self::wizard_0_row('14', self::wizard_test_security1());
 		$back .= '</table>'.PHP_EOL;
 
-
 		$back .= '<div class="gwfinstallbtns">'.PHP_EOL;
 		if (defined('GWF_WIZARD_COULD_WRITE_CFG_FILE'))
 		{
@@ -92,7 +91,7 @@ final class GWF_InstallWizard
 	}
 	public static function wizard_bool($bool)
 	{
-		return $bool ? '<b class="gwfinstallyes">'.self::$gwfil->lang('yes').'</b>' : '<b class="gwfinstallno">'.self::$gwfil->lang('no').'</b>'; 
+		return $bool ? '<b class="gwfinstallyes">'.self::$gwfil->lang('yes').'</b>' : '<b class="gwfinstallno">'.self::$gwfil->lang('no').'</b>';
 	}
 
 	public static function wizard_test_func($func, $required=true)
@@ -427,7 +426,6 @@ final class GWF_InstallWizard
 		$back .= '</pre>';
 		$back .= self::wizard_btn('6');
 		return $back;
-
 	}
 
 	/**

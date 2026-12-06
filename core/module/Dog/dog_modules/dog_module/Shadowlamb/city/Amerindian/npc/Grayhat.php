@@ -39,7 +39,7 @@ final class Amerindian_Grayhat extends SR_NPC
 			'firebolt' => 4,
 			'magicarp' => 2,
 			'blow' => 2,
-		); 
+		);
 	}
 }
 ?>

@@ -62,6 +62,5 @@ final class GWF_ServerInfo
 				$_SERVER[$key] = $val;
 			}
 		}
-
 	}
 }

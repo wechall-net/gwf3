@@ -25,7 +25,6 @@ En additionnant ceux-ci pour une durée de 3 minutes, on obtient que 9 messages 
 Notes à propos de la conversion d\'unités : 0xfffbadc0ded est la représentation hexadécimale qui se convertie en base 10 en 17\'591\'026\'060\'781 (C\'est environ 20 billion de minutes).<br/>
 Veuillez soumettre votre solution dans le système décimale (base 10).
 ',
-
 );
 
 ?>

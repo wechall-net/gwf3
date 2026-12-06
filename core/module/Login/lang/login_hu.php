@@ -1,7 +1,6 @@
 <?php
 /** BY Z **/
 $lang = array(
-
 	'pt_login' => 'Belépés '.GWF_SITENAME,
 	'title_login' => 'Belépés',
 

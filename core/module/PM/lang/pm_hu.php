@@ -65,7 +65,6 @@ $lang = array(
 	'msg_auto_folder_moved' => ' %s üzenet lett áthelyezve a(z) %s mappába. A privát üzenetek olvasottként lettek megjelölve.',
 	'msg_auto_folder_done' => 'Automatikus mappák kész.',
 
-
 	# Titles
 	'ft_create' => '%s részére új privát üzenet írása',
 	'ft_preview' => 'Előnézet',

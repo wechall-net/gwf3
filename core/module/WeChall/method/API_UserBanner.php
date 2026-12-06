@@ -30,7 +30,6 @@ final class WeChall_API_UserBanner extends GWF_Method
 	# ?Where am i in top ten
 	# ?Where am i master masters
 
-
 	public function getHTAccess()
 	{
 		return
@@ -120,10 +119,8 @@ final class WeChall_API_UserBanner extends GWF_Method
 		$h = imagesy($logo2);
 // 		die(sprintf("SiZE: %d x %d\n", $w, $h));
 
-
 		$this->box_logo->w = $w;
 		$this->box_logo->h = $h;
-
 
 		if ($pos === 2)
 		{
@@ -169,7 +166,6 @@ final class WeChall_API_UserBanner extends GWF_Method
 		$this->box_avatar->w = $w;
 		$this->box_avatar->h = $h;
 
-
 		if ($pos === 2)
 		{
 			$this->box_avatar->x = $this->box_stats->getX2() + 1 - $w;
@@ -189,12 +185,10 @@ final class WeChall_API_UserBanner extends GWF_Method
 
 		$this->box_stats->w -= $w;
 		return true;
-
 	}
 
 	private function copySites($image)
 	{
-
 	}
 
 	private function parsePos(&$format, &$i)
@@ -235,7 +229,6 @@ final class WeChall_API_UserBanner extends GWF_Method
 			echo GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 			return false;
 		}
-
 
 		# Colors
 		$bg = GWF_GDColor::fromHTML($image, $bg);

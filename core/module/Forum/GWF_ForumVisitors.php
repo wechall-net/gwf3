@@ -47,7 +47,6 @@ final class GWF_ForumVisitors extends GDO
 
 		return true;
 	}
-
 }
 
 ?>

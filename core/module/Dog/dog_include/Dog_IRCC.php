@@ -92,7 +92,7 @@ final class Dog_IRCC implements Dog_IRC
 	}
 
 	public function receive()
-	{		
+	{
 		if (feof($this->socket))
 		{
 			$this->hard_disconnect();

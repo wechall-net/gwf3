@@ -184,7 +184,7 @@ final class DOGMOD_Warfare extends Dog_Module
 					return "Autoprobe was already disabled.";
 				}
 			default:
-				return "Wrong option for autoprobe command."; 
+				return "Wrong option for autoprobe command.";
 		}
 	}
 

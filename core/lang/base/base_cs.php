@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	'ERR_DATABASE' => 'Chyba databáze v souboru %s řádka %s.',
 	'ERR_FILE_NOT_FOUND' => 'Soubor nenalezen: %s',
 	'ERR_MODULE_DISABLED' => 'Modul %s není aktivován.',
@@ -111,7 +110,6 @@ $lang = array(
 		array('Neděle','Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota'),
 		array(4=>'Y', 6=>'M Y', 8=>'D, M j, Y', 10=>'M d, Y - H:00', 12=>'M d, Y - H:i', 14=>'M d, Y - H:i:s'),
 	),
-
 
 	# GWF_Form
 	'th_captcha1' => '<a href="http://en.wikipedia.org/wiki/Captcha">Captcha</a>', #<br/>Click the image to reload',

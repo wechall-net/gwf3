@@ -222,7 +222,6 @@ function wcProfileUsergroup(GWF_User $user, $is_logged_in)
 		return '';
 	}
 
-
 	if (false === ($mod_ug = GWF_Module::loadModuleDB('Usergroups'))) {
 		return '';
 	}
@@ -239,7 +238,6 @@ function wcProfileUsergroup(GWF_User $user, $is_logged_in)
 				echo sprintf('<h3>%s</h3>', WC_HTML::lang('pi_ug_register', array(GWF_WEB_ROOT.'register')));
 			}
 		} else {
-
 		}
 	}
 	return '';

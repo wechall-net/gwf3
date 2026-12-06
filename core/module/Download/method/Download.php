@@ -83,7 +83,6 @@ final class Download_Download extends GWF_Method
 		die(0);
 	}
 
-
 	private function templatePay(GWF_Download $dl)
 	{
 		if (false === ($mod_pay = GWF_Module::getModule('Payment'))) {
@@ -125,7 +124,6 @@ final class Download_Download extends GWF_Method
 
 		return Module_Payment::displayOrder2S($this->module, $dl, $user, $paysite);
 	}
-
 
 	private $dl = false;
 	private $user = false;

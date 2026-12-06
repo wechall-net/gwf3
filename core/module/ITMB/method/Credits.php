@@ -22,6 +22,4 @@ final class ITMB_Credits extends GWF_Method
 		$tVars = array();
 		return $this->module->templatePHP('credits.php', $tVars);
 	}
-
-
 }

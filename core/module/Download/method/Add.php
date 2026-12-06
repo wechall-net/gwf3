@@ -158,7 +158,6 @@ final class Download_Add extends GWF_Method
 			return $this->module->message('msg_uploaded_mod');
 		}
 
-
 		return $this->module->message('msg_uploaded');
 	}
 

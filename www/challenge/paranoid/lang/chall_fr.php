@@ -11,6 +11,5 @@ $lang = array(
 		'<b>U</b>n petit challenge qui me sert à tester le framework de mon site we<i>b</i>.<br/>'.PHP_EOL.
 		'<b>X</b>(l\'école polytechnique), va sûrement m\'ouvrir ses portes avec ce challen<i>ge</i>. J\'espère que vous l\'aimerez.<br/>'.PHP_EOL.
 		'<!-- Translation by grimm :) -->'.PHP_EOL,
-
 );
 ?>

@@ -23,7 +23,6 @@ final class News_Show extends GWF_Method
 			# Show by cat and page
 			'RewriteRule ^news/[a-z]{2}/([0-9]+)/[^/]+/page-([0-9]+)/?$ index.php?mo=News&me=Show&catid=$1&page=$2'.PHP_EOL.
 
-
 			# Comments
 //			'RewriteRule ^news/comment/(\\d+) index.php?mo='.PHP_EOL.
 			'';
@@ -119,7 +118,6 @@ final class News_Show extends GWF_Method
 			'href_add' => $this->module->hrefAddNews(),
 //			'with_forum' => ( ($mod_forum !== false) && ($this->module->cfgNewsInForum()) ),
 //			'href_comments_more' => GWF_WEB_RO
-
 		);
 		return $this->module->templatePHP('show.php', $tVars);
 	}

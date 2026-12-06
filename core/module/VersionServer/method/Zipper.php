@@ -148,7 +148,6 @@ final class VersionServer_Zipper extends GWF_Method
 			return $this->module->error('err_zip', array(__FILE__, __LINE__));
 		}
 
-
 		# ZIP STUFF
 		# Core
 		if (false === ($this->zipDir($archive, 'core/inc'))) {
@@ -175,7 +174,6 @@ final class VersionServer_Zipper extends GWF_Method
 //		if (false === ($this->zipDir($archive, 'smarty_lib'))) {
 //			return $this->module->error('err_zip', array(__FILE__, __LINE__));
 //		}
-
 
 		# JS
 		if (false === ($this->zipDir($archive, 'www/js')))
@@ -301,7 +299,6 @@ final class VersionServer_Zipper extends GWF_Method
 			if (Common::isFile($index)) {
 				$archive->addFile($index);
 			}
-
 		}
 		return true;
 	}
@@ -318,8 +315,6 @@ final class VersionServer_Zipper extends GWF_Method
 				echo GWF_HTML::err('ERR_FILE_NOT_FOUND', array( GWF_HTML::display($file)));
 				return false;
 			}
-
-
 
 			if (false === $archive->addFile($file))
 			{
@@ -363,7 +358,6 @@ final class VersionServer_Zipper extends GWF_Method
 
 			$fullpath = sprintf('%s/%s', $path, $entry);
 
-
 			if (is_dir($fullpath))
 			{
 				# ignore some designs...
@@ -387,7 +381,6 @@ final class VersionServer_Zipper extends GWF_Method
 			}
 
 			else if ($this->isFileWanted($entry)) { # Add a file.
-
 				if (false === $archive->addFile($fullpath)) {
 					GWF_Log::logCritical('Can not add file: '.$fullpath);
 					$dir->close();

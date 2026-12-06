@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 		'title' => 'Crypto - Cesare I',
 		'info' =>
 		'Come su tutti i siti di sfide, ci sono dei crittogrammi per principianti e, spesso, il buon vecchio <a href="http://it.wikipedia.org/wiki/Cifrario_di_Cesare">cifrario di Cesare</a> compare nelle prime sfide.<br/>'.

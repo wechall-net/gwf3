@@ -57,7 +57,6 @@ display_the_form($chall, $form);
 echo $chall->copyrightFooter();
 require_once('challenge/html_foot.php');
 
-
 # Owning it ... priceless
 
 ############################
@@ -76,7 +75,6 @@ function the_preg_match(WC_Challenge $chall, $text)
 		echo GWF_HTML::message($chall->lang('title'), $chall->lang('lovely'));
 		return true;
 	}
-
 }
 
 /**
@@ -85,7 +83,7 @@ function the_preg_match(WC_Challenge $chall, $text)
  */
 function the_strpos(WC_Challenge $chall, $text)
 {
-	return strpos($text, 'badmethod') !== false && strpos($text, 'evilfunction') !== false; 
+	return strpos($text, 'badmethod') !== false && strpos($text, 'evilfunction') !== false;
 }
 
 /*

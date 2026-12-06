@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	# Default GB Name
 	'default_title' => GWF_SITENAME.' Vendégkönyv',
 	'default_descr' => 'A(z) '.GWF_SITENAME.' Vendégkönyve',

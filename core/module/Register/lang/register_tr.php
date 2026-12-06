@@ -15,7 +15,6 @@ $lang = array (
 
 'btn_register' => 'Kayıt',
 
-
 'err_register' => 'bir hata kayıt işlemi sırasında oluştu.',
 'err_name_invalid' => 'Seçili kullanıcı adı geçersiz.',
 'err_name_taken' => 'kullanıcı adı önceden alınmış.',

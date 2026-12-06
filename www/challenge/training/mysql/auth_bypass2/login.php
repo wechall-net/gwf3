@@ -46,7 +46,6 @@ function auth2_onLogin(WC_Challenge $chall, $username, $password)
 		return false;
 	}
 
-
 	#############################
 	### This is the new check ###
 	if ($result['password'] !== $password) {
@@ -54,7 +53,6 @@ function auth2_onLogin(WC_Challenge $chall, $username, $password)
 		return false;
 	} #  End of the new code  ###
 	#############################
-
 
 	echo GWF_HTML::message('Auth2', $chall->lang('msg_welcome_back', array(htmlspecialchars($result['username']))), false);
 

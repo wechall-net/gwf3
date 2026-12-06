@@ -23,6 +23,5 @@ To solve this challenge, you have to create this forum.html, publish it anywhere
 Good luck :)<br/>',
 
 'thanks' => 'Many Thanks to %1$s and %2$s for their effort in BetaTesting.',
-
 );
 ?>

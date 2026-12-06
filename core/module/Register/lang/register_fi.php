@@ -15,7 +15,6 @@ $lang = array(
 
 	'btn_register' => 'Rekisteröidy',
 
-
 	'err_register' => 'Rekisteröintiprosessin aikana tapahtui virhe.',
 	'err_name_invalid' => 'Valitsemasi käyttäjänimi on virheellinen.',
 	'err_name_taken' => 'Käyttäjänimi on jo käytössä.',

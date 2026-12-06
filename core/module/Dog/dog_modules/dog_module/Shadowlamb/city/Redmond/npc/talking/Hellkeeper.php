@@ -43,6 +43,6 @@ final class Redmond_Hellkeeper extends SR_TalkingNPC
 // 				return $this->reply('Hello chummer, '.Shadowfunc::randomListItem($msg));
 		}
 		return false;
-	}	
+	}
 }
 ?>

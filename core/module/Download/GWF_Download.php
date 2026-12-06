@@ -202,7 +202,6 @@ final class GWF_Download extends GDO implements GWF_Orderable #implements GDO_Se
 		return GWF_WEB_ROOT.'download/'.$this->getVar('dl_id').'/'.$this->urlencodeSEO('dl_filename').'/'.$token;
 	}
 
-
 	#################
 	### GWF_Order ###
 	#################
@@ -260,7 +259,6 @@ final class GWF_Download extends GDO implements GWF_Orderable #implements GDO_Se
 
 		return true;
 	}
-
 }
 
 ?>

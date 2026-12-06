@@ -101,7 +101,6 @@ abstract class Dog_Worker
 			return self::err('ERR_GENERAL', array(__FILE__, __LINE__));
 		}
 
-
 		fclose($pipes[0]);
 
 		$read_output = $read_error = false;

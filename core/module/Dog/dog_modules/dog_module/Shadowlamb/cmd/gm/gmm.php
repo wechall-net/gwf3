@@ -17,7 +17,7 @@ final class Shadowcmd_gmm extends Shadowcmd
 
 	public static function sendGlobalMessage($message)
 	{
-		return Shadowshout::sendGlobalMessage($message);		
+		return Shadowshout::sendGlobalMessage($message);
 	}
 }
 ?>

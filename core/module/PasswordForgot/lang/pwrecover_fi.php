@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	'msg_sent_mail' => 'Olemme lähettäneet sähköpostiviestin osoitteeseen %s. Ole hyvä ja seuraa viestin ohjeita.',
 	'err_not_found' => 'Käyttäjää ei löytynyt. Ole hyvä ja anna joko sähköpostiosoitteesi tai käyttäjänimesi.',
 	'err_not_same_user' => 'Käyttäjää ei löytynyt. Ole hyvä ja anna joko sähköpostiosoitteesi tai käyttäjänimesi.', # same message! no spoiled connection from uname=>email

@@ -8,6 +8,5 @@ $lang = array(
 		'Your unique solution which is bound to your session is in there too.<br/>'.PHP_EOL.
 		'<br/>'.PHP_EOL.
 		'Enjoy!'.PHP_EOL,
-
 );
 ?>

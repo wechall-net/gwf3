@@ -154,6 +154,5 @@ final class SR_Bounty extends GDO
 		$killer->msg('5034', array(Shadowfunc::displayNuyen($sum)));
 // 		$killer->message(sprintf("You collected a {$b}bounty{$b}: %s.", Shadowfunc::displayNuyen($sum)));
 	}
-
 }
 ?>

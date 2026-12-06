@@ -15,7 +15,6 @@ $lang = array(
 
 	'btn_register' => 'Regisztrálás',
 
-
 	'err_register' => 'Hiba történt a regisztrálási folyamat közben.',
 	'err_name_invalid' => 'Ez a felhasználói név érvénytelen.',
 	'err_name_taken' => 'Ez a felhasználói név már foglalt.',
@@ -76,7 +75,6 @@ $lang = array(
 	'tt_email' => 'Érvényes e-mail cím szükséges a regisztrációhoz.',
 
 	'info_no_cookie' => 'A böngésződ vagy nem támogatja a sütiket, nincs engedélyezve a(z) '.GWF_SITENAME.' oldal számára, pedig a sütik nélkül nem tudod használni az oldalt.',
-
 
 	# v2.01 (fixes)
 	'msg_mail_sent' => 'Egy E-mailt küldtünk neked, amiben benne van, hogyan tudod aktiválni a fiókodat.',

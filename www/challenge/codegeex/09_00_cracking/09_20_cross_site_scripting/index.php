@@ -31,7 +31,6 @@ if ($cgx->hasVideo())
 
 require "mask1.code";
 
-
 	formSolutionbox($chall);
 
 echo $cgx->getDraftBox();

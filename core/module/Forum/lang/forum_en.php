@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	# Errors
 	'err_board' => 'The board is unknown, or you have no permission to access it.',
 	'err_thread' => 'The thread is unknown, or you have no permission to access it.',
@@ -336,7 +335,6 @@ $lang = array(
 	'btn_fix_counters' => 'Fix Counters',
 	'cfg_guest_captcha' => 'Guest Captcha?',
 	'cfg_gwf2_rewrites' => 'Use old gwf2 forum rewrite rules',
-
 );
 
 ?>

@@ -89,7 +89,6 @@ final class WeChall_ChallVotes extends GWF_Method
 			return $error;
 		}
 
-
 		if (false !== ($vs = $chall->getVotesDif())) {
 			$vs->onUserVoteSafe($_POST['dif'], $userid);
 		}
@@ -110,7 +109,6 @@ final class WeChall_ChallVotes extends GWF_Method
 
 		return $this->module->message('msg_chall_voted');
 	}
-
 }
 
 ?>

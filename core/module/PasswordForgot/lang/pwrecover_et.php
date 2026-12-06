@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	'msg_sent_mail' => 'Me saatsime emaili %s. Palun järgi sealseid instruktsioone.',
 	'err_not_found' => 'Kasutajat ei leitud. Palun kinnita oma kasutajanimi või email.',
 	'err_not_same_user' => 'Kasutajat ei leitud. Palun kinnita oma kasutajanimi või email .', # same message! no spoiled connection from uname=>email

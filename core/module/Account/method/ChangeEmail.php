@@ -72,7 +72,7 @@ final class Account_ChangeEmail extends GWF_Method
 			'token' => array(GWF_Form::HIDDEN, $ac->getVar('token')),
 			'userid' => array(GWF_Form::HIDDEN, $ac->getVar('userid')),
 		);
-		return new GWF_Form('GWF_User', $data);	
+		return new GWF_Form('GWF_User', $data);
 	}
 
 	private function templateChangeMailB(GWF_AccountChange $ac)

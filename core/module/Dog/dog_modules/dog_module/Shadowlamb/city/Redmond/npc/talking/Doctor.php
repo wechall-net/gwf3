@@ -26,7 +26,6 @@ final class Redmond_Doctor extends SR_TalkingNPC
 // 				$this->reply("Hello chummer, need some {$b}heal{$b} or {$b}cyberware{$b}?");
 				$player->giveKnowledge('words', 'Cyberware','Yes','No');
 				break;
-
 		}
 	}
 }

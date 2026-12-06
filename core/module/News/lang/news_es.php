@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	# Messages
 	'msg_news_added' => 'El componente Noticias ha sido añadido correctamente.',
 
@@ -95,7 +94,6 @@ $lang = array(
 
 	# RSS2 Feed
 	'rss_title' => GWF_SITENAME.' Feed de noticias',
-
 
 	# Edit
 	'ft_edit' => 'Editar noticias (en %s)',

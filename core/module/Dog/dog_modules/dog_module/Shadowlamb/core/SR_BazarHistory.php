@@ -31,6 +31,5 @@ final class SR_BazarHistory extends GDO
 			'sr4bh_iamt' => $amt
 		));
 	}
-
 }
 ?>

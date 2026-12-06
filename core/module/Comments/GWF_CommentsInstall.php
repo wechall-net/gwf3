@@ -10,6 +10,5 @@ final class GWF_CommentsInstall
 			'max_msg_len' => array('2048', 'int', '128', '65535'),
 		));
 	}
-
 }
 ?>

@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	# Titles
 	'form_title' => 'Tilin asetukset',
 	'chmail_title' => 'Kirjoita uusi sähköpostiosoitteesi',

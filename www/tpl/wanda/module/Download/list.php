@@ -56,5 +56,4 @@ foreach ($tVars['downloads'] as $dl)
 }
 echo GWF_Table::end();
 
-
 ?>

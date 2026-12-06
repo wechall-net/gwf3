@@ -50,7 +50,6 @@ final class Usergroups_Join extends GWF_Method
 			return $this->module->error('err_join_twice');
 		}
 
-
 		switch($group->getJoinMode())
 		{
 			case GWF_Group::FREE:

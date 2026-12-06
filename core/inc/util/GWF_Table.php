@@ -78,8 +78,6 @@ final class GWF_Table
 				$back .= '</th>'.PHP_EOL;
 				continue;
 			}
-
-
 		}
 		$back .= '</tr>'.PHP_EOL;
 		$back .= '</thead>'.PHP_EOL;
@@ -190,7 +188,5 @@ final class GWF_Table
 	{
 		return strtoupper($dir) === 'ASC' ? 'DESC' : 'ASC';
 	}
-
-
 }
 

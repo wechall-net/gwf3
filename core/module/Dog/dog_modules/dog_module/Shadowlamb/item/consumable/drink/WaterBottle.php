@@ -10,6 +10,5 @@ final class Item_WaterBottle extends SR_Potion
 	{
 		$player->message('You feel refreshed.');
 	}
-
 }
 ?>

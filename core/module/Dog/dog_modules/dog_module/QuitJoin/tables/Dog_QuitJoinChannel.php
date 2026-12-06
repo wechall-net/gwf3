@@ -69,7 +69,6 @@ final class Dog_QuitJoinChannel extends Dog_QuitJoin
 			return false;
 		}
 		return $row;
-
 	}
 
 	public function displayUser()

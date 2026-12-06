@@ -191,7 +191,6 @@ final class WeChall_LinkedSites extends GWF_Method
 			}
 		}
 
-
 		if (false === ($site->isAccountValid($onsitename, $onsitemail)))
 		{
 			$key = $site->getVar('site_classname') === 'HTS' ? 'err_link_account_hts' : 'err_link_account';

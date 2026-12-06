@@ -24,7 +24,6 @@ $lang = array(
 	'mt_crank' => 'WeChall, Classifica Nazioni, %s, Classifica %s',
 	'md_crank' => 'Una tabella dei migliori hacker e solutori su %s.',
 
-
 	'solved_by_title' => '<a href="%s">%s</a> Eroi',
 	'solved_by_text' => 'Tutte le persone che hanno risolto %s, ordinati per data di completamento.',
 	'newsrow_linkt' => 'Account collegati quest\'oggi',
@@ -203,7 +202,6 @@ $lang = array(
 	# Footer
 	'footer_1' => '©2008-%s a wechall.net; <a href="%s">Tutto il codice</a> è coperto dalla <a href="'.GWF_WEB_ROOT.'wechall_license">Licenza Pubblica WeChall</a>; puoi <a href="'.GWF_WEB_ROOT.'contact">contattarci qui</a>.',
 	'footer_2' => '%s utenti sono stati online il %s<br/>%s pagine sono state servite finora',
-
 
 	# Register
 	'register_tos' => 'Registrandoti a WeChall.net acconsenti alla <a href="%s">licenza e ai termini di utilizzo</a>.',
@@ -427,7 +425,6 @@ $lang = array(
 	'chall_help_desc' => 'Aiuto per la Sfida %s',
 	'chall_solution_desc' => 'Solutioni per la Sfida %s',
 
-
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': Collega Account a %s',
 	'mail_link_body' =>
@@ -458,8 +455,6 @@ $lang = array(
 	'cfg_wc_jpgraph' => 'Cartella Include di JPGraph',
 	'cfg_wc_lpt' => 'Tempo Ultimi Giocatori',
 	'cfg_wc_sitemas_dur' => 'Durata Novità Maestri',
-
-
 
 	'pt_sitefav' => 'Sito di Sfide preferito',
 	'pi_sitefav' => 'Qui puoi selezionare i tuoi siti preferiti, che appariranno come seleziona rapida nell\'header, così come nel tuo profilo.',

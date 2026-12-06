@@ -4,7 +4,6 @@
 # damage is -10%-90%
 
 $slaps = array(
-
 'adverbs' => array(
 	array('hardly', 14),
 	array('accidentally', 15),
@@ -123,7 +122,6 @@ $slaps = array(
     array('overloads', 60),
     array('hexes', 65),
 ),
-
 
 'adjectives' => array(
 	array('a gay', 15),

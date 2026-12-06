@@ -13,7 +13,6 @@ $chall->showHeader();
 
 $chall->onCheckSolution();
 
-
 htmlTitleBox($chall->lang('title'), $chall->lang('info', array('gbook.include', 'index.php?highlight=christmas')));
 
 if (false !== Common::getPost('sign')) {
@@ -28,7 +27,6 @@ elseif (Common::getGet('highlight') === 'christmas')
 	$msg = '[code=php title=gbook.php.inc]'.$msg.'[/code]';
 	echo GWF_Box::box(GWF_Message::display($msg, true, false, false));
 }
-
 
 echo GWF_Box::box(gbook_display());
 

@@ -84,7 +84,6 @@ final class GWF_Ban extends GDO
 		return self::table(__CLASS__)->selectObjects('*', "ban_uid=$userid AND ban_options&4=0 AND (ban_ends='' OR ban_ends>'$now') ", 'ban_date ASC');
 	}
 
-
 	#####################
 	### Static Insert ###
 	#####################

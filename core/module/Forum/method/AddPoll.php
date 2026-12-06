@@ -72,7 +72,6 @@ final class Forum_AddPoll extends GWF_Method
 			array('0', $this->module->lang('sel_poll')),
 		);
 
-
 		foreach ($polls as $poll)
 		{
 			$data[] = $poll;

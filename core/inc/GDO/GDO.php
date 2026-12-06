@@ -93,7 +93,6 @@ abstract class GDO
 //	const RES_04   = 0x00000004;  # Reserved for GWF5
 //	const RES_08   = 0x00000008;  # Reserved for GWF5
 
-
 	const BINARY   = 0x00010000;
 	const ASCII    = 0x00020000; # TODO: should be obsolete/default and Free3
 	const UTF8     = 0x00040000; # TODO: means to use GDO charset
@@ -191,7 +190,6 @@ abstract class GDO
 	public static function quote($s) { return sprintf("'%s'", self::escape($s)); }
 	public static function escape($s) { return self::$CURRENT_DB->escape($s); }
 	public static function escapeIdentifier($s) { return self::$CURRENT_DB->escapeIdentifier($s); }
-
 
 	###############
 	### Options ###
@@ -871,7 +869,6 @@ abstract class GDO
 	{
 		return $this->saveVars(array($var => $value));
 	}
-
 
 	/**
 	 * Save multiple vars and update object cache.

@@ -2,7 +2,6 @@
 # Translation by Ace
 
 $lang = array(
-
 	# Titles
 	'ft_search' => 'Otsi tellimuse andmebaasist',
 

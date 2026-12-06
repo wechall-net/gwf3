@@ -251,5 +251,4 @@ function salesman_gen_pricelist(WC_Challenge $chall)
 	return $list;
 }
 
-
 ?>

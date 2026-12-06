@@ -200,7 +200,6 @@ final class WeChall_RankingTag extends GWF_Method
 		$db->free($result);
 		$onchange = "document.location = GWF_WEB_ROOT+'category_ranking/'+this.options[this.selectedIndex].text;";
 		return GWF_Select::display('category', $data, $selbit, $onchange);
-
 	}
 }
 

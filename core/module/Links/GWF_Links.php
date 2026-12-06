@@ -137,7 +137,6 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 	public function hrefEdit() { return GWF_WEB_ROOT.'index.php?mo=Links&me=Edit&lid='.$this->getVar('link_id'); }
 	public function hrefRedirect() { return GWF_WEB_ROOT.'links/redirect/'.$this->getVar('link_id').'/'.$this->urlencode('link_descr'); }
 
-
 	############
 	### Ajax ###
 	############
@@ -479,7 +478,6 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		if (false === ($this->replace())) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-
 
 		# Insert Tags
 		if (!$in_moderation)

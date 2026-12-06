@@ -51,7 +51,6 @@ final class PM_Show extends GWF_Method
 
 		$pm->markRead(GWF_Session::getUser());
 
-
 		$sender = $this->module->lang('th_pm_from').'&nbsp;'.$pm->getSender()->displayProfileLink();
 		$receiver = $this->module->lang('th_pm_to').'&nbsp;'.$pm->getReceiver()->displayProfileLink();
 
@@ -125,7 +124,6 @@ final class PM_Show extends GWF_Method
 
 		return '';
 	}
-
 }
 
 ?>

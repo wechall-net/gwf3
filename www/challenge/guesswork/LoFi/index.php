@@ -24,7 +24,6 @@ else
 		echo GWF_HTML::err('ERR_MODULE_MISSING', 'Forum');
 	}
 	else {
-
 		$chall->onCheckSolution();
 
 		$msg1 = $chall->lang('msg_wechall');

@@ -107,6 +107,5 @@ final class Prison_Block1 extends SR_Location
 		$hash = substr(md5(LAMB_PASSWORD2.md5($pname).LAMB_PASSWORD2), 2, 16);
 		return sprintf('%s!%s!gunda', $pname, $hash);
 	}
-
 }
 ?>

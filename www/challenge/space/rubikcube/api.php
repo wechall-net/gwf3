@@ -193,7 +193,6 @@ final class CubeChallenge
 		}
 		return $cube->cube;
 	}
-
 }
 
 if (!defined('GWF_PAGE_TITLE')) {

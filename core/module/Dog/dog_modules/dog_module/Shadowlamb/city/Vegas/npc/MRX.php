@@ -47,5 +47,4 @@ final class Vegas_MRX extends SR_NPC
 // 	{
 // 		return array();
 // 	}
-
 }

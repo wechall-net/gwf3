@@ -29,7 +29,6 @@
 # If warbox_level is not present, ident is used (as with protocol v1).
 #
 
-
 chdir(__DIR__);
 chdir('../../../../www');
 
@@ -88,15 +87,12 @@ if (isset($options['x']))
 	$send_proxy = true;
 }
 
-
 @pcntl_signal(SIGCHLD,SIG_IGN); # No zombies, please!
-
 
 warscore_debug('CREATING STREAM CONTEXT');
 $stream_context = stream_context_create();
 if ( $use_ssl )
 {
-
 	$stream_url = 'ssl://' . $bind_addr . ':' . $bind_port;
 
 	if ( !stream_context_set_option($stream_context, 'ssl', 'local_cert', $server_certificate) )
@@ -119,21 +115,15 @@ if ( $use_ssl )
 	{
 		warscore_die('cannot set verify_peer');
 	}
-
 } else { # no ssl
-
 	$stream_url = 'tcp://' . $bind_addr . ':' . $bind_port;
-
 }
-
 
 warscore_debug("CREATING SOCKET FOR $stream_url");
 if (false === ($server_socket = @stream_socket_server($stream_url, $errno, $errstr, STREAM_SERVER_BIND|STREAM_SERVER_LISTEN, $stream_context)))
 {
 	warscore_die('cannot create socket: '.$errstr);
 }
-
-
 
 function warscore_debug($message)
 {
@@ -596,7 +586,6 @@ function warscore_check_level_password($socket, $box, $user, $level, $password_h
 	warscore_levelup($socket, $box, $user, $level);
 	warscore_error($socket, 'Error while setting level as solved!');
 }
-
 
 warscore_debug('ENTERING MAIN LOOP');
 while(true)

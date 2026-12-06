@@ -122,7 +122,6 @@ final class Slay_PNow
 
 		$sid_path = $sid_path === NULL ? NULL : Common::substrFrom($sid_path, '?sid_tune=', $sid_path);
 
-
 		if (false === ($song = Slay_Song::getBySlayID($slay_id)))
 		{
 			if (false === ($song = Slay_Song::getByArtistTitle($artist, $title)))
@@ -163,7 +162,6 @@ final class Slay_PNow
 			GWF_Settings::setSetting(self::NP_KEY, $song->getID());
 			GWF_Settings::setSetting(self::NP_NEXT_KEY, time()+$left+1);
 		}
-
 
 		return $song;
 	}

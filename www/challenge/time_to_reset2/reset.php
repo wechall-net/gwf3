@@ -40,7 +40,6 @@ echo GWF_Website::getDefaultOutput();
 
 echo $form->templateY($chall->lang('ft_reset'), GWF_WEB_ROOT.'challenge/time_to_reset2/reset.php');
 
-
 # Print Challenge Footer
 echo $chall->copyrightFooter();
 # Print end of website

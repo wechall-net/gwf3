@@ -40,7 +40,6 @@ foreach ($tVars['news'] as $news)
 	$more = '';
 	if ($module->cfgAllowComments())
 	{
-
 		if (false !== ($comments = GWF_Module::loadModuleDB('Comments', true, true)))
 		{
 			$comments instanceof Module_Comments;

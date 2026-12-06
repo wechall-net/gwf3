@@ -16,7 +16,6 @@ global $title;
 global $allowcmd;
 global $noresponse;
 
-
 $title = 'Z - Reloaded';
 if (false === ($chall = WC_Challenge::getByTitle($title)))
 {
@@ -29,8 +28,6 @@ $zshellz = array(
 //	ZRELOAD_REMOTE => array('Remote Shell', 'root@10.2.2.2#'),
 //	ZRELOAD_MSSQL => array('ms sql database server', 'c:\\'),
 );
-
-
 
 # execute comand
 $level = (int) Common::getPost('level', 1);
@@ -58,9 +55,8 @@ function zreloadGetDebug()
 			continue;
 		}
 		var_dump($key);
-		var_dump($value);	
+		var_dump($value);
 	}
-
 }
 
 # Show a shell
@@ -106,7 +102,6 @@ input.focus();
 </script>
 <?php
 }
-
 } # end of show shell
 
 function zreloadPrintShell($shellid)
@@ -140,7 +135,7 @@ function zreload($level)
 	}
 	$sesslvl = GWF_Session::get('zreload');
 	if ($sesslvl != $level) # THE Levelid via POST is useless
-	{ 
+	{
 		$level = (int)$sesslvl;
 	}
 	if ($level < 1)
@@ -193,11 +188,9 @@ function zreload($level)
 			$level++;
 		}
 
-
 		$narrator = zshellzNarrator($level);
 
 		zreloadShowShell($shellid, $narrator, $level, true);
-
 	}
 }
 
@@ -240,7 +233,7 @@ function zreloadGetShellConfig($shellid){
 		htmlDisplayError('Unknown Shell ID in '.__FILE__.' Line '.__LINE__);
 		return array('ERR', 'ERR');
 	}
-	return $zshellz[$shellid]; 
+	return $zshellz[$shellid];
 }
 
 function zreloadAppendToShell($shellid, $input, $withPrompt=false, $withXSS=false)
@@ -301,7 +294,6 @@ function zreloadCheckInput($shellid, $input, array $answers)
 	foreach ($answers as $answer)
 	{
 		$answer_cmd = Common::substrUntil($answer, ' ');
-
 
 		# DBG
 //		echo sprintf('Checking<br/>');

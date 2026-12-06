@@ -43,7 +43,6 @@ final class WeChall_Stats extends GWF_Method
 			return;
 		}
 
-
 		$name1 = $this->user1->displayUsername();
 		$name2 = $this->user2 === false ? '' : $this->user2->displayUsername();
 		if ($name2 === '')
@@ -163,7 +162,6 @@ final class WeChall_Stats extends GWF_Method
 		} else {
 			$form_action = GWF_WEB_ROOT.'stats/'.$this->user1->urlencode('user_name');
 		}
-
 
 		$tVars = array(
 			'user1' => $this->user1,
@@ -287,7 +285,6 @@ final class WeChall_Stats extends GWF_Method
 		return 'STUB TITLE';
 	}
 
-
 	private function getVersus()
 	{
 		if ('' === ($username = trim(Common::getPost('username', '')))) {
@@ -334,7 +331,6 @@ final class WeChall_Stats extends GWF_Method
 		}
 		return $this->onDisplay();
 	}
-
 }
 
 ?>

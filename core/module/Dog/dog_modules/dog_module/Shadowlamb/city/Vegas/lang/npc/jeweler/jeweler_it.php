@@ -4,6 +4,5 @@ $lang = array(
 
 	'word_hello' => 'Ciao, caro amico!',
 	'word_default' => 'Benvenuto amico!',
-
 );
 ?>

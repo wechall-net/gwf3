@@ -43,5 +43,4 @@ final class TGC_ServerUtil
 		}
 		return false;
 	}
-
 }

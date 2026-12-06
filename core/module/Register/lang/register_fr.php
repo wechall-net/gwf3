@@ -17,7 +17,6 @@ $lang = array(
 
 	'btn_register' => 'Enregistrer',
 
-
 	'err_register' => 'Une erreur s\'est produite pendant la procédure d\'enregistrement.',
 	'err_name_invalid' => 'Votre choix de pseudo est invalide.',
 	'err_name_taken' => 'Votre choix de pseudo est utilisé.',

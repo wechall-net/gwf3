@@ -53,9 +53,7 @@ final class Votes_AddPoll extends GWF_Method
 			$i++;
 		}
 
-
 		$data['cmds'] = array(GWF_Form::SUBMITS, $buttons);
-
 
 		return new GWF_Form($this, $data);
 	}
@@ -209,7 +207,6 @@ final class Votes_AddPoll extends GWF_Method
 
 		return Module_Votes::installPollTable($user, $name, $title, $opts, $gid, $level, $is_multi, $guest_votes, $is_public, $result, $reverse);
 	}
-
 }
 
 ?>

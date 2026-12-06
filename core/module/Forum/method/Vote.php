@@ -7,7 +7,6 @@ final class Forum_Vote extends GWF_Method
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^forum/vote/(up|down)/post/([0-9]+)/? index.php?mo=Forum&me=Vote&dir=$1&pid=$2'.PHP_EOL;
-
 	}
 
 	public function execute()

@@ -48,7 +48,6 @@ final class Chat_Page extends GWF_Method
 		$focus = GWF_Session::isLoggedIn() ? 'message' : 'yournick';
 		GWF_Javascript::focusElementByName($focus);
 
-
 		$tVars = array(
 			'form' => $form->templateX(),
 			'msgs' => $this->module->getChannelMessages(),

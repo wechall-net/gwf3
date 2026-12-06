@@ -24,7 +24,6 @@ final class Quest_Troll_Maniac extends SR_Quest
 // 			);
 	}
 
-
 	private function getTrollManiacData()
 	{
 		$data = $this->getQuestData();
@@ -51,7 +50,7 @@ final class Quest_Troll_Maniac extends SR_Quest
 
 		$this->saveQuestData($data);
 
-		if ( 
+		if (
 			($have_small>=self::NEED_SMALL) &&
 			($have_large>=self::NEED_LARGE) &&
 			($have_elven>=self::NEED_ELVEN) &&

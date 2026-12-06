@@ -23,6 +23,5 @@ Per risolvere questa sfida, devi crare questa pagina forum.html, pubblicarla da 
 Buona fortuna :)<br/>',
 
 'thanks' => 'Grazie a %1$s e %2$s per i loro sforzi nel BetaTesting.',
-
 );
 ?>

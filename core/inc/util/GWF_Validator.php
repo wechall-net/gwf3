@@ -144,7 +144,6 @@ final class GWF_Validator
 		$_POST[$key] = $arg = trim($arg);
 		$len = GWF_String::strlen($arg);
 		if ($len < $min || $len > $max) {
-
 			if ($unset === true) {
 				$_POST[$key] = '';
 			} elseif ($unset !== false) {
@@ -257,7 +256,7 @@ final class GWF_Validator
 		if ($unset) {
 			unset($_POST[$key]);
 		}
-		return GWF_HTML::err('ERR_UNKNOWN_USER'); 
+		return GWF_HTML::err('ERR_UNKNOWN_USER');
 	}
 
 	public static function validateInt($m, $key, $arg, $min='0', $max="2000000000", $unset=true)
@@ -389,5 +388,4 @@ final class GWF_Validator
 		return false;
 	}
 }
-
 

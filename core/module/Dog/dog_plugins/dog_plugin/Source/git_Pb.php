@@ -62,7 +62,7 @@ if (!(function_exists('dog_git_helper4')))
 $dirs = array(
 'core',
 'www/js',
-'www/challenge',		
+'www/challenge',
 );
 
 foreach ($dirs as $dir)

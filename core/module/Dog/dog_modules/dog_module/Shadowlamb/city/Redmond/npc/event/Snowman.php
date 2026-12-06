@@ -39,8 +39,6 @@ final class Redmond_Snowman extends SR_NPC
 		SR_PlayerVar::increaseVal($player, '2016_SNO', 1);
 
 		return array('Present');
-
 	}
-
 }
 ?>

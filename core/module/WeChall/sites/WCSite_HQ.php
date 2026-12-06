@@ -20,7 +20,6 @@ class WCSite_HQ extends WC_Site
 
 		return array($score, -1, -1, 10000, $stats[3], $stats[2]);
 	}
-
 }
 
 ?>

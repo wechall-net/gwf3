@@ -34,7 +34,6 @@ final class GWF_PMIgnore extends GDO
 		return self::table(__CLASS__)->selectVar('pmi_reason', "pmi_uid={$userid} AND pmi_uid_ignore={$userid_ignored}");
 	}
 
-
 	##############
 	### Ignore ###
 	##############
@@ -57,7 +56,6 @@ final class GWF_PMIgnore extends GDO
 		$userid_ignored = (int) $userid_ignored;
 		return self::table(__CLASS__)->deleteWhere("pmi_uid=$userid AND pmi_uid_ignore=$userid_ignored") !== false;
 	}
-
 }
 
 ?>

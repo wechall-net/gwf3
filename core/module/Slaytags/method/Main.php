@@ -9,7 +9,6 @@ final class Slaytags_Main extends GWF_Method
 
 	private function templateMain()
 	{
-
 		$left = Slay_PNow::getTimeLeft();
 
 		$now = Slay_PNow::getNowPlaying($this->module);

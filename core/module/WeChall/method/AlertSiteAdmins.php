@@ -125,5 +125,4 @@ final class WeChall_AlertSiteAdmins extends GWF_Method
 		$mail->setBody($this->module->langUser($user, 'mail_body_alert_sitemins', $args));
 		$mail->sendToUser($user);
 	}
-
 }

@@ -30,6 +30,5 @@ class Item_Pockets extends SR_Mount
 			'tuneup' => $this->getPocketsTuneup($player),
 		);
 	}
-
 }
 ?>

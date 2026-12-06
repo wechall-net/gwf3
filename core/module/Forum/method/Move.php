@@ -31,7 +31,6 @@ final class Forum_Move extends GWF_Method
 		$myPos = $board->getVar('board_pos');
 		$pid = $board->getVar('board_pid');
 
-
 		$cmp = $dir === 1 ? '>' : '<';
 		$orderby = $dir === 1 ? 'board_pos ASC' : 'board_pos DESC';
 		if (false === ($swap = $board->selectFirstObject('*', "board_pid=$pid AND board_pos$cmp$myPos", $orderby)))
@@ -56,7 +55,6 @@ final class Forum_Move extends GWF_Method
 		$this->module->setCurrentBoard(GWF_ForumBoard::getBoard($pid));
 
 		GWF_ForumBoard::init(true, true);
-
 
 		return $this->module->requestMethodB('Forum');
 	}

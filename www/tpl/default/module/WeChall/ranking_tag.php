@@ -65,7 +65,6 @@ foreach ($tVars['data'] as $user)
 			echo '<span class="stublogo"></span>';
 		}
 //		echo $site->displayLogoU($user, $solved, 2, 32, true);
-
 	}
 	echo '</td>'.PHP_EOL;
 	echo GWF_Table::rowEnd();

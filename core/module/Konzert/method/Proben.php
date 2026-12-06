@@ -21,6 +21,5 @@ final class Konzert_Proben extends GWF_Method
 		);
 		return $this->module->template('proben.tpl', $tVars);
 	}
-
 }
 ?>

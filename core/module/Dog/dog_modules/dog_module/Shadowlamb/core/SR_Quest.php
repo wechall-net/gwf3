@@ -391,7 +391,7 @@ class SR_Quest extends GDO
 			'sr4qu_date' => Shadowrun4::getTime(),
 			'sr4qu_amount' => 0,
 			'sr4qu_data' => NULL,
-			'sr4qu_options' => 0,	
+			'sr4qu_options' => 0,
 		));
 		return $quest;
 	}

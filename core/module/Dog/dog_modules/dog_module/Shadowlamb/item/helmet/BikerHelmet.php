@@ -13,6 +13,5 @@ final class Item_BikerHelmet extends SR_Helmet
 			'farm' => 1.0,
 		);
 	}
-
 }
 ?>

@@ -244,7 +244,6 @@ final class Guestbook_Moderate extends GWF_Method
 
 		return $this->module->message('msg_gbm_pub_'.($state ? '1' : '0'));
 	}
-
 }
 
 ?>

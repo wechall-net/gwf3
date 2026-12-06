@@ -104,7 +104,6 @@ final class Module_Links extends GWF_Module
 		GWF_Hook::add(GWF_Hook::DELETE_USER, array(__CLASS__, 'hookDeleteUser'));
 	}
 
-
 	public function hookVoted(GWF_User $user, array $args)
 	{
 		$vsid = (int)$args[0];

@@ -50,8 +50,6 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		}
 	}
 
-
-
 	/**
 	 * Mar 24 18:06:54 176.58.89.195 -sudosh: 30623:test
 	 * 
@@ -191,7 +189,6 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 			{
 				return false;
 			}
-
 		}
 
 		if (false === @unlink($filename))
@@ -244,7 +241,6 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		}
 		$gid1 = GWF_Group::getByName('auditor')->getID();
 
-
 		if ($log->isRoot())
 		{
 			$gid2 = GWF_Group::getByName('sysmin')->getID();
@@ -276,7 +272,6 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 					self::sendMailDone($module, $user, $log);
 					break;
 			}
-
 		}
 
 		$users->free($result);
@@ -384,7 +379,6 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 				$log->getVar('al_eusername'),
 				$link,
 				$log->getVar('al_eusername'), $log->getVar('al_username'), $log->displayDate());
-
 	}
 }
 ?>

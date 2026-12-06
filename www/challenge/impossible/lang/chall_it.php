@@ -13,6 +13,5 @@ $lang = array(
 	'err_too_slow' => 'Sei stato troppo lento. hai solo %1$s secondi.',
 	'err_no_question' => 'Prima di rispondere devi richiedere un numero.',
 	'correctmsg' => 'La risposta corretta sarebbe stata &quot;%1$s&quot;',
-
 );
 ?>

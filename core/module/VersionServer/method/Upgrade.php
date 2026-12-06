@@ -57,10 +57,8 @@ final class VersionServer_Upgrade extends GWF_Method
 		$hash = $this->getHash('inc');
 		$out .= sprintf('core:inc:%0.02f:%s', GWF_CORE_VERSION, $hash);
 
-//		return 
+//		return
 	}
-
-
 
 	private function templateUpgrade()
 	{
@@ -83,7 +81,6 @@ final class VersionServer_Upgrade extends GWF_Method
 			return GWF_HTML::err('ERR_WRITE_FILE', array( $manifestName));
 		} 
 
-
 		# Create ZIP
 		$archive = new GWF_ZipArchive();
 		$archivename = sprintf('extra/temp/upgrade_%s_%s.zip', $this->client->getVar('vsc_uid'), $this->datestamp);
@@ -91,8 +88,6 @@ final class VersionServer_Upgrade extends GWF_Method
 			fclose($fhManifest);
 			return $this->module->error('err_zip', __FILE__, __LINE__);
 		}
-
-
 
 		$files = GDO::table('GWF_VersionFiles');
 		if (false === ($result = $files->queryReadAll('', 'vsf_path ASC'))) {
@@ -143,15 +138,12 @@ final class VersionServer_Upgrade extends GWF_Method
 				}
 			}
 
-
 //			echo GWF_HTML::message('VS_Upgrade', 'Added File: '.$file->getVar('vsf_path'));
 
 			// write manifest info
 			fwrite($fhManifest, $file->asManifest($isNew));
-
 		}
 		fclose($fhManifest);
-
 
 		if (false === $archive->addFile($manifestName)) {
 			echo GWF_HTML::err('ERR_WRITE_FILE', array( $manifestName));
@@ -173,7 +165,6 @@ final class VersionServer_Upgrade extends GWF_Method
 
 		return '';
 	}
-
 }
 
 ?>

@@ -31,7 +31,7 @@ final class Seattle_DElve extends SR_TalkingNPC
 				elseif ($quest->isDone($player))
 				{
 					return $this->rply('thx');
-// 					$msg = 'Thank you again for you help!'; 
+// 					$msg = 'Thank you again for you help!';
 				}
 				else 
 				{
@@ -93,7 +93,6 @@ final class Seattle_DElve extends SR_TalkingNPC
 				return $this->rply('default');
 // 				$msg = 'Hello chummer, my name is Malois. Take a seat and have a drink :(';
 // 				break;
-
 		}
 // 		$this->reply($msg);
 	}

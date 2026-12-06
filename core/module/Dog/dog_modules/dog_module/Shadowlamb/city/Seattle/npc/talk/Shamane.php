@@ -8,7 +8,7 @@ final class Seattle_Shamane extends SR_TalkingNPC
 	public function getNPCQuests(SR_Player $player) { return array('Seattle_Temple'); }
 
 	public function onNPCTalk(SR_Player $player, $word, array $args)
-	{ 
+	{
 		if (true === $this->onNPCQuestTalk($player, $word, $args))
 		{
 			return true;

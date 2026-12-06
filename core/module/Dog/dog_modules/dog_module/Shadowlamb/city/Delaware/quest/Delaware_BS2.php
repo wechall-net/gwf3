@@ -54,6 +54,5 @@ final class Quest_Delaware_BS2 extends SR_Quest
 		}
 		return true;
 	}
-
 }
 ?>

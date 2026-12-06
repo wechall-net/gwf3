@@ -16,7 +16,6 @@ $is_admin = $user->isAdmin();
 $data = $u->getUserData();
 $priv = isset($data['WC_PRIV_HIST']) && !$is_admin;
 
-
 # Head
 $buttons = '';
 if ($tVars['jquery']) {
@@ -27,15 +26,12 @@ if ($tVars['jquery']) {
 
 echo '<h1>'.$buttons.$tLang->lang('pt_profile', array( $u->displayUsername())).'</h1>';
 
-
 # Permission
 if ($p->isHidden($user))
 {
 	echo '<h2>'.$tLang->lang('err_hidden').'</h2>';
 	return;
 }
-
-
 
 # About Me
 if ('' !== ($v = $p->displayAboutMe())) {
@@ -52,7 +48,6 @@ if ($u->hasCountry()) {
 	echo gwfProfileRow($tLang->lang('th_user_country'), $u->displayCountryFlag(true));
 }
 echo gwfProfileRow($tLang->lang('th_user_name'), $u->displayUsername());
-
 
 if (isset($data['WC_HIDE_SCORE'])) {
 	echo gwfProfileRow(WC_HTML::lang('th_score'), $wechall->lang('hidden'));
@@ -157,8 +152,6 @@ if (!$p->isContactHidden($user) || $is_admin)
 		echo "<td colspan=\"2\" class=\"ce\">$buttons</td>".PHP_EOL;
 		echo GWF_Table::rowEnd();
 	}
-
-
 }
 # Fav Sites
 echo wcProfileFavSites($u->getID());
@@ -174,7 +167,6 @@ if (count($regats) > 0)
 	wcProfileRegats($regats, GWF_WEB_ROOT.'index.php?mo=Profile&me=Profile&username='.$u->urlencode('user_name').'&by=%BY%&dir=%DIR%', $priv, isset($data['WC_HIDE_SCORE']));
 	echo '</div>'.PHP_EOL;
 }
-
 
 # Break on jquery
 if ($tVars['jquery']) { echo '<div class="cb"></div>'.PHP_EOL; return; }

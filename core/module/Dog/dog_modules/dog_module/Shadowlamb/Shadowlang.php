@@ -87,7 +87,6 @@ final class Shadowlang
 		}
 		$cityname = $city->getName();
 
-
 		# Cache npcs here
 		$path = sprintf('%scity/%s/lang/npc/%s/%s', Shadowrun4::getShadowDir(), $cityname, $cls, $cls);
 		self::$LANG_NPC[$cl] = new GWF_LangTrans($path);

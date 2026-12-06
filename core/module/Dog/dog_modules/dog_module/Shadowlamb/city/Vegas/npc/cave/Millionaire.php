@@ -38,5 +38,4 @@ final class Vegas_Millionaire extends SR_RealNPC
 			}
 		}
 	}
-
 }

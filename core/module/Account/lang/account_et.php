@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	# Titles
 	'form_title' => 'Kasutaja seaded',
 	'chmail_title' => 'Kirjuta enda uus e-mail',

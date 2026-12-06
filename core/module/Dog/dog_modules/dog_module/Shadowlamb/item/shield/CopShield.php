@@ -13,6 +13,5 @@ final class Item_CopShield extends SR_Shield
 			'farm' => 0.5,
 		);
 	}
-
 }
 ?>

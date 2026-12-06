@@ -22,7 +22,6 @@ final class News_Delete extends GWF_Method
 		return $this->deleteNews($news);
 	}
 
-
 	private function validate()
 	{
 		if (false === ($this->newsID = Common::getPostString('newsid')))

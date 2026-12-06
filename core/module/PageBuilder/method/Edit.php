@@ -133,7 +133,6 @@ final class PageBuilder_Edit extends GWF_Method
 			$data['content'] = array(GWF_Form::MESSAGE_NOBB, $page->getVar('page_content'), $this->module->lang('th_content'));
  		}
 
-
  		$buttons = array(
 			'edit' => $this->module->lang('btn_edit'),
  			'translate'=> $this->module->lang('btn_translate'),
@@ -248,7 +247,6 @@ final class PageBuilder_Edit extends GWF_Method
 		{
 			return GWF_HTML::err('ERR_GENERAL', array(__FILE__,__LINE__));
 		}
-
 
 		# No content change
 		if (!$content_changed)

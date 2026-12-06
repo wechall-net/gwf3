@@ -221,7 +221,6 @@ final class Dog_Channel extends GDO
 
 	public function setLogging($mode)
 	{
-
 		if ($mode === NULL)
 		{
 			return $this->saveOption(self::LOGBITS, false);
@@ -239,6 +238,5 @@ final class Dog_Channel extends GDO
 			die('OOOPS123log');
 		}
 	}
-
 }
 ?>

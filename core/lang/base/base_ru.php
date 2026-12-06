@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	'ERR_DATABASE' => 'Ошибка базы данных в файле %s строка %s.',
 	'ERR_FILE_NOT_FOUND' => 'Файл не найден: %s',
 	'ERR_MODULE_DISABLED' => 'Модуль %s в данный момент отключен.',
@@ -109,7 +108,6 @@ $lang = array(
 		array('Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'),
 		array(4=>'Y', 6=>'M Y', 8=>'D, N j, Y', 10=>'N d, Y - H:00', 12=>'N d, Y - H:i', 14=>'N d, Y - H:i:s'),
 	),
-
 
 	# GWF_Form
 	'th_captcha1' => '<a href="http://en.wikipedia.org/wiki/Captcha">Капча</a>',

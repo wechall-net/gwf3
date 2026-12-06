@@ -69,7 +69,7 @@ final class Register_Admin extends GWF_Method
 	private function getPageMenu()
 	{
 		$href = sprintf(GWF_WEB_ROOT.'index.php?mo=Register&me=Admin&by=%s&dir=%s;&page=%%PAGE%%', urlencode($this->by), urlencode($this->dir));
-		return GWF_PageMenu::display($this->page, $this->nPages, $href);	
+		return GWF_PageMenu::display($this->page, $this->nPages, $href);
 	}
 }
 ?>

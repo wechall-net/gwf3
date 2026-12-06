@@ -11,7 +11,6 @@
  */
 final class WeChall_API_CGX extends GWF_Method
 {
-
 	public function execute()
 	{
 		if ($cgx = Common::getGetString('cgx'))
@@ -77,5 +76,4 @@ final class WeChall_API_CGX extends GWF_Method
 		echo json_encode($response, JSON_PRETTY_PRINT);
 		die(0);
 	}
-
 }

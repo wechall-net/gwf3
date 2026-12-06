@@ -127,7 +127,6 @@ final class Shadowfunc
 				$back = array_merge($back, $p->getEnemyParty()->getMembers());
 				break;
 
-
 			case SR_Party::ACTION_INSIDE:
 			case SR_Party::ACTION_OUTSIDE:
 				// we can see other parties
@@ -424,8 +423,6 @@ final class Shadowfunc
 
 		return Shadowrun4::lang($key, $args);
 
-
-
 		# Status message
 // 		if ($player->getBase('magic') >= 0)
 // 		{
@@ -505,7 +502,6 @@ final class Shadowfunc
 		}
 		return $back === '' ? $player->lang('none') : substr($back, 2);
 	}
-
 
 	public static function getPartyStatus(SR_Player $player)
 	{
@@ -647,7 +643,6 @@ final class Shadowfunc
 				$back .= sprintf($format, $field, ($base+1), $n, $bold, $k, $could);
 // 				$back .= sprintf(', %s:%s(%s)', $field, ($base+1), $n);
 			}
-
 		}
 		return $back === '' ? Shadowrun4::lang('none') : ltrim($back, ',; ');
 	}
@@ -1052,7 +1047,6 @@ final class Shadowfunc
 		$chance_none -= ($player->getParty()->getPartyLevel() / 200);
 		$chance_none = Common::clamp($chance_none, 1.2);
 
-
 		# Produce loot. Raise chance_none a lot.
 		$back = array();
 		while (false !== ($loot = self::randLootItem($player, $level, $possible, $total, $total*$chance_none)))
@@ -1070,9 +1064,8 @@ final class Shadowfunc
 		$il = $item->getItemLevel() + 1;
 		$luck = $player->get('luck');
 		$luck_bonus_wanted = $il / $level;
-		return $chance + /*$luck **/ 2 * Common::pow($chance, $luck_bonus_wanted);  
+		return $chance + /*$luck **/ 2 * Common::pow($chance, $luck_bonus_wanted);
 	}
-
 
 	/**
 	 * Get a random item with percentages and with a chance of no item. 
@@ -1116,7 +1109,6 @@ final class Shadowfunc
 		}
 		return self::randLootItemB($player, $level, $data);
 	}
-
 
 	private static function randLootItemB(SR_Player $player, $level, $itemname)
 	{
@@ -1246,7 +1238,7 @@ final class Shadowfunc
 		foreach ($damage as $pid => $dmg)
 		{
 			if ($dmg <= 0) {
-				continue; 
+				continue;
 			}
 
 			$target = $ep->getMemberByPID($pid);
@@ -1282,7 +1274,6 @@ final class Shadowfunc
 					$loot_ny[$member->getID()] += $nuyen / $mc;
 				}
 				$p->givePartyXP($pxp);
-
 			}
 			else 
 			{
@@ -1293,7 +1284,6 @@ final class Shadowfunc
 // 				$out_ep .= sprintf(', hits %s with %s(%s/%s)HP left', $target->getName(), $dmg, $target->getHP(), $target->getMaxHP());
 			}
 		}
-
 
 		### OUTPUT
 
@@ -1345,7 +1335,6 @@ final class Shadowfunc
 
 		foreach ($ep->getMembers() as $member)
 		{
-
 			$msg = '';
 			foreach ($out as $pid => $data)
 			{
@@ -1362,7 +1351,6 @@ final class Shadowfunc
 				$member->gotKilledBy($player);
 			}
 		}
-
 	}
 
 	/**
@@ -1526,11 +1514,8 @@ final class Shadowfunc
 
 		if (!($items instanceof SR_Inventory))
 		{
-
 			$items = Shadowfunc::getGroupedItems($items, $start_index, $end_index, $pattern, $is_store, $num_items);
-
 		} else {
-
 			$inventory = $items;
 
 			$items = $inventory->getItemsByGroupedIndex($start_index, $end_index, $pattern, $player, $num_items);
@@ -1539,7 +1524,6 @@ final class Shadowfunc
 			{
 				return false;
 			}
-
 		}
 
 		$num_pages = (int) (($num_items+$ipp-1)/$ipp);

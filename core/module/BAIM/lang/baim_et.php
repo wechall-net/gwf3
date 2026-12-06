@@ -80,7 +80,6 @@ Põhjusel, et Playray sai valitud oli puhas õnnetus. Ma ei teadnud, kohapeal en
 //		'Me üritame serveri alati kiiresti üles saada.Lubame, et teenus püsib vähemalt 12 kuud.<br/>'.
 		'Mida me <b>ei saa</b> garanteerida, on see, et B.aim töötab igavesti, aga me proovime parandada iga vea.',
 
-
 	'err_no_mc' => 'Kasutajal pole MC set.',
 	'err_mc_cheater' => 'Kasutaja MC on dublant!',
 	'msg_new_demo' => 'Kasutaja  %s demo lindistused on kustutatud. Ta peab demo uuesti tõmbama.',

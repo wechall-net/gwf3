@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
     # Titles
     'form_title' => 'اعدادات الحساب',
     'chmail_title' => 'دخل ايميلك',

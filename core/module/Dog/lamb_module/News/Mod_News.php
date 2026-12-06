@@ -234,7 +234,6 @@ final class DOGMOD_News extends Dog_Module
 			return sprintf('There is already a newsfeed request running...');
 		}
 
-
 		$id = (int) $message;
 		if (false === ($feed = Dog_NewsFeed::getByID($id))) {
 			return sprintf('The feed-id %d is unknown. Try %snews <feed_id>.', $id, Dog::getTrigger());
@@ -321,7 +320,6 @@ final class DOGMOD_News extends Dog_Module
 		}
 
 		return true;
-
 	}
 
 	private function insertChannelItem(Dog_Server $server, $xml)
@@ -332,7 +330,7 @@ final class DOGMOD_News extends Dog_Module
 		$url = (string)$xml->link;
 		$title = (string)$xml->title;
 		$descr = (string)$xml->description;
-		if ( (false === ($item = Dog_News::getByTitle($fid, $title))) && 
+		if ( (false === ($item = Dog_News::getByTitle($fid, $title))) &&
 			 (false === ($item = Dog_News::getByURL($this->feed->getID(), (string)$xml->title)))
 			 )
 		{

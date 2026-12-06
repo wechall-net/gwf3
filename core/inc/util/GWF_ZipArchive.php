@@ -135,7 +135,6 @@ final class GWF_ZipArchive extends ZipArchive
 		}
 		else
 		{
-
 			$added = parent::addFile($filename);
 			if ($added) {
 				$this->_newAddedFilesCounter++;

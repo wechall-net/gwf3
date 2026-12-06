@@ -45,7 +45,6 @@ final class Baim_Hook_Dl
 			$have_zip = false;
 		}
 
-
 		$zip = new GWF_ZipArchive();
 		if (false === ($zip->open($temp_path, GWF_ZipArchive::CREATE))) {
 			return GWF_HTML::err('ERR_WRITE_FILE', array( $temp_path));

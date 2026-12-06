@@ -214,7 +214,6 @@ final class DOGMOD_Link extends Dog_Module
 			return $this->displayLink($message);
 		}
 
-
 		$ids = Dog_Link::searchLinks($message);
 
 		$count = count($ids);

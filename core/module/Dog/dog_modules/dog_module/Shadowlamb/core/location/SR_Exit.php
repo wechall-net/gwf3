@@ -33,8 +33,6 @@ abstract class SR_Exit extends SR_SearchRoom
 				die(sprintf("%s has an invalid Exit location!\n", $this->getName()));
 			}
 		}
-
 	}
-
 }
 ?>

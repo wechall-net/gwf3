@@ -30,7 +30,6 @@ foreach ($tVars['thanks'] as $thx)
 	echo GWF_Table::column(sprintf('<a href="%s">%s</a>', $href, $thx->display('thx_firstname')));
 	echo GWF_Table::column(sprintf('<a href="%s">%s</a>', $href, $thx->display('thx_lastname')));
 	echo GWF_Table::rowEnd();
-
 }
 echo GWF_Table::end();
 

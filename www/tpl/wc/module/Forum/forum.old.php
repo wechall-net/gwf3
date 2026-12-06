@@ -49,7 +49,6 @@ $board_headers = array(
 	array(),
 	array($tLang->lang('th_threadcount'), 'board_threadcount'), # 2 btns
 	array($tLang->lang('th_postcount'), 'board_postcount'), # 2 btns
-
 );
 $board_headers = GWF_Table::getHeaders2($board_headers, $tVars['board_sort_url'], 'bby', 'bdir');
 ?>

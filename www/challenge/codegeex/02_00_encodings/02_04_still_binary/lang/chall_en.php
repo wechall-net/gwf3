@@ -14,5 +14,4 @@ $lang = array(
         '<br/>'.
 		'Greetings<br/>'.
 		' - gizmore and x',
-
 );

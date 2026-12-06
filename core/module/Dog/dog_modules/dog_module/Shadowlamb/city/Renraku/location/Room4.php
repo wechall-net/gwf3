@@ -14,7 +14,6 @@ final class PC_RenrakuBOX4 extends SR_Computer
 		$elevator->setElevatorFlagsParty($party, 6, true);
 		$party->notice(sprintf('%s managed to unlock the elevator to floor 2 and 3.', $player->getName()));
 	}
-
 }
 
 final class Renraku_Room4 extends SR_SearchRoom

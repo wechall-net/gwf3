@@ -33,7 +33,6 @@ echo $chall->copyrightFooter();
 require_once("challenge/html_foot.php");
 
 function checkSolution(WC_Challenge $chall) {
-
 //	if (!User::isLoggedIn()) {
 //		return htmlDisplayError("You need to login to submit a solution.");
 //	}

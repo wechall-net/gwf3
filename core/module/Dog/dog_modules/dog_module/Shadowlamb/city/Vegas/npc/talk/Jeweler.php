@@ -10,6 +10,5 @@ final class Vegas_Jeweler extends SR_TalkingNPC
 			'Vegas_DarkBonds',
 		);
 	}
-
 }
 ?>

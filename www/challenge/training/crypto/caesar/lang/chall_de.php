@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	'title' => 'Crypto - Caesar I',
 	'info' =>
 		'Wie auf vielen Challengeseiten existieren Cryptos für Anfänger. Meistens beginnt die Aufgabe mit dem guten alten <a href="http://de.wikipedia.org/wiki/Caesar-Verschlüsselung">Caesar Chiffre</a>.<br/>'.

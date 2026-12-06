@@ -83,7 +83,6 @@ final class WeChall_API_History extends GWF_Method
 		}
 		$this->limit = Common::clamp(Common::getGet('limit', self::DEFAULT_LIMIT), 1, $max_limit);
 
-
 //		if (!isset($no_block))
 //		{
 //			require_once 'core/module/WeChall/WC_API_Block.php';
@@ -103,7 +102,7 @@ final class WeChall_API_History extends GWF_Method
 		if ($this->user !== false) {
 			$conditions[] = 'userhist_uid='.$this->user->getVar('user_id');
 		} else {
-			$conditions[] = 'userhist_options&'.WC_HistoryUser2::NO_XSS.'=0'; 
+			$conditions[] = 'userhist_options&'.WC_HistoryUser2::NO_XSS.'=0';
 		}
 		if ($this->site !== false) {
 			$conditions[] = 'userhist_sid='.$this->site->getVar('site_id');

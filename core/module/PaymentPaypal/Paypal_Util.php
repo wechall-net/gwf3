@@ -27,7 +27,7 @@ final class Paypal_Util
 	    //if USE_PROXY constant set to TRUE in Constants.php, then only proxy will be enabled.
 	   //Set proxy name to PROXY_HOST and port number to PROXY_PORT in constants.php 
 		if(PAYPAL_USE_PROXY) {
-			curl_setopt ($ch, CURLOPT_PROXY, PAYPAL_PROXY_HOST.":".PAYPAL_PROXY_PORT); 
+			curl_setopt ($ch, CURLOPT_PROXY, PAYPAL_PROXY_HOST.":".PAYPAL_PROXY_PORT);
 		}
 
 		//NVPRequest for submitting to server
@@ -62,12 +62,10 @@ final class Paypal_Util
 	  */
 
 	public static function deformatNVP($nvpstr) {
-
 		$initial=0;
 	 	$nvpArray = array();
 
 		while(strlen($nvpstr)) {
-
 			//position of Key
 			$keypos= strpos($nvpstr,'=');
 			//position of value
@@ -79,11 +77,9 @@ final class Paypal_Util
 			//decoding the respose
 			$nvpArray[urldecode($keyval)] = urldecode( $valval);
 			$nvpstr = substr($nvpstr,$valuepos+1,strlen($nvpstr));
-
 	     }
 
 		return $nvpArray;
-
 	}
 
 	public static function paypalError($resArray)

@@ -92,7 +92,6 @@ final class GDO_DB_mysqli_STRUCT
 		$charset = '';
 		$default = self::getDefaultDefine( (isset($define[1]) ? $define[1] : true) );
 
-
 		if ($type & GDO::INT)
 		{
 			$def = self::getIntDefine($type);

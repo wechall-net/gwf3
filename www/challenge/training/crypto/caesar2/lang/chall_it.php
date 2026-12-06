@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	'title' => 'Crypto - Cesare II',
 	'info' =>
 		'Immagino che tu abbia risolto Cesare I, no?<br/>'.

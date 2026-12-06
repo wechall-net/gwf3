@@ -32,7 +32,6 @@ final class TGC_Global
 		return self::loadPlayer($name);
 	}
 
-
 	###############
 	### Private ###
 	###############
@@ -41,5 +40,4 @@ final class TGC_Global
 		$ename = GDO::escape($name);
 		return GDO::table('TGC_Player')->selectFirstObject('*, user_name, user_gender', "user_name='$ename'", '', '', array('user'));
 	}
-
 }

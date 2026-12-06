@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	'menu_gb' => 'Guestbook ',
 	'menu_dl' => 'Download ',
 	'menu_login' => 'Login ',
@@ -82,7 +81,6 @@ Ho scelto Playray in maniera casuale. Non conoscevo quel sito prima.',
 		'Cercheremo di risolvere eventuali disguidi il prima possibile.<br/>'.
 		'<b>Non</b> possiamo garantire che B.AiM funzionerò per sempre, ma cercheremo di fare il nostro meglio per risolvere qualsiasi problema.',
 
-
 	'err_no_mc' => 'Questo utente non ha un MC impostato.',
 	'err_mc_cheater' => 'L\'MC dell\'utente ha duplicati!',
 	'msg_new_demo' => 'L\'utente %s ha avuto la sua documentazioen demo rimossa. Dovrà scaricare il demo nuovamente.',
@@ -93,7 +91,7 @@ Ho scelto Playray in maniera casuale. Non conoscevo quel sito prima.',
 	'th_user_name' => 'Nome utente',
 	'ft_flush_demo' => 'Rimuovi tutti i dati sui Demo',
 	'btn_new_demo' => 'Concedi nuovo Demo',
-	'btn_flush_demo' => 'Rimuovi tutti i Demo',	
+	'btn_flush_demo' => 'Rimuovi tutti i Demo',
 );
 
 ?>

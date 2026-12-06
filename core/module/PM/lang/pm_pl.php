@@ -65,7 +65,6 @@ $lang = array(
 	'msg_auto_folder_moved' => 'Przenieś %s wiadomości do folderu %s. Wszystkie PW zostały oznaczone jako przeczytane.',
 	'msg_auto_folder_done' => 'Auto-Foldery stworzone.',
 
-
 	# Titles
 	'ft_create' => 'Napisz do %s nowe PW',
 	'ft_preview' => 'Podgląd',

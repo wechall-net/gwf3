@@ -236,7 +236,6 @@ final class Admin_UserEdit extends GWF_Method
 
 		return array($this->module->lang('msg_userpass_changed', array( $user->displayUsername(), GWF_HTML::display($newpass))));
 	}
-
 } 
 
 ?>

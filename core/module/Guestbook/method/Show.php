@@ -103,7 +103,7 @@ final class Guestbook_Show extends GWF_Method
 			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'guestbook/show'.$gbid_app.'/page-%PAGE%'),
 			'href_sign' => GWF_WEB_ROOT.'guestbook/sign/'.$gbid,
 			'href_moderate' => GWF_WEB_ROOT.'guestbook/edit/'.$gbid,
-			'can_moderate' => $can_moderate, 
+			'can_moderate' => $can_moderate,
 		);
 
 		return $this->module->templatePHP('show_nested.php', $tVars);

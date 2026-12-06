@@ -42,7 +42,6 @@ $lang = array(
 				'<p>E come molte persone, avevo una mezza idea di creare un sito che stilasse una classifica globale dei siti di sfide.</p>'.
 				'<p>Spero che molte più persone si cimentino nella sfide offerte da questi siti, e che questo sito serva come punto di partenza '.
 				'per scoprire nuovi siti un tempo sconosciuti.</p>',
-
 		),
 );
 ?>

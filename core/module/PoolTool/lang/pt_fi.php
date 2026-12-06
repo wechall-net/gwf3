@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	# Menu
 	'menu_dl' => 'Lataa',
 	'menu_about' => 'Tietoja',

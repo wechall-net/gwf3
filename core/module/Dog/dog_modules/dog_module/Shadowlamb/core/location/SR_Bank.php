@@ -45,7 +45,6 @@ abstract class SR_Bank extends SR_Location
 		# Free?
 		if (0 >= ($price = $this->calcPrice($player)))
 		{
-
 			return true;
 		}
 
@@ -669,7 +668,6 @@ abstract class SR_Bank extends SR_Location
 			return false;
 		}
 
-
 		$have = $player->getNuyen();
 		if ($want > $have)
 		{
@@ -693,7 +691,6 @@ abstract class SR_Bank extends SR_Location
 // 		$paymsg .= sprintf('push %s into your bank account(now %s) and keep %s in your inventory.', Shadowfunc::displayNuyen($want), Shadowfunc::displayNuyen($have), $player->displayNuyen());
 // 		$bot->reply($paymsg);
 // 		return true;
-
 	}
 
 	#################

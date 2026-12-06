@@ -99,7 +99,6 @@ if (count($boxes) > 0)
 	echo GWF_Select::display('wc_boxes_quickjump', $data, Common::getGetString('bid'), "wcSiteQuickqump(this, '{$tVars['mode']}', 2)");
 }
 
-
 # - Button
 echo '<noscript><div class="i"><input type="submit" name="quickjump" value="'.$tLang->lang('btn_quickjump').'" /></div></noscript>';
 echo '</div>';
@@ -110,7 +109,6 @@ echo '</div>'.PHP_EOL;
 # - Tabs
 $which = Common::getGet('which', '0');
 echo '<div class="gwf_buttons_outer gwf_buttons">'.PHP_EOL;
-
 
 $btn_boxes = count($boxes) === 0 ? '' : WC_HTML::button('btn_warboxes', $SITE->hrefWarboxes());
 
@@ -164,12 +162,10 @@ if (WC_SiteAdmin::isSiteAdmin($user->getID()))
 
 echo '</div>'.PHP_EOL;
 
-
 ### Helper
 # Output 1 select
 function wcSiteQJSel($text, $sites, $mode, $nqj)
 {
-
 	echo '<select name="quickjumps['.$nqj.']" onchange="wcSiteQuickqump(this, \''.$mode.'\', 1);">'.PHP_EOL;
 	echo '<option value="0">'.$text.'</option>';
 

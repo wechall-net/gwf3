@@ -25,7 +25,6 @@ foreach ($_GET as $key => $value)
 	}
 }
 
-
 /**
  * Make magic quotes off !
  * (it is really defined in /include/util/Class_Common.php and will deprecate soon)

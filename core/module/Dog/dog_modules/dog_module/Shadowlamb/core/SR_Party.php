@@ -551,7 +551,6 @@ final class SR_Party extends GDO
 				}
 			}
 		}
-
 	}
 
 	public function popAction($announce=false)
@@ -585,7 +584,6 @@ final class SR_Party extends GDO
 			}
 // 			$this->notice('You continue '.$this->displayAction());
 		}
-
 
 		# Diff Commands
 		$new_cmds = $this->getCurrentCommands();
@@ -708,7 +706,6 @@ final class SR_Party extends GDO
 					$this->getEnemyParty()->onFightDone();
 				}
 				$this->deleteParty();
-
 			} else if ($was_leader)
 			{
 				$first_human = NULL;
@@ -1071,7 +1068,6 @@ final class SR_Party extends GDO
 		Shadowrun4::removeParty($this);
 	}
 
-
 	###############
 	### Message ###
 	###############
@@ -1272,7 +1268,7 @@ final class SR_Party extends GDO
 			if ($member->hasConst($key))
 			{
 				return $member->getConst($key);
-			} 
+			}
 		}
 		return $default;
 	}
@@ -1406,7 +1402,6 @@ final class SR_Party extends GDO
 		$this->distance[$pid] = $new_d;
 		return $this->updateMembers();
 	}
-
 
 	############
 	### Flee ###
@@ -1626,7 +1621,6 @@ final class SR_Party extends GDO
 		$this->deleteParty();
 	}
 
-
 	public function on_talk($done)
 	{
 		$this->timestamp = time();
@@ -1755,7 +1749,6 @@ final class SR_Party extends GDO
 			$this->ntice('5002'); # You are ready to go.
 		}
 	}
-
 
 	public function on_travel($done)
 	{

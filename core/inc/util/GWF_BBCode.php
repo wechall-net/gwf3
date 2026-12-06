@@ -139,7 +139,6 @@ final class GWF_BBCode
 			return array(substr($full_tag, 1), NULL, true);
 		}
 
-
 		# TODO: getTag() Optimize
 		$pos_space = strpos($full_tag, ' ');
 		$pos_equal = strpos($full_tag, '=');
@@ -154,7 +153,6 @@ final class GWF_BBCode
 		}
 		$pos = $pos_equal < $pos_space ? $pos_equal : $pos_space;
 		$tag = substr($full_tag, 0, $pos);
-
 
 		if (!method_exists($item, 'render_'.$tag)) {
 			return array(NULL, NULL, false);

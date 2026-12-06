@@ -169,6 +169,5 @@ final class Download_Edit extends GWF_Method
 
 		return $this->module->message('msg_uploaded').$this->templateEdit($dl);
 	}
-
 }
 ?>

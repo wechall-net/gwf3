@@ -113,7 +113,6 @@ abstract class SR_School extends SR_Store
 			$have = true;
 		}
 
-
 		if ($type !== 'spell')
 		{
 			if ($player->getBase($field) < -1)
@@ -123,7 +122,6 @@ abstract class SR_School extends SR_Store
 				return false;
 			}
 		}
-
 
 		if ($have === true)
 		{

@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	# Errors
 	'err_board' => 'El foro es desconocido, o no tiene permisos para acceder a él.',
 	'err_thread' => 'El tema es desconocido, o no tiene permisos para acceder a él.',
@@ -35,7 +34,6 @@ $lang = array(
 	'err_thanks_off' => 'Actualmente no está disponible la opción de agradecer las entradas.',
 	'err_votes_off' => 'Los mensajes de votación están actualmente deshabilitados.',
 	'err_better_edit' => 'Por favor, edite su mensaje y no lo publique repetido. Puede activar la opción &quot;Marcar-NoLeido&quot; en caso de que haya hecho cambios significativos.<br/><a href="%s">Clic aquí para volver al tema</a>.',
-
 
 	# Messages
 	'msg_posted' => 'Su mensaje ha sido publicado.<br/><a href="%s">Clic aquí para ver su mensaje</a>.',

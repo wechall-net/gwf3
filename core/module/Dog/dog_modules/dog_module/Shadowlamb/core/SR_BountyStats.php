@@ -35,7 +35,5 @@ final class SR_BountyStats extends GDO
 		));
 		return false === $row->insert() ? false : $row;
 	}
-
-
 }
 ?>

@@ -115,5 +115,4 @@ final class Dog_Timer
 	        include $this->func;
 	    }
 	}
-
 }

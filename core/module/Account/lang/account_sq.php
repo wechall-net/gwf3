@@ -146,7 +146,6 @@ $lang = array(
 		''.PHP_EOL.
 		'Perdoruesi %s ka fshirë vetëm llogarinë e tij.',
 
-
 	# v2.03 Email Options
 	'th_email_fmt' => 'Preferred EMail Format',
 	'email_fmt_text' => 'Plain Text',

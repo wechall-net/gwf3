@@ -24,7 +24,6 @@ else
 		echo GWF_Box::box($p->displayAboutMe());
 	}
 
-
 	echo '<div class="fl">';
 	echo '<table>';
 
@@ -56,7 +55,6 @@ else
 	echo wcProfile2($tLang->lang('th_last_active'), $lastactivity);
 
 	echo wcProfile2($tLang->lang('th_views'), $p->getVar('prof_views'));
-
 
 	if ('' !== ($v = $p->display('prof_firstname'))) {
 		echo wcProfile2($tLang->lang('th_firstname'), $v);
@@ -158,7 +156,6 @@ else
 	echo '<hr/>';
 	echo wcProfileOwnLinks($u);
 
-
 	if ($u->getLevel() > 0) {
 		$method = $wechall->getMethod('Challs');
 
@@ -174,7 +171,6 @@ else
 
 	echo '<hr/>';
 	echo wcProfileUsergroup($u, GWF_User::isLoggedIn());
-
 }
 
 function wcProfileRegats(array $regats, $sort_url)
@@ -308,7 +304,6 @@ function wcProfileUsergroup(GWF_User $user, $is_logged_in)
 				echo sprintf('<h3>%s</h3>', WC_HTML::lang('pi_ug_register', array(GWF_WEB_ROOT.'register')));
 			}
 		} else {
-
 		}
 	}
 	return '';
@@ -397,11 +392,11 @@ function wcProfileFavSites($userid)
 
 function wcProfile1($a)
 {
-	return GWF_Table::rowStart().'<td colspan="2">'.$a.'</td>'.GWF_Table::rowEnd(); 
+	return GWF_Table::rowStart().'<td colspan="2">'.$a.'</td>'.GWF_Table::rowEnd();
 }
 function wcProfile2($a, $b)
 {
-	return GWF_Table::rowStart().'<td>'.$a.'</td><td>'.$b.'</td>'.GWF_Table::rowEnd(); 
+	return GWF_Table::rowStart().'<td>'.$a.'</td><td>'.$b.'</td>'.GWF_Table::rowEnd();
 }
 
 ?>

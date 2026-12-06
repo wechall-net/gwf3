@@ -41,7 +41,6 @@ PROXY_HOST and PROXY_PORT will be read only if USE_PROXY is set to TRUE
 #define('PAYPAL_PROXY_HOST', '127.0.0.1');
 #define('PAYPAL_PROXY_PORT', '808');
 
-
 /* Define the PayPal URL. This is the URL that the buyer is
    first sent to to authorize payment with their paypal account
    change the URL depending if you are testing on the sandbox

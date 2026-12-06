@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 		# Errors
 		'err_board' => 'La sezione è sconosciuta o non si dispone dei permessi necessari per visualizzarla.',
 		'err_thread' => 'Il thread è sconosciuto o non si dispone dei permessi necessari per visualizzarlo.',

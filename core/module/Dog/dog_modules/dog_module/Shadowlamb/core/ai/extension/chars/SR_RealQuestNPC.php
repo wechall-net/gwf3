@@ -10,5 +10,4 @@ class SR_RealQuestNPC extends SR_RealLocalNPC
 			'questgiver',
 		));
 	}
-
 }

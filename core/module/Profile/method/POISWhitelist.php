@@ -176,7 +176,6 @@ final class Profile_POISWhitelist extends GWF_Method
 			'save_settings' => array(GWF_Form::SUBMIT, $this->l('btn_edit')),
 		);
 		return new GWF_Form($this, $data);
-
 	}
 
 	private function onSaveSettings()
@@ -193,6 +192,4 @@ final class Profile_POISWhitelist extends GWF_Method
 		}
 		return $this->module->message('msg_edited');
 	}
-
-
 }

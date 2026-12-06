@@ -7,7 +7,6 @@ final class Shadowcmd_race extends Shadowcmd
 {
 	public static function execute(SR_Player $player, array $args)
 	{
-
 	}
 }
 ?>

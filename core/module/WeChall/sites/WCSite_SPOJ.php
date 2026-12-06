@@ -15,7 +15,6 @@ class WCSite_SPOJ extends WC_Site
 
 		$username = $stats[0];
 
-
 		$rank = intval($stats[1]);
 		$onsitescore = intval($stats[2]);
 		$maxscore = intval($stats[3]);

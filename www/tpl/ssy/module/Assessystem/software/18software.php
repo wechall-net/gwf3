@@ -16,7 +16,6 @@ for ($i = 1; $i <= 3; $i++)
 	echo '<div class="ssy1024h" style="height:2px; margin-right: 20%; margin-top: 4px; margin-bottom:8px;" ></div>';
 
 	echo sprintf('<div style="font-size: 14px; margin-left: 40px; margin-right: 20%%;">%s</div>', $txt);
-
 }
 
 ?>

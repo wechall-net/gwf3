@@ -142,7 +142,6 @@ final class DOGMOD_IRCLink extends Dog_Module
 		}
 		$this->links_saved .= $the_link;
 
-
 		if (false === $this->saveLinks()) {
 			return "DATABASE ERROR!";
 		}

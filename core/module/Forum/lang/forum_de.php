@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	# Errors
 	'err_board' => 'Dieses Board existiert nicht, oder Ihnen fehlt die Berechtigung.',
 	'err_thread' => 'Dieses Thema existiert nicht, oder Ihnen fehlt die Berechtigung.',

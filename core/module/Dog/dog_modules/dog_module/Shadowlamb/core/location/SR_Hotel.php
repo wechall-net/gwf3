@@ -21,7 +21,7 @@ abstract class SR_Hotel extends SR_Location
 		return $player->lang('hlp_hotel', array($this->displaySleepPrice($player)));
 // 		$price = $this->calcPrice($player);
 // 		$c = Shadowrun4::SR_SHORTCUT;
-// 		return sprintf('You can pay %s to %ssleep here and restore your party`s HP/MP.', $price, $c); 
+// 		return sprintf('You can pay %s to %ssleep here and restore your party`s HP/MP.', $price, $c);
 	}
 
 	public function on_sleep(SR_Player $player, array $args)
@@ -35,7 +35,6 @@ abstract class SR_Hotel extends SR_Location
 			return $bot->rply('1137');
 // 			return $bot->reply('You don`t need to rest.');
 		}
-
 
 		if (false === ($player->pay($price)))
 		{

@@ -46,7 +46,6 @@ foreach ($users as $i => $data)
 	}
 }
 
-
 $title = 'Training: Register Globals';
 $solution = false;
 $score = 2;

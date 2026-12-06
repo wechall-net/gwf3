@@ -11,13 +11,11 @@ final class TGC_Const
 	const DEFEND = 'defend';
 	public static $MODES = array(self::NONE, self::ATTACK, self::DEFEND);
 
-
 	const FIGHTER = 'fighter';
 	const NINJA = 'ninja';
 	const PRIEST = 'priest';
 	const WIZARD = 'wizard';
 	public static $SKILLS = array(self::NONE, self::FIGHTER, self::NINJA, self::PRIEST, self::WIZARD);
-
 
 	const BLACK = 'black';
 	const RED = 'red';
@@ -31,13 +29,11 @@ final class TGC_Const
 // 	const MOUNTAINS = 'mountains';
 // 	public static $TERRAINS = array(self::NONE, self::STEPPE, self::FOREST, self::HILLS, self::MOUNTAINS);
 
-
 	const FIRE = 'fire';
 	const WATER = 'water';
 	const WIND = 'wind';
 	const EARTH = 'earth';
 	public static $ELEMENTS = array(self::NONE, self::FIRE, self::WATER, self::WIND, self::EARTH);
-
 
 	const NEOPHYTE = 'neophyte';
 	const NOVICE = 'novice';
@@ -54,7 +50,6 @@ final class TGC_Const
 	const MON_MASTER = 'mon_master';
 	const JEZH_MASTER = 'jezh_master';
 	public static $LEVELS = array(self::NONE, self::NEOPHYTE, self::NOVICE, self::AMATEUR, self::APPRENTICE, self::ADEPT, self::EXPERT, self::MASTER, self::LO_MASTER, self::UM_MASTER, self::ON_MASTER, self::EE_MASTER, self::PA_MASTER, self::MON_MASTER, self::JEZH_MASTER);
-
 
 	public static $RUNES = array(
 		array('LO',  'UM',  'ON', 'EE', 'PAR', 'MON', 'JEZH'),

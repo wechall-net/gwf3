@@ -60,7 +60,7 @@ final class Redmond_AresDwarf_II extends SR_TalkingNPC
 			else {
 				$this->rply('default1');
 // 				$this->reply("Hello my friend, are you interested in our fine armoury?");
-			} 
+			}
 		}
 		return true;
 	}
@@ -88,6 +88,5 @@ final class Redmond_AresDwarf_II extends SR_TalkingNPC
 		}
 		return true;
 	}
-
 }
 ?>

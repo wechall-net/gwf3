@@ -78,9 +78,6 @@ final class WeChall_Ranking extends GWF_Method
 		return array($page, WC_RegAt::calcRank($user));
 	}
 
-
-
-
 	/**
 	 * Select Users For Global Ranking.
 	 * @param int $count

@@ -25,13 +25,11 @@ function checkChallenge(WC_Challenge $chall)
 	}
 }
 
-
 if (count($_POST))
 {
 	checkChallenge($chall);
 // 	$chall->onCheckSolution();
 }
-
 
 $hrefIRC = "https://en.wikipedia.org/wiki/Wikipedia:IRC";
 $hrefDuckHunt = "ircs://irc.wechall.net:6697/#duckhunt";

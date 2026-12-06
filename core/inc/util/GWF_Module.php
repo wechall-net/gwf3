@@ -159,7 +159,6 @@ class GWF_Module extends GDO
 		return GWF_Template::templatePHPRaw($file, $tVars);
 	}
 
-
 	##############
 	### Loader ###
 	##############
@@ -202,7 +201,6 @@ class GWF_Module extends GDO
 //		{
 //			return false;
 //		}
-
 
 		if (true === $include)
 		{

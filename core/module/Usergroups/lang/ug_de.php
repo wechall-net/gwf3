@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	'alt_flag' => '%s',
 
 	# Page Info
@@ -96,7 +95,6 @@ $lang = array(
 		'Um den Benutzer aufzunehmen, rufen sie bitte den folgenden Link auf:'.PHP_EOL.
 		PHP_EOL.
 		'%s',
-
 
 	# V2.01 finish + your groups
 	'cfg_ug_menu' => 'Im Menü Anzeigen',

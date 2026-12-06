@@ -108,7 +108,6 @@ final class WC_SiteMaster extends GDO
 			'sitemas_startperc' => $row->getVar('userhist_percent'),
 			'sitemas_currperc' => '1',
 			'sitemas_options' => self::IS_NEW,
-
 		));
 
 		if (WECHALL_DEBUG_SCORING)
@@ -154,6 +153,5 @@ final class WC_SiteMaster extends GDO
 		$cut = GWF_Time::getDate(GWF_Date::LEN_SECOND, time()-$timestamp);
 		return self::table(__CLASS__)->countRows("sitemas_date>'$cut'");
 	}
-
 }
 ?>

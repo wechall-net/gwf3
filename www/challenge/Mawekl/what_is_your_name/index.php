@@ -29,7 +29,7 @@ if (false === ($mawekl = GWF_User::getByName('Mawekl')))
 }
 else
 {
-	$mawekl = sprintf('<a href="%s">Mawekl</a>', $mawekl->getProfileHREF()); 
+	$mawekl = sprintf('<a href="%s">Mawekl</a>', $mawekl->getProfileHREF());
 }
 $text = $chall->lang('info', array($mawekl, $url1, $url2, $url3, $url4));
 

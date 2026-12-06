@@ -58,7 +58,6 @@ foreach ($tVars['data'] as $flag)
 
 	echo GWF_Table::column($flag->getVar('wf_score'), 'gwf_num');
 
-
 	$class = $solved ? 'wc_chall_solved_1' : 'wc_chall_solved_0';
 	if ('' === ($url = $flag->getVar('wf_url')))
 	{
@@ -98,7 +97,6 @@ foreach ($tVars['data'] as $flag)
 // 	{
 // 		echo GWF_Table::column();
 // 	}
-
 
 	echo GWF_Table::rowEnd();
 }

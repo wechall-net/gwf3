@@ -446,7 +446,6 @@ final class WeChall_SiteEdit extends GWF_Method
 		}
 
 		return $this->module->message('msg_sitemin_add', array($user->displayUsername(), $site->displayName()));
-
 	}
 
 	public function onRemSitemin(WC_Site $site, $is_admin)
@@ -469,7 +468,6 @@ final class WeChall_SiteEdit extends GWF_Method
 		}
 
 		return $this->module->message('msg_sitemin_rem', array($user->displayUsername(), $site->displayName()));
-
 	}
 }
 

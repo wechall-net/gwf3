@@ -68,7 +68,6 @@ final class Admin_Groups extends GWF_Method
 		);
 		return $this->module->templatePHP('groups.php', $tVars);
 	}
-
 }
 
 ?>

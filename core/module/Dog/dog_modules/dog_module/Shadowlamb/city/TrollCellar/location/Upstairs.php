@@ -9,6 +9,5 @@ final class TrollCellar_Upstairs extends SR_Tower
 	{
 		return $this->teleportOutside($player, 'TrollHQ_Downstairs');
 	}
-
 }
 ?>

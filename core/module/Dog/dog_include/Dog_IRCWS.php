@@ -65,7 +65,6 @@ final class Dog_IRCWS implements IWebSocketServerObserver, Dog_IRC, GWF_WSI
 		}
 		else
 		{
-
 			$this->server = $server;
 			// we are the child
 			declare(ticks = 1);

@@ -29,6 +29,6 @@ final class Chicago_SubwayGuy extends SR_TalkingNPC
 			default:
 				return $this->reply("Leave me alone.");
 		}
-	}	
+	}
 }
 ?>

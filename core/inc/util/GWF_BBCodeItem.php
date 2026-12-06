@@ -347,7 +347,6 @@ final class GWF_BBCodeItem
 		}
 	}
 
-
 	public function render_level($htmlspecial, $nl2br, $raw) { return $this->render_score($htmlspecial, $nl2br, $raw); }
 	public function render_score($htmlspecial, $nl2br, $raw)
 	{

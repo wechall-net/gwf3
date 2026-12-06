@@ -31,7 +31,6 @@ if ($argc === 0)
 	}
 
 	$plugin->rply('servers', array($active, $total, substr($out, 2)));
-
 }
 elseif ($argc === 1)
 {

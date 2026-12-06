@@ -114,7 +114,6 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 			else {
 				return 'gwf_pm_unread';
 			}
-
 		}
 		// I am the receiver
 		else
@@ -421,7 +420,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 				if (false === $pm2->saveOption(self::OTHER_READ, $read)) {
 					return false;
 				}
-			}			
+			}
 		}
 
 		return true;

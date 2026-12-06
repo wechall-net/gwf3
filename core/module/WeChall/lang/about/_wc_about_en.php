@@ -24,7 +24,6 @@ $lang = array(
 			'<p>Well, I had this server in a datacenter that was not doing much.. :)</p>'.
 			'<p>And just like a lot of people, I had thoughts about creating a cross-challenge-site statistics site.</p>'.
 			'<p>I hope that we can get more people to enjoy playing challenge sites, and provide a starting point to discover other sites than the ones you already play.</p>',
-
 	),
 );
 ?>

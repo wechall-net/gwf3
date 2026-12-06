@@ -98,7 +98,7 @@ final class GWF_HTTP
 		curl_close($ch);
 
   		# See if code indicates success
-  		return (($code>=200) && ($code<400)) || $code === 403 || $code === 401;	
+  		return (($code>=200) && ($code<400)) || $code === 403 || $code === 401;
 	}
 
 	/**
@@ -133,7 +133,6 @@ final class GWF_HTTP
 		}
 		# Enable cookie engine with not saving the cookies to disk
 		curl_setopt($ch, CURLOPT_COOKIEFILE, "");
-
 
 		curl_setopt($ch, CURLOPT_USERAGENT, self::USERAGENT);
 
@@ -235,7 +234,7 @@ final class GWF_HTTP
 			echo GWF_HTML::error('GWF_HTTP', curl_errno($ch).' - '.curl_error($ch));
 		}
 		curl_close($ch);
-		return $received;		
+		return $received;
 	}
 
 	/**

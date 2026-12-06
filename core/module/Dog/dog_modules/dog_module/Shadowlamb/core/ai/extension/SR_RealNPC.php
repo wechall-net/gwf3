@@ -42,7 +42,6 @@ abstract class SR_RealNPC extends SR_RealNPCBase
 		echo GWF_Debug::backtrace('AIGOT', false);
 		echo "AI GOT: $message\n";
 		return true;
-
 	}
 
 	/**
@@ -140,5 +139,4 @@ abstract class SR_RealNPC extends SR_RealNPCBase
 	{
 		$this->say('Good night!');
 	}
-
 }

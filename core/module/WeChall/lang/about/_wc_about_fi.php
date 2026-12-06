@@ -24,7 +24,6 @@ $lang = array(
 			'<p>No, minulla oli tämä palvelin datakeskuksen, joka ei tee paljon .. :)</p>'.
 			'<p>Ja kuten monet, olen ollut ajatuksia luoda rajat haaste-sivuston tilastot sivusto. </p>'.
 			'<p>Toivon, että voimme saada enemmän ihmisiä nauttimaan pelissä haaste sivustoja, ja antaa lähtökohdan tutustua muihin sivustoihin kuin itse olet jo pelata.</p>',
-
 	),
 );
 ?>

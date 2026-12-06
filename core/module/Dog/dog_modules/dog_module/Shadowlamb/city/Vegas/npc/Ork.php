@@ -47,6 +47,5 @@ final class Vegas_Ork extends SR_NPC
 // 	{
 // 		return array();
 // 	}
-
 }
 ?>

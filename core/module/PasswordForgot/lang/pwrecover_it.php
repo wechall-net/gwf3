@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	'msg_sent_mail' => 'Le abbiamo inviato una E-Mail a %s. La preghiamo di seguire le informazioni in essa contenute.',
 	'err_not_found' => 'Utente non trovato. La preghiamo di inserire il suo indirizzo E-Mail oppure il suo nome utente.',
 	'err_not_same_user' => 'Utente non trovato. La preghiamo di inserire il suo indirizzo oppure il suo nome utente.', # same message! no spoiled connection from uname=>email

@@ -15,6 +15,5 @@ $lang = array(
 		'Happy challenging<br/>'.
 		'gizmore',
 	'btn_wordpat' => 'Wordpat It!',
-
 );
 ?>

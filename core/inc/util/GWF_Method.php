@@ -174,6 +174,5 @@ abstract class GWF_Method
             return sprintf('%s://%s%s%s', Common::getProtocol(), GWF_DOMAIN, GWF_WEB_ROOT_NO_LANG, $path);
         }
     }
-
 }
 

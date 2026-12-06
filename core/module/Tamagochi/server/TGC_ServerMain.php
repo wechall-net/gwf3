@@ -38,7 +38,6 @@ $gwf = new GWF3(getcwd(), array(
 	'ignore_user_abort' => false,
 ));
 
-
 # Load TGC
 if (false === ($tgc = GWF_Module::loadModuleDB("Tamagochi", true, true, true))) {
 	die('Module not found.');

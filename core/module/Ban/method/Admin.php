@@ -72,7 +72,6 @@ final class Ban_Admin extends GWF_Method
 				return $this->module->error('err_future_is_past');
 			}
 
-
 			GWF_Ban::insertBan($userid, $ends, $msg);
 			if ($ends === '') {
 				return $this->module->message('msg_permbanned', array($this->user->displayUsername()));
@@ -107,7 +106,6 @@ final class Ban_Admin extends GWF_Method
 	{
 		return GWF_Validator::validateDate($m, 'ends', $arg, GWF_Date::LEN_SECOND, true, false);
 	}
-
 }
 
 ?>

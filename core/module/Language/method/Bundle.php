@@ -307,6 +307,5 @@ final class Language_Bundle extends GWF_Method
 
 		return $this->module->message('msg_bundled', array($archivename, $archive->getTotalFilesCounter()));
 	}
-
 }
 ?>

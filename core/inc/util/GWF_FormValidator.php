@@ -129,7 +129,6 @@ final class GWF_FormValidator
 //								unset ($check_sent[$i]);
 //							}
 							unset($check_sent[$key]);
-
 						}
 					break;
 
@@ -171,7 +170,6 @@ final class GWF_FormValidator
 				unset ($check_sent[$key]);
 			}
 		}
-
 
 		foreach ($check_sent as $key => $value)
 		{

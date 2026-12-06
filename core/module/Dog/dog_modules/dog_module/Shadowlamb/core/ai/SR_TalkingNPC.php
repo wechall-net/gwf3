@@ -45,7 +45,6 @@ abstract class SR_TalkingNPC extends SR_NPC
 
 		if ($key === '')
 		{
-
 		}
 	}
 
@@ -211,7 +210,6 @@ abstract class SR_TalkingNPC extends SR_NPC
 				return false;
 		}
 	}
-
 
 	public function onNPCQuestTalk(SR_Player $player, $word, array $args=NULL)
 	{

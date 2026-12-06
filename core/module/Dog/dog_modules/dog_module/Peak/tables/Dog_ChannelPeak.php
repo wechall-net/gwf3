@@ -20,13 +20,12 @@ final class Dog_ChannelPeak extends GDO
 		);
 	}
 
-
 	public function savePeak($count)
 	{
 		return $this->saveVars(array(
 			'lcpeak_peak' => $count,
 			'lcpeak_date' => GWF_Time::getDate(GWF_Date::LEN_SECOND),
-		));		
+		));
 	}
 
 	public function getChannel()
@@ -71,5 +70,5 @@ final class Dog_ChannelPeak extends GDO
 			return false;
 		}
 		return $peak;
-	} 
+	}
 }

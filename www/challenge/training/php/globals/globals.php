@@ -13,7 +13,6 @@ GWF_Debug::setMailOnError(false);
 # EMULATE REGISTER GLOBALS = ON
 foreach ($_GET as $k => $v) { $$k = $v; }
 
-
 # Send request?
 if (isset($_POST['password']) && isset($_POST['username']) && is_string($_POST['password']) && is_string($_POST['username']) )
 {

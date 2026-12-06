@@ -8,7 +8,6 @@ $chan = Dog::setupChannel();
 
 if (!($user instanceof Dog_User))
 {
-
 }
 elseif (Dog::isItself())
 {
@@ -16,5 +15,5 @@ elseif (Dog::isItself())
 }
 elseif ($chan instanceof Dog_Channel)
 {
-	$chan->removeUser($user);		
+	$chan->removeUser($user);
 }

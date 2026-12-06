@@ -44,7 +44,6 @@ foreach ($users as $username => $data)
 	$user->insert();
 }
 
-
 ### WC continues
 GDO::setCurrentDB($db1);
 

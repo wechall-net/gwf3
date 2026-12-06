@@ -24,7 +24,5 @@ $lang = array(
 
 	# Solved!
 	'note_solved' => 'Very well done.<br/>Your account got deleted to avoid coincidence solving.',
-
-
 );
 ?>

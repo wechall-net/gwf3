@@ -560,7 +560,6 @@ abstract class SR_ClanHQ extends SR_Location
 			return false;
 		}
 
-
 		$amt = min($can, $amt);
 		$totalneed = $amt + self::COST_PUSHY;
 		if (false === $clan->increase('sr4cl_money', $amt))

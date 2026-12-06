@@ -8,6 +8,5 @@ $lang = array(
 		'La tua soluzione è unica ed è legata alla sessione; la troverai nella E-Mail inviata.<br/>'.PHP_EOL.
 		'<br/>'.PHP_EOL.
 		'Buon divertimento!'.PHP_EOL,
-
 );
 ?>

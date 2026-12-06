@@ -40,7 +40,6 @@ if (!function_exists('fetchFunctionDescription'))
 			$decl = html_entity_decode(str_replace(array("\n", "\r"), ' ', $decl));
 			$decl = str_replace($func, "\x02".$func."\x02", $decl);
 			$output =  $decl.' - '.html_entity_decode($match[2]).' ( http://'.($language!='en'?$language.'.':'').'php.net/'.$func.' )';
-
 		} else {    // if several possibilities
 			$output = '';
 
@@ -51,7 +50,6 @@ if (!function_exists('fetchFunctionDescription'))
 					return $notfoundtext.' http://'.($language!='en'?$language.'.':'').'php.net/search.php?show=wholesite&pattern='.$message;
 			} else
 				$output = $notfoundtext.' http://'.($language!='en'?$language.'.':'').'php.net/search.php?show=wholesite&pattern='.$func;
-
 		}
 
 		return $output;

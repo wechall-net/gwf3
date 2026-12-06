@@ -149,7 +149,7 @@ class GWF_NaviInstall
 			# TODO: merging possibility?
 			if (false === GWF_Navigations::deleteNavigation('PageMenu'))
 			{
-				return GWF_HTML::error('ERR_DATABASE', array(__FILE__, __LINE__)); 
+				return GWF_HTML::error('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
 

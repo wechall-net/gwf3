@@ -177,7 +177,6 @@ final class GWF_InstallFunctions
 		return true;
 	}
 
-
 	############################################
 	### Language / Country / IPMap / LangMap ###
 	############################################
@@ -240,7 +239,6 @@ final class GWF_InstallFunctions
 			$cache[$short] = $i; #langrow['lang_id'];
 		}
 
-
 		# Country and Langmap
 		$countries = GWF_LanguageData::getCountries();
 		$country_t = new GWF_Country();
@@ -248,7 +246,6 @@ final class GWF_InstallFunctions
 			$ret .= PHP_EOL;
 			$ret .= 'Installing '.count($countries).' Countries';
 			//	flush();
-
 		}
 
 		foreach ($countries as $cid => $c)

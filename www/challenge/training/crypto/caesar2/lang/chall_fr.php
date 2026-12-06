@@ -1,7 +1,6 @@
 ﻿<?php
 # thx (SN4K37)
 $lang = array(
-
 	'title' => 'Crypto - Caesar II',
 	'info' =>
 		'Je devine que vous avez fait Caesar I, n\'est-ce pas?<br/>'.

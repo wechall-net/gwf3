@@ -31,7 +31,6 @@ final class Redmond_Johnson extends SR_TalkingNPC
 		$has = $q === false ? false : $q->isInQuest($player);
 		$t = $player->hasTemp(self::TEMP_WORD);
 
-
 		switch ($word)
 		{
 			case 'seattle':

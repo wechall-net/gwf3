@@ -14,7 +14,6 @@ class CAYOTOTHSUN extends TGC_Spell
 
 	public function getCode()
 	{
-
 	}
 
 	public function executeSpell()

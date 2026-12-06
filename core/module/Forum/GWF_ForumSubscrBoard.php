@@ -53,6 +53,5 @@ final class GWF_ForumSubscrBoard extends GDO
 		}
 		return false;
 	}
-
 }
 ?>

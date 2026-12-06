@@ -27,6 +27,5 @@ final class Quest_Redmond_Blacksmith extends SR_Quest
 // 		$player->message('"Take this as a special reward", the dwarf says. (He hands you 200 nuyen)');
 // 		$player->giveNuyen(200);
 	}
-
 }
 ?>

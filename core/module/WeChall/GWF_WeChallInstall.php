@@ -282,7 +282,7 @@ final class GWF_WeChallInstall
 			{
 				if (false !== ($site = WC_Site::getByClassName($classname)))
 				{
-					$site->saveVar('site_color', $color);			
+					$site->saveVar('site_color', $color);
 				}
 			}
 		}

@@ -51,6 +51,5 @@ final class Redmond_TrollsInn extends SR_Location
 // 		$p->help("Use {$b}{$c}ttb{$b}(arkeeper), {$b}{$c}ttg{$b}(uest), {$b}{$c}ttj{$b}(ohnson) and {$b}{$c}tts{$b}(oldier) to talk to the persons.");
 		return true;
 	}
-
 }
 ?>

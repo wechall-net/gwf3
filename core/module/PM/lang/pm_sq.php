@@ -67,7 +67,6 @@ $lang = array(
 	'msg_auto_folder_moved' => 'Ka qenë %s Mesazh për %s lëvizur. Mesazhet janë shënuar si të lexuar.',
 	'msg_auto_folder_done' => 'Sorting automatik dosje ishte kryer.',
 
-
 	# Titles
 	'ft_create' => 'Një mesazh i ri per %s shkruaj',
 	'ft_preview' => 'Shoh',
@@ -81,7 +80,6 @@ $lang = array(
 
 	# Tooltips
 	'tt_pmo_auto_folder' => 'Nëse ju shkruani një përdorues që numrin e mesazheve automatikisht krijon një dosje për këtë përdorues, dhe PN, do të zhvendoset atje automatikisht me këtë përdorues.',
-
 
 	# Table Headers
 	'th_pmo_options&1' => 'Dërgo me email per PN reja',

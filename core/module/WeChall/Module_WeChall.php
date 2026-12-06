@@ -373,7 +373,6 @@ final class Module_WeChall extends GWF_Module
 		$monday = $dates[0];
 		$sunday = $dates[6];
 
-
 		$deleted = GWF_User::DELETED;
 		$showbd = GWF_User::SHOW_BIRTHDAY;
 		$users = GWF_TABLE_PREFIX.'user';
@@ -533,7 +532,6 @@ final class Module_WeChall extends GWF_Module
 //		return WC_SiteMaster::countMasters($this->cfgSiteMasterTime()) > 0 ? 1 : 0;
 //	}
 
-
 	public function getNewsCount()
 	{
 		$count = 0;
@@ -574,7 +572,6 @@ final class Module_WeChall extends GWF_Module
 			{
 				$count += $this->getNewsCountBDay();
 			}
-
 		}
 
 		# Regular News
@@ -683,7 +680,6 @@ final class Module_WeChall extends GWF_Module
 		$news = GWF_News::newNews(GWF_Time::getDate(GWF_Date::LEN_SECOND), 0 , $wechalluser->getID(), $english->getID(), $title, $msg, true);
 
 		return Module_News::displayItem($news);
-
 	}
 
 	#############

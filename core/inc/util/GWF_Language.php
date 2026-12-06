@@ -114,7 +114,6 @@ final class GWF_Language extends GDO
 		return true;
 	}
 
-
 	public static function init()
 	{
 		# Inited
@@ -255,5 +254,4 @@ final class GWF_Language extends GDO
 	{
 		return sprintf('<img class="flag" src="%simg/default/language/%s" alt="%s" title="%s">', GWF_WEB_ROOT, $this->getID(), $this->getISO(), $this->displayNativeName());
 	}
-
 }

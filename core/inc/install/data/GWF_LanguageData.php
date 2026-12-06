@@ -275,7 +275,7 @@ final class GWF_LanguageData
 			'259' => array('Yemen', 'ara', 'as', 'YE', 23495361),
 			'260' => array('Zambia', 'eng', 'af', 'ZM', 13460305),
 			'270' => array('Zimbabwe', 'eng:sho:sid', 'af', 'ZW', 11651858),
-		);	
+		);
 	}
 
 	public static function getLanguages()

@@ -19,7 +19,6 @@ final class Chicago extends SR_City
 
 				'Prison_GrayOp',
 			);
-
 	}
 	public function getArriveText(SR_Player $player) { return 'You arrive in Chicago. After the racewars only slums are left.'; }
 	public function getMinLevel() { return 21; }

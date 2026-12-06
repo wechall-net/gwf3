@@ -42,7 +42,6 @@ final class Delaware_MCJohnson extends SR_TalkingNPC
 					$player->message($this->langNPC('malois3'));
 // 					$player->message('You consider that being useful information.');
 					SR_PlayerVar::setVal($player, $key, 1);
-
 				}
 				return $this->rply('malois4');
 // 				return $this->reply('Listen chummer, it is not your business, and i would not put my hands in corp business like Renraku');

@@ -39,6 +39,5 @@ final class GWF_UserActivation extends GDO
 	public function displayCountry() { return GWF_HTML::display(GWF_Country::getByID($this->getVar('countryid'))); }
 	public function displayTimestamp() { return GWF_Time::displayTimestamp($this->getVar('timestamp')); }
 	public function displayIP() { return GWF_IP6::displayIP($this->getVar('ip'), GWF_IP_EXACT); }
-
 }
 ?>

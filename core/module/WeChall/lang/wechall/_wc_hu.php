@@ -25,7 +25,6 @@ $lang = array(
 	'mt_crank' => 'WeChall, Országos ranglista, %s, %s Ranglista',
 	'md_crank' => '%s legjobb hackerei.',
 
-
 	'solved_by_title' => '<a href="%s">%s</a> Hősök',
 	'solved_by_text' => 'Mindenki, aki megoldotta a %s, megoldási dátum szerint rendezve.',
 	'newsrow_linkt' => 'Mai profil kapcsolatok',
@@ -203,7 +202,6 @@ $lang = array(
 	# Footer
 	'footer_1' => '©2008-%s wechall.net; <a href="%s">Minden kód</a> a <a href="'.GWF_WEB_ROOT.'wechall_license">WeChall Public License</a> szerint van licenszelve; itt <a href="'.GWF_WEB_ROOT.'contact">írhatsz nekünk</a>.',
 	'footer_2' => '%s felhasználó volt online ekkor: %s - %s oldalt szolgált ki eddig  aszerver.',
-
 
 	# Register
 	'register_tos' => 'Azzal, hogy regisztrálsz a WeChall.net-en, hozzájárulsz a <a href="%s">licensz és felhasználói feltételekhez</a>.',
@@ -427,7 +425,6 @@ $lang = array(
 	'chall_help_desc' => 'Segítség aa(z) %s rejtvényhez',
 	'chall_solution_desc' => 'Megoldások a(z) %s rejtvényhez',
 
-
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': profil kapcsolása %s',
 	'mail_link_body' => 
@@ -458,8 +455,6 @@ $lang = array(
 	'cfg_wc_jpgraph' => 'JPGraph Include Dir',
 	'cfg_wc_lpt' => 'Latest Players Time',
 	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',	
-
-
 
 	'pt_sitefav' => 'Kedvenc oldalaid',
 	'pi_sitefav' => 'Itt tudod a kedvenc oldalaidat kiválasztani, amire gyorsugrás gomb is létrtejön.',

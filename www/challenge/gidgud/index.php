@@ -40,7 +40,6 @@ if (isset($_POST['answer']))
     }
 }
 
-
 $user = GWF_User::getStaticOrGuest();
 $name = $user->isGuest() ? 'hacker' : $user->displayUsername();
 $info = $chall->lang('info', array($name, $url));

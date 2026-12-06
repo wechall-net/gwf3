@@ -62,7 +62,6 @@ final class GWF_Group extends GDO
 	public static function getByID($gid) { return self::table(__CLASS__)->getRow($gid); }
 	public static function getByName($name) { $name = self::escape($name); return self::table(__CLASS__)->selectFirstObject('*', "group_name='$name'"); }
 
-
 	# Display
 	public function displayJoinType(GWF_Module $module)
 	{
@@ -94,5 +93,4 @@ final class GWF_Group extends GDO
 				return 'ERR_GRP_FLAG'.$flag;
 		}
 	}
-
 }

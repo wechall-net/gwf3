@@ -76,7 +76,6 @@ final class GWF_ForumBoard extends GDO
 		return self::table(__CLASS__)->selectFirstObject('*', "board_title='$title' AND board_bid>1");
 	}
 
-
 	### Childcache
 	private $childs = array();
 	public function getChilds() { return $this->childs; }
@@ -153,7 +152,7 @@ final class GWF_ForumBoard extends GDO
 				{
 					if (isset(self::$boardcache[$pid]))
 					{
-						self::$boardcache[$pid]->addChild($board);	
+						self::$boardcache[$pid]->addChild($board);
 					}
 				}
 			}

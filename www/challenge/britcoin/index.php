@@ -39,10 +39,7 @@ if (isset($_POST['answer']))
 			echo GWF_HTML::message('Brithash', $chall->lang('msg_nice_nonce'));
 		}
 	}
-
-
 }
-
 
 $chall->showHeader();
 

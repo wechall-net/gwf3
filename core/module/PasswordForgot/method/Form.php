@@ -105,7 +105,7 @@ final class PasswordForgot_Form extends GWF_Method
 		$mail->setSubject($this->module->lang('mail_subj'));
 		$mail->setBody($body);
 
-		return $mail->sendToUser($user) ? $this->module->message('msg_sent_mail', array('<em>'.GWF_HTML::display(GWF_HTML::lang('unknown')).'</em>')) : GWF_HTML::err('ERR_MAIL_SENT'); 
+		return $mail->sendToUser($user) ? $this->module->message('msg_sent_mail', array('<em>'.GWF_HTML::display(GWF_HTML::lang('unknown')).'</em>')) : GWF_HTML::err('ERR_MAIL_SENT');
 	}
 
 	private function getRequestLink(GWF_User $user)

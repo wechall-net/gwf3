@@ -64,7 +64,7 @@ final class WeChall_GraphSite extends GWF_Method
 			$xdataarray[$day] = $row[0];
 			$ydataarray[$day] = $value;
 			if ($value > $highestvalue)
-			{   
+			{
 				$highestvalue = $value;
 			}
 		}
@@ -76,10 +76,9 @@ final class WeChall_GraphSite extends GWF_Method
 		// add current value
 		$xdataarray[] = time();
 		$ydataarray[] = $value = $site->getVar(str_replace('hist_', '_', $field));
-		if ($value > $highestvalue) {   
+		if ($value > $highestvalue) {
 			$highestvalue = $value;
 		}
-
 
 		if ($highestvalue === 0) {
 			$graph = new Graph($this->module->cfgGraphWidth(), $this->module->cfgGraphHeight());
@@ -118,7 +117,6 @@ final class WeChall_GraphSite extends GWF_Method
 		$graph->Stroke();
 		die(0);
 	}
-
 }
 
 ?>

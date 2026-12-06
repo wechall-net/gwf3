@@ -39,6 +39,6 @@ final class Chicago_HotelWoman extends SR_TalkingNPC
 			default:
 				return $this->reply("I don't know anything about {$word}.");
 		}
-	}	
+	}
 }
 ?>

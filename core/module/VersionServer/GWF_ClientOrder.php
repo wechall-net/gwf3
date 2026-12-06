@@ -62,7 +62,6 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 		}
 
 		return $back;
-
 	}
 
 	#################
@@ -108,7 +107,6 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 		}
 
 		return $price;
-
 	}
 	public function getOrderItemName(GWF_Module $module, $lang_iso) { return $module->lang('order_title'); }
 	public function getOrderDescr(GWF_Module $module, $lang_iso) { return $module->lang('order_descr'); }
@@ -139,7 +137,6 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 		$module->message('msg_purchased', array($client->getVar('vsc_token')), true, true);
 
 		return true;
-	} 
-
+	}
 }
 ?>

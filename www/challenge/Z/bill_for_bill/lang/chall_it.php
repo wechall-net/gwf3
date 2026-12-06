@@ -12,6 +12,5 @@ $lang = array(
 		'Avvii il computer di tuo padre con un Linux Live CD e copi i file <a href="%1$s">keepass.kdb, il c:\windows\system32\config\SAM cripttato e c:\windows\system32\config\system</a> sulla tua chiavetta.'.
 		'<br/><br/>'.
 		'Quando avrai il numero di carta di credito, la data di scadenza e il codice CVV, ricopiali qui nel formato in cui li hai trovati.',
-
 );
 ?>

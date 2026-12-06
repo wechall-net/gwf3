@@ -26,13 +26,11 @@
  * @package SVNInfo
  */
 
-
 /**
  * SVN Information Class, SVNInfo
  * Class to fetch various Information from a SVN Server.
  */
 class GWF_SvnInfo {
-
 	/**
 	 * URL of the Repository
 	 * @var string
@@ -117,7 +115,6 @@ class GWF_SvnInfo {
 
 		if (!$succ)
 			return '';
-
 
 		// Read response
 		$response = '';
@@ -255,7 +252,5 @@ Repository
 		preg_match_all('|<(' . preg_quote($element, '|') . ')>(.*)</\1>|Uuis', $xml, $matches);
 		return $matches[2];
 	}
-
 }
-
 

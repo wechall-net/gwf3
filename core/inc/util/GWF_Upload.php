@@ -332,6 +332,5 @@ final class GWF_Upload
 			? sprintf("%s%s", $bytes, $txt[$i])
 			: sprintf("%.0{$digits}f%s", ($bytes+$rem/$factor), $txt[$i]);
 	}
-
 }
 

@@ -8,6 +8,5 @@ final class Slay_Response
 	}
 
 	public function getNow() { return $this->data['now']; }
-
 }
 ?>

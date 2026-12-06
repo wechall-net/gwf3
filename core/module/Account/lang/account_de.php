@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	# Titles
 	'form_title' => 'Konto Einstellungen',
 	'chmail_title' => 'Geben Sie ihre neue EMail Adresse an',

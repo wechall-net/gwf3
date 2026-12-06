@@ -8,7 +8,6 @@ $lang = array(
 		'help' => 'Nutze: %CMD%. Gibt Verbindungsstatistiken aus.',
 		'stats' => 'Zur Zeit bin ich Online in %d Netzwerken und %d Kanälen. Im Speicher befinden sich %d Benutzer.',
 	),
-
 );
 $plugin = Dog::getPlugin();
 $servcount = 0;

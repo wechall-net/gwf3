@@ -123,7 +123,6 @@ final class Usergroups_Edit extends GWF_Method
 		}
 		$db->free($result);
 		return $back;
-
 	}
 
 	private function getMembers(GWF_Group $group)
