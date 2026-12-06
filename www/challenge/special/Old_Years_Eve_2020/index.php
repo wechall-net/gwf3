@@ -16,7 +16,7 @@ $user = GWF_User::getStaticOrGuest();
 $username = $user->displayUsername();
 
 echo "<!-- BEGIN OF CHALLENGE -->\n";
-echo GWF_Box::box($chall->lang('info', [$username]), $chall->lang('title'));
+echo GWF_Box::box($chall->lang('info', array($username)), $chall->lang('title'));
 echo "<!-- END OF CHALLENGE -->\n";
 
 formSolutionbox($chall);

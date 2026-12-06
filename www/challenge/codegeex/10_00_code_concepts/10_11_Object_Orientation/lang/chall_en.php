@@ -1,5 +1,5 @@
 <?php
-$lang = [
+$lang = array(
 	'title' => 'CGX#7: Object Orientation',
 	'info' =>
 		"Hello Challengers,<br/>\n".
@@ -8,4 +8,4 @@ $lang = [
 	"<br/>\n" .
 	"Greetings<br/>\n" .
 	'gizmore and x',
-];
+);

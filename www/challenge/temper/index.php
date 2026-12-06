@@ -13,7 +13,7 @@ $username = $user->displayUsername();
 $login = 'site/login.php';
 $github = 'https://github.com/wechall-net/gwf3/tree/master/www/challenge/temper';
 
-echo GWF_Box::box($chall->lang('info', [$username, $login, $github]), $chall->lang('title'));
+echo GWF_Box::box($chall->lang('info', array($username, $login, $github)), $chall->lang('title'));
 
 echo $chall->copyrightFooter();
 

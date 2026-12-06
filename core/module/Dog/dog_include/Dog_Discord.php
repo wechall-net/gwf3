@@ -18,7 +18,7 @@ final class Dog_Discord implements Dog_IRC
 	private $connecting = false;
 	private $nick = null;
 
-	private $messageQueue = [];
+	private $messageQueue = array();
 
 	public function __construct(Dog_Server $server)
 	{
@@ -40,7 +40,7 @@ final class Dog_Discord implements Dog_IRC
 		}
 		$this->connected = false;
 		$this->connecting = false;
-		$this->messageQueue = [];
+		$this->messageQueue = array();
 	}
 
 	public function receive()
@@ -159,14 +159,14 @@ final class Dog_Discord implements Dog_IRC
 		$this->nick = Dog_Nick::getNickFor($server, 0);
 		$server->setNick($this->nick);
 
-		$this->discord = new Discord([
+		$this->discord = new Discord(array(
 			'token' => $this->nick->getPass(),
 			'pmChannels' => true,
 			'loadAllMembers' => true,
 			'intents' => Intents::getDefaultIntents() | Intents::GUILD_MEMBERS, // Enable the `GUILD_MEMBERS` intent
-		]);
+		));
 
-		$this->discord->on('ready', [$this, 'ready']);
+		$this->discord->on('ready', array($this, 'ready'));
 
 		$this->discord->run();
 
@@ -179,8 +179,8 @@ final class Dog_Discord implements Dog_IRC
 
 		$this->connected = true;
 
-		$this->discord->on('message', [$this, 'onMessage']);
-		$this->discord->on('PRESENCE_UPDATE', [$this, 'onPresenceUpdate']);
+		$this->discord->on('message', array($this, 'onMessage'));
+		$this->discord->on('PRESENCE_UPDATE', array($this, 'onPresenceUpdate'));
 
 		$this->discord->loop->futureTick(function () {
 			$this->preloadChannels();

@@ -1,5 +1,5 @@
 <?php
-$lang = [
+$lang = array(
 	'title' => 'CGX: Numerical Systems',
 	'info' =>
 		'Hello future Hackers,<br/>'.PHP_EOL.
@@ -13,4 +13,4 @@ $lang = [
 		'<br/>'.
 		'Greetings<br/>'.
 		' - gizmore and x',
-];
+);

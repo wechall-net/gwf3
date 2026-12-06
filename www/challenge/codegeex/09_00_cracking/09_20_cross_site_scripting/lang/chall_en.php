@@ -1,5 +1,5 @@
 <?php
-$lang = [
+$lang = array(
 	'title' => 'CGX: SQL Injection',
 	'info' =>
 		'Hello future Hackers,<br/>'.PHP_EOL.
@@ -14,4 +14,4 @@ $lang = [
 		'<br/>'.
 	'Greetings<br/>'.
 		' - gizmore and x',
-];
+);

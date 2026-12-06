@@ -74,7 +74,7 @@ function getQrDetails(WC_Challenge $chall)
 	} else {
 		$raw_time = 1716669785 - 3600 * 24 * 30 * (ord($qr_seed[2]) % 12) - ord($qr_seed[0]) * 60 + ord($qr_seed[1]);
 	}
-	return [$locker, $row, $raw_time];
+	return array($locker, $row, $raw_time);
 }
 
 ?>

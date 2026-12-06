@@ -16,7 +16,7 @@ if ($_SERVER['HTTP_HOST'] === $domain)
 	$chall->onChallengeSolved();
 } else
 {
-	echo GWF_HTML::error('No DNS',  $chall->lang('err_host', [$domain]));
+	echo GWF_HTML::error('No DNS',  $chall->lang('err_host', array($domain)));
 }
 
 echo $chall->copyrightFooter();

@@ -16,7 +16,7 @@ $hrefGuesswork = '/challenge/guesswork/index.php';
 if ((false === ($user = GWF_Session::getUser())) ||
 	 (!WC_ChallSolved::hasSolved($user->getID(), $guesswork->getID())))
 {
-	echo GWF_HTML::error($chall->getTitle(), $chall->lang('err_guesswork', [$hrefGuesswork]));
+	echo GWF_HTML::error($chall->getTitle(), $chall->lang('err_guesswork', array($hrefGuesswork)));
 } else
 {
 	if (false === ($mod_forum = GWF_Module::loadModuleDB('Forum', true, true))) {
@@ -26,7 +26,7 @@ if ((false === ($user = GWF_Session::getUser())) ||
 
 		$msg1 = $chall->lang('msg_wechall');
 
-		$msg2 = $chall->lang('msg_gizmore', [$hrefMP3]);
+		$msg2 = $chall->lang('msg_gizmore', array($hrefMP3));
 
 		$user1 = GWF_User::getByName('WeChall');
 		$user2 = GWF_User::getByName('Gizmore');

@@ -17,6 +17,6 @@ final class WeChall_Shop extends GWF_Method
 
 	public function templateShop()
 	{
-		return $this->module->templatePHP('shop.php', []);
+		return $this->module->templatePHP('shop.php', array());
 	}
 }

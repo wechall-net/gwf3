@@ -1,5 +1,5 @@
 <?php
-$lang = [
+$lang = array(
 	'title' => 'CGX#6: Variables and Functions',
 	'info' =>
 		"Hello Challengers,<br/>\n".
@@ -10,4 +10,4 @@ $lang = [
 	"<br/>\n" .
 	"Greetings<br/>\n" .
 	'gizmore and x',
-];
+);

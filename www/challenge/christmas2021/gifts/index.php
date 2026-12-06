@@ -30,7 +30,7 @@ if ($error = $chall->isAnswerBlocked(GWF_User::getStaticOrGuest()))
 
 $kvirc = 'https://www.kvirc.net/';
 $script = 'https://www.kvirc.net/doc/doc_language_index_all.html';
-echo GWF_Box::box($chall->lang('info', [$kvirc, $script]), $chall->lang('title'));
+echo GWF_Box::box($chall->lang('info', array($kvirc, $script)), $chall->lang('title'));
 
 # The UI is not my problem.
 formSolutionbox($chall);

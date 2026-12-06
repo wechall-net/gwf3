@@ -1,5 +1,5 @@
 <?php
-$lang = [
+$lang = array(
 	'title' => 'Nicht schon wieder…',
 	'info' =>
 		"Hallo Großmeister %s<br/>".
@@ -13,4 +13,4 @@ $lang = [
 		"<br/>".
 		"Viel Glück!<br/>".
 		" - gizmore and mira<br/>",
-];
+);

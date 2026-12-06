@@ -11,7 +11,7 @@ $chall->showHeader();
 
 $user = GWF_User::getStaticOrGuest();
 $username = $user->displayUsername();
-$args = [$username, 'https://github.com/wechall-net/gwf3'];
+$args = array($username, 'https://github.com/wechall-net/gwf3');
 echo GWF_Box::box($chall->lang('info', $args), $chall->lang('title'));
 
 echo "\n<!-- https://www.youtube.com/watch?v=DfN_ZMmiLQw -->\n";

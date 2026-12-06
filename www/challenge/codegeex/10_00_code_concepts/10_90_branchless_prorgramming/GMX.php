@@ -31,10 +31,10 @@ final class GMX
 	 */
 	public static function GMXCMPb8(int $a8, int $b8)
 	{
-		$jumptable = [
+		$jumptable = array(
 			'jmpToDiff',
 			'jmpToSame',
-		];
+		);
 		# MOV eax, result * 16 # only 1 or 0
 		# JMP eax
 		# 11 / 11 == 1
