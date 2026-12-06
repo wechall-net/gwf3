@@ -22,7 +22,7 @@ $lang = array(
 	'cfg_link_guests_unread' => 'Durata per cui un link appare nuovo per gli utenti non registrati',
 
 	# Info`s
-//	'pi_links' => '',
+	//	'pi_links' => '',
 	'info_tag' => 'Specifichi almeno un Tag.<br/>Separa i Tag con delle virgole.<br/>Provi ad usare Tag preesistenti:',
 	'info_newlinks' => 'Ci sono %s nuovi link per lei.',
 	'info_search_exceed' => 'La sua ricerca ha superato il limite massimo di risultati (%s).',
@@ -63,7 +63,7 @@ $lang = array(
 	'err_token' => 'Il token è invalido.',
 
 	# Messages
-//	'msg_redirecting' => 'Redirecting you to %s.',
+	//	'msg_redirecting' => 'Redirecting you to %s.',
 	'msg_added' => 'Il link è stato aggiunto al database.',
 	'msg_added_mod' => 'Il link è stato aggiunto al database, ma deve essere verificato da un Moderatore prima di essere pubblicato.',
 	'msg_edited' => 'Il link è stato modificato.',

@@ -379,7 +379,7 @@ $lang = array(
 
 	# Buttons
 	'btn_pm' => 'PM  %s',
-//	'btn_email' => 'Enviar correo electrónico a %s',
+	//	'btn_email' => 'Enviar correo electrónico a %s',
 	'btn_solve' => 'Enviar',
 	'btn_link' => 'Vincular sitio',
 	'btn_linked_sites' => 'Sitios vinculados',

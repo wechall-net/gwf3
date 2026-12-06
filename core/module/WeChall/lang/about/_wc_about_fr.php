@@ -6,7 +6,7 @@ $lang = array(
 	'about_info' =>
 		'WeChall recense les Sites relatifs aux problèmes informatique et aux challenges.<br/>',
 	'about_08' => 'A propos de WeChall (en 2008, traduction à partir des citations anglaises)',
-#	'about_10' => '(and in 2010)',
+	#	'about_10' => '(and in 2010)',
 	'about_08_title' => '%s: Quel est l\'objectif de ce site ?',
 	'about_08' => array(
 		'Inferno' =>

@@ -98,7 +98,7 @@ final class Slaytags_Search extends GWF_Method
 			array($this->module->lang('L'), '(ss_lyrics>0)'),
 			array($this->module->lang('T'), 'ss_taggers'),
 			array($this->module->lang('D'), '(ss_options&1)'),
-//			array($this->module->lang('S'), '(ss_sid_path!=NULL)'),
+			//			array($this->module->lang('S'), '(ss_sid_path!=NULL)'),
 			array($this->module->lang('th_artist'), 'ss_artist'),
 			array($this->module->lang('th_title'), 'ss_title'),
 			array($this->module->lang('th_duration'), 'ss_duration'),

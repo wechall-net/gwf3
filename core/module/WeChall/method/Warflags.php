@@ -533,7 +533,7 @@ final class WeChall_Warflags extends GWF_Method
 			'wf_authors' => $row[5],
 			'wf_status' => $row[6],
 			'wf_login' => $row[7],
-#			'wf_flag_enc' => WC_Warflag::hashPassword($row[8]),
+			#			'wf_flag_enc' => WC_Warflag::hashPassword($row[8]),
 			'wf_options' => $options,
 		)))
 		{

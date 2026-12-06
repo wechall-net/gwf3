@@ -38,16 +38,16 @@ final class GWF_VoteMulti extends GDO
 			'vm_level' => array(GDO::UINT|GDO::INDEX),
 
 			'vm_date' => array(GDO::DATE, GDO::NOT_NULL, self::DATE_LEN),
-//			'vm_expiredate' => array(GDO::DATE, GDO::NOT_NULL, self::DATE_LEN),
+			//			'vm_expiredate' => array(GDO::DATE, GDO::NOT_NULL, self::DATE_LEN),
 			'vm_name' => array(GDO::TOKEN, GDO::NOT_NULL, 63),
 			'vm_title' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
 			'vm_options' => array(GDO::UINT, 0),
 
 			# The choices as array
-//			'vm_vmo' => array(GDO::GDO_ARRAY, false, array('GWF_VoteMultiOpt', 'vmo_vmoid', 'vm_id', 'vmo_vmid'), array('votemulti')),
+			//			'vm_vmo' => array(GDO::GDO_ARRAY, false, array('GWF_VoteMultiOpt', 'vmo_vmoid', 'vm_id', 'vmo_vmid'), array('votemulti')),
 			'vm_votes' => array(GDO::UINT, 0), # total votes
 
-//			'choices' => array(GDO::JOIN, false, array('GWF_VoteMultiOpt', 'vmo_vmid', 'vm_id')),
+			//			'choices' => array(GDO::JOIN, false, array('GWF_VoteMultiOpt', 'vmo_vmid', 'vm_id')),
 		);
 	}
 

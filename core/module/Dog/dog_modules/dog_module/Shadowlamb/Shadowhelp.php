@@ -218,23 +218,23 @@ final class Shadowhelp
 					'caf' => 'The caffeine effect determines how caffeinated a character is. If a character is too caffeinated it cannot sleep.',
 				),
 
-//				'items' => "There are ".SR_Item::getTotalItemCount()." items",
-//				self::getItemTree($player),
+				//				'items' => "There are ".SR_Item::getTotalItemCount()." items",
+				//				self::getItemTree($player),
 
 				'all_spells' => 'There are ' . SR_Spell::getTotalSpellCount() . ' spells',
 				self::getSpellTree($player),
 
 				'all_cmds' => 'There are a lot of commands',
 				array(
-//					'www_cmds' => 'Wrapper Commands for the WWW',
-//					array(
-//						'helo' => 'Will make the www client join the irc network ... Kinda',
-//					),
-//
-//					'debug_cmds' => 'Debugging commands',
-//					array(
-//						'debug' => 'Undocumented',
-//					),
+					//					'www_cmds' => 'Wrapper Commands for the WWW',
+					//					array(
+					//						'helo' => 'Will make the www client join the irc network ... Kinda',
+					//					),
+					//
+					//					'debug_cmds' => 'Debugging commands',
+					//					array(
+					//						'debug' => 'Undocumented',
+					//					),
 
 					'leader_cmds' => 'Some special leader commands',
 					array(
@@ -487,7 +487,7 @@ final class Shadowhelp
 						array(
 							'travel' => 'Location command. Usage: #travel [<target>]. In subways you can travel to other cities. When no argument is given, the available targets are shown.',
 						),
-//
+						//
 						'hotel_cmds' => 'Hotel commands',
 						array(
 							'sleep' => NULL,#'Location command. Usage: #sleep. In hotels you can sleep to recover your parties HP and MP. In some hotels this cost some nuyen.',
@@ -572,8 +572,8 @@ final class Shadowhelp
 							'kill_protection' => 'Players or parties can be protected from pvp attacks when levels differ too much or they have been recently killed by the same attacker.',
 						),
 
-// 						'items' => SR_Item::getTotalItemCount().' items: ',
-// 						self::getItemTree($player),
+						// 						'items' => SR_Item::getTotalItemCount().' items: ',
+						// 						self::getItemTree($player),
 					),
 
 					'selection' => 'Selection',

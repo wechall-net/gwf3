@@ -5,7 +5,7 @@ $headers = array(
 	array($tLang->lang('th_user_name'), 'user_name'),
 	array($tLang->lang('th_user_level'), 'user_level'),
 	array($tLang->lang('th_date_added'), 'pw_date'),
-// 	array($tLang->lang('th_user_poicount'), 'poicount'),
+	// 	array($tLang->lang('th_user_poicount'), 'poicount'),
 );
 
 echo '<div class="fl">';

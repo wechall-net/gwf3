@@ -11,11 +11,11 @@ final class Forum_IRC extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'nimda_forum.php',
-						'page_title' => 'Nimda Forum',
-						'page_meta_desc' => 'Take a look at the Nimda Forum',
-				),
+			array(
+				'page_url' => 'nimda_forum.php',
+				'page_title' => 'Nimda Forum',
+				'page_meta_desc' => 'Take a look at the Nimda Forum',
+			),
 		);
 	}
 

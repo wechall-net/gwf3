@@ -25,8 +25,8 @@ if (false === ($chall = WC_Challenge::getByTitle($title)))
 $prompt = '>';
 $zshellz = array(
 	ZRELOAD_LOCALHOST => array($chall->lang('your_box'), array('root@trinity_localhost#')),
-//	ZRELOAD_REMOTE => array('Remote Shell', 'root@10.2.2.2#'),
-//	ZRELOAD_MSSQL => array('ms sql database server', 'c:\\'),
+	//	ZRELOAD_REMOTE => array('Remote Shell', 'root@10.2.2.2#'),
+	//	ZRELOAD_MSSQL => array('ms sql database server', 'c:\\'),
 );
 
 # execute comand

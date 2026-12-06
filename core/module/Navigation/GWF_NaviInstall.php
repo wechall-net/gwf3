@@ -153,12 +153,12 @@ class GWF_NaviInstall
 
 		# The PageMenu row for GWF_Navigations
 		$pm = array(
-		//	'navis_id' => '1', # AUTO INCREMENT
+			//	'navis_id' => '1', # AUTO INCREMENT
 			'navis_name' => 'PageMenu',
 			'navis_pid' => '0', # don't have parent Navigation
-		//	'navi_position' => '0',
-		//	'navis_gid' => '', # create groupid for PageMenuNavigation?
-		//	'navis_count' => 0, # default
+			//	'navi_position' => '0',
+			//	'navis_gid' => '', # create groupid for PageMenuNavigation?
+			//	'navis_count' => 0, # default
 			'navis_options' => GWF_Navigations::ENABLED|GWF_Navigations::NONPBSITE,
 		);
 
@@ -176,12 +176,12 @@ class GWF_NaviInstall
 		{
 			# The $modulename-Module row for GWF_Navigations
 			$pm = array(
-			//	'navis_id' => '0', # AUTO INCREMENT
+				//	'navis_id' => '0', # AUTO INCREMENT
 				'navis_name' => $modulename,
 				'navis_pid' => $pmid, # parent-id: PageMenu ID
-			//	'navis_position' => $count, # currently not existent # TODO: get old value
-			//	'navis_gid' => '', # create groupid for PageMenuNavigation?
-			//	'navis_count' => $count, # set later
+				//	'navis_position' => $count, # currently not existent # TODO: get old value
+				//	'navis_gid' => '', # create groupid for PageMenuNavigation?
+				//	'navis_count' => $count, # set later
 				'navis_options' => GWF_Navigations::ENABLED|GWF_Navigations::NONPBSITE,
 			);
 
@@ -235,7 +235,7 @@ class GWF_NaviInstall
 					$pbid = $pb['page_id'];
 
 					$navi = array(
-					//	'navi_id' => $i-1, # AUTO INCREMENT
+						//	'navi_id' => $i-1, # AUTO INCREMENT
 						'navi_nid' => $nid, # the GWF_Navigations navis_id (pid of modulenavis)
 						'navi_pbid' => $pbid,
 						'navi_position' => ++$i,

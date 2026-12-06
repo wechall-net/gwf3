@@ -6,7 +6,7 @@ $headers = array(
 	array('Solvers', 'wf_solvers', 'ASC'),
 	array('LastSolvedBy', 'user_name', 'ASC'),
 	array('LastSolved', 'wf_last_solved_at', 'ASC'),
-// 	array('Flags'),
+	// 	array('Flags'),
 );
 $logged_in = GWF_User::isLoggedIn();
 

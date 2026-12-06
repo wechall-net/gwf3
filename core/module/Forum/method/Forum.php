@@ -49,11 +49,11 @@ final class Forum_Forum extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'forum',
-						'page_title' => 'Forum',
-						'page_meta_desc' => GWF_SITENAME . ' Forum',
-				),
+			array(
+				'page_url' => 'forum',
+				'page_title' => 'Forum',
+				'page_meta_desc' => GWF_SITENAME . ' Forum',
+			),
 		);
 	}
 
@@ -118,7 +118,7 @@ final class Forum_Forum extends GWF_Method
 			'href_unread' => $this->module->getMethodURL('Unread'),
 			'href_search' => GWF_WEB_ROOT . 'forum/search',
 			'board_sort_url' => GWF_WEB_ROOT . sprintf('forum-b%s/bby/%%BY%%/%%DIR%%/%s-p1.html', $bid, $bt),
-//			'thread_sort_url' => GWF_WEB_ROOT.sprintf('forum-b%s/bby/ forum/board/%s/%s/bpage-%d/tpage-1/tby/%%BY%%/to/%%DIR%%', $bid, $bt, $this->bPage),
+			//			'thread_sort_url' => GWF_WEB_ROOT.sprintf('forum-b%s/bby/ forum/board/%s/%s/bpage-%d/tpage-1/tby/%%BY%%/to/%%DIR%%', $bid, $bt, $this->bPage),
 			'thread_sort_url' => GWF_WEB_ROOT . sprintf('forum-b%s/bby/%s/%s/bp-%d/tby/%%BY%%/%%DIR%%/%s-p1.html', $bid, $bby, $bdir, $this->bPage, $bt),
 			'href_polls' => GWF_WEB_ROOT . 'poll_overview',
 		);

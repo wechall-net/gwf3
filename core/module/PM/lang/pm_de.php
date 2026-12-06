@@ -94,12 +94,12 @@ $lang = array(
 	'th_pm_id' => 'ID ',
 	'th_pm_to' => 'An',
 	'th_pm_from' => 'Von',
-//	'th_pm_to_folder' => 'To Folder',
-//	'th_pm_from_folder' => 'From Folder',
+	//	'th_pm_to_folder' => 'To Folder',
+	//	'th_pm_from_folder' => 'From Folder',
 	'th_pm_date' => 'Datum',
 	'th_pm_title' => 'Titel',
 	'th_pm_message' => 'Nachricht',
-//	'th_pm_options' => 'Einstellungen',
+	//	'th_pm_options' => 'Einstellungen',
 
 	# Welcome PM
 	'wpm_title' => 'Willkommen auf ' . GWF_SITENAME,

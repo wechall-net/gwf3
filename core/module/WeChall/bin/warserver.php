@@ -161,17 +161,17 @@ function warscore_function($socket, $pid)
 
 	# Init GWF
 	$gwf = new GWF3(getcwd(), array(
-	//	'init' => true,
-	// 	'bootstrap' => false,
+		//	'init' => true,
+		// 	'bootstrap' => false,
 		'website_init' => false,
 		'autoload_modules' => false,
 		'load_module' => false,
-	// 	'load_config' => false,
+		// 	'load_config' => false,
 		'start_debug' => true,
 		'get_user' => false,
-	// 	'do_logging' => true,
+		// 	'do_logging' => true,
 		'log_request' => false,
-	// 	'blocking' => true,
+		// 	'blocking' => true,
 		'no_session' => true,
 		'store_last_url' => false,
 		'ignore_user_abort' => false,

@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-'info' => '
+	'info' => '
 Здравствуйте, представьте себе такую ситуацию <br/>
 Существует канал IRC # wechall на irc.wechall.net
 <br/>

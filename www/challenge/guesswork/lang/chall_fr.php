@@ -20,6 +20,6 @@ $lang = array(
 		'Bien joué. Vous avez maintenant le contrôle sur le compte WeChall.<br/>' .
 		'N\'en abusez pas trop, cela dit, vous pouvez vous amuser sur les forums ou via la shoutbox.<br/>' .
 		'WeChall est un utilisateur régulier, les PM ne sont pas autorisés.<br/>',
-		'Amusez vous bien, bons challenges et :&nbsp;<span style="color:red;">pas d\'abus!</span><br/>' .
-		'Si vous trouvez qu\'il y a moyen d \'en abuser, faites-nous en part!',
+	'Amusez vous bien, bons challenges et :&nbsp;<span style="color:red;">pas d\'abus!</span><br/>' .
+	'Si vous trouvez qu\'il y a moyen d \'en abuser, faites-nous en part!',
 );

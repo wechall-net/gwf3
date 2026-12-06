@@ -102,11 +102,11 @@ $lang = array (
 	'df14' => 'M d, Y - H:i:s',# January 09, 2009 - 23:59:59
 
 	'datecache' => array(
-	array('Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'),
-	array('Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'),
-	array('Sun','Pzt','Sal','Çar','Per','Cum','Sat'),
-	array('Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'),
-	array(4=>'Y', 6=>'M Y', 8=>'D, M j, Y', 10=>'M d, Y - H:00', 12=>'M d, Y - H:i', 14=>'M d, Y - H:i:s'),
+		array('Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'),
+		array('Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'),
+		array('Sun','Pzt','Sal','Çar','Per','Cum','Sat'),
+		array('Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'),
+		array(4=>'Y', 6=>'M Y', 8=>'D, M j, Y', 10=>'M d, Y - H:00', 12=>'M d, Y - H:i', 14=>'M d, Y - H:i:s'),
 	),
 
 	# GWF_Form

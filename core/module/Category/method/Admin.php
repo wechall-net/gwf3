@@ -13,11 +13,11 @@ final class Category_Admin extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'category/admin',
-						'page_title' => 'Category Admin Page',
-						'page_meta_desc' => 'Admin page for the Category module',
-				),
+			array(
+				'page_url' => 'category/admin',
+				'page_title' => 'Category Admin Page',
+				'page_meta_desc' => 'Admin page for the Category module',
+			),
 		);
 	}
 

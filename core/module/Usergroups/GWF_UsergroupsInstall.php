@@ -8,7 +8,7 @@ final class GWF_UsergroupsInstall
 			'ug_level' => array('0', 'int', '0'),
 			'ug_minlen' => array('3', 'int', '2', '12'), # DO NOT CHANGE BOUNDS!
 			'ug_maxlen' => array('32', 'int', '12', '48'),
-//			'ug_bid' => array('0', 'int', '0'),
+			//			'ug_bid' => array('0', 'int', '0'),
 			'ug_ipp' => array('25', 'int', '1', '500'),
 			'ug_ax' => array('5', 'int', '1', '32'),
 			'ug_ay' => array('5', 'int', '1', '32'),

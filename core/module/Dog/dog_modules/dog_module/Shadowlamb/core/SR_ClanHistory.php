@@ -144,13 +144,13 @@ final class SR_ClanHistory extends GDO
 	public static function onJoin(SR_Clan $clan, SR_Player $player)
 	{
 		$event = new self(array(
-				'sr4ch_id' => '0',
-				'sr4ch_cid' => $clan->getID(),
-				'sr4ch_time' => Shadowrun4::getTime(),
-				'sr4ch_pname' => $player->getName(),
-				'sr4ch_action' => self::JOIN,
-				'sr4ch_iname' => NULL,
-				'sr4ch_amt' => $clan->getMembercount(),
+			'sr4ch_id' => '0',
+			'sr4ch_cid' => $clan->getID(),
+			'sr4ch_time' => Shadowrun4::getTime(),
+			'sr4ch_pname' => $player->getName(),
+			'sr4ch_action' => self::JOIN,
+			'sr4ch_iname' => NULL,
+			'sr4ch_amt' => $clan->getMembercount(),
 		));
 		return self::insertAndSend($clan, $event);
 	}
@@ -158,13 +158,13 @@ final class SR_ClanHistory extends GDO
 	public static function onPart(SR_Clan $clan, SR_Player $player)
 	{
 		$event = new self(array(
-				'sr4ch_id' => '0',
-				'sr4ch_cid' => $clan->getID(),
-				'sr4ch_time' => Shadowrun4::getTime(),
-				'sr4ch_pname' => $player->getName(),
-				'sr4ch_action' => self::PART,
-				'sr4ch_iname' => NULL,
-				'sr4ch_amt' => $clan->getMembercount(),
+			'sr4ch_id' => '0',
+			'sr4ch_cid' => $clan->getID(),
+			'sr4ch_time' => Shadowrun4::getTime(),
+			'sr4ch_pname' => $player->getName(),
+			'sr4ch_action' => self::PART,
+			'sr4ch_iname' => NULL,
+			'sr4ch_amt' => $clan->getMembercount(),
 		));
 		return self::insertAndSend($clan, $event);
 	}
@@ -172,13 +172,13 @@ final class SR_ClanHistory extends GDO
 	public static function onMessage(SR_Clan $clan, SR_Player $player, $message)
 	{
 		$event = new self(array(
-				'sr4ch_id' => '0',
-				'sr4ch_cid' => $clan->getID(),
-				'sr4ch_time' => Shadowrun4::getTime(),
-				'sr4ch_pname' => $player->getName(),
-				'sr4ch_action' => self::MSG,
-				'sr4ch_iname' => $message,
-				'sr4ch_amt' => '0',
+			'sr4ch_id' => '0',
+			'sr4ch_cid' => $clan->getID(),
+			'sr4ch_time' => Shadowrun4::getTime(),
+			'sr4ch_pname' => $player->getName(),
+			'sr4ch_action' => self::MSG,
+			'sr4ch_iname' => $message,
+			'sr4ch_amt' => '0',
 		));
 		return self::insertAndSend($clan, $event);
 	}
@@ -186,13 +186,13 @@ final class SR_ClanHistory extends GDO
 	public static function onPushy(SR_Clan $clan, SR_Player $player, $amt)
 	{
 		$event = new self(array(
-				'sr4ch_id' => '0',
-				'sr4ch_cid' => $clan->getID(),
-				'sr4ch_time' => Shadowrun4::getTime(),
-				'sr4ch_pname' => $player->getName(),
-				'sr4ch_action' => self::PUSHY,
-				'sr4ch_iname' => NULL,
-				'sr4ch_amt' => $amt,
+			'sr4ch_id' => '0',
+			'sr4ch_cid' => $clan->getID(),
+			'sr4ch_time' => Shadowrun4::getTime(),
+			'sr4ch_pname' => $player->getName(),
+			'sr4ch_action' => self::PUSHY,
+			'sr4ch_iname' => NULL,
+			'sr4ch_amt' => $amt,
 		));
 		return self::insertAndSend($clan, $event);
 	}
@@ -200,13 +200,13 @@ final class SR_ClanHistory extends GDO
 	public static function onPopy(SR_Clan $clan, SR_Player $player, $amt)
 	{
 		$event = new self(array(
-				'sr4ch_id' => '0',
-				'sr4ch_cid' => $clan->getID(),
-				'sr4ch_time' => Shadowrun4::getTime(),
-				'sr4ch_pname' => $player->getName(),
-				'sr4ch_action' => self::POPY,
-				'sr4ch_iname' => NULL,
-				'sr4ch_amt' => $amt,
+			'sr4ch_id' => '0',
+			'sr4ch_cid' => $clan->getID(),
+			'sr4ch_time' => Shadowrun4::getTime(),
+			'sr4ch_pname' => $player->getName(),
+			'sr4ch_action' => self::POPY,
+			'sr4ch_iname' => NULL,
+			'sr4ch_amt' => $amt,
 		));
 		return self::insertAndSend($clan, $event);
 	}
@@ -214,13 +214,13 @@ final class SR_ClanHistory extends GDO
 	public static function onPushi(SR_Clan $clan, SR_Player $player, $iname, $amt)
 	{
 		$event = new self(array(
-				'sr4ch_id' => '0',
-				'sr4ch_cid' => $clan->getID(),
-				'sr4ch_time' => Shadowrun4::getTime(),
-				'sr4ch_pname' => $player->getName(),
-				'sr4ch_action' => self::PUSHI,
-				'sr4ch_iname' => $iname,
-				'sr4ch_amt' => $amt,
+			'sr4ch_id' => '0',
+			'sr4ch_cid' => $clan->getID(),
+			'sr4ch_time' => Shadowrun4::getTime(),
+			'sr4ch_pname' => $player->getName(),
+			'sr4ch_action' => self::PUSHI,
+			'sr4ch_iname' => $iname,
+			'sr4ch_amt' => $amt,
 		));
 		return self::insertAndSend($clan, $event);
 	}
@@ -228,13 +228,13 @@ final class SR_ClanHistory extends GDO
 	public static function onPopi(SR_Clan $clan, SR_Player $player, $iname, $amt)
 	{
 		$event = new self(array(
-				'sr4ch_id' => '0',
-				'sr4ch_cid' => $clan->getID(),
-				'sr4ch_time' => Shadowrun4::getTime(),
-				'sr4ch_pname' => $player->getName(),
-				'sr4ch_action' => self::POPI,
-				'sr4ch_iname' => $iname,
-				'sr4ch_amt' => $amt,
+			'sr4ch_id' => '0',
+			'sr4ch_cid' => $clan->getID(),
+			'sr4ch_time' => Shadowrun4::getTime(),
+			'sr4ch_pname' => $player->getName(),
+			'sr4ch_action' => self::POPI,
+			'sr4ch_iname' => $iname,
+			'sr4ch_amt' => $amt,
 		));
 		return self::insertAndSend($clan, $event);
 	}
@@ -242,13 +242,13 @@ final class SR_ClanHistory extends GDO
 	public static function onAddMembers(SR_Clan $clan, SR_Player $player)
 	{
 		$event = new self(array(
-				'sr4ch_id' => '0',
-				'sr4ch_cid' => $clan->getID(),
-				'sr4ch_time' => Shadowrun4::getTime(),
-				'sr4ch_pname' => $player->getName(),
-				'sr4ch_action' => self::ADD_MEMBERS,
-				'sr4ch_iname' => NULL,
-				'sr4ch_amt' => $clan->getMaxMembercount(),
+			'sr4ch_id' => '0',
+			'sr4ch_cid' => $clan->getID(),
+			'sr4ch_time' => Shadowrun4::getTime(),
+			'sr4ch_pname' => $player->getName(),
+			'sr4ch_action' => self::ADD_MEMBERS,
+			'sr4ch_iname' => NULL,
+			'sr4ch_amt' => $clan->getMaxMembercount(),
 		));
 		return self::insertAndSend($clan, $event);
 	}
@@ -256,13 +256,13 @@ final class SR_ClanHistory extends GDO
 	public static function onAddWealth(SR_Clan $clan, SR_Player $player)
 	{
 		$event = new self(array(
-				'sr4ch_id' => '0',
-				'sr4ch_cid' => $clan->getID(),
-				'sr4ch_time' => Shadowrun4::getTime(),
-				'sr4ch_pname' => $player->getName(),
-				'sr4ch_action' => self::ADD_WEALTH,
-				'sr4ch_iname' => NULL,
-				'sr4ch_amt' => $clan->getMaxNuyen(),
+			'sr4ch_id' => '0',
+			'sr4ch_cid' => $clan->getID(),
+			'sr4ch_time' => Shadowrun4::getTime(),
+			'sr4ch_pname' => $player->getName(),
+			'sr4ch_action' => self::ADD_WEALTH,
+			'sr4ch_iname' => NULL,
+			'sr4ch_amt' => $clan->getMaxNuyen(),
 		));
 		return self::insertAndSend($clan, $event);
 	}
@@ -270,13 +270,13 @@ final class SR_ClanHistory extends GDO
 	public static function onAddStorage(SR_Clan $clan, SR_Player $player)
 	{
 		$event = new self(array(
-				'sr4ch_id' => '0',
-				'sr4ch_cid' => $clan->getID(),
-				'sr4ch_time' => Shadowrun4::getTime(),
-				'sr4ch_pname' => $player->getName(),
-				'sr4ch_action' => self::ADD_STORAGE,
-				'sr4ch_iname' => NULL,
-				'sr4ch_amt' => $clan->getMaxStorage(),
+			'sr4ch_id' => '0',
+			'sr4ch_cid' => $clan->getID(),
+			'sr4ch_time' => Shadowrun4::getTime(),
+			'sr4ch_pname' => $player->getName(),
+			'sr4ch_action' => self::ADD_STORAGE,
+			'sr4ch_iname' => NULL,
+			'sr4ch_amt' => $clan->getMaxStorage(),
 		));
 		return self::insertAndSend($clan, $event);
 	}

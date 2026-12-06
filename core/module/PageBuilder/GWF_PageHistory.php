@@ -16,8 +16,8 @@ final class GWF_PageHistory extends GDO
 			'ph_content' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NULL),
 			'ph_inline_css' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NULL),
 			# Joins
-// 			'users' => array(),
-// 			'pages' => array(),
+			// 			'users' => array(),
+			// 			'pages' => array(),
 		);
 	}
 

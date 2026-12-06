@@ -1,151 +1,151 @@
 <?php
 $lang = array(
-# Başlıkları
-'form_title' => 'Hesap ayarları',
-'chmail_title' => 'yeni e-posta girin',
-# Başlıkları
-'th_username' => 'Kullanıcı adınız',
-'th_email' => 'İletişim E-posta',
-'th_demo' => 'Demografik Seçenekler – Sen %s bu yalnızca bir kez içinde değiştirebilirsiniz.',
-'th_countryid' => 'Ülke',
-'th_langid' => 'Ana dilinizde',
-'th_langid2' => 'Ortaöğretim Dil',
-'th_birthdate' => 'Kişisel Doğum Günü',
-'th_gender' => 'Kişisel Cinsiyet',
-'th_flags' => 'Seçenekler - Sen sinek da, bu geçiş yapabilirsiniz',
-'th_adult' => 'Eğer yetişkin içerik görmek istiyor musunuz?',
-'th_online' => 'Çevrimiçi olduğunuzu gizleyin isminde?',
-'th_show_email' => 'gösterin EMail halka?',
-'th_avatar' => 'Avatarınız',
-'th_approvemail' => '<b>EMail Onaylı değil</b>',
-'th_email_new' => 'Yeni E-posta',
-'th_email_re' => 'Re-Type E-posta',
+	# Başlıkları
+	'form_title' => 'Hesap ayarları',
+	'chmail_title' => 'yeni e-posta girin',
+	# Başlıkları
+	'th_username' => 'Kullanıcı adınız',
+	'th_email' => 'İletişim E-posta',
+	'th_demo' => 'Demografik Seçenekler – Sen %s bu yalnızca bir kez içinde değiştirebilirsiniz.',
+	'th_countryid' => 'Ülke',
+	'th_langid' => 'Ana dilinizde',
+	'th_langid2' => 'Ortaöğretim Dil',
+	'th_birthdate' => 'Kişisel Doğum Günü',
+	'th_gender' => 'Kişisel Cinsiyet',
+	'th_flags' => 'Seçenekler - Sen sinek da, bu geçiş yapabilirsiniz',
+	'th_adult' => 'Eğer yetişkin içerik görmek istiyor musunuz?',
+	'th_online' => 'Çevrimiçi olduğunuzu gizleyin isminde?',
+	'th_show_email' => 'gösterin EMail halka?',
+	'th_avatar' => 'Avatarınız',
+	'th_approvemail' => '<b>EMail Onaylı değil</b>',
+	'th_email_new' => 'Yeni E-posta',
+	'th_email_re' => 'Re-Type E-posta',
 
-# Düğmeler
-'btn_submit' => 'Değişiklikleri Kaydet',
-'btn_approvemail' => 'Onayla EMail',
-'btn_changemail' => 'Set Yeni E-posta',
-'btn_drop_avatar' => 'Sil Avatar',
+	# Düğmeler
+	'btn_submit' => 'Değişiklikleri Kaydet',
+	'btn_approvemail' => 'Onayla EMail',
+	'btn_changemail' => 'Set Yeni E-posta',
+	'btn_drop_avatar' => 'Sil Avatar',
 
-# Hataları
-'err_token' => 'Geçersiz simge.',
-'err_email_retype' => 'E-postalarınız doğru bir şekilde yeniden türü var.',
-'err_delete_avatar' => 'Senin Avatar silmek bir hata oluştu.',
-'err_no_mail_to_approve' => 'Bir e-posta onaylaması belirledik.',
-'err_already_approved' => 'E-posta adresiniz zaten onaylanmıştır.',
-'err_no_image' => 'Kişisel yüklenen dosya bir görüntü, ya da çok küçük değil.',
-'err_demo_wait' => 'Siz yakın zamanda demografik seçenekleri değiştirilemez. Lütfen %s bekleyin.',
-'err_birthdate' => 'Kişisel doğum geçersiz görünüyor.',
+	# Hataları
+	'err_token' => 'Geçersiz simge.',
+	'err_email_retype' => 'E-postalarınız doğru bir şekilde yeniden türü var.',
+	'err_delete_avatar' => 'Senin Avatar silmek bir hata oluştu.',
+	'err_no_mail_to_approve' => 'Bir e-posta onaylaması belirledik.',
+	'err_already_approved' => 'E-posta adresiniz zaten onaylanmıştır.',
+	'err_no_image' => 'Kişisel yüklenen dosya bir görüntü, ya da çok küçük değil.',
+	'err_demo_wait' => 'Siz yakın zamanda demografik seçenekleri değiştirilemez. Lütfen %s bekleyin.',
+	'err_birthdate' => 'Kişisel doğum geçersiz görünüyor.',
 
-# Mesajlar
-'msg_mail_changed' => 'Kişisel e-posta iletişim <b>%s olarak değiştirildi </b>.',
-'msg_deleted_avatar' => 'Kişisel avatar resim silindi.',
-'msg_avatar_saved' => 'Yeni Avatar görüntü kaydedildi.',
-'msg_demo_changed' => 'Kişisel demografik seçenekleri değiştirildi.',
-'msg_mail_sent' => 'Biz size bir e-posta değişiklikleri gerçekleştirmek için gönderdik. Lütfen yönergeleri izleyin.',
-'msg_show_email_on' => 'Kişisel EMail şimdi halka gösterilir.',
-'msg_show_email_off' => 'Kişisel EMail şimdi halktan gizlenir.',
-'msg_adult_on' => 'Hesabınız artık yetişkin içerik = görebilirsiniz.',
-'msg_adult_off' => 'Yetişkin içerik şimdi sizin için gizlidir.',
-'msg_online_on' => 'Kişisel çevrimiçi durumu şimdi gizlidir.',
-'msg_online_off' => 'Kişisel çevrimiçi durumu şimdi görünür.',
+	# Mesajlar
+	'msg_mail_changed' => 'Kişisel e-posta iletişim <b>%s olarak değiştirildi </b>.',
+	'msg_deleted_avatar' => 'Kişisel avatar resim silindi.',
+	'msg_avatar_saved' => 'Yeni Avatar görüntü kaydedildi.',
+	'msg_demo_changed' => 'Kişisel demografik seçenekleri değiştirildi.',
+	'msg_mail_sent' => 'Biz size bir e-posta değişiklikleri gerçekleştirmek için gönderdik. Lütfen yönergeleri izleyin.',
+	'msg_show_email_on' => 'Kişisel EMail şimdi halka gösterilir.',
+	'msg_show_email_off' => 'Kişisel EMail şimdi halktan gizlenir.',
+	'msg_adult_on' => 'Hesabınız artık yetişkin içerik = görebilirsiniz.',
+	'msg_adult_off' => 'Yetişkin içerik şimdi sizin için gizlidir.',
+	'msg_online_on' => 'Kişisel çevrimiçi durumu şimdi gizlidir.',
+	'msg_online_off' => 'Kişisel çevrimiçi durumu şimdi görünür.',
 
-# Admin Config
-'cfg_avatar_max_x' => 'Avatar Maksimum genişlik',
-'cfg_avatar_max_y' => 'Avatar Maksimum yükseklik',
-'cfg_avatar_min_x' => 'Avatar Minimum Genişlik',
-'cfg_avatar_min_y' => 'Avatar Minimum Yükseklik',
-'cfg_adult_age' => 'Yaş sınırı için Yetişkin İçerik',
-'cfg_demo_changetime' => 'Demografik değişim Timeout',
-'cfg_mail_sender' => 'Hesap Change Email Sender',
-'cfg_show_adult' => 'Site yetişkin içerik var?',
-'cfg_show_gender' => 'göster Cinsiyet seçin?',
-'cfg_use_email' => 'iste EMail Hesabı değişiklikleri yapmalı?',
-'cfg_show_avatar' => 'göster Avatar Yükleme?',
+	# Admin Config
+	'cfg_avatar_max_x' => 'Avatar Maksimum genişlik',
+	'cfg_avatar_max_y' => 'Avatar Maksimum yükseklik',
+	'cfg_avatar_min_x' => 'Avatar Minimum Genişlik',
+	'cfg_avatar_min_y' => 'Avatar Minimum Yükseklik',
+	'cfg_adult_age' => 'Yaş sınırı için Yetişkin İçerik',
+	'cfg_demo_changetime' => 'Demografik değişim Timeout',
+	'cfg_mail_sender' => 'Hesap Change Email Sender',
+	'cfg_show_adult' => 'Site yetişkin içerik var?',
+	'cfg_show_gender' => 'göster Cinsiyet seçin?',
+	'cfg_use_email' => 'iste EMail Hesabı değişiklikleri yapmalı?',
+	'cfg_show_avatar' => 'göster Avatar Yükleme?',
 
-############################
-# --- EMAIL --- #
-# DEĞİŞİM POSTA A
-#BURAYA ALINMIŞTIR
-'chmaila_subj' => GWF_SITENAME . ': Değiştirin EMail',
-'chmaila_body' =>
-	'Sevgili %s' . PHP_EOL .
-	PHP_EOL .
-	'Sen ' . GWF_SITENAME . ' e-postanıza değiştirmek istedi.' . PHP_EOL .
-	'Bunu yapmak için, ziyaret etmek için aşağıdaki adresi.' . PHP_EOL .
-	'Eğer, e-posta değişikliği talep etmedim, bu mail görmezden gelebilirsiniz ya da bu konuda bize uyarı.' . PHP_EOL .
-	PHP_EOL .
-	'%s' . PHP_EOL .
-	PHP_EOL .
-	'Saygılarımızla' . PHP_EOL .
-	'' . GWF_SITENAME . ' personel',
+	############################
+	# --- EMAIL --- #
+	# DEĞİŞİM POSTA A
+	#BURAYA ALINMIŞTIR
+	'chmaila_subj' => GWF_SITENAME . ': Değiştirin EMail',
+	'chmaila_body' =>
+		'Sevgili %s' . PHP_EOL .
+		PHP_EOL .
+		'Sen ' . GWF_SITENAME . ' e-postanıza değiştirmek istedi.' . PHP_EOL .
+		'Bunu yapmak için, ziyaret etmek için aşağıdaki adresi.' . PHP_EOL .
+		'Eğer, e-posta değişikliği talep etmedim, bu mail görmezden gelebilirsiniz ya da bu konuda bize uyarı.' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Saygılarımızla' . PHP_EOL .
+		'' . GWF_SITENAME . ' personel',
 
-# DEĞİŞİM MAIL B
-'chmailb_subj' => GWF_SITENAME . ': Onaylayın EMail',
-'chmailb_body' =>
-	'Sevgili %s' . PHP_EOL .
-	PHP_EOL .
-	'Eğer aşağıdaki adresi ziyaret ederek onaylamak zorunda ana ulaşım adresi:' . PHP_EOL .
-	'Bu e-posta adresini kullanın.' .
-	'%s' . PHP_EOL .
-	PHP_EOL .
-	'Saygılarımızla' . PHP_EOL .
-	GWF_SITENAME . ' personel',
+	# DEĞİŞİM MAIL B
+	'chmailb_subj' => GWF_SITENAME . ': Onaylayın EMail',
+	'chmailb_body' =>
+		'Sevgili %s' . PHP_EOL .
+		PHP_EOL .
+		'Eğer aşağıdaki adresi ziyaret ederek onaylamak zorunda ana ulaşım adresi:' . PHP_EOL .
+		'Bu e-posta adresini kullanın.' .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Saygılarımızla' . PHP_EOL .
+		GWF_SITENAME . ' personel',
 
-# DEĞİŞİM DEMO
-'chdemo_subj' => GWF_SITENAME . ': Değişim Demografik Ayarlar',
-'chdemo_body' =>
-	'Sevgili %s' . PHP_EOL .
-	PHP_EOL .
-	'You kurulum talep ettiniz veya demografik ayarlarını değiştirmek.' . PHP_EOL .
-	'You %s sadece bir kez içinde, bu nedenle bilgilerin doğru önce devam olduğundan emin olun bunu yapabilirsiniz.' . PHP_EOL .
-	PHP_EOL .
-	'Cinsiyet: %s' . PHP_EOL .
-	'Ülke: %s' . PHP_EOL .
-	'Birincil Dil: %s' . PHP_EOL .
-	'Ortaöğretim Dil: %s' . PHP_EOL .
-	'Doğum Günü: %s' . PHP_EOL .
-	PHP_EOL .
-	'Bu ayarları tutmak için, aşağıdaki bağlantıyı:' . PHP_EOL . ### ??? kullanmak istiyorsanız lütfen. ???
-	'%s' .
-	PHP_EOL .
-	'Saygılarımızla' . PHP_EOL .
-	GWF_SITENAME . ' personel ',
+	# DEĞİŞİM DEMO
+	'chdemo_subj' => GWF_SITENAME . ': Değişim Demografik Ayarlar',
+	'chdemo_body' =>
+		'Sevgili %s' . PHP_EOL .
+		PHP_EOL .
+		'You kurulum talep ettiniz veya demografik ayarlarını değiştirmek.' . PHP_EOL .
+		'You %s sadece bir kez içinde, bu nedenle bilgilerin doğru önce devam olduğundan emin olun bunu yapabilirsiniz.' . PHP_EOL .
+		PHP_EOL .
+		'Cinsiyet: %s' . PHP_EOL .
+		'Ülke: %s' . PHP_EOL .
+		'Birincil Dil: %s' . PHP_EOL .
+		'Ortaöğretim Dil: %s' . PHP_EOL .
+		'Doğum Günü: %s' . PHP_EOL .
+		PHP_EOL .
+		'Bu ayarları tutmak için, aşağıdaki bağlantıyı:' . PHP_EOL . ### ??? kullanmak istiyorsanız lütfen. ???
+		'%s' .
+		PHP_EOL .
+		'Saygılarımızla' . PHP_EOL .
+		GWF_SITENAME . ' personel ',
 
-# Yeni Bayraklar
-'th_allow_email' => 'İzin kişi EMail size',
-'msg_allow_email_on' => 'İnsanlar artık e-posta adresinizi bozulmadan e-posta gönderebilirsiniz.',
-'msg_allow_email_off' => 'EMail temas kapatılır.',
+	# Yeni Bayraklar
+	'th_allow_email' => 'İzin kişi EMail size',
+	'msg_allow_email_on' => 'İnsanlar artık e-posta adresinizi bozulmadan e-posta gönderebilirsiniz.',
+	'msg_allow_email_off' => 'EMail temas kapatılır.',
 
-'th_show_bday' => 'göster senin doğum',
-'msg_show_bday_on' => 'Doğum gününüz şimdi bu özelliği gibi üyelerine duyurulur.',
-'msg_show_bday_off' => 'Doğum gününüz artık duyurdu değildir.',
+	'th_show_bday' => 'göster senin doğum',
+	'msg_show_bday_on' => 'Doğum gününüz şimdi bu özelliği gibi üyelerine duyurulur.',
+	'msg_show_bday_off' => 'Doğum gününüz artık duyurdu değildir.',
 
-'th_show_obday' => 'göster diğer doğum günü',
-'msg_show_obday_on' => 'Artık diğer halklar doğum günlerini görürsünüz.',
-'msg_show_obday_off' => 'Sen doğum günü görmezlikten şimdi duyurdu.',
+	'th_show_obday' => 'göster diğer doğum günü',
+	'msg_show_obday_on' => 'Artık diğer halklar doğum günlerini görürsünüz.',
+	'msg_show_obday_off' => 'Sen doğum günü görmezlikten şimdi duyurdu.',
 
-# V2.02 Hesap Silme
-'pt_accrm' => 'Sil Hesap',
-'mt_accrm' => 'Sil hesabınızda üzerine' . GWF_SITENAME,
-'pi_accrm' =>
-	'Size üzerine ' . GWF_SITENAME . ' hesabınızı silmek ister gibi görünüyor.<br/>' .
-	'Biz, bu da silmiş olmayacaktır duymak üzücü olan, sadece özürlü. <br/>' .
-	'Bu kullanıcı adı, profiller, vs Tüm bağlantıları, kullanışsız olacak ya da konuk olarak değiştirildi. Bu geri döndürülemez.<br/>' .
-	'Hesabınızı devre dışı devam etmeden önce, bize Silmek için sebep (ler).<br/>', # ??? Ile ilgili bir not
-'th_accrm_note' => 'Not',
-'btn_accrm' => 'Sil Hesap',
-'msg_accrm' => 'Hesabınız olarak silinir ve tüm başvuruları silinmiş var gerektiğini işaretlenmiş var. Sen oturum var.<br/>',
-'ms_accrm' => GWF_SITENAME . ': %s hesap silinmesi',
-'mb_accrm' =>
-	'Sevgili Çalışanlar' . PHP_EOL .
-	PHP_EOL .
-	'Kullanıcı %s sadece onun silmiş olabilir ve bu notu:' . PHP_EOL . PHP_EOL .
-	'%s',
-'mb_accrm_empty' =>
-	'Sevgili Çalışanlar' . PHP_EOL .
-	PHP_EOL .
-	'Kullanıcı %s sadece onun silmiş olabilir.',
+	# V2.02 Hesap Silme
+	'pt_accrm' => 'Sil Hesap',
+	'mt_accrm' => 'Sil hesabınızda üzerine' . GWF_SITENAME,
+	'pi_accrm' =>
+		'Size üzerine ' . GWF_SITENAME . ' hesabınızı silmek ister gibi görünüyor.<br/>' .
+		'Biz, bu da silmiş olmayacaktır duymak üzücü olan, sadece özürlü. <br/>' .
+		'Bu kullanıcı adı, profiller, vs Tüm bağlantıları, kullanışsız olacak ya da konuk olarak değiştirildi. Bu geri döndürülemez.<br/>' .
+		'Hesabınızı devre dışı devam etmeden önce, bize Silmek için sebep (ler).<br/>', # ??? Ile ilgili bir not
+	'th_accrm_note' => 'Not',
+	'btn_accrm' => 'Sil Hesap',
+	'msg_accrm' => 'Hesabınız olarak silinir ve tüm başvuruları silinmiş var gerektiğini işaretlenmiş var. Sen oturum var.<br/>',
+	'ms_accrm' => GWF_SITENAME . ': %s hesap silinmesi',
+	'mb_accrm' =>
+		'Sevgili Çalışanlar' . PHP_EOL .
+		PHP_EOL .
+		'Kullanıcı %s sadece onun silmiş olabilir ve bu notu:' . PHP_EOL . PHP_EOL .
+		'%s',
+	'mb_accrm_empty' =>
+		'Sevgili Çalışanlar' . PHP_EOL .
+		PHP_EOL .
+		'Kullanıcı %s sadece onun silmiş olabilir.',
 
 	# v2.03 Email Options
 	'th_email_fmt' => 'Preferred EMail Format',

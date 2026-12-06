@@ -28,7 +28,7 @@ $lang = array(
 
 	# Main
 	'title' => 'Uudised',
-//	'info' => 'Teie õnneks meie sissekanne ainult produktidele mõeldud.<br/>Üks osa meie teadmistest on teie käsutuses.<br/>Mõned artiklid on ainult registreerunutele mõeldud.',
+	//	'info' => 'Teie õnneks meie sissekanne ainult produktidele mõeldud.<br/>Üks osa meie teadmistest on teie käsutuses.<br/>Mõned artiklid on ainult registreerunutele mõeldud.',
 	'pt_news' => 'Uudised %s',
 	'mt_news' => 'Uudised, ' . GWF_SITENAME . ', %s',
 	'md_news' => GWF_SITENAME . ' Uudised, leht %s of %s.',

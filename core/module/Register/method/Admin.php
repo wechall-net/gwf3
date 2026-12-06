@@ -56,10 +56,10 @@ final class Register_Admin extends GWF_Method
 			array($this->module->lang('th_ip'), 'ip', 'ASC'),
 		);
 		$tVars = array(
-//			'by' => $this->by,
-//			'dir' => $this->dir,
+			//			'by' => $this->by,
+			//			'dir' => $this->dir,
 			'headers' => GWF_Table::displayHeaders1($headers, GWF_WEB_ROOT . 'index.php?mo=Register&me=Admin&by=%BY%&dir=%DIR%&page=1'),
-//			'sort_url' => ',
+			//			'sort_url' => ',
 			'activations' => $this->table->selectAll('*', '', $this->orderby, NULL, $this->ipp, GWF_PageMenu::getFrom($this->page, $this->ipp)),
 			'pagemenu' => $this->getPageMenu(),
 		);

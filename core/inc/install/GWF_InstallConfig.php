@@ -213,7 +213,7 @@ final class GWF_InstallConfig
 
 			# 3rd Party
 			array('text', '3rd Party', 'GWF_SMARTY_PATH', GWF_SMARTY_PATH, 'Path to Smarty.class.php. Smarty replaced the GWF template engine and has to be available.'),
-#			array('text', '3rd Party', 'GWF_JPGRAPH_PATH', '/opt/php/jphraph/jpgraph.php', 'Path to jpgraph.php. JPGraph is a library to draw graphs with php. It is available under the GPL.'),
+			#			array('text', '3rd Party', 'GWF_JPGRAPH_PATH', '/opt/php/jphraph/jpgraph.php', 'Path to jpgraph.php. JPGraph is a library to draw graphs with php. It is available under the GPL.'),
 			array('text', '3rd Party', 'GWF_GESHI_PATH', '/opt/php/geshi/geshi.php', 'Path to geshi.php. GeSHi is a GPL licensed Syntax highlighter.'),
 
 			# Smarty
@@ -229,7 +229,7 @@ final class GWF_InstallConfig
 			array('text', 'Defaults', 'GWF_DOWN_REASON', 'Converting the database atm. should be back within 45 minutes.', 'The Message if maintainance-mode is enabled.'),
 
 			# Language
-#			array('text', 'Language', 'GWF_LANG_ADMIN', 'en', 'Admins language. Should be \'en\'.'),
+			#			array('text', 'Language', 'GWF_LANG_ADMIN', 'en', 'Admins language. Should be \'en\'.'),
 			array('text', 'Language', 'GWF_SUPPORTED_LANGS', 'en;de;fr;it;pl;hu;es;bs;et;fi;ur;tr;sq;nl;ru;cs;sr;lv', 'Separate 2 char ISO codes by semicolon. Currently (partially) Supported: en;de;fr;it;pl;hu;es;bs;et;fi;ur;tr;sq;nl;ru;cs;sr'),
 
 			# Various
@@ -266,7 +266,7 @@ final class GWF_InstallConfig
 			array('text',  'EMail', 'GWF_ADMIN_EMAIL', isset($_SERVER['SERVER_ADMIN']) ? $_SERVER['SERVER_ADMIN'] : 'admin@' . $domain, 'Hardcoded admin mail. Example: admin@www.site.com.'),
 			array('text',  'EMail', 'GWF_SUPPORT_EMAIL', 'support@' . $domain, 'Support email. Example: support@www.site.com.'),
 			array('text',  'EMail', 'GWF_STAFF_EMAILS', '', 'CC staff emails separated by comma. Example: \'staff@foo.bar,staff2@blub.org\'.'),
-//			array('text',  'EMail', 'GWF_EMAIL_GPG_SIG', '', 'EMail signature for mails sent by GWF2'),
+			//			array('text',  'EMail', 'GWF_EMAIL_GPG_SIG', '', 'EMail signature for mails sent by GWF2'),
 
 			array('text', 'Security', 'GWF_CONTENT_TYPE_OPTIONS', 'nosniff', 'X-Content-Type-Options HTTP header'),
 			array('text', 'Security', 'GWF_CONTENT_SECURITY_POLICY', "default-src 'self'", 'Content-Security-Policy HTTP header'),

@@ -8,13 +8,13 @@ $lang = array(
 
 	'text2' => 'Melanie Gobbo is available as a soloist or in the following occupations:',
 
-'types' =>
-		array(
-			'Soprano-Piano',
-			'Soprano-Piano-Violin',
-			'Soprano-Piano-Violin-Contrabass-Drums',
-			'Also more extensive setups are possible!',
-		),
+	'types' =>
+			array(
+				'Soprano-Piano',
+				'Soprano-Piano-Violin',
+				'Soprano-Piano-Violin-Contrabass-Drums',
+				'Also more extensive setups are possible!',
+			),
 
 	'other' =>
 		'<b class="inline_head">A</b><span class="inline_head">pplicable:</span> Day-, Weekengagement, Galas, Receptions, Corporate Events, Private Celebrations, Weddings, etc.',

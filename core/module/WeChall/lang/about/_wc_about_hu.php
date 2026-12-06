@@ -6,7 +6,7 @@ $lang = array(
 	'about_info' =>
 		'A WeChall-hoz olyan oldalakról szól, amelyek számítógéppel kapcsolatos problémákat és kihívásokat tartalmaznak.<br/>',
 	'about_08' => 'Pár szóban a WeChall-ról (2008)',
-#	'about_10' => '(and in 2010)',
+	#	'about_10' => '(and in 2010)',
 	'about_08_title' => '%s: Mi az oldal célja?',
 	'about_08' => array(
 		'Inferno' =>

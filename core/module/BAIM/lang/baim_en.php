@@ -36,7 +36,7 @@ The reason that Playray got chosen was a pure accident. I did not know the site 
 	'download_info' => 'Here you can download B.AiM. Please use it only for demonstration purposes.',
 	'download_link' => 'baim.tar.gz (.exe and sourcecode)',
 
-####
+	####
 	'err_not_purchased' => 'You have to purchase B.AiM in order to unlock your copy.',
 	'menu_mc' => 'Unlock',
 	'menu_forum' => 'Forum',
@@ -47,7 +47,7 @@ The reason that Playray got chosen was a pure accident. I did not know the site 
 	'msg_set_mc' => 'Your copy has been unlocked again. Please start B.AiM.exe now.',
 	'err_change_freq' => 'You unlocked your copy of B.AiM recently. You are allowed to do this again in %s.',
 
-####
+	####
 	'key.dat' => '%s-%s',
 	'readme.txt' =>
 		"Hello %s\r\n\r\n" .
@@ -64,7 +64,7 @@ The reason that Playray got chosen was a pure accident. I did not know the site 
 		"If you switch your computer, you can unlock your copy on the website under Account->Unlock.\r\n\r\n" .
 		"Kind Regards\r\n" .
 		"The B.AiM Staff",
-####
+	####
 	'dl_info_t' => 'B.AiM Download Info',
 	'dl_info_b' =>
 		'Here are a few release notes for B.AiM<br/>' .

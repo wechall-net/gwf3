@@ -26,8 +26,8 @@ final class PageBuilder_Overview extends GWF_Method
 			'add_guest' => $module->cfgLockedPosting(),
 			'href_add' => GWF_WEB_ROOT . 'index.php?mo=PageBuilder&me=Add',
 			'href_search' => GWF_WEB_ROOT . 'index.php?mo=PageBuilder&me=Search',
-// 			'title' => $module->lang('title_overview'),
-// 			'info' => $module->lang('info_overview'),
+			// 			'title' => $module->lang('title_overview'),
+			// 			'info' => $module->lang('info_overview'),
 		);
 		return $this->module->template('overview.tpl', $tVars);
 	}

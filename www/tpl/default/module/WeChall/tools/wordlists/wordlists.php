@@ -34,7 +34,7 @@ echo GWF_Box::box($text);
 $links = array(
 	'http://www.cotse.com/tools/wordlists.htm',
 	'http://packetstormsecurity.org/Crackers/wordlists/',
-//	'http://blog.sebastien.raveau.name/2009/03/cracking-passwords-with-wikipedia.html',
+	//	'http://blog.sebastien.raveau.name/2009/03/cracking-passwords-with-wikipedia.html',
 );
 $text = $tVars['lang2']->lang('page_info3') . '<br/><br/>' . PHP_EOL;
 foreach ($links as $i => $link)

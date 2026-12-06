@@ -21,7 +21,7 @@ final class Slaytags_Main extends GWF_Method
 			'history' => Slay_PlayHistory::getLastPlayed(1),
 			'now' => $now,
 			'left' => $left,
-//			'next' => Slay_Pnext::getNextPlaying(),
+			//			'next' => Slay_Pnext::getNextPlaying(),
 		);
 
 		return $this->module->template('main.tpl', $tVars);

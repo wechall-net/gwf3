@@ -13,7 +13,7 @@ final class NySoft_Security extends SR_NPC
 			'boots' => 'LeatherBoots',
 			'legs' => 'StuddedLegs',
 			'weapon' => 'RugerWarhawk',
-// 			'shield' => 'SmallShield',
+			// 			'shield' => 'SmallShield',
 		);
 	}
 

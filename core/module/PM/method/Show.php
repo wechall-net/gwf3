@@ -67,7 +67,7 @@ final class PM_Show extends GWF_Method
 			'sender' => $sender,
 			'receiver' => $receiver,
 			'sendrec' => $pm->isRecipient() ? $sender : $receiver,
-//			'term' => $this->term,
+			//			'term' => $this->term,
 			'transid' => 'pm_trans_' . $pm->getID(),
 			'buttons' => $this->getButtons($this->pm),
 		);

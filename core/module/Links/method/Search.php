@@ -12,11 +12,11 @@ final class Links_Search extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'link/search',
-						'page_title' => 'Search Links',
-						'page_meta_desc' => 'Search for links',
-				),
+			array(
+				'page_url' => 'link/search',
+				'page_title' => 'Search Links',
+				'page_meta_desc' => 'Search for links',
+			),
 		);
 	}
 

@@ -43,7 +43,7 @@ final class Seattle_HireDecker extends SR_HireNPC
 		return array(
 			'heal' => 3,
 			'firebolt' => 2,
-//			'freeze' => 2,
+			//			'freeze' => 2,
 		);
 	}
 

@@ -2,7 +2,7 @@
 $lang = array(
 	'err_api_no_uid' => 'Missing uid parameter.',
 
-###  SPELLS
+	###  SPELLS
 	'spell_nothing_own' => 'You cast %1$s but nothing happens.',
 	'spell_nothing_me' => '%s casts %1$s on you but nothing happens.',
 	'spell_nothing_other' => 'You cast %1$s on %s but nothing happens.',

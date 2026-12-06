@@ -25,7 +25,7 @@ $lang = array(
 		'Ostatnio byłeś tutaj %s , a odwiedziłęś nas z IP: %s.',
 
 	'logout_info' => 'Zostałeś wylogowany.',
-//andmi conf - imo no sense to translate it - PHmaster
+	//andmi conf - imo no sense to translate it - PHmaster
 	# Admin Config
 	'cfg_captcha' => 'Używaj Captcha?',
 	'cfg_max_tries' => 'Ilość prób logowania',

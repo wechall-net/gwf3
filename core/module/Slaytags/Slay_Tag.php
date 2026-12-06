@@ -10,9 +10,9 @@ final class Slay_Tag extends GDO
 			'st_id' => array(GDO::AUTO_INCREMENT),
 			'st_uid' => array(GDO::UINT, 0), # owner/proposer of tag
 			'st_name' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I|GDO::UNIQUE, GDO::NOT_NULL, 63),
-//			'st_options' => array(GDO::UINT, 0),
+			//			'st_options' => array(GDO::UINT, 0),
 
-//			'st_group' => array(GDO::UINT, 0),
+			//			'st_group' => array(GDO::UINT, 0),
 
 			'users' => array(GDO::JOIN, GDO::NOT_NULL, array('GWF_User', 'st_uid', 'user_id'))
 		);

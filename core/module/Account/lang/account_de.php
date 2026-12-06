@@ -65,8 +65,8 @@ $lang = array(
 	'cfg_use_email' => 'Bestätigte EMail für Änderungen erforderlich?',
 	'cfg_show_avatar' => 'Benutzerbilder erlauben?',
 
-############################
-# --- EMAIL BELOW HERE --- #
+	############################
+	# --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
 	'chmaila_subj' => GWF_SITENAME . ': EMail ändern',
 	'chmaila_body' =>

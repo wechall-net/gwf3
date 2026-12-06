@@ -75,7 +75,7 @@ class Item_Holostick extends Item_Credstick
 		$inventory = $player->getBank();
 		$args = array_slice($args,1);
 		$text = array(	'prefix' => 'Your bank items',
-				'usage' => 'Try #u Holostick view [<pattern>] [<page>].');
+			'usage' => 'Try #u Holostick view [<pattern>] [<page>].');
 		return Shadowfunc::genericViewI($player, $inventory, $args, $text);
 	}
 

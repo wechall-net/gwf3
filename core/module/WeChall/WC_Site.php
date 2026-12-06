@@ -47,7 +47,7 @@ class WC_Site extends WC_SiteBase
 
 			'site_name' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I|GDO::INDEX, GDO::NOT_NULL, 32),
 			'site_classname' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, GDO::NOT_NULL, 24),
-//			'site_description' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 4096),
+			//			'site_description' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 4096),
 			'site_logo_v' => array(GDO::UINT, 0),
 
 			'site_country' => array(GDO::OBJECT|GDO::INDEX, 0, array('GWF_Country', 'site_country', 'country_id')),
@@ -76,8 +76,8 @@ class WC_Site extends WC_SiteBase
 			# Votes
 			'site_dif' => array(GDO::DECIMAL, 3.0, array(5,4)),
 			'site_fun' => array(GDO::DECIMAL, 3.0, array(5,4)),
-//			'site_vote_dif' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'site_vote_dif')), # votes
-//			'site_vote_fun' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'site_vote_fun')), # votes
+			//			'site_vote_dif' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'site_vote_dif')), # votes
+			//			'site_vote_fun' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'site_vote_fun')), # votes
 			'site_vote_dif' => array(GDO::UINT, 0),#GDO::NOT_NULL, array('GWF_VoteScore', 'site_vote_dif')), # votes
 			'site_vote_fun' => array(GDO::UINT, 0),#OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'site_vote_fun')), # votes
 
@@ -104,13 +104,13 @@ class WC_Site extends WC_SiteBase
 			'site_descr_lid' => array(GDO::UINT, 1),
 
 			# Warbox
-// 			'site_warport' => array(GDO::MEDIUM|GDO::UINT, 113),
-// 			'site_warhost' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, '', 255),
-// 			'site_war_rs' => array(GDO::MEDIUM|GDO::UINT, 1),
-// 			'site_war_ip' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, '',  63),
-// 			'site_war_wl' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
-// 			'site_war_bl' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
-// 			'site_wargroup' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
+			// 			'site_warport' => array(GDO::MEDIUM|GDO::UINT, 113),
+			// 			'site_warhost' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, '', 255),
+			// 			'site_war_rs' => array(GDO::MEDIUM|GDO::UINT, 1),
+			// 			'site_war_ip' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, '',  63),
+			// 			'site_war_wl' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
+			// 			'site_war_bl' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
+			// 			'site_wargroup' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
 
 			'description' => array(GDO::JOIN, NULL, array('WC_SiteDescr', 'site_id', 'site_desc_sid')),
 		);
@@ -1039,7 +1039,7 @@ class WC_Site extends WC_SiteBase
 				# 'wechall_site_score' is calculated in onUpdateUserB
 				'wechall_rank' => WC_RegAt::calcExactRank($user),
 				'wechall_score' => $user->getVar('user_level'),
-				);
+			);
 		}
 
 		# Get new stats
@@ -1209,7 +1209,7 @@ class WC_Site extends WC_SiteBase
 			'wechall_site_score' => $new_totalscore,
 			'wechall_rank' => WC_RegAt::calcExactRank($user),
 			'wechall_score' => $user->getVar('user_level'),
-			);
+		);
 		WC_PushNotification::pushUserSiteUpdate($user, $this, $before, $after);
 
 		return new GWF_Result(GWF_HTML::lang('You') . ' ' . GWF_HTML::display($comment), false);

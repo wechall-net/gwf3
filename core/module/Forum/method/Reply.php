@@ -107,7 +107,7 @@ final class Forum_Reply extends GWF_Method
 			'message' => array(GWF_Form::MESSAGE, $msg, $this->module->lang('th_message')),
 			'smileys' => array(GWF_Form::CHECKBOX, false, $this->module->lang('th_smileys')),
 			'bbcode' => array(GWF_Form::CHECKBOX, false, $this->module->lang('th_bbcode')),
-//			'guest_view' => array(GWF_Form::CHECKBOX, $this->thread->isGuestView(), $this->module->lang('th_guest_view')),
+			//			'guest_view' => array(GWF_Form::CHECKBOX, $this->thread->isGuestView(), $this->module->lang('th_guest_view')),
 			'submit' => array(GWF_Form::SUBMITS, $buttons, ''),
 		);
 		return new GWF_Form($this, $data);

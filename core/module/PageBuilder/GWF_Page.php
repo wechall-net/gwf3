@@ -57,7 +57,7 @@ final class GWF_Page extends GDO
 			'page_options' => array(GDO::UINT|GDO::INDEX, 0),
 			'page_inline_css' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NULL),
 			# Join cats
-// 			'cats' => array(GDO::JOIN, GDO::NULL, array('GWF_Category', 'page_cat, 'cat_id')),
+			// 			'cats' => array(GDO::JOIN, GDO::NULL, array('GWF_Category', 'page_cat, 'cat_id')),
 			# Join groupids
 			'gids' => array(GDO::JOIN, GDO::NULL, array('GWF_PageGID', 'page_otherid', 'pgid_oid')),
 			# Join tags

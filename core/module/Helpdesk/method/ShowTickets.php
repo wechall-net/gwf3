@@ -6,11 +6,11 @@ final class Helpdesk_ShowTickets extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'index.php?mo=Helpdesk&me=ShowTickets',
-						'page_title' => 'Show Tickets',
-						'page_meta_desc' => 'Show the tickets submitted to the Helpdesk',
-				),
+			array(
+				'page_url' => 'index.php?mo=Helpdesk&me=ShowTickets',
+				'page_title' => 'Show Tickets',
+				'page_meta_desc' => 'Show the tickets submitted to the Helpdesk',
+			),
 		);
 	}
 

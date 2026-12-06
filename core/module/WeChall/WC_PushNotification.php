@@ -26,8 +26,8 @@ class WC_PushNotification extends GWF_PushNotification
 				'wechall_site_score' => intval($after['wechall_site_score']),
 				'wechall_rank' => intval($after['wechall_rank']),
 				'wechall_score' => intval($after['wechall_score']),
-				),
-			);
+			),
+		);
 
 		$has_before = $before !== NULL;
 		if ($has_before)
@@ -38,7 +38,7 @@ class WC_PushNotification extends GWF_PushNotification
 				'wechall_site_score' => intval($before['wechall_site_score']),
 				'wechall_rank' => intval($before['wechall_rank']),
 				'wechall_score' => intval($before['wechall_score']),
-				);
+			);
 		}
 
 		$max_challs = intval($site->getChallCount());

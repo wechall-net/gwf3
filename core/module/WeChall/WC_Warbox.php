@@ -41,7 +41,7 @@ final class WC_Warbox extends GDO
 
 			# JOIN
 			'sites' => array(GDO::JOIN, GDO::NULL, array('WC_Site', 'site_id', 'wb_sid')),
-// 			'flags' => array(GDO::JOIN, GDO::NULL, array('WC_Warflag', 'wb_id', 'wf_wbid')),
+			// 			'flags' => array(GDO::JOIN, GDO::NULL, array('WC_Warflag', 'wb_id', 'wf_wbid')),
 		);
 	}
 

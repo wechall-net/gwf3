@@ -1478,7 +1478,7 @@ final class SR_Party extends GDO
 				$ep = $this->getEnemyParty();
 				$epm = $ep === false ? $player->lang('empty_party') : $ep->displayMembers();
 				return $player->lang('pa_talk', array(
-						$epm, $this->displayContactETA(), $this->displayLastAction($player)));
+					$epm, $this->displayContactETA(), $this->displayLastAction($player)));
 // 				return sprintf("{$b}talking{$b} to %s. %s remaining.%s", $epm, $this->displayContactETA(), $this->displayLastAction());
 
 			case 'fight':

@@ -93,12 +93,12 @@ $lang = array(
 	'th_pm_id' => 'ID',
 	'th_pm_to' => 'Do',
 	'th_pm_from' => 'Od',
-//	'th_pm_to_folder' => 'Do folderu',
-//	'th_pm_from_folder' => 'z folderu',
+	//	'th_pm_to_folder' => 'Do folderu',
+	//	'th_pm_from_folder' => 'z folderu',
 	'th_pm_date' => 'Data',
 	'th_pm_title' => 'Tytuł',
 	'th_pm_message' => 'Wiadomość',
-//	'th_pm_options' => 'Opcje',
+	//	'th_pm_options' => 'Opcje',
 
 	# Welcome PM
 	'wpm_title' => 'Witamy na ' . GWF_SITENAME,
@@ -134,7 +134,7 @@ $lang = array(
 		PHP_EOL .
 		'Pozdrawiam,' . PHP_EOL .
 		'Wiadomość została wysłana automatycznie przez robota ' . GWF_SITENAME . PHP_EOL,
-		//no sense to translate admin-config - PHmaster
+	//no sense to translate admin-config - PHmaster
 	# Admin Config
 	'cfg_pm_captcha' => 'Używać Captcha dla Gości?',
 	'cfg_pm_causes_mail' => 'Wysłać email po nadejściu PM?',

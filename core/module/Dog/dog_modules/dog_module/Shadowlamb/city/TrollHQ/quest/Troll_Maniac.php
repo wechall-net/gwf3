@@ -13,10 +13,10 @@ final class Quest_Troll_Maniac extends SR_Quest
 	{
 		$data = $this->getTrollManiacData();
 		return $this->lang('descr', array(
-				$data['S'], self::NEED_SMALL,
-				$data['L'], self::NEED_LARGE,
-				$data['E'], self::NEED_ELVEN,
-				$data['K'], self::NEED_KEVLAR
+			$data['S'], self::NEED_SMALL,
+			$data['L'], self::NEED_LARGE,
+			$data['E'], self::NEED_ELVEN,
+			$data['K'], self::NEED_KEVLAR
 		));
 // 		return
 // 			sprintf('Bring %d/%d SmallShield, %d/%d LargeShield, %d/%d ElvenShield and %d/%d KevlarShield to Larry, your Troll chief.',

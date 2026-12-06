@@ -16,11 +16,11 @@ final class Category_Add extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'category/add',
-						'page_title' => 'Add Category',
-						'page_meta_desc' => 'Add a new category',
-				),
+			array(
+				'page_url' => 'category/add',
+				'page_title' => 'Add Category',
+				'page_meta_desc' => 'Add a new category',
+			),
 		);
 	}
 

@@ -43,7 +43,7 @@ final class Login_Form extends GWF_Method
 		$tVars = array(
 			'form' => $form->templateY($this->module->lang('title_login')),
 			'have_cookies' => GWF_Session::haveCookies(),
-// 			'token' => $form->getFormCSRFToken(),
+			// 			'token' => $form->getFormCSRFToken(),
 			'tooltip' => $form->getTooltipText('bind_ip'),
 			'register' => GWF_Module::loadModuleDB('Register', false, false, true) !== false,
 			'recovery' => GWF_Module::loadModuleDB('PasswordForgot', false, false, true) !== false,

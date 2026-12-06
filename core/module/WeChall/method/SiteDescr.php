@@ -192,7 +192,7 @@ final class WeChall_SiteDescr extends GWF_Method
 
 		if (false === $this->site->saveVars(array(
 			'site_descr_lid' => $langid,
-//			'site_description' => $descr[$langid],
+			//			'site_description' => $descr[$langid],
 		))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}

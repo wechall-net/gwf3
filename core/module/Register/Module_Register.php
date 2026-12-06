@@ -29,7 +29,7 @@ final class Module_Register extends GWF_Module
 			'ua_threshold' => array('24 hours', 'time', 60*15, 60*60*24*7),
 			'reg_toslink' => array(GWF_WEB_ROOT . 'tos', 'text', 0 , 512),
 			'reg_detect_country' => array(true, 'bool'),
-//			'signup_moderation' => array(false, 'bool'),
+			//			'signup_moderation' => array(false, 'bool'),
 		));
 	}
 	public function wantEmailActivation() { return $this->getModuleVarBool('email_activation', '1'); }

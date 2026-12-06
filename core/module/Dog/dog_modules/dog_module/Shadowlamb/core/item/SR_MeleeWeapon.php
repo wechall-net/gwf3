@@ -26,9 +26,9 @@ abstract class SR_MeleeWeapon extends SR_Weapon
 			'attack' =>  3.0 + round($st*1.0 + $mel*2.5, 1), # 3.5
 			'min_dmg' => 0.7 + round($st*0.2 + $mel*0.5, 1), # 0.7
 			'max_dmg' => 1.7 + round($st*0.5 + $mel*1.2, 1), # 1.7
-//			'attack' =>  round($st*0.5 + $mel*2.0, 1), # 2.5
-//			'min_dmg' => round($st*0.1 + $mel*0.2, 1), # 0.3
-//			'max_dmg' => round($st*0.1 + $mel*0.5, 1), # 0.6
+			//			'attack' =>  round($st*0.5 + $mel*2.0, 1), # 2.5
+			//			'min_dmg' => round($st*0.1 + $mel*0.2, 1), # 0.3
+			//			'max_dmg' => round($st*0.1 + $mel*0.5, 1), # 0.6
 		);
 	}
 }

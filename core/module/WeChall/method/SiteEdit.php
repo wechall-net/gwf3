@@ -359,10 +359,10 @@ final class WeChall_SiteEdit extends GWF_Method
 			'site_url_mail' => $form->getVar('site_url_mail'),
 			'site_url_score' => $form->getVar('site_url_score'),
 			'site_url_profile' => $form->getVar('site_url_profile'),
-// 			'site_warhost' => $form->getVar('warhost'),
-// 			'site_warport' => $form->getVar('warport'),
-// 			'site_war_rs' => $form->getVar('warscrd'),
-//			'site_description' => $form->getVar('site_description'),
+			// 			'site_warhost' => $form->getVar('warhost'),
+			// 			'site_warport' => $form->getVar('warport'),
+			// 			'site_war_rs' => $form->getVar('warscrd'),
+			//			'site_description' => $form->getVar('site_description'),
 		));
 
 		$site->setVar('site_country', GWF_Country::getByID($form->getVar('site_country')));

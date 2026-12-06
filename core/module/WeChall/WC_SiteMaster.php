@@ -20,7 +20,7 @@ final class WC_SiteMaster extends GDO
 		return array(
 			'sitemas_uid' => array(GDO::OBJECT|GDO::PRIMARY_KEY, GDO::NOT_NULL, array('GWF_User', 'sitemas_uid', 'user_id')),
 			'sitemas_sid' => array(GDO::OBJECT|GDO::PRIMARY_KEY, GDO::NOT_NULL, array('WC_Site', 'sitemas_sid', 'site_id')),
-//			'sitemas_perc' => array(GDO::UINT|GDO::PRIMARY_KEY, 0), # 100, 90, ... We only use 100s atm
+			//			'sitemas_perc' => array(GDO::UINT|GDO::PRIMARY_KEY, 0), # 100, 90, ... We only use 100s atm
 			'sitemas_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'sitemas_firstdate' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'sitemas_startperc' => array(GDO::UINT, 0),

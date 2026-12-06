@@ -12,11 +12,11 @@ final class Profile_LinkSite extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'profile/link_external',
-						'page_title' => 'Link Site',
-						'page_meta_desc' => 'Link another site',
-				),
+			array(
+				'page_url' => 'profile/link_external',
+				'page_title' => 'Link Site',
+				'page_meta_desc' => 'Link another site',
+			),
 		);
 	}
 

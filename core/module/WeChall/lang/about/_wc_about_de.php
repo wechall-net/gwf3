@@ -6,7 +6,7 @@ $lang = array(
 	'about_info' =>
 		'WeChall ist eine sammlung von Links und Webseiten, die sich Problemen aus der IT widmetis about Sites that are about computer related problems and challenges.<br>',
 	'about_08' => 'Über Wechall (in 2008)',
-#	'about_10' => '(and in 2010)',
+	#	'about_10' => '(and in 2010)',
 	'about_08_title' => '%s: Was ist der Zweck dieser Webseite?',
 	'about_08' => array(
 		'Inferno' =>
@@ -37,14 +37,14 @@ $lang = array(
 		'<br/>' .
 		'Mit freundlichen Grüßen,<br/>' .
 		'Inferno',
-	'Gizmore' =>
-		'Das Ziel ist es ein Globales Ranking für Challenger zu erstellen.<br/>' .
-		'Auch möchten wir eine Übersicht der aktiven und populären Seiten anbieten, und Spieler motivieren diese auszuprobieren.<br/>' .
-		'WeChall ist außerdem mein &quot;Spielplatz zum Programmieren&quot; :)',
-	'Kender' =>
-		'Naja, ich hatte diesen Server im Datencenter, der nicht viel zu tun hatte... :)<br/>' .
-		'Und wie eine Menge anderer Leute dachte ich über eine übergreifende Statistikseite für Challenge-Seiten nach.<br/>' .
-		'Ich hoffe, dass wir mehr Leuten das Spielen auf Challenge-Seiten näher bringen und ihnen einen Einstiegspunkt bieten können, auf denen sie weitere Seiten entdecken.',
+		'Gizmore' =>
+			'Das Ziel ist es ein Globales Ranking für Challenger zu erstellen.<br/>' .
+			'Auch möchten wir eine Übersicht der aktiven und populären Seiten anbieten, und Spieler motivieren diese auszuprobieren.<br/>' .
+			'WeChall ist außerdem mein &quot;Spielplatz zum Programmieren&quot; :)',
+		'Kender' =>
+			'Naja, ich hatte diesen Server im Datencenter, der nicht viel zu tun hatte... :)<br/>' .
+			'Und wie eine Menge anderer Leute dachte ich über eine übergreifende Statistikseite für Challenge-Seiten nach.<br/>' .
+			'Ich hoffe, dass wir mehr Leuten das Spielen auf Challenge-Seiten näher bringen und ihnen einen Einstiegspunkt bieten können, auf denen sie weitere Seiten entdecken.',
 	),
 );
 ?>

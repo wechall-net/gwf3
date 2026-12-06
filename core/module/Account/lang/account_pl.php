@@ -64,8 +64,8 @@ $lang = array(
 	'cfg_use_email' => 'Wymagać emaila do zmiany ustawień konta?',
 	'cfg_show_avatar' => 'Pokazać przesłany awatar?',
 
-############################
-# --- EMAIL BELOW HERE --- #
+	############################
+	# --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
 	'chmaila_subj' => GWF_SITENAME . ': Zmień adres email.',
 	'chmaila_body' =>

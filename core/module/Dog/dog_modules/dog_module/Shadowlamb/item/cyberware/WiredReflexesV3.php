@@ -7,7 +7,7 @@ final class Item_WiredReflexesV3 extends SR_Cyberware
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-// 			'quickness' => 2.0,
+			// 			'quickness' => 2.0,
 			'essence' => -1.6,
 			'quickness' => '*2.2',
 		);

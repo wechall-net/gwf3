@@ -8,7 +8,7 @@ final class Chicago_Blackmarket extends SR_Store
 			array('NinjaSword', 0.0, 8000),
 			array('WoodNunchaku', 70.0, 800),
 			array('Flashbang', 60.0, 1500),
-//			array('FragGrenade', 2.0, 3000),
+			//			array('FragGrenade', 2.0, 3000),
 			array('Fichetti', 50.0, 4000),
 			array('RugerWarhawk', 35.0, 5000),
 			array('T250Shotgun', 20.0, 10000),

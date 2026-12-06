@@ -95,12 +95,12 @@ $lang = array(
 	'th_pm_id' => 'ID ',
 	'th_pm_to' => 'Te',
 	'th_pm_from' => 'E',
-//	'th_pm_to_folder' => 'To Folder',
-//	'th_pm_from_folder' => 'From Folder',
+	//	'th_pm_to_folder' => 'To Folder',
+	//	'th_pm_from_folder' => 'From Folder',
 	'th_pm_date' => 'Data',
 	'th_pm_title' => 'Titull',
 	'th_pm_message' => 'Mesazh',
-//	'th_pm_options' => 'Einstellungen',
+	//	'th_pm_options' => 'Einstellungen',
 
 	# Welcome PM
 	'wpm_title' => 'Mirë se vini në ' . GWF_SITENAME,

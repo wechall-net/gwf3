@@ -6,11 +6,11 @@ final class Helpdesk_FAQ extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'index.php?mo=Helpdesk&me=FAQ',
-						'page_title' => 'Helpdesk FAQ',
-						'page_meta_desc' => 'Browse the Helpdesk FAQs',
-				),
+			array(
+				'page_url' => 'index.php?mo=Helpdesk&me=FAQ',
+				'page_title' => 'Helpdesk FAQ',
+				'page_meta_desc' => 'Browse the Helpdesk FAQs',
+			),
 		);
 	}
 

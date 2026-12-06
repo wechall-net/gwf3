@@ -91,12 +91,12 @@ final class WeChall_API_Upstream extends GWF_Method
 
 			$json['result'][] = array(
 				'username' => $regat->getVar('user_name'),
-// 				'globalrank' => (int)$regat->getVar('global_rank'),
+				// 				'globalrank' => (int)$regat->getVar('global_rank'),
 				'type' => $regat->getVar('userhist_type'),
 				'datetime' => (int)$regat->getVar('userhist_date'),
 				'sitename' => $regat->getVar('site_name'),
-// 				'siterank' => (int)$regat->getVar('userhist_onsiterank'),
-// 				'sitescore' => (int)$regat->getVar('userhist_onsitescore'),
+				// 				'siterank' => (int)$regat->getVar('userhist_onsiterank'),
+				// 				'sitescore' => (int)$regat->getVar('userhist_onsitescore'),
 				'siteclass' => $regat->getVar('site_classname'),
 				'before' => array(
 					'scoreTotal' => $beforeTotal,

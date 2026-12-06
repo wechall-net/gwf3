@@ -12,7 +12,7 @@ $headers = array(
 	array(),
 	array(),
 	array($tLang->lang('th_user_name')),
-//	array($tLang->lang('th_user_level')),
+	//	array($tLang->lang('th_user_level')),
 	array($tLang->lang('th_score')),
 	array($tLang->lang('th_regat_onsitescore')),
 	array($tLang->lang('th_progress')),

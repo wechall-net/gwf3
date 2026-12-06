@@ -38,7 +38,7 @@ final class WC_Warflag extends GDO
 			# Join
 			'warbox' => array(GDO::JOIN, GDO::NULL, array('WC_Warbox', 'wb_id', 'wf_wbid')),
 			'site' => array(GDO::JOIN, GDO::NULL, array('WC_Site', 'wb_sid', 'site_id')),
-// 			'solvers' => array(GDO::JOIN, GDO::NULL, array('WC_Warflags', 'wf_wfid', 'wf_id')),
+			// 			'solvers' => array(GDO::JOIN, GDO::NULL, array('WC_Warflags', 'wf_wfid', 'wf_id')),
 			'solver' => array(GDO::JOIN, GDO::NULL, array('GWF_User', 'user_id', 'wf_last_solved_by')),
 		);
 	}

@@ -11,9 +11,9 @@ function Upgrade_WeChall_5_03(Module_WeChall $module)
 		'site_warhost',
 		'site_war_rs',
 		'site_war_ip',
-// 		'site_war_wl',
-// 		'site_war_bl',
-// 		'site_wargroup',
+		// 		'site_war_wl',
+		// 		'site_war_bl',
+		// 		'site_wargroup',
 	);
 
 	$back = '';

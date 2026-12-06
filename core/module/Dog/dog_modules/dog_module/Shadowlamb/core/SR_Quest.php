@@ -82,7 +82,7 @@ class SR_Quest extends GDO
 			'sr4qu_date' => array(GDO::UINT, GDO::NOT_NULL),
 			'sr4qu_amount' => array(GDO::UINT, 0),
 			'sr4qu_data' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
-// 			'sr4qu_time' => array(GDO::UINT, 0),
+			// 			'sr4qu_time' => array(GDO::UINT, 0),
 			'sr4qu_options' => array(GDO::UINT, 0),
 		);
 	}

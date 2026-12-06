@@ -9,7 +9,7 @@ final class Vegas_MRX extends SR_NPC
 	public function getNPCModifiers()
 	{
 		return array(
-// 			'race' => array('human', 'darkelve'),
+			// 			'race' => array('human', 'darkelve'),
 			'gender' => 'male',
 			'strength' => rand(7, 9),
 			'melee' => rand(8, 12),

@@ -145,14 +145,14 @@ abstract class TGC_Spell
 	private function defaultPayload($json, $message=null, $code='')
 	{
 		return json_encode(array_merge(array(
-				'spell' => $this->getSpellName(),
-				'player' => $this->player->getName(),
-				'target' => $this->target->getName(),
-				'runes' => implode(',', $this->runes),
-				'level' => $this->level,
-				'power' => $this->power,
-				'message' => $message,
-				'code' => $code,
+			'spell' => $this->getSpellName(),
+			'player' => $this->player->getName(),
+			'target' => $this->target->getName(),
+			'runes' => implode(',', $this->runes),
+			'level' => $this->level,
+			'power' => $this->power,
+			'message' => $message,
+			'code' => $code,
 		), $json));
 	}
 

@@ -21,7 +21,7 @@ $lang = array(
 	'cfg_link_guests_unread' => 'Duración del nuevo enlace para los invitados',
 
 	# Info`s
-//	'pi_links' => '',
+	//	'pi_links' => '',
 	'info_tag' => 'Especifica por lo menos una etiqueta. Separa las etiquetas por coma. Prueba usando estas etiquetas:',
 	'info_newlinks' => 'Hay %s nuevos enlaces para usted.',
 	'info_search_exceed' => 'Tu búsqueda excedió los limites de %s.',
@@ -62,7 +62,7 @@ $lang = array(
 	'err_token' => 'El token es inválido.',
 
 	# Messages
-//	'msg_redirecting' => 'Redirecting you to %s.',
+	//	'msg_redirecting' => 'Redirecting you to %s.',
 	'msg_added' => 'Tu enlace fue agregado a la base de datos.',
 	'msg_added_mod' => 'Tu enlace fue agregado a la base de datos, pero debe ser primero verificado por un Moderador.',
 	'msg_edited' => 'El enlace ha sido editado.',

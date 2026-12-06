@@ -13,8 +13,8 @@ final class SR_Feelings
 		'food' => array('5980', 2.0),
 		'water' => array('5981', 4.0),
 		'sleepy' => array('5982', 3.0),
-// 		'cold' => array('5983', 1.5),
-// 		'stomach' => array(NULL, 1.0),
+		// 		'cold' => array('5983', 1.5),
+		// 		'stomach' => array(NULL, 1.0),
 	);
 
 	public static function isFeelingFine(SR_Player $player) { return (!(self::isHungry($player) || self::isThirsty($player) || self::isSleepy($player) || self::isCold($player))); }

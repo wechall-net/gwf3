@@ -169,7 +169,7 @@ final class PM_Send extends GWF_Method
 			'title' => array(GWF_Form::STRING, $this->getFormTitle(), $this->module->lang('th_pm_title')),
 			'message' => array(GWF_Form::MESSAGE, $this->getFormMessage(), $this->module->lang('th_pm_message')),
 			'ignore' => array(GWF_Form::VALIDATOR),
-// 			'limits' => array(GWF_Form::VALIDATOR)
+			// 			'limits' => array(GWF_Form::VALIDATOR)
 		);
 		if (!GWF_User::isLoggedIn() && $this->module->cfgGuestCaptcha()) {
 			$data['captcha'] = array(GWF_Form::CAPTCHA);

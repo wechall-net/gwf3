@@ -11,11 +11,11 @@ final class Links_Staff extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'index.php?mo=Links&me=Staff',
-						'page_title' => 'Links Staff Page',
-						'page_meta_desc' => 'Staff page for links moderation and edit',
-				),
+			array(
+				'page_url' => 'index.php?mo=Links&me=Staff',
+				'page_title' => 'Links Staff Page',
+				'page_meta_desc' => 'Staff page for links moderation and edit',
+			),
 		);
 	}
 

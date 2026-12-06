@@ -31,9 +31,9 @@ final class Contact_SendMail extends GWF_Method
 	{
 		$form = $this->form($user);
 		$tVars = array(
-//			'href_mailto' => sprintf('mailto:'.$user->getValidMail()),
+			//			'href_mailto' => sprintf('mailto:'.$user->getValidMail()),
 			'form' => $form->templateY($this->module->lang('ft_sendmail', array( $user->displayUsername()))),
-//			'' => '',
+			//			'' => '',
 		);
 		return $this->module->template('sendmail.tpl', $tVars);
 	}

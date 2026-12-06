@@ -67,7 +67,7 @@ final class WCA_FormSetupMail
 	public function form(WC_Challenge $chall, $warmail)
 	{
 		$data = array(
-//			'wantmail' => array(GWF_Form::TEXT, $warmail, $chall->lang('th_wantmail')),
+			//			'wantmail' => array(GWF_Form::TEXT, $warmail, $chall->lang('th_wantmail')),
 			'setmail' => array(GWF_Form::SUBMIT, $chall->lang('btn_setmail')),
 		);
 		return new GWF_Form($this, $data);

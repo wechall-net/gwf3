@@ -9,7 +9,7 @@ $lang = array(
 		'Quando clicchi su <a href="%3$s">questo link</a> la sfida verrà resettata.<br/>' .
 		'Visita <a href="%4$s">questa pagina per visualizzare le tua statistiche</a>.<br/><br/>' .
 		'Buona fortuna.', #<br/><br/>'.
-		#'<i>Note: Do not change the userid. The userid is needed because I could not call session_start() for this challenge.<br/>The userid is your wechall userid, so in theory you can check out other user`s stats or play with their accounts.</i> (will get fixed)',
+	#'<i>Note: Do not change the userid. The userid is needed because I could not call session_start() for this challenge.<br/>The userid is your wechall userid, so in theory you can check out other user`s stats or play with their accounts.</i> (will get fixed)',
 
 	# Reset
 	'reset_info' => 'Le tue statistiche sono state resettate. Prova ancora!',

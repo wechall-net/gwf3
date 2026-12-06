@@ -6,7 +6,7 @@ final class WC_SiteDescr extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-//			'site_desc_sid' => array(GDO::OBJECT|GDO::PRIMARY_KEY, GDO::NOT_NULL, array('WC_Site', 'site_desc_sid', 'site_id')),
+			//			'site_desc_sid' => array(GDO::OBJECT|GDO::PRIMARY_KEY, GDO::NOT_NULL, array('WC_Site', 'site_desc_sid', 'site_id')),
 			'site_desc_sid' => array(GDO::UINT|GDO::PRIMARY_KEY),
 			'site_desc_lid' => array(GDO::UINT|GDO::PRIMARY_KEY),
 			'site_desc_txt' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),

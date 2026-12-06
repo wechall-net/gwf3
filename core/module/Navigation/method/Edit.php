@@ -44,13 +44,13 @@ class Navigation_Edit extends GWF_Method
 	{
 		$nid; $id;
 		$data = array(
-//			'' => array(GWF_Form::, $default, $this->module->lang('th_')),
+			//			'' => array(GWF_Form::, $default, $this->module->lang('th_')),
 			'navis_name' => array(GWF_Form::STRING, $navis->getName(), $this->module->lang('th_')),
 			'page_added[]' => array(GWF_Form::SSTRING, $default, $this->module->lang('th_')),
 			'navi_deleted[]' => array(GWF_Form::SSTRING, $default, $this->module->lang('th_')),
 			'navi_position[]' => array(GWF_Form::SSTRING, $default, $this->module->lang('th_')),
 			'navi_options[]' => array(GWF_Form::CHECKBOX, $n->isOptionEnabled(GWF_Navigation::VISIBLE), $this->module->lang('th_visible')),
-//			'btns' => array(GWF_Form::SUBMITS, $buttons),
+			//			'btns' => array(GWF_Form::SUBMITS, $buttons),
 		);
 		return new GWF_Form($this, $data);
 	}

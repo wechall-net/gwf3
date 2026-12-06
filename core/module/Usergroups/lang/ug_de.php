@@ -84,7 +84,7 @@ $lang = array(
 	'cfg_ug_level' => 'Benötigter Level zum erzeugen einer Gruppe',
 	'cfg_ug_maxlen' => 'Max.Länge eines Gruppennamens',
 	'cfg_ug_minlen' => 'Min.Länge eines Gruppennamens',
-//	'cfg_ug_bid' => 'Parent Board for Usergroup',
+	//	'cfg_ug_bid' => 'Parent Board for Usergroup',
 
 	# EMails
 	'mail_subj_req' => GWF_SITENAME . ': %s möchte der Gruppe %s beitreten',

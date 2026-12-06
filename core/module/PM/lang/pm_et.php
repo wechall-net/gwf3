@@ -93,12 +93,12 @@ $lang = array(
 	'th_pm_id' => 'ID',
 	'th_pm_to' => 'Kellele',
 	'th_pm_from' => 'Kellelt',
-//	'th_pm_to_folder' => 'Kausta',
-//	'th_pm_from_folder' => 'Kaustast',
+	//	'th_pm_to_folder' => 'Kausta',
+	//	'th_pm_from_folder' => 'Kaustast',
 	'th_pm_date' => 'Kuupäev',
 	'th_pm_title' => 'Pealkiri',
 	'th_pm_message' => 'Sõnum',
-//	'th_pm_options' => 'Seaded',
+	//	'th_pm_options' => 'Seaded',
 
 	# Welcome PM
 	'wpm_title' => 'Teretulemast ' . GWF_SITENAME,

@@ -77,7 +77,7 @@ $lang = array(
 	'cfg_news_per_page' => 'Noticias por página de noticias',
 	'cfg_newsletter_mail' => 'Enviar mail de boletín',
 
-# News v2.01 (refinish)
+	# News v2.01 (refinish)
 	'msg_translated' => 'Tradujo la noticia de \'%s\' a %s. Bien hecho.',
 	'msg_edited' => 'La noticia \'%s\' de %s ha sido editada.',
 	'msg_hidden_1' => 'La noticia está ahora oculta.',

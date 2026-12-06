@@ -58,7 +58,7 @@ final class Forum_AddThread extends GWF_Method
 			'title' => array(GWF_Form::STRING, '', $this->module->lang('th_title')),
 			'message' => array(GWF_Form::MESSAGE, '', $this->module->lang('th_message')),
 			'smileys' => array(GWF_Form::CHECKBOX, false, $this->module->lang('th_smileys')),
-//			'guest_view' => array(GWF_Form::CHECKBOX, $b->isGuestView(), $this->module->lang('th_guest_view')),
+			//			'guest_view' => array(GWF_Form::CHECKBOX, $b->isGuestView(), $this->module->lang('th_guest_view')),
 			'bbcode' => array(GWF_Form::CHECKBOX, false, $this->module->lang('th_bbcode')),
 			'submit' => array(GWF_Form::SUBMITS, $buttons, ''),
 		);

@@ -10,11 +10,11 @@ final class Forum_MarkRead extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'index.php?mo=Forum&me=MarkRead',
-						'page_title' => 'Mark threads as read',
-						'page_meta_desc' => 'Mark all the unread forum threads to read',
-				),
+			array(
+				'page_url' => 'index.php?mo=Forum&me=MarkRead',
+				'page_title' => 'Mark threads as read',
+				'page_meta_desc' => 'Mark all the unread forum threads to read',
+			),
 		);
 	}
 

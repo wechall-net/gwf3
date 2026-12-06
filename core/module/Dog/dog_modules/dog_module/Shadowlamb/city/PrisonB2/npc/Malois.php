@@ -36,25 +36,25 @@ final class PrisonB2_Malois extends SR_HireNPC
 	public function getNPCEquipment()
 	{
 		return array(
-				'armor' => 'ConvictVest',
-				'legs' => 'ConvictLegs',
-				'boots' => 'ConvictBoots',
+			'armor' => 'ConvictVest',
+			'legs' => 'ConvictLegs',
+			'boots' => 'ConvictBoots',
 		);
 	}
 
 	public function getNPCModifiers()
 	{
 		return array(
-				'race' => 'human',
-				'gender' => 'male',
-				'pistols' => rand(2, 3),
-				'strength' => rand(3, 4),
-				'quickness' => rand(3, 4),
-				'firearms'  => rand(1, 2),
-				'distance' => rand(4, 8),
-				'sharpshooter' => rand(1, 2),
-				'nuyen' => 0,
-				'base_hp' => rand(25, 35),
+			'race' => 'human',
+			'gender' => 'male',
+			'pistols' => rand(2, 3),
+			'strength' => rand(3, 4),
+			'quickness' => rand(3, 4),
+			'firearms'  => rand(1, 2),
+			'distance' => rand(4, 8),
+			'sharpshooter' => rand(1, 2),
+			'nuyen' => 0,
+			'base_hp' => rand(25, 35),
 		);
 	}
 }

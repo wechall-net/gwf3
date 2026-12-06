@@ -22,7 +22,7 @@ $lang = array(
 	'cfg_link_guests_unread' => 'Kesto linkki ilmestyy uusi vieraille',
 
 	# Info`s
-//	'pi_links' => '',
+	//	'pi_links' => '',
 	'info_tag' => 'Määritä vähintään yksi Tag. Erilliset Tunnisteet pilkulla. Kokeile käyttää olemassa olevia tageja:',
 	'info_newlinks' => 'sinulle on %s uutta linkkiä.',
 	'info_search_exceed' => 'Haku ylitti tulos rajan %s.',
@@ -63,7 +63,7 @@ $lang = array(
 	'err_token' => 'Merkki ei kelpaa.',
 
 	# Messages
-//	'msg_redirecting' => 'Sinut ohjataan %s.',
+	//	'msg_redirecting' => 'Sinut ohjataan %s.',
 	'msg_added' => 'Linkkisi on lisätty tietokantaan.',
 	'msg_added_mod' => 'linkkisi on lisätty tietokantaan mutta, moderaattorin pitää tutkia se ensin.',
 	'msg_edited' => 'Linkkiä on muokattu.',

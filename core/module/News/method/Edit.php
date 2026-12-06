@@ -77,7 +77,7 @@ final class News_Edit extends GWF_Method
 			'mailme' => array(GWF_Form::CHECKBOX, $this->news->isToBeMailed(), $this->module->lang('th_mail_me')),
 			'preview' => array(GWF_Form::SUBMIT, $this->module->lang('btn_preview'), ''),
 			'edit' => array(GWF_Form::SUBMIT, $this->module->lang('btn_edit'), ''),
-//			'transid' => array(GWF_Form::GDO, Common::getPost('transid', 0), $this->module->lang('th_transid'), 20, 'GWF_Language'),
+			//			'transid' => array(GWF_Form::GDO, Common::getPost('transid', 0), $this->module->lang('th_transid'), 20, 'GWF_Language'),
 			'transid' => array(GWF_Form::SELECT, GWF_LangSelect::single(GWF_Language::SUPPORTED, 'transid'), $this->module->lang('th_transid')),
 			'translate' => array(GWF_Form::SUBMIT, $this->module->lang('btn_translate'), ''),
 		);

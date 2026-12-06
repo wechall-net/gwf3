@@ -1,7 +1,7 @@
 <?php
 
 $lang = array(
-## SCOREVOTE ##
+	## SCOREVOTE ##
 
 	# votebuttons.php
 	'alt_button' => 'Hääleta %s',
@@ -21,7 +21,7 @@ $lang = array(
 	# Messages
 	'msg_voted' => 'Hääl registreeritud.',
 
-## POLLS ##
+	## POLLS ##
 
 	'poll_votes' => '%s Hääled',
 	'votes' => 'hääled',

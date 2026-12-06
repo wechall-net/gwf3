@@ -11,21 +11,21 @@ require_once 'protected/config.php';
 require_once '../gwf3.class.php';
 
 $gwf = new GWF3(getcwd(), array(
-'init' => true,
-'bootstrap' => false,
-'website_init' => true,
-'autoload_modules' => false,
-'load_module' => false,
-'start_debug' => true,
-'get_user' => false,
-'do_logging' => false,
-'buffered_log' => false,
-'log_request' => false,
-'blocking' => false,
-'no_session' => true,
-'store_last_url' => false,
-'ignore_user_abort' => false,
-'kick_banned_ip' => false,
+	'init' => true,
+	'bootstrap' => false,
+	'website_init' => true,
+	'autoload_modules' => false,
+	'load_module' => false,
+	'start_debug' => true,
+	'get_user' => false,
+	'do_logging' => false,
+	'buffered_log' => false,
+	'log_request' => false,
+	'blocking' => false,
+	'no_session' => true,
+	'store_last_url' => false,
+	'ignore_user_abort' => false,
+	'kick_banned_ip' => false,
 ));
 
 require_once 'merge/mergefuncs.php';

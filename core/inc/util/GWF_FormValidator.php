@@ -4,8 +4,8 @@ final class GWF_FormValidator
 	private static $SKIPPERS = array(
 		GWF_Form::SUBMIT,
 		GWF_Form::SUBMIT_IMG,
-//		GWF_Form::SUBMITS,
-//		GWF_Form::SUBMIT_IMGS,
+		//		GWF_Form::SUBMITS,
+		//		GWF_Form::SUBMIT_IMGS,
 		GWF_Form::CHECKBOX,
 		GWF_Form::SSTRING,
 		GWF_Form::STRING_NO_CHECK,

@@ -19,11 +19,11 @@ final class Admin_Groups extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'index.php?mo=Admin&me=Groups',
-						'page_title' => 'Groups',
-						'page_meta_desc' => 'Groups list',
-				),
+			array(
+				'page_url' => 'index.php?mo=Admin&me=Groups',
+				'page_title' => 'Groups',
+				'page_meta_desc' => 'Groups list',
+			),
 		);
 	}
 
@@ -64,7 +64,7 @@ final class Admin_Groups extends GWF_Method
 			'groups' => $grps->selectObjects('*', '', $orderby, $ipp, GWF_PageMenu::getFrom($page, $ipp)),
 			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=Admin&me=Groups&by=%BY%&dir=%DIR%&page=1',
 			'href_add' => GWF_WEB_ROOT . 'index.php?mo=Admin&me=GroupAdd',
-//			'table' => GWF_Table::displayGDO($this->module, GDO::table('GWF_Group'), GWF_Session::getUser(), $this->getMethodHref()),
+			//			'table' => GWF_Table::displayGDO($this->module, GDO::table('GWF_Group'), GWF_Session::getUser(), $this->getMethodHref()),
 		);
 		return $this->module->templatePHP('groups.php', $tVars);
 	}

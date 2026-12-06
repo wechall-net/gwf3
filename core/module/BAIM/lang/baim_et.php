@@ -35,7 +35,7 @@ Põhjusel, et Playray sai valitud oli puhas õnnetus. Ma ei teadnud, kohapeal en
 	'download_info' => 'Siit saad tõmmata b.aim-i. Kasuta seda vaid demonstratiivselt.',
 	'download_link' => 'baim.tar.gz (.exe and sourcecode)',
 
-####
+	####
 	'err_not_purchased' => 'Sa pead B.aimi ostma, enne kui selle tõmmata saad.',
 	'menu_mc' => 'Lunasta',
 	'menu_forum' => 'Foorum',
@@ -46,7 +46,7 @@ Põhjusel, et Playray sai valitud oli puhas õnnetus. Ma ei teadnud, kohapeal en
 	'msg_set_mc' => 'Sinu koopa on lunastatud. Käivita B.AiM.exe.',
 	'err_change_freq' => 'Sa oled hiljuti oma koopia lunastanud. Uuesti saad seda teha %s.',
 
-####
+	####
 	'key.dat' => '%s-%s',
 	'readme.txt' =>
 		"Tere %s\r\n\r\n" .
@@ -63,7 +63,7 @@ Põhjusel, et Playray sai valitud oli puhas õnnetus. Ma ei teadnud, kohapeal en
 		"Vahetades arvutit saad oma koopia lunastada veebilehelt Kasutaja-Lunasta alt.\r\n\r\n" .
 		"Pairmate sooviedga\r\n" .
 		"B.AiM tiim",
-####
+	####
 	'dl_info_t' => 'B.AiM tõmbamisinfo',
 	'dl_info_b' =>
 		'Mõned näpunäited B.AiM<br/>' .

@@ -28,7 +28,7 @@ final class Slaytags_Tag extends GWF_Method
 			'song' => $song,
 			'has_tagged' => $has_tagged,
 			'form' => $form->templateY($this->module->lang('ft_tag')),
-// 			'form' => $this->getTinyFormTag($song),
+			// 			'form' => $this->getTinyFormTag($song),
 			'href_add_tag' => $this->module->getMethodURL('AddTag', '&stid=' . $song->getID()),
 		);
 		return $this->module->template('tag.tpl', $tVars);
