@@ -58,4 +58,3 @@ class GWF_Wordlist
 		return $back;
 	}
 }
-

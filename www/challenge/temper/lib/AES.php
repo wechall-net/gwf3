@@ -91,4 +91,3 @@ final class AES
         return openssl_decrypt($data, self::CIPHER, $key, null, $iv);
     }
 }
-

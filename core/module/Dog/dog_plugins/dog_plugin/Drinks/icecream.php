@@ -4,4 +4,3 @@ $lang = array(
 		'help' => 'Use: %CMD [<...order...>]. Get icecream!',
 	),
 );
-

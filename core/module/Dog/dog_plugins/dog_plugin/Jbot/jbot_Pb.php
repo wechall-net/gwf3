@@ -58,4 +58,3 @@ else
 {
 	$plugin->rply($reply);
 }
-

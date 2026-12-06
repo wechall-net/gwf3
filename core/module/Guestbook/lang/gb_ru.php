@@ -110,4 +110,3 @@ $lang = array(
 	# v2.05 (showmail)
 	'th_opt_showmail' => 'Показывать email публично?',
 );
-

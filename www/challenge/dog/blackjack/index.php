@@ -39,4 +39,3 @@ function blackjackSolver(WC_Challenge $chall, $answer)
 			break;
 	}
 }
-

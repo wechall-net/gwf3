@@ -55,4 +55,3 @@ function traditionalMemcmp(string $a, string $b)
 	}
 	return 0;
 }
-

@@ -127,4 +127,3 @@ final class GWF_Array
 		return false;
 	}
 }
-

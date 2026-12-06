@@ -495,4 +495,3 @@ class GWF_Form
 		return sprintf('<span><input%s type="submit" name="%s" value="%s" /></span>', $id, $name, $text);
 	}
 }
-

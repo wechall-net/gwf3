@@ -393,4 +393,3 @@ $lang = array(
 		"<b>Разрешить исходящие на %1\$s порт %2\$s</b>\n".
 		"<i>iptables -I OUTPUT -p tcp -m tcp --dport %2\$s -d %1\$s -j ACCEPT</i>\n",
 );
-

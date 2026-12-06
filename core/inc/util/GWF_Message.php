@@ -304,4 +304,3 @@ class GWF_Message {
 		return GWF_Template::templateMain('bb_codebar.tpl', $tVars);
 	}
 }
-

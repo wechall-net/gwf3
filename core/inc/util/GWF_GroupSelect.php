@@ -76,4 +76,3 @@ final class GWF_GroupSelect
 		return in_array((int)$bit, $bits, true);
 	}
 }
-

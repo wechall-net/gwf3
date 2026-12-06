@@ -388,4 +388,3 @@ final class GWF_Validator
 		return false;
 	}
 }
-

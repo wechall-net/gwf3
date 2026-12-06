@@ -41,4 +41,3 @@ final class GWF_IP2Country extends GDO
 		return self::$detectedCountry;
 	}
 }
-

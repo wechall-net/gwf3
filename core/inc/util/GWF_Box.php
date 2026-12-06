@@ -41,4 +41,3 @@ final class GWF_Box
 		return GWF_Template::templateMain('box_nt.tpl', array('content'=>$content));
 	}
 }
-

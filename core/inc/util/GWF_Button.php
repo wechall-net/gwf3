@@ -118,4 +118,3 @@ final class GWF_Button
 }
 
 GWF_Button::init();
-

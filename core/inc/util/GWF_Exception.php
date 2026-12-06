@@ -70,4 +70,3 @@ final class GWF_Exception extends Exception
 	{
 	}
 }
-

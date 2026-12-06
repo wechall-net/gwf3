@@ -280,4 +280,3 @@ function merge_user_name($oldname, GDO $to_users, $prefix, $prevar)
 		$n++;
 	}
 }
-
