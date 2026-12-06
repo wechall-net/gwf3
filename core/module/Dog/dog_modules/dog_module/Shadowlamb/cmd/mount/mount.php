@@ -4,10 +4,10 @@ final class Shadowcmd_mount extends Shadowcmd
 	# mount push cap 4
 	public static function execute(SR_Player $player, array $args)
 	{
- 		if (0 === ($cnt = count($args)))
- 		{
- 			$args = array('1');
- 		}
+		if (0 === ($cnt = count($args)))
+		{
+			$args = array('1');
+		}
 
 		switch ($args[0])
 		{

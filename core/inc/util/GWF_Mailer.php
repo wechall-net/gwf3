@@ -150,9 +150,9 @@ final class GWF_Mail
 			."MIME-Version: 1.0".self::HEADER_NEWLINE
 			."Content-Transfer-Encoding: 8bit".self::HEADER_NEWLINE
 			."X-Mailer: PHP".self::HEADER_NEWLINE
-		    .'From: '.$from.self::HEADER_NEWLINE
-        	.'Reply-To: '.$from.self::HEADER_NEWLINE
-        	.'Return-Path: '.$from;
+			.'From: '.$from.self::HEADER_NEWLINE
+			.'Reply-To: '.$from.self::HEADER_NEWLINE
+			.'Return-Path: '.$from;
 		$encrypted = $this->encrypt($message);
 		if (GWF_DEBUG_EMAIL & 16)
 		{
@@ -178,9 +178,9 @@ final class GWF_Mail
 			."MIME-Version: 1.0".self::HEADER_NEWLINE
 			."Content-Transfer-Encoding: 8bit".self::HEADER_NEWLINE
 			."X-Mailer: PHP".self::HEADER_NEWLINE
-		    .'From: '.$from.self::HEADER_NEWLINE
-        	.'Reply-To: '.$from.self::HEADER_NEWLINE
-        	.'Return-Path: '.$from;
+			.'From: '.$from.self::HEADER_NEWLINE
+			.'Reply-To: '.$from.self::HEADER_NEWLINE
+			.'Return-Path: '.$from;
 
 		$message  = "--$bound_mix\n";
 		$message .= "Content-Type: multipart/alternative; boundary=\"$bound_alt\"\n";

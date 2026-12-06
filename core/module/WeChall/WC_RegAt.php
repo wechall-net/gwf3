@@ -40,8 +40,8 @@ final class WC_RegAt extends GDO
 			# v4.2
 			'regat_onsiterank' => array(GDO::UINT|GDO::INDEX, 0),
 
-		 	# v5.0
-		 	'site' => array(GDO::JOIN, NULL, array('WC_Site', 'regat_sid', 'site_id')),
+			# v5.0
+			'site' => array(GDO::JOIN, NULL, array('WC_Site', 'regat_sid', 'site_id')),
 			'user' => array(GDO::JOIN, NULL, array('GWF_User', 'regat_uid', 'user_id')),
 		);
 	}

@@ -28,7 +28,7 @@ abstract class SR_Store extends SR_Location
 		if (true === $this->allowShopSell($player))
 		{
 			$back[] = 'sell';
-		        if (true === $this->allowShopSellAll($player))
+				if (true === $this->allowShopSellAll($player))
 			{
 				$back[] = 'sellall';
 			}

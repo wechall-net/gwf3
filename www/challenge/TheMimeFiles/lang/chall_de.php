@@ -1,7 +1,7 @@
 <?php
 $lang = array(
-    'title' => 'Die Mime Files',
-    'info' => '
+	'title' => 'Die Mime Files',
+	'info' => '
 Hallo Hacker,<br/>
 <br/>
 Wie Du weisst entwickle ich stetig fantistische Webseiten.<br/>

@@ -20,7 +20,7 @@ $lang = array(
 	'doc_yes' => 'Yes',
 	'doc_haha' => 'Hahahah ^^',
 	'doc_ok' => 'Okok ... I will do it for %s.',
- 	'doc_haha_ok' => 'Haha ok :)',
+	'doc_haha_ok' => 'Haha ok :)',
 	'doc_oh' => 'Haha, the old dwarf sent you? That\'s funny.',
 	'doc_mh' => 'Pardon?',
 );

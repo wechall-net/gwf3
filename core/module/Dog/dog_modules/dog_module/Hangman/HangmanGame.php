@@ -75,7 +75,7 @@ final class HangmanGame {
 
 			 if (GWF_String::toLower($this->grid) === GWF_String::tolower($this->solution))
 			 {
-			     $this->winGame($user);
+				 $this->winGame($user);
 			 }
 		}
 

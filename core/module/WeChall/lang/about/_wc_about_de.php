@@ -15,7 +15,7 @@ $lang = array(
 		'Benutzer können sich auf solch einer Seite anmelden um Challenges, also Herausforderungen, zu lösen.<br/>'.
 		'Es gibt viele Arten von Challenges: Die meisten gehören zu den Kategorien Kryptographie, Steganographie, Crackits, Programmierung, Logik und Mathematik/Wissenschaft.<br/>'.
 		'Der Schwierigkeitsgrad dieser Challenges variiert dabei.<br/>'.
- 		'<br/>'.
+		'<br/>'.
 		'Als ich anfing, wusste ich wie man mit einem Computer arbeitet, das war aber auch alles.<br/>'.
 		'In rund 5 Jahren suchte ich das Internet nach verschiedenen Arten von Challengeseiten ab.<br/>'.
 		'Ich spielte auf vielen Seiten, habe viele Challenges gelöst und lerne noch immer neue (und interessante) Sachen dazu.<br/>'.
@@ -25,7 +25,7 @@ $lang = array(
 		'Ab und an sind die Bildschirme voll von diesen Anfragen. Das ist der Grund, warum ich angefangen habe, diese Seite zu coden.<br/>'.
 		'Es gibt den Usern die Möglichkeit, eine komplette Übersicht über den Fortschritt eines Users für jede Seite, auf die er sich angemeldet hat, zu bekommen.<br/>'.
 		'Aber wie genau funktioniert das?<br/>'.
- 		'<br/>'.
+		'<br/>'.
 		'Ein User auf dieser Seite kann angeben auf welchen Seiten er mit welchem spezifischen Usernamen spielt.<br/>'.
 		'Die Challengeseiten lassen sich über eine einfache Drop-Down-Liste auswählen.<br/>'.
 		'Seine Profilseite wird daraufhin einen Eintrag für diese Challengeseite mit dem entsprechenden Usernamen, sowie einigen weiteren Informationen über sein Ranking enthalten.<br/>'.

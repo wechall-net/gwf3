@@ -26,7 +26,7 @@ foreach ($tVars['data'] as $row)
 	$topuser = $row['topuser'];
 	$style = $hlc == $cid ? $sl : '';
 	$href = GWF_WEB_ROOT.'country_ranking/for/'.$cid.'/'.Common::urlencodeSEO($row['countryname']);
-    $country = GWF_Country::getByID($cid);
+	$country = GWF_Country::getByID($cid);
 	echo GWF_Table::rowStart(true, '', '', $style);
 	echo sprintf('<td class="gwf_num">%d</td>', $rank++);
 	echo sprintf('<td>%s</td>', GWF_Country::displayFlagS2($cid, $row['countryname']));

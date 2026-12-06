@@ -17,5 +17,5 @@ Beispiel: http://your.host.ip/fib.pl?n=100 => d8400bceb05dfe785afcd2da4fdb010e<b
 <br/>
 Viel Glück!<br/>
  - gizmore',
-    'err_wrong' => 'Ihr Kollege hatte Recht!',
+	'err_wrong' => 'Ihr Kollege hatte Recht!',
 );

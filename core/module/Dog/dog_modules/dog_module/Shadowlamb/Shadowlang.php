@@ -248,13 +248,13 @@ final class Shadowlang
 		if (NULL !== ($mods = $item->getItemModifiersB()))
 		{
 			$mod = '';
-		        $format = DOGMOD_Shadowlamb::instance()->langISO($iso, 'fmt_itemmods');
+				$format = DOGMOD_Shadowlamb::instance()->langISO($iso, 'fmt_itemmods');
 			foreach ($mods as $key => $value)
 			{
 				$key = self::$LANG_VARIABLES->langISO($iso, $key);
 				$mod .= sprintf($format, $key, $value);
 			}
-		        $of = DOGMOD_Shadowlamb::instance()->langISO($iso, 'of');
+				$of = DOGMOD_Shadowlamb::instance()->langISO($iso, 'of');
 			$back = $back.$of.ltrim($mod, ',; ');
 		}
 

@@ -14,43 +14,43 @@ final class WC5Dog_Solution extends GDO
 		);
 	}
 
-    public static function getSolutionBlackJack($playername)
-    {
-        $pname = strtolower($playername);
-        $hash = substr(md5(DOG_PASSWORD.md5($pname).DOG_PASSWORD), 1, 16);
-        return sprintf('%s!%s!rich', $pname, $hash);
-    }
+	public static function getSolutionBlackJack($playername)
+	{
+		$pname = strtolower($playername);
+		$hash = substr(md5(DOG_PASSWORD.md5($pname).DOG_PASSWORD), 1, 16);
+		return sprintf('%s!%s!rich', $pname, $hash);
+	}
 
-    public static function validateSolutionBJ($code)
-    {
-        $code = strtolower($code);
-        if (false === ($playername = Common::substrUntil($code, '!', false)))
-        {
-            return -1;
-        }
-        $solution = self::getSolutionBlackJack($playername);
-        if ($code !== $solution)
-        {
-            return 0;
-        }
-        $table = GDO::table(__CLASS__);
-        $epname = GDO::escape($playername);
-        if (false !== ($row = $table->selectFirst('1', "csl_player='$epname' AND csl_cnum=4")))
-        {
-            return -2;
-        }
-        if (false === $table->insertAssoc(array(
-                'csl_player' => $playername,
-                'csl_cnum' => 4,
-                'csl_date' => GWF_Time::getDate(GWF_Date::LEN_SECOND),
-            )))
-        {
-            return -3;
-        }
-        return 1;
-    }
+	public static function validateSolutionBJ($code)
+	{
+		$code = strtolower($code);
+		if (false === ($playername = Common::substrUntil($code, '!', false)))
+		{
+			return -1;
+		}
+		$solution = self::getSolutionBlackJack($playername);
+		if ($code !== $solution)
+		{
+			return 0;
+		}
+		$table = GDO::table(__CLASS__);
+		$epname = GDO::escape($playername);
+		if (false !== ($row = $table->selectFirst('1', "csl_player='$epname' AND csl_cnum=4")))
+		{
+			return -2;
+		}
+		if (false === $table->insertAssoc(array(
+				'csl_player' => $playername,
+				'csl_cnum' => 4,
+				'csl_date' => GWF_Time::getDate(GWF_Date::LEN_SECOND),
+			)))
+		{
+			return -3;
+		}
+		return 1;
+	}
 
-    public static function getSolution4($playername)
+	public static function getSolution4($playername)
 	{
 		$pname = strtolower($playername);
 		$hash = substr(md5(DOG_PASSWORD.md5($pname).DOG_PASSWORD), 2, 16);

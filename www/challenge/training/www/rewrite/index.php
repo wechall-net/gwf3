@@ -48,7 +48,7 @@ function www_rewrite_go(WC_Challenge $chall, $url)
 function eval_ip($ip)
 {
 	if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
-	    return "[$ip]";
+		return "[$ip]";
 	}
 	if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
 		return $ip;

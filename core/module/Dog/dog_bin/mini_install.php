@@ -47,8 +47,8 @@ $tables = array(
 	'PrivServer',
 	'Server',
 	'User',
-    'DiscordUsers',
-    'DiscordChannels',
+	'DiscordUsers',
+	'DiscordChannels',
 );
 
 # Install Tables

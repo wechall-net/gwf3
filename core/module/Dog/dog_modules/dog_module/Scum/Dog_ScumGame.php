@@ -138,8 +138,8 @@ final class Dog_ScumGame
 
 			$this->getServer()->sendNOTICE($name, sprintf('Your cards: %s', implode(', ', $this->cards[$i])));
 			$history_csv .= ';'.implode(',', $this->cards[$i]);
-	  	}
-	  	$this->history->setVar('scumh_cards', substr($history_csv, 1));
+		}
+		$this->history->setVar('scumh_cards', substr($history_csv, 1));
 	}
 
 	############

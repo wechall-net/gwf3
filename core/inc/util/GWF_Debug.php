@@ -135,7 +135,7 @@ final class GWF_Debug
 	{
 		if (!(error_reporting() & $errno))
 		{
-		    return;
+			return;
 		}
 
 		# Log as critical!

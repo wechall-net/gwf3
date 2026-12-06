@@ -374,9 +374,9 @@ class SR_Player extends GDO
 
 	public static function createDummy()
 	{
-                $dummy = new SR_Player(self::getPlayerData(0));
-                self::initInventories($dummy);
-                return $dummy;
+				$dummy = new SR_Player(self::getPlayerData(0));
+				self::initInventories($dummy);
+				return $dummy;
 	}
 
 	#################
@@ -466,16 +466,16 @@ class SR_Player extends GDO
 	 * Init static player stuff.
 	 * @author digitalseraphim
 	 */
-    public static function init()
-    {
-    	self::$ALL = array_merge(self::$ATTRIBUTE, self::$SKILL, self::$COMBAT_STATS, self::$MAGIC_STATS, self::$MOUNT_STATS, self::$KNOWLEDGE);
-    	self::$REV_ALL = array_flip(self::$ALL);
-    }
+	public static function init()
+	{
+		self::$ALL = array_merge(self::$ATTRIBUTE, self::$SKILL, self::$COMBAT_STATS, self::$MAGIC_STATS, self::$MOUNT_STATS, self::$KNOWLEDGE);
+		self::$REV_ALL = array_flip(self::$ALL);
+	}
 
-    public static function getAllModifiers()
-    {
-    	return self::$ALL;
-    }
+	public static function getAllModifiers()
+	{
+		return self::$ALL;
+	}
 
 	public static function getByID($player_id)
 	{
@@ -758,7 +758,7 @@ class SR_Player extends GDO
 
 		if (false === ($user = $this->getUser()))
 		{
-		    return Dog_Log::error('User does not exist: '.$this->getName());
+			return Dog_Log::error('User does not exist: '.$this->getName());
 		}
 
 		$user->setUIStates();
@@ -2087,10 +2087,10 @@ class SR_Player extends GDO
 		return $this->sr4_inventory->addItem($item);
 	}
 
-    /**
-     * Update inventory (player inventory or player mount) to reflect changed item amount.
-     * @return bool false if the item couldn't be found in any inventory, else true.
-     */
+	/**
+	 * Update inventory (player inventory or player mount) to reflect changed item amount.
+	 * @return bool false if the item couldn't be found in any inventory, else true.
+	 */
 	public function itemAmountChanged(SR_Item $item, $amount_change, $modify=true)
 	{
 		if ($this->sr4_inventory->contains($item))

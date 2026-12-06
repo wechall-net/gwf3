@@ -36,8 +36,8 @@ else
 }
 
 if ((false !== ($server = Dog::getServerByArg($argv[0]))) ||
-     (false !== ($server = Dog::getServerByArg($host))) ||
-     (false !== ($server = Dog_Server::getByHost($host))))
+	 (false !== ($server = Dog::getServerByArg($host))) ||
+	 (false !== ($server = Dog_Server::getByHost($host))))
 {
 	$plugin->reply('reconnecting');
 	$server->saveOption(Dog_Server::ACTIVE, true);

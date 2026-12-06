@@ -109,7 +109,7 @@ final class GWF_Table
 		if ($sortURL === null) {
 			$sortURL = '';
 		}
-        $sortURL = htmlspecialchars($sortURL);
+		$sortURL = htmlspecialchars($sortURL);
 
 		$allowed = array();
 		foreach ($headers as $header)

@@ -36,7 +36,7 @@ final class GWF_EMailOnPM
 			$receiver->displayUsername(),
 			$sendername,
 			$pm->display('pm_title'),
-		    GWF_Message::display($pm->getVar('pm_message'), true, true, false),
+			GWF_Message::display($pm->getVar('pm_message'), true, true, false),
 			$autofolder,
 			$delete
 		)));

@@ -5,14 +5,14 @@ $lang = array(
 	'err_not_same_user' => 'Kein Benutzer gefunden. Bitte übermitteln Sie Ihre E-Mail oder Ihren Benutzernamen.', # same message! no spoiled connection from uname=>email
 	'err_no_mail' => 'Es tut uns leid, aber für Ihr Konto wurde keine E-Mail hinterlegt. :(',
 	'err_pass_retype' => 'Sie müssen zwei mal das selbe Passwort eingeben.',
-    'err_no_token' => 'Ihre Anfrage konnte nicht gefunden werden.',
+	'err_no_token' => 'Ihre Anfrage konnte nicht gefunden werden.',
 	'msg_pass_changed' => 'Ihr Passwort wurde geändert.',
 
 	'pt_request' => 'Neues Passwort anfordern',
 	'pt_change' => 'Ändern Sie Ihr Passwort',
 
-    'info_request' => 'Hier können Sie ein neues Passwort für Ihr Konto anfordern.<br/>Übermitteln Sie Ihren Nutzernamen <b>oder</b> Ihre E-Mail und Sie erhalten eine E-Mail mit Anweisungen.',
-    'info_change' => 'Geben Sie jetzt Ihr gewünschtes Passwort für Ihr Konto ein, %s.',
+	'info_request' => 'Hier können Sie ein neues Passwort für Ihr Konto anfordern.<br/>Übermitteln Sie Ihren Nutzernamen <b>oder</b> Ihre E-Mail und Sie erhalten eine E-Mail mit Anweisungen.',
+	'info_change' => 'Geben Sie jetzt Ihr gewünschtes Passwort für Ihr Konto ein, %s.',
 
 	'title_request' => 'Neues Passwort anfordern',
 	'title_change' => 'Neues Passwort setzen',

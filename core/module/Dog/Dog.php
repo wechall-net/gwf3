@@ -439,8 +439,8 @@ final class Dog
 	 */
 	public static function processFakeMessage($message)
 	{
-                // save values set in processMessage for previous message that
-                // caused this fake message
+				// save values set in processMessage for previous message that
+				// caused this fake message
 		$old_message = self::$LAST_MSG;
 		$old_triggered = self::$TRIGGERED;
 		$old_last_user = self::$LAST_USER;
@@ -458,7 +458,7 @@ final class Dog
 		self::processMessage(self::getServer(), sprintf(':%s PRIVMSG %s :%s%s', $from, $to, $trigger, $message));
 		self::$FAKING_MESSAGE = $old;
 
-                // restore values set in processMessage
+				// restore values set in processMessage
 		self::$LAST_MSG = $old_message;
 		self::$TRIGGERED = $old_triggered;
 		self::$LAST_USER = $old_last_user;
