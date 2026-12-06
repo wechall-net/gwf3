@@ -12,7 +12,6 @@ final class Redmond_Hideout extends SR_Entrance
 		$party = $player->getParty();
 		$dice = rand(0, 6);
 		if ($dice < 2) {
-
 			$this->partyMessage($player, 'lucky');
 // 			$party->notice('You silently search the door and windows for an entrance. You were lucky and sneak in...');
 			$this->teleportInside($player, 'Hideout_Exit');

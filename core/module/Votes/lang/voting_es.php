@@ -66,7 +66,6 @@ $lang = array(
 	'msg_poll_edit' => 'Usted encuesta ha sido editado con éxito.',
 	'msg_mvote_added' => 'Usted encuesta ha sido agregado con éxito.',
 
-
 	# v2.01 Staff
 	'th_vs_id' => 'ID',
 	'th_vs_name' => 'llama',

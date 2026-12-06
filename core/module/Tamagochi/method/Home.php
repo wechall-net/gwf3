@@ -40,5 +40,4 @@ final class Tamagochi_Home extends GWF_Method
 	{
 		return Common::getProtocol().'s://maps.googleapis.com/maps/api/js?sensor=true'.$this->googleAPIKey();
 	}
-
 }

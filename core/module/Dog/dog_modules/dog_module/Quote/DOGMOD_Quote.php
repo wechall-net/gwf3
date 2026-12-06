@@ -78,7 +78,6 @@ final class DOGMOD_Quote extends Dog_Module
 			return $this->displayQuote($ids[0]);
 		}
 
-
 		return sprintf('Matching IDs: %s.', implode(', ', $ids));
 	}
 

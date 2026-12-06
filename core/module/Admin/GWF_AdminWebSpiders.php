@@ -156,7 +156,6 @@ final class GWF_AdminWebSpiders
 
 		$ranged = self::merge_ranges($ranged);
 
-
 		echo "Total Ranges: ".count($ranged).".<br/>";
 
 		GWF_Numeric::setInputCharset('0123456789');
@@ -298,6 +297,5 @@ final class GWF_AdminWebSpiders
 			GWF_Numeric::baseConvert(GWF_IP6::getIP(GWF_IP6::HEX_128, $ipmax), 16, 10),
 		);
 	}
-
 }
 ?>

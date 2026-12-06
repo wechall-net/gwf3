@@ -110,7 +110,7 @@ final class Login_Form extends GWF_Method
 			if ($isAjax) {
 				return $this->onLoginFailed($user, $isAjax);
 			}
-			else { 
+			else {
 				return $this->onLoginFailed($user, $isAjax).$this->form();
 			}
 		}
@@ -209,7 +209,7 @@ final class Login_Form extends GWF_Method
 	### Validator ###
 	#################
 	public function validate_username(Module_Login $module, $arg) { return false; }
-	public function validate_password(Module_Login $module, $arg) { return false; } 
+	public function validate_password(Module_Login $module, $arg) { return false; }
 }
 
 ?>

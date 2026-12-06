@@ -116,7 +116,6 @@ final class Chicago_Alchemist_NPC extends SR_TalkingNPC
 
 	private function onCheckNo(SR_Player $player)
 	{
-
 		$have = SR_PlayerVar::getVal($player, self::SCRL_COUNT, 0);
 		$need = 4;
 

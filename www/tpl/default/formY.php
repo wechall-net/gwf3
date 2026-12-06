@@ -73,7 +73,6 @@
 				}
 				else
 				{
-
 					printf('<tr class="headline"><td colspan="%d">%s</td></tr>'.PHP_EOL, $cols, $data[1]);
 				}
 				break;

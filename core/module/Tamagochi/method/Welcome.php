@@ -12,5 +12,4 @@ final class Tamagochi_Welcome extends GWF_Method
 		);
 		return $this->module->templatePHP('welcome.php', $tVars);
 	}
-
 }

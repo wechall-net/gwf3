@@ -10,7 +10,7 @@ final class GWF_LinksCronjob extends GWF_Cronjob
 			self::checkLinksDown($module);
 			self::end('Links');
 //			$module->saveModuleVar('link_last_check', time());
-//		} 
+//		}
 	}
 	private static function checkLinksDown(Module_Links $module)
 	{

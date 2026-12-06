@@ -138,7 +138,6 @@ abstract class SR_Piercer extends SR_Location
 			return $bot->rply('5288', array($dprice, $piercing->displayFullName($player), Shadowcmd::translate('unpierce'), self::CONFIRM_UNPIERCE));
 		}
 
-
 		if (!$player->hasNuyen($price))
 		{
 			$bot->rply('1063', array($dprice, $player->displayNuyen()));

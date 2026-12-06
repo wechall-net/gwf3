@@ -7,7 +7,6 @@ GWF_Button::generic($tLang->lang('btn_adv_search'), $tVars['href_adv']).
 
 echo sprintf('<div>%s</div>', $tVars['form']);
 
-
 $headers = array(
 	array('', 'user_countryid'),
 	array($tLang->lang('th_user_name'), 'user_name'),

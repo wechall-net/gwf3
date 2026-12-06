@@ -128,6 +128,4 @@ final class Links_Search extends GWF_Method
 	public function validate_link_date(Module_Links $m, $arg) { return false; }
 	public function validate_user_name(Module_Links $m, $arg) { return false; }
 	public function validate_vs_avg(Module_Links $m, $arg) { return false; }
-
-
 }

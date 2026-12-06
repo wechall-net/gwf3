@@ -37,6 +37,5 @@ final class Seattle_Ares extends SR_Store
 			array('Ammo_Shotgun', 100.0, 69.95),
 		);
 	}
-
 }
 ?>

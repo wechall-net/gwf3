@@ -223,7 +223,6 @@ final class GWF_Log
 		}
 	}
 
-
 	private static function logB($filename, $message)
 	{
 		if (!self::isBuffered())

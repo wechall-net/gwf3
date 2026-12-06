@@ -35,7 +35,6 @@ final class Redmond_Reginald extends SR_TalkingNPC
 				$this->rply('aww1');
 // 				$this->reply("I see you don`t have the bracelett for me :( ... But there is no need to hurry :)");
 			}
-
 		}
 
 		elseif ($player->hasTemp('reginald_yes'))

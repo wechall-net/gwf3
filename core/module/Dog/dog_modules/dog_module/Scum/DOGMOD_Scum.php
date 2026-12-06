@@ -20,7 +20,6 @@ final class DOGMOD_Scum extends Dog_Module
 	public function getResetTime() { return $this->getConfig('reset_time', 'c'); }
 	public function getMaxPlayers() { return $this->getConfig('max_players', 'c'); }
 
-
 	################
 	### Commands ###
 	################
@@ -248,7 +247,7 @@ final class DOGMOD_Scum extends Dog_Module
 			$turn = sprintf(' It`s %s`s turn.', $name);
 		}
 
-		return sprintf('Playing with %d of %d players (%d cards).%s%s', $game->getPlayerCountStart(), $game->getPlayerCountLeft(), $game->getDeckSize(), $cot, $turn); 
+		return sprintf('Playing with %d of %d players (%d cards).%s%s', $game->getPlayerCountStart(), $game->getPlayerCountLeft(), $game->getDeckSize(), $cot, $turn);
 	}
 
 	#############
@@ -416,7 +415,6 @@ final class DOGMOD_Scum extends Dog_Module
 		return sprintf(
 			'%s!%s has played %s games, won %s and scores %s points at rank %s. %s points needed for rankup.',
 			$username, $sid, $games, $won, $score, $rank, $scoreB - $score + 1
-
 		);
 	}
 }

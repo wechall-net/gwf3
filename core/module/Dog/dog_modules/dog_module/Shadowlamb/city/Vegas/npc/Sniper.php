@@ -46,6 +46,5 @@ final class Vegas_Sniper extends SR_NPC
 // 	{
 // 		return array();
 // 	}
-
 }
 ?>

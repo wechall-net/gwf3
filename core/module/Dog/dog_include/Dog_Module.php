@@ -58,7 +58,6 @@ abstract class Dog_Module
 	### END_OF_OVERRIDE ###
 	#######################
 
-
 	/**
 	 * @param string $modname
 	* @return Dog_Module

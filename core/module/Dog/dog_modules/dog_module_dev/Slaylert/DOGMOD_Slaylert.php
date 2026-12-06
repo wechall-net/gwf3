@@ -90,7 +90,6 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 					{
 						$user->sendPRIVMSG($this->commit_message($repo, $user->getLangISO()));
 					}
-
 				}
 				foreach ($server->getChannels() as $chan)
 				{
@@ -101,7 +100,6 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 				}
 			}
 		}
-
 	}
 
 	public function on_repo_find_Pb() { $this->onRepoSearchFunc('find'); }
@@ -242,7 +240,6 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 			}
 			return $this->rply('msg_subscribed_channel');
 		}
-
 	}
 
 	public function on_repo_checkout_Pb()
@@ -263,7 +260,7 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 		$type = $argv[1];
 		if (!Dog_Repo::isValidType($type))
 		{
-			return $this->rply('err_software');			
+			return $this->rply('err_software');
 		}
 
 		$url = @parse_url($argv[2]);
@@ -296,7 +293,6 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 		{
 			return Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-
 
 		call_user_func(array($this, 'checkout_'.$type), $repo);
 	}

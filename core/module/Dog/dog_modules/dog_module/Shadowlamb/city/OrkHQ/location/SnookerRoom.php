@@ -16,6 +16,5 @@ final class OrkHQ_SnookerRoom extends SR_Location
 		SR_NPC::createEnemyParty(array('Redmond_Ork', 'Redmond_Ork', 'Redmond_Ork', 'Redmond_Ork'))->fight($party, true);
 		return true;
 	}
-
 }
 ?>

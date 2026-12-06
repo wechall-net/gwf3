@@ -140,5 +140,4 @@ final class GWF_TimeConvert
 		$duration = self::humanToSeconds($string);
 		return $duration >= $min && $duration <= $max;
 	}
-
 }

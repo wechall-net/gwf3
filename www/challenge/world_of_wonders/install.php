@@ -10,7 +10,6 @@ if (!GWF_User::isAdminS())
 	return htmlSendToLogin('Better be admin !');
 }
 
-
 $title = GWF_PAGE_TITLE;
 $solution = require 'solution.php';
 $score = 7;

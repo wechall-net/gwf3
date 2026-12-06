@@ -52,7 +52,6 @@ final class Dog_User extends GDO
 	public function displayLang() { return GWF_Language::displayNameByISO($this->getLangISO()); }
 	public function sendAction($message) { $this->getServer()->sendAction($this->getName(), $message); }
 
-
 	public function sendCTCP($message) { $this->getServer()->sendCTCP($this->getName(), $message); }
 	public function sendNOTICE($message) { $this->getServer()->sendNOTICE($this->getName(), $message); }
 	public function sendPRIVMSG($message) { $this->getServer()->sendPRIVMSG($this->getName(), $message); }

@@ -30,7 +30,7 @@ final class Seattle_Archery extends SR_School
 	public function getFields(SR_Player $player)
 	{
 		return array(
-			array('bows', 500), 
+			array('bows', 500),
 		);
 	}
 }

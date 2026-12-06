@@ -51,6 +51,5 @@ final class SR_ClanRequests extends GDO
 		}
 		return $player;
 	}
-
 }
 ?>

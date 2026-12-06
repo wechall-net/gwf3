@@ -40,7 +40,6 @@ final class Login_History extends GWF_Method
 			$cleared = '';
 		}
 
-
 		$tVars = array(
 			'tablehead' => GWF_Table::displayHeaders2($headers),
 			'history' => $history->selectObjects('*', $conditions, $orderby, $ipp, $from),

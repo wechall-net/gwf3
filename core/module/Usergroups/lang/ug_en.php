@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	'alt_flag' => '%s',
 
 	# Page Info
@@ -96,7 +95,6 @@ $lang = array(
 		'To accept this request you can visit the link below:'.PHP_EOL.
 		PHP_EOL.
 		'%s',
-
 
 	# V2.01 finish + your groups
 	'cfg_ug_menu' => 'Show in menu',

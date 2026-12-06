@@ -136,7 +136,7 @@ if ($count > 0)
 }
 ?>
 
-<?php if ($site->isScored()) { 
+<?php if ($site->isScored()) {
 	$name = $site->displayName();
 ?>
 		<?php if ($site->getScore() > 0) { ?>

@@ -24,7 +24,6 @@ $lang = array(
 	'mt_crank' => 'WeChall, Country Ranking, %s, %s Ranking',
 	'md_crank' => 'A table of the best hackers in %s.',
 
-
 	'solved_by_title' => '<a href="%s">%s</a> Heroes',
 	'solved_by_text' => 'All people that solved %s, ordered by solving date.',
 	'newsrow_linkt' => 'Todays Account Linking',
@@ -203,7 +202,6 @@ $lang = array(
 	# Footer
 	'footer_1' => '©2008-%s by wechall.net; <a href="%s">All code</a> runs under the terms of the <a href="'.GWF_WEB_ROOT.'wechall_license">WeChall Public License</a>; You can <a href="'.GWF_WEB_ROOT.'contact">contact us here</a>.',
 	'footer_2' => '%s users were online at %s<br/>%s pages have been served until now',
-
 
 	# Register
 	'register_tos' => 'By registering with WeChall.net you agree with our <a href="%s">license and terms of use</a>.',
@@ -429,7 +427,6 @@ $lang = array(
 	'chall_help_desc' => 'Help for the %s Challenge',
 	'chall_solution_desc' => 'Solutions for the %s Challenge',
 
-
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': Link Account to %s',
 	'mail_link_body' => 
@@ -460,8 +457,6 @@ $lang = array(
 	'cfg_wc_jpgraph' => 'JPGraph Include Dir',
 	'cfg_wc_lpt' => 'Latest Players Time',
 	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',	
-
-
 
 	'pt_sitefav' => 'Your favorite challenge sites',
 	'pi_sitefav' => 'Here you can select your favorite sites, which will appear as quickjump in the header, as well as in your profile.',

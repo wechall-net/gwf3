@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	'cfgg_info' => '<b>Remove .sandbox from two urls for production settings.</b><br/>Or use sandbox settings:<br/>API ENDPOINT: https://api-3t.sandbox.paypal.com/nvp<br/>URL: https://www.sandbox.paypal.com/webscr&cmd=_express-checkout&token= ',
 	'cfg_fee_buy' => 'Fee in %% for purchases',	
 	'cfg_fee_sell' => 'Fee in %% for sales',	

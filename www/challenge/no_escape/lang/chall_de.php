@@ -16,6 +16,5 @@ $lang = array(
 	'btn_vote' => 'Stimme für %1$s',
 
 	'info_best' => 'Sieht so aus als ob %1$s das Rennen macht.',
-
 );
 ?>

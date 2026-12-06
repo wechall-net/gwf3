@@ -36,7 +36,6 @@ final class Shadowcmd_gmprison extends Shadowcmd
 		}
 
 		$p->pushAction(SR_Party::ACTION_INSIDE, 'Prison_Block1');
-
 	}
 }
 ?>

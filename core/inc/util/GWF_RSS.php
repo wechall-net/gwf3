@@ -86,5 +86,4 @@ final class GWF_RSS
 
 		return GWF_Template::templatePHPMain('rss2.php', $tVars);
 	}
-
 }

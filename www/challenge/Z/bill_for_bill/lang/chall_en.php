@@ -12,6 +12,5 @@ $lang = array(
 		'You boot your father home box with a Live L1nux CD, and copy the <a href="%1$s">keepass.kdb and the encrypted c:\windows\system32\config\SAM and c:\windows\system32\config\system</a> files to your pendrive.'.
 		'<br/><br/>'.
 		'After you have the credit card number, expiration date and the CVV code, paste it here in the format you have found it.',
-
 );
 ?>

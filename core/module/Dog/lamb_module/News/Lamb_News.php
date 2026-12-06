@@ -39,8 +39,6 @@ final class Dog_News extends GDO
 		$feed_id = (int) $feed_id;
 		$url = self::escape($url);
 		return self::table(__CLASS__)->selectFirstObject('*', "ln_fid=$feed_id AND ln_url='$url'");
-
 	}
-
 }
 ?>

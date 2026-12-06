@@ -142,7 +142,6 @@ final class Seattle_BMGuy extends SR_TalkingNPC
 // 					$this->reply('A family member of Malois Peltzer? Interesting ...');
 // 					$this->reply('I have an ID card almost ready for that ... just let me get the photo straigth...');
 // 					return $this->reply(sprintf('Ok chummer, that will be %s. You got that?', Shadowfunc::displayNuyen($price)));
-
 				}
 				return $this->rply('unknown');
 // 				return $this->reply('Never heard of that guy.');

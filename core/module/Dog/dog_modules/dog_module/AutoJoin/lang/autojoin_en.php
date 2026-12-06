@@ -12,6 +12,5 @@ $lang = array(
 	'enabled' => "I have \x02enabled\x02 autojoin for channel \x02%s\x02.",
 	'disabled' => "I have \x02disabled\x02 autojoin for channel \x02%s\x02.",
 	'no_change' => "The autojoin flag for channel \x02%s\x02 was already set to that.",
-
 );
 ?>

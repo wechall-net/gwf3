@@ -7,7 +7,7 @@ final class Chicago_ShrineMonk extends SR_TalkingNPC
 	{
 		return array(
 			'Chicago_ShrineMonksRevenge',
-			'Chicago_ShrineMonksEquip',	
+			'Chicago_ShrineMonksEquip',
 		);
 	}
 

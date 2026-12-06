@@ -19,5 +19,4 @@ final class Repo_Checkout extends Thread
 		sleep(10);
 		$this->reply_to->sendPRIVMSG('YEAH!');
 	}
-
 }

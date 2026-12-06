@@ -27,6 +27,5 @@ final class Redmond_Burglar extends SR_NPC
 			'max_dmg' => 0,
 		);
 	}
-
 }
 ?>

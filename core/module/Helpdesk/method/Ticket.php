@@ -208,7 +208,6 @@ final class Helpdesk_Ticket extends GWF_Method
 		return $this->module->message('msg_solve_'.$status);
 	}
 
-
 	private function onRaisePrio(GWF_HelpdeskTicket $ticket, $add=1)
 	{
 		$add = (int) $add;

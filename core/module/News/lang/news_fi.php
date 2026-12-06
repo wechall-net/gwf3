@@ -25,7 +25,6 @@ $lang = array(
 	'err_type' => 'Uutiskirjeen formaatti on väärä.',
 	'err_unsign' => 'Virhe.',
 
-
 	# Main
 	'title' => 'Uutiset',
 	'pt_news' => 'Uutiset %s',

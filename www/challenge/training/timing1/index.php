@@ -42,7 +42,6 @@ if (isset($_GET['highlight']))
 	echo GWF_Box::box(GWF_Message::display($source, true, false));
 }
 
-
 formSolutionbox($chall);
 
 # Copyright + Footer

@@ -20,7 +20,6 @@ final class GWF_HelpdeskTitle
 		return GWF_Select::display($name, $data, $selected);
 	}
 
-
 	public static function validate_title(Module_Helpdesk $m, $arg)
 	{
 		if ($arg === '0') {

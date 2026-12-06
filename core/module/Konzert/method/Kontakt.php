@@ -10,6 +10,5 @@ final class Konzert_Kontakt extends GWF_Method
 	{
 		return 'ERM';
 	}
-
 }
 ?>

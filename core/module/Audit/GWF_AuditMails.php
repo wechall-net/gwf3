@@ -16,6 +16,5 @@ final class GWF_AuditMails extends GDO
 		$username = GDO::escape($log->getVar('al_eusername'));
 		return self::table(__CLASS__)->selectVar('am_email', "am_username='$username'");
 	}
-
 }
 ?>

@@ -53,7 +53,6 @@ final class GWF_Image
 
 		else
 		{
-
 			# Y Scale
 // 			if ($height < $min_height) {
 // 				$scale_y = $height / $min_height;
@@ -76,7 +75,6 @@ final class GWF_Image
 // 		{
 // 			return $image;
 // 		}
-
 
 		return self::scaleImage($image, $scale_x, $scale_y, $width, $height);
 	}
@@ -113,6 +111,5 @@ final class GWF_Image
 
 		return $resized_img;
 	}
-
 }
 ?>

@@ -155,7 +155,6 @@ final class GWF_Hook
 		$cb = $callback[1];
 		if (is_array($cb))
 		{
-
 			if (is_object($cb[0]))
 			{
 				return get_class($cb[0]).'->'.$cb[1];

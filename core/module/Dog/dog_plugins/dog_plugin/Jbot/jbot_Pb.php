@@ -59,4 +59,3 @@ else
 	$plugin->rply($reply);
 }
 
-

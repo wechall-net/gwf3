@@ -22,6 +22,5 @@ final class Item_AresPredator extends SR_Pistol
 			'max_dmg' => 12,
 		);
 	}
-
 }
 ?>

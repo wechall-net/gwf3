@@ -31,5 +31,4 @@ final class Tamagochi_Ping extends GWF_Method
 	{
 		return sprintf("%s:%s:%s", $user->getID(), $user->getVar('user_name'), substr($user->getVar('user_password'), TGC_Const::SECRET_CUT));
 	}
-
 }

@@ -3,7 +3,6 @@
  * French translation for _wc by awe
  */
 $lang = array(
-
 	# New Left Sidebar
 	'li_last_active' => '%s a atteint %s%% sur %s',
 
@@ -27,7 +26,6 @@ $lang = array(
 	'pi_crank' => 'Les meilleurs hackers et challengers de %s.',
 	'mt_crank' => 'WeChall, Classement par pays, %s, Classement %s',
 	'md_crank' => 'Une liste des meilleurs hackers en %s.',
-
 
 	'solved_by_title' => '<a href="%s">%s</a> Heroes',
 	'solved_by_text' => 'Toutes les personnes ayant résolu %s, triés par date de résolution.',
@@ -207,7 +205,6 @@ $lang = array(
 	# Footer
 	'footer_1' => '©2008-%s wechall.net; <a href="%s">Tout le code</a> est soumis aux conditions de la <a href="'.GWF_WEB_ROOT.'wechall_license">License Publique de WeChall</a>; Vous pouvez <a href="'.GWF_WEB_ROOT.'contact">nous contacter ici</a>.',
 	'footer_2' => '- Il y a eu %s utilisateurs en ligne le %s - %s pages ont été déservies jusqu\'à maintenant -',
-
 
 	# Register
 	'register_tos' => 'En vous enregistrant sur WeChall.net vous acceptez la <a href="%s">license et les conditions d\'utilisation</a>.',
@@ -430,8 +427,6 @@ $lang = array(
 	# Challenge->Forum
 	'chall_help_desc' => 'Aide pour l\'épreuve %s',
 	'chall_solution_desc' => 'Solutions de l\'épreuve %s',
-
-
 
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': Rattacher le compte à %s',

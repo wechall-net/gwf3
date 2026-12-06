@@ -86,7 +86,6 @@ final class WeChall_RemoteUpdate extends GWF_Method
 		}
 	}
 
-
 	# Output a string as an image (type 1)
 	private function imgDisplayText($text, $font_size=2, $border=true, $r=0x00, $g=0x00, $b=0x55, $padding=3)
 	{

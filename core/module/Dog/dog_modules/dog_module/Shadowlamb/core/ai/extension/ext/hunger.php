@@ -21,5 +21,4 @@ class SR_AI_hunger extends SR_AIFeelingExtension
 			}
 		}
 	}
-
 }

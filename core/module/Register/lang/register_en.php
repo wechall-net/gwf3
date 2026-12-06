@@ -15,7 +15,6 @@ $lang = array(
 
 	'btn_register' => 'Register',
 
-
 	'err_register' => 'An error occurred during the registration process.',
 	'err_name_invalid' => 'Your chosen username is invalid.',
 	'err_name_taken' => 'The username is already taken.',

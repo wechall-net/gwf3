@@ -51,7 +51,6 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 			'post_useropts' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_ForumOptions', 'post_uid', 'fopt_uid')),
 			# Attachemnt counter
 			'post_attachments' => array(GDO::UINT, 0),
-
 		);
 	}
 
@@ -119,7 +118,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 	{
 		if ('' === ($ename = $this->display('post_eusername')))
 		{
-			return ''; 
+			return '';
 		}
 		$edate = GWF_Time::displayDate($this->getVar('post_edate'));
 		return $m->lang('last_edit_by', array($ename, $edate));
@@ -136,7 +135,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 	 */
 	public static function getPost($post_id)
 	{
-		return GDO::table(__CLASS__)->getRow($post_id); 
+		return GDO::table(__CLASS__)->getRow($post_id);
 	}
 
 	public function getMessage($no_check=false)
@@ -498,7 +497,6 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 			return false;
 		}
 
-
 		if ($mark_unread === true)
 		{
 			if (false === $this->onMarkUnread((is_object($this->getVar('post_uid')))?$this->getVar('post_uid')->getID():$this->getVar('post_uid'))) {
@@ -541,7 +539,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 			'post_thanks' => $this->getThanksCount() + 1,
 		);
 		if (false === $this->saveVars($data))
-		{ 
+		{
 			return false; # DB error
 		}
 

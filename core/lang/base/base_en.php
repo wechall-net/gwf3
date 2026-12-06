@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	'ERR_DATABASE' => 'Database error in file %s line %s.',
 	'ERR_FILE_NOT_FOUND' => 'File not found: %s',
 	'ERR_MODULE_DISABLED' => 'The module %s is currently disabled.',
@@ -110,7 +109,6 @@ $lang = array(
 		array('Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'),
 		array(4=>'Y', 6=>'M Y', 8=>'D, N j, Y', 10=>'N d, Y - H:00', 12=>'N d, Y - H:i', 14=>'N d, Y - H:i:s'),
 	),
-
 
 	# GWF_Form
 	'th_captcha1' => '<a href="http://en.wikipedia.org/wiki/Captcha">Captcha</a>', #<br/>Click the image to reload',

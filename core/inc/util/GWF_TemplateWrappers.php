@@ -31,7 +31,6 @@ final class GWF_SmartyFile
 } 
 GWF_SmartyFile::init();
 
-
 /**
  * Execute a module method.
  * @author gizmore

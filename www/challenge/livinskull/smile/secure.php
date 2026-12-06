@@ -41,7 +41,6 @@ function LVS_Secure($s)
 	{
 		die('You may not use the ( char!');
 	}
-
 }
 
 if (isset($_POST['filename']))

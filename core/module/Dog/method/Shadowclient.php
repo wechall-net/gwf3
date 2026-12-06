@@ -11,7 +11,6 @@ final class Dog_Shadowclient extends GWF_Method
 			'worlds' => $this->getWorlds($user),
 // 			'dog' => 'Dog',
 // 			'lang' => GWF_Language::getCurrentISO(),
-
 		);
 
 		GWF3::setDesign('jqmsl4');

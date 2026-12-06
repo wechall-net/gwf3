@@ -188,6 +188,5 @@ final class WeChall_Sidebar extends GWF_Method
 
 		return $back;
 	}
-
 }
 ?>

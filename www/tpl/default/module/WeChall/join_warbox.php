@@ -7,7 +7,6 @@ echo GWF_Button::generic($l->lang('btn_join_opt'), GWF_WEB_ROOT.'index.php?mo=We
 echo GWF_Button::generic($l->lang('btn_api'), GWF_WEB_ROOT.'index.php?mo=WeChall&me=JoinUs&section=wechall_api');
 echo GWF_Button::wrapEnd();
 
-
 $url = Module_WeChall::instance()->cfgWarboxURL();
 $port = Module_WeChall::instance()->cfgWarboxPort();
 

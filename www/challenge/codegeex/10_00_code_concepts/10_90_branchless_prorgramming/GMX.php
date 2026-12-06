@@ -11,7 +11,6 @@ namespace gizmore;
  */
 final class GMX
 {
-
     /**
      * This does not work :)
      * @param int $a
@@ -23,7 +22,6 @@ final class GMX
         $result = $a - $b;
         return $result / $result; # only 1 or 0 ?
     }
-
 
 	/**
 	 * PoC

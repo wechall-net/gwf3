@@ -19,7 +19,7 @@ class Navigation_Edit extends GWF_Method
 		return $back;
 	}
 	public function execute()
-	{	
+	{
 		$nid = Common::getGetInt('nid');
 		$id = Common::getGetInt('id');
 
@@ -38,7 +38,6 @@ class Navigation_Edit extends GWF_Method
 
 	public function onEdit(Module_Navigation $module, $nid, $id)
 	{
-
 	}
 
 	public function editForm()
@@ -58,7 +57,6 @@ class Navigation_Edit extends GWF_Method
 
 	public function recalcPositions()
 	{
-
 	}
 
 	public function onDelete($nid) { return GWF_Navigations::deleteNavigation($nid); }
@@ -86,7 +84,7 @@ class Navigation_Edit extends GWF_Method
 			return true;
 		}
 
-		return $navigation->saveOption(GWF_Navigation::ENABLE);	
+		return $navigation->saveOption(GWF_Navigation::ENABLE);
 	}
 	/**
 	 * decrease position
@@ -134,5 +132,4 @@ class Navigation_Edit extends GWF_Method
 
 		return $this->module->template('edit.tpl', $tVars);
 	}
-
 }

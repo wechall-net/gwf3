@@ -63,10 +63,8 @@ final class Slaytags_AddTag extends GWF_Method
 			'st_name' => $form->getVar('tag'),
 		), false);
 
-
 		$href = $this->module->getMethodURL('Tag', '&stid='.Common::getGetInt('stid', '0'));
 		return $this->module->message('msg_tag_added', array($href));
 	}
-
 }
 ?>

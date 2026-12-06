@@ -68,7 +68,7 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 			else {
 				$this->rply('default1');
 // 				$this->reply("Hello my friend, are you interested in fine Ares armoury?");
-			} 
+			}
 		}
 	}
 

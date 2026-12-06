@@ -164,7 +164,6 @@ final class Shadowcmd_quests extends Shadowcmd
 		}
 // 		$page = isset($args[1]) && Common::isNumeric($args[1]) ? ((int)$args[1]) : 1;
 
-
 // 		$page = isset($args[1]) ? ((int)$args[1]) : 1;
 		$filtered = array();
 		$i = 0;

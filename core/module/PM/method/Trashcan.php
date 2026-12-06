@@ -103,7 +103,6 @@ final class PM_Trashcan extends GWF_Method
 		$this->sanitize();
 
 		return $this->module->message('msg_restored', array($count));
-
 	}
 
 	#############

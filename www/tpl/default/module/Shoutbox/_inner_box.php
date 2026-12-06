@@ -18,7 +18,6 @@ echo '</table>'.PHP_EOL;
 
 require_once '_shout.php';
 
-
 function wcStyleForUser($user)
 {
 	static $swap = 1;
@@ -54,7 +53,6 @@ function wcStyleForUser($user)
 		$color = $swap ? '77F' : '66F';
 		return "background: #$color!important; font-weight: bold; color: #FFF;";
 	}
-
 
 	$color = $swap ? 'AAF' : 'CCF';
 	return "background: #$color!important;";

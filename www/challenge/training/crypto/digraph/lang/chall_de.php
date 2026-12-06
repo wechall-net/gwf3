@@ -11,6 +11,5 @@ $lang = array(
 	# ASCII only (obvious)
 	'plaintext' => 
 		'Glueckwunsch und Applaus. Du hast die Nachricht erfolgreich entschluesselt und die Aufgabe gemeistert. Das war nicht allzuschwer, oder? Gute Arbeit. Gib dies als Loesung ein: %1$s.',
-
 );
 ?>

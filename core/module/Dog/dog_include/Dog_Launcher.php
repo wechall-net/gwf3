@@ -13,7 +13,6 @@ if (function_exists('pcntl_signal'))
 set_error_handler(array('Dog_Launcher', 'error_handler'));
 register_shutdown_function(array('Dog_Launcher', 'shutdown'));
 
-
 final class Dog_Launcher
 {
 	private static $KILL = false;

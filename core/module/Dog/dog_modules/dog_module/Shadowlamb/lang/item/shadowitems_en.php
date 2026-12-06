@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 # Item
 'AimElixir' => 'AimElixir',
 'AimElixir__desc__' => 'A magic potion that increases your firearms skill for some time.',

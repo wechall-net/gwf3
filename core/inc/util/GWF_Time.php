@@ -197,7 +197,6 @@ final class GWF_Time
 		return self::$CACHE[$iso];
 	}
 
-
 	/**
 	 * Display a date from a GWF_Date.
 	 * We format something like 19993112235912 to Monday, January the 1st, 22:33:12
@@ -234,7 +233,6 @@ final class GWF_Time
 		$cache = self::getCache($iso);
 		return self::displayDateFormatB($gwf_date, $format, $default_return, $cache[0], $cache[1], $cache[2], $cache[3]);
 	}
-
 
 	/**
 	 * Compute the week of the day for a given GWF_Date.
@@ -334,7 +332,7 @@ final class GWF_Time
 			}
 		}
 
-		return true; 
+		return true;
 	}
 
 	private static function getNumDaysForMonth($month, $year)
@@ -413,7 +411,6 @@ final class GWF_Time
 		return self::humanDurationRaw($duration, $nUnits, $units);
 	}
 
-
 	public static function humanDurationISO($iso, $duration, $nUnits=2)
 	{
 		static $cache = array();
@@ -429,7 +426,6 @@ final class GWF_Time
 		}
 		return self::humanDurationRaw($duration, $nUnits, $cache[$iso]);
 	}
-
 
 	public static function humanDurationRaw($duration, $nUnits=2, array $units=null)
 	{
@@ -463,7 +459,6 @@ final class GWF_Time
 		return implode(' ', $calced);
 	}
 
-
 	/**
 	 * Return a human readable duration.
 	 * Example: 666 returns 11 minutes 6 seconds.
@@ -476,13 +471,11 @@ final class GWF_Time
 		return self::humanDurationISO(GWF_Language::getCurrentISO(), $duration, $nUnits);
 	}
 
-
 	public static function isValidDuration($string, $min, $max)
 	{
 		$duration = GWF_TimeConvert::humanToSeconds($string);
 		return $duration >= $min && $duration <= $max;
 	}
-
 
 	/**
 	 * Get timestamp of start of this week. (Monday)
@@ -492,7 +485,6 @@ final class GWF_Time
 	{
 		return strtotime('previous monday', time()+self::ONE_DAY);
 	}
-
 
 	/**
 	 * Get Long Weekday Names (translated), starting from monday. returns array('monday', 'tuesday', ...); 

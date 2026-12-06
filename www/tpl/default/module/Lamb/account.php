@@ -8,7 +8,6 @@ $headers = array(
 	array($tLang->lang('th_level')),
 );
 
-
 echo GWF_Table::start();
 echo GWF_Table::displayHeaders1($headers, $tVars['sort_url']);
 foreach ($tVars['chars'] as $char)

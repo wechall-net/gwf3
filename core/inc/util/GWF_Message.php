@@ -4,12 +4,10 @@
  * @Description: Message methods, Using quickerubb.php 
 */
 class GWF_Message {
-
 	/*
 	 * BB Replacements
 	 */
 	private static $bbReplaceNew = array(
-
 		'b' => array(
 			'score' => 0,
 			'help' => '[b]<b>bold</b>[/b]',
@@ -306,5 +304,4 @@ class GWF_Message {
 		return GWF_Template::templateMain('bb_codebar.tpl', $tVars);
 	}
 }
-
 

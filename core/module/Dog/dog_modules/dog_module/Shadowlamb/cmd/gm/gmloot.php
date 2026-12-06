@@ -28,14 +28,12 @@ final class Shadowcmd_gmloot extends Shadowcmd
 			return false;
 		}
 
-
 		if (Common::isNumeric($args[1]))
 		{
 			$target->giveItems(Shadowfunc::randLoot($target, $args[1]), 'gmloot');
 		}
 		else
 		{
-
 		}
 
 		return true;

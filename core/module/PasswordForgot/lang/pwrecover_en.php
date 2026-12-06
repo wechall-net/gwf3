@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	'msg_sent_mail' => 'We have sent an email to %s. Please follow the instructions there.',
 	'err_not_found' => 'No user found. Please submit either your email or your username.',
 	'err_not_same_user' => 'No user found. Please submit either your email or your username .', # same message! no spoiled connection from uname=>email

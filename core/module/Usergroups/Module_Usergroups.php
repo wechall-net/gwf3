@@ -164,14 +164,13 @@ final class Module_Usergroups extends GWF_Module
 
 		$board->saveGroupID($gid);
 		$board->saveGuestView($guestview);
-
 	}
 
 	public function canCreateGroup($user)
 	{
 		if ( ($user === false) || ($user->getID() === '0') || ($user->isBot()) )
 		{
-			return false;			
+			return false;
 		}
 
 		// Not min level
@@ -289,7 +288,6 @@ final class Module_Usergroups extends GWF_Module
 		}
 		return false;
 	}
-
 
 	###############
 	### Buttons ###

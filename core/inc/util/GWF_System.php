@@ -71,5 +71,4 @@ final class GWF_System
 		ob_end_clean();
 		return array($return_var, $back);
 	}
-
 }

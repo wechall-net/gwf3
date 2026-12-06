@@ -165,5 +165,4 @@ final class GWF_PageMenu
 		}
 		return sprintf('<a href="%s">%s</a>', self::replaceHref($pagemenuHREF, $page+1), GWF_HTML::lang('pagemenu_next'));
 	}
-
 }

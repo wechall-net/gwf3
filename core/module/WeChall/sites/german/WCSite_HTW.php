@@ -9,5 +9,4 @@ declare(strict_types=1);
  */
 class WCSite_HTW extends WC_Site
 {
-
 }

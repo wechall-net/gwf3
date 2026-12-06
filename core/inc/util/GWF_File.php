@@ -76,7 +76,6 @@ final class GWF_File
 		return true;
 	}
 
-
 	/**
 	 * Remove a dir recursively. Returns boolean, true on success. Prints error messages when verbose. Can keep the affected dir if desired.
 	 * @param string $path
@@ -95,7 +94,7 @@ final class GWF_File
 		if (false === ($dir = @dir($path)))
 		{
 			if ($verbose)
-			{ 
+			{
 				echo GWF_HTML::err('ERR_FILE_NOT_FOUND', htmlspecialchars($path));
 			}
 			return false;

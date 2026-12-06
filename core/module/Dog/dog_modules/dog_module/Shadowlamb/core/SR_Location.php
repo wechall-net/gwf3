@@ -278,7 +278,6 @@ abstract class SR_Location
 		return true;
 	}
 
-
 	public function getHelpTextNPCs(SR_Player $player)
 	{
 		$npcs = $this->getNPCS($player);

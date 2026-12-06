@@ -41,7 +41,6 @@ foreach ($tVars['data'] as $row)
 	echo GWF_Table::column(GWF_Time::displayDate($row['solvedate']), 'gwf_date');
 
 	echo GWF_Table::rowEnd();
-
 }
 
 echo GWF_Table::end();

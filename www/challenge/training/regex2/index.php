@@ -79,7 +79,7 @@ function ludde_is_satisfied(WC_Challenge $chall)
 	}
 
 	# Normal, OK and no error :)
-	return false; 
+	return false;
 }
 ?>
 <div id="EUISM" class="box box_c">

@@ -16,7 +16,7 @@ $headers['clicks'] = array($tLang->lang('th_link_clicks'), 'link_clicks', 'DESC'
 $wv = $tVars['with_votes'];
 $headers['vs_count'] = array($tLang->lang('th_vs_count'), 'vs_count', 'DESC');
 $headers['vs_avg'] = array($tLang->lang('th_vs_avg'), 'vs_avg', 'DESC');
-if ($wv) { 
+if ($wv) {
 	$headers['vote'] = array($tLang->lang('th_vote') );
 }
 if ($user !== false && $wv) {

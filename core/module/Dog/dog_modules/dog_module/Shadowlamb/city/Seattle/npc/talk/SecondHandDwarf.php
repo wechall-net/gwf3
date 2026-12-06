@@ -27,7 +27,6 @@ final class Seattle_SecondHandDwarf extends SR_TalkingNPC
 			default:
 				return $this->rply('default');
 // 				return $this->reply("Are you crazy?");
-
 		}
 	}
 }

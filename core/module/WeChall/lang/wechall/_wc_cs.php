@@ -25,7 +25,6 @@ $lang = array(
 	'mt_crank' => 'WeChall, Žebříček států, %s, %s Žebříček',
 	'md_crank' => 'Seznam nejlepších hackerů v %s.',
 
-
 	'solved_by_title' => '<a href="%s">%s</a> Hrdinové',
 	'solved_by_text' => 'Všichni lidé, kteří vyřešili %s, seřazeno podle data vyřešení.',
 	'newsrow_linkt' => 'Dnes připojené účty',
@@ -204,7 +203,6 @@ $lang = array(
 	# Footer
 	'footer_1' => '©2008-%s by wechall.net; <a href="%s">All code</a> runs under the terms of the <a href="'.GWF_WEB_ROOT.'wechall_license">WeChall Public License</a>; You can <a href="'.GWF_WEB_ROOT.'contact">contact us here</a>.',
 	'footer_2' => '%s uživatelů bylo online %s - %s stránek bylo odesláno',
-
 
 	# Register
 	'register_tos' => 'Svou registrací na WeChall.net souhlasíš s naší <a href="%s">licencí a podmínkami použití</a>.',
@@ -428,7 +426,6 @@ $lang = array(
 	'chall_help_desc' => 'Nápověda k hádance %s',
 	'chall_solution_desc' => 'Řešení pro hádanku %s',
 
-
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': Připojení účtu k %s',
 	'mail_link_body' => 
@@ -459,8 +456,6 @@ $lang = array(
 	'cfg_wc_jpgraph' => 'JPGraph Include Dir',
 	'cfg_wc_lpt' => 'Latest Players Time',
 	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',	
-
-
 
 	'pt_sitefav' => 'Tvoje oblíbené stránky s hádankami',
 	'pi_sitefav' => 'Zde si můžeš vybrat své oblíbené stránky, pro které se bude zobrazovat možnost rychlého přístupu v hlavičce, a také ve svém profilu',

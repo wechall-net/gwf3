@@ -99,6 +99,5 @@ class Item_Credstick extends SR_Usable
 		$this->reply($player, sprintf("You send %s(+%s)=%s to your bank account (%s now). You now carry %s.", Shadowfunc::displayNuyen($amount-$cost), Shadowfunc::displayNuyen($cost), Shadowfunc::displayNuyen($amount), $player->displayBankNuyen(), $player->displayNuyen()));
 		return true;
 	}
-
 }
 ?>

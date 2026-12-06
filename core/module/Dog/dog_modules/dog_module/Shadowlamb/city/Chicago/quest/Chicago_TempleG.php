@@ -53,6 +53,5 @@ final class Quest_Chicago_TempleG extends SR_Quest
 		}
 		return true;
 	}
-
 }
 ?>

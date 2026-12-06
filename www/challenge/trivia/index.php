@@ -49,11 +49,9 @@ switch (Common::getPost("cmd")) {
  */
 
 class Trivia {
-
 	private static $questionDir = TRIVIA_QUESTION_DIR;
 
 	private static function getRandomFile() {
-
 		if (false === ($dir = dir(self::$questionDir))) {
 			die("ERROR TRIVIA 1!");
 		}
@@ -61,17 +59,14 @@ class Trivia {
 		$back = array();
 
 		while (false !== ($d = $dir->read())) {
-
 			if (strpos($d, ".") === 0) {
 				continue;
 			}
 
 			$back[] = $d;
-
 		}
 
 		return self::$questionDir."/".GWF_Random::arrayItem($back);
-
 	}
 
 	private static $tries = 0;
@@ -86,7 +81,6 @@ class Trivia {
 	}
 
 	private static function getAllQuestions() {
-
 		if (false === ($dir = dir(self::$questionDir))) {
 			die("ERROR TRIVIA 2");
 		}
@@ -94,24 +88,19 @@ class Trivia {
 		$back = array();
 
 		while (false !== ($d = $dir->read())) {
-
 			if (strpos($d, ".") === 0) {
 				continue;
 			}
 
 			$filename = self::$questionDir."/".$d;
 			$back = array_merge($back, file($filename));
-
 		}
 
 		return $back;
-
-
 	}
 
 	public static function getNextQuestion(WC_Challenge $chall)
 	{
-
 		if (++self::$tries == 6) {
 			die("ERROR TRIVIA 3");
 		}
@@ -172,11 +161,9 @@ class Trivia {
 //		$_SESSION["trivia_timeout"] = time() + $timelimit;
 		$form = self::getForm();
 		return GWF_Box::box($chall->lang('box_info', array($timelimit, $category, $question, $hint, $form)), $chall->lang('box_title', array($questionNR)));
-
 	}
 
 	private static function getForm() {
-
 		return
 			"<form name='trivia' method='post'>".
 			GWF_CSRF::hiddenForm('').
@@ -184,12 +171,10 @@ class Trivia {
 			"<input type='text' name='answer' value=''>".
 			"<input type='submit' name='cmd' value='Answer'>".
 			"</form>".
-			"<script>document.trivia.answer.focus();</script>"; 
-
+			"<script>document.trivia.answer.focus();</script>";
 	}
 
 	private static function getHint($answer) {
-
 		$blacklist = array(
 			"true", "false",
 			"yes", "no", "wrong", "never",
@@ -212,8 +197,6 @@ class Trivia {
 		// T***
 		// Ha*******
 
-
-
 		foreach ($words as $word)
 		{
 //			$current = "";
@@ -234,7 +217,6 @@ class Trivia {
 
 		return $hint;
 //		return preg_replace("/[0-9]/", TRIVIA_GAP_CHAR, $hint);
-
 	}
 
 	private static function getTimeout()
@@ -260,7 +242,6 @@ class Trivia {
 	}
 
 	public static function checkAnswer(WC_Challenge $chall, $answer) {
-
 //		if ($_SESSION["trivia_timeout"] < time()) {
 		if (GWF_Session::getOrDefault('trivia_timeout',0) < time()) {
 			self::onLoose();

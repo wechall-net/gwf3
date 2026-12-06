@@ -25,7 +25,6 @@ $lang = array(
 	'mt_crank' => 'WeChall, Државни ранг, %s, %s рангирање',
 	'md_crank' => 'Табела најбољих хакера у %s.',
 
-
 	'solved_by_title' => '<a href="%s">%s</a> Heroes',
 	'solved_by_text' => 'Сви који су решили %s, разврстано по датуму.',
 	'newsrow_linkt' => 'Данашња повезивања налога',
@@ -204,7 +203,6 @@ $lang = array(
 	# Footer
 	'footer_1' => '©2008-%s by wechall.net; <a href="%s">All code</a> runs under the terms of the <a href="'.GWF_WEB_ROOT.'wechall_license">WeChall Public License</a>; You can <a href="'.GWF_WEB_ROOT.'contact">contact us here</a>.',
 	'footer_2' => '%s корисника је било на вези %s - %s страница је посећено до сада',
-
 
 	# Register
 	'register_tos' => 'Регистровањем на WeChall.net слажете се са нашим <a href="%s">правима коришћења</a>.',
@@ -428,7 +426,6 @@ $lang = array(
 	'chall_help_desc' => 'Помоћ за %s Изазов',
 	'chall_solution_desc' => 'Решење за %s Изазов',
 
-
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': Повежи Налог са %s',
 	'mail_link_body' => 
@@ -459,8 +456,6 @@ $lang = array(
 	'cfg_wc_jpgraph' => 'JPGraph Include Dir',
 	'cfg_wc_lpt' => 'Latest Players Time',
 	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',	
-
-
 
 	'pt_sitefav' => 'Ваши омиљени challenge сајтови',
 	'pi_sitefav' => 'Овде можете изабрати омиљене сајтове, који се појављују као брзи линк у заглављу, као и у вашем профилу.',

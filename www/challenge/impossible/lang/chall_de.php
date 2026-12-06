@@ -13,6 +13,5 @@ $lang = array(
 	'err_too_slow' => 'Du warst zu langsam. Du hast nur %1$s Sekunden.',
 	'err_no_question' => 'Du hast noch kein Produkt zum Faktorisieren angefragt.',
 	'correctmsg' => 'Richtig gewesen wäre &quot;%1$s&quot;',
-
 );
 ?>

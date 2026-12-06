@@ -4,7 +4,6 @@
  * @author noother
  */
 class GWF_HTTPSock {
-
 	private $socket = false;
 	private $ip	 = false;
 	private $host;
@@ -66,11 +65,9 @@ class GWF_HTTPSock {
 		$this->userAgent = $useragent;
 	}
 
-
 	public function getHeader() {
 		return $this->lastHeader;
 	}
-
 
 	private function _connect() {
 		if($this->ip === false) $this->ip = gethostbyname($this->host);
@@ -199,7 +196,6 @@ class GWF_HTTPSock {
 			$content_length = 0;
 		}
 
-
 	return array($header, $content_length);
 	}
 
@@ -208,7 +204,6 @@ class GWF_HTTPSock {
 		while(strlen($body) < $content_length) {
 			$body.= fgets($this->socket);
 		}
-
 
 		if($chunked) {
 			fgets($this->socket); // get the \r\n
@@ -227,7 +222,5 @@ class GWF_HTTPSock {
 			return $body;
 		}
 	}
-
 }
-
 

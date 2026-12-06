@@ -24,7 +24,6 @@
  * @see https://github.com/noother/Nimda
  */
 final class HangmanGame {
-
 	private $CONFIG;
 	private $lives;
 	private $grid;
@@ -265,6 +264,5 @@ final class HangmanGame {
 		}
 	return true;
 	}
-
 }
 ?>

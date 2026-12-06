@@ -13,7 +13,6 @@ $lang = array(
 	'msg_welcome_back' => 'Bon retour, %1$s.<br/>Votre niveau d\'utilisateur est %2$s.',
 	'th_username' => 'Username',
 	'th_password' => 'Password',
-	'btn_send' => 'Send', 
-
+	'btn_send' => 'Send',
 );
 ?>

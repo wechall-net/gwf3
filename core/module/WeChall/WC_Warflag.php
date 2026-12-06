@@ -241,5 +241,4 @@ final class WC_Warflag extends GDO
 		}
 		return $chall;
 	}
-
 }

@@ -21,7 +21,7 @@ final class DOGMOD_Greetings extends Dog_Module
 
 		if (  (Dog::isItself())
 			||(Dog_Greeting::hasBeenGreeted($user->getID(), $cid))
-			||(false === ($greeting = Dog_GreetMsg::getGreetMsg($server, $channel))) 
+			||(false === ($greeting = Dog_GreetMsg::getGreetMsg($server, $channel)))
 			||($greeting->isDisabled()) )
 		{
 			return;
@@ -47,7 +47,6 @@ final class DOGMOD_Greetings extends Dog_Module
 
 		Dog_Greeting::markGreeted($user->getID(), $cid);
 	}
-
 
 	public function on_ADDgreet_Sc()
 	{

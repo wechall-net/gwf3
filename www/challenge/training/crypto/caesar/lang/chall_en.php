@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	'title' => 'Crypto - Caesar I',
 	'info' =>
 		'As on most challenge sites, there are some beginner cryptos, and often you get started with the good old <a href="http://en.wikipedia.org/wiki/Caesar_cipher">caesar cipher</a>.<br/>'.

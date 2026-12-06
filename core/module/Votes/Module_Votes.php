@@ -168,7 +168,6 @@ final class Module_Votes extends GWF_Module
 	}
 	public static function installPollTableB($user, $name, $title, array $options, $gid, $level, $is_multi, $guest_votes, $is_public=false, $result=GWF_VoteMulti::SHOW_RESULT_ALWAYS, $reverse=true)
 	{
-
 		if (false === ($module = GWF_Module::getModule('Votes'))) {
 			return GWF_HTML::err('ERR_MODULE_MISSING', array( 'Votes'));
 		}
@@ -206,7 +205,6 @@ final class Module_Votes extends GWF_Module
 			return GWF_HTML::error('Votes', $errors);
 		}
 
-
 		$flags = 0;
 		$flags |= GWF_VoteMulti::ENABLED;
 		$flags |= $is_multi ? GWF_VoteMulti::MULTIPLE_CHOICE : 0;
@@ -225,6 +223,5 @@ final class Module_Votes extends GWF_Module
 
 		return '';
 	}
-
 }
 ?>

@@ -2,7 +2,6 @@
 /** BY awe **/
 
 $lang = array(
-
 	'pt_login' => 'Se connecter à '.GWF_SITENAME,
 	'title_login' => 'Connexion',
 

@@ -132,9 +132,7 @@ final class WeChall_SiteAdd extends GWF_Method
 			return $m->lang('err_site_classname', array(1, $max));
 		}
 		return false;
-
-	}  
+	}
 }
-
 
 ?>

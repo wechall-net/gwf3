@@ -45,7 +45,6 @@ final class GWF_Error
 	public function addWarning($title, $messages) { $this->add('critical', $title, $messages); }
 	public function addCritical($title, $messages) { $this->add('warning', $title, $messages); }
 
-
 	public static function log($type, $s)
 	{
 		$s = self::decode(implode("\n", (array)$s));
@@ -144,7 +143,6 @@ final class GWF_Error
 		GWF_Website::addDefaultOutput($back);
 		return $back;
 	}
-
 }
 
 GWF_Error::getInstance();

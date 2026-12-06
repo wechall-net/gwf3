@@ -18,5 +18,4 @@ $lang = array(
 	'spell_bunny_own' => 'You cast Bunny. You can click on the map to change your position.',
 	'spell_bunny_me' => '%1$s casts Bunny on you. You can click on the map to change your position.',
 	'spell_bunny_other' => 'You cast Bunny on %2$s. They can click on the map to change your position.',
-
 );

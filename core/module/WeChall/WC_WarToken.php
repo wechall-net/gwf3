@@ -41,7 +41,6 @@ final class WC_WarToken extends GDO
 		return substr($back, 1);
 	}
 
-
 	public static function isValidWarToken(GWF_User $user, $token)
 	{
 		$token = strtoupper($token);

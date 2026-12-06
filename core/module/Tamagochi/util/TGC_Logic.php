@@ -21,5 +21,4 @@ final class TGC_Logic
 	{
 		return GWF_Random::rand($min, $max); // Here you are, God of random :)
 	}
-
 }

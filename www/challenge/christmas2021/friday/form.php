@@ -60,5 +60,4 @@ final class Black_Friday_Form
 		curl_close($ch);
 		return $received;
 	}
-
 }

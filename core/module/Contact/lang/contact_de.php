@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	'page_title' => GWF_SITENAME.' kontaktieren',
 	'page_meta' => 'META TAGS HIER',
 

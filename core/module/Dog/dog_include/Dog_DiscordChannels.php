@@ -51,5 +51,4 @@ final class Dog_DiscordChannels extends GDO
         $entry = self::getEntryByGuildId($guildId);
         return Dog_Channel::getForServer($server->getID(), '#'.$entry->getName());
     }
-
 }

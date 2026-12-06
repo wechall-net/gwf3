@@ -39,6 +39,5 @@ final class Redmond_Lamer extends SR_NPC
 			'attack' => -0.4,
 		);
 	}
-
 }
 ?>

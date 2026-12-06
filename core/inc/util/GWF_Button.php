@@ -43,7 +43,6 @@ final class GWF_Button
 		);
 	}
 
-
 	public static function icon($class)
 	{
 		return sprintf('<span class="gwf_button"><span class="gwf_btn_%s"></span></span>', $class);
@@ -83,7 +82,6 @@ final class GWF_Button
 
 	public static function next($href='#', $text=true, $command='', $onclick='') { return self::imgbtn('next', $href, $text, $command, $onclick); }
 	public static function prev($href='#', $text=true, $command='', $onclick='') { return self::imgbtn('prev', $href, $text, $command, $onclick); }
-
 
 	public static function tooltip($text, $id='gwf_tt')
 	{

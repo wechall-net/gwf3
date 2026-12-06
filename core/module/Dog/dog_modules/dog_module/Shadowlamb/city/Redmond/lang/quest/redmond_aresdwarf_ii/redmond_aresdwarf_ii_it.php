@@ -8,6 +8,5 @@ $lang = array(
 	'solve2b' => '"Grazie mille", dice Aron, "Per il tuo aiuto abbiamo pensato ad una ricompensa speciale..."',
 	'solve2c' => 'Ricevi altri %s!',
 	'solve2d' => 'La tua skill da mischia è stata aumentata di 1.',
-
 );
 ?>

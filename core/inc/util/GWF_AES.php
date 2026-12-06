@@ -9,7 +9,6 @@
  */
 final class GWF_AES
 {
-
     public const IV = 'MyHomeIsMyCastleIamhungrywhereis'; # <-- 32 chars
     public const CIPHER = 'aes-256-cbc';
     public const KEY_LENGTH = 32;
@@ -90,5 +89,4 @@ final class GWF_AES
         return @mcrypt_decrypt(MCRYPT_RIJNDAEL_256, $key, $data, MCRYPT_MODE_CBC, hash('SHA256', $iv, true));
         // phpcs:enable
     }
-
 }

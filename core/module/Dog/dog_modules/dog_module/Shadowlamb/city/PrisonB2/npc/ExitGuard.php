@@ -10,7 +10,7 @@ final class PrisonB2_ExitGuard extends SR_TalkingNPC
 			case 'bribe':
 				if ($this->knowsAboutMalois($player))
 				{
-					return $this->bribingTheGuard($player, $word, $args);					
+					return $this->bribingTheGuard($player, $word, $args);
 				}
 
 			default:
@@ -61,6 +61,6 @@ final class PrisonB2_ExitGuard extends SR_TalkingNPC
 		}
 
 		return true;
-	}	
+	}
 }
 ?>

@@ -72,7 +72,7 @@ final class Dog_ForumAbbo
 		}
 		else
 		{
-			return strpos(','.$this->groupids.',', ','.$bid.',') !== false;		
+			return strpos(','.$this->groupids.',', ','.$bid.',') !== false;
 		}
 	}
 }

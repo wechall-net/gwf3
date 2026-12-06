@@ -62,7 +62,6 @@ final class SR_AIDecision
 		return $args;
 	}
 
-
 	public static function sort($a, $b)
 	{
 		return $a->getPreference() - $b->getPreference();

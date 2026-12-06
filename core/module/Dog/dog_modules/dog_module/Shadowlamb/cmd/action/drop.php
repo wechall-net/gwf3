@@ -20,7 +20,6 @@ final class Shadowcmd_drop extends Shadowcmd
 			return false;
 		}
 
-
 		$amt = count($args) === 2 ? (int)$args[1] : 1;
 
 		if ($amt < 1)
@@ -57,7 +56,6 @@ final class Shadowcmd_drop extends Shadowcmd
 			}
 		}
 
-
 		$dropped = 0;
 		# Drop stackable.
 		if ($item->isItemStackable())
@@ -82,7 +80,6 @@ final class Shadowcmd_drop extends Shadowcmd
 			$dropped = $amt;
 		}
 
-
 		else
 		{
 			$items = $player->getInvItems($iname, $amt);
@@ -102,7 +99,6 @@ final class Shadowcmd_drop extends Shadowcmd
 //				}
 //			}
 		}
-
 
 		$player->modify();
 

@@ -50,7 +50,7 @@ final class TrollHQ2_TrollShamane extends SR_TalkingNPC
 			default:
 				return $this->rply('default',array($word));
 // 				return $this->reply("What you want, chummer?");
-		}		
+		}
 	}
 }
 ?>

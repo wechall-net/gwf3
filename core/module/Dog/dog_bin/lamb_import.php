@@ -248,7 +248,6 @@ foreach ($servers->selectAll('*', '', '', NULL, -1, -1, GDO::ARRAY_O) as $server
 	$server->saveOption(Dog_Server::SSL, $ssl);
 }
 
-
 # Copy Nicknames + passwords from config
 global $LAMB_CFG;
 

@@ -74,7 +74,6 @@ final class GWF_Comment extends GDO
 		return GWF_HTML::anchor($url, $url, $url);
 	}
 
-
 	/**
 	 * Get a comment by ID.
 	 * @param int $id

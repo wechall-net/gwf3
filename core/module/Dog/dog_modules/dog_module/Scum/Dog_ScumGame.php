@@ -212,7 +212,7 @@ final class Dog_ScumGame
 
 		# Player finished:
 		if ($cards_left === 0)
-		{ 
+		{
 			$this->player_finished($user->getName());
 
 			if (!($this->started)) {
@@ -297,6 +297,5 @@ final class Dog_ScumGame
 		$this->history->insert();
 		$this->resetGame();
 	}
-
 }
 ?>

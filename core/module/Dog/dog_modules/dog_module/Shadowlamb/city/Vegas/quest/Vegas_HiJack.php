@@ -29,7 +29,5 @@ final class Quest_Vegas_HiJack extends SR_QuestMultiItem
 		}
 		return true;
 	}
-
-
 }
 ?>

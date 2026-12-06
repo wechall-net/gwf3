@@ -9,7 +9,6 @@ final class Quest_Delaware_DallasJ4 extends SR_Quest
 
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
-
 		$have = $this->getAmount();
 		$need = $this->getNeededAmount();
 		if ($have >= $need)

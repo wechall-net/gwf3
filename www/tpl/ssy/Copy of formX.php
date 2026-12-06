@@ -28,7 +28,6 @@ foreach ($tVars['inputs'] as $input)
 		default:
 			echo sprintf('<td>%s</td>', $input[1]);
 			break;
-
 	}
 }
 echo '</tr>';

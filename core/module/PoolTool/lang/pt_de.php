@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	# Menu
 	'menu_dl' => 'Download',
 	'menu_about' => 'Über',
@@ -24,7 +23,6 @@ $lang = array(
 	'pt_about' => 'Was ist PoolTool',
 	'mt_about' => 'PoolTool, About, Playray, Billard, Pool, Cheaten, Zielhilfe, Tool, Stoss, Berechnung, Stoss-Berechnung, Java',
 	'md_about' => 'PoolTool ist ein Billard Stoss Berechnungs Werkzeug, für Playray; Open-Source und in java ist es ein vertrauenswürdiges Programm für den neugierigen Anwender.',
-
 
 	'about' => 
 		'PoolTool ist ein Billiard Hilfe,- Schummelprogramm, programmiert von <em>theAnswer</em> und <em>Gizmore</em>, um euch beim <a href="http://www.playray.de">PlayRay</a> Billard zur Seite zu stehen. Es benutzt reines <a href="http://www.java.com/de/download/manual.jsp">Java</a> und sollte ab der Version 5 laufen. Wir haben dieses Programm ausschliesslich zu Lernzwecken geschrieben und <b>wir spielen damit nicht gegen andere Menschen</b>.<br/>'.
@@ -96,6 +94,5 @@ $lang = array(
 	'th_hour_a' => 'Start-Stunde',
 	'th_hour_b' => 'End-Stunde',
 	'th_ips' => 'IPs',
-
 );
 ?>

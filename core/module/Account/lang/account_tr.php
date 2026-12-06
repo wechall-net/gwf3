@@ -147,7 +147,6 @@ $lang = array(
 	PHP_EOL.
 	'Kullanıcı %s sadece onun silmiş olabilir.',
 
-
 	# v2.03 Email Options
 	'th_email_fmt' => 'Preferred EMail Format',
 	'email_fmt_text' => 'Plain Text',

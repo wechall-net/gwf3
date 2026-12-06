@@ -145,7 +145,7 @@ final class Shadowcmd_mount extends Shadowcmd
 		if ( ($iw + $we) > $max )
 		{
 			$player->msg('1041', array(
-				$mount->displayName($player), Shadowfunc::displayWeight($we), Shadowfunc::displayWeight($max), 
+				$mount->displayName($player), Shadowfunc::displayWeight($we), Shadowfunc::displayWeight($max),
 				$amt, $item->displayName($player), Shadowfunc::displayWeight($iw))
 			);
 // 			$bot->reply(sprintf('Your %s(%s/%s) has no room for %d of your %s (%s).', $mount->getName(), Shadowfunc::displayWeight($we), Shadowfunc::displayWeight($max), $amt, $item->getName(), Shadowfunc::displayWeight($iw)));
@@ -317,7 +317,7 @@ final class Shadowcmd_mount extends Shadowcmd
 	}
 
 	private static function on_clean(SR_Player $player, array $args)
-	{	
+	{
 		if (self::inCombatOrDungeon($player))
 		{
 			return false;

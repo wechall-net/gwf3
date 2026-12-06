@@ -130,7 +130,6 @@ final class Dog_WorkerThread
 		        (false !== ($this->queue_out = msg_get_queue($this->qid_out))) );
 	}
 
-
 	public function executeCallbacks()
 	{
 		if ($this->forked)

@@ -102,5 +102,4 @@ final class Account_Delete extends GWF_Method
 		}
 		return $mail->sendAsHTML(GWF_STAFF_EMAILS);
 	}
-
 }

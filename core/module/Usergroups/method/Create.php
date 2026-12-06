@@ -28,7 +28,6 @@ final class Usergroups_Create extends GWF_Method
 
 	private function templateCreate()
 	{
-
 		$form = $this->formCreate();
 		$tVars = array(
 			'form' => $form->templateY($this->module->lang('ft_create')),
@@ -120,7 +119,6 @@ final class Usergroups_Create extends GWF_Method
 
 		return false;
 	}
-
 }
 
 ?>

@@ -47,7 +47,7 @@ final class Quest_Seattle_Malois2 extends SR_Quest
 			case 'shadowrun':
 				if ($this->isInQuest($player))
 				{
-					return $this->checkQuest($this, $player);					
+					return $this->checkQuest($this, $player);
 				}
 				else
 				{

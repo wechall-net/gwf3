@@ -40,7 +40,6 @@ final class Shadowcmd_request_leader extends Shadowcmd
 // 			return $bot->reply(sprintf('Please wait %s and try again.', GWF_Time::humanDuration($wait)));
 		}
 
-
 		if (false === $party->setLeader($player))
 		{
 			return $bot->reply('Database Error.');

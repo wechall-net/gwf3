@@ -210,7 +210,6 @@ abstract class TGC_Spell
 		}
 	}
 
-
 ######
 
 	public function executeSpell()
@@ -248,20 +247,16 @@ abstract class TGC_Spell
 	{
 		$payload = $this->defaultPayload($json, $message, $code);
 		$this->player->sendCommand($this->type, TGC_Commands::payload($payload, $this->mid));
-
 	}
 
 	public function playerCast($codename, $message=null, $code='', $json=array())
 	{
 		return $this->ownCast($codename, $message, $code, $json);
-
 	}
 
 	public function targetCast($codename, $message=null, $code='', $json=array())
 	{
 		$payload = $this->defaultPayload($json, $message, $code);
 		$this->target->sendCommand($this->type, TGC_Commands::payload($payload, $this->mid));
-
 	}
-
 }

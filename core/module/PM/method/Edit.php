@@ -100,7 +100,6 @@ final class PM_Edit extends GWF_Method
 			'pm_message' => $form->getVar('message'),
 		);
 
-
 		if (false === $this->pm->saveVars($data)) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}

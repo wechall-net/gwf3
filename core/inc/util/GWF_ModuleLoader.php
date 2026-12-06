@@ -190,7 +190,6 @@ final class GWF_ModuleLoader
 
 	private static function installModuleB(GWF_Module $module, $dropTables=false)
 	{
-
 		if (false === $module->saveOption(GWF_Module::AUTOLOAD, $module->getDefaultAutoLoad())) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
@@ -317,7 +316,6 @@ final class GWF_ModuleLoader
 				'mv_type' => $type,
 				'mv_min' => $min,
 				'mv_max' => $max,
-
 			), true)) {
 				$back .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 				continue;

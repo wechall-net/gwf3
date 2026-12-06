@@ -14,6 +14,5 @@ $lang = array(
 		'Sir dürfen den Quelltext verteilen, aber nicht neu unter dem selben Namen vertreiben.<br/>'.PHP_EOL.
 		'<br/>'.PHP_EOL.
 		'Mozilla\'s Firefox wird seit 2003 täglich von gizmore genutzt, und nach ihm gibt es immernoch keinen besseren Browser.',
-
 );
 ?>

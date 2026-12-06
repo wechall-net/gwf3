@@ -75,6 +75,5 @@ final class Usergroups_ShowUsers extends GWF_Method
 		);
 		return $this->module->templatePHP('users.php', $tVars);
 	}
-
 }
 ?>

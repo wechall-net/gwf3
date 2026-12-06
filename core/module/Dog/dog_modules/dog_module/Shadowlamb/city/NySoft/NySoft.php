@@ -35,6 +35,5 @@ final class NySoft extends SR_Dungeon
 	{
 		return Shadowrun4::getCity('Prison')->getRespawnLocation($player);
 	}
-
 }
 ?>

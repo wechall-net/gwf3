@@ -448,7 +448,6 @@ final class WeChall_Warflags extends GWF_Method
 		return false;
 	}
 
-
 	private function onCSVImport()
 	{
 		$form = $this->formCSV();

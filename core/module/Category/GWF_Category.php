@@ -10,7 +10,7 @@ final class GWF_Category extends GWF_Tree
 	public function getTableName() { return GWF_TABLE_PREFIX.'category'; }
 	public function getColumnDefines()
 	{
-		return array_merge(parent::getColumnDefines(), 
+		return array_merge(parent::getColumnDefines(),
 			array(
 				'cat_group' => array(GDO::INDEX|GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, '', self::KEY_LENGTH),
 // 				'translations' => array(GDO::GDO_ARRAY, GDO::NOT_NULL, array('GWF_CategoryTranslation', 'cl_langid', 'cl_catid', 'cat_tree_id'), array('cats')),
@@ -171,7 +171,6 @@ final class GWF_Category extends GWF_Tree
 	{
 		return sprintf('%scategory/edit/%d-%s', GWF_WEB_ROOT, $this->getID(), $this->getKey());
 	}
-
 }
 
 ?>

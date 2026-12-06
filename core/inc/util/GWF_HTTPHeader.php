@@ -200,7 +200,6 @@ final class GWF_HTTPHeader
 		self::statuscode($code);
 		self::setHeaders('Location: ' . $url);
 	}
-
 }
 
 GWF_HTTPHeader::getHeaders();

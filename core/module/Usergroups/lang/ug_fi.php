@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	'alt_flag' => '%s',
 
 	# Page Info
@@ -96,7 +95,6 @@ $lang = array(
 		'Hyväksyäksesi tämän klikkaa linkkiä alempana:'.PHP_EOL.
 		PHP_EOL.
 		'%s',
-
 
 	# V2.01 finish + your groups
 	'cfg_ug_menu' => 'Näytä valikossa',

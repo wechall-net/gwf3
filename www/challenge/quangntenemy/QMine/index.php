@@ -22,7 +22,6 @@ if (isset($_POST['answer']))
 	$_POST['answer'] = $answ;
 }
 
-
 echo GWF_Box::box($chall->lang('info'), $chall->lang('title'));
 
 if (isset($_GET['applet']))

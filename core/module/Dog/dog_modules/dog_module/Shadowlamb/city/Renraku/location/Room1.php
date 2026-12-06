@@ -11,7 +11,6 @@ class PC_RenrakuBOX1 extends SR_Computer
 	}
 }
 
-
 class PC_RenrakuBOX2 extends SR_Computer
 {
 	public function getMaxAttempts() { return 3; }
@@ -23,7 +22,6 @@ class PC_RenrakuBOX2 extends SR_Computer
 		$this->transferedNuyen($player, $nuyen);
 	}
 }
-
 
 class PC_RenrakuBOX3 extends SR_Computer
 {

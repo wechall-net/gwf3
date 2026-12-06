@@ -34,7 +34,6 @@ final class Guestbook_Sign extends GWF_Method
 			return $this->templateReply($gb, $gbe);
 		}
 
-
 		if (false !== Common::getPost('sign')) {
 			return $this->onSign($gb);
 		}
@@ -252,7 +251,7 @@ final class Guestbook_Sign extends GWF_Method
 		if (!GWF_HTTP::pageExists($arg)) {
 			return $m->lang('err_gbm_url');
 		}
-		return false; 
+		return false;
 	}
 
 	public function validate_message(Module_Guestbook $m, $arg)

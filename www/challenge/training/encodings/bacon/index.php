@@ -105,7 +105,7 @@ function bacon_encode(WC_Challenge $chall, $hidden)
 function bacon_next_pos($s, $pos)
 {
 	do {
-		$pos++;		
+		$pos++;
 	} while (!bacon_is_letter($s[$pos]));
 	return $pos;
 }

@@ -433,13 +433,13 @@ abstract class SR_Store extends SR_Location
 		if (!Common::isNumeric($amt))
 		{
 			$bot->rply('1040', array($item->getItemName()));
-			return false; 
+			return false;
 		}
 
 		if ($amt < 1)
 		{
 			$bot->rply('1038', array($item->getItemName()));
-			return false; 
+			return false;
 		}
 
 		# A stackable?
@@ -501,7 +501,6 @@ abstract class SR_Store extends SR_Location
 // 		));
 // 		return true;
 	}
-
 
 	public function checkLocation()
 	{

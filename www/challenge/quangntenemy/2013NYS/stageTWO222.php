@@ -29,7 +29,6 @@ if (isset($_POST['answer']))
 	$chall->onCheckSolution();
 }
 
-
 if (Common::getGetString('santa') === 'clause.json')
 {
 	if ('' === ($rec = $user->getValidMail()))
@@ -54,7 +53,6 @@ if (Common::getGetString('santa') === 'clause.json')
 }
 
 echo GWF_Website::getDefaultOutput();
-
 
 $self = GWF_User::getStaticOrGuest()->displayUsername();
 $href = "?santa=clause.json";

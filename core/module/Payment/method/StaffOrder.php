@@ -75,6 +75,5 @@ final class Payment_StaffOrder extends GWF_Method
 
 		return Module_Payment::onExecuteOrderS($module2, $order);
 	}
-
 }
 ?>

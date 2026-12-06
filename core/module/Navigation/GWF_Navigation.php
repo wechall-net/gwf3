@@ -106,5 +106,5 @@ final class GWF_Navigation extends GDO
 	{
 		$nid = GWF_Navigations::getIdByName($name);
 		return self::getNavigation($nid);
-	}	
+	}
 }

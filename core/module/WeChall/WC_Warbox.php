@@ -215,7 +215,6 @@ final class WC_Warbox extends GDO
 // 			$stats[4]; USERCOUNT
 			$stats[5] += count($flags);
 		}
-
 	}
 
 // 	public function parseWarboxStats(GWF_User $user, &$stats)

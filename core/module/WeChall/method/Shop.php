@@ -19,5 +19,4 @@ final class WeChall_Shop extends GWF_Method
 	{
 		return $this->module->templatePHP('shop.php', []);
 	}
-
 }

@@ -51,7 +51,7 @@ final class DOGMOD_AutoLogin extends Dog_Module
 		if (false !== ($user = Dog::getUser()))
 		{
 			if (!strcasecmp($user->getName(), 'NickServ'))
-			{ 
+			{
 				if (preg_match('/^STATUS ([^ ]+) ([0-9])$/Di', $this->msgarg(), $matches))
 				{
 					$server = Dog::getServer();

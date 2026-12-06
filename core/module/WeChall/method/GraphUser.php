@@ -124,7 +124,6 @@ final class WeChall_GraphUser extends GWF_Method
 //			$highestValue = -$ydata[0];
 		}
 
-
 		while (false !== ($row = $db->fetchRow($result)))
 		{
 			$time = intval($row[0]);
@@ -136,7 +135,6 @@ final class WeChall_GraphUser extends GWF_Method
 //			$lowestValue = $value < $lowestValue ? $value : $lowestValue;
 		}
 		$db->free($result);
-
 
 		// Now the Opponent
 		if ($vs !== false)
@@ -222,7 +220,6 @@ final class WeChall_GraphUser extends GWF_Method
 			$graph->Add($lineplot);
 		}
 
-
 		if ($invert) {
 			$graph->yaxis->SetLabelFormatCallback(array($this, 'negation_callback'));
 			$graph->xaxis->SetLabelSide(SIDE_DOWN);
@@ -237,7 +234,6 @@ final class WeChall_GraphUser extends GWF_Method
 		$graph->Stroke();
 		die();
 	}
-
 }
 
 ?>

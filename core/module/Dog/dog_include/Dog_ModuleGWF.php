@@ -55,7 +55,5 @@ abstract class Dog_ModuleGWF extends Dog_Module
 		{
 			return false;
 		}
-
 	}
-
 }

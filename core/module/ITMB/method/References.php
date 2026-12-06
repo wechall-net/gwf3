@@ -17,6 +17,4 @@ final class ITMB_References extends GWF_Method
 		$tVars = array();
 		return $this->module->templatePHP('references.php', $tVars);
 	}
-
-
 }

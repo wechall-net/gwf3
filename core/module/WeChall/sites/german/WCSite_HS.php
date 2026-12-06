@@ -26,9 +26,8 @@ class WCSite_HS extends WC_Site
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
 
-		return array($score, $rank, -1, $maxscore, $usercount, $challcount);		
+		return array($score, $rank, -1, $maxscore, $usercount, $challcount);
 	}
-
 }
 
 ?>

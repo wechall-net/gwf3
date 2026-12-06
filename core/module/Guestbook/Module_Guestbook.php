@@ -42,7 +42,6 @@ final class Module_Guestbook extends GWF_Module
 //		return '';
 //	}	
 
-
 	###########
 	### API ###
 	###########
@@ -83,6 +82,5 @@ final class Module_Guestbook extends GWF_Module
 //		}
 //		return $gb->hrefEdit();
 //	}
-
 }
 ?>

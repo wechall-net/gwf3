@@ -86,5 +86,4 @@ final class DOGMOD_Repo extends Dog_Module
 
 		$repo->checkout();
 	}
-
 }

@@ -67,7 +67,6 @@ foreach (scandir($skeldir) as $skel)
 	}
 }
 
-
 $content = str_replace('%USERNAME%', $username, $content);
 
 $filename2 = tempnam("/root", "wson$username");

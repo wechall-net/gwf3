@@ -94,7 +94,6 @@ abstract class SR_Blacksmith extends SR_Store
 			return false;
 		}
 
-
 		# Confirm
 		$pid = $player->getID();
 		if ($args[0] !== $itemname)
@@ -141,7 +140,6 @@ abstract class SR_Blacksmith extends SR_Store
 // 		$bot->reply("You pay {$p} and the smith cleans the {$itemname} from all it's runes. You receive a(n): ".$item->getItemName().'.');
 
 		return true;
-
 	}
 
 	#############
@@ -220,7 +218,6 @@ abstract class SR_Blacksmith extends SR_Store
 			$player->message('DB ERROR 12');
 			return false;
 		}
-
 
 		$modifiers = $item->getItemModifiersB();
 		//		$item->saveVar('sr4it_modifiers', NULL);
@@ -407,8 +404,6 @@ abstract class SR_Blacksmith extends SR_Store
 				return false;
 			}
 		}
-
-
 
 		$player->msg('5212');
 // 		$player->message('The smith takes your items and goes to work...');

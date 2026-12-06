@@ -124,5 +124,4 @@ final class WC_GraphCondenser
 			}
 		}
 	}
-
 }

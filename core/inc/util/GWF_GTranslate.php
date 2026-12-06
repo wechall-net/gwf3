@@ -112,5 +112,4 @@ final class GWF_GTranslate
 		}
 		return $result->responseData->language;
 	}
-
 }

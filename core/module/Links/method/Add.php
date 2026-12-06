@@ -5,7 +5,6 @@
  */
 final class Links_Add extends GWF_Method
 {
-
 	public function getPageMenuLinks()
 	{
 		return array(

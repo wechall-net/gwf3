@@ -84,6 +84,5 @@ final class Seattle_AresMan extends SR_TalkingNPC
 		return $this->rply('purchase');
 // 		$this->reply('Ok, here is your permission to enter the blackmarket. And you don\'t know me!');
 	}
-
 }
 ?>

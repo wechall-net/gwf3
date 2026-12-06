@@ -57,5 +57,4 @@ final class Module_Navigation extends GWF_Module
 	{
 		return false === ($user = GWF_Session::getUser()) ? false : $user->isStaff();
 	}
-
 }

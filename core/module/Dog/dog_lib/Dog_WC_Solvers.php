@@ -94,7 +94,6 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 
 		$msg = sprintf($format, $name, $username, $challname, $solvercount, $challurl);
 
-
 		if (count($channels) === 0)
 		{
 			# To all servers in the main channel
@@ -133,7 +132,6 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 			}
 		}
 
-
 		$changed = true;
 	}
 
@@ -143,7 +141,6 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 		GWF_Settings::setSetting('DOG_SOLVERS_DATE_'.$key, $latestdate);
 		GWF_Settings::setSetting('DOG_SOLVERS_PAIR_'.$key, $firstpair);
 	}
-
 }
 
 /* this is defined in Dog_WC_Forum.php */

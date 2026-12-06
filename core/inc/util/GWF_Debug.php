@@ -192,7 +192,7 @@ final class GWF_Debug
 			die(1); # oops :)
 		}
 
-		return true; 
+		return true;
 	}
 
 	public static function exception_handler($e)
@@ -221,7 +221,6 @@ final class GWF_Debug
 			{
 				GWF_Log::logCritical($e->getMessage());
 			}
-
 		}
 		catch (Exception $null) { unset($null); }
 

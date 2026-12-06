@@ -40,7 +40,6 @@ function blightInstall()
 	return $db->queryWrite($query);
 }
 
-
 ##################
 ### VULNERABLE ###
 ##################
@@ -62,7 +61,6 @@ function blightVuln($password)
 	$query = "SELECT 1 FROM (SELECT password FROM blight WHERE sessid=$sessid) b WHERE password='$password'";
 	return $db->queryFirst($query) !== false;
 }
-
 
 #####################
 ### Not vuln util ###

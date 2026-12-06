@@ -83,6 +83,5 @@ final class BAIM_Admin extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-
 }
 ?>

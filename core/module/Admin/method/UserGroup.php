@@ -52,14 +52,13 @@ final class Admin_UserGroup extends GWF_Method
 
 	public function showGroups(GWF_User $user)
 	{
-
 		$form = $this->getFormAdd($user);
 
 		$tVars = array(
 			'form_action' => $this->getMethodHref('&uid='.$user->getID()),
 			'form_add' => $form->templateX($this->module->lang('ft_add_to_group')),
 			'user' => $user,
-			'groups' => $user->getGroups(), 
+			'groups' => $user->getGroups(),
 		);
 		return $this->module->templatePHP('usergroup.php', $tVars);
 	}

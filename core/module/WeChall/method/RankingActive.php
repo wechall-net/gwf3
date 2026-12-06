@@ -84,7 +84,6 @@ final class WeChall_RankingActive extends GWF_Method
 // 		return array($page, $rank);
 	}
 
-
 // 	private function calcScore(GWF_User $user)
 // 	{
 // 		$db = gdo_db();

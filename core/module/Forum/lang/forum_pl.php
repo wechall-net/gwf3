@@ -1,6 +1,5 @@
 <?php # PHmaster + drummachina 
 $lang = array(
-
 	# Errors
 	'err_board' => 'Wybrałeś błędne forum, bądź nie masz do niego dostępu.',
 	'err_post' => 'Wiadomość jest nieznana.',

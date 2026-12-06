@@ -101,6 +101,6 @@ final class Navigation_Show extends GWF_Method
 		if (false === is_array($navi)) {
 			return "<h1>FEHLER: <b>$navi</b></h1>";
 		}
-		return $this->templateShow("_{$this->_tpl}", array('navi' => $navi)); 
+		return $this->templateShow("_{$this->_tpl}", array('navi' => $navi));
 	}
 }

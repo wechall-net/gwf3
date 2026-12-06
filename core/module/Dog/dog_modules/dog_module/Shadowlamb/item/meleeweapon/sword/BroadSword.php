@@ -14,6 +14,5 @@ final class Item_BroadSword extends SR_Sword
 			'max_dmg' => 9.0,
 		);
 	}
-
 }
 ?>

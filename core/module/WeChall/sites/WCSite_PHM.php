@@ -33,6 +33,5 @@ class WCSite_PHM extends WC_Site
 
 		return array($onsitescore, $rank, $challssolved, $maxscore, $usercount, $challcount);
 	}
-
 }
 ?>

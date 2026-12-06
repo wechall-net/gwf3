@@ -87,6 +87,5 @@ final class Seattle_TomRiddle extends SR_TalkingNPC
 		}
 		return true;
 	}
-
 }
 ?>

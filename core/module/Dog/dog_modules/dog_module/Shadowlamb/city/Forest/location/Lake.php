@@ -21,7 +21,6 @@ final class Forest_Lake extends SR_SearchRoom
 	public function onCityEnter(SR_Party $party)
 	{
 		$party->unsetTemp('FORLAKGRB');
-
 	}
 
 	public function on_grab(SR_Player $player, array $args)

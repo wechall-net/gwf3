@@ -173,5 +173,5 @@ final class GWF_DateSelect
 		}
 		$back .= '</select>';
 		return $back;
-	}	
+	}
 }

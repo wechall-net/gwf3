@@ -25,7 +25,6 @@ abstract class SR_Consumable extends SR_Usable
 			$player->modify();
 		}
 
-
 		if ($busy > 0)
 		{
 			$busy = $player->busy($busy);

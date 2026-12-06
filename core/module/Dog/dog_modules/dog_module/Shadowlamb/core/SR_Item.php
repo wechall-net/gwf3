@@ -362,7 +362,7 @@ class SR_Item extends GDO
 			}
 			$modstring = substr($modstring, 1);
 		}
-		return $this->saveVar('sr4it_modifiers', $modstring);		
+		return $this->saveVar('sr4it_modifiers', $modstring);
 	}
 
 	/**
@@ -671,7 +671,6 @@ class SR_Item extends GDO
 		return $index === false ? -1 : $index+1;
 	}
 
-
 	######################
 	### Item Overrides ###
 	######################
@@ -783,7 +782,6 @@ class SR_Item extends GDO
 		}
 		return $back;
 	}
-
 
 	################
 	### Duration ###

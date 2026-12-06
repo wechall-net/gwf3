@@ -22,6 +22,5 @@ if (isset($_POST['gan']))
 $link = '<a href="gan.frm.htm">gan.frm.htm</a>';
 echo GWF_Box::box($chall->lang('info', array($link)), $chall->lang('title'));
 
-
 echo $chall->copyrightFooter();
 require_once('challenge/html_foot.php');

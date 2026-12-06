@@ -72,7 +72,6 @@ function dldc_logout()
 	$_SESSION = array();
 }
 
-
 function dldc_user()
 {
 	return dldc_is_logged_in() ? $_SESSION['DLDC_USER'] : null;

@@ -241,5 +241,4 @@ class Session
         $session->setCookie();
         return $session;
     }
-
 }

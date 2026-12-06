@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	# Default GB Name
 	'default_title' => 'Гостевая книга '.GWF_SITENAME,
 	'default_descr' => 'Гостевая книга сайта '.GWF_SITENAME,

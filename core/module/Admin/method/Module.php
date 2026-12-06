@@ -158,13 +158,12 @@ final class Admin_Module extends GWF_Method
 		if (false === ($method = $this->module->getMethod('Install')))
 		{
 			echo GWF_HTML::err('ERR_METHOD_MISSING', array( 'Install'));
-			return false; 
+			return false;
 		}
 		$method instanceof Admin_Install;
 
 		return $method->formInstall($this->mod);
 	}
-
 
 	private function getFormModuleVar(GWF_Module $mod, $name, array $def)
 	{
@@ -177,8 +176,6 @@ final class Admin_Module extends GWF_Method
 			default:
 				return array(GWF_Form::STRING_NO_CHECK, $def['mv_value'], $mod->lang($helpkey), $tooltip);
 		}
-
-
 	}
 
 	private function getTooltip(GWF_Module $mod, $varname, array $var)
@@ -236,7 +233,6 @@ final class Admin_Module extends GWF_Method
 			'form_install' => $form_install->templateY($this->module->lang('ft_install', array($modname)), $install_action),
 //			'url_install' => sprintf('%s%s/install/%s', GWF_WEB_ROOT, Module_Admin::ADMIN_URL_NAME, $seoname),
 //			'url_reinstall' => sprintf('%s%s/wipe/%s', GWF_WEB_ROOT, Module_Admin::ADMIN_URL_NAME, $seoname),
-
 		);
 		return $this->module->templatePHP('module.php', $tVars);
 	}
@@ -332,7 +328,6 @@ final class Admin_Module extends GWF_Method
 				continue;
 			}
 
-
 			if (false !== ($error = $this->updateVar($key, $newval, $vars, $row)))
 			{
 				if ($error !== '')
@@ -394,7 +389,6 @@ final class Admin_Module extends GWF_Method
 		$_POST['modulename'] = $this->mod->getName();
 		$this->module->execute('Install');
 	}
-
 }
 
 ?>

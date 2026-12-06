@@ -5,7 +5,6 @@ echo GWF_Box::box($tLang->lang('pi_sitefav'), $tLang->lang('pt_sitefav'));
 
 echo '<div class="fl">'.PHP_EOL;
 
-
 $txt_rem = $tLang->Lang('btn_remove');
 
 $s = $tVars['favsites'];

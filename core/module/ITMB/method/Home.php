@@ -22,6 +22,4 @@ final class ITMB_Home extends GWF_Method
 		$tVars = array();
 		return $this->module->templatePHP('home.php', $tVars);
 	}
-
-
 }

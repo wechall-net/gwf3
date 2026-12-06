@@ -90,7 +90,6 @@ final class Dog
 	public static function getWorker() { return self::$WORKER; }
 	public static function setWorker(Dog_WorkerThread $worker) { self::$WORKER = $worker; $worker->setReplyHandler(array(__CLASS__, 'reply')); }
 
-
 	/**
 	 * @return Dog_User
 	 */
@@ -160,7 +159,7 @@ final class Dog
 	}
 
 	public static function addServer(Dog_Server $server)
-	{		
+	{
 		$id = $server->getID();
 		Dog_Log::debug(sprintf('addServer(%d)', $id));
 		$server->setConnectIn(count(self::$SERVERS)*self::CONNECT_WAIT+1);
@@ -516,7 +515,6 @@ final class Dog
 		{
 			Dog_Log::debugMessage();
 		}
-
 
 		# if FIXes invalid users on privmsg hooks :S
 		if (self::$EVENT_ERROR === false)

@@ -7,7 +7,6 @@ final class Admin_LoginAs extends GWF_Method
 	##############
 	public function getUserGroups() { return GWF_Group::ADMIN; }
 
-
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -114,5 +113,4 @@ final class Admin_LoginAs extends GWF_Method
 		)));
 		$email->sendToUser($to);
 	}
-
 }

@@ -65,7 +65,6 @@ $lang = array(
 	'msg_auto_folder_moved' => 'Siirrettiin %s viesti(ä) kansioon %s. Yksityisviesti(t) merkitty luetu(i)ksi.',
 	'msg_auto_folder_done' => 'Automaattiset kansiot tehty.',
 
-
 	# Titles
 	'ft_create' => 'Kirjoita %s:lle uusi yksityisviesti',
 	'ft_preview' => 'Esikatselu',

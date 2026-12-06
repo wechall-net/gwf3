@@ -260,7 +260,6 @@ final class GWF_Newsletter extends GDO
 		$newmail = self::escape($newmail);
 		return self::table(__CLASS__)->update("nl_email='{$newmail}'", "nl_email='{$oldmail}'");
 	}
-
 }
 
 ?>

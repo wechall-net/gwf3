@@ -18,7 +18,7 @@ final class Module_Forum extends GWF_Module
 		{
 			$instance = GWF_Module::getModule('Forum');
 		}
-		return $instance; 
+		return $instance;
 	}
 
 	############
@@ -185,7 +185,7 @@ final class Module_Forum extends GWF_Module
 				if (false !== ($this->board = $this->thread->getBoard())) {
 					$this->board_id = $this->board->getID();
 				}
-			} 
+			}
 		}
 
 		# Init by Thread
@@ -206,7 +206,7 @@ final class Module_Forum extends GWF_Module
 			{
 				$this->board_id = '1';
 				if (false === ($this->board = GWF_ForumBoard::getRoot()))
-				{	
+				{
 					$this->board_id = '0';
 				}
 			}
@@ -385,7 +385,7 @@ final class Module_Forum extends GWF_Module
 	{
 		if (0 == ($timeout = $this->cfgPostTimeout()))
 		{
-			return false; # No limit 
+			return false; # No limit
 		}
 		$user = GWF_Session::getUser();
 		if (0 === ($lastpost = $this->getLastPostTime($user)))
@@ -446,8 +446,6 @@ final class Module_Forum extends GWF_Module
 		$posts = GWF_TABLE_PREFIX.'forumpost';
 		return GDO::table('GWF_ForumOptions')->update("fopt_posts=(SELECT COUNT(*) FROM $posts WHERE post_uid=fopt_uid AND post_options&$mod=0)");
 	}
-
-
 }
 
 ?>

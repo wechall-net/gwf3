@@ -36,7 +36,6 @@ GWF_Debug::setDieOnError(false);
 GWF_InstallWizardLanguage::init();
 GWF_HTML::init();
 
-
 # Set install language
 $il = new GWF_LangTrans(GWF_CORE_PATH.'lang/install/install');
 GWF_InstallWizard::setGWFIL($il);

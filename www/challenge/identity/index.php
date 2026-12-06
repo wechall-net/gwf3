@@ -9,10 +9,8 @@ if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 }
 $chall->showHeader();
 
-
 $score_needed = 500;
 $title = $chall->lang('title');
-
 
 if (false !== ($user = GWF_Session::getUser()))
 {

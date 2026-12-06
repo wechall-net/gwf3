@@ -27,7 +27,6 @@ final class GWF_AdminInstall
 		return '';
 	}
 
-
 //	const SPIDER_FILE = 'spider.dat';
 	private static function installWebspiders(Module_Admin $module, $dropTables)
 	{
@@ -43,6 +42,5 @@ final class GWF_AdminInstall
 
 		return $back;
 	}
-
 }
 ?>

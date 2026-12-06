@@ -39,7 +39,6 @@ abstract class GWF_Tree extends GDO
 		$l = $this->getLeft();
 		$r = $this->getRight();
 		return $this->selectAll("{$pre}tree_id, {$pre}tree_name", "$left BETWEEN $l AND $r", "$left ASC");
-
 	}
 
 //	public function insertTreeItem($name, $pid=0)
@@ -71,6 +70,6 @@ abstract class GWF_Tree extends GDO
 		$r = $this->getRightColumn();
 		$this->update("$l=$left, $r=$right", "$idc=$parent");
 
-		return $right+1;  
+		return $right+1;
 	}
 }

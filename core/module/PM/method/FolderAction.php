@@ -50,7 +50,6 @@ final class PM_FolderAction extends GWF_Method
 //		}
 //		$count += $pms->affectedRows();
 
-
 		if ($folderid > 2)
 		{
 			# Delete Folder

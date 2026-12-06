@@ -72,5 +72,4 @@ final class Forum_History extends GWF_Method
 		);
 		return $this->module->templatePHP('history.php', $tVars);
 	}
-
 }

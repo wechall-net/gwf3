@@ -21,7 +21,6 @@ if (false === ($bunny = GWF_User::getByName('Easterbunny')))
 }
 $bunny_id = $bunny->getID();
 
-
 require_once GWF_CORE_PATH.'module/Profile/GWF_ProfilePOI.php';
 $table = GDO::table('GWF_ProfilePOI');
 
@@ -41,7 +40,7 @@ foreach ($solutions as $word => $latlon)
 	)))
 	{
 		die('DB ERROR!!!!');
-	}	
+	}
 }
 
 WC_Challenge::installChallenge($title, $solution, $score, $url, $creators, $tags, true);

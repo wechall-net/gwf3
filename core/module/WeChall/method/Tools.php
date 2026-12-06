@@ -55,7 +55,6 @@ final class WeChall_Tools extends GWF_Method
 			'lang2' => $trans,
 		);
 
-
 		return $this->module->templatePHP("tools/$file/$file.php", $tVars).$box;
 	}
 }

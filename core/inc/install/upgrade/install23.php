@@ -64,7 +64,6 @@ $counter = GDO::table('GWF_Counter');
 GWF_ModuleLoader::changeColumn($counter, 'key', 'count_key');
 GWF_ModuleLoader::changeColumn($counter, 'value', 'count_value');
 
-
 echo "Installing all modules... some might be gone.<br/>\n";
 GWF_InstallFunctions::all_modules();
 

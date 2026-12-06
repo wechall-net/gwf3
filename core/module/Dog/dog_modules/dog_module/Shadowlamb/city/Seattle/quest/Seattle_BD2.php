@@ -32,7 +32,6 @@ final class Quest_Seattle_BD2 extends SR_Quest
 // 			$player->message(sprintf('You gave %s %s to %s.', $give, 'Runes', $npc->getName()));
 		}
 
-
 		if ($have >= $need)
 		{
 			$npc->reply($this->lang('thanks1'));

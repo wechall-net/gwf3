@@ -47,9 +47,6 @@ final class GWF_AvatarGallery extends GDO
 
 		return $row->increase('ag_hits', 1);
 	}
-
-
-
 }
 
 ?>

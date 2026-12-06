@@ -82,7 +82,6 @@ final class Slaytags_Search extends GWF_Method
 		}
 		$where = "(({$where}) OR (ssl_lyrics LIKE '%{$term2}%')) AND ($term3)";
 
-
 		$nItems = $table->countRows($where, $joins);
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(Common::getGetInt('page'), 1, $nPages);
@@ -125,6 +124,5 @@ final class Slaytags_Search extends GWF_Method
 
 		return $this->module->template('search.tpl', $tVars);
 	}
-
 }
 ?>

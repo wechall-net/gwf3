@@ -72,6 +72,5 @@ final class Quest_Chicago_ShrineMonksRevenge extends SR_Quest
 		$this->saveQuestData($data);
 		return $player->message(sprintf('Now you killed %d/%d %s for the monks revenge quest.', $data[$type], self::$NEED[$type], self::$NAMES[$type]));
 	}
-
 }
 ?>

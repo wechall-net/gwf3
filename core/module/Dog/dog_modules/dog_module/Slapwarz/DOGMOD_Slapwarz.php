@@ -96,7 +96,6 @@ final class DOGMOD_Slapwarz extends Dog_Module
 
 		$message = sprintf('%s %s %s %s with %s %s.', $user->getVar('user_name'), $adverb, $verb, $target_name, $adjective, $item);
 
-
 		# Insert slap
 		if ($fake === true)
 		{
@@ -137,7 +136,7 @@ final class DOGMOD_Slapwarz extends Dog_Module
 	private function applyDamage($damage, $dmg)
 	{
 		$back = $damage * (($dmg - 10) / 100);
-		return $back; 
+		return $back;
 	}
 
 	#############
@@ -302,7 +301,7 @@ final class DOGMOD_Slapwarz extends Dog_Module
 
 		$db->free($result);
 
-		return $back === '' ? 'There are no records.' : sprintf('Highest damage %s: %s.', $text, substr($back, 2)); 
+		return $back === '' ? 'There are no records.' : sprintf('Highest damage %s: %s.', $text, substr($back, 2));
 	}
 
 	private function onTop5Count($column, $text)
@@ -325,7 +324,7 @@ final class DOGMOD_Slapwarz extends Dog_Module
 		}
 
 		$db->free($result);
-		return $back === '' ? 'There are no records.' : sprintf('Number of %s: %s.', $text, substr($back, 2)); 
+		return $back === '' ? 'There are no records.' : sprintf('Number of %s: %s.', $text, substr($back, 2));
 	}
 }
 ?>

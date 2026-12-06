@@ -43,7 +43,5 @@ $lang = array(
 	# Bits
 	'type_1' => 'Kitiltás',
 	'type_2' => 'Figyelmeztetés',
-
-
 );
 ?>

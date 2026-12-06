@@ -25,8 +25,6 @@ while ($row = $userT->fetch($result, GDO::ARRAY_O))
 	$leets[$row->getID()] = $row;
 }
 
-
-
 ?>
 0) Intro
 I am very happy to announce.

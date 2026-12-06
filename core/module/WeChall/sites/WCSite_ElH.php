@@ -21,6 +21,5 @@ class WCSite_ElH extends WC_Site
 
 		return array($onsitescore, $rank, -1, $maxscore, $usercount, $challcount);
 	}
-
 }
 ?>

@@ -149,7 +149,6 @@ final class WC_HTML
 		'<div><a href="'.GWF_WEB_ROOT.'recovery">'.$forgot.'</a></div>'.PHP_EOL.
 		'</form>'.PHP_EOL.
 		'</div></div>'.PHP_EOL;
-
 	}
 
 	public static function displayHeaderLoginBROKEN(Module_WeChall $module)
@@ -262,7 +261,6 @@ final class WC_HTML
 		$back .= '</div>';
 		return $back;
 
-
 //		var_dump($users);
 		$back = '';
 		foreach ($users as $user)
@@ -326,7 +324,6 @@ final class WC_HTML
 		$back .= '<div class="wc_head_bigbox" style="float:none;">';
 		$back .= '<div class="wc_head_title"><a href="'.GWF_WEB_ROOT.'users/with/All/by/user_lastactivity/DESC/page-1">'.$module->lang('head_online', array($online)).'</a></div>';
 		$back .= '<div class="wc_head_online">';
-
 
 		return $back.substr($text,2).$more.'</div></div>'.PHP_EOL;
 	}
@@ -600,7 +597,7 @@ final class WC_HTML
 		}
 		else
 		{
-			$count = 0; 
+			$count = 0;
 		}
 		$app = $count === 0 ? '' : '['.$count.']';
 		return '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'forum">'.$module->lang('menu_forum').$app.'</a></li>';
@@ -734,7 +731,6 @@ final class WC_HTML
 	{
 		$sel = Common::getGet('mo')==='Chat' ? ' class="wc_menu_sel"' : '';
 		return '<li><a'.$sel.' href="'.GWF_WEB_ROOT.'irc_chat">'.$module->lang('menu_chat').'</a></li>';
-
 	}
 
 	public static function displayMenuGroups(Module_WeChall $module)

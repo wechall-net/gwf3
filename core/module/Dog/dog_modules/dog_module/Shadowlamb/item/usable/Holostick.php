@@ -144,7 +144,6 @@ class Item_Holostick extends Item_Credstick
 // 			return true;
 // 		}
 
-
 		# Transfer to bank
 		$need_amt = $want_amt;
 		foreach ($items as $item)

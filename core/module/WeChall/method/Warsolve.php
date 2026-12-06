@@ -176,7 +176,6 @@ final class WeChall_Warsolve extends GWF_Method
 			return $err;
 		}
 
-
 		if (false === ($this_num = $flag->getLevelNum()))
 		{
 			return false;
@@ -251,7 +250,5 @@ final class WeChall_Warsolve extends GWF_Method
 		{
 			return '_YOU_ARE_NOT_LINKED_TO_THE_SITE,_BUT_WELL_DONE!';
 		}
-
 	}
-
 }

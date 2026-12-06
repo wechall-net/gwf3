@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	# Messages
 	'msg_news_added' => 'The news item has been added successfully.',
 	'msg_translated' => 'You translated the news item \'%s\' to %s. Well done.',
@@ -26,7 +25,6 @@ $lang = array(
 	'err_equal_translang' => 'The source and destination language are equal (Both %s).',
 	'err_type' => 'The newsletter format is invalid.',
 	'err_unsign' => 'An error occurred.',
-
 
 	# Main
 	'title' => 'News',

@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	# Titles
 	'form_title' => 'Fiók beállítások',
 	'chmail_title' => 'Pötyögd be az új e-mail címed',

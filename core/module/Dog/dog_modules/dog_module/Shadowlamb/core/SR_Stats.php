@@ -25,7 +25,5 @@ final class SR_Stats extends GDO
 	{
 		return self::table(__CLASS__)->deleteWhere('sr4st_pid='.$player->getID());
 	}
-
-
 }
 ?>

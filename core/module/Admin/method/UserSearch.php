@@ -97,7 +97,6 @@ final class Admin_UserSearch extends GWF_Method
 			'sort_url' => GWF_WEB_ROOT.'index.php?mo=Admin&me=UserSearch&term='.urlencode($term).'&by=%BY%&dir=%DIR%&page=1',
 		);
 		return $this->module->templatePHP('user_search.php', $tVars);
-
 	}
 }
 

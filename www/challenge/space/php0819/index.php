@@ -31,7 +31,6 @@ if (isset($_GET['eval']))
 GWF_Debug::setDieOnError(true);
 GWF_Debug::setMailOnError(true);
 
-
 $filename = 'challenge/space/php0819/php0819.php';
 $message = '[PHP]'.file_get_contents($filename).'[/PHP]';
 echo GWF_Message::display($message);

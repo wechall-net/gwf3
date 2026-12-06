@@ -41,7 +41,6 @@ final class VersionServer_Purchase extends GWF_Method
 			return $this->onZip();
 		}
 
-
 		return $this->templatePurchase();
 	}
 
@@ -132,7 +131,6 @@ final class VersionServer_Purchase extends GWF_Method
 		GWF_Upload::outputFile($archivename, 'arc/zip');
 
 		return $error;
-
 	}
 
 	private function onOrder()
@@ -151,6 +149,5 @@ final class VersionServer_Purchase extends GWF_Method
 
 		return Module_Payment::displayOrder2S($this->module, $order, $user, $paysite);
 	}
-
 }
 ?>

@@ -1,6 +1,5 @@
 <?php
 $lang = array(
-
 	'alt_flag' => '%s',
 
 	# Page Info

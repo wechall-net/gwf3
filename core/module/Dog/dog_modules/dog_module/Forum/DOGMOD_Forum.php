@@ -144,7 +144,6 @@ final class DOGMOD_Forum extends Dog_Module
 			}
 		}
 
-
 		foreach (self::$CACHE as $board)
 		{
 			if (   (stripos($board->getURL(), $arg) !== false)
@@ -157,7 +156,6 @@ final class DOGMOD_Forum extends Dog_Module
 		return false;
 	}
 
-
 	public function onTimer()
 	{
 		foreach (self::$CACHE as $board)
@@ -166,7 +164,7 @@ final class DOGMOD_Forum extends Dog_Module
 			{
 				$this->onBoardTimer($board);
 			}
-		} 
+		}
 	}
 
 	private function onBoardTimer(Dog_Forum $board)
@@ -178,7 +176,7 @@ final class DOGMOD_Forum extends Dog_Module
 		}
 
 		if (count($entries) > 0)
-		{		
+		{
 			foreach (Dog::getServers() as $server)
 			{
 				$this->onBoardServerTimer($entries, $board, $server);

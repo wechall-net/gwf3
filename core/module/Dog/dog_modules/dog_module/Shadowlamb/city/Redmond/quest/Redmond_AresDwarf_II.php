@@ -51,8 +51,6 @@ final class Quest_Redmond_AresDwarf_II extends SR_Quest
 // 			$player->modify();
 		}
 		return true;
-
 	}
-
 } 
 ?>

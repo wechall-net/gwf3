@@ -60,9 +60,7 @@ echo '<div>'.PHP_EOL;
 echo $tVars['display'];
 echo '</div>'.PHP_EOL;
 
-
 //echo $tVars['form_edit'];
-
 
 //echo sprintf('<div class="gwf_buttons">').PHP_EOL;
 //if ($order->isCreated())

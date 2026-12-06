@@ -24,7 +24,7 @@ final class News_Sign extends GWF_Method
 			return $this->onSign();
 		}
 
-		return $this->templateSign(); 
+		return $this->templateSign();
 	}
 
 	private function getForm($row)
@@ -78,7 +78,7 @@ final class News_Sign extends GWF_Method
 			case 0: $key = 'sign_info_none'; break;
 			case GWF_Newsletter::WANT_HTML: $key = 'sign_info_html'; break;
 			case GWF_Newsletter::WANT_TEXT: $key = 'sign_info_text'; break;
-			default: return GWF_HTML::lang('ERR_GENERAL', array( __FILE__, __LINE__)); 
+			default: return GWF_HTML::lang('ERR_GENERAL', array( __FILE__, __LINE__));
 		}
 		return $this->module->lang($key);
 	}
@@ -154,7 +154,6 @@ final class News_Sign extends GWF_Method
 
 		return $this->module->message('msg_unsigned');
 	}
-
 }
 
 ?>

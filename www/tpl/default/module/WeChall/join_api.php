@@ -47,7 +47,6 @@ $examples = implode("<br/>\n", $examples);
 echo '<a name="api_3"></a>'.PHP_EOL;
 echo GWF_Box::box($l->lang('api_3b', array($usage_3_1, $usage_3_1, $usage_3_1, $event_types, $examples)), $l->lang('api_3t'));
 
-
 # API 4)
 $href_api_4 = GWF_WEB_ROOT.'index.php?mo=WeChall&amp;me=JoinUs&amp;section=api#api_4';
 $url = sprintf('%s://%s%sindex.php?mo=WeChall&me=API_User&no_session=1&', Common::getProtocol(), GWF_DOMAIN, GWF_WEB_ROOT);
@@ -70,7 +69,6 @@ $example_5_1 = GWF_HTML::anchor($url, $url);
 $example_5_2 = GWF_HTML::anchor($url.'&sitename=WeChall', $url.'&sitename=WeChall');
 echo '<a name="api_5"></a>'.PHP_EOL;
 echo GWF_Box::box($l->lang('api_5b', array($usage_5_1, $usage_5_1, $example_5_1, $example_5_2)), $l->lang('api_5t'));
-
 
 # Buttons
 echo GWF_Button::wrapStart();

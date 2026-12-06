@@ -11,7 +11,6 @@ if (!GWF_User::isAdminS())
 	return;
 }
 
-
 $title = 'Training: PHP LFI';
 $solution = false;
 $score = 2;

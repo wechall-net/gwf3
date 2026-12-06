@@ -111,7 +111,6 @@ final class PoolTool_MatchIP extends GWF_Method
 			{
 				$back[] = $ip;
 			}
-
 		}
 		return $back;
 	}
@@ -135,6 +134,6 @@ final class PoolTool_MatchIP extends GWF_Method
 			return $m->lang('err_hour_b');
 		}
 		return false;
-	} 
+	}
 }
 ?>

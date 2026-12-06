@@ -1,7 +1,6 @@
 <?php
 
 $lang = array(
-
 	# Messages
 	'msg_news_added' => 'Uudised on edukalt lisatud.',
 	'msg_translated' => 'Sa tõlkisid uudiste ühiku \'%s\'  %s lingiks. Tubli töö.',
@@ -26,7 +25,6 @@ $lang = array(
 	'err_equal_translang' => 'Allikas ja soovitud keel on võrdsed (Mõlemad %s).',
 	'err_type' => 'Uudistelehe formaat on vigane.',
 	'err_unsign' => 'Viga avastatud.',
-
 
 	# Main
 	'title' => 'Uudised',

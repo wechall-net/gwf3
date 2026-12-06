@@ -241,7 +241,6 @@ $lang = array(
     'rp_donations' => '%s Пожертвования',
     'rp_shop' => '%s Магазин',
 
-
     # Left Panel
     'lp_last_online' => 'Онлайн в течение %s',
     'lp_last_online2' => '<a href="%s">%s пользователей</a>',

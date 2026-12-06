@@ -30,7 +30,6 @@ class Navigation_Admin extends GWF_Method
 		# Delete a Navigation?
 		if ('delete' === ($action = Common::getGet('action')))
 		{
-
 			if ($nid <= 0 || false === $this->onDelete($nid))
 			{
 				# couldnt delete the navi! does it exists?
@@ -87,5 +86,4 @@ class Navigation_Admin extends GWF_Method
 
 		return $this->module->template($this->_tpl, $tVars);
 	}
-
 }

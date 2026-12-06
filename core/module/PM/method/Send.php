@@ -30,7 +30,6 @@ final class PM_Send extends GWF_Method
 			return $error;
 		}
 
-
 		if (false !== (Common::getPost('preview'))) {
 			return $this->preview();
 		}
@@ -104,7 +103,6 @@ final class PM_Send extends GWF_Method
 			return GWF_HTML::error('PM', $error);
 		}
 
-
 		if ($this->rec === false)
 		{
 			$pmid = max(Common::getGetInt('reply'), Common::getGetInt('quote'));
@@ -156,7 +154,6 @@ final class PM_Send extends GWF_Method
 		}
 		return $this->templateSend();
 	}
-
 
 	private function reply($pmid)
 	{
@@ -216,7 +213,7 @@ final class PM_Send extends GWF_Method
 	}
 
 	private function getSEOTitle()
-	{ 
+	{
 		if ($this->pm === false)
 		{
 			return $this->module->lang('ft_create', array( $this->rec->display('user_name')));
@@ -224,7 +221,6 @@ final class PM_Send extends GWF_Method
 		else
 		{
 			return $this->module->lang('ft_reply', array( $this->rec->display('user_name')));
-
 		}
 	}
 

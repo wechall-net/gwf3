@@ -86,7 +86,6 @@ abstract class SR_NPC extends SR_NPCBase
 		}
 	}
 
-
 	###############
 	### AI Heal ###
 	###############

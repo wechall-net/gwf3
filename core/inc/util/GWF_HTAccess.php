@@ -99,7 +99,6 @@ final class GWF_HTAccess
 		return self::protectB($dir, $content);
 	}
 
-
 	/**
 	 * Deny access to a directory via .htaccess and a fake 404 response.
 	 * @param string $dir

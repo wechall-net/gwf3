@@ -108,7 +108,6 @@ final class WC_ChallSolved extends GDO
 		return $row->isSolved();
 	}
 
-
 	###################
 	### Convenience ###
 	###################

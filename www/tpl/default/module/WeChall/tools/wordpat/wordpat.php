@@ -38,27 +38,22 @@ function wordpat($pattern)
 }
 
 function wordpatDigitToDec($digit) {
-
 	if ($digit == 0) {
 		return (int)(10 + ord($digit) - ord('A'));
 	}
 
 	return (int)$digit;
-
 }
 
 function wordpatDecToDigit($decimal) {
-
 	if ($decimal < 10) {
 		return $decimal + '0';
 	}
 
 	return chr(ord('A') + $decimal - 10);
-
 }
 
 function wordpatValidatePattern($pattern) {
-
 	if ($pattern == "") {
 		return false;
 	}
@@ -75,7 +70,6 @@ function wordpatValidatePattern($pattern) {
 	$len = strlen($pattern);
 
 	for ($i = 0; $i < $len; $i++) {
-
 		$val = wordpatDigitToDec($pattern[$i]);
 
 		if ($val > ($i + 1)) {
@@ -85,7 +79,6 @@ function wordpatValidatePattern($pattern) {
 		if ($val > $highest) {
 			$highest = $val;
 		}
-
 	}
 
 	if ($pattern == "" || $len < $highest) {
@@ -93,22 +86,18 @@ function wordpatValidatePattern($pattern) {
 	}
 
 	for ($i = 1; $i < $highest; $i++) {
-
 		$char1 = wordpatDecToDigit($i);
 		$char2 = wordpatDecToDigit($i+1);
 
 		if (strpos($pattern, "$char2") < strpos($pattern, "$char1")) {
 			return htmlDisplayError("Wrong order. try 123 instead of 321");
 		}
-
 	}
 
 	return $pattern;
-
 }
 
 function wordpatMatch($pattern) {
-
 	$len = strlen($pattern);
 
 	$country = (int) Common::getPost("country", 2);
@@ -134,7 +123,6 @@ function wordpatMatch($pattern) {
 	$results = array();
 
 	while (false !== ($line = fgets($file))) {
-
 		$line = trim($line);
 
 		if ($line == $match) {
@@ -146,22 +134,18 @@ function wordpatMatch($pattern) {
 		elseif ($foundit) {
 			$results[] = $line;
 		}
-
 	}
 
 	return $results;
-
 }
 
 function wordpatComputePattern($string) {
-
 	$pattern = "";
 	$key = "";
 
 	$len = strlen($string);
 
 	for ($i = 0; $i < $len; $i++) {
-
 		$current = strpos($key, $string[$i]);
 
 		if ($current === false) {
@@ -173,11 +157,9 @@ function wordpatComputePattern($string) {
 		}
 
 		$pattern .= wordpatDecToDigit($current);
-
 	}
 
 	return $pattern;
-
 }
 
 function wordpat_getLangSelect()

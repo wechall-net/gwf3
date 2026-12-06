@@ -59,5 +59,4 @@ final class GWF_Webspider extends GDO
 //		}
 //		return $row->getVar('wesp_uid');
 	}
-
 }

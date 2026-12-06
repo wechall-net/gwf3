@@ -20,7 +20,6 @@ final class WC_HistoryUser2 extends GDO implements GWF_RSSItem
 	public function getRSSGUID() { return $this->getRSSLink(); }
 	public function getRSSPubDate() { return GWF_Time::getDate(14, $this->getVar('userhist_date')); }
 
-
 	###########
 	### GDO ###
 	###########
@@ -47,7 +46,6 @@ final class WC_HistoryUser2 extends GDO implements GWF_RSSItem
 			# v4.2
 			'userhist_onsiterank' => array(GDO::UINT, 0),
 			'userhist_options' => array(GDO::UINT, 0),
-
 		);
 	}
 	public function getUser() { return $this->getVar('userhist_uid'); }
@@ -95,7 +93,6 @@ final class WC_HistoryUser2 extends GDO implements GWF_RSSItem
 
 			'userhist_onsiterank' => $onsiterank,
 			'userhist_options' => $options,
-
 		));
 
 		if (WECHALL_DEBUG_SCORING)

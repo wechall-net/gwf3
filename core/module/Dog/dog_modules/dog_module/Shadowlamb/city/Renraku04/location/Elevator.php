@@ -33,6 +33,5 @@ final class Renraku04_Elevator extends Renraku_Elevator
 			}
 		}
 	}
-
 }
 ?>

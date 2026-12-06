@@ -165,7 +165,6 @@ final class Language_Checker extends GWF_Method
 			{
 				$this->onCheckFile($fullisopath);
 			}
-
 		}
 	}
 
@@ -234,7 +233,7 @@ final class Language_Checker extends GWF_Method
 			if(false !== $lang1 && !empty($lang1))
 			{
 				$this->MissingFile['tr'][] = $path2;
-				$this->missing['tr']++;				
+				$this->missing['tr']++;
 			}
 			$lang2 = false;
 		}

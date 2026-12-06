@@ -113,7 +113,6 @@ class WC_Site extends WC_SiteBase
 // 			'site_wargroup' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
 
 			'description' => array(GDO::JOIN, NULL, array('WC_SiteDescr', 'site_id', 'site_desc_sid')),
-
 		);
 	}
 
@@ -199,7 +198,6 @@ class WC_Site extends WC_SiteBase
 			} else {
 				$back .= ', '.sprintf('<a href="%s">%s</a>', GWF_HTML::display($href), $tag);
 			}
-
 		}
 		return substr($back, 2);
 	}
@@ -472,7 +470,7 @@ class WC_Site extends WC_SiteBase
 
 	public function displayAvg()
 	{
-		return sprintf('<b>%.02f%%</b>', $this->getVar('site_avg')*100);		
+		return sprintf('<b>%.02f%%</b>', $this->getVar('site_avg')*100);
 	}
 
 	public function displayDif()
@@ -487,7 +485,7 @@ class WC_Site extends WC_SiteBase
 
 	public function isSiteAdmin(GWF_User $user)
 	{
-		return WC_SiteAdmin::isSiteAdmin($user->getVar('user_id'), $this->getID()); 
+		return WC_SiteAdmin::isSiteAdmin($user->getVar('user_id'), $this->getID());
 	}
 
 	public function getEditButton(Module_WeChall $module, $user)
@@ -512,7 +510,6 @@ class WC_Site extends WC_SiteBase
 		}
 		return $back === '' ? $back : substr($back, 2);
 	}
-
 
 	public function hasLogo()
 	{
@@ -672,7 +669,7 @@ class WC_Site extends WC_SiteBase
 			$back = GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 		else {
-			return true; 
+			return true;
 		}
 		return false;
 	}
@@ -1440,7 +1437,6 @@ class WC_Site extends WC_SiteBase
 				$site->recalcSite();
 			}
 		}
-
 	}
 
 	public function isUserLinked($userid)
@@ -1492,5 +1488,4 @@ class WC_Site extends WC_SiteBase
 // 		$this->saveVar('site_war_ip', $ip);
 // 		return $ip;
 // 	}
-
 }

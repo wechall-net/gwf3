@@ -14,6 +14,5 @@ final class Item_IronPipe extends SR_MeleeWeapon
 			'max_dmg' => 7.0
 		);
 	}
-
 }
 ?>

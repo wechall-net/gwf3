@@ -72,7 +72,6 @@ final class Seattle_DBarkeeper extends SR_TalkingNPC
 				}
 // 				break;
 
-
 			case 'no':
 				$player->unsetTemp(self::TEMP_WORD);
 				return $this->rply('no');

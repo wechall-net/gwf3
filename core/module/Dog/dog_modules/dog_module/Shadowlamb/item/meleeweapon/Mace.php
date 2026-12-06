@@ -14,6 +14,5 @@ final class Item_Mace extends SR_MeleeWeapon
 			'max_dmg' => 10.0,
 		);
 	}
-
 }
 ?>

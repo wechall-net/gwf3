@@ -257,7 +257,6 @@ final class TGC_Player extends GDO
 		return sprintf('%s%d', $g, $sum);
 	}
 
-
 	##############
 	### Rehash ###
 	##############
@@ -326,5 +325,4 @@ final class TGC_Player extends GDO
 			$this->onLevelChanged($skill, $mid);
 		}
 	}
-
 }

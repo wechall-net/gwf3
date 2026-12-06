@@ -65,8 +65,6 @@ final class GWF_Bootstrap
 //	}
 }
 
-
-
 ###
 ### PHPv5.1 compatibility.
 ###

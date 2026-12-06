@@ -42,7 +42,7 @@ final class WC_RegAt extends GDO
 
 		 	# v5.0
 		 	'site' => array(GDO::JOIN, NULL, array('WC_Site', 'regat_sid', 'site_id')), 
-			'user' => array(GDO::JOIN, NULL, array('GWF_User', 'regat_uid', 'user_id')), 
+			'user' => array(GDO::JOIN, NULL, array('GWF_User', 'regat_uid', 'user_id')),
 		);
 	}
 
@@ -151,7 +151,6 @@ final class WC_RegAt extends GDO
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-
 	}
 	/**
 	 * Recalculate all scores for one site.
@@ -243,7 +242,6 @@ final class WC_RegAt extends GDO
 		}
 		return $table->countRows("(regat_options&4=0) AND (regat_sid=$siteid ) AND ( (regat_solved>$myscore) OR (regat_solved=$myscore AND regat_uid<$userid) )") + 1;
 	}
-
 
 	/**
 	 * Calcs the shared country rank. Multiple users can share one rank in theory. Return -1 on no country.
@@ -365,7 +363,6 @@ final class WC_RegAt extends GDO
 		$siteid = $site->getID();
 		return self::table(__CLASS__)->update("regat_tagbits=$bits", "regat_sid=$siteid");
 	}
-
 
 	###################
 	### Get By Rank ###

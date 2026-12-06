@@ -26,12 +26,10 @@ final class Slaytags_Staff extends GWF_Method
 
 	private function formRenameTag()
 	{
-
 	}	
 
 	private function formAcceptTag()
 	{
-
 	}	
 
 	private function templateStaff()
@@ -43,6 +41,5 @@ final class Slaytags_Staff extends GWF_Method
 		);
 		return $this->module->template('staff.tpl', $tVars);
 	}
-
 }
 ?>

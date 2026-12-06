@@ -79,8 +79,6 @@ final class Shadowcmd_gmx extends Shadowcmd
 		}
 // 		$p2->setVar('sr4pl_uid', $u1);
 
-
-
 		# Exchange shops (thx tehron)
 		if (false === GDO::table('SR_BazarShop')->update("sr4bs_pname='__GMX_TEMP__'", "sr4bs_pname='$eoldname'"))
 		{
@@ -107,7 +105,6 @@ final class Shadowcmd_gmx extends Shadowcmd
 		{
 			$player->message('Cannot move bazar items 3!');
 		}
-
 
 		$player->message(sprintf('Switched players!'));
 		return true;

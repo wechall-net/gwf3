@@ -15,7 +15,7 @@ final class WeChall_API_User extends GWF_Method
 		}
 
 		if (false === ($user = GWF_User::getByName($username))) {
-			die(GWF_HTML::lang('ERR_UNKNOWN_USER'));			
+			die(GWF_HTML::lang('ERR_UNKNOWN_USER'));
 		}
 
 		die($this->showUser($user, Common::getGet('apikey')));
@@ -108,7 +108,6 @@ final class WeChall_API_User extends GWF_Method
 			$back .= 'ZIPCode:'.$v.PHP_EOL;
 		}
 
-
 		if ($p->isContactHiddenLevel(0)) {
 			return $back;
 		}
@@ -119,7 +118,6 @@ final class WeChall_API_User extends GWF_Method
 				$back .= 'EMail:'.$v.PHP_EOL;
 			}
 		}
-
 
 		if ('' !== ($v = $p->getVar('prof_tel'))) {
 			$back .= 'Tel:'.$v.PHP_EOL;
@@ -161,6 +159,5 @@ final class WeChall_API_User extends GWF_Method
 		$back .= 'NewPMs:'.$upc.PHP_EOL;
 		return $back;
 	}
-
 }
 ?>

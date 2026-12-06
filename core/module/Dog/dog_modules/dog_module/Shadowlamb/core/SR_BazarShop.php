@@ -90,6 +90,5 @@ final class SR_BazarShop extends GDO
 		$count = self::table(__CLASS__)->selectVar('COUNT(*)');
 		return $count < 1 ? '0' : $count;
 	}
-
 }
 ?>

@@ -15,6 +15,5 @@ final class Item_Uwagi extends SR_Armor
 			'farm' => 0.7,
 		);
 	}
-
 }
 ?>

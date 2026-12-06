@@ -46,7 +46,6 @@ echo GWF_Button::wrapStart();
 printf('<input type="submit" name="delete" value="%s" />', $tLang->lang('btn_rem_whitelist'));
 echo GWF_Button::wrapEnd();
 
-
 echo GWF_Form::end();
 
 echo $tVars['page_menu'];

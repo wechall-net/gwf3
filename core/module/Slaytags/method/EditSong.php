@@ -28,7 +28,6 @@ final class Slaytags_EditSong extends GWF_Method
 	public function validate_bpm(Module_Slaytags $m, $arg) { return GWF_Validator::validateInt($m, 'bpm', $arg, 0, 255); }
 	public function validate_key(Module_Slaytags $m, $arg) { return Slay_Key::validate('key', $arg, true); }
 
-
 	private function templateEdit(Slay_Song $song)
 	{
 		$form = $this->formEdit($song);

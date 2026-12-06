@@ -22,6 +22,5 @@ final class Item_AresLightFire extends SR_Pistol
 			'max_dmg' => 8,
 		);
 	}
-
 }
 ?>

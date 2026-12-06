@@ -38,6 +38,5 @@ final class TrollCellar_CaveTroll extends SR_NPC
 		}
 		return array();
 	}
-
 }
 ?>

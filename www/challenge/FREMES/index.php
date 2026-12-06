@@ -35,7 +35,6 @@ if (false !== ($answer = Common::getPostString('answer', false)))
 	}
 }
 
-
 echo GWF_Box::box($chall->lang('info', array(128, 'fremes.php')), $chall->lang('title'));
 
 echo formSolutionbox($chall);

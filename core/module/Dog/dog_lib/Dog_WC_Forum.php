@@ -158,7 +158,6 @@ function dog_wc_forum($key, $name, $url, $channels=array(), $limit=5, $onlygids=
 			}
 		}
 
-
 		$changed = true;
 	}
 
@@ -168,7 +167,6 @@ function dog_wc_forum($key, $name, $url, $channels=array(), $limit=5, $onlygids=
 		GWF_Settings::setSetting('DOG_FORUM_DATE_'.$key, $lastdate);
 		GWF_Settings::setSetting('DOG_FORUM_LAST_'.$key, $new_known);
 	}
-
 }
 
 if (!function_exists('unescape_csv_like')) {

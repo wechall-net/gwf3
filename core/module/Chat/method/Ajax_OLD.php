@@ -60,7 +60,6 @@ final class Chat_Ajax_OLD extends GWF_Method
 		}
 	}
 
-
 	/**
 	 * @param $message message
 	 * @param $privmsg boolean
@@ -125,7 +124,6 @@ final class Chat_Ajax_OLD extends GWF_Method
 		}
 	}
 
-
 	private function streamMessageJoin($c, array $array)
 	{
 		foreach ($array as $online)
@@ -146,7 +144,6 @@ final class Chat_Ajax_OLD extends GWF_Method
 			time(),
 			time(),
 		);
-
 
 		$i = 0;
 		while($i < 10)

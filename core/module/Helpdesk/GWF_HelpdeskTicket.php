@@ -53,7 +53,7 @@ final class GWF_HelpdeskTicket extends GDO
 		if ($user->isStaff() || $user->isAdmin()) {
 			return true;
 		}
-		return false; 
+		return false;
 	}
 
 	/**

@@ -69,6 +69,5 @@ final class WeChall_SiteHistory extends GWF_Method
 
 		return $this->module->error('err_site').'3';
 	}
-
 }
 ?>

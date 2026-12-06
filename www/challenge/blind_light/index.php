@@ -43,7 +43,6 @@ elseif (isset($_POST['mybutton']))
 	{
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_wrong', array($attempt)));
 	}
-
 }
 elseif (isset($_POST['inject']))
 {

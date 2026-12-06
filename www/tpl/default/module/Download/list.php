@@ -17,7 +17,6 @@ $headers = array(
 
 echo $tVars['page_menu'];
 
-
 echo GWF_Table::start();
 echo GWF_Table::displayHeaders1($headers, $tVars['sort_url']);
 foreach ($tVars['downloads'] as $dl)

@@ -56,7 +56,6 @@ final class WC_SiteFavorites extends GDO
 //		return self::table('WC_Site')->select("(IF((SELECT 1 FROM $favs WHERE sitefav_sid=site_id AND sitefav_uid=$userid), 0, 1))", 'site_name ASC');
 		return self::table('WC_Site')->selectObjects('*', "(IF((SELECT 1 FROM {$favs} WHERE sitefav_sid=site_id AND sitefav_uid={$userid}), 0, 1))", 'site_name ASC');
 	}
-
 }
 
 ?>

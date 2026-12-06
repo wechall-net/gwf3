@@ -16,6 +16,5 @@ final class Item_KevlarVest extends SR_Armor
 			'farm' => 2.2,
 		);
 	}
-
 }
 ?>

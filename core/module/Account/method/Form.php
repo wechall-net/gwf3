@@ -113,7 +113,6 @@ final class Account_Form extends GWF_Method
 			$data['allow_email'] = array(GWF_Form::CHECKBOX, $user->isOptionEnabled(GWF_User::ALLOW_EMAIL), $this->module->lang('th_allow_email'));
 		}
 
-
 		if ($this->module->cfgShowAdult())
 		{
 			if (GWF_Time::getAge($user->getVar('user_birthdate')) >= $this->module->cfgAdultAge()) {
@@ -172,7 +171,6 @@ final class Account_Form extends GWF_Method
 			Common::unlink($file['tmp_name']);
 		}
 
-
 		# Flags
 		if ($this->module->cfgShowAdult() && GWF_Time::getAge($user->getVar('user_birthdate')) > $this->module->cfgAdultAge()) {
 			$back .= $this->changeFlag($user, 'adult', GWF_USER::WANTS_ADULT);
@@ -197,7 +195,6 @@ final class Account_Form extends GWF_Method
 		$back .= $this->changeFlag($user, 'alert_ips', GWF_USER::ALERT_IPS);
 		$back .= $this->changeFlag($user, 'alert_isps', GWF_USER::ALERT_ISPS);
 
-
 		# Email Format
 		$newfmt = (int) $_POST['email_fmt'];
 		$oldfmt = $user->isOptionEnabled(GWF_User::EMAIL_TEXT) ? GWF_User::EMAIL_TEXT : 0;
@@ -213,7 +210,6 @@ final class Account_Form extends GWF_Method
 			require_once 'ChangeEmail.php';
 			$back .= Account_ChangeEmail::changeEmail($this->module, $user, $newmail);
 		}
-
 
 		# Change Demo
 		$demo_changed = false;
@@ -329,7 +325,7 @@ final class Account_Form extends GWF_Method
 			return $this->module->lang('err_email_taken');
 		}
 
-		return false;		
+		return false;
 	}
 
 	public function validate_countryid(Module_Account $module, $arg)

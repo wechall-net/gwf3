@@ -12,7 +12,6 @@ if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 $chall->showHeader();
 $sid = GWF_Session::getSessSID();
 
-
 if ($sid == 0) {
 	echo GWF_HTML::error($chall->getTitle(), $chall->lang('err_sessid'));
 }
@@ -30,7 +29,6 @@ if (isset($_POST['answer'])) {
 		}
 	}
 }
-
 
 $do_highlight = Common::getGetString('highlight') === 'christmas';
 $qr_details = getQrDetails($chall);
@@ -78,6 +76,5 @@ function getQrDetails(WC_Challenge $chall)
 	}
 	return [$locker, $row, $raw_time];
 }
-
 
 ?>
