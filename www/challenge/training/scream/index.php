@@ -7,7 +7,7 @@ require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
 require(GWF_CORE_PATH.'module/WeChall/WC_CryptoChall.php');
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {
-    $chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/training/scream/index.php', false);
+	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/training/scream/index.php', false);
 }
 
 $chall->showHeader();
@@ -22,21 +22,21 @@ $ct = encrypt($ct, $secret['alphabet']);
 
 if (isset($_POST['answer']))
 {
-    if (false !== ($error = $chall->isAnswerBlocked($user)))
-    {
-        echo $error;
-    }
-    else
-    {
-        if (strtolower((string)$_POST['answer']) === strtolower($solution))
-        {
-            $chall->onChallengeSolved();
-        }
-        else
-        {
-            echo GWF_HTML::error('Scream!', $chall->lang('err_wrong'));
-        }
-    }
+	if (false !== ($error = $chall->isAnswerBlocked($user)))
+	{
+		echo $error;
+	}
+	else
+	{
+		if (strtolower((string)$_POST['answer']) === strtolower($solution))
+		{
+			$chall->onChallengeSolved();
+		}
+		else
+		{
+			echo GWF_HTML::error('Scream!', $chall->lang('err_wrong'));
+		}
+	}
 }
 
 $info = $chall->lang('info', array($name, $ct));

@@ -1,7 +1,7 @@
 <?php
 $lang = array(
-    'title' => 'No DNS',
-    'info' => '
+	'title' => 'No DNS',
+	'info' => '
 Hello Hacker,<br/>
 <br/>
 In this little training challenge you have to request <a href="%s">%1$s</a>.<br/>

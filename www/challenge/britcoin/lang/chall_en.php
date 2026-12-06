@@ -24,6 +24,6 @@ $lang = array(
 		'Good luck!<br/>'.PHP_EOL.
 		'gizmore',
 	# @translators: Feel free to replace this fake json with greetings to your friends and other players.
-    # @translators: IMPORTANT is to keep the %s data somewhere (sessid)
+	# @translators: IMPORTANT is to keep the %s data somewhere (sessid)
 	'payload' => '{"initial_trust":null,"transactions":[{"from":null,"to":"%s","amt":1,"note":"Mining success"}, {"from":null,"to":"livinskull","amt":1},{"from":null,"to":"sabretooth","amt":1},{"from":"livinskull","to":"sabretooth","amt":0.000000001,"note":"Fraction check"}]}',
 );

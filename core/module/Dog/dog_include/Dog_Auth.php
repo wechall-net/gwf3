@@ -3,10 +3,10 @@ final class Dog_Auth
 {
 	public static function connect(Dog_Server $server)
 	{
-	    if ($server->isDiscord())
-	    {
-	        return true;
-	    }
+		if ($server->isDiscord())
+		{
+			return true;
+		}
 
 		if (false === ($nick = self::getNickData($server)))
 		{
@@ -39,16 +39,16 @@ final class Dog_Auth
 
 	private static function sendNick(Dog_IRC $conn, Dog_Server $server, Dog_Nick $nick)
 	{
-	    $pass = $nick->getPass();
+		$pass = $nick->getPass();
 
-	    if ($server->isTwitch())
-	    {
-	        $conn->send('PASS '.$pass);
-	        $conn->send("NICK {$nick->getName()}");
-	        $conn->send("CAP REQ :twitch.tv/commands");
+		if ($server->isTwitch())
+		{
+			$conn->send('PASS '.$pass);
+			$conn->send("NICK {$nick->getName()}");
+			$conn->send("CAP REQ :twitch.tv/commands");
 // 	        $conn->send("CAP REQ :twitch.tv/tags");
-	        return true;
-	    }
+			return true;
+		}
 
 		if (!$conn->send("NICK {$nick->getName()}"))
 		{

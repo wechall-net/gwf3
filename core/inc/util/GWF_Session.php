@@ -34,7 +34,7 @@ final class GWF_Session extends GDO
 		);
 	}
 
- 	public function isOnline() { return $this->getVar('sess_time') > (time() - GWF_ONLINE_TIMEOUT); }
+	public function isOnline() { return $this->getVar('sess_time') > (time() - GWF_ONLINE_TIMEOUT); }
 
 	public static function gdoDefine($flags=0) { return array(GDO::TOKEN|$flags, GDO::NOT_NULL, self::SESS_ENTROPY); }
 
@@ -238,7 +238,7 @@ final class GWF_Session extends GDO
 
 	public static function getDomain()
 	{
-	    return GWF_DOMAIN;
+		return GWF_DOMAIN;
 // 		if (isset($_SERVER['HTTP_HOST']))
 // 		{
 // 			return (strpos($_SERVER['HTTP_HOST'], GWF_DOMAIN) === false) ? $_SERVER['HTTP_HOST'] : '.'.GWF_DOMAIN;

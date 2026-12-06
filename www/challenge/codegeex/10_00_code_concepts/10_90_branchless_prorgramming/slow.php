@@ -21,12 +21,12 @@ function traditionalLoop(int $n)
 	# MOV ECX, EAX
 	for ($i = $n; $i!=0; $i--)
 	{
-	    # LOOP:
+		# LOOP:
 		# JZ ECX + 16  # (20 00 0C)
 
-	    # ADD:
+		# ADD:
 		$sum += $i; # ADD EDX, ECX (04)
-		            # DEC ECX
+					# DEC ECX
 		# Jumper:   # JMP LOOP: # (7f f8)
 	}
 
@@ -38,14 +38,14 @@ function traditionalLoop(int $n)
 }
 
 echo traditionalLoop(0x80_00_00_00); # X: 5s
-                                     # G: 9s
+									 # G: 9s
 
 function traditionalMemcmp(string $a, string $b)
 {
 #    return $a === $b; # memcmp(a, b) == 0;
 
-    # func in C:
-    $len = strlen($a);
+	# func in C:
+	$len = strlen($a);
 	for ($i = 0; $i < $len; $i++) # 2 if
 	{
 		if ($a[$i] != $b[$i]) # 1 if

@@ -718,7 +718,7 @@ final class WC_HTML
 		{
 			return
 				'<li><a href="'.GWF_WEB_ROOT.'logout">'.$module->lang('menu_logout').'</a></li>'.
-			 	'<li><a class="profile_logout" href="/profile/'.$user->urlencode('user_name').'">['.$user->displayUsername().']</a></li>';
+				'<li><a class="profile_logout" href="/profile/'.$user->urlencode('user_name').'">['.$user->displayUsername().']</a></li>';
 		}
 		else
 		{

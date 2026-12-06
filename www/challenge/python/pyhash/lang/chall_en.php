@@ -1,7 +1,7 @@
 <?php
 $lang = array(
-    'title' => 'PyHash',
-    'info' => '
+	'title' => 'PyHash',
+	'info' => '
     Hello %s,<br/>
     <br/>
     I am learning python and read the docs a bit.<br/>
@@ -16,5 +16,5 @@ $lang = array(
     Good luck!<br/>
     - gizmore',
 
-    'err_too_easy' => 'You are probably on a good track, but I am looking for a bigger number.'
+	'err_too_easy' => 'You are probably on a good track, but I am looking for a bigger number.'
 );

@@ -8,5 +8,5 @@ In this challenge you will find a little form, but where does it sends it\'s dat
 <br/>
 Good Luck!<br/>
  - gizmore',
-    'err_wrong' => 'Your coworker was right!',
+	'err_wrong' => 'Your coworker was right!',
 );

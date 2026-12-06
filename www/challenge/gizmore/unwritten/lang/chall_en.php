@@ -1,5 +1,5 @@
 <?php
 $lang = array(
-    'title' => 'Unwritten',
-    'info' => '<!-- Nothing here, move along -->%s',
+	'title' => 'Unwritten',
+	'info' => '<!-- Nothing here, move along -->%s',
 );

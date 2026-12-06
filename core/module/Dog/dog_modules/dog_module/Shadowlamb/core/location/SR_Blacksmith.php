@@ -407,8 +407,8 @@ abstract class SR_Blacksmith extends SR_Store
 
 		$player->msg('5212');
 // 		$player->message('The smith takes your items and goes to work...');
- 		$player->removeItem($rune);
- 		$rune->delete();
+		$player->removeItem($rune);
+		$rune->delete();
 
 		if (Shadowfunc::dicePercent($fail))
 		{

@@ -422,7 +422,7 @@ final class Shadowhelp
 							'secondhand_sell' => 'Location command. Usage: #(se)ll <inv_id|item_name>. In second hand stores you can only sell equipment, but modified items get slightly better prices here.',
 							'steal' => 'Location command. Usage: #(st)eal [<view_id>]. In some shops you can steal items with this command. Beware, you can get caught and get bad_karma.',
 							'view' => 'Location command. Usage: #(v)iew [<pattern>] [<page>]. In shops and alike you can use view to list or search items stored there.',
- 							'viewi' => 'Location command: Usage: #(v)iew(i) <view_id>. In shop and alike you can use viewi to examine items stored there.',
+							'viewi' => 'Location command: Usage: #(v)iew(i) <view_id>. In shop and alike you can use viewi to examine items stored there.',
 						),
 
 						'alchemist_cmds' => 'Alchemist commands',
@@ -873,16 +873,16 @@ final class Shadowhelp
 				continue;
 			}
 			$loc_name = $location->getName();
- 			if (($location instanceof SR_Entrance) && ($location->getExitLocation() !== false))
- 			{
- 				$exit_loc = $location->getExitCity();
- 				$back[$exit_loc] = sprintf('%s: %s', $loc_name, $location->getFoundText($player));
- 				$back[] = self::getLocationTreeB($exit_loc);
- 			}
- 			else
- 			{
- 				$back[$loc_name] = sprintf('%s: %s', $loc_name, $location->getFoundText($player));
- 			}
+			if (($location instanceof SR_Entrance) && ($location->getExitLocation() !== false))
+			{
+				$exit_loc = $location->getExitCity();
+				$back[$exit_loc] = sprintf('%s: %s', $loc_name, $location->getFoundText($player));
+				$back[] = self::getLocationTreeB($exit_loc);
+			}
+			else
+			{
+				$back[$loc_name] = sprintf('%s: %s', $loc_name, $location->getFoundText($player));
+			}
 		}
 		return $back;
 	}

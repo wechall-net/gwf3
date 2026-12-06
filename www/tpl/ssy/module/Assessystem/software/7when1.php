@@ -17,36 +17,36 @@
 
 <table>
   <tr>
-    <th>Rezeptname</th>
-    <th>Sparte</th>
-    <th>Hergestellte Stückzahl</th>
-    <th>Brutto Preis</th>
-    <th>Netto Preis</th>
-    <th>EK Netto</th>
+	<th>Rezeptname</th>
+	<th>Sparte</th>
+	<th>Hergestellte Stückzahl</th>
+	<th>Brutto Preis</th>
+	<th>Netto Preis</th>
+	<th>EK Netto</th>
   </tr>
   <tr>
-    <td></td>
-    <td></td>
-    <td>3522</td>
-    <td></td>
-    <td></td>
-    <td></td>
+	<td></td>
+	<td></td>
+	<td>3522</td>
+	<td></td>
+	<td></td>
+	<td></td>
   </tr>
   <tr>
-    <td>Durchschnittswerte</td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td>5,29 €</td>
-    <td>1,23 €</td>
+	<td>Durchschnittswerte</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td>5,29 €</td>
+	<td>1,23 €</td>
   </tr>
   <tr>
-    <td>Gewichtete Werte</td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td>0,00 €</td>
-    <td>0,00 €</td>
+	<td>Gewichtete Werte</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td>0,00 €</td>
+	<td>0,00 €</td>
   </tr>
    -->
 <?php
@@ -85,32 +85,32 @@ foreach ($data as $line)
 <!-- TABLE 2 -->
 <table>
   <tr>
-    <th>Rezeptname</th>
-    <th>Warenverbrauch in Euro</th>
-    <th>RG %</th>
-    <th colspan="2">ERLÖSE</th>
-    <th colspan="2">Deckungsbeitrag</th>
+	<th>Rezeptname</th>
+	<th>Warenverbrauch in Euro</th>
+	<th>RG %</th>
+	<th colspan="2">ERLÖSE</th>
+	<th colspan="2">Deckungsbeitrag</th>
   </tr>
   <tr>
-    <th></th>
-    <th></th>
-    <th></th>
-    <th>Brutto Gesamt</th>
-    <th>Netto Gesamt</th>
-    <th>Betrag</th>
-    <th>Prozent</th>
+	<th></th>
+	<th></th>
+	<th></th>
+	<th>Brutto Gesamt</th>
+	<th>Netto Gesamt</th>
+	<th>Betrag</th>
+	<th>Prozent</th>
   </tr>
   <tr>
-    <th>Durchschnittswerte</th>						
+	<th>Durchschnittswerte</th>						
   </tr>
   <tr>
-    <td>Gewichtete Werte</td>
-    <td>22.785,42 €</td>
-    <td>317,25%</td>
-    <td>104.247,60 €</td>
-    <td>95.071,42 €</td>
-    <td>22.286,00 €</td>
-    <td>23,44%</td>
+	<td>Gewichtete Werte</td>
+	<td>22.785,42 €</td>
+	<td>317,25%</td>
+	<td>104.247,60 €</td>
+	<td>95.071,42 €</td>
+	<td>22.286,00 €</td>
+	<td>23,44%</td>
   </tr>
   
 <?php
@@ -148,30 +148,30 @@ foreach ($data as $line)
 
 <table>
   <tr>
-    <th>Rezeptname</th>
-    <th colspan="3">Variable Kosten</th>
-    <th colspan="3">Fixe Kosten</th>
+	<th>Rezeptname</th>
+	<th colspan="3">Variable Kosten</th>
+	<th colspan="3">Fixe Kosten</th>
   </tr>
   <tr>
-    <th></th>
-    <th>Betrag</th>
-    <th>Prozent Kosten intern</th>
-    <th>Prozent Kosten extern</th>
-    <th>Betrag</th>
-    <th>Prozent Kosten intern</th>
-    <th>Prozent Kosten extern</th>
+	<th></th>
+	<th>Betrag</th>
+	<th>Prozent Kosten intern</th>
+	<th>Prozent Kosten extern</th>
+	<th>Betrag</th>
+	<th>Prozent Kosten intern</th>
+	<th>Prozent Kosten extern</th>
   </tr>
   <tr>
-  	<td>Durchschnittswerte</td>
+	<td>Durchschnittswerte</td>
   </tr>
   <tr>
-    <td>Gewichtete Werte</td>
-    <td>22.785,42 €</td>
-    <td>0,31 €</td>
-    <td>0,24 €</td>
-    <td>50.000,00 €</td>
-    <td>0,69 €</td>
-    <td>0,53 €</td>
+	<td>Gewichtete Werte</td>
+	<td>22.785,42 €</td>
+	<td>0,31 €</td>
+	<td>0,24 €</td>
+	<td>50.000,00 €</td>
+	<td>0,69 €</td>
+	<td>0,53 €</td>
   </tr>
 <?php
 $data = array(
@@ -208,26 +208,26 @@ foreach ($data as $line)
 
 <table>
   <tr>
-    <th>Rezeptname</th>
+	<th>Rezeptname</th>
   </tr>
   <tr>
-    <th></th>
-    <th>Kosten Gesamt</th>
-    <th></th>
-    <th>Handelsspanne</th>
-    <th>Kalkulationsfaktor</th>
-    <th>Kalkulationszuschlag</th>
+	<th></th>
+	<th>Kosten Gesamt</th>
+	<th></th>
+	<th>Handelsspanne</th>
+	<th>Kalkulationsfaktor</th>
+	<th>Kalkulationszuschlag</th>
   </tr>
   <tr>
-    <td>Durchschnittswerte</td>
+	<td>Durchschnittswerte</td>
   </tr>				
   <tr>
-    <td>Gewichtete Werte</td>
-    <td>72.785,42 €</td>
-    <td></td>
-    <td>23,44%</td>
-    <td>130,62%</td>
-    <td>30,62%</td>
+	<td>Gewichtete Werte</td>
+	<td>72.785,42 €</td>
+	<td></td>
+	<td>23,44%</td>
+	<td>130,62%</td>
+	<td>30,62%</td>
   </tr>
 <?php
 $data = array(

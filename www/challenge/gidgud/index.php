@@ -6,7 +6,7 @@ require_once('challenge/html_head.php');
 require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {
-    $chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 4, 'challenge/gidgud/index.php', false);
+	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 4, 'challenge/gidgud/index.php', false);
 }
 
 $chall->showHeader();
@@ -17,27 +17,27 @@ $url = 'https://gidgud.wechall.net?sessid=' . $sid . '&sessh=' . $hash;
 
 if ($sid == 0)
 {
-    echo GWF_HTML::error($chall->getTitle(), $chall->lang('err_sessid'));
+	echo GWF_HTML::error($chall->getTitle(), $chall->lang('err_sessid'));
 }
 
 if (isset($_POST['answer']))
 {
-    if (false !== ($error = $chall->isAnswerBlocked(GWF_User::getStaticOrGuest())))
-    {
-        echo $error;
-    }
-    else
-    {
-        $solution = md5($sid.$secret.$sid.$secret.$sid);
-        if (strtolower((string)$_POST['answer']) === strtolower($solution))
-        {
-            $chall->onChallengeSolved();
-        }
-        else
-        {
-            echo GWF_HTML::error('Gid Gud', $chall->lang('err_wrong'));
-        }
-    }
+	if (false !== ($error = $chall->isAnswerBlocked(GWF_User::getStaticOrGuest())))
+	{
+		echo $error;
+	}
+	else
+	{
+		$solution = md5($sid.$secret.$sid.$secret.$sid);
+		if (strtolower((string)$_POST['answer']) === strtolower($solution))
+		{
+			$chall->onChallengeSolved();
+		}
+		else
+		{
+			echo GWF_HTML::error('Gid Gud', $chall->lang('err_wrong'));
+		}
+	}
 }
 
 $user = GWF_User::getStaticOrGuest();

@@ -44,7 +44,7 @@ final class GWF_TimeConvert
 		$duration = trim($duration, '-');
 		$duration = str_replace(array_keys($replace), array_values($replace), $duration);
 		if (!preg_match('/^(?:(?:[0-9 ]+[sihdwmy])+)$/', $duration)) { return 0; }
- 		$duration = preg_replace('/[^sihdwmy0-9]/', '', $duration);
+		$duration = preg_replace('/[^sihdwmy0-9]/', '', $duration);
 		$duration = preg_replace('/([sihdwmy])/', '$1 ', $duration);
 		$duration = explode(' ', trim($duration));
 		$back = 0;

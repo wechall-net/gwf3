@@ -1,7 +1,7 @@
 <?php
 $lang = array(
-    'title' => 'IRC: Entenjagd',
-    'info' => '
+	'title' => 'IRC: Entenjagd',
+	'info' => '
 Hallo!<br/>
 <br/>
 <a href="%s">IRC</a> ist nicht tot.<br/>

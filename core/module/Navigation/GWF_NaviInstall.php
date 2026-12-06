@@ -181,7 +181,7 @@ class GWF_NaviInstall
 			//	'navis_id' => '0', # AUTO INCREMENT
 				'navis_name' => $modulename,
 				'navis_pid' => $pmid, # parent-id: PageMenu ID
- 			//	'navis_position' => $count, # currently not existent # TODO: get old value
+			//	'navis_position' => $count, # currently not existent # TODO: get old value
 			//	'navis_gid' => '', # create groupid for PageMenuNavigation?
 			//	'navis_count' => $count, # set later
 				'navis_options' => GWF_Navigations::ENABLED|GWF_Navigations::NONPBSITE,

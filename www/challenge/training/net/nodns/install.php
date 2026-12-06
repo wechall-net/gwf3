@@ -5,7 +5,7 @@ $title = 'Training: No DNS';
 html_head("Install: $title");
 if (!GWF_User::isAdminS())
 {
-    return htmlSendToLogin("Better be admin !");
+	return htmlSendToLogin("Better be admin !");
 }
 $score = 1;
 $url = "challenge/training/net/nodns/index.php";

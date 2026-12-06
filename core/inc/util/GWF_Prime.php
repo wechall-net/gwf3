@@ -126,7 +126,7 @@ final class GWF_Prime
 	# 98     BuddahOnTours
 	# 99     ThePriceMixers
 	# 100    Asstards
-    #   WANDERLAND!
+	#   WANDERLAND!
 	# !TEXAS…COWBOYS
 	# TheBoxers
 	# TheDarkTeachers

@@ -158,20 +158,20 @@ abstract class GWF_Method
 		return false;
 	}
 
-    public function setupOGImage()
-    {
-        if ($image = $this->getOGImage())
-        {
-            GWF_Website::addMeta(array('og:image', $image, 2));
-        }
-    }
+	public function setupOGImage()
+	{
+		if ($image = $this->getOGImage())
+		{
+			GWF_Website::addMeta(array('og:image', $image, 2));
+		}
+	}
 
-    public function getOGImage()
-    {
-        if (defined('GWF_OG_IMAGE'))
-        {
-            $path = constant('GWF_OG_IMAGE');
-            return sprintf('%s://%s%s%s', Common::getProtocol(), GWF_DOMAIN, GWF_WEB_ROOT_NO_LANG, $path);
-        }
-    }
+	public function getOGImage()
+	{
+		if (defined('GWF_OG_IMAGE'))
+		{
+			$path = constant('GWF_OG_IMAGE');
+			return sprintf('%s://%s%s%s', Common::getProtocol(), GWF_DOMAIN, GWF_WEB_ROOT_NO_LANG, $path);
+		}
+	}
 }

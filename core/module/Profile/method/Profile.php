@@ -36,7 +36,7 @@ final class Profile_Profile extends GWF_Method
 //        return parent::getOGImage();
 //    }
 
-    private function profile(GWF_User $user)
+	private function profile(GWF_User $user)
 	{
 		if (false === ($profile = GWF_Profile::getProfile($user->getID()))) {
 			return GWF_HTML::err('ERR_UNKNOWN_USER');

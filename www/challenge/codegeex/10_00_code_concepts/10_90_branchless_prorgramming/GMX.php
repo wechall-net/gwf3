@@ -11,17 +11,17 @@ namespace gizmore;
  */
 final class GMX
 {
-    /**
-     * This does not work :)
-     * @param int $a
-     * @param int $b
-     * @return int
-     */
-    public static function divThyself(int $a, int $b): int
-    {
-        $result = $a - $b;
-        return $result / $result; # only 1 or 0 ?
-    }
+	/**
+	 * This does not work :)
+	 * @param int $a
+	 * @param int $b
+	 * @return int
+	 */
+	public static function divThyself(int $a, int $b): int
+	{
+		$result = $a - $b;
+		return $result / $result; # only 1 or 0 ?
+	}
 
 	/**
 	 * PoC
@@ -32,8 +32,8 @@ final class GMX
 	public static function GMXCMPb8(int $a8, int $b8)
 	{
 		$jumptable = [
-		    'jmpToDiff',
-		    'jmpToSame',
+			'jmpToDiff',
+			'jmpToSame',
 		];
 		# MOV eax, result * 16 # only 1 or 0
 		# JMP eax

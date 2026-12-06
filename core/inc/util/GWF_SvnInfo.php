@@ -150,50 +150,50 @@ Repository
 		$request .= '<s:log-report xmlns:s="svn:">';
 		$request .= '<s:start-revision>' . $startRevision . '</s:start-revision>';
 		$request .= '<s:end-revision>' . $endRevision . '</s:end-revision>';
-  		$request .= '<s:path></s:path>';
+		$request .= '<s:path></s:path>';
 		$request .= '<s:discover-changed-paths>';
-  		$request .= '</s:discover-changed-paths>';
+		$request .= '</s:discover-changed-paths>';
 		$request .= '</s:log-report>';
 
-  		// Perform a REPORT-Request
-  		$this->_RequestType = 'REPORT';
-  		// Include the Request Body
-  		$this->_RequestData = $request;
+		// Perform a REPORT-Request
+		$this->_RequestType = 'REPORT';
+		// Include the Request Body
+		$this->_RequestData = $request;
 
-  		// Send Request and fetch the Result from the Server
-  		$body = $this->_startRequest();
+		// Send Request and fetch the Result from the Server
+		$body = $this->_startRequest();
 
 		//var_dump($body);
 
-  		// Get CDATA from the Log-Elements
-  		$versionNames 	= $this->getElementContents($body, 'D:version-name');
-  		$creatorNames 	= $this->getElementContents($body, 'D:creator-displayname');
-  		$dates	 		= $this->getElementContents($body, 'S:date');
-  		$comments		= $this->getElementContents($body, 'D:comment');
+		// Get CDATA from the Log-Elements
+		$versionNames 	= $this->getElementContents($body, 'D:version-name');
+		$creatorNames 	= $this->getElementContents($body, 'D:creator-displayname');
+		$dates	 		= $this->getElementContents($body, 'S:date');
+		$comments		= $this->getElementContents($body, 'D:comment');
 
 		if (!is_array($versionNames)) {
 			return false;
 		}
 
-  		// Combine the Data to one single Array
-  		$nrentries = count($versionNames);
-  		for ($i = 0; $i < $nrentries; $i++) {
-  			$creatorName = "";
-  			if (!empty($creatorNames[$i]))
-  				$creatorName = $creatorNames[$i];
-  			$comment = "";
-  			if (!empty($comments[$i]))
-  				$comment = $comments[$i];
-  			$logentries[] = array(
-  			'version-name' => $versionNames[$i],
-  			'creator-displayname' => $creatorName,
-  			'date' => $dates[$i],
-  			'comment' => $comment
-  			);
-  		}
+		// Combine the Data to one single Array
+		$nrentries = count($versionNames);
+		for ($i = 0; $i < $nrentries; $i++) {
+			$creatorName = "";
+			if (!empty($creatorNames[$i]))
+				$creatorName = $creatorNames[$i];
+			$comment = "";
+			if (!empty($comments[$i]))
+				$comment = $comments[$i];
+			$logentries[] = array(
+			'version-name' => $versionNames[$i],
+			'creator-displayname' => $creatorName,
+			'date' => $dates[$i],
+			'comment' => $comment
+			);
+		}
 
-  		// Return the Log
-  		return $logentries;
+		// Return the Log
+		return $logentries;
 	}
 
 	/**
@@ -204,17 +204,17 @@ Repository
 		// Form Request Body
 		// Information from http://svn.collab.net/repos/svn/trunk/notes/webdav-protocol
 		$request =  '';
-  		$request .= '<s:dated-rev-report xmlns:s="svn:" xmlns:d="DAV:">';
-  		$request .= '<d:creationdate>' . gmdate("Y-m-d\\TH:i:s.000000\\Z", $date) . '</d:creationdate>';
-  		$request .= '</s:dated-rev-report>';
+		$request .= '<s:dated-rev-report xmlns:s="svn:" xmlns:d="DAV:">';
+		$request .= '<d:creationdate>' . gmdate("Y-m-d\\TH:i:s.000000\\Z", $date) . '</d:creationdate>';
+		$request .= '</s:dated-rev-report>';
 
-  		// Perform a REPORT-Request
-  		$this->_RequestType = 'REPORT';
-  		// Include the Request Body
-  		$this->_RequestData = $request;
+		// Perform a REPORT-Request
+		$this->_RequestType = 'REPORT';
+		// Include the Request Body
+		$this->_RequestData = $request;
 
-  		// Send Request and fetch the Result from the Server
-  		$body = $this->_startRequest();
+		// Send Request and fetch the Result from the Server
+		$body = $this->_startRequest();
 
 		$datedRevision = $this->getElementContents($body, 'D:version-name');
 

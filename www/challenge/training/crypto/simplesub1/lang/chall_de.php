@@ -8,6 +8,6 @@ $lang = array(
 		'<br/>'.
 		'Viel Spass!',
 	# No accents or "umlauts"!
- 	'plaintext' => 'Beim allmaechtigen Gott. Du kannst das lesen! Ich bin beeindruckt. Sehr gut gemacht. Deine persoenliche Loesung lautet wie folgt: %1$s. Diese Aufgabe war doch nicht wirklich schwer, oder?',
+	'plaintext' => 'Beim allmaechtigen Gott. Du kannst das lesen! Ich bin beeindruckt. Sehr gut gemacht. Deine persoenliche Loesung lautet wie folgt: %1$s. Diese Aufgabe war doch nicht wirklich schwer, oder?',
 );
 ?>

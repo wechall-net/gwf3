@@ -76,7 +76,7 @@ final class GWF_HTTP
 		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);
 
 		# Timeout
-  		curl_setopt($ch, CURLOPT_TIMEOUT, self::$TIMEOUT);
+		curl_setopt($ch, CURLOPT_TIMEOUT, self::$TIMEOUT);
 		curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, self::$TIMEOUT_CONNECT);
 
 		/* don't download the page, just the header (much faster in this case) */
@@ -97,8 +97,8 @@ final class GWF_HTTP
 		$code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
 		curl_close($ch);
 
-  		# See if code indicates success
-  		return (($code>=200) && ($code<400)) || $code === 403 || $code === 401;
+		# See if code indicates success
+		return (($code>=200) && ($code<400)) || $code === 403 || $code === 401;
 	}
 
 	/**
@@ -136,16 +136,16 @@ final class GWF_HTTP
 
 		curl_setopt($ch, CURLOPT_USERAGENT, self::USERAGENT);
 
-  		curl_setopt($ch, CURLOPT_TIMEOUT, self::$TIMEOUT);
+		curl_setopt($ch, CURLOPT_TIMEOUT, self::$TIMEOUT);
 		curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, self::$TIMEOUT_CONNECT);
 
- 		curl_setopt($ch, CURLOPT_URL, $url);
+		curl_setopt($ch, CURLOPT_URL, $url);
 
 // 		$returnHeader = true;
- 		if (is_bool($returnHeader))
- 		{
- 			curl_setopt($ch, CURLOPT_HEADER, $returnHeader);
- 		}
+		if (is_bool($returnHeader))
+		{
+			curl_setopt($ch, CURLOPT_HEADER, $returnHeader);
+		}
 
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 
@@ -207,7 +207,7 @@ final class GWF_HTTP
 		curl_setopt($ch, CURLOPT_COOKIEFILE, "");
 
 		curl_setopt($ch, CURLOPT_URL, $url);
- 		curl_setopt($ch, CURLOPT_RETURNTRANSFER,1);
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER,1);
 		if($parts['scheme']=='https')
 		{
 			curl_setopt($ch, CURLOPT_SSL_VERIFYHOST,  0);

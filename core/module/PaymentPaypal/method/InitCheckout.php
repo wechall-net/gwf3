@@ -41,11 +41,11 @@ final class PaymentPaypal_InitCheckout extends GWF_Method
 		$paymentType = "Sale";
 		$currencyCodeType = $order->getOrderCurrency();
 		$nvpstr = "&Amt=$paymentAmount".
-		          "&PAYMENTACTION=$paymentType".
-		          "&ReturnUrl=$successURL".
-		          "&CANCELURL=$cancelURL".
-		          "&CURRENCYCODE=$currencyCodeType".
-		          "&no_shipping=$shipping".
+				  "&PAYMENTACTION=$paymentType".
+				  "&ReturnUrl=$successURL".
+				  "&CANCELURL=$cancelURL".
+				  "&CURRENCYCODE=$currencyCodeType".
+				  "&no_shipping=$shipping".
 				  "&LOCALECODE=".strtoupper(GWF_Language::getCurrentISO());
 //		var_dump($nvpstr);
 
