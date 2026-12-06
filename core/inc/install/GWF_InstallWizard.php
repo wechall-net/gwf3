@@ -1,6 +1,6 @@
 <?php
 # Disable output buffering
-if (ob_get_level() > 0) ob_end_clean();
+if (ob_get_level() > 0) { ob_end_clean(); }
 apache_setenv('no-gzip', 1);
 ini_set('zlib.output_compression', 0);
 /**

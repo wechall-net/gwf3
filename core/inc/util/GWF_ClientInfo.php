@@ -146,7 +146,7 @@ final class GWF_ClientInfo
 	public static function getDetails($string, array $context, $default='unknown')
 	{
 		# string could be false
-		if(!$string) return $default;
+		if(!$string) { return $default; }
 
 		foreach($context as $substr)
 		{

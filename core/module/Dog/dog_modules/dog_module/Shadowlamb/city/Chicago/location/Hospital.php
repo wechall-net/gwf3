@@ -19,11 +19,11 @@ final class Chicago_Hospital extends SR_Hospital
 		$back[] = array('CybermusclesV2');
 		$back[] = array('CybermusclesV3');
 		$back[] = array('DermalPlates');
-		if ($rep >= 1) $back[] = array('DermalPlatesV2');
-		if ($rep >= 2) $back[] = array('DermalPlatesV3');
+		if ($rep >= 1) { $back[] = array('DermalPlatesV2'); }
+		if ($rep >= 2) { $back[] = array('DermalPlatesV3'); }
 		$back[] = array('WiredReflexes');
-		if ($rep >= 2) $back[] = array('WiredReflexesV2');
-		if ($rep >= 3) $back[] = array('WiredReflexesV3');
+		if ($rep >= 2) { $back[] = array('WiredReflexesV2'); }
+		if ($rep >= 3) { $back[] = array('WiredReflexesV3'); }
 
 		return $back;
 	}

@@ -13,19 +13,19 @@ final class GWF_YouTube
 	}
 
 	public static function getYoutubeData($youtube_id) {
-		if(empty($youtube_id)) return false;
-		if(!defined('GWF_GOOGLE_API_KEY')) return false;
+		if(empty($youtube_id)) { return false; }
+		if(!defined('GWF_GOOGLE_API_KEY')) { return false; }
 
 		$json = GWF_HTTP::getFromURL('https://www.googleapis.com/youtube/v3/videos?id='.$youtube_id.'&part=snippet,contentDetails,statistics&key='.constant('GWF_GOOGLE_API_KEY'));
 		$ytdata = json_decode($json,true);
-		if($ytdata === NULL) return false;
+		if($ytdata === NULL) { return false; }
 
-		if(!array_key_exists('items',$ytdata) || count($ytdata['items']) !== 1) return false;
+		if(!array_key_exists('items',$ytdata) || count($ytdata['items']) !== 1) { return false; }
 		$video = $ytdata['items'][0];
 
-		if(!array_key_exists('snippet',$video)) return false;
-		if(!array_key_exists('contentDetails',$video)) return false;
-		if(!array_key_exists('statistics',$video)) return false;
+		if(!array_key_exists('snippet',$video)) { return false; }
+		if(!array_key_exists('contentDetails',$video)) { return false; }
+		if(!array_key_exists('statistics',$video)) { return false; }
 
 		$data = array();
 

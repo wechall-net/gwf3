@@ -225,11 +225,11 @@ foreach ($rename_columns as $data)
 }
 
 $db->queryWrite('ALTER TABLE dog_dog_servers ADD COLUMN serv_port MEDIUMINT(5) UNSIGNED NOT NULL DEFAULT 6667');
-if (!$db->queryWrite('ALTER TABLE dog_dog_servers ADD COLUMN serv_triggers VARCHAR(8) CHARACTER SET ASCII COLLATE ascii_bin')) die('2');
-if (!$db->queryWrite('ALTER TABLE dog_dog_links ADD COLUMN link_uid INT(11) UNSIGNED NOT NULL DEFAULT 0')) die('3');
-if (!$db->queryWrite('ALTER TABLE dog_dog_channels ADD COLUMN chan_pass VARCHAR(63) CHARACTER SET UTF8 COLLATE utf8_bin')) die('4');
-if (!$db->queryWrite('ALTER TABLE dog_dog_channels ADD COLUMN chan_modes VARCHAR(63) CHARACTER SET ASCII COLLATE ascii_bin')) die('5');
-if (!$db->queryWrite('ALTER TABLE dog_dog_channels ADD COLUMN chan_triggers VARCHAR(8) CHARACTER SET ASCII COLLATE ascii_bin')) die('6');
+if (!$db->queryWrite('ALTER TABLE dog_dog_servers ADD COLUMN serv_triggers VARCHAR(8) CHARACTER SET ASCII COLLATE ascii_bin')) { die('2'); }
+if (!$db->queryWrite('ALTER TABLE dog_dog_links ADD COLUMN link_uid INT(11) UNSIGNED NOT NULL DEFAULT 0')) { die('3'); }
+if (!$db->queryWrite('ALTER TABLE dog_dog_channels ADD COLUMN chan_pass VARCHAR(63) CHARACTER SET UTF8 COLLATE utf8_bin')) { die('4'); }
+if (!$db->queryWrite('ALTER TABLE dog_dog_channels ADD COLUMN chan_modes VARCHAR(63) CHARACTER SET ASCII COLLATE ascii_bin')) { die('5'); }
+if (!$db->queryWrite('ALTER TABLE dog_dog_channels ADD COLUMN chan_triggers VARCHAR(8) CHARACTER SET ASCII COLLATE ascii_bin')) { die('6'); }
 
 # Fix Server hosts
 GDO::table('Dog_Server')->deleteWhere('serv_host=""');

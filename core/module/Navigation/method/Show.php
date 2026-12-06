@@ -13,8 +13,8 @@ final class Navigation_Show extends GWF_Method
 	public function execute()
 	{
 		# Plaintext if called directly
-		if($_GET['mo'].'_'.$_GET['me'] === __CLASS__)
-			$_GET['ajax'] = 1;
+		if($_GET['mo'].'_'.$_GET['me'] === __CLASS__) {
+			$_GET['ajax'] = 1; }
 
 		# The navigation called should have pid == 0
 		$name = Common::getPostString('navigation', 'PageMenu');

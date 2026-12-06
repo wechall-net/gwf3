@@ -20,9 +20,9 @@ final class Quest_Delaware_MCJohnson1 extends SR_Quest
 	public function getKillData()
 	{
 		$data = $this->getQuestData();
-		if (!isset($data['H'])) $data['H'] = 0;
-		if (!isset($data['E'])) $data['E'] = 0;
-		if (!isset($data['G'])) $data['G'] = 0;
+		if (!isset($data['H'])) { $data['H'] = 0; }
+		if (!isset($data['E'])) { $data['E'] = 0; }
+		if (!isset($data['G'])) { $data['G'] = 0; }
 		return $data;
 	}
 

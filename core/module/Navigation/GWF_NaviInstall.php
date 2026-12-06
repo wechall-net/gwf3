@@ -200,7 +200,7 @@ class GWF_NaviInstall
 			$i = 0; # counter variable used for position
 
 			# TODO: only check values here, don't insert
-			if (is_array($pbmodule))
+			if (is_array($pbmodule)) {
 			foreach ($pbmodule as $methodname => $methodlinks)
 			{
 				foreach ($methodlinks as $num => $pbvars)
@@ -251,7 +251,7 @@ class GWF_NaviInstall
 					# increase the modulecount, a methodlink has been added
 					$modulecount++;
 				}
-			}
+			} }
 
 			if ($modulecount === 0)
 			{

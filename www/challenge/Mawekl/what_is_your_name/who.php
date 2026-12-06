@@ -20,10 +20,10 @@ session_start();
 <?php
 if(isset($_SESSION['whoami']))
 {
-	if($_SESSION['whoami'] === 'Mawekl')
-		echo 'Welcome Mawekl! Password is '.$SOLUTION_FLAG;
-	else
-		echo 'STRANGER! GO AWAY!';
+	if($_SESSION['whoami'] === 'Mawekl') {
+		echo 'Welcome Mawekl! Password is '.$SOLUTION_FLAG; }
+	else {
+		echo 'STRANGER! GO AWAY!'; }
 	unset($_SESSION['whoami']);
 }
 elseif(isset($_GET['who']))

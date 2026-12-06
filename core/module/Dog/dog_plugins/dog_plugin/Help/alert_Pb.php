@@ -9,7 +9,7 @@ $lang = array(
 	),
 );
 global $DOG_PLUG_ALERT_TIMERS;
-if (!isset($DOG_PLUG_ALERT_TIMERS)) $DOG_PLUG_ALERT_TIMERS = array();
+if (!isset($DOG_PLUG_ALERT_TIMERS)) { $DOG_PLUG_ALERT_TIMERS = array(); }
 
 $plug = Dog::getPlugin();
 

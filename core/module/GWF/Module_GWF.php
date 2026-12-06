@@ -52,9 +52,9 @@ final class Module_GWF extends GWF_Module
 	public static function validate_CaptchaColor($color) { return preg_match('/^[a-f0-9A-F]{6}$/D', $color) ? $color : false; }
 	public static function validate_CaptchaFont(array $paths)
 	{
-		foreach($paths as $path)
-			if(false === is_file(realpath($path)))
-				return false;
+		foreach($paths as $path) {
+			if(false === is_file(realpath($path))) {
+				return false; } }
 		return $paths;
 	}
 }
