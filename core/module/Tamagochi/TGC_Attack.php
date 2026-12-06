@@ -92,7 +92,7 @@ final class TGC_Attack
 		if ($am == $dm) {
 			return 1.00;
 		}
-		else if ($am == 'attacker') {
+		elseif ($am == 'attacker') {
 			return 1.05;
 		}
 		else {

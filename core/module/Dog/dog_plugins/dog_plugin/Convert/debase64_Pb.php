@@ -17,7 +17,7 @@ if ('' === ($message = $plugin->msg()))
 	$plugin->showHelp();
 }
 
-else if (false == ($utf8 = base64_decode($message)))
+elseif (false == ($utf8 = base64_decode($message)))
 {
 	$plugin->rply('no_b64');
 }

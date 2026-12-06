@@ -262,7 +262,7 @@ final class Module_Forum extends GWF_Module
 		$len = strlen($arg);
 		if ($len < 3) {
 			return $this->lang('err_title_short');
-		} else if ($len > $this->getMaxTitleLen()) {
+		} elseif ($len > $this->getMaxTitleLen()) {
 			return $this->lang('err_title_long', array($this->getMaxTitleLen()));
 		}else {
 			return false;
@@ -276,7 +276,7 @@ final class Module_Forum extends GWF_Module
 		$len = strlen($arg);
 		if ($len < 0) {
 			return $this->lang('err_descr_short');
-		} else if ($len > $this->getMaxDescrLen()) {
+		} elseif ($len > $this->getMaxDescrLen()) {
 			return $this->lang('err_descr_long', $this->getMaxDescrLen());
 		}else {
 			return false;
@@ -290,7 +290,7 @@ final class Module_Forum extends GWF_Module
 		$len = strlen($arg);
 		if ($len < 3) {
 			return $this->lang('err_msg_short');
-		} else if ($len > $this->getMaxMessageLen()) {
+		} elseif ($len > $this->getMaxMessageLen()) {
 			return $this->lang('err_msg_long', $this->getMaxMessageLen());
 		}else {
 			return false;
@@ -304,7 +304,7 @@ final class Module_Forum extends GWF_Module
 		$len = strlen($arg);
 		if ($len < 0) {
 			return $this->lang('err_sig_short');
-		} else if ($len > $this->getMaxSignatureLen()) {
+		} elseif ($len > $this->getMaxSignatureLen()) {
 			return $this->lang('err_sig_long', $this->getMaxSignatureLen());
 		}else {
 			return false;

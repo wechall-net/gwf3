@@ -14,7 +14,7 @@ if ($argc === 0)
 {
 	$user = Dog::getUser();
 }
-else if ($argc === 1)
+elseif ($argc === 1)
 {
 	if (false === ($user = Dog::getUserByArg($argv[0])))
 	{

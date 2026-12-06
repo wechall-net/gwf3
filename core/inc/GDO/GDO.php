@@ -359,7 +359,7 @@ abstract class GDO
 				return " LIMIT {$limit}";
 			}
 		}
-		else if ($limit === -1)
+		elseif ($limit === -1)
 		{
 			return " LIMIT {$from},";
 		}

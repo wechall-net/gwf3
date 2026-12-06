@@ -55,7 +55,7 @@ final class GWF_ChatOnline extends GDO
 					'chaton_timeleft' => 0,
 				));
 			}
-			else if ($row->getVar('chaton_name') !== $nick)
+			elseif ($row->getVar('chaton_name') !== $nick)
 			{
 				$row->saveVars(array(
 //					'chaton_sessid' => 'x'.$sessid, # GWF_Random::randomKey(rand(1, 15)), # High entropy, but never a sessid

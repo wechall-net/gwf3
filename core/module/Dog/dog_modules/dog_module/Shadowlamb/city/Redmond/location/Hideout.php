@@ -16,11 +16,11 @@ final class Redmond_Hideout extends SR_Entrance
 // 			$party->notice('You silently search the door and windows for an entrance. You were lucky and sneak in...');
 			$this->teleportInside($player, 'Hideout_Exit');
 		}
-		else if ($dice < 4) {
+		elseif ($dice < 4) {
 			$this->partyMessage($player, 'noluck');
 // 			$party->notice('You silently search the door and windows for an entrance. You have no luck, everything\'s closed.');
 		}
-		else if ($dice < 6) {
+		elseif ($dice < 6) {
 			$this->partyMessage($player, 'fight2');
 // 			$party->notice('You silently search the door and windows for an entrance. Two punks notice you and attack!');
 			SR_NPC::createEnemyParty('Redmond_Cyberpunk','Redmond_Cyberpunk')->fight($party, true);

@@ -77,7 +77,7 @@ final class Shadowcmd_compare extends Shadowcmd
 			$item1Stuff[] = $b.$item1Lvl.$b;
 			$item2Stuff[] = $b.$item2Lvl.$b;
 		}
-		else if($item2Lvl > $item1Lvl)
+		elseif($item2Lvl > $item1Lvl)
 		{
 			$item1Stuff[] = $item1Lvl;
 			$item2Stuff[] = $b.$item2Lvl.$b;
@@ -130,12 +130,12 @@ final class Shadowcmd_compare extends Shadowcmd
 				if($item1min === '' && $item2min === '')
 				{
 				}
-				else if($item1min == $item2min)
+				elseif($item1min == $item2min)
 				{
 					$item1min = $b.$item1min.$b;
 					$item2min = $b.$item2min.$b;
 				}
-				else if($item1min > $item2min)
+				elseif($item1min > $item2min)
 				{
 					$item1min = $b.$item1min.$b;
 				}
@@ -146,12 +146,12 @@ final class Shadowcmd_compare extends Shadowcmd
 				if($item1max === '' && $item2max === '')
 				{
 				}
-				else if($item1max == $item2max)
+				elseif($item1max == $item2max)
 				{
 					$item1min = $b.$item1min.$b;
 					$item2min = $b.$item2min.$b;
 				}
-				else if($item1max > $item2max)
+				elseif($item1max > $item2max)
 				{
 					$item1max = $b.$item1max.$b;
 				}
@@ -192,11 +192,11 @@ final class Shadowcmd_compare extends Shadowcmd
 					$item1V = $b.$item1V.$b;
 					$item2V = $b.$item2V.$b;
 				}
-				else if(!$item1V || $item2V > $item1V)
+				elseif(!$item1V || $item2V > $item1V)
 				{
 					$item2V = $b.$item2V.$b;
 				}
-				else if(!$item2V || $item1V > $item2V)
+				elseif(!$item2V || $item1V > $item2V)
 				{
 					$item1V = $b.$item1V.$b;
 				}
@@ -259,7 +259,7 @@ final class Shadowcmd_compare extends Shadowcmd
 					$item1V[] = $req.":".$b.$item1R.$b;
 					$item2V[] = $req.":".$b.$item2R.$b;
 				}
-				else if($item1R > $item2R)
+				elseif($item1R > $item2R)
 				{
 					$item1V[] = $req.":".$b.$item1R.$b;
 					$item2V[] = $req.":".$item2R;
@@ -315,7 +315,7 @@ final class Shadowcmd_compare extends Shadowcmd
 				$item1Stuff[] = $b.$item1Rng.$b;
 				$item2Stuff[] = $b.$item2Rng.$b;
 			}
-			else if($item2Rng > $item1Rng)
+			elseif($item2Rng > $item1Rng)
 			{
 				$item1Stuff[] = $item1Rng;
 				$item2Stuff[] = $b.$item2Rng.$b;
@@ -336,7 +336,7 @@ final class Shadowcmd_compare extends Shadowcmd
 			$item1Stuff[] = $b.$item1Wgt.'g'.$b;
 			$item2Stuff[] = $b.$item2Wgt.'g'.$b;
 		}
-		else if($item2Wgt < $item1Wgt) //NOTE:: This test is opposite from other tests
+		elseif($item2Wgt < $item1Wgt) //NOTE:: This test is opposite from other tests
 		{                              // because lower item weight is better!
 			$item1Stuff[] = $item1Wgt.'g';
 			$item2Stuff[] = $b.$item2Wgt.'g'.$b;
@@ -355,7 +355,7 @@ final class Shadowcmd_compare extends Shadowcmd
 			$item1Stuff[] = $b.Shadowfunc::displayNuyen($item1Prc).$b;
 			$item2Stuff[] = $b.Shadowfunc::displayNuyen($item2Prc).$b;
 		}
-		else if($item2Prc > $item1Prc)
+		elseif($item2Prc > $item1Prc)
 		{
 			$item1Stuff[] = Shadowfunc::displayNuyen($item1Prc);
 			$item2Stuff[] = $b.Shadowfunc::displayNuyen($item2Prc).$b;

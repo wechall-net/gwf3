@@ -376,11 +376,11 @@ final class VersionServer_Zipper extends GWF_Method
 			}
 
 			## TODO: REMOVE ME (Skip sensitive file)
-			else if ($entry==='Convert.php') {
+			elseif ($entry==='Convert.php') {
 				continue;
 			}
 
-			else if ($this->isFileWanted($entry)) { # Add a file.
+			elseif ($this->isFileWanted($entry)) { # Add a file.
 				if (false === $archive->addFile($fullpath)) {
 					GWF_Log::logCritical('Can not add file: '.$fullpath);
 					$dir->close();

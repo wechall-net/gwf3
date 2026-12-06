@@ -10,7 +10,7 @@ final class GWF_ChatValidator
 		if (false === ($oldnick = $module->getNickname())) { # No Nick yet
 			if (!GWF_Validator::isValidUsername($arg)) { # Valid
 				return $module->lang('err_nick_syntax');
-			} else if ($module->isNameTaken($module->getGuestPrefixed($arg))) {
+			} elseif ($module->isNameTaken($module->getGuestPrefixed($arg))) {
 				return $module->lang('err_nick_taken');
 			}
 			else {

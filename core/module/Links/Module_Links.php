@@ -194,7 +194,7 @@ final class Module_Links extends GWF_Module
 		if (!is_object($user) || !$user->isLoggedIn()) { # Guest
 			return "link_score=0 AND link_gid=0 AND (link_options&$private=0) AND (link_options&$member=0) AND (link_options&$mod=0)";
 		}
-		else if ($user->isStaff()) {
+		elseif ($user->isStaff()) {
 			return "1";
 		}
 		else { # Member
