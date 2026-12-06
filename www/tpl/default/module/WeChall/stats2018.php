@@ -300,8 +300,7 @@ foreach ($newcomerdata as $sid => $data)
 	if (count($avg))
 	{
 		$newcomerdata[$sid]['avgusers'] = round(array_sum($avg) / count($avg), 2);
-	}
-	else
+	} else
 	{
 		$newcomerdata[$sid]['avgusers'] = 0;
 	}
@@ -319,8 +318,7 @@ foreach ($newcomerdata as $sid => $data)
 	if (count($avg))
 	{
 		$newcomerdata[$sid]['avgchalls'] = array_sum($avg) / count($avg);
-	}
-	else
+	} else
 	{
 		$newcomerdata[$sid]['avgchalls'] = 0;
 	}

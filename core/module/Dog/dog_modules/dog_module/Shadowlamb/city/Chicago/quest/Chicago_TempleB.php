@@ -23,8 +23,7 @@ final class Quest_Chicago_TempleB extends SR_Quest
 		{
 			$npc->reply('Excellent. When you have brought all stones to their temples, i will help you with your magic knowledge.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply(sprintf('We could still need %d Hematite(s).', $need-$have));
 		}

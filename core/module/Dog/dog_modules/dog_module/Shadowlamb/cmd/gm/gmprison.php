@@ -14,8 +14,7 @@ final class Shadowcmd_gmprison extends Shadowcmd
 		{
 			$bot->reply(sprintf('The user %s is unknown.', $args[0]));
 			return false;
-		}
-		elseif ($target === -1)
+		} elseif ($target === -1)
 		{
 			$bot->reply('The player name is ambigious.');
 			return false;

@@ -56,8 +56,7 @@ final class GWF_Comment extends GDO
 		if (NULL === ($user = $this->getVar('cmt_uid')))
 		{
 			return htmlspecialchars($this->getVar('cmt_username'));
-		}
-		else
+		} else
 		{
 			return $user->displayProfileLink();
 		}

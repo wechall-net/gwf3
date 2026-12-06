@@ -11,8 +11,7 @@ final class Quest_Redmond_Blacksmith extends SR_Quest
 		if (1 === $this->giveQuesties($player, $npc, 'SmithHammer', 0, 1))
 		{
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->rply('aww2');
 // 			$npc->reply('Oh I already see you don`t have the SmithHammer for me... I hope you can get it soon.');

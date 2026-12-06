@@ -157,8 +157,7 @@ final class Forum_AddThread extends GWF_Method
 			$thread->onApprove();
 //			$this->module->cachePostcoun();
 			return $this->module->message('msg_posted', array($thread->getLastPageHREF()));
-		}
-		else
+		} else
 		{
 			GWF_ForumSubscription::sendModerateThread($this->module, $thread, $message);
 			return $this->module->message('msg_posted_mod', array($this->board->getShowBoardHREF()));

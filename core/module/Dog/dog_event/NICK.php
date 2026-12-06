@@ -31,8 +31,7 @@ if ($old_user)
 			$serv->setNick($nick);
 			$serv->setNicknum(0);
 			$nick->identify();
-		}
-		else
+		} else
 		{
 			$serv->setNickName(Dog::argv(0));
 		}

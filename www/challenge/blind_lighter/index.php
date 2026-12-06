@@ -23,8 +23,7 @@ if (Common::getGetString('reset') === 'me')
 	}
 	blightReset(true);
 	echo GWF_HTML::message(GWF_PAGE_TITLE, $chall->lang('msg_reset'));
-}
-elseif (isset($_POST['mybutton']))
+} elseif (isset($_POST['mybutton']))
 {
 	blightInit();
 	$answer = Common::getPostString('thehash');
@@ -36,18 +35,15 @@ elseif (isset($_POST['mybutton']))
 		if ($attempt > (BLIGHT2_ATTEMPS+1))
 		{
 			echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_attemps', array($attempt, (BLIGHT2_ATTEMPS+1))));
-		}
-		elseif (blightTimeout())
+		} elseif (blightTimeout())
 		{
 			echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_too_slow'));
-		}
-		else
+		} else
 		{
 			if (blightSolved())
 			{
 				$chall->onChallengeSolved(GWF_Session::getUserID());
-			}
-			else
+			} else
 			{
 				$have = GWF_Session::getOrDefault('BLIGHT2_CONSECUTIVE', '1');
 				$need = BLIGHT2_CONSEC - $have;
@@ -55,13 +51,11 @@ elseif (isset($_POST['mybutton']))
 			}
 			blightReset(false);
 		}
-	}
-	else
+	} else
 	{
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_wrong', array($attempt)));
 	}
-}
-elseif (isset($_POST['inject']))
+} elseif (isset($_POST['inject']))
 {
 	blightInit();
 	$password = Common::getPostString('injection');
@@ -71,8 +65,7 @@ elseif (isset($_POST['inject']))
 	if ($success)
 	{
 		echo GWF_HTML::message(GWF_PAGE_TITLE, $chall->lang('msg_logged_in', array($attempt)));
-	}
-	else
+	} else
 	{
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_login', array($attempt)));
 	}
@@ -88,8 +81,7 @@ $egg = '<span style="color: #eee;">'.$egg.'</span>';
 if (false !== ($dloser = GWF_User::getByName('dloser')))
 {
 	$dloser = $dloser->displayProfileLink();
-}
-else
+} else
 {
 	$dloser = 'dloser';
 }

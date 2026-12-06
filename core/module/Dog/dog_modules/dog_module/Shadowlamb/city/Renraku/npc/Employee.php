@@ -39,8 +39,7 @@ final class Renraku_Employee extends SR_TalkingNPC
 					$this->setTemp($helpyes);
 					return $this->rply('card');
 // 					$this->reply('May I see your ID card please?');
-				}
-				else
+				} else
 				{
 					return $this->rply('yes_what');
 // 					$this->reply('Yes, what?');
@@ -60,14 +59,12 @@ final class Renraku_Employee extends SR_TalkingNPC
 				{
 					return $this->rply('dunno');
 // 					$this->reply('I don\'t know');
-				}
-				elseif ($this->hasTemp($help))
+				} elseif ($this->hasTemp($help))
 				{
 					$this->rply('laters');
 // 					$this->reply('See ya\'round, chummer.');
 					return $this->bye();
-				}
-				else
+				} else
 				{
 					$this->setTemp($help);
 					return $this->rply('helpya');

@@ -87,8 +87,7 @@ final class Register_Activate extends GWF_Method
 				return GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 			}
 			GWF_Website::redirect(GWF_WEB_ROOT.'welcome');
-		}
-		else
+		} else
 		{
 			return $module->message('msg_activated');
 		}

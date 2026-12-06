@@ -15,8 +15,7 @@ $plugin = Dog::getPlugin();
 if (false !== ($time = strtotime($plugin->msg())))
 {
 	$plugin->rply('out', array($time));
-}
-else
+} else
 {
 	$plugin->showHelp();
 }

@@ -318,15 +318,13 @@ final class Shadowfunc
 			{
 // 				$oops = rand(80, 250) / 10;
 				$oops = self::diceFloat(6.0, 9.0, 1);
-			}
-			else # Human Attacks NPC
+			} else # Human Attacks NPC
 			{
 // 				$oops = rand(80, 190) / 10;
 				$oops = $player->getBase('level') * 0.1;
 				$oops = self::diceFloat(6.0+$oops, 9.0+$oops, 1);
 			}
-		}
-		else # NPC attacks ...
+		} else # NPC attacks ...
 		{
 			if ($target->isHuman()) # NPC attacks Human
 			{
@@ -334,8 +332,7 @@ final class Shadowfunc
 // 				$oops = $rand + $ep->getMemberCount()*0.3; # + $ep->getMax('level', true)*0.01;
 				$oops = 0.2 + $target->getBase('level') * 0.05;
 				$oops *= Common::pow(1.28, $ep->getMemberCount());
-			}
-			else # NPC attacks NPC
+			} else # NPC attacks NPC
 			{
 // 				$oops = rand(80, 250) / 10;
 				$oops = self::diceFloat(0.8, 2.5, 1);
@@ -462,8 +459,7 @@ final class Shadowfunc
 		if (!strcasecmp($cityname, $player->getParty()->getCity()))
 		{
 			$i = 1;
-		}
-		else
+		} else
 		{
 			$i = 0;
 		}
@@ -516,13 +512,11 @@ final class Shadowfunc
 		{
 			return $player->lang('5016', array($action));
 // 			return sprintf('You are %s', $action);
-		}
-		elseif ($player->isLeader())
+		} elseif ($player->isLeader())
 		{
 			return $player->lang('5017', array($mc, $party->displayMembers($with_distance), $action));
 // 			return sprintf('You are leading %d members (%s) and you are %s', $mc, $party->displayMembers($with_distance), $action);
-		}
-		else {
+		} else {
 			return $player->lang('5018', array($mc, $party->displayMembers($with_distance), $action));
 // 			return sprintf('Your party (%s) is %s', $party->displayMembers($with_distance), $action);
 		}
@@ -624,8 +618,7 @@ final class Shadowfunc
 				{
 					$n = '*';
 					$k = '';
-				}
-				else
+				} else
 				{
 					$n = ($base + 1) * $cost;
 					if($n <= $karma)
@@ -634,8 +627,7 @@ final class Shadowfunc
 // 						$field = $b.$field.$b;
 						$bold = chr(2);
 						$could = 1;
-					}
-					else
+					} else
 					{
 // 						$n = $n.'K';
 					}
@@ -900,8 +892,7 @@ final class Shadowfunc
 				{
 					$back .= sprintf(', %s:%s', $k, $v);
 				}
-			}
-			else
+			} else
 			{
 				if ($base < $v)
 				{
@@ -1126,16 +1117,13 @@ final class Shadowfunc
 		if ($item instanceof SR_Rune)
 		{
 			self::randLootStatItem($player, $level, $item, array(100.00, 35.00, 15.00));
-		}
-		elseif ($item instanceof SR_StattedEquipment)
+		} elseif ($item instanceof SR_StattedEquipment)
 		{
 			self::randLootStatItem($player, $level, $item, array(100.00, 35.00, 15.00));
-		}
-		elseif ($item instanceof SR_Mount)
+		} elseif ($item instanceof SR_Mount)
 		{
 			# nuts
-		}
-		elseif ($item instanceof SR_Equipment)
+		} elseif ($item instanceof SR_Equipment)
 		{
 			self::randLootStatItem($player, $level, $item, array(45.00, 22.00, 12.00));
 		}
@@ -1175,8 +1163,7 @@ final class Shadowfunc
 			if (is_array($arg))
 			{
 				$items = array_merge($items, $arg);
-			}
-			else {
+			} else {
 				$items[] = $arg;
 			}
 		}
@@ -1205,8 +1192,7 @@ final class Shadowfunc
 		if(array_key_exists($mod,SR_Player::$REV_ALL))
 		{
 			return SR_Player::$REV_ALL[$mod];
-		}
-		else
+		} else
 		{
 			return $mod;
 		}
@@ -1274,8 +1260,7 @@ final class Shadowfunc
 					$loot_ny[$member->getID()] += $nuyen / $mc;
 				}
 				$p->givePartyXP($pxp);
-			}
-			else
+			} else
 			{
 				$out[$target->getID()] = array($target, $dmg, false);
 // 				$out .= Shadowrun4::lang('hits1', array($target->getName(), $dmg));
@@ -1386,8 +1371,7 @@ final class Shadowfunc
 					$grouped_items[$group_idx][0] += $item->getAmount();
 					$grouped_items[$group_idx][1][] = $item;
 				}
-			}
-			else
+			} else
 			{
 				if (($pattern === null)
 					|| (false !== stripos($iname, $pattern))
@@ -1489,21 +1473,18 @@ final class Shadowfunc
 		{
 			$pattern = $args[0];
 			$page = (int)$args[1];
-		}
-		elseif (count($args) === 1)
+		} elseif (count($args) === 1)
 		{
 			if (Common::isNumeric($args[0]))
 			{
 				$pattern = NULL;
 				$page = (int)$args[0];
-			}
-			else
+			} else
 			{
 				$pattern = $args[0];
 				$page = 1;
 			}
-		}
-		else
+		} else
 		{
 			$pattern = NULL;
 			$page = 1;
@@ -1535,8 +1516,7 @@ final class Shadowfunc
 			{
 				return self::arrayGet($text, 'empty_search', Shadowrun4::lang('1007'));
 // 				$bot->reply(self::arrayGet($text, 'empty_search', Shadowrun4::lang('1007')));
-			}
-			else
+			} else
 			{
 				return self::arrayGet($text, 'empty', Shadowrun4::lang('1008'));
 // 				$bot->reply(self::arrayGet($text, 'empty', Shadowrun4::lang('1008')));

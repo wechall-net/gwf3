@@ -26,8 +26,7 @@ class SR_AI_chatter extends SR_AIExtension
 			{
 				$player->setChatTree($npc, array($word));
 				return false;
-			}
-			else
+			} else
 			{
 				$lang = $lang[$word];
 			}

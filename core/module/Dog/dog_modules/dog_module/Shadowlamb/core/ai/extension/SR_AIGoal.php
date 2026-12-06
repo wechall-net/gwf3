@@ -60,11 +60,9 @@ class SR_AIGoal
 			$goal instanceof SR_AIGoal;
 			if (!$goal->execute($npc))
 			{
-			}
-			elseif ($goal->isInstant())
+			} elseif ($goal->isInstant())
 			{
-			}
-			else
+			} else
 			{
 				break;
 			}

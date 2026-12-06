@@ -101,8 +101,7 @@ final class WeChall_Sites extends GWF_Method
 
 		if ($tag !== '') {
 			$this->pageTitle = $this->module->lang('pt_sites_'.$which.'_tagged', array($tag));
-		}
-		else {
+		} else {
 			$this->pageTitle = $this->module->lang('pt_sites_'.$which);
 		}
 		GWF_Website::setPageTitle($this->pageTitle);

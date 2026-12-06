@@ -237,16 +237,13 @@ final class Dog
 		if (self::$LAST_USER !== false)
 		{
 			return self::$LAST_USER->getLangISO();
-		}
-		elseif (self::$LAST_CHANNEL !== false)
+		} elseif (self::$LAST_CHANNEL !== false)
 		{
 			return self::$LAST_CHANNEL->getLangISO();
-		}
-		elseif (self::$LAST_SERVER !== false)
+		} elseif (self::$LAST_SERVER !== false)
 		{
 			return self::$LAST_SERVER->getLangISO();
-		}
-		else
+		} else
 		{
 			return 'en';
 		}
@@ -510,8 +507,7 @@ final class Dog
 		if (Common::isFile($path))
 		{
 			include $path;
-		}
-		else
+		} else
 		{
 			Dog_Log::debugMessage();
 		}

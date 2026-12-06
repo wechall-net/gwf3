@@ -9,8 +9,7 @@ function dldc_die($message=0)
 	try
 	{
 		session_commit();
-	}
-	catch(Exception $e)
+	} catch(Exception $e)
 	{
 		# TODO: SESSIONS ARE WEIRD
 	}
@@ -59,8 +58,7 @@ function dldc_login($username, $password)
 		$_SESSION['DLDC_USER'] = $user;
 		$_SESSION['DLDC_IS_ADMIN'] = dldc_is_admin();
 		return true;
-	}
-	else
+	} else
 	{
 		return false;
 	}

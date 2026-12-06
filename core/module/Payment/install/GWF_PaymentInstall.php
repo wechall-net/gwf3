@@ -45,24 +45,18 @@ final class GWF_PaymentInstall
 			list($countryname, $currency, $char, $iso, $fracname, $multi) = $cols;
 			if (false === ($c = GWF_Country::getByName(($countryname)))) {
 				$errors[] = sprintf('Unknown Country %s in currency file %s line %d.', $countryname, $path, $n);
-			}
-			elseif ($currency == '') {
+			} elseif ($currency == '') {
 				$errors[] = sprintf('Unknown Currency for %s in currency file %s line %d.', $countryname, $path, $n);
-			}
-			elseif ($char == '') {
+			} elseif ($char == '') {
 				$errors[] = sprintf('No Symbol for %s in currency file %s line %d.', $currency, $path, $n);
-			}
-			elseif (strlen($iso) !== 3) {
+			} elseif (strlen($iso) !== 3) {
 				continue;
 				$errors[] = sprintf('No ISO for %s in currency file %s line %d.', $currency, $path, $n);
-			}
-			elseif ($fracname == '') {
+			} elseif ($fracname == '') {
 				$errors[] = sprintf('No Fraction Name for %s in currency file %s line %d.', $currency, $path, $n);
-			}
-			elseif ($multi !== '1,000' && $multi !== '100' && $multi !== '10') {
+			} elseif ($multi !== '1,000' && $multi !== '100' && $multi !== '10') {
 				$errors[] = sprintf('Invalid Multiplier for %s in currency file %s line %d.', $currency, $path, $n);
-			}
-			else {
+			} else {
 				$row = new GWF_Currency(array(
 					'curr_iso' => $iso === 'None' ? sprintf('%03d', $n) : strtoupper($iso),
 					'curr_cid' => $c->getID(),

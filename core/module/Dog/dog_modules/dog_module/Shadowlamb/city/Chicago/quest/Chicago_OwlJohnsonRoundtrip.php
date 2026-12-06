@@ -27,8 +27,7 @@ final class Quest_Chicago_OwlJohnsonRoundtrip extends SR_Quest
 		{
 			$npc->reply('I have your quest confirmed, well done. Here is your payment.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply(sprintf('Your mission is not over?'));
 		}

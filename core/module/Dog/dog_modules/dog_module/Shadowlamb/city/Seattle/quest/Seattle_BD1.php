@@ -37,8 +37,7 @@ final class Quest_Seattle_BD1 extends SR_Quest
 			$npc->reply($this->lang('thanks2'));
 // 			$npc->reply('Here, I have saved these items from being plundered.');
 			$player->giveItems($this->getReward($player), $npc->getName());
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more', array(($nl-$hl), ($nb-$hb), ($ns-$hs))));
 // 			$npc->reply(sprintf('Please bring me also %s LongSword, %s BroadSword and %s ShortSword.', ($nl-$hl), ($nb-$hb), ($ns-$hs)));

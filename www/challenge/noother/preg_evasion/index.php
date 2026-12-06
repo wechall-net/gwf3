@@ -26,8 +26,7 @@ if (isset($_POST['hackit']) && isset($_POST['text']) && is_string($_POST['text']
 {
 	if (false !== ($error = $form->validate(Module_WeChall::instance()))) {
 		echo $error;
-	}
-	else
+	} else
 	{
 		# Let's examine your POST
 		$text = $_POST['text'];
@@ -70,8 +69,7 @@ function the_preg_match(WC_Challenge $chall, $text)
 	if (1 === preg_match('#^.*((?:badmethod)|(?:evilfunction)).*$#s', $text, $matches)) {
 		echo GWF_HTML::error($chall->lang('title'), $chall->lang('evil', array($matches[1])));
 		return false;
-	}
-	else {
+	} else {
 		echo GWF_HTML::message($chall->lang('title'), $chall->lang('lovely'));
 		return true;
 	}

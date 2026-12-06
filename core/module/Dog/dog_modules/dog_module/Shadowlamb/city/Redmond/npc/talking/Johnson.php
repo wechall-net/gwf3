@@ -50,8 +50,7 @@ final class Redmond_Johnson extends SR_TalkingNPC
 					$q->accept($player);
 // 					$this->reply('Ok, great. I hope you can get the job done.');
 					$player->unsetTemp(self::TEMP_WORD);
-				}
-				else
+				} else
 				{
 					$this->rply('yes2');
 // 					$this->reply('Don`t try to get funny.');
@@ -64,8 +63,7 @@ final class Redmond_Johnson extends SR_TalkingNPC
 					$this->rply('no1');
 // 					$this->reply('Come back when you are ready for a real run.');
 					$player->unsetTemp(self::TEMP_WORD);
-				}
-				else
+				} else
 				{
 					$this->rply('no2');
 // 					$this->reply('Yes I am. No` get outta my smoke scumbag.');
@@ -77,17 +75,14 @@ final class Redmond_Johnson extends SR_TalkingNPC
 				{
 					$this->rply('run1');
 // 					$this->reply('Hello, I have no further quests for you at the moment... You should maybe go to Seattle...');
-				}
-				elseif ($has === true)
+				} elseif ($has === true)
 				{
 					$q->checkQuest($this, $player);
-				}
-				elseif ($t === true)
+				} elseif ($t === true)
 				{
 					$this->rply('run2');
 // 					$this->reply('Do you accept your mission, fellow runner?');
-				}
-				elseif ($i === 0)
+				} elseif ($i === 0)
 				{
 					$this->rply('mis1a');
 					$this->rply('mis1b');
@@ -96,8 +91,7 @@ final class Redmond_Johnson extends SR_TalkingNPC
 // 					$this->reply('You should first proof that you are worth of getting important jobs from me.');
 // 					$this->reply('As a starter you could kill 10 Lamers for me, agreed?');
 					$player->setTemp(self::TEMP_WORD, true);
-				}
-				elseif ($i === 1)
+				} elseif ($i === 1)
 				{
 					$this->rply('mis2a');
 					$this->rply('mis2b');
@@ -108,8 +102,7 @@ final class Redmond_Johnson extends SR_TalkingNPC
 // 					$this->reply('Please bring me a BikerJacket and a BikerHelmet as soon as possible.');
 // 					$this->reply('Can you do that for me?');
 					$player->setTemp(self::TEMP_WORD, true);
-				}
-				elseif ($i === 2)
+				} elseif ($i === 2)
 				{
 					$this->rply('mis3a');
 					$this->rply('mis3b');
@@ -125,12 +118,10 @@ final class Redmond_Johnson extends SR_TalkingNPC
 				{
 					$this->rply('hello1');
 // 					$this->reply('Hello, I have no further quests for you at the moment... You should maybe got to Seattle...');
-				}
-				elseif ($has === true)
+				} elseif ($has === true)
 				{
 					$q->checkQuest($this, $player);
-				}
-				else
+				} else
 				{
 					$this->rply('hello2');
 // 					$this->reply('What`s up chummer? Can`t you see I am busy?');

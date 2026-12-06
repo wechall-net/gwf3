@@ -60,8 +60,7 @@ final class Module_Ban extends GWF_Module
 			if ($ban->isWarning()) {
 				$href = GWF_WEB_ROOT.'index.php?mo=Ban&me=MarkRead&bid='.$ban->getID();
 				$this->error('info_warning', array($msg, $href), true, true);
-			}
-			elseif ($ban->isPermanent()) {
+			} elseif ($ban->isPermanent()) {
 				$disable = true;
 				$this->error('info_permban', array($msg), true, true);
 			} else {

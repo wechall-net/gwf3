@@ -431,9 +431,7 @@ final class Shadowrun4
 				if ($name === $classname)
 				{
 					return $npc;
-				}
-
-				elseif ((stripos($classname, $name) !== false)
+				} elseif ((stripos($classname, $name) !== false)
 				   ||(stripos($npc->getName(), $name) !== false))
 				{
 // 					echo "Testing ".$npc->getNPCClassName()."\n";
@@ -752,8 +750,7 @@ final class Shadowrun4
 				if (self::$parties[$id]->getTimestamp() < (time()-self::KICK_IDLE_TIMEOUT))
 				{
 					self::removeParty(self::$parties[$id]);
-				}
-				else
+				} else
 				{
 					self::$parties[$id] instanceof SR_Party;
 					self::$parties[$id]->timer(self::$sr_timestamp);

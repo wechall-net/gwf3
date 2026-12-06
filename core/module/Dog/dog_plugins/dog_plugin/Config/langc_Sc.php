@@ -25,8 +25,7 @@ $argc = count($argv);
 if ($argc === 0)
 {
 	$plugin->rply('show', array($channel->displayName(), $server->displayName(), $channel->displayLang()));
-}
-elseif ($argc === 1)
+} elseif ($argc === 1)
 {
 	if (!Dog_Init::isValidISO($argv[0]))
 	{
@@ -36,8 +35,7 @@ elseif ($argc === 1)
 	$channel->saveVar('chan_lang', $argv[0]);
 	$new = isset($special[$channel->getLangISO()]) ? $special[$channel->getLangISO()] : $channel->displayLang();
 	$plugin->rply('set', array($channel->displayName(), $server->displayName(), $old, $new));
-}
-else
+} else
 {
 	$plugin->showHelp();
 }

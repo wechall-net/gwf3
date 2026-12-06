@@ -27,8 +27,7 @@ final class Forest_Clearing extends SR_Location
 		if ($this->isSwordStuck($player))
 		{
 			return $this->lang($player, 'enter2');
-		}
-		else
+		} else
 		{
 			return $this->lang($player, 'enter');
 		}
@@ -44,8 +43,7 @@ final class Forest_Clearing extends SR_Location
 		if ($this->isSwordStuck($player))
 		{
 			return array('pull');
-		}
-		else
+		} else
 		{
 			return array();
 		}
@@ -56,8 +54,7 @@ final class Forest_Clearing extends SR_Location
 		if ($player->get('strength') < self::NEED_STR)
 		{
 			$player->message($this->lang($player, 'fail'));
-		}
-		else
+		} else
 		{
 			$this->onPullSword($player);
 		}

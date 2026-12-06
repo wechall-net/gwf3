@@ -30,8 +30,7 @@ foreach ($tVars['downloads'] as $dl)
 	{
 		$editbtn = GWF_Button::edit($dl->hrefEdit(), $tLang->lang('btn_edit'));
 		printf('<td>%s%s</td>', $editbtn, $dl->getVar('dl_id'));
-	}
-	else
+	} else
 	{
 		printf('<td>%s</td>', $dl->getVar('dl_id'));
 	}

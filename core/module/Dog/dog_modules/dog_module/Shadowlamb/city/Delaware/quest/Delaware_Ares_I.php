@@ -17,8 +17,7 @@ final class Quest_Delaware_Ares_I extends SR_Quest
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply('Thank you chummer. This will totally fit in my collection.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply($this->lang('more'));
 // 			return $npc->reply('Bring me the gun so I can give it to Mr... Err put it in my collection.');

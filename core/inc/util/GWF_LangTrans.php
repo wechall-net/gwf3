@@ -150,8 +150,7 @@ final class GWF_LangTrans
 		try
 		{
 			return !is_array($args) ? $back : vsprintf($back, $args);
-		}
-		catch (Exception $e)
+		} catch (Exception $e)
 		{
 			return htmlspecialchars($key).(is_array($args) ? ': '.GWF_Array::implode(',', $args) : '');
 		}
@@ -173,15 +172,11 @@ final class GWF_LangTrans
 		if (true === Common::isFile($path1))
 		{
 			$path = $path1; # Load ISO
-		}
-
-		elseif (true === isset($this->trans[GWF_DEFAULT_LANG]))
+		} elseif (true === isset($this->trans[GWF_DEFAULT_LANG]))
 		{
 			$this->trans[$iso] = &$this->trans[GWF_DEFAULT_LANG];
 			return false; # Copy default cache
-		}
-
-		else
+		} else
 		{
 			# Load default
 			$path = $this->base_path.'_'.GWF_DEFAULT_LANG.'.php';

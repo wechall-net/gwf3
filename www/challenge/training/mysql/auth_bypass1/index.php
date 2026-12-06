@@ -13,8 +13,7 @@ echo GWF_Box::box($chall->lang('info', array('index.php?show=source', 'index.php
 $filename = 'challenge/training/mysql/auth_bypass1/login.php';
 if (Common::getGetString('show') === 'source') {
 	echo GWF_Box::box('<pre>'.htmlspecialchars(file_get_contents($filename)).'</pre>');
-}
-elseif (Common::getGetString('highlight') === 'christmas') {
+} elseif (Common::getGetString('highlight') === 'christmas') {
 	$message = '[PHP]'.file_get_contents($filename).'[/PHP]';
 	echo GWF_Message::display($message);
 }

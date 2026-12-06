@@ -33,8 +33,7 @@ $form = $ttr->getForm($chall, $csrf);
 if (isset($_POST['reset']))
 {
 	echo ttr_request($chall, $form);
-}
-elseif (isset($_POST['solve']))
+} elseif (isset($_POST['solve']))
 {
 	ttr_submit($chall);
 }

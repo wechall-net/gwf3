@@ -70,8 +70,7 @@
 				if (isset($data[2]))
 				{
 					printf('<tr><td>%s%s</td><td>%s</td><td>%s</td></tr>'.PHP_EOL, $req, $data[2], $tt, $data[1]);
-				}
-				else
+				} else
 				{
 					printf('<tr class="headline"><td colspan="%d">%s</td></tr>'.PHP_EOL, $cols, $data[1]);
 				}

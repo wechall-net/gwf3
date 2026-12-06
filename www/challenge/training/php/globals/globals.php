@@ -34,8 +34,7 @@ if (isset($login))
 	if (strtolower($login[0]) === 'admin') {
 		$chall->onChallengeSolved(GWF_Session::getUserID());
 	}
-}
-else
+} else
 {
 ?>
 <form action="globals.php" method="post">

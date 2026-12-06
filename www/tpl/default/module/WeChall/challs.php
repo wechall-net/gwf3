@@ -114,8 +114,7 @@ foreach ($challs as $chall)
 	if ($solved)
 	{
 		$icon = $solved_bits[$cid]['csolve_options']&1 ? $icon_voted : $icon_vote;
-	}
-	else
+	} else
 	{
 		$icon = $icon_novote;
 	}

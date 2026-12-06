@@ -17,8 +17,7 @@ final class WeChall_Sidebar extends GWF_Method
 		if (false !== ($state = Common::getGet('leftpanel'))) {
 			GWF_Session::set('WC_LEFT_PANEL', $state > 0);
 			GWF_Website::redirectBack();
-		}
-		elseif (false !== ($state = Common::getGet('rightpanel'))) {
+		} elseif (false !== ($state = Common::getGet('rightpanel'))) {
 			GWF_Session::set('WC_RIGHT_PANEL', $state > 0);
 			GWF_Website::redirectBack();
 		}

@@ -29,8 +29,7 @@ $name = $item->getItemName();
 	if ($item instanceof SR_Equipment) {
 		if ($item->isEquipped($player)) {
 			echo Module_Lamb::unequipButton($item, $player);
-		}
-		else {
+		} else {
 			echo Module_Lamb::equipButton($item, $player);
 			echo Module_Lamb::dropButton($item, $player);
 		}

@@ -16,8 +16,7 @@ final class Quest_Delaware_DallasJ1 extends SR_Quest
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply('Good job chummer.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply($this->lang('more'));
 // 			return $npc->reply('Bring me the gun so I can give it to our client.');

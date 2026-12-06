@@ -102,13 +102,11 @@ final class DOGMOD_News extends Dog_Module
 			if ($feed->isDeleted())
 			{
 				$feed->onUnDelete();
-			}
-			else
+			} else
 			{
 				return sprintf('This feed is already in the database.');
 			}
-		}
-		else
+		} else
 		{
 			$feed = new Dog_NewsFeed(array(
 				'lnf_id' => 0,
@@ -347,14 +345,11 @@ final class DOGMOD_News extends Dog_Module
 			if (false === $item->insert())
 			{
 				Dog_Log::error('Database error in Mod_News::insertChannelItem()');
-			}
-			else
+			} else
 			{
 				$this->queue[] = $item;
 			}
-		}
-
-		elseif (($this->origin === $server->getBotsNickname()) || (!$item->isDisplayed()))
+		} elseif (($this->origin === $server->getBotsNickname()) || (!$item->isDisplayed()))
 		{
 			$this->queue[] = $item;
 		}

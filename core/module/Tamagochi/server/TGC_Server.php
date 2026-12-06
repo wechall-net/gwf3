@@ -35,8 +35,7 @@ final class TGC_Server implements MessageComponentInterface
 				$player->rehash();
 			}
 			TGC_Commands::execute($player, $msg);
-		}
-		else {
+		} else {
 			echo $player;
 			$from->send('ERR:'.$player);
 		}

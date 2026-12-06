@@ -19,8 +19,7 @@ final class Shadowcmd_gmul extends Shadowcmd
 		{
 			$player->msg('1017');
 			return false;
-		}
-		elseif ($target === -1)
+		} elseif ($target === -1)
 		{
 			$player->msg('1018');
 			return false;
@@ -39,8 +38,7 @@ final class Shadowcmd_gmul extends Shadowcmd
 		{
 			$have_level = $target->getSpellBaseLevel($field);
 			$is_spell = true;
-		}
-		else
+		} else
 		{
 			$have_level = $target->getBase($field);
 			$is_spell = false;
@@ -58,8 +56,7 @@ final class Shadowcmd_gmul extends Shadowcmd
 		if ($is_spell === true)
 		{
 			$target->levelupSpell($field, -1);
-		}
-		else
+		} else
 		{
 			$target->increaseField($field, -1);
 		}

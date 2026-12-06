@@ -30,8 +30,7 @@ $chall->showHeader();
 
 if ($solved === true) {
 	$chall->onChallengeSolved(GWF_Session::getUserID());
-}
-elseif (is_string($solved)) {
+} elseif (is_string($solved)) {
 	htmlDisplayError($solved, false);
 }
 
@@ -75,8 +74,7 @@ function prog2CheckResult(WC_Challenge $chall)
 	$back = "";
 	if (trim($answer) !== $solution) {
 		$back .= $chall->lang('err_wrong', array(htmlspecialchars($answer, ENT_QUOTES), $solution));
-	}
-	else {
+	} else {
 		$back .= $chall->lang('msg_correct');
 	}
 

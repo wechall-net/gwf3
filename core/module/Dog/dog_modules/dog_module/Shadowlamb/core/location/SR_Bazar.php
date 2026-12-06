@@ -84,20 +84,16 @@ abstract class SR_Bazar extends SR_Location
 		if ($count === 0)
 		{
 			return $this->onViewAllShops($player, 1);
-		}
-		elseif (($count === 1) && (is_numeric($args[0])))
+		} elseif (($count === 1) && (is_numeric($args[0])))
 		{
 			return $this->onViewAllShops($player, intval($args[0]));
-		}
-		elseif (($count === 1))
+		} elseif (($count === 1))
 		{
 			return $this->onViewShop($player, $args[0]);
-		}
-		elseif (count($args) === 2)
+		} elseif (count($args) === 2)
 		{
 			return $this->onViewShopItem($player, $args[0], $args[1]);
-		}
-		else
+		} else
 		{
 			return Shadowhelp::getHelp($player, 'bazar_view');
 		}
@@ -528,8 +524,7 @@ abstract class SR_Bazar extends SR_Location
 				$player->message('Database Error 2!');
 				return false;
 			}
-		}
-		else
+		} else
 		{
 			for ($i = 0; $i < $amt; $i++)
 			{
@@ -664,9 +659,7 @@ abstract class SR_Bazar extends SR_Location
 			$item2 = SR_Item::createByName($iname, $amt, true);
 			$player->giveItem($item2);
 			$player->getParty()->ntice('5156', array($player->getName(), $amt, $iname, $pname));
-		}
-
-		else
+		} else
 		{
 			for ($i = 0; $i < $amt; $i++)
 			{
@@ -717,21 +710,18 @@ abstract class SR_Bazar extends SR_Location
 		if ($c === 0)
 		{
 			return $this->onBuyslotInfo($player);
-		}
-		elseif ($c === 1)
+		} elseif ($c === 1)
 		{
 			if ($args[0] === 'yesplease')
 			{
 				return $this->onBuySlot($player);
-			}
-			else
+			} else
 			{
 				$player->msg('5076', array('#buyslot yesplease'));
 // 				$player->message('Type "#buyslot yesplease" to confirm.');
 				return false;
 			}
-		}
-		else
+		} else
 		{
 			$player->message(Shadowhelp::getHelp($player, 'bazar_buyslot'));
 			return false;
@@ -744,8 +734,7 @@ abstract class SR_Bazar extends SR_Location
 		if (false === ($shop = SR_BazarShop::getShop($pname)))
 		{
 			$used_slots = 0;
-		}
-		else
+		} else
 		{
 			$used_slots = SR_BazarItem::getUsedSlots($pname);
 		}
@@ -962,13 +951,11 @@ abstract class SR_Bazar extends SR_Location
 			if ($page >= $nPages)
 			{
 				$player->unsetTemp(self::TEMP_PAGE);
-			}
-			else
+			} else
 			{
 				$player->setTemp(self::TEMP_PAGE, $page+1);
 			}
-		}
-		else
+		} else
 		{
 			$player->setTemp(self::TEMP_SEARCH, $term);
 			$page = 1;
@@ -1110,8 +1097,7 @@ abstract class SR_Bazar extends SR_Location
 		{
 			$player->unsetTemp(self::TEMP_BBUY_CONFIRM);
 			return $this->onBestBuy2($player, $iname, $amt, $total);
-		}
-		else
+		} else
 		{
 			$player->setTemp(self::TEMP_BBUY_CONFIRM, $msg);
 			$player->msg('5163', array($amt, $iname, Shadowfunc::displayNuyen($have_price)));

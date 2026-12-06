@@ -25,14 +25,12 @@ if (isset($_POST['answer']))
 	if (false !== ($error = $chall->isAnswerBlocked($user)))
 	{
 		echo $error;
-	}
-	else
+	} else
 	{
 		if (strtolower((string)$_POST['answer']) === strtolower($solution))
 		{
 			$chall->onChallengeSolved();
-		}
-		else
+		} else
 		{
 			echo GWF_HTML::error('Scream!', $chall->lang('err_wrong'));
 		}

@@ -116,8 +116,7 @@ final class GWF_Log
 			if ((stripos($k, 'pass') !== false) || ($k === 'answer'))
 			{
 				$v = 'xxxxx';
-			}
-			elseif (is_array($v) === true)
+			} elseif (is_array($v) === true)
 			{
 				$v = GWF_Array::implode(',', $v);
 			}
@@ -181,8 +180,7 @@ final class GWF_Log
 			if (true === ($e = self::writeLog($file, $msg)))
 			{
 				unset(self::$logs[$file]);
-			}
-			else
+			} else
 			{
 				throw $e;
 				# TODO: the logfile content could be important, it could be send by email
@@ -228,12 +226,10 @@ final class GWF_Log
 		if (!self::isBuffered())
 		{
 			self::writeLog($filename, $message);
-		}
-		elseif (true === isset(self::$logs[$filename]))
+		} elseif (true === isset(self::$logs[$filename]))
 		{
 			self::$logs[$filename] .= $message;
-		}
-		else
+		} else
 		{
 			self::$logs[$filename] = $message;
 		}

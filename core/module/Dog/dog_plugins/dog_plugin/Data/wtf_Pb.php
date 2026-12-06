@@ -66,8 +66,7 @@ $def = fetchDefinitionE($plugin, $message);
 if (is_string($def))
 {
 	$plugin->reply($def);
-}
-else
+} else
 {
 	$plugin->reply($def['definition']);
 	$plugin->rply('example', array($def['example']));

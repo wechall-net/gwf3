@@ -28,8 +28,7 @@ final class Quest_Seattle_Archery extends SR_Quest
 			$player->giveItems(array($bow), $npc->getName());
 			$this->onSolve($player);
 			return true;
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more', array($this->getAmount(), $this->getNeededAmount())));
 // 			$npc->reply(sprintf('I see you have punished %s of %s Angry Elves.', $this->getAmount(), $this->getNeededAmount()));

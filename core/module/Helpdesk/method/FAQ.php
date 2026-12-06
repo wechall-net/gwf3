@@ -75,8 +75,7 @@ final class Helpdesk_FAQ extends GWF_Method
 				$back['a'][$i] = GWF_Message::display($a);
 			}
 			$back['a'][] = GWF_Message::display($row['hdf_answer']);
-		}
-		else
+		} else
 		{
 			$back['q'] = $row['hdf_question'];
 			$back['a'] = array(GWF_Message::display($row['hdf_answer']));

@@ -63,8 +63,7 @@ final class Seattle_LibGnome extends SR_TalkingNPC
 // 					$this->reply('Thank you. Now go and bring me the stuff.');
 					$q->accept($player);
 					$player->unsetTemp(self::TEMP_WORD);
-				}
-				else
+				} else
 				{
 					$player->message($this->langNPC('no_react'));
 // 					$player->message('The gnome doesn\'t react.');
@@ -77,8 +76,7 @@ final class Seattle_LibGnome extends SR_TalkingNPC
 					$player->message($this->langNPC('working'));
 // 					$player->message('The gnome continues his study work.');
 					$player->unsetTemp(self::TEMP_WORD);
-				}
-				else
+				} else
 				{
 					$player->message($this->langNPC('no_react'));
 // 					$player->message('The gnome doesn\'t react.');
@@ -90,31 +88,26 @@ final class Seattle_LibGnome extends SR_TalkingNPC
 				{
 					$this->rply('thx1');
 // 					$this->reply('Thank you again for your help chummer.');
-				}
-				elseif ($has === true)
+				} elseif ($has === true)
 				{
 					$q->checkQuest($this, $player);
-				}
-				elseif ($t === true)
+				} elseif ($t === true)
 				{
 					$this->rply('more');
 // 					$this->reply('Could you please bring me the items? I will teach you a cool magic spell as reward.');
-				}
-				elseif ($i === 0)
+				} elseif ($i === 0)
 				{
 					$this->rply('sr1', array($q->getNeededAmount()));
 // 					$this->reply('Oh yes I have an important job for you. I have not eaten anything for days. Could you please bring me '.$q->getNeededAmount().' Pringles?');
 					$this->rply('sr2');
 // 					$this->reply('I will teach you a great magic spell then. What do you think?');
 					$player->setTemp(self::TEMP_WORD, true);
-				}
-				elseif ($i === 1)
+				} elseif ($i === 1)
 				{
 					$this->rply('sr3', array($q->getNeededAmount()));
 // 					$this->reply('Magic spell? I could teach you one if you bring me '.$q->getNeededAmount().' bacon. What do you think?');
 					$player->setTemp(self::TEMP_WORD, true);
-				}
-				elseif ($i === 2)
+				} elseif ($i === 2)
 				{
 					$this->rply('sr4', array($q->getNeededAmount()));
 // 					$this->reply('Magic spell? I never said that. But I will teach you one if you bring me '.$q->getNeededAmount().' ElvenStaffs. Accept?');
@@ -131,12 +124,10 @@ final class Seattle_LibGnome extends SR_TalkingNPC
 				{
 					$this->rply('thx1');
 // 					$this->reply('Thank you again for your help chummer.');
-				}
-				elseif ($has === true)
+				} elseif ($has === true)
 				{
 					$q->checkQuest($this, $player);
-				}
-				else
+				} else
 				{
 					$this->rply('default', array($this->getName()));
 // 					$this->reply(sprintf('Hello chummer. My name is %s. As you can see I am busy. Also be quiet here!', $this->getName()));
@@ -166,8 +157,7 @@ final class Seattle_LibGnome extends SR_TalkingNPC
 			$player->giveItems(array($auris), 'library gnome');
 			$quest->resetTimer($player);
 			return true;
-		}
-		else
+		} else
 		{
 			$player->message($this->langNPC('auris3'));
 // 			$player->message('The gnome casts a magic spell and your pot of Auris is fluid again.');

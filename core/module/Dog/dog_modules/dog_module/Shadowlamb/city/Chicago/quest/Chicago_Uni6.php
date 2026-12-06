@@ -34,8 +34,7 @@ final class Quest_Chicago_Uni6 extends Quest_Delaware_Exams5
 			$npc->reply('Wow ... You really earned a great reward now ... I will take my time and teach you the teleportiii spell!');
 			$player->levelupSpell('teleportiii');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply(sprintf('I still need %d fluid Auris for my experiments.', $need-$have));
 		}

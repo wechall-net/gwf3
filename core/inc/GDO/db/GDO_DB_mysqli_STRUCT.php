@@ -48,12 +48,10 @@ final class GDO_DB_mysqli_STRUCT
 			if ($d[0] & GDO::INDEX)
 			{
 				$back[] = "INDEX(`{$c}`)";
-			}
-			elseif ($d[0] & GDO::PRIMARY_KEY)
+			} elseif ($d[0] & GDO::PRIMARY_KEY)
 			{
 				$pks[] = "`{$c}`";
-			}
-			elseif (($d[0] & GDO::AUTO_INCREMENT) === GDO::AUTO_INCREMENT)
+			} elseif (($d[0] & GDO::AUTO_INCREMENT) === GDO::AUTO_INCREMENT)
 			{
 				$have_auto = true;
 				$pks[] = "`{$c}`";
@@ -96,16 +94,14 @@ final class GDO_DB_mysqli_STRUCT
 		{
 			$def = self::getIntDefine($type);
 			$unsigned = self::getUnsigned($type);
-		}
-		elseif ($type & GDO::DECIMAL)
+		} elseif ($type & GDO::DECIMAL)
 		{
 			if (!isset($define[2]) || !is_array($define[2]) || count($define[2]) !== 2)
 			{
 				die(sprintf(__FILE__.' : Table `%s` has an invalid 3rd parameter for decimal column `%s`. Try array(digits,digits).', $tablename, $columname));
 			}
 			$def = self::getDecimalDefine($define[2]);
-		}
-		elseif (($type & GDO::CHAR) || ($type & GDO::VARCHAR))
+		} elseif (($type & GDO::CHAR) || ($type & GDO::VARCHAR))
 		{
 			if (!isset($define[2]) || $define[2] < 1)
 			{
@@ -120,41 +116,34 @@ final class GDO_DB_mysqli_STRUCT
 			if ($type & GDO::CHAR)
 			{
 				$def = "CHAR($define[2])";
-			}
-			else
+			} else
 			{
 				$def = "VARCHAR($define[2])";
 			}
-		}
-		elseif ($type&GDO::TEXT)
+		} elseif ($type&GDO::TEXT)
 		{
 			if ((false === ($charset = self::getCharsetDefine($type))))
 			{
 				die(sprintf(__FILE__.' : Table `%s` has no charset for column `%s`', $tablename, $columname).PHP_EOL);
 			}
 			$def = self::getTextDefine($type);
-		}
-		elseif ($type&GDO::ENUM)
+		} elseif ($type&GDO::ENUM)
 		{
 			if (!isset($define[2]) || !is_array($define[2]) || count($define[2])===0)
 			{
 				die(sprintf(__FILE__.' : Table `%s` has no valid enums in column `%s`', $tablename, $columname).PHP_EOL);
 			}
 			$def = self::getEnumDefine($type, $define[2]);
-		}
-		elseif ($type&GDO::BLOB)
+		} elseif ($type&GDO::BLOB)
 		{
 			$def = self::getBlobDefine($type);
-		}
-		elseif ($type&GDO::JOIN)
+		} elseif ($type&GDO::JOIN)
 		{
 			return false;
-		}
-		elseif ($type&GDO::GDO_ARRAY)
+		} elseif ($type&GDO::GDO_ARRAY)
 		{
 			return false;
-		}
-		else
+		} else
 		{
 			die(sprintf(__FILE__.' : Table `%s` column `%s` has an unknown type: %08x', $tablename, $columname, $type).PHP_EOL);
 		}
@@ -175,10 +164,7 @@ final class GDO_DB_mysqli_STRUCT
 
 	private static function getIntDefine($type)
 	{
-		if ($type & GDO::TINY) { return 'TINYINT(3)'; }
-		elseif ($type & GDO::MEDIUM) { return 'MEDIUMINT(5)'; }
-		elseif ($type & GDO::BIG) { return 'BIGINT(20)'; }
-		else { return 'INT(10)'; }
+		if ($type & GDO::TINY) { return 'TINYINT(3)'; } elseif ($type & GDO::MEDIUM) { return 'MEDIUMINT(5)'; } elseif ($type & GDO::BIG) { return 'BIGINT(20)'; } else { return 'INT(10)'; }
 	}
 
 	private static function getDecimalDefine($valid)
@@ -200,17 +186,12 @@ final class GDO_DB_mysqli_STRUCT
 
 	private static function getTextBlobSizedDefine($type, $t)
 	{
-		if ($type & GDO::TINY) { return 'TINY'.$t; }
-		elseif ($type & GDO::MEDIUM) { return 'MEDIUM'.$t; }
-		elseif ($type & GDO::BIG) { return 'LONG'.$t; }
-		else { return $t; }
+		if ($type & GDO::TINY) { return 'TINY'.$t; } elseif ($type & GDO::MEDIUM) { return 'MEDIUM'.$t; } elseif ($type & GDO::BIG) { return 'LONG'.$t; } else { return $t; }
 	}
 
 	private static function getDefaultDefine($default)
 	{
-		if ($default === true) { return ''; }
-		elseif ($default === false) { return ' NOT NULL'; }
-		else { return " NOT NULL DEFAULT '$default'"; }
+		if ($default === true) { return ''; } elseif ($default === false) { return ' NOT NULL'; } else { return " NOT NULL DEFAULT '$default'"; }
 	}
 
 	private static function getCharsetDefine($type)
@@ -218,20 +199,13 @@ final class GDO_DB_mysqli_STRUCT
 		if ($type & GDO::BINARY)
 		{
 			return ' CHARACTER SET binary';
-		}
-		elseif ($type & GDO::ASCII)
+		} elseif ($type & GDO::ASCII)
 		{
-			if ($type & GDO::CASE_I) { return ' CHARACTER SET ascii COLLATE ascii_general_ci'; }
-			elseif ($type & GDO::CASE_S) { return ' CHARACTER SET ascii COLLATE ascii_bin'; }
-			else { return false; }
-		}
-		elseif ($type & GDO::UTF8)
+			if ($type & GDO::CASE_I) { return ' CHARACTER SET ascii COLLATE ascii_general_ci'; } elseif ($type & GDO::CASE_S) { return ' CHARACTER SET ascii COLLATE ascii_bin'; } else { return false; }
+		} elseif ($type & GDO::UTF8)
 		{
-			if ($type & GDO::CASE_I) { return ' CHARACTER SET '.GWF_DB_CHARSET.' COLLATE '.GWF_DB_CHARSET.'_general_ci'; }
-			elseif ($type & GDO::CASE_S) { return ' CHARACTER SET '.GWF_DB_CHARSET.' COLLATE '.GWF_DB_CHARSET.'_bin'; }
-			else { return false; }
-		}
-		else
+			if ($type & GDO::CASE_I) { return ' CHARACTER SET '.GWF_DB_CHARSET.' COLLATE '.GWF_DB_CHARSET.'_general_ci'; } elseif ($type & GDO::CASE_S) { return ' CHARACTER SET '.GWF_DB_CHARSET.' COLLATE '.GWF_DB_CHARSET.'_bin'; } else { return false; }
+		} else
 		{
 			return false;
 		}

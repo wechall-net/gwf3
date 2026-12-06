@@ -9,8 +9,7 @@ final class PrisonB2_Cell5 extends SR_SearchRoom
 		if ($this->isMaloisHere($player))
 		{
 			return 'You enter the cell and spot Malois on a small bed.';
-		}
-		else
+		} else
 		{
 			return 'You enter the cell.';
 		}
@@ -30,8 +29,7 @@ final class PrisonB2_Cell5 extends SR_SearchRoom
 		if ($this->isMaloisHere($player))
 		{
 			return array('talk'=>'PrisonB2_Malois');
-		}
-		else
+		} else
 		{
 			return array();
 		}

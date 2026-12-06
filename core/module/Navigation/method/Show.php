@@ -81,8 +81,7 @@ final class Navigation_Show extends GWF_Method
 			if (false !== ($sn = $this->getNavigation($sub['navis_id'])))
 			{
 				$navi['subs'][] = $sn;
-			}
-			else
+			} else
 			{
 				# TODO
 			}

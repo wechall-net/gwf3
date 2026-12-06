@@ -26,8 +26,7 @@ echo GWF_Box::box($chall->lang('info', array('index.php?list=wc3', 'index.php?al
 if (Common::getGetString('algo') === 'wc3') {
 	$code = sprintf('[PHP title=hg_wc3.php]%s[/PHP]', file_get_contents('challenge/hashgame/hg_wc3.php'));
 	echo GWF_Box::box(GWF_Message::display($code));
-}
-elseif (Common::getGetString('algo') === 'wc4') {
+} elseif (Common::getGetString('algo') === 'wc4') {
 	$code = sprintf('[PHP title=hg_wc4.php]%s[/PHP]', file_get_contents('challenge/hashgame/hg_wc4.php'));
 	echo GWF_Box::box(GWF_Message::display($code));
 }
@@ -41,8 +40,7 @@ if (Common::getGetString('list') === 'wc3') {
 	}
 	$content .= GWF_Table::end();
 	echo GWF_Box::box($content, $chall->lang('tt_list_wc3', array('index.php?algo=wc3&list=wc3')));
-}
-elseif (Common::getGetString('list') === 'wc4') {
+} elseif (Common::getGetString('list') === 'wc4') {
 	$content = '';
 	$content .= GWF_Table::start();
 	foreach ($list2 as $plaintext) {
@@ -103,8 +101,7 @@ function hashgame_check_answer(WC_Challenge $chall, $answer, array $list1, array
 
 	if ($correct === 4) {
 		$chall->onChallengeSolved(GWF_Session::getUserID());
-	}
-	else {
+	} else {
 		echo GWF_HTML::error('HashGame', $chall->lang('err_some_good', array($correct)), false);
 	}
 }

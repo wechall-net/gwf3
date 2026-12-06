@@ -12,13 +12,10 @@ $argc = count($argv);
 if ($argc > 2)
 {
 	$plugin->showHelp();
-}
-elseif ($argc === 0)
+} elseif ($argc === 0)
 {
-}
-elseif ($argc === 1)
+} elseif ($argc === 1)
 {
-}
-elseif ($argc === 2)
+} elseif ($argc === 2)
 {
 }

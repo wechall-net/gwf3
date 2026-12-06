@@ -40,22 +40,17 @@ if (!$user->isBot())
 				if (!$plug->isInScope($serv, $chan))
 				{
 					Dog::scopeError($plug->getScope());
-				}
-				elseif (!$plug->hasPermission($serv, $chan, $user))
+				} elseif (!$plug->hasPermission($serv, $chan, $user))
 				{
 					Dog::permissionError($plug->getPriv());
-				}
-				elseif (!$plug->isEnabled($serv, $chan))
+				} elseif (!$plug->isEnabled($serv, $chan))
 				{
 					Dog::rply('err_disabled');
-				}
-				else
+				} else
 				{
 					$plug->execute();
 				}
-			}
-
-			elseif (false !== ($mod = Dog_Module::getByTrigger($trigger)))
+			} elseif (false !== ($mod = Dog_Module::getByTrigger($trigger)))
 			{
 				if (!$mod->hasScopeFor($trigger, $serv, $chan))
 				{
@@ -64,37 +59,28 @@ if (!$user->isBot())
 				if (!$mod->hasPermissionFor($trigger, $serv, $chan, $user))
 				{
 					Dog::permissionError($mod->getPriv($trigger));
-				}
-				elseif (!$mod->isTriggerEnabled($serv, $chan, $trigger))
+				} elseif (!$mod->isTriggerEnabled($serv, $chan, $trigger))
 				{
 					Dog::rply('err_disabled');
-				}
-				else
+				} else
 				{
 					$mod->execute($trigger);
 				}
-			}
-
-			else
+			} else
 			{
 // 				Dog::rply('err_command');
 			}
 		}
-	}
-
-	elseif ((Common::startsWith($msg, "\X01")) && (Common::endsWith($msg, "\X01")))
+	} elseif ((Common::startsWith($msg, "\X01")) && (Common::endsWith($msg, "\X01")))
 	{
 		require 'CTCP.php';
-	}
-
-	else
+	} else
 	{
 		$msg = preg_replace('[^a-z]', '', $msg);
 		if ($msg === 'wechallnetISUP')
 		{
 			Dog::reply('Yay \o/');
-		}
-		elseif ($msg === 'wechallnetISUP')
+		} elseif ($msg === 'wechallnetISUP')
 		{
 			Dog::reply('NO! :(');
 		}

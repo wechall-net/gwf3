@@ -5,9 +5,7 @@ function cron_challs($entry, $fullpath, $args=NULL)
 	if ($entry === 'cronjob.php')
 	{
 		require_once $fullpath;
-	}
-
-	elseif ($entry === 'cronjob.sh')
+	} elseif ($entry === 'cronjob.sh')
 	{
 		$fullpath = escapeshellcmd($fullpath);
 		system("$fullpath");

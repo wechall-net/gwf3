@@ -26,8 +26,7 @@ if (false === file_exists(GWF_CONFIG_PATH))
 {
 	$write_a_config = true;
 	define('GWF_HAVE_CONFIG', true);
-}
-else
+} else
 {
 	GWF3::onLoadConfig(GWF_CONFIG_PATH);
 }

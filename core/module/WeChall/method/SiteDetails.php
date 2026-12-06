@@ -24,9 +24,7 @@ final class WeChall_SiteDetails extends GWF_Method
 			{
 				return $this->templateSiteDetail($site);
 			}
-		}
-
-		elseif (false !== ($site = WC_Site::getByID(Common::getGet('sid'))))
+		} elseif (false !== ($site = WC_Site::getByID(Common::getGet('sid'))))
 		{
 			return $this->templateSiteDetail($site);
 		}

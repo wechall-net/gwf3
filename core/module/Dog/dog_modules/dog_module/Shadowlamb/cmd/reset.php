@@ -18,8 +18,7 @@ final class Shadowcmd_reset extends Shadowcmd
 			self::deletePlayer($player);
 			$player->deletePlayer();
 			$player->msg('5245'); # Your character has been deleted. You may issue #start again.'
-		}
-		else
+		} else
 		{
 			$player->msg('5246'); # This will completely delete your character. Type "#reset i_am_sure" to confirm.
 		}

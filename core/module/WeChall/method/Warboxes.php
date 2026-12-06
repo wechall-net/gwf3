@@ -78,8 +78,7 @@ final class WeChall_Warboxes extends GWF_Method
 		if (false !== ($error = GWF_Validator::validateString($m, 'host', $arg, 0, 255, false, false)))
 		{
 			return $error;
-		}
-		elseif ($arg === gethostbyname($arg))
+		} elseif ($arg === gethostbyname($arg))
 		{
 			return $m->lang('err_warhost');
 		}

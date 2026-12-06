@@ -20,14 +20,10 @@ $host = $argv[0];
 if (!preg_match('/^[a-z0-9\.\-:]+$/iD', $host))
 {
 	$plugin->rply('err_host');
-}
-
-elseif (!function_exists('exec'))
+} elseif (!function_exists('exec'))
 {
 	Dog::rply('err_exec');
-}
-
-else
+} else
 {
 	$ehost = escapeshellarg($host);
 	exec("ping -c 3 $ehost", $output);

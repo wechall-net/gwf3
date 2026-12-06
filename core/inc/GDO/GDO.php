@@ -353,17 +353,14 @@ abstract class GDO
 			if ($limit === -1)
 			{
 				return '';
-			}
-			else
+			} else
 			{
 				return " LIMIT {$limit}";
 			}
-		}
-		elseif ($limit === -1)
+		} elseif ($limit === -1)
 		{
 			return " LIMIT {$from},";
-		}
-		else
+		} else
 		{
 			return " LIMIT {$from},{$limit}";
 		}
@@ -409,8 +406,7 @@ abstract class GDO
 			if ($c === $byp)
 			{
 				return $by;
-			}
-			elseif (($nested === true) && ((($d[0] & self::OBJECT) === self::OBJECT) || (($d[0] & self::JOIN) === self::JOIN)))
+			} elseif (($nested === true) && ((($d[0] & self::OBJECT) === self::OBJECT) || (($d[0] & self::JOIN) === self::JOIN)))
 			{
 				if (false !== self::table($d[2][0])->getWhitelistedBy($byp))
 				{
@@ -693,8 +689,7 @@ abstract class GDO
 				// of the new class. Apparently, usages is
 				// currently such that this is not needed.
 				$class->setVar($c, new $d[2][0]($row));
-			}
-			elseif (($gdo&self::GDO_ARRAY) === self::GDO_ARRAY)
+			} elseif (($gdo&self::GDO_ARRAY) === self::GDO_ARRAY)
 			{
 				$class->loadGDOArray($c, $d[2], $d[3]);
 			}

@@ -13,8 +13,7 @@ final class Quest_Chicago_BlackSmith3 extends SR_Quest
 		{
 			$npc->reply($this->lang('wow'));
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more'));
 		}

@@ -20,8 +20,7 @@ if ((Common::isNumeric($argv[0])) && (false !== ($server = Dog::getServerByID($a
 {
 	$prot = $server->isSSL() ? 'ircs' : 'irc';
 	$port = $server->getPort();
-}
-else
+} else
 {
 	$url = Dog_Server::parseURL($argv[0]);
 	if ($url === false)
@@ -43,8 +42,7 @@ if ((false !== ($server = Dog::getServerByArg($argv[0]))) ||
 	$server->saveOption(Dog_Server::ACTIVE, true);
 	$server->saveOption(Dog_Server::SSL, $prot === 'ircs');
 	$server->saveVar('serv_port', $port);
-}
-else
+} else
 {
 	$plugin->reply('adding_server');
 	$server = Dog_Server::getOrCreate($host, $port, $options);

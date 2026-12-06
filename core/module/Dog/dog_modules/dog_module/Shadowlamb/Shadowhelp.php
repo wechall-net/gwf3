@@ -661,8 +661,7 @@ final class Shadowhelp
 			if (($player === NULL) || ($spell->getBaseLevel($player) < 0))
 			{
 				$back[$name] = self::getSpellHelpGuest($spell);
-			}
-			else
+			} else
 			{
 				$back[$name] = self::getSpellHelp($spell, $player);
 			}
@@ -703,9 +702,7 @@ final class Shadowhelp
 			if (is_array($item1))
 			{
 				self::getHelpRec($topic, $item1, $results);
-			}
-
-			elseif ((strtolower($key1) === $topic) && ($item1 !== NULL))
+			} elseif ((strtolower($key1) === $topic) && ($item1 !== NULL))
 			{
 				$item2 = '';
 				if ($i <($len-1))
@@ -727,8 +724,7 @@ final class Shadowhelp
 			if (is_array($value))
 			{
 				self::collectKeysRec($root[$key], $keywords);
-			}
-			else
+			} else
 			{
 				if (!in_array($key, $keywords, true))
 				{
@@ -878,8 +874,7 @@ final class Shadowhelp
 				$exit_loc = $location->getExitCity();
 				$back[$exit_loc] = sprintf('%s: %s', $loc_name, $location->getFoundText($player));
 				$back[] = self::getLocationTreeB($exit_loc);
-			}
-			else
+			} else
 			{
 				$back[$loc_name] = sprintf('%s: %s', $loc_name, $location->getFoundText($player));
 			}

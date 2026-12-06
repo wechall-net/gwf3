@@ -62,9 +62,7 @@ final class GWF_Table
 				$back .= $h[0];
 				$back .= '</th>'.PHP_EOL;
 				continue; # can not sort field;
-			}
-
-			else
+			} else
 			{
 				$is_sel = $sel === $h[1];
 				$selhtml = $is_sel ? ' class="th_sel"' : '';
@@ -153,8 +151,7 @@ final class GWF_Table
 					$curV === 'DESC',
 					$curV === '',
 				);
-			}
-			else
+			} else
 			{
 				$back[] = array(
 					isset($header[0]) ? $header[0] : '',

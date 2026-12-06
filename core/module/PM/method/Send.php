@@ -183,8 +183,7 @@ final class PM_Send extends GWF_Method
 		if ($this->pm === false)
 		{
 			return '';
-		}
-		else
+		} else
 		{
 			$re = $this->module->cfgRE();
 			$old = $this->pm->getVar('pm_title');
@@ -197,15 +196,13 @@ final class PM_Send extends GWF_Method
 		if ($this->pm === false)
 		{
 			return '';
-		}
-		elseif (Common::getGet('quote') !== false)
+		} elseif (Common::getGet('quote') !== false)
 		{
 			return sprintf("[quote from=%s date=%s]\n%s\n[/quote]",
 				$this->pm->getSender()->display('user_name'),
 				$this->pm->getVar('pm_date'),
 				$this->pm->getVar('pm_message'));
-		}
-		else
+		} else
 		{
 			return '';
 //			return $this->pm->display('pm_message');
@@ -217,8 +214,7 @@ final class PM_Send extends GWF_Method
 		if ($this->pm === false)
 		{
 			return $this->module->lang('ft_create', array( $this->rec->display('user_name')));
-		}
-		else
+		} else
 		{
 			return $this->module->lang('ft_reply', array( $this->rec->display('user_name')));
 		}
@@ -233,8 +229,7 @@ final class PM_Send extends GWF_Method
 
 		if ($this->pm === false) {
 			GWF_Javascript::focusElementByName('title');
-		}
-		else {
+		} else {
 			GWF_Javascript::focusElementByName('message');
 		}
 
@@ -294,8 +289,7 @@ final class PM_Send extends GWF_Method
 
 		# Get reply to field
 		if (false !== ($otherid = Common::getGetInt('reply', false))) {
-		}
-		elseif (false !== ($otherid = Common::getGetInt('quote', false))) {
+		} elseif (false !== ($otherid = Common::getGetInt('quote', false))) {
 		}
 		$parent1 = $parent2 = 0;
 		if ($otherid !== false) {

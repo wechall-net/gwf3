@@ -18,52 +18,43 @@ if ($argc === 1)
 	if (false !== ($plug = Dog_Plugin::getPlugWithPerms($serv, $chan, $user, $name)))
 	{
 		$plug->showConfigVarNames('g');
-	}
-	elseif ((false !== ($mod = Dog_Module::getModuleWithPermsByTrigger($serv, $chan, $user, $name)))
+	} elseif ((false !== ($mod = Dog_Module::getModuleWithPermsByTrigger($serv, $chan, $user, $name)))
 		||(false !== ($mod = Dog_Module::getByName($name))))
 	{
 		$mod->showConfigVarNames('g');
-	}
-	else
+	} else
 	{
 		Dog::rply('err_command');
 	}
-}
-elseif ($argc === 2)
+} elseif ($argc === 2)
 {
 	$name = $argv[0];
 	if (false !== ($plug = Dog_Plugin::getPlugWithPerms($serv, $chan, $user, $name)))
 	{
 		$plug->showConfigVar('g', $argv[1]);
-	}
-	elseif ((false !== ($mod = Dog_Module::getModuleWithPermsByTrigger($serv, $chan, $user, $name)))
+	} elseif ((false !== ($mod = Dog_Module::getModuleWithPermsByTrigger($serv, $chan, $user, $name)))
 			||(false !== ($mod = Dog_Module::getByName($name))))
 	{
 		$mod->showConfigVar('g', $argv[1]);
-	}
-	else
+	} else
 	{
 		Dog::rply('err_unk_var');
 	}
-}
-elseif ($argc === 3)
+} elseif ($argc === 3)
 {
 	$name = $argv[0];
 	if (false !== ($plug = Dog_Plugin::getPlugWithPerms($serv, $chan, $user, $name)))
 	{
 		$plug->setConfigVar('g', $argv[1], $argv[2]);
-	}
-	elseif ((false !== ($mod = Dog_Module::getModuleWithPermsByTrigger($serv, $chan, $user, $name)))
+	} elseif ((false !== ($mod = Dog_Module::getModuleWithPermsByTrigger($serv, $chan, $user, $name)))
 			||(false !== ($mod = Dog_Module::getByName($name))))
 	{
 		$mod->setConfigVar('g', $argv[1], $argv[2]);
-	}
-	else
+	} else
 	{
 		Dog::rply('err_unk_var');
 	}
-}
-else
+} else
 {
 	$plugin->showHelp();
 }

@@ -18,8 +18,7 @@ foreach ($dec as $n)
 	if (!preg_match('/^[0-9]+$/', $n))
 	{
 		$out .= ' ??';
-	}
-	else
+	} else
 	{
 		$out .= ' '.GWF_Numeric::baseConvert($n, 10, 16);
 	}

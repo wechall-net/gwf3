@@ -57,9 +57,7 @@ final class DOGMOD_Seen extends Dog_Module
 				$user->displayName(), $server->displayName(), $channam,
 				$seen->displayDate(), $seen->displayAge(), $seen->getMessage()
 			));
-		}
-
-		else
+		} else
 		{
 			$this->showHelp('seen');
 		}

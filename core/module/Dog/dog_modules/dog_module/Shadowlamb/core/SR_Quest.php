@@ -263,8 +263,7 @@ class SR_Quest extends GDO
 		if (false === ($data = self::table(__CLASS__)->selectFirst('*', "sr4qu_uid=$uid AND sr4qu_name='$ename'")))
 		{
 			$quest = self::createQuest($player, $name);
-		}
-		else
+		} else
 		{
 			$classname = 'Quest_'.$name;
 			$quest = new $classname($data);
@@ -545,8 +544,7 @@ class SR_Quest extends GDO
 			{
 // 				$itemstr .= ', '.$itemname;
 				$giveitems[] = $item;
-			}
-			else
+			} else
 			{
 				$player->message(sprintf('Cannot create item: %s. (report to gizmore)', $itemname));
 			}

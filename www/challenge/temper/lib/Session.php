@@ -153,8 +153,7 @@ class Session
 				{
 					self::$INSTANCE = $sess;
 					return $sess;
-				}
-				else
+				} else
 				{
 					self::setDummyCookie();
 				}

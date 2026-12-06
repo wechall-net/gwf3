@@ -48,18 +48,15 @@ final class Seattle_Blacksmith extends SR_Blacksmith
 		{
 			$min = 0.1;
 			$max = 0.1;
-		}
-		elseif (in_array($f, SR_Player::$SKILL))
+		} elseif (in_array($f, SR_Player::$SKILL))
 		{
 			$min = 0.2;
 			$max = 0.6;
-		}
-		elseif (in_array($f, SR_Player::$ATTRIBUTE))
+		} elseif (in_array($f, SR_Player::$ATTRIBUTE))
 		{
 			$min = 0.4;
 			$max = 0.8;
-		}
-		else
+		} else
 		{
 			$bot->reply($this->lang($player, 'unknown'));
 // 			$bot->reply('This skill or attribute is unknown.');

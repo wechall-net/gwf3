@@ -208,8 +208,7 @@ final class PageBuilder_Moderate extends GWF_Method
 		if ('' !== ($authors = trim($this->module->cfgAuthors())))
 		{
 			$groups = preg_split('/[,;]+/', $authors);
-		}
-		else
+		} else
 		{
 			$groups = array('admin');
 		}

@@ -22,8 +22,7 @@ $argc = $plug->argc();
 if ($argc > 1)
 {
 	return $plug->showHelp();
-}
-elseif ($argc === 1)
+} elseif ($argc === 1)
 {
 	return $plug->rply('rules');
 }

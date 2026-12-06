@@ -58,8 +58,7 @@ final class BAIM_ValidateMC extends GWF_Method
 		if ($userid == 2604)
 		{
 			# general key
-		}
-		elseif ($row->getMC() !== $mc) {
+		} elseif ($row->getMC() !== $mc) {
 			return $this->garbage($real_token, $real_mc, 'wrong MC');
 		}
 

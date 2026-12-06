@@ -240,8 +240,7 @@ final class DOGMOD_Scum extends Dog_Module
 		{
 			$cot = '';
 			$turn = sprintf(' %s may come out.', $name);
-		}
-		else
+		} else
 		{
 			$cot = ' Cards on Table: '.$cards.'.';
 			$turn = sprintf(' It`s %s`s turn.', $name);
@@ -308,8 +307,7 @@ final class DOGMOD_Scum extends Dog_Module
 		if ($pass === true)
 		{
 			$game->pass($user);
-		}
-		else
+		} else
 		{
 			$game->output($game->play($user, $message));
 		}

@@ -17,12 +17,10 @@ if (isset($_POST['answer']))
 	if ($error = $chall->isAnswerBlocked(GWF_User::getStaticOrGuest()))
 	{
 		echo $error;
-	}
-	elseif (check_tbs_solution($_POST['answer']))
+	} elseif (check_tbs_solution($_POST['answer']))
 	{
 		$chall->onChallengeSolved();
-	}
-	else
+	} else
 	{
 		echo GWF_HTML::error($chall->getTitle(), $chall->lang('err_wrong', array(GWF_Random::arrayItem($coolPeople))));
 	}

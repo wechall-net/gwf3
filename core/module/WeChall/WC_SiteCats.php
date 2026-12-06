@@ -58,8 +58,7 @@ final class WC_SiteCats extends GDO
 
 				if (!isset($tag_c[$tag])) {
 					$tag_c[$tag] = 1;
-				}
-				else {
+				} else {
 					$tag_c[$tag]++;
 				}
 

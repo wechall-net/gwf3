@@ -74,8 +74,7 @@ foreach ($tVars['links'] as $link)
 		{
 			echo '<td></td><td></td>';
 		}
-	}
-	else
+	} else
 	{
 		$updown = $link->isDown() ? 'down' : 'up';
 		$mayEdit = $wv ? $link->mayEdit($user, $staff) : false;
@@ -90,8 +89,7 @@ foreach ($tVars['links'] as $link)
 			echo sprintf('<td class="gwf_num"><span%s>%s</span></td>', $idc, $votecount);
 			echo sprintf('<td class="gwf_num"><span%s>%.02f%%</span></td>', $ida, $voteperc);
 			echo '<td class="nowrap gwf_votebuttons">'.$vote->displayButtons().'</td>';
-		}
-		else
+		} else
 		{
 			echo sprintf('<td class="gwf_num"><span%s>%s</span></td>', $idc, $votecount);
 			echo sprintf('<td class="gwf_num"><span%s>%.02f%%</span></td>', $ida, $voteperc);
@@ -103,8 +101,7 @@ foreach ($tVars['links'] as $link)
 		{
 			echo sprintf('<td class="gwf_tablebutton">%s</td>', $link->displayFavButton($t_fav));
 			echo sprintf('<td class="gwf_tablebutton">%s</td>', $link->displayUnFavButton($t_unfav));
-		}
-		else
+		} else
 		{
 // 			echo '<td></td><td></td>';
 		}

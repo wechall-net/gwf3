@@ -31,8 +31,7 @@ require_once 'orderbyquery.include';
 if (false !== ($by = Common::getGet('by')))
 {
 	addslash2_sort($by, Common::getGet('dir', 'DESC'));
-}
-elseif (false !== Common::getGet('highlight')) {
+} elseif (false !== Common::getGet('highlight')) {
 	$msg = file_get_contents('challenge/order_by_query/orderbyquery.include');
 	$msg = '[code=php title=orderbyquery.include]'.$msg.'[/code]';
 	echo GWF_Box::box(GWF_Message::display($msg, true, true, true));

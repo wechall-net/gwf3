@@ -115,8 +115,7 @@ final class WeChall_GraphUser extends GWF_Method
 			$xdata[] = GWF_Time::getTimestamp($user->getVar('user_regdate'));
 			$ydata[] = 0;
 //			$highestValue = 20;
-		}
-		elseif ($type2==='rank') {
+		} elseif ($type2==='rank') {
 			$xdata[] = GWF_Time::getTimestamp($user->getVar('user_regdate'));
 			$ydata[] = 0;
 //			$del = GWF_User::DELETED;
@@ -150,8 +149,7 @@ final class WeChall_GraphUser extends GWF_Method
 			if ($type2==='totalscore') {
 				$xdata2[] = GWF_Time::getTimestamp($vs->getVar('user_regdate'));
 				$ydata2[] = 0;
-			}
-			elseif ($type2==='rank') {
+			} elseif ($type2==='rank') {
 				$xdata2[] = GWF_Time::getTimestamp($vs->getVar('user_regdate'));
 				$ydata2[] = 0;
 //				$del = GWF_User::DELETED;
@@ -188,8 +186,7 @@ final class WeChall_GraphUser extends GWF_Method
 		$graph = new Graph($this->module->cfgGraphWidth(), $this->module->cfgGraphHeight());
 		if ($invert) {
 			$graph->SetScale('datlin', -$highestValue, -1);
-		}
-		else {
+		} else {
 			$graph->SetScale('datlin', 0, 1.05 * $highestValue);
 		}
 

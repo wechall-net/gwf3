@@ -67,14 +67,12 @@ final class PageBuilder_Links extends GWF_Method
 				if(true === GWF_PB_Rewrites::matchURL(Common::substrUntil(GWF_PB_Rewrites::replaceRewriteURL($url), '/')))
 				{
 					$back .= $this->module->error('err_url_exists');
-				}
-				else
+				} else
 				{
 					$write = true;
 					GWF_PageLinks::insertLink($url, $href);
 				}
-			}
-			else
+			} else
 			{
 				$back .= $this->module->error('err_parame');
 			}

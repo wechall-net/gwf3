@@ -24,11 +24,9 @@ final class GWF_GDOSerializer
 		{
 			if (is_object($value)) { # Object
 				$value->serializeHTTPGDOValue($back);
-			}
-			elseif(is_array($value)) { # Array
+			} elseif(is_array($value)) { # Array
 				self::serializeHTTPArray($key, $value, $back);
-			}
-			else { # Primitive
+			} else { # Primitive
 				self::serializeHTTPPrimitive($key, $value, $back);
 			}
 		}
@@ -41,8 +39,7 @@ final class GWF_GDOSerializer
 		{
 			if (is_object($v)) {
 				self::serializeHTTPGDO($k, $v, $back);
-			}
-			elseif (is_array($v)) {
+			} elseif (is_array($v)) {
 				self::serializeHTTPArray($k, $v, $back);
 			} else {
 				self::serializeHTTPPrimitive($k, $v, $back);

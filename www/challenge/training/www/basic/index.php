@@ -32,11 +32,9 @@ function www_basic_go(WC_Challenge $chall, $url, $content)
 {
 	if (false === ($response = GWF_HTTP::getFromURL($url))) {
 		echo GWF_HTML::error('WWW Basics', $chall->lang('err_file_not_found'));
-	}
-	elseif ($response !== $content) {
+	} elseif ($response !== $content) {
 		echo GWF_HTML::error('WWW Basics', $chall->lang('err_wrong', array(htmlspecialchars($response), htmlspecialchars($content), strlen($response), strlen($content))));
-	}
-	else {
+	} else {
 		$chall->onChallengeSolved(GWF_Session::getUserID());
 	}
 }

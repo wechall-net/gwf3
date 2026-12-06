@@ -23,12 +23,10 @@ if (isset($_POST['submit']))
 	$send_captcha = strtoupper(Common::getPost('captcha', ''));
 	if ($send_captcha !== strtoupper($text[$line])) {
 		echo GWF_HTML::err('ERR_WRONG_CAPTCHA');
-	}
-	elseif (strtoupper(Common::getPostString('answer')) === $solution) {
+	} elseif (strtoupper(Common::getPostString('answer')) === $solution) {
 		$chall->onChallengeSolved(GWF_Session::getUserID());
 		$line = 0;
-	}
-	else {
+	} else {
 		echo GWF_HTML::error('Paranoid', WC_HTML::lang('err_wrong'));
 		$line++;
 	}

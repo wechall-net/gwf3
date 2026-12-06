@@ -134,8 +134,7 @@ final class GWF_ModuleLoader
 				'module_version' => 0.0,
 				'module_options' => $options,
 			);
-		}
-		else {
+		} else {
 			$data = $module_db->getGDOData();
 		}
 
@@ -198,8 +197,7 @@ final class GWF_ModuleLoader
 		if ($vdb == 0)
 		{
 			return self::installModuleC($module, $dropTables);
-		}
-		else
+		} else
 		{
 			return self::upgradeModule($module, $dropTables);
 		}
@@ -257,8 +255,7 @@ final class GWF_ModuleLoader
 
 			if (($result === true) || ($result === '') || ($result === NULL))
 			{
-			}
-			else
+			} else
 			{
 				return $result;
 			}
@@ -553,8 +550,7 @@ final class GWF_ModuleLoader
 		if (false === $table->deleteWhere("sess_time<{$cut}"))
 		{
 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-		}
-		elseif (0 < ($affected = $table->affectedRows()))
+		} elseif (0 < ($affected = $table->affectedRows()))
 		{
 			GWF_Cronjob::notice(sprintf('Deleted %s sesssions.', $affected));
 		}

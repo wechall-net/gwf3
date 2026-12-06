@@ -182,16 +182,13 @@ final class Dog_Server extends GDO
 		if ($mode === NULL)
 		{
 			return $this->saveOption(self::LOGBITS, false);
-		}
-		elseif ($mode === 1)
+		} elseif ($mode === 1)
 		{
 			return $this->saveOption(self::LOGGING_ON, true) && $this->saveOption(self::LOGGING_OFF, false);
-		}
-		elseif ($mode === 0)
+		} elseif ($mode === 0)
 		{
 			return $this->saveOption(self::LOGGING_ON, false) && $this->saveOption(self::LOGGING_OFF, true);
-		}
-		else
+		} else
 		{
 			return Dog_Log::warn('Invalid logging mode in Server->setLogging: '.$mode);
 		}
@@ -202,12 +199,10 @@ final class Dog_Server extends GDO
 		if ($this->isWebsocket())
 		{
 			$this->connection = new Dog_IRCWS($this);
-		}
-		elseif ($this->isDiscord())
+		} elseif ($this->isDiscord())
 		{
 			$this->connection = new Dog_Discord($this);
-		}
-		else
+		} else
 		{
 			$this->connection = new Dog_IRCC();
 		}
@@ -309,8 +304,7 @@ final class Dog_Server extends GDO
 				if (false !== ($channel = Dog::getChannel()))
 				{
 					$this->sendPRIVMSG($channel->getName(), $username.': '.$message);
-				}
-				else
+				} else
 				{
 					$this->sendPRIVMSG($username, $message);
 				}
@@ -453,8 +447,7 @@ final class Dog_Server extends GDO
 		{
 			$this->msgs_sent = 0;
 			$this->msgs_time = $now;
-		}
-		else
+		} else
 		{
 			$this->msgs_sent = $this->connection->sendQueue($this->msgs_sent, $this->getThrottle());
 		}

@@ -118,14 +118,12 @@ abstract class GDO_Database
 		if (PHP_SAPI === 'cli')
 		{
 			file_put_contents('php://stderr', GWF_Debug::backtrace($message_ajax, false));
-		}
-		elseif ($this->verbose)
+		} elseif ($this->verbose)
 		{
 			$message = isset($_GET['ajax']) ? $message_ajax : $message_html;
 			$message = GWF_Debug::backtrace($message, !isset($_GET['ajax']));
 			echo GWF_HTML::error('GDO', $message, false);
-		}
-		else
+		} else
 		{
 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}

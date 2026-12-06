@@ -12,8 +12,7 @@ final class Quest_Chicago_HotelWoman2 extends SR_Quest
 		{
 			$npc->reply('I have heard of your brave actions, and i know you are involved into the same shit ... i cannot give you much as reward ... but take this please and thank you!');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply('It was just an idea ... good luck.');
 		}

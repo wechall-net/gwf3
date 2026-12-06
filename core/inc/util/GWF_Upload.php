@@ -105,11 +105,9 @@ final class GWF_Upload
 	{
 		if (function_exists('finfo_open')) {
 			return self::getMimeTypeB($filename);
-		}
-		elseif (function_exists('mime_content_type')) {
+		} elseif (function_exists('mime_content_type')) {
 			return mime_content_type($filename);
-		}
-		else {
+		} else {
 			return self::getMimeTypeFallback($filename);
 		}
 	}
@@ -278,12 +276,10 @@ final class GWF_Upload
 			# Save to file
 			if (false !== imagejpeg($resized_img, $file['tmp_name'])) {
 				$back = true;
-			}
-			else {
+			} else {
 				echo GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 			}
-		}
-		else {
+		} else {
 			echo GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 		}
 		# Destroy the img.

@@ -48,8 +48,7 @@ final class WC_SiteAdmin extends GDO
 		if ($siteid)
 		{
 			return self::table(__CLASS__)->getRow($userid, $siteid) !== false;
-		}
-		else
+		} else
 		{
 			return !!self::table(__CLASS__)->selectVar("1", "siteadmin_uid=$userid");
 		}

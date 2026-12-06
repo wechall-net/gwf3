@@ -61,8 +61,7 @@ final class Shadowcmd_give extends Shadowcmd
 			}
 			$giveItem = SR_Item::createByName($item->getItemName(), $amt, true);
 			$item->useAmount($player, $amt);
-		}
-		else
+		} else
 		{
 			if ($amt !== 1)
 			{

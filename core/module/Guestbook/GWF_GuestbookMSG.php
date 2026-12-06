@@ -93,8 +93,7 @@ final class GWF_GuestbookMSG extends GDO
 			} else {
 				return GWF_HTML::anchor($this->getEMailHREF(), $email);
 			}
-		}
-		else
+		} else
 		{
 			return '';
 		}

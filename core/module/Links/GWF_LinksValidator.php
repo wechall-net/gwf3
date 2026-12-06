@@ -87,13 +87,11 @@ final class GWF_LinksValidator
 				{
 					$taken[] = $tag;
 					$new++;
-				}
-				else
+				} else
 				{
 					$errors[] = $module->lang('err_tag', array(GWF_HTML::display($tag), $minlen, $maxlen));
 				}
-			}
-			else
+			} else
 			{
 				$taken[] = $tag;
 			}
@@ -125,8 +123,7 @@ final class GWF_LinksValidator
 	{
 		if (is_object($user)) {
 			return GWF_Links::mayUserAddLink($module, $user);
-		}
-		else {
+		} else {
 			return GWF_Links::mayGuestAddLink($module);
 		}
 	}
@@ -135,8 +132,7 @@ final class GWF_LinksValidator
 	{
 		if (is_object($user)) {
 			return GWF_Links::mayUserAddTag($module, $user);
-		}
-		else {
+		} else {
 			return GWF_Links::mayGuestAddTag($module);
 		}
 	}

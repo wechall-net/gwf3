@@ -104,8 +104,7 @@ abstract class SR_NPCBase extends SR_Player
 		if (empty($word)) {
 //		if ($word === '') {
 			$word = 'hello';
-		}
-		elseif (is_numeric($word)) {
+		} elseif (is_numeric($word)) {
 			if (false === ($word = $player->getKnowledgeByID('words', $word))) {
 				$word = 'hello';
 			}
@@ -137,12 +136,10 @@ abstract class SR_NPCBase extends SR_Player
 		if (isset($mods['race']))
 		{
 			$race = $mods['race'];
-		}
-		elseif (isset($data['race']))
+		} elseif (isset($data['race']))
 		{
 			$race = $data['race'];
-		}
-		else
+		} else
 		{
 			$race = 'human';
 		}
@@ -207,8 +204,7 @@ abstract class SR_NPCBase extends SR_Player
 			if (is_array($arg))
 			{
 				$names = array_merge($names, $arg);
-			}
-			else
+			} else
 			{
 				$names[] = $arg;
 			}
@@ -267,8 +263,7 @@ abstract class SR_NPCBase extends SR_Player
 			{
 				return Dog_Log::error('Cannot create party in createEnemyNPC.');
 			}
-		}
-		elseif (!($party instanceof SR_Party))
+		} elseif (!($party instanceof SR_Party))
 		{
 			return Dog_Log::error('WRONG ARG IN in createEnemyNPC: '.$party);
 		}
@@ -448,8 +443,7 @@ abstract class SR_NPCBase extends SR_Player
 		if ($this->doesRespawn())
 		{
 			parent::respawn();
-		}
-		else
+		} else
 		{
 			$this->deletePlayer();
 		}

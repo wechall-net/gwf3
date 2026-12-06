@@ -51,8 +51,7 @@ final class WeChall_Stats extends GWF_Method
 			GWF_Website::setPageTitle($this->module->lang('pt_stats', $args));
 			GWF_Website::setMetaTags($this->module->lang('mt_stats', $args));
 			GWF_Website::setMetaDescr($this->module->lang('md_stats', $args));
-		}
-		else
+		} else
 		{
 			$args = array($name1, $name2);
 			GWF_Website::setPageTitle($this->module->lang('pt_stats2', $args));
@@ -65,12 +64,10 @@ final class WeChall_Stats extends GWF_Method
 	{
 		if (false !== ($this->user1 = GWF_User::getByName(Common::getPost('wc_stat_user1')))) {
 			#nice
-		}
-		elseif (false === Common::getGet('user1')) {
+		} elseif (false === Common::getGet('user1')) {
 			$this->user1 = false;
 			$score1 = 0;
-		}
-		elseif (false === ($this->user1 = GWF_User::getByName(Common::getGet('user1', 0)))) {
+		} elseif (false === ($this->user1 = GWF_User::getByName(Common::getGet('user1', 0)))) {
 			if (false === ($this->user1 = GWF_Session::getUser())) {
 				GWF_HTML::err('ERR_UNKNOWN_USER', NULL, true, true);
 			}
@@ -102,8 +99,7 @@ final class WeChall_Stats extends GWF_Method
 
 		if ($sel === false) {
 			$sel = $this->getSelDefault(false);
-		}
-		elseif ($sel === 'all') {
+		} elseif ($sel === 'all') {
 			$sel = $this->getSelDefault(true);
 		}
 		if (!is_array($sel)) {
@@ -113,8 +109,7 @@ final class WeChall_Stats extends GWF_Method
 			} else {
 				$sel = array();
 			}
-		}
-		else {
+		} else {
 			$sel2 = array();
 			foreach ($sel as $sid => $on) {
 				$sel2[intval($sid)] = 'on';
@@ -198,10 +193,7 @@ final class WeChall_Stats extends GWF_Method
 				if (isset($this->sel[$siteid])) {
 					$site->setVar('sel', true);
 				}
-				if ($solved <= 0.0) { $sitesNull[] =  $site; }
-				elseif ($solved < 33.3) { $sitesLow[] = $site; }
-				elseif ($solved < 66.6) { $sitesMed[] = $site; }
-				else { $sitesHigh[] = $site; }
+				if ($solved <= 0.0) { $sitesNull[] =  $site; } elseif ($solved < 33.3) { $sitesLow[] = $site; } elseif ($solved < 66.6) { $sitesMed[] = $site; } else { $sitesHigh[] = $site; }
 				$sitesHave[] = $siteid; ##->getVar('regat_sid');
 			}
 		}
@@ -267,8 +259,7 @@ final class WeChall_Stats extends GWF_Method
 	{
 		if (false === ($this->user2)) {
 			return '';
-		}
-		else {
+		} else {
 			return sprintf('.vs.%s', $this->user2->urlencode('user_name'));
 		}
 	}

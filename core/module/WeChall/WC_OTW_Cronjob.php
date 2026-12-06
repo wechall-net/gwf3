@@ -55,8 +55,7 @@ class WC_OTW_Cronjob
 							'wb_ip' => $newIp,
 							'wb_ip2' => '',
 						]);
-					}
-					else
+					} else
 					{
 						echo "[+] Box $name has a new Second IP: $newIp\n";
 						$box->saveVars([
@@ -64,8 +63,7 @@ class WC_OTW_Cronjob
 						]);
 					}
 				}
-			}
-			else
+			} else
 			{
 				echo "[-] Cannot find box $name\n";
 			}

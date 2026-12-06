@@ -46,8 +46,7 @@ final class Redmond_Soldier extends SR_HireNPC
 				if ($player->getTemp($t))
 				{
 					$msg = "What do you say, chummer?";
-				}
-				else
+				} else
 				{
 					$msg = "I will follow you for a while for... Let's say... {$price} bucks.";
 					$player->setTemp($t, 1);
@@ -59,8 +58,7 @@ final class Redmond_Soldier extends SR_HireNPC
 				{
 					$msg = $this->onHire($player, $price, $time);
 					$player->unsetTemp($t);
-				}
-				else
+				} else
 				{
 					$msg = "Yes! Have a seat.";
 				}

@@ -81,8 +81,7 @@ abstract class SR_FireWeapon extends SR_Weapon
 //			$message = sprintf(' load(s) %d bullet(s) into his %s. %s busy.', $put, $this->getItemName(), $player->busy(round($this->getReloadTime()+rand(0, 10))));
 // 			$p->message($player, $message);
 // 			$p->getEnemyParty()->message($player, $message);
-		}
-		else
+		} else
 		{
 // 			$message = sprintf('You load %d bullet(s) into your %s.', $put, $this->getItemName());
 // 			$bot = Shadowrap::instance($player);

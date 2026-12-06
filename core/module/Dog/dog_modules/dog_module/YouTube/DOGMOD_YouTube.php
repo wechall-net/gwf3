@@ -21,8 +21,7 @@ class DOGMOD_YouTube extends Dog_Module
 		if (false !== ($chan = Dog::getChannel()))
 		{
 			$iso = $chan->getLangISO();
-		}
-		else
+		} else
 		{
 			$iso = Dog::getUser()->getLangISO();
 		}

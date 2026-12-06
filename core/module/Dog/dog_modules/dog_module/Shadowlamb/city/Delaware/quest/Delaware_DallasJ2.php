@@ -17,8 +17,7 @@ final class Quest_Delaware_DallasJ2 extends SR_Quest
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply('Well done chummer. Take your reward.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply($this->lang('more', array($need-$have)));
 // 			return $npc->reply(sprintf('Please kill %d more Goblins.', $need-$have));

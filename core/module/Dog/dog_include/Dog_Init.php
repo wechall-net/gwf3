@@ -46,8 +46,7 @@ final class Dog_Init
 			$server instanceof Dog_Server;
 			if ($server->isWebsocket())
 			{
-			}
-			elseif (false === Dog_Nick::getNickFor($server))
+			} elseif (false === Dog_Nick::getNickFor($server))
 			{
 				return Dog_Log::error(sprintf('Server %s has no nickname setup!', $server->displayName()));
 			}
@@ -201,13 +200,11 @@ final class Dog_Init
 			if (false !== ($server = Dog::getServerByID($sid)))
 			{
 				GWF_File::filewalker($fullpath, true, array(__CLASS__, 'initTimersDir'), false, $server);
-			}
-			else
+			} else
 			{
 				Dog_Log::debug(sprintf("Server %d-%s for Timer in path \"%s\" is not Online.", $sid, $entry, $fullpath));
 			}
-		}
-		else
+		} else
 		{
 			Dog_Log::debug(sprintf('Timer in path "%s" could not find it\'s server: %s.', $fullpath, $entry));
 		}

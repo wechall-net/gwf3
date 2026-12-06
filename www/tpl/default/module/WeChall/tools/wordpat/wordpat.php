@@ -127,11 +127,9 @@ function wordpatMatch($pattern) {
 
 		if ($line == $match) {
 			$foundit = true;
-		}
-		elseif ($line[0]>='0' && $line[0]<='9' && $foundit) {
+		} elseif ($line[0]>='0' && $line[0]<='9' && $foundit) {
 			break;
-		}
-		elseif ($foundit) {
+		} elseif ($foundit) {
 			$results[] = $line;
 		}
 	}
@@ -151,8 +149,7 @@ function wordpatComputePattern($string) {
 		if ($current === false) {
 			$key .= $string[$i];
 			$current = strlen($key);
-		}
-		else {
+		} else {
 			$current++;
 		}
 

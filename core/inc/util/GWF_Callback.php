@@ -17,20 +17,16 @@ final class GWF_Callback
 		if ($callback === null)
 		{
 			return $null_is_true;
-		}
-		elseif (is_string($callback))
+		} elseif (is_string($callback))
 		{
 			return function_exists($callback) ? true : $unknown_is_true;
-		}
-		elseif ((!is_array($callback)) || (count($callback) !== 2))
+		} elseif ((!is_array($callback)) || (count($callback) !== 2))
 		{
 			return false;
-		}
-		elseif (method_exists($callback[0], $callback[1]))
+		} elseif (method_exists($callback[0], $callback[1]))
 		{
 			return true;
-		}
-		else
+		} else
 		{
 			return $unknown_is_true;
 		}
@@ -47,15 +43,13 @@ final class GWF_Callback
 		if (is_string($callback))
 		{
 			return "{$exists}function $callback()";
-		}
-		elseif ((is_array($callback)) && (count($callback)===2) && (is_string($callback[1])))
+		} elseif ((is_array($callback)) && (count($callback)===2) && (is_string($callback[1])))
 		{
 			if (is_object($callback[0]))
 			{
 				$classname = get_class($callback[0]);
 				return "{$exists}method {$classname}->{$callback[1]}";
-			}
-			elseif (is_string($callback[0]))
+			} elseif (is_string($callback[0]))
 			{
 				return "{$exists}method {$callback[0]}::{$callback[1]}";
 			}

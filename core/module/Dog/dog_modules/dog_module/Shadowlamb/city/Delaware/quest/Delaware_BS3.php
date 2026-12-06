@@ -34,8 +34,7 @@ final class Quest_Delaware_BS3 extends SR_Quest
 			$player->message($this->lang('reward'));
 // 			$player->message("You have learned the thief skill!");
 			return true;
-		}
-		else
+		} else
 		{
 			return $npc->reply($this->lang('more', array($need-$have_after)));
 // 			return $npc->reply(sprintf("Please bring me %d more Runes. Thank you.", $need-$have_after));

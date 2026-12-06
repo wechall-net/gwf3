@@ -27,8 +27,7 @@ final class Slay_PNow
 			{
 				echo "Timed out<br/>\n";
 				return self::querySlay($module);
-			}
-			else
+			} else
 			{
 				return self::dummySong($module, self::LIVE_ERROR, self::getTimeLeft());
 			}

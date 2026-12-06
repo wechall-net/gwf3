@@ -280,8 +280,7 @@ final class GWF_User extends GDO
 		if ($data === '') {
 			$this->setVar('user_data', serialize(array()));
 			return array();
-		}
-		elseif ($data === null)
+		} elseif ($data === null)
 		{
 			return array();
 		}

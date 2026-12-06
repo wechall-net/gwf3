@@ -35,26 +35,21 @@ if (!isset($DOG_RLOGIN_ATTEMPTS)) { $DOG_RLOGIN_ATTEMPTS = array(); }
 if (count($argv) !== 1)
 {
 	$plugin->showHelp();
-}
-elseif ($user->isLoggedIn())
+} elseif ($user->isLoggedIn())
 {
 	$plugin->rply('already');
-}
-elseif (!$user->isRegistered())
+} elseif (!$user->isRegistered())
 {
 	$plugin->rply('not_reg');
-}
-elseif (isset($DOG_RLOGIN_ATTEMPTS[$uid]) && ($DOG_RLOGIN_ATTEMPTS[$uid] > ($t-$wait)))
+} elseif (isset($DOG_RLOGIN_ATTEMPTS[$uid]) && ($DOG_RLOGIN_ATTEMPTS[$uid] > ($t-$wait)))
 {
 	$duration = round($wait - ($t - $DOG_RLOGIN_ATTEMPTS[$uid]) + 0.5);
 	$plugin->rply('wait', array(GWF_Time::humanDuration($duration)));
-}
-elseif (!GWF_Password::checkPasswordS($argv[0], $user->getPass()))
+} elseif (!GWF_Password::checkPasswordS($argv[0], $user->getPass()))
 {
 	$DOG_RLOGIN_ATTEMPTS[$uid] = $t;
 	$plugin->rply('paswrng');
-}
-else
+} else
 {
 	$user->setLoggedIn();
 	$plugin->rply('logedin');

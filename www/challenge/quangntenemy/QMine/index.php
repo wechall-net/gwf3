@@ -29,8 +29,7 @@ if (isset($_GET['applet']))
 	echo '<applet code="qmine/MainApplet.class" archive="qmine-o.jar" width="665" height="570">'.PHP_EOL;
 	echo '<param name="permissions" value="sandbox">'.PHP_EOL;
 	echo '</applet>'.PHP_EOL;
-}
-else
+} else
 {
 	echo '<div>';
 	echo GWF_HTML::anchor('index.php?applet=yesplease', $chall->lang('java'));

@@ -57,17 +57,13 @@ GWF_Template::addMainTvars($tVars);
 
 if (false !== (Common::getPost('create_admin'))) {
 	$page = GWF_InstallWizard::wizard_9_1();
-}
-elseif (false !== (Common::getPost('test_db'))) {
+} elseif (false !== (Common::getPost('test_db'))) {
 	$page = GWF_InstallWizard::wizard_1a();
-}
-elseif (false !== (Common::getPost('write_config'))) {
+} elseif (false !== (Common::getPost('write_config'))) {
 	$page = GWF_InstallWizard::wizard_1b();
-}
-elseif (false !== (Common::getPost('install_modules'))) {
+} elseif (false !== (Common::getPost('install_modules'))) {
 	$page = GWF_InstallWizard::wizard_6_1();
-}
-else { switch(GWF_STEP)
+} else { switch(GWF_STEP)
 {
 	case '1': $page = GWF_InstallWizard::wizard_1(); break; # Create Config
 	case '2': $page = GWF_InstallWizard::wizard_2(); break; # Init Install

@@ -15,12 +15,10 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 
 		if ($this->pulling)
 		{
-		}
-		elseif (false === ($repo = Dog_Repo::table('Dog_Repo')->selectFirstObject('*', "repo_id > $this->pull_cycle_num")))
+		} elseif (false === ($repo = Dog_Repo::table('Dog_Repo')->selectFirstObject('*', "repo_id > $this->pull_cycle_num")))
 		{
 			$this->pull_cycle_num = 0;
-		}
-		else
+		} else
 		{
 			$this->pull_cycle_num = $repo->getID();
 			$this->doPull($repo);
@@ -137,8 +135,7 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 		if (!($repo = Dog_Repo::getByName($this->argv($argnum))))
 		{
 			return $this->error('err_repo');
-		}
-		elseif (!$repo->canRead(Dog::getUser()))
+		} elseif (!$repo->canRead(Dog::getUser()))
 		{
 			return $this->error('err_permission');
 		}
@@ -189,8 +186,7 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 			}
 			$ru->unsubscribe();
 			return $this->rply('msg_unsubscribed_private');
-		}
-		else
+		} else
 		{
 			if (!Dog_RepoSubscribes::isSubscribed($repo, $chan))
 			{
@@ -227,8 +223,7 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 			}
 			$ru->subscribe();
 			return $this->rply('msg_subscribed_private');
-		}
-		else
+		} else
 		{
 			if (Dog_RepoSubscribes::isSubscribed($repo, $chan))
 			{
@@ -311,8 +306,7 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 		if (!Dog::getWorker()->async_method('Dog_CVS_Git_Worker', 'checkout', $calldata, $callback, $callargs, $includes))
 		{
 			$this->rply('err_worker');
-		}
-		else
+		} else
 		{
 			$this->rply('msg_checking_out', array($repo->getType(), $repo->getURL(), $repo->getName()));
 		}

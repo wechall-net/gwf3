@@ -30,12 +30,10 @@ switch (Common::getPost("cmd")) {
 	case "Answer":
 		if (false === (Trivia::checkAnswer($chall, Common::getPost("answer")))) {
 			echo Trivia::getNextQuestion($chall);
-		}
-		else {
+		} else {
 			if (GWF_User::isLoggedIn()) {
 				$chall->onChallengeSolved(GWF_Session::getUserID());
-			}
-			else {
+			} else {
 //				htmlDisplayMessage($chall->lang('msg_solved', array(TRIVIA_CHEATCODE)));
 				htmlDisplayMessage($chall->lang('msg_solved', array('XXXXXXXXXXXXXXX')));
 			}
@@ -265,12 +263,10 @@ class Trivia {
 
 		if ($answer == TRIVIA_CHEATCODE) {
 			$qnum = TRIVIA_NUM_QUESTIONS + 1;
-		}
-		elseif (in_array($answer, $solution, true)) {
+		} elseif (in_array($answer, $solution, true)) {
 			htmlDisplayMessage(self::getCongratMsg($chall));
 			$qnum++;
-		}
-		else {
+		} else {
 			htmlDisplayError(self::getLooserMsg($chall), false);
 			self::onLoose();
 			return false;

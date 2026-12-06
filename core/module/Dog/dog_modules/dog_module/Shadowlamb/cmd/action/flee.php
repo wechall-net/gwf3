@@ -9,8 +9,7 @@ final class Shadowcmd_flee extends Shadowcmd
 		if ($party->flee($player) === true)
 		{
 			self::onFlee($player);
-		}
-		else
+		} else
 		{
 			$busy = $player->busy(40);
 			$party->ntice('5112', array($player->getName(), GWF_Time::humanDuration($busy)));

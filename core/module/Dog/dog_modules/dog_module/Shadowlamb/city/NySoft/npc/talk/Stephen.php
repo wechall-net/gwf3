@@ -24,14 +24,12 @@ final class NySoft_Stephen extends SR_TalkingNPC
 				{
 					$this->reply("Please specify an amount to bribe Stephen");
 					return false;
-				}
-				else
+				} else
 				{
 					if (!$player->hasNuyen($args[0]))
 					{
 						return $this->reply("Don't try to fool me, you don't have enough ny");
-					}
-					else
+					} else
 					{
 						$player->pay($args[0]);
 						return $this->reply("Thanks, but I don't have anything for you.");

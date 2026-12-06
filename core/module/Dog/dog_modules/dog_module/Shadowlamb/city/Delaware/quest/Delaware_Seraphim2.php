@@ -18,8 +18,7 @@ final class Quest_Delaware_Seraphim2 extends SR_Quest
 			$npc->reply($this->lang('thx2'));
 // 			$npc->reply(sprintf('He found a used Scanner_v4 too. I guess you can have it!'));
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more'));
 // 			$npc->reply(sprintf('Sad to hear you could not find anybody yet.'));

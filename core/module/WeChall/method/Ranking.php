@@ -104,8 +104,7 @@ final class WeChall_Ranking extends GWF_Method
 				$current = new GWF_User($row);
 				$current->setVar('nlinks', 0);
 				$back[] = $current;
-			}
-			elseif ($current->getVar('user_id') !== $row['user_id']) {
+			} elseif ($current->getVar('user_id') !== $row['user_id']) {
 				if (count($back) === $count) {
 					break;
 				}

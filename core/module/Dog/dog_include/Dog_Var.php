@@ -73,8 +73,7 @@ final class Dog_Var
 				case 'c': return $c === false ? $def : Dog_Conf_Mod_Chan::getConf($mod, $c->getID(), $key, $def);
 				case 'u': return Dog_Conf_Mod_User::getConf($mod, Dog::getUID(), $key, $def);
 			}
-		}
-		elseif ($this->plugin !== NULL)
+		} elseif ($this->plugin !== NULL)
 		{
 			$plg = $this->plugin;
 			switch ($this->scope)
@@ -104,8 +103,7 @@ final class Dog_Var
 				case 'c': if ($c !== false) { return Dog_Conf_Mod_Chan::setConf($mod, $c->getID(), $key, $value); } return false;
 				case 'u': return Dog_Conf_Mod_User::setConf($mod, $uid, $key, $value);
 			}
-		}
-		elseif ($this->plugin !== NULL)
+		} elseif ($this->plugin !== NULL)
 		{
 			$plg = $this->plugin;
 			switch ($this->scope)
@@ -282,24 +280,19 @@ final class Dog_Var
 		if (false === ($var = self::getVar($vars, $varname, $scope)))
 		{
 			Dog::rply('err_unk_var');
-		}
-		elseif (!self::isValid($var->getType(), $value))
+		} elseif (!self::isValid($var->getType(), $value))
 		{
 			Dog::rply('err_variabl', array($var->displayName(), $varname, $var->displayType()));
-		}
-		elseif (!$var->hasPermission(Dog::getServer(), Dog::getChannel(), Dog::getUser()))
+		} elseif (!$var->hasPermission(Dog::getServer(), Dog::getChannel(), Dog::getUser()))
 		{
 			Dog::noPermission($var->getPriv());
-		}
-		elseif (false === ($oldval = $var->getValue()))
+		} elseif (false === ($oldval = $var->getValue()))
 		{
 			Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
-		}
-		elseif (!$var->setValue($value))
+		} elseif (!$var->setValue($value))
 		{
 			Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
-		}
-		else
+		} else
 		{
 			Dog::rply('msg_set_var', array($var->displayName(), $varname, $oldval, $var->getValue()));
 		}

@@ -30,8 +30,7 @@ foreach ($algos as $algo)
 if ($matches === 0)
 {
 	$plugin->rply('none');
-}
-else
+} else
 {
 	$plugin->rply('result', array($matches, $wlen, substr($out, 2)));
 }

@@ -14,8 +14,7 @@ final class OrkHQ_StorageRoom extends SR_SearchRoom
 		{
 			return $this->lang($player, 'enter1');
 // 			return 'You enter the storage room. You see a lot of garbage.';
-		}
-		else
+		} else
 		{
 			return $this->lang($player, 'enter2');
 // 			return 'You enter the storage room. You see a fat ork and attack him.';

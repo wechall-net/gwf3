@@ -63,15 +63,11 @@ elseif ((1 === (preg_match('#<strong>([^<]+)</strong><br>([^<]+)<br>#', $result,
 #(tiny rmx)<br><br>[<span class="link" onclick="window.location.href='discuss.php?ID=883&what=show';">Discuss this show</span>]</div><br>
 elseif (true === false)
 {
-}
-
-elseif (1 === preg_match('#<font size="\+1">([^<]+)</font>#', $result, $matches))
+} elseif (1 === preg_match('#<font size="\+1">([^<]+)</font>#', $result, $matches))
 {
 	$plugin->rply('live', array($matches[1]));
 	Dog::reply(sprintf('', $matches[1]));
-}
-
-else
+} else
 {
 	Dog::rply('err_response');
 }

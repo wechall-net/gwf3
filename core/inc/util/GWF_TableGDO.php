@@ -43,8 +43,7 @@ final class GWF_TableGDO
 		if ($pageURL === false)
 		{
 			$pageURL = '';
-		}
-		elseif ($pageURL === true)
+		} elseif ($pageURL === true)
 		{
 			$pageURL = str_replace(array('%BY%', '%DIR%'), array(urlencode(Common::getGet('by')), urlencode(Common::getGet('dir'))), $sortURL);
 			$pageURL .= '&page=%PAGE%';

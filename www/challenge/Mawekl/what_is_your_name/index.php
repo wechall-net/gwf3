@@ -26,8 +26,7 @@ $url4 = sprintf('<a href="%s" style="color: #eee;">Security Traps</a>', $url4);
 if (false === ($mawekl = GWF_User::getByName('Mawekl')))
 {
 	$mawekl = 'Mawekl';
-}
-else
+} else
 {
 	$mawekl = sprintf('<a href="%s">Mawekl</a>', $mawekl->getProfileHREF());
 }

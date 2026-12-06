@@ -20,12 +20,10 @@ $data = Common::substrFrom($message, ' ');
 if ($algo === '' || !in_array($algo, $algos))
 {
 	$plugin->rply('algos', array(implode(', ', $algos).'.'));
-}
-elseif ($data !== '')
+} elseif ($data !== '')
 {
 	$plugin->rply('result', array(hash($algo, $data, false)));
-}
-else
+} else
 {
 	$data = hash($algo, 'abc', false);
 	$len = strlen($data)/2;

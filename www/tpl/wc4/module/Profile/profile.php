@@ -51,15 +51,13 @@ echo gwfProfileRow($tLang->lang('th_user_name'), $u->displayUsername());
 
 if (isset($data['WC_HIDE_SCORE'])) {
 	echo gwfProfileRow(WC_HTML::lang('th_score'), $wechall->lang('hidden'));
-}
-else {
+} else {
 	echo gwfProfileRow(WC_HTML::lang('th_score'), GWF_HTML::anchor(GWF_WEB_ROOT.'stats/'.$u->urlencode('user_name'), $u->getVar('user_level')));
 }
 
 if (isset($data['WC_HIDE_RANK'])) {
 	echo gwfProfileRow(WC_HTML::lang('th_rank2'), $wechall->lang('hidden'));
-}
-else {
+} else {
 	$rank = WC_RegAt::calcRank($u);
 	echo gwfProfileRow(WC_HTML::lang('th_rank2'), GWF_HTML::anchor(GWF_WEB_ROOT.'ranking/player/'.$u->urlencode2('user_name').'#rank_'.$rank, $rank));
 }
@@ -182,8 +180,7 @@ if ($u->getLevel() > 0)
 	echo wcProfileGraphRank($u);
 	echo wcProfileGraphScore($u);
 	echo '</section>';
-}
-else {
+} else {
 	echo '<div class="cb"></div>'.PHP_EOL;
 }
 

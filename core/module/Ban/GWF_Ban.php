@@ -51,11 +51,9 @@ final class GWF_Ban extends GDO
 	{
 		if ($this->isWarning()) {
 			return '';
-		}
-		elseif ('' === ($ends = $this->getVar('ban_ends'))) {
+		} elseif ('' === ($ends = $this->getVar('ban_ends'))) {
 			return GWF_HTML::lang('never');
-		}
-		else {
+		} else {
 			return GWF_Time::displayDate($ends);
 		}
 	}

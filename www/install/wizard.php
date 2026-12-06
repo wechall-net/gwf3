@@ -40,8 +40,7 @@ $config_path = 'protected/config.php';
 if (is_file($config_path) && is_readable($config_path))
 {
 	require_once $config_path;
-}
-else # Or autoconfig
+} else # Or autoconfig
 {
 	require_once GWF_CORE_PATH.'inc/install/GWF_AutoConfig.php';
 	GWF_AutoConfig::configure();

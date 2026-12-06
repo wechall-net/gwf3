@@ -193,8 +193,7 @@ final class Shadowlang
 			if ($item->isItemRare())
 			{
 				return "\X02\X035{$back}\X03\X02";
-			}
-			elseif (false !== SR_SetItems::getSetForItem($item->getName()))
+			} elseif (false !== SR_SetItems::getSetForItem($item->getName()))
 			{
 				return "\X02\X036{$back}\X03\X02";
 			}
@@ -231,8 +230,7 @@ final class Shadowlang
 			if ($item->isItemRare())
 			{
 				return "\X02\X035{$back}\X03\X02";
-			}
-			elseif (false !== SR_SetItems::getSetForItemNoSubstring($item->getName()))
+			} elseif (false !== SR_SetItems::getSetForItemNoSubstring($item->getName()))
 			{
 				return "\X02\X036{$back}\X03\X02";
 			}

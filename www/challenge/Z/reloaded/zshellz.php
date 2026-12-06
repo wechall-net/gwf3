@@ -157,8 +157,7 @@ function zreload($level)
 	if (!(array_key_exists($shellid, $zshellz)))
 	{
 		htmlDisplayError('Unknown Shell');
-	}
-	else
+	} else
 	{
 		if (false !== ($input = Common::getPostString('input', false)))
 		{
@@ -319,37 +318,29 @@ function zreloadCheckInput($shellid, $input, array $answers)
 		{
 			$output = 'Almost, but think again :-) Or read the manual.';
 			break;
-		}
-
-		elseif ($input_cmd === $answer_cmd && $allowcmd)
+		} elseif ($input_cmd === $answer_cmd && $allowcmd)
 		{
 			$output = 'Yes, you have to use '.$answer_cmd.'.';
 			break;
-		}
-		elseif (function_exists($function) && $allowcmd)
+		} elseif (function_exists($function) && $allowcmd)
 		{
 			$output = call_user_func($function, $shellid, Common::substrFrom($input, ' '));
 			break;
-		}
-		elseif ($input_cmd === '')
+		} elseif ($input_cmd === '')
 		{
 			$output = '';
-		}
-		elseif ($allowcmd)
+		} elseif ($allowcmd)
 		{
 			$output = 'Unknown command: '.htmlspecialchars($input_cmd);
-		}
-		elseif ($noresponse)
+		} elseif ($noresponse)
 		{
 			$output = 'Authentication failure.';
-		}
-		else
+		} else
 		{
 			if ($input_cmd === 'reset')
 			{
 				$output = zreload_func_reset($shellid, '');
-			}
-			else
+			} else
 			{
 				$output = 'Wrong.';
 			}

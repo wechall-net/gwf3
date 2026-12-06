@@ -31,8 +31,7 @@ final class Vegas_Millionaire extends SR_RealNPC
 			if ($player->isHuman() && $only !== 'npc')
 			{
 				$back[] = $player;
-			}
-			elseif ($player->isNPC() && $only !== 'human')
+			} elseif ($player->isNPC() && $only !== 'human')
 			{
 				$back[] = $player;
 			}

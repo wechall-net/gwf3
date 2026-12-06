@@ -164,8 +164,7 @@ final class GWF_FormValidator
 			if (!isset($check_sent[$key]))
 			{
 				$errors[] = GWF_HTML::lang('ERR_MISSING_VAR', array(htmlspecialchars($key)));
-			}
-			else
+			} else
 			{
 				unset ($check_sent[$key]);
 			}
@@ -218,8 +217,7 @@ final class GWF_FormValidator
 			if (!method_exists($validator, $func_name))
 			{
 				$errors[] = GWF_HTML::lang('ERR_METHOD_MISSING', array($func_name, get_class($validator)));
-			}
-			elseif (false !== ($error = call_user_func($function, $context, $form->getVar($key))))
+			} elseif (false !== ($error = call_user_func($function, $context, $form->getVar($key))))
 			{
 				$errors[] = $error;
 			}

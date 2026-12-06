@@ -25,8 +25,7 @@ final class GWF_Bootstrap
 	 * */
 	public static function unmagicquoteTypesafe($var)
 	{
-		if (is_string($var)) { return stripslashes($var); }
-		elseif (is_array($var)) { return array_map(array(__CLASS__, 'unmagicquoteTypesafe'), $var); }
+		if (is_string($var)) { return stripslashes($var); } elseif (is_array($var)) { return array_map(array(__CLASS__, 'unmagicquoteTypesafe'), $var); }
 		return $var;
 	}
 

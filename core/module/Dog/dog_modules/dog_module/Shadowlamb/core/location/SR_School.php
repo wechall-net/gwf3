@@ -18,8 +18,7 @@ abstract class SR_School extends SR_Store
 		if ($this->hasStoreItems($player))
 		{
 			return array('view', 'viewi', 'buy', 'steal', 'learn', 'courses');
-		}
-		else
+		} else
 		{
 			return array('learn', 'courses');
 		}
@@ -107,8 +106,7 @@ abstract class SR_School extends SR_Store
 			{
 				$have = true;
 			}
-		}
-		elseif ($player->getBase($field) > -1)
+		} elseif ($player->getBase($field) > -1)
 		{
 			$have = true;
 		}

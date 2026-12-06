@@ -53,8 +53,7 @@ final class Quest_Redmond_Alchemist1 extends SR_Quest
 				{
 					$npc->reply($this->lang('grats'));
 					return $this->onSolve($player);
-				}
-				else
+				} else
 				{
 					return $npc->reply($this->lang('wtf'));
 				}

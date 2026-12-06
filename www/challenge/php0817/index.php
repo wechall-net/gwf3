@@ -23,8 +23,7 @@ $which = Common::getGetString('which', '');
 if ((strpos($which, '/') !== false))
 {
 	echo GWF_HTML::error('PHP 0817', $chall->lang('err_security'));
-}
-else
+} else
 {
 	GWF_Debug::setMailOnError(false);
 	echo '<div class="box box_c">'.PHP_EOL;

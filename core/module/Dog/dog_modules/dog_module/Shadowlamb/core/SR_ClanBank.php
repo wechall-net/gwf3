@@ -57,8 +57,7 @@ final class SR_ClanBank extends GDO
 			{
 				return false;
 			}
-		}
-		else
+		} else
 		{
 			if (false === self::table(__CLASS__)->insertAssoc(array(
 				'sr4cb_cid' => $cid,
@@ -89,8 +88,7 @@ final class SR_ClanBank extends GDO
 			{
 				return false;
 			}
-		}
-		else
+		} else
 		{
 			if (false === $this->delete())
 			{

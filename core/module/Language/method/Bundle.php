@@ -13,8 +13,7 @@ final class Language_Bundle extends GWF_Method
 		error_reporting(0);
 		if (false !== Common::getPost('bundle')) {
 			return $this->onBundle().$this->templateBundle();
-		}
-		elseif (false !== Common::getPost('missing')) {
+		} elseif (false !== Common::getPost('missing')) {
 			return $this->onCreateMissing().$this->templateBundle();
 		}
 
@@ -60,11 +59,9 @@ final class Language_Bundle extends GWF_Method
 		{
 			$fullpath = $path.'/'.$entry;
 			if (Common::startsWith($entry, '.')) {
-			}
-			elseif (is_dir($fullpath)) {
+			} elseif (is_dir($fullpath)) {
 				$this->getLanguageFilesR($iso, $fullpath, $files);
-			}
-			elseif (preg_match("/.+_$iso.php$/D", $entry)) {
+			} elseif (preg_match("/.+_$iso.php$/D", $entry)) {
 				$files[] = $fullpath;
 			}
 		}
@@ -151,9 +148,7 @@ final class Language_Bundle extends GWF_Method
 				{
 //					var_dump($otherfile);
 					$archive->addFile($file, $otherfile);
-				}
-
-				elseif ($otherfile !== $file)
+				} elseif ($otherfile !== $file)
 				{
 					$this->missingBits($file, $otherfile);
 				}
@@ -198,8 +193,7 @@ final class Language_Bundle extends GWF_Method
 				if (is_array($valueO)) {
 					$valueO = GWF_Array::implode('[,]', $valueO);
 				}
-			}
-			else {
+			} else {
 				$valueO = $valueE2;
 			}
 
@@ -252,8 +246,7 @@ final class Language_Bundle extends GWF_Method
 					$back .= $t.$t."'$k' => '$v'".PHP_EOL;
 				}
 				$back .= $t.'),'.PHP_EOL;
-			}
-			else
+			} else
 			{
 				$value = addcslashes($value, "'");
 				$back .= $t.sprintf('\'%s\' => \'%s\',', $key, $value).PHP_EOL;

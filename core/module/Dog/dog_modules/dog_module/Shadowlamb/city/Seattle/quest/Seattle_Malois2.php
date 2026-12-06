@@ -31,8 +31,7 @@ final class Quest_Seattle_Malois2 extends SR_Quest
 			$player->giveXP(self::REWARD_XP);
 			$this->onSolve($player);
 			return true;
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('aww'));
 // 			$npc->reply('Oh, I see you don\'t have enough money :(');
@@ -48,8 +47,7 @@ final class Quest_Seattle_Malois2 extends SR_Quest
 				if ($this->isInQuest($player))
 				{
 					return $this->checkQuest($this, $player);
-				}
-				else
+				} else
 				{
 					$npc->reply($this->lang('sr1'));
 					$npc->reply($this->lang('sr2'));

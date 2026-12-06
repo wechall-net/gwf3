@@ -18,24 +18,19 @@ $argc = count($argv);
 if ($argc === 0)
 {
 	$plugin->rply('show', array($server->displayName(), $user->displayLang()));
-}
-
-elseif ($argc === 1)
+} elseif ($argc === 1)
 {
 	if (!Dog_Init::isValidISO($argv[0]))
 	{
 		return Dog::rply('err_lang_iso');
-	}
-	else
+	} else
 	{
 		$old = isset($special[$user->getLangISO()]) ? $special[$user->getLangISO()] : $user->displayLang();
 		Dog::getUser()->saveVar('user_lang', $argv[0]);
 		$dlang = isset($special[$argv[0]]) ? $special[$argv[0]] : $user->displayLang();
 		$plugin->rply('set', array($server->displayName(), $old, $dlang));
 	}
-}
-
-else
+} else
 {
 	$plugin->showHelp();
 }

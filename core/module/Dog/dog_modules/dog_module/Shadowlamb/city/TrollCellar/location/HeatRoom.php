@@ -23,8 +23,7 @@ final class TrollCellar_HeatRoom extends SR_SearchRoom
 			$player->unsetConst(self::KEY);
 			return $player->message($this->lang($player, 'heat_off'));
 // 			return $player->message('You have totally turned off the heating in this building.');
-		}
-		else
+		} else
 		{
 			$player->setConst(self::KEY, 1);
 			return $player->message($this->lang($player, 'heat_on'));

@@ -152,8 +152,7 @@ final class Module_News extends GWF_Module
 		{
 			if (false === ($user = GWF_Session::getUser())) {
 				$count = '0';
-			}
-			else {
+			} else {
 				$count = $this->getNewsCountB($user);
 			}
 		}
@@ -177,8 +176,7 @@ final class Module_News extends GWF_Module
 		# Amount
 		if (is_bool($amount)) {
 			$amount = $module->getNewsPerBox();
-		}
-		else {
+		} else {
 			$amount = Common::clamp($amount, 1);
 		}
 

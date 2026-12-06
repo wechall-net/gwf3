@@ -133,12 +133,10 @@ abstract class SR_Elevator extends SR_Entrance
 		if ($n === 0)
 		{
 			return $c;
-		}
-		elseif ($n < 0)
+		} elseif ($n < 0)
 		{
 			return $c.'C'.abs($n);
-		}
-		else
+		} else
 		{
 			return sprintf('%s%02d', $c, $n+1);
 		}
@@ -151,12 +149,10 @@ abstract class SR_Elevator extends SR_Entrance
 		if ($floor === '')
 		{
 			return 0;
-		}
-		elseif ($floor[0] === 'C')
+		} elseif ($floor[0] === 'C')
 		{
 			return -intval(substr($floor, 1), 10);
-		}
-		else
+		} else
 		{
 			return intval($floor, 10)-1;
 		}
@@ -202,12 +198,10 @@ abstract class SR_Elevator extends SR_Entrance
 		if ($n == 0)
 		{
 			return 'E';
-		}
-		elseif ($n > 0)
+		} elseif ($n > 0)
 		{
 			return sprintf('%02d', $n+1);
-		}
-		else
+		} else
 		{
 			return sprintf('C%01d', abs($n));
 		}
@@ -289,13 +283,11 @@ abstract class SR_Elevator extends SR_Entrance
 		if (count($args) === 0)
 		{
 			return $this->on_floors($player, $args);
-		}
-		elseif (count($args) === 1)
+		} elseif (count($args) === 1)
 		{
 			$n = $this->getElevatorNFromArg($player, $args[0]);
 			return $this->onElevate($player, $n, $this->getElevatorButtonFromN($n));
-		}
-		else
+		} else
 		{
 			$player->message(Shadowhelp::getHelp($player, 'floor'));
 		}

@@ -23,8 +23,7 @@ class Item_Scanner_v2 extends Item_Scanner_v1
 		if ($player->isFighting())
 		{
 			$player->message($message);
-		}
-		else
+		} else
 		{
 			Shadowrap::instance($player)->reply($message);
 		}

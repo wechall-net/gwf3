@@ -63,12 +63,10 @@ function salesman_check_answer(WC_Challenge $chall, $answer)
 			}
 			GWF_Session::set('WCC_TR_CU_LEVEL', $level);
 			return $chall->lang('msg_next_level', array($level));
-		}
-		else {
+		} else {
 			return salesman_fail($chall);
 		}
-	}
-	else {
+	} else {
 		return $chall->lang('err_no_prob');
 	}
 }

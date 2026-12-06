@@ -29,8 +29,7 @@ final class GWF_Result
 		if ($this->is_error)
 		{
 			return GWF_HTML::error($title, $this->message);
-		}
-		else
+		} else
 		{
 			return GWF_HTML::message($title, $this->message);
 		}

@@ -14,8 +14,7 @@ final class Quest_Delaware_MCJohnson2 extends SR_Quest
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply("Awesome, you are a very valuable runner! My client will be very happy.");
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply($this->lang('more'));
 // 			return $npc->reply('My client is still waiting for the gem.');

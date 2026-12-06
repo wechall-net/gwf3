@@ -201,8 +201,7 @@ final class WeChall_LinkedSites extends GWF_Method
 			if (false === ($user = $regat->getUser()))
 			{
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-			}
-			else
+			} else
 			{
 				return $this->module->error('err_onsitename_taken', array(htmlspecialchars($onsitename), $site->displayName(), $user->displayUsername()));
 			}
@@ -211,8 +210,7 @@ final class WeChall_LinkedSites extends GWF_Method
 		if ($onsitemail !== $user->getValidMail() && (!$site->hasNoEmail()))
 		{
 			return $this->onLinkSiteMail($site, $user, $onsitename, $onsitemail);
-		}
-		else
+		} else
 		{
 			return $this->onLinkSiteAfterMail($site, $user, $onsitename);
 		}

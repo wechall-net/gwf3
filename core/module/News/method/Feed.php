@@ -30,8 +30,7 @@ final class News_Feed extends GWF_Method
 		if (count($items) > 0)
 		{
 			$rss_date = $items[key($items)]['pub_date'];
-		}
-		else
+		} else
 		{
 			$rss_date = GWF_Time::rssDate(GWF_Website::getBirthdate());
 		}

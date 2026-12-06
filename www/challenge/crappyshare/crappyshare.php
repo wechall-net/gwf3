@@ -200,8 +200,7 @@ function upload_please_by_file(array $file)
 		{
 			htmlDisplayError('Can not delete file. (should not see me)');
 		}
-	}
-	else
+	} else
 	{
 		htmlDisplayError('File is errorneous');
 	}
@@ -223,14 +222,12 @@ function upload_please_by_url($url)
 		if (false === ($file_data = curl_exec($ch)))
 		{
 			htmlDisplayError('cURL failed.');
-		}
-		else
+		} else
 		{
 			// Thanks
 			upload_please_thx($file_data);
 		}
-	}
-	else
+	} else
 	{
 		htmlDisplayError('Your URL looks errorneous.');
 	}

@@ -41,8 +41,7 @@ final class GWF_AuditLog extends GDO
 		if ($this->isCompleted())
 		{
 			return json_encode($this->getVar('al_data'));
-		}
-		else
+		} else
 		{
 			return json_encode($this->getFileData());
 		}

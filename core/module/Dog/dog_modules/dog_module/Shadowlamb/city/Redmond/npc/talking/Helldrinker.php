@@ -49,12 +49,10 @@ final class Redmond_Helldrinker extends SR_TalkingNPC
 						{
 							$this->rply('thx');
 // 							$this->reply("Thank you again chummer. This had shown them, we don`t joke");
-						}
-						elseif ($has === true)
+						} elseif ($has === true)
 						{
 							$quest->checkQuest($this, $player);
-						}
-						else
+						} else
 						{
 							$this->rply('runner', array($amt));
 // 							$this->reply("So you are a runner? Well... If you could kill {$amt} punks I would give you permission to wear our BikerJacket. What do you say?");

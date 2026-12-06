@@ -26,9 +26,7 @@ if ($argc === 0)
 	}
 
 	return $plugin->rply('avail', array(substr($out, 2)));
-}
-
-elseif ($argc === 1)
+} elseif ($argc === 1)
 {
 	if (false === ($var = Dog_Var::getVar($vars, $argv[0])))
 	{
@@ -40,9 +38,7 @@ elseif ($argc === 1)
 	$curvalu = Dog_Conf_Bot::getConf($varname, $vardeft);
 
 	return $plugin->rply('show', array($varname, $vartype, $vardeft, $curvalu));
-}
-
-elseif ($argc === 2)
+} elseif ($argc === 2)
 {
 	if (false === ($var = Dog_Var::getVar($vars, $argv[0])))
 	{
@@ -62,9 +58,7 @@ elseif ($argc === 2)
 	Dog_Conf_Bot::setConf($varname, $argv[1]);
 
 	return $plugin->rply('set', array($varname, $argv[1]));
-}
-
-else
+} else
 {
 	$plugin->showHelp();
 }

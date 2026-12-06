@@ -64,8 +64,7 @@ final class Seattle_HireDecker extends SR_HireNPC
 				if ($player->hasTemp(self::MANIFESTO))
 				{
 					return $this->reply('Yes, no, what else?');
-				}
-				else
+				} else
 				{
 					$this->reply("This is our world now... The world of the electron and the switch, the beauty of the baud.");
 					$this->reply("We make use of a service already existing without paying for what could be dirt-cheap if it wasn't run by profiteering gluttons, and you call us criminals.");

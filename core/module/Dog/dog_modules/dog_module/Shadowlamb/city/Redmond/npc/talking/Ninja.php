@@ -57,8 +57,7 @@ final class Redmond_Ninja extends SR_TalkingNPC
 // 					$this->reply("Thank you my $son. Good luck on your journey, and let buddha guide your way.");
 					$quest->accept($player);
 					$player->unsetTemp(self::TEMP_WORD);
-				}
-				else
+				} else
 				{
 					$this->rply('yes2');
 // 					$this->reply('Yes, you said yes.');
@@ -72,8 +71,7 @@ final class Redmond_Ninja extends SR_TalkingNPC
 // 					$this->reply("Oh alright. Buddha will send us another person to help us.");
 // 					$quest->decline($player);
 					$player->unsetTemp(self::TEMP_WORD);
-				}
-				else
+				} else
 				{
 					$this->rply('no2');
 // 					$this->reply('Saying "no" is a skill that many people lack in this world...');
@@ -84,12 +82,10 @@ final class Redmond_Ninja extends SR_TalkingNPC
 				if ($done)
 				{
 					$this->rply('hello');
-				}
-				elseif ($has)
+				} elseif ($has)
 				{
 					$quest->checkQuest($this, $player);
-				}
-				else
+				} else
 				{
 					$this->rply('black1');
 					$this->rply('black2');
@@ -106,12 +102,10 @@ final class Redmond_Ninja extends SR_TalkingNPC
 				if ($done)
 				{
 					$this->rply('hello');
-				}
-				elseif ($has)
+				} elseif ($has)
 				{
 					$quest->checkQuest($this, $player);
-				}
-				else
+				} else
 				{
 					$this->rply('shadowrun', array($son));
 // 					$this->reply("Young $son, you look for a quest? We could need somebody who will organize some items from the {$b}blackmarket{$b}.");
@@ -123,8 +117,7 @@ final class Redmond_Ninja extends SR_TalkingNPC
 				if ($has === true)
 				{
 					$quest->checkQuest($this, $player);
-				}
-				else
+				} else
 				{
 					$this->rply('hello');
 					$player->giveKnowledge('words', 'Donate');
@@ -144,8 +137,7 @@ final class Redmond_Ninja extends SR_TalkingNPC
 		{
 			$this->rply('enough');
 // 			$this->reply('Thank you, but you already donated enough :)');
-		}
-		elseif ($player->hasNuyen($price))
+		} elseif ($player->hasNuyen($price))
 		{
 			$player->pay($price);
 			$player->levelupFieldTo('ninja', 0);
@@ -155,8 +147,7 @@ final class Redmond_Ninja extends SR_TalkingNPC
 // 			$this->reply("Thank you my friend. Come with me...");
 // 			$player->message('The monk teaches you the Ninja Skill. This will improve attack and damage for ninja weapons.');
 			$player->modify();
-		}
-		else
+		} else
 		{
 			$this->rply('sry', array($p));
 // 			$this->reply("I am sorry, but learning the ninja skill cost $p.");

@@ -34,8 +34,7 @@ if (!($user = GWF_User::getByName('Rudolph2013')))
 		'user_email' => 'rudolph2013@gizmore.org',
 	));
 	$user->insert();
-}
-else
+} else
 {
 	$user->saveOption(GWF_User::EMAIL_GPG, true);
 }
@@ -52,8 +51,7 @@ if (!($user = GWF_User::getByName('Silvester2013')))
 			'user_email' => 'silvester2013@gizmore.org',
 	));
 	$user->insert();
-}
-else
+} else
 {
 	$user->saveOption(GWF_User::EMAIL_GPG, true);
 }

@@ -56,8 +56,7 @@ final class DOGMOD_Greetings extends Dog_Module
 		if (false === Dog_GreetMSG::setGreetMsg(Dog::getServer(), Dog::getChannel(), $message))
 		{
 			Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
-		}
-		else
+		} else
 		{
 			$this->rply('set', array($channel->displayLongName(), $message));
 		}
@@ -70,12 +69,10 @@ final class DOGMOD_Greetings extends Dog_Module
 		if (false === ($msg = Dog_GreetMSG::getGreetMsg(Dog::getServer(), $channel)))
 		{
 			Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
-		}
-		elseif (!$msg->setEnabled(false))
+		} elseif (!$msg->setEnabled(false))
 		{
 			Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
-		}
-		else
+		} else
 		{
 			$this->rply('unset', array($channel->displayLongName()));
 		}
@@ -88,12 +85,10 @@ final class DOGMOD_Greetings extends Dog_Module
 		if (false === ($msg = Dog_GreetMsg::getGreetMsg(Dog::getServer(), $channel)))
 		{
 			$this->rply('none', array($channel->displayLongName()));
-		}
-		elseif ($msg->isEnabled())
+		} elseif ($msg->isEnabled())
 		{
 			$this->rply('enabled', array($channel->displayLongName(), $msg->getVar('dgm_msg')));
-		}
-		else
+		} else
 		{
 			$this->rply('disabled', array($channel->displayLongName(), $msg->getVar('dgm_msg')));
 		}
@@ -114,12 +109,10 @@ final class DOGMOD_Greetings extends Dog_Module
 		if ($argc === 0)
 		{
 			$this->showGreetMode($channel, $msg);
-		}
-		elseif ($argc === 1)
+		} elseif ($argc === 1)
 		{
 			$this->setGreetMode($channel, $msg, $argv[0]);
-		}
-		else
+		} else
 		{
 			$this->showHelp('greetmode');
 		}

@@ -82,8 +82,7 @@ final class Shadowcmd_gmt extends Shadowcmd
 		if ($ep === NULL)
 		{
 			$ep = $ep2;
-		}
-		else
+		} else
 		{
 			$ep->mergeParty($ep2);
 		}
@@ -94,13 +93,11 @@ final class Shadowcmd_gmt extends Shadowcmd
 			# Already fighting
 			$p->popAction(false);
 			$p->fight($ep, true);
-		}
-		elseif ($ep->getLeader() instanceof SR_TalkingNPC)
+		} elseif ($ep->getLeader() instanceof SR_TalkingNPC)
 		{
 			# Init a talk
 			$p->talk($ep, true);
-		}
-		else
+		} else
 		{
 			# Init a fight
 			$p->fight($ep, true);

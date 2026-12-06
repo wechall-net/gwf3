@@ -50,8 +50,7 @@ final class WeChall_Warflags extends GWF_Method
 			if (isset($_POST['edit']))
 			{
 				return $this->onEdit();
-			}
-			else
+			} else
 			{
 				return $this->templateEdit();
 			}
@@ -78,8 +77,7 @@ final class WeChall_Warflags extends GWF_Method
 		if (isset($_GET['up']))
 		{
 			return $this->onUp().$this->templateOverview();
-		}
-		elseif (isset($_GET['down']))
+		} elseif (isset($_GET['down']))
 		{
 			return $this->onDown().$this->templateOverview();
 		}
@@ -473,8 +471,7 @@ final class WeChall_Warflags extends GWF_Method
 		if (false === ($flag = WC_Warflag::getByWarboxAndPos($this->warbox, $row[0])))
 		{
 			return $this->createFromCSV($row);
-		}
-		else
+		} else
 		{
 			return $this->updateFromCSV($flag, $row);
 		}

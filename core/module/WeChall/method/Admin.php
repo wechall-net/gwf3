@@ -192,8 +192,7 @@ final class WeChall_Admin extends GWF_Method
 		if ($arg === '') {
 			if ($this->site === false) {
 				return $m->lang('err_onsitename', array('Site'));
-			}
-			else {
+			} else {
 				return $m->lang('err_onsitename', array($this->site->displayName()));
 			}
 		}
@@ -259,8 +258,7 @@ final class WeChall_Admin extends GWF_Method
 		if (false !== ($regat = WC_RegAt::getByOnsitename($site->getID(), $onsitename))) {
 			if (false === ($user = $regat->getUser())) {
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-			}
-			else {
+			} else {
 				return $this->module->error('err_onsitename_taken', array(htmlspecialchars($onsitename), $site->displayName(), $user->displayUsername()));
 			}
 		}

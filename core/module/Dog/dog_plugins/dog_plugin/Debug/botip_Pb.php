@@ -14,14 +14,10 @@ $url = 'http://www.wechall.net/myip.php';
 if (false === ($ip = GWF_HTTP::getFromURL($url)))
 {
 	$plugin->rply('down', array($url));
-}
-
-elseif (!preg_match('/REMOTE_ADDR: ([0-9\\.]+)/', $ip, $matches))
+} elseif (!preg_match('/REMOTE_ADDR: ([0-9\\.]+)/', $ip, $matches))
 {
 	$plugin->rply('err');
-}
-
-else
+} else
 {
 	$plugin->rply('out', array($matches[1]));
 }

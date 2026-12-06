@@ -87,8 +87,7 @@ final class WeChall_Warsolve extends GWF_Method
 		if (count($take) === 1)
 		{
 			$back .= $this->onSolveB(key($take), $take[key($take)]);
-		}
-		elseif (count($take) > 1)
+		} elseif (count($take) > 1)
 		{
 			$back .= 'ONE AT A TIME!';
 		}
@@ -142,8 +141,7 @@ final class WeChall_Warsolve extends GWF_Method
 		if ($password !== $flag->getVar('wf_flag_enc'))
 		{
 			return $this->onFailed($flag);
-		}
-		else
+		} else
 		{
 			return $this->onSolved($flag);
 		}
@@ -220,8 +218,7 @@ final class WeChall_Warsolve extends GWF_Method
 			{
 				return $err;
 			}
-		}
-		else
+		} else
 		{
 			if (false !== ($err = $this->onSingleSolved($flag)))
 			{
@@ -244,9 +241,7 @@ final class WeChall_Warsolve extends GWF_Method
 		{
 			$result = $this->site->onUpdateUser($this->user);
 			return $result->display($this->site->displayName());
-		}
-
-		else
+		} else
 		{
 			return '_YOU_ARE_NOT_LINKED_TO_THE_SITE,_BUT_WELL_DONE!';
 		}

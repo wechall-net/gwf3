@@ -10,8 +10,7 @@ $plugin = Dog::getPlugin();
 if ('' === ($message = $plugin->msg()))
 {
 	$message = '*';
-}
-else
+} else
 {
 	$message = "*{$message}*";
 }
@@ -39,8 +38,7 @@ if (!function_exists('getRandomRadio'))
 if (false === ($result = getRandomRadio($message)))
 {
 	$plugin->rply('nope');
-}
-else
+} else
 {
 	$plugin->rply('yeps', $result);
 }

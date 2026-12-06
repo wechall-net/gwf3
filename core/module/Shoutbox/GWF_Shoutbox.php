@@ -72,8 +72,7 @@ final class GWF_Shoutbox extends GDO
 	{
 		if (false !== ($user = GWF_Session::getUser())) {
 			return $user->getVar('user_name');
-		}
-		else {
+		} else {
 			return abs(crc32($_SERVER['REMOTE_ADDR']));
 		}
 	}

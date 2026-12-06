@@ -35,8 +35,7 @@ final class NySoft_Stolemeyer extends SR_TalkingNPC
 				if ($quest->isDone($player))
 				{
 					return $this->onTalkToStolemeyer($player);
-				}
-				else
+				} else
 				{
 					return $this->reply("We have nothing todo with Renraku.");
 				}

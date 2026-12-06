@@ -184,8 +184,7 @@ final class Guestbook_Moderate extends GWF_Method
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			}
 			return $this->module->message('msg_e_deleted');
-		}
-		else
+		} else
 		{
 			if (false === $gbm->saveVar('gbm_message', $form->getVar('message'))) {
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));

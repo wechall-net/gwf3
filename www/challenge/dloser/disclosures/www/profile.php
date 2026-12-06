@@ -7,8 +7,7 @@ $user = dldc_user();
 if (!$user)
 {
 	dldc_error('Login required!');
-}
-else
+} else
 {
 	if (isset($_POST['update']))
 	{

@@ -23,13 +23,11 @@ final class Quest_Seattle_Florist1 extends SR_Quest
 				{
 					$this->onSolve($player);
 				}
-			}
-			else
+			} else
 			{
 				$npc->reply($this->lang('aww'));
 			}
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more'));
 		}

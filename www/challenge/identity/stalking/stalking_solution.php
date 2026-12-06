@@ -17,8 +17,7 @@ function stalking_check_answer(WC_Challenge $chall, $answer)
 	if (stalking_company($company) && stalking_coworker($coworker) && stalking_brother($brother) && stalking_band($band))
 	{
 		return false;
-	}
-	else
+	} else
 	{
 		return $chall->lang('err_wrong');
 	}

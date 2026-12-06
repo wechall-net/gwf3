@@ -86,11 +86,9 @@ final class GWF_Javascript
 		{
 			if (is_string($e)) {
 				$back .= sprintf(', "%s"', str_replace('"', '\\"', $e));
-			}
-			elseif (is_integer($e) || is_double($e) || is_float($e)) {
+			} elseif (is_integer($e) || is_double($e) || is_float($e)) {
 				$back .= sprintf(', %s', (string)$e);
-			}
-			else {
+			} else {
 				die('Can not convert Array to JS Array !');
 			}
 		}

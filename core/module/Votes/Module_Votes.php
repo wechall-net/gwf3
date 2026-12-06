@@ -188,11 +188,9 @@ final class Module_Votes extends GWF_Module
 		{
 			if ('' === ($option = trim($option))) {
 				$errors[] = $module->lang('err_option_empty', array( $i+1));
-			}
-			elseif (in_array($option, $taken, true)) {
+			} elseif (in_array($option, $taken, true)) {
 				$errors[] = $module->lang('err_option_twice', array( GWF_HTML::display($option)));
-			}
-			else {
+			} else {
 				$taken[] = $option;
 			}
 		}

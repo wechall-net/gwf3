@@ -45,21 +45,17 @@ final class PageBuilder_Edit extends GWF_Method
 		if (isset($_POST['edit']))
 		{
 			$back .= $this->onEdit();
-		}
-		elseif (isset($_POST['unlock']))
+		} elseif (isset($_POST['unlock']))
 		{
 			return $this->onUnlock().$this->templateEdit();
-		}
-		elseif (isset($_POST['delete']))
+		} elseif (isset($_POST['delete']))
 		{
 			return $this->onDelete().$this->templateEdit();
-		}
-		elseif (isset($_POST['translate']))
+		} elseif (isset($_POST['translate']))
 		{
 			GWF_Website::redirect($this->module->getMethodURL('Translate', '&pageid='.$page->getID()));
 			die();
-		}
-		elseif (isset($_POST['upload']))
+		} elseif (isset($_POST['upload']))
 		{
 			require_once GWF_CORE_PATH.'module/PageBuilder/PB_Uploader.php';
 			$back .= PB_Uploader::onUpload($this->module).$this->templateEdit();
@@ -127,8 +123,7 @@ final class PageBuilder_Edit extends GWF_Method
 		if($page->getMode() === GWF_Page::BBCODE)
 		{
 			$data['content'] = array(GWF_Form::MESSAGE, $page->getVar('page_content'), $this->module->lang('th_content'));
-		}
-		else
+		} else
 		{
 			$data['content'] = array(GWF_Form::MESSAGE_NOBB, $page->getVar('page_content'), $this->module->lang('th_content'));
 		}

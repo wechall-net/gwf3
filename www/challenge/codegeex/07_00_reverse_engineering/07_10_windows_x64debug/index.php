@@ -24,18 +24,15 @@ if ($prob)
 		if (false !== ($error = $chall->isAnswerBlocked($user)))
 		{
 			echo $error;
-		}
-		elseif (!strcasecmp($_POST['answer'], (string)$solution))
+		} elseif (!strcasecmp($_POST['answer'], (string)$solution))
 		{
 			$chall->onChallengeSolved($user->getID());
-		}
-		else
+		} else
 		{
 			echo WC_HTML::error('err_wrong');
 		}
 	}
-}
-else
+} else
 {
 	$cgx->markAuxilarySolved();
 }

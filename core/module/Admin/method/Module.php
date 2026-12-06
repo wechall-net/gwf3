@@ -37,8 +37,7 @@ final class Admin_Module extends GWF_Method
 		if (false !== (Common::getPost('enable')))
 		{
 			$back .= $this->onEnable('enabled');
-		}
-		elseif (false !== (Common::getPost('disable')))
+		} elseif (false !== (Common::getPost('disable')))
 		{
 			$back .= $this->onEnable('disabled');
 		}
@@ -62,8 +61,7 @@ final class Admin_Module extends GWF_Method
 			{
 				GWF_Website::redirect($this->mod->getAdminSectionURL());
 				return '';
-			}
-			else
+			} else
 			{
 				$back .= $this->module->error('err_no_admin_sect');
 			}
@@ -111,8 +109,7 @@ final class Admin_Module extends GWF_Method
 		if ($mod->isEnabled())
 		{
 			$data['disable'] = array(GWF_Form::SUBMIT, $m->lang('btn_disable'), $m->lang('th_enabled'));
-		}
-		else
+		} else
 		{
 			$data['enable'] = array(GWF_Form::SUBMIT, $m->lang('btn_enable'), $m->lang('th_disabled'));
 		}
@@ -207,8 +204,7 @@ final class Admin_Module extends GWF_Method
 		if ($extkey === ($extend = $mod->lang($extkey)))
 		{
 			$extend = '';
-		}
-		else
+		} else
 		{
 			$extend = "\n".$extend;
 		}
@@ -266,8 +262,7 @@ final class Admin_Module extends GWF_Method
 			{
 				unset($_POST['mv_'.$key]);
 				return $this->module->lang('err_arg_range', array($transkey, $min, $max));
-			}
-			else
+			} else
 			{
 				unset($_POST['mv_'.$key]);
 				return $this->module->lang('err_arg_type', array($transkey));
@@ -317,12 +312,10 @@ final class Admin_Module extends GWF_Method
 			if ($row['mv_type'] === 'bool')
 			{
 				$newval = isset($_POST[$mvkey]) ? '1' : '0';
-			}
-			elseif (isset($_POST[$mvkey]))
+			} elseif (isset($_POST[$mvkey]))
 			{
 				$newval = $_POST[$mvkey];
-			}
-			else
+			} else
 			{
 				$errors[] = GWF_HTML::err('ERR_MISSING_VAR', array(htmlspecialchars($mvkey)));
 				continue;
@@ -334,8 +327,7 @@ final class Admin_Module extends GWF_Method
 				{
 					$errors[] = $error;
 				}
-			}
-			else
+			} else
 			{
 				$transkey = $this->mod->lang('cfg_'.$key);
 				$messages[] = $this->module->lang('msg_update_var', array($transkey, GWF_HTML::display($newval)));

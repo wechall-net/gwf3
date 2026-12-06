@@ -42,8 +42,7 @@ final class Quest_Redmond_AresDwarf_II extends SR_Quest
 			$this->msg('solve2c', array(Shadowfunc::displayNuyen(5000)));
 			$player->giveNuyenEvent(5000);
 // 			$player->message('You received another 5000 nuyen!');
-		}
-		else
+		} else
 		{
 			$this->msg('solve2d');
 // 			$player->message('Your melee skill has increased by 1.');

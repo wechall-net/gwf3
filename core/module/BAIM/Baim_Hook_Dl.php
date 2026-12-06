@@ -39,8 +39,7 @@ final class Baim_Hook_Dl
 				return GWF_HTML::err('ERR_WRITE_FILE', array( $temp_path));
 			}
 			$have_zip = true;
-		}
-		else
+		} else
 		{
 			$have_zip = false;
 		}

@@ -92,8 +92,7 @@ function bacon2_encode(WC_Challenge $chall, $hidden)
 					}
 					break;
 			}
-		}
-		else {
+		} else {
 			$back .= $curr;
 		}
 

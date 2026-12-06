@@ -61,8 +61,7 @@ final class WC_GraphCondenser
 			if ($lastday === $day)
 			{
 				$table->deleteWhere("sitehist_sid=$sid AND sitehist_date=$time");
-			}
-			else
+			} else
 			{
 				$lastday = $day; # next day
 				$this->entriesAfter++; # keep
@@ -95,8 +94,7 @@ final class WC_GraphCondenser
 		if ($size > self::USER_GRAPH_MIN)
 		{
 			$this->condenseUserGraphB($uid, $table, $result);
-		}
-		else
+		} else
 		{
 			$this->entriesBefore += $size;
 			$this->entriesAfter += $size;
@@ -116,8 +114,7 @@ final class WC_GraphCondenser
 			if ($lastday === $day)
 			{
 				$table->deleteWhere("userhist_uid=$uid AND userhist_date=$time");
-			}
-			else
+			} else
 			{
 				$lastday = $day; # next day
 				$this->entriesAfter++; # keep

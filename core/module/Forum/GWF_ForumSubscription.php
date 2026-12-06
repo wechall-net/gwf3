@@ -331,8 +331,7 @@ final class GWF_ForumSubscription extends GDO
 		if (false === $mail->sendToUser($user))
 		{
 			GWF_Log::logCron('[ERROR] Can not send mail to '.$username.'; EMail: '.$receiver);
-		}
-		else
+		} else
 		{
 			GWF_Log::logCron('[+] Successfully sent Email to '.$username.'; EMail: '.$receiver);
 		}

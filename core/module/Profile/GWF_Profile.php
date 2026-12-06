@@ -85,8 +85,7 @@ final class GWF_Profile extends GDO
 	{
 		if (false === ($row = self::table(__CLASS__)->getRow($userid))) {
 			return self::createProfile($userid);
-		}
-		else {
+		} else {
 			return $row;
 		}
 	}

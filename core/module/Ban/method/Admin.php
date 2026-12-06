@@ -64,11 +64,9 @@ final class Ban_Admin extends GWF_Method
 		if ($ban) {
 			if ($perm) {
 				$ends = '';
-			}
-			elseif ($ends === '') {
+			} elseif ($ends === '') {
 				return $this->module->error('err_perm_or_date');
-			}
-			elseif ($ends < date('YmdHis')) {
+			} elseif ($ends < date('YmdHis')) {
 				return $this->module->error('err_future_is_past');
 			}
 

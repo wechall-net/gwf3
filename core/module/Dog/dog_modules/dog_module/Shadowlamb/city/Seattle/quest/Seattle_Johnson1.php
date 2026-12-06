@@ -14,8 +14,7 @@ final class Quest_Seattle_Johnson1 extends SR_Quest
 		if ($have >= $need)
 		{
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more', array($have, $need)));
 // 			$npc->reply(sprintf('My informants told me you only killed %s of %s TrollDeckers.', $have, $need));
