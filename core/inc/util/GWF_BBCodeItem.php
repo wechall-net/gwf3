@@ -306,7 +306,7 @@ final class GWF_BBCodeItem
 		if (!empty($this->params['color']))
 		{
 			$color = $this->params['color'];
-			if ( (preg_match('/^[a-f0-9]{3}$/iD', $color)) || (preg_match('/^[a-f0-9]{6}$/iD', $color)) )
+			if ((preg_match('/^[a-f0-9]{3}$/iD', $color)) || (preg_match('/^[a-f0-9]{6}$/iD', $color)))
 			{
 				$the_color = $color;
 			}

@@ -21,7 +21,7 @@ final class GWF_Notice
 
 	public static function getUnreadLinks(GWF_User $user, $pattern='[%s]', $default='[0]')
 	{
-		if( false === self::loadModuleClass('Links', 'GWF_Links.php') )
+		if(false === self::loadModuleClass('Links', 'GWF_Links.php'))
 		{
 			return '';
 		}
@@ -48,7 +48,7 @@ final class GWF_Notice
 	 */
 	public static function getUnreadForum(GWF_User $user, $pattern='[%s]', $default='[0]')
 	{
-		if( false === self::loadModuleClass('Forum', 'GWF_ForumThread.php') )
+		if(false === self::loadModuleClass('Forum', 'GWF_ForumThread.php'))
 		{
 			return '';
 		}
@@ -81,7 +81,7 @@ final class GWF_Notice
 	 */
 	public static function getUnreadPM(GWF_User $user, $pattern='[%s]', $default='[0]')
 	{
-		if( false === self::loadModuleClass('PM', 'GWF_PM.php') )
+		if(false === self::loadModuleClass('PM', 'GWF_PM.php'))
 		{
 			return '';
 		}

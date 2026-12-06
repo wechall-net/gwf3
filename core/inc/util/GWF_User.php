@@ -143,7 +143,7 @@ final class GWF_User extends GDO
 	public function getCountryID() { return $this->getVar('user_countryid'); }
 	public function displayCountryFlag($unknown=true)
 	{
-		if ( ('0' === ($cid = $this->getCountryID())) && ($unknown === false) ) {
+		if (('0' === ($cid = $this->getCountryID())) && ($unknown === false)) {
 			return '';
 		}
 		return GWF_Country::displayFlagS($cid);

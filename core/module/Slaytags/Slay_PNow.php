@@ -85,7 +85,7 @@ final class Slay_PNow
 // 		var_dump(($data));
 //		$data = new Slay_Response($data);
 
-		if ( (isset($data['live'])) && ($data['live']) )
+		if ((isset($data['live'])) && ($data['live']))
 		{
 // 		    return self::querySlayLiveshow($module, $data['redirect_url']);
 		    return self::querySlayLiveshow($module, null);

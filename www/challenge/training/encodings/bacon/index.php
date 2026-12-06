@@ -48,7 +48,7 @@ function bacon_count_chars($s)
 	for ($i = 0; $i < $len; $i++)
 	{
 		$c = $s[$i];
-		if ( ($c >= 'A' && $c <= 'Z') || ($c >= 'a' && $c <= 'z') )
+		if (($c >= 'A' && $c <= 'Z') || ($c >= 'a' && $c <= 'z'))
 		{
 			$count++;
 		}

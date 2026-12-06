@@ -52,7 +52,7 @@ final class Download_Download extends GWF_Method
 		$user = GWF_User::getStaticOrGuest();
 		if ($dl->isPaidContent())
 		{
-			if ( (false === GWF_DownloadToken::checkUser($this->module, $dl, $user)) && (false === GWF_DownloadToken::checkToken($this->module, $dl, $user, $token)) ) {
+			if ((false === GWF_DownloadToken::checkUser($this->module, $dl, $user)) && (false === GWF_DownloadToken::checkToken($this->module, $dl, $user, $token))) {
 				return GWF_HTML::err('ERR_NO_PERMISSION');
 			}
 		}

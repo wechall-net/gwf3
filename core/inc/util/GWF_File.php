@@ -107,7 +107,7 @@ final class GWF_File
 				continue;
 			}
 
-			if ( (!$remove_dotfiles)  && ($entry[0] === '.') )
+			if ((!$remove_dotfiles)  && ($entry[0] === '.'))
 			{
 				continue;
 			}
@@ -186,7 +186,7 @@ final class GWF_File
 		while (false !== ($entry = $dir->read()))
 		{
 			$fullpath = $path.'/'.$entry;
-			if ( (strpos($entry, '.') === 0) || (!is_readable($fullpath)) )
+			if ((strpos($entry, '.') === 0) || (!is_readable($fullpath)))
 			{
 				continue;
 			}

@@ -24,7 +24,7 @@ final class Shadowcmd_players extends Shadowcmd
 		$nPages = GWF_PageMenu::getPagecount($ppp, $nPlayers);
 		$from = GWF_PageMenu::getFrom($page, $ppp);
 
-		if ( ($page < 1) || ($page > $nPages) )
+		if (($page < 1) || ($page > $nPages))
 		{
 			$player->msg('1009');
 // 			$player->message(sprintf('Page %d of %d is empty.', $page, $nPages));

@@ -128,7 +128,7 @@ final class Login_Form extends GWF_Method
 		list($tries, $mintime) = GWF_LoginFailure::getFailedData($user, $time);
 
 		// Send alert mail?
-		if ( ($tries === 1) && ($this->module->cfgAlerts()) )
+		if (($tries === 1) && ($this->module->cfgAlerts()))
 		{
 			$this->onSendAlertMail($user);
 		}

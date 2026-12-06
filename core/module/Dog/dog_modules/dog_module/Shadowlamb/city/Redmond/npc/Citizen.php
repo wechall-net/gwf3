@@ -50,7 +50,7 @@ final class Redmond_Citizen extends SR_HireNPC
 				if ($player->getParty()->hasHireling()) {
 					$this->reply('You already have a hireling. So I say no anway.');
 				}
-				elseif ( ($this->hasTemp($key))  || (rand(0, 32)>($ch+$re)) )
+				elseif (($this->hasTemp($key))  || (rand(0, 32)>($ch+$re)))
 				{
 					$this->reply('You don\'t look very skilled. I better follow my own way.');
 					$this->setTemp($key, 1);

@@ -33,7 +33,7 @@ final class Quest_Delaware_MCJohnson1 extends SR_Quest
 		$kg = $data['G'];
 		$ke = $data['E'];
 
-		if ( ($kh >= self::KILLS_NEEDED) && ($kg >= self::KILLS_NEEDED) && ($ke >= self::KILLS_NEEDED) )
+		if (($kh >= self::KILLS_NEEDED) && ($kg >= self::KILLS_NEEDED) && ($ke >= self::KILLS_NEEDED))
 		{
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply('You are doing a good job, chummer.');

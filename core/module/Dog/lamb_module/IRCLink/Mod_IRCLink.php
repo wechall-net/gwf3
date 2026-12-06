@@ -200,7 +200,7 @@ final class DOGMOD_IRCLink extends Dog_Module
 	###############
 	public function onPrivmsg(Dog_Server $server, Dog_User $user, $from, $origin, $message)
 	{
-		if ( (count($this->links) === 0) || (preg_match('/^\x02/', $message)) )
+		if ((count($this->links) === 0) || (preg_match('/^\x02/', $message)))
 		{
 //			echo "IRCLink ignored privmsg.\n";
 			return;

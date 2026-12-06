@@ -108,7 +108,7 @@ final class WC_HTML
 			foreach ($sites as $site)
 			{
 				$site instanceof WC_Site;
-				$back .= sprintf('<a href="%s">%s</a>', GWF_WEB_ROOT.'index.php?mo=WeChall&amp;me=LinkedSites&amp;quick_update='.$site->getVar('site_id'), $site->displayLogo(20, $site->getVar('site_name'), false) );
+				$back .= sprintf('<a href="%s">%s</a>', GWF_WEB_ROOT.'index.php?mo=WeChall&amp;me=LinkedSites&amp;quick_update='.$site->getVar('site_id'), $site->displayLogo(20, $site->getVar('site_name'), false));
 			}
 
 			return sprintf('<div id="wc_qupdatebar">%s: %s</div>', self::lang('th_quickupdate'), $back);
@@ -118,7 +118,7 @@ final class WC_HTML
 
 	public static function displayHeaderLogin()
 	{
-		if ( (GWF_Session::isLoggedIn()) ) #|| (!GWF_Session::haveCookies()) )
+		if ((GWF_Session::isLoggedIn())) #|| (!GWF_Session::haveCookies()) )
 		{
 			return '';
 		}
@@ -153,7 +153,7 @@ final class WC_HTML
 
 	public static function displayHeaderLoginBROKEN(Module_WeChall $module)
 	{
-		if ( (GWF_User::isLoggedIn()) || (!GWF_Session::haveCookies()) )
+		if ((GWF_User::isLoggedIn()) || (!GWF_Session::haveCookies()))
 		{
 			return '';
 		}
@@ -300,7 +300,7 @@ final class WC_HTML
 				{
 					continue;
 				}
-				if ( ($user->getID() === NULL) || ($user->isOptionEnabled(GWF_User::HIDE_ONLINE)) )
+				if (($user->getID() === NULL) || ($user->isOptionEnabled(GWF_User::HIDE_ONLINE)))
 				{
 					continue;
 				}
@@ -645,7 +645,7 @@ final class WC_HTML
 
 	public static function displayMenuAccount(Module_WeChall $module)
 	{
-		if ( (false === ($user = GWF_Session::getUser())) ) {
+		if ((false === ($user = GWF_Session::getUser()))) {
 			return '';
 		}
 		if ($user->isWebspider()) {
@@ -663,7 +663,7 @@ final class WC_HTML
 
 	public static function displayMenuPM(Module_WeChall $module)
 	{
-		if ( (false === ($user = GWF_Session::getUser())) || ($user->isWebspider()) ) {
+		if ((false === ($user = GWF_Session::getUser())) || ($user->isWebspider())) {
 			return '';
 		}
 		$sel = Common::getGet('mo') === 'PM' ? ' class="wc_menu_sel"' : '';
@@ -683,7 +683,7 @@ final class WC_HTML
 
 	public static function displayMenuStats(Module_WeChall $module)
 	{
-		if ( (false === ($user = GWF_Session::getUser())) || ($user->isWebspider()) )
+		if ((false === ($user = GWF_Session::getUser())) || ($user->isWebspider()))
 		{
 			return '';
 //			return self::displayMenuStatsGuest($module);

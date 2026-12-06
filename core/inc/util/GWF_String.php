@@ -30,7 +30,7 @@ final class GWF_String
 	 */
 	public static function isAlphaNum($c)
 	{
-		return ( (($c>='a')&&($c<='z')) || (($c>='A')&&($c<='Z')) || (($c>='0')&&($c<='9')) );
+		return ((($c>='a')&&($c<='z')) || (($c>='A')&&($c<='Z')) || (($c>='0')&&($c<='9')));
 	}
 
 	/**

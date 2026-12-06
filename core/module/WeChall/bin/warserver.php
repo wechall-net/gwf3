@@ -91,27 +91,27 @@ if (isset($options['x']))
 
 warscore_debug('CREATING STREAM CONTEXT');
 $stream_context = stream_context_create();
-if ( $use_ssl )
+if ($use_ssl)
 {
 	$stream_url = 'ssl://' . $bind_addr . ':' . $bind_port;
 
-	if ( !stream_context_set_option($stream_context, 'ssl', 'local_cert', $server_certificate) )
+	if (!stream_context_set_option($stream_context, 'ssl', 'local_cert', $server_certificate))
 	{
 		warscore_die('cannot set local_cert');
 	}
-	if ( $server_certificate_key !== null && !stream_context_set_option($stream_context, 'ssl', 'local_pk', $server_certificate_key) )
+	if ($server_certificate_key !== null && !stream_context_set_option($stream_context, 'ssl', 'local_pk', $server_certificate_key))
 	{
 		warscore_die('cannot set passphrase');
 	}
-	if ( $server_certificate_passphrase !== null && !stream_context_set_option($stream_context, 'ssl', 'passphrase', $server_certificate_passphrase) )
+	if ($server_certificate_passphrase !== null && !stream_context_set_option($stream_context, 'ssl', 'passphrase', $server_certificate_passphrase))
 	{
 		warscore_die('cannot set passphrase');
 	}
-	if ( !stream_context_set_option($stream_context, 'ssl', 'allow_self_signed', true) )
+	if (!stream_context_set_option($stream_context, 'ssl', 'allow_self_signed', true))
 	{
 		warscore_die('cannot set allow_self_signed');
 	}
-	if ( !stream_context_set_option($stream_context, 'ssl', 'verify_peer', false) )
+	if (!stream_context_set_option($stream_context, 'ssl', 'verify_peer', false))
 	{
 		warscore_die('cannot set verify_peer');
 	}

@@ -334,7 +334,7 @@ function wcProfileGraphScore(GWF_User $user)
 
 function wcProfileGraph(GWF_User $user, $type)
 {
-	if ( (false === ($tu = GWF_Session::getUser())) || ($tu->getLevel() === 0 || ($tu->getID()===$user->getID())) )
+	if ((false === ($tu = GWF_Session::getUser())) || ($tu->getLevel() === 0 || ($tu->getID()===$user->getID())))
 	{
 		$href = GWF_WEB_ROOT.'graph/wc_'.$type.'.'.$user->urlencode('user_name').'.png';
 		$alt = WC_HTML::lang('alt_graph_'.$type, array($user->displayUsername()));

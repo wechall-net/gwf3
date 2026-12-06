@@ -110,7 +110,7 @@ abstract class SR_City
 				die(sprintf('The NPC %s has an invalid item: %s.', get_class($npc), $iname));
 			}
 
-			if ( ($key !== NULL) && ($item->getItemType() !== $key) )
+			if (($key !== NULL) && ($item->getItemType() !== $key))
 			{
 				die(sprintf('The NPC %s has %s item in wrong slot %s: %s.', get_class($npc), $item->getItemType(), $key, $iname));
 			}
@@ -133,7 +133,7 @@ abstract class SR_City
 	private function checkNPCStat($key)
 	{
 		$specials = array('nuyen', 'base_hp', 'base_mp', 'race', 'gender', 'distance');
-		if (  (in_array($key, SR_Player::$ATTRIBUTE))
+		if ((in_array($key, SR_Player::$ATTRIBUTE))
 			||(in_array($key, $specials))
 			||(in_array($key, SR_Player::$SKILL))
 			||(in_array($key, SR_Player::$KNOWLEDGE))
@@ -525,7 +525,7 @@ abstract class SR_City
 
 		foreach (Shadowrun4::getParties() as $ep)
 		{
-			if ( ($ep->isMoving()) && ($p->getCity() === $ep->getCity()) && ($ep->getID() !== $p->getID()) )
+			if (($ep->isMoving()) && ($p->getCity() === $ep->getCity()) && ($ep->getID() !== $p->getID()))
 			{
 				$p->talk($ep, true);
 				return true;
@@ -578,7 +578,7 @@ abstract class SR_City
 		foreach ($this->npcs as $npc)
 		{
 			$npc instanceof SR_NPC;
-			if ( ($npc->getNPCLevel() <= $level) && ($npc->isNPCFriendly($party)===$friendly) && ($npc->canNPCMeet($party)) )
+			if (($npc->getNPCLevel() <= $level) && ($npc->isNPCFriendly($party)===$friendly) && ($npc->canNPCMeet($party)))
 			{
 				$multi = $friendly === true ? 1 : 1;
 				$percent = round($npc->getNPCMeetPercent($party) * $multi * 100);

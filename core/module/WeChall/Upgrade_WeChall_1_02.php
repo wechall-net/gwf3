@@ -35,7 +35,7 @@ function Upgrade_WeChall_1_02(Module_WeChall $module)
 			$challcache[$challid] = $challs->selectVar('chall_date', "chall_id=$challid");
 		}
 
-		if ( (strcmp($looked, $solved) >= 0) || ($looked === $challcache[$challid]) ) {
+		if ((strcmp($looked, $solved) >= 0) || ($looked === $challcache[$challid])) {
 			$time = 0;
 		} else {
 			$time = $row->calcTimeTaken($solved);

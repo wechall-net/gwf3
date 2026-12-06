@@ -155,7 +155,7 @@ final class DOGMOD_News extends Dog_Module
 			default: Dog_Log::error(sprintf('RSS Version %s is not supported!', $version)); return false;
 		}
 
-		if  ( (!isset($xml->channel->title)) || ((string)$xml->channel->title==='') )
+		if  ((!isset($xml->channel->title)) || ((string)$xml->channel->title===''))
 		{
 			Dog_Log::error('Feed channel has no title!');
 			return false;
@@ -241,7 +241,7 @@ final class DOGMOD_News extends Dog_Module
 
 		$this->feed = $feed;
 		$url = $feed->getVar('lnf_url');
-		if (!( $this->socket = @fopen($url, "r") )) {
+		if (!($this->socket = @fopen($url, "r"))) {
 			return sprintf('Can not connect to feed ( %s ).', $url);
 		}
 		stream_set_blocking($this->socket, 0);
@@ -330,7 +330,7 @@ final class DOGMOD_News extends Dog_Module
 		$url = (string)$xml->link;
 		$title = (string)$xml->title;
 		$descr = (string)$xml->description;
-		if ( (false === ($item = Dog_News::getByTitle($fid, $title))) &&
+		if ((false === ($item = Dog_News::getByTitle($fid, $title))) &&
 			 (false === ($item = Dog_News::getByURL($this->feed->getID(), (string)$xml->title)))
 			 )
 		{
@@ -354,7 +354,7 @@ final class DOGMOD_News extends Dog_Module
 			}
 		}
 
-		elseif ( ($this->origin === $server->getBotsNickname()) || (!$item->isDisplayed()) )
+		elseif (($this->origin === $server->getBotsNickname()) || (!$item->isDisplayed()))
 		{
 			$this->queue[] = $item;
 		}

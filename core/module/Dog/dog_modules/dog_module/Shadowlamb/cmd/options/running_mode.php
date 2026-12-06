@@ -24,7 +24,7 @@ final class Shadowcmd_running_mode extends Shadowcmd
 			$player->msg('5076', array('#rm '.self::WORD));
 // 			$bot->reply('Type "#rm '.self::WORD.' to confirm.');
 		}
-		elseif ( (count($args) !== 1) || ($args[0] !== self::WORD) )
+		elseif ((count($args) !== 1) || ($args[0] !== self::WORD))
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'rm'));
 		}

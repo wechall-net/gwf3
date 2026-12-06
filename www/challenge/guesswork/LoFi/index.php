@@ -13,8 +13,8 @@ $hrefMP3 = 'http://mp3.gizmore.org';
 $guesswork = WC_Challenge::getByTitle('Guesswork');
 $hrefGuesswork = '/challenge/guesswork/index.php';
 
-if ( (false === ($user = GWF_Session::getUser())) ||
-     (!WC_ChallSolved::hasSolved($user->getID(), $guesswork->getID())) )
+if ((false === ($user = GWF_Session::getUser())) ||
+     (!WC_ChallSolved::hasSolved($user->getID(), $guesswork->getID())))
 {
 	echo GWF_HTML::error($chall->getTitle(), $chall->lang('err_guesswork', [$hrefGuesswork]));
 }

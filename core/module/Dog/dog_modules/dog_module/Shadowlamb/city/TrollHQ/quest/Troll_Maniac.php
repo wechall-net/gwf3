@@ -87,7 +87,7 @@ final class Quest_Troll_Maniac extends SR_Quest
 
 		$race = $player->getRace();
 
-		if ( ($race === 'Ork') || ($race === 'Troll') )
+		if (($race === 'Ork') || ($race === 'Troll'))
 		{
 			$player->message($this->lang('reward2', array($race)));
 // 			$player->message('The shamane says: "You are a strong '.$race.'. You just need to calm down sometime."');

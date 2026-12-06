@@ -22,7 +22,7 @@ final class GWF_Callback
 		{
 			return function_exists($callback) ? true : $unknown_is_true;
 		}
-		elseif ( (!is_array($callback)) || (count($callback) !== 2) )
+		elseif ((!is_array($callback)) || (count($callback) !== 2))
 		{
 			return false;
 		}
@@ -48,7 +48,7 @@ final class GWF_Callback
 		{
 			return "{$exists}function $callback()";
 		}
-		elseif ( (is_array($callback)) && (count($callback)===2) && (is_string($callback[1])) )
+		elseif ((is_array($callback)) && (count($callback)===2) && (is_string($callback[1])))
 		{
 			if (is_object($callback[0]))
 			{

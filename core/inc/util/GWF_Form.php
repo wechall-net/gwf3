@@ -162,7 +162,7 @@ class GWF_Form
 			return $default;
 		}
 		$file = $_FILES[$key];
-		if ( ($file['error'] !== 0) || ($file['size'] === 0) )
+		if (($file['error'] !== 0) || ($file['size'] === 0))
 		{
 			return $default;
 		}
@@ -275,7 +275,7 @@ class GWF_Form
 	{
 		foreach ($this->form_data as $key => $data)
 		{
-			if ( ($data[0] === self::FILE) || ($data[0] === self::FILE_OPT) )
+			if (($data[0] === self::FILE) || ($data[0] === self::FILE_OPT))
 			{
 				return self::ENC_MULTIPART;
 			}

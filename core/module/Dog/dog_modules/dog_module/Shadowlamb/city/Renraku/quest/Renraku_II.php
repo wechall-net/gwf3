@@ -12,7 +12,7 @@ final class Quest_Renraku_II extends SR_Quest
 		}
 
 		$data = $this->getQuestData();
-		if ( (isset($data['H1'])) && (isset($data['H2'])) && (isset($data['H3'])) )
+		if ((isset($data['H1'])) && (isset($data['H2'])) && (isset($data['H3'])))
 		{
 			$this->onSolve($player);
 			$quest3 = SR_Quest::getQuest($player, 'Renraku_III');

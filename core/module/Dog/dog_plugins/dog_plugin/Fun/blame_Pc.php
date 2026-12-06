@@ -14,8 +14,8 @@ shuffle($goats);
 $rand_keys = array_rand($goats, count($goats));
 shuffle($goats);
 
-if  (  (false !== ($channel = Dog::getChannel()))
-	&& (!strcasecmp($channel->getName(), '#revolutionelite')) )
+if  ((false !== ($channel = Dog::getChannel()))
+	&& (!strcasecmp($channel->getName(), '#revolutionelite')))
 {
 	$scapegoat = 'sabretooth';
 }

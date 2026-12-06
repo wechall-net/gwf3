@@ -142,7 +142,7 @@ final class Shadowcmd_mount extends Shadowcmd
 		# Is room in mount?
 		$iw = $item->getItemWeight() * $amt;
 		$we = $mount->calcMountWeight();
-		if ( ($iw + $we) > $max )
+		if (($iw + $we) > $max)
 		{
 			$player->msg('1041', array(
 				$mount->displayName($player), Shadowfunc::displayWeight($we), Shadowfunc::displayWeight($max),

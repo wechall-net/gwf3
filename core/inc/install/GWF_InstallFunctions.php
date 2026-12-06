@@ -23,7 +23,7 @@ final class GWF_InstallFunctions
 				if (false === ($content = file_get_contents(GWF_CORE_PATH."inc/util/{$file}"))) {
 					continue;
 				}
-				if ( (strpos($content, ' extends GDO') !== false) && (strpos($content, 'abstract class') === false) )
+				if ((strpos($content, ' extends GDO') !== false) && (strpos($content, 'abstract class') === false))
 				{
 					$classnames[] = 'GWF_'.$classname;
 				}
@@ -361,11 +361,11 @@ final class GWF_InstallFunctions
 	public static function createLangBar()
 	{
 		$back = '<div class="gwf_langbar">';
-		foreach( GWF_Language::getAvailable() as $iso )
+		foreach(GWF_Language::getAvailable() as $iso)
 		{
 			if('' !== $iso)
 			{
-				if( false === ($lang = GWF_Language::getByISO($iso)))
+				if(false === ($lang = GWF_Language::getByISO($iso)))
 				{
 					continue;
 				}

@@ -69,7 +69,7 @@ class LivinForm
 		}
 		foreach ($dir as $i => $file)
 		{
-			if ( ($file === '.') || ($file === '..') )
+			if (($file === '.') || ($file === '..'))
 			{
 				unset($dir[$i]);
 			}

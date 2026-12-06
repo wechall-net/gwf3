@@ -144,7 +144,7 @@ abstract class SR_ClanHQ extends SR_Location
 		{
 			return $this->showRequests($player, $clan);
 		}
-		if ( (count($args) === 1) && (Common::isNumeric($args[0])) )
+		if ((count($args) === 1) && (Common::isNumeric($args[0])))
 		{
 			return $this->showRequests($player, $clan, (int)$args[0]);
 		}
@@ -196,7 +196,7 @@ abstract class SR_ClanHQ extends SR_Location
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 
 		$page = (int)$page;
-		if ( ($page < 1) || ($page > $nPages) )
+		if (($page < 1) || ($page > $nPages))
 		{
 			$player->msg('1009');
 // 			$player->message('This page is empty.');
@@ -361,7 +361,7 @@ abstract class SR_ClanHQ extends SR_Location
 		$dadd = Shadowfunc::displayNuyen(self::ADD_WEALTH);
 		$dcost = Shadowfunc::displayNuyen(self::COST_WEALTH);
 
-		if ( (count($args) !== 2) || ($args[1] !== self::CONFIRM_PHRASE) )
+		if ((count($args) !== 2) || ($args[1] !== self::CONFIRM_PHRASE))
 		{
 			return $player->msg('5170', array($clan->displayMaxNuyen(), $dadd, $dcost, self::CONFIRM_PHRASE));
 // 			$player->message(sprintf(
@@ -414,7 +414,7 @@ abstract class SR_ClanHQ extends SR_Location
 		$dadd = Shadowfunc::displayWeight(self::ADD_STORAGE);
 		$dcost = Shadowfunc::displayNuyen(self::COST_STORAGE);
 
-		if ( (count($args) !== 2) || ($args[1] !== self::CONFIRM_PHRASE) )
+		if ((count($args) !== 2) || ($args[1] !== self::CONFIRM_PHRASE))
 		{
 			return $player->msg('5170', array($clan->displayMaxStorage(), $dadd, $dcost, self::CONFIRM_PHRASE));
 // 			$player->message(sprintf(
@@ -467,7 +467,7 @@ abstract class SR_ClanHQ extends SR_Location
 		$dadd = self::ADD_MEMBERS;
 		$dcost = Shadowfunc::displayNuyen(self::COST_MEMBERS);
 
-		if ( (count($args) !== 2) || ($args[1] !== self::CONFIRM_PHRASE) )
+		if ((count($args) !== 2) || ($args[1] !== self::CONFIRM_PHRASE))
 		{
 			return $player->msg('5170', array($clan->displayMaxMembercount(), $dadd, $dcost, self::CONFIRM_PHRASE));
 // 			$player->message(sprintf(
@@ -645,7 +645,7 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message('You are not in a clan.');
 			return false;
 		}
-		if ( (count($args) !== 1) && (count($args) !== 2) )
+		if ((count($args) !== 1) && (count($args) !== 2))
 		{
 			$player->message(Shadowhelp::getHelp($player, 'clan_push'));
 			return false;
@@ -770,7 +770,7 @@ abstract class SR_ClanHQ extends SR_Location
 // 			$player->message('You are not in a clan.');
 			return false;
 		}
-		if ( (count($args) !== 1) && (count($args) !== 2) )
+		if ((count($args) !== 1) && (count($args) !== 2))
 		{
 			$player->message(Shadowhelp::getHelp($player, 'clan_pop'));
 			return false;
@@ -942,7 +942,7 @@ abstract class SR_ClanHQ extends SR_Location
 			return false;
 		}
 
-		if ( (count($args) === 1) && (Common::isNumeric($args[0])) )
+		if ((count($args) === 1) && (Common::isNumeric($args[0])))
 		{
 			return $this->onViewPage($clan, $player, (int)$args[0]);
 		}
@@ -966,7 +966,7 @@ abstract class SR_ClanHQ extends SR_Location
 		$where = "sr4cb_cid={$cid}";
 		$nItems = $table->countRows($where);
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
-		if ( ($page < 1) || ($page > $nPages) )
+		if (($page < 1) || ($page > $nPages))
 		{
 			$player->msg('1009');
 // 			$player->message('This page is empty.');
@@ -1013,7 +1013,7 @@ abstract class SR_ClanHQ extends SR_Location
 		}
 
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
-		if ( ($page < 1) || ($page > $nPages) )
+		if (($page < 1) || ($page > $nPages))
 		{
 			$player->msg('1009');
 // 			$player->message('This page is empty.');

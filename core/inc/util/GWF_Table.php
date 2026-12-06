@@ -176,7 +176,7 @@ final class GWF_Table
 		}
 		$current[$by] = $dir;
 		unset($current[$exclude]);
-		return str_replace(array('%BY%', '%DIR%'), array( urlencode(implode(',', array_keys($current))), urlencode(implode(',', array_values($current)))), $sortURL );
+		return str_replace(array('%BY%', '%DIR%'), array( urlencode(implode(',', array_keys($current))), urlencode(implode(',', array_values($current)))), $sortURL);
 	}
 
 	/**

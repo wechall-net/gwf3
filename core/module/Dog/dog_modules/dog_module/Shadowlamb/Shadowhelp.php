@@ -658,7 +658,7 @@ final class Shadowhelp
 		foreach ($spells as $name => $spell)
 		{
 			$spell instanceof SR_Spell;
-			if ( ($player === NULL) || ($spell->getBaseLevel($player) < 0) )
+			if (($player === NULL) || ($spell->getBaseLevel($player) < 0))
 			{
 				$back[$name] = self::getSpellHelpGuest($spell);
 			}
@@ -705,7 +705,7 @@ final class Shadowhelp
 				self::getHelpRec($topic, $item1, $results);
 			}
 
-			elseif ( (strtolower($key1) === $topic) && ($item1 !== NULL) )
+			elseif ((strtolower($key1) === $topic) && ($item1 !== NULL))
 			{
 				$item2 = '';
 				if ($i <($len-1))
@@ -873,7 +873,7 @@ final class Shadowhelp
 				continue;
 			}
 			$loc_name = $location->getName();
- 			if ( ($location instanceof SR_Entrance) && ($location->getExitLocation() !== false) )
+ 			if (($location instanceof SR_Entrance) && ($location->getExitLocation() !== false))
  			{
  				$exit_loc = $location->getExitCity();
  				$back[$exit_loc] = sprintf('%s: %s', $loc_name, $location->getFoundText($player));

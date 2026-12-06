@@ -16,7 +16,7 @@ final class Helpdesk_AssignWork extends GWF_Method
 		}
 
 		$user->loadGroups();
-		if ( (!$user->isAdmin()) && (!$user->isStaff()) ) {
+		if ((!$user->isAdmin()) && (!$user->isStaff())) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
 

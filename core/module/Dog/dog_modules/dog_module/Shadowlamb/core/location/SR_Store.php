@@ -159,7 +159,7 @@ abstract class SR_Store extends SR_Location
 	private function createItemFromData(SR_Player $player, array $data, $amount=false)
 	{
 		$avail = isset($data[1]) ? $data[1] : 100.0;
-		if ( $amount === false )
+		if ($amount === false)
 		{
 			$amount = isset($data[3]) ? $data[3] : true;
 		}
@@ -223,7 +223,7 @@ abstract class SR_Store extends SR_Location
 	public function on_buy(SR_Player $player, array $args, $max_amt=false, $confirm=false)
 	{
 		$bot = Shadowrap::instance($player);
-		if ( (count($args) < 1) || (count($args) > 2) )
+		if ((count($args) < 1) || (count($args) > 2))
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'buy'));
 			return false;
@@ -243,7 +243,7 @@ abstract class SR_Store extends SR_Location
 			$bot->rply('1038'); # specify positive amt
 			return false;
 		}
-		if ( (false !== $max_amt) && ($amt > $max_amt) )
+		if ((false !== $max_amt) && ($amt > $max_amt))
 		{
 			$bot->rply('1175'); # more than offered
 			return false;
@@ -279,7 +279,7 @@ abstract class SR_Store extends SR_Location
 		}
 
 		# Insert the items
-		if ( $dummyitem->isItemStackable() )
+		if ($dummyitem->isItemStackable())
 		{
 			$item = $this->getStoreItem($player, $args[0]);
 			$item->setAmount($total_amount);
@@ -294,7 +294,7 @@ abstract class SR_Store extends SR_Location
 				$items[] = $item;
 			}
 		}
-		foreach ( $items as $item )
+		foreach ($items as $item)
 		{
 			if (false === $item->insert())
 			{
@@ -351,7 +351,7 @@ abstract class SR_Store extends SR_Location
 			return false;
 		}
 
-		if ( ($from > $to) || ($from < 1) || ($to > $max) )
+		if (($from > $to) || ($from < 1) || ($to > $max))
 		{
 			$bot->rply('1194');
 			return false;
@@ -376,7 +376,7 @@ abstract class SR_Store extends SR_Location
 
 				$item_price = $this->calcSellPrice($player, $item, $amt);
 
-				if ( $item->deleteItem($player,false) )
+				if ($item->deleteItem($player,false))
 				{
 					$sold += $amt;
 					$price += $item_price;

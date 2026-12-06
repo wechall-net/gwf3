@@ -39,7 +39,7 @@ final class WeChall_RemoteUpdate extends GWF_Method
 			$this->outDie('Doh! Not literally!');
 		}
 
-		if ( (false === ($site = WC_Site::getByName($sitename))) && (false === ($site = WC_Site::getByClassName($sitename))) )
+		if ((false === ($site = WC_Site::getByName($sitename))) && (false === ($site = WC_Site::getByClassName($sitename))))
 		{
 			$this->outExit($unknownsite);
 		}

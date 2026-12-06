@@ -213,7 +213,7 @@ final class GWF_QuickSearch
 			$back[] = $item;
 		}
 
-		if ( ($bracket !== 0) || ($in_quote === true) )
+		if (($bracket !== 0) || ($in_quote === true))
 		{
 			return false;
 		}

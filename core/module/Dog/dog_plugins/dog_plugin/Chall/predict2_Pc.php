@@ -8,7 +8,7 @@ $lang = array(
 );
 $plugin = Dog::getPlugin();
 $argv = $plugin->argv();
-if ( (count($argv) !== 1) || (!Common::isNumeric($argv[0])) )
+if ((count($argv) !== 1) || (!Common::isNumeric($argv[0])))
 {
 	return $plugin->showHelp();
 }

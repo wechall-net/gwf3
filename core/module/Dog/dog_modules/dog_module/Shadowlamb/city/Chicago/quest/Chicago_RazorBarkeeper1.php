@@ -39,7 +39,7 @@ final class Quest_Chicago_RazorBarkeeper1 extends SR_Quest
 				break;
 			case 'no':
 				$npc->reply('Hehe yeah, i was just kidding.');
-				if ( (count($args) === 0) || ($args[0] !== 'SURE') )
+				if ((count($args) === 0) || ($args[0] !== 'SURE'))
 				{
 					$player->message("Use \X02#talk no SURE\X02 to decline this quest forever.");
 				}

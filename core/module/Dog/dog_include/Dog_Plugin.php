@@ -70,8 +70,8 @@ final class Dog_Plugin
 	 */
 	public static function getPlugRec($entry, $fullpath, $name)
 	{
-		if (  ($entry[0] !== '_') # disabled
-			&&(Common::substrUntil($entry, '_', NULL, true) === $name) )
+		if (($entry[0] !== '_') # disabled
+			&&(Common::substrUntil($entry, '_', NULL, true) === $name))
 		{
 			self::$PLUGIN[] = new Dog_Plugin($name, $fullpath, substr(Common::substrFrom($entry, '_', null, true), 0, -4));
 		}
@@ -129,9 +129,9 @@ final class Dog_Plugin
 	public function isEnabled(Dog_Server $server, $channel)
 	{
 		$plg = $this->name;
-		if  (  Dog_Conf_Plug::isDisabled($plg)
+		if  (Dog_Conf_Plug::isDisabled($plg)
 			|| Dog_Conf_Plug_Serv::isDisabled($plg, $server->getID())
-			|| ( ($channel !== false) && Dog_Conf_Plug_Chan::isDisabled($plg, $channel->getID(), $this->defdis)) )
+			|| (($channel !== false) && Dog_Conf_Plug_Chan::isDisabled($plg, $channel->getID(), $this->defdis)))
 		{
 			return false;
 		}
@@ -151,8 +151,8 @@ final class Dog_Plugin
 		{
 			$this->trans = array();
 
-			if  ( (false !== ($file = file_get_contents($this->path)))
-				&&(preg_match('/\\$lang *= *([^;]+)\);/i', $file, $match)) )
+			if  ((false !== ($file = file_get_contents($this->path)))
+				&&(preg_match('/\\$lang *= *([^;]+)\);/i', $file, $match)))
 			{
 				$this->trans = eval("return {$match[1]});");
 			}
@@ -179,7 +179,7 @@ final class Dog_Plugin
 			$iso = 'en';
 		}
 
-		if ( (!isset($lang[$iso])) || (!isset($lang[$iso][$key])) )
+		if ((!isset($lang[$iso])) || (!isset($lang[$iso][$key])))
 		{
 			return $this->langNotFound($key, $args);
 		}

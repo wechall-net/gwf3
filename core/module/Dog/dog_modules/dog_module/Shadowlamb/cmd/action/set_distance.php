@@ -11,7 +11,7 @@ final class Shadowcmd_set_distance extends Shadowcmd
 		}
 
 		# err args
-		if ( (count($args) !== 1) || (!is_numeric($args[0])) )
+		if ((count($args) !== 1) || (!is_numeric($args[0])))
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'set_distance'));
 			return false;

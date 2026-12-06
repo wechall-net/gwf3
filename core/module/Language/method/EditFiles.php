@@ -31,7 +31,7 @@ final class Language_EditFiles extends GWF_Method
 
 	private function gatherFile($fullpath)
 	{
-		if ( !is_file($fullpath) || !is_readable($fullpath) )
+		if (!is_file($fullpath) || !is_readable($fullpath))
 		{
 			return false;
 		}

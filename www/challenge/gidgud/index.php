@@ -29,7 +29,7 @@ if (isset($_POST['answer']))
     else
     {
         $solution = md5($sid.$secret.$sid.$secret.$sid);
-        if ( strtolower((string)$_POST['answer']) === strtolower($solution))
+        if (strtolower((string)$_POST['answer']) === strtolower($solution))
         {
             $chall->onChallengeSolved();
         }

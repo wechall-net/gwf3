@@ -229,7 +229,7 @@ final class Dog_Server extends GDO
 				$connector->sendPRIVMSG(Dog::lang('err_connecting', array($this->displayLongName())));
 			}
 
-			if ( ($this->attempt > 3) && (!$this->hasConnectedOnce()) )
+			if (($this->attempt > 3) && (!$this->hasConnectedOnce()))
 			{
 				Dog::removeServer($this);
 				$this->delete();
@@ -471,7 +471,7 @@ final class Dog_Server extends GDO
 		$host = $url['host'];
 
 		$prot = isset($url['scheme']) ? strtolower($url['scheme']) : 'irc';
-		if ( ($prot !== 'irc') && ($prot !== 'ircs') )
+		if (($prot !== 'irc') && ($prot !== 'ircs'))
 		{
 			return false;
 		}

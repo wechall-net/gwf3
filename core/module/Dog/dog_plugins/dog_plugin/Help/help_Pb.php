@@ -27,8 +27,8 @@ if (!function_exists('dogplug_help_all'))
 		$serv = Dog::getServer();
 		$user = Dog::getUser();
 		$name = substr($entry, 0, -7);
-		if (  (false !== ($plug = Dog_Plugin::getPlugWithPerms($serv, $chan, $user, $name)))
-			&&($plug->isEnabled($serv, $chan)) )
+		if ((false !== ($plug = Dog_Plugin::getPlugWithPerms($serv, $chan, $user, $name)))
+			&&($plug->isEnabled($serv, $chan)))
 		{
 			$dir = substr($fullpath, $cutlen);
 			$dir = substr($dir, 0, strrpos($dir, '/'));

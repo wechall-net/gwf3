@@ -92,7 +92,7 @@ final class WeChall_Warflags extends GWF_Method
 	##################
 	public function validate_wf_cat(Module_WeChall $m, $arg)
 	{
-		if ( ($arg === '') || (WC_SiteCats::isValidCatName($arg)) )
+		if (($arg === '') || (WC_SiteCats::isValidCatName($arg)))
 		{
 			return false;
 		}
@@ -389,7 +389,7 @@ final class WeChall_Warflags extends GWF_Method
 		{
 			$line++;
 			$row = trim($row);
-			if ( ($row === '') || ($row[0] === '#') )
+			if (($row === '') || ($row[0] === '#'))
 			{
 				continue;
 			}

@@ -26,7 +26,7 @@ final class GWF_CategorySelect
 
 	public static function validateCat($arg, $allowZero=true)
 	{
-		if ( ( ($arg == 0) && ($allowZero) ) || (GWF_Category::categoryExists($arg)) )
+		if ((($arg == 0) && ($allowZero)) || (GWF_Category::categoryExists($arg)))
 		{
 			return false;
 		}

@@ -1013,7 +1013,7 @@ final class Shadowfunc
 		{
 			$item instanceof SR_Item;
 			$il = $item->getItemLevel();
-			if ( ($il > $level) || ($il < 0) || (!$item->isItemLootable()) )
+			if (($il > $level) || ($il < 0) || (!$item->isItemLootable()))
 			{
 				continue;
 			}
@@ -1077,7 +1077,7 @@ final class Shadowfunc
 	 */
 	public static function randomData(array $data, $total, $chance_none=0)
 	{
-		if ( (0 >= ($total = (int)$total)) )
+		if ((0 >= ($total = (int)$total)))
 		{
 			return false;
 		}
@@ -1389,9 +1389,9 @@ final class Shadowfunc
 			}
 			else
 			{
-				if (   ($pattern === null)
+				if (($pattern === null)
 					|| (false !== stripos($iname, $pattern))
-					|| (false !== stripos($item->displayFullName(Shadowrun4::getCurrentPlayer(), false, false), $pattern)) )
+					|| (false !== stripos($item->displayFullName(Shadowrun4::getCurrentPlayer(), false, false), $pattern)))
 				{
 					$seen[$group_idx] = true;
 
@@ -1477,7 +1477,7 @@ final class Shadowfunc
 	{
 		$bot = Shadowrap::instance($player);
 
-		if ( (count($args) > 2) /*|| (count($args) < 1)*/ )
+		if ((count($args) > 2) /*|| (count($args) < 1)*/)
 		{
 			return self::arrayGet($text, 'usage', Shadowhelp::getHelp($player, 'view'));
 // 			$bot->reply(self::arrayGet($text, 'usage', Shadowhelp::getHelp($player, 'viewi')));
@@ -1531,7 +1531,7 @@ final class Shadowfunc
 		# Display page
 		if (count($items) === 0)
 		{
-			if ( $pattern !== NULL )
+			if ($pattern !== NULL)
 			{
 				return self::arrayGet($text, 'empty_search', Shadowrun4::lang('1007'));
 // 				$bot->reply(self::arrayGet($text, 'empty_search', Shadowrun4::lang('1007')));

@@ -58,8 +58,8 @@ final class DOGMOD_Hangman extends Dog_Module
 	{
 		$hang_word = $this->msgarg();
 
-		if (  (false === ($word = Hangman_Words::getByWord($hang_word)))
-			&&(false === ($word = Hangman_Words::getByID($hang_word))) )
+		if ((false === ($word = Hangman_Words::getByWord($hang_word)))
+			&&(false === ($word = Hangman_Words::getByID($hang_word))))
 		{
 			return $this->rply('err_word');
 		}

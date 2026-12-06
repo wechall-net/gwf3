@@ -29,7 +29,7 @@ $key = ($unam === 'gizmore') || rand(0,3) ? 'give' : 'steal';
 
 # Output
 $args = $plugin->argv();
-if ( (count($args) === 1) && ( $args[0] != '') && ( $args[0] != $unam) )
+if ((count($args) === 1) && ($args[0] != '') && ($args[0] != $unam))
 {
 	$plugin->rplyAction($key.'2', array($user->displayName(), $DOTBEERLEFT, $args[0], Dog::getNickname()));
 }

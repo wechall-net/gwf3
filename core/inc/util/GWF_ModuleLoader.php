@@ -255,7 +255,7 @@ final class GWF_ModuleLoader
 
 			$result = call_user_func($func, $module);
 
-			if ( ($result === true) || ($result === '') || ($result === NULL))
+			if (($result === true) || ($result === '') || ($result === NULL))
 			{
 			}
 			else
@@ -342,19 +342,19 @@ final class GWF_ModuleLoader
 
 			case 'int':
 				if (false === is_numeric($value)) { return false; }
-				if ( ($min !== NULL) && ($value < $min) ) { $exceed = 1; return false; }
-				if ( ($max !== NULL) && ($value > $max) ) { $exceed = 1; return false; }
+				if (($min !== NULL) && ($value < $min)) { $exceed = 1; return false; }
+				if (($max !== NULL) && ($value > $max)) { $exceed = 1; return false; }
 				return (string)intval($value);
 
 			case 'float':
 				if (!is_numeric($value)) { return false; }
-				if ( ($min !== NULL) && ($value < $min) ) { $exceed = 1; return false; }
-				if ( ($max !== NULL) && ($value > $max) ) { $exceed = 1; return false; }
+				if (($min !== NULL) && ($value < $min)) { $exceed = 1; return false; }
+				if (($max !== NULL) && ($value > $max)) { $exceed = 1; return false; }
 				return (string)floatval($value);
 
 			case 'text':
-				if ( ($min !== NULL) && (strlen($value) < $min) ) { $exceed = 1; return false; }
-				if ( ($max !== NULL) && (strlen($value) > $max) ) { $exceed = 1; return false; }
+				if (($min !== NULL) && (strlen($value) < $min)) { $exceed = 1; return false; }
+				if (($max !== NULL) && (strlen($value) > $max)) { $exceed = 1; return false; }
 				return $value;
 
 			case 'bool':

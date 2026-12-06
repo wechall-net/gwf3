@@ -44,7 +44,7 @@ if (false === ($result = $eval->e($message)))
 }
 
 $result = sprintf('%.09f', $result);
-if (strpos($result, '.') !== false )
+if (strpos($result, '.') !== false)
 {
 	$result = rtrim($result, '0');
 	$result = rtrim($result, '.');

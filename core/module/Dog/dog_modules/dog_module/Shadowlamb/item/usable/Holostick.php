@@ -45,7 +45,7 @@ class Item_Holostick extends Item_Credstick
 	{
 		# Have ATM?
 		$p = $player->getParty();
-		if ( (!$p->isInsideLocation()) || (!$p->getLocationClass()->hasATM()) )
+		if ((!$p->isInsideLocation()) || (!$p->getLocationClass()->hasATM()))
 		{
 			$this->reply($player, "You are not inside a location with an ATM. Towers and dungeons usually don't have those.");
 			return false;

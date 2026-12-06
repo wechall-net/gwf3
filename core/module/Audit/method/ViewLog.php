@@ -50,7 +50,7 @@ class Audit_ViewLog extends GWF_Method
 			return $this->module->error('err_log');
 		}
 
-		if ( ($log->getVar('al_eusername') !== $eusername) || ($log->getVar('al_rand') !== $rand) )
+		if (($log->getVar('al_eusername') !== $eusername) || ($log->getVar('al_rand') !== $rand))
 		{
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}

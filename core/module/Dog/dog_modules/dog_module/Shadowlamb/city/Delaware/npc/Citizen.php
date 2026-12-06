@@ -60,7 +60,7 @@ final class Delaware_Citizen extends SR_HireNPC
 				if ($player->getParty()->hasHireling()) {
 					$this->reply('You already have a hireling. So I say no anway.');
 				}
-				elseif ( ($this->hasTemp($key))  || (rand(0, 32)>($ch+$re)) )
+				elseif (($this->hasTemp($key))  || (rand(0, 32)>($ch+$re)))
 				{
 					$this->reply('You don\'t look very skilled. I better follow my own way.');
 					$this->setTemp($key, 1);
@@ -123,7 +123,7 @@ final class Delaware_Citizen extends SR_HireNPC
 // 			return $this->reply('A job in the SecondHand? No thanks.');
 		}
 
-		if ( ($race !== 'troll') && ($race !== 'halftroll') )
+		if (($race !== 'troll') && ($race !== 'halftroll'))
 		{
 			return $this->reply($quest->lang('no_wtf'));
 // 			return $this->reply('A job in the SecondHand? .. As troll ... Ok wtf? Oo');

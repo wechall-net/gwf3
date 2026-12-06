@@ -334,7 +334,7 @@ final class Shadowrun4
 		foreach (self::$players as $pid => $player)
 		{
 			$player instanceof SR_Player;
-			if ( ($player->isHuman()) && (strtolower($player->getShortName()) === $name) )
+			if (($player->isHuman()) && (strtolower($player->getShortName()) === $name))
 			{
 				$byshort[] = $pid;
 			}
@@ -433,8 +433,8 @@ final class Shadowrun4
 					return $npc;
 				}
 
-				elseif ( (stripos($classname, $name) !== false)
-				   ||(stripos($npc->getName(), $name) !== false) )
+				elseif ((stripos($classname, $name) !== false)
+				   ||(stripos($npc->getName(), $name) !== false))
 				{
 // 					echo "Testing ".$npc->getNPCClassName()."\n";
 // 					echo "Testing ".$npc->getName()."\n";
@@ -579,7 +579,7 @@ final class Shadowrun4
 		}
 
 		# Init later
-		if ( (is_string($cityname)) && (strpos($entry, $cityname) !== 0) )
+		if ((is_string($cityname)) && (strpos($entry, $cityname) !== 0))
 		{
 			return;
 		}
@@ -695,7 +695,7 @@ final class Shadowrun4
 				$mod_al->onTryAutoLogin();
 			}
 			# You need to login to play.
-			return Dog::reply( DOGMOD_Shadowlamb::instance()->lang('0001'));
+			return Dog::reply(DOGMOD_Shadowlamb::instance()->lang('0001'));
 		}
 
 		if (false === ($player = self::getPlayerForUser($user)))

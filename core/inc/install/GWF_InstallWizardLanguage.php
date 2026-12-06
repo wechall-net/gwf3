@@ -33,7 +33,7 @@ final class GWF_InstallWizardLanguage
 		foreach (GWF_LanguageData::getLanguages() as $lang)
 		{
 			$i++;
-			if ( (isset($lang[3])) && ($lang[3] === $iso) )
+			if ((isset($lang[3])) && ($lang[3] === $iso))
 			{
 				return new GWF_Language(array(
 					'lang_id' => $i,
