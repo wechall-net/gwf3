@@ -138,7 +138,7 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 		{
 			return $this->error('err_repo');
 		}
-		else if (!$repo->canRead(Dog::getUser()))
+		elseif (!$repo->canRead(Dog::getUser()))
 		{
 			return $this->error('err_permission');
 		}

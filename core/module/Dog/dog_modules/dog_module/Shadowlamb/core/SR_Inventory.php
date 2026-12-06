@@ -165,7 +165,7 @@ class SR_Inventory
 			if ($item_name === $item_name1)
 			{
 				$new_grouped[$item_name2] = &$group2;
-			} else if ($item_name === $item_name2)
+			} elseif ($item_name === $item_name2)
 			{
 				$new_grouped[$item_name1] = &$group1;
 			} else {
@@ -295,7 +295,7 @@ class SR_Inventory
 		if ($end === false)
 		{
 			$end = $start+1;
-		} else if ($end > $num_items)
+		} elseif ($end > $num_items)
 		{
 			$end = $num_items;
 		}
@@ -698,7 +698,7 @@ class SR_Inventory
 				$last_microtime = $item1->getMicrotime();
 				$item2->saveMicrotime($last_microtime);
 			}
-			else if ($current_index == $index2)
+			elseif ($current_index == $index2)
 			{
 				# make sure microtimes of $items_to_move are after $item2 in $new_inv
 				$old_microtime = $item1->getMicrotime();

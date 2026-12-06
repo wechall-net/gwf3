@@ -84,7 +84,7 @@ class GWF_SvnInfo {
 		$schema = $urlinfo['scheme'];
 		if ($schema == 'https' && empty($port))
 			$port = 443;
-		else if (empty($port))
+		elseif (empty($port))
 			$port = 80;
 
 		if ($schema == 'https')

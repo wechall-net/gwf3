@@ -18,7 +18,7 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 				$quest1->accept($player);
 				$player->unsetTemp('Redmond_AresDwarf_I_sr');
 			}
-			else if ($word === 'no')
+			elseif ($word === 'no')
 			{
 				$player->unsetTemp('Redmond_AresDwarf_I_sr');
 				$this->rply('laters');

@@ -20,7 +20,7 @@ if (false === ($identity = WC_Challenge::getByTitle('Identity')))
 }
 
 # Did not solve prerequisite yet?
-else if (!WC_ChallSolved::hasSolved($user->getID(), $identity->getID()))
+elseif (!WC_ChallSolved::hasSolved($user->getID(), $identity->getID()))
 {
 	$ida = sprintf('<a href="%s">%s</a>', htmlspecialchars($identity->hrefChallenge()), htmlspecialchars($identity->getName()));
 	echo GWF_HTML::error($chall->lang('title'), $chall->lang('err_identity', [$ida]));

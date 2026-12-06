@@ -230,7 +230,7 @@ final class Dog_ScumGame
 		}
 
 		# Player played ace and won round:
-		else if ($cards[0] == "A") {
+		elseif ($cards[0] == "A") {
 			$this->player_wins_round();
 		}
 

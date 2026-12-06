@@ -42,7 +42,7 @@ final class GWF_GDOSerializer
 			if (is_object($v)) {
 				self::serializeHTTPGDO($k, $v, $back);
 			}
-			else if (is_array($v)) {
+			elseif (is_array($v)) {
 				self::serializeHTTPArray($k, $v, $back);
 			} else {
 				self::serializeHTTPPrimitive($k, $v, $back);

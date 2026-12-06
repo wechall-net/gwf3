@@ -133,7 +133,7 @@ final class WeChall_Challs extends GWF_Method
 		{
 			return $module->lang('tt_challs_for', array($dtag, GWF_User::getByIDOrGuest($for_userid)->displayUsername()));
 		}
-		else if ($from_userid != 0)
+		elseif ($from_userid != 0)
 		{
 			return $module->lang('tt_challs_from', array($challcount, $dtag, GWF_User::getByIDOrGuest($from_userid)->displayUsername()));
 		}
@@ -155,7 +155,7 @@ final class WeChall_Challs extends GWF_Method
 			GWF_Website::setMetaTags($this->module->lang('mt_challs_for', array($dtag, $for_username)), false);
 			GWF_Website::setMetaDescr($this->module->lang('md_challs_for', array($dtag, $for_username)), false);
 		}
-		else if ($from_userid != 0) {
+		elseif ($from_userid != 0) {
 			$from_user = GWF_User::getByIDOrGuest($from_userid);
 			$from_username = $from_user->displayUsername();
 			GWF_Website::setMetaTags($this->module->lang('mt_challs_from', array($dtag, $from_username)), false);

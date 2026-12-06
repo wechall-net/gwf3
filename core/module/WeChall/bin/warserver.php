@@ -250,7 +250,7 @@ function warscore_function($socket, $pid)
 			warscore_error($socket, 'Empty WeChall username.');
 		}
 		warscore_v2($socket, $boxes, $client_port);
-	} else if ($protocol_version !== false && $protocol_version !== 1)
+	} elseif ($protocol_version !== false && $protocol_version !== 1)
 	{
 		warscore_error($socket, 'Protocol error; missing first LF.');
 	}
