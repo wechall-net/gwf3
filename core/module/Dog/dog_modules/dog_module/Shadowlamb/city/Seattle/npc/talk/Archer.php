@@ -27,18 +27,15 @@ final class Seattle_Archer extends SR_TalkingNPC
 // 					$player->unsetTemp($key);
 					return $this->rply('sr1');
 // 					$msg = "Can you help us?";
-				}
-				elseif ($quest->isDone($player))
+				} elseif ($quest->isDone($player))
 				{
 					return $this->rply('sr2');
 // 					$msg = 'Thank you again for your help. There has not been an attack on citizens yet again!';
-				}
-				elseif ($quest->isInQuest($player))
+				} elseif ($quest->isInQuest($player))
 				{
 					return $this->rply('sr3');
 // 					$msg = 'Please punish some more of the Angry Elves.';
-				}
-				else
+				} else
 				{
 					$this->rply('sr4');
 // 					$msg1 = 'You could do us a favor... Some of the elves in our school got angry, and attacked citizens.';
@@ -57,8 +54,7 @@ final class Seattle_Archer extends SR_TalkingNPC
 					$player->unsetTemp($key);
 // 					$msg = 'We await your success.';
 					return $this->rply('yes2');
-				}
-				else
+				} else
 				{
 					return $this->rply('yes1');
 				}
@@ -70,8 +66,7 @@ final class Seattle_Archer extends SR_TalkingNPC
 					$player->unsetTemp($key);
 					return $this->rply('no2');
 // 					$msg = 'We wait for the next newbie runner who might accept this quest.';
-				}
-				else
+				} else
 				{
 					return $this->rply('no1');
 				}

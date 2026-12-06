@@ -84,8 +84,7 @@ final class Seattle_DJohnson extends SR_TalkingNPC
 					$this->rply('yes1');
 // 					$this->reply('Ok, great. I hope you can get the job done.');
 					$player->unsetTemp(self::TEMP_WORD);
-				}
-				else
+				} else
 				{
 					$this->rply('yes2');
 // 					$this->reply('Don`t try to get funny.');
@@ -98,8 +97,7 @@ final class Seattle_DJohnson extends SR_TalkingNPC
 					$this->rply('no1');
 // 					$this->reply('Come back when you are ready for a real run.');
 					$player->unsetTemp(self::TEMP_WORD);
-				}
-				else
+				} else
 				{
 					$this->rply('no2');
 // 					$this->reply('Yes I am. No` get outta my smoke scumbag.');
@@ -111,25 +109,21 @@ final class Seattle_DJohnson extends SR_TalkingNPC
 				{
 					$this->rply('sr1');
 // 					$this->reply('Currently I have no job for you. Sorry chummer.');
-				}
-				elseif ($has === true)
+				} elseif ($has === true)
 				{
 					$q->checkQuest($this, $player);
-				}
-				elseif ($t === true)
+				} elseif ($t === true)
 				{
 					$this->rply('sr2');
 // 					$this->reply('Do you accept your mission, fellow runner?');
-				}
-				elseif ($i === 0)
+				} elseif ($i === 0)
 				{
 					$this->rply('sr3');
 // 					$this->reply('I already heard you are becoming a real runner, chumhead.');
 					$this->rply('sr4');
 // 					$this->reply('A contracter needs to get some TrollDeckers killed, and will pay 1000 Nuyen if you kill 15 of them. Do you accept the run?');
 					$player->setTemp(self::TEMP_WORD, true);
-				}
-				elseif ($i === 1)
+				} elseif ($i === 1)
 				{
 					$this->rply('sr5');
 // 					$this->reply('I am sorry chummer, my contractor did a mistake. He does not need 15 Trolls killed, but their Renraku IDCards.');
@@ -138,8 +132,7 @@ final class Seattle_DJohnson extends SR_TalkingNPC
 					$this->rply('sr7');
 // 					$this->reply('I think it is still the right job for you isn\'t it?');
 					$player->setTemp(self::TEMP_WORD, true);
-				}
-				elseif ($i === 2)
+				} elseif ($i === 2)
 				{
 					$this->rply('sr8');
 // 					$this->reply('You are a good boy, chummer. Your next mission is to punish Mogrid.');
@@ -160,12 +153,10 @@ final class Seattle_DJohnson extends SR_TalkingNPC
 				{
 					$this->rply('hello1');
 // 					$this->reply('Hello, I have no further jobs for you at the moment.');
-				}
-				elseif ($has === true)
+				} elseif ($has === true)
 				{
 					$q->checkQuest($this, $player);
-				}
-				else
+				} else
 				{
 					$this->rply('hello2');
 // 					$this->reply('Take a seat, chummer. What do you have to tell?');

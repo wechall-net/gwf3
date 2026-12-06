@@ -32,8 +32,7 @@ class Shadowcmd_hp extends Shadowcmd
 					$b2 = $b;
 					$b1 = 1;
 				}
-			}
-			elseif ($what === 'mp')
+			} elseif ($what === 'mp')
 			{
 				if ($member->getBase('magic') >= 0)
 				{

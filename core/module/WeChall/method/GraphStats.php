@@ -205,8 +205,7 @@ final class WeChall_GraphStats extends GWF_Method
 		$ylast[$uid1] = array();
 		if ($uid2 === 0) {
 			$where2 = '';
-		}
-		else {
+		} else {
 			$where2 = " OR userhist_uid=$uid2";
 			$xdata[$uid2] = array();
 			$ydata[$uid2] = array();
@@ -354,8 +353,7 @@ final class WeChall_GraphStats extends GWF_Method
 		if ($no_data) {
 			if (count($this->sites) === 0) {
 				$text = $this->module->lang('err_no_sites');
-			}
-			else {
+			} else {
 				$text = $this->module->lang('err_graph_empty');
 			}
 

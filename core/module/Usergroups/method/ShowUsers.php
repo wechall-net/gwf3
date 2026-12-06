@@ -20,8 +20,7 @@ final class Usergroups_ShowUsers extends GWF_Method
 
 		if ($group->isOptionEnabled(GWF_Group::VISIBLE_MEMBERS))
 		{
-		}
-		else { switch ($group->getVisibleMode())
+		} else { switch ($group->getVisibleMode())
 		{
 			case GWF_Group::VISIBLE:
 				break;

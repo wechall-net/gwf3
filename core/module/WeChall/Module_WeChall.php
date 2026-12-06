@@ -195,12 +195,10 @@ final class Module_WeChall extends GWF_Module
 		{
 			self::includeVotes();
 			return $site->onRecalcVotes();
-		}
-		elseif (false !== ($chall = WC_Challenge::getByVSID($vsid)))
+		} elseif (false !== ($chall = WC_Challenge::getByVSID($vsid)))
 		{
 			return $chall->onRecalcVotes();
-		}
-		else
+		} else
 		{
 			return true;
 		}
@@ -424,17 +422,13 @@ final class Module_WeChall extends GWF_Module
 			$day = $weekdays[$i];
 			if ($date === $yesterday) {
 				$day = WC_HTML::lang('Yesterday');
-			}
-			elseif ($date === $today) {
+			} elseif ($date === $today) {
 				$day = '[b]'.WC_HTML::lang('Today').'[/b]';
-			}
-			elseif ($date === $tomorrow) {
+			} elseif ($date === $tomorrow) {
 				$day = WC_HTML::lang('Tomorrow');
-			}
-			elseif ($date < $today) {
+			} elseif ($date < $today) {
 				$day = WC_HTML::lang('bd_over', array($day));
-			}
-			elseif ($date > $today) {
+			} elseif ($date > $today) {
 				$day = WC_HTML::lang('bd_soon', array($day));
 			}
 

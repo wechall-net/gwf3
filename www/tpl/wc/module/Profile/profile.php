@@ -17,8 +17,7 @@ echo '<h1>'.$tLang->lang('pt_profile', array( $u->displayCountryFlag(false).'  '
 if ($p->isHidden($user))
 {
 	echo '<h2>'.$tLang->lang('err_hidden').'</h2>';
-}
-else
+} else
 {
 	if ('' !== ($p->getVar('prof_about_me'))) {
 		echo GWF_Box::box($p->displayAboutMe());
@@ -339,8 +338,7 @@ function wcProfileGraph(GWF_User $user, $type)
 		$href = GWF_WEB_ROOT.'graph/wc_'.$type.'.'.$user->urlencode('user_name').'.png';
 		$alt = WC_HTML::lang('alt_graph_'.$type, array($user->displayUsername()));
 		return sprintf('<img src="%s" alt="%s" title="%s" />', $href, $alt, $alt);
-	}
-	else {
+	} else {
 		$href = GWF_WEB_ROOT.'graph/wc_'.$type.'.'.$user->urlencode('user_name').'.vs.'.$tu->urlencode('user_name').'.png';
 		$alt = WC_HTML::lang('alt_graph_'.$type.'_vs', array($user->displayUsername(), $tu->displayUsername()));
 		return sprintf('<img src="%s" alt="%s" title="%s" />', $href, $alt, $alt);

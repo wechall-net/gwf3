@@ -26,8 +26,7 @@ final class Renraku_Secretary extends SR_TalkingNPC
 // 					$this->reply('Hello. Please deliver the package to the bureau. The floor to the left. Room 0104.');
 					$player->giveKnowledge('places', 'Renraku_Bureau');
 					return true;
-				}
-				else
+				} else
 				{
 					return $this->rply('default');
 // 					return $this->reply('Hello, how can I help you.');

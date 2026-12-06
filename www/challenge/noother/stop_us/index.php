@@ -5,8 +5,7 @@ if (isset($_GET['show']) && is_string($_GET['show']))
 	{
 		header('Content-Type: text/plain; charset=UTF-8;');
 		die(file_get_contents('nootherdomain.php'));
-	}
-	elseif($_GET['show'] === 'noothtable')
+	} elseif($_GET['show'] === 'noothtable')
 	{
 		header('Content-Type: text/plain; charset=UTF-8;');
 		die(file_get_contents('noothtable.php'));
@@ -33,8 +32,7 @@ if (false !== ($file = Common::getGetString('highlight', false)))
 	if ($file === 'noothtable')
 	{
 		$file = 'noothtable.php';
-	}
-	else
+	} else
 	{
 		$file = 'nootherdomain.php';
 	}

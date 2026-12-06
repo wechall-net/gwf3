@@ -24,8 +24,7 @@ final class Shadowcmd_redmond extends Shadowcmd
 		if ((count($args)===1) && ($args[0]==='i_am_sure'))
 		{
 			self::beamToRedmond($player);
-		}
-		else
+		} else
 		{
 			$player->msg('5298', array(self::BEAM_TARGET)); # Use "#redmond i_am_sure" to take some of your XP and beam you back to Redmond_Hotel.
 		}

@@ -144,8 +144,7 @@ final class GWF_CSRF
 				if (intval($d[0], 10) < (time() - 7200))
 				{
 					unset($tokens[$id]);
-				}
-				elseif ($id === $token)
+				} elseif ($id === $token)
 				{
 					$back = (string)$d[1];
 					unset($tokens[$id]);

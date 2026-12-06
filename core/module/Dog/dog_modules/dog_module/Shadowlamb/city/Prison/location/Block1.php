@@ -75,8 +75,7 @@ final class Prison_Block1 extends SR_Location
 		if (false === ($written = SR_PlayerVar::getVal($player, $key)))
 		{
 			$re = '';
-		}
-		else
+		} else
 		{
 			$re = 'RE';
 		}

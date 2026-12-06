@@ -25,8 +25,7 @@ final class Quest_Seattle_Johnson2 extends SR_Quest
 			$player->giveNuyen($this->nuyen);
 			$player->giveXP($this->xp);
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more', array($have, $need)));
 // 			$npc->reply(sprintf('You gave me %s of %s IDCards. Please bring me some more.', $have, $need));

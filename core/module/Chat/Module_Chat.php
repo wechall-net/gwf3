@@ -93,8 +93,7 @@ final class Module_Chat extends GWF_Module
 	{
 		if ($port === '') {
 			return $is_ssl ? 7000 : 6667;
-		}
-		else {
+		} else {
 			return intval($port);
 		}
 	}

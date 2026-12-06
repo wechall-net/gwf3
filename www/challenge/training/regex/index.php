@@ -29,14 +29,12 @@ if (false !== ($answer = Common::getPost('answer')))
 			echo GWF_HTML::message('WeChall', $chall->lang('msg_solved'), false);
 			$chall->onChallengeSolved(GWF_Session::getUserID());
 			$level = 1;
-		}
-		else {
+		} else {
 			echo GWF_HTML::message('WeChall', $chall->lang('msg_next_level'), false);
 		}
 
 		GWF_Session::set('WCC_T_REGEX', $level);
-	}
-	else
+	} else
 	{
 		echo GWF_HTML::error('WeChall', $chall->lang('err_wrong'), false);
 	}

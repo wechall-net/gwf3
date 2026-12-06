@@ -13,12 +13,10 @@ final class Forum_SubscribeBoard extends GWF_Method
 		if (false !== ($bid = Common::getGetInt('subscribe', false)))
 		{
 			return $this->onSubscribe($bid);
-		}
-		elseif (false !== ($bid = Common::getGetInt('unsubscribe', false)))
+		} elseif (false !== ($bid = Common::getGetInt('unsubscribe', false)))
 		{
 			return $this->onUnSubscribe($bid);
-		}
-		else
+		} else
 		{
 			return GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 		}

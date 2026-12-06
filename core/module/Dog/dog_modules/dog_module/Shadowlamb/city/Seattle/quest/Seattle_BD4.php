@@ -45,8 +45,7 @@ final class Quest_Seattle_BD4 extends SR_Quest
 
 			$player->message($this->lang('thx5'));
 // 			$player->message(sprintf('Your lockpicking skill has increased by 1.'));
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more', array($need-$have)));
 // 			$npc->reply(sprintf('Please bring me another %d Tenugui. I will reward you well.', $need-$have));

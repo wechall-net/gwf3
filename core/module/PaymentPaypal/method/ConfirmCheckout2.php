@@ -63,8 +63,7 @@ final class PaymentPaypal_ConfirmCheckout2 extends GWF_Method
 		$status = strtoupper($resArray['PAYMENTSTATUS']);
 		if ($status === 'COMPLETED') {
 			return $mp->onExecuteOrder($module2, $order);
-		}
-		else {
+		} else {
 			return $mp->onPendingOrder($module2, $order);
 		}
 	}

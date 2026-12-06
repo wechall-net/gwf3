@@ -32,8 +32,7 @@ final class Delaware_MCJohnson extends SR_TalkingNPC
 				{
 					return $this->rply('malois');
 // 					return $this->reply('This is all i know, and i shouldn\'t have told you that.');
-				}
-				else
+				} else
 				{
 					$this->rply('malois1');
 // 					$this->reply('Malois? Isn\'t that the guy who claimed to be a Renraku proband and went to prison?');

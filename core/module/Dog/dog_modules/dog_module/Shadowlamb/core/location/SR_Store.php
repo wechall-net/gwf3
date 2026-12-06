@@ -105,8 +105,7 @@ abstract class SR_Store extends SR_Location
 			if (Shadowfunc::dicePercent($avail))
 			{
 				$back[] = $data;
-			}
-			else
+			} else
 			{
 				$unique = true;
 			}
@@ -149,8 +148,7 @@ abstract class SR_Store extends SR_Location
 		{
 			$id = (int)$itemname;
 			return ($id < 1) || ($id > count($items)) ? false : $items[$id-1];
-		}
-		else
+		} else
 		{
 			return $player->getItemByNameB($itemname, $items);
 		}
@@ -264,8 +262,7 @@ abstract class SR_Store extends SR_Location
 				$bot->rply('5155', array($total_amount, $dummyitem->displayFullName($player), $this->displayName($player), $dprice));
 				# You attempt to purchase %s %s from %s for %s. Retype to confirm.
 				return false;
-			}
-			else
+			} else
 			{
 				$player->unsetTemp(self::CONFIRM_BUY_ID);
 			}
@@ -284,8 +281,7 @@ abstract class SR_Store extends SR_Location
 			$item = $this->getStoreItem($player, $args[0]);
 			$item->setAmount($total_amount);
 			$items = array($item);
-		}
-		else
+		} else
 		{
 			$items = array($dummyitem);
 			for ($i = 1; $i < $amt; $i++) # using $amt here in case the default amount !== 1
@@ -338,14 +334,12 @@ abstract class SR_Store extends SR_Location
 			{
 				$from = (int)$lims[0];
 				$to = $from;
-			}
-			else
+			} else
 			{
 				$from = (strlen($lims[0]) === 0) ? $min : (int)$lims[0];
 				$to = (strlen($lims[1]) === 0) ? $max : (int)$lims[1];
 			}
-		}
-		else
+		} else
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'sellall'));
 			return false;
@@ -574,23 +568,19 @@ abstract class SR_Store extends SR_Location
 		{
 			# Yay!
 			return $this->onStealSuccess($player, $itemname);
-		}
-		elseif ($difference < 1)
+		} elseif ($difference < 1)
 		{
 			# Nuts!
 			return $this->onStealNothing($player, $itemname);
-		}
-		elseif ($difference > $difficulty*2)
+		} elseif ($difference > $difficulty*2)
 		{
 			# Prison!
 			return $this->onStealPrisoned($player, $itemname);
-		}
-		elseif ($difference > $difficulty)
+		} elseif ($difference > $difficulty)
 		{
 			# Police!
 			return $this->onStealCombat($player, $itemname);
-		}
-		else
+		} else
 		{
 			# Oops im being watched! :)
 			return $this->onStealOops($player, $itemname);

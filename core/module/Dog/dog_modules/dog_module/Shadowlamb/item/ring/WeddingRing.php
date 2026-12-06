@@ -11,8 +11,7 @@ final class Item_WeddingRing extends SR_Ring
 		if (false === ($user = Dog::getUser()))
 		{
 			$username = '';
-		}
-		else
+		} else
 		{
 			$username = $user->getName();
 		}

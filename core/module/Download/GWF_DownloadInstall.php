@@ -44,8 +44,7 @@ final class GWF_DownloadInstall
 			if (false === GWF_HTAccess::protect($dir))
 			{
 				return GWF_HTML::err('ERR_WRITE_FILE', array( $dir.'/.htaccess'));
-			}
-			else
+			} else
 			{
 				return '';
 			}

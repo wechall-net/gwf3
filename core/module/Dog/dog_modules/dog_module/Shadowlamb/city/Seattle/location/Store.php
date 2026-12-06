@@ -36,8 +36,7 @@ final class Seattle_Store extends SR_Store
 		{
 			return $this->lang($player, 'enter2');
 // 			return 'You enter the Seattle Store. No employees are around. In front of a slot machine you see Malois.';
-		}
-		else
+		} else
 		{
 			return $this->lang($player, 'enter1');
 // 			return 'You enter the Seattle Store. No people or employees are around.';
@@ -50,8 +49,7 @@ final class Seattle_Store extends SR_Store
 		{
 // 			return parent::getHelpText($player)." Use #talk to talk to Malois.";
 			return parent::getHelpText($player).' '.$this->lang($player, 'help');
-		}
-		else
+		} else
 		{
 			return parent::getHelpText($player);
 		}

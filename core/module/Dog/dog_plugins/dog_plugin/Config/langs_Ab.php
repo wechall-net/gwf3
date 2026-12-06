@@ -18,8 +18,7 @@ $argc = count($argv);
 if ($argc === 0)
 {
 	$plugin->rply('show', array($server->displayName(), $server->displayLang()));
-}
-elseif ($argc === 1)
+} elseif ($argc === 1)
 {
 	if (!Dog_Init::isValidISO($argv[0]))
 	{
@@ -28,8 +27,7 @@ elseif ($argc === 1)
 	$old = $server->displayLang();
 	$server->saveVar('serv_lang', $argv[0]);
 	$plugin->rply('set', array($server->displayName(), $old, $server->displayLang()));
-}
-else
+} else
 {
 	$plugin->showHelp();
 }

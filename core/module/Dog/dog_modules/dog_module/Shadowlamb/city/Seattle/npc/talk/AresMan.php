@@ -22,8 +22,7 @@ final class Seattle_AresMan extends SR_TalkingNPC
 				{
 					return $this->rply('bm1');
 // 					$msg = "If someone asks, you did not get the permission from me, chummer. So you want one?";
-				}
-				else
+				} else
 				{
 // 					$msg = "Hmm yes, I know the guys in the blackmarket. If you like I can give you a life-long permission for $this->price Nuyen, {$b}yes{$b}?";
 					$player->setTemp($bm, 1);

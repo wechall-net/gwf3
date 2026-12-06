@@ -23,8 +23,7 @@ final class Redmond_Barkeeper extends SR_TalkingNPC
 				{
 					$this->rply('yes1');
 // 					$this->reply('Yes, what?');
-				}
-				else
+				} else
 				{
 					$this->rply('yes2');
 // 					$this->reply('Thanks, chummer. I am waiting for your delivery.');
@@ -38,8 +37,7 @@ final class Redmond_Barkeeper extends SR_TalkingNPC
 				{
 					$this->rply('no1');
 // 					$this->reply('No...what?');
-				}
-				else
+				} else
 				{
 					$this->rply('no2');
 // 					$this->reply('Ok, then not. I would pay you well');
@@ -51,18 +49,15 @@ final class Redmond_Barkeeper extends SR_TalkingNPC
 				if ($has === true)
 				{
 					$quest->checkQuest($this, $player);
-				}
-				elseif ($done === true)
+				} elseif ($done === true)
 				{
 					$this->rply('run1');
 // 					$this->reply('I don`t have another job, but you could ask Mr.Johnson over there.');
-				}
-				elseif ($t === true)
+				} elseif ($t === true)
 				{
 					$this->rply('run2');
 // 					$this->reply('What do you say, chummer? Could you accomplish this quest for me?');
-				}
-				else
+				} else
 				{
 					$this->rply('run10');
 					$this->rply('run11');
@@ -83,8 +78,7 @@ final class Redmond_Barkeeper extends SR_TalkingNPC
 				if ($has)
 				{
 					$quest->checkQuest($this, $player);
-				}
-				else
+				} else
 				{
 					$this->rply('hello');
 // 					$this->reply('Hello my friend. How may I serve you?');

@@ -30,14 +30,12 @@ if (false !== ($user = GWF_Session::getUser()))
 
 		require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
 		echo formSolutionbox($chall);
-	}
-	else
+	} else
 	{
 		$score = $user->getLevel();
 		echo GWF_HTML::error($title, $chall->lang('err_score', array($score, $score_needed)));
 	}
-}
-else
+} else
 {
 	echo GWF_HTML::error($title, $chall->lang('err_login'));
 }

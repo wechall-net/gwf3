@@ -21,8 +21,7 @@ abstract class SR_RealNPCBase extends SR_TalkingNPC
 		if (Shadowlang::hasLangRealNPC($this, $key))
 		{
 			$message = Shadowlang::langNPC($this, $this->getChatPartner(), $key, $args);
-		}
-		else
+		} else
 		{
 			$message = $key;
 		}

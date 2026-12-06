@@ -69,8 +69,7 @@ abstract class SR_SearchRoom extends SR_Tower
 			$player->msg('5185', array($this->getName()));
 // 			$player->message(sprintf('You search the %s...', $this->getName()));
 			$player->giveItems($loot, 'searching '.$this->getName());
-		}
-		else
+		} else
 		{
 			$player->msg('5186', array($this->getName()));
 // 			$player->message(sprintf('You search the %s... But find nothing.', $this->getName()));
@@ -214,8 +213,7 @@ abstract class SR_SearchRoom extends SR_Tower
 			$this->onSetLockPlayer($member, 1);
 			$this->onCrackedLock($player, $member);
 			return true;
-		}
-		else
+		} else
 		{
 			$this->onSetLockPlayer($member, 0);
 			return false;

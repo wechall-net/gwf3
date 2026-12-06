@@ -32,8 +32,7 @@ final class Usergroups_Search extends GWF_Method
 			$users = array();
 			$page = 1;
 			$nPages = 0;
-		}
-		else
+		} else
 		{
 			$eterm = GDO::escape($term);
 			$deleted = GWF_User::DELETED;

@@ -27,13 +27,11 @@ final class Seattle_DElve extends SR_TalkingNPC
 // 					$msg = 'We urgently need to enter the Renraku building, but we have no ID cards. Could you organize 3 of them for me?';
 					$player->setTemp($key, 1);
 					return $this->rply('ren1');
-				}
-				elseif ($quest->isDone($player))
+				} elseif ($quest->isDone($player))
 				{
 					return $this->rply('thx');
 // 					$msg = 'Thank you again for you help!';
-				}
-				else
+				} else
 				{
 					return $this->rply('ren2');
 // 					$msg = 'Please hurry and bring me the cards. I really need them quick.';
@@ -47,8 +45,7 @@ final class Seattle_DElve extends SR_TalkingNPC
 // 					$msg = "You are a runner? ... Thank god, I could need one, as I have some problems involving {$b}Renraku{$b}.";
 					$player->giveKnowledge('words', 'Renraku');
 					return true;
-				}
-				else
+				} else
 				{
 					return $this->rply('hello2');
 // 					$msg = 'Hello chummer.';
@@ -62,8 +59,7 @@ final class Seattle_DElve extends SR_TalkingNPC
 					$player->unsetTemp($key);
 					return $this->rply('accept');
 // 					$msg = 'Great. I hope it won\'t take you too long.';
-				}
-				else
+				} else
 				{
 					return $this->rply('your_name');
 // 					$msg = 'What is your name?';
@@ -76,8 +72,7 @@ final class Seattle_DElve extends SR_TalkingNPC
 					$player->unsetTemp($key);
 					return $this->rply('no1');
 // 					$msg = 'Maybe you decide otherwise later. I will be here most time of the day.';
-				}
-				else
+				} else
 				{
 					return $this->rply('no2');
 // 					$msg = 'Laters, chummer.';

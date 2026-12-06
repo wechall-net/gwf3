@@ -207,8 +207,7 @@ class Shadowcmd
 				# Special
 	// 			$commands = array_merge($commands, self::shortcutArray($location->getCommands($player)));
 				$commands = array_merge($commands, $location->getCommands($player));
-			}
-			elseif (false !== ($location = $party->getLocationClass('outside')))
+			} elseif (false !== ($location = $party->getLocationClass('outside')))
 			{
 				if ($location->isHijackable())
 				{
@@ -389,8 +388,7 @@ class Shadowcmd
 				$party->ntice('1080', array($member->getName()));
 				return false;
 // 				$back .= sprintf(', %s is dead', $member->getName());
-			}
-			elseif ($member->isOverloadedFull())
+			} elseif ($member->isOverloadedFull())
 			{
 				$party->ntice('1081', array($member->getName()));
 				return false;
@@ -550,13 +548,11 @@ class Shadowcmd
 				$player->msg('0000');
 // 				self::rply($player, '0000');
 // 				Shadowrun4::removePlayer($player);
-			}
-			elseif ($player->isOptionEnabled(SR_Player::DEAD))
+			} elseif ($player->isOptionEnabled(SR_Player::DEAD))
 			{
 				$player->msg('5256', array(self::translate('running_mode'), self::shortcut('running_mode'), self::translate('reset')));
 #				self::rply($player, '5256', array(self::translate('running_mode'), self::shortcut('running_mode'), self::translate('reset'))); # You played #running_mode and got killed by an NPC or other #rm player. You are dead. Use #reset to start over.
-			}
-			else
+			} else
 			{
 				$player->msg('1174');
 #				self::rply($player, '1174');

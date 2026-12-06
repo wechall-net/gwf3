@@ -22,8 +22,7 @@ $showlist = false;
 if ($argc === 0)
 {
 	$showlist = true;
-}
-elseif ($argc <= 2)
+} elseif ($argc <= 2)
 {
 	if (Common::isNumeric($argv[0]))
 	{
@@ -32,18 +31,15 @@ elseif ($argc <= 2)
 		if (isset($cocktails[$coknum]))
 		{
 			$plugin->rplyAction('cock', array($target, $cocktails[$coknum]));
-		}
-		else
+		} else
 		{
 			$showlist = true;
 		}
-	}
-	else
+	} else
 	{
 		$plugin->showHelp();
 	}
-}
-else
+} else
 {
 	$plugin->showHelp();
 }

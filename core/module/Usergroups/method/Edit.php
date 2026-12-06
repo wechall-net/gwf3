@@ -337,8 +337,7 @@ final class Usergroups_Edit extends GWF_Method
 		{
 			$link_yes = sprintf('[url=%s]%s[/url]', $href_join, $href_join);
 			$link_no = sprintf('[url=%s]%s[/url]', $href_deny, $href_deny);
-		}
-		else
+		} else
 		{
 			$link_yes = GWF_HTML::anchor($href_join, $href_join);
 			$link_no = GWF_HTML::anchor($href_deny, $href_deny);

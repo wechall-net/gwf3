@@ -36,14 +36,10 @@ if ($wantbit > $dogbit)
 if ($dogbit < Dog_IRCPriv::charsToBits('h'))
 {
 	$plugin->rply('no_privs');
-}
-
-elseif ($bit > $dogbit)
+} elseif ($bit > $dogbit)
 {
 	$plugin->rply('yours_better');
-}
-
-elseif ($dogbit > $bit)
+} elseif ($dogbit > $bit)
 {
 	$server->getConnection()->sendRAW(sprintf('MODE %s +%s %s', $channel->getName(), Dog_IRCPriv::bitToBestNamedSymbol($wantbit), $user->getName()));
 }

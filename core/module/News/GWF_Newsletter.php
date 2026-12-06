@@ -54,8 +54,7 @@ final class GWF_Newsletter extends GDO
 	{
 		if (false === ($user = $this->getUser())) {
 			return $this->getEMail();
-		}
-		else {
+		} else {
 			return $user->getVar('user_name');
 		}
 	}
@@ -190,16 +189,14 @@ final class GWF_Newsletter extends GDO
 	{
 		if (false === ($user = GWF_Session::getUser())) {
 			$email = Common::getPost('email', '');
-		}
-		else {
+		} else {
 			$email = $user->getValidMail();
 		}
 
 		$newsletter = new self(false);
 		if (false === ($nl = $newsletter->getRow($email))) {
 			$type = Common::getPost('type');
-		}
-		else {
+		} else {
 			$type = $nl->getEmailType();
 		}
 

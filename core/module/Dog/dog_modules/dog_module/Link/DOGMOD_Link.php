@@ -43,8 +43,7 @@ final class DOGMOD_Link extends Dog_Module
 		if (false !== Dog::getChannel())
 		{
 			return $this->collectorEnabledArray(array($user, $chan, $serv, $glob));
-		}
-		else
+		} else
 		{
 			return $this->collectorEnabledArray(array($user, $serv, $glob));
 		}
@@ -202,8 +201,7 @@ final class DOGMOD_Link extends Dog_Module
 			if (false === ($link = $this->getRandomLink()))
 			{
 				return Dog::rply('err_no_results');
-			}
-			else
+			} else
 			{
 				return $this->displayLinkObject($link);
 			}
@@ -232,8 +230,7 @@ final class DOGMOD_Link extends Dog_Module
 		{
 			$more = $count-self::MAX_COUNT;
 			$ids = array_slice($ids, 0, self::MAX_COUNT);
-		}
-		else {
+		} else {
 			$more = 0;
 		}
 
@@ -246,8 +243,7 @@ final class DOGMOD_Link extends Dog_Module
 		if (false === ($link = Dog_Link::getByID($link_id)))
 		{
 			$this->rply('err_link_id', array(intval($link_id)));
-		}
-		else
+		} else
 		{
 			$this->displayLinkObject($link);
 		}
@@ -274,20 +270,16 @@ final class DOGMOD_Link extends Dog_Module
 		{
 			$a = $by > 0 ? '++' : '--';
 			$this->showHelp('link'.$a);
-		}
-		elseif (false === ($link = Dog_Link::getByID($message)))
+		} elseif (false === ($link = Dog_Link::getByID($message)))
 		{
 			$this->rply('err_link_id', array(intval($message)));
-		}
-		elseif (!$link->increase('link_rating', $by))
+		} elseif (!$link->increase('link_rating', $by))
 		{
 			Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
-		}
-		elseif (!GWF_Counter::increaseCount('dog_linkvotes', 1))
+		} elseif (!GWF_Counter::increaseCount('dog_linkvotes', 1))
 		{
 			Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
-		}
-		else
+		} else
 		{
 			$this->rply('voted');
 		}
@@ -298,16 +290,13 @@ final class DOGMOD_Link extends Dog_Module
 		if ('' === ($message = $this->msgarg()))
 		{
 			$this->showHelp('-link');
-		}
-		elseif (false === ($link = Dog_Link::getByID($message)))
+		} elseif (false === ($link = Dog_Link::getByID($message)))
 		{
 			$this->rply('err_link_id', array(intval($message)));
-		}
-		elseif (!$link->delete())
+		} elseif (!$link->delete())
 		{
 			Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
-		}
-		else
+		} else
 		{
 			$this->rply('deleted', array($link->getID()));
 		}

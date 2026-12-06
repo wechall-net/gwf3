@@ -19,8 +19,7 @@ $uname = Dog::getUser()->getName();
 if ($plugin->hasKey($uname))
 {
 	$plugin->rply($uname);
-}
-else
+} else
 {
 	$plugin->rply('young');
 }

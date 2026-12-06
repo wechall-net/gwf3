@@ -64,8 +64,7 @@ final class GWF_CachedCounter extends GDO
 		if (!isset(self::$CACHE[$key]))
 		{
 			self::$CACHE[$key] = $by;
-		}
-		else
+		} else
 		{
 			self::$CACHE[$key] += $by;
 		}

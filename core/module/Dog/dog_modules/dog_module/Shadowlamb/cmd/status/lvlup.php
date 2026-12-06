@@ -64,8 +64,7 @@ final class Shadowcmd_lvlup extends Shadowcmd
 					{
 						$n = '*';
 						$k = '';
-					}
-					else
+					} else
 					{
 						$n = ($base + 1) * 2;
 						if($n <= $have)
@@ -74,8 +73,7 @@ final class Shadowcmd_lvlup extends Shadowcmd
 							$could = 1;
 // 							$n = $b.$n.'K'.$b;
 // 							$name = $b.$name.$b;
-						}
-						else
+						} else
 						{
 // 							$n = $n.'K';
 						}
@@ -111,29 +109,22 @@ final class Shadowcmd_lvlup extends Shadowcmd
 			$level = $player->getBase($f);
 // 			$cost = self::KARMA_COST_SKILL;
 			$max = $runner ? self::MAX_VAL_SKILL_RUNNER : self::MAX_VAL_SKILL;
-		}
-
-		elseif (in_array($f, SR_Player::$ATTRIBUTE))
+		} elseif (in_array($f, SR_Player::$ATTRIBUTE))
 		{
 			$level = $player->getBase($f);
 // 			$cost = self::KARMA_COST_ATTRIBUTE;
 			$max = $runner ? self::MAX_VAL_ATTRIBUTE_RUNNER : self::MAX_VAL_ATTRIBUTE;
-		}
-
-		elseif (in_array($f, SR_Player::$KNOWLEDGE))
+		} elseif (in_array($f, SR_Player::$KNOWLEDGE))
 		{
 			$level = $player->getBase($f);
 // 			$cost = self::KARMA_COST_KNOWLEDGE;
 			$max = $runner ? self::MAX_VAL_KNOWLEDGE_RUNNER : self::MAX_VAL_KNOWLEDGE;
-		}
-		elseif (false !== ($spell = SR_Spell::getSpell($f))) {
+		} elseif (false !== ($spell = SR_Spell::getSpell($f))) {
 			$level = $spell->getBaseLevel($player);
 // 			$cost = self::KARMA_COST_SPELL;
 			$is_spell = true;
 			$max = $runner ? self::MAX_VAL_SPELL_RUNNER : self::MAX_VAL_SPELL;
-		}
-
-		else
+		} else
 		{
 			$player->msg('1024');
 // 			$bot->reply('You can only levelup attributes, skills, knowledge and spells.');
@@ -170,8 +161,7 @@ final class Shadowcmd_lvlup extends Shadowcmd
 		if ($is_spell === true)
 		{
 			$player->levelupSpell($f, 1);
-		}
-		else
+		} else
 		{
 			$player->levelupField($f, 1);
 // 			$player->alterField($f, 1);
@@ -219,23 +209,15 @@ final class Shadowcmd_lvlup extends Shadowcmd
 		if (in_array($field, SR_Player::$SKILL))
 		{
 			return $runner ? self::MAX_VAL_SKILL_RUNNER : self::MAX_VAL_SKILL;
-		}
-
-		elseif (in_array($field, SR_Player::$ATTRIBUTE))
+		} elseif (in_array($field, SR_Player::$ATTRIBUTE))
 		{
 			return $runner ? self::MAX_VAL_ATTRIBUTE_RUNNER : self::MAX_VAL_ATTRIBUTE;
-		}
-
-		elseif (in_array($field, SR_Player::$KNOWLEDGE))
+		} elseif (in_array($field, SR_Player::$KNOWLEDGE))
 		{
 			return $runner ? self::MAX_VAL_KNOWLEDGE_RUNNER : self::MAX_VAL_KNOWLEDGE;
-		}
-
-		elseif (false !== ($spell = SR_Spell::getSpell($field))) {
+		} elseif (false !== ($spell = SR_Spell::getSpell($field))) {
 			return $runner ? self::MAX_VAL_SPELL_RUNNER : self::MAX_VAL_SPELL;
-		}
-
-		else
+		} else
 		{
 			return false;
 		}

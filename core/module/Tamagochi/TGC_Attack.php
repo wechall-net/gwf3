@@ -91,11 +91,9 @@ final class TGC_Attack
 		$am = $a->getVar('p_active_mode'); $dm = $d->getVar('p_active_mode');
 		if ($am == $dm) {
 			return 1.00;
-		}
-		elseif ($am == 'attacker') {
+		} elseif ($am == 'attacker') {
 			return 1.05;
-		}
-		else {
+		} else {
 			return 0.95;
 		}
 	}

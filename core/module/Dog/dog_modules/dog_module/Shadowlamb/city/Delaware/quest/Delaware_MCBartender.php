@@ -38,8 +38,7 @@ final class Quest_Delaware_MCBartender extends SR_Quest
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply('Thank you chummer.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply($this->lang('more', array((self::NEED_SPARK-$data['S']), (self::NEED_ALCO-$data['A']))));
 // 			return $npc->reply(sprintf("I still need %d SparklingWine and %d Alcopops", (self::NEED_SPARK-$data['S']), (self::NEED_ALCO-$data['A'])));

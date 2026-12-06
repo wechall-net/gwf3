@@ -29,15 +29,13 @@ if ($argc === 1)
 	if (false === ($user = Dog::getOrLoadUserByArg($argv[0])))
 	{
 		Dog::rply('err_user');
-	}
-	else
+	} else
 	{
 		Dog_PrivServer::flushPermcache($serv, $user);
 		$privstr = Dog_PrivServer::displayPrivs($serv, $user);
 		$plugin->rply('show', array($user->displayName(), $privstr, $serv->displayName()));
 	}
-}
-elseif ($argc === 2)
+} elseif ($argc === 2)
 {
 	$sign = $argv[1][0];
 	$privs = Dog_IRCPriv::filterPrivsToEdit($argv[1]);
@@ -46,12 +44,10 @@ elseif ($argc === 2)
 	if (false === ($user = Dog::getOrLoadUserByArg($argv[0])))
 	{
 		Dog::rply('err_user');
-	}
-	elseif (!$user->isRegistered())
+	} elseif (!$user->isRegistered())
 	{
 		$plugin->rply('not_regged', array($user->displayName()));
-	}
-	elseif (($sign === '+') && (strlen($privs) >= 1))
+	} elseif (($sign === '+') && (strlen($privs) >= 1))
 	{
 		$u = Dog::getUser();
 		$have = Dog_PrivServer::getPermbits($serv, $u);
@@ -61,15 +57,13 @@ elseif ($argc === 2)
 		if ($wigh > $high)
 		{
 			$plugin->rply('no', array(Dog_IRCPriv::displayBits($wigh, ''), $user->displayName()));
-		}
-		else
+		} else
 		{
 			$now = Dog_PrivServer::getPermbits($serv, $user) | $want;
 			Dog_PrivServer::setPermbits($serv, $user, $now);
 			$plugin->rply('set', array($user->displayName(), $serv->displayName(), Dog_IRCPriv::displayBits($now)));
 		}
-	}
-	elseif (($sign === '-') && (strlen($privs) >= 1))
+	} elseif (($sign === '-') && (strlen($privs) >= 1))
 	{
 		$u = Dog::getUser();
 		$have = Dog_PrivServer::getPermbits($serv, $u);
@@ -79,20 +73,17 @@ elseif ($argc === 2)
 		if ($wigh > $high)
 		{
 			$plugin->rply('no2', array(Dog_IRCPriv::displayBits($wigh, ''), $user->displayName()));
-		}
-		else
+		} else
 		{
 			$now = Dog_PrivServer::getPermbits($serv, $user) & (~$want);
 			Dog_PrivServer::setPermbits($serv, $user, $now);
 			$plugin->rply('set', array($user->displayName(), $serv->displayName(), Dog_IRCPriv::displayBits($now)));
 		}
-	}
-	else
+	} else
 	{
 		$plugin->showHelp();
 	}
-}
-else
+} else
 {
 	$plugin->showHelp();
 }

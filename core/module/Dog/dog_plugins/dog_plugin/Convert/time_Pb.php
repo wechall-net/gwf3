@@ -15,26 +15,19 @@ if ($message === '')
 	$timezone = date('T');
 	$gdo_date = GWF_Time::getDate(GWF_Date::LEN_SECOND);
 	$plugin->rply('bot', array(GWF_Time::displayDate($gdo_date), $timezone, time()));
-}
-
-elseif (preg_match('/^[a-z]{2}$/i', $message))
+} elseif (preg_match('/^[a-z]{2}$/i', $message))
 {
 	$plugin->rply('err_tz_stub');
-}
-
-elseif (preg_match('/^[0-9]{2,21}$/', $message))
+} elseif (preg_match('/^[0-9]{2,21}$/', $message))
 {
 	if (!GWF_Time::isValidDate($message, false, strlen($message), 100000))
 	{
 		$plugin->rply('err_date');
-	}
-	else
+	} else
 	{
 		$plugin->rply('out', array(GWF_Time::displayDate($message), GWF_Time::getTimestamp($message)));
 	}
-}
-
-else
+} else
 {
 	$plugin->showHelp();
 }

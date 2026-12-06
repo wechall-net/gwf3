@@ -115,8 +115,7 @@ final class Module_Download extends GWF_Module
 				return $this->error('err_guest');
 			}
 			return false;
-		}
-		else
+		} else
 		{
 			$user instanceof GWF_User;
 
@@ -144,8 +143,7 @@ final class Module_Download extends GWF_Module
 			# Group
 			$gid = $download->getVar('dl_gid');
 			if (false === ($group = GWF_Group::getByID($gid))) {
-			}
-			elseif ($gid > 0 && (!$user->isInGroupID($download->getVar('dl_gid')))) {
+			} elseif ($gid > 0 && (!$user->isInGroupID($download->getVar('dl_gid')))) {
 				return $this->error('err_group', $group->display('group_name'));
 			}
 
@@ -160,15 +158,13 @@ final class Module_Download extends GWF_Module
 		if ($user === false)
 		{
 			return $level <= 0 ? $this->cfgAnonUp() : false;
-		}
-		else
+		} else
 		{
 			$user instanceof GWF_User;
 			if ($user->isAdmin())
 			{
 				return true;
-			}
-			else
+			} else
 			{
 				if ($user->getLevel() < $level)
 				{

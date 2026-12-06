@@ -48,8 +48,7 @@ final class Shadowcmd_clan extends Shadowcmd
 			$player->msg('1017');
 // 			$bot->reply('This player is unknown or not in memory.');
 			return false;
-		}
-		elseif ($target === -1)
+		} elseif ($target === -1)
 		{
 			$player->msg('1018');
 // 			$bot->reply('This playername is ambigous.');

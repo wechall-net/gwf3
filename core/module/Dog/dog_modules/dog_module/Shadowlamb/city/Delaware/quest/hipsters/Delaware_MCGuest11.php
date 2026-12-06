@@ -22,8 +22,7 @@ final class Quest_Delaware_MCGuest11 extends SR_Quest
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply('Hell yeah!');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply($this->lang('more', array($need-$have)));
 // 			return $npc->reply(sprintf("Please kill %d more %s.", $need-$have, self::EMO_TYPE));

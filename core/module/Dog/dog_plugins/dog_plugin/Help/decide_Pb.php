@@ -14,8 +14,7 @@ $plg = $plugin->getName();
 if (NULL !== ($last = Dog_Conf_Plug_User::getConf($plg, Dog::getUID(), 'last', NULL)))
 {
 	$last = unserialize($last);
-}
-else
+} else
 {
 	$last = array();
 }

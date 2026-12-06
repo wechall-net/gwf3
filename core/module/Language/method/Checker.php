@@ -83,8 +83,7 @@ final class Language_Checker extends GWF_Method
 		if ($this->errors['en'] > 0 || $this->warnings['en'] > 0 || $this->missing['en'] > 0)
 		{
 			$message .= $this->message('th_summary', array('English'), 'err_probsum', array($this->errors['en'], $this->warnings['en'], $this->missing['en']), false);
-		}
-		else
+		} else
 		{
 			$message .= $this->message('th_summary', array('English'), 'msg_no_errors', NULL, false); # FIXME: If GWF_DEFAULT_LANGUAGE is added, change this to use the default lang
 		}
@@ -92,8 +91,7 @@ final class Language_Checker extends GWF_Method
 		if ($this->errors['tr'] > 0 || $this->warnings['tr'] > 0 || $this->missing['tr'] > 0)
 		{
 			$message .= $this->message('th_summary',  array($this->lang->getVar('lang_name')), 'err_probsum', array($this->errors['tr'], $this->warnings['tr'], $this->missing['tr']), false);
-		}
-		else
+		} else
 		{
 			$message .= $this->message('th_summary',  array($this->lang->getVar('lang_name')), 'msg_no_errors', NULL, false);
 		}
@@ -160,8 +158,7 @@ final class Language_Checker extends GWF_Method
 					continue;
 				}
 				$this->onCheckRecursive($fullpath);
-			}
-			elseif (Common::endsWith($entry, '_en.php')) # FIXME: replace en by GWF_DEFAULT_LANGUAGE?
+			} elseif (Common::endsWith($entry, '_en.php')) # FIXME: replace en by GWF_DEFAULT_LANGUAGE?
 			{
 				$this->onCheckFile($fullisopath);
 			}

@@ -31,8 +31,7 @@ final class PageBuilder_Add extends GWF_Method
 			if (false === $this->module->cfgLockedPosting())
 			{
 				return GWF_HTML::err('ERR_NO_PERMISSION');
-			}
-			else
+			} else
 			{
 				$this->locked_mode = true;
 			}
@@ -41,12 +40,10 @@ final class PageBuilder_Add extends GWF_Method
 		if (isset($_POST['preview']))
 		{
 			return $this->onPreview().$this->templateAdd();
-		}
-		elseif (isset($_POST['add']))
+		} elseif (isset($_POST['add']))
 		{
 			return $this->onAdd();
-		}
-		elseif (isset($_POST['upload']))
+		} elseif (isset($_POST['upload']))
 		{
 			require_once GWF_CORE_PATH.'module/PageBuilder/PB_Uploader.php';
 			return PB_Uploader::onUpload($this->module).$this->templateAdd();
@@ -232,8 +229,7 @@ final class PageBuilder_Add extends GWF_Method
 		if ($this->locked_mode)
 		{
 			$this->module->sendModMails($page);
-		}
-		else
+		} else
 		{
 			GWF_PageHistory::push($page);
 		}

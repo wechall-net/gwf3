@@ -45,8 +45,7 @@ final class GWF_PMOptions extends GDO
 		{
 			if (false === ($user = GWF_Session::getUser())) {
 				$row = false;
-			}
-			else {
+			} else {
 				$row = self::getPMOptions($user);
 			}
 		}

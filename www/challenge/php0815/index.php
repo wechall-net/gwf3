@@ -13,8 +13,7 @@ if (Common::getPost('cmd') === 'Fix It')
 {
 	if (php0815Check(Common::getPost('answer'), $chall)) {
 		php0815Solved($chall);
-	}
-	else {
+	} else {
 		htmlDisplayError('Wrong :(');
 	}
 }

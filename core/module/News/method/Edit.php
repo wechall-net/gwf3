@@ -315,16 +315,14 @@ final class News_Edit extends GWF_Method
 				{
 					$thread->setVisible($visible);
 				}
-			}
-			else
+			} else
 			{
 				if ($thread === false)
 				{
 					if (false === ($thread = GWF_ForumThread::newThread($poster, $title, $message, $options, $bid, $gid))) {
 						return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 					}
-				}
-				else
+				} else
 				{
 					if (false === ($post = $thread->getFirstPost(true))) {
 						return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));

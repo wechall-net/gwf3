@@ -26,8 +26,7 @@ final class Quest_Delaware_Exams3 extends SR_Quest
 			$npc->reply($this->lang('thx2'));
 // 			$npc->reply("Tell you what. If you can bring me some more stuff I am gonna teach you a magic spell afterwards! :)");
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more', array($need-$have)));
 // 			$npc->reply(sprintf('I still need %d ElvenStaff for my experiments.', $need-$have));

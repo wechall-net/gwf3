@@ -28,8 +28,7 @@ final class Shadowcmd_givekw extends Shadowcmd_givekp
 			}
 			$word = $args[1];
 			$targets = array($target);
-		}
-		else
+		} else
 		{
 			$word = $args[0];
 			$targets = $player->getParty()->getMembers();

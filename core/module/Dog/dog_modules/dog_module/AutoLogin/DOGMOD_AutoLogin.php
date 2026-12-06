@@ -118,8 +118,7 @@ final class DOGMOD_AutoLogin extends Dog_Module
 			if (in_array($server->getID(), $this->status, true))
 			{
 				$this->sendNickservStatus($server, $username);
-			}
-			else
+			} else
 			{
 				$server->getConnection()->sendRAW("WHOIS $username");
 			}

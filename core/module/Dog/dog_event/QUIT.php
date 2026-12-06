@@ -2,8 +2,7 @@
 if (false !== ($user = Dog::setupUser()))
 {
 	Dog::getServer()->removeUser($user);
-}
-else
+} else
 {
 	Dog_Log::error('Cannot get use from quit');
 	Dog_Log::error(Dog::getMessage());

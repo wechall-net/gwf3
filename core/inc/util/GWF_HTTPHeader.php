@@ -137,8 +137,7 @@ final class GWF_HTTPHeader
 			{
 				# section 4.2 of RFC 2616
 				$_HEADER[$key] = implode(',', array($_HEADER[$key], $val));
-			}
-			else
+			} else
 			{
 				$_HEADER[$key] = $val;
 			}

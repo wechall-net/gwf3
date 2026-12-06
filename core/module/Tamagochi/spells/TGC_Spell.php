@@ -58,14 +58,12 @@ abstract class TGC_Spell
 			if ($spell->valid())
 			{
 				return $spell;
-			}
-			else
+			} else
 			{
 				$player->sendError('ERR_UNKNOWN_SPELL');
 				return false;
 			}
-		}
-		else
+		} else
 		{
 			$player->sendError('ERR_UNKNOWN_SPELL');
 			return false;
@@ -175,19 +173,16 @@ abstract class TGC_Spell
 			if (!$this->canTargetSelf())
 			{
 				$this->player->sendError('ERR_'.$this->type.'_SELF');
-			}
-			else
+			} else
 			{
 				$this->doCast();
 			}
-		}
-		else
+		} else
 		{
 			if (!$this->canTargetOther())
 			{
 				$this->player->sendError('ERR_'.$this->type.'_OTHER');
-			}
-			else
+			} else
 			{
 				$this->doCast();
 			}
@@ -200,8 +195,7 @@ abstract class TGC_Spell
 		{
 			$this->giveXP(0.25);
 			$this->player->sendError('ERR_'.$this->type.'_FAILED');
-		}
-		else
+		} else
 		{
 			$this->giveXP(1.00);
 			$this->beforeCast();
@@ -222,8 +216,7 @@ abstract class TGC_Spell
 		if ($this->player === $this->target)
 		{
 			$this->ownCast($this->getCodename(), self::$m->lang('spell_nothing_own', array($this->getCodename())));
-		}
-		else
+		} else
 		{
 			$this->playerCast($this->getCodename(), self::$m->lang('spell_nothing_me', array($this->getCodename())));
 			$this->targetCast($this->getCodename(), self::$m->lang('spell_nothing_other', array($this->getCodename())));
@@ -235,8 +228,7 @@ abstract class TGC_Spell
 		if ($this->player === $this->target)
 		{
 			$this->ownCast($this->getCodename(), $this->ownMessage(), $this->getCode(), $json);
-		}
-		else
+		} else
 		{
 			$this->playerCast($this->getCodename(), $this->meMessage(), '', $json);
 			$this->targetCast($this->getCodename(), $this->otherMessage(), $this->getCode(), $json);

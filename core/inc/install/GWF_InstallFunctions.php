@@ -46,8 +46,7 @@ final class GWF_InstallFunctions
 				#error
 				$ret .= '<b class="gwfinstallno">FAILED!<br/>'.PHP_EOL;
 				$success = false;
-			}
-			else {
+			} else {
 				#success
 				$ret .= '<b class="gwfinstallyes">OK</b><br/>'.PHP_EOL;
 			}
@@ -459,8 +458,7 @@ final class GWF_InstallFunctions
 			}
 
 			$output .= GWF_InstallWizard::wizard_message('msg_copy', array($copied));
-		}
-		else
+		} else
 		{
 			$output .= GWF_InstallWizard::wizard_message('msg_copy_untouched', array($copied));
 		}

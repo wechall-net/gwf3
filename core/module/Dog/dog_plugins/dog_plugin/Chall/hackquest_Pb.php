@@ -10,9 +10,7 @@ $plugin = Dog::getPlugin();
 if ($plugin->argc() !== 0)
 {
 	$plugin->showHelp();
-}
-
-else
+} else
 {
 	$plugin->rply('info');
 }

@@ -30,30 +30,25 @@ if (false !== ($chan = Dog::getChannel()))
 		if ($chan->isOptionEnabled(Dog_Channel::LOGGING_ON))
 		{
 			$plugin->rply('chan_on');
-		}
-		elseif ($chan->isOptionEnabled(Dog_Channel::LOGGING_OFF))
+		} elseif ($chan->isOptionEnabled(Dog_Channel::LOGGING_OFF))
 		{
 			$plugin->rply('chan_off');
-		}
-		else
+		} else
 		{
 			$plugin->rply('chan_default');
 		}
-	}
-	else
+	} else
 	{
 		$chan->saveOption(Dog_Channel::LOGBITS, false);
 		if ($argv[0] === 'on')
 		{
 			$chan->saveOption(Dog_Channel::LOGGING_ON, true);
-		}
-		elseif ($argv[0] === 'off')
+		} elseif ($argv[0] === 'off')
 		{
 			$chan->saveOption(Dog_Channel::LOGGING_OFF, true);
 		}
 	}
-}
-else
+} else
 {
 	if ($argc === 1)
 	{
@@ -61,8 +56,7 @@ else
 		if ($argv[0] === 'on')
 		{
 			$serv->saveOption(Dog_Server::LOGGING_ON, true);
-		}
-		elseif ($argv[0] === 'off')
+		} elseif ($argv[0] === 'off')
 		{
 			$serv->saveOption(Dog_Server::LOGGING_OFF, true);
 		}
@@ -74,12 +68,10 @@ if ($argc === 0)
 	if ($serv->isOptionEnabled(Dog_Server::LOGGING_ON))
 	{
 		$plugin->rply('serv_on');
-	}
-	elseif ($serv->isOptionEnabled(Dog_Server::LOGGING_OFF))
+	} elseif ($serv->isOptionEnabled(Dog_Server::LOGGING_OFF))
 	{
 		$plugin->rply('serv_off');
-	}
-	else
+	} else
 	{
 		$plugin->rply('serv_default');
 	}

@@ -71,8 +71,7 @@ abstract class SR_Spell
 		if ($this->isOffensive())
 		{
 			$target = Shadowfunc::getOffensiveTarget($player, $args[0]);
-		}
-		else
+		} else
 		{
 			$target = Shadowfunc::getFriendlyTarget($player, $args[0]);
 		}
@@ -103,22 +102,19 @@ abstract class SR_Spell
 				{
 					$back .= sprintf(', %s level %s', $require, $level);
 				}
-			}
-			elseif (in_array($require, SR_Player::$ATTRIBUTE))
+			} elseif (in_array($require, SR_Player::$ATTRIBUTE))
 			{
 				if ($player->getBase($require) < $level)
 				{
 					$back .= sprintf(', %s level %s', $require, $level);
 				}
-			}
-			elseif (in_array($require, SR_Player::$SKILL))
+			} elseif (in_array($require, SR_Player::$SKILL))
 			{
 				if ($player->getBase($require) < $level)
 				{
 					$back .= sprintf(', %s level %s', $require, $level);
 				}
-			}
-			else
+			} else
 			{
 				Dog_Log::error(sprintf('Unknown requirement for Spell "%s": %s.', $this->getName(), $require));
 			}
@@ -145,14 +141,12 @@ abstract class SR_Spell
 		{
 			if ($this->mode === self::MODE_BREW)
 			{
-			}
-			elseif (!$player->isFighting())
+			} elseif (!$player->isFighting())
 			{
 				$player->msg('1052', array($this->getName()));
 // 				$player->message(sprintf('The spell %s works in combat only.', $this->getName()));
 				return false;
-			}
-			elseif (count($args) === 0) {
+			} elseif (count($args) === 0) {
 				$members = $player->getEnemyParty()->getMembers();
 
 				if (count($members) === 0)
@@ -164,9 +158,7 @@ abstract class SR_Spell
 				$args[] = $member->getEnum();
 //				$args[] = rand(1, $player->getEnemyParty()->getMemberCount());
 			}
-		}
-
-		else
+		} else
 		{
 			if (count($args) === 0)
 			{
@@ -178,8 +170,7 @@ abstract class SR_Spell
 		{
 			# Dummy player
 			$target = Shadowrun4::getDummyPlayer();
-		}
-		elseif (false === ($target = $this->getTarget($player, $args)))
+		} elseif (false === ($target = $this->getTarget($player, $args)))
 		{
 			return false;
 		}
@@ -189,8 +180,7 @@ abstract class SR_Spell
 		if ($this->mode === self::MODE_BREW)
 		{
 			$level = $wanted_level;
-		}
-		elseif ($wanted_level !== true)
+		} elseif ($wanted_level !== true)
 		{
 			$wanted_level = (int)$wanted_level;
 			if ($wanted_level < 0)
@@ -198,14 +188,12 @@ abstract class SR_Spell
 				$player->msg('1053');
 // 				$player->message('You cannot cast a spell with a level smaller than 0.');
 				return false;
-			}
-			elseif ($wanted_level > $level)
+			} elseif ($wanted_level > $level)
 			{
 				$player->msg('1054', array($this->getName(), $wanted_level, $level));
 // 				$player->message(sprintf('You cannot cast %s level %s because your spell level is only %s.', $this->getName(), $wanted_level, $level));
 				return false;
-			}
-			else
+			} else
 			{
 				$level = $wanted_level;
 			}
@@ -411,8 +399,7 @@ abstract class SR_Spell
 			$p->givePartyXP($pxp);
 
 			$target->gotKilledBy($player);
-		}
-		else # just some dmg
+		} else # just some dmg
 		{
 			$hp = $target->getHP();
 // 			$maxhp = $target->getMaxHP();

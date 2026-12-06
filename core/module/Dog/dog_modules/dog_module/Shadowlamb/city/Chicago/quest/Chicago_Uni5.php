@@ -22,8 +22,7 @@ final class Quest_Chicago_Uni5 extends SR_Quest
 		{
 			$npc->reply('Here is your money chummer.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply(sprintf('Can you bring %d more bacon?', $need-$have));
 		}

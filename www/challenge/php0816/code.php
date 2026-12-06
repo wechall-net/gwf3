@@ -16,11 +16,9 @@ foreach ($_GET as $key => $value)
 {
 	if ($key === 'src') {
 		php0816SetSourceFile($value);
-	}
-	elseif ($key === 'mode') {
+	} elseif ($key === 'mode') {
 		php0816execute($value);
-	}
-	elseif ($key === 'hl') {
+	} elseif ($key === 'hl') {
 		php0816addHighlights($value);
 	}
 }

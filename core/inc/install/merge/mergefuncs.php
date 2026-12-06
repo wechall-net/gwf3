@@ -166,8 +166,7 @@ function merge_fix_uname_blob(GDO_Database $db_from, GDO_Database $db_to, array 
 				if (isset($db_offsets['user_name'][$name]))
 				{
 					$newcol .= $db_offsets['user_name'][$name];
-				}
-				else
+				} else
 				{
 					$newcol .= $name;
 				}
@@ -205,8 +204,7 @@ function merge_gids(GDO_Database $db_from, GDO_Database $db_to, array &$db_offse
 			$newgid = $db_to->insertID();
 			$db_offsets['GWF_Group'][(string)$row['group_id']] = $newgid;
 			GWF_Cronjob::log("Group {$row['group_id']} => $newgid");
-		}
-		else
+		} else
 		{
 			// 			$db_offsets['GWF_Group'][$gname] = $oldgid;
 			$db_offsets['GWF_Group'][(string)$row['group_id']] = $oldgid;

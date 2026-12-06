@@ -43,16 +43,14 @@ Session::set('lastpage', 'content');
 if (!Session::instance())
 {
 	$err = 'Please login prior to access content.';
-}
-elseif (Session::get('username') === 'System')
+} elseif (Session::get('username') === 'System')
 {
 	ob_start();
 	GWF_Module::loadModuleDB('Forum', true);
 	$chall->onChallengeSolved($user->getID());
 	$content = ob_get_contents();
 	ob_end_clean();
-}
-else
+} else
 {
 	$err = 'Content is restricted!';
 }

@@ -79,12 +79,10 @@ final class DOGMOD_Slapwarz extends Dog_Module
 		if (false === ($target = $this->getTarget($server, $target_name, $origin)))
 		{
 			$fake = true;
-		}
-		elseif (true !== ($remain = Dog_SlapHistory::maySlap($user->getID(), $target->getID(), $this->getTimeout())))
+		} elseif (true !== ($remain = Dog_SlapHistory::maySlap($user->getID(), $target->getID(), $this->getTimeout())))
 		{
 			$fake = true;
-		}
-		elseif (true !== ($toomuch = Dog_SlapHistory::maySlapMore($user->getID(), $this->getTimeout(), $this->getSlapsPerPlayer())))
+		} elseif (true !== ($toomuch = Dog_SlapHistory::maySlapMore($user->getID(), $this->getTimeout(), $this->getSlapsPerPlayer())))
 		{
 			$fake = true;
 		}
@@ -108,15 +106,13 @@ final class DOGMOD_Slapwarz extends Dog_Module
 				$malus = $this->getRemainMalus();
 				Dog_SlapUser::removePoints($user->getID(), $malus);
 				$message .= sprintf(' (%s remaining, Lost %d points).', GWF_Time::humanDuration($remain), $malus);
-			}
-			elseif (isset($toomuch) && $toomuch !== true)
+			} elseif (isset($toomuch) && $toomuch !== true)
 			{
 				$malus = $this->getPerPlayerMalus();
 				Dog_SlapUser::removePoints($user->getID(), $malus);
 				$message .= sprintf(' (more than %d slaps within %s. Lost %d points).', $this->getSlapsPerPlayer(), GWF_Time::humanDuration($this->getTimeout()), $malus);
 			}
-		}
-		else
+		} else
 		{
 			if (false === Dog_SlapHistory::slap($user, $target, $adverb, $dmg_adv, $verb, $dmg_verb, $adjective, $dmg_adj, $item, $dmg_item, $damage)) {
 				return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
@@ -170,8 +166,7 @@ final class DOGMOD_Slapwarz extends Dog_Module
 		$message = $this->msgarg();
 		if ($message === '') {
 			$user2 = $user;
-		}
-		elseif (false === ($user2 = $server->getUserByName($message)))
+		} elseif (false === ($user2 = $server->getUserByName($message)))
 		{
 			return 'This user is unknown';
 		}

@@ -12,8 +12,7 @@ final class GWF_ChatValidator
 				return $module->lang('err_nick_syntax');
 			} elseif ($module->isNameTaken($module->getGuestPrefixed($arg))) {
 				return $module->lang('err_nick_taken');
-			}
-			else {
+			} else {
 				return false;
 			}
 		}

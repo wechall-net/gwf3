@@ -84,8 +84,7 @@ final class PageBuilder_Show extends GWF_Method
 			if ($user->isInGroupID($gid))
 			{
 				return true;
-			}
-			elseif($gid === '' || $gid === '0')
+			} elseif($gid === '' || $gid === '0')
 			{
 				unset($gids[$i]);
 			}

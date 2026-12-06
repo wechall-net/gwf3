@@ -31,13 +31,11 @@ if ($argc === 1)
 	if ($user->isOptionEnabled(Dog_User::BOT))
 	{
 		$plugin->rply('bot_on');
-	}
-	else
+	} else
 	{
 		$plugin->rply('bot_off');
 	}
-}
-else
+} else
 {
 	$argv[1] = strtolower($argv[1]);
 	if ($argv[1] === 'on')
@@ -51,8 +49,7 @@ else
 		}
 		$user->setOption(Dog_User::BOT, true);
 		$plugin->rply('bot_on');
-	}
-	elseif ($argv[1] === 'off')
+	} elseif ($argv[1] === 'off')
 	{
 		$user->setOption(Dog_User::BOT, false);
 		$plugin->rply('bot_off');

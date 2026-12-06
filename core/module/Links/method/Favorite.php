@@ -16,8 +16,7 @@ final class Links_Favorite extends GWF_Method
 
 		if ('favorite' === Common::getGet('my')) {
 			$fav = true;
-		}
-		elseif ('favorite' === Common::getGet('no')) {
+		} elseif ('favorite' === Common::getGet('no')) {
 			$fav = false;
 		} else {
 			return GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__));

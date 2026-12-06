@@ -24,8 +24,7 @@ final class Quest_Delaware_Exams1 extends SR_Quest
 		if ($have >= $need)
 		{
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more', array($need-$have)));
 // 			$npc->reply(sprintf('I still need %d bottles for my experiments.', $need-$have));

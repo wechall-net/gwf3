@@ -10,9 +10,7 @@ $plugin = Dog::getPlugin();
 if ($plugin->argc() > 0)
 {
 	$plugin->showHelp();
-}
-
-else
+} else
 {
 	$uptime = round(Dog_Init::getUptime());
 	$total = GWF_Counter::getCount('dog_uptime') + $uptime;

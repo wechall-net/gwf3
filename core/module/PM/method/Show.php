@@ -87,8 +87,7 @@ final class PM_Show extends GWF_Method
 
 		if (!$pm->hasDeleted($u)) {
 			$buttons .= GWF_Button::delete($pm->getDeleteHREF($u->getID()), $this->module->lang('btn_delete'));
-		}
-		else {
+		} else {
 			$buttons .= GWF_Button::restore($pm->getRestoreHREF(), $this->module->lang('btn_restore'));
 		}
 		if ($pm->canEdit($u)) {

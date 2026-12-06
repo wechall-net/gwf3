@@ -17,11 +17,9 @@ htmlTitleBox($chall->lang('title'), $chall->lang('info', array('gbook.include', 
 
 if (false !== Common::getPost('sign')) {
 	gbook_insertMessage(0, Common::getPost('message', ''));
-}
-elseif (false !== Common::getPost('clear')) {
+} elseif (false !== Common::getPost('clear')) {
 	gbook_clear();
-}
-elseif (Common::getGet('highlight') === 'christmas')
+} elseif (Common::getGet('highlight') === 'christmas')
 {
 	$msg = file_get_contents('challenge/guestbook/gbook.include');
 	$msg = '[code=php title=gbook.php.inc]'.$msg.'[/code]';

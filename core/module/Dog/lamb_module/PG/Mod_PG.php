@@ -93,12 +93,10 @@ final class DOGMOD_PG extends Dog_Module
 			if ($c >= 'a' && $c <= 'z')
 			{
 				$lower++;
-			}
-			elseif ($c >= 'A' && $c <= 'Z')
+			} elseif ($c >= 'A' && $c <= 'Z')
 			{
 				$upper++;
-			}
-			else
+			} else
 			{
 				continue;
 			}

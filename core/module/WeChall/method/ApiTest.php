@@ -38,8 +38,7 @@ final class WeChall_ApiTest extends GWF_Method
 			}
 
 			$result['url'] = $url;
-		}
-		catch (Exception $e)
+		} catch (Exception $e)
 		{
 			$result['error'] = $e;
 			return json_encode($result);

@@ -26,8 +26,7 @@ final class DOGMOD_Peak extends Dog_Module
 				if (!$peak->savePeak($count))
 				{
 					Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
-				}
-				elseif (($old_peak > 0) && ($this->hasPeakshow()))
+				} elseif (($old_peak > 0) && ($this->hasPeakshow()))
 				{
 					$iso = $channel->getLangISO();
 					$date = GWF_Time::displayTimestamp(NULL, $iso);

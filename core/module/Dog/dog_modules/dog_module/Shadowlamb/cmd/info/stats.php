@@ -13,8 +13,7 @@ final class Shadowcmd_stats extends Shadowcmd
 				if ($member->isHuman())
 				{
 					$human++;
-				}
-				else
+				} else
 				{
 					$npc++;
 				}

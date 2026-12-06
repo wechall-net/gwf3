@@ -20,8 +20,7 @@ if (strcasecmp(Common::getPost('answer'), 'username_password') === 0)
 
 	echo GWF_HTML::message('The Last Hope', $chall->lang('msg_literal'), false);
 	echo GWF_HTML::error('The Last Hope', $chall->lang('err_literal', array($count)), false);
-}
-else {
+} else {
 	$chall->onCheckSolution();
 }
 

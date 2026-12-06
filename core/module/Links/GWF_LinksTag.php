@@ -68,8 +68,7 @@ final class GWF_LinksTag extends GDO
 		if ($last_orderby === $orderby) {
 			if ($tags === true) { die('WRONG_ARGS_ERR in '.__FILE__.' line '.__LINE__); }
 			return $tags;
-		}
-		else {
+		} else {
 			$tags = true;
 		}
 		$last_orderby = $orderby;
@@ -99,8 +98,7 @@ final class GWF_LinksTag extends GDO
 		}
 		if ($tag->getVar('lt_count') > 1) {
 			return $tag->increase('lt_count', -1);
-		}
-		else {
+		} else {
 			return $tag->delete();
 		}
 	}

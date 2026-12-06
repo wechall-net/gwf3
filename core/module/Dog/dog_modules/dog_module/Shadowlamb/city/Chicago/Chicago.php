@@ -34,8 +34,7 @@ final class Chicago extends SR_City
 		if (($player->getNuyen() > 300) && ($player->hasKnowledge('places', 'Chicago_Hotel')))
 		{
 			return 'Chicago_Hotel';
-		}
-		else
+		} else
 		{
 			return Shadowrun4::getCity('Delaware')->getRespawnLocation($player);
 		}

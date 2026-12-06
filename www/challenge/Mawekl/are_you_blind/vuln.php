@@ -211,8 +211,7 @@ function blightTimeout()
 	if (false === ($start = GWF_Session::getOrDefault('BLIGHT4_TIME_START', false)))
 	{
 		return true;
-	}
-	else
+	} else
 	{
 		return (time() - $start) > BLIGHT4_TIME;
 	}

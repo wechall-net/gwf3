@@ -34,8 +34,7 @@ foreach ($tVars['news'] as $item)
 		if ($item->isHidden())
 		{
 			$icon = GWF_Button::add($lang_hidden, $item->hrefEnable());
-		}
-		else
+		} else
 		{
 			$icon = GWF_Button::sub($lang_visible, $item->hrefDisable());
 		}

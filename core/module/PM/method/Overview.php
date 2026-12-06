@@ -46,12 +46,10 @@ final class PM_Overview extends GWF_Method
 		if (isset($_POST['newfolder']))
 		{
 			$back = $this->onCreateFolder();
-		}
-		elseif (isset($_POST['delete']))
+		} elseif (isset($_POST['delete']))
 		{
 			$back = $this->onDelete();
-		}
-		elseif (isset($_POST['move']))
+		} elseif (isset($_POST['move']))
 		{
 			$back = $this->onMove();
 		}

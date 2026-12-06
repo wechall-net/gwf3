@@ -28,9 +28,7 @@ final class Quest_Seattle_Library3 extends SR_Quest
 // 			$player->message('The gnome teaches you a new magic spell: teleport.');
 			$player->levelupSpell('teleport');
 			return $this->onSolve($player);
-		}
-
-		else
+		} else
 		{
 			$npc->reply($this->lang('more', array($have, $need)));
 // 			$npc->reply(sprintf('I still need %d of %d ElvenStaffs ... come back later.', $have, $need));

@@ -90,14 +90,12 @@ final class GWF_BBCode
 					if ($tag === NULL)
 					{
 						$curr->addTextChild($full_tag);
-					}
-					elseif ($is_closing === true)
+					} elseif ($is_closing === true)
 					{
 						if (NULL === ($curr = $curr->close($tag))) {
 							$curr = $stack;
 						}
-					}
-					else
+					} else
 					{
 						$new = new GWF_BBCodeItem();
 						$new->setFullTag($full_tag);
@@ -107,17 +105,14 @@ final class GWF_BBCode
 						$curr->addChild($new);
 						$curr = $new;
 					}
-				}
-				else {
+				} else {
 					$curr->addTextChild(substr($message, $i));
 					break;
 				}
-			}
-			elseif (false === ($pos = strpos($message, '[', $i))) {
+			} elseif (false === ($pos = strpos($message, '[', $i))) {
 				$curr->addTextChild(substr($message, $i));
 				break;
-			}
-			else {
+			} else {
 				$read_len = $pos - $i;
 				$curr->addTextChild(substr($message, $i, $read_len));
 				$i += $read_len;

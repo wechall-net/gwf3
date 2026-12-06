@@ -78,8 +78,7 @@ final class GWF_Client extends GDO
 		do
 		{
 			$token = GWF_Random::randomKey(self::TOKEN_LEN);
-		}
-		while (false !== self::getByToken($token));
+		} while (false !== self::getByToken($token));
 
 		return $token;
 	}
@@ -120,8 +119,7 @@ final class GWF_Client extends GDO
 	{
 		if ($modulename === '') {
 			return true;
-		}
-		else {
+		} else {
 			return in_array($modulename, $this->getModuleNames(), true);
 		}
 	}

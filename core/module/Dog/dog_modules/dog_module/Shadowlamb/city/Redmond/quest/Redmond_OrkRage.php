@@ -13,8 +13,7 @@ final class Quest_Redmond_OrkRage extends SR_Quest
 		{
 			$npc->reply($this->lang('thx'));
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more', array($this->getAmount(), $this->getNeededAmount())));
 		}

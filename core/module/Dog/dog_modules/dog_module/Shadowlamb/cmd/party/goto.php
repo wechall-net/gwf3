@@ -62,8 +62,7 @@ final class Shadowcmd_goto extends Shadowcmd
 			if ($party->getLocationClass()->isEnterAllowed($player))
 			{
 				return $target->onEnter($player);
-			}
-			else
+			} else
 			{
 				$player->msg('1118');
 				return false;
@@ -146,8 +145,7 @@ final class Shadowcmd_goto extends Shadowcmd
 		if (strpos($arg, '_') === false)
 		{
 			return self::getTLCByName($player, $arg);
-		}
-		else
+		} else
 		{
 			return self::getTLCByNameMulticity($player, $arg);
 		}
@@ -200,9 +198,7 @@ final class Shadowcmd_goto extends Shadowcmd
 			if ($arg === $place)
 			{
 				return $place;
-			}
-
-			elseif (stripos($place, $arg) !== false)
+			} elseif (stripos($place, $arg) !== false)
 			{
 				$back[] = $place;
 			}

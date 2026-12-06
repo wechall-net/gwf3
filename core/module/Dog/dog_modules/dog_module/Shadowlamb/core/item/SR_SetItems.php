@@ -75,8 +75,7 @@ final class SR_SetItems
 							return $name;
 						}
 					}
-				}
-				elseif (false !== stripos($items, $substr))
+				} elseif (false !== stripos($items, $substr))
 				{
 					return $name;
 				}
@@ -101,8 +100,7 @@ final class SR_SetItems
 							return $name;
 						}
 					}
-				}
-				elseif ($items === $itemName)
+				} elseif ($items === $itemName)
 				{
 					return $name;
 				}
@@ -158,8 +156,7 @@ final class SR_SetItems
 				{
 					return false;
 				}
-			}
-			elseif (!$player->hasEquipped($items2))
+			} elseif (!$player->hasEquipped($items2))
 			{
 				return false;
 			}
@@ -204,8 +201,7 @@ final class SR_SetItems
 						die(sprintf("The ItemSet %s has an unknown item: %s.\n", $set, $itemname));
 					}
 				}
-			}
-			else
+			} else
 			{
 				if (!SR_Item::exists($items2))
 				{

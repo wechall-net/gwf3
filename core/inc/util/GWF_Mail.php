@@ -157,8 +157,7 @@ final class GWF_Mail
 		if ($user->isOptionEnabled(GWF_User::EMAIL_TEXT))
 		{
 			return $this->sendAsText();
-		}
-		else
+		} else
 		{
 			return $this->sendAsHTML();
 		}
@@ -208,8 +207,7 @@ final class GWF_Mail
 			GWF_Website::addDefaultOutput(sprintf('<h1>Local EMail:</h1><pre>%s<br/>%s</pre>', htmlspecialchars($this->subject), htmlspecialchars($message)));
 // 			GWF_Website::addDefaultOutput(sprintf('<h1>Local EMail:</h1><pre>%s<br/>%s</pre>', htmlspecialchars($this->subject), $encrypted));
 			return true;
-		}
-		else
+		} else
 		{
 			return @mail($to, $subject, $encrypted, $headers); //, '-r ' . $this->sender);
 		}
@@ -265,8 +263,7 @@ final class GWF_Mail
 			if ($encrypted)
 			{
 				$message .= $this->encrypt(chunk_split(base64_encode($attach)));
-			}
-			else
+			} else
 			{
 				$message .= chunk_split(base64_encode($attach));
 			}
@@ -282,8 +279,7 @@ final class GWF_Mail
 		{
 			GWF_Website::addDefaultOutput(sprintf('<h1>Local EMail:</h1><pre>%s<br/>%s</pre>', htmlspecialchars($this->subject), $message));
 			return true;
-		}
-		else
+		} else
 		{
 			return @mail($to, $subject, $message, $headers); #, '-r ' . $this->sender);
 		}
@@ -326,8 +322,7 @@ final class GWF_Mail
 						{
 							$back = true;
 						}
-					}
-					else
+					} else
 					{
 						$changed = true;
 					}
@@ -427,8 +422,7 @@ final class GWF_Mail
 			if (false === ($back = gnupg_encryptsign($gpg, $message))) {
 				return $message.PHP_EOL.'GnuPG Error: gnupg_encryptsign() failed.';
 			}
-		}
-		else
+		} else
 		{
 			if (false === ($back = gnupg_encrypt($gpg, $message))) {
 				return #$message.PHP_EOL.

@@ -11,9 +11,7 @@ $plugin = Dog::getPlugin();
 if ($plugin->argc() !== 0)
 {
 	$plugin->showHelp();
-}
-
-else
+} else
 {
 	$plugin->rplyAction('coff', array(Dog::getUser()->getName()));
 }

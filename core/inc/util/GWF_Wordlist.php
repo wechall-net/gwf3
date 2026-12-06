@@ -50,8 +50,7 @@ class GWF_Wordlist
 			if (in_array($word, $checked)) {
 				htmlDisplayError("Warning: Duplicate entry '$word' in $wordlistPath");
 				$back = false;
-			}
-			else {
+			} else {
 				$checked[] = $word;
 			}
 		}

@@ -55,15 +55,13 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 				{
 					return $this->rply('nego3');
 // 					$this->reply('Haha! No chummer you pushed too far!');
-				}
-				elseif ($player->hasTemp(self::TEMP_WORD1))
+				} elseif ($player->hasTemp(self::TEMP_WORD1))
 				{
 					$back = $this->teachNego($player);
 					$player->unsetTemp(self::TEMP_WORD1);
 					$player->unsetTemp(self::TEMP_WORDN);
 					return $back;
-				}
-				else
+				} else
 				{
 					return $this->rply('yes');
 // 					$this->reply('Please use #sleep to rent a room.');
@@ -75,8 +73,7 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 				{
 					return $this->rply('no1');
 // 					$this->reply('Ok, then not.');
-				}
-				elseif ($player->hasTemp(self::TEMP_WORD1))
+				} elseif ($player->hasTemp(self::TEMP_WORD1))
 				{
 					if ($player->getTemp(self::TEMP_WORDN) >= self::MAX_NO)
 					{
@@ -85,15 +82,13 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 						$player->unsetTemp(self::TEMP_WORD1);
 						$player->unsetTemp(self::TEMP_WORDN);
 						$player->setTemp(self::TEMP_WORD2, 1);
-					}
-					else
+					} else
 					{
 						$player->increaseTemp(self::TEMP_WORDN, 1);
 						$this->rply('no3', array($this->calcNegPrice($player)));
 // 						$this->reply(sprintf('Hmm ok... How about %s Nuyen then?', $this->calcNegPrice($player)));
 					}
-				}
-				else
+				} else
 				{
 					return $this->rply('no4');
 // 					$this->reply('Please come back later.');

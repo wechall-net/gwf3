@@ -152,8 +152,7 @@ class SR_Rune extends SR_Item
 						$v /= 1000;
 						break;
 				}
-			}
-			else
+			} else
 			{
 				switch ($type)
 				{
@@ -191,8 +190,7 @@ class SR_Rune extends SR_Item
 			if (static::isMountModifier($k))
 			{
 				$have_mount = true;
-			}
-			else
+			} else
 			{
 				$have_equip = true;
 			}

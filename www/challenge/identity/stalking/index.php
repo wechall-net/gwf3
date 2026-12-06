@@ -24,9 +24,7 @@ elseif (!WC_ChallSolved::hasSolved($user->getID(), $identity->getID()))
 {
 	$ida = sprintf('<a href="%s">%s</a>', htmlspecialchars($identity->hrefChallenge()), htmlspecialchars($identity->getName()));
 	echo GWF_HTML::error($chall->lang('title'), $chall->lang('err_identity', [$ida]));
-}
-
-else # We can submit answers
+} else # We can submit answers
 {
 	# Did we get an anwer at all?
 	if ('' !== ($answer = Common::getPostString('answer', '')))

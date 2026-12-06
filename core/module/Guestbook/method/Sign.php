@@ -112,8 +112,7 @@ final class Guestbook_Sign extends GWF_Method
 		if (false === ($user = GWF_Session::getUser())) {
 			$userid = 0;
 			$username = 'G#'.$form->getVar('username');
-		}
-		else {
+		} else {
 			$userid = $user->getVar('user_id');
 			$username = $user->getVar('user_name');
 		}
@@ -164,8 +163,7 @@ final class Guestbook_Sign extends GWF_Method
 			$rec = GWF_ADMIN_EMAIL;
 			$cc = GWF_STAFF_EMAILS;
 			$recname = 'Staff';
-		}
-		else {
+		} else {
 			$cc = '';
 			$recname = $owner->displayUsername();
 		}
@@ -179,8 +177,7 @@ final class Guestbook_Sign extends GWF_Method
 
 		if ($owner === false) {
 			$mail->sendAsHTML($cc);
-		}
-		else {
+		} else {
 			$mail->sendToUser($owner);
 		}
 	}
@@ -198,8 +195,7 @@ final class Guestbook_Sign extends GWF_Method
 			$rec = GWF_ADMIN_EMAIL;
 			$cc = GWF_STAFF_EMAILS;
 			$recname = 'Staff';
-		}
-		else {
+		} else {
 			$cc = '';
 			$recname = $owner->displayUsername();
 		}
@@ -210,8 +206,7 @@ final class Guestbook_Sign extends GWF_Method
 
 		if ($owner === false) {
 			$mail->sendAsHTML($cc);
-		}
-		else {
+		} else {
 			$mail->sendToUser($owner);
 		}
 	}

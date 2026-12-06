@@ -165,8 +165,7 @@ final class GWF_Order extends GDO implements GWF_Sortable, GWF_Searchable
 				'order_date_paid',
 				'order_site',
 			);
-		}
-		else
+		} else
 		{
 			return array(
 				'order_descr',
@@ -246,8 +245,7 @@ final class GWF_Order extends GDO implements GWF_Sortable, GWF_Searchable
 		do
 		{
 			$token = GWF_Random::randomKey(self::TOKEN_LEN);
-		}
-		while (self::getByToken($token)!==false);
+		} while (self::getByToken($token)!==false);
 
 		return $token;
 	}

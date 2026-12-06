@@ -331,8 +331,7 @@ class GWF_Form
 					if (isset($arr[$key]))
 					{
 						$this->form_data[$key][1] = true;
-					}
-					elseif (self::$SUBMITTED)
+					} elseif (self::$SUBMITTED)
 					{
 						$this->form_data[$key][1] = false;
 					}
@@ -357,8 +356,7 @@ class GWF_Form
 
 					//	array_walk_recursive($this->form_data[$key][$1], array('GWF_Form', 'arrayescape'));
 					//	array_map(array('GWF_Form', 'arrayescape'), $this->form_data[$key][1]);
-					}
-					else
+					} else
 					{
 						$this->form_data[$key][1] = htmlspecialchars($this->form_data[$key][1]);
 					}

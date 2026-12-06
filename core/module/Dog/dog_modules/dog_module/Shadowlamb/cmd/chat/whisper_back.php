@@ -16,14 +16,12 @@ final class Shadowcmd_whisper_back extends Shadowcmd
 			$player->msg('1046', array(GWF_Time::humanDuration(Shadowcmd_whisper::WB_TIME)));
 // 			$player->message(sprintf('Nobody whispered you in the last %s.', GWF_Time::humanDuration(Shadowcmd_whisper::WB_TIME)));
 			return false;
-		}
-		elseif ($target === false)
+		} elseif ($target === false)
 		{
 			$player->msg('1017');
 // 			$player->message('Your chat buddy is not in memory.');
 			return false;
-		}
-		elseif ($target === -2)
+		} elseif ($target === -2)
 		{
 			$player->msg('1045');
 // 			$player->message('Multiple players whispered you, so I quit with this message.');

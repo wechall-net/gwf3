@@ -14,8 +14,7 @@ final class Shadowcmd_info extends Shadowcmd
 			{
 				$bot->reply($text);
 			}
-		}
-		elseif ($p->isOutsideLocation())
+		} elseif ($p->isOutsideLocation())
 		{
 			$l = $p->getLocationClass();
 			$bot->reply($l->getFoundText($player));

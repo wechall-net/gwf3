@@ -56,8 +56,7 @@ foreach ($tVars['users'] as $user)
 			$percent = round($solved*100,2);
 			$txt = $username.$solvetext.$percent.'%'.$ontxt.$site->display('site_name');
 			echo $site->displayLogo(round(30*$solved+2), $txt, $solved>=1, 32, $username);
-		}
-		else {
+		} else {
 			echo '<span class="stublogo"></span>';
 		}
 //		echo $site->displayLogoUN($username, $solved, 2, 32, true);

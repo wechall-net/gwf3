@@ -20,8 +20,7 @@ if ($tVars['may_add_link'])
 	echo GWF_Button::wrapStart();
 	echo GWF_Button::add($tLang->lang('btn_add'), $tVars['href_add']);
 	echo GWF_Button::wrapEnd();
-}
-else
+} else
 {
 	echo GWF_Box::box($tVars['text_add']);
 }

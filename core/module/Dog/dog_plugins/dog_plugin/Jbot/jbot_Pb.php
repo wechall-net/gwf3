@@ -26,8 +26,7 @@ if (!function_exists('jbot_minify'))
 		if(false === ($posStart = strpos($response, $PREFIX)))
 		{
 			return false;
-		}
-		else
+		} else
 		{
 			$posStart += strlen($PREFIX);
 			if(false === ($posEnd = strpos($response, $POSTFIX, $posStart)))
@@ -53,8 +52,7 @@ if (1 !== $plugin->argc())
 if (false === ($reply = jbot_minify($plugin->msg())))
 {
 	$plugin->rply('error');
-}
-else
+} else
 {
 	$plugin->rply($reply);
 }

@@ -24,17 +24,14 @@ final class Shadowcmd_say extends Shadowcmd
 				$ep->setContactEta(60);
 				$el->onNPCTalkA($player, (isset($args[0])?$args[0]:'hello'), $args);
 			}
-		}
-		elseif ($p->isAtLocation())
+		} elseif ($p->isAtLocation())
 		{
 			Shadowshout::onLocationGlobalMessage($player, '5085', array($pname, $message));
-		}
-		elseif ($p->isFighting())
+		} elseif ($p->isFighting())
 		{
 			$p->ntice('5085', array($pname, $message));
 			$ep->ntice('5085', array($pname, $message));
-		}
-		else
+		} else
 		{
 			$p->ntice('5085', array($pname, $message));
 		}

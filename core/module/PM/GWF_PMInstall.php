@@ -55,8 +55,7 @@ final class GWF_PMInstall
 
 		if ($module->cfgOwnBot()) {
 			return self::installPMBot($module);
-		}
-		else {
+		} else {
 			self::installAdminAsPMBot($module);
 		}
 	}

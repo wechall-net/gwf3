@@ -26,12 +26,10 @@ class DOGMOD_Translate extends Dog_Module
 				if (!self::hasLanguage($l[1]))
 				{
 					$this->rply('err_src');
-				}
-				elseif (!self::hasLanguage($l[2]))
+				} elseif (!self::hasLanguage($l[2]))
 				{
 					$this->rply('err_dst');
-				}
-				else
+				} else
 				{
 					self::translate($l[1], $l[2], substr($msg, 6));
 				}
@@ -45,8 +43,7 @@ class DOGMOD_Translate extends Dog_Module
 		if ($msg === '')
 		{
 			$this->showHelp('translate');
-		}
-		else
+		} else
 		{
 			$this->translate('auto', self::getAutoTargetISO(), $msg);
 		}
@@ -57,8 +54,7 @@ class DOGMOD_Translate extends Dog_Module
 		if (false !== ($channel = Dog::getChannel()))
 		{
 			return $channel->getLangISO();
-		}
-		else
+		} else
 		{
 			return Dog::getUser()->getLangISO();
 		}
@@ -69,12 +65,10 @@ class DOGMOD_Translate extends Dog_Module
 		if (false === ($translation = self::googleTranslate($message, $sl, $tl, $sl=='auto')))
 		{
 			$this->rply('weird');
-		}
-		elseif ($sl === 'auto')
+		} elseif ($sl === 'auto')
 		{
 			$this->rply('trans_auto', array($translation['source_lang'], $translation['translation']));
-		}
-		else
+		} else
 		{
 			$this->rply('trans', array($translation));
 		}

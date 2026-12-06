@@ -69,8 +69,7 @@ final class PaymentPaypal_InitCheckout extends GWF_Method
 			header("Location: ".$payPalURL);
 			echo 'The browser should redirect you to: '.$payPalURL.PHP_EOL;
 			die();
-		}
-		else {
+		} else {
 			return Paypal_Util::paypalError($resArray);
 		}
 	}

@@ -40,8 +40,7 @@ final class Quest_Seattle_BD2 extends SR_Quest
 			$npc->reply($this->lang('thanks2', array(self::REWARD_RUNES)));
 // 			$npc->reply('As a reward I let you create '.self::REWARD_RUNES.' new runes via #reward.');
 			$player->increaseConst(Seattle_Blacksmith::REWARD_RUNES, self::REWARD_RUNES);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more', array($have, $need)));
 // 			$npc->reply(sprintf('You gave me %s of %s Runes... Give me a few more and I will reward you greatly :)', $have, $need));

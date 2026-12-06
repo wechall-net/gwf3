@@ -110,8 +110,7 @@ if (Common::getGetString('purchase') === 'domain')
 				$chall->onChallengeSolved(GWF_Session::getUserID());
 			}
 			nooth_message('Thank you for using noother-domains.com!');
-		}
-		else
+		} else
 		{
 			nooth_message('Insufficient funds!');
 		}

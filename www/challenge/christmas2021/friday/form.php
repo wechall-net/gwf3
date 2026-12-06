@@ -17,8 +17,7 @@ final class Black_Friday_Form
 		if (Common::startsWith($code, $accepted))
 		{
 			return true;
-		}
-		else
+		} else
 		{
 			if ($code)
 			{

@@ -13,14 +13,10 @@ $argc = count($argv);
 if ($argc !== 1)
 {
 	$plugin->showHelp();
-}
-
-elseif (false === ($user = Dog::getOrLoadUserByArg($argv[0])))
+} elseif (false === ($user = Dog::getOrLoadUserByArg($argv[0])))
 {
 	Dog::rply('err_user');
-}
-
-else
+} else
 {
 	$user->saveVar('user_pass', NULL);
 	$plugin->rply('removed', array($user->displayName()));

@@ -14,8 +14,7 @@ if (isset($_GET['solution']))
 	if (strtolower($_GET['solution']) === require __DIR__ . 'solution.php')
 	{
 		$chall->onChallengeSolved(GWF_Session::getUserID());
-	}
-	else {
+	} else {
 		echo WC_HTML::error('err_wrong');
 	}
 }

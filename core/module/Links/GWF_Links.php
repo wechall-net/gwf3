@@ -311,8 +311,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 	{
 		if (is_object($user)) {
 			return '1';
-		}
-		else {
+		} else {
 			$member = self::MEMBER_LINK;
 			return "(link_options&$member=0)";
 		}
@@ -444,8 +443,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		if (is_object($user))
 		{
 			return strpos($this->getVar('link_readby'), ':'.$user->getID().':') !== false;
-		}
-		else
+		} else
 		{
 			return !GWF_Time::isToday($this->getVar('link_date'));
 		}
@@ -610,8 +608,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 			if (false !== ($error = $this->insertTags($module))) {
 				return false;
 			}
-		}
-		else # Disable
+		} else # Disable
 		{
 			if (false === $this->removeTags()) {
 				return false;

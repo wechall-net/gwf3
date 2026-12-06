@@ -141,8 +141,7 @@ abstract class SR_Computer
 		if (!isset($this->hackers[$pid]))
 		{
 			$this->hackers[$pid] = 1;
-		}
-		else
+		} else
 		{
 			$this->hackers[$pid]++;
 		}

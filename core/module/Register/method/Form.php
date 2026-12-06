@@ -105,8 +105,7 @@ final class Register_Form extends GWF_Method
 
 		if ($this->module->wantEmailActivation()) {
 			return $this->sendEmail($username, $email, $token, $password);
-		}
-		else {
+		} else {
 			GWF_Website::redirect(GWF_WEB_ROOT.'quick_activate/'.$token);
 		}
 		return $this->module->message('msg_registered');

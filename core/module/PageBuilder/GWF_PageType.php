@@ -13,8 +13,7 @@ final class GWF_PageType
 		{
 			$data[] = array(GWF_Page::SMARTY, $module->lang('type_smarty'));
 			$data[] = array(GWF_Page::HTML, $module->lang('type_html'));
-		}
-		else
+		} else
 		{
 			$sel = GWF_Page::BBCODE;
 		}

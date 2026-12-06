@@ -51,8 +51,7 @@ final class SR_ClanMembers extends GDO
 		if (false === ($player = Shadowrun4::getPlayerByShortName($pname)))
 		{
 			return false;
-		}
-		elseif ($player === -1)
+		} elseif ($player === -1)
 		{
 			return false;
 		}

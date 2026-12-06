@@ -125,8 +125,7 @@ final class PM_Search extends GWF_Method
 			if ($conditions === '')
 			{
 				$result = array();
-			}
-			else
+			} else
 			{
 				$conditions = "($conditions) AND (pm_to=$uid OR pm_from=$uid)";
 				$result = $conditions === '' ? array() : $result = $pms->selectObjects('*', $conditions, 'pm_date DESC');
@@ -136,8 +135,7 @@ final class PM_Search extends GWF_Method
 				$_POST['pm_title'] = '';
 				$_POST['pm_message'] = '';
 			}
-		}
-		else
+		} else
 		{
 			$result = array();
 		}

@@ -31,8 +31,7 @@ final class Quest_Seattle_GJohnson1 extends SR_Quest
 			$player->giveXP(self::REWARD_XP);
 			$this->onSolve($player);
 			return true;
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more', array($have, $need, $need-$have)));
 // 			$npc->reply(sprintf('It seems like you killed %s of %s killers for your run. %s to go!', $have, $need, $need-$have));

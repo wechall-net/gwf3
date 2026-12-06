@@ -65,8 +65,7 @@ abstract class Dog_Worker
 		if (!is_array($callbacks))
 		{
 			$callbacks = array();
-		}
-		else
+		} else
 		{
 			$callbacks = array_values($callbacks);
 		}
@@ -122,8 +121,7 @@ abstract class Dog_Worker
 				{
 					fclose($pipes[1]);
 					$read_output = false;
-				}
-				else
+				} else
 				{
 					$str = fread($pipes[1], 1024);
 					$len = strlen($str);
@@ -141,8 +139,7 @@ abstract class Dog_Worker
 				{
 					fclose($pipes[2]);
 					$read_error = false;
-				}
-				else
+				} else
 				{
 					$str = fread($pipes[2], 1024);
 					$len = strlen($str);
@@ -158,8 +155,7 @@ abstract class Dog_Worker
 			{
 				$prev_buffer_len = $buffer_len;
 				$ms = 10;
-			}
-			else
+			} else
 			{
 				usleep($ms * 1000); // sleep for $ms milliseconds
 				if ($ms < 160)

@@ -48,8 +48,7 @@ if (count($tVars['warboxes']) > 0)
 		if ($box->hasWarFlags())
 		{
 			$boxes_out .= GWF_Table::column(GWF_Button::forward($box->hrefFlags()));
-		}
-		else
+		} else
 		{
 			$boxes_out .= GWF_Table::column(WC_HTML::lang('info_see_below'));
 		}

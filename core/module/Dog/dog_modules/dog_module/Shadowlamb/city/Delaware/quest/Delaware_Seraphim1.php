@@ -13,8 +13,7 @@ final class Quest_Delaware_Seraphim1 extends SR_Quest
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply('Thank you so very very much. This will help me to get my business running.');
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more'));
 // 			$npc->reply(sprintf('Sad to hear you could not convince him yet.'));

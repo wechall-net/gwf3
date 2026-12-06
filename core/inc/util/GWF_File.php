@@ -119,8 +119,7 @@ final class GWF_File
 				{
 					$success = false;
 				}
-			}
-			else // file
+			} else // file
 			{
 				if (!@unlink($fullpath))
 				{
@@ -194,8 +193,7 @@ final class GWF_File
 			if (is_dir($fullpath))
 			{
 				$dirstack[] = array($entry, $fullpath);
-			}
-			elseif (is_file($fullpath))
+			} elseif (is_file($fullpath))
 			{
 				call_user_func($callback_file, $entry, $fullpath, $args);
 			}

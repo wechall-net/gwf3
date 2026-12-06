@@ -83,8 +83,7 @@ final class WeChall_Warbox extends GWF_Method
 		if (!$all)
 		{
 			$where = 'site_status IN ("up","down")';
-		}
-		else
+		} else
 		{
 			$where = '';
 		}

@@ -68,9 +68,7 @@ final class Shadowcmd_gmq extends Shadowcmd
 			$bot->reply(sprintf('Set amount of quest %s of %s from %d to %d.', $questname, $target->getUser()->getName(), $old, $new));
 
 			return true;
-		}
-
-		elseif (strtolower($args[2]) === 'data')
+		} elseif (strtolower($args[2]) === 'data')
 		{
 			$old = $quest->getQuestDataBare();
 

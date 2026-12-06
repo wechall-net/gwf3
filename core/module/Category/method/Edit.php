@@ -107,8 +107,7 @@ final class Category_Edit extends GWF_Method
 		{
 			if (GWF_Category::keyExists($key)) {
 				return $this->module->lang('err_dup_key');
-			}
-			elseif (!GWF_Category::isValidKey($key)) {
+			} elseif (!GWF_Category::isValidKey($key)) {
 				return $this->module->lang('err_invalid_key');
 			}
 		}
@@ -194,8 +193,7 @@ final class Category_Edit extends GWF_Method
 			if (!$cat->saveVar('cat_tree_pid', $parent))
 			{
 				$back .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-			}
-			else
+			} else
 			{
 				$cat->rebuildFullTree();
 				$back .= $this->module->message('msg_new_parent');

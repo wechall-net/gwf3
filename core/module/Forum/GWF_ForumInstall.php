@@ -165,8 +165,7 @@ final class GWF_ForumInstall
 		# Create dir
 		$dirname = 'dbimg/forum_attach';
 		if (is_dir($dirname) && is_readable($dirname)) {
-		}
-		elseif (false === @mkdir($dirname, GWF_CHMOD)) {
+		} elseif (false === @mkdir($dirname, GWF_CHMOD)) {
 			return GWF_HTML::err('ERR_WRITE_FILE', $dirname);
 		}
 

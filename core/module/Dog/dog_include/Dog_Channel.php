@@ -185,8 +185,7 @@ final class Dog_Channel extends GDO
 			{
 				$this->privs[$uid] .= $priv;
 			}
-		}
-		elseif ($has)
+		} elseif ($has)
 		{
 			$this->privs[$uid] = str_replace($priv, '', $this->privs[$uid]);
 		}
@@ -224,16 +223,13 @@ final class Dog_Channel extends GDO
 		if ($mode === NULL)
 		{
 			return $this->saveOption(self::LOGBITS, false);
-		}
-		elseif ($mode === 1)
+		} elseif ($mode === 1)
 		{
 			return $this->saveOption(self::LOGGING_ON, true) && $this->saveOption(self::LOGGING_OFF, false);
-		}
-		elseif ($mode === 0)
+		} elseif ($mode === 0)
 		{
 			return $this->saveOption(self::LOGGING_ON, false) && $this->saveOption(self::LOGGING_OFF, true);
-		}
-		else
+		} else
 		{
 			die('OOOPS123log');
 		}

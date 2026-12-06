@@ -18,8 +18,7 @@ $arg = $argv[0];
 if (Common::endsWith($arg, '0'))
 {
 	Dog::reply('Yes!');
-}
-else
+} else
 {
 	Dog::reply('No!');
 }

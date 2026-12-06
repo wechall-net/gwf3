@@ -103,8 +103,7 @@ final class Slaytags_Tag extends GWF_Method
 				if (Slay_Tag::getByName($k) === false)
 				{
 					$errors[] = $this->module->lang('err_tag_uk');
-				}
-				else
+				} else
 				{
 					$tags[] = $k;
 				}

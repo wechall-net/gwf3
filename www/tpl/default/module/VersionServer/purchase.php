@@ -55,8 +55,7 @@ foreach ($tVars['modules'] as $module)
 	if ($client !== false)
 	{
 		$checked = $client->ownsModule($module->getVar('module_name'));
-	}
-	else
+	} else
 	{
 		$checked = isset($_POST['purchase']) ? isset($_POST['mod'][$module->getName()]) : $module->getPrice() == 0;
 	}
@@ -83,8 +82,7 @@ foreach ($tVars['designs'] as $design => $price)
 	if ($client !== false)
 	{
 		$checked = $client->ownsDesign($design);
-	}
-	else
+	} else
 	{
 		$checked = isset($_POST['purchase']) ? isset($_POST['design'][$design]) : $price == 0;
 	}

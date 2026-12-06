@@ -13,15 +13,13 @@ $argc = count($argv);
 if ($argc === 0)
 {
 	$user = Dog::getUser();
-}
-elseif ($argc === 1)
+} elseif ($argc === 1)
 {
 	if (false === ($user = Dog::getUserByArg($argv[0])))
 	{
 		return Dog::rply('err_user');
 	}
-}
-else
+} else
 {
 	return $plug->showHelp();
 }

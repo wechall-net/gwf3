@@ -20,8 +20,7 @@ if (false !== Common::getGet('login'))
 	if (preg_match('/statistics|tables|columns|table_constraints|key_column_usage|partitions|schema_privileges|schemata|database|schema\(\)/i', $username.$password))
 	{
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('on_match'));
-	}
-	else
+	} else
 	{
 		if (false === ($db = gdo_db_instance($secret['host'], $secret['username'], $secret['password'], $secret['database'])))
 		{
@@ -36,8 +35,7 @@ if (false !== Common::getGet('login'))
 		if (false === ($result = ($db->queryFirst($query, false))))
 		{
 			echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('on_login_fail'));
-		}
-		else
+		} else
 		{
 			$user = isset($result['username']) ? $result['username'] : '';
 			$message = isset($result['message']) ? $result['message'] : '';

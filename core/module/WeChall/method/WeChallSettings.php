@@ -251,8 +251,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 			{
 				unset($data['WC_NO_XSS_PASS']);
 				$back .= $this->module->message('msg_xss_pass_0');
-			}
-			else
+			} else
 			{
 				$data['WC_NO_XSS_PASS'] = $new_pass;
 				$back .= $this->module->message('msg_xss_pass_1');

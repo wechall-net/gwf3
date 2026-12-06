@@ -52,8 +52,7 @@ class GWF_NaviInstall
 						if(false === is_array($a) || count($a) < $c)
 						{
 							unset($pmlinks[$k]);
-						}
-						else
+						} else
 						{
 							# set permissions, overwritable
 							$groups = $method->getUserGroups();
@@ -142,8 +141,7 @@ class GWF_NaviInstall
 		{
 			# There is no PageMenu yet
 			$navigations = GDO::table('GWF_Navigations');
-		}
-		else
+		} else
 		{
 			# recursive remove old PageMenu
 			# TODO: merging possibility?
@@ -256,8 +254,7 @@ class GWF_NaviInstall
 			if ($modulecount === 0)
 			{
 				# TODO: remove the $modulename-Navigation
-			}
-			else
+			} else
 			{
 				$navigations->set("navis_count = '{$modulecount}'", "navis_name='{$modulename}'");
 			}

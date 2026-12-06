@@ -61,8 +61,7 @@ function wcProfileRegats(array $regats, $sort_url, $priv=false, $hide_score=fals
 		if ($hide_score)
 		{
 			$score = $percent = '???';
-		}
-		else
+		} else
 		{
 			$score = $regat->getVar('regat_score');
 			$percent = $regat->displayPercent($site->getOnsiteScore());
@@ -119,8 +118,7 @@ function wcProfileGraph(GWF_User $user, $type)
 		$href = GWF_WEB_ROOT.'graph/wc_'.$type.'.'.$user->urlencode('user_name').'.png';
 		$alt = WC_HTML::lang('alt_graph_'.$type, array($user->displayUsername()));
 		return sprintf('<img src="%s" alt="%s" title="%s" />', $href, $alt, $alt);
-	}
-	else
+	} else
 	{
 		$href = GWF_WEB_ROOT.'graph/wc_'.$type.'.'.$user->urlencode('user_name').'.vs.'.$tu->urlencode('user_name').'.png';
 		$alt = WC_HTML::lang('alt_graph_'.$type.'_vs', array($user->displayUsername(), $tu->displayUsername()));

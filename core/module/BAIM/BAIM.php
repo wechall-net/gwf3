@@ -56,8 +56,7 @@ final class BAIM
 		if (false === ($user = GWF_Session::getUser()))
 		{
 			$back .= self::menuRegister($module).self::menuLogin($module);
-		}
-		else
+		} else
 		{
 			$back .= self::menuAccount($module);
 			$back .= self::menuLogout($module);

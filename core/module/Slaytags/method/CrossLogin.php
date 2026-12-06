@@ -31,8 +31,7 @@ final class Slaytags_CrossLogin extends GWF_Method
 		if ($site === 1)
 		{
 			return $this->onCrossLoginSlayradio($userid, $token);
-		}
-		else
+		} else
 		{
 			return GWF_HTML::err('ERR_PARAMETER', array(__FILE__, __LINE__, 'site'));
 		}

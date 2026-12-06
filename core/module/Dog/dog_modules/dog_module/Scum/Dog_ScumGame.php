@@ -156,8 +156,7 @@ final class Dog_ScumGame
 			$name = $this->players[$this->current];
 			$msg .= " $name wins this round. $name's turn.";
 			$this->current_cards = array();
-		}
-		else { $msg .= " ".$this->players[$this->current]."'s turn."; }
+		} else { $msg .= " ".$this->players[$this->current]."'s turn."; }
 
 		$this->output($msg);
 
@@ -220,8 +219,7 @@ final class Dog_ScumGame
 			}
 			if ($cards[0] == "A") {
 				$this->current_cards = array();
-			}
-			else {
+			} else {
 				$this->current_cards = $cards;
 			}
 

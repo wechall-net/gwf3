@@ -72,8 +72,7 @@ class GWF_Message {
 			if(is_dir(GWF_WWW_PATH.$path))
 			{
 				self::$bbSmileyPath = $path;
-			}
-			else
+			} else
 			{
 				self::$bbSmileyPath = 'img/default/smile/';
 			}

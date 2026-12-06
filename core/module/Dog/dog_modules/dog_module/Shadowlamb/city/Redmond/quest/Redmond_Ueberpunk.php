@@ -10,8 +10,7 @@ final class Quest_Redmond_Ueberpunk extends SR_Quest
 		if (1 === $this->giveQuesties($player, $npc, 'UeberpunkHead', 0, 1, true))
 		{
 			return $this->onSolve($player);
-		}
-		else {
+		} else {
 			return $npc->reply($this->lang('bringme'));
 // 			$npc->reply('Bring me the head of that Ueberpunk scumbag. I will reward you well.');
 		}

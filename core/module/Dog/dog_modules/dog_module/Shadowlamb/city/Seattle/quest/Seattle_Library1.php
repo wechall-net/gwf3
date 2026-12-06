@@ -20,8 +20,7 @@ final class Quest_Seattle_Library1 extends SR_Quest
 			$player->message($this->lang('thx2'));
 // 			$player->message('The gnome returns to work.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply($this->lang('meh'));
 // 			return $npc->reply('Meh.');

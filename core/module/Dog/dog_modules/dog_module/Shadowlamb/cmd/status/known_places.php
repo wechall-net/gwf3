@@ -11,13 +11,11 @@ final class Shadowcmd_known_places extends Shadowcmd
 			if (is_numeric($args[0]))
 			{
 				$city = Shadowrun4::getCityByID($args[0]);
-			}
-			else
+			} else
 			{
 				$city = Shadowrun4::getCityByAbbrev($args[0]);
 			}
-		}
-		else
+		} else
 		{
 			$city = $party->getCityClass();
 		}

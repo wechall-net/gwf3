@@ -13,8 +13,7 @@ final class WC_CryptoChall
 		if (false === ($user = GWF_Session::getUser()))
 		{
 			$username = GWF_Session::getSessID();
-		}
-		else
+		} else
 		{
 			$username = $user->getVar('user_name');
 		}
@@ -66,8 +65,7 @@ final class WC_CryptoChall
 			if (($i % 16) === 15)
 			{
 				$back .= PHP_EOL;
-			}
-			else
+			} else
 			{
 				$back .= ' ';
 			}
@@ -87,8 +85,7 @@ final class WC_CryptoChall
 		if ($lowercase === true)
 		{
 			$need = array('a','b','c','d','e','f','g','h','i','r','s','l','m','n','o','p');
-		}
-		else
+		} else
 		{
 			$need = array('A','B','C','D','E','F','G','H','I','R','S','L','M','N','O','P');
 		}

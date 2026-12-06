@@ -18,8 +18,7 @@ foreach ($hex as $h)
 	if (!preg_match('/^[0-9a-f]+$/', $h))
 	{
 		$out .= ' ??';
-	}
-	else
+	} else
 	{
 		$out .= ' '.GWF_Numeric::baseConvert($h, 16, 10);
 	}

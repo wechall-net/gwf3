@@ -86,13 +86,11 @@ final class Redmond_Hellplayer extends SR_TalkingNPC
 				if ($has === true)
 				{
 					$quest->checkQuest($this, $player);
-				}
-				elseif ($done === true)
+				} elseif ($done === true)
 				{
 					$this->rply('thx');
 // 					$this->reply('Thank ya fo` your help, chummer. We currently have no`ther job for ya`.');
-				}
-				else
+				} else
 				{
 					$this->rply('run1');
 					$this->rply('run2');
@@ -111,8 +109,7 @@ final class Redmond_Hellplayer extends SR_TalkingNPC
 				if ($has === true)
 				{
 					$quest->checkQuest($this, $player);
-				}
-				else
+				} else
 				{
 					$this->rply('default');
 // 					$this->reply('Chummer, can`t yo` see we`re playin pool. One second...');

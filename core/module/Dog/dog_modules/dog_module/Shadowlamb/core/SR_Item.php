@@ -166,8 +166,7 @@ class SR_Item extends GDO
 				'sr4it_position' => 'delete',
 				'sr4it_microtime' => microtime(true),
 			);
-		}
-		else {
+		} else {
 			$is_null = false;
 		}
 
@@ -265,8 +264,7 @@ class SR_Item extends GDO
 		if ('' === ($modstring = Common::substrFrom($itemname, '_of_', '')))
 		{
 			$modifiers = NULL;
-		}
-		else
+		} else
 		{
 			$modifiers = $modstring;
 			if (false === self::checkModifiers($modstring))
@@ -353,8 +351,7 @@ class SR_Item extends GDO
 	{
 		if (count($this->modifiers) === 0) {
 			$modstring = NULL;
-		}
-		else {
+		} else {
 			$modstring = '';
 			foreach ($this->modifiers as $k => $v)
 			{
@@ -500,8 +497,7 @@ class SR_Item extends GDO
 			$t = $this->getRealAttackTime();
 			return $t > 0 ? $player->lang('atk_time', array($t)) : '';
 // 			return $t > 0 ? sprintf(" \X02UseTime\X02: %ss.", $t) : '';
-		}
-		else
+		} else
 		{
 			return '';
 		}
@@ -616,8 +612,7 @@ class SR_Item extends GDO
 		{
 			$b = $i = "\X02\X036";
 			$b2 = $i2 = "\X03\X02";
-		}
-		else
+		} else
 		{
 			$b = $i = "\X02\X0315";
 			$b2 = $i2 = "\X03\X02";
@@ -751,8 +746,7 @@ class SR_Item extends GDO
 					if (isset($back[$k]))
 					{
 						$back[$k] += $v;
-					}
-					else
+					} else
 					{
 						$back[$k] = $v;
 					}
@@ -799,12 +793,10 @@ class SR_Item extends GDO
 		if ($this->isImmortal())
 		{
 			return " \X02Immortal!\X02";
-		}
-		elseif ($this->isBroken())
+		} elseif ($this->isBroken())
 		{
 			return " \X02Broken!\X02";
-		}
-		else
+		} else
 		{
 			return sprintf(" \X02Best before\X02: %s.", GWF_Time::humanDuration($this->getDuration()-Shadowrun4::getTime()));
 		}
@@ -848,8 +840,7 @@ class SR_Item extends GDO
 		if ($d > 0)
 		{
 			return $d < Shadowrun4::getTime();
-		}
-		else
+		} else
 		{
 			return false;
 		}

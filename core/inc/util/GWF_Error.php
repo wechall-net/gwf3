@@ -85,8 +85,7 @@ final class GWF_Error
 		if (isset($this->all[$type][$title]))
 		{
 			$this->all[$type][$title] = array_merge($this->all[$type][$title], $messages);
-		}
-		else
+		} else
 		{
 			$this->all[$type][$title] = $messages;
 		}
@@ -98,8 +97,7 @@ final class GWF_Error
 		if (GWF_ERRORS_TO_SMARTY)
 		{
 			GWF_Template::addMainTvars(array('errors' => $errors));
-		}
-		elseif (!isset($_GET['ajax']))
+		} elseif (!isset($_GET['ajax']))
 		{
 			GWF_Website::addDefaultOutput($errors);
 			GWF_Template::addMainTvars(array('errors' => ''));

@@ -15,8 +15,7 @@ final class Quest_Seattle_Farmer extends SR_Quest
 		{
 			$npc->reply($this->lang('solved'));
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply($this->lang('more', array(max(0, $this->getNeededAmount()-$this->getAmount()))));
 		}

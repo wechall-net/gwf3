@@ -9,8 +9,7 @@ $plugin = Dog::getPlugin();
 if ('' === ($message = $plugin->msg()))
 {
 	$plugin->showHelp();
-}
-else
+} else
 {
 	Dog::getServer()->sendRAW($message);
 }

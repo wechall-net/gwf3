@@ -81,18 +81,15 @@ final class SR_PlayerStats extends GDO
 		if ($victim instanceof SR_HireNPC)
 		{
 			$column = 'npc';
-		}
-		elseif ($victim instanceof SR_NPC)
+		} elseif ($victim instanceof SR_NPC)
 		{
 			$column = 'mob';
-		}
-		else
+		} else
 		{
 			if ($victim->isRunner())
 			{
 				$column = 'runner';
-			}
-			else
+			} else
 			{
 				$column = 'human';
 			}

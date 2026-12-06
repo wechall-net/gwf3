@@ -201,8 +201,7 @@ final class GWF_ForumThread extends GDO
 	{
 		if ('0' === ($uid = GWF_Session::getUserID())) {
 			return 'thread_gid=0 AND thread_options&'.self::GUEST_VIEW;
-		}
-		else {
+		} else {
 			$grp = GWF_TABLE_PREFIX.'usergroup';
 			return "(thread_gid=0 OR (SELECT 1 FROM $grp WHERE ug_userid=$uid AND ug_groupid=thread_gid))";
 		}
@@ -250,8 +249,7 @@ final class GWF_ForumThread extends GDO
 			{
 				return false;
 			}
-		}
-		else
+		} else
 		{
 			$user instanceof GWF_User;
 			if ($user->isWebspider())
@@ -599,8 +597,7 @@ final class GWF_ForumThread extends GDO
 	{
 		if ($this->hasRead($user)) {
 			return true;
-		}
-		else {
+		} else {
 			$uid = $user->getVar('user_id');
 			return $this->saveVars(array(
 				'thread_unread' => $this->getVar('thread_unread').$uid.':',
@@ -617,8 +614,7 @@ final class GWF_ForumThread extends GDO
 		{
 			if ($user === false) {
 				$unread = 0;
-			}
-			else {
+			} else {
 				$unread = self::table(__CLASS__)->countRows(self::getUnreadQuery($user));
 			}
 		}

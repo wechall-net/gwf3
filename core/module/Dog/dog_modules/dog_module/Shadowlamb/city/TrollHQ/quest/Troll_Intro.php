@@ -16,8 +16,7 @@ final class Quest_Troll_Intro extends SR_Quest
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply('Yes better.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more'));
 // 			$npc->reply('Still cold.');

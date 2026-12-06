@@ -109,14 +109,11 @@ final class Admin_Move extends GWF_Method
 	{
 		if (Common::getGet('up') !== false) {
 			return self::$MOVE_UP;
-		}
-		elseif (Common::getGet('down') !== false) {
+		} elseif (Common::getGet('down') !== false) {
 			return self::$MOVE_DOWN;
-		}
-		elseif (Common::getGet('first') !== false) {
+		} elseif (Common::getGet('first') !== false) {
 			return self::$MOVE_FIRST;
-		}
-		elseif (Common::getGet('last') !== false) {
+		} elseif (Common::getGet('last') !== false) {
 			return self::$MOVE_LAST;
 		}
 	}

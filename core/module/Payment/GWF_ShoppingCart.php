@@ -25,8 +25,7 @@ final class GWF_ShoppingCart extends GDO
 		if (false !== ($cart = self::table(__CLASS__)->selectFirst("orderc_sessid='$sessid'")))
 		{
 			return $cart;
-		}
-		else
+		} else
 		{
 			$cart = new self(array(
 				'orderc_uid' => GWF_Session::getUserID(),

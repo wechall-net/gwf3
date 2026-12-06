@@ -22,8 +22,7 @@ final class Quest_Chicago_Uni3 extends SR_Quest
 		{
 			$npc->reply('Wow ... here is your money.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply(sprintf('I still need %d emerald for my experiments.', $need-$have));
 		}

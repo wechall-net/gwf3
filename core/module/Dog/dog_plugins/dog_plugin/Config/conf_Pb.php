@@ -25,8 +25,7 @@ if ($argc === 1)
 	{
 		$mod->showConfigVarNames('u');
 	}
-}
-elseif ($argc === 2)
+} elseif ($argc === 2)
 {
 	$name = $argv[0];
 	if (false !== ($plug = Dog_Plugin::getPlugWithPerms($serv, $chan, $user, $name)))
@@ -38,8 +37,7 @@ elseif ($argc === 2)
 	{
 		$mod->showConfigVar('u', $argv[1]);
 	}
-}
-elseif ($argc === 3)
+} elseif ($argc === 3)
 {
 	$name = $argv[0];
 	if (false !== ($plug = Dog_Plugin::getPlugWithPerms($serv, $chan, $user, $name)))
@@ -51,8 +49,7 @@ elseif ($argc === 3)
 	{
 		$mod->setConfigVar('u', $argv[1], $argv[2]);
 	}
-}
-else
+} else
 {
 	$plugin->showHelp();
 }

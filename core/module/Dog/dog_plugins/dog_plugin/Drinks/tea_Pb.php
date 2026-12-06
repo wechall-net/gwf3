@@ -11,12 +11,10 @@ $argc = count($argv);
 if ($argc === 0)
 {
 	$argv[0] = Dog::getUser()->getName();
-}
-elseif ($argc > 1)
+} elseif ($argc > 1)
 {
 	$plugin->showHelp();
-}
-else
+} else
 {
 	$plugin->rplyAction('tea', array($argv[0]));
 }

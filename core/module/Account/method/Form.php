@@ -57,8 +57,7 @@ final class Account_Form extends GWF_Method
 		{
 			$formGPG = $this->getFormGPG();
 			$tVars['form_gpg'] = $formGPG->templateY($this->module->lang('ft_gpg'));
-		}
-		else
+		} else
 		{
 			$tVars['form_gpg'] = '';
 		}
@@ -127,8 +126,7 @@ final class Account_Form extends GWF_Method
 			{
 				$data['avatar'] = array(GWF_Form::HEADLINE, $user->displayAvatar(), $this->module->lang('th_avatar'));
 				$data['drop_avatar'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_drop_avatar'), '');
-			}
-			else
+			} else
 			{
 				$data['avatar'] = array(GWF_Form::FILE_OPT, '', $this->module->lang('th_avatar'));
 			}
@@ -434,8 +432,7 @@ final class Account_Form extends GWF_Method
 			if (false === ($file_content = file_get_contents($file['tmp_name']))) {
 				$file_content = '';
 			}
-		}
-		else { $file_content = $form->getVar('gpg_paste'); }
+		} else { $file_content = $form->getVar('gpg_paste'); }
 
 		$file_content = trim($file_content);
 

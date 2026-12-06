@@ -14,8 +14,7 @@ final class GWF_AdminWebSpiders
 			if (false === ($users->update("user_options=user_options|$hide", "user_options&$spider"))) {
 				return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
 			}
-		}
-		else {
+		} else {
 			$sh = $hide|$spider;
 			if (false === ($users->update("user_options=user_options-$hide", "user_options&$sh=$sh"))) {
 				return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
@@ -64,8 +63,7 @@ final class GWF_AdminWebSpiders
 				$botname = $line;
 				$ips = array();
 				echo "SWITCHING TO NEXT BOT: $line<br/>";
-			}
-			else
+			} else
 			{
 				$ips[] = $line;
 			}
@@ -269,8 +267,7 @@ final class GWF_AdminWebSpiders
 				$ranged[$i][0] = $ip;
 //				echo "IP is consecutive left.<br/>";
 				return true;
-			}
-			elseif (bcsub($ip, $ipmax) === '1') {
+			} elseif (bcsub($ip, $ipmax) === '1') {
 				$ranged[$i][1] = $ip;
 //				echo "IP is consecutive right.<br/>";
 				return true;

@@ -33,45 +33,37 @@ final class Redmond_Hotelier extends SR_RealNPC
 // 			$player->help('Equip your items now with the #equip command. Try #(eq)uip 3, #(eq)uip Trousers and #eq Shoes.');
 // 			$player->help('Check your character with: #(s)tatus, #(i)nventory, #e(q)uipment. Examine items with #(ex)amine.');
 // 			$player->help('The first thing you should do after checking your equipment is to find new "#kp" in your current city with #(exp)lore.');
-		}
-
-		elseif ($word === 'renraku')
+		} elseif ($word === 'renraku')
 		{
 			$this->rply('renraku1');
 			$this->rply('renraku2');
 // 			$this->reply('Geez, you don`t even remember what Renraku is?');
 // 			$this->reply('Check out these links: http://www.intercom.net/user/logan1/raku.htm and http://shadowrun.wikia.com/index.php/Renraku_Computer_Systems, chiphead.');
-		}
-		elseif ($word === 'chiphead')
+		} elseif ($word === 'chiphead')
 		{
 			$this->rply('chiphead');
 // 			$this->reply('Yeah, chiphead... Oh you don`t have a headcomputer yet? Your hairstyle suggested it.');
-		}
-		elseif ($word === 'headcomputer')
+		} elseif ($word === 'headcomputer')
 		{
 			$this->rply('headcomputer');
 // 			$this->reply('Chummer, you must be really confused... A headcomputer is an interface to connect you to computer terminals... Maybe get some '.$c.'sleep.');
-		}
-		elseif ($word === 'hello')
+		} elseif ($word === 'hello')
 		{
 			$this->rply('hello');
 // 			$this->reply('Yeah, hello. Do you need a Hotel room? Somehow I like you chummer, so you don`t need to pay.');
 			$player->giveKnowledge('words', 'Yes');
 			$player->giveKnowledge('words', 'No');
-		}
-		elseif ($word === 'yes')
+		} elseif ($word === 'yes')
 		{
 			$this->rply('yes');
 			$player->giveKnowledge('words', 'Yes');
 // 			$this->reply('Oh yes, you need a room to rest. Just do '.$c.'sleep here. You don`t need to pay.');
-		}
-		elseif ($word === 'no')
+		} elseif ($word === 'no')
 		{
 			$this->rply('no');
 			$player->giveKnowledge('words', 'No');
 // 			$this->reply('Oh, alright, if you don`t need a room now. You can come back anytime.');
-		}
-		else
+		} else
 		{
 			$this->rply('default');
 // 			$this->reply('Hello, chummer, I hope you are alright now?');

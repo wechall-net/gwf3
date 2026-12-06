@@ -80,8 +80,7 @@ final class WC_Warflags extends GDO
 					'wf_last_attempt' => NULL,
 					'wf_solved_at' => GWF_Time::getDate(),
 				));
-			}
-			else
+			} else
 			{
 				return true;
 			}

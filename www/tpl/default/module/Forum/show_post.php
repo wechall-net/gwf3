@@ -38,8 +38,7 @@
 			$txt = $tLang->lang('at_mailto', array($user->displayUsername()));
 			if ($user->isOptionEnabled(GWF_User::SHOW_EMAIL)) {
 				$buttons .= GWF_Button::mail('mailto:'.$email, $txt);
-			}
-			elseif ($user->isOptionEnabled(GWF_User::ALLOW_EMAIL)) {
+			} elseif ($user->isOptionEnabled(GWF_User::ALLOW_EMAIL)) {
 				$buttons .= GWF_Button::mail(GWF_WEB_ROOT.'send/email/to/'.$user->urlencode('user_name'));
 			}
 		}
@@ -104,8 +103,7 @@ if ($actions) {
 					if ($can_edit) {
 						$attach .= sprintf('<div>%s</div>', $edit);
 					}
-				}
-				else {
+				} else {
 					$attach .= '<div class="gwf_attachment">'.PHP_EOL;
 					$attach .= sprintf('<div>%s: <a href="%s">%s</a></div>', $tLang->lang('th_file_name'), $a->hrefDownload(), $att_name);
 					$attach .= sprintf('<div>%s: %s</div>', $tLang->lang('th_file_size'), GWF_Upload::humanFilesize($a->getVar('fatt_size')));

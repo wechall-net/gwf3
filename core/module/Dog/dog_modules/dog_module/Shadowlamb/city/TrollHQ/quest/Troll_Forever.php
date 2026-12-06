@@ -16,8 +16,7 @@ final class Quest_Troll_Forever extends SR_Quest
 			$npc->reply($this->lang('thx'));
 // 			$npc->reply('Thanks friend!');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply($this->lang('more'));
 // 			$npc->reply('You too weak?');

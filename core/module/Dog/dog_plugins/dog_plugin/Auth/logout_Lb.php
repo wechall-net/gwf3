@@ -16,12 +16,10 @@ $plugin = Dog::getPlugin();
 if ($plugin->argc() !== 0)
 {
 	$plugin->showHelp();
-}
-elseif (!$user->isLoggedIn())
+} elseif (!$user->isLoggedIn())
 {
 	$plugin->rply('not_in');
-}
-else
+} else
 {
 	$user->setLoggedIn(false);
 	$plugin->rply('out');

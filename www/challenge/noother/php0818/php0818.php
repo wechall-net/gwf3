@@ -12,8 +12,7 @@ if (isset($_POST['answer']))
 	if (noother_says_correct(Common::getPostString('number')))
 	{
 		$chall->onChallengeSolved(GWF_Session::getUserID());
-	}
-	else
+	} else
 	{
 		echo GWF_HTML::error('PHP 0818', $chall->lang('err_wrong'), false);
 	}

@@ -73,8 +73,7 @@ final class DOGMOD_Warfare extends Dog_Module
 					if ($this->auto_probe)
 					{
 						$this->addIP($server, $ip);
-					}
-					else
+					} else
 					{
 						$this->output(sprintf('User %s has IP %s.', $user->getName(), $ip));
 					}
@@ -136,11 +135,9 @@ final class DOGMOD_Warfare extends Dog_Module
 		if (GWF_IP6::isValidV4($message)) {
 			$ip = $message;
 			$host = 'my.ip.com';
-		}
-		elseif ($message !== ($ip = gethostbyname($message))) {
+		} elseif ($message !== ($ip = gethostbyname($message))) {
 			$host = $message;
-		}
-		else {
+		} else {
 			return "Cannot resolve hostname $message.";
 		}
 		$this->addIP($server, $ip);
@@ -241,8 +238,7 @@ final class DOGMOD_Warfare extends Dog_Module
 		$this->curr_port++;
 		if (count(self::$PORTS)==$this->curr_port) {
 			$this->onJobDone();
-		}
-		else {
+		} else {
 			$port = self::$PORTS[$this->curr_port];
 			$this->discoverService($port);
 		}

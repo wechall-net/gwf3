@@ -179,8 +179,7 @@ final class Module_Forum extends GWF_Module
 		if (0 !== ($this->post_id = (int)Common::getGet('pid', 0))) {
 			if (false === ($this->post = GWF_ForumPost::getPost($this->post_id))) {
 				$this->post_id = 0;
-			}
-			elseif (false !== ($this->thread = $this->post->getThread())) {
+			} elseif (false !== ($this->thread = $this->post->getThread())) {
 				$this->thread_id = $this->thread->getID();
 				if (false !== ($this->board = $this->thread->getBoard())) {
 					$this->board_id = $this->board->getID();
@@ -192,8 +191,7 @@ final class Module_Forum extends GWF_Module
 		elseif (0 !== ($this->thread_id = (int)Common::getGet('tid', 0))) {
 			if (false === ($this->thread = GWF_ForumThread::getThread($this->thread_id))) {
 				$this->thread_id = 0;
-			}
-			elseif (false !== ($this->board = $this->thread->getBoard())) {
+			} elseif (false !== ($this->board = $this->thread->getBoard())) {
 				$this->board_id = $this->board->getID();
 			}
 		}
@@ -264,7 +262,7 @@ final class Module_Forum extends GWF_Module
 			return $this->lang('err_title_short');
 		} elseif ($len > $this->getMaxTitleLen()) {
 			return $this->lang('err_title_long', array($this->getMaxTitleLen()));
-		}else {
+		} else {
 			return false;
 		}
 	}
@@ -278,7 +276,7 @@ final class Module_Forum extends GWF_Module
 			return $this->lang('err_descr_short');
 		} elseif ($len > $this->getMaxDescrLen()) {
 			return $this->lang('err_descr_long', $this->getMaxDescrLen());
-		}else {
+		} else {
 			return false;
 		}
 	}
@@ -292,7 +290,7 @@ final class Module_Forum extends GWF_Module
 			return $this->lang('err_msg_short');
 		} elseif ($len > $this->getMaxMessageLen()) {
 			return $this->lang('err_msg_long', $this->getMaxMessageLen());
-		}else {
+		} else {
 			return false;
 		}
 	}
@@ -306,7 +304,7 @@ final class Module_Forum extends GWF_Module
 			return $this->lang('err_sig_short');
 		} elseif ($len > $this->getMaxSignatureLen()) {
 			return $this->lang('err_sig_long', $this->getMaxSignatureLen());
-		}else {
+		} else {
 			return false;
 		}
 	}
@@ -358,12 +356,10 @@ final class Module_Forum extends GWF_Module
 			if ($user->getLevel() < $this->cfgPostMinLevel())
 			{
 				return $this->error('err_post_level', array($this->cfgPostMinLevel()));
-			}
-			elseif ($user->isWebspider())
+			} elseif ($user->isWebspider())
 			{
 				return GWF_HTML::err('ERR_NO_PERMISSION');
-			}
-			else
+			} else
 			{
 				return false;
 			}

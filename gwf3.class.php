@@ -81,8 +81,7 @@ class GWF3
 			if (GWF_WORKER_IP !== (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : ''))
 			{
 				die(GWF_SITENAME.' is down for maintainance.<br/>'.GWF_DOWN_REASON);
-			}
-			else
+			} else
 			{
 				GWF_Website::addDefaultOutput('<p style="color: #ff0000">Welcome back Admin! GWF_WORKER_IP is activated</p>');
 			}
@@ -361,8 +360,7 @@ class GWF3
 		{
 			setcookie(GWF_SESS_NAME, 'i_like_cookies', time()+(60*60*24), '/', GWF_Session::getDomain());
 			GWF_Session::initFakeSession();
-		}
-		else
+		} else
 		{
 			if (false === GWF_Session::start($blocking))
 			{
@@ -437,8 +435,7 @@ class GWF3
 			{
 				self::$page = GWF_Website::getDefaultOutput().self::$page;
 			}
-		}
-		else
+		} else
 		{
 			# TODO: HTTP Response code (by GWF_Exception(?))
 			self::$page = GWF_HTML::err('ERR_MODULE_DISABLED', array(self::$MODULE->display('module_name')));
@@ -479,8 +476,7 @@ class GWF3
 		if (true === isset($_GET['ajax']))
 		{
 			return self::$page;
-		}
-		else
+		} else
 		{
 			$page = $content === NULL ? self::$page : $content;
 			return GWF_Website::displayPage($page);

@@ -30,8 +30,7 @@ if ($box !== '') {
 		<div class="gwf_pm_sender">
 		<?php if ($s) {
 			echo $tLang->lang('th_pm_to').'&nbsp;'.$pm->getReceiver()->displayProfileLink();
-		 }
-		 else {
+		 } else {
 			echo $tLang->lang('th_pm_from').'&nbsp;'.$pm->getSender()->displayProfileLink();
 		 }
 		?>
@@ -50,15 +49,13 @@ if ($box !== '') {
 			foreach ($prevs as $prev) {
 				$buttons .= GWF_Button::prev($prev->getDisplayHREF(), $tLang->lang('btn_prev'));
 			}
-		}
-		else {
+		} else {
 //			$buttons .= GWF_Button::prev('#', $tLang->lang('btn_prev'));
 		}
 
 		if (!$pm->hasDeleted($u)) {
 			$buttons .= GWF_Button::delete($pm->getDeleteHREF($u->getID()), $tLang->lang('btn_delete'));
-		}
-		else {
+		} else {
 			$buttons .= GWF_Button::restore($pm->getRestoreHREF(), $tLang->lang('btn_restore'));
 		}
 		if ($pm->canEdit($u)) {
@@ -77,8 +74,7 @@ if ($box !== '') {
 			foreach ($nexts as $next) {
 				$buttons .= GWF_Button::next($next->getDisplayHREF(), $tLang->lang('btn_next'));
 			}
-		}
-		else {
+		} else {
 //			$buttons .= GWF_Button::next('#', $tLang->lang('btn_next'));
 		}
 

@@ -48,8 +48,7 @@ final class Shadowcmd_gm extends Shadowcmd
 		if ($var === 'const_vars')
 		{
 			$target->reloadConstVars();
-		}
-		else
+		} else
 		{
 			$target->modify();
 		}

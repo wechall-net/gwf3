@@ -50,8 +50,7 @@ function dog_svn_info($key, $repo, $user='', $pass='', $displayurl='', $channels
 					$server->sendPRIVMSG($channel, $msg);
 				}
 			}
-		}
-		else
+		} else
 		{
 			# To all servers in matching channels
 			foreach (DOG::getServers() as $server)

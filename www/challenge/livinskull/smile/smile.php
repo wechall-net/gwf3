@@ -203,9 +203,7 @@ if (isset($_POST['add']))
 	# This will stop you from exploiting too much! :p
 	require_once 'challenge/livinskull/smile/secure.php';
 	echo $form->onAdd($chall);
-}
-
-elseif (isset($_POST['upload']))
+} elseif (isset($_POST['upload']))
 {
 	# This will stop you from exploiting too much! :o
 	require_once 'challenge/livinskull/smile/secure.php';

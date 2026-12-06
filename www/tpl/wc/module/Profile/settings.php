@@ -7,8 +7,7 @@ if (false !== ($mod_gb = GWF_Module::getModule('Guestbook'))) {
 	$mod_gb->onInclude();
 	if (false !== ($gb = $mod_gb->getGuestbook($user->getID()))) {
 		echo GWF_Button::generic(WC_HTML::lang('btn_manage_gb'), $gb->hrefEdit());
-	}
-	elseif ($mod_gb->canCreateGuestbook($user)) {
+	} elseif ($mod_gb->canCreateGuestbook($user)) {
 		echo GWF_Button::generic(WC_HTML::lang('btn_manage_gb'), Module_WeChall::hrefCreateGB());
 	}
 }

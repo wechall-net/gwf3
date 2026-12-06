@@ -5,8 +5,7 @@ if ((isset($_GET['show'])) && (is_string($_GET['show'])))
 	{
 		header('Content-Type: text/plain;');
 		die(file_get_contents('smile.php'));
-	}
-	elseif ($_GET['show'] === 'livin_smile')
+	} elseif ($_GET['show'] === 'livin_smile')
 	{
 		header('Content-Type: text/plain;');
 		die(file_get_contents('LIVIN_Smile.php'));
@@ -29,8 +28,7 @@ if (false !== ($answer = Common::getPostString('answer', false)))
 	if ($answer === $solution)
 	{
 		$chall->onChallengeSolved(GWF_Session::getUserID());
-	}
-	else
+	} else
 	{
 		echo WC_HTML::error('err_wrong');
 	}

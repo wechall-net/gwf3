@@ -63,8 +63,7 @@ final class GWF_News extends GDO
 			if (false === ($news->insert())) {
 				return false;
 			}
-		}
-		else
+		} else
 		{
 			$news->setVar('news_id', '0');
 		}
@@ -85,8 +84,7 @@ final class GWF_News extends GDO
 			{
 				return false;
 			}
-		}
-		else
+		} else
 		{
 // 			$news->setVar('news_trans', array($langid=>$transdata));
 			$news->setVar('news_userid', GWF_User::getByID($userid));
@@ -399,8 +397,7 @@ final class GWF_News extends GDO
 
 		if (false === ($user = GWF_User::getByEmail($email))) {
 			$username = $module->lang('anrede', array( $email));
-		}
-		else {
+		} else {
 			$username = $module->lang('anrede', array( $user->getName()));
 		}
 

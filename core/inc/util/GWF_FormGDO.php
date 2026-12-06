@@ -190,12 +190,10 @@ final class GWF_FormGDO
 					$filtered[$colname] = array(GDO::ENUM, GDO::NULL, array());
 				}
 				$filtered[$colname][2][] = $choice;
-			}
-			elseif (strpos($c, '&') !== false)
+			} elseif (strpos($c, '&') !== false)
 			{
 				$filtered[$c] = $gdo->getColumnDefine($gdo->getOptionsName());
-			}
-			else
+			} else
 			{
 				$filtered[$c] = $gdo->getColumnDefine($c);
 			}

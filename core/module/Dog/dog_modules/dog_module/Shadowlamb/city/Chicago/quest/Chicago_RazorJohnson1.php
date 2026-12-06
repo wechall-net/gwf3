@@ -24,8 +24,7 @@ final class Quest_Chicago_RazorJohnson1 extends SR_Quest
 			$npc->reply('Excellent. Here is a compensation for your time.');
 			$player->message('Mr. Johnson hands you an envelope.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply(sprintf('We could still need %d ElectricPart(s).', $need-$have));
 		}

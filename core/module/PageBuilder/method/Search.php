@@ -112,8 +112,7 @@ final class PageBuilder_Search extends GWF_Method
 // 				if (in_array($lid, $lids, true))
 				{
 					$langstring .= sprintf('<a href="%s%s">%s</a>', GWF_WEB_ROOT, $_langs[$lid][0], $language->displayFlag(), $lid);
-				}
-				else
+				} else
 				{
 					$langstring .= sprintf('<a href="%sindex.php?mo=PageBuilder&me=Translate&pageid=%s&to_lang_id=%s">%s</a>', GWF_WEB_ROOT, $otherid, $lid, GWF_Language::displayUnknownFlag($module->lang('translate_to', array($language->displayName()))));
 				}

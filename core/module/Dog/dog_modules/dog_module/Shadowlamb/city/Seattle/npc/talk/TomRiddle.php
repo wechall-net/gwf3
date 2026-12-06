@@ -37,8 +37,7 @@ final class Seattle_TomRiddle extends SR_TalkingNPC
 			{
 				$player->message($this->langNPC('skills1'));
 // 				$player->message('With your awesome crypto skills you can easily read the message: "the password to my safe is not phoenix but hummingbird."');
-			}
-			elseif ($cry >= 0)
+			} elseif ($cry >= 0)
 			{
 				$player->message($this->langNPC('skills2'));
 // 				$player->message('With your awesome crypto skills you immediately recognize it\'s a simple anagram for each word.');

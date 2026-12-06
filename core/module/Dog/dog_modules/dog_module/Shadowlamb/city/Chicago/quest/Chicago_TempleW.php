@@ -23,8 +23,7 @@ final class Quest_Chicago_TempleW extends SR_Quest
 		{
 			$npc->reply('Excellent. When you have brought all stones to their temples, the black magician will help you with your magic.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply(sprintf('We could still need %d more Diamond(s).', $need-$have));
 		}

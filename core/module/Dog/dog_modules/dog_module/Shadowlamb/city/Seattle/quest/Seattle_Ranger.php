@@ -15,8 +15,7 @@ final class Quest_Seattle_Ranger extends SR_Quest
 			$player->message($this->lang('thx3'));
 			$npc->reply($this->lang('thx4'));
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$player->message($this->lang('more'));
 		}

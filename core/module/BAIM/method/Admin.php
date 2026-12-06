@@ -63,9 +63,7 @@ final class BAIM_Admin extends GWF_Method
 
 		if ($count > 1) {
 			return $this->module->error('err_mc_cheater');
-		}
-
-		elseif ($count === 0) {
+		} elseif ($count === 0) {
 			return $this->module->error('err_no_mc_set');
 		}
 

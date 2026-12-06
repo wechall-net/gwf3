@@ -108,8 +108,7 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 					$server->sendPRIVMSG($channel, $msg);
 				}
 			}
-		}
-		else
+		} else
 		{
 			# To all servers in matching channels
 			foreach (Dog::getServers() as $server)

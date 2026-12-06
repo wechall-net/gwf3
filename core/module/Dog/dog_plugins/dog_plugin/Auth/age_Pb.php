@@ -11,9 +11,7 @@ $plugin = Dog::getPlugin();
 if (Dog::getUser()->getName() === 'Wyshfire')
 {
 	$plugin->rply('tween');
-}
-
-else
+} else
 {
 	$plugin->rply('recursive');
 }

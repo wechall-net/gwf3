@@ -94,12 +94,10 @@ final class GWF_VersionFiles extends GDO
 
 		# Get modulename
 		if (is_string($modulename)) { // keep
-		}
-		elseif ($basedir === 'modules') {
+		} elseif ($basedir === 'modules') {
 			$modulename = substr($fullpath, 8);
 			$modulename = Common::substrUntil($modulename, '/');
-		}
-		else {
+		} else {
 			$modulename = '';
 		}
 

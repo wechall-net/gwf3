@@ -36,8 +36,7 @@ final class Quest_Chicago_ShrineMonksRevenge extends SR_Quest
 		{
 			$npc->reply('We thank you very much in the name of our little shrine.');
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return
 				$npc->reply(sprintf('You punished %d/%d Goblins, %d/%d Orks and %d/%d Trolls. More!',

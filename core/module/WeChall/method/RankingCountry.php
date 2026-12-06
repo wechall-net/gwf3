@@ -84,8 +84,7 @@ final class WeChall_RankingCountry extends GWF_Method
 		)
 		{
 			return GWF_IP2Country::detectCountryID();
-		}
-		else
+		} else
 		{
 			return $cid;
 		}

@@ -60,16 +60,13 @@ foreach ($tVars['groups'] as $group)
 	if ($user->isGuest())
 	{
 		echo '<td></td>'.PHP_EOL;
-	}
-	elseif ($in_grp)
+	} elseif ($in_grp)
 	{
 		echo GWF_Table::column(sprintf('<input type="submit" name="part[%s]" value="%s" />', $group->getVar('group_id'), $btn_part));
-	}
-	elseif ($group->isOptionEnabled(GWF_Group::FREE))
+	} elseif ($group->isOptionEnabled(GWF_Group::FREE))
 	{
 		echo GWF_Table::column(sprintf('<input type="submit" name="join[%s]" value="%s" />', $group->getVar('group_id'), $btn_join));
-	}
-	else
+	} else
 	{
 		echo '<td></td>'.PHP_EOL;
 	}

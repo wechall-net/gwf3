@@ -268,8 +268,7 @@ final class GWF_Validator
 			if ($arg[$i]<'0' || $arg[$i]>'9') {
 				if (is_string($unset)) {
 					$_POST[$key] = $unset;
-				}
-				elseif ($unset) {
+				} elseif ($unset) {
 					$_POST[$key] = '';
 				}
 				return $m->lang('err_'.$key, array($min, $max));
@@ -333,8 +332,7 @@ final class GWF_Validator
 		}
 
 		# Unset
-		if ($unset === true) { $_POST[$key] = ''; }
-		elseif ($unset !== false) { $_POST[$key] = $unset; }
+		if ($unset === true) { $_POST[$key] = ''; } elseif ($unset !== false) { $_POST[$key] = $unset; }
 
 		# return error msg
 		return $m->lang('err_'.$key);

@@ -17,14 +17,12 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 // 				$this->reply('Haha ok chummer... I will wait for your delivery.');
 				$quest1->accept($player);
 				$player->unsetTemp('Redmond_AresDwarf_I_sr');
-			}
-			elseif ($word === 'no')
+			} elseif ($word === 'no')
 			{
 				$player->unsetTemp('Redmond_AresDwarf_I_sr');
 				$this->rply('laters');
 // 				$this->reply('Well, if you change your mind.. Come back later.');
-			}
-			else
+			} else
 			{
 				$this->rply('confirm');
 // 				$this->reply('Do you accept the quest, chummer?');
@@ -54,18 +52,14 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 // 				$this->reply('If you could help help us we will reward you gracefully.');
 				$player->setTemp('Redmond_AresDwarf_I_sr', true);
 			}
-		}
-
-		else
+		} else
 		{
 			if ($has1 === true) {
 				$this->checkQuest1($player, $quest1);
-			}
-			elseif ($word === 'yes' || $word === 'no') {
+			} elseif ($word === 'yes' || $word === 'no') {
 				$this->rply('default2');
 // 				$this->reply('We have the finest weapons and utilities. Low prices and high damage =)');
-			}
-			else {
+			} else {
 				$this->rply('default1');
 // 				$this->reply("Hello my friend, are you interested in fine Ares armoury?");
 			}
@@ -87,8 +81,7 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 		if ($have >= $need)
 		{
 			$quest1->onSolve($player);
-		}
-		else
+		} else
 		{
 			$this->rply('pls', array($need-$have));
 // 			$this->reply(sprintf('Could you please bring me %d more knives?', $need));

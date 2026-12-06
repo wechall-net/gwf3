@@ -180,8 +180,7 @@ final class PT_Menu
 			$back .= self::displayMenuLogout($module);
 			$back .= self::displayMenuAdmin($module);
 			$back .= self::displayMenuHelpdesk($module);
-		}
-		else
+		} else
 		{
 			$back .= self::displayMenuLogin($module);
 			$back .= self::displayMenuRegister($module);

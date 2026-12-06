@@ -20,8 +20,7 @@ final class Redmond_BlackDwarf extends SR_TalkingNPC
 // 					$this->reply('Thank you chummer, I really need it and can`t leave.');
 					$player->unsetTemp(self::TEMP_WORD);
 					$quest->accept($player);
-				}
-				else
+				} else
 				{
 					$this->rply('yes1');
 // 					$this->reply('Yes chummer!');
@@ -34,8 +33,7 @@ final class Redmond_BlackDwarf extends SR_TalkingNPC
 					$this->rply('no2');
 // 					$this->reply('Ok, if you don`t have time I have to look for another chummer');
 					$player->unsetTemp(self::TEMP_WORD);
-				}
-				else
+				} else
 				{
 					$this->rply('no1');
 // 					$this->reply('No what?');
@@ -47,23 +45,19 @@ final class Redmond_BlackDwarf extends SR_TalkingNPC
 				if ($has)
 				{
 					$quest->checkQuest($this, $player);
-				}
-				elseif ($player->hasTemp(self::TEMP_WORD))
+				} elseif ($player->hasTemp(self::TEMP_WORD))
 				{
 					$this->rply('pls');
 // 					$this->reply('Can you?');
-				}
-				elseif ($done)
+				} elseif ($done)
 				{
 					$this->rply('thx');
 // 					$this->reply('Thanks to you, I can smith and runecraft items again :)');
-				}
-				elseif ($has)
+				} elseif ($has)
 				{
 					$this->rply('aww');
 // 					$this->reply('I still have no SmithHammer. No hammer, No business. :/');
-				}
-				else
+				} else
 				{
 					$this->rply('run1');
 					$this->rply('run2');
@@ -77,8 +71,7 @@ final class Redmond_BlackDwarf extends SR_TalkingNPC
 				if ($has)
 				{
 					$quest->checkQuest($this, $player);
-				}
-				else
+				} else
 				{
 					$this->rply('hello');
 					$player->giveKnowledge('words', 'Smithing');

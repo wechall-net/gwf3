@@ -206,9 +206,7 @@ abstract class SR_Bank extends SR_Location
 				$player->removeFromInventory($item);
 				$player->putInBank($item);
 				$stored = 1;
-			}
-
-			else
+			} else
 			{
 				$amt = (int)$args[1];
 				if ($amt < 1)
@@ -280,14 +278,12 @@ abstract class SR_Bank extends SR_Location
 			{
 				$from = (int)$lims[0];
 				$to = $from;
-			}
-			else
+			} else
 			{
 				$from = (strlen($lims[0]) === 0) ? $min : (int)$lims[0];
 				$to = (strlen($lims[1]) === 0) ? $max : (int)$lims[1];
 			}
-		}
-		else
+		} else
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'pushall'));
 			return false;
@@ -429,9 +425,7 @@ abstract class SR_Bank extends SR_Location
 			}
 
 			$collected = $item->getAmount();
-		}
-
-		else
+		} else
 		{
 			# Args
 			$amt = (int)$args[1];
@@ -446,8 +440,7 @@ abstract class SR_Bank extends SR_Location
 			if ($item->isItemStackable())
 			{
 				$have_amt = $item->getAmount();
-			}
-			else
+			} else
 			{
 				$items2 = $player->getBankItemsByItemName($item->getItemName(), $amt);
 				$have_amt = count($items2);
@@ -492,12 +485,10 @@ abstract class SR_Bank extends SR_Location
 					if (false === $player->removeFromBank($item2))
 					{
 						$bot->reply(sprintf('Database error in %s line %s.', __FILE__, __LINE__));
-					}
-					elseif (false === $player->giveItem($item2))
+					} elseif (false === $player->giveItem($item2))
 					{
 						$bot->reply(sprintf('Database error in %s line %s.', __FILE__, __LINE__));
-					}
-					else
+					} else
 					{
 						$collected++;
 						if ($collected >= $amt)
@@ -553,14 +544,12 @@ abstract class SR_Bank extends SR_Location
 			{
 				$from = (int)$lims[0];
 				$to = $from;
-			}
-			else
+			} else
 			{
 				$from = (strlen($lims[0]) === 0) ? $min : (int)$lims[0];
 				$to = (strlen($lims[1]) === 0) ? $max : (int)$lims[1];
 			}
-		}
-		else
+		} else
 		{
 			$bot->reply(Shadowhelp::getHelp($player, 'popall'));
 			return false;

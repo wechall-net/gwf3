@@ -42,8 +42,7 @@ foreach ($tVars['sites'] as $site)
 		printf('<td class="gwf_num">%s</td>', $site->getVar('site_usercount'));
 		printf('<td class="gwf_num">%s</td>', $site->getVar('site_challcount'));
 		printf('<td class="gwf_num">%s</td>', $site->displayAvg());
-	}
-	else
+	} else
 	{
 		echo str_repeat('<td></td>', 3);
 	}

@@ -41,8 +41,7 @@ foreach ($tVars['userdata'] as $user)
 		$solved = $user->getVar($var);
 //		$solved = $user->getVar('regat_solved');
 		$logo = $tVars['site']->displayLogoU($user, $user->getVar($var), 2, 32, true);
-	}
-	else {
+	} else {
 		$solved = 0;
 		$logo = '<span class="stublogo"></span>';
 	}
@@ -59,8 +58,7 @@ foreach ($tVars['userdata'] as $user)
 			$osr = '?';
 		}
 		$onsiterank = "&nbsp;($osr)";
-	}
-	else {
+	} else {
 		$onsiterank = '';
 	}
 
@@ -86,8 +84,7 @@ foreach ($tVars['userdata'] as $user)
 			$percent = round($solved*100,2);
 			$txt = $username.$solvetext.$percent.'%'.$ontxt.$site->display('site_name');
 			echo $site->displayLogo(round(30*$solved+2), $txt, $solved>=1, 32, $username);
-		}
-		else {
+		} else {
 			echo '<span class="stublogo"></span>';
 		}
 //		echo $site->displayLogoU($user, $user->getVar('site_'.$sid), 2, 32, true);

@@ -56,8 +56,7 @@ final class GWF_RSS
 		if (count($this->items) === 0)
 		{
 			$date = GWF_Website::getBirthdate();
-		}
-		else
+		} else
 		{
 			$item = $this->items[0];
 			return $item->getRSSPubDate();

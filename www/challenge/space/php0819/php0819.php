@@ -13,8 +13,7 @@ $challenge = function()
 	try
 	{
 		eval("\$spaceone = $f");
-	}
-	catch (Exception $e)
+	} catch (Exception $e)
 	{
 		return false;
 	}

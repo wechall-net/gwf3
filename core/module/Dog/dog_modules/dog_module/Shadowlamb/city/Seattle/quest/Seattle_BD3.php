@@ -64,8 +64,7 @@ final class Quest_Seattle_BD3 extends SR_Quest
 			$player->giveXP(self::REWARD_XP);
 			$player->giveNuyen(self::REWARD_NUYEN);
 			$this->onSolve($player);
-		}
-		else
+		} else
 		{
 			$npc->reply($this->lang('more', array(GWF_Array::implodeHuman(array_keys($need)))));
 // 			$npc->reply(sprintf('I still need %s.', GWF_Array::implodeHuman(array_keys($need))));

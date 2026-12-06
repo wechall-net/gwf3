@@ -22,8 +22,7 @@ final class Quest_Redmond_Punks extends SR_Quest
 		if ($have >= $need)
 		{
 			return $this->onSolve($player);
-		}
-		else
+		} else
 		{
 			return $npc->reply($this->lang('reports', array($have, $need)));
 // 			$npc->reply(sprintf('Our informants reported you have killed %d of %d punks yet... Kill some more!', $have, $need));
