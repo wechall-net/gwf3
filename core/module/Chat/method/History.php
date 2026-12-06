@@ -14,11 +14,11 @@ final class Chat_History extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'chat/history',
-						'page_title' => 'Chat history',
-						'page_meta_desc' => 'Chat history of ' . GWF_SITENAME,
-				),
+			array(
+				'page_url' => 'chat/history',
+				'page_title' => 'Chat history',
+				'page_meta_desc' => 'Chat history of ' . GWF_SITENAME,
+			),
 		);
 	}
 

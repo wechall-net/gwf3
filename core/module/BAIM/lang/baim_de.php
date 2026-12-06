@@ -36,7 +36,7 @@ Das es Playray erwischt hat war also reiner Zufall. Ich selber kannte die Seite 
 	'download_info' => 'Hier kannst du B.AiM herunterladen, Bitte nutze es nur zu Demonstrations-Zwecken',
 	'download_link' => 'baim.tar.gz (.exe und Quelltext)',
 
-####
+	####
 	'err_not_purchased' => 'Sie müssen B.AiM erst käuflich erwerben um das Programm neu freizuschalten.',
 	'menu_mc' => 'Freischalten',
 	'menu_forum' => 'Forum',
@@ -47,7 +47,7 @@ Das es Playray erwischt hat war also reiner Zufall. Ich selber kannte die Seite 
 	'err_change_freq' => 'Sie haben Ihre Kopie erst kürzlich neu freigeschaltet. Sie dürfen dies erst in %s wiederholen.',
 	'msg_set_mc' => 'Ihre Kopie wurde wieder freigeschaltet. Bitte starten sie B.AiM auf ihrem neuen Computer.',
 
-####
+	####
 	'key.dat' => '%s-%s',
 	'readme.txt' =>
 		"Hallo %s\r\n\r\n" .
@@ -65,7 +65,7 @@ Das es Playray erwischt hat war also reiner Zufall. Ich selber kannte die Seite 
 		"Hochachtungsvoll\r\n" .
 		"Das B.AiM Team",
 
-####
+	####
 	'dl_info_t' => 'B.AiM Download Info',
 	'dl_info_b' =>
 		'Einige Informationen vom aktuellen B.AiM Release<br/>' .

@@ -11,11 +11,11 @@ final class Links_NewLinks extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'index.php?mo=Links&me=NewLinks',
-						'page_title' => 'New Links',
-						'page_meta_desc' => 'Browse the newest links and mark them as read',
-				),
+			array(
+				'page_url' => 'index.php?mo=Links&me=NewLinks',
+				'page_title' => 'New Links',
+				'page_meta_desc' => 'Browse the newest links and mark them as read',
+			),
 		);
 	}
 

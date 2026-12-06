@@ -58,9 +58,9 @@ if (!(function_exists('dog_git_helper4')))
 
 # Iterate over these dirs
 $dirs = array(
-'core',
-'www/js',
-'www/challenge',
+	'core',
+	'www/js',
+	'www/challenge',
 );
 
 foreach ($dirs as $dir)

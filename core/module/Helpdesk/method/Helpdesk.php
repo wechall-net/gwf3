@@ -11,11 +11,11 @@ final class Helpdesk_Helpdesk extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'helpdesk',
-						'page_title' => 'Helpdesk',
-						'page_meta_desc' => GWF_SITENAME . ' Helpdesk',
-				),
+			array(
+				'page_url' => 'helpdesk',
+				'page_title' => 'Helpdesk',
+				'page_meta_desc' => GWF_SITENAME . ' Helpdesk',
+			),
 		);
 	}
 

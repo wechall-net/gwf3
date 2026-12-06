@@ -10,11 +10,11 @@ final class PM_Search extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'index.php?mo=PM&me=Search',
-						'page_title' => 'Pm Search',
-						'page_meta_desc' => 'Search through your PMs',
-				),
+			array(
+				'page_url' => 'index.php?mo=PM&me=Search',
+				'page_title' => 'Pm Search',
+				'page_meta_desc' => 'Search through your PMs',
+			),
 		);
 	}
 
@@ -72,7 +72,7 @@ final class PM_Search extends GWF_Method
 		$href = GWF_WEB_ROOT . 'index.php?mo=PM&amp;me=Search&amp;term=' . urlencode($term) . '&amp;page=%PAGE%&amp;by=' . urlencode($by) . '&amp;dir=' . urlencode($dir);
 		$tVars = array(
 			'form_q' => $this->getFormQuick()->templateX($this->module->lang('ft_quicksearch'), false, GWF_WEB_ROOT . 'index.php?mo=PM&me=Search'),
-//			'form_a' => $this->getFormAdv()->templateY($this->module->lang('ft_advsearch')),
+			//			'form_a' => $this->getFormAdv()->templateY($this->module->lang('ft_advsearch')),
 			'term' => $term,
 			'pagemenu' => GWF_PageMenu::display($page, $nPages, $href),
 			'pms' => $result,

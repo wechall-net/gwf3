@@ -380,8 +380,8 @@ $lang = array(
 			"/etc/init.d/oidentd start\n" .
 			"rc-update add oidentd default\n" .
 			'</pre>' . PHP_EOL,
-// 		'windows' =>
-// 			'Test',
+		// 		'windows' =>
+		// 			'Test',
 	),
 
 	'war_3t' => 'Настройка iptables',

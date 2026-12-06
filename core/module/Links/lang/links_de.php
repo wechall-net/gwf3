@@ -22,7 +22,7 @@ $lang = array(
 	'cfg_link_guests_unread' => 'Dauer, für die ein Link für Gäste als neu erscheint.',
 
 	# Info`s
-//	'pi_links' => '',
+	//	'pi_links' => '',
 	'info_tag' => 'Mindestens einen Tag angeben. Tags mit Kommas abtrennen. Liste bestehender Tags:',
 	'info_newlinks' => 'Es gibt %s neue Links für dich.',
 	'info_search_exceed' => 'Die Sucher ergab zu viele Treffer (maximal %s).',
@@ -63,7 +63,7 @@ $lang = array(
 	'err_token' => 'Das Token ist ungültig.',
 
 	# Messages
-//	'msg_redirecting' => 'Du wirst auf %s umgeleitet.',
+	//	'msg_redirecting' => 'Du wirst auf %s umgeleitet.',
 	'msg_added' => 'Dein Link wurde der Datenbank hinzugefügt.',
 	'msg_added_mod' => 'Dein Link wurde der Datenbank hinzugefügt, jedoch muss dieser noch von einem Moderator geprüft werden.',
 	'msg_edited' => 'Der Link wurde bearbeitet.',

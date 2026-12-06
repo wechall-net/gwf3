@@ -4,19 +4,19 @@ $_GET['ajax'] = 1;
 require_once '/opt/php/gwf3/gwf3.class.php';
 # Init
 $gwf = new GWF3(getcwd(), array(
-		'bootstrap' => false,
-		'website_init' => false,
-		'autoload_modules' => false,
-		'load_module' => false,
-		'load_config' => false,
-		'start_debug' => true,
-		'get_user' => false,
-		'do_logging' => true,
-		'log_request' => false,
-		'blocking' => false,
-		'no_session' => true,
-		'store_last_url' => false,
-		'ignore_user_abort' => false,
+	'bootstrap' => false,
+	'website_init' => false,
+	'autoload_modules' => false,
+	'load_module' => false,
+	'load_config' => false,
+	'start_debug' => true,
+	'get_user' => false,
+	'do_logging' => true,
+	'log_request' => false,
+	'blocking' => false,
+	'no_session' => true,
+	'store_last_url' => false,
+	'ignore_user_abort' => false,
 ));
 
 GWF_Language::initEnglish();

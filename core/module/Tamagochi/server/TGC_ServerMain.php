@@ -21,7 +21,7 @@ $_GET['ajax'] = 1;
 
 # Init GWF
 $gwf = new GWF3(getcwd(), array(
-# Default values
+	# Default values
 	'init' => true,
 	'bootstrap' => true,
 	'website_init' => false,

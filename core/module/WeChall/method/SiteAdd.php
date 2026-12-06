@@ -50,7 +50,7 @@ final class WeChall_SiteAdd extends GWF_Method
 			'site_status' => 'wanted',
 			'site_name' => $form->getVar('site_name'),
 			'site_classname' => $form->getVar('site_classname'),
-//			'site_description' => '',
+			//			'site_description' => '',
 			'site_country' => 0,
 			'site_language' => 0,
 			'site_joindate' => GWF_Time::getDate(GWF_Date::LEN_SECOND),

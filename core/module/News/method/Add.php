@@ -34,16 +34,16 @@ final class News_Add extends GWF_Method
 		//key => array(TYPE, default, text, classname)
 //		GWF_Language::setShowSupported(true);
 		$data = array(
-//			'username' => array(GWF_Form::STRING, GWF_Session::getUser()->getVar('username'), GWF_HTML::lang('username')),
+			//			'username' => array(GWF_Form::STRING, GWF_Session::getUser()->getVar('username'), GWF_HTML::lang('username')),
 			'langid' => array(GWF_Form::SELECT, GWF_LangSelect::single(GWF_Language::SUPPORTED, 'langid', $langid), $this->module->lang('th_langid')),
 			'catid' => array(GWF_Form::SELECT, GWF_CategorySelect::single('catid', Common::getPostString('catid', '1'), 0), $this->module->lang('th_category')),
 			'title' => array(GWF_Form::STRING, '', $this->module->lang('th_title')),
 			'message' => array(GWF_Form::MESSAGE, '', $this->module->lang('th_message')),
 			'div1' => array(GWF_Form::DIVIDER),
-//			'newsletter' => array(GWF_Form::CHECKBOX, Common::getPost('newsletter') !== false, $this->module->lang('th_newsletter')),
+			//			'newsletter' => array(GWF_Form::CHECKBOX, Common::getPost('newsletter') !== false, $this->module->lang('th_newsletter')),
 			'div2' => array(GWF_Form::DIVIDER),
 			'preview' => array(GWF_Form::SUBMIT, $this->module->lang('btn_preview'), ''),
-//			'hidden' => array(GWF_Form::CHECKBOX, Common::getPost('hidden') !== false, $this->module->lang('th_hidden')),
+			//			'hidden' => array(GWF_Form::CHECKBOX, Common::getPost('hidden') !== false, $this->module->lang('th_hidden')),
 			'add' => array(GWF_Form::SUBMIT, $this->module->lang('btn_add'), ''),
 		);
 		return new GWF_Form($this, $data);

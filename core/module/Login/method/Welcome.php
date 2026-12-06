@@ -50,9 +50,9 @@ final class Login_Welcome extends GWF_Method
 		}
 
 		$tVars = array(
-//			'first_time' => $first_time,
+			//			'first_time' => $first_time,
 			'welcome' => $welcome,
-//			'username' => $user->display('user_name'),
+			//			'username' => $user->display('user_name'),
 			'fails' => $fails,
 			'last_login' => $last_login,
 			'href_history' => $href_hist,

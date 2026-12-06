@@ -4,7 +4,7 @@ final class GWF_InstallGWF
 	public static function onInstall(Module_GWF $module, $dropTables)
 	{
 		return GWF_ModuleLoader::installVars($module, array(
-//			'Design' => array(GWF_Template::getDesign(), 'text'),
+			//			'Design' => array(GWF_Template::getDesign(), 'text'),
 			# Fancy Config
 			'FancyIndex' => array(false, 'bool'),
 			'NameWidth' => array('25', 'int'),

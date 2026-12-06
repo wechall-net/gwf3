@@ -8,6 +8,6 @@ $lang = array(
 		'Einige Cracker haben bereits auf geheime Dateien zugegriffen (solution.php) und sind in den Server eingebrochen.<br/>' .
 		'Kannst du uns vielleicht helfen die Lücke zu finden?<br/>' .
 		'<a href="index.php?show=code">Klicke hier um den Quelltext einzusehen</a>.<br/>',
-		'<br/>' .
-		'Notiz: Dieses Challenge ist simuliert, da sonst der Server gefährdet währe. Mehrere Lösungen werden aktzeptiert.',
+	'<br/>' .
+	'Notiz: Dieses Challenge ist simuliert, da sonst der Server gefährdet währe. Mehrere Lösungen werden aktzeptiert.',
 );

@@ -2,10 +2,10 @@
 echo WC_HTML::accountButtons();
 
 $headers = array(
-array($tLang->lang('th_date')),
-array($tLang->lang('th_ua')),
-array($tLang->lang('th_ip')),
-array($tLang->lang('th_isp')),
+	array($tLang->lang('th_date')),
+	array($tLang->lang('th_ua')),
+	array($tLang->lang('th_ip')),
+	array($tLang->lang('th_isp')),
 );
 
 echo $tVars['page_menu'];

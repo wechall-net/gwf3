@@ -43,7 +43,7 @@ final class Login_History extends GWF_Method
 		$tVars = array(
 			'tablehead' => GWF_Table::displayHeaders2($headers),
 			'history' => $history->selectObjects('*', $conditions, $orderby, $ipp, $from),
-//			'sort_url' => $this->module->getMethodURL('History', '&by=%BY%&dir=%DIR%&page=1'),
+			//			'sort_url' => $this->module->getMethodURL('History', '&by=%BY%&dir=%DIR%&page=1'),
 			'pagemenu' => GWF_PageMenu::display($page, $nPages, $this->module->getMethodURL('History', '&by=' . urlencode($by) . '&dir=' . urlencode($dir) . '&page=%PAGE%')),
 			'form' => $form->templateX($this->module->lang('ft_clear')),
 			'cleared' => $cleared,

@@ -20,7 +20,7 @@ if (count($tVars['linked']) > 0)
 		array($tLang->lang('th_regat_onsitename'), 'regat_onsitename', 'ASC'),
 		array(),
 		array(),
-//		array(),
+		//		array(),
 	);
 	echo sprintf('<form method="post" action="%s">', $tVars['action']) . PHP_EOL;
 	echo sprintf('<div>%s</div>', GWF_CSRF::hiddenForm('0')) . PHP_EOL;

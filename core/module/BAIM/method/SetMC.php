@@ -28,7 +28,7 @@ final class BAIM_SetMC extends GWF_Method
 	private function formMC(BAIM_MC $row)
 	{
 		$data = array(
-//			'mc' => array(GWF_Form::STRING, $row->getMC(), $this->module->lang('th_mc'), $this->module->lang('tt_mc')),
+			//			'mc' => array(GWF_Form::STRING, $row->getMC(), $this->module->lang('th_mc'), $this->module->lang('tt_mc')),
 			'mc' => array(GWF_Form::VALIDATOR),
 			'set' => array(GWF_Form::SUBMIT, $this->module->lang('menu_mc')),
 		);

@@ -64,8 +64,8 @@ $lang = array(
 	'cfg_use_email' => 'Email konfirmoi për ndryshimet e nevojshme?',
 	'cfg_show_avatar' => 'Avataret të lejuar?',
 
-############################
-# --- EMAIL BELOW HERE --- #
+	############################
+	# --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
 	'chmaila_subj' => GWF_SITENAME . ': Ndrysho Email',
 	'chmaila_body' =>

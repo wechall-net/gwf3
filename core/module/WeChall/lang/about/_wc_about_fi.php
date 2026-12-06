@@ -6,7 +6,7 @@ $lang = array(
 	'about_info' =>
 		'WeChall on sivusto tietokone ongelmista ja muista vastaavista.<br/>',
 	'about_08' => 'Tietoa Wechall (vuonna 2008)',
-#	'about_10' => '(ja vuonna 2010)',
+	#	'about_10' => '(ja vuonna 2010)',
 	'about_08_title' => '%s: Mikä on sivun tarkoitus?',
 	'about_08' => array(
 		'Inferno' =>

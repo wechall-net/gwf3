@@ -15,7 +15,7 @@ final class GWF_ChatMsg extends GDO
 			'chatmsg_to' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, '', 63),
 
 			'chatmsg_msg' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-#			'chatmsg_options' => array(GDO::UINT, 0),
+			#			'chatmsg_options' => array(GDO::UINT, 0),
 		);
 	}
 	public function getID() { return (int)$this->getVar('chatmsg_id'); }

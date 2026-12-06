@@ -5,7 +5,7 @@ $headers = array(
 	array($tLang->lang('th_chall_creator_name'), 'chall_creator_name'),
 	array($tLang->lang('th_chall_solvecount'), 'chall_solvecount'),
 	array($tLang->lang('th_chall_date'), 'chall_date'),
-//	array($tLang->lang('th_chall_votecount'), 'chall_votecount'),
+	//	array($tLang->lang('th_chall_votecount'), 'chall_votecount'),
 	array($tLang->lang('th_dif'), 'chall_dif'),
 	array($tLang->lang('th_edu'), 'chall_edu'),
 	array($tLang->lang('th_fun'), 'chall_fun'),

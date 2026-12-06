@@ -82,7 +82,7 @@ final class WeChall_Freeze extends GWF_Method
 		$form = $this->formFreeze();
 
 		$tVars = array(
-//			'frozen' => $freezes->selectAll($orderby, $ipp, $from),
+			//			'frozen' => $freezes->selectAll($orderby, $ipp, $from),
 			'frozen' => $freezes->selectObjects('*', '', $orderby, $ipp, $from),
 			'form' => $form->templateY($this->module->lang('ft_freeze')),
 			'form_action' => $this->getMethodHref(),

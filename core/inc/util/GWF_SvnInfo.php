@@ -184,10 +184,10 @@ Repository
 			if (!empty($comments[$i])) {
 				$comment = $comments[$i]; }
 			$logentries[] = array(
-			'version-name' => $versionNames[$i],
-			'creator-displayname' => $creatorName,
-			'date' => $dates[$i],
-			'comment' => $comment
+				'version-name' => $versionNames[$i],
+				'creator-displayname' => $creatorName,
+				'date' => $dates[$i],
+				'comment' => $comment
 			);
 		}
 

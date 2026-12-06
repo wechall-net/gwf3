@@ -84,7 +84,7 @@ $lang = array(
 	'cfg_ug_level' => 'Taso vaadittu ryhmään',
 	'cfg_ug_maxlen' => 'Max-pituus ryhmälle',
 	'cfg_ug_minlen' => 'Min-pituus ryhmälle',
-//	'cfg_ug_bid' => 'Alokas palsta',
+	//	'cfg_ug_bid' => 'Alokas palsta',
 
 	# EMails
 	'mail_subj_req' => GWF_SITENAME . ': %s haluaa liittyä ryhmääsi',

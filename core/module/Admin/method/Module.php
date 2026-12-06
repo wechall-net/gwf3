@@ -227,8 +227,8 @@ final class Admin_Module extends GWF_Method
 			'modules' => $this->module->getAllModules(),
 			'form' => $form->templateY($this->module->lang('form_title', array($modname))),
 			'form_install' => $form_install->templateY($this->module->lang('ft_install', array($modname)), $install_action),
-//			'url_install' => sprintf('%s%s/install/%s', GWF_WEB_ROOT, Module_Admin::ADMIN_URL_NAME, $seoname),
-//			'url_reinstall' => sprintf('%s%s/wipe/%s', GWF_WEB_ROOT, Module_Admin::ADMIN_URL_NAME, $seoname),
+			//			'url_install' => sprintf('%s%s/install/%s', GWF_WEB_ROOT, Module_Admin::ADMIN_URL_NAME, $seoname),
+			//			'url_reinstall' => sprintf('%s%s/wipe/%s', GWF_WEB_ROOT, Module_Admin::ADMIN_URL_NAME, $seoname),
 		);
 		return $this->module->templatePHP('module.php', $tVars);
 	}

@@ -93,12 +93,12 @@ $lang = array(
 	'th_pm_id' => 'ID ',
 	'th_pm_to' => 'Kenelle',
 	'th_pm_from' => 'Keneltä',
-//	'th_pm_to_folder' => 'Kansioon',
-//	'th_pm_from_folder' => 'Kansiosta',
+	//	'th_pm_to_folder' => 'Kansioon',
+	//	'th_pm_from_folder' => 'Kansiosta',
 	'th_pm_date' => 'Päiväys',
 	'th_pm_title' => 'Otsikko',
 	'th_pm_message' => 'Viesti',
-//	'th_pm_options' => 'Asetukset',
+	//	'th_pm_options' => 'Asetukset',
 
 	# Welcome PM
 	'wpm_title' => 'Tervetuloa sivustolle ' . GWF_SITENAME,

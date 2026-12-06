@@ -16,11 +16,11 @@ final class Forum_History extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'forum/history',
-						'page_title' => 'Forum History',
-						'page_meta_desc' => 'History of the ' . GWF_SITENAME . " Forum",
-				),
+			array(
+				'page_url' => 'forum/history',
+				'page_title' => 'Forum History',
+				'page_meta_desc' => 'History of the ' . GWF_SITENAME . " Forum",
+			),
 		);
 	}
 

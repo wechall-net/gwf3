@@ -64,8 +64,8 @@ $lang = array(
 	'cfg_use_email' => 'Kell e-mail a fiók változtatásához?',
 	'cfg_show_avatar' => 'Mutasd az avatár feltöltést?',
 
-############################
-# --- EMAIL BELOW HERE --- #
+	############################
+	# --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
 	'chmaila_subj' => GWF_SITENAME . ': Változtass e-mail címet',
 	'chmaila_body' =>

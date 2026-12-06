@@ -4,11 +4,11 @@ echo GWF_Box::box($tLang->lang('pi_activerank', array()));
 WC_HTML::rankingPageButtons();
 
 $headers = array(
-		array($tLang->lang('th_rank')),
-		array(), # country
-		array($tLang->lang('th_user_name')),
-		array($tLang->lang('th_score')),
-		array($tLang->lang('th_progress')),
+	array($tLang->lang('th_rank')),
+	array(), # country
+	array($tLang->lang('th_user_name')),
+	array($tLang->lang('th_score')),
+	array($tLang->lang('th_progress')),
 );
 
 echo $tVars['page_menu'];

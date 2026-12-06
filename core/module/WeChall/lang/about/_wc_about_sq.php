@@ -6,7 +6,7 @@ $lang = array(
 	'about_info' =>
 		'WeChall është rreth Faqet që janë në lidhje me problemet lidhur me kompjuterat dhe sfidat.<br/>',
 	'about_08' => 'Rreth Wechall (në 2008)',
-#	'about_10' => '(and in 2010)',
+	#	'about_10' => '(and in 2010)',
 	'about_08_title' => '%s: Cili është qëllimi i kësaj faqeje interneti?',
 	'about_08' => array(
 		'Inferno' =>

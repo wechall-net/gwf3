@@ -31,8 +31,8 @@ final class Admin_SetPass extends GWF_Method
 	public function getFormSetup()
 	{
 		$data = array(
-				'new_pass' => array(GWF_Form::STRING, '', $this->module->lang('th_new_pass')),
-				'setup' => array(GWF_Form::SUBMIT, $this->module->lang('btn_setup'), ''),
+			'new_pass' => array(GWF_Form::STRING, '', $this->module->lang('th_new_pass')),
+			'setup' => array(GWF_Form::SUBMIT, $this->module->lang('btn_setup'), ''),
 		);
 		return new GWF_Form($this, $data);
 	}
@@ -41,7 +41,7 @@ final class Admin_SetPass extends GWF_Method
 	{
 		$form = $this->getFormSetup();
 		$tVars = array(
-				'form' => $form->templateY($this->module->lang('ft_setup')),
+			'form' => $form->templateY($this->module->lang('ft_setup')),
 		);
 		return $this->module->templatePHP('setup.php', $tVars);
 	}

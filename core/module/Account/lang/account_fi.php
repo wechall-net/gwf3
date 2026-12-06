@@ -64,8 +64,8 @@ $lang = array(
 	'cfg_use_email' => 'Vaadi sähköpostia tehdessä tili muutoksia?',
 	'cfg_show_avatar' => 'Näytä Avataren lataus?',
 
-############################
-# --- EMAIL BELOW HERE --- #
+	############################
+	# --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
 	'chmaila_subj' => GWF_SITENAME . ': Muuta sähköpostin',
 	'chmaila_body' =>

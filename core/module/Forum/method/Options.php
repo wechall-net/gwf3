@@ -15,11 +15,11 @@ final class Forum_Options extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'forum/options',
-						'page_title' => 'Forum options',
-						'page_meta_desc' => 'Browse or change forum options',
-				),
+			array(
+				'page_url' => 'forum/options',
+				'page_title' => 'Forum options',
+				'page_meta_desc' => 'Browse or change forum options',
+			),
 		);
 	}
 

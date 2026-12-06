@@ -10,11 +10,11 @@ final class Chat_AjaxStream extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'gwf_chat.php',
-						'page_title' => GWF_SITENAME . ' Chat',
-						'page_meta_desc' => 'The chat of ' . GWF_SITENAME,
-				),
+			array(
+				'page_url' => 'gwf_chat.php',
+				'page_title' => GWF_SITENAME . ' Chat',
+				'page_meta_desc' => 'The chat of ' . GWF_SITENAME,
+			),
 		);
 	}
 

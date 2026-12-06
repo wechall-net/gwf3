@@ -111,7 +111,7 @@ final class Admin_GroupEdit extends GWF_Method
 			'group' => $this->group,
 			'form' => $this->getForm()->templateY($this->module->lang('ft_edit_group', array($this->group->display('group_name')))),
 			'form_add' => $this->getFormAdd()->templateX($this->module->lang('ft_add_to_group'),$this->getMethodHREF('&gid=' . $gid)),
-//			'users' => $groups->selectColumn('ug_userid', $conditions),
+			//			'users' => $groups->selectColumn('ug_userid', $conditions),
 			'userids' => $groups->selectColumn('ug_userid', $conditions, '', NULL, $ipp, $from),
 			'pagemenu' => GWF_PageMenu::display($page, $nPages, $this->getMethodHref(sprintf('&gid=%d&page=%%PAGE%%', $gid))),
 			'sort_url' => '',

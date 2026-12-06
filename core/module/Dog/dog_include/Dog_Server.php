@@ -477,7 +477,7 @@ final class Dog_Server extends GDO
 			'host' => $host,
 			'port' => $port,
 			'ssl' => $ssl,
-			);
+		);
 	}
 }
 ?>

@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'err_timeout' => 'Your time had run out.<br/>Time taken: %1$s seconds.',
-'err_no_question' => 'There has been no question asked to you.',
+	'err_no_question' => 'There has been no question asked to you.',
 	'err_wrong' => 'Wrong. Correct would have been %1$s.',
 
 	'task' => 'The task',

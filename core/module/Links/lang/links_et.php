@@ -22,7 +22,7 @@ $lang = array(
 	'cfg_link_guests_unread' => 'Lingi kestvus salvestub külalistele uuena',
 
 	# Info`s
-//	'pi_links' => '',
+	//	'pi_links' => '',
 	'info_tag' => 'Täpsusta vähemalt ühte märksõna. Eralda märksõnad komaga. Proovi kasutada olemasolevaid märksõnu:',
 	'info_newlinks' => 'Sulle on %s uut linki.',
 	'info_search_exceed' => 'Sinu otsing ületab tulemuste limiidi %s.',
@@ -63,7 +63,7 @@ $lang = array(
 	'err_token' => 'Vigane valik.',
 
 	# Messages
-//	'msg_redirecting' => 'Ümbersuunan sind %s.',
+	//	'msg_redirecting' => 'Ümbersuunan sind %s.',
 	'msg_added' => 'Sinu link on lisatud databaasi.',
 	'msg_added_mod' => 'Sinu link on lisatud databaasi, aga moderaator peab selle enne üle vaatama.',
 	'msg_edited' => 'Link on muudetud.',

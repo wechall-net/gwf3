@@ -43,7 +43,7 @@ final class WeChall_HistoryText extends GWF_Method
 			'user' => $user,
 			'duname' => $duname,
 			'sites' => WC_Site::getSites('site_id'),
-//			'data' => $history->select("userhist_uid=$uid", $orderby, $ipp, $from),
+			//			'data' => $history->select("userhist_uid=$uid", $orderby, $ipp, $from),
 			'data' => $history->selectObjects('*', "userhist_uid=$uid", $orderby, $ipp, $from),
 			'sort_url' => GWF_WEB_ROOT . 'history/for/' . $uuname . '/by/%BY%/%DIR%/page-1',
 			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'history/for/' . $uuname . '/by/' . urlencode($by) . '/' . urlencode($dir) . '/page-%PAGE%'),

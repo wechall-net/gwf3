@@ -6,11 +6,11 @@ final class Helpdesk_CreateTicket extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'index.php?mo=Helpdesk&me=CreateTicket',
-						'page_title' => 'Create Helpdesk ticket',
-						'page_meta_desc' => 'Create a new Helpdesk ticket to help us improve the site',
-				),
+			array(
+				'page_url' => 'index.php?mo=Helpdesk&me=CreateTicket',
+				'page_title' => 'Create Helpdesk ticket',
+				'page_meta_desc' => 'Create a new Helpdesk ticket to help us improve the site',
+			),
 		);
 	}
 

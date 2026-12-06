@@ -65,7 +65,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 			'favsites' => WC_SiteFavorites::getFavoriteSites($userid),
 			'form_cat' => $form_favcat->templateX($this->module->lang('ft_favcats')),
 			'favcats' => WC_FavCats::getFavCats($userid),
-//			'sort_url' => GWF_WEB_ROOT.'favorite_sites/by/%BY%/%DIR%',
+			//			'sort_url' => GWF_WEB_ROOT.'favorite_sites/by/%BY%/%DIR%',
 			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=WeChall&me=WeChallSettings',
 		);
 		return $this->module->templatePHP('site_favorites.php', $tVars) . $this->templateWeChallSettings();

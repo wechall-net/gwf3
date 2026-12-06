@@ -15,11 +15,11 @@ final class Admin_Install extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => Module_Admin::ADMIN_URL_NAME . '/install_all',
-						'page_title' => 'Admin install all',
-						'page_meta_desc' => 'Install all module from the admin page',
-				),
+			array(
+				'page_url' => Module_Admin::ADMIN_URL_NAME . '/install_all',
+				'page_title' => 'Admin install all',
+				'page_meta_desc' => 'Install all module from the admin page',
+			),
 		);
 	}
 

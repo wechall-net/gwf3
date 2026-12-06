@@ -13,7 +13,7 @@ $headers = array(
 	array($tLang->lang('th_site_language'), 'site_language', 'ASC', 3),
 	array($tLang->lang('th_site_country'), 'site_country', 'ASC', 5),
 	array($tLang->lang('th_site_name'), 'site_name', 'ASC', 1),
-//	array($tLang->lang('th_site_score'), 'site_score', 'ASC'),
+	//	array($tLang->lang('th_site_score'), 'site_score', 'ASC'),
 	array($tLang->lang('th_site_usercount'), 'site_usercount', 'DESC', 2),
 	array($tLang->lang('th_site_challcount'), 'site_challcount', 'DESC', 1),
 	array($tLang->lang('th_site_avg'), 'site_avg', 'DESC', 2),

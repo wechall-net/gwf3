@@ -13,11 +13,11 @@ final class Admin_Users extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'index.php?mo=Admin&me=Users',
-						'page_title' => 'Users List',
-						'page_meta_desc' => 'List of the users of the site',
-				),
+			array(
+				'page_url' => 'index.php?mo=Admin&me=Users',
+				'page_title' => 'Users List',
+				'page_meta_desc' => 'List of the users of the site',
+			),
 		);
 	}
 
@@ -52,8 +52,8 @@ final class Admin_Users extends GWF_Method
 		$tVars = array(
 			'users' => $this->getUsers(),
 			'pagemenu' => GWF_PageMenu::display($this->page, $this->nPages, $href),
-//			'by' => $this->by,
-//			'dir' => $this->dir,
+			//			'by' => $this->by,
+			//			'dir' => $this->dir,
 			'sort_url' => $this->getTableSortURL(),
 			'search_form' => $this->getSearchForm()->templateX($this->module->lang('ft_search'), GWF_WEB_ROOT . 'index.php?mo=Admin&me=UserSearch'),
 		);

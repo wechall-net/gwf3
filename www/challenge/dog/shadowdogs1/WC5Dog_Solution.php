@@ -40,10 +40,10 @@ final class WC5Dog_Solution extends GDO
 			return -2;
 		}
 		if (false === $table->insertAssoc(array(
-				'csl_player' => $playername,
-				'csl_cnum' => 4,
-				'csl_date' => GWF_Time::getDate(GWF_Date::LEN_SECOND),
-			)))
+			'csl_player' => $playername,
+			'csl_cnum' => 4,
+			'csl_date' => GWF_Time::getDate(GWF_Date::LEN_SECOND),
+		)))
 		{
 			return -3;
 		}

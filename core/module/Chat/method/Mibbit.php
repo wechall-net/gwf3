@@ -15,16 +15,16 @@ final class Chat_Mibbit extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'irc_chat',
-						'page_title' => 'IRC Chat',
-						'page_meta_desc' => 'IRC Chat of ' . GWF_SITENAME,
-				),
-				array(
-						'page_url' => 'irc_chat_fullscreen',
-						'page_title' => 'Fullscreen IRC Chat',
-						'page_meta_desc' => 'Fullscreen IRC Chat of ' . GWF_SITENAME,
-				),
+			array(
+				'page_url' => 'irc_chat',
+				'page_title' => 'IRC Chat',
+				'page_meta_desc' => 'IRC Chat of ' . GWF_SITENAME,
+			),
+			array(
+				'page_url' => 'irc_chat_fullscreen',
+				'page_title' => 'Fullscreen IRC Chat',
+				'page_meta_desc' => 'Fullscreen IRC Chat of ' . GWF_SITENAME,
+			),
 		);
 	}
 

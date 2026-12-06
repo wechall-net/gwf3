@@ -25,7 +25,7 @@ final class GWF_Session extends GDO
 			'sess_id' => array(GDO::AUTO_INCREMENT),
 			'sess_sid' => self::gdoDefine(GDO::INDEX),
 			'sess_user' => array(GDO::OBJECT|GDO::INDEX, GDO::NULL, array('GWF_User', 'sess_user', 'user_id')),
-//			'sess_user' => array(GDO::UINT|GDO::INDEX, 0),
+			//			'sess_user' => array(GDO::UINT|GDO::INDEX, 0),
 			'sess_data' => array(GDO::BLOB),
 			'sess_time' => array(GDO::UINT|GDO::INDEX),
 			'sess_ip' => GWF_IP6::gdoDefine(GWF_IP_EXACT, GDO::NULL),

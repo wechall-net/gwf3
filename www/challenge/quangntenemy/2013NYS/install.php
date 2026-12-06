@@ -43,12 +43,12 @@ GWF_PublicKey::updateKey($user->getID(), $key1);
 if (!($user = GWF_User::getByName('Silvester2013')))
 {
 	$user = new GWF_User(array(
-			'user_id' => '0',
-			'user_options' => GWF_User::BOT|GWF_User::MAIL_APPROVED|GWF_User::EMAIL_GPG,
-			'user_name' => 'Silvester2013',
-			'user_password' => GWF_Password::hashPasswordS('quangster'),
-			'user_regdate' => GWF_Time::getDate(),
-			'user_email' => 'silvester2013@gizmore.org',
+		'user_id' => '0',
+		'user_options' => GWF_User::BOT|GWF_User::MAIL_APPROVED|GWF_User::EMAIL_GPG,
+		'user_name' => 'Silvester2013',
+		'user_password' => GWF_Password::hashPasswordS('quangster'),
+		'user_regdate' => GWF_Time::getDate(),
+		'user_email' => 'silvester2013@gizmore.org',
 	));
 	$user->insert();
 } else

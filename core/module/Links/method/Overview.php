@@ -20,11 +20,11 @@ final class Links_Overview extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'links',
-						'page_title' => 'Links',
-						'page_meta_desc' => 'Links overview',
-				),
+			array(
+				'page_url' => 'links',
+				'page_title' => 'Links',
+				'page_meta_desc' => 'Links overview',
+			),
 		);
 	}
 

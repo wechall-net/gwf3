@@ -146,7 +146,7 @@ class SR_Player extends GDO
 		$back = array(
 			# ID
 			'sr4pl_id' => array(GDO::AUTO_INCREMENT),
-// 			'sr4pl_uid' => array(GDO::OBJECT|GDO::INDEX, GDO::NULL, array('Dog_User', 'sr4pl_uid', 'user_id')),
+			// 			'sr4pl_uid' => array(GDO::OBJECT|GDO::INDEX, GDO::NULL, array('Dog_User', 'sr4pl_uid', 'user_id')),
 			'sr4pl_uid' => array(GDO::UINT|GDO::INDEX, GDO::NULL),
 			'sr4pl_sid' => array(GDO::UINT, 0),
 			'sr4pl_partyid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
@@ -186,10 +186,10 @@ class SR_Player extends GDO
 			'sr4pl_known_spells' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 			'sr4pl_known_places' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 			# Items
-// 			'sr4pl_bank' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
-// 			'sr4pl_inventory' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
-// 			'sr4pl_mount_inv' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
-// 			'sr4pl_cyberware' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
+			// 			'sr4pl_bank' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
+			// 			'sr4pl_inventory' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
+			// 			'sr4pl_mount_inv' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
+			// 			'sr4pl_cyberware' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 			# Effects
 			'sr4pl_effects' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 			# Vars
@@ -673,10 +673,10 @@ class SR_Player extends GDO
 			'sr4pl_known_words' => ',',
 			'sr4pl_known_spells' => ',',
 			'sr4pl_known_places' => ',',
-// 			'sr4pl_bank' => NULL,
-// 			'sr4pl_inventory' => NULL,
-// 			'sr4pl_mount_inv' => NULL,
-// 			'sr4pl_cyberware' => NULL,
+			// 			'sr4pl_bank' => NULL,
+			// 			'sr4pl_inventory' => NULL,
+			// 			'sr4pl_mount_inv' => NULL,
+			// 			'sr4pl_cyberware' => NULL,
 			'sr4pl_effects' => NULL,
 			'sr4pl_const_vars' => NULL,
 			'sr4pl_combat_ai' => NULL,

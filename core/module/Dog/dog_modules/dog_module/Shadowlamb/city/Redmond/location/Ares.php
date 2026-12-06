@@ -24,7 +24,7 @@ final class Redmond_Ares extends SR_Store
 			array('Ammo_9mm', 100.0, 49.95),
 			array('Ammo_11mm', 100.0, 59.95),
 			array('Ammo_Shotgun', 100.0, 69.95),
-			);
+		);
 	}
 	public function getFoundPercentage() { return 60.00; }
 // 	public function getFoundText(SR_Player $player) { return sprintf('You found the local Ares weapon store. You won`t get heavy or illegal stuff here.'); }

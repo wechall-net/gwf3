@@ -64,8 +64,8 @@ $lang = array(
 	'cfg_use_email' => 'Nõuda emaili, et muuta seadeid?',
 	'cfg_show_avatar' => 'Näidata avatari üleslaadimist?',
 
-############################
-# --- EMAIL SIIA ALLA --- #
+	############################
+	# --- EMAIL SIIA ALLA --- #
 	# CHANGE MAIL A
 	'chmaila_subj' => GWF_SITENAME . ': Muuda oma EMail',
 	'chmaila_body' =>

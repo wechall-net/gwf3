@@ -9,11 +9,11 @@ final class Forest_Sirene extends SR_NPC
 	{
 		return array(
 			'armor' => 'SireneSkin',
-// 			'helmet' => 'DemonHelmet',
-// 			'boots' => 'DemonBoots',
+			// 			'helmet' => 'DemonHelmet',
+			// 			'boots' => 'DemonBoots',
 			'legs' => 'SireneLegs',
 			'weapon' => array('SirenePike'),
-// 			'shield' => 'DemonShield',
+			// 			'shield' => 'DemonShield',
 		);
 	}
 
@@ -23,7 +23,7 @@ final class Forest_Sirene extends SR_NPC
 			'race' => 'elve',
 			'gender' => 'female',
 			'melee' => rand(12, 14),
-// 			'ninja' => rand(4, 6),
+			// 			'ninja' => rand(4, 6),
 			'strength' => rand(8, 12),
 			'quickness' => rand(5, 10),
 			'distance' => rand(6, 8),

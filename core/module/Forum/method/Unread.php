@@ -12,11 +12,11 @@ final class Forum_Unread extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'index.php?mo=Forum&me=Unread',
-						'page_title' => 'Unread Threads',
-						'page_meta_desc' => 'Browse your unread threads',
-				),
+			array(
+				'page_url' => 'index.php?mo=Forum&me=Unread',
+				'page_title' => 'Unread Threads',
+				'page_meta_desc' => 'Browse your unread threads',
+			),
 		);
 	}
 

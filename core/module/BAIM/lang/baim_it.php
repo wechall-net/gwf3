@@ -36,7 +36,7 @@ Ho scelto Playray in maniera casuale. Non conoscevo quel sito prima.',
 	'download_info' => 'Qui puoi scaricare B.AiM. Sei pregato di usarlo solo a scopo dimostrativo.',
 	'download_link' => 'baim.tar.gz (.exe e codice sorgente)',
 
-####
+	####
 	'err_not_purchased' => 'Devi comprare B.AiM prima di sbloccare la tua copia.',
 	'menu_mc' => 'Sblocca',
 	'menu_forum' => 'Forum ',
@@ -47,7 +47,7 @@ Ho scelto Playray in maniera casuale. Non conoscevo quel sito prima.',
 	'msg_set_mc' => 'La tua copia è stata sbloccata nuovamente. Avvia B.AiM.exe ora.',
 	'err_change_freq' => 'Hai sbloccato la tua copia di B.AiM recentemente. Sei autorizzato a fare ciò ancora in %s.',
 
-####
+	####
 	'key.dat' => '%s-%s ',
 	'readme.txt' =>
 		"Ciao %s\r\n\r\n" .
@@ -64,7 +64,7 @@ Ho scelto Playray in maniera casuale. Non conoscevo quel sito prima.',
 		"Se cambi computer, puoi sbloccare la tua copia sul sito web tramite Account->Unlock.\r\n\r\n" .
 		"Cordiali saluti,\r\n" .
 		"Lo staff di B.AiM ",
-####
+	####
 	'dl_info_t' => 'Informazioni download B.AiM ',
 	'dl_info_b' =>
 		'Ecco alcune note di rilascio per B.AiM<br/>' .

@@ -3,17 +3,17 @@ chdir('../../../../');
 require_once 'protected/config.php';
 require_once '../gwf3.class.php';
 $gwf = new GWF3(getcwd(), array(
-		'website_init' => true,
-		'autoload_modules' => true,
-		'load_module' => false,
-		'get_user' => true,
-//		'config_path' => 'protected/config.php',
-//		'logging_path' => 'protected/logs',
-		'do_logging' => true,
-		'blocking' => true,
-		'no_session' => false,
-		'store_last_url' => true,
-		'ignore_user_abort' => true,
+	'website_init' => true,
+	'autoload_modules' => true,
+	'load_module' => false,
+	'get_user' => true,
+	//		'config_path' => 'protected/config.php',
+	//		'logging_path' => 'protected/logs',
+	'do_logging' => true,
+	'blocking' => true,
+	'no_session' => false,
+	'store_last_url' => true,
+	'ignore_user_abort' => true,
 ));
 //GWF_Session::start();
 //GWF_Language::init();

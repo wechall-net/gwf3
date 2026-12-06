@@ -9,11 +9,11 @@ final class BAIM_Main extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => 'about_baim',
-						'page_title' => 'About BAiM',
-						'page_meta_desc' => 'Informations about BAiM',
-				),
+			array(
+				'page_url' => 'about_baim',
+				'page_title' => 'About BAiM',
+				'page_meta_desc' => 'Informations about BAiM',
+			),
 		);
 	}
 
@@ -24,7 +24,7 @@ final class BAIM_Main extends GWF_Method
 //		GWF_Website::setMetaDescr($this->module->lang('md_main'));
 
 		$tVars = array(
-//			'news' => $this->getNews(),
+			//			'news' => $this->getNews(),
 		);
 		return $this->module->templatePHP('main.php', $tVars);
 	}

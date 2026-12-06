@@ -50,7 +50,7 @@ $lang = array(
 		'<br/>' .
 		'Nota: Lo script controlla solo se il file buono ed il file maligno contengono le rispettive stringhe da mandare a video e se le md5sum sono uguali ma le hash sha1 differiscono.<br/>' .
 		'Sul mio PC sono state necessarie 8 ora per trovare una collisione, ma c\'è un metodo più veloce e più intelligente...<br/>',
-		'hidden_hint' => 'Aiutino nascosto: prova a fare una ricerca per md5 collision.',
+	'hidden_hint' => 'Aiutino nascosto: prova a fare una ricerca per md5 collision.',
 
 	# upload_md5_file.php
 	'err_file_size' => 'Il file è troppo grande.<br/>',

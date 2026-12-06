@@ -14,11 +14,11 @@ final class Admin_Modules extends GWF_Method
 	public function getPageMenuLinks()
 	{
 		return array(
-				array(
-						'page_url' => Module_Admin::ADMIN_URL_NAME,
-						'page_title' => 'Admin Page',
-						'page_meta_desc' => 'Page reserved for administration stuff',
-				),
+			array(
+				'page_url' => Module_Admin::ADMIN_URL_NAME,
+				'page_title' => 'Admin Page',
+				'page_meta_desc' => 'Page reserved for administration stuff',
+			),
 		);
 	}
 

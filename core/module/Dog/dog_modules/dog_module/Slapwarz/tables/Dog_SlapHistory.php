@@ -9,8 +9,8 @@ final class Dog_SlapHistory extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-//			'lsh_slapper' => array(GDO::OBJECT|GDO::INDEX, GDO::NOT_NULL, array('Dog_User', 'lsh_slapper')),
-//			'lsh_target' => array(GDO::OBJECT|GDO::INDEX, GDO::NOT_NULL, array('Dog_User', 'lsh_target')),
+			//			'lsh_slapper' => array(GDO::OBJECT|GDO::INDEX, GDO::NOT_NULL, array('Dog_User', 'lsh_slapper')),
+			//			'lsh_target' => array(GDO::OBJECT|GDO::INDEX, GDO::NOT_NULL, array('Dog_User', 'lsh_target')),
 
 			'lsh_id' => array(GDO::AUTO_INCREMENT),
 			'lsh_date' => array(GDO::DATE|GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),

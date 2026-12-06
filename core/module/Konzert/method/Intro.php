@@ -23,7 +23,7 @@ final class Konzert_Intro extends GWF_Method
 //		$intro = GWF_Session::getOrDefault('konz_intro', true);
 //		GWF_Session::set('konz_intro', false);
 		$tVars = array(
-//			'playmusic' => $intro,
+			//			'playmusic' => $intro,
 		);
 		return $this->module->template('intro.tpl', $tVars);
 	}

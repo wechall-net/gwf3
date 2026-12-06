@@ -43,9 +43,9 @@ final class WC_Challenge extends GDO
 			'chall_dif' => array(GDO::DECIMAL, 5.0, array(5,4)),
 			'chall_edu' => array(GDO::DECIMAL, 5.0, array(5,4)),
 			'chall_fun' => array(GDO::DECIMAL, 5.0, array(5,4)),
-//			'chall_vote_dif' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'chall_vote_dif')),
-//			'chall_vote_edu' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'chall_vote_edu')),
-//			'chall_vote_fun' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'chall_vote_fun')),
+			//			'chall_vote_dif' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'chall_vote_dif')),
+			//			'chall_vote_edu' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'chall_vote_edu')),
+			//			'chall_vote_fun' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'chall_vote_fun')),
 			'chall_vote_dif' => array(GDO::UINT, 0),
 			'chall_vote_edu' => array(GDO::UINT, 0),
 			'chall_vote_fun' => array(GDO::UINT, 0),
@@ -58,7 +58,7 @@ final class WC_Challenge extends GDO
 
 			'chall_token' => array(GDO::TOKEN, '', 8),
 
-// 			'solved' => array(GDO::JOIN, GDO::NULL, array('WC_ChallSolved', 'chall_id', 'csolve_cid')),
+			// 			'solved' => array(GDO::JOIN, GDO::NULL, array('WC_ChallSolved', 'chall_id', 'csolve_cid')),
 		);
 	}
 

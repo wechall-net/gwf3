@@ -77,7 +77,7 @@ $lang = array(
 	'page_views' => 'Visite',
 
 	'cfg_home_page' => 'PageID della homepage di GWF o 0 per nessuna',
-//	'cfg_ipp' => '',
+	//	'cfg_ipp' => '',
 
 	# monnino fixes
 	'btn_show_published' => 'Mostra pubblicate',

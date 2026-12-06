@@ -6,7 +6,7 @@ $lang = array(
 	'about_info' =>
 		'WeChall se trata de sitios acerca de problemas y retos relacionados con computación.<br/>',
 	'about_08' => 'Acerca de WeChall (en 2008)',
-#	'about_10' => '(y en 2010)',
+	#	'about_10' => '(y en 2010)',
 	'about_08_title' => '%s: ¿Cuál es el propósito de este sitio?',
 	'about_08' => array(
 		'Inferno' =>

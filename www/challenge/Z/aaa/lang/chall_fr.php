@@ -25,7 +25,7 @@ $lang = array(
 		'<br/>' .
 		'Dans votre progression sur le challenge, vous obtiendrez six morceaux de code secret, qui sont la preuve que vous avez résolu le challenge.<br/>' .
 		'So, don\'t forget to write down those secret code pieces.<br/>',
-		'Donc n\'oubliez pas d\'écrire ces morceaux de code.<br/>',
+	'Donc n\'oubliez pas d\'écrire ces morceaux de code.<br/>',
 
 	# router.php
 	'err_router' => 'Invalid username/password.',

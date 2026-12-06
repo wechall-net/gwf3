@@ -106,14 +106,14 @@ final class Konzert_Install
 				"", # tickets
 			),
 
-//			array(
-//				"20120517",
-//				"1600",
-//				"„Operetten-Rendevous mit dem Charme Wiener Melodien“<br/>Melanie Gobbo mit Melissa u. Baptiste Pawlik",
-//				"Eifel",
-//				"Restaurant im Nationalpark Eifel<br/>im großen Kursaal<br/>Kurhausstraße 5<br/>53937 Schleiden",
-//				"", # tickets
-//			),
+			//			array(
+			//				"20120517",
+			//				"1600",
+			//				"„Operetten-Rendevous mit dem Charme Wiener Melodien“<br/>Melanie Gobbo mit Melissa u. Baptiste Pawlik",
+			//				"Eifel",
+			//				"Restaurant im Nationalpark Eifel<br/>im großen Kursaal<br/>Kurhausstraße 5<br/>53937 Schleiden",
+			//				"", # tickets
+			//			),
 
 			array(
 				"20120714",

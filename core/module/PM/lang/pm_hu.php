@@ -93,12 +93,12 @@ $lang = array(
 	'th_pm_id' => 'ID ',
 	'th_pm_to' => 'Címzett',
 	'th_pm_from' => 'Feladó',
-//	'th_pm_to_folder' => 'Címzett mappa',
-//	'th_pm_from_folder' => 'Feladó mappa',
+	//	'th_pm_to_folder' => 'Címzett mappa',
+	//	'th_pm_from_folder' => 'Feladó mappa',
 	'th_pm_date' => 'Dátum',
 	'th_pm_title' => 'Cím',
 	'th_pm_message' => 'Üzenet',
-//	'th_pm_options' => 'Beállítások',
+	//	'th_pm_options' => 'Beállítások',
 
 	# Welcome PM
 	'wpm_title' => 'Üdvözlünk a(z) ' . GWF_SITENAME . ' oldalán',

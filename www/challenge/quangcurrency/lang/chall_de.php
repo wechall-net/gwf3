@@ -9,7 +9,7 @@ $lang = array(
 		'Wenn Sie <a href="%3$s">hier klicken</a> wird Ihr Konto zurückgesetzt.<br/>' .
 		'Sie können sich <a href="%4$s">Ihr Konto hier ansehen</a>.<br/><br/>' .
 		'Viel Erfolg!', #<br/><br/>'.
-		#'<i>Notiz: Ändern sie bitte nicht Ihre userid. Die userid wird benötigt, da ich session_start() nicht aufrufe.<br/>Die userid entspricht ihrer WeChall userid. Sie können daher auch andere Konten ausspähen und mit ihnen spielen. Dies ist für das Challenge allerdings nicht erforderlich (Wird repariert!).</i>',
+	#'<i>Notiz: Ändern sie bitte nicht Ihre userid. Die userid wird benötigt, da ich session_start() nicht aufrufe.<br/>Die userid entspricht ihrer WeChall userid. Sie können daher auch andere Konten ausspähen und mit ihnen spielen. Dies ist für das Challenge allerdings nicht erforderlich (Wird repariert!).</i>',
 
 	# Reset
 	'reset_info' => 'Ihr Konto wurde zurückgesetzt. Viel Erfolg!',

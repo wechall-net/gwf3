@@ -1,7 +1,7 @@
 <?php
 
 $lang = array(
-## SCOREVOTE ##
+	## SCOREVOTE ##
 
 	# votebuttons.php
 	'alt_button' => 'Vote %s',

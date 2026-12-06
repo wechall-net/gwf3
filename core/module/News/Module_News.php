@@ -50,7 +50,7 @@ final class Module_News extends GWF_Module
 				'newsletter_sleep' => array('250', 'int', '0', '2000'),
 				'news_per_feed' => array('6', 'int', '1', '10'),
 				'news_comments' => array(true, 'bool'),
-//				'news_in_forum' => array(false, 'bool'),
+				//				'news_in_forum' => array(false, 'bool'),
 			));
 	}
 	public function getNewsPerBox() { return $this->getModuleVarInt('news_per_box', 4); }

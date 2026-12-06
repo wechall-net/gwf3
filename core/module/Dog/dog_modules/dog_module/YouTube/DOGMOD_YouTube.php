@@ -27,11 +27,11 @@ class DOGMOD_YouTube extends Dog_Module
 		}
 
 		$vars = array(
-				$data['title'],
-				GWF_TimeConvert::humanDurationISO($iso, $data['duration']),
-				number_format($data['views']),
-				number_format($data['likes']),
-				number_format($data['dislikes']));
+			$data['title'],
+			GWF_TimeConvert::humanDurationISO($iso, $data['duration']),
+			number_format($data['views']),
+			number_format($data['likes']),
+			number_format($data['dislikes']));
 		Dog::reply($this->langISO($iso, 'video', $vars));
 	}
 }

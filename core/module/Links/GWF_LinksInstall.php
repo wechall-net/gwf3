@@ -25,7 +25,7 @@ final class GWF_LinksInstall
 			'link_vote_max' => array('5', 'int', '-100', '100'),
 			'show_permitted' => array(true, 'bool'),
 			'link_check_int' => array('0', 'time', '0'),
-//			'link_last_check' => array('0', 'script', '0'),
+			//			'link_last_check' => array('0', 'script', '0'),
 			'link_check_amt' => array('5', 'int', '1', '200'),
 		));
 	}

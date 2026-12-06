@@ -65,8 +65,8 @@ $lang = array(
 	'cfg_show_avatar' => 'Разрешить загрузку аватара?',
 	'cfg_show_checkboxes' =>'Показывать чекбоксы',
 
-############################
-# --- EMAIL BELOW HERE --- #
+	############################
+	# --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
 	'chmaila_subj' => GWF_SITENAME . ': Изменение вашего email',
 	'chmaila_body' =>

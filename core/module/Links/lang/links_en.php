@@ -22,7 +22,7 @@ $lang = array(
 	'cfg_link_guests_unread' => 'Duration a link appears new for Guests',
 
 	# Info`s
-//	'pi_links' => '',
+	//	'pi_links' => '',
 	'info_tag' => 'Specify at least one Tag. Separate Tags by comma. Try use existing tags:',
 	'info_newlinks' => 'There are %s new Links for you.',
 	'info_search_exceed' => 'Your search exceeded the result limit of %s.',
@@ -63,7 +63,7 @@ $lang = array(
 	'err_token' => 'The token is invalid.',
 
 	# Messages
-//	'msg_redirecting' => 'Redirecting you to %s.',
+	//	'msg_redirecting' => 'Redirecting you to %s.',
 	'msg_added' => 'Your link has been added to the database.',
 	'msg_added_mod' => 'Your link has been added to the database, but a Moderator has to check it out first.',
 	'msg_edited' => 'The link has been edited.',

@@ -627,8 +627,8 @@ abstract class SR_Bank extends SR_Location
 	{
 		$bot = Shadowrap::instance($player);
 		return $bot->rply($code, array(
-				$player->displayNuyen(), $player->displayBankNuyen(),
-				Shadowfunc::displayNuyen($this->calcPrice($player))
+			$player->displayNuyen(), $player->displayBankNuyen(),
+			Shadowfunc::displayNuyen($this->calcPrice($player))
 		));
 // 		$bot->reply(sprintf('You carry %s. In your bank are %s. Every transaction costs %s', $player->displayNuyen(), $player->displayBankNuyen(), Shadowfunc::displayNuyen($this->calcPrice($player))));
 	}

@@ -20,6 +20,6 @@ $lang = array(
 		'Gut gemacht, du hast nun Kontrolle über den WeChall Account.<br/>' .
 		'Du darfst damit im Forum oder der Shoutbox Spaß haben.<br/>' .
 		'PM sollte verboten sein, sowie Challenges lösen, grundsätzlich sollte alles ausser Forum und Shoutbox verboten sein. Bei Lücken bitte melden.<br/>',
-		'Viel Spaß, Happy challenging und.. :&nbsp;<span style="color:red;">Do Not Abuse!</span><br/>' .
-		'... <i>If you find a way how to abuse it please report!</i>',
+	'Viel Spaß, Happy challenging und.. :&nbsp;<span style="color:red;">Do Not Abuse!</span><br/>' .
+	'... <i>If you find a way how to abuse it please report!</i>',
 );

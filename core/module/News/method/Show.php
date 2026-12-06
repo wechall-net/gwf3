@@ -113,11 +113,11 @@ final class News_Show extends GWF_Method
 			'page' => $this->page,
 			'can_sign' => $this->module->canSignNewsletter(GWF_Session::getUser()),
 			'href_sign_news' => $this->module->hrefSignNewsletter(),
-//			'href_unsign' => GWF_WEB_ROOT.'newsletter/subscribe',
+			//			'href_unsign' => GWF_WEB_ROOT.'newsletter/subscribe',
 			'may_add' => GWF_User::isAdminS() || GWF_User::isStaffS(),
 			'href_add' => $this->module->hrefAddNews(),
-//			'with_forum' => ( ($mod_forum !== false) && ($this->module->cfgNewsInForum()) ),
-//			'href_comments_more' => GWF_WEB_RO
+			//			'with_forum' => ( ($mod_forum !== false) && ($this->module->cfgNewsInForum()) ),
+			//			'href_comments_more' => GWF_WEB_RO
 		);
 		return $this->module->templatePHP('show.php', $tVars);
 	}

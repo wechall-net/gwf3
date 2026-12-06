@@ -9,10 +9,10 @@ $btn_part = $tLang->lang('btn_part');
 $btn_join = $tLang->lang('btn_join');
 
 $headers = array(
-		array($tLang->lang('th_group_name'), 'group_name'),
-		array($tLang->lang('th_group_memberc'), 'group_memberc'),
-		array($tLang->lang('th_group_founder'), 'user_name'),
-		array($btn_part),
+	array($tLang->lang('th_group_name'), 'group_name'),
+	array($tLang->lang('th_group_memberc'), 'group_memberc'),
+	array($tLang->lang('th_group_founder'), 'user_name'),
+	array($btn_part),
 );
 
 echo $tVars['page_menu'];

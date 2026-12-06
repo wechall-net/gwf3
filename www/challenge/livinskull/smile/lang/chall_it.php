@@ -12,7 +12,7 @@ $lang = array(
 		'Ci sono due files: <a href="%1$s">smile.php</a> (<a href="%2$s">evidenziato</a>)<br/>' .
 		'And: <a href="%3$s">Livin_Smile.php</a> (<a href="%4$s">evidenziato</a>)' .
 		'<br/>',
-//		'Shouts go out to haxx.se ',
+	//		'Shouts go out to haxx.se ',
 
 	# Form
 	'ft_add' => 'Aggiungi smiley',

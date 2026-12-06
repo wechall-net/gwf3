@@ -12,9 +12,9 @@ final class Forum_Search extends GWF_Method
 	{
 		return array(
 			array(
-					'page_url' => 'index.php?mo=Forum&me=Search',
-					'page_title' => 'Forum Search',
-					'page_meta_desc' => 'Quick search through the forum',
+				'page_url' => 'index.php?mo=Forum&me=Search',
+				'page_title' => 'Forum Search',
+				'page_meta_desc' => 'Quick search through the forum',
 			),
 		);
 	}
@@ -49,7 +49,7 @@ final class Forum_Search extends GWF_Method
 	{
 		$tVars = array(
 			'form_quick' => $this->getFormQuick()->templateX($this->module->lang('ft_search_quick'), false),
-//			'form_adv' => $this->getFormAdv()->templateY($this->module->lang('ft_search_adv')),
+			//			'form_adv' => $this->getFormAdv()->templateY($this->module->lang('ft_search_adv')),
 			'pagemenu' => $this->pagemenu,
 			'sort_url' => $this->sortURL,
 			'result' => $result,

@@ -59,7 +59,7 @@ abstract class Dog_Worker
 			0 => array('pipe', 'r'),  // stdin is a pipe that the child will read from
 			1 => array('pipe', 'rw'), // stdout is a pipe that the child will write to
 			2 => array('pipe', 'rw'), // stderr is a pipe that the child will write to
-// 			3 => array("file", "/tmp/error-output.txt", "a"), // stderr is a file to write to
+			// 			3 => array("file", "/tmp/error-output.txt", "a"), // stderr is a file to write to
 		);
 
 		if (!is_array($callbacks))
