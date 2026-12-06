@@ -28,7 +28,7 @@ $lang = array(
 
 	# The email
 	'mail_subj' => GWF_SITENAME.': Salasanan vaihto',
-	'mail_body' => 
+	'mail_body' =>
 		'Hyvä %1$s,<br/>'.PHP_EOL.
 		'<br/>'.PHP_EOL.
 		'Olet pyytänyt salasanasi vaihtoa sivustolla '.GWF_SITENAME.'.<br/>'.PHP_EOL.

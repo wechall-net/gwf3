@@ -158,7 +158,7 @@ final class DOGMOD_IRCLink extends Dog_Module
 			if ('' !== ($err = $this->checkLink($l, $no_dups))) {
 				return $err;
 			}
-		}	
+		}
 		return '';
 	}
 

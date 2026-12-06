@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'mission_t' => 'Paranoid',
-	'mission_i' => 
+	'mission_i' =>
 		'<b>W</b>illkommen zu meinem zweiten Ste<i>g</i>ano.<br/>'.PHP_EOL.
 		'<b>R</b>ichtig schwie<i>r</i>ig ist es nicht.<br/>'.PHP_EOL.
 		'<b>O</b>bwohl ich schon einige Zeit in die Erstellung investiert ha<i>b</i>e.<br/>'.PHP_EOL.

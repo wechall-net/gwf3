@@ -36,7 +36,7 @@ if ($user !== false) {
 			<th colspan="2" id="wc_site_detail_head"><?php echo $site->displayLogo(32, $tLang->lang('hover_logo', array($site->displayName()))).$site->displayLink(true, true); ?></th>
 		</tr>
 	</thead>
-	<?php 
+	<?php
 	if (GWF_User::isStaffS() || WC_SiteAdmin::isSiteAdmin(GWF_Session::getUserID(), $siteid)) {
 		echo WC_HTML::tableRowForm($tLang->lang('ft_edit_site', array($site->displayName())), $site->getEditButton($tVars['module'], GWF_Session::getUser()));
 	}
@@ -162,7 +162,7 @@ if ('0' !== ($tid = $site->getVar('site_threadid')))
 		GWF_ForumBoard::init(true, false);
 		echo $forum->requestMethodB('ShowThread');
 	}
-} 
+}
 
 $dtitle = $site->getVar('site_name');
 $args = array($dtitle);

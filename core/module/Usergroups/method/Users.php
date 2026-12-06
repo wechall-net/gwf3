@@ -7,7 +7,7 @@ final class Usergroups_Users extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 
+		return
 			'RewriteRule ^users$ index.php?mo=Usergroups&me=Users'.PHP_EOL.
 			'RewriteRule ^users/with/([A-Za-z]+)/page-(\d+)$ index.php?mo=Usergroups&me=Users&with=$1&page=$2'.PHP_EOL.
 			'RewriteRule ^users/with/([A-Za-z]+)/by/page-(\d+)$ index.php?mo=Usergroups&me=Users&with=$1&page=$2'.PHP_EOL.

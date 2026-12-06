@@ -19,7 +19,7 @@ if (false !== ($mod_gb = GWF_Module::getModule('Guestbook'))) {
 //	}
 //	elseif ($mod_ug->canCreateGroup($user)) {
 //		echo GWF_Button::generic(WC_HTML::lang('btn_manage_ug'), $mod_ug->hrefCreate());
-//	} 
+//	}
 //}
 ?>
 <h1><?php echo $tLang->lang('ft_settings'); ?></h1>

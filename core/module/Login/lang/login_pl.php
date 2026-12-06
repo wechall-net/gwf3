@@ -15,20 +15,20 @@ $lang = array(
 	'err_login2' => 'Złe hasło. Pozostało Ci jeszcze %s prób zanim zostaniesz zablokowany na czas %s sekund.',
 	'err_blocked' => 'Proszę poczekać %s sekund przed kolejną próbą.',
 
-	'welcome' => 
+	'welcome' =>
 		'Witamy na stronie '.GWF_SITENAME.', %s.<br/><br/>'.
 		'Mamy nadzieję, że polubisz naszą stronę i miło spędzisz tu Swój czas.<br/>'.
 		'W razeie pytań skontaktuj się z nami!',
 
-	'welcome_back' => 
+	'welcome_back' =>
 		'Witamy ponownie na stronie '.GWF_SITENAME.', %s.<br/><br/>'.
 		'Ostatnio byłeś tutaj %s , a odwiedziłęś nas z IP: %s.',
 
 	'logout_info' => 'Zostałeś wylogowany.',
 //andmi conf - imo no sense to translate it - PHmaster
 	# Admin Config
-	'cfg_captcha' => 'Używaj Captcha?',	
-	'cfg_max_tries' => 'Ilość prób logowania',	
+	'cfg_captcha' => 'Używaj Captcha?',
+	'cfg_max_tries' => 'Ilość prób logowania',
 	'cfg_try_exceed' => 'w tym przedziale czasowym',
 
 	'info_no_cookie' => 'Twoja przeglądarka nie obsługuje cookies lub ma je wyłączone dla strony '.GWF_SITENAME.'. Cookies są wymagane dla poprawnego działania strony.',

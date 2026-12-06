@@ -3,7 +3,7 @@
 $lang = array(
 	'msg_sent_mail' => 'Wysłaliśmy e-maila do %s. Prosimy zastosować się do instrukcji zawartych w wysłanej wiadomości.',
 	'err_not_found' => 'Nie znaleziono takiego użytkownika. Wpisz Swój adres e-mail lub nazwę Swojego konta.',
-	'err_not_same_user' => 'Nie znaleziono takiego użytkownika. Wpisz Swój adres e-mail lub nazwę Swojego konta.', 
+	'err_not_same_user' => 'Nie znaleziono takiego użytkownika. Wpisz Swój adres e-mail lub nazwę Swojego konta.',
 	'err_no_mail' => 'Przykro nam, ale Twój adres e-mail nie jest połączony z Twoim kontem. :(',
 	'err_pass_retype' => 'Przepisane hasło nie jest identyczne.',
     'err_no_token' => 'Nie można znaleźć Twojego żądania.',
@@ -28,7 +28,7 @@ $lang = array(
 
 	# The email
 	'mail_subj' => GWF_SITENAME.': Zmiana hasła',
-	'mail_body' => 
+	'mail_body' =>
 		'Drogi %1$s,<br/>'.PHP_EOL.
 		'<br/>'.PHP_EOL.
 		'Otrzymaliśmy prośbę o zmianę hasła na stronie '.GWF_SITENAME.'.<br/>'.PHP_EOL.

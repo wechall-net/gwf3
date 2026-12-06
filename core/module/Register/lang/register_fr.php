@@ -31,7 +31,7 @@ $lang = array(
 	'msg_registered' => 'Merci de vous êtes enregistré.',
 
 	'regmail_subject' => 'Enregistrement sur '.GWF_SITENAME,
-	'regmail_body' => 
+	'regmail_body' =>
 		'Bonjour %s<br/>'.
 		'<br/>'.
 		'Merci pour votre enregistrement sur '.GWF_SITENAME.'.<br/>'.
@@ -45,7 +45,7 @@ $lang = array(
 		'L\'équipe '.GWF_SITENAME,
 	'err_tos' => 'Vous devez être d\'accord avec l\'EULA.',
 
-	'regmail_ptbody' => 
+	'regmail_ptbody' =>
 		'Vos identifiants de connexion sont:<br/><b>'.
 		'Username: %s<br/>'.
 		'Password: %s<br/>'.
@@ -55,7 +55,7 @@ $lang = array(
 		'<br/>',
 
 	### Admin Config ###
-	'cfg_auto_login' => 'AutoLogin après Activation',	
+	'cfg_auto_login' => 'AutoLogin après Activation',
 	'cfg_captcha' => 'Captcha pour Enregistrement',
 	'cfg_country_select' => 'Afficher la sélection de pays',
 	'cfg_email_activation' => 'Enregistrement Email',
@@ -73,7 +73,7 @@ $lang = array(
 	'th_token' => 'Token ',
 	'th_timestamp' => 'Date d\'enregistrement',
 	'th_ip' => 'Enregistrer l\'IP',
-	'tt_username' => 'Le nom d\'utilisateur doit commencer avec la lettre.'.PHP_EOL.'Il doit contenir seulement des lettres, chiffres et l\'underscore. Length has to be 3 - %s chars.', 
+	'tt_username' => 'Le nom d\'utilisateur doit commencer avec la lettre.'.PHP_EOL.'Il doit contenir seulement des lettres, chiffres et l\'underscore. Length has to be 3 - %s chars.',
 	'tt_email' => 'Un EMail valide est nécessaire pour s\'enregistrer.',
 
 	'info_no_cookie' => 'Votre navigateur ne supporte pas les cookies ou ne les autorise pas pour '.GWF_SITENAME.', mais les cookies sont nécessaires pour se connecter.',

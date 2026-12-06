@@ -9,7 +9,7 @@ final class Item_Katana extends SR_Sword
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 12.5, 
+			'attack' => 12.5,
 			'min_dmg' => 4.5,
 			'max_dmg' => 12.0,
 		);

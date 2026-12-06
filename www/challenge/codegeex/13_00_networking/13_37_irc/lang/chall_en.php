@@ -6,7 +6,7 @@ $lang = [
 		'<br/>'.
 		'Codinggeex has released their fifth video.<br/>'.
 		'<br/>'.
-		'Again, this is just a video tutorial, to help you,'. 
+		'Again, this is just a video tutorial, to help you,'.
 		'to install the KVIrc IRC Client.<br/>'.
 		'<br/>'.
 		'If you don\'t like the videos, do not watch them,'.

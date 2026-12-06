@@ -22,7 +22,7 @@ if (preg_match('#<strong>([^<]+)</strong><br>([^<]+)<p align="center"><small>Req
 {
 	$plugin->rply('np', array(
 		utf8_encode(html_entity_decode($matches[1], ENT_QUOTES)),
-		utf8_encode(html_entity_decode($matches[2], ENT_QUOTES)), 
+		utf8_encode(html_entity_decode($matches[2], ENT_QUOTES)),
 		utf8_encode(html_entity_decode($matches[3], ENT_QUOTES))
 	));
 }
@@ -32,7 +32,7 @@ elseif (preg_match('#<strong>([^<]+)</strong><br>([^<]+)<p align="center">#', $r
 {
 	$plugin->rply('np', array(
 		utf8_encode(html_entity_decode($matches[1], ENT_QUOTES)),
-		utf8_encode(html_entity_decode($matches[2], ENT_QUOTES)), 
+		utf8_encode(html_entity_decode($matches[2], ENT_QUOTES)),
 		$ki
 	));
 }
@@ -44,7 +44,7 @@ elseif ((preg_match('#<strong>([^<]+)</strong><br>([^<]+)<br>#', $result, $match
 {
 	$plugin->rply('np', array(
 		utf8_encode(html_entity_decode($matches[1], ENT_QUOTES)),
-		utf8_encode(html_entity_decode($matches[2], ENT_QUOTES)), 
+		utf8_encode(html_entity_decode($matches[2], ENT_QUOTES)),
 		utf8_encode(html_entity_decode($matches2[1], ENT_QUOTES))
 	));
 }
@@ -54,7 +54,7 @@ elseif ((1 === (preg_match('#<strong>([^<]+)</strong><br>([^<]+)<br>#', $result,
 {
 	$plugin->rply('np', array(
 		utf8_encode(html_entity_decode($matches[1], ENT_QUOTES)),
-		utf8_encode(html_entity_decode($matches[2], ENT_QUOTES)), 
+		utf8_encode(html_entity_decode($matches[2], ENT_QUOTES)),
 		$ki
 	));
 }

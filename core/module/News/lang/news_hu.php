@@ -49,7 +49,7 @@ $lang = array(
 	'btn_preview_html' => 'HTML alapú',
 	'preview_info' => 'A hírújságok előnézetét itt tudod megtekinteni:<br/>%s és %s.',
 
-	# Show 
+	# Show
 	'unknown_user' => 'Ismeretlen felhasználói név',
 	'title_no_news' => '----',
 	'msg_no_news' => 'Nincs még hír ebben a kategóriában.',

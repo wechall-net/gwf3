@@ -135,7 +135,7 @@ function dog_wc_forum($key, $name, $url, $channels=array(), $limit=5, $onlygids=
 				}
 			}
 		}
-		else 
+		else
 		{
 			# To all servers in matching channels
 			foreach (Dog::getServers() as $server)

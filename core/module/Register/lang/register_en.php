@@ -29,7 +29,7 @@ $lang = array(
 	'msg_registered' => 'Thank you for registering.',
 
 	'regmail_subject' => 'Register at '.GWF_SITENAME,
-	'regmail_body' => 
+	'regmail_body' =>
 		'Hello %s<br/>'.
 		'<br/>'.
 		'Thank you for registering at '.GWF_SITENAME.'.<br/>'.
@@ -43,7 +43,7 @@ $lang = array(
 		'The '.GWF_SITENAME.' Team.',
 	'err_tos' => 'You have to agree to the EULA.',
 
-	'regmail_ptbody' => 
+	'regmail_ptbody' =>
 		'Your Login Credentials are:<br/><b>'.
 		'Username: %s<br/>'.
 		'Password: %s<br/>'.
@@ -53,7 +53,7 @@ $lang = array(
 		'<br/>',
 
 	### Admin Config ###
-	'cfg_auto_login' => 'AutoLogin after Activation',	
+	'cfg_auto_login' => 'AutoLogin after Activation',
 	'cfg_captcha' => 'Captcha for Register',
 	'cfg_country_select' => 'Show country select',
 	'cfg_email_activation' => 'Email registration',
@@ -72,7 +72,7 @@ $lang = array(
 	'th_token' => 'Token',
 	'th_timestamp' => 'Register Time',
 	'th_ip' => 'Reg IP',
-	'tt_username' => 'The username has to start with a letter.'.PHP_EOL.'It may only contain letters, digits and the underscore. Length has to be 3 - %s chars.', 
+	'tt_username' => 'The username has to start with a letter.'.PHP_EOL.'It may only contain letters, digits and the underscore. Length has to be 3 - %s chars.',
 	'tt_email' => 'A valid EMail is required to register.',
 
 	'info_no_cookie' => 'Your Browser does not support cookies or does not allow them for '.GWF_SITENAME.', but cookies are required for login.',

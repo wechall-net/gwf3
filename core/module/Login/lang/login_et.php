@@ -14,20 +14,20 @@ $lang = array(
 	'err_login2' => 'Vale salasõna. Teil on veel %s katset, enne kui sind blokeeritakse %s.',
 	'err_blocked' => 'Palun oodake %s enne kui proovite uuesti.',
 
-	'welcome' => 
+	'welcome' =>
 		'Tere tulemast '.GWF_SITENAME.', %s.<br/><br/>'.
 		'Me loodame, et teile meeldib meie lehekülg ja teil ei hakka igav seda lehitsedes.<br/>'.
 		'Juhul kui teil on küsimusi, ärge kõhelge meiega kontakteerumises!',
 
-	'welcome_back' => 
+	'welcome_back' =>
 		'Tere tulemast tagasi '.GWF_SITENAME.', %s.<br/><br/>'.
 		'Teie viimased tegevused toimusid %s sellelt IP-lt: %s.',
 
 	'logout_info' => 'Väljalogimine õnnestus.',
 
 	# Admin Config
-	'cfg_captcha' => 'Kasuta Captcha?',	
-	'cfg_max_tries' => 'Maksimaalne sisselogimiste arv',	
+	'cfg_captcha' => 'Kasuta Captcha?',
+	'cfg_max_tries' => 'Maksimaalne sisselogimiste arv',
 	'cfg_try_exceed' => 'selles ajavahemikus',
 
 	'info_no_cookie' => 'Teie brauser ei toeta küpsiseid või ei ole need lubatud '.GWF_SITENAME.', kuid küpsised peavad olema sisselogimiseks lubatud.',

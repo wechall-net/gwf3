@@ -245,7 +245,7 @@ final class DOGMOD_Slapwarz extends Dog_Module
 				return $this->onTop5Count('lsh_slapper', 'slaps');
 			case 'backslaps':
 				return $this->onTop5Count('lsh_target', 'backslaps');
-			case 'used': 
+			case 'used':
 				return 'Missing function: slaptop5 for items used.';
 			default:
 				return 'Try .slaptop5 damage|dealt|taken|slaps|backslaps|used';

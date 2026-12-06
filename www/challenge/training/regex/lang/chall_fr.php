@@ -22,10 +22,10 @@ $lang = array(
 		'<br/>'.PHP_EOL.
 		'Votre première leçon est simple: submit the regular expression the matches an empty string, et seulement une chaîne vide.<br/>',
 
-	'info_2' => 
+	'info_2' =>
 		'Assez simple. Votre tâche suivante est de soumettre une expression régulière qui sera seulement égale à la chaîne \'wechall\' sans les guillemets.',
 
-	'info_3' => 
+	'info_3' =>
 		'Ok, la correspondance entre les chaînes n\'est pas le but principal des expressions régulières.<br/>'.PHP_EOL.
 		'Votre tâche suivante est de soumettre un expression qui contient un nom de fichier valide pour les images.<br/>'.PHP_EOL.
 		'Votre pattern doit correspondre à toutes les images avec le nom wechall.ext ou wechall4.ext et une extension d\'image valide.<br/>'.PHP_EOL.
@@ -36,7 +36,7 @@ $lang = array(
 		'C\'est bien d\'avoir des images valides désormais. Mais pouvez-vous aussi capturer le nom du fichier sans l\'extension?<br/>'.PHP_EOL.
 		'Pour exemple: wechall4.jpg doit maintenant capturer/retourner wechall4 dans votre pattern.',
 
-	'info_5' => 
+	'info_5' =>
 		'Vous le faites bien! Votre tâche suivante est de faire correspondre toutes les URLs valides http et https, mais uniquement brutes.<br/>'.PHP_EOL.
 		'Un exemple pour une URL valide is https://abc.de ou http://abc.foobar/blub<br/>'.PHP_EOL.
 		'Conseil: Il y a un caractère que vous pouvez exclure à coup sûr du pattern.',

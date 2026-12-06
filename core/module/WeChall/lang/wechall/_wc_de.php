@@ -431,7 +431,7 @@ $lang = array(
 
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': Konto zu %s verlinken',
-	'mail_link_body' => 
+	'mail_link_body' =>
 		'Hallo %s'.PHP_EOL.
 		PHP_EOL.
 		'Sie wollen ihr %s Konto zu '.GWF_SITENAME.' linken.'.PHP_EOL.
@@ -445,7 +445,7 @@ $lang = array(
 		'WeChall',
 
 	# Admin config
-	'cfg_wc_basescore' => 'WeChall`s eigene Basispunkte',	
+	'cfg_wc_basescore' => 'WeChall`s eigene Basispunkte',
 	'cfg_wc_graph_w' => 'Global Graph Width',	# ?
 	'cfg_wc_graph_h' => 'Global Graph Height',	# ?
 	'cfg_wc_ipp' => 'Einträge pro Seite',
@@ -479,7 +479,7 @@ $lang = array(
 
 	# Join Box
 	'sites_join_t' => 'Wie können neue Seiten bei WeChall aufgenommen werden?',
-	'sites_join_b' => 
+	'sites_join_b' =>
 		'Wenn Sie ein Challenge Seiten Administrator sind, lesen Sie bitte <a href="%s">join.php</a>.<br/>'.
 		'Wenn Sie Ihre Lieblingsseite hier sehen möchten, kontaktieren Sie deren Admins.<br/>'.
 		'Bitte schreiben Sie aber nicht direkt in deren öffentliches Forum, sondern kontaktieren Sie die Admins direkt per EMail oder PM.',
@@ -540,7 +540,7 @@ $lang = array(
 	'btn_close' => 'Schliessen',
 	'btn_guestbook' => 'Gästebuch',
 
-	# v4.04 
+	# v4.04
 	'err_site_down' => '%s ist zur Zeit offline.',
 
 	# v4.05 (Private History)

@@ -13,7 +13,7 @@ $lang = array(
 		'Als Lösung senden sie uns bitte den Datenbank- und Tabellennamen, durch einen Unterstrich getrennt (dbname_tblname).<br/>',
 
 	'on_login_fail' => 'Unbekannter Nutzer oder Passwort.',
-	'on_logged_in' => 
+	'on_logged_in' =>
 		'Willkommen zurück %1$s,<br/><br/>'.
 		'Ihre persönliche Willkommensnachricht lautet: %2$s<br/><br/>'.
 		'Ihre persönliche Nachricht ist ein Hinweis auf die Authentizität des Absenders (WWW.WeChall.Net)',

@@ -1,4 +1,4 @@
-<?php # PHmaster + drummachina 
+<?php # PHmaster + drummachina
 $lang = array(
 	# Errors
 	'err_board' => 'Wybrałeś błędne forum, bądź nie masz do niego dostępu.',
@@ -81,8 +81,8 @@ $lang = array(
 	'th_postcount' => 'Wiadomości',
 	'th_title' => 'Tutuł',
 	'th_message' => 'Wiadomość',
-	'th_descr' => 'Opis',	
-	'th_thread_allowed' => 'Dozwolone wątki',	
+	'th_descr' => 'Opis',
+	'th_thread_allowed' => 'Dozwolone wątki',
 	'th_locked' => 'Zablokowane',
 	'th_smileys' => 'Wyłącz emotikony', # uśmieszki means smileys, emoticons is more prcesice
 	'th_bbcode' => 'Wyłącz BBCode',
@@ -136,8 +136,8 @@ $lang = array(
 	'subscr_all' => 'Wszystkie wątki',
 
 	# Config //imo no sense to translate config - PHmaster // translated - drummachina
-	'cfg_guest_posts' => 'Pozwól gościom na pisanie wiadomości',	
-	'cfg_max_descr_len' => 'Maksymalna długość opisu',	
+	'cfg_guest_posts' => 'Pozwól gościom na pisanie wiadomości',
+	'cfg_max_descr_len' => 'Maksymalna długość opisu',
 	'cfg_max_message_len' => 'Maksymalna długość wiadomości',
 	'cfg_max_sig_len' => 'Maksymalna długość sygnaturki',
 	'cfg_max_title_len' => 'Maksymalna długość tytułu',
@@ -151,7 +151,7 @@ $lang = array(
 	'cfg_mod_sender' => 'Nadawca wiadomości moderowanej',
 	'cfg_mod_receiver' => 'Odbiorca wiadomości moderowanej',
 	'cfg_unread' => 'Włącz nieprzeczytane wątki',
-	'cfg_gtranslate' => 'Włącz Google Translate',	
+	'cfg_gtranslate' => 'Włącz Google Translate',
 	'cfg_thanks' => 'Włącz podziękowania',
 	'cfg_uploads' => 'Włącz upload',
 	'cfg_votes' => 'Włącz głosowanie',
@@ -198,7 +198,7 @@ $lang = array(
 
 	# New Post EMail
 	'submail_subj' => GWF_SITENAME.': Nowa wiadomość: "%s" by %s in %s',
-	'submail_body' => 
+	'submail_body' =>
 		'Szanowny użytkowniku %s'.PHP_EOL.
 		PHP_EOL.
 		'Mamy %s nowych wiadomości na '.GWF_SITENAME.' forach'.PHP_EOL.

@@ -12,7 +12,7 @@ final class News_Show extends GWF_Method
 	public function getHTAccess()
 	{
 //		http://giz.org/news/1/news_1/1/BREAKING%20NEWS%20%C3%9C%C3%9C%22%27
-		return 
+		return
 			# Show news by ID
 			# http://giz.org/news/de/5/News_Presse/2/In_THe_PRESS#newsid_2
 			'RewriteRule ^news/[a-z]{2}/([0-9]+)/[^/]+/([0-9]+)/[^/]+$ index.php?mo=News&me=Show&catid=$1&newsid=$2'.PHP_EOL.
@@ -93,7 +93,7 @@ final class News_Show extends GWF_Method
 	{
 		if (false === ($news = GWF_News::getNewsQuick($this->module->getNewsPerPage(), $this->catid, $this->page, GWF_Language::getCurrentID()))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
-		}		
+		}
 
 		$date = count($news) > 0 ? $news[0]['news_date'] : GWF_Settings::getSetting('gwf_site_birthday').'090000';
 		$date = GWF_Time::displayDate($date);

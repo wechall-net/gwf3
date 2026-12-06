@@ -145,7 +145,7 @@ final class GWF_Mail
 		$from = $this->getUTF8Sender();
 		$subject = $this->getUTF8Subject();
 		$contentType = $html ? 'text/html' : 'text/plain';
-		$headers .= 
+		$headers .=
 			"Content-Type: $contentType; charset=utf-8".self::HEADER_NEWLINE
 			."MIME-Version: 1.0".self::HEADER_NEWLINE
 			."Content-Transfer-Encoding: 8bit".self::HEADER_NEWLINE
@@ -173,7 +173,7 @@ final class GWF_Mail
 		$random_hash = md5(microtime(true));
 		$bound_mix = "GWF3-MIX-{$random_hash}";
 		$bound_alt = "GWF3-ALT-{$random_hash}";
-		$headers = 
+		$headers =
 			"Content-Type: multipart/mixed; boundary=\"{$bound_mix}\"".self::HEADER_NEWLINE
 			."MIME-Version: 1.0".self::HEADER_NEWLINE
 			."Content-Transfer-Encoding: 8bit".self::HEADER_NEWLINE

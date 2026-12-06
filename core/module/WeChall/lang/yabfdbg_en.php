@@ -2,7 +2,7 @@
 $lang = array(
 	'page_title' => 'YaBfDbg',
 	'meta_tags' => 'GTK, Best Brainfuck Debugger, Gizmore, Breakpoints, Yet Another Brainfuck Debugger',
-	'info_box_1' => 
+	'info_box_1' =>
 		'This is Yet another Brainfuck DeBuGger written in gtkmm.<br/>'.
 		'I don\'t know exactly how to install it. Leave me feedback somewhere!<br/>'.
 		'You will need at least gtk+ installed to run it, and gtkmm to compile it.<br/>'.

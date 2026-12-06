@@ -139,7 +139,7 @@ final class Account_Form extends GWF_Method
 		// BTN
 		$buttons = array('change'=>$this->module->lang('btn_submit'),'delete'=>$this->module->lang('btn_delete'));
 //		$data['change'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_submit'), '');
-		$data['buttons'] = array(GWF_Form::SUBMITS, $buttons);		
+		$data['buttons'] = array(GWF_Form::SUBMITS, $buttons);
 		return new GWF_Form($this, $data);
 	}
 

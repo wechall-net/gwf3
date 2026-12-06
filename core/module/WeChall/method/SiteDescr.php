@@ -98,8 +98,8 @@ final class WeChall_SiteDescr extends GWF_Method
 
 	### Validators ###
 	public function validate_langid(Module_WeChall $m, $arg) { return GWF_LangSelect::validate_langid($arg, false); }
-	public function validate_descr(Module_WeChall $m, $arg) { return GWF_Validator::validateString($m, 'descr', $arg, 12, 4096); } 
-	public function validate_descr_new(Module_WeChall $m, $arg) { return GWF_Validator::validateString($m, 'descr_new', $arg, 12, 4096); } 
+	public function validate_descr(Module_WeChall $m, $arg) { return GWF_Validator::validateString($m, 'descr', $arg, 12, 4096); }
+	public function validate_descr_new(Module_WeChall $m, $arg) { return GWF_Validator::validateString($m, 'descr_new', $arg, 12, 4096); }
 
 	private function onAdd()
 	{

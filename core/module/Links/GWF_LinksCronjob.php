@@ -17,7 +17,7 @@ final class GWF_LinksCronjob extends GWF_Cronjob
 		GWF_Module::loadModuleDB('Votes')->onInclude();
 		$links = GDO::table('GWF_Links');
 		$limit = $module->cfgCheckAmount();
-		$cut = time() - $module->cfgCheckInterval(); 
+		$cut = time() - $module->cfgCheckInterval();
 		$dead = GWF_Links::DEAD;
 		if (false === ($result = $links->selectObjects('*', "link_lastcheck<$cut AND link_options&$dead=0", 'link_lastcheck DESC', $limit))) {
 			return self::error("Database error Links-1");

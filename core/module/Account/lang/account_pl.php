@@ -8,8 +8,8 @@ $lang = array(
 	'th_username' => 'Twoja nazwa użytkownika',
 	'th_email' => 'Email kontaktowy',
 	'th_demo' => 'Ustawienia główne - Możesz je zmienić tylko raz na %s.',
-	'th_countryid' => 'Kraj',	
-	'th_langid' => 'Język główny',	
+	'th_countryid' => 'Kraj',
+	'th_langid' => 'Język główny',
 	'th_langid2' => 'Język dodatkowy',
 	'th_birthdate' => 'Data urodzin',
 	'th_gender' => 'Twoja płeć',
@@ -68,7 +68,7 @@ $lang = array(
 # --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
 	'chmaila_subj' => GWF_SITENAME.': Zmień adres email.',
-	'chmaila_body' => 
+	'chmaila_body' =>
 		'Drogi %s,'.PHP_EOL.
 		PHP_EOL.
 		'Zażądałeś zmiany adresu email na stronie '.GWF_SITENAME.','.PHP_EOL.
@@ -82,7 +82,7 @@ $lang = array(
 
 	# CHANGE MAIL B
 	'chmailb_subj' => GWF_SITENAME.': Potwierdź swój adres email',
-	'chmailb_body' => 
+	'chmailb_body' =>
 		'Drogi %s,'.PHP_EOL.
 		PHP_EOL.
 
@@ -112,7 +112,7 @@ $lang = array(
 		'Pozdrawia'.PHP_EOL.
 		'Ekipa '.GWF_SITENAME,
 
-	# New Flags 
+	# New Flags
 	'th_allow_email' => 'Pozwól ludziom pisać do mnie',
 	'msg_allow_email_on' => 'Inni mogą teraz wysyłać ci wiadomości bez znajomości twojego adresu email.',
 	'msg_allow_email_off' => 'Kontakt emailowy wyłączony.',
@@ -228,7 +228,7 @@ $lang = array(
 	'tt_alert_ips' => 'Sends you an email when ´your´ IP changes. (recommended)',
 	'msg_alert_ips_on' => 'Security Alert Email will be sent when your IP changes. Recording needs to be enabled.',
 	'msg_alert_ips_off' => 'IP changes are now ignored.',
-	#	
+	#
 	'th_alert_isps' => 'Alert on ISP change',
 	'tt_alert_isps' => 'Sends you an email when your ISP / hostname changes. (not recommended)',
 	'msg_alert_isps_on' => 'Security Alert Email will be sent when your hostname changes significantly. Recording needs to be enabled.',

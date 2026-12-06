@@ -41,7 +41,7 @@ if (false === ($channel = Dog_Channel::getOrCreate($server, $chan_name)))
 
 $plugin->rply('trying');
 
-$channel->saveOption(Dog_Channel::AUTO_JOIN, true);	
+$channel->saveOption(Dog_Channel::AUTO_JOIN, true);
 
 $server->joinChannel($channel);
 ?>

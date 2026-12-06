@@ -1,7 +1,7 @@
 <?php
 $l = $tVars['join'];
 $user = GWF_Session::getUser();
-$udata = $user === false ? array() : $user->getUserData(); 
+$udata = $user === false ? array() : $user->getUserData();
 $uname = $user === false ? 'Gizmore' : $user->urlencode('user_name');
 
 echo GWF_Button::wrapStart();

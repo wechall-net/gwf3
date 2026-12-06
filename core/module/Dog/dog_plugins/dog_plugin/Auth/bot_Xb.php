@@ -45,7 +45,7 @@ else
 		$isx = Dog_PrivServer::hasPermChar($user->getServer(), $user, 'x'); // he Owner
 		$isy = Dog_PrivServer::hasPermChar($user->getServer(), $user, 'y'); // he Hoster
 		$isuy = Dog_PrivServer::hasPermChar($user->getServer(), Dog::getUser(), 'y'); // Caller Hoster
-		if ($isy || ($isx && (!$isuy))) // He hoster or (he owner and you not hoster) 
+		if ($isy || ($isx && (!$isuy))) // He hoster or (he owner and you not hoster)
 		{
 			return $plugin->rply('err_owner', $user->getName());
 		}

@@ -30,7 +30,7 @@ final class GWF_Template
 	 */
 	public static function getSmarty()
 	{
-		if (self::$_smarty === NULL) 
+		if (self::$_smarty === NULL)
 		{
 			require_once GWF_SMARTY_PATH;
 

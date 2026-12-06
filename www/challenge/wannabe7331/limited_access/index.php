@@ -11,7 +11,7 @@ echo GWF_Box::box($chall->lang('info', array('protected/protected.php', 'index.p
 
 if (Common::getGet('show') !== false)
 {
-	$source = 
+	$source =
 		'[CODE title=.htaccess]'.
 		file_get_contents('challenge/wannabe7331/limited_access/protected/.htaccess').
 		'[/CODE]';

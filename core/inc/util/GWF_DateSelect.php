@@ -5,7 +5,7 @@ final class GWF_DateSelect
 	{
 		$this_year = intval(date('Y'));
 		$minyear = $in_future ? $this_year : 1900;
-		$maxyear = $in_future ? $this_year+2 : $this_year; 
+		$maxyear = $in_future ? $this_year+2 : $this_year;
 
 		$selects = array();
 		switch ($size)

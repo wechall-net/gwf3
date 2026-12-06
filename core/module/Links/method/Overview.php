@@ -8,7 +8,7 @@ final class Links_Overview extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 
+		return
 			'RewriteRule ^links$ index.php?mo=Links&me=Overview'.PHP_EOL.
 			'RewriteRule ^links/([^/]+)$ index.php?mo=Links&me=Overview&tag=$1'.PHP_EOL.
 			'RewriteRule ^links/([^/]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Links&me=Overview&tag=$1&by=$2&dir=$3&page=$4'.PHP_EOL.
@@ -108,7 +108,7 @@ final class Links_Overview extends GWF_Method
 			$member_query = $links->getMemberQuery($this->user);
 			$private_query = $links->getPrivateQuery($this->user);
 			$conditions = "($perm_query) AND ($tag_query) AND ($mod_query) AND ($member_query) AND ($private_query)";# AND (NOT $unread_query))";
-		}		
+		}
 
 //		var_dump($conditions);
 

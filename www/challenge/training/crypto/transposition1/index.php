@@ -18,10 +18,10 @@ echo GWF_Box::box(crypto_trans1_ciphertext($chall));
 
 formSolutionbox($chall);
 
-$chall->copyrightFooter(); 
+$chall->copyrightFooter();
 require_once("challenge/html_foot.php");
 ?>
-<?php 
+<?php
 function crypto_trans1_ciphertext(WC_Challenge $chall)
 {
 	global $SOLUTION;

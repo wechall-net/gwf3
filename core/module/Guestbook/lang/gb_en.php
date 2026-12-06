@@ -77,7 +77,7 @@ $lang = array(
 	# v2.01 fixes and mail
 	'cfg_gb_level' => 'Min Level to create a guestbook',
 	'mails_signed' => GWF_SITENAME.': Guestbook signed',
-	'mailb_signed' => 
+	'mailb_signed' =>
 		'Dear %s'.PHP_EOL.
 		PHP_EOL.
 		'The %s guestbook got signed by %s (%s)'.PHP_EOL.
@@ -90,7 +90,7 @@ $lang = array(
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'EMail on new entry?',
 	'mails2_signed' => GWF_SITENAME.': Guestbook signed',
-	'mailb2_signed' => 
+	'mailb2_signed' =>
 		'Dear %s'.PHP_EOL.
 		PHP_EOL.
 		'The %s guestbook got signed by %s (%s)'.PHP_EOL.

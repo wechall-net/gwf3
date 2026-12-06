@@ -10,7 +10,7 @@ final class Item_QWand extends SR_MeleeWeapon
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 4.0, 
+			'attack' => 4.0,
 			'min_dmg' => 0.5,
 			'max_dmg' => 8.0,
 			'max_mp' => 8.0,

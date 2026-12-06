@@ -21,7 +21,7 @@ formSolutionbox($chall);
 $chall->copyrightFooter();
 require_once("challenge/html_foot.php");
 ?>
-<?php 
+<?php
 function crypto_sub2_ciphertext(WC_Challenge $chall)
 {
 	global $SOLUTION;

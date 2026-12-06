@@ -8,8 +8,8 @@ $lang = array(
 	'th_username' => 'Sinu kasutajanimi',
 	'th_email' => 'Kontaktmeil',
 	'th_demo' => 'Demograafilised seaded - Saad neid muuta ainult korra %s jooksul.',
-	'th_countryid' => 'Riik',	
-	'th_langid' => 'Emakeel',	
+	'th_countryid' => 'Riik',
+	'th_langid' => 'Emakeel',
 	'th_langid2' => 'Muu võõrkeel, mida oskad',
 	'th_birthdate' => 'Sünnipäev',
 	'th_gender' => 'Sugu',
@@ -68,7 +68,7 @@ $lang = array(
 # --- EMAIL SIIA ALLA --- #
 	# CHANGE MAIL A
 	'chmaila_subj' => GWF_SITENAME.': Muuda oma EMail',
-	'chmaila_body' => 
+	'chmaila_body' =>
 		'Austatud %s,'.PHP_EOL.
 		PHP_EOL.
 		'Sa avaldasid soovi muuta oma e-mail '.GWF_SITENAME.'.'.PHP_EOL.
@@ -82,7 +82,7 @@ $lang = array(
 
 	# CHANGE MAIL B
 	'chmailb_subj' => GWF_SITENAME.': Kinnita oma Email',
-	'chmailb_body' => 
+	'chmailb_body' =>
 		'Austatud %s,'.PHP_EOL.
 		PHP_EOL.
 		'Et kasutada seda meili kui oma põhilist meili, pead selle kinnitama vajutades alloleval lingil:'.PHP_EOL.
@@ -111,7 +111,7 @@ $lang = array(
 		'Parimate soovidega'.PHP_EOL.
 		'The '.GWF_SITENAME.' staff',
 
-	# New Flags 
+	# New Flags
 	'th_allow_email' => 'Luba teistel endale Emaile saata',
 	'msg_allow_email_on' => 'Teised kasutajad saavad nüüd saata sulle emaili ilma seda rikkumata.',
 	'msg_allow_email_off' => 'EMail kontakt välja lülitatud.',
@@ -227,7 +227,7 @@ $lang = array(
 	'tt_alert_ips' => 'Sends you an email when ´your´ IP changes. (recommended)',
 	'msg_alert_ips_on' => 'Security Alert Email will be sent when your IP changes. Recording needs to be enabled.',
 	'msg_alert_ips_off' => 'IP changes are now ignored.',
-	#	
+	#
 	'th_alert_isps' => 'Alert on ISP change',
 	'tt_alert_isps' => 'Sends you an email when your ISP / hostname changes. (not recommended)',
 	'msg_alert_isps_on' => 'Security Alert Email will be sent when your hostname changes significantly. Recording needs to be enabled.',

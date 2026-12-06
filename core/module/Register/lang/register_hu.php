@@ -29,7 +29,7 @@ $lang = array(
 	'msg_registered' => 'Köszönjük, hogy regisztráltálT.',
 
 	'regmail_subject' => 'Regisztráció : '.GWF_SITENAME,
-	'regmail_body' => 
+	'regmail_body' =>
 		'Hello %s<br/>'.
 		'<br/>'.
 		'Köszönjük hogy regisztráltál a(z) '.GWF_SITENAME.' oldalra.<br/>'.
@@ -43,7 +43,7 @@ $lang = array(
 		'A(z) '.GWF_SITENAME.' csapata.',
 	'err_tos' => 'Hiba: Egyet kell értened az EULA-val a regisztrációhoz.',
 
-	'regmail_ptbody' => 
+	'regmail_ptbody' =>
 		'A belépési adataid:<br/><b>'.
 		'Felhasználói név: %s<br/>'.
 		'Jelszó: %s<br/>'.
@@ -53,7 +53,7 @@ $lang = array(
 		'<br/>',
 
 	### Admin Config ###
-	'cfg_auto_login' => 'Automatikus belépés aktiválás után',	
+	'cfg_auto_login' => 'Automatikus belépés aktiválás után',
 	'cfg_captcha' => 'CAPTCHA a regisztrációhoz',
 	'cfg_country_select' => 'Mutasd a választható országokat',
 	'cfg_email_activation' => 'E-mail regisztráció',
@@ -71,7 +71,7 @@ $lang = array(
 	'th_token' => 'Token',
 	'th_timestamp' => 'Regisztráció ideje',
 	'th_ip' => 'Regisztrációs IP',
-	'tt_username' => 'A felhasználói névnek betűvel kell kezdődnie.'.PHP_EOL.'Csak betűt, számot és alulvonást tartalmazhat. Length has to be 3 - %s chars.', 
+	'tt_username' => 'A felhasználói névnek betűvel kell kezdődnie.'.PHP_EOL.'Csak betűt, számot és alulvonást tartalmazhat. Length has to be 3 - %s chars.',
 	'tt_email' => 'Érvényes e-mail cím szükséges a regisztrációhoz.',
 
 	'info_no_cookie' => 'A böngésződ vagy nem támogatja a sütiket, nincs engedélyezve a(z) '.GWF_SITENAME.' oldal számára, pedig a sütik nélkül nem tudod használni az oldalt.',

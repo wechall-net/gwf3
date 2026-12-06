@@ -345,7 +345,7 @@ function wcProfileGraph(GWF_User $user, $type)
 		$alt = WC_HTML::lang('alt_graph_'.$type.'_vs', array($user->displayUsername(), $tu->displayUsername()));
 		return sprintf('<img src="%s" alt="%s" title="%s" />', $href, $alt, $alt);
 	}
-} 
+}
 
 function wcProfileLastActivity(GWF_User $user, $ipp)
 {
@@ -376,7 +376,7 @@ function wcProfileFavSites($userid)
 	if (count($sites) === 0) {
 		return '';
 	}
-	$back = 
+	$back =
 		wcProfile1('<hr/>').
 //		wcProfile1(WC_HTML::lang('th_favsites'));
 		sprintf('<tr><th colspan="2">%s</th></tr>', WC_HTML::lang('th_favsites'));

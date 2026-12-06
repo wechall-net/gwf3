@@ -38,7 +38,7 @@ $sol1 = $sol2 = '';
 </form>
 </div>
 
-<?php 
+<?php
 echo $chall->copyrightFooter();
 require_once 'challenge/html_foot.php';
 ?>

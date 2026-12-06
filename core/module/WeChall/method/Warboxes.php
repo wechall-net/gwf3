@@ -25,7 +25,7 @@ final class WeChall_Warboxes extends GWF_Method
 			{
 				return GWF_HTML::err('ERR_NO_PERMISSION');
 			}
-		}	
+		}
 
 		$this->module->includeClass('WC_Warbox');
 

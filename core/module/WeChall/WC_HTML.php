@@ -85,7 +85,7 @@ final class WC_HTML
 		}
 		$onchange = 'document.location=this.value;';
 		return
-			'<div id="wc_qumpbar">'. 
+			'<div id="wc_qumpbar">'.
 			'<form action="'.GWF_WEB_ROOT.'index.php?mo=WeChall&amp;me=FavoriteSites" method="post">'.
 			'<div>'.
 			self::lang('th_selfavsite').':&nbsp;'.GWF_Select::display('favsites', $data, 0, $onchange).
@@ -165,7 +165,7 @@ final class WC_HTML
 
 		$formhash = GWF_Password::getToken('_username_password_bind_ip_login');
 
-		return 
+		return
 			'<form action="'.GWF_WEB_ROOT.'login" method="post" id="wc_toplogin">'.
 			'<div>'.GWF_CSRF::hiddenForm($formhash).'</div>'.
 			'<div>'.$mod_login->lang('th_username').' <input type="text" name="username" value="" />'.'</div>'.
@@ -227,7 +227,7 @@ final class WC_HTML
 //				break;
 //			}
 //		}
-//		
+//
 //		return '<div><span class="wc_head_title">'.$module->lang('head_sites').'</span><span>'.substr($back, 0).'</span></div>';
 	}
 
@@ -278,7 +278,7 @@ final class WC_HTML
 //		$back = '<div class="wc_head_bigbox" style="max-width:30%;">';
 //		$back .= GWF_Notice::getOnlineUsers();
 //		$back .= '</div>';
-//		
+//
 //	}
 
 	public static function displayHeaderOnline(Module_WeChall $module, $max=20)
@@ -839,8 +839,8 @@ final class WC_HTML
 	{
 		static $colors = array(
 			'ee0000', // 0
-			'd61400', 'be2900', 'a73d00', 
-			'8f5200', '776600', '5f7a00', 
+			'd61400', 'be2900', 'a73d00',
+			'8f5200', '776600', '5f7a00',
 			'478f00', '30a300', '18b800',
 			'00cc00' // 10
 		);

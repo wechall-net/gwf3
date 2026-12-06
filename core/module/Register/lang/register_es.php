@@ -67,7 +67,7 @@ $lang = array(
 	'th_ip' => 'Registrar IP',
 	'tt_username' => 'Nombre de usuario debe empezar por una letra.'.PHP_EOL.'Sólo puede contener letras, dígitos y guión bajo. Length has to be 3 - %s chars.',
 	'tt_email' => 'Se requiere un email válido para el registro.',
-	'info_no_cookie' => 'Su navegador no soporta cookies o no las permite para '.GWF_SITENAME.', pero las cookies son necesarias para acceder.', 
+	'info_no_cookie' => 'Su navegador no soporta cookies o no las permite para '.GWF_SITENAME.', pero las cookies son necesarias para acceder.',
 
 	# v2.01 (fixes)
 	'msg_mail_sent' => 'Se le ha enviado un correo con instrucciones para activar su cuenta.',

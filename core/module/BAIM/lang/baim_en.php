@@ -58,7 +58,7 @@ The reason that Playray got chosen was a pure accident. I did not know the site 
 		"On some systems it might happened that the game slows down and balls move slowly. This is a known problem of some Java versions and not a bug caused by B.AiM! It should help to install the latest Java Runtime Environment.\r\n\r\n".
 		"The program is free from any malware! In case your antivirus solution triggers an alert, it is wrong!".
 		"In case you got B.AiM from a different source, you should be careful though.\r\n\r\n".
-		"Have fun with B.AiM\r\n". 
+		"Have fun with B.AiM\r\n".
 		"- the Author -\r\n\r\n\r\n".
 		"If you got any trouble, please send us mail to support@baim.gizmore.org, we will try to help you quickly.\r\n".
 		"If you switch your computer, you can unlock your copy on the website under Account->Unlock.\r\n\r\n".

@@ -74,7 +74,7 @@ foreach ($tVars['news'] as $news)
 			$more .= '<br/>'.$c->displayTopComments();
 			$more .= '<br/>'.$c->displayReplyForm();
 		}
-	} 
+	}
 	?>
 
 	<div class="gwf_newsbox_message"><?php echo GWF_Message::display($news['newst_message']) . $more; ?></div>

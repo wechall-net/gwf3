@@ -168,7 +168,7 @@ if ($b->isRoot() && count($tVars['latest_threads']) > 0)
 		<td class="gwf_num"><a href="<?php echo $hrefLastPage; ?>"><?php echo $t->getVar('thread_thanks'); ?></a></td>
 		<td class="gwf_num"><a href="<?php echo $hrefLastPage; ?>"><?php echo $t->getVar('thread_votes_up'); ?></a></td>
 		<td class="gwf_num"><a href="<?php echo $hrefLastPage; ?>"><?php echo $t->getVar('thread_viewcount'); ?></a></td>
-<?php 	
+<?php
 	echo GWF_Table::rowEnd();
 	}
 ?>

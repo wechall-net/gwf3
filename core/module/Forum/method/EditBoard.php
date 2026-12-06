@@ -57,7 +57,7 @@ final class Forum_EditBoard extends GWF_Method
 
 //		if (!$this->board->isRoot()) {
 //			$data['moveboard'] = array(GWF_Form::SELECT, $this->board->getBoardSelect(), $this->module->lang('th_move_board'), 0, 'GWF_ForumBoard');
-//		} 
+//		}
 		$data['submit'] = array(GWF_Form::SUBMITS, $buttons, '');
 		return new GWF_Form($this, $data);
 	}

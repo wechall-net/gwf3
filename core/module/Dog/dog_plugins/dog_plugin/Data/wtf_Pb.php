@@ -20,7 +20,7 @@ if (!function_exists('fetchDefinitionE'))
 
 		$url = 'https://www.urbandictionary.com/define.php?term='.urlencode($term);
 		$res = GWF_HTTP::getFromUrl($url);
-		if ($res === false) 
+		if ($res === false)
 		{
 			echo "FAILED: $url\n";
 			return Dog::lang('err_timeout');
@@ -33,22 +33,22 @@ if (!function_exists('fetchDefinitionE'))
 
 		$definition = trim(html_entity_decode(strip_tags(preg_replace('#<\s*?br\s*?/?\s*?>#', "\n", $arr[1][0])), ENT_QUOTES|ENT_HTML5));
 		$definition = strtr($definition, array("\r" => ' ', "\n" => ' '));
-		while(false !== strstr($definition, '  ')) 
+		while(false !== strstr($definition, '  '))
 			$definition = str_replace('  ', ' ', $definition);
 
-		if (strlen($definition) > 800) 
+		if (strlen($definition) > 800)
 			$definition = substr($definition, 0 ,800).'...';
 
 		$output['definition'] = $definition;
 
-		if (!empty($arr[2])) 
+		if (!empty($arr[2]))
 		{
 			$example = trim(html_entity_decode(strip_tags(preg_replace('#<\s*?br\s*?/?\s*?>#', "\n", $arr[2][0])), ENT_QUOTES|ENT_HTML5));
 			$example = strtr($example, array("\r" => ' | ', "\n" => ' | '));
 
-			while(false !== strstr($example, ' |  | ')) 
+			while(false !== strstr($example, ' |  | '))
 				$example = str_replace(' |  | ', ' | ', $example);
-			while(false !== strstr($example, '  ')) 
+			while(false !== strstr($example, '  '))
 				$example = str_replace('  ', ' ', $example);
 
 			$example = str_replace("\" ", "\"", $example);

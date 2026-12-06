@@ -19,7 +19,7 @@ final class NySoft_Stephen extends SR_TalkingNPC
 			case 'invite': return $this->reply("A party? It's not in an elevator, so I won't come.");
 			case 'renraku': return $this->reply("Don't remind me of that, have been bad times.");
 			case 'malois': return $this->reply("Hmm.. I heard this name before, but I don't remember...");
-			case 'bribe': 
+			case 'bribe':
 				if (count($args) === 0)
 				{
 					$this->reply("Please specify an amount to bribe Stephen");
@@ -31,7 +31,7 @@ final class NySoft_Stephen extends SR_TalkingNPC
 					{
 						return $this->reply("Don't try to fool me, you don't have enough ny");
 					}
-					else 
+					else
 					{
 						$player->pay($args[0]);
 						return $this->reply("Thanks, but I don't have anything for you.");

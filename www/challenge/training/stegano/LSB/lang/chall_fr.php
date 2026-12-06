@@ -1,7 +1,7 @@
 ﻿<?php
 $lang = array(
 	'title' => 'Training: LSB - The least significant bit',
-	'info' => 
+	'info' =>
 		'C\'est un truc très simple, mais spectaculaire.<br/>'.
 		'Pouvez-vous voir la solution cachée?<br/>'.
 		'<br/>'.

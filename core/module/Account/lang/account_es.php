@@ -60,7 +60,7 @@ $lang = array(
 	'cfg_use_email' => 'Requerir email para hacer cambios en cuenta',
 	'cfg_show_avatar' => 'Mostrar cargador de ávatar',
 	############################ # --- EMAIL BELOW HERE --- #
-	# CHANGE MAIL A 
+	# CHANGE MAIL A
 	'chmaila_subj' => GWF_SITENAME.': Cambio de email',
 	'chmaila_body' =>
 		'Estimado/a %s,'.PHP_EOL.
@@ -83,11 +83,11 @@ $lang = array(
 	'%s'.PHP_EOL.
 	PHP_EOL.
 	'Atentamente'.PHP_EOL.
-	'El personal de '.GWF_SITENAME.'', 
+	'El personal de '.GWF_SITENAME.'',
 
-	# CHANGE DEMO 
+	# CHANGE DEMO
 	'chdemo_subj' => GWF_SITENAME.': Cambio de configuración demográfica',
-	'chdemo_body' => 
+	'chdemo_body' =>
 		'Estimado/a %s'.PHP_EOL.
 		PHP_EOL.'Ha pedido actualizar o cambiar su configuración demográfica.'.PHP_EOL.
 		'Puede hacerlo sólo una vez en %s, por lo tanto, por favor, asegúrese de que su configuración es correcta antes de continuar.'.PHP_EOL.
@@ -213,7 +213,7 @@ El personal de '.GWF_SITENAME,
 	'tt_alert_ips' => 'Sends you an email when ´your´ IP changes. (recommended)',
 	'msg_alert_ips_on' => 'Security Alert Email will be sent when your IP changes. Recording needs to be enabled.',
 	'msg_alert_ips_off' => 'IP changes are now ignored.',
-	#	
+	#
 	'th_alert_isps' => 'Alert on ISP change',
 	'tt_alert_isps' => 'Sends you an email when your ISP / hostname changes. (not recommended)',
 	'msg_alert_isps_on' => 'Security Alert Email will be sent when your hostname changes significantly. Recording needs to be enabled.',

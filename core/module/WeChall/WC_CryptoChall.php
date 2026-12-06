@@ -83,7 +83,7 @@ final class WC_CryptoChall
 
 	public static function checkPlaintext($pt, $lowercase=false, $check_utf8=true)
 	{
-		# Check if all needed letters occur in the plaintext. 
+		# Check if all needed letters occur in the plaintext.
 		if ($lowercase === true)
 		{
 			$need = array('a','b','c','d','e','f','g','h','i','r','s','l','m','n','o','p');

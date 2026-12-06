@@ -14,7 +14,7 @@ final class WeChall_GraphStats extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 
+		return
 //			'RewriteRule ^wechall\.stats\.(\d{4})\.(\d\d)\.(\d\d)\.\.([0-9,]*|all)\.(\d+)\.(\d+)\.([a-zA-Z_]+)\.jpg$ index.php?mo=WeChall&me=GraphStats&y=$1&m=$2&d=$3&opt=$4&sites=&w=$6&h=$7&user1=$8&no_session=true'.PHP_EOL.
 			'RewriteRule ^wechall\.stats\.(\d{4})\.(\d\d)\.(\d\d)\.([a-z,]*)\.([0-9,]*|all)\.(\d+)\.(\d+)\.([^\.]+)\.jpg$ index.php?mo=WeChall&me=GraphStats&y=$1&m=$2&d=$3&opt=$4&sites=$5&w=$6&h=$7&user1=$8&no_session=true'.PHP_EOL.
 			'RewriteRule ^wechall\.stats\.(\d+)\.month\.(\d{4})\.(\d\d)\.(\d\d)\.([a-z,]*)\.([0-9,]*|all)\.(\d+)\.(\d+)\.([^\.]+)\.jpg$ index.php?mo=WeChall&me=GraphStats&nm=$1&y=$2&m=$3&d=$4&opt=$5&sites=$6&w=$7&h=$8&user1=$9&no_session=true'.PHP_EOL.
@@ -289,7 +289,7 @@ final class WeChall_GraphStats extends GWF_Method
 
 		//define the graph
 		$dateformat = "d.M.y";
-		$datemargin = strlen(date($dateformat)) * 11; 
+		$datemargin = strlen(date($dateformat)) * 11;
 //		$graph = new Graph($this->module->cfgGraphWidth()*2, $this->module->cfgGraphHeight()*2);
 		$graph = new Graph($this->width, $this->height);
 		if ($no_data) {
@@ -362,7 +362,7 @@ final class WeChall_GraphStats extends GWF_Method
 			$txt = new Text($text);
 //			$txt->SetFont(FF_ARIAL,FS_NORMAL,18);
 			$txt->SetColor("#0000ff");
-			$txt->SetPos(0.45, 0.45, 'center', 'center');			
+			$txt->SetPos(0.45, 0.45, 'center', 'center');
 			$graph->AddText($txt);
 		}
 

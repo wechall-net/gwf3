@@ -24,7 +24,7 @@ $lang = array(
 	'mt_about' => 'PoolTool, tietoa, PoolTool, Aapeli, Biljardi, Pool, huijaaminen, tähtääminen, työkalut, lyönti, laskenta, lyönnin laskeminen, Java',
 	'md_about' => 'PoolTool on huijaamisohjelma Aapelin biljardiin. PoolTool on Java-pohjainen ja perustuu avoimeen lähdekoodiin.',
 
-	'about' => 
+	'about' =>
 		'PoolTool huijaus / apuohjelma <a href="http://aapeli.com">Aapelin</a> biljardiin ja sen ovat luoneet <em>theAnswer</em> ja <em>Gizmore</em>. PoolTool on tehty käyttäen <a href="http://www.java.com/en/download/manual.jsp">Javaa</a> ja käyttääksesi sitä sinulla pitäisi olla Java-versio 5 tai uudempi. Ohjelma on tarkoitettu vain opetuskäyttöön <b>emmekä me käytä sitä toisia pelaajia vastaan</b>.<br/>'.
 		'<br/>'.
 		'<a href="http://en.wikipedia.org/wiki/Cheating_in_online_games">Huijaaminen</a> pilaa hauskan pelaamisen ja pitkällä aikavälillä pelaajan . Joten käytä sitä vain opetustarkoituksiin.<br/>'.
@@ -69,7 +69,7 @@ $lang = array(
 		'3. avaa cmd . (jotta voit avata sen mene -> käynnistä-> suorita ja kirjoita "cmd")<br/>'.
 		'&nbsp;&nbsp;&nbsp;Vaihda nykyisen toimivan PoolToolin sijaintia.<br/>'.
 		'&nbsp;&nbsp;&nbsp;käytä tätä komentoa: <b>java -jar PoolTool*</b><br/>',
-	'tut_4' => 
+	'tut_4' =>
 		'Keskitytään nyt käyttöön:<br/><br/>'.
 		'PoolToolissa toimii <b>Kuvat</b>. Se scannaa pallojen paikat, ja laskee lyönnit tämän perusteella. Jotta voit ottaa kuvan paina <b>Load Table</b>. jotkut asiat pitää olla näkyvissä, jotta  PoolTool voi tunnsitaa pallot ja pöydän. <b>kaikki pallot ja ylä vasen kulma pöydästä pitää näkyä</b>.',
 	'tut_5' =>

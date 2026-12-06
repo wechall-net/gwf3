@@ -4,7 +4,7 @@ final class WeChall_ChallVotes extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 
+		return
 			'RewriteRule ^challvotes/(\d+)/[^/]+$ index.php?mo=WeChall&me=ChallVotes&cid=$1'.PHP_EOL;
 	}
 

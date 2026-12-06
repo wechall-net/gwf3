@@ -14,7 +14,7 @@ $lang = array(
 	'btn_contact' => 'Saada meile kiri',
 
 	'mail_subj' => GWF_SITENAME.': Uus kiri',
-	'mail_body' => 
+	'mail_body' =>
 		'Uus e-mail saadetud.<br/>'.PHP_EOL.
 		'Kellelt: %s<br/>'.PHP_EOL.
 		'Sõnum:<br/>'.PHP_EOL.
@@ -27,7 +27,7 @@ $lang = array(
 	'err_message' => 'Sinu sõnum on liiga pikk või liiga lühike.',
 
 	# Admin Config
-	'cfg_captcha' => 'Kasuta Captcha',	
+	'cfg_captcha' => 'Kasuta Captcha',
 	'cfg_email' => 'Saada sõnumid (email)',
 	'cfg_icq' => 'ICQ Kontakti andmed',
 	'cfg_skype' => 'Skype kontakti andmed',
@@ -40,7 +40,7 @@ $lang = array(
 	'err_no_mail' => 'See kasutaja ei taha saada e-maile.',
 	'msg_mailed' => 'E-mail on saadetud %s.',
 	'mail_subj_mail' => GWF_SITENAME.': EMail from %s',
-	'mail_subj_body' => 
+	'mail_subj_body' =>
 		'Hello %s'.PHP_EOL.
 		PHP_EOL.
 		'Teile on sõnum %s poolt leheküljelt '.GWF_SITENAME.' lehekülg:'.PHP_EOL.

@@ -12,7 +12,7 @@ if (!is_readable('protected/config.php')) {
 set_time_limit(0);
 
 require_once 'protected/config.php';
-require_once '../gwf3.class.php'; 
+require_once '../gwf3.class.php';
 $gwf = new GWF3(getcwd(), array(
 	'website_init' => false,
 	'autoload_modules' => false,
@@ -32,7 +32,7 @@ $gwf = new GWF3(getcwd(), array(
 ######################
 ### Security Check ###
 ######################
-if (!GWF_IP6::isLocal()) 
+if (!GWF_IP6::isLocal())
 {
 	if ($_SERVER['REMOTE_ADDR'] !== $worker_ip)
 	{

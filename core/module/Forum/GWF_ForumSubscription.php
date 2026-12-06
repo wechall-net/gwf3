@@ -71,7 +71,7 @@ final class GWF_ForumSubscription extends GDO
 	 */
 	public static function getSubscriptions(GWF_ForumThread $thread, $show_hidden=true)
 	{
-		return 
+		return
 			self::filterSubscriptions($thread, array_merge(
 				self::getSubscriptionsManual($thread, $show_hidden),
 				self::getSubscriptionsManualBoard($thread, $show_hidden),

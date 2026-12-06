@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'Vermeer',
-	'info' => 
+	'info' =>
 		'A paranoid friend has sent me a message,'.PHP_EOL.
 		'but in his paranoid mind he forgot to tell me how to decode it.<br/>'.PHP_EOL.
 		'%1$s<br/>'.PHP_EOL.

@@ -14,7 +14,7 @@ $lang = array(
 	'btn_contact' => 'lähetä meille Mailia',
 
 	'mail_subj' => GWF_SITENAME.': uusi yhteys EMail',
-	'mail_body' => 
+	'mail_body' =>
 		'Uusi sähköposti on lähettänyt yhteydenottolomakkeella.<br/>'.PHP_EOL.
 		'From: %s<br/>'.PHP_EOL.
 		'Message:<br/>'.PHP_EOL.
@@ -40,7 +40,7 @@ $lang = array(
 	'err_no_mail' => 'Tämä käyttäjä ei halua sähköpostia.',
 	'msg_mailed' => 'Sähköposti lähetetty %s.',
 	'mail_subj_mail' => GWF_SITENAME.': Sait sähköpostia %s',
-	'mail_subj_body' => 
+	'mail_subj_body' =>
 		'Terve %s'.PHP_EOL.
 		PHP_EOL.
 		'Siellä on sähköpostia lähetetty sinulle %s  '.GWF_SITENAME.' website:'.PHP_EOL.

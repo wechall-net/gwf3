@@ -47,7 +47,7 @@ final class Helpdesk_CreateTicket extends GWF_Method
 		return new GWF_Form($this, $data);
 	}
 
-    public function validate_title($m, $arg) { return GWF_HelpdeskTitle::validate_title($m, $arg); } 
+    public function validate_title($m, $arg) { return GWF_HelpdeskTitle::validate_title($m, $arg); }
     public function validate_other($m, $arg) { return false; }
     public function validate_message($m, $arg) { return $m->validate_message($arg); }
 

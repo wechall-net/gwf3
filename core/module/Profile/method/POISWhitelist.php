@@ -34,7 +34,7 @@ final class Profile_POISWhitelist extends GWF_Method
 		$ipp = 20;
 		$page = Common::getGetInt('page', 1);
 		$userid = GWF_Session::getUserID();
-		$where = "pw_uida=$userid";		
+		$where = "pw_uida=$userid";
 		$table = GDO::table('GWF_ProfilePOIWhitelist');
 		$numItems = $table->countRows($where);
 		$nPages = GWF_PageMenu::getPagecount($ipp, $numItems);

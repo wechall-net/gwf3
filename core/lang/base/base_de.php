@@ -194,6 +194,6 @@ $lang = array(
 	# 3.00 Filesize
 	'filesize' => array('B','KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'YB', 'ZB'),
 	'err_bb_level' => 'Sie benötigen einen Benutzerlevel von %s um diesen Inhalt zu sehen.',
-);	
+);
 
 ?>

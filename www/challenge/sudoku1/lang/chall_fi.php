@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	'info' => 
+	'info' =>
 		'Tiedät varmaan sudokun.<br/>'.
 		'Tämän on luonut oma looginen ohjelmani.<br/>'.
 		'Olen varma, että keksit vastauksen.',

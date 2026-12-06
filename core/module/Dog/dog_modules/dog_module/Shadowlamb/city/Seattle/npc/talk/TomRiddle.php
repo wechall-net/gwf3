@@ -12,7 +12,7 @@ final class Seattle_TomRiddle extends SR_TalkingNPC
 		{
 			case 'malois':
 				return $this->rply($word);
-// 				return $this->reply('He is one of them ... one of them!'); 
+// 				return $this->reply('He is one of them ... one of them!');
 			case 'crypto':
 				return $this->onSolveCrypto($player, $word, $args);
 			case 'hello':

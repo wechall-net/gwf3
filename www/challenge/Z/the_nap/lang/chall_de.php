@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'Das Nickerchen',
-	'info' => 
+	'info' =>
 		'Du wachst um Vier Uhr Morgens auf und stellst traurig fest, dass wieder ein langweiliger Arbeitstag ansteht.<br/>'.PHP_EOL.
 		'Du machst dir Frühstück und liest deine Lieblingszeitung "Der Angriff".<br/>'.PHP_EOL.
 		'Es ist der 5. Juni 1944. Die Nachrichten sagen voraus, dass es in den nächsten Tagen keine Invasionen geben wird.<br/>'.PHP_EOL.
@@ -10,7 +10,7 @@ $lang = array(
 		'Daraufhin verlässt er schnell die Kommunikationszentrale.<br/>'.PHP_EOL.
 		'Er ist wirklich ein fauler Zeitgenosse und hat die Enigma-Einstellungen für heute natürlich noch nicht eingegeben.<br/>'.PHP_EOL.
 		'Du denkst, heute wird mal wieder ein richtig fauler Arbeitstag - allein.<br/>'.PHP_EOL.
-		'Du trinkst erstmal ein Bier und wartest auf eingehende Nachrichten. Weil nichts passiert<br/>'.PHP_EOL. 
+		'Du trinkst erstmal ein Bier und wartest auf eingehende Nachrichten. Weil nichts passiert<br/>'.PHP_EOL.
 		'schlummerst du ein. Du träumst gut, aber plötzlich klingelt das Radio.<br/>'.PHP_EOL.
 		'Als du aus deinen Träumen erwachst, schüttest du dein Bier um und es durchweicht das tägliche Codebuch.<br/>'.PHP_EOL.
 		'Du fluchst, nimmst das Radio und zeichnest die verschlüsselte Nachricht auf:<br/>'.PHP_EOL.

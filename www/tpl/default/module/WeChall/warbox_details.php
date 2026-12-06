@@ -89,7 +89,7 @@ foreach ($tVars['data'] as $flag)
 			echo GWF_Table::column(solving_form($tVars, $flag));
 		}
 	}
-// 	if ( ($user !== false) && () ) 
+// 	if ( ($user !== false) && () )
 // 	{
 // 		echo GWF_Table::column(GWF_Button::bell($href_flags, 'Enter Flags'));
 // 	}

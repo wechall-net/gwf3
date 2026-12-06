@@ -21,10 +21,10 @@ $lang = array(
 		'<br/>'.PHP_EOL.
 		'Your first lesson is easy: submit the regular expression the matches an empty string, and only an empty string.<br/>',
 
-	'info_2' => 
+	'info_2' =>
 		'Easy enough. Your next task is to submit a regular expression that matches only the string \'wechall\' without quotes.',
 
-	'info_3' => 
+	'info_3' =>
 		'Ok, matching static strings is not the main goal of regular expressions.<br/>'.PHP_EOL.
 		'Your next task is to submit an expression that matches valid filenames for certain images.<br/>'.PHP_EOL.
 		'Your pattern shall match all images with the name wechall.ext or wechall4.ext and a valid image extension.<br/>'.PHP_EOL.
@@ -35,7 +35,7 @@ $lang = array(
 		'It is nice that we have valid images now, but could you please capture the filename, without extension, too?<br/>'.PHP_EOL.
 		'As an example: wechall4.jpg should capture/return wechall4 in your pattern now.',
 
-	'info_5' => 
+	'info_5' =>
 		'You are doing well. Your next task is to match all valid http and https URLs, but only roughly.<br/>'.PHP_EOL.
 		'An example for a valid url is https://abc.de or http://abc.foobar/blub<br/>'.PHP_EOL.
 		'Hint: There is one char you can surely exclude from the pattern.',

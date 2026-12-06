@@ -155,7 +155,7 @@ class SR_Quest extends GDO
 		}
 
 		# Callback
-		$this->onAccept($player); 
+		$this->onAccept($player);
 
 		# Announce
 		$player->msg('5236', array($this->getQuestName(), $this->getCityName(), $this->getQuestDescription()));
@@ -285,7 +285,7 @@ class SR_Quest extends GDO
 		# Include
 // 		Dog_Log::debug(sprintf('SR_Quest::includeQuest for city "%s" - "%s"', $cityname, $entry));
 		require_once $fullpath;
-		# Instance 
+		# Instance
 		$cname = substr($entry,0,-4);
 		$classname = 'Quest_'.$cname;
 		$quest = new $classname();
@@ -353,7 +353,7 @@ class SR_Quest extends GDO
 		while (false !== ($row = $table->fetch($result, GDO::ARRAY_A)))
 		{
 			$classname = 'Quest_'.$row['sr4qu_name'];
-			$quest = new $classname($row); 
+			$quest = new $classname($row);
 			$back[] = $quest;
 		}
 		$table->free($result);
@@ -387,7 +387,7 @@ class SR_Quest extends GDO
 		$quest = new $classname(array(
 			'sr4qu_uid' => $player->getID(),
 			'sr4qu_name' => $name,
-			'sr4qu_eta' => 0,	
+			'sr4qu_eta' => 0,
 			'sr4qu_date' => Shadowrun4::getTime(),
 			'sr4qu_amount' => 0,
 			'sr4qu_data' => NULL,

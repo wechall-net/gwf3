@@ -107,7 +107,7 @@ final class Module_Forum extends GWF_Module
 //				$append = sprintf('[%d]', $c);
 //			}
 //		}
-//		
+//
 //		GWF_TopMenu::addMenu('forum', GWF_WEB_ROOT.'forum', $append, $this->isSelected());
 //	}
 

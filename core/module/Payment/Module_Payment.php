@@ -246,17 +246,17 @@ final class Module_Payment extends GWF_Module
 //	{
 //		return self::getModule('Payment')->onSendToPaysite($module);
 //	}
-//	
+//
 //	public function onSendToPaysite(GWF_Module $module)
 //	{
 //		if (false === ($token = Common::getPost('gwf_order'))) {
 //			return $this->error('err_order');
 //		}
-//		
+//
 //		if (false === ($order = GWF_Order::getByToken($token))) {
 //			return $this->error('err_order');
 //		}
-//		
+//
 //	}
 
 	################################

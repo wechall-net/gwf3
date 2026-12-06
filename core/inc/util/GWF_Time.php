@@ -156,7 +156,7 @@ final class GWF_Time
 				$replace['n'] = $month;
 				$replace['N'] = $m_names[$month-1];
 			case GWF_Date::LEN_YEAR:
-				$replace['Y'] = substr($gwf_date, 0, 4); 
+				$replace['Y'] = substr($gwf_date, 0, 4);
 				$replace['y'] = substr($gwf_date, 2, 2);
 				break;
 			default:
@@ -300,7 +300,7 @@ final class GWF_Time
 			case 17: $convert['ms'] += (int) $date[16];
 			case 16: $convert['ms'] += (int) $date[15] * 10;
 			case 15: $convert['ms'] += (int) $date[14] * 100;
-			case 14: 
+			case 14:
 				$convert['s'] = intval(substr($date, 12, 2), 10);
 				if ($convert['s'] > 59) { return false; }
 			case 12:
@@ -312,7 +312,7 @@ final class GWF_Time
 			case 8:
 				$convert['d'] = intval(substr($date, 6, 2), 10);
 				if ($convert['d'] > 31 || $convert['d'] < 1) { return false; }
-			case 6: 
+			case 6:
 				$convert['m'] = intval(substr($date, 4, 2), 10);
 				if ($convert['m'] > 12 || $convert['m'] < 1) { return false; }
 			case 4:
@@ -323,7 +323,7 @@ final class GWF_Time
 				return false;
 		}
 
-		// Check days for months in year 
+		// Check days for months in year
 		if ($length >= 8)
 		{
 			if (self::getNumDaysForMonth($convert['m'], $convert['y']) < $convert['d'])

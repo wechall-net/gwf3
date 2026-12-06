@@ -14,20 +14,20 @@ $lang = array(
 	'err_login2' => 'Väärä salasana. Sinulla on %s yritystä jäljellä ennen kuin sinut estetään seuraavaksi ajaksi: %s.',
 	'err_blocked' => 'Ole hyvä ja odota %s ennen kuin yrität uudestaan.',
 
-	'welcome' => 
+	'welcome' =>
 		'Tervetuloa '.GWF_SITENAME.'-sivuille, %s.<br/><br/>'.
 		'Toivottavasti pidät sivuistamme ja selaaminen on hauskaa.<br/>'.
 		'Mikäli sinulla on jotakin kysyttävää, älä epäröi kysyä meiltä!',
 
-	'welcome_back' => 
+	'welcome_back' =>
 		'Tervetuloa takaisin '.GWF_SITENAME.'-sivuille, %s.<br/><br/>'.
 		'Viimeisin toimintasi oli %s IP-osoitteesta: %s.',
 
 	'logout_info' => 'Olet nyt kirjautunut ulos.',
 
 	# Admin Config
-	'cfg_captcha' => 'Käytä Captchaa?',	
-	'cfg_max_tries' => 'Kirjautumisyritysen enimmäismäärä',	
+	'cfg_captcha' => 'Käytä Captchaa?',
+	'cfg_max_tries' => 'Kirjautumisyritysen enimmäismäärä',
 	'cfg_try_exceed' => 'tämän ajan sisällä',
 
 	'info_no_cookie' => 'Selaimesi ei tue keksejä (Cookies), tai ei salli niitä '.GWF_SITENAME.'-sivuilla, mutta kirjautuminen vaatii keksit',

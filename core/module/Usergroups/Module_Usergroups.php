@@ -53,11 +53,11 @@ final class Module_Usergroups extends GWF_Module
 //			{
 //				GWF_TopMenu::addSubMenu('account', 'usergroup', $this->getMethodURL('ShowGroups'), '', $this->isMethodSelected('ShowGroups')||$this->isMethodSelected('Create')||$this->isMethodSelected('Edit'));
 //			}
-//			
+//
 //			$parent = $this->cfgSubMenuGroup();
 //			$href1 = GWF_WEB_ROOT.'users';
 //			$href2 = GWF_WEB_ROOT.'avatar/gallery';
-//			$sel1 = $this->isMethodSelected('Users');			
+//			$sel1 = $this->isMethodSelected('Users');
 //			$sel2 = $this->isMethodSelected('AvatarGallery');
 //			if ($this->cfgSubMenu() && $parent !== '')
 //			{
@@ -83,14 +83,14 @@ final class Module_Usergroups extends GWF_Module
 //		if (false === ($result = $db->queryRead($query))) {
 //			return $back;
 //		}
-//		
+//
 //		while (false !== ($row = $db->fetchAssoc($result)))
 //		{
 //			$group = new GWF_Group($row);
 //			$group->setVar('group_founder', GWF_User::getByID($row['group_founder']));
 //			$back[] = $group;
 //		}
-//		
+//
 //		$db->free($result);
 //		return $back;
 //	}

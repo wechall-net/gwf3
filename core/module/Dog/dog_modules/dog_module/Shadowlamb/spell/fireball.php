@@ -43,7 +43,7 @@ final class Spell_fireball extends SR_OffensiveSpell
 // 			echo " Fireball hits=$hits\n";
 
 			$min = 1.00 + $level*0.5; # Min damage is quite low
-			$max = $min + $level + $hits*0.5; # The max damage is min + hits 
+			$max = $min + $level + $hits*0.5; # The max damage is min + hits
 
 			$dmg = Shadowfunc::diceFloat($min, $max);
 			$dmg /= ($d/SR_Party::X_COORD_INC)*1.40; # Apply area reduction

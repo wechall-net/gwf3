@@ -9,8 +9,8 @@ $lang = array(
 	'th_username' => 'Your Username',
 	'th_email' => 'Contact Email',
 	'th_demo' => 'Demographic Options - You can change these only once within %s.',
-	'th_countryid' => 'Country',	
-	'th_langid' => 'Primary Language',	
+	'th_countryid' => 'Country',
+	'th_langid' => 'Primary Language',
 	'th_langid2' => 'Secondary Language',
 	'th_birthdate' => 'Your Birthdate',
 	'th_gender' => 'Your Gender',
@@ -69,7 +69,7 @@ $lang = array(
 # --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
 	'chmaila_subj' => GWF_SITENAME.': Change your EMail',
-	'chmaila_body' => 
+	'chmaila_body' =>
 		'Dear %s,'.PHP_EOL.
 		PHP_EOL.
 		'You requested to change your email on '.GWF_SITENAME.'.'.PHP_EOL.
@@ -83,7 +83,7 @@ $lang = array(
 
 	# CHANGE MAIL B
 	'chmailb_subj' => GWF_SITENAME.': Confirm your EMail',
-	'chmailb_body' => 
+	'chmailb_body' =>
 		'Dear %s,'.PHP_EOL.
 		PHP_EOL.
 		'To use this email address as your main contact address you have to confirm it by visiting the URL below:'.PHP_EOL.
@@ -112,7 +112,7 @@ $lang = array(
 		'Kind Regards,'.PHP_EOL.
 		'The '.GWF_SITENAME.' staff',
 
-	# New Flags 
+	# New Flags
 	'th_allow_email' => 'Allow people to EMail you',
 	'msg_allow_email_on' => 'People can now send you email without spoiling your email address.',
 	'msg_allow_email_off' => 'EMail contact turned off.',
@@ -229,7 +229,7 @@ $lang = array(
 	'tt_alert_ips' => 'Sends you an email when ´your´ IP changes. (recommended)',
 	'msg_alert_ips_on' => 'Security Alert Email will be sent when your IP changes. Recording needs to be enabled.',
 	'msg_alert_ips_off' => 'IP changes are now ignored.',
-	#	
+	#
 	'th_alert_isps' => 'Alert on ISP change',
 	'tt_alert_isps' => 'Sends you an email when your ISP / hostname changes. (not recommended)',
 	'msg_alert_isps_on' => 'Security Alert Email will be sent when your hostname changes significantly. Recording needs to be enabled.',

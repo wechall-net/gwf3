@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'Il sonnellino',
-	'info' => 
+	'info' =>
 		'Ti svegli alle quattro di mattina e realizzi, purtroppo, che è un altro giorno di lavoro.<br/>'.PHP_EOL.
 		'Mentre fai colazione, leggi il tuo giornale preferito "Der Angriff".<br/>'.PHP_EOL.
 		'La data è il 5 Giugno 1944. Le news dicono che non ci sarà alcuna invasione per molti giorni a venire.<br/>'.PHP_EOL.
@@ -10,7 +10,7 @@ $lang = array(
 		'e se ne va immediatamente dalla stazione comunicazioni.<br/>'.PHP_EOL.
 		'E\' proprio un tipo pigro e non ha ancora impostato correttamente la macchina Enigma.<br/>'.PHP_EOL.
 		'Pensi proprio che sarà una giornata noiosa... e solitaria.<br/>'.PHP_EOL.
-		'Bevi una birra e aspetti che arrivi qualche messaggio. Siccome non accade nulla,<br/>'.PHP_EOL. 
+		'Bevi una birra e aspetti che arrivi qualche messaggio. Siccome non accade nulla,<br/>'.PHP_EOL.
 		'ti appisoli. Nel bel mezzo di un sogno magnifico, la radio comincia a gracchiare.<br/>'.PHP_EOL.
 		'Mentre ti risvegli dal sogno, urti la birra che finisce sul libro dei codici giornalieri,<br/>'.PHP_EOL.
 		'inzuppandolo. Imprecando, prendi la radio e trascrivi il messaggio criptato:<br/>'.PHP_EOL.

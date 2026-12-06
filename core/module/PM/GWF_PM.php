@@ -71,8 +71,8 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 	public function getOwnerID() { return $this->getVar('pm_owner'); }
 	public function getOtherID() { return $this->getVar('pm_otherid'); }
 	public function getOtherPM() { return self::getByID($this->getVar('pm_otherid')); }
-	public function isSender() { return $this->getVar('pm_from') === $this->getVar('pm_owner'); }	
-	public function isRecipient() { return $this->getVar('pm_to') === $this->getVar('pm_owner'); }	
+	public function isSender() { return $this->getVar('pm_from') === $this->getVar('pm_owner'); }
+	public function isRecipient() { return $this->getVar('pm_to') === $this->getVar('pm_owner'); }
 
 	public function getFromID() { return $this->getSender()->getID(); }
 	public function getToID() { return $this->getReceiver()->getID(); }
@@ -261,7 +261,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 //
 //		}
 //	}
-//	
+//
 //	public function displayActions(Module_PM $module, $user)
 //	{
 //		$back = '';
@@ -276,7 +276,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 //		}
 //		return $back;
 //	}
-//	
+//
 //	####################
 //	### GDO_Sortable ###
 //	####################
@@ -345,13 +345,13 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 	{
 //		$senderid = $this->getSender()->getID();
 //		$receivid = $this->getReceiver()->getID();
-//		
+//
 //		if ($senderid === $receivid) {
 //			$bit = self::FROM_DELETED|self::TO_DELETED;
 //		} else {
 //			$bit = $senderid === $this->getVar('pm_owner') ? self::FROM_DELETED : self::TO_DELETED;
 //		}
-//		
+//
 		if ($this->isOptionEnabled(self::OWNER_DELETED) === $deleted)
 		{
 			return false;

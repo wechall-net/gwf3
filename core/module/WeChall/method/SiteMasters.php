@@ -7,7 +7,7 @@ final class WeChall_SiteMasters extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 
+		return
 			'RewriteRule ^site_masters$ index.php?mo=WeChall&me=SiteMasters'.PHP_EOL.
 			'RewriteRule ^site_masters/by/page-(\d+)$ index.php?mo=WeChall&me=SiteMasters&page=$1'.PHP_EOL.
 			'RewriteRule ^site_masters/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=SiteMasters&by=$1&dir=$2&page=$3'.PHP_EOL.

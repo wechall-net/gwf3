@@ -28,7 +28,7 @@ $lang = array(
 	'btn_shout' => 'Urla!',
 
 	# Admin config
-	'cfg_sb_guests' => 'Permetti i post agli utenti non registrati',	
+	'cfg_sb_guests' => 'Permetti i post agli utenti non registrati',
 	'cfg_sb_ipp' => 'Elementi nella Cronologia',
 	'cfg_sb_ippbox' => 'Elementi per riga',
 	'cfg_sb_maxlen' => 'Lunghezza massima messaggio',

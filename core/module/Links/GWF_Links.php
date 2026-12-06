@@ -77,12 +77,12 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 //	{
 //		return array('link_descr', 'link_descr2', 'link_href', 'link_date', 'user_name', 'vs_avg');
 //	}
-//	
+//
 //	public function getSearchableFormData(GWF_User $user)
 //	{
 //		return array();
 //	}
-//	
+//
 //	public function getSearchableActions(GWF_User $user)
 //	{
 //		return array('search_adv');

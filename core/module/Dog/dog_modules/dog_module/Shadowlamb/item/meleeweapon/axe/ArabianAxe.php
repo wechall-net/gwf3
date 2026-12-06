@@ -10,7 +10,7 @@ final class Item_ArabianAxe extends SR_Axe
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 9.5, 
+			'attack' => 9.5,
 			'min_dmg' => 1.5,
 			'max_dmg' => 15.5,
 		);

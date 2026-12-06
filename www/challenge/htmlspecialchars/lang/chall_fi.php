@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'Tehtäväsi...',
-	'info' => 
+	'info' =>
 		'On hyödyntää tätä koodi riviä, joka on altis XSS:lle:'.PHP_EOL.
 		'[code=PHP title=htmlspecialchars.php]%1$s[/code]'.PHP_EOL.
 		'[url=%2$s]Common::getPost[/url] vain hakee merkkijonon [url=%3$s]$_POST muuttujat[/url], jotka koskevat [url=%4$s]stripslashes()[/url], siinä tapauksessa, että [url=%5$s]magic_quotes_gpc()[/url] ovat mahdollistettu.'.PHP_EOL.

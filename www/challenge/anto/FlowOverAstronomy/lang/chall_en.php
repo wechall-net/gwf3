@@ -11,7 +11,7 @@ $lang = array(
 		'For example, the uppercase hex charset is 0123456789ABCDEF. The charsets here are case-sensitive.<br/>'.
 		'Base N means the base is using the first N chars from the charset.<br/>',
 
-	'problem' => 
+	'problem' =>
 		'Charset: %1$s<br/>'.
 		'Input Base: %2$s<br/>'.
 		'Solution Base: %3$s<br/>'.

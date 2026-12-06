@@ -46,7 +46,7 @@ final class Navigation_Show extends GWF_Method
 	}
 
 	/** @todo recursion ____? */
-	private function templateShow($template, $tVars=array()) 
+	private function templateShow($template, $tVars=array())
 	{
 		$tVars['show'] = $this;
 		return $this->module->template($template, $tVars);

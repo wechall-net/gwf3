@@ -4,7 +4,7 @@ $lang = array(
 	'pt_scorefaq' => '[WeChall] Preguntas frecuentes sobre la puntuación',
 	'mt_scorefaq' => 'Preguntas frecuentes sobre la puntuación en WeChall explicadas.',
 	'scoring_faqt' => 'Puntuación en WeChall',
-	'scoring_faq' => 
+	'scoring_faq' =>
 		'Esta página describe la puntuación en WeChall.<br/>'.
 		'<br/>'.
 		'Actualmente, cada sitio contiene ciertas puntuaciones que dependen de tres factores::<br/>'.

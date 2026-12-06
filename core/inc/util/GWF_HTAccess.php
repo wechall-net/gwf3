@@ -11,7 +11,7 @@ final class GWF_HTAccess
 
 		if ($custom !== '')
 		{
-			$custom = 
+			$custom =
 				'##################################'.PHP_EOL.
 				'### protected/pre_htaccess.txt ###'.PHP_EOL.
 				'##################################'.PHP_EOL.

@@ -63,7 +63,7 @@ final class Redmond_Teacher extends SR_TalkingNPC
 // 				break;
 // 			case 'blackmarket':
 // 				$player->setTemp(self::TEMP_PISSED, $player->getTemp(self::TEMP_PISSED, 0)+1);
-// 				$msg = 'And now think about this, who needs a weapon when you can crush your enemy with your bare mind?'; 
+// 				$msg = 'And now think about this, who needs a weapon when you can crush your enemy with your bare mind?';
 // 				break;
 // 			default:
 // 				$this->reply("Hello my friend, do you seek the powers of {$b}magic{$b}?");

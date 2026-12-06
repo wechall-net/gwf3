@@ -29,7 +29,7 @@ final class Redmond_Ork extends SR_NPC
 
 	public function getNPCLoot(SR_Player $player)
 	{
-		# check for the first killed ork 
+		# check for the first killed ork
 		foreach ($player->getParty()->getMembers() as $member)
 		{
 			$member instanceof SR_Player;

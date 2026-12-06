@@ -77,7 +77,7 @@ final class Module_Download extends GWF_Module
 						return false;
 					}
 					break;
-				default: 
+				default:
 					var_dump(sprintf('Error: Module_Download::saveModuleVar(%s, %s): ', $key, $value));
 					break;
 			}

@@ -1,13 +1,13 @@
 <div>
 <?php
-//$html = 
-//	sprintf('%s<br/>%s<br/><ul><li>%s</li><li>%s</li><li>%s</li></ul>', 
+//$html =
+//	sprintf('%s<br/>%s<br/><ul><li>%s</li><li>%s</li><li>%s</li></ul>',
 //		$tLang->lang('soft_3_info'),
 //		$tLang->lang('soft_3_infoH'),
 //		$tLang->lang('soft_3_info1'),
 //		$tLang->lang('soft_3_info2'),
 //		$tLang->lang('soft_3_info3')
-//	);  
+//	);
 $html = $tLang->lang('soft_3_info');
 ?>
 

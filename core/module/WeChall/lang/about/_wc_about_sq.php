@@ -20,7 +20,7 @@ $lang = array(
 			'<p>Qëllimi është të bëjë një renditje global për sfiduesit.</p>'.
 			'<p>Pra, ne si të japim një pasqyrë të vendeve sfidë popullore, dhe Inkurajimi i sfiduesit të provoni ato.</p>'.
 			'<p>Përveç kësaj, WeChall coding është shesh lojërash im :)</p>',
-		'Kender' => 
+		'Kender' =>
 			'<p>E pra, kam pasur këtë server në një qendër të dhënave që nuk ishte bërë shumë.. :)</p>'.
 			'<p>Dhe ashtu si shumë njerëz, I kishte mendime rreth krijimit të një vend ndër-sfidë site statistikat.</p>'.
 			'<p>Unë shpresoj se ne mund të merrni më shumë njerëz të gëzuar duke luajtur faqet sfidë, dhe të sigurojë një pikë fillimi për të zbuluar vendet e tjera se sa ato që ju tashmë luajnë.</p>',

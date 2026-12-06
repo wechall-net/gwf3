@@ -46,11 +46,11 @@ final class Shadowhelp
 
 		$ele = $player === NULL ? 0 : $player->get('elephants');
 		$ele_gain = $player === NULL ? 0 : $player->getHPGain();
-		$ele_time = GWF_Time::humanDuration(SR_Player::HP_REFRESH_TIMER); 
+		$ele_time = GWF_Time::humanDuration(SR_Player::HP_REFRESH_TIMER);
 
 		$orca = $player === NULL ? 0 : $player->get('orcas');
 		$orca_gain = $player === NULL ? 0 : $player->getMPGain();
-		$orca_time = GWF_Time::humanDuration(SR_Player::MP_REFRESH_TIMER); 
+		$orca_time = GWF_Time::humanDuration(SR_Player::MP_REFRESH_TIMER);
 
 		$crit = $player === NULL ? 0 : sprintf('%.01f', $player->getCritPermille()/10); # permille -> percent
 
@@ -230,7 +230,7 @@ final class Shadowhelp
 //					array(
 //						'helo' => 'Will make the www client join the irc network ... Kinda',
 //					),
-//					
+//
 //					'debug_cmds' => 'Debugging commands',
 //					array(
 //						'debug' => 'Undocumented',
@@ -487,7 +487,7 @@ final class Shadowhelp
 						array(
 							'travel' => 'Location command. Usage: #travel [<target>]. In subways you can travel to other cities. When no argument is given, the available targets are shown.',
 						),
-//						
+//
 						'hotel_cmds' => 'Hotel commands',
 						array(
 							'sleep' => NULL,#'Location command. Usage: #sleep. In hotels you can sleep to recover your parties HP and MP. In some hotels this cost some nuyen.',
@@ -873,7 +873,7 @@ final class Shadowhelp
 				continue;
 			}
 			$loc_name = $location->getName();
- 			if ( ($location instanceof SR_Entrance) && ($location->getExitLocation() !== false) ) 
+ 			if ( ($location instanceof SR_Entrance) && ($location->getExitLocation() !== false) )
  			{
  				$exit_loc = $location->getExitCity();
  				$back[$exit_loc] = sprintf('%s: %s', $loc_name, $location->getFoundText($player));

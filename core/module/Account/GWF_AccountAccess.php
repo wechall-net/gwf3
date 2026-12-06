@@ -79,7 +79,7 @@ final class GWF_AccountAccess extends GDO
 		$table = self::table(__CLASS__);
 
 		# Check UA
-		$ua = self::uahash();		
+		$ua = self::uahash();
 		if ($user->isOptionEnabled(GWF_User::ALERT_UAS))
 		{
 			if (!$table->selectVar('1', "accacc_uid={$user->getID()} AND ".self::hash_check('accacc_ua',$ua)))

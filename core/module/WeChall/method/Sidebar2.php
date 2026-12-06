@@ -55,7 +55,7 @@ final class WeChall_Sidebar2 extends GWF_Method
 		$forgot = $this->module->lang('btn_forgot_pw');
 		$login = $this->module->lang('btn_login');
 
-		$box = 
+		$box =
 //			'<div id="sidebar_login">'.PHP_EOL.
 			'<form action="'.GWF_WEB_ROOT.'login" method="post" id="wc_toplogin">'.PHP_EOL.
 			#'<div>'.GWF_CSRF::hiddenForm($formhash).'</div>'.PHP_EOL.
@@ -90,7 +90,7 @@ final class WeChall_Sidebar2 extends GWF_Method
 
 		$btn = GWF_Session::isLoggedIn() ? $this->getHideButton() : '';
 
-		$box = 
+		$box =
 			'<div><a href="'.GWF_WEB_ROOT.'active_sites">'.$this->module->lang('rp_sitecount', array(count(WC_Site::getActiveSites()))).'</a></div>'.PHP_EOL.
 			'<div><a href="'.GWF_WEB_ROOT.'challs">'.$this->module->lang('rp_challcount', array(GDO::table('WC_Challenge')->countRows())).'</a></div>'.PHP_EOL.
 			'<div><a href="'.GWF_WEB_ROOT.'forum">'.$this->module->lang('rp_postcount', array($postcount)).'</a></div>'.PHP_EOL.

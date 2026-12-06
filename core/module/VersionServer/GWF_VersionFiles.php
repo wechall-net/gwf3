@@ -24,7 +24,7 @@ final class GWF_VersionFiles extends GDO
 //		'index.php',
 //		'robots.txt',
 //	);
-//	
+//
 //	private static $protectedFiles = array(
 //		'install_css',
 //		'index.php',
@@ -43,7 +43,7 @@ final class GWF_VersionFiles extends GDO
 	###########
 	### GDO ###
 	###########
-	public function getClassName() { return __CLASS__; }	
+	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'vs_files'; }
 	public function getColumnDefines()
 	{

@@ -10,7 +10,7 @@ final class Item_KusariGama extends SR_NinjaWeapon
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack' => 14.0, 
+			'attack' => 14.0,
 			'min_dmg' => 1.5,
 			'max_dmg' => 13.0,
 		);

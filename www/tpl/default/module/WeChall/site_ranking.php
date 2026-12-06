@@ -41,7 +41,7 @@ foreach ($tVars['userdata'] as $user)
 		$solved = $user->getVar($var);
 //		$solved = $user->getVar('regat_solved');
 		$logo = $tVars['site']->displayLogoU($user, $user->getVar($var), 2, 32, true);
-	} 
+	}
 	else {
 		$solved = 0;
 		$logo = '<span class="stublogo"></span>';

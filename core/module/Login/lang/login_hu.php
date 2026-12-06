@@ -15,20 +15,20 @@ $lang = array(
 	'err_login2' => 'Hibás jelszó. Már csak %s próbálkozásod maradt mielőtt %s zárolnánk.',
 	'err_blocked' => 'Kérlek várj %s mielőtt belépnél.',
 
-	'welcome' => 
+	'welcome' =>
 		'Üdvözlünk a(z) '.GWF_SITENAME.' oldalán, %s.<br/><br/>'.
 		'Reméljük tetszeni fog az oldal és örömmel fogod használni.<br/>'.
 		'Ha kérdésed van, vedd fel velünk a kapcsolatot!',
 
-	'welcome_back' => 
+	'welcome_back' =>
 		'Üdvözlünk újra a(z) '.GWF_SITENAME.' oldalon, %s.<br/><br/>'.
 		'Az utolsó ténykedésed ekkor volt: %s erről az IP címről: %s.',
 
 	'logout_info' => 'Sikeres kijelentkezés.',
 
 	# Admin Config
-	'cfg_captcha' => 'Legyen CAPTCHA?',	
-	'cfg_max_tries' => 'Maximális belépési próbálkozás',	
+	'cfg_captcha' => 'Legyen CAPTCHA?',
+	'cfg_max_tries' => 'Maximális belépési próbálkozás',
 	'cfg_try_exceed' => 'a megadott időtartamon belül.',
 
 	'info_no_cookie' => 'A böngésződ vagy nem támogatja a sütiket, nincs engedélyezve a(z) '.GWF_SITENAME.' oldal számára, pedig a sütik nélkül nem tudod használni az oldalt.',

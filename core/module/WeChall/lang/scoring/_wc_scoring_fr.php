@@ -4,7 +4,7 @@ $lang = array(
 	'pt_scorefaq' => '[WeChall] Faq des Scores',
 	'mt_scorefaq' => 'WeChall FAQ des Scores Expliquée.',
 	'scoring_faqt' => 'Le Système de Points sur WeChall',
-	'scoring_faq' => 
+	'scoring_faq' =>
 		'Cette page décrit le système de points (score) adopté par WeChall.<br/>'.
 		'<br/>'.
 		'Actuellement, chaque site a un certain nombre de points qui dépend de trois facteurs:<br/>'.

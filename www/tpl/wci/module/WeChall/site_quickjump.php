@@ -131,7 +131,7 @@ switch(Common::getGetString('me'))
 		echo WC_HTML::button('btn_ranking', $SITE->hrefRanking(true));
 		echo WC_HTML::button('btn_site_history', $SITE->hrefHistory());
 		break;
-	case 'SiteHistory': 
+	case 'SiteHistory':
 		echo WC_HTML::button('btn_site_details', $SITE->hrefDetail());
 		echo $btn_boxes;
 		echo WC_HTML::button('btn_ranking', $SITE->hrefRanking(true));

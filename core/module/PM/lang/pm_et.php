@@ -102,7 +102,7 @@ $lang = array(
 
 	# Welcome PM
 	'wpm_title' => 'Teretulemast '.GWF_SITENAME,
-	'wpm_message' => 
+	'wpm_message' =>
 		'Lugupeetud %s'.PHP_EOL.
 		PHP_EOL.
 		'Teretulemast '.GWF_SITENAME.''.PHP_EOL.
@@ -176,7 +176,7 @@ $lang = array(
 	'gwf_pm_unread' => 'The other user has not read your pm yet.',
 	'gwf_pm_old' => 'This pm is old for you.',
 	'gwf_pm_new' => 'New pm for you.',
-	'err_bot' => 'Bots are not allowed to send messages.',	
+	'err_bot' => 'Bots are not allowed to send messages.',
 
 	# v2.07 (fixes)
 	'err_ignore_self' => 'You can not ignore yourself.',

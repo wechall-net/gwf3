@@ -87,7 +87,7 @@ final class PageBuilder_Moderate extends GWF_Method
 			return GWF_Error::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-		# 
+		#
 		if (false === GWF_PageTagMap::onDelete($page))
 		{
 			return GWF_Error::err('ERR_DATABASE', array(__FILE__, __LINE__));

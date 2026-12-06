@@ -1,6 +1,6 @@
 <?php echo SSYHTML::getBox($tLang->lang('thanks_info')); ?>
 <div id="ssy_soft_table">
-<?php 
+<?php
 $i = 0;
 foreach ($tVars['thanks'] as $t)
 {
@@ -14,7 +14,7 @@ foreach ($tVars['thanks'] as $t)
 </div>
 <div class="ssy_bg800R">
 <div class="ssy_bg800">
-	<?php 
+	<?php
 		$i = 0;
 			foreach ($tVars['thanks'] as $t)
 			{
@@ -32,7 +32,7 @@ foreach ($tVars['thanks'] as $t)
 
 	<span class="ssy_back800">
 		<span class="ssy_halfboxl">
-			<?php 
+			<?php
 			$i = 0;
 			foreach ($tVars['thanks'] as $t)
 			{

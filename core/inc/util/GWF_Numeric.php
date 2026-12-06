@@ -132,7 +132,7 @@ final class GWF_Numeric
 	 */
 	public static function factorize($n)
 	{
-		$back = array(); 
+		$back = array();
 		while ($n != 1)
 		{
 			for ($i = 2; $i <= $n; $i++)

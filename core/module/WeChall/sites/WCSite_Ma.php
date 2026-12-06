@@ -1,5 +1,5 @@
 <?php
-#rank:score:maxscore:usercount 
+#rank:score:maxscore:usercount
 class WCSite_MA extends WC_Site
 {
 	public function parseStats($result)

@@ -101,13 +101,13 @@ final class Votes_AddPoll extends GWF_Method
 //		if (false !== ($errors = $form->validate($this->module))) {
 //			return $errors.$this->templateCreate();
 //		}
-//		
+//
 //		$opts = Common::getPost('opt', array());
-//		
+//
 //		if (count($opts) < 1) {
 //			return $this->module->error('err_no_options');
 //		}
-//		
+//
 //		foreach ($opts as $i => $opt)
 //		{
 //			$option = new GWF_VoteMultiOpt(array(
@@ -119,7 +119,7 @@ final class Votes_AddPoll extends GWF_Method
 //				'vmo_votes' => array(GDO::UINT, 0),
 //			));
 //		}
-//		
+//
 //		return $this->module->message('msg_mvote_added');
 //	}
 
@@ -147,7 +147,7 @@ final class Votes_AddPoll extends GWF_Method
 
 			$i = (int)$i;
 
-//			# XSS/SQLI escape! 
+//			# XSS/SQLI escape!
 //			if (!is_numeric($i)) { $i = GWF_HTML::display($i); }
 
 			$len = GWF_String::strlen($op);

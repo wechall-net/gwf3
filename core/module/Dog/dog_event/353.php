@@ -1,4 +1,4 @@
-<?php # :irc.giz.org 353 Dog = #sr :@gizmore Dog 
+<?php # :irc.giz.org 353 Dog = #sr :@gizmore Dog
 $msg = Dog::getIRCMsg();
 $serv = Dog::getServer();
 $chan_name = $msg->getArg(2);

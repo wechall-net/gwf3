@@ -130,7 +130,7 @@ function wordpatMatch($pattern) {
 		}
 		elseif ($line[0]>='0' && $line[0]<='9' && $foundit) {
 			break;
-		} 
+		}
 		elseif ($foundit) {
 			$results[] = $line;
 		}

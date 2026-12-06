@@ -107,7 +107,7 @@ final class GWF_Image
 		if ($destroy)
 		{
 			imagedestroy($image);
-		}		
+		}
 
 		return $resized_img;
 	}

@@ -482,7 +482,7 @@ final class GWF_ModuleLoader
 		return $back;
 	}
 
-	### 
+	###
 
 	public static function sortVarsByType(array &$vars)
 	{

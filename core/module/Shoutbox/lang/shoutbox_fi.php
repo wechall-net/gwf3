@@ -28,7 +28,7 @@ $lang = array(
 	'btn_shout' => 'Huuda!',
 
 	# Ylläpitäjän muokkaukset
-	'cfg_sb_guests' => 'Hyväksy vieraiden huudot',	
+	'cfg_sb_guests' => 'Hyväksy vieraiden huudot',
 	'cfg_sb_ipp' => 'Huutoja historiassa',
 	'cfg_sb_ippbox' => 'Huutoja loodassa',
 	'cfg_sb_maxlen' => 'Max. merkkiä pitkä',

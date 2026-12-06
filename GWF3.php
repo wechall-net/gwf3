@@ -64,7 +64,7 @@ class GWF3
 		return Common::getGetString('me', GWF_DEFAULT_METHOD);
 	}
 
-	public static function onDefineWebRoot() 
+	public static function onDefineWebRoot()
 	{
 		# Web Root
 		$root = GWF_WEB_ROOT_NO_LANG;

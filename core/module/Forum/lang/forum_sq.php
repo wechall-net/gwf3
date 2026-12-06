@@ -82,8 +82,8 @@ $lang = array(
 	'th_postcount' => 'Lajm',
 	'th_title' => 'Titull',
 	'th_message' => 'Mesazh',
-	'th_descr' => 'Përshkrim',	
-	'th_thread_allowed' => 'Çështjet e lejeve të',	
+	'th_descr' => 'Përshkrim',
+	'th_thread_allowed' => 'Çështjet e lejeve të',
 	'th_locked' => 'Mbyllur',
 	'th_smileys' => 'heki figurina',
 	'th_bbcode' => 'heki BBCode',
@@ -137,8 +137,8 @@ $lang = array(
 	'subscr_all' => 'Gjithë temat',
 
 	# Config
-	'cfg_guest_posts' => 'Mysafir lejojë mesazhe',	
-	'cfg_max_descr_len' => 'Gjatësia më e madhe për përshkrimet e',	
+	'cfg_guest_posts' => 'Mysafir lejojë mesazhe',
+	'cfg_max_descr_len' => 'Gjatësia më e madhe për përshkrimet e',
 	'cfg_max_message_len' => 'Gjatësia më e madhe e mesazheve',
 	'cfg_max_sig_len' => 'Gjatësia më e madhe për nënshkrimet',
 	'cfg_max_title_len' => 'Gjatësia më e madhe për titullin',
@@ -152,11 +152,11 @@ $lang = array(
 	'cfg_mod_sender' => 'EMail Sender për moderim',
 	'cfg_mod_receiver' => 'Mail Marresit për moderim',
 	'cfg_unread' => 'Temat e zgjedhura vjetër?',
-	'cfg_gtranslate' => 'Google/Übersetzer aktivizimit?',	
+	'cfg_gtranslate' => 'Google/Übersetzer aktivizimit?',
 	'cfg_thanks' => 'Faleminderit aktivizimit?',
 	'cfg_uploads' => 'Ngarkimet aktivizuar?',
 	'cfg_votes' => 'Voteink aktivizimit?', #Deutsche Version falsch!
-	'cfg_mail_microsleep' => 'Pushim mes E-mail (in ms)',	
+	'cfg_mail_microsleep' => 'Pushim mes E-mail (in ms)',
 	'cfg_subscr_sender' => 'Email Sender për tema regjistruar',
 
 	# show_thread.php
@@ -199,7 +199,7 @@ $lang = array(
 
 	# New Post EMail
 	'submail_subj' => GWF_SITENAME.': Forumin e ri: "%s" by %s in %s',
-	'submail_body' => 
+	'submail_body' =>
 		'Përshëndetje %s'.PHP_EOL.
 		PHP_EOL.
 		'Ka %s mesazh te rea '.GWF_SITENAME.' Forum'.PHP_EOL.

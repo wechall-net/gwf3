@@ -77,7 +77,7 @@ $lang = array(
 	# v2.01 fixes and mail
 	'cfg_gb_level' => 'Vieraskirjan luomiseen vaadittava vähimmäistaso',
 	'mails_signed' => GWF_SITENAME.': Vieraskirjaan kirjoitettu',
-	'mailb_signed' => 
+	'mailb_signed' =>
 		'Hyvö %s'.PHP_EOL.
 		PHP_EOL.
 		'%s vieraskirjaan tehtiin merkintä käyttäjän toimesta: %s (%s)'.PHP_EOL.
@@ -90,7 +90,7 @@ $lang = array(
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'Sähköposti-ilmoitus uudesta merkinnästä?',
 	'mails2_signed' => GWF_SITENAME.': Vieraskirjaan kirjoitettu',
-	'mailb2_signed' => 
+	'mailb2_signed' =>
 		'Hyvä %s'.PHP_EOL.
 		PHP_EOL.
 		'%s vieraskirjaan tehtiin merkintä käyttäjän toimesta: %s (%s)'.PHP_EOL.

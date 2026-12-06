@@ -26,11 +26,11 @@ final class Slaytags_Staff extends GWF_Method
 
 	private function formRenameTag()
 	{
-	}	
+	}
 
 	private function formAcceptTag()
 	{
-	}	
+	}
 
 	private function templateStaff()
 	{

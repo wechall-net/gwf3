@@ -66,7 +66,7 @@ $lang = array(
 ############################
 # --- EMAIL --- #
 # DEĞİŞİM POSTA A
-#BURAYA ALINMIŞTIR 
+#BURAYA ALINMIŞTIR
 'chmaila_subj' => GWF_SITENAME. ': Değiştirin EMail',
 'chmaila_body' =>
 	'Sevgili %s'. PHP_EOL.
@@ -230,7 +230,7 @@ $lang = array(
 	'tt_alert_ips' => 'Sends you an email when ´your´ IP changes. (recommended)',
 	'msg_alert_ips_on' => 'Security Alert Email will be sent when your IP changes. Recording needs to be enabled.',
 	'msg_alert_ips_off' => 'IP changes are now ignored.',
-	#	
+	#
 	'th_alert_isps' => 'Alert on ISP change',
 	'tt_alert_isps' => 'Sends you an email when your ISP / hostname changes. (not recommended)',
 	'msg_alert_isps_on' => 'Security Alert Email will be sent when your hostname changes significantly. Recording needs to be enabled.',

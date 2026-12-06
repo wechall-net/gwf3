@@ -11,7 +11,7 @@ $lang = array(
 		'Esimerkiksi, kapitaalinen hex merkistö on 0123456789ABCDEF. Tämä merkistö on merkkikokoriippuvainen.<br/>'.
 		'Kanta N tarkoittaa, että kanta käyttää ensimmäistä N merkkiä merkistöstä.<br/>',
 
-	'problem' => 
+	'problem' =>
 		'Merkistö: %1$s<br/>'.
 		'Syöttö kanta: %2$s<br/>'.
 		'Vastaus kanta: %3$s<br/>'.

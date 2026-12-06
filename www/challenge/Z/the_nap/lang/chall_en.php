@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => 'The Nap',
-	'info' => 
+	'info' =>
 		'You wake up at 4 a.m. and sadly realise, that it is another day to work.<br/>'.PHP_EOL.
 		'You make your breakfast, and read your favourite newspaper "Der Angriff".<br/>'.PHP_EOL.
 		'The date is 5th June 1944. The news predicts there will be no invasion for several days.<br/>'.PHP_EOL.
@@ -10,7 +10,7 @@ $lang = array(
 		'and leaves immediately the communication station.<br/>'.PHP_EOL.
 		'He is really a lazy guy and havent established the enigma settings yet.<br/>'.PHP_EOL.
 		'You really think its gonna be a lazy day - alone.<br/>'.PHP_EOL.
-		'You drink some beer and wait for incoming messages. As nothing happens,<br/>'.PHP_EOL. 
+		'You drink some beer and wait for incoming messages. As nothing happens,<br/>'.PHP_EOL.
 		'you happen to fall asleep. You dream very well but suddenly the radio begins to ring.<br/>'.PHP_EOL.
 		'As you wake up from your deep dream you knock your beer and it soaks the daily codebook.<br/>'.PHP_EOL.
 		'You say some round oath, pick up the radio and record the encrypted message:<br/>'.PHP_EOL.

@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	# Admin Config
-	'cfg_users_per_page' => 'Benutzer pro Seite',	
+	'cfg_users_per_page' => 'Benutzer pro Seite',
 	'cfg_super_hash' => 'Zusatz-Passwort für das Admin Modul',
 	'cfg_super_time' => 'Zeitspanne für eine Admin Session',
 

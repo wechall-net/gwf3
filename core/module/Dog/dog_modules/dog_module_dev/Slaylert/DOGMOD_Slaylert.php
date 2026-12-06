@@ -186,7 +186,7 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 			if (!$ru->isSubscribed())
 			{
 				return $this->error('err_not_subscribed');
-			}			
+			}
 			$ru->unsubscribe();
 			return $this->rply('msg_unsubscribed_private');
 		}
@@ -224,7 +224,7 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 			if ($ru->isSubscribed())
 			{
 				return $this->error('err_already_subscribed');
-			}			
+			}
 			$ru->subscribe();
 			return $this->rply('msg_subscribed_private');
 		}

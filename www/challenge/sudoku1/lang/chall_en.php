@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	'info' => 
+	'info' =>
 		'You likely know Sudoku.<br/>'.
 		'This one has been created by my logical solver/creator.<br/>'.
 		'I am sure you will get the solution.',

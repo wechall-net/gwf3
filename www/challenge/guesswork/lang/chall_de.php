@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'msg_title' => 'Konto Geknackt!1',
-	'msg_wechall' => 
+	'msg_wechall' =>
 		'Ich muss davon ausgehen das jemand mein Konto geknackt hat!'.PHP_EOL.
 		'Sind deine Scripts wirklich sicher?!',
 	'msg_gizmore' =>

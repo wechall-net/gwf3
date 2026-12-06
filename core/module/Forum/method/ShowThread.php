@@ -6,7 +6,7 @@
 final class Forum_ShowThread extends GWF_Method
 {
 	################
-	### HTAccess ### 
+	### HTAccess ###
 	################
 	public function getHTAccess()
 	{
@@ -19,7 +19,7 @@ final class Forum_ShowThread extends GWF_Method
 			'RewriteRule ^forum/show/thread/([0-9]+)/[^/]+/page-([0-9]+)/(.+)$ index.php?mo=Forum&me=ShowThread&tid=$1&page=$2&term=$3'.PHP_EOL;
 		}
 		return
-			$back. 
+			$back.
 			'RewriteRule ^forum-t([0-9]+)/[^/]+-p([0-9]+)\.html$ index.php?mo=Forum&me=ShowThread&tid=$1&page=$2'.PHP_EOL.
 			'RewriteRule ^forum-t([0-9]+)/[^/]+-p([0-9]+).html-([^/]+)$ index.php?mo=Forum&me=ShowThread&tid=$1&page=$2&term=$3'.PHP_EOL.
 			'RewriteRule ^forum-t([0-9]+)/[^/]+\.html$ index.php?mo=Forum&me=ShowThread&tid=$1&page=1'.PHP_EOL.
@@ -123,7 +123,7 @@ final class Forum_ShowThread extends GWF_Method
 			'can_vote' => $user === false ? false : $this->module->cfgVotesEnabled(),
 			'can_thank' => $user === false ? false : $this->module->cfgThanksEnabled(),
 			'term' => GWF_QuickSearch::getQuickSearchHighlights(Common::getRequest('term', '')),
-			'page' => $this->page,	
+			'page' => $this->page,
 			'href_add_poll' => $this->thread->hrefAddPoll(),
 			'href_edit' => $this->thread->getEditHREF(),
 		);

@@ -24,7 +24,7 @@ $lang = array(
 	'mt_about' => 'PoolTool, A proposito di, PoolTool, Playray, Biliardo, Trucchi, Mirare, Strumento, Lancio, Calcoli, Calcolo lancio, Java',
 	'md_about' => 'PoolTool è uno strumento per il calcolo dei lanci, per Playray; Open-Source e in Java, è uno strumento affidabileper i curiosi.',
 
-	'about' => 
+	'about' =>
 		'PoolTool è un programma per facilitare la mire/barare a biliardo, scritto da <em>theAnswer</em> e <em>Gizmore</em>, per aiutarvi a biliardo su <a href="http://playray.com">PlayRay</a>. E\' scritto in semplice <a href="http://www.java.com/en/download/manual.jsp">Java</a> e dovrebbe eseguire con Java version 5 o superiore. Abbiamo creato questo programma per scopi educativi, e <b>non lo usiamo contro altri giocatori in carne ed ossa</b>.<br/>'.
 		'<br/>'.
 		'<a href="http://it.wikipedia.org/wiki/Trucco_%28videogiochi%29">Barare</a> rovina il divertimento nei giochi e, nel lungo periodo, per <b>entrambi</b> i giocatori. Ti preghiamo di usare questa programma solo per scopi dimostrativi o educativi.<br/>'.
@@ -69,7 +69,7 @@ $lang = array(
 		'3. Apri il prompt del comandi. (Per quello vai su Start->Esegui e digita "cmd")<br/>'.
 		'&nbsp;&nbsp;&nbsp;Cambia (cd) la cartella corrente e vai nella cartella di PoolTool.<br/>'.
 		'&nbsp;&nbsp;&nbsp;Esegui questo comando: <b>java -jar PoolTool*</b><br/>',
-	'tut_4' => 
+	'tut_4' =>
 		'Ora, concentriamoci sull\'utilizza:<br/><br/>'.
 		'PoolTool funziona creando <b>screenshots</b>. Scannerizza la posizione della palle e calcola i lanci grazie alle informazioni prese dallo screenshot. Per prendere uno screenshot, devi premere <b>Load Table</b>. Alcune cose deve essere visibili, per far si che PoolTool riconosca il tavolo e le palle. <b>L\'angolo in alto a sinistra dell\'Applet deve essere visibile, così come le palle da scannerizzare</b>.',
 	'tut_5' =>

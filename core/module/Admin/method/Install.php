@@ -6,7 +6,7 @@ final class Admin_Install extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 
+		return
 			sprintf('RewriteRule ^%s/install_all$ index.php?mo=Admin&me=Install&all=true'.PHP_EOL, Module_Admin::ADMIN_URL_NAME).
 			sprintf('RewriteRule ^%s/install/([a-zA-Z]+)$ index.php?mo=Admin&me=Install&module=$1&drop=0'.PHP_EOL, Module_Admin::ADMIN_URL_NAME).
 			sprintf('RewriteRule ^%s/wipe/([a-zA-Z]+)$ index.php?mo=Admin&me=Install&module=$1&drop=1'.PHP_EOL, Module_Admin::ADMIN_URL_NAME);
@@ -145,7 +145,7 @@ final class Admin_Install extends GWF_Method
 		}
 
 //		if (false === ($install->saveOption(GWF_Module::ENABLED, true))) {
-//			return 
+//			return
 //				GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).
 //				$this->module->message('err_install').$this->module->requestMethodB('Modules');
 //		}
@@ -154,7 +154,7 @@ final class Admin_Install extends GWF_Method
 
 		$msg = $dropTable === true ? 'msg_wipe' : 'msg_install';
 
-		return 
+		return
 			$this->module->message($msg, array(GWF_HTML::display($modulename))).
 			$this->module->message('msg_installed', array(Module_Admin::getEditURL($modulename), GWF_HTML::display($modulename)));
 	}

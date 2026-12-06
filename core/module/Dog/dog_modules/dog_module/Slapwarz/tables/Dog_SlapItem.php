@@ -17,7 +17,7 @@ final class Dog_SlapItem extends GDO
 			'lsi_damage' => array(GDO::INT, GDO::NOT_NULL),
 
 			# Stats
-			'lsi_count_a' => array(GDO::UINT, 0), // attack 
+			'lsi_count_a' => array(GDO::UINT, 0), // attack
 			'lsi_count_as' => array(GDO::UINT, 0),// attack with score
 		);
 	}

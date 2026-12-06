@@ -36,7 +36,7 @@ final class Shadowcmd_request_leader extends Shadowcmd
 		if ($wait > 0)
 		{
 			$player->msg('1097', array(GWF_Time::humanDuration($wait)));
-			return false;			
+			return false;
 // 			return $bot->reply(sprintf('Please wait %s and try again.', GWF_Time::humanDuration($wait)));
 		}
 

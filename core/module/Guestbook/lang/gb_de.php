@@ -77,7 +77,7 @@ $lang = array(
 	# v2.01 fixes and mail
 	'cfg_gb_level' => 'Mindest Level um ein Gästebuch zu erzeugen',
 	'mails_signed' => GWF_SITENAME.': Gästebuch gezeichnet',
-	'mailb_signed' => 
+	'mailb_signed' =>
 		'Liebes Team'.PHP_EOL.
 		PHP_EOL.
 		'Das %s Gästebuch wurde von %s gezeichnet (%3)'.PHP_EOL.
@@ -90,7 +90,7 @@ $lang = array(
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'E-Mail bei neuem Eintrag?',
 	'mails2_signed' => GWF_SITENAME.': Gästebucheintrag',
-	'mailb2_signed' => 
+	'mailb2_signed' =>
 		'Lieber %s'.PHP_EOL.
 		PHP_EOL.
 		'Ein neuer Eintrag in das %s Gästebuch wurde verfasst.'.

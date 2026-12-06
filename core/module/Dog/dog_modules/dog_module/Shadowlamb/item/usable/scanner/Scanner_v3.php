@@ -4,7 +4,7 @@ class Item_Scanner_v3 extends Item_Scanner_v2
 {
 	public function getItemDescription() { return 'Will scan a target for stats, attributes and skills.'; }
 	public function getItemPrice() { return 600; }
-	public function getItemUsetime() { return 25; } 
+	public function getItemUsetime() { return 25; }
 	public function getItemWeight() { return 450; }
 
 	public function onItemUse(SR_Player $player, array $args)

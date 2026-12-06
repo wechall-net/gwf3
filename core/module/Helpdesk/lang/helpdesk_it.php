@@ -14,7 +14,7 @@ $lang = array(
 	'pi_helpdesk' => 'Benvenuto all\'helpdesk. Si senta libero di crea nuovi tickets, per poter risolvere l\'errore che ha incontrato.',
 
 	'pt_new_ticket' => 'Helpdesk - Crea un nuovo ticket',
-	'pi_new_ticket' => 'la preghiamo di inviarci quanti più dati possibili relativi all\'errore incontrato. Che cosa stava cercando di fare? Che cosa si aspettava accadesse?', 
+	'pi_new_ticket' => 'la preghiamo di inviarci quanti più dati possibili relativi all\'errore incontrato. Che cosa stava cercando di fare? Che cosa si aspettava accadesse?',
 
 	'pt_faq' => 'FAQ (Domande frequenti)',
 	'pi_faq' => 'Visualizza le domande più frequenti che sono state generate dai ticket inviati all\'helpdesk.',
@@ -28,7 +28,7 @@ $lang = array(
 	'btn_new_ticket' => 'Nuovo Ticket',
 	'btn_my_tickets' => 'Il mio Tickets',
 	'btn_staffdesk' => 'Area Staff',
-	'btn_work' => 'Reclama Ticket', 
+	'btn_work' => 'Reclama Ticket',
 	'btn_faq' => 'Permetti',
 	'btn_nofaq' => 'Vieta',
 	'btn_close' => 'Chiudi Ticket (risolto)',

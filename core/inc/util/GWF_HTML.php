@@ -65,9 +65,9 @@ final class GWF_HTML
 		}
 		return self::displayErrors(array('title' => $title, 'messages' => $messages));
 	}
-	public static function displayErrors($errors) 
+	public static function displayErrors($errors)
 	{
-		if(count($errors) === 0) return ''; 
+		if(count($errors) === 0) return '';
 
 		if (isset($_GET['ajax']))
 		{
@@ -97,9 +97,9 @@ final class GWF_HTML
 		}
 		return self::displayMessages(array('title' => $title, 'messages' => $messages));
 	}
-	public static function displayMessages($messages) 
+	public static function displayMessages($messages)
 	{
-		if(count($messages) === 0) return ''; 
+		if(count($messages) === 0) return '';
 
 		if (Common::getGet('ajax') !== false)
 		{

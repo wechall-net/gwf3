@@ -82,8 +82,8 @@ $lang = array(
 	'th_postcount' => 'Posts',
 	'th_title' => 'Title',
 	'th_message' => 'Message',
-	'th_descr' => 'Description',	
-	'th_thread_allowed' => 'Threads allowed',	
+	'th_descr' => 'Description',
+	'th_thread_allowed' => 'Threads allowed',
 	'th_locked' => 'Locked',
 	'th_smileys' => 'Disable Smileys',
 	'th_bbcode' => 'Disable BBCode',
@@ -137,8 +137,8 @@ $lang = array(
 	'subscr_all' => 'All Threads',
 
 	# Config
-	'cfg_guest_posts' => 'Allow Guest Posts',	
-	'cfg_max_descr_len' => 'Max Description Length',	
+	'cfg_guest_posts' => 'Allow Guest Posts',
+	'cfg_max_descr_len' => 'Max Description Length',
 	'cfg_max_message_len' => 'Max Message Length',
 	'cfg_max_sig_len' => 'Max Signature Length',
 	'cfg_max_title_len' => 'Max Title Length',
@@ -152,11 +152,11 @@ $lang = array(
 	'cfg_mod_sender' => 'Moderation EMail Sender',
 	'cfg_mod_receiver' => 'Moderation EMail Receiver',
 	'cfg_unread' => 'Enable Unread Threads',
-	'cfg_gtranslate' => 'Enable Google Translate',	
+	'cfg_gtranslate' => 'Enable Google Translate',
 	'cfg_thanks' => 'Enable Thanks',
 	'cfg_uploads' => 'Enable Uploads',
 	'cfg_votes' => 'Enable Voting',
-	'cfg_mail_microsleep' => 'EMail Microsleep :/ .. ???',	
+	'cfg_mail_microsleep' => 'EMail Microsleep :/ .. ???',
 	'cfg_subscr_sender' => 'EMail Subscription Sender',
 
 	# show_thread.php
@@ -199,7 +199,7 @@ $lang = array(
 
 	# New Post EMail
 	'submail_subj' => GWF_SITENAME.': New Post: "%s" by %s in %s',
-	'submail_body' => 
+	'submail_body' =>
 		'Dear %s'.PHP_EOL.
 		PHP_EOL.
 		'There are %s new Post(s) in the '.GWF_SITENAME.' Forums'.PHP_EOL.

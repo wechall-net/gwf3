@@ -34,7 +34,7 @@ if (false !== ($file = Common::getGetString('highlight', false)))
 	{
 		$file = 'noothtable.php';
 	}
-	else 
+	else
 	{
 		$file = 'nootherdomain.php';
 	}

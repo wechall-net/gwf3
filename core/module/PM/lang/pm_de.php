@@ -103,7 +103,7 @@ $lang = array(
 
 	# Welcome PM
 	'wpm_title' => 'Willkommen auf '.GWF_SITENAME,
-	'wpm_message' => 
+	'wpm_message' =>
 		'Hallo %s'.PHP_EOL.
 		PHP_EOL.
 		'Willkommen auf '.GWF_SITENAME.''.PHP_EOL.

@@ -9,5 +9,5 @@ $plugin = Dog::getPlugin();
 switch(Dog::getUser()->getName())
 {
 	default: $plugin->rply('young');
-} 
+}
 ?>

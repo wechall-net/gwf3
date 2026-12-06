@@ -42,7 +42,7 @@ abstract class SR_Store extends SR_Location
 
 	public function getHelpText(SR_Player $player)
 	{
-		$c = Shadowrun4::SR_SHORTCUT; 
+		$c = Shadowrun4::SR_SHORTCUT;
 		$cmds = $this->getCommands($player);
 		foreach ($cmds as $i => $cmd)
 		{

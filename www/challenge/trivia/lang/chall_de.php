@@ -1,12 +1,12 @@
 <?php
 $lang = array(
-	'msg_solved' => 
+	'msg_solved' =>
 		"Heureka, du hast es gelöst!<br/>".
 		"Aber... du bist garnicht eingeloggt.<br/>".
 		"Naja... ich gebe dir den magischen Cheatcode: %s.",
 
 	'box_title' => 'Frage %s',
-	'box_info' => 
+	'box_info' =>
 		'Zeitlimit: %s Sekunden<br/>'.PHP_EOL.
 		'Kategorie: %s<br/>'.PHP_EOL.
 		'Frage: %s<br/>'.PHP_EOL.

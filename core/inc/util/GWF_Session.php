@@ -168,7 +168,7 @@ final class GWF_Session extends GDO
 //				return true;
 //			}
 //		}
-//		
+//
 //		return self::createSession(true);
 //	}
 
@@ -334,7 +334,7 @@ final class GWF_Session extends GDO
 			return false;
 		}
 
-		# Update session 
+		# Update session
 		if (!self::$SESSION->saveVars(array(
 			'sess_user' => $userid,
 			'sess_ip' => $bind_to_ip ? GWF_IP6::getIP(GWF_IP_EXACT) : null,

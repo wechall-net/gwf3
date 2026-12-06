@@ -213,7 +213,7 @@ abstract class SR_NPC extends SR_NPCBase
 	{
 		if (rand(0, 2) !== 0) {
 			return false;
-		} 
+		}
 		if (false !== ($item = $this->getPotion())) {
 			return $this->combatAIPushUse($item);
 		}

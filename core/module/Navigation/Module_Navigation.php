@@ -35,7 +35,7 @@ final class Module_Navigation extends GWF_Module
 	public function onLoadLanguage() { return $this->loadLanguage('lang/navigation'); }
 	public function getOptionalDependencies() { return array('PageBuilder', 'Category'); }
 //	public function getDependencies() { return array(); }	//PageBuilder here?, Category, GWF_Tree?
-	public function onInstall($dropTable) 
+	public function onInstall($dropTable)
 	{
 		require_once GWF_CORE_PATH.'module/Navigation/GWF_NaviInstall.php';
 		$ret = GWF_NaviInstall::onInstall($this, $dropTable);

@@ -15,7 +15,7 @@ class GWF_Module extends GDO
 	###########
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'module'; }
-	public function getOptionsName() { return 'module_options'; } 
+	public function getOptionsName() { return 'module_options'; }
 	public function getColumnDefines()
 	{
 		return array(
