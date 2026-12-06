@@ -65,8 +65,8 @@ final class Contact_Form extends GWF_Method
 
 	private function getAdminProfiles()
 	{
-        $admin = GWF_Group::getByName('admin')->getID();
-        $staff = GWF_Group::getByName('staff')->getID();
+		$admin = GWF_Group::getByName('admin')->getID();
+		$staff = GWF_Group::getByName('staff')->getID();
 		$u = GWF_TABLE_PREFIX.'user';
 		$ug = GWF_TABLE_PREFIX.'usergroup';
 		$db = gdo_db();

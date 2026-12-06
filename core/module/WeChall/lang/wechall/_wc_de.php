@@ -193,8 +193,8 @@ $lang = array(
 	'rp_sites' => '%s Aktive Seiten',
 	'rp_topusers' => 'Top %s',
 	'rp_last_active' => '%s zuletzt Aktive',
-    'rp_donations' => '%s Donations',
-    'rp_shop' => '%s Shop',
+	'rp_donations' => '%s Donations',
+	'rp_shop' => '%s Shop',
 
 	#Left Panel
 	'lp_last_online' => 'Online innerhalb %s',
@@ -790,22 +790,22 @@ Das WeChall-Team',
 	'solver_box' => 'Diese Aufgabe ist keine Challenge, sondern eine Videoanleitung. Du kannst %s um es als gelöst zu markieren.',
 	'click_here' => 'hier draufdrücken',
 
-    # Site Messanger contacts
-    'th_site_discord' => 'Discord',
-    'th_site_telegram' => 'Telegram',
-    'th_site_whatsapp' => 'WhatsApp',
-    'th_site_signal' => 'Signal',
+	# Site Messanger contacts
+	'th_site_discord' => 'Discord',
+	'th_site_telegram' => 'Telegram',
+	'th_site_whatsapp' => 'WhatsApp',
+	'th_site_signal' => 'Signal',
 
-    # Lounge chat
-    'link_chatlounge' => 'Chat',
-    'title_chatlounge' => 'WeChall IRC Webchat',
-    'info_chatlounge' =>
-        "We created a new webchat page, using 'thelounge' app.<br/>\n
+	# Lounge chat
+	'link_chatlounge' => 'Chat',
+	'title_chatlounge' => 'WeChall IRC Webchat',
+	'info_chatlounge' =>
+		"We created a new webchat page, using 'thelounge' app.<br/>\n
         I hope some will like and use it.<br/>\n
         Of course it's better to use a real client like kvirc.<br/>\n
         <br/>\n
         Click this link to start the chat: %s.<br/>\n",
 
-    # admin "edit site"
-    'th_no_email' => 'Site speichert keine Nutzer-emails',
+	# admin "edit site"
+	'th_no_email' => 'Site speichert keine Nutzer-emails',
 );

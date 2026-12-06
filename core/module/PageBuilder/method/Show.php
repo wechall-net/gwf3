@@ -133,7 +133,7 @@ final class PageBuilder_Show extends GWF_Method
 		$tVars = array(
 			'page' => $page,
 			'page_views' => $page->getVar('page_views'),
- 			'title' => $page->display('page_title'),
+			'title' => $page->display('page_title'),
 			'author' => $page->display('page_author_name'),
 			'created' => GWF_Time::displayDate($page->getVar('page_create_date')),
 			'modified' => GWF_Time::displayDate($page->getVar('page_date')),

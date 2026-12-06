@@ -7,7 +7,7 @@ $title = GWF_PAGE_TITLE;
 html_head("Install: $title");
 if (!GWF_User::isAdminS())
 {
-    return htmlSendToLogin('Better be admin!');
+	return htmlSendToLogin('Better be admin!');
 }
 $score = 1;
 $url = 'challenge/no_action/indice.php';

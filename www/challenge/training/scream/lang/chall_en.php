@@ -18,5 +18,5 @@ Good Luck!<br/>
 - gizmore<br/>
 <br/>
 Note: The challenge solution is bound to your WeChall session id.<br/>',
-    'err_wrong' => 'Aaaaaaaaaaaah!!!!',
+	'err_wrong' => 'Aaaaaaaaaaaah!!!!',
 );

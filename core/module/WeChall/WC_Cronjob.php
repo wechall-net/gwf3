@@ -9,7 +9,7 @@ final class WC_Cronjob extends GWF_Cronjob
 		require_once 'WC_SolutionBlock.php';
 		WC_SolutionBlock::cleanup();
 
-        require_once 'WC_OTW_Cronjob.php';
-        (new WC_OTW_Cronjob())->run($module);
+		require_once 'WC_OTW_Cronjob.php';
+		(new WC_OTW_Cronjob())->run($module);
 	}
 }

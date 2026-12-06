@@ -80,7 +80,7 @@ final class Admin_UserEdit extends GWF_Method
 		$_POST['username'] = $arg = trim($arg);
 
 		if (mb_strtolower($this->user->getVar('user_name'))
-		    === mb_strtolower($arg))
+			=== mb_strtolower($arg))
 		{
 			return false;
 		}

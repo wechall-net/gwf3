@@ -99,7 +99,7 @@ final class GWF_GuessCodeLang
 			{
 				$max_score = $score;
 				$language = $lang;
-		   	}
+			}
 		}
 		return $language;
 	}

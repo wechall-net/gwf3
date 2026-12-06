@@ -225,7 +225,7 @@ final class GWF_Website
 				continue; # TODO: spaceone fix.
 			}
 			list($name, $content, $equiv) = $meta;
- 			$equiv = $mode[$equiv];
+			$equiv = $mode[$equiv];
 			$back .= sprintf('<meta %s="%s" content="%s"%s', $equiv, $name, $content, self::$xhtml);
 		}
 		return $back;

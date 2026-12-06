@@ -131,20 +131,20 @@ final class PageBuilder_Edit extends GWF_Method
 		else
 		{
 			$data['content'] = array(GWF_Form::MESSAGE_NOBB, $page->getVar('page_content'), $this->module->lang('th_content'));
- 		}
+		}
 
- 		$buttons = array(
+		$buttons = array(
 			'edit' => $this->module->lang('btn_edit'),
- 			'translate'=> $this->module->lang('btn_translate'),
- 		);
- 		if ($this->is_author && $page->isLocked())
- 		{
- 			$buttons['unlock'] = $this->module->lang('btn_unlock');
- 		}
- 		$buttons['delete'] = $this->module->lang('btn_delete');
+			'translate'=> $this->module->lang('btn_translate'),
+		);
+		if ($this->is_author && $page->isLocked())
+		{
+			$buttons['unlock'] = $this->module->lang('btn_unlock');
+		}
+		$buttons['delete'] = $this->module->lang('btn_delete');
 		$data['buttons'] = array(GWF_Form::SUBMITS, $buttons);
 
- 		return new GWF_Form($this, $data);
+		return new GWF_Form($this, $data);
 	}
 
 	private function onEdit()

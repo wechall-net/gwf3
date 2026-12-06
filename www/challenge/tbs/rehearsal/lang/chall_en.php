@@ -16,7 +16,7 @@ The song and lyrics are available in the %s, but you should also try it on %s.<b
 Enjoy the song, and...<br/>
 Happy Challenging!<br/>
  - gizmore',
-    'link_one' => 'WeChall download section',
-    'link_two' => 'YouTube',
-    'err_wrong' => 'The old council of TBS players are dissatisfied by your answer. Try again!',
+	'link_one' => 'WeChall download section',
+	'link_two' => 'YouTube',
+	'err_wrong' => 'The old council of TBS players are dissatisfied by your answer. Try again!',
 );

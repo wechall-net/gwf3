@@ -14,22 +14,22 @@ chdir('../../../');
 require_once('challenge/html_head.php');
 require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
-    $chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 6, 'challenge/training/timing1/index.php', $password);
+	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 6, 'challenge/training/timing1/index.php', $password);
 }
 $chall->showHeader();
 
 # Submitted?
 if (isset($_POST['solve']))
 {
-    $solved = require 'challenge/training/timing1/vulnerable.php';
-    if ($solved)
-    {
-        $chall->onChallengeSolved();
-    }
-    else
-    {
-        echo WC_HTML::error('err_wrong');
-    }
+	$solved = require 'challenge/training/timing1/vulnerable.php';
+	if ($solved)
+	{
+		$chall->onChallengeSolved();
+	}
+	else
+	{
+		echo WC_HTML::error('err_wrong');
+	}
 }
 
 # Info box

@@ -14,6 +14,6 @@ When you have connected via Tor you can find your flag in the account settings o
 <br/>
 Happy Challenging!<br/>
  - gizmore',
-    'err_wrong' => 'The token you entered is invalid.',
-    'err_used' => 'The token you entered is burned already.',
+	'err_wrong' => 'The token you entered is invalid.',
+	'err_used' => 'The token you entered is burned already.',
 );

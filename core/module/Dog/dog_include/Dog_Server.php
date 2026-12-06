@@ -205,7 +205,7 @@ final class Dog_Server extends GDO
 		}
 		elseif ($this->isDiscord())
 		{
-		    $this->connection = new Dog_Discord($this);
+			$this->connection = new Dog_Discord($this);
 		}
 		else
 		{

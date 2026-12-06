@@ -54,10 +54,10 @@ final class WeChall_RankingCountry extends GWF_Method
 			 "(SELECT SUM(`u`.`user_level`) $desc LIMIT 3) as `top3`, ".
 			'ROUND(SUM(`u`.`user_level`) / `c`.`country_pop` * 1000, 2) AS `spc` '.
 			"FROM `$countries` AS `c` ".
- 			"LEFT JOIN `$users` AS `u` ON $country_condition ".
- 			"WHERE `c`.`country_id` > 0 ".
+			"LEFT JOIN `$users` AS `u` ON $country_condition ".
+			"WHERE `c`.`country_id` > 0 ".
 //  			"AND `users` >= 10 ".
- 			"AND `user_level` > 0 ".
+			"AND `user_level` > 0 ".
 			"GROUP BY  `c`.`country_id` ".
 //   			"HAVING users >= 3 ".
 			"ORDER BY $by $dir";

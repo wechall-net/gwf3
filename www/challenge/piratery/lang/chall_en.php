@@ -7,7 +7,7 @@ $lang = array(
 		'But the pirate was cunning; he hid his treasure and left only an obscure clue.<br/>'.PHP_EOL.
 		'<br/>'.PHP_EOL.
 		'Here is the map he left behind :'.
-        '<br/><br/>'.PHP_EOL,
+		'<br/><br/>'.PHP_EOL,
 	'back' => 'Back to the map',
 	'back_chest' => 'Back to the chest',
 	'err_no_chest' => 'You did not find the chest yet.',

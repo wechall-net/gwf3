@@ -127,7 +127,7 @@ final class Dog_WorkerThread
 	private function initQueues()
 	{
 		return((false !== ($this->queue_in  = msg_get_queue($this->qid_in))) &&
-		        (false !== ($this->queue_out = msg_get_queue($this->qid_out))));
+				(false !== ($this->queue_out = msg_get_queue($this->qid_out))));
 	}
 
 	public function executeCallbacks()

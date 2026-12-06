@@ -1527,13 +1527,13 @@ final class SR_Party extends GDO
 
 			case 'hunt':
 //                $display_target = SR_Player::getByID($this->getTarget())->displayName();
-                $display_target = $this->getTarget();
+				$display_target = $this->getTarget();
 				return $player->lang('pa_hunt', array($display_target, $display_eta));
 // 				return sprintf("{$b}hunting{$b} %s. %s remaining.", $this->getTarget(), $this->displayETA());
 
 			case 'hijack':
 //                $display_target = SR_Player::getByID($this->getTarget())->displayName();
-                $display_target = $this->getTarget();
+				$display_target = $this->getTarget();
 				return $player->lang('pa_hijack', array($display_target, $this->getLocation(), $display_eta));
 // 				return sprintf("{$b}hijacking{$b} %s at %s. %s remaining.", $this->getTarget(), $this->getLocation(), $this->displayETA());
 

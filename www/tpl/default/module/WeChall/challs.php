@@ -85,7 +85,7 @@ if (!$show_tags_and_filters)
 {
   foreach ($headers as &$header)
   {
-    array_splice($header,1);
+	array_splice($header,1);
   }
 }
 echo '<table class="wc_chall_table">';

@@ -153,11 +153,11 @@ $lang = array(
 	'cfg_pm_limit_timeout' => 'PM limit  timeout',
 	'cfg_pm_fname_len' => 'Longitud máxima nombre de carpeta',
 
-    # v2.01
+	# v2.01
 	'err_ignore_admin' => 'No puede poner a un administrador en su lista de ignorados.',
 	'btn_new_folder' => 'Nueva carpeta',
 
-    # v2.02
+	# v2.02
 	'msg_mail_sent' => 'Un correo ha sido enviado a %s con su mensaje original.',
 
 	# v2.03 SEO

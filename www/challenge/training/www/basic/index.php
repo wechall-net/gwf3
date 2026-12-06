@@ -44,7 +44,7 @@ function www_basic_go(WC_Challenge $chall, $url, $content)
 function eval_ip($ip)
 {
 	if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
-	    return "[$ip]";
+		return "[$ip]";
 	}
 
 	if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {

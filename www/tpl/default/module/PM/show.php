@@ -32,7 +32,7 @@ if ($box !== '') {
 			echo $tLang->lang('th_pm_to').'&nbsp;'.$pm->getReceiver()->displayProfileLink();
 		 }
 		 else {
-		 	echo $tLang->lang('th_pm_from').'&nbsp;'.$pm->getSender()->displayProfileLink();
+			echo $tLang->lang('th_pm_from').'&nbsp;'.$pm->getSender()->displayProfileLink();
 		 }
 		?>
 		</div>

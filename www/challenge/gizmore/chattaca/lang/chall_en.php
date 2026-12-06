@@ -1,7 +1,7 @@
 <?php
 $lang = array(
-    'title' => 'ChATTACA',
-    'info' => '
+	'title' => 'ChATTACA',
+	'info' => '
     Hello %s,<br/>
     <br/>
     I proudly present: The <a href="%s">pygdo</a> chat-bot.<br/>

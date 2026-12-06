@@ -20,7 +20,7 @@ class SR_AI_chatter extends SR_AIExtension
 		var_dump($tree);
 		$lang = $npc->getLangNPC()->getTrans($player->getLangISO());
 		$newtree = array();
- 		foreach ($tree as $word)
+		foreach ($tree as $word)
 		{
 			if (!isset($lang[$word]))
 			{

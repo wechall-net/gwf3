@@ -14,7 +14,7 @@ final class DOGMOD_Greetings extends Dog_Module
 
 		if (!$channel) # should not happen
 		{
-		    return; # should not happen
+			return; # should not happen
 		}
 
 		$cid = $channel->getID();

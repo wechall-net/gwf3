@@ -6,15 +6,15 @@ session_start();
 ###############
 function html($s)
 {
-    return htmlspecialchars($s, ENT_HTML5, 'utf8');
+	return htmlspecialchars($s, ENT_HTML5, 'utf8');
 }
 
 function quote($s)
 {
-    return sprintf("'%s'", escape($s));
+	return sprintf("'%s'", escape($s));
 }
 
 function escape($s)
 {
-    return str_replace(['"', "'"], ['\\"', '\\\''], $s);
+	return str_replace(['"', "'"], ['\\"', '\\\''], $s);
 }

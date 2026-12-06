@@ -12,7 +12,7 @@ class WCSite_WGKR extends WC_Site
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
 
-	 	# username:rank:score:maxscore:challssolved:challcount:usercount
+		# username:rank:score:maxscore:challssolved:challcount:usercount
 		$uname = $stats[0];
 		$rank = intval($stats[1]);
 		$onsitescore = intval($stats[2]);
