@@ -1,7 +1,7 @@
 <?php
 final class Dog_IRCRFC
 {
-	CONST NICK_LENGTH = 24;
+	const NICK_LENGTH = 24;
 
 	const LETTERS = 'a-z';
 	const SPECIAL = '';
