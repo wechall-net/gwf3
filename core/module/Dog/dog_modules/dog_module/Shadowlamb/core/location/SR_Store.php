@@ -237,7 +237,7 @@ abstract class SR_Store extends SR_Location
 		$itemname = $dummyitem->getItemName();
 
 		# Amt
-		$amt = (count($args) == 2) ? ((int) $args[1]) : 1;
+		$amt = (count($args) == 2) ? ((int)$args[1]) : 1;
 		if ($amt < 1)
 		{
 			$bot->rply('1038'); # specify positive amt

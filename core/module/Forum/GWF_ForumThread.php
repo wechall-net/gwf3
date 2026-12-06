@@ -393,9 +393,9 @@ final class GWF_ForumThread extends GDO
 	#######################
 	public static function getThreadPage($bid, $count, $page, $orderby='')
 	{
-		$bid = (int) $bid;
-		$count = (int) $count;
-		$page = (int) $page;
+		$bid = (int)$bid;
+		$count = (int)$count;
+		$page = (int)$page;
 		$from = GWF_PageMenu::getFrom($page, $count);
 		$sticky = self::STICKY;
 		$permquery = self::getPermQuery();

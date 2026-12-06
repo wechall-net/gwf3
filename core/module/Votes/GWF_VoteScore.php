@@ -204,8 +204,8 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 			$expire_time = ($expire_time > 0) ? $expire_time + time() : 0;
 		}
 
-		$min = (int) $min;
-		$max = (int) $max;
+		$min = (int)$min;
+		$max = (int)$max;
 
 		if ($max === $min)
 		{
@@ -296,7 +296,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 		$vsid = $this->getID();
 //		$ip = (int) $ip;
 		if ($ip === 0) {
-			$userid = (int) $userid;
+			$userid = (int)$userid;
 			return $row->deleteWhere("vsr_vsid=$vsid AND vsr_uid=$userid");
 		} else {
 			$ip = GDO::escape($ip);

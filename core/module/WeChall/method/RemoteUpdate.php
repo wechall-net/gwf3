@@ -20,7 +20,7 @@ final class WeChall_RemoteUpdate extends GWF_Method
 		$unknownuser = 'Register at '.Common::getAbsoluteURL('register').' for global ranking. Please note that the username is case sensitive for remoteupdates.';
 
 		// flag for images. 0=normal text, 1=default image, we can assign different image styles to higher numbers
-		$img = (int) Common::getGet('img', 0);
+		$img = (int)Common::getGet('img', 0);
 		if ($img === 1)
 		{
 			header("Content-Type: image/png");

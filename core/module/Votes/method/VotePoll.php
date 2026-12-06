@@ -43,7 +43,7 @@ final class Votes_VotePoll extends GWF_Method
 		$max = $poll->getNumChoices();
 		foreach ($opts as $i => $stub)
 		{
-			$i = (int) $i;
+			$i = (int)$i;
 			if ($i < 1 || $i > $max) {
 				continue;
 			}

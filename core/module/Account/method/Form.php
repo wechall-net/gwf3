@@ -196,7 +196,7 @@ final class Account_Form extends GWF_Method
 		$back .= $this->changeFlag($user, 'alert_isps', GWF_USER::ALERT_ISPS);
 
 		# Email Format
-		$newfmt = (int) $_POST['email_fmt'];
+		$newfmt = (int)$_POST['email_fmt'];
 		$oldfmt = $user->isOptionEnabled(GWF_User::EMAIL_TEXT) ? GWF_User::EMAIL_TEXT : 0;
 		if ($newfmt !== $oldfmt) {
 			$user->saveOption(GWF_User::EMAIL_TEXT, $newfmt > 0);
@@ -214,14 +214,14 @@ final class Account_Form extends GWF_Method
 		# Change Demo
 		$demo_changed = false;
 
-		$oldcid = (int) $user->getVar('user_countryid');
-		$newcid = (int) $form->getVar('countryid');
+		$oldcid = (int)$user->getVar('user_countryid');
+		$newcid = (int)$form->getVar('countryid');
 		if ($oldcid !== $newcid) { $demo_changed = true; }
-		$oldlid = (int) $user->getVar('user_langid');
-		$newlid = (int) $form->getVar('langid');
+		$oldlid = (int)$user->getVar('user_langid');
+		$newlid = (int)$form->getVar('langid');
 		if ($oldlid !== $newlid) { $demo_changed = true; }
-		$oldlid2 = (int) $user->getVar('user_langid2');
-		$newlid2 = (int) $form->getVar('langid2');
+		$oldlid2 = (int)$user->getVar('user_langid2');
+		$newlid2 = (int)$form->getVar('langid2');
 		if ($oldlid2 !== $newlid2) { $demo_changed = true; }
 		$oldgender = $user->getVar('user_gender');
 		$newgender = $form->getVar('gender', GWF_User::NO_GENDER);
@@ -367,7 +367,7 @@ final class Account_Form extends GWF_Method
 
 	public function validate_email_fmt(Module_Account $module, $arg)
 	{
-		$v = (int) $arg;
+		$v = (int)$arg;
 		if (!is_numeric($arg) || ($v !== GWF_User::EMAIL_TEXT && $v !== GWF_User::EMAIL_HTML) ) {
 			return $this->module->lang('err_email_fmt');
 		}

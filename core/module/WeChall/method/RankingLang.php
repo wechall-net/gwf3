@@ -119,7 +119,7 @@ final class WeChall_RankingLang extends GWF_Method
 //		return array(1,1);
 		# We want a specific page...
 		if (false !== ($page = Common::getGet('page'))) {
-			$page = (int) $page;
+			$page = (int)$page;
 			return array($page, ($page-1)*$ipp+1);
 		}
 

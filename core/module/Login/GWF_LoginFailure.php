@@ -41,7 +41,7 @@ final class GWF_LoginFailure extends GDO
 
 	public static function cleanupUser($userid)
 	{
-		$userid = (int) $userid;
+		$userid = (int)$userid;
 		return self::table(__CLASS__)->deleteWhere("logfail_uid=$userid");
 	}
 

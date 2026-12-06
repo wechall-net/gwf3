@@ -96,8 +96,8 @@ final class GWF_Category extends GWF_Tree
 	public function saveTranslation($langid, $text)
 	{
 		$catid = $this->getID();
-		$langid = (int) $langid;
-		$text = (string) $text;
+		$langid = (int)$langid;
+		$text = (string)$text;
 
 		$trans = self::table('GWF_CategoryTranslation');
 		if (false === ($t = $trans->getRow($catid, $langid))) {
@@ -124,7 +124,7 @@ final class GWF_Category extends GWF_Tree
 
 	public static function isValidKey($key)
 	{
-		$key = (string) $key;
+		$key = (string)$key;
 		$len = self::KEY_LENGTH;
 		return preg_match('/^[a-zA-Z0-9_]{1,'.$len.'}$/D', $key) === 1;
 	}

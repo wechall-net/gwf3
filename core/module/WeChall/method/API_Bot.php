@@ -60,7 +60,7 @@ final class WeChall_API_Bot extends GWF_Method
 			$rank = WC_RegAt::calcExactRank($user);
 		}
 		elseif (false !== ($user = WC_RegAt::getUserByGlobalRank($input))) {
-			$rank = (int) $input;
+			$rank = (int)$input;
 		}
 		else {
 			$message = sprintf('The user does not exist on https://www.wechall.net');
@@ -116,7 +116,7 @@ final class WeChall_API_Bot extends GWF_Method
 		}
 
 		elseif (false !== ($user = WC_RegAt::getUserByGlobalRank($username))) {
-			$rank = (int) $username;
+			$rank = (int)$username;
 		}
 
 		else {
@@ -183,7 +183,7 @@ final class WeChall_API_Bot extends GWF_Method
 			$rank = WC_RegAt::calcExactSiteRank($user, $siteid);
 		}
 		elseif (false !== ($user = WC_RegAt::getUserBySiteRank($siteid, $username))) {
-			$rank = (int) $username;
+			$rank = (int)$username;
 		}
 		else {
 			die('User Not Found on https://www.wechall.net');

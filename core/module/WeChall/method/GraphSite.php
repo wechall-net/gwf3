@@ -59,7 +59,7 @@ final class WeChall_GraphSite extends GWF_Method
 //		while (false !== ($row = $db->fetchRow($result)))
 		while (false !== ($row = $history->fetch($result, GDO::ARRAY_N)))
 		{
-			$value = (int) $row[1];
+			$value = (int)$row[1];
 			$day = GWF_Time::getDate(8, $row[0]);
 			$xdataarray[$day] = $row[0];
 			$ydataarray[$day] = $value;

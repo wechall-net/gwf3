@@ -176,7 +176,7 @@ abstract class SR_Bank extends SR_Location
 			# Split item
 			else
 			{
-				$amt = (int) $args[1];
+				$amt = (int)$args[1];
 				if ($amt < 1)
 				{
 					$bot->rply('1038');

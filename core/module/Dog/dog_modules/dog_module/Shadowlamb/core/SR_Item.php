@@ -188,7 +188,7 @@ class SR_Item extends GDO
 	 */
 	public static function getByID($itemid)
 	{
-		if (0 >= ($itemid = (int) $itemid)) {
+		if (0 >= ($itemid = (int)$itemid)) {
 			return false;
 		}
 
@@ -249,7 +249,7 @@ class SR_Item extends GDO
 // 			printf("%s(%s, %s, %s)\n", __METHOD__, $itemname, $amount, $insert);
 			if (preg_match('/^(\\d+)x(.*)$/iD', $itemname, $matches))
 			{
-				$amount = (int) $matches[1];
+				$amount = (int)$matches[1];
 				$itemname = $matches[2];
 			}
 		}

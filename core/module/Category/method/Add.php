@@ -53,7 +53,7 @@ final class Category_Add extends GWF_Method
 
 	public function validate_key(Module_Category $module, $key)
 	{
-		$key = (string) $key;
+		$key = (string)$key;
 		if (($key === '') || (strlen($key) > GWF_Category::KEY_LENGTH)) {
 			return $this->module->lang('err_invalid_key', array( GWF_Category::KEY_LENGTH));
 		}

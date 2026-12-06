@@ -36,15 +36,15 @@ final class GWF_ForumSubscription extends GDO
 
 	public static function unsubscribe($userid, $threadid)
 	{
-		$userid = (int) $userid;
-		$threadid = (int) $threadid;
+		$userid = (int)$userid;
+		$threadid = (int)$threadid;
 		$table = new self(false);
 		return $table->deleteWhere("subscr_uid=$userid AND subscr_tid=$threadid");
 	}
 
 	public static function unsubscribeAll($userid)
 	{
-		$userid = (int) $userid;
+		$userid = (int)$userid;
 		$table = new self(false);
 		return $table->deleteWhere("subscr_uid=$userid");
 	}
@@ -55,7 +55,7 @@ final class GWF_ForumSubscription extends GDO
 	public static function hasSubscribedManually(GWF_User $user, $threadid)
 	{
 		$userid = $user->getID();
-		$threadid = (int) $threadid;
+		$threadid = (int)$threadid;
 		$table = new self(false);
 		return $table->selectFirst('1', "subscr_uid=$userid AND subscr_tid=$threadid") !== false;
 	}

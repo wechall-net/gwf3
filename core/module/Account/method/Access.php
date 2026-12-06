@@ -127,7 +127,7 @@ final class Account_Access extends GWF_Method
 
 	private function onChange($token)
 	{
-		$userid = (int) Common::getGet('userid');
+		$userid = (int)Common::getGet('userid');
 		if (false === ($ac = GWF_AccountChange::checkToken($userid, $token, 'demo'))) {
 			return $this->module->error('err_token');
 		}

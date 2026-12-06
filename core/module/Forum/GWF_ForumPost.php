@@ -280,7 +280,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 	{
 		static $cache = array();
 
-		if (0 === ($userid = (int) $userid)) {
+		if (0 === ($userid = (int)$userid)) {
 			return GWF_HTML::lang('unknown');
 		}
 
@@ -580,7 +580,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 
 	public function onVoteUp($userid)
 	{
-		$userid = (int) $userid;
+		$userid = (int)$userid;
 
 		if ($this->hasVotedUp($userid))
 		{
@@ -599,7 +599,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 
 	public function onVoteDown($userid)
 	{
-		$userid = (int) $userid;
+		$userid = (int)$userid;
 		if ($this->hasVotedDown($userid))
 		{
 			return true;

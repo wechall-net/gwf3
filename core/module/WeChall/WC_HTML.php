@@ -505,7 +505,7 @@ final class WC_HTML
 		if (false === ($result = $db->queryFirst($query))) {
 			return 0;
 		} else {
-			return (int) $result['c'];
+			return (int)$result['c'];
 		}
 	}
 
@@ -678,7 +678,7 @@ final class WC_HTML
 		$uid = $user->getVar('user_id');
 		$query = "SELECT COUNT(*) c FROM $pms WHERE pm_to=$uid AND (pm_options&1=0)";
 		$result = $db->queryFirst($query, false);
-		return (int) $result['c'];
+		return (int)$result['c'];
 	}
 
 	public static function displayMenuStats(Module_WeChall $module)

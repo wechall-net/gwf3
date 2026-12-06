@@ -30,7 +30,7 @@ $zshellz = array(
 );
 
 # execute comand
-$level = (int) Common::getPost('level', 1);
+$level = (int)Common::getPost('level', 1);
 
 # do it
 $ct = htmlspecialchars($chall->getVar('chall_title'), ENT_QUOTES);
@@ -127,7 +127,7 @@ function zreloadPrintShell($shellid)
 function zreload($level)
 {
 	# check level
-	$level = (int) $level;
+	$level = (int)$level;
 	if (!GWF_Session::exists('zreload'))
 	{
 		GWF_Session::set('zreload', 1);
@@ -147,7 +147,7 @@ function zreload($level)
 	global $zshellz, $allowcmd, $noresponse;
 	$allowcmd =true;
 	$noresponse = false;
-	$shellid = (int) Common::getPost('shellid');
+	$shellid = (int)Common::getPost('shellid');
 	#echo $shellid;
 	if ($shellid == 0)
 	{

@@ -56,7 +56,7 @@ final class Common
  */
 function php0816SetSourceFile($filename)
 {
-	$filename = (string) $filename;
+	$filename = (string)$filename;
 
 	static $whitelist = array(
 		'test.php',

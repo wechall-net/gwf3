@@ -92,7 +92,7 @@ abstract class Dog_Conf extends GDO
 		{
 			return $value === true ? '1' : '0';
 		}
-		return (string) $value;
+		return (string)$value;
 	}
 
 	public function remove($id, $key)

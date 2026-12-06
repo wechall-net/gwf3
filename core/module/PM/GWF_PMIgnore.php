@@ -52,8 +52,8 @@ final class GWF_PMIgnore extends GDO
 	#################
 	public static function unignore($userid, $userid_ignored)
 	{
-		$userid = (int) $userid;
-		$userid_ignored = (int) $userid_ignored;
+		$userid = (int)$userid;
+		$userid_ignored = (int)$userid_ignored;
 		return self::table(__CLASS__)->deleteWhere("pmi_uid=$userid AND pmi_uid_ignore=$userid_ignored") !== false;
 	}
 }

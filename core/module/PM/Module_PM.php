@@ -244,7 +244,7 @@ final class Module_PM extends GWF_Module
 
 	public function validate_pmo_auto_folder($arg)
 	{
-		$_POST['validate_pmo_auto_folder'] = $arg = (int) $arg;
+		$_POST['validate_pmo_auto_folder'] = $arg = (int)$arg;
 		if ($arg < 0) {
 			return $this->lang('err_pmoaf');
 		}

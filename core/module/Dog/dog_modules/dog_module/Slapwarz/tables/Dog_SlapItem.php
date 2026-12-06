@@ -32,7 +32,7 @@ final class Dog_SlapItem extends GDO
 	{
 		$type = self::escape($type);
 		$name = self::escape($name);
-		$damage = (int) $damage;
+		$damage = (int)$damage;
 		if (false === ($row = self::table(__CLASS__)->selectFirstObject('*', "lsi_type='$type' AND lsi_name='$name'"))) {
 			return false;
 		}

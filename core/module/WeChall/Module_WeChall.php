@@ -726,7 +726,7 @@ final class Module_WeChall extends GWF_Module
 				$back .= '<br/>'.PHP_EOL;
 				$items_on_line = 0;
 			}
-			$siteid = (int) $row[0];
+			$siteid = (int)$row[0];
 			$site = WC_Site::getByID($siteid);
 			$back .= $site->displayLogoUN($user->getVar('user_name'), $solved, 6, 28, true).PHP_EOL;
 			$items_on_line++;

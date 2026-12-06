@@ -55,7 +55,7 @@ final class GWF_FormGDO
 
 	private static function getDataFromGDO(GWF_Module $module, GDO $gdo, $c, $d)
 	{
-		$gdo_d = (int) $d[0];
+		$gdo_d = (int)$d[0];
 
 		$ttk = 'tt_'.$c;
 		if ($ttk === ($tt = $module->lang($ttk))) { $tt = ''; }

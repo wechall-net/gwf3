@@ -59,15 +59,15 @@ final class WC_HistoryUser extends GDO
 
 	public static function getFirstDate($userid, $siteid)
 	{
-		$userid = (int) $userid;
-		$siteid = (int) $siteid;
+		$userid = (int)$userid;
+		$siteid = (int)$siteid;
 		return self::table(__CLASS__)->selectMin('userhist_date', "userhist_uid=$userid AND userhist_sid=$siteid");
 	}
 
 	public static function getMasterDate($userid, $siteid)
 	{
-		$userid = (int) $userid;
-		$siteid = (int) $siteid;
+		$userid = (int)$userid;
+		$siteid = (int)$siteid;
 		return self::table(__CLASS__)->selectMin('userhist_date', "userhist_uid=$userid AND userhist_sid=$siteid AND userhist_percent>=10000");
 	}
 
@@ -79,8 +79,8 @@ final class WC_HistoryUser extends GDO
 	 */
 	public static function getFirstRow($userid, $siteid)
 	{
-		$userid = (int) $userid;
-		$siteid = (int) $siteid;
+		$userid = (int)$userid;
+		$siteid = (int)$siteid;
 		return self::table(__CLASS__)->selectFirst("userhist_uid=$userid AND userhist_sid=$siteid", "userhist_date ASC");
 	}
 }

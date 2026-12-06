@@ -30,7 +30,7 @@ final class WeChall_MathSolutions extends GWF_Method
 		GWF_Website::setPageTitle($tt);
 		$ipp = 50;
 		$cid = $chall->getID();
-		$length = (int) $length;
+		$length = (int)$length;
 		$whitelist = array('user_name', 'wmc_date', 'wmc_length', 'wmc_solution');
 		$by = GDO::getWhitelistedByS(Common::getGetString('by'), $whitelist, self::DEFAULT_BY);
 		$dir = GDO::getWhitelistedDirS(Common::getGetString('dir'), self::DEFAULT_DIR);

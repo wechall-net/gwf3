@@ -62,7 +62,7 @@ final class Shadowcmd_gmq extends Shadowcmd
 				return true;
 			}
 
-			$new = (int) $args[3];
+			$new = (int)$args[3];
 
 			$quest->saveAmount($new);
 			$bot->reply(sprintf('Set amount of quest %s of %s from %d to %d.', $questname, $target->getUser()->getName(), $old, $new));
