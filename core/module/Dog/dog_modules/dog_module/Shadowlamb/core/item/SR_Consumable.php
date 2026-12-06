@@ -11,11 +11,11 @@ abstract class SR_Consumable extends SR_Usable
 	{
 		$busy = $player->isFighting() ? $this->getItemUseTime() : 0;
 
-//		if ($this->isBroken())
-//		{
-//			$player->message(sprintf('Your %s is broken and cannot get consumed.', $this->getItemName()));
-//			return false;
-//		}
+		//		if ($this->isBroken())
+		//		{
+		//			$player->message(sprintf('Your %s is broken and cannot get consumed.', $this->getItemName()));
+		//			return false;
+		//		}
 
 		# Consume it
 		if ($this->useAmount($player, 1, false))
@@ -42,19 +42,19 @@ abstract class SR_Consumable extends SR_Usable
 		}
 
 		# Announce Usage
-// 		$message = $this->getConsumeMessage($busy);
-// 		$p = $player->getParty();
-// 		$p->message($player, $message);
-// 		if ($p->isFighting()) {
-// 			$player->getEnemyParty()->message($player, $message);
-// 		}
+		// 		$message = $this->getConsumeMessage($busy);
+		// 		$p = $player->getParty();
+		// 		$p->message($player, $message);
+		// 		if ($p->isFighting()) {
+		// 			$player->getEnemyParty()->message($player, $message);
+		// 		}
 	}
 
-// 	public function getConsumeMessage($busy)
-// 	{
-// 		$busy = $busy > 0 ? sprintf(' %s busy.', GWF_Time::humanDuration($busy)) : '';
-// 		return sprintf('consumed an item: %s.%s', $this->getItemName(), $busy);
-// 	}
+	// 	public function getConsumeMessage($busy)
+	// 	{
+	// 		$busy = $busy > 0 ? sprintf(' %s busy.', GWF_Time::humanDuration($busy)) : '';
+	// 		return sprintf('consumed an item: %s.%s', $this->getItemName(), $busy);
+	// 	}
 }
 
 abstract class SR_Food extends SR_Consumable

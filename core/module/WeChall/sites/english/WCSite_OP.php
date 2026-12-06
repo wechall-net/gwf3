@@ -15,7 +15,7 @@ class WCSite_OP extends WC_Site
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
 
-// 		$username = $stats[0];
+		// 		$username = $stats[0];
 		$onsiterank = intval($stats[1]);
 		$onsitescore = round($stats[2]);
 		$maxscore = round($stats[3]);

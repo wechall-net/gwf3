@@ -36,12 +36,12 @@ final class GWF_NaviPage extends GDO
 		return self::table(__CLASS__)->deleteWhere("page_id = '{$id}'");
 	}
 
-//	/**
-//	 * Get a page by ID.
-//	 * @param int $id
-//	 * @return GWF_Page
-//	 */
-//	public static function getByID($id) { return self::table(__CLASS__)->getBy('page_id', $id); }
+	//	/**
+	//	 * Get a page by ID.
+	//	 * @param int $id
+	//	 * @return GWF_Page
+	//	 */
+	//	public static function getByID($id) { return self::table(__CLASS__)->getBy('page_id', $id); }
 
 	public function getID() { return $this->getVar('page_id'); }
 	public function getOtherID() { return '0';}//$this->getVar('page_otherid'); }

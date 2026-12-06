@@ -55,7 +55,7 @@ final class Forum_Reply extends GWF_Method
 				return $this->module->error('err_post');
 			}
 			if (false === ($this->post = $this->thread->getLastPost())) {
-//				return $this->module->error('err_post');
+				//				return $this->module->error('err_post');
 			}
 			$this->replyThread = true;
 		} elseif (false === ($this->post = $this->module->getCurrentPost())) {
@@ -221,7 +221,7 @@ final class Forum_Reply extends GWF_Method
 		$options |= Common::getPost('bbcode') === false ? 0 : GWF_ForumPost::DISABLE_BB;
 		$options |= Common::getPost('smileys') === false ? 0 : GWF_ForumPost::DISABLE_SMILE;
 		$options |= $is_mod ? GWF_ForumPost::IN_MODERATION : 0;
-//		$options |= Common::getPost('guest_view') === false ? 0 : $this->thread->isGuestView();
+		//		$options |= Common::getPost('guest_view') === false ? 0 : $this->thread->isGuestView();
 		$options |= $this->thread->isGuestView() ? GWF_ForumPost::GUEST_VIEW : 0;
 
 		$threadid = $this->thread->getID();
@@ -238,7 +238,7 @@ final class Forum_Reply extends GWF_Method
 			if (false === $post->onApprove($this->module)) {
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
-//			$this->thread->increase('thread_postcount', 1); # Increase cache :/
+			//			$this->thread->increase('thread_postcount', 1); # Increase cache :/
 
 			$this->module->cachePostcount();
 

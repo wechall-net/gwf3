@@ -41,7 +41,7 @@ final class Slaytags_CrossLogin extends GWF_Method
 	{
 		if ($token !== $this->slayradioHash($userid))
 		{
-//			return $this->module->error('err_cross_login');
+			//			return $this->module->error('err_cross_login');
 		}
 
 		$username = "1_{$userid}";

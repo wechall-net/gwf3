@@ -14,7 +14,7 @@ if (count($tVars['users']) > 0) {
 	$unmod = $tLang->lang('btn_unmod');
 	$hide = $tLang->lang('btn_hide');
 	$unhide = $tLang->lang('btn_unhide');
-?>
+	?>
 <form action="<?php echo $tVars['form_action']; ?>" method="post">
 <table>
 <?php foreach($tVars['users'] as $user) { $user instanceof GWF_User; $username = $user->displayUsername(); $user->loadGroups(); $gd = $user->getUserGroupOptions($tVars['group']->getID());  ?>

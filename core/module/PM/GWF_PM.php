@@ -156,7 +156,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 			return '';
 		}
 
-//		$highlight = GDO::getQuickSearchHighlights(Common::getRequest('term'));
+		//		$highlight = GDO::getQuickSearchHighlights(Common::getRequest('term'));
 		$highlight = array();
 		return '<div class="gwf_signature">' . GWF_Message::display($signature, true, true, true, $highlight) . '</div>';
 	}
@@ -230,66 +230,66 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 	#######################
 	### GDO_Displayable ###
 	#######################
-//	public function getDisplayableFields(GWF_User $user) { return $this->getColumnNames(); }
-//	public function displayColumn(GWF_Module $module, GWF_User $user, $col_name)
-//	{
-//		switch ($col_name)
-//		{
-////			case 'pm_id':
-//			case 'pm_to':
-//				if ($this->getReceiver()->getID() === GWF_Session::getUserID()) {
-//					return '';
-//				}
-//				return $this->getReceiver()->display('user_name');
-//			case 'pm_from':
-//				return $this->getSender()->display('user_name');
-////			case 'pm_to_folder':
-////			case 'pm_from_folder':
-//			case 'pm_date':
-//				return GWF_Time::displayDate($this->getVar('pm_date'));
-//			case 'pm_title':
-//				return $this->display('pm_title');
-//			case 'pm_message':
-//				return GWF_Message::display($this->getVar('pm_message'), true, true);
-//			case 'pm_options':
-//				return $this->displayActions($module, $user);
-//			case 'pm_options&1':
-//				$c = $this->isOptionEnabled(GWF_PM::READ) ? 'gwf_pm_old' : 'gwf_pm_new';
-//				return sprintf('<span class="%s"></span>', $c);
-//			default:
-//				return GWF_HTML::error('GWF_PM', 'Unknown column: '.GWF_HTML::display($col_name));
-//
-//		}
-//	}
-//
-//	public function displayActions(Module_PM $module, $user)
-//	{
-//		$back = '';
-//		if ($this->canEdit($user)) {
-//			$back .= GWF_Button::edit($this->getEditHREF(), $module->lang('btn_edit'));
-//		}
-//		if ($this->canRead($user)) {
-//			$back .=
-//				GWF_Button::reply($this->getReplyHREF()).
-//				GWF_Button::quote($this->getQuoteHREF()).
-//				GWF_Button::delete($this->getDeleteHREF($user->getID()));
-//		}
-//		return $back;
-//	}
-//
-//	####################
-//	### GDO_Sortable ###
-//	####################
-//	public function getSortableDefaultBy(GWF_User $user) { return 'pm_date'; }
-//	public function getSortableDefaultDir(GWF_User $user) { return 'DESC'; }
-//	public function getSortableFields(GWF_User $user) { return array('pm_options&'.self::READ, 'pm_date', 'pm_to', 'pm_from', 'pm_title', 'pm_options'); }
+	//	public function getDisplayableFields(GWF_User $user) { return $this->getColumnNames(); }
+	//	public function displayColumn(GWF_Module $module, GWF_User $user, $col_name)
+	//	{
+	//		switch ($col_name)
+	//		{
+	////			case 'pm_id':
+	//			case 'pm_to':
+	//				if ($this->getReceiver()->getID() === GWF_Session::getUserID()) {
+	//					return '';
+	//				}
+	//				return $this->getReceiver()->display('user_name');
+	//			case 'pm_from':
+	//				return $this->getSender()->display('user_name');
+	////			case 'pm_to_folder':
+	////			case 'pm_from_folder':
+	//			case 'pm_date':
+	//				return GWF_Time::displayDate($this->getVar('pm_date'));
+	//			case 'pm_title':
+	//				return $this->display('pm_title');
+	//			case 'pm_message':
+	//				return GWF_Message::display($this->getVar('pm_message'), true, true);
+	//			case 'pm_options':
+	//				return $this->displayActions($module, $user);
+	//			case 'pm_options&1':
+	//				$c = $this->isOptionEnabled(GWF_PM::READ) ? 'gwf_pm_old' : 'gwf_pm_new';
+	//				return sprintf('<span class="%s"></span>', $c);
+	//			default:
+	//				return GWF_HTML::error('GWF_PM', 'Unknown column: '.GWF_HTML::display($col_name));
+	//
+	//		}
+	//	}
+	//
+	//	public function displayActions(Module_PM $module, $user)
+	//	{
+	//		$back = '';
+	//		if ($this->canEdit($user)) {
+	//			$back .= GWF_Button::edit($this->getEditHREF(), $module->lang('btn_edit'));
+	//		}
+	//		if ($this->canRead($user)) {
+	//			$back .=
+	//				GWF_Button::reply($this->getReplyHREF()).
+	//				GWF_Button::quote($this->getQuoteHREF()).
+	//				GWF_Button::delete($this->getDeleteHREF($user->getID()));
+	//		}
+	//		return $back;
+	//	}
+	//
+	//	####################
+	//	### GDO_Sortable ###
+	//	####################
+	//	public function getSortableDefaultBy(GWF_User $user) { return 'pm_date'; }
+	//	public function getSortableDefaultDir(GWF_User $user) { return 'DESC'; }
+	//	public function getSortableFields(GWF_User $user) { return array('pm_options&'.self::READ, 'pm_date', 'pm_to', 'pm_from', 'pm_title', 'pm_options'); }
 
 	######################
 	### GDO_Searchable ###
 	######################
-//	public function getSearchableActions(GWF_User $user) { return ''; }
-//	public function getSearchableFields(GWF_User $user) { return array('T_A.user_name', 'T_B.user_name', 'pm_title', 'pm_message'); }
-//	public function getSearchableFormData(GWF_User $user) { return ''; }
+	//	public function getSearchableActions(GWF_User $user) { return ''; }
+	//	public function getSearchableFields(GWF_User $user) { return array('T_A.user_name', 'T_B.user_name', 'pm_title', 'pm_message'); }
+	//	public function getSearchableFormData(GWF_User $user) { return ''; }
 
 	#############
 	### Hooks ###
@@ -343,15 +343,15 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 	################
 	public function markDeleted(GWF_User $user, $deleted=true)
 	{
-//		$senderid = $this->getSender()->getID();
-//		$receivid = $this->getReceiver()->getID();
-//
-//		if ($senderid === $receivid) {
-//			$bit = self::FROM_DELETED|self::TO_DELETED;
-//		} else {
-//			$bit = $senderid === $this->getVar('pm_owner') ? self::FROM_DELETED : self::TO_DELETED;
-//		}
-//
+		//		$senderid = $this->getSender()->getID();
+		//		$receivid = $this->getReceiver()->getID();
+		//
+		//		if ($senderid === $receivid) {
+		//			$bit = self::FROM_DELETED|self::TO_DELETED;
+		//		} else {
+		//			$bit = $senderid === $this->getVar('pm_owner') ? self::FROM_DELETED : self::TO_DELETED;
+		//		}
+		//
 		if ($this->isOptionEnabled(self::OWNER_DELETED) === $deleted)
 		{
 			return false;
@@ -366,26 +366,26 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 		{
 			$folder->increase('pmf_count', $deleted?-1:1);
 		}
-//		$this->saveOption($bit, $deleted);
+		//		$this->saveOption($bit, $deleted);
 
 		if (false !== ($other = $this->getOtherPM()))
 		{
 			$other->saveOption(self::OTHER_DELETED, $deleted);
-// 			$folder = $other->getFolder($other->getOwner());
-// 			if ($folder->isRealBox())
-// 			{
-// 				$folder->increase('pmf_count', $deleted?-1:1);
-// 			}
+			// 			$folder = $other->getFolder($other->getOwner());
+			// 			if ($folder->isRealBox())
+			// 			{
+			// 				$folder->increase('pmf_count', $deleted?-1:1);
+			// 			}
 		}
-//		$other->getFolder($user)->increase('pmf_count', $deleted?-1:1);
-//		$$other->markRead($user, true);
+		//		$other->getFolder($user)->increase('pmf_count', $deleted?-1:1);
+		//		$$other->markRead($user, true);
 		return true;
 	}
 
 	public function hasDeleted(GWF_User $user)
 	{
 		return $this->isOptionEnabled(self::OWNER_DELETED);
-//		return $this->isOptionEnabled($this->getSender()->getID() === $user->getID() ? self::FROM_DELETED : self::TO_DELETED);
+		//		return $this->isOptionEnabled($this->getSender()->getID() === $user->getID() ? self::FROM_DELETED : self::TO_DELETED);
 	}
 
 	public function getHashcode()

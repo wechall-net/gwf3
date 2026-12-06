@@ -76,7 +76,7 @@ function hashgame_check_answer(WC_Challenge $chall, $answer, array $list1, array
 	$answers = explode(',', $answer);
 	if (count($answers) !== 4) {
 		echo GWF_HTML::error('HashGame', $chall->lang('err_answer_count', array(count($answers))), false);
-//		return false;
+		//		return false;
 	}
 
 	if (count($answers) > 4) {

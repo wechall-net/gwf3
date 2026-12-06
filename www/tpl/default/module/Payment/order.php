@@ -19,6 +19,6 @@ if ($tVars['has_fee']) {
 	echo sprintf('%s<td>%s</td><td>%s</td><td>%s</td>%s', GWF_Table::rowStart(), $tLang->lang('th_fee_per'), $tVars['fee_percent'], $tVars['fee'], GWF_Table::rowEnd());
 	echo sprintf('%s<td colspan="2">%s</td><td>%s</td>%s', GWF_Table::rowStart(), $tLang->lang('th_price_total'), $tVars['price_total'], GWF_Table::rowEnd());
 }
-	echo sprintf('<tr><td colspan="3">%s</td></tr>', $tVars['buttons']);
+echo sprintf('<tr><td colspan="3">%s</td></tr>', $tVars['buttons']);
 ?>
 </table>

@@ -3,7 +3,7 @@ final class WC_Warflag extends GDO
 {
 	const WARFLAG = 0x01;
 	const WARCHALL = 0x02;
-// 	const MULTISOVE = 0x04;
+	// 	const MULTISOVE = 0x04;
 
 	public static $STATUS = array('blueprint', 'alpha', 'beta', 'up', 'down', 'dead');
 
@@ -45,7 +45,7 @@ final class WC_Warflag extends GDO
 
 	public function isWarflag() { return $this->isOptionEnabled(self::WARFLAG); }
 	public function isWarchall() { return $this->isOptionEnabled(self::WARCHALL); }
-// 	public function isMultisolve() { return $this->isOptionEnabled(self::MULTISOVE); }
+	// 	public function isMultisolve() { return $this->isOptionEnabled(self::MULTISOVE); }
 
 	public function hrefEdit() { return GWF_WEB_ROOT . sprintf('index.php?mo=WeChall&me=Warflags&edit=%s&wbid=%s', $this->getID(), $this->getVar('wf_wbid')); }
 	public function hrefSolvers() { return GWF_WEB_ROOT . sprintf('%s-solvers-for-%s.html', $this->getID(), $this->urlencodeSEO('wf_title')); }

@@ -43,12 +43,12 @@ final class GWF_HTTP
 		}
 
 		# Check URL
-//		GWF_Debug::disableErrorHandler();
-//		$parts = @parse_url($url);
-//		GWF_Debug::enableErrorHandler();
-//		if(!$parts) {
-//			return false; /* the URL was seriously wrong */
-//		}
+		//		GWF_Debug::disableErrorHandler();
+		//		$parts = @parse_url($url);
+		//		GWF_Debug::enableErrorHandler();
+		//		if(!$parts) {
+		//			return false; /* the URL was seriously wrong */
+		//		}
 
 		if (!GWF_Validator::isValidURL($url))
 		{
@@ -141,7 +141,7 @@ final class GWF_HTTP
 
 		curl_setopt($ch, CURLOPT_URL, $url);
 
-// 		$returnHeader = true;
+		// 		$returnHeader = true;
 		if (is_bool($returnHeader))
 		{
 			curl_setopt($ch, CURLOPT_HEADER, $returnHeader);

@@ -30,7 +30,7 @@ final class SR_Feelings
 	{
 		// 80000 / 180 = 400
 		// 450 is more fat
-// 		echo "BMI: {$player->getBase('bmi')} / HGT: {$player->getBase('height')}\n";
+		// 		echo "BMI: {$player->getBase('bmi')} / HGT: {$player->getBase('height')}\n";
 		return round($player->getBase('bmi') / $player->getBase('height'));
 	}
 
@@ -50,7 +50,7 @@ final class SR_Feelings
 		}
 		if ($busy === 0)
 		{
-// 			$busy += self::fallAsleep($player);
+			// 			$busy += self::fallAsleep($player);
 		}
 
 		return $busy;
@@ -235,7 +235,7 @@ final class SR_Feelings
 	private static function damage(SR_Player $player, $field, array $data)
 	{
 		$perc = $player->get($field);
-// 		echo "$perc% for $field\n";
+		// 		echo "$perc% for $field\n";
 		if ($perc < self::DAMAGE_STARTING)
 		{
 			list($msgkey, $dmgperc) = $data;

@@ -55,7 +55,7 @@ final class GWF_Hook
 
 		if (!in_array($function, self::$_write_hooks[$name]))
 		{
-//			var_dump(__METHOD__, $name, $function);
+			//			var_dump(__METHOD__, $name, $function);
 			self::$_write_hooks[$name][] = $function;
 		}
 	}
@@ -94,7 +94,7 @@ final class GWF_Hook
 
 		if (!isset(self::$HOOKS[$name]))
 		{
-// 			GWF_Log::logCritical('Unknown hook: '.$name);
+			// 			GWF_Log::logCritical('Unknown hook: '.$name);
 			return true;
 		}
 
@@ -157,7 +157,7 @@ final class GWF_Hook
 			if (is_object($cb[0]))
 			{
 				return get_class($cb[0]) . '->' . $cb[1];
-//				return $cb[0]->getClassName().'->'.$cb[1];
+				//				return $cb[0]->getClassName().'->'.$cb[1];
 			} else
 			{
 				return $cb[0] . '::' . $cb[1];

@@ -20,14 +20,14 @@ abstract class SR_NPC extends SR_NPCBase
 	{
 		if (!$this->isBusy())
 		{
-// 			if (LAMB_DEV)
-// 			{
-// 				SR_AICMD::combatTimer($this);
-// 			}
-// 			else
-// 			{
-				$this->combatAI();
-// 			}
+			// 			if (LAMB_DEV)
+			// 			{
+			// 				SR_AICMD::combatTimer($this);
+			// 			}
+			// 			else
+			// 			{
+			$this->combatAI();
+			// 			}
 			parent::combatTimer();
 		}
 	}
@@ -54,7 +54,7 @@ abstract class SR_NPC extends SR_NPCBase
 		{
 			return;
 		}
-//		echo __METHOD__.PHP_EOL;
+		//		echo __METHOD__.PHP_EOL;
 
 		if ($this->getWeapon() instanceof Item_Fists)
 		{
@@ -298,10 +298,10 @@ abstract class SR_NPC extends SR_NPCBase
 	{
 		$p = $this->getParty();
 		$ep = $p->getEnemyParty();
-//		$emc = $ep->getMemberCount();
+		//		$emc = $ep->getMemberCount();
 		$em = $ep->getMembers();
 		return $em[array_rand($em)];
-//		return $ep->getMemberByEnum(rand(1, $emc));
+		//		return $ep->getMemberByEnum(rand(1, $emc));
 	}
 
 	private function getCombatSpell()

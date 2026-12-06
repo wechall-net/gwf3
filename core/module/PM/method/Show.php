@@ -40,7 +40,7 @@ final class PM_Show extends GWF_Method
 			return $this->module->error('err_perm_read');
 		}
 
-//		$this->term = Common::getGet('term', '');
+		//		$this->term = Common::getGet('term', '');
 
 		return false;
 	}

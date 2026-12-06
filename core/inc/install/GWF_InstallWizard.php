@@ -158,7 +158,7 @@ final class GWF_InstallWizard
 		$b = function_exists('mime_content_type') || function_exists('finfo_open');
 		if (!$b)
 		{
-//			self::$red++;
+			//			self::$red++;
 		}
 		return self::wizard_bool($b);
 	}

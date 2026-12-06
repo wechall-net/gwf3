@@ -16,7 +16,7 @@ final class Shadowcmd_drop extends Shadowcmd
 		if (false === ($item = $player->getInvItem($args[0])))
 		{
 			$player->msg('1029');
-// 			$bot->reply('You don`t have that item.');
+			// 			$bot->reply('You don`t have that item.');
 			return false;
 		}
 
@@ -25,14 +25,14 @@ final class Shadowcmd_drop extends Shadowcmd
 		if ($amt < 1)
 		{
 			$player->msg('1038');
-// 			$bot->reply('You can only drop a positive amount of items.');
+			// 			$bot->reply('You can only drop a positive amount of items.');
 			return false;
 		}
 
 		if (!$item->isItemDropable())
 		{
 			$player->msg('1058');
-// 			$bot->reply('You should not drop that item.');
+			// 			$bot->reply('You should not drop that item.');
 			return false;
 		}
 		$iname = $item->getItemName();
@@ -47,7 +47,7 @@ final class Shadowcmd_drop extends Shadowcmd
 			{
 				self::$CONFIRM[$pid] = $msg;
 				$player->msg('5110', array($amt, $dname));
-// 				$player->message(sprintf('You are about to drop %d %s. Retype to confirm.', $amt, $iname));
+				// 				$player->message(sprintf('You are about to drop %d %s. Retype to confirm.', $amt, $iname));
 				return true;
 			} else
 			{
@@ -59,11 +59,11 @@ final class Shadowcmd_drop extends Shadowcmd
 		# Drop stackable.
 		if ($item->isItemStackable())
 		{
-//			if ($amt > $item->getAmount())
-//			{
-//				$bot->reply('You don\'t have that much '.$item->getName().'.');
-//				return false;
-//			}
+			//			if ($amt > $item->getAmount())
+			//			{
+			//				$bot->reply('You don\'t have that much '.$item->getName().'.');
+			//				return false;
+			//			}
 
 			if ($amt > $item->getAmount())
 			{
@@ -87,21 +87,21 @@ final class Shadowcmd_drop extends Shadowcmd
 					$dropped++;
 				}
 			}
-//			$dropped = 0;
-//			while ($dropped < $amt)
-//			{
-//				if (false === ($item2 = $player->getInvItem($args[0])))
-//				{
-//					break;
-//				}
-//			}
+			//			$dropped = 0;
+			//			while ($dropped < $amt)
+			//			{
+			//				if (false === ($item2 = $player->getInvItem($args[0])))
+			//				{
+			//					break;
+			//				}
+			//			}
 		}
 
 		$player->modify();
 
 		return $player->msg('5111', array($dropped, $dname));
-// 		$bot->reply(sprintf('You got rid of %d %s.',$dropped, $iname));
-// 		return true;
+		// 		$bot->reply(sprintf('You got rid of %d %s.',$dropped, $iname));
+		// 		return true;
 	}
 }
 ?>

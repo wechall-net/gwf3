@@ -108,14 +108,14 @@ final class TGC_Attack
 
 		switch ($skill)
 		{
-		case 'fighter':
-			$atotal = $af + $an;
-			$dtotal = $df + $dn;
-		case 'ninja':
+			case 'fighter':
+				$atotal = $af + $an;
+				$dtotal = $df + $dn;
+			case 'ninja':
 
-		case 'priest':
+			case 'priest':
 
-		case 'wizard':
+			case 'wizard':
 		}
 	}
 

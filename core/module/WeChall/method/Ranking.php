@@ -46,8 +46,8 @@ final class WeChall_Ranking extends GWF_Method
 			$rank = $user === false || $user->isOptionEnabled(0x10000000) ? 1 : WC_RegAt::calcExactRank($user);
 		}
 
-//		var_dump($page);
-//		var_dump($rank);
+		//		var_dump($page);
+		//		var_dump($rank);
 
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 		$href = GWF_WEB_ROOT . 'ranking/page-%PAGE%';
@@ -114,12 +114,12 @@ final class WeChall_Ranking extends GWF_Method
 			}
 			$current->setVar('grank_' . $row['regat_langid'], $row['lts']);
 			$current->setVar('nlinks', $current->getVar('nlinks') + $row['nlinks']);
-//			var_dump($current->getGDOData());
+			//			var_dump($current->getGDOData());
 		}
 
 		$db->free($result);
 
-//		var_dump($back);
+		//		var_dump($back);
 		return $back;
 	}
 }

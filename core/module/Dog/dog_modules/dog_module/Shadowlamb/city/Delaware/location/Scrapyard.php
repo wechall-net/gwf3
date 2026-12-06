@@ -5,9 +5,9 @@ final class Delaware_Scrapyard extends SR_Arena
 	public function getNPCS(SR_Player $player) { return array('talk' => 'Delaware_ScrapGuy'); }
 	public function getCommands(SR_Player $player) { return array('view', 'viewi', 'buy', 'challenge'); }
 
-// 	public function getFoundText(SR_Player $player) { return 'You found a scrapyard. You see lots of junk already from far behind.'; }
-// 	public function getEnterText(SR_Player $player) { return 'You enter the scrapyard. A lot of metal, old cars and other garbage.'; }
-// 	public function getHelpText(SR_Player $player) { $c = Shadowrun4::SR_SHORTCUT; return "You can use {$c}view, #viewi, {$c}buy and #challenge here."; }
+	// 	public function getFoundText(SR_Player $player) { return 'You found a scrapyard. You see lots of junk already from far behind.'; }
+	// 	public function getEnterText(SR_Player $player) { return 'You enter the scrapyard. A lot of metal, old cars and other garbage.'; }
+	// 	public function getHelpText(SR_Player $player) { $c = Shadowrun4::SR_SHORTCUT; return "You can use {$c}view, #viewi, {$c}buy and #challenge here."; }
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
 	public function getHelpText(SR_Player $player) { return $this->lang($player, 'help'); }

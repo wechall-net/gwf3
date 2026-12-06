@@ -1,7 +1,7 @@
 <?php
 final class Seattle_AresMan extends SR_TalkingNPC
 {
-// 	public function getName() { return 'The salesman'; }
+	// 	public function getName() { return 'The salesman'; }
 	public function getName() { return $this->langNPC('name'); }
 	public function getNPCModifiers() { return array('race' => 'human'); }
 
@@ -21,10 +21,10 @@ final class Seattle_AresMan extends SR_TalkingNPC
 				if ($player->hasTemp($bm))
 				{
 					return $this->rply('bm1');
-// 					$msg = "If someone asks, you did not get the permission from me, chummer. So you want one?";
+					// 					$msg = "If someone asks, you did not get the permission from me, chummer. So you want one?";
 				} else
 				{
-// 					$msg = "Hmm yes, I know the guys in the blackmarket. If you like I can give you a life-long permission for $this->price Nuyen, {$b}yes{$b}?";
+					// 					$msg = "Hmm yes, I know the guys in the blackmarket. If you like I can give you a life-long permission for $this->price Nuyen, {$b}yes{$b}?";
 					$player->setTemp($bm, 1);
 					return $this->rply('bm2', array($this->price));
 				}
@@ -36,7 +36,7 @@ final class Seattle_AresMan extends SR_TalkingNPC
 					return;
 				} else {
 					return $this->rply('yes');
-// 					$msg = "Yes, have a good day sir.";
+					// 					$msg = "Yes, have a good day sir.";
 				}
 				break;
 
@@ -45,16 +45,16 @@ final class Seattle_AresMan extends SR_TalkingNPC
 					$player->unsetTemp($bm);
 				}
 				return $this->rply('no');
-// 				$msg = "If life gives you lemons... You might be interested in a few fireweapons.";
+				// 				$msg = "If life gives you lemons... You might be interested in a few fireweapons.";
 				break;
 
 			case 'malois':
 				return $this->rply('malois');
-// 				$msg = 'Never heard of that.'; break;
+				// 				$msg = 'Never heard of that.'; break;
 
 			default:
 				return $this->rply('default');
-// 				$msg = "Good day sir. How can I help you?"; break;
+				// 				$msg = "Good day sir. How can I help you?"; break;
 		}
 		return $this->reply($msg);
 	}
@@ -64,24 +64,24 @@ final class Seattle_AresMan extends SR_TalkingNPC
 		if ($player->hasConst("SEATTLE_BM", 1))
 		{
 			return $player->message($this->langNPC('already'));
-// 			$player->message("You already have permission to enter the blackmarket in Seattle.");
-// 			return ;
+			// 			$player->message("You already have permission to enter the blackmarket in Seattle.");
+			// 			return ;
 		}
 
 		$nuyen = $player->getNuyen();
 		if ($nuyen < $this->price)
 		{
 			return $player->message($this->langNPC('poor', array($this->price, $nuyen)));
-// 			$player->message("The salesman is shaking his head...\"No!\", he says, \"I want $this->price, not $nuyen\".");
-// 			return;
+			// 			$player->message("The salesman is shaking his head...\"No!\", he says, \"I want $this->price, not $nuyen\".");
+			// 			return;
 		}
 
 		$player->giveNuyen(-$this->price);
 		$player->message($this->langNPC('give', array($this->price)));
-// 		$player->message("You give $this->price Nuyen to the salesman...");
+		// 		$player->message("You give $this->price Nuyen to the salesman...");
 		$player->setConst("SEATTLE_BM", 1);
 		return $this->rply('purchase');
-// 		$this->reply('Ok, here is your permission to enter the blackmarket. And you don\'t know me!');
+		// 		$this->reply('Ok, here is your permission to enter the blackmarket. And you don\'t know me!');
 	}
 }
 ?>

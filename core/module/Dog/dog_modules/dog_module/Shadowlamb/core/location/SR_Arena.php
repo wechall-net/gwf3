@@ -59,7 +59,7 @@ abstract class SR_Arena extends SR_Store
 			return false;
 		}
 		$player->msg('5141', array($text));
-// 		$player->message(sprintf('You are guided into the arena and see your enemy: %s', $text));
+		// 		$player->message(sprintf('You are guided into the arena and see your enemy: %s', $text));
 
 		$e = $ep->getLeader();
 		$e->setArenaKey($this->getArenaKey($player), $bit);

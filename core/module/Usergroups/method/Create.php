@@ -8,17 +8,17 @@ final class Usergroups_Create extends GWF_Method
 	{
 		$user = GWF_Session::getUser();
 
-//		if (false !== ($group = $this->module->getGroup($user))) {
-//			return GWF_Website::redirect($this->module->hrefEdit());
-//		}
+		//		if (false !== ($group = $this->module->getGroup($user))) {
+		//			return GWF_Website::redirect($this->module->hrefEdit());
+		//		}
 
 		if (!$this->module->canCreateGroup($user)) {
 			return $this->module->error('err_perm');
 		}
 
-//		if ($this->module->hasGroup($user)) {
-//			return $this->module->error('err_group_exists');
-//		}
+		//		if ($this->module->hasGroup($user)) {
+		//			return $this->module->error('err_group_exists');
+		//		}
 
 		if (false !== Common::getPost('create')) {
 			return $this->onCreate() . $this->module->requestMethodB('ShowGroups');
@@ -97,7 +97,7 @@ final class Usergroups_Create extends GWF_Method
 		$name = $group->getName();
 
 		$pid = $this->module->getForumBoard()->getID();
-//		$pid = Common::clamp($this->module->cfgBID(), 1);
+		//		$pid = Common::clamp($this->module->cfgBID(), 1);
 
 		if (false === GWF_ForumBoard::getByID($pid)) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));

@@ -73,20 +73,20 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 	######################
 	### GDO_Searchable ###
 	######################
-//	public function getSearchableFields(GWF_User $user)
-//	{
-//		return array('link_descr', 'link_descr2', 'link_href', 'link_date', 'user_name', 'vs_avg');
-//	}
-//
-//	public function getSearchableFormData(GWF_User $user)
-//	{
-//		return array();
-//	}
-//
-//	public function getSearchableActions(GWF_User $user)
-//	{
-//		return array('search_adv');
-//	}
+	//	public function getSearchableFields(GWF_User $user)
+	//	{
+	//		return array('link_descr', 'link_descr2', 'link_href', 'link_date', 'user_name', 'vs_avg');
+	//	}
+	//
+	//	public function getSearchableFormData(GWF_User $user)
+	//	{
+	//		return array();
+	//	}
+	//
+	//	public function getSearchableActions(GWF_User $user)
+	//	{
+	//		return array('search_adv');
+	//	}
 
 	##################
 	### Convinient ###
@@ -294,7 +294,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		}
 		$ltm = GWF_TABLE_PREFIX . 'links_tagmap';
 		$tid = $tag->getID();
-//		echo "(SELECT 1 FROM $ltm WHERE ltm_lid=link_id AND ltm_tid=$tid)";
+		//		echo "(SELECT 1 FROM $ltm WHERE ltm_lid=link_id AND ltm_tid=$tid)";
 		return "SELECT 1 FROM $ltm WHERE ltm_lid=link_id AND ltm_ltid=$tid";
 	}
 
@@ -545,7 +545,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		foreach ($tags as $tag)
 		{
 			if (false === GWF_LinksTag::removeTag($this, $tag)) {
-//				return false;
+				//				return false;
 			}
 		}
 
@@ -629,7 +629,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		$middle = $votes->getMiddle();
 		$votecount = $votes->getCount();
 
-//		$sum = $votes->getSum();
+		//		$sum = $votes->getSum();
 		$clicks = $this->getVar('link_clicks');
 		$favcount = $this->getVar('link_favcount');
 		$popularity = 0;#round($avg * $clicks + $votecount + $* $avg + $favcount * $max * 2);

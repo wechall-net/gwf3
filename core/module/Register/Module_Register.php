@@ -46,7 +46,7 @@ final class Module_Register extends GWF_Module
 	public function getActivationThreshold() { return $this->getModuleVar('ua_threshold', 86400); }
 	public function cfgHrefTos() { return $this->getModuleVar('reg_toslink', GWF_WEB_ROOT . 'tos'); }
 	public function cfgDetectCountry() { return $this->getModuleVarBool('reg_detect_country', '1'); }
-//	public function cfgModerated() { return $this->getModuleVarBool('signup_moderation', '0'); }
+	//	public function cfgModerated() { return $this->getModuleVarBool('signup_moderation', '0'); }
 
 	public function hasIPActivatedRecently()
 	{

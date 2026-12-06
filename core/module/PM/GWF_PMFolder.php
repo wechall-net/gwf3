@@ -50,7 +50,7 @@ final class GWF_PMFolder extends GDO
 		return array_merge(
 			GWF_PMFolder::getDefaultFolders(),
 			GDO::table('GWF_PMFolder')->selectObjects('*', 'pmf_uid=' . intval($userid), $orderby)
-//			GDO::table('GWF_PMFolder')->select('pmf_uid='.intval($userid), $orderby)
+			//			GDO::table('GWF_PMFolder')->select('pmf_uid='.intval($userid), $orderby)
 		);
 	}
 

@@ -6,7 +6,7 @@ final class Item_Booze extends SR_Drink
 	public function getLitres() { return 700; }
 	public function getItemPrice() { return 39; }
 	public function getItemDescription() { return 'A cheap bottle of booze. Alc:40%.'; }
-//	public function isItemSellable() { return false; }
+	//	public function isItemSellable() { return false; }
 	public function onConsume(SR_Player $player)
 	{
 		$m = array('alc'=>0.1);

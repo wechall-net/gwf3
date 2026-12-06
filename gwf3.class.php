@@ -57,10 +57,10 @@ class GWF3
 		}
 
 		# Windows patch
-//		if (GWF_ServerInfo::isWindows())
-//		{
-// 			$basepath = str_replace('\\', '/', $basepath);
-//		}
+		//		if (GWF_ServerInfo::isWindows())
+		//		{
+		// 			$basepath = str_replace('\\', '/', $basepath);
+		//		}
 
 		# Important definements...
 		$basepath = $basepath === NULL ? GWF_PATH . 'www' : $basepath;
@@ -105,7 +105,7 @@ class GWF3
 		{
 			$this->init();
 		}
-// 		return $this;
+		// 		return $this;
 	}
 
 	/**
@@ -134,7 +134,7 @@ class GWF3
 			$this->setConfig('no_session', true);
 		}
 
-// 		$db = gdo_db();
+		// 		$db = gdo_db();
 
 		if (false === $config['no_session'])
 		{
@@ -229,11 +229,11 @@ class GWF3
 		# Require the util/Common.php
 		require_once 'core/inc/util/Common.php';
 
-//		$path = dirname(__FILE__).'/';
-//		if (true === GWF_ServerInfo::isWindows()) // replace by original code!?
-//		{
-//			$path = str_replace('\\', '/', $path); # Windows patch
-//		}
+		//		$path = dirname(__FILE__).'/';
+		//		if (true === GWF_ServerInfo::isWindows()) // replace by original code!?
+		//		{
+		//			$path = str_replace('\\', '/', $path); # Windows patch
+		//		}
 
 		# Default defines
 		define('GWF_PATH', __DIR__ . '/');
@@ -321,7 +321,7 @@ class GWF3
 				{
 					# FIXME: WTF? and why not logDie ?
 					die(sprintf('You are banned until %s+UGZ.', date('Y-m-d H:i:s', $ban[0])));
-// 					return true;
+					// 					return true;
 				}
 			}
 		}

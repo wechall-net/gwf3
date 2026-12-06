@@ -52,6 +52,6 @@ final class GWF_PB_Rewrites
 	 */
 	public static function matchURLs()
 	{
-//		return preg_match_all('RewriteRule \^(a-z)/.*?$'); #TODO
+		//		return preg_match_all('RewriteRule \^(a-z)/.*?$'); #TODO
 	}
 }

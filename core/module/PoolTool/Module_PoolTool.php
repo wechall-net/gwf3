@@ -21,7 +21,7 @@ final class Module_PoolTool extends GWF_Module
 		require_once 'PT_Menu.php';
 		self::$instance = $this;
 		$this->onLoadLanguage();
-//		GWF_Website::setPageTitlePre('PoolTool');
+		//		GWF_Website::setPageTitlePre('PoolTool');
 		GWF_Website::setMetaTags($this->lang('mt_about'));
 		GWF_Website::setMetaDescr($this->lang('md_about'));
 	}

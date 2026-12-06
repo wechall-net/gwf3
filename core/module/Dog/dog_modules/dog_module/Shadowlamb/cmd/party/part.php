@@ -12,18 +12,18 @@ final class Shadowcmd_part extends Shadowcmd
 		if ($p->getMemberCount() === 1)
 		{
 			$player->msg('1093');
-// 			$bot->reply('You are not in a party.');
+			// 			$bot->reply('You are not in a party.');
 			return false;
 		}
 		$p->ntice('5135', array($player->getName()));
-// 		$p->notice(sprintf('%s has left the party.', $player->getName()));
+		// 		$p->notice(sprintf('%s has left the party.', $player->getName()));
 		$p->kickUser($player, true);
 		$np = SR_Party::createParty();
 		$np->addUser($player, true);
 		$np->cloneAction($p);
 		$np->clonePreviousAction($p);
 
-//		if ($np->isMoving())
+		//		if ($np->isMoving())
 		if (!$np->isIdle())
 		{
 			Shadowcmd_stop::execute($player, $args);

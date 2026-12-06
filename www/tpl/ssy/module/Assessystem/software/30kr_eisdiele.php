@@ -19,7 +19,7 @@ $html =
 	{
 		echo sprintf('<a href="#">%s</a>', $txt);
 	}
-	?>
+?>
 	</span>
 	<span class="ssy_st_out3_t ssy800h"><?php echo GWF_String::toUpper($tLang->lang('soft_5_title_2')); ?></span>
 	<span class="ssy800v ssy_st_out2">

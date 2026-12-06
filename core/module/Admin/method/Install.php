@@ -144,11 +144,11 @@ final class Admin_Install extends GWF_Method
 			return $errors . $this->module->error('err_install') . $this->module->requestMethodB('Modules');
 		}
 
-//		if (false === ($install->saveOption(GWF_Module::ENABLED, true))) {
-//			return
-//				GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).
-//				$this->module->message('err_install').$this->module->requestMethodB('Modules');
-//		}
+		//		if (false === ($install->saveOption(GWF_Module::ENABLED, true))) {
+		//			return
+		//				GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).
+		//				$this->module->message('err_install').$this->module->requestMethodB('Modules');
+		//		}
 
 		GWF_ModuleLoader::installHTAccess($modules);
 

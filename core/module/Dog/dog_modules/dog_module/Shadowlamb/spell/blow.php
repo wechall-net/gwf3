@@ -9,7 +9,7 @@ final class Spell_blow extends SR_OffensiveSpell
 	public function getManaCost(SR_Player $player, $level)
 	{
 		return 4 + $level;
-//		return 4 + $this->getLevel($player);
+		//		return 4 + $this->getLevel($player);
 	}
 
 	public function cast(SR_Player $player, SR_Player $target, $level, $hits, SR_Player $potion_player)
@@ -32,8 +32,8 @@ final class Spell_blow extends SR_OffensiveSpell
 		$ep->movePlayer($target, false, $metres);
 
 		$this->announceADV($player, $target, $level, '10020', $metres, $target->getY());
-// 		$append = sprintf('%s got blown away %s metres and is now on position %s.', $target->getName(), $metres, $target->getY());
-// 		$this->announceADV($player, $target, $level, $append);
+		// 		$append = sprintf('%s got blown away %s metres and is now on position %s.', $target->getName(), $metres, $target->getY());
+		// 		$this->announceADV($player, $target, $level, $append);
 		return true;
 	}
 }

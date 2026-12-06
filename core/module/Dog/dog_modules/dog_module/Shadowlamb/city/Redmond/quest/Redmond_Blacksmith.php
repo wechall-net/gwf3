@@ -14,7 +14,7 @@ final class Quest_Redmond_Blacksmith extends SR_Quest
 		} else
 		{
 			return $npc->rply('aww2');
-// 			$npc->reply('Oh I already see you don`t have the SmithHammer for me... I hope you can get it soon.');
+			// 			$npc->reply('Oh I already see you don`t have the SmithHammer for me... I hope you can get it soon.');
 		}
 	}
 
@@ -22,9 +22,9 @@ final class Quest_Redmond_Blacksmith extends SR_Quest
 	{
 		$this->msg('solve1');
 		$this->msg('solve2', array($this->getRewardNuyen()));
-// 		$player->message('The dwarf cheers: "Thank you very much. Now I can get back to work!"');
-// 		$player->message('"Take this as a special reward", the dwarf says. (He hands you 200 nuyen)');
-// 		$player->giveNuyen(200);
+		// 		$player->message('The dwarf cheers: "Thank you very much. Now I can get back to work!"');
+		// 		$player->message('"Take this as a special reward", the dwarf says. (He hands you 200 nuyen)');
+		// 		$player->giveNuyen(200);
 	}
 }
 ?>

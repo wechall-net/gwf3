@@ -196,7 +196,7 @@ final class GWF_IP6
 			case self::HASH_32_2:
 			case self::HASH_32_3:
 			case self::BIN_128:
-//				return GDO::CHAR|GDO::ASCII|GDO::CASE_S|$gdo_flags;
+				//				return GDO::CHAR|GDO::ASCII|GDO::CASE_S|$gdo_flags;
 				return GDO::CHAR|GDO::BINARY|$gdo_flags;
 
 			case self::HEX_128:
@@ -266,22 +266,22 @@ final class GWF_IP6
 	######################
 	### Useragent Hash ###
 	######################
-//	public static function getUserAgentHash($padding='', $with_ip=true, $hashlen=self::UA_HASH_LEN)
-//	{
-//		if ($with_ip === true) {
-//			$ip_part_len = self::isV6(self::remoteAddress()) ? 8 : 4;
-//			$ip_part = substr(self::getIP(self::HEX_32_128), 0, $ip_part_len);
-//		} else {
-//			$ip_part_len = 0;
-//			$ip_part = '';
-//		}
-//
-//		# Field too small!
-//		if (0 >= ($ua_part_len = $hashlen - $ip_part_len - strlen($padding))) {
-//			return false;
-//		}
-//		return $padding.$ip_part.substr(md5(self::getUserAgent()), 0, $ua_part_len);
-//	}
+	//	public static function getUserAgentHash($padding='', $with_ip=true, $hashlen=self::UA_HASH_LEN)
+	//	{
+	//		if ($with_ip === true) {
+	//			$ip_part_len = self::isV6(self::remoteAddress()) ? 8 : 4;
+	//			$ip_part = substr(self::getIP(self::HEX_32_128), 0, $ip_part_len);
+	//		} else {
+	//			$ip_part_len = 0;
+	//			$ip_part = '';
+	//		}
+	//
+	//		# Field too small!
+	//		if (0 >= ($ua_part_len = $hashlen - $ip_part_len - strlen($padding))) {
+	//			return false;
+	//		}
+	//		return $padding.$ip_part.substr(md5(self::getUserAgent()), 0, $ua_part_len);
+	//	}
 
 	###############
 	### General ###
@@ -343,8 +343,8 @@ final class GWF_IP6
 	public static function ip6ToInt32($ip)
 	{
 		return chr(127) . substr(hash('md5', $ip, true), 1, 3);
-//		$hash = mhash(MHASH_MD5, $ip);
-//		return chr(127).substr($hash, 1, 3);
+		//		$hash = mhash(MHASH_MD5, $ip);
+		//		return chr(127).substr($hash, 1, 3);
 	}
 
 	public static function ip4ToInt32Hash($ip)

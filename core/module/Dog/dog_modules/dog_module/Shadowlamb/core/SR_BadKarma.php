@@ -26,16 +26,16 @@ final class SR_BadKarma
 			# Fighting others is 0.1
 			$add += 0.1;
 
-//			$bounty = $e->getBase('sr4pl_bounty');
+			//			$bounty = $e->getBase('sr4pl_bounty');
 
-// 			$l2 = $e->get('level');
-// 			$diff = $l1 - $l2;
-// 			if ($diff < 0)
-// 			{
-// 				continue; # May attack higher player? Hmm..
-// 			}
+			// 			$l2 = $e->get('level');
+			// 			$diff = $l1 - $l2;
+			// 			if ($diff < 0)
+			// 			{
+			// 				continue; # May attack higher player? Hmm..
+			// 			}
 
-// 			$add += round($diff / 10, 2);
+			// 			$add += round($diff / 10, 2);
 		}
 
 		# And add it!
@@ -95,7 +95,7 @@ final class SR_BadKarma
 
 		# Announce
 		$player->msg('5036', array($add));
-// 		$player->message(sprintf('Your character has been punished with %s bad_karma.', $abk+$fraction));
+		// 		$player->message(sprintf('Your character has been punished with %s bad_karma.', $abk+$fraction));
 
 		# Save fraction
 		return SR_PlayerVar::setVal($player, '__SLBADKARMA', round($fraction, 2));
@@ -111,7 +111,7 @@ final class SR_BadKarma
 			if ($bk > 0)
 			{
 				$back .= Shadowrun4::lang('info_bk', array($member->getName(), $bk));
-// 				$back .= sprintf(', %s has %d bad_karma', $member->getName(), $bk);
+				// 				$back .= sprintf(', %s has %d bad_karma', $member->getName(), $bk);
 			}
 		}
 

@@ -36,9 +36,9 @@ final class DeathValley_Scorpion extends SR_NPC
 		);
 	}
 
-// 	public function getNPCLoot(SR_Player $player)
-// 	{
-// 		return array();
-// 	}
+	// 	public function getNPCLoot(SR_Player $player)
+	// 	{
+	// 		return array();
+	// 	}
 }
 ?>

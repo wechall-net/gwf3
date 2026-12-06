@@ -205,7 +205,7 @@ final class PM_Send extends GWF_Method
 		} else
 		{
 			return '';
-//			return $this->pm->display('pm_message');
+			//			return $this->pm->display('pm_message');
 		}
 	}
 

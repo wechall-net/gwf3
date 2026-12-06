@@ -30,8 +30,8 @@ function crypto_caesar_2_ciphertext(WC_Challenge $chall)
 
 	$solution = WC_CryptoChall::generateSolution($SOLUTION, true, true);
 	$pt = $chall->lang('plaintext', array($solution));
-//	$pt = strtoupper($pt);
-//	$pt = preg_replace('/[^A-Z]/', '', $pt);
+	//	$pt = strtoupper($pt);
+	//	$pt = preg_replace('/[^A-Z]/', '', $pt);
 	$ct = crypto_caesar_2_encrypt($pt);
 	return WC_CryptoChall::hexdump($ct);
 }

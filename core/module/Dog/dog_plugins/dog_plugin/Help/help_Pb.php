@@ -91,12 +91,12 @@ if ($argc === 0)
 } elseif ($argc === 1)
 {
 	if (false !== ($plug = Dog_Plugin::getPlug($argv[0])))
-// 	if (false !== ($plug = Dog_Plugin::getPlugWithPerms(Dog::getServer(), Dog::getChannel(), Dog::getUser(), $argv[0])))
+	// 	if (false !== ($plug = Dog_Plugin::getPlugWithPerms(Dog::getServer(), Dog::getChannel(), Dog::getUser(), $argv[0])))
 	{
 		$scopetxt = dogplug_scopetxt($plugin, $plug->getPriv(), $plug->getScope());
 		$plugin->reply($plug->getHelp() . $scopetxt);
 	} elseif (false !== ($mod = Dog_Module::getByTrigger($argv[0])))
-// 	elseif (false !== ($mod = Dog_Module::getModuleWithPermsByTrigger(Dog::getServer(), Dog::getChannel(), Dog::getUser(), $argv[0])))
+	// 	elseif (false !== ($mod = Dog_Module::getModuleWithPermsByTrigger(Dog::getServer(), Dog::getChannel(), Dog::getUser(), $argv[0])))
 	{
 		$scopetxt = dogplug_scopetxt($plugin, $mod->getPriv($argv[0]), $mod->getScope($argv[0]));
 		$plugin->reply($mod->getHelp($argv[0]) . $scopetxt);

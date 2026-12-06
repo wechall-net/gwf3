@@ -58,7 +58,7 @@ final class InstallLanguages
 		foreach ($data as $iso)
 		{
 			if (false === ($lang = GWF_Language::getByISO($iso))) {
-//				var_dump($iso);
+				//				var_dump($iso);
 				GWF_HTML::err('ERR_UNKNOWN_LANGUAGE', array( $iso), true, true);
 				continue;
 			}

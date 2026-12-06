@@ -100,26 +100,26 @@ function bacon2_encode(WC_Challenge $chall, $hidden)
 	}
 
 	### 010101
-//	$j = 0;
-//	while ($pos < $mlen)
-//	{
-//		$curr = $message{$pos};
-//		if ($curr >= 'a' && $curr <= 'z')
-//		{
-//			if ($j === 0) {
-//				$back .= $curr;
-//				$j = 1;
-//			} else {
-//				$back .= strtoupper($curr);
-//				$j = 0;
-//			}
-//		}
-//		else {
-//			$back .= $curr;
-//		}
-//
-//		$pos++;
-//	}
+	//	$j = 0;
+	//	while ($pos < $mlen)
+	//	{
+	//		$curr = $message{$pos};
+	//		if ($curr >= 'a' && $curr <= 'z')
+	//		{
+	//			if ($j === 0) {
+	//				$back .= $curr;
+	//				$j = 1;
+	//			} else {
+	//				$back .= strtoupper($curr);
+	//				$j = 0;
+	//			}
+	//		}
+	//		else {
+	//			$back .= $curr;
+	//		}
+	//
+	//		$pos++;
+	//	}
 
 	$back .= substr($message, $pos);
 

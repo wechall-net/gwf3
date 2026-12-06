@@ -21,7 +21,7 @@ final class GWF_Fancy extends GWF_Method
 			# TODO: can we check if AllowOverride is on? <-- THIS!
 			# TODO: This check does not seem to work on WC5 server.
 			##### ?! (ONLY APACHE ANYWAY) ?! #####
-// 			if (!GWF_ServerInfo::isApache()) return '';
+			// 			if (!GWF_ServerInfo::isApache()) return '';
 
 			# The Fancy htaccess
 			$ret .= '# Fancy Index' . PHP_EOL;

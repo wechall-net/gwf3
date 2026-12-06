@@ -52,7 +52,7 @@ final class WeChall_Sidebar extends GWF_Method
 	private function rightPanelSites()
 	{
 		$sites = WC_Site::getActiveSites();
-//		$sites = GDO::table('WC_Site')->select("site_status='up' OR site_status='down'");
+		//		$sites = GDO::table('WC_Site')->select("site_status='up' OR site_status='down'");
 		if (count($sites) === 0) {
 			return '';
 		}
@@ -111,7 +111,7 @@ final class WeChall_Sidebar extends GWF_Method
 		if (false === ($result = $db->queryRead($query))) {
 			return '';
 		}
-#		$users = GDO::table('WC_UserHistory')->selectColumn('user_name', '', 'userhist_date DESC');
+		#		$users = GDO::table('WC_UserHistory')->selectColumn('user_name', '', 'userhist_date DESC');
 		$back = sprintf('<div>%s</div>', $this->module->lang('rp_last_active', array($amount))) . PHP_EOL;
 
 		$back .= '<ol>';
@@ -139,17 +139,17 @@ final class WeChall_Sidebar extends GWF_Method
 		if (false === ($result = $db->queryRead($query))) {
 			return '';
 		}
-#		$users = GDO::table('WC_UserHistory')->selectColumn('user_name', '', 'userhist_date DESC');
+		#		$users = GDO::table('WC_UserHistory')->selectColumn('user_name', '', 'userhist_date DESC');
 		$back = sprintf('<div>%s</div>', $this->module->lang('rp_last_active', array($amount))) . PHP_EOL;
 
 		$back .= '<ol>';
 
-//		$txtts = $this->module->lang('th_totalscore');
+		//		$txtts = $this->module->lang('th_totalscore');
 
 		while (false !== ($row = $db->fetchRow($result)))
 		{
 			$href = GWF_WEB_ROOT . 'profile/' . urlencode($row[1]);
-//			$title = sprintf('%s: %s; %s', $txtts, $row[2], GWF_HTML::display($row[3]));
+			//			$title = sprintf('%s: %s; %s', $txtts, $row[2], GWF_HTML::display($row[3]));
 			$title = $this->module->lang('li_last_active', array(GWF_HTML::display($row[1]), round($row[3]*100, 2)), GWF_HTML::display($row[4]));
 			$back .= sprintf('<li><a href="%s" title="%s">%s</a></li>', $href, $title, GWF_HTML::display($row[1]));
 		}

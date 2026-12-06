@@ -8,7 +8,7 @@ final class Seattle_Caesum extends SR_TalkingNPC
 		{
 			default:
 				return $this->rply('default');
-// 				$this->reply('Hello. My name is Caesum and I lead the school of cryptography and applied math.');
+				// 				$this->reply('Hello. My name is Caesum and I lead the school of cryptography and applied math.');
 		}
 	}
 }

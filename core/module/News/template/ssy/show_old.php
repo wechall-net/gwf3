@@ -31,7 +31,7 @@ foreach ($tVars['titles'] as $id => $d)
 			if (count($tVars['news']) === 0) {
 				$tVars['news'] = array(GWF_NEWS::getFakeNews($tLang->lang('title_no_news'), $tLang->lang('msg_no_news')));
 			}
-			?>
+?>
 			<?php foreach ($tVars['news'] as $news) { $t = $news->getTranslation(); ?>
 				<a class="gwf_newsbox_item" href="#newsid_<?php echo $news->getID(); ?>"></a>
 				<span class="gwf_newsbox_item">

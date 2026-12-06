@@ -185,7 +185,7 @@ final class GWF_Log
 				throw $e;
 				# TODO: the logfile content could be important, it could be send by email
 				# The TODO thing: optimize GWF_Exception
-//				$e->_throw( 'flushing logfile failed: content:' . $msg );
+				//				$e->_throw( 'flushing logfile failed: content:' . $msg );
 			}
 		}
 	}

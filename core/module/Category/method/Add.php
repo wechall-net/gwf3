@@ -10,7 +10,7 @@ final class Category_Add extends GWF_Method
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^category/add/?$ index.php?mo=Category&me=Add' . PHP_EOL;
-//		return $this->getHTAccessMethod();
+		//		return $this->getHTAccessMethod();
 	}
 
 	public function getPageMenuLinks()

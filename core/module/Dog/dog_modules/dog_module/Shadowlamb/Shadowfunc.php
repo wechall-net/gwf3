@@ -213,10 +213,10 @@ final class Shadowfunc
 				||
 				(($shortcuts) && (strpos($name, $arg)!==false)) # Pattern match (izmo)
 			) {
-			if (strpos($name, $n) !== false)
-			{
-				$candidates[] = $target;
-			} }
+				if (strpos($name, $n) !== false)
+				{
+					$candidates[] = $target;
+				} }
 		}
 
 		switch (count($candidates))
@@ -275,7 +275,7 @@ final class Shadowfunc
 		$min *= $p;
 		$max *= $p;
 		$back = round(rand((int)$min, (int)$max) / $p, $precision);
-// 		echo "diceFloat($min, $max) = $back\n";
+		// 		echo "diceFloat($min, $max) = $back\n";
 		return $back;
 	}
 
@@ -316,11 +316,11 @@ final class Shadowfunc
 		{
 			if ($target->isHuman()) # Human attacks Human
 			{
-// 				$oops = rand(80, 250) / 10;
+				// 				$oops = rand(80, 250) / 10;
 				$oops = self::diceFloat(6.0, 9.0, 1);
 			} else # Human Attacks NPC
 			{
-// 				$oops = rand(80, 190) / 10;
+				// 				$oops = rand(80, 190) / 10;
 				$oops = $player->getBase('level') * 0.1;
 				$oops = self::diceFloat(6.0+$oops, 9.0+$oops, 1);
 			}
@@ -328,22 +328,22 @@ final class Shadowfunc
 		{
 			if ($target->isHuman()) # NPC attacks Human
 			{
-// 				$rand = rand(12, 20) / 10;
-// 				$oops = $rand + $ep->getMemberCount()*0.3; # + $ep->getMax('level', true)*0.01;
+				// 				$rand = rand(12, 20) / 10;
+				// 				$oops = $rand + $ep->getMemberCount()*0.3; # + $ep->getMax('level', true)*0.01;
 				$oops = 0.2 + $target->getBase('level') * 0.05;
 				$oops *= Common::pow(1.28, $ep->getMemberCount());
 			} else # NPC attacks NPC
 			{
-// 				$oops = rand(80, 250) / 10;
+				// 				$oops = rand(80, 250) / 10;
 				$oops = self::diceFloat(0.8, 2.5, 1);
 			}
 		}
-// 		$chances = (($atk*10 + $mindmg*5) / ($def*5 + $arm*2)) * $oops * 0.65;
+		// 		$chances = (($atk*10 + $mindmg*5) / ($def*5 + $arm*2)) * $oops * 0.65;
 		$chances = (($atk*20 + $mindmg*50) / ($def*5 + $arm*2)) * $oops * 0.70;
 
-// 		echo "OOOOOOOPS: $oops\n";
+		// 		echo "OOOOOOOPS: $oops\n";
 
-// 		return Shadowfunc::dicePool(round($chances), round($def)+1, round(sqrt($def)));
+		// 		return Shadowfunc::dicePool(round($chances), round($def)+1, round(sqrt($def)));
 		return Shadowfunc::dicePoolB($chances, $def);
 	}
 
@@ -352,7 +352,7 @@ final class Shadowfunc
 	#################
 	public static function unshortcut($string, $array)
 	{
-// 		$string = strtolower($string);
+		// 		$string = strtolower($string);
 		if ($array === false)
 		{
 			return $string;
@@ -362,7 +362,7 @@ final class Shadowfunc
 
 	public static function shortcut($string, array $array)
 	{
-// 		$string = strtolower($string);
+		// 		$string = strtolower($string);
 		if ($array === false)
 		{
 			return false;
@@ -372,7 +372,7 @@ final class Shadowfunc
 			return $string;
 		}
 		return $key;
-// 		return strtolower($key);
+		// 		return strtolower($key);
 	}
 
 	##############
@@ -421,33 +421,33 @@ final class Shadowfunc
 		return Shadowrun4::lang($key, $args);
 
 		# Status message
-// 		if ($player->getBase('magic') >= 0)
-// 		{
-// 			return Shadowrun4::lang('5014', array(
-// 				$player->getGender(), $player->getRace(), $player->getBase('level'), $player->get('level'),
-// 				$player->getHP(), $player->getMaxHP(),
-// 				$player->getMP(), $player->getMaxMP(),
-// 				$player->get('attack'), $player->get('defense'),
-// 				$player->get('min_dmg'), $player->get('max_dmg'),
-// 				$player->get('marm'), $player->get('farm'),
-// 				round($player->getBase('xp'), 2), $player->getBase('karma'),
-// 				round($player->getNuyen(), 2),
-// 				$player->displayWeight(), $player->displayMaxWeight(),
-// 			));
-// 		}
-// 		else
-// 		{
-// 			return Shadowrun4::lang('5015', array(
-// 				$player->getGender(), $player->getRace(), $player->getBase('level'), $player->get('level'),
-// 				$player->getHP(), $player->getMaxHP(),
-// 				$player->get('attack'), $player->get('defense'),
-// 				$player->get('min_dmg'), $player->get('max_dmg'),
-// 				$player->get('marm'), $player->get('farm'),
-// 				round($player->getBase('xp'), 2), $player->getBase('karma'),
-// 				round($player->getNuyen(), 2),
-// 				$player->displayWeight(), $player->displayMaxWeight(),
-// 			));
-// 		}
+		// 		if ($player->getBase('magic') >= 0)
+		// 		{
+		// 			return Shadowrun4::lang('5014', array(
+		// 				$player->getGender(), $player->getRace(), $player->getBase('level'), $player->get('level'),
+		// 				$player->getHP(), $player->getMaxHP(),
+		// 				$player->getMP(), $player->getMaxMP(),
+		// 				$player->get('attack'), $player->get('defense'),
+		// 				$player->get('min_dmg'), $player->get('max_dmg'),
+		// 				$player->get('marm'), $player->get('farm'),
+		// 				round($player->getBase('xp'), 2), $player->getBase('karma'),
+		// 				round($player->getNuyen(), 2),
+		// 				$player->displayWeight(), $player->displayMaxWeight(),
+		// 			));
+		// 		}
+		// 		else
+		// 		{
+		// 			return Shadowrun4::lang('5015', array(
+		// 				$player->getGender(), $player->getRace(), $player->getBase('level'), $player->get('level'),
+		// 				$player->getHP(), $player->getMaxHP(),
+		// 				$player->get('attack'), $player->get('defense'),
+		// 				$player->get('min_dmg'), $player->get('max_dmg'),
+		// 				$player->get('marm'), $player->get('farm'),
+		// 				round($player->getBase('xp'), 2), $player->getBase('karma'),
+		// 				round($player->getNuyen(), 2),
+		// 				$player->displayWeight(), $player->displayMaxWeight(),
+		// 			));
+		// 		}
 	}
 
 	public static function getKnownPlaces(SR_Player $player, $cityname)
@@ -494,7 +494,7 @@ final class Shadowfunc
 		foreach (explode(',', trim($player->getVar('sr4pl_known_words'), ',')) as $w)
 		{
 			$back .= sprintf($format, $i++, $w);
-// 			$back .= sprintf(", \x02%s\x02-%s", $i++, $w);
+			// 			$back .= sprintf(", \x02%s\x02-%s", $i++, $w);
 		}
 		return $back === '' ? $player->lang('none') : substr($back, 2);
 	}
@@ -511,14 +511,14 @@ final class Shadowfunc
 		if ($mc === 1)
 		{
 			return $player->lang('5016', array($action));
-// 			return sprintf('You are %s', $action);
+			// 			return sprintf('You are %s', $action);
 		} elseif ($player->isLeader())
 		{
 			return $player->lang('5017', array($mc, $party->displayMembers($with_distance), $action));
-// 			return sprintf('You are leading %d members (%s) and you are %s', $mc, $party->displayMembers($with_distance), $action);
+			// 			return sprintf('You are leading %d members (%s) and you are %s', $mc, $party->displayMembers($with_distance), $action);
 		} else {
 			return $player->lang('5018', array($mc, $party->displayMembers($with_distance), $action));
-// 			return sprintf('Your party (%s) is %s', $party->displayMembers($with_distance), $action);
+			// 			return sprintf('Your party (%s) is %s', $party->displayMembers($with_distance), $action);
 		}
 	}
 
@@ -551,15 +551,15 @@ final class Shadowfunc
 
 	public static function getEquipment(SR_Player $player, $langkey='5048')
 	{
-// 		$b = chr(2);
+		// 		$b = chr(2);
 		$back = '';
 		$format = $player->lang('fmt_equip');
 		foreach ($player->getAllEquipment(true) as $key => $item)
 		{
 			$item instanceof SR_Equipment;
 			$back .= sprintf($format, self::translateVariable($player, $key), $item->displayFullName($player), self::shortcutEquipment($key));
-// 			$back .= sprintf($format, $key, $item->getItemName(), self::shortcutEquipment($key));
-// 			$back .= sprintf(', %s:%s', "{$b}$key{$b}", $item->getItemName());
+			// 			$back .= sprintf($format, $key, $item->getItemName(), self::shortcutEquipment($key));
+			// 			$back .= sprintf(', %s:%s', "{$b}$key{$b}", $item->getItemName());
 		}
 		$back = ltrim($back, ',; ');
 
@@ -597,7 +597,7 @@ final class Shadowfunc
 
 	public static function getStatsLvlUpArray(SR_Player $player, array $fields, $cost, $max)
 	{
-// 		$b = chr(2);
+		// 		$b = chr(2);
 		$back = '';
 		$karma = $player->getBase('karma');
 		$nl = array();
@@ -623,17 +623,17 @@ final class Shadowfunc
 					$n = ($base + 1) * $cost;
 					if($n <= $karma)
 					{
-// 						$n = $b.$n.'K'.$b;
-// 						$field = $b.$field.$b;
+						// 						$n = $b.$n.'K'.$b;
+						// 						$field = $b.$field.$b;
 						$bold = chr(2);
 						$could = 1;
 					} else
 					{
-// 						$n = $n.'K';
+						// 						$n = $n.'K';
 					}
 				}
 				$back .= sprintf($format, $field, ($base+1), $n, $bold, $k, $could);
-// 				$back .= sprintf(', %s:%s(%s)', $field, ($base+1), $n);
+				// 				$back .= sprintf(', %s:%s(%s)', $field, ($base+1), $n);
 			}
 		}
 		return $back === '' ? Shadowrun4::lang('none') : ltrim($back, ',; ');
@@ -641,7 +641,7 @@ final class Shadowfunc
 
 	public static function getEffects(SR_Player $player)
 	{
-// 		$b = chr(2);
+		// 		$b = chr(2);
 		$e = $player->getEffects();
 		if (count($e) === 0)
 		{
@@ -674,7 +674,7 @@ final class Shadowfunc
 		{
 			list($v, $t) = $data;
 			$back .= sprintf($format, $k, $v, GWF_Time::humanDuration($t-$t2));
-// 			$back .= sprintf(', %s:%s(%s)', $b.$k.$b, $v, GWF_Time::humanDuration($t-$t2));
+			// 			$back .= sprintf(', %s:%s(%s)', $b.$k.$b, $v, GWF_Time::humanDuration($t-$t2));
 		}
 
 		return ltrim($back, ',; ');
@@ -684,15 +684,15 @@ final class Shadowfunc
 	{
 		$format = $player->lang('fmt_spells');
 		$back = '';
-// 		$b = chr(2);
+		// 		$b = chr(2);
 		$i = 1;
 		foreach ($player->getSpellData() as $name => $base)
 		{
 			$mod = $player->get($name);
 			$dmod = $mod > $base ? "($mod)" : '';
 			$back .= sprintf($format, $i++, $name, $base, $dmod, $mod);
-// 			$back .= sprintf(', %s-%s:%s%s', $b.$i.$b, $name, $base, $mod);
-// 			$i++;
+			// 			$back .= sprintf(', %s-%s:%s%s', $b.$i.$b, $name, $base, $mod);
+			// 			$i++;
 		}
 		$back = $back === '' ? Shadowrun4::lang('none') : ltrim($back, ',; ');
 
@@ -704,7 +704,7 @@ final class Shadowfunc
 
 	public static function getItemsSorted(SR_Player $player, array $items, $i=1)
 	{
-// 		$b = chr(2);
+		// 		$b = chr(2);
 		$back = '';
 		$format = $player->lang('fmt_items');
 		foreach ($items as $itemname => $data)
@@ -712,7 +712,7 @@ final class Shadowfunc
 			$count = $data[0];
 			$dcount = $count > 1 ? "($count)" : '';
 			$back .= sprintf($format, ($i++), $itemname, $dcount, $count);
-// 			$back .= sprintf(', %s-%s%s', $b.($i++).$b, $itemname, $dcount);
+			// 			$back .= sprintf(', %s-%s%s', $b.($i++).$b, $itemname, $dcount);
 		}
 		return $back === '' ? Shadowrun4::lang('none') : substr($back, 2);
 	}
@@ -726,7 +726,7 @@ final class Shadowfunc
 		{
 			$item instanceof SR_Item;
 			$back .= sprintf($format, $i++, $item->displayName($spectator));
-// 			$back .= sprintf(', %d-:%s', $i++, $item->getItemName());
+			// 			$back .= sprintf(', %d-:%s', $i++, $item->getItemName());
 		}
 
 		$back = $back === '' ? Shadowrun4::lang('none') : substr($back, 2);
@@ -780,9 +780,9 @@ final class Shadowfunc
 	##############
 	public static function calcBuyPrice($price, SR_Player $player)
 	{
-//		$neg = Common::clamp((int)$player->get('negotiation'), 0, 100);
-//		$f = (200 - $neg) / 200;
-//		return round($price*$f, 2);
+		//		$neg = Common::clamp((int)$player->get('negotiation'), 0, 100);
+		//		$f = (200 - $neg) / 200;
+		//		return round($price*$f, 2);
 		$ch = $player->get('charisma') - 2;
 		$neg = $player->get('negotiation');
 
@@ -796,9 +796,9 @@ final class Shadowfunc
 
 	public static function calcSellPrice($price, SR_Player $player)
 	{
-//		$neg = Common::clamp((int)$player->get('negotiation'), 0, 100);
-//		$f = (100 + ($neg/2)) / 100;
-//		return round($price*$f, 2);
+		//		$neg = Common::clamp((int)$player->get('negotiation'), 0, 100);
+		//		$f = (100 + ($neg/2)) / 100;
+		//		return round($price*$f, 2);
 		$ch = $player->get('charisma');
 		$neg = $player->get('negotiation');
 		$perc = 100 + ($ch * self::SELL_PERCENT_CHARISMA) + ($neg * self::SELL_PERCENT_NEGOTIATION);
@@ -863,7 +863,7 @@ final class Shadowfunc
 			return Shadowrun4::lang('none');
 		}
 		return Shadowrun4::langPlayer($player, 'fmt_asl', array($age, $player->getBase('height'), Shadowfunc::displayWeight($player->getBase('bmi'))));
-// 		return sprintf("{$b}Age{$b}:%d, %dcm %s", $age, $player->getBase('height'), Shadowfunc::displayWeight($player->getBase('bmi')));
+		// 		return sprintf("{$b}Age{$b}:%d, %dcm %s", $age, $player->getBase('height'), Shadowfunc::displayWeight($player->getBase('bmi')));
 	}
 
 	####################
@@ -902,7 +902,7 @@ final class Shadowfunc
 		}
 
 		return $back === '' ? false : Shadowrun4::lang('1006', array(substr($back, 2)));
-// 		return sprintf('You do not meet the requirements: %s.', substr($back, 2));
+		// 		return sprintf('You do not meet the requirements: %s.', substr($back, 2));
 	}
 
 	public static function getRequirements(SR_Player $player, array $requirements)
@@ -920,7 +920,7 @@ final class Shadowfunc
 			$back .= sprintf(', %s%s:%s%s', $b, $k, $v, $b);
 		}
 		return Shadowrun4::lang('fmt_requires', array(substr($back, 2)));
-// 		return sprintf(" {$b}Requires{$b}: %s.", substr($back, 2));
+		// 		return sprintf(" {$b}Requires{$b}: %s.", substr($back, 2));
 	}
 
 	public static function getModifiers(array $modifiers)
@@ -1034,7 +1034,7 @@ final class Shadowfunc
 		}
 
 		# Party level betters chance none.
-// 		$chance_none -= ($player->get('luck') / 200);
+		// 		$chance_none -= ($player->get('luck') / 200);
 		$chance_none -= ($player->getParty()->getPartyLevel() / 200);
 		$chance_none = Common::clamp($chance_none, 1.2);
 
@@ -1075,7 +1075,7 @@ final class Shadowfunc
 		$chance_none = (int)$chance_none;
 		$chance = $total + $chance_none;
 		$rand = rand(1, $chance);
-// 		Dog_Log::debug(sprintf('Shadowfunc::randomData(): Total(%s)+None(%s)=MAX(%s). Dice: %s', $total, $chance_none, $chance, $rand));
+		// 		Dog_Log::debug(sprintf('Shadowfunc::randomData(): Total(%s)+None(%s)=MAX(%s). Dice: %s', $total, $chance_none, $chance, $rand));
 		if ($rand <= $chance_none)
 		{
 			return false;
@@ -1219,8 +1219,8 @@ final class Shadowfunc
 
 		$out = array();
 
-// 		$out = '';
-// 		$out_ep = '';
+		// 		$out = '';
+		// 		$out_ep = '';
 		foreach ($damage as $pid => $dmg)
 		{
 			if ($dmg <= 0) {
@@ -1233,7 +1233,7 @@ final class Shadowfunc
 			if (true === $target->isDead())
 			{
 				$xp = $target->isHuman() ? 0 : $target->getLootXP();
-//				$xp = $target->getLootXP();
+				//				$xp = $target->getLootXP();
 				$nuyen = $target->getLootNuyen();
 				if ($player->isNPC())
 				{
@@ -1241,12 +1241,12 @@ final class Shadowfunc
 				}
 				$target->giveNuyen(-$nuyen);
 
-// 				$app = Shadowrun4::lang('kills', array($target->getName(), $dmg));
+				// 				$app = Shadowrun4::lang('kills', array($target->getName(), $dmg));
 				$out[$target->getID()] = array($target, $dmg, true);
-// 				$out .= $app;
-// 				$out_ep .= $app;
-// 				$out .= sprintf(', kills %s with %s', $target->getName(), $dmg);
-// 				$out_ep .= sprintf(', kills %s with %s', $target->getName(), $dmg);
+				// 				$out .= $app;
+				// 				$out_ep .= $app;
+				// 				$out .= sprintf(', kills %s with %s', $target->getName(), $dmg);
+				// 				$out_ep .= sprintf(', kills %s with %s', $target->getName(), $dmg);
 				$pxp = 0;
 				foreach ($p->getMembers() as $member)
 				{
@@ -1263,26 +1263,26 @@ final class Shadowfunc
 			} else
 			{
 				$out[$target->getID()] = array($target, $dmg, false);
-// 				$out .= Shadowrun4::lang('hits1', array($target->getName(), $dmg));
-// 				$out_ep .= Shadowrun4::lang('hits2', array($target->getName(), $dmg, $target->getHP(), $target->getMaxHP()));
-// 				$out .= sprintf(', hits %s with %s damage', $target->getName(), $dmg);
-// 				$out_ep .= sprintf(', hits %s with %s(%s/%s)HP left', $target->getName(), $dmg, $target->getHP(), $target->getMaxHP());
+				// 				$out .= Shadowrun4::lang('hits1', array($target->getName(), $dmg));
+				// 				$out_ep .= Shadowrun4::lang('hits2', array($target->getName(), $dmg, $target->getHP(), $target->getMaxHP()));
+				// 				$out .= sprintf(', hits %s with %s damage', $target->getName(), $dmg);
+				// 				$out_ep .= sprintf(', hits %s with %s(%s/%s)HP left', $target->getName(), $dmg, $target->getHP(), $target->getMaxHP());
 			}
 		}
 
 		### OUTPUT
 
 		if (count($out) === 0)
-// 		if ($out === '')
+		// 		if ($out === '')
 		{
 			$p->ntice('1057', array($spellname, $player->getName()));
-// 			$p->notice($failmsg);
+			// 			$p->notice($failmsg);
 			return;
 		}
 
 		### FRIEND PARTY
 
-// 		$out = substr($out, 2);
+		// 		$out = substr($out, 2);
 		foreach ($p->getMembers() as $member)
 		{
 			$member instanceof SR_Player;
@@ -1290,12 +1290,12 @@ final class Shadowfunc
 
 			$ny = $loot_ny[$member->getID()];
 			$xp = $loot_xp[$member->getID()];
-// 			$xp = round($xp, 2);
+			// 			$xp = round($xp, 2);
 
 			if ($ny > 0 || $xp > 0)
 			{
 				$loot_out = $member->lang('loot_nyxp', array(Shadowfunc::displayNuyen($ny), $xp));
-// 				$loot_out = sprintf('. You loot %s and %.02f XP', Shadowfunc::displayNuyen($ny), $xp);
+				// 				$loot_out = sprintf('. You loot %s and %.02f XP', Shadowfunc::displayNuyen($ny), $xp);
 				$member->giveNuyen($ny);
 				$member->giveXP($xp);
 			}
@@ -1306,7 +1306,7 @@ final class Shadowfunc
 				list($target, $dmg, $is_kill) = $data;
 				$target instanceof SR_Player;
 				$key = true === $is_kill ? 'kills' : 'hits1';
-// 				$app = Shadowrun4::lang('kills', array($target->getName(), $dmg));
+				// 				$app = Shadowrun4::lang('kills', array($target->getName(), $dmg));
 				$msg .= $member->lang($key, array($target->getName(), $dmg));
 			}
 
@@ -1315,8 +1315,8 @@ final class Shadowfunc
 
 		# ENEMY PARTY
 
-// 		$out_ep = substr($out_ep, 2);
-// 		$ep->message($player, $out_ep.'.');
+		// 		$out_ep = substr($out_ep, 2);
+		// 		$ep->message($player, $out_ep.'.');
 
 		foreach ($ep->getMembers() as $member)
 		{
@@ -1464,8 +1464,8 @@ final class Shadowfunc
 		if ((count($args) > 2) /*|| (count($args) < 1)*/)
 		{
 			return self::arrayGet($text, 'usage', Shadowhelp::getHelp($player, 'view'));
-// 			$bot->reply(self::arrayGet($text, 'usage', Shadowhelp::getHelp($player, 'viewi')));
-// 			return false;
+			// 			$bot->reply(self::arrayGet($text, 'usage', Shadowhelp::getHelp($player, 'viewi')));
+			// 			return false;
 		}
 
 		# Setup pattern and page
@@ -1515,13 +1515,13 @@ final class Shadowfunc
 			if ($pattern !== NULL)
 			{
 				return self::arrayGet($text, 'empty_search', Shadowrun4::lang('1007'));
-// 				$bot->reply(self::arrayGet($text, 'empty_search', Shadowrun4::lang('1007')));
+				// 				$bot->reply(self::arrayGet($text, 'empty_search', Shadowrun4::lang('1007')));
 			} else
 			{
 				return self::arrayGet($text, 'empty', Shadowrun4::lang('1008'));
-// 				$bot->reply(self::arrayGet($text, 'empty', Shadowrun4::lang('1008')));
+				// 				$bot->reply(self::arrayGet($text, 'empty', Shadowrun4::lang('1008')));
 			}
-// 			return true;
+			// 			return true;
 		}
 
 		if (false === ($pageStr = Shadowfunc::getItemPage($player, $items, $start_index, $page, $num_pages, $is_store)))
@@ -1531,13 +1531,13 @@ final class Shadowfunc
 
 		$code = self::arrayGet($text, 'code', '5276');
 		return $player->lang($code, array(sprintf('%s%s', self::arrayGet($text, 'prefix', Shadowrun4::lang('items')), $pageStr)));
-// 		return sprintf('%s, %s', self::arrayGet($text, 'prefix', Shadowrun4::lang('items')), $pageStr);
+		// 		return sprintf('%s, %s', self::arrayGet($text, 'prefix', Shadowrun4::lang('items')), $pageStr);
 	}
 
 	public static function shortcutModifier($modifier)
 	{
 		return Shadowfunc::shortcut($modifier, SR_Player::$ALL);
-// 		return true === isset(SR_Player::$REV_ALL[$modifier]) ? SR_Player::$REV_ALL[$modifier] : $modifier;
+		// 		return true === isset(SR_Player::$REV_ALL[$modifier]) ? SR_Player::$REV_ALL[$modifier] : $modifier;
 	}
 
 	public static function shortcutEquipment($type)

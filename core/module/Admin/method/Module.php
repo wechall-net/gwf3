@@ -78,7 +78,7 @@ final class Admin_Module extends GWF_Method
 			return GWF_HTML::err('ERR_MODULE_MISSING', array(Common::displayGet('module')));
 		}
 
-//		$this->mod->onInclude();
+		//		$this->mod->onInclude();
 		$this->mod->onLoadLanguage();
 
 		return false;

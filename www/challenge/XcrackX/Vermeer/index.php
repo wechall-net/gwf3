@@ -148,7 +148,7 @@ function x169(WC_Challenge $chall)
 	foreach ($matrix as $m)
 	{
 		$out .= mb_substr($embed, $i, 1, 'UTF8');
-//		$out .= substr($embed, $i, 1);
+		//		$out .= substr($embed, $i, 1);
 		$out .= $m;
 		$i++;
 	}

@@ -12,7 +12,7 @@ final class Module_PaymentPaypal extends GWF_PaymentModule
 	public function getClasses() { return array('Paypal_Util'); }
 	public function onRequest() { $this->cfgDefineSettings(); return parent::onRequest(); }
 	public function onLoadLanguage() { return $this->loadLanguage('lang/paypal'); }
-//	public function getDefaultAutoLoad() { return true; }
+	//	public function getDefaultAutoLoad() { return true; }
 
 	public function onInstall($dropTable)
 	{

@@ -8,7 +8,7 @@ final class Tamagochi_Home extends GWF_Method
 
 	public function execute()
 	{
-// 		GWF_Website::addJavascript($this->googleMapsPath());
+		// 		GWF_Website::addJavascript($this->googleMapsPath());
 		return $this->templateHome();
 	}
 

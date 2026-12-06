@@ -24,11 +24,11 @@ foreach ($tVars['boxes'] as $box)
 {
 	$box instanceof WC_Warbox;
 
-// 	var_dump($box);
+	// 	var_dump($box);
 
 	echo GWF_Table::rowStart();
 
-// 	echo GWF_Table::column($pos);
+	// 	echo GWF_Table::column($pos);
 
 	echo GWF_Table::column($box->getID(), 'gwf_num');
 
@@ -42,17 +42,17 @@ foreach ($tVars['boxes'] as $box)
 
 	echo GWF_Table::column($box->getVar('wb_status'));
 
-// 	if ($box->getVar('flagcount') > 0)
+	// 	if ($box->getVar('flagcount') > 0)
 	{
-// 		echo GWF_Table::column(GWF_Button::forward($box->hrefFlags(), 'Enter Solutions'));
+		// 		echo GWF_Table::column(GWF_Button::forward($box->hrefFlags(), 'Enter Solutions'));
 	}
-// 	else
+	// 	else
 	{
 		echo GWF_Table::column();
 	}
 
 	echo GWF_Table::rowEnd();
-// 	$pos++;
+	// 	$pos++;
 }
 
 echo GWF_Table::end();

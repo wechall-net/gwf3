@@ -24,7 +24,7 @@ final class GWF_ForumVisitors extends GDO
 		$tid = $thread->getID();
 
 		# Insert current spectator
-//		GDO::table(__CLASS__);
+		//		GDO::table(__CLASS__);
 		$row = new self(array(
 			'fowa_sess' => substr(GWF_Session::getSessID(), 0, GWF_Session::SESS_ENTROPY),
 			'fowa_time' => time(),

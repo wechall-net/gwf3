@@ -11,7 +11,7 @@ final class News_Show extends GWF_Method
 
 	public function getHTAccess()
 	{
-//		http://giz.org/news/1/news_1/1/BREAKING%20NEWS%20%C3%9C%C3%9C%22%27
+		//		http://giz.org/news/1/news_1/1/BREAKING%20NEWS%20%C3%9C%C3%9C%22%27
 		return
 			# Show news by ID
 			# http://giz.org/news/de/5/News_Presse/2/In_THe_PRESS#newsid_2
@@ -101,7 +101,7 @@ final class News_Show extends GWF_Method
 		GWF_Website::setMetaTags($this->module->lang('mt_news', array( $date)));
 		GWF_Website::setMetaDescr($this->module->lang('md_news', array( $this->page, $this->nPages)));
 
-//		$mod_forum = GWF_Module::getModule('Forum', true);
+		//		$mod_forum = GWF_Module::getModule('Forum', true);
 
 		$tVars = array(
 			'news' => $news,

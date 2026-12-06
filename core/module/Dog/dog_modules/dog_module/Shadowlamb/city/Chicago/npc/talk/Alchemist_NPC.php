@@ -21,7 +21,7 @@ final class Chicago_Alchemist_NPC extends SR_TalkingNPC
 		switch ($word)
 		{
 			case 'seattle': return $this->reply('Renraku is not as hitech as you might think... you cannot bend the universe as you wish.');
-// 			case 'shadowrun':
+				// 			case 'shadowrun':
 			case 'cyberware': return $this->reply("Cyberware is bad for your essence. {$b}Alchemy{$b} safes lifes.");
 			case 'magic': return $this->reply('Magic knowledge is required to perform powerful alchemy.');
 			case 'hire': return $this->reply('You cannot hire me, chummer.');
@@ -32,7 +32,7 @@ final class Chicago_Alchemist_NPC extends SR_TalkingNPC
 			case 'invite': return $this->reply('I have no time for parties.');
 			case 'malois': return $this->reply('Never heard of him.');
 
-			# Chapter IV
+				# Chapter IV
 			case 'scrolls': return $this->onScrolls($player);
 			case 'yes': return $this->onYes($player);
 			case 'no': return $this->onNo($player);

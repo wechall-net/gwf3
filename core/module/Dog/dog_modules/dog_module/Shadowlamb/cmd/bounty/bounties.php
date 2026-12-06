@@ -19,16 +19,16 @@ final class Shadowcmd_bounties extends Shadowcmd
 				$page = (int)$args[0];
 				break;
 
-//			case 2:
-//				$sid = (int)$args[0];
-//				$page = (int)$args[1];
+				//			case 2:
+				//				$sid = (int)$args[0];
+				//				$page = (int)$args[1];
 
 			default:
 				return $bot->reply(Shadowhelp::getHelp($player, 'bounties'));
 		}
 
 		return $player->msg('5087', array(SR_Bounty::displayBounties($player, $page)));
-// 		return $bot->reply(SR_Bounty::displayBounties($player, $page));
+		// 		return $bot->reply(SR_Bounty::displayBounties($player, $page));
 	}
 }
 ?>

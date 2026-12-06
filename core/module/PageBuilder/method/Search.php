@@ -85,7 +85,7 @@ final class PageBuilder_Search extends GWF_Method
 			foreach ($pagedata as $data)
 			{
 				$pagelang = $data['page_lang'];
-// 				echo "$pagelang<br/>";
+				// 				echo "$pagelang<br/>";
 
 				# English 2nd choice
 				if (($pagelang === '1') && ($title === ''))
@@ -109,7 +109,7 @@ final class PageBuilder_Search extends GWF_Method
 				$language instanceof GWF_Language;
 				$lid = $language->getID();
 				if (isset($_langs[$lid]))
-// 				if (in_array($lid, $lids, true))
+				// 				if (in_array($lid, $lids, true))
 				{
 					$langstring .= sprintf('<a href="%s%s">%s</a>', GWF_WEB_ROOT, $_langs[$lid][0], $language->displayFlag(), $lid);
 				} else

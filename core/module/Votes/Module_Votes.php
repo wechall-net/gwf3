@@ -72,7 +72,7 @@ final class Module_Votes extends GWF_Module
 		$options |= $allowGuests ? GWF_VoteScore::GUEST_VOTES : 0;
 		$options |= $results;
 
-//		var_dump($options);
+		//		var_dump($options);
 
 		if (false === ($votes = GWF_VoteScore::newVoteScore($name, $min, $max, $expires, $options))) {
 			echo GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));

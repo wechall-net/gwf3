@@ -57,7 +57,7 @@ foreach ($tVars['data'] as $row)
 	}
 
 	echo GWF_Table::rowEnd();
-//	var_dump($row);
+	//	var_dump($row);
 }
 
 echo '</table>' . PHP_EOL;

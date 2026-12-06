@@ -78,7 +78,7 @@ final class GWF_HTML
 				$err .= sprintf('0:%d:%s', strlen($m2), $m2) . PHP_EOL;
 			}
 			return $err;
-//			return GWF_Website::addDefaultOutput($err);
+			//			return GWF_Website::addDefaultOutput($err);
 		}
 		return GWF_Template::templateMain('error.tpl', array('title' => $errors['title'], 'errors' => $errors['messages']));
 	}
@@ -110,7 +110,7 @@ final class GWF_HTML
 				$output .= sprintf('1:%d:%s', strlen($m2), $m2) . PHP_EOL;
 			}
 			return $output;
-// 			return GWF_Website::addDefaultOutput($output);
+			// 			return GWF_Website::addDefaultOutput($output);
 		}
 		return GWF_Template::templateMain('message.tpl', array('title' => $messages['title'], 'messages' => $messages['messages']));
 	}

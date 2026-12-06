@@ -14,7 +14,7 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 
 	# Query URL
 	$url = str_replace(array('%DATE%'), array($lastdate), $url);
-// 	echo $url.PHP_EOL;
+	// 	echo $url.PHP_EOL;
 
 	GWF_HTTP::setTimeout(3);
 	GWF_HTTP::setConnectTimeout(2);
@@ -25,7 +25,7 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 	GWF_HTTP::setTimeout();
 	GWF_HTTP::setConnectTimeout();
 
-// 	echo $content.PHP_EOL;
+	// 	echo $content.PHP_EOL;
 
 	# Nothing happened
 	if ($content === '')
@@ -41,7 +41,7 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 
 	foreach ($lines as $line)
 	{
-// 		echo "$line\n";
+		// 		echo "$line\n";
 
 		if ('' === ($line = trim($line)))
 		{

@@ -75,7 +75,7 @@ final class WeChall_GraphStats extends GWF_Method
 			return GWF_HTML::err('ERR_UNKNOWN_USER');
 		}
 		if (false === ($this->user2 = GWF_User::getByName(Common::getRequest('user2', '')))) {
-//			return GWF_HTML::err('ERR_UNKNOWN_USER');
+			//			return GWF_HTML::err('ERR_UNKNOWN_USER');
 		}
 
 		// Check end date
@@ -97,7 +97,7 @@ final class WeChall_GraphStats extends GWF_Method
 				$this->start = $time;
 			}
 		}
-//		var_dump($this->start);
+		//		var_dump($this->start);
 
 		// Check sites
 		$sites = Common::getGetString('sites');
@@ -118,16 +118,16 @@ final class WeChall_GraphStats extends GWF_Method
 			$sites = explode(',', $sites);
 			foreach ($sites as $siteid)
 			{
-//				var_dump($siteid);
+				//				var_dump($siteid);
 				$siteid = intval(trim($siteid));
 				if (false !== ($site = WC_Site::getByID($siteid))) {
 					$this->sites[$siteid] = $site;
 				}
 			}
 		}
-//		if (count($this->sites) === 0) {
-//			return $this->module->error('err_no_sites');
-//		}
+		//		if (count($this->sites) === 0) {
+		//			return $this->module->error('err_no_sites');
+		//		}
 
 		// Options
 		$opts = explode(',', Common::getGet('opt', ''));
@@ -154,7 +154,7 @@ final class WeChall_GraphStats extends GWF_Method
 			$site instanceof WC_Site;
 			$back[] = $site->getID();
 		}
-//		var_dump($back);
+		//		var_dump($back);
 		return $back;
 	}
 
@@ -162,23 +162,23 @@ final class WeChall_GraphStats extends GWF_Method
 	{
 		$sites2 = $this->getSites2();
 
-//		echo 'User1';
-//		var_dump($this->user1->displayUsername());
-//		if ($this->user2 !== false) {
-//			echo 'User2';
-//			var_dump($this->user2->displayUsername());
-//		}
-//		echo 'Sites';
-//		var_dump($sites2);
-//		var_dump(sprintf('%d_%d_%d', Common::getGet('y'), Common::getGet('m'), Common::getGet('d')));
-//		echo 'Start';
-//		var_dump($this->start);
-//		echo 'End';
-//		var_dump($this->end);
-//		echo 'Icons';
-//		var_dump($this->withIcons);
-//		echo 'Numbers';
-//		var_dump($this->withNumbers);
+		//		echo 'User1';
+		//		var_dump($this->user1->displayUsername());
+		//		if ($this->user2 !== false) {
+		//			echo 'User2';
+		//			var_dump($this->user2->displayUsername());
+		//		}
+		//		echo 'Sites';
+		//		var_dump($sites2);
+		//		var_dump(sprintf('%d_%d_%d', Common::getGet('y'), Common::getGet('m'), Common::getGet('d')));
+		//		echo 'Start';
+		//		var_dump($this->start);
+		//		echo 'End';
+		//		var_dump($this->end);
+		//		echo 'Icons';
+		//		var_dump($this->withIcons);
+		//		echo 'Numbers';
+		//		var_dump($this->withNumbers);
 
 		$dir = dirname(GWF_JPGRAPH_PATH) . '/';
 		require_once $dir . 'jpgraph.php';
@@ -194,7 +194,7 @@ final class WeChall_GraphStats extends GWF_Method
 		$db = gdo_db();
 		$uid1 = $this->user1->getVar('user_id');
 		$uid2 = $this->user2 === false ? 0 : $this->user2->getVar('user_id');
-//		$history = GWF_TABLE_PREFIX.'wc_user_history2';
+		//		$history = GWF_TABLE_PREFIX.'wc_user_history2';
 		$start = GWF_Time::getTimestamp($this->start);
 		$end = GWF_Time::getTimestamp($this->end) + GWF_Time::ONE_DAY;
 
@@ -221,12 +221,12 @@ final class WeChall_GraphStats extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-//		$query = "SELECT userhist_uid, userhist_sid, userhist_percent, userhist_date FROM $history WHERE (userhist_uid=$uid1$where2) AND userhist_date BETWEEN $start AND $end ORDER BY userhist_date ASC";
-//		if (false === ($result = $db->queryRead($query))) {
-//			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-//		}
+		//		$query = "SELECT userhist_uid, userhist_sid, userhist_percent, userhist_date FROM $history WHERE (userhist_uid=$uid1$where2) AND userhist_date BETWEEN $start AND $end ORDER BY userhist_date ASC";
+		//		if (false === ($result = $db->queryRead($query))) {
+		//			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
+		//		}
 
-//		while (false !== ($row = $db->fetchRow($result)))
+		//		while (false !== ($row = $db->fetchRow($result)))
 		while (false !== ($row = $history->fetch($result, GDO::ARRAY_N)))
 		{
 			$siteid = $row[1];
@@ -247,7 +247,7 @@ final class WeChall_GraphStats extends GWF_Method
 				$xdata[$userid][$siteid] = array();
 				$ydata[$userid][$siteid] = array();
 				$ylast[$userid][$siteid] = 0;
-//				$first[$siteid] = $percent;
+				//				$first[$siteid] = $percent;
 				if (!$this->withZoom) {
 					$xdata[$userid][$siteid][] = $start;
 					$ydata[$userid][$siteid][] = $percent;
@@ -276,20 +276,20 @@ final class WeChall_GraphStats extends GWF_Method
 			}
 		}
 
-//		$xdata[$siteid][] = $end;
-//		$ydata[$siteid][] = $percent;
-//		$ylast[$siteid] = $percent;
+		//		$xdata[$siteid][] = $end;
+		//		$ydata[$siteid][] = $percent;
+		//		$ylast[$siteid] = $percent;
 
-//		foreach ($sites2 as $siteid)
-//		{
-//			$xdata[$siteid][] = $end;
-//			$ydata[$siteid][] = isset($ylast[$siteid]) ;
-//		}
+		//		foreach ($sites2 as $siteid)
+		//		{
+		//			$xdata[$siteid][] = $end;
+		//			$ydata[$siteid][] = isset($ylast[$siteid]) ;
+		//		}
 
 		//define the graph
 		$dateformat = "d.M.y";
 		$datemargin = strlen(date($dateformat)) * 11;
-//		$graph = new Graph($this->module->cfgGraphWidth()*2, $this->module->cfgGraphHeight()*2);
+		//		$graph = new Graph($this->module->cfgGraphWidth()*2, $this->module->cfgGraphHeight()*2);
 		$graph = new Graph($this->width, $this->height);
 		if ($no_data) {
 			$graph->SetScale('textint', 0, 100, 0, 1);
@@ -304,7 +304,7 @@ final class WeChall_GraphStats extends GWF_Method
 		$graph->SetShadow();
 		$graph->xaxis->SetLabelAngle(90);
 		$graph->img->SetMargin(40, 170, 20, $datemargin);
-//		$graph->img->SetMargin(40, 140, 0, $datemargin);
+		//		$graph->img->SetMargin(40, 140, 0, $datemargin);
 		$graph->legend->Pos(0.015, 0.05, "right", "top");
 
 		$weights = array(
@@ -320,7 +320,7 @@ final class WeChall_GraphStats extends GWF_Method
 			$curr_weight = $weights[$userid];
 			foreach($ydata2 as $siteid => $data)
 			{
-	//			var_dump($data);
+				//			var_dump($data);
 				if (!(isset($this->sites[$siteid]))) {
 					continue;
 				}
@@ -348,7 +348,7 @@ final class WeChall_GraphStats extends GWF_Method
 				$graph->Add($lineplot);
 			}
 		}
-//		$graph->img->SetAntiAliasing();
+		//		$graph->img->SetAntiAliasing();
 
 		if ($no_data) {
 			if (count($this->sites) === 0) {
@@ -358,7 +358,7 @@ final class WeChall_GraphStats extends GWF_Method
 			}
 
 			$txt = new Text($text);
-//			$txt->SetFont(FF_ARIAL,FS_NORMAL,18);
+			//			$txt->SetFont(FF_ARIAL,FS_NORMAL,18);
 			$txt->SetColor("#0000ff");
 			$txt->SetPos(0.45, 0.45, 'center', 'center');
 			$graph->AddText($txt);

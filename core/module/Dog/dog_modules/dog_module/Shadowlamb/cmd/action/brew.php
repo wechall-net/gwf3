@@ -9,7 +9,7 @@ final class Shadowcmd_brew extends Shadowcmd
 		{
 			$player->msg('1047');
 			return false;
-// 			return $player->message('You need to learn alchemy first.');
+			// 			return $player->message('You need to learn alchemy first.');
 		}
 
 		$wantlevel = true;
@@ -27,13 +27,13 @@ final class Shadowcmd_brew extends Shadowcmd
 		{
 			$player->msg('1036');
 			return false;
-// 			return $player->message('You cannot brew potions when fighting.');
+			// 			return $player->message('You cannot brew potions when fighting.');
 		}
 		if (!$party->isIdle())
 		{
 			$player->msg('1033');
 			return false;
-// 			return $player->message('Your party needs to be idle for brewing potions.');
+			// 			return $player->message('Your party needs to be idle for brewing potions.');
 		}
 
 		$bot = Shadowrap::instance($player);
@@ -41,7 +41,7 @@ final class Shadowcmd_brew extends Shadowcmd
 		{
 			$player->msg('1048');
 			return false;
-// 			return $bot->reply('You don\'t have this spell.');
+			// 			return $bot->reply('You don\'t have this spell.');
 		}
 		$spell->setMode(SR_Spell::MODE_BREW);
 		$spell->setCaster($player);
@@ -56,7 +56,7 @@ final class Shadowcmd_brew extends Shadowcmd
 		{
 			$player->msg('1049', array($spellname));
 			return false;
-// 			return $player->message(sprintf('You don\'t have the %s spell on that high level.', $spellname));
+			// 			return $player->message(sprintf('You don\'t have the %s spell on that high level.', $spellname));
 		}
 		$level = $wantlevel;
 
@@ -64,7 +64,7 @@ final class Shadowcmd_brew extends Shadowcmd
 		{
 			$player->msg('1050', array('WaterBottle'));
 			return false;
-// 			return $bot->reply('You do not have a WaterBottle.');
+			// 			return $bot->reply('You do not have a WaterBottle.');
 		}
 
 		# Enough mandrake?
@@ -94,7 +94,7 @@ final class Shadowcmd_brew extends Shadowcmd
 		if (false === $spell->onCast($player, array(), $level))
 		{
 			$player->msg('1051', array($spellname));
-// 			return $bot->reply('Brewing the potion failed and the bottle is lost.');
+			// 			return $bot->reply('Brewing the potion failed and the bottle is lost.');
 			return false;
 		}
 

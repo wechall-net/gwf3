@@ -93,7 +93,7 @@ final class Account_Delete extends GWF_Method
 		$mail = new GWF_Mail();
 		$mail->setSender(GWF_BOT_EMAIL);
 		$mail->setReceiver(GWF_ADMIN_EMAIL);
-//		$mail->setCC(GWF_STAFF_EMAILS);
+		//		$mail->setCC(GWF_STAFF_EMAILS);
 		$mail->setSubject($this->module->langAdmin('ms_accrm', array($user->getVar('user_name'))));
 		if ($note) {
 			$mail->setBody($this->module->langAdmin('mb_accrm', array($user->displayUsername(), $note)));

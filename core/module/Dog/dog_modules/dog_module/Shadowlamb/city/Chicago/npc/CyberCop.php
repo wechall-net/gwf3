@@ -30,13 +30,13 @@ final class Chicago_CyberCop extends SR_NPC
 		);
 	}
 
-// 	public function getNPCLoot(SR_Player $player)
-// 	{
-// 		if (rand(0,1))
-// 		{
-// 			return array('ElectricParts');
-// 		}
-// 		return array();
-// 	}
+	// 	public function getNPCLoot(SR_Player $player)
+	// 	{
+	// 		if (rand(0,1))
+	// 		{
+	// 			return array('ElectricParts');
+	// 		}
+	// 		return array();
+	// 	}
 }
 ?>

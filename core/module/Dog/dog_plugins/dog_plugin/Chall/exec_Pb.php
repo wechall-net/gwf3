@@ -18,4 +18,4 @@ $plugin = Dog::getPlugin();
 // 	}
 // }
 // else
-	$plugin->showHelp();
+$plugin->showHelp();

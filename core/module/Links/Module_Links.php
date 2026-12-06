@@ -85,18 +85,18 @@ final class Module_Links extends GWF_Module
 	###############
 	### Startup ###
 	###############
-//	public function onAddMenu()
-//	{
-//		if (false !== ($user = GWF_Session::getUser()))
-//		{
-//			$append = $this->menuAppend($user);
-//		}
-//		else
-//		{
-//			$append = '';
-//		}
-//		GWF_TopMenu::addMenu('links', $this->hrefOverview(), $append, $this->isSelected());
-//	}
+	//	public function onAddMenu()
+	//	{
+	//		if (false !== ($user = GWF_Session::getUser()))
+	//		{
+	//			$append = $this->menuAppend($user);
+	//		}
+	//		else
+	//		{
+	//			$append = '';
+	//		}
+	//		GWF_TopMenu::addMenu('links', $this->hrefOverview(), $append, $this->isSelected());
+	//	}
 
 	public function onAddHooks()
 	{
@@ -124,32 +124,32 @@ final class Module_Links extends GWF_Module
 	 * @param GWF_User $user
 	 * @return unknown_type
 	 */
-//	private function menuAppend(GWF_User $user)
-//	{
-//		if (0 <= ($count = $this->countUnread($user))) {
-//			return '';
-//		}
-//		return sprintf('&nbsp;[%d]', $count);
-//	}
+	//	private function menuAppend(GWF_User $user)
+	//	{
+	//		if (0 <= ($count = $this->countUnread($user))) {
+	//			return '';
+	//		}
+	//		return sprintf('&nbsp;[%d]', $count);
+	//	}
 
 	public function countUnread($user)
 	{
-//		var_dump($this->getUnreadConditions($user));
-//		static $count = -1;
-//		if ($count < 0)
-//		{
-			return GDO::table('GWF_Links')->selectVar('COUNT(*)', $this->getUnreadConditions($user));
-//			$db = gdo_db();
-//			$table = GWF_TABLE_PREFIX.'links';
-//			$conditions = ;
-//			$query = "SELECT COUNT(*) FROM $table WHERE $conditions";
-//			if (false === ($result = $db->queryFirst($query, false))) {
-//				$count = 0;
-//			} else {
-//				$count = (int) $result[0];
-//			}
-//		}
-//		return $count;
+		//		var_dump($this->getUnreadConditions($user));
+		//		static $count = -1;
+		//		if ($count < 0)
+		//		{
+		return GDO::table('GWF_Links')->selectVar('COUNT(*)', $this->getUnreadConditions($user));
+		//			$db = gdo_db();
+		//			$table = GWF_TABLE_PREFIX.'links';
+		//			$conditions = ;
+		//			$query = "SELECT COUNT(*) FROM $table WHERE $conditions";
+		//			if (false === ($result = $db->queryFirst($query, false))) {
+		//				$count = 0;
+		//			} else {
+		//				$count = (int) $result[0];
+		//			}
+		//		}
+		//		return $count;
 	}
 
 	public function getUnreadConditions($user)

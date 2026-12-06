@@ -30,10 +30,10 @@ if ($box !== '') {
 		<div class="gwf_pm_sender">
 		<?php if ($s) {
 			echo $tLang->lang('th_pm_to') . '&nbsp;' . $pm->getReceiver()->displayProfileLink();
-		 } else {
+		} else {
 			echo $tLang->lang('th_pm_from') . '&nbsp;' . $pm->getSender()->displayProfileLink();
-		 }
-		?>
+		}
+?>
 		</div>
 	</div>
 	
@@ -43,42 +43,42 @@ if ($box !== '') {
 	</div>
 	
 <?php if ($a) {
-		$buttons = '';
+	$buttons = '';
 
-		if (false !== ($prevs = $pm->getReplyToPrev())) {
-			foreach ($prevs as $prev) {
-				$buttons .= GWF_Button::prev($prev->getDisplayHREF(), $tLang->lang('btn_prev'));
-			}
-		} else {
-//			$buttons .= GWF_Button::prev('#', $tLang->lang('btn_prev'));
+	if (false !== ($prevs = $pm->getReplyToPrev())) {
+		foreach ($prevs as $prev) {
+			$buttons .= GWF_Button::prev($prev->getDisplayHREF(), $tLang->lang('btn_prev'));
 		}
+	} else {
+		//			$buttons .= GWF_Button::prev('#', $tLang->lang('btn_prev'));
+	}
 
-		if (!$pm->hasDeleted($u)) {
-			$buttons .= GWF_Button::delete($pm->getDeleteHREF($u->getID()), $tLang->lang('btn_delete'));
-		} else {
-			$buttons .= GWF_Button::restore($pm->getRestoreHREF(), $tLang->lang('btn_restore'));
-		}
-		if ($pm->canEdit($u)) {
-			$buttons .= GWF_Button::edit($pm->getEditHREF(), $tLang->lang('btn_edit'));
-		}
-		$buttons .= GWF_Button::options($pm->getAutoFolderHREF(), $tLang->lang('btn_autofolder'));
-		if (!$pm->isGuestPM()) {
-			$buttons .= GWF_Button::reply($pm->getReplyHREF(), $tLang->lang('btn_reply')) . PHP_EOL . GWF_Button::quote($pm->getQuoteHREF(), $tLang->lang('btn_quote'));
-		}
-		$u2 = $pm->getOtherUser($u);
-		$buttons .= GWF_Button::ignore($pm->getIgnoreHREF($pm->getOtherUser($u)), $tLang->lang('btn_ignore', array( $u2->display('user_name'))));
+	if (!$pm->hasDeleted($u)) {
+		$buttons .= GWF_Button::delete($pm->getDeleteHREF($u->getID()), $tLang->lang('btn_delete'));
+	} else {
+		$buttons .= GWF_Button::restore($pm->getRestoreHREF(), $tLang->lang('btn_restore'));
+	}
+	if ($pm->canEdit($u)) {
+		$buttons .= GWF_Button::edit($pm->getEditHREF(), $tLang->lang('btn_edit'));
+	}
+	$buttons .= GWF_Button::options($pm->getAutoFolderHREF(), $tLang->lang('btn_autofolder'));
+	if (!$pm->isGuestPM()) {
+		$buttons .= GWF_Button::reply($pm->getReplyHREF(), $tLang->lang('btn_reply')) . PHP_EOL . GWF_Button::quote($pm->getQuoteHREF(), $tLang->lang('btn_quote'));
+	}
+	$u2 = $pm->getOtherUser($u);
+	$buttons .= GWF_Button::ignore($pm->getIgnoreHREF($pm->getOtherUser($u)), $tLang->lang('btn_ignore', array( $u2->display('user_name'))));
 
-		$buttons .= GWF_Button::translate($pm->getTranslateHREF(), $tLang->lang('btn_translate'), '', 'gwfGoogleTrans(\'' . $transid . '\'); return false;');
+	$buttons .= GWF_Button::translate($pm->getTranslateHREF(), $tLang->lang('btn_translate'), '', 'gwfGoogleTrans(\'' . $transid . '\'); return false;');
 
-		if (false !== ($nexts = $pm->getReplyToNext())) {
-			foreach ($nexts as $next) {
-				$buttons .= GWF_Button::next($next->getDisplayHREF(), $tLang->lang('btn_next'));
-			}
-		} else {
-//			$buttons .= GWF_Button::next('#', $tLang->lang('btn_next'));
+	if (false !== ($nexts = $pm->getReplyToNext())) {
+		foreach ($nexts as $next) {
+			$buttons .= GWF_Button::next($next->getDisplayHREF(), $tLang->lang('btn_next'));
 		}
+	} else {
+		//			$buttons .= GWF_Button::next('#', $tLang->lang('btn_next'));
+	}
 
-		echo GWF_HTML::div($buttons, 'gwf_pm_foot');
+	echo GWF_HTML::div($buttons, 'gwf_pm_foot');
 } ?>
 </div>
 <div class="cl"></div>

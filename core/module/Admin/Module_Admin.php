@@ -16,7 +16,7 @@ final class Module_Admin extends GWF_Module
 	public function getVersion() { return 1.01; }
 	public function isCoreModule() { return true; }
 	public function onLoadLanguage() { return $this->loadLanguage('lang/admin'); }
-//	public function getAdminSectionURL() { return $this->getMethodURL('BaseCFG'); }
+	//	public function getAdminSectionURL() { return $this->getMethodURL('BaseCFG'); }
 
 	########################
 	### Config / Install ###
@@ -41,14 +41,14 @@ final class Module_Admin extends GWF_Module
 		return '';
 	}
 
-//	public function onAddMenu()
-//	{
-//		$sel = $this->isSelected();
-//		if (GWF_User::isAdminS())
-//		{
-//			GWF_TopMenu::addMenu('admin', GWF_WEB_ROOT.self::ADMIN_URL_NAME, '', $sel);
-//		}
-//	}
+	//	public function onAddMenu()
+	//	{
+	//		$sel = $this->isSelected();
+	//		if (GWF_User::isAdminS())
+	//		{
+	//			GWF_TopMenu::addMenu('admin', GWF_WEB_ROOT.self::ADMIN_URL_NAME, '', $sel);
+	//		}
+	//	}
 
 	##########################
 	### Superuser Password ###

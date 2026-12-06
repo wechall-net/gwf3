@@ -15,9 +15,9 @@ abstract class SR_Blacksmith extends SR_Store
 	public function getSplitPercentPrice(SR_Player $player) { return 35.00; }
 
 	public function getCommands(SR_Player $player) { return array('view','viewi','buy','sell','clean','break','split','upgrade','safeupgrade'); }
-// 	public function getEnterText(SR_Player $player) { return 'You enter the '.$this->getName().'. You see two dwarfs at the counter.'; }
-//	public function getHelpText(SR_Player $player) { $c = Shadowrun4::SR_SHORTCUT; return "At a blacksmith you can {$c}upgrade equipment with runes. Do {$c}simulate first if you like to see the odds. You can also {$c}break items into runes or {$c}clean them. It is also possible to {$c}split runes. Also {$c}view, {$c}buy and {$c}sell works here."; }
-// 	public function getHelpText(SR_Player $player) { $c = Shadowrun4::SR_SHORTCUT; return "At a blacksmith you can {$c}upgrade equipment with runes. You can also {$c}break items into runes or {$c}clean them. It is also possible to {$c}split runes. Also {$c}view, {$c}buy and {$c}sell works here."; }
+	// 	public function getEnterText(SR_Player $player) { return 'You enter the '.$this->getName().'. You see two dwarfs at the counter.'; }
+	//	public function getHelpText(SR_Player $player) { $c = Shadowrun4::SR_SHORTCUT; return "At a blacksmith you can {$c}upgrade equipment with runes. Do {$c}simulate first if you like to see the odds. You can also {$c}break items into runes or {$c}clean them. It is also possible to {$c}split runes. Also {$c}view, {$c}buy and {$c}sell works here."; }
+	// 	public function getHelpText(SR_Player $player) { $c = Shadowrun4::SR_SHORTCUT; return "At a blacksmith you can {$c}upgrade equipment with runes. You can also {$c}break items into runes or {$c}clean them. It is also possible to {$c}split runes. Also {$c}view, {$c}buy and {$c}sell works here."; }
 	public function getHelpText(SR_Player $player) { return $player->lang('hlp_blacksmith'); }
 	public function getFoundText(SR_Player $player) { return $player->lang('stub_found_blacksmith'); }
 	public function getEnterText(SR_Player $player) { return $player->lang('stub_enter_blacksmith', array($this->getCity())); }
@@ -69,7 +69,7 @@ abstract class SR_Blacksmith extends SR_Store
 		if (false === ($item = $player->getItem($args[0])))
 		{
 			$bot->rply('1029');
-// 			$bot->reply('You don`t have that item.');
+			// 			$bot->reply('You don`t have that item.');
 			return false;
 		}
 		if (!($item instanceof SR_Equipment))
@@ -80,7 +80,7 @@ abstract class SR_Blacksmith extends SR_Store
 		if (!$item->isItemStatted())
 		{
 			$bot->rply('1188');
-// 			$bot->reply('You can only clean statted items.');
+			// 			$bot->reply('You can only clean statted items.');
 			return false;
 		}
 
@@ -112,7 +112,7 @@ abstract class SR_Blacksmith extends SR_Store
 		if (false === ($player->pay($price)))
 		{
 			$bot->rply('1063', array($p, $player->displayNuyen()));
-// 			$bot->reply(sprintf('The employee shakes his head: "Nono, it will cost %s to clean this item. You only have %s."', $p, $player->displayNuyen()));
+			// 			$bot->reply(sprintf('The employee shakes his head: "Nono, it will cost %s to clean this item. You only have %s."', $p, $player->displayNuyen()));
 			return false;
 		}
 
@@ -136,7 +136,7 @@ abstract class SR_Blacksmith extends SR_Store
 		$player->modify();
 
 		$bot->rply('5208', array($p, $itemname, $item->displayFullName($player)));
-// 		$bot->reply("You pay {$p} and the smith cleans the {$itemname} from all it's runes. You receive a(n): ".$item->getItemName().'.');
+		// 		$bot->reply("You pay {$p} and the smith cleans the {$itemname} from all it's runes. You receive a(n): ".$item->getItemName().'.');
 
 		return true;
 	}
@@ -163,24 +163,24 @@ abstract class SR_Blacksmith extends SR_Store
 		if (false === ($item = $player->getInvItem($args[0])))
 		{
 			$bot->rply('1029');
-// 			$bot->reply('You don`t have that item.');
+			// 			$bot->reply('You don`t have that item.');
 			return false;
 		}
 		if (!$item->isItemStatted())
 		{
 			$bot->rply('1159');
-// 			$bot->reply('You can only break statted items.');
+			// 			$bot->reply('You can only break statted items.');
 			return false;
 		}
-// 		if ($item instanceof SR_Rune)
-// 		{
-// 			$bot->reply('You cannot break runes.');
-// 			return false;
-// 		}
+		// 		if ($item instanceof SR_Rune)
+		// 		{
+		// 			$bot->reply('You cannot break runes.');
+		// 			return false;
+		// 		}
 		if (!($item instanceof SR_Equipment))
 		{
 			$bot->rply('1158');
-// 			$bot->reply('You can only break equipment.');
+			// 			$bot->reply('You can only break equipment.');
 			return false;
 		}
 
@@ -192,7 +192,7 @@ abstract class SR_Blacksmith extends SR_Store
 		if (false === ($player->hasNuyen($price)))
 		{
 			$bot->rply('1063', array($p, $player->displayNuyen()));
-// 			$bot->reply(sprintf('The employee shakes his head: "Nono, it will cost %s to break this item. You only have %s."', $p, $player->displayNuyen()));
+			// 			$bot->reply(sprintf('The employee shakes his head: "Nono, it will cost %s to break this item. You only have %s."', $p, $player->displayNuyen()));
 			return false;
 		}
 
@@ -252,12 +252,12 @@ abstract class SR_Blacksmith extends SR_Store
 		if (count($runes) > 0)
 		{
 			$bot->rply('5209', array($p, $ditemname, substr($runestr, 2)));
-// 			$bot->reply(sprintf('You pay %s and break the %s into %s.', $p, $itemname, substr($runestr, 2)));
+			// 			$bot->reply(sprintf('You pay %s and break the %s into %s.', $p, $itemname, substr($runestr, 2)));
 			$player->giveItems($runes);
 		} else
 		{
 			$bot->rply('5210', array($p, $ditemname));
-// 			$bot->reply(sprintf('You pay %s but breaking the %s into runes failed.', $p, $itemname));
+			// 			$bot->reply(sprintf('You pay %s but breaking the %s into runes failed.', $p, $itemname));
 		}
 		$player->modify();
 		return true;
@@ -287,7 +287,7 @@ abstract class SR_Blacksmith extends SR_Store
 		if (false === ($item = $player->getItem($args[0])))
 		{
 			$bot->rply('1029');
-// 			$bot->reply('You don`t have that item.');
+			// 			$bot->reply('You don`t have that item.');
 			return false;
 		}
 
@@ -295,19 +295,19 @@ abstract class SR_Blacksmith extends SR_Store
 		elseif ((!($item instanceof SR_Equipment)) || (!($item->isItemStattable()))) # not allowed
 		{
 			$bot->rply('1158');
-// 			$bot->reply('The first item is not an equipment.');
+			// 			$bot->reply('The first item is not an equipment.');
 			return false;
 		}
 		if (false === ($rune = $player->getInvItem($args[1])))
 		{
 			$bot->rply('1029');
-// 			$bot->reply('You don`t have that rune.');
+			// 			$bot->reply('You don`t have that rune.');
 			return false;
 		}
 		if (!($rune instanceof SR_Rune))
 		{
 			$bot->rply('1160');
-// 			$bot->reply('The second item is not a rune.');
+			// 			$bot->reply('The second item is not a rune.');
 			return false;
 		}
 
@@ -319,8 +319,8 @@ abstract class SR_Blacksmith extends SR_Store
 
 		if (!$this->checkCombination($player, $item, $rune))
 		{
-// 			$bot->rply('1161');
-// 			$bot->reply('This item can not get this rune applied to it.');
+			// 			$bot->rply('1161');
+			// 			$bot->reply('This item can not get this rune applied to it.');
 			return false;
 		}
 
@@ -332,7 +332,7 @@ abstract class SR_Blacksmith extends SR_Store
 				if (!$player->isMountEmpty())
 				{
 					$bot->rply('1164');
-// 					$bot->reply("Please '#mount clean' before you '#upgrade' it.");
+					// 					$bot->reply("Please '#mount clean' before you '#upgrade' it.");
 					return false;
 				}
 			}
@@ -341,7 +341,7 @@ abstract class SR_Blacksmith extends SR_Store
 		if (false === SR_Item::canMergeModifiersLength($item, $rune))
 		{
 			$bot->rply('1165');
-// 			$bot->reply('The item string would get too long with another modifier.');
+			// 			$bot->reply('The item string would get too long with another modifier.');
 			return false;
 		}
 
@@ -373,16 +373,16 @@ abstract class SR_Blacksmith extends SR_Store
 			return $player->msg('5211', array(
 				Shadowfunc::displayNuyen($price_u), $item->displayFullName($player), $rune->displayFullName($player), $fail, $break
 			));
-// 			return $player->message(sprintf(
-// 				'The smith examines your items ... "It would cost you %s to upgrade your %s with %s. The fail chance is %.02f%% and the break chance is %.02f%%. Please retype to confirm.',
-// 				Shadowfunc::displayNuyen($price_u), $item->getItemName(), $rune->getItemName(), $fail, $break
-// 			));
+			// 			return $player->message(sprintf(
+			// 				'The smith examines your items ... "It would cost you %s to upgrade your %s with %s. The fail chance is %.02f%% and the break chance is %.02f%%. Please retype to confirm.',
+			// 				Shadowfunc::displayNuyen($price_u), $item->getItemName(), $rune->getItemName(), $fail, $break
+			// 			));
 		}
 
 		if (!$player->hasNuyen($price_u))
 		{
 			$bot->rply('1063', array($dpu, $player->displayNuyen()));
-// 			$bot->reply(sprintf('The smith says: "I am sorry chummer, the upgrade would cost you %s."', $dpu));
+			// 			$bot->reply(sprintf('The smith says: "I am sorry chummer, the upgrade would cost you %s."', $dpu));
 			return false;
 		}
 
@@ -403,7 +403,7 @@ abstract class SR_Blacksmith extends SR_Store
 		}
 
 		$player->msg('5212');
-// 		$player->message('The smith takes your items and goes to work...');
+		// 		$player->message('The smith takes your items and goes to work...');
 		$player->removeItem($rune);
 		$rune->delete();
 
@@ -414,14 +414,14 @@ abstract class SR_Blacksmith extends SR_Store
 				$player->removeItem($item);
 				$item->delete();
 				$bot->rply('5213', array($item->displayFullName($player), $rune->displayFullName($player)));
-// 				$bot->reply(sprintf('The upgrade horrible failed and the item and the rune is lost. The smith is very sorry and you don`t need to pay any money.'));
+				// 				$bot->reply(sprintf('The upgrade horrible failed and the item and the rune is lost. The smith is very sorry and you don`t need to pay any money.'));
 			} else
 			{
 				$price_f = $this->calcUpgradePrice($player, 0);
 				$player->pay($price_f);
 				$dpf = Shadowfunc::displayNuyen($price_f);
 				$bot->rply('5214', array($dpf, $rune->displayFullName($player)));
-// 				$bot->reply(sprintf('The upgrade failed and the rune is lost. You only need to pay %s for the work.', $dpf));
+				// 				$bot->reply(sprintf('The upgrade failed and the rune is lost. You only need to pay %s for the work.', $dpf));
 			}
 		} else
 		{
@@ -435,7 +435,7 @@ abstract class SR_Blacksmith extends SR_Store
 			$item->addModifiers($rune->getItemModifiersB(), true);
 			$item->addModifiers($rune->getItemModifiersA($player), true);
 			$bot->rply('5215', array($dpu, $item->displayFullName($player), $old_name, $rune->displayFullName($player)));
-// 			$bot->reply(sprintf('The upgrade succeeded. You pay %s and the smith presents you a fine %s.', $dpu, $item->getItemName()));
+			// 			$bot->reply(sprintf('The upgrade succeeded. You pay %s and the smith presents you a fine %s.', $dpu, $item->getItemName()));
 
 			// give it back
 			$player->giveItem($item);
@@ -455,7 +455,7 @@ abstract class SR_Blacksmith extends SR_Store
 		if ($rune->isMixedRune())
 		{
 			$player->msg('1161');
-// 			$player->message('The rune has mixed mount and equipment modifiers. You have to split it first.');
+			// 			$player->message('The rune has mixed mount and equipment modifiers. You have to split it first.');
 			return false;
 		}
 
@@ -466,7 +466,7 @@ abstract class SR_Blacksmith extends SR_Store
 			if (!($item instanceof SR_Mount))
 			{
 				$player->msg('1162');
-// 				$player->message('This rune can only be applied to mounts.');
+				// 				$player->message('This rune can only be applied to mounts.');
 				return false;
 			}
 		} else
@@ -474,7 +474,7 @@ abstract class SR_Blacksmith extends SR_Store
 			if (!$item->isItemStattable())
 			{
 				$player->msg('1163');
-// 				$player->message('This rune can only be applied to equipment.');
+				// 				$player->message('This rune can only be applied to equipment.');
 				return false;
 			}
 		}
@@ -500,7 +500,7 @@ abstract class SR_Blacksmith extends SR_Store
 		if (false === ($rune = $player->getItem($args[0])))
 		{
 			$bot->rply('1029');
-// 			$bot->reply('You don`t have that item.');
+			// 			$bot->reply('You don`t have that item.');
 			return false;
 		}
 		$pid = $player->getID();
@@ -512,14 +512,14 @@ abstract class SR_Blacksmith extends SR_Store
 		if (!($rune instanceof SR_Rune))
 		{
 			$bot->rply('1166');
-// 			$bot->reply('You can only split runes.');
+			// 			$bot->reply('You can only split runes.');
 			return false;
 		}
 		$mods = array_merge($rune->getItemModifiersA($player), $rune->getItemModifiersB());
 		if (count($mods) < 2)
 		{
 			$bot->rply('1167');
-// 			$bot->reply('This rune has only one modifier.');
+			// 			$bot->reply('This rune has only one modifier.');
 			return false;
 		}
 
@@ -529,7 +529,7 @@ abstract class SR_Blacksmith extends SR_Store
 		if (!$player->hasNuyen($price))
 		{
 			$bot->rply('1063', array($dp, $player->displayNuyen()));
-// 			$player->message(sprintf('It would cost %s to split the %s, but you only have %s.', $dp, $itemname, $player->getNuyen()));
+			// 			$player->message(sprintf('It would cost %s to split the %s, but you only have %s.', $dp, $itemname, $player->getNuyen()));
 			return false;
 		}
 
@@ -538,7 +538,7 @@ abstract class SR_Blacksmith extends SR_Store
 		{
 			self::$SPLIT_CONFIRM[$pid] = $rune->getID();
 			$bot->rply('5216', array($dp, $ditemname));
-// 			$player->message(sprintf('It would cost %s to split the %s. Retype your command to confirm.', $dp, $itemname));
+			// 			$player->message(sprintf('It would cost %s to split the %s. Retype your command to confirm.', $dp, $itemname));
 			return true;
 		}
 
@@ -569,7 +569,7 @@ abstract class SR_Blacksmith extends SR_Store
 		if (count($runes) === 0)
 		{
 			$bot->rply('1168');
-// 			$bot->reply(sprintf('The rune burned into dust while splitting it. You don\'t need to pay.'));
+			// 			$bot->reply(sprintf('The rune burned into dust while splitting it. You don\'t need to pay.'));
 			return true;
 		}
 
@@ -586,7 +586,7 @@ abstract class SR_Blacksmith extends SR_Store
 		}
 
 		return $bot->rply('5217', array($dp, $ditemname, GWF_Array::implodeHuman($names)));
-// 		return $bot->reply(sprintf('You pay %s and split your %s into %s.', $dp, $itemname, GWF_Array::implodeHuman($names)));
+		// 		return $bot->reply(sprintf('You pay %s and split your %s into %s.', $dp, $itemname, GWF_Array::implodeHuman($names)));
 	}
 
 	public function onEnterLocation(SR_Party $party)

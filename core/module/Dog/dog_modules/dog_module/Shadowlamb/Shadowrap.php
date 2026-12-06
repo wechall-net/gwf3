@@ -20,28 +20,28 @@ final class Shadowrap
 		}
 
 		return $this->player->message($message);
-// 		if (true === $this->player->isOptionEnabled(SR_Player::WWW_OUT))
-// 		{
-// 			$this->player->message($message);
-// 		}
-// 		else
-// 		{
-// 			Dog::reply($message);
-// 			if (NULL === ($user = $this->player->getUser()))
-// 			{
-// 				echo "PLAYER HAS NO USER IN SHADOWRAP.\n";
-// 			}
-// 			elseif (false === ($server = $user->getServer()))
-// 			{
-// 				echo "USER HAS NO SERVER IN SHADOWRAP.\n";
-// 			}
-// 			else
-// 			{
-// 				# BAH
-// 			}
-// 		}
+		// 		if (true === $this->player->isOptionEnabled(SR_Player::WWW_OUT))
+		// 		{
+		// 			$this->player->message($message);
+		// 		}
+		// 		else
+		// 		{
+		// 			Dog::reply($message);
+		// 			if (NULL === ($user = $this->player->getUser()))
+		// 			{
+		// 				echo "PLAYER HAS NO USER IN SHADOWRAP.\n";
+		// 			}
+		// 			elseif (false === ($server = $user->getServer()))
+		// 			{
+		// 				echo "USER HAS NO SERVER IN SHADOWRAP.\n";
+		// 			}
+		// 			else
+		// 			{
+		// 				# BAH
+		// 			}
+		// 		}
 
-// 		return true;
+		// 		return true;
 	}
 
 	public function rply($key, $args=NULL)
@@ -89,7 +89,7 @@ final class Shadowrap
 				$s .= sprintf('| %-' . ($maxWidths[$k]+1+$charcounts[2]) . 's', $v);
 			}
 			$this->reply(Shadowrun4::lang($langkey, array($s)));
-// 			$this->reply($s);
+			// 			$this->reply($s);
 		}
 	}
 }

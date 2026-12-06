@@ -146,11 +146,11 @@ abstract class SR_Piercer extends SR_Location
 
 		$player->unsetEquipment('piercing');
 
-// 		if (!$player->updateEquipment('piercing', NULL))
-// 		{
-// 			$bot->reply('Database error 1');
-// 			return false;
-// 		}
+		// 		if (!$player->updateEquipment('piercing', NULL))
+		// 		{
+		// 			$bot->reply('Database error 1');
+		// 			return false;
+		// 		}
 
 		if (!$piercing->deleteItem($player))
 		{

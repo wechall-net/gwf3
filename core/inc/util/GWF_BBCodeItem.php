@@ -80,10 +80,10 @@ final class GWF_BBCodeItem
 
 	public function renderTag($htmlspecial=true, $nl2br=true, $raw=false)
 	{
-//		if ($this->tag === NULL)
-//		{
-//			return $this->renderText($htmlspecial, $nl2br);
-//		}
+		//		if ($this->tag === NULL)
+		//		{
+		//			return $this->renderText($htmlspecial, $nl2br);
+		//		}
 
 		if ($raw)
 		{
@@ -116,7 +116,7 @@ final class GWF_BBCodeItem
 
 	public function renderText($htmlspecial=true, $nl2br=true, $raw=false)
 	{
-// 		$back = trim($this->text);
+		// 		$back = trim($this->text);
 		$back = $this->text;
 
 		if ($htmlspecial)
@@ -174,11 +174,11 @@ final class GWF_BBCodeItem
 	{
 		return $text;
 		# shorten very very long urls
-//		if (strlen($text) <= $maxlen) {
-//			return $text;
-//		}
-//		$side = intval($maxlen / 2);
-//		return substr($text, 0, $side).$middle.substr($text, -$side);
+		//		if (strlen($text) <= $maxlen) {
+		//			return $text;
+		//		}
+		//		$side = intval($maxlen / 2);
+		//		return substr($text, 0, $side).$middle.substr($text, -$side);
 	}
 
 	####################
@@ -219,19 +219,19 @@ final class GWF_BBCodeItem
 			}
 			$geshi = new GeSHi($source, $lang);
 
-//			$type = GESHI_HEADER_NONE;
-//			$type = GESHI_HEADER_DIV;
-//			$type = GESHI_HEADER_PRE;
-//			$type = GESHI_HEADER_PRE_VALID;
+			//			$type = GESHI_HEADER_NONE;
+			//			$type = GESHI_HEADER_DIV;
+			//			$type = GESHI_HEADER_PRE;
+			//			$type = GESHI_HEADER_PRE_VALID;
 			$type = GESHI_HEADER_PRE_TABLE;
 			$geshi->set_header_type($type);
 
-// 			$flag = GESHI_NORMAL_LINE_NUMBERS;
+			// 			$flag = GESHI_NORMAL_LINE_NUMBERS;
 			$flag = GESHI_FANCY_LINE_NUMBERS;
 			$geshi->enable_line_numbers($flag);
 
-//			$geshi->start_line_numbers_at(1);
-//			$geshi->enable_classes();
+			//			$geshi->start_line_numbers_at(1);
+			//			$geshi->enable_classes();
 
 			$geshi->set_code_style("font: normal normal 1em monospace; margin:0; padding:0; background:none; vertical-align:top;");
 
@@ -498,34 +498,34 @@ final class GWF_BBCodeItem
 		return sprintf('<iframe title="%s" class="gwf_bb_youtube" type="text/html" width="640" height="390" src="http://www.youtube.com/embed/%s" frameborder="0" allowFullScreen="allowFullScreen"></iframe>', htmlspecialchars($title), $the_id);
 	}
 
-/*
-	public function render_img($htmlspecial, $nl2br, $raw)
-	{
-		$href = $this->text;
-		if ( (false === ($href = $this->filterHREF($href))) || (false !== strpos($href, '&')) )
+	/*
+		public function render_img($htmlspecial, $nl2br, $raw)
 		{
-			return GWF_HTML::lang('err_bb_img');
+			$href = $this->text;
+			if ( (false === ($href = $this->filterHREF($href))) || (false !== strpos($href, '&')) )
+			{
+				return GWF_HTML::lang('err_bb_img');
+			}
+
+			$title = isset($this->params['title']) ? $this->params['title'] : GWF_HTML::lang('an_img');
+			$width = isset($this->params['width']) ? (int)$this->params['width'] : NULL;
+			$height = isset($this->params['height']) ? (int)$this->params['height'] : NULL;
+			$w = $h = '';
+
+			if ( ($width !== NULL) && ($width > 15) && ($width < 640) )
+			{
+				$w = " width=\"{$width}\"";
+			}
+
+			if ( ($height !== NULL) && ($height > 15) && ($height < 480) )
+			{
+				$h = " height=\"{$height}\"";
+			}
+
+			$title = htmlspecialchars($title);
+			$alt = $title;
+
+			return sprintf('<img class="gwf_bb_img" alt="%s" title="%s"%s%s src="%s" />', $alt, $title, $w, $h, $href);
 		}
-
-		$title = isset($this->params['title']) ? $this->params['title'] : GWF_HTML::lang('an_img');
-		$width = isset($this->params['width']) ? (int)$this->params['width'] : NULL;
-		$height = isset($this->params['height']) ? (int)$this->params['height'] : NULL;
-		$w = $h = '';
-
-		if ( ($width !== NULL) && ($width > 15) && ($width < 640) )
-		{
-			$w = " width=\"{$width}\"";
-		}
-
-		if ( ($height !== NULL) && ($height > 15) && ($height < 480) )
-		{
-			$h = " height=\"{$height}\"";
-		}
-
-		$title = htmlspecialchars($title);
-		$alt = $title;
-
-		return sprintf('<img class="gwf_bb_img" alt="%s" title="%s"%s%s src="%s" />', $alt, $title, $w, $h, $href);
-	}
-*/
+	*/
 }

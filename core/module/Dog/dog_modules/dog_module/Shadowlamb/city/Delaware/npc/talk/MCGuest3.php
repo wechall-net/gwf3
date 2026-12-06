@@ -18,13 +18,13 @@ final class Delaware_MCGuest3 extends SR_TalkingNPC
 		{
 			case 'emo': case 'emos':
 				return $this->rply('emo');
-// 				return $this->reply('Yeah I hate emos.');
+				// 				return $this->reply('Yeah I hate emos.');
 			case 'goth': case 'goths':
 				return $this->rply('got');
-// 				return $this->reply('Yeah I hate goths.');
+				// 				return $this->reply('Yeah I hate goths.');
 			default:
 				return $this->rply('default');
-// 				return $this->reply("Damn \X02Emos\X02 and \X02Goths\X02. ლ(╹◡╹)ლ");
+				// 				return $this->reply("Damn \X02Emos\X02 and \X02Goths\X02. ლ(╹◡╹)ლ");
 		}
 	}
 }

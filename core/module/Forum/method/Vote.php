@@ -41,7 +41,7 @@ final class Forum_Vote extends GWF_Method
 			$post->onVoteDown($userid);
 		}
 		return '1:' . $post->getVar('post_votes_up') . ':' . $post->getVar('post_votes_down');
-//		return $this->module->message('msg_voted');
+		//		return $this->module->message('msg_voted');
 	}
 }
 

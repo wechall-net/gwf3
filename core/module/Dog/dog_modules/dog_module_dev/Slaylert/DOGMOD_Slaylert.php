@@ -40,7 +40,7 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 
 	public function after_pull($repo_id, array $data)
 	{
-// 		printf("DOGMOD_CVS::afterPull($repo_id): %s\n", print_r($data, true));
+		// 		printf("DOGMOD_CVS::afterPull($repo_id): %s\n", print_r($data, true));
 
 		$code = $data[0];
 		$pullResult = $data[1];
@@ -105,7 +105,7 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 	public function on_repo_findd_Pb() { $this->onRepoSearchFunc('findd'); }
 	public function on_repo_finddi_Pb() { $this->onRepoSearchFunc('finddi'); }
 	public function on_repo_search_Pb() { $this->onRepoSearchFunc('search'); }
-// 	public function on_repo_searchi_Pb() { $this->onRepoSearchFunc('searchi'); }
+	// 	public function on_repo_searchi_Pb() { $this->onRepoSearchFunc('searchi'); }
 	private function onRepoSearchFunc($worker_method)
 	{
 		$argv = $this->argv();

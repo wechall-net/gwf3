@@ -13,12 +13,12 @@ abstract class SR_FireWeapon extends SR_Weapon
 
 	public function getItemModifiersW(SR_Player $player)
 	{
-//		$fir = Common::clamp($player->get('firearms')); # (fir),
-//		$sub = Common::clamp($player->get($this->getItemSubType())); # (pis,sho,smg,hmg)
-//		$nin = Common::clamp($player->get('ninja')); # (nin)
+		//		$fir = Common::clamp($player->get('firearms')); # (fir),
+		//		$sub = Common::clamp($player->get($this->getItemSubType())); # (pis,sho,smg,hmg)
+		//		$nin = Common::clamp($player->get('ninja')); # (nin)
 		$fir = $player->get('firearms');
 		$sub = $player->get($this->getItemSubType());
-//		$nin = $player->get('ninja');
+		//		$nin = $player->get('ninja');
 		return array(
 			'attack' =>  3.2 + round($fir*2.5 + $sub*1.5, 1), # 4.0
 			'min_dmg' => 0.6 + round($fir*0.2 + $sub*0.4, 1), # 0.6
@@ -45,7 +45,7 @@ abstract class SR_FireWeapon extends SR_Weapon
 		if (false === ($ammo = $player->getItemByName($this->getAmmoName())))
 		{
 			$player->msg('5205');
-// 			$player->message('You are out of ammo!');
+			// 			$player->message('You are out of ammo!');
 			$player->unequip($this);
 			$player->modify();
 			return true;
@@ -61,11 +61,11 @@ abstract class SR_FireWeapon extends SR_Weapon
 		if ($put == 0)
 		{
 			$player->msg('1156');
-// 			$player->message('Your weapon is already loaded.');
+			// 			$player->message('Your weapon is already loaded.');
 			return false;
 		}
 
-//		Dog_Log::debug(sprintf('%s reloads his %s: Nee'))
+		//		Dog_Log::debug(sprintf('%s reloads his %s: Nee'))
 
 		$ammo->useAmount($player, $put);
 		$this->increase('sr4it_ammo', $put);
@@ -77,17 +77,17 @@ abstract class SR_FireWeapon extends SR_Weapon
 			$p->ntice('5206', array($player->getName(), $put, $this->getName(), $busy));
 			$ep->ntice('5206', array($player->getName(), $put, $this->getName(), $busy));
 
-// 			$message = sprintf(' load(s) %d bullet(s) into his %s. %s', $put, $this->getItemName(), Shadowfunc::displayBusy($busy));
-//			$message = sprintf(' load(s) %d bullet(s) into his %s. %s busy.', $put, $this->getItemName(), $player->busy(round($this->getReloadTime()+rand(0, 10))));
-// 			$p->message($player, $message);
-// 			$p->getEnemyParty()->message($player, $message);
+			// 			$message = sprintf(' load(s) %d bullet(s) into his %s. %s', $put, $this->getItemName(), Shadowfunc::displayBusy($busy));
+			//			$message = sprintf(' load(s) %d bullet(s) into his %s. %s busy.', $put, $this->getItemName(), $player->busy(round($this->getReloadTime()+rand(0, 10))));
+			// 			$p->message($player, $message);
+			// 			$p->getEnemyParty()->message($player, $message);
 		} else
 		{
-// 			$message = sprintf('You load %d bullet(s) into your %s.', $put, $this->getItemName());
-// 			$bot = Shadowrap::instance($player);
-// 			$bot->rply('5207', array($put, $this->getName()));
+			// 			$message = sprintf('You load %d bullet(s) into your %s.', $put, $this->getItemName());
+			// 			$bot = Shadowrap::instance($player);
+			// 			$bot->rply('5207', array($put, $this->getName()));
 			$player->msg('5207', array($put, $this->getName()));
-// 			$bot->reply($message);
+			// 			$bot->reply($message);
 		}
 
 		return true;
@@ -125,9 +125,9 @@ abstract class SR_Bow extends SR_FireWeapon
 
 	public function getItemModifiersW(SR_Player $player)
 	{
-//		$fir = Common::clamp($player->get('firearms'));
-//		$sub = Common::clamp($player->get('bows'));
-//		$nin = Common::clamp($player->get('ninja'));
+		//		$fir = Common::clamp($player->get('firearms'));
+		//		$sub = Common::clamp($player->get('bows'));
+		//		$nin = Common::clamp($player->get('ninja'));
 		$fir = $player->get('firearms');
 		$sub = $player->get('bows');
 		$nin = $player->get('ninja');

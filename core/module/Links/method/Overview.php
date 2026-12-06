@@ -4,7 +4,7 @@ final class Links_Overview extends GWF_Method
 {
 	const DEFAULT_BY = 'vs_sum';
 	const DEFAULT_DIR = 'DESC';
-//	const DEFAULT_ORDERBY = '';
+	//	const DEFAULT_ORDERBY = '';
 
 	public function getHTAccess()
 	{
@@ -65,16 +65,16 @@ final class Links_Overview extends GWF_Method
 		$this->by = Common::getGet('by', self::DEFAULT_BY);
 		$this->dir = Common::getGet('dir', self::DEFAULT_DIR);
 
-//		if ($this->by === false && $this->dir === false)
-//		{
-//			$this->by = self::DEFAULT_BY;
-//			$this->dir = self::DEFAULT_DIR;
-//			$this->orderby = self::DEFAULT_ORDERBY;
-//		}
-//		else
-//		{
-			$this->orderby = $links->getMultiOrderby($this->by, $this->dir);
-//		}
+		//		if ($this->by === false && $this->dir === false)
+		//		{
+		//			$this->by = self::DEFAULT_BY;
+		//			$this->dir = self::DEFAULT_DIR;
+		//			$this->orderby = self::DEFAULT_ORDERBY;
+		//		}
+		//		else
+		//		{
+		$this->orderby = $links->getMultiOrderby($this->by, $this->dir);
+		//		}
 
 		$this->tag = GWF_LinksTag::getWhitelistedTag(Common::getGet('tag'), '');
 
@@ -92,12 +92,12 @@ final class Links_Overview extends GWF_Method
 			$href = GWF_WEB_ROOT . 'links/' . Common::urlencodeSEO($this->tag) . '/by/' . $this->by . '/' . $this->dir . '/page-%PAGE%';
 		}
 
-//		var_dump($this->tag);
+		//		var_dump($this->tag);
 
-//		$unread_query = $this->module->getUnreadQuery($this->user);
+		//		$unread_query = $this->module->getUnreadQuery($this->user);
 		$tag_query = $links->getTagQuery($this->tag);
 
-//		var_dump($tag_query);
+		//		var_dump($tag_query);
 
 		if ($this->module->cfgShowPermitted()) {
 			$conditions = "($tag_query)";
@@ -109,7 +109,7 @@ final class Links_Overview extends GWF_Method
 			$conditions = "($perm_query) AND ($tag_query) AND ($mod_query) AND ($member_query) AND ($private_query)";# AND (NOT $unread_query))";
 		}
 
-//		var_dump($conditions);
+		//		var_dump($conditions);
 
 		if (false === ($this->links = $links->selectObjects('*', $conditions, $this->orderby, $this->lpp, $this->from))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
@@ -120,7 +120,7 @@ final class Links_Overview extends GWF_Method
 		$this->add_link_text = GWF_LinksValidator::mayAddLink($this->module, $this->user);
 		$this->hrefAdd = $this->add_link_text === false ? $this->module->getMethodURL('Add', '&tag=' . $this->tag) : false;
 
-//		$this->newLinks = $links->select("(($perm_query) AND ($unread_query) AND ($mod_query) AND ($member_query) AND ($tag_query))", 'link_date ASC');
+		//		$this->newLinks = $links->select("(($perm_query) AND ($unread_query) AND ($mod_query) AND ($member_query) AND ($tag_query))", 'link_date ASC');
 
 		return false;
 	}
@@ -141,7 +141,7 @@ final class Links_Overview extends GWF_Method
 		}
 
 		$with_votes = GWF_Session::isLoggedIn() ? true : $this->module->cfgGuestVotes();
-//		$sortURLNew = $this->module->getMethodURL('NewLinks', '&by=%BY%&dir=%DIR%&page=1');
+		//		$sortURLNew = $this->module->getMethodURL('NewLinks', '&by=%BY%&dir=%DIR%&page=1');
 		$tVars = array(
 			'cloud' => $this->module->templateCloud(),
 			'search' => '', #$this->module->templateSearch(),

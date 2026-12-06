@@ -27,8 +27,8 @@ final class GWF_Shoutbox extends GDO
 	/**
 	 * @return GWF_User
 	 */
-//	public function getUID() { return $this->getVar('shout_uid'); }
-//	public function getUser() { return GWF_User::getByID($this->getVar('shout_uid')); }
+	//	public function getUID() { return $this->getVar('shout_uid'); }
+	//	public function getUser() { return GWF_User::getByID($this->getVar('shout_uid')); }
 	public function getUID() { return $this->getUser()->getID(); }
 	public function getUser() { return $this->getVar('shout_uid'); }
 	public function isGuestShout() { return $this->getUID() === '0'; }
@@ -42,7 +42,7 @@ final class GWF_Shoutbox extends GDO
 		if ($this->isGuestShout())
 		{
 			return $uname;
-//			return GWF_HTML::lang('guest').'_'.$uname;
+			//			return GWF_HTML::lang('guest').'_'.$uname;
 		}
 		return GWF_HTML::anchor(GWF_WEB_ROOT . 'profile/' . urlencode($uname), GWF_HTML::display($uname));
 	}

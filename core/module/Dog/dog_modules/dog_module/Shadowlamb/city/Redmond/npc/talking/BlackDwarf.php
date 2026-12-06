@@ -17,13 +17,13 @@ final class Redmond_BlackDwarf extends SR_TalkingNPC
 				if ($player->hasTemp(self::TEMP_WORD))
 				{
 					$this->rply('yes2');
-// 					$this->reply('Thank you chummer, I really need it and can`t leave.');
+					// 					$this->reply('Thank you chummer, I really need it and can`t leave.');
 					$player->unsetTemp(self::TEMP_WORD);
 					$quest->accept($player);
 				} else
 				{
 					$this->rply('yes1');
-// 					$this->reply('Yes chummer!');
+					// 					$this->reply('Yes chummer!');
 				}
 				break;
 
@@ -31,12 +31,12 @@ final class Redmond_BlackDwarf extends SR_TalkingNPC
 				if ($player->hasTemp(self::TEMP_WORD))
 				{
 					$this->rply('no2');
-// 					$this->reply('Ok, if you don`t have time I have to look for another chummer');
+					// 					$this->reply('Ok, if you don`t have time I have to look for another chummer');
 					$player->unsetTemp(self::TEMP_WORD);
 				} else
 				{
 					$this->rply('no1');
-// 					$this->reply('No what?');
+					// 					$this->reply('No what?');
 				}
 				break;
 
@@ -48,21 +48,21 @@ final class Redmond_BlackDwarf extends SR_TalkingNPC
 				} elseif ($player->hasTemp(self::TEMP_WORD))
 				{
 					$this->rply('pls');
-// 					$this->reply('Can you?');
+					// 					$this->reply('Can you?');
 				} elseif ($done)
 				{
 					$this->rply('thx');
-// 					$this->reply('Thanks to you, I can smith and runecraft items again :)');
+					// 					$this->reply('Thanks to you, I can smith and runecraft items again :)');
 				} elseif ($has)
 				{
 					$this->rply('aww');
-// 					$this->reply('I still have no SmithHammer. No hammer, No business. :/');
+					// 					$this->reply('I still have no SmithHammer. No hammer, No business. :/');
 				} else
 				{
 					$this->rply('run1');
 					$this->rply('run2');
-// 					$this->reply('Yeah, I am the best smith in town, but somebody stole my SmithHammer. The bad thing is I can`t leave to buy one, as I wait for a special delivery of runes.');
-// 					$this->reply('Can you bring me one, so I can continue with my business?');
+					// 					$this->reply('Yeah, I am the best smith in town, but somebody stole my SmithHammer. The bad thing is I can`t leave to buy one, as I wait for a special delivery of runes.');
+					// 					$this->reply('Can you bring me one, so I can continue with my business?');
 					$player->setTemp(self::TEMP_WORD, true);
 				}
 				break;
@@ -75,13 +75,13 @@ final class Redmond_BlackDwarf extends SR_TalkingNPC
 				{
 					$this->rply('hello');
 					$player->giveKnowledge('words', 'Smithing');
-// 					$this->reply("Hello. I am Galdor and I master the art of {$b}smithing{$b} and {$b}runecrafting{$b}.");
+					// 					$this->reply("Hello. I am Galdor and I master the art of {$b}smithing{$b} and {$b}runecrafting{$b}.");
 				}
 				break;
 
 			default:
 				$this->rply('default', array($word));
-// 				$this->reply("I don`t know anything about $word.");
+				// 				$this->reply("I don`t know anything about $word.");
 				break;
 		}
 		return true;

@@ -46,7 +46,7 @@ final class WC_HTML
 			return GWF_HTML::err('ERR_MODULE_MISSING', array('WeChall'));
 		}
 
-// 		$logo_url = GWF_WEB_ROOT.'changes.txt';
+		// 		$logo_url = GWF_WEB_ROOT.'changes.txt';
 		$logo_url = GWF_WEB_ROOT . 'about_wechall';
 
 		return
@@ -217,18 +217,18 @@ final class WC_HTML
 
 		$back .= '</div>';
 		return $back;
-//		$i = 0;
-//		$back = '';
-//		foreach ($sites as $site)
-//		{
-////			$back .= ', '.$site->getLink(true, true);
-//			$back .= $site->getLink(true, true);
-//			if (++$i > $amount) {
-//				break;
-//			}
-//		}
-//
-//		return '<div><span class="wc_head_title">'.$module->lang('head_sites').'</span><span>'.substr($back, 0).'</span></div>';
+		//		$i = 0;
+		//		$back = '';
+		//		foreach ($sites as $site)
+		//		{
+		////			$back .= ', '.$site->getLink(true, true);
+		//			$back .= $site->getLink(true, true);
+		//			if (++$i > $amount) {
+		//				break;
+		//			}
+		//		}
+		//
+		//		return '<div><span class="wc_head_title">'.$module->lang('head_sites').'</span><span>'.substr($back, 0).'</span></div>';
 	}
 
 	public static function displayHeaderUsers(Module_WeChall $module, $amount=8)
@@ -261,25 +261,25 @@ final class WC_HTML
 		$back .= '</div>';
 		return $back;
 
-//		var_dump($users);
+		//		var_dump($users);
 		$back = '';
 		foreach ($users as $user)
 		{
 			$back .= sprintf(', <a href="%s" title="%s">%s</a>', $user->getProfileHREF(), $module->lang('a_title', array($user->getVar('user_level'))), $user->displayUsername());
 		}
 
-//		var_dump($back);
+		//		var_dump($back);
 
 		return $module->lang('head_users', array(GWF_WEB_ROOT . 'users/with/All/by/user_regdate/DESC/page-1')) . '&nbsp;' . substr($back, 2);
 	}
 
-//	private static function displayHeaderOnline(Module_WeChall $module, $max=20)
-//	{
-//		$back = '<div class="wc_head_bigbox" style="max-width:30%;">';
-//		$back .= GWF_Notice::getOnlineUsers();
-//		$back .= '</div>';
-//
-//	}
+	//	private static function displayHeaderOnline(Module_WeChall $module, $max=20)
+	//	{
+	//		$back = '<div class="wc_head_bigbox" style="max-width:30%;">';
+	//		$back .= GWF_Notice::getOnlineUsers();
+	//		$back .= '</div>';
+	//
+	//	}
 
 	public static function displayHeaderOnline(Module_WeChall $module, $max=20)
 	{
@@ -317,9 +317,9 @@ final class WC_HTML
 			}
 		}
 
-#        $text .= '<a href="/profile/WeChall" title="Anon#4338 - Support Crew">, WeChall(0xf01d)</a>'; # When we will be satisfied with world-media, we go 4338, if we are fed up and goto war, we go 4339.
+		#        $text .= '<a href="/profile/WeChall" title="Anon#4338 - Support Crew">, WeChall(0xf01d)</a>'; # When we will be satisfied with world-media, we go 4338, if we are fed up and goto war, we go 4339.
 
-// 		$back .= '<div class="wc_head_bigbox" style="max-width:30%;">';
+		// 		$back .= '<div class="wc_head_bigbox" style="max-width:30%;">';
 		$back .= '<div class="wc_head_bigbox" style="float:none;">';
 		$back .= '<div class="wc_head_title"><a href="' . GWF_WEB_ROOT . 'users/with/All/by/user_lastactivity/DESC/page-1">' . $module->lang('head_online', array($online)) . '</a></div>';
 		$back .= '<div class="wc_head_online">';
@@ -422,7 +422,7 @@ final class WC_HTML
 	private static function displayFooterMenu(Module_WeChall $module)
 	{
 		return $module->templatePHP('wcfootermenu.php');
-// 		GWF_HTML::display(self::getRevisionText($module))
+		// 		GWF_HTML::display(self::getRevisionText($module))
 	}
 
 	############
@@ -438,20 +438,20 @@ final class WC_HTML
 		$back .= '<ul>';
 		$back .= self::displayMenuLangSelect($module) . PHP_EOL;
 		$back .= self::displayMenuNews($module) . PHP_EOL;
-// 		$back .= self::displayMenuAbout($module).PHP_EOL;
+		// 		$back .= self::displayMenuAbout($module).PHP_EOL;
 		$back .= self::displayMenuLinks($module) . PHP_EOL;
 		$back .= self::displayMenuSites($module) . PHP_EOL;
-// 		$back .= self::displayMenuPapers($module).PHP_EOL;
+		// 		$back .= self::displayMenuPapers($module).PHP_EOL;
 		$back .= self::displayMenuForum($module) . PHP_EOL;
 		$back .= self::displayMenuRanking($module) . PHP_EOL;
 		$back .= self::displayMenuChallenges($module) . PHP_EOL;
 		$back .= self::displayMenuAccount($module) . PHP_EOL;
 		$back .= self::displayMenuPM($module) . PHP_EOL;
-// 		$back .= self::displayMenuStats($module).PHP_EOL;
+		// 		$back .= self::displayMenuStats($module).PHP_EOL;
 		$back .= self::displayMenuDownload($module) . PHP_EOL;
-// 		$back .= self::displayMenuChat($module).PHP_EOL;
+		// 		$back .= self::displayMenuChat($module).PHP_EOL;
 		$back .= self::displayMenuGroups($module) . PHP_EOL;
-// 		$back .= self::displayMenuUserPages($module).PHP_EOL;
+		// 		$back .= self::displayMenuUserPages($module).PHP_EOL;
 		$back .= self::displayMenuAdmin($module) . PHP_EOL;
 		$back .= self::displayMenuLogout($module) . PHP_EOL;
 
@@ -462,7 +462,7 @@ final class WC_HTML
 
 	public static function displayMenuLangSelect(Module_WeChall $module)
 	{
-//		return '<li id="wc_lang_sel">'.GWF_Website::getSwitchLangSelect(true).'</li>'.PHP_EOL;
+		//		return '<li id="wc_lang_sel">'.GWF_Website::getSwitchLangSelect(true).'</li>'.PHP_EOL;
 		return '<li id="wc_lang_sel">' . GWF_LangSwitch::select() . '</li>' . PHP_EOL;
 	}
 
@@ -681,7 +681,7 @@ final class WC_HTML
 		if ((false === ($user = GWF_Session::getUser())) || ($user->isWebspider()))
 		{
 			return '';
-//			return self::displayMenuStatsGuest($module);
+			//			return self::displayMenuStatsGuest($module);
 		}
 		$sel = Common::getGet('me') === 'Stats' ? ' class="wc_menu_sel"' : '';
 		$href = GWF_WEB_ROOT . 'stats/' . $user->urlencode('user_name');
@@ -805,7 +805,7 @@ final class WC_HTML
 
 	public static function rankingPageButtons()
 	{
-// 		return Module_WeChall::instance()->templatePHP('wcrankingbuttons.php');
+		// 		return Module_WeChall::instance()->templatePHP('wcrankingbuttons.php');
 
 		echo '<nav>' . PHP_EOL;
 		echo '<div class="gwf_buttons_outer">' . PHP_EOL;
@@ -817,7 +817,7 @@ final class WC_HTML
 		echo GWF_Button::generic(self::lang('btn_country_rank'), GWF_WEB_ROOT . 'country_ranking', 'generic', '', Common::getGet('me')==='RankingCountry');
 		echo GWF_Button::generic(self::lang('btn_tag_rank'), GWF_WEB_ROOT . 'category_ranking', 'generic', '', Common::getGet('me')==='RankingTag');
 		echo GWF_Button::generic(self::lang('btn_site_masters'), GWF_WEB_ROOT . 'site_masters', 'generic', '', Common::getGet('me')==='SiteMasters');
-#		echo GWF_Button::generic(self::lang('btn_grp_rank'), GWF_WEB_ROOT.'usergroup_ranking');
+		#		echo GWF_Button::generic(self::lang('btn_grp_rank'), GWF_WEB_ROOT.'usergroup_ranking');
 		echo GWF_Button::generic(self::lang('btn_stats'), GWF_WEB_ROOT . 'stats');
 		echo '</div>' . PHP_EOL;
 		echo '</div>' . PHP_EOL;

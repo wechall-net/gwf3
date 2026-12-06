@@ -10,6 +10,6 @@ $name = $item->getItemName();
 	<div>
 	<?php
 		echo Module_Lamb::buyButton($item, $player);
-	?>
+?>
 	</div>
 </div>

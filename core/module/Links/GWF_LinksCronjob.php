@@ -4,13 +4,13 @@ final class GWF_LinksCronjob extends GWF_Cronjob
 {
 	public static function onCronjob(Module_Links $module)
 	{
-//		if (self::needCheck($module))
-//		{
-			self::start('Links');
-			self::checkLinksDown($module);
-			self::end('Links');
-//			$module->saveModuleVar('link_last_check', time());
-//		}
+		//		if (self::needCheck($module))
+		//		{
+		self::start('Links');
+		self::checkLinksDown($module);
+		self::end('Links');
+		//			$module->saveModuleVar('link_last_check', time());
+		//		}
 	}
 	private static function checkLinksDown(Module_Links $module)
 	{

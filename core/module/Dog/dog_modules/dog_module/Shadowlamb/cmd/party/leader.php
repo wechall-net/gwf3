@@ -15,21 +15,21 @@ final class Shadowcmd_leader extends Shadowcmd
 		if (false === ($target = $party->getMemberByArg($args[0])))
 		{
 			$player->msg('1089');
-// 			$bot->reply(sprintf('%s is not in your party.', $args[0]));
+			// 			$bot->reply(sprintf('%s is not in your party.', $args[0]));
 			return false;
 		}
 
 		if ($target->isLeader())
 		{
 			$player->msg('1091', array($target->getName()));
-// 			$bot->reply(sprintf('%s is already the party leader.', $target->getName()));
+			// 			$bot->reply(sprintf('%s is already the party leader.', $target->getName()));
 			return false;
 		}
 
 		if ($target->isNPC())
 		{
 			$player->msg('1092');
-// 			$bot->reply(sprintf('You can not give leadership to NPCs.'));
+			// 			$bot->reply(sprintf('You can not give leadership to NPCs.'));
 			return false;
 		}
 
@@ -38,7 +38,7 @@ final class Shadowcmd_leader extends Shadowcmd
 			case SR_Party::ACTION_HIJACK:
 			case SR_Party::ACTION_FIGHT:
 				$player->msg('1033');
-// 				$bot->reply(sprintf('You cannot change leadership now.'));
+				// 				$bot->reply(sprintf('You cannot change leadership now.'));
 				return false;
 		}
 
@@ -50,7 +50,7 @@ final class Shadowcmd_leader extends Shadowcmd
 		}
 
 		$party->ntice('5138', array($target->getName()));
-// 		$party->notice(sprintf('%s is the new party leader.', $target->getName()));
+		// 		$party->notice(sprintf('%s is the new party leader.', $target->getName()));
 		return true;
 	}
 }

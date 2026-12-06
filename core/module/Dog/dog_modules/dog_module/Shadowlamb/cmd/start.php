@@ -10,7 +10,7 @@ final class Shadowcmd_start extends Shadowcmd
 		if ($player->isCreated())
 		{
 			$bot->rply('1171');
-// 			$bot->reply('Your character has been created already. You can type '.$c.'reset to start over.');
+			// 			$bot->reply('Your character has been created already. You can type '.$c.'reset to start over.');
 			return false;
 		}
 
@@ -27,7 +27,7 @@ final class Shadowcmd_start extends Shadowcmd
 		if (!in_array($race, $races2, true))
 		{
 			$bot->rply('1172', array($races));
-// 			$bot->reply('Your race is unknown or an NPC only race. Valid races: '.$races.'.');
+			// 			$bot->reply('Your race is unknown or an NPC only race. Valid races: '.$races.'.');
 			return false;
 		}
 
@@ -35,7 +35,7 @@ final class Shadowcmd_start extends Shadowcmd
 		if (!SR_Player::isValidGender($gender))
 		{
 			$bot->rply('1173', array($genders));
-// 			$bot->reply('Your gender is unknown. Valid genders: '.$genders.'.');
+			// 			$bot->reply('Your gender is unknown. Valid genders: '.$genders.'.');
 			return false;
 		}
 

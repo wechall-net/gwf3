@@ -22,11 +22,11 @@ final class Seattle_Florist_Lilly extends SR_TalkingNPC
 				}
 			default:
 				parent::onNPCTalk($player, $word, $args);
-// 				if (Shadowlang::hasLangNPC($this, $player, $word))
-// 				{
-// 					return $this->rply($word, $args);
-// 				}
-// 				return $this->rply('default', $args);
+				// 				if (Shadowlang::hasLangNPC($this, $player, $word))
+				// 				{
+				// 					return $this->rply($word, $args);
+				// 				}
+				// 				return $this->rply('default', $args);
 		}
 	}
 }

@@ -60,16 +60,16 @@ final class GWF_ModuleLoader
 		{
 			require_once $module->getModuleFilePath($classname . '.php');
 		}
-// 		GWF_File::filewalker($module->getDir(), array(__CLASS__, 'includeFile'), false, false);
+		// 		GWF_File::filewalker($module->getDir(), array(__CLASS__, 'includeFile'), false, false);
 	}
 
-// 	public static function includeFile($entry, $fullpath, $args=NULL)
-// 	{
-// 		if (Common::endsWith($entry, '.php'))
-// 		{
-// 			require_once($fullpath);
-// 		}
-// 	}
+	// 	public static function includeFile($entry, $fullpath, $args=NULL)
+	// 	{
+	// 		if (Common::endsWith($entry, '.php'))
+	// 		{
+	// 			require_once($fullpath);
+	// 		}
+	// 	}
 
 	###############
 	### Load FS ###
@@ -126,7 +126,7 @@ final class GWF_ModuleLoader
 		if (false === ($module_db = GWF_Module::loadModuleDB($name))) {
 			$options = 0;
 			$options |= $module->getDefaultAutoLoad() ? GWF_Module::AUTOLOAD : 0;
-//			$options |= $module->getDefaultEnabled() ? GWF_Module::ENABLED : 0;
+			//			$options |= $module->getDefaultEnabled() ? GWF_Module::ENABLED : 0;
 			$data = array(
 				'module_id' => 0,
 				'module_name' => $name,
@@ -156,7 +156,7 @@ final class GWF_ModuleLoader
 	###############
 	public static function installModule(GWF_Module $module, $dropTables=false)
 	{
-//		$module->onStartup();
+		//		$module->onStartup();
 		$module->onLoadLanguage();
 		return
 			self::installModuleClasses($module, $dropTables) .
@@ -206,13 +206,13 @@ final class GWF_ModuleLoader
 	private static function installModuleC(GWF_Module $module, $dropTables=false)
 	{
 		$module->setVar('module_version', $module->getVersionFS());
-//		$module->setOption(GWF_Module::ENABLED, $module->getDefaultEnabled());
+		//		$module->setOption(GWF_Module::ENABLED, $module->getDefaultEnabled());
 		if (false === $module->replace()) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-//		if (false === $module->saveOption(GWF_Module::ENABLED, true)) {
-//			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-//		}
+		//		if (false === $module->saveOption(GWF_Module::ENABLED, true)) {
+		//			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
+		//		}
 		return '';
 	}
 
@@ -287,9 +287,9 @@ final class GWF_ModuleLoader
 		$var_t = GDO::table('GWF_ModuleVar');
 
 		# TODO: SAFE CLEANUP
-//		if (false === $var_t->deleteWhere("mv_mid=$id")) {
-//			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-//		}
+		//		if (false === $var_t->deleteWhere("mv_mid=$id")) {
+		//			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
+		//		}
 
 		$back = '';
 
@@ -367,23 +367,23 @@ final class GWF_ModuleLoader
 
 	private static function getBoolValue($value)
 	{
-// 		if (is_numeric($value))
-// 		{
-			return $value ? '1' : '0';
-// 		}
-// 		return false;
-// 		$true = array('on', 'yes', 'true', '1', 'y', 'ja', 'si', 'oui');
-// 		$false = array('off', 'no', 'false', '0', 'n', 'nein', 'no', 'non');
-// 		$value = strtolower($value);
-// 		if (in_array($value, $true, true)) {
-// 			return '1';
-// 		}
-// 		elseif (in_array($value, $false, true)) {
-// 			return '0';
-// 		}
-// 		else {
-// 			return false;
-// 		}
+		// 		if (is_numeric($value))
+		// 		{
+		return $value ? '1' : '0';
+		// 		}
+		// 		return false;
+		// 		$true = array('on', 'yes', 'true', '1', 'y', 'ja', 'si', 'oui');
+		// 		$false = array('off', 'no', 'false', '0', 'n', 'nein', 'no', 'non');
+		// 		$value = strtolower($value);
+		// 		if (in_array($value, $true, true)) {
+		// 			return '1';
+		// 		}
+		// 		elseif (in_array($value, $false, true)) {
+		// 			return '0';
+		// 		}
+		// 		else {
+		// 			return false;
+		// 		}
 	}
 
 	#############################

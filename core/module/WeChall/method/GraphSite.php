@@ -46,17 +46,17 @@ final class WeChall_GraphSite extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-//		$db = gdo_db();
-//		$table = $history->getTableName();
-//		if (false === ($result = $db->query("SELECT sitehist_date, $field FROM $table WHERE sitehist_sid=$siteid ORDER BY sitehist_date ASC"))) {
-//			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-//		}
+		//		$db = gdo_db();
+		//		$table = $history->getTableName();
+		//		if (false === ($result = $db->query("SELECT sitehist_date, $field FROM $table WHERE sitehist_sid=$siteid ORDER BY sitehist_date ASC"))) {
+		//			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
+		//		}
 
 		//load in the data
 		$xdataarray = array();
 		$ydataarray = array();
 		$highestvalue = 0;
-//		while (false !== ($row = $db->fetchRow($result)))
+		//		while (false !== ($row = $db->fetchRow($result)))
 		while (false !== ($row = $history->fetch($result, GDO::ARRAY_N)))
 		{
 			$value = (int)$row[1];
@@ -84,7 +84,7 @@ final class WeChall_GraphSite extends GWF_Method
 			$graph = new Graph($this->module->cfgGraphWidth(), $this->module->cfgGraphHeight());
 			$graph->SetScale('intlin', 1, 2, 1, 2);
 			$caption = new Text($this->module->lang('err_graph_empty'), 0.1, 0.8);
-//			$caption->SetFont(FS_BOLD);
+			//			$caption->SetFont(FS_BOLD);
 			$graph->AddText($caption);
 			$graph->stroke();
 			die(0);
@@ -98,12 +98,12 @@ final class WeChall_GraphSite extends GWF_Method
 
 		$graph->SetScale('datlin', 0, 1.05 * $highestvalue);
 		$graph->title->Set($graphtitle);
-//		$graph->title->SetFont(FF_ARIAL, FS_NORMAL, 12);
+		//		$graph->title->SetFont(FF_ARIAL, FS_NORMAL, 12);
 		$graph->SetColor(array(238, 238, 238));
 		$graph->SetMarginColor(array(208, 211, 237));
 		$graph->SetShadow();
 		$graph->xaxis->SetLabelAngle(90);
-//		$graph->xaxis->SetTickPositions($xticks, NULL, $xdataarray);
+		//		$graph->xaxis->SetTickPositions($xticks, NULL, $xdataarray);
 		$graph->xaxis->scale->SetDateFormat($dateformat);
 		$graph->img->SetMargin(50, 40, 40, $datemargin);
 
@@ -111,7 +111,7 @@ final class WeChall_GraphSite extends GWF_Method
 		$lineplot->SetColor("blue");
 		$lineplot->SetWeight(2);
 		$graph->Add($lineplot);
-//		$graph->img->SetAntiAliasing();
+		//		$graph->img->SetAntiAliasing();
 		// Display the graph
 		GWF_HTTP::noCache();
 		$graph->Stroke();

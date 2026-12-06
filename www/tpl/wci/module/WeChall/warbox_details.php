@@ -37,12 +37,12 @@ function solving_form($tVars, WC_Warflag $flag)
 	$form .= sprintf('<input type="text" name="password_solution" value="" />');
 	$form .= sprintf('<input type="submit" name="igotitnow" value="!" />');
 	$form .= GWF_Form::end();
-// 	$data = array(
-// 		'flagid' => array(GWF_Form::HIDDEN, $flag->getID()),
-// 		'solution' => array(GWF_Form::STRING, ''),
-// 	);
-// 	$form = new GWF_Form($tVars['method'], $data);
-// 	return $form->templateX();
+	// 	$data = array(
+	// 		'flagid' => array(GWF_Form::HIDDEN, $flag->getID()),
+	// 		'solution' => array(GWF_Form::STRING, ''),
+	// 	);
+	// 	$form = new GWF_Form($tVars['method'], $data);
+	// 	return $form->templateX();
 	return $form;
 }
 
@@ -86,14 +86,14 @@ foreach ($tVars['data'] as $flag)
 			echo GWF_Table::column(solving_form($tVars, $flag));
 		}
 	}
-// 	if ( ($user !== false) && () )
-// 	{
-// 		echo GWF_Table::column(GWF_Button::bell($href_flags, 'Enter Flags'));
-// 	}
-// 	else
-// 	{
-// 		echo GWF_Table::column();
-// 	}
+	// 	if ( ($user !== false) && () )
+	// 	{
+	// 		echo GWF_Table::column(GWF_Button::bell($href_flags, 'Enter Flags'));
+	// 	}
+	// 	else
+	// 	{
+	// 		echo GWF_Table::column();
+	// 	}
 
 	echo GWF_Table::rowEnd();
 }

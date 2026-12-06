@@ -49,7 +49,7 @@ final class Guestbook_Show extends GWF_Method
 		$conditions = "gbm_gbid=$gbid";
 		$conditions .= $can_moderate ? '' : " AND gbm_options&$mod=0";
 
-//		$orderby = $nested ? 'gbm_replyto ASC, gbm_date ASC' : 'gbm_date ASC';
+		//		$orderby = $nested ? 'gbm_replyto ASC, gbm_date ASC' : 'gbm_date ASC';
 		$orderby = 'gbm_date ASC';
 
 		$msgs = GDO::table('GWF_GuestbookMSG');
@@ -75,7 +75,7 @@ final class Guestbook_Show extends GWF_Method
 		);
 
 		$filename = 'show.tpl';
-//		$filename = $nested ? 'show_nested.php' : 'show.php';
+		//		$filename = $nested ? 'show_nested.php' : 'show.php';
 
 		return $this->module->template($filename, $tVars);
 	}

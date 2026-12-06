@@ -22,7 +22,7 @@ function wcChallVotes(WC_Challenge $chall, $section)
 	$vsid = $chall->getVar('chall_vote_' . $section);
 
 	$query = "SELECT vsr_score, COUNT(vsr_uid) FROM $vsr WHERE vsr_vsid=$vsid GROUP BY(vsr_score) ORDER BY vsr_score ASC";
-//	var_dump($query);
+	//	var_dump($query);
 
 	if (false === ($result = $db->queryRead($query))) {
 		return $back;
@@ -44,7 +44,7 @@ function wcChallVotes(WC_Challenge $chall, $section)
 		$count = 0.00000001;
 	}
 	for ($i = 0; $i <= 10; $i++) {
-//		$back[$i] = array($back[$i][0], $back[$i][1] / $total * 100);
+		//		$back[$i] = array($back[$i][0], $back[$i][1] / $total * 100);
 		$back[$i] = array($back[$i][0], round($back[$i][0] / $count * 100, 2));
 	}
 
@@ -52,7 +52,7 @@ function wcChallVotes(WC_Challenge $chall, $section)
 		$back[11] = array($count, round($total / $count * 10, 2));
 	}
 
-//	var_dump($back);
+	//	var_dump($back);
 
 	return $back;
 }

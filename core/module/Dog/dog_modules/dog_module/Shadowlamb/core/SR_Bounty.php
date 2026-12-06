@@ -41,11 +41,11 @@ final class SR_Bounty extends GDO
 			if ($bounty > 0)
 			{
 				$back .= sprintf($format, $member->getEnum(), $member->getName(), Shadowfunc::displayNuyen($bounty));
-// 				$back .= sprintf(", {$b}%s{$b}-%s(%s)", $i++, $member->getName(), Shadowfunc::displayNuyen($bounty));
+				// 				$back .= sprintf(", {$b}%s{$b}-%s(%s)", $i++, $member->getName(), Shadowfunc::displayNuyen($bounty));
 			}
 		}
 		return $back === '' ? '' : Shadowrun4::lang('meet_bounty', array(ltrim($back, ',; ')));
-// 		return $back === '' ? '' : sprintf(" There is a {$b}bounty{$b} on %s.", substr($back, 2));
+		// 		return $back === '' ? '' : sprintf(" There is a {$b}bounty{$b} on %s.", substr($back, 2));
 	}
 
 	public static function displayBountyPlayer(SR_Player $player)
@@ -57,7 +57,7 @@ final class SR_Bounty extends GDO
 		}
 		$total = Shadowfunc::displayNuyen($bounty);
 		return $player->lang('total_bounty', array($total, $player->getName(), self::displayBountyPlayerDetails($player)));
-// 		return sprintf("There is a total {$b}bounty of %s{$b} for %s: %s.", $total, $player->getName(), self::displayBountyPlayerDetails($player));
+		// 		return sprintf("There is a total {$b}bounty of %s{$b} for %s: %s.", $total, $player->getName(), self::displayBountyPlayerDetails($player));
 	}
 
 	public static function displayBountyPlayerDetails(SR_Player $player)
@@ -67,7 +67,7 @@ final class SR_Bounty extends GDO
 
 	public static function displayBounties(SR_Player $player, $page=1, $ipp=10, $orderby='bounty DESC', $server=NULL)
 	{
-//		$gdo = gdo_db();
+		//		$gdo = gdo_db();
 		$bounties = self::table(__CLASS__);
 		$numItems = $bounties->countRows('', NULL, 'sr4bo_victim');
 		$numPages = GWF_PageMenu::getPagecount($ipp, $numItems);
@@ -78,7 +78,7 @@ final class SR_Bounty extends GDO
 		if (count($bounties) === 0)
 		{
 			return $player->lang('no_bounties');
-// 			return 'There are no bounties at the moment.';
+			// 			return 'There are no bounties at the moment.';
 		}
 
 		$format = $player->lang('fmt_sumlist');
@@ -88,11 +88,11 @@ final class SR_Bounty extends GDO
 		{
 			$ny = Shadowfunc::displayNuyen($data[1]);
 			$out .= sprintf($format, $i+1, $data[0], $ny);
-// 			$out .= sprintf(", \x02%s\X02-%s(%s)", $i+1, $data[0], $ny);
+			// 			$out .= sprintf(", \x02%s\X02-%s(%s)", $i+1, $data[0], $ny);
 		}
 
 		return $player->lang('bounty_page', array($page, $numPages, substr($out, 2)));
-// 		return sprintf('Bounties page %s/%s: %s.', $page, $numPages, substr($out, 2));
+		// 		return sprintf('Bounties page %s/%s: %s.', $page, $numPages, substr($out, 2));
 	}
 
 	public static function cleanupBounties()
@@ -138,7 +138,7 @@ final class SR_Bounty extends GDO
 		{
 			$b = $data['sr4bo_bounty'];
 
-//			SR_BountyHistory::onKilled($killer, $victim, $data['sr4bo_id']);
+			//			SR_BountyHistory::onKilled($killer, $victim, $data['sr4bo_id']);
 
 			$sum += $b;
 		}
@@ -152,7 +152,7 @@ final class SR_Bounty extends GDO
 		self::table(__CLASS__)->deleteWhere($where);
 
 		$killer->msg('5034', array(Shadowfunc::displayNuyen($sum)));
-// 		$killer->message(sprintf("You collected a {$b}bounty{$b}: %s.", Shadowfunc::displayNuyen($sum)));
+		// 		$killer->message(sprintf("You collected a {$b}bounty{$b}: %s.", Shadowfunc::displayNuyen($sum)));
 	}
 }
 ?>

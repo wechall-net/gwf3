@@ -5,7 +5,7 @@ final class Redmond_Pinkhead extends SR_NPC
 	public function getNPCPlayerName() { return 'Pinkhead'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 90.00; }
 	public function canNPCMeet(SR_Party $party) { return true; }
-//	public function getNPCLoot(SR_Player $player) { return array(); }
+	//	public function getNPCLoot(SR_Player $player) { return array(); }
 	public function getNPCEquipment()
 	{
 		return array(

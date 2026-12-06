@@ -24,7 +24,7 @@ final class DOGMOD_Warfare extends Dog_Module
 	################
 	public function onInitServer(Dog_Server $server)
 	{
-//		echo __METHOD__.PHP_EOL;
+		//		echo __METHOD__.PHP_EOL;
 		if (false === ($dir = glob('dog_module/Warfare/ports/*.php')))
 		{
 			Dog_Log::error('Warfare cannot read ports directory.');
@@ -35,7 +35,7 @@ final class DOGMOD_Warfare extends Dog_Module
 
 	public function onInstall()
 	{
-//		echo __METHOD__.PHP_EOL;
+		//		echo __METHOD__.PHP_EOL;
 	}
 
 	###############
@@ -157,8 +157,8 @@ final class DOGMOD_Warfare extends Dog_Module
 
 	private function addTimer(Dog_Server $server)
 	{
-//		echo "Added new timer.\n";
-//		Lamb::instance()->addTimer($server, array($this, 'scanTimer'), NULL, self::TIMEOUT+rand(2,5));
+		//		echo "Added new timer.\n";
+		//		Lamb::instance()->addTimer($server, array($this, 'scanTimer'), NULL, self::TIMEOUT+rand(2,5));
 		Lamb::instance()->addTimer(array($this, 'scanTimer'), self::TIMEOUT+rand(1,5), $server);
 	}
 
@@ -263,7 +263,7 @@ final class DOGMOD_Warfare extends Dog_Module
 
 	private function changeStatus($n)
 	{
-//		echo "Switch Warfare status to $n.\n";
+		//		echo "Switch Warfare status to $n.\n";
 		$this->status = $n;
 	}
 }

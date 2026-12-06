@@ -94,7 +94,7 @@ final class GWF_GuessCodeLang
 					$score += count($matches[0]) * $points;
 				}
 			}
-//			print_r(array($lang, $score));
+			//			print_r(array($lang, $score));
 			if ($score > $max_score)
 			{
 				$max_score = $score;

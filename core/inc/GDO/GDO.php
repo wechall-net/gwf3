@@ -76,7 +76,7 @@ abstract class GDO
 	const TINY     = 0x00100000;
 	const MEDIUM   = 0x00200000;
 	const BIG      = 0x00400000;
-//	const NOT_NULL = 0x00800000;  # Added in GWF4
+	//	const NOT_NULL = 0x00800000;  # Added in GWF4
 
 	const INT      = 0x01000000;  # No 3rd parameter.
 	const DECIMAL  = 0x02000000;  # 3rd parameter is array(DIGITS_BEFORE, DIGITS_AFTER) the comma.
@@ -86,17 +86,17 @@ abstract class GDO
 	const VARCHAR  = 0x10000000;  # 3rd parameter is number of chars.
 	const BLOB     = 0x20000000;  # No 3rd parameter.
 	const ENUM     = 0x40000000;  # 3rd parameter is an array of options.
-//	const MSB_BROKEN = 0x80000000;# This bit does not work on 32 bit systems.
+	//	const MSB_BROKEN = 0x80000000;# This bit does not work on 32 bit systems.
 
 	const MESSAGE  = 0x04041001;
-//	const RES_02   = 0x00000002;  # Reserved for GWF5
-//	const RES_04   = 0x00000004;  # Reserved for GWF5
-//	const RES_08   = 0x00000008;  # Reserved for GWF5
+	//	const RES_02   = 0x00000002;  # Reserved for GWF5
+	//	const RES_04   = 0x00000004;  # Reserved for GWF5
+	//	const RES_08   = 0x00000008;  # Reserved for GWF5
 
 	const BINARY   = 0x00010000;
 	const ASCII    = 0x00020000; # TODO: should be obsolete/default and Free3
 	const UTF8     = 0x00040000; # TODO: means to use GDO charset
-//	const FREE_2   = 0x00080000; # Free1
+	//	const FREE_2   = 0x00080000; # Free1
 
 	const CASE_I         = 0x00001000;
 	const CASE_S         = 0x00002000;
@@ -106,12 +106,12 @@ abstract class GDO
 	const INDEX       = 0x00000100;
 	const UNIQUE      = 0x00000200;
 	const PRIMARY_KEY = 0x00000400;
-//	const RES_0800    = 0x00000800; # Free2
+	//	const RES_0800    = 0x00000800; # Free2
 
 	const JOIN      = 0x00000010;
 	const OBJECT    = 0x01004020; # careful using this, see createObject
 	const GDO_ARRAY = 0x00000040;
-//	const RES_80    = 0x00000080; # Reserved
+	//	const RES_80    = 0x00000080; # Reserved
 
 	#####################
 	### Combined Bits ###
@@ -145,8 +145,8 @@ abstract class GDO
 	const URL_LENGTH = 255;
 
 	protected $gdo_data;
-// 	protected $auto_col;
-// 	protected $primary_keys;
+	// 	protected $auto_col;
+	// 	protected $primary_keys;
 
 	public function __construct($data=NULL) { $this->gdo_data = $data; }
 	public function getGDOData() { return $this->gdo_data; }
@@ -233,7 +233,7 @@ abstract class GDO
 	 */
 	public static function &table($classname)
 	{
-//		return new $classname(false);
+		//		return new $classname(false);
 		if (!isset(self::$GDO_TABLES[$classname]))
 		{
 			self::$GDO_TABLES[$classname] = new $classname();
@@ -248,39 +248,39 @@ abstract class GDO
 
 	public function getAutoColName()
 	{
-// 		if (!isset($this->auto_col))
-// 		{
-// 			$this->auto_col = false;
-			foreach ($this->getColumnDefcache() as $c => $d)
+		// 		if (!isset($this->auto_col))
+		// 		{
+		// 			$this->auto_col = false;
+		foreach ($this->getColumnDefcache() as $c => $d)
+		{
+			if (($d[0]&self::AUTO_INCREMENT) === self::AUTO_INCREMENT)
 			{
-				if (($d[0]&self::AUTO_INCREMENT) === self::AUTO_INCREMENT)
-				{
-					return $c; #$this->auto_col = $c;
-// 					break;
-				}
+				return $c; #$this->auto_col = $c;
+				// 					break;
 			}
-			return false;
-// 		}
-// 		return $this->auto_col;
+		}
+		return false;
+		// 		}
+		// 		return $this->auto_col;
 	}
 
 	public function getPrimaryKeys()
 	{
-// 		if (!isset($this->primary_keys))
-// 		{
-// 			$this->primary_keys = array();
-			$back = array();
-			foreach ($this->getColumnDefcache() as $c => $d)
+		// 		if (!isset($this->primary_keys))
+		// 		{
+		// 			$this->primary_keys = array();
+		$back = array();
+		foreach ($this->getColumnDefcache() as $c => $d)
+		{
+			if (($d[0]&self::PRIMARY_KEY) === self::PRIMARY_KEY)
 			{
-				if (($d[0]&self::PRIMARY_KEY) === self::PRIMARY_KEY)
-				{
-// 					$this->primary_keys[] = $c;
-					$back[] = $c;
-				}
+				// 					$this->primary_keys[] = $c;
+				$back[] = $c;
 			}
-			return $back;
-// 		}
-// 		return $this->primary_keys;
+		}
+		return $back;
+		// 		}
+		// 		return $this->primary_keys;
 	}
 
 	#######################
@@ -475,8 +475,8 @@ abstract class GDO
 		$orderby = $this->getOrderBy($orderby);
 		$limit = self::getLimit($limit, $from);
 		$query = "SELECT {$columns} FROM `{$table}` t " . $join . $where . $groupby . $orderby . $limit;
-// 		echo "$query<br/>\n";
-// 		GWF_Website::addDefaultOutput("$query<br/>\n");
+		// 		echo "$query<br/>\n";
+		// 		GWF_Website::addDefaultOutput("$query<br/>\n");
 		return self::$CURRENT_DB->queryRead($query);
 	}
 
@@ -662,9 +662,9 @@ abstract class GDO
 			$i = 0;
 			while ($i < $len)
 			{
-//				$cond .= sprintf(' AND `%s`.`%s`=`%s`.`%s`', $this->getTableName(), );
+				//				$cond .= sprintf(' AND `%s`.`%s`=`%s`.`%s`', $this->getTableName(), );
 				$cond .= ' AND ' . $valid[$i++] . '=' . $valid[$i++];
-//				$cond .= ' AND '.$valid[$i++].'='.$c.'.'.$valid[$i++];
+				//				$cond .= ' AND '.$valid[$i++].'='.$c.'.'.$valid[$i++];
 			}
 			$cond = substr($cond, 5);
 		}
@@ -1101,10 +1101,10 @@ abstract class GDO
 		foreach ($cd as $c => $d)
 		{
 			$flags = (int)$d[0];
-//			if (($flags & self::PRIMARY_KEY) === self::PRIMARY_KEY)
-// 			{
-//				continue;
-//			}
+			//			if (($flags & self::PRIMARY_KEY) === self::PRIMARY_KEY)
+			// 			{
+			//				continue;
+			//			}
 			if (($flags & self::OBJECT) === self::OBJECT)
 			{
 				continue;
@@ -1113,10 +1113,10 @@ abstract class GDO
 			{
 				continue;
 			}
-//			echo "$c is ".$this->gdo_data[$c].'<br/>'.PHP_EOL;
+			//			echo "$c is ".$this->gdo_data[$c].'<br/>'.PHP_EOL;
 			$hash .= '::' . $c . '::' . $this->gdo_data[$c];
 		}
-//		var_dump($hash);
+		//		var_dump($hash);
 		return substr(md5($hash . GWF_SECRET_SALT), 0, 12);
 	}
 

@@ -195,7 +195,7 @@ class Shadowcmd
 				# Leader
 				if ($leader === true)
 				{
-	// 				$commands = array_merge($commands, self::shortcutArray($location->getLeaderCommands($player)));
+					// 				$commands = array_merge($commands, self::shortcutArray($location->getLeaderCommands($player)));
 					$commands = array_merge($commands, $location->getLeaderCommands($player));
 					if ($location->isPVP())
 					{
@@ -205,7 +205,7 @@ class Shadowcmd
 				# Talk
 				$commands = array_merge($commands, $location->getNPCTalkCommands($player));
 				# Special
-	// 			$commands = array_merge($commands, self::shortcutArray($location->getCommands($player)));
+				// 			$commands = array_merge($commands, self::shortcutArray($location->getCommands($player)));
 				$commands = array_merge($commands, $location->getCommands($player));
 			} elseif (false !== ($location = $party->getLocationClass('outside')))
 			{
@@ -213,21 +213,21 @@ class Shadowcmd
 				{
 					$commands[] = 'hijack';
 				}
-	//			if ($location->isPVP())
-	//			{
-					$commands[] = 'fight';
-	//			}
+				//			if ($location->isPVP())
+				//			{
+				$commands[] = 'fight';
+				//			}
 			}
 		}
 
-// 		if ($long_versions === false)
-// 		{
-// 			$commands = array_map(array(__CLASS__, 'shortcut'), $commands);
-// 		}
-// 		if ($long_versions === true)
-// 		{
-// 			$commands = array_map(array(__CLASS__, 'unshortcut'), $commands);
-// 		}
+		// 		if ($long_versions === false)
+		// 		{
+		// 			$commands = array_map(array(__CLASS__, 'shortcut'), $commands);
+		// 		}
+		// 		if ($long_versions === true)
+		// 		{
+		// 			$commands = array_map(array(__CLASS__, 'unshortcut'), $commands);
+		// 		}
 
 		##############
 		### FORMAT ###
@@ -239,14 +239,14 @@ class Shadowcmd
 
 		if ($boldify)
 		{
-// 			if ($long_versions === true)
-// 			{
-// 				$commands = array_map(array(__CLASS__, 'boldify_longs'), $commands);
-// 			}
-// 			else
-// 			{
-				$commands = array_map(array(__CLASS__, 'boldify'), $commands);
-// 			}
+			// 			if ($long_versions === true)
+			// 			{
+			// 				$commands = array_map(array(__CLASS__, 'boldify_longs'), $commands);
+			// 			}
+			// 			else
+			// 			{
+			$commands = array_map(array(__CLASS__, 'boldify'), $commands);
+			// 			}
 		}
 
 		# Shortcut
@@ -281,21 +281,21 @@ class Shadowcmd
 		return $bold . $cmd . $bold;
 	}
 
-// 	public static function boldify_longs($cmd)
-// 	{
-// 		$short = self::untranslate($cmd);
-// // 		$short = self::shortcut($cmd);
-// 		if ($short === self::boldify($short))
-// 		{
-// 			return $cmd;
-// 		}
-// 		return "\X02{$cmd}\X02";
-// 	}
+	// 	public static function boldify_longs($cmd)
+	// 	{
+	// 		$short = self::untranslate($cmd);
+	// // 		$short = self::shortcut($cmd);
+	// 		if ($short === self::boldify($short))
+	// 		{
+	// 			return $cmd;
+	// 		}
+	// 		return "\X02{$cmd}\X02";
+	// 	}
 
 	public static function boldify($cmd)
 	{
-// 		$cmd_trans = $cmd;
-// 		$cmd = self::untranslate($cmd);
+		// 		$cmd_trans = $cmd;
+		// 		$cmd = self::untranslate($cmd);
 		if (!in_array($cmd, self::$BOLD, true) === true)
 		{
 			# Defaults do not bold.
@@ -348,8 +348,8 @@ class Shadowcmd
 		}
 		$player->msg('0000');
 		return false;
-// 		$c = Shadowrun4::SR_SHORTCUT;
-// 		return 'You did not start the game yet. Type '.$c.'start <race> <gender> to start your journey in Shadowlamb.';
+		// 		$c = Shadowrun4::SR_SHORTCUT;
+		// 		return 'You did not start the game yet. Type '.$c.'start <race> <gender> to start your journey in Shadowlamb.';
 	}
 
 	/**
@@ -359,10 +359,10 @@ class Shadowcmd
 	 */
 	public static function checkLeader(SR_Player $player)
 	{
-// 		if (false === self::checkCreated($player))
-// 		{
-// 			return false;
-// 		}
+		// 		if (false === self::checkCreated($player))
+		// 		{
+		// 			return false;
+		// 		}
 		if ($player->isLeader())
 		{
 			return true;
@@ -387,29 +387,29 @@ class Shadowcmd
 			{
 				$party->ntice('1080', array($member->getName()));
 				return false;
-// 				$back .= sprintf(', %s is dead', $member->getName());
+				// 				$back .= sprintf(', %s is dead', $member->getName());
 			} elseif ($member->isOverloadedFull())
 			{
 				$party->ntice('1081', array($member->getName()));
 				return false;
-// 				$back .= sprintf(', %s is overloaded', $member->getName());
+				// 				$back .= sprintf(', %s is overloaded', $member->getName());
 			}
-// 			elseif ($member->getBase('age') <= 0)
-// 			{
-// 				$party->ntice('1082', array($member->getName(), self::translate('aslset'));
-// 				return false;
-// // 				$back .= sprintf(", %s has no {$b}#asl{$b}", $member->getName());
-// 			}
+			// 			elseif ($member->getBase('age') <= 0)
+			// 			{
+			// 				$party->ntice('1082', array($member->getName(), self::translate('aslset'));
+			// 				return false;
+			// // 				$back .= sprintf(", %s has no {$b}#asl{$b}", $member->getName());
+			// 			}
 		}
 		return true;
-// 		if ($back === '')
-// 		{
-// 			return true;
-// 		}
+		// 		if ($back === '')
+		// 		{
+		// 			return true;
+		// 		}
 
-// 		$party->ntice('', array(substr($back, 2)));
-// 		return false;
-// 		return $back === '' ? false : 'You cannot move because '.substr($back, 2).'.';
+		// 		$party->ntice('', array(substr($back, 2)));
+		// 		return false;
+		// 		return $back === '' ? false : 'You cannot move because '.substr($back, 2).'.';
 	}
 
 	############
@@ -417,7 +417,7 @@ class Shadowcmd
 	############
 	public static function init()
 	{
-// 		Dog_Log::debug(__METHOD__);
+		// 		Dog_Log::debug(__METHOD__);
 		return self::onLoadLanguage();
 	}
 
@@ -453,84 +453,84 @@ class Shadowcmd
 	############
 	### Exec ###
 	############
-/*  DELETE THIS UNUSED CODE for langfile generation.
-	private static $ALLCMDS = array();
-	private static function writeAllCommandsLangFile(SR_Player $player, $message)
-	{
-		$path = sprintf('%scmd', Shadowrun4::getShadowDir());
-		GWF_File::filewalker($path, array(__CLASS__, 'writeAllCommandsB'), true, true);
-		
-		foreach (Shadowrun4::getCities() as $city)
+	/*  DELETE THIS UNUSED CODE for langfile generation.
+		private static $ALLCMDS = array();
+		private static function writeAllCommandsLangFile(SR_Player $player, $message)
 		{
-			$city instanceof SR_City;
-			foreach ($city->getLocations() as $loc)
+			$path = sprintf('%scmd', Shadowrun4::getShadowDir());
+			GWF_File::filewalker($path, array(__CLASS__, 'writeAllCommandsB'), true, true);
+		
+			foreach (Shadowrun4::getCities() as $city)
 			{
-				$loc instanceof SR_Location;
-				foreach ($loc->getCommands($player) as $cmd)
+				$city instanceof SR_City;
+				foreach ($city->getLocations() as $loc)
 				{
-					if (false === in_array($cmd, self::$ALLCMDS))
+					$loc instanceof SR_Location;
+					foreach ($loc->getCommands($player) as $cmd)
 					{
-						self::$ALLCMDS[] = $cmd;
+						if (false === in_array($cmd, self::$ALLCMDS))
+						{
+							self::$ALLCMDS[] = $cmd;
+						}
 					}
-				}
-				foreach ($loc->getNPCTalkCommands($player) as $cmd)
-				{
-					if (false === in_array($cmd, self::$ALLCMDS))
+					foreach ($loc->getNPCTalkCommands($player) as $cmd)
 					{
-						self::$ALLCMDS[] = $cmd;
+						if (false === in_array($cmd, self::$ALLCMDS))
+						{
+							self::$ALLCMDS[] = $cmd;
+						}
 					}
 				}
 			}
-		}
 		
-		sort(self::$ALLCMDS);
+			sort(self::$ALLCMDS);
 
-		# Short
-		$data = '<?php'.PHP_EOL;
-		$data .= '$lang = array('.PHP_EOL;
+			# Short
+			$data = '<?php'.PHP_EOL;
+			$data .= '$lang = array('.PHP_EOL;
 		
-		$longs = self::$ALLCMDS;
+			$longs = self::$ALLCMDS;
 		
-		foreach ($longs as $long)
-		{
-			if (false !== ($short = array_search($long, self::$CMD_SHORTCUTS)))
+			foreach ($longs as $long)
 			{
-				$data .= sprintf("\t'%s' => '%s',\n", $short, $long);
-				unset($longs[$short]);
+				if (false !== ($short = array_search($long, self::$CMD_SHORTCUTS)))
+				{
+					$data .= sprintf("\t'%s' => '%s',\n", $short, $long);
+					unset($longs[$short]);
+				}
+			}
+		
+			$data .= ');'.PHP_EOL;
+			$data .= '?>'.PHP_EOL;
+		
+			$filename = Shadowrun4::getShadowDir().'lang/cmds/cmds_en.php';
+			file_put_contents($filename, $data);
+		
+		
+			# Long
+			$data = '<?php'.PHP_EOL;
+			$data .= '$lang = array('.PHP_EOL;
+		
+			foreach (self::$ALLCMDS as $long)
+			{
+				$data .= sprintf("\t'%s' => '%s',\n", $long, $long);
+			}
+		
+			$data .= ');'.PHP_EOL;
+			$data .= '?>'.PHP_EOL;
+		
+			$filename = Shadowrun4::getShadowDir().'lang/commands/commands_en.php';
+			file_put_contents($filename, $data);
+		}
+		public static function writeAllCommandsB($entry, $fullpath, $args=NULL)
+		{
+			$cmd = substr($entry, 0, -4);
+			if (false === in_array($cmd, self::$ALLCMDS))
+			{
+				self::$ALLCMDS[] = $cmd;
 			}
 		}
-		
-		$data .= ');'.PHP_EOL;
-		$data .= '?>'.PHP_EOL;
-		
-		$filename = Shadowrun4::getShadowDir().'lang/cmds/cmds_en.php';
-		file_put_contents($filename, $data);
-		
-		
-		# Long
-		$data = '<?php'.PHP_EOL;
-		$data .= '$lang = array('.PHP_EOL;
-		
-		foreach (self::$ALLCMDS as $long)
-		{
-			$data .= sprintf("\t'%s' => '%s',\n", $long, $long);
-		}
-		
-		$data .= ');'.PHP_EOL;
-		$data .= '?>'.PHP_EOL;
-		
-		$filename = Shadowrun4::getShadowDir().'lang/commands/commands_en.php';
-		file_put_contents($filename, $data);
-	}
-	public static function writeAllCommandsB($entry, $fullpath, $args=NULL)
-	{
-		$cmd = substr($entry, 0, -4);
-		if (false === in_array($cmd, self::$ALLCMDS))
-		{
-			self::$ALLCMDS[] = $cmd;
-		}
-	}
-// */
+	// */
 
 	public static function onExecute(SR_Player $player, $message)
 	{
@@ -546,17 +546,17 @@ class Shadowcmd
 			if (!$player->isCreated())
 			{
 				$player->msg('0000');
-// 				self::rply($player, '0000');
-// 				Shadowrun4::removePlayer($player);
+				// 				self::rply($player, '0000');
+				// 				Shadowrun4::removePlayer($player);
 			} elseif ($player->isOptionEnabled(SR_Player::DEAD))
 			{
 				$player->msg('5256', array(self::translate('running_mode'), self::shortcut('running_mode'), self::translate('reset')));
-#				self::rply($player, '5256', array(self::translate('running_mode'), self::shortcut('running_mode'), self::translate('reset'))); # You played #running_mode and got killed by an NPC or other #rm player. You are dead. Use #reset to start over.
+				#				self::rply($player, '5256', array(self::translate('running_mode'), self::shortcut('running_mode'), self::translate('reset'))); # You played #running_mode and got killed by an NPC or other #rm player. You are dead. Use #reset to start over.
 			} else
 			{
 				$player->msg('1174');
-#				self::rply($player, '1174');
-// 				$bot->reply('The command is not available for your current action or location. Try '.$c.'c [<l|long>] to see all currently available commands.');
+				#				self::rply($player, '1174');
+				// 				$bot->reply('The command is not available for your current action or location. Try '.$c.'c [<l|long>] to see all currently available commands.');
 			}
 			return false;
 		}

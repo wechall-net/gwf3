@@ -31,14 +31,14 @@ final class Shadowcmd_goto extends Shadowcmd
 		if (false === ($tlc = self::getTLCByArg($player, $args[0])))
 		{
 			$player->msg('1069');
-// 			$player->message('This location is unknown or ambigious.');
+			// 			$player->message('This location is unknown or ambigious.');
 			return false;
 		}
 
 		if (false === ($target = $cityclass->getLocation($tlc)))
 		{
 			$player->msg('1070', array($cityname));
-// 			$bot->reply(sprintf('The location %s does not exist in %s.', $tlc, $cityname));
+			// 			$bot->reply(sprintf('The location %s does not exist in %s.', $tlc, $cityname));
 			return false;
 		}
 
@@ -46,14 +46,14 @@ final class Shadowcmd_goto extends Shadowcmd
 		if (!$player->hasKnowledge('places', $tlc))
 		{
 			$player->msg('1023');
-// 			$bot->reply(sprintf('You don`t know where the %s is.', $tlc));
+			// 			$bot->reply(sprintf('You don`t know where the %s is.', $tlc));
 			return false;
 		}
 
 		if ($party->getLocation('inside') === $tlc)
 		{
 			$player->msg('1071', array($tlc));
-// 			$bot->reply(sprintf('You are already in %s.', $tlc));
+			// 			$bot->reply(sprintf('You are already in %s.', $tlc));
 			return false;
 		}
 
@@ -72,7 +72,7 @@ final class Shadowcmd_goto extends Shadowcmd
 		if (($party->getAction() === SR_Party::ACTION_GOTO) && ($party->getTarget() === $tlc))
 		{
 			$player->msg('5127', array($tlc, $party->displayETA()));
-// 			$bot->reply(sprintf('You are already going to %s. ETA: %s.', $tlc, $party->displayETA()));
+			// 			$bot->reply(sprintf('You are already going to %s. ETA: %s.', $tlc, $party->displayETA()));
 			return false;
 		}
 
@@ -82,7 +82,7 @@ final class Shadowcmd_goto extends Shadowcmd
 		$party->pushAction(SR_Party::ACTION_GOTO, $tlc, $eta);
 		$party->setContactEta(rand(5,15));
 		$party->ntice('5127', array($tlc, $party->displayETA()));
-// 		$party->notice(sprintf('You are going to %s. ETA: %s.', $tlc, GWF_Time::humanDuration($eta)));
+		// 		$party->notice(sprintf('You are going to %s. ETA: %s.', $tlc, GWF_Time::humanDuration($eta)));
 
 		return true;
 	}

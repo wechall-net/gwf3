@@ -29,7 +29,7 @@ final class DOGMOD_PG extends Dog_Module
 
 		if (false === ($channel = $server->getChannel($origin)))
 		{
-//			echo "Unknown channel: $origin\n";
+			//			echo "Unknown channel: $origin\n";
 			return;
 		}
 
@@ -59,7 +59,7 @@ final class DOGMOD_PG extends Dog_Module
 
 		foreach ($nicknames as $nickname)
 		{
-//			echo "checking '$nickname'\n";
+			//			echo "checking '$nickname'\n";
 			foreach ($users as $username)
 			{
 				if (strcasecmp($username, $nickname) === 0) {
@@ -69,7 +69,7 @@ final class DOGMOD_PG extends Dog_Module
 			}
 		}
 
-//		echo "PGCOUNT: $count\n";
+		//		echo "PGCOUNT: $count\n";
 
 		if ($count >= self::HIGHLIGHT_MAX) {
 			$this->kick($server, $channel, $user, "Do not mass-highlight!");

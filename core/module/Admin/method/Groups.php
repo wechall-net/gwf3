@@ -29,20 +29,20 @@ final class Admin_Groups extends GWF_Method
 
 	public function execute()
 	{
-//		if (false !== ($error = $this->sanitize())) {
-//			return $error;
-//		}
-//
+		//		if (false !== ($error = $this->sanitize())) {
+		//			return $error;
+		//		}
+		//
 		return $this->module->templateNav() . $this->templateGroups();
 	}
 
 	################
 	### Sanitize ###
 	################
-//	private function sanitize()
-//	{
-//		return false;
-//	}
+	//	private function sanitize()
+	//	{
+	//		return false;
+	//	}
 
 	##############
 	### Groups ###

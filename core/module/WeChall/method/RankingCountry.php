@@ -36,7 +36,7 @@ final class WeChall_RankingCountry extends GWF_Method
 		$users = GWF_TABLE_PREFIX . 'user';
 		$countries = GWF_TABLE_PREFIX . 'country';
 		$hide_ranking = 'user_options&0x10000000=0';
-// 		$deleted = GWF_User::DELETED;
+		// 		$deleted = GWF_User::DELETED;
 		$desc = "ORDER BY `user_level` DESC";
 		$not_deleted = "`user_options`&2=0";
 		$country_condition = "$not_deleted AND `user_countryid` = `country_id` AND $hide_ranking";

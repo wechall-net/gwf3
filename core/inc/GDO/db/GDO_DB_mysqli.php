@@ -50,11 +50,11 @@ final class GDO_DB_mysqli extends GDO_Database
 		$this->queryWrite("COMMIT");
 	}
 
-// 	public function transactionRollback()
-// 	{
-// 		# Micro rollbacks, seriously?
-// 		$this->queryWrite("ROLLBACK");
-// 	}
+	// 	public function transactionRollback()
+	// 	{
+	// 		# Micro rollbacks, seriously?
+	// 		$this->queryWrite("ROLLBACK");
+	// 	}
 
 	public function queryRead($query)
 	{

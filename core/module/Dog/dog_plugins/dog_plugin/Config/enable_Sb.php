@@ -52,10 +52,10 @@ if ($chan === false)
 		$plugin->rply('mod_on_serv', array($mod->displayName(), $serv->displayName()));
 	}
 
-// 	else
-// 	{
-// 		Dog::rply('err_command');
-// 	}
+	// 	else
+	// 	{
+	// 		Dog::rply('err_command');
+	// 	}
 }
 
 # staff enable in channel
@@ -85,9 +85,9 @@ else
 		$plugin->rply('mod_on_chan', array($mod->displayName(), $chan->displayLongName()));
 	}
 
-// 	else
-// 	{
-// 		Dog::rply('err_command');
-// 	}
+	// 	else
+	// 	{
+	// 		Dog::rply('err_command');
+	// 	}
 }
 ?>

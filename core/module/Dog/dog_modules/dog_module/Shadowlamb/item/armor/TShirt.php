@@ -5,7 +5,7 @@ final class Item_TShirt extends SR_Armor
 	public function getItemPrice() { return 13.95; }
 	public function getItemWeight() { return 250; }
 	public function getItemDescription() { return 'The famous wechall T-Shirt ... Maybe not!'; }
-//	public function isItemSellable() { return false; }
+	//	public function isItemSellable() { return false; }
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

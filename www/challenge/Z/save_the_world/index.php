@@ -14,7 +14,7 @@ echo GWF_Box::box($chall->lang('info'));
 	<p>The solution is the last 20 digits of the symmetric key(m)</p>
 	<?php
 	formSolutionbox($chall);
-	?>
+?>
 </div>
 <?php
 echo $chall->copyrightFooter();

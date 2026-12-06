@@ -31,8 +31,8 @@ final class Quest_Chicago_Uni5 extends SR_Quest
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();
-// 		$ny = $this->getRewardNuyen();
-// 		$dny = Shadowfunc::displayNuyen($ny);
+		// 		$ny = $this->getRewardNuyen();
+		// 		$dny = Shadowfunc::displayNuyen($ny);
 
 		switch ($word)
 		{

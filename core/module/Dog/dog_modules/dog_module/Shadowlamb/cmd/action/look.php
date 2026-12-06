@@ -32,7 +32,7 @@ final class Shadowcmd_look extends Shadowcmd
 			foreach ($party->getMembers() as $member)
 			{
 				$member instanceof SR_Player;
-// 				if ($member->isHuman())
+				// 				if ($member->isHuman())
 				{
 					$back .= sprintf($format, $member->getName());
 				}
@@ -45,7 +45,7 @@ final class Shadowcmd_look extends Shadowcmd
 			return $command_mode ? $player->msg('5120') : true;
 		}
 
-// 		$player->setOption(SR_Player::RESPONSE_PLAYERS);
+		// 		$player->setOption(SR_Player::RESPONSE_PLAYERS);
 
 		# You see these players: %s.
 		if ($command_mode)

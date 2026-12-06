@@ -14,9 +14,9 @@ echo $tVars['page_menu'];
 echo '<div class="cb"></div>' . PHP_EOL;
 
 foreach ($tVars['news'] as $news) {
-if($news['newst_message'] !== NULL)
-{
-?>
+	if($news['newst_message'] !== NULL)
+	{
+		?>
 <div class="gwf_newsbox_item" id="newsid_<?php echo $news['news_id']; ?>">
 	<div class="gwf_newsbox_title">
 		<div class="fr">
@@ -28,26 +28,26 @@ if($news['newst_message'] !== NULL)
 	</div>
 	<?php #if ($is_staff) { echo '<div class="gwf_newsbox_translate">'.$news->getTranslateSelect().'</div>'; } ?>
 	<?php
-	$more = '';
-	if ($module->cfgAllowComments())
-	{
-		if (false !== ($comments = GWF_Module::loadModuleDB('Comments', true, true, true)))
+			$more = '';
+		if ($module->cfgAllowComments())
 		{
-			$comments instanceof Module_Comments;
-			$gid = GWF_Group::getByName(GWF_Group::MODERATOR)->getID();
-			if (false !== ($c = GWF_Comments::getOrCreateComments('_NEWS_ID_' . $news['news_id'], 0, $gid)));
+			if (false !== ($comments = GWF_Module::loadModuleDB('Comments', true, true, true)))
 			{
-				$c instanceof GWF_Comments;
-	//			$more .= '<br/>'.$c->displayMore($tVars['href_comments_more']);
-	//			$more .= '<br/>'.$c->displayTopComments();
-	//			$more .= '<br/>'.$c->displayReplyForm($tVars['href_comments_reply']);
-				$more .= '<br/>' . $c->displayMore();
-				$more .= '<br/>' . $c->displayTopComments();
-				$more .= '<br/>' . $c->displayReplyForm();
+				$comments instanceof Module_Comments;
+				$gid = GWF_Group::getByName(GWF_Group::MODERATOR)->getID();
+				if (false !== ($c = GWF_Comments::getOrCreateComments('_NEWS_ID_' . $news['news_id'], 0, $gid)));
+				{
+					$c instanceof GWF_Comments;
+					//			$more .= '<br/>'.$c->displayMore($tVars['href_comments_more']);
+					//			$more .= '<br/>'.$c->displayTopComments();
+					//			$more .= '<br/>'.$c->displayReplyForm($tVars['href_comments_reply']);
+					$more .= '<br/>' . $c->displayMore();
+					$more .= '<br/>' . $c->displayTopComments();
+					$more .= '<br/>' . $c->displayReplyForm();
+				}
 			}
 		}
-	}
-	?>
+		?>
 
 	<article class="gwf_newsbox_message"><?php echo GWF_Message::display($news['newst_message']) . $more; ?></article>
 	
@@ -59,12 +59,12 @@ if($news['newst_message'] !== NULL)
 //		$buttons = $button_show_forum;
 //		echo GWF_HTML::div($buttons, 'gwf_buttons');
 //	}
-	?>
+		?>
 	
 </div>
 <hr>
 <?php
-} }
+	} }
 echo $tVars['page_menu']; ?>
 </div>
 

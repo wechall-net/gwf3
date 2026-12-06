@@ -1,9 +1,9 @@
 <?php
 final class WestVegas_Subway extends SR_Subway
 {
-// 	public function getNPCS(SR_Player $player) { return array('talk' => 'WestVegas_Passenger'); }
+	// 	public function getNPCS(SR_Player $player) { return array('talk' => 'WestVegas_Passenger'); }
 	public function getFoundPercentage() { return 100.00; }
-// 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
+	// 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 
 	public function getSubwayTargets(SR_Player $player)
 	{
@@ -16,15 +16,15 @@ final class WestVegas_Subway extends SR_Subway
 		);
 	}
 
-// 	public function onEnter(SR_Player $player)
-// 	{
-// 		parent::onEnter($player);
+	// 	public function onEnter(SR_Player $player)
+	// 	{
+	// 		parent::onEnter($player);
 
-// 		$c = Shadowrun4::SR_SHORTCUT;
-// 		$party = $player->getParty();
-// 		$this->partyMessage($player, 'enter');
-// 		$party->getLeader()->help($this->lang($player, 'help2'));
-// 		$this->partyHelpMessage($player, 'help');
-// 	}
+	// 		$c = Shadowrun4::SR_SHORTCUT;
+	// 		$party = $player->getParty();
+	// 		$this->partyMessage($player, 'enter');
+	// 		$party->getLeader()->help($this->lang($player, 'help2'));
+	// 		$this->partyHelpMessage($player, 'help');
+	// 	}
 }
 ?>

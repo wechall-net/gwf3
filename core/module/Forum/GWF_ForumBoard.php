@@ -147,7 +147,7 @@ final class GWF_ForumBoard extends GDO
 			foreach (self::$boardcache as $board)
 			{
 				$board instanceof GWF_ForumBoard;
-// 				if ('0' !== ($pid = $board->getParentID()))
+				// 				if ('0' !== ($pid = $board->getParentID()))
 				$pid = $board->getParentID();
 				{
 					if (isset(self::$boardcache[$pid]))
@@ -190,7 +190,7 @@ final class GWF_ForumBoard extends GDO
 	 */
 	public static function getBoard($boardid)
 	{
-// 		$boardid = (int) $boardid;
+		// 		$boardid = (int) $boardid;
 		return isset(self::$boardcache[$boardid]) ? self::$boardcache[$boardid] : false;
 	}
 
@@ -319,9 +319,9 @@ final class GWF_ForumBoard extends GDO
 	{
 		$user = GWF_Session::getUser();
 
-//		if ($user !== false && $user->isWebspider()) {
-//			return false;
-//		}
+		//		if ($user !== false && $user->isWebspider()) {
+		//			return false;
+		//		}
 
 		if ('0' === ($gid = $this->getGroupID())) {
 			return true;

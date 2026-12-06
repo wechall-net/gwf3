@@ -35,11 +35,11 @@ final class WeChall_SiteDetails extends GWF_Method
 	public function templateSiteDetail(WC_Site $site)
 	{
 		$this->module->includeVotes();
-//		$this->module->includeForums();
+		//		$this->module->includeForums();
 
-//		GWF_Module::loadModuleDB('Forum', true, true);
-//		GWF_ForumBoard::init(true, true);
-//		GWF_Module::loadModuleDB('Votes', true);
+		//		GWF_Module::loadModuleDB('Forum', true, true);
+		//		GWF_ForumBoard::init(true, true);
+		//		GWF_Module::loadModuleDB('Votes', true);
 
 		$time = $this->module->cfgLastPlayersTime();
 		$tVars = array(

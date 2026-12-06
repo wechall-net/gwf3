@@ -33,9 +33,9 @@ abstract class SR_Location
 	public function getFoundText(SR_Player $player) { return $player->lang('stub_found', array($this->getName())); }
 	public function getEnterText(SR_Player $player) { return $player->lang('stub_enter', array($this->getName())); }
 	public function getHelpText(SR_Player $player) { return $this->getHelpTextNPCs($player); }
-//	public function getFoundText(SR_Player $player) { return sprintf('You found %s. There is no description yet.', $this->getName()); }
-// 	public function getEnterText(SR_Player $player) { return sprintf('You enter the %s. There is no text yet.', $this->getName()); }
-// 	public function getHelpText(SR_Player $player) { return false; }
+	//	public function getFoundText(SR_Player $player) { return sprintf('You found %s. There is no description yet.', $this->getName()); }
+	// 	public function getEnterText(SR_Player $player) { return sprintf('You enter the %s. There is no text yet.', $this->getName()); }
+	// 	public function getHelpText(SR_Player $player) { return false; }
 	public function isPVP() { return false; }
 	public function getCity() { return Common::substrUntil($this->getName(), '_'); }
 	public function getCityClass() { return Shadowrun4::getCity($this->getCity()); }
@@ -90,20 +90,20 @@ abstract class SR_Location
 		return $this->getName();
 
 		# Overriden by location?
-// 		if ($this->hasLang('name'))
-// 		{
-// 			return $this->lang($player, 'name');
-// 		}
+		// 		if ($this->hasLang('name'))
+		// 		{
+		// 			return $this->lang($player, 'name');
+		// 		}
 
-// 		# Default classname
-// 		$key = strtolower($this->getAbstractClassname());
-// 		if (Shadowrun4::hasLang($key))
-// 		{
-// 			return Shadowrun4::langPlayer($player, $key);
-// 		}
+		// 		# Default classname
+		// 		$key = strtolower($this->getAbstractClassname());
+		// 		if (Shadowrun4::hasLang($key))
+		// 		{
+		// 			return Shadowrun4::langPlayer($player, $key);
+		// 		}
 
-// 		# Nothing at all :O
-// 		return $this->getName();
+		// 		# Nothing at all :O
+		// 		return $this->getName();
 	}
 
 	public function hasLang($key)
@@ -141,10 +141,10 @@ abstract class SR_Location
 	 */
 	public function onEnter(SR_Player $player)
 	{
-#		if (!$this->checkOpenTimes($player))
-#		{
-#			return false;
-#		}
+		#		if (!$this->checkOpenTimes($player))
+		#		{
+		#			return false;
+		#		}
 
 		$party = $player->getParty();
 
@@ -232,11 +232,11 @@ abstract class SR_Location
 		}
 
 		# Validate lang file
-// 		$player = Shadowrun4::getDummyPlayer();
-// 		$this->getEnterText($player);
-// 		$this->getHelpText($player);
-// 		$this->getFoundText($player);
-// 		$this->getName();
+		// 		$player = Shadowrun4::getDummyPlayer();
+		// 		$this->getEnterText($player);
+		// 		$this->getHelpText($player);
+		// 		$this->getFoundText($player);
+		// 		$this->getName();
 
 		return true;
 	}
@@ -274,7 +274,7 @@ abstract class SR_Location
 
 		$party->pushAction(SR_Party::ACTION_OUTSIDE);
 		$party->ntice('5020', array($party->getLocation()));
-// 		$party->notice(sprintf('You exit the %s.', $party->getLocation()));
+		// 		$party->notice(sprintf('You exit the %s.', $party->getLocation()));
 		return true;
 	}
 

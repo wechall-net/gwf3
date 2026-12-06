@@ -70,24 +70,24 @@ final class GWF_Newsletter extends GDO
 	}
 
 	###
-/*	public function getNewsletterRow($user)
-	{
-		if (false === ($nl = self::table(__CLASS__)->getRow($user))) {
-			return self::createNewsletterRow($userid);
+	/*	public function getNewsletterRow($user)
+		{
+			if (false === ($nl = self::table(__CLASS__)->getRow($user))) {
+				return self::createNewsletterRow($userid);
+			}
+			return $nl;
 		}
-		return $nl;
-	}
 	
-	public function createNewsletterRow($userid)
-	{
-		$nl = new self(array(
-			'nl_email' => $email,
-			'nl_userid' => 0,
-			'nl_options' => self::TYPE_FIELDS,
-			'nl_unsign' => 'B4Dc0d3dCh42z',
-			'nl_langid' => GWF_Language::getCurrentID(),
-		));
-	}*/
+		public function createNewsletterRow($userid)
+		{
+			$nl = new self(array(
+				'nl_email' => $email,
+				'nl_userid' => 0,
+				'nl_options' => self::TYPE_FIELDS,
+				'nl_unsign' => 'B4Dc0d3dCh42z',
+				'nl_langid' => GWF_Language::getCurrentID(),
+			));
+		}*/
 
 	###############
 	### Preview ###

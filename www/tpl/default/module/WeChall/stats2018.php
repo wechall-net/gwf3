@@ -333,8 +333,8 @@ foreach ($newcomerdata as $sid => $data)
 	$joinyear = substr($joindate, 0, 4);
 	$joinmonth = intval(substr($joindate, 4, 2), 10);
 	printf("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%.02f</td><td>%d</td></tr>\n",
-			$site->getVar('minUsers'), $joinyear, $monthNames[$joinmonth], $site->displayLink(), $data['avgusers'], $site->getUsercount());
-// 	echo "{$site->displayName()} ({$data['avgusers']} users per month) ({$site->getUsercount()} users)<br/>";
+		$site->getVar('minUsers'), $joinyear, $monthNames[$joinmonth], $site->displayLink(), $data['avgusers'], $site->getUsercount());
+	// 	echo "{$site->displayName()} ({$data['avgusers']} users per month) ({$site->getUsercount()} users)<br/>";
 }
 
 uasort($newcomerdata, function($a, $b){
@@ -344,7 +344,7 @@ uasort($newcomerdata, function($a, $b){
 foreach ($newcomerdata as $sid => $data)
 {
 	$site = $allSites[$sid];
-// 	echo "{$site->displayName()} ({$data['avgchalls']} challs per month) ({$site->getChallcount()} challs)<br/>";
+	// 	echo "{$site->displayName()} ({$data['avgchalls']} challs per month) ({$site->getChallcount()} challs)<br/>";
 }
 printf('</table>');
 ?>

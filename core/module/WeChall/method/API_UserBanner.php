@@ -116,7 +116,7 @@ final class WeChall_API_UserBanner extends GWF_Method
 
 		$w = imagesx($logo2);
 		$h = imagesy($logo2);
-// 		die(sprintf("SiZE: %d x %d\n", $w, $h));
+		// 		die(sprintf("SiZE: %d x %d\n", $w, $h));
 
 		$this->box_logo->w = $w;
 		$this->box_logo->h = $h;
@@ -218,7 +218,7 @@ final class WeChall_API_UserBanner extends GWF_Method
 		$this->box_stats = new GWF_GDRect(0, 0, self::WIDTH, self::HEIGHT);
 		$this->box_avatar = new GWF_GDRect();
 
-// 		echo $this->box_stats->toString().PHP_EOL;
+		// 		echo $this->box_stats->toString().PHP_EOL;
 
 		# Image
 		if (false === ($image = imagecreatetruecolor(self::WIDTH, self::HEIGHT)))
@@ -250,7 +250,7 @@ final class WeChall_API_UserBanner extends GWF_Method
 			}
 		}
 
-// 		echo $this->box_stats->toString().PHP_EOL;
+		// 		echo $this->box_stats->toString().PHP_EOL;
 
 		$text = '';
 
@@ -268,7 +268,7 @@ final class WeChall_API_UserBanner extends GWF_Method
 			}
 		}
 
-// 		die($this->getFontPath());
+		// 		die($this->getFontPath());
 
 		$text = substr($text, strlen($divider));
 		if (!GWF_GDText::write($image, $this->getFontPath(), $this->box_stats->x, $this->box_stats->y, $text, $fg, $this->box_stats->w, $size, $spacingx, $spacingy, $mx, $my))
@@ -276,7 +276,7 @@ final class WeChall_API_UserBanner extends GWF_Method
 			return false;
 		}
 
-// 		die();
+		// 		die();
 
 		# Output
 		header('Content-Type: image/jpeg');

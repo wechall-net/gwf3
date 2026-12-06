@@ -33,11 +33,11 @@ final class Shadowcmd_parties extends Shadowcmd
 			$mc = $p->getMemberCount();
 			$item = sprintf('%s(L%s(%s))(M%s)', $leader, $l, $ll, $mc);
 			$out .= sprintf($format, $item);
-// 			$out .= sprintf(', %s(L%s(%s))(M%s)', $leader, $l, $ll, $mc);
+			// 			$out .= sprintf(', %s(L%s(%s))(M%s)', $leader, $l, $ll, $mc);
 		}
 		return $player->msg('5248', array($page, $nPages, ltrim($out, ',; ')));
-// 		$bot = Shadowrap::instance($player);
-// 		$bot->reply(sprintf('Parties page %s from %s: %s.', $page, $nPages, substr($out, 2)));
+		// 		$bot = Shadowrap::instance($player);
+		// 		$bot->reply(sprintf('Parties page %s from %s: %s.', $page, $nPages, substr($out, 2)));
 	}
 }
 ?>

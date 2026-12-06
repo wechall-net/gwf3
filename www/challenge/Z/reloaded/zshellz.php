@@ -70,7 +70,7 @@ function zreloadShowShell($shellid, $narrator, $level, $onfocus=true)
 		GWF_Session::set($sn, array());
 	}
 
-?>
+	?>
 <div class="chall_rel_shell_wrap box">
 	<div class="chall_rel_shell_title"><?php echo sprintf('%s (Level %d)', $title, $level); ?></div>
 	<div class="chall_rel_shell">
@@ -95,7 +95,7 @@ function zreloadShowShell($shellid, $narrator, $level, $onfocus=true)
 
 <?php
 if ($onfocus) {
-?>
+	?>
 <script type="text/javascript">
 var input = document.getElementById('zshell<?php echo $shellid; ?>');
 input.focus();
@@ -241,15 +241,15 @@ function zreloadAppendToShell($shellid, $input, $withPrompt=false, $withXSS=fals
 
 	if ($withPrompt)
 	{
-//		$shellcfg = zreloadGetShellConfig($shellid);
-//		$prompt = $shellcfg[1];
+		//		$shellcfg = zreloadGetShellConfig($shellid);
+		//		$prompt = $shellcfg[1];
 		$input = $prompt . ' ' . $input;
 	}
 
 	if (!$withXSS)
 	{
 		$input = htmlspecialchars($input);
-#		$input = nl2br($input);
+		#		$input = nl2br($input);
 	}
 
 	$sessname = 'zreload_shell_' . $shellid;
@@ -259,9 +259,9 @@ function zreloadAppendToShell($shellid, $input, $withPrompt=false, $withXSS=fals
 		GWF_Session::set($sessname, array());
 	}
 
-/*	if ($noresponse === true) {
-		$input = 'Authentication failed.';
-	}*/
+	/*	if ($noresponse === true) {
+			$input = 'Authentication failed.';
+		}*/
 
 	$input = explode(PHP_EOL, $input);
 	GWF_Session::set($sessname, array_merge(GWF_Session::get($sessname), $input));
@@ -295,17 +295,17 @@ function zreloadCheckInput($shellid, $input, array $answers)
 		$answer_cmd = Common::substrUntil($answer, ' ');
 
 		# DBG
-//		echo sprintf('Checking<br/>');
-//		echo $input.'<br/>';
-//		echo $answer.'<br/>';
-//		echo '<hr/>';
+		//		echo sprintf('Checking<br/>');
+		//		echo $input.'<br/>';
+		//		echo $answer.'<br/>';
+		//		echo '<hr/>';
 
-//		EVIL!
-//		if ($level === 7  || $level ===8)
-//		{
-//			$input =strtolower($input);
-//		}
-//
+		//		EVIL!
+		//		if ($level === 7  || $level ===8)
+		//		{
+		//			$input =strtolower($input);
+		//		}
+		//
 		if ($input === $answer)
 		{
 			return true;

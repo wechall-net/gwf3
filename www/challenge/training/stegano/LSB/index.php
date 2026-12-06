@@ -49,12 +49,12 @@ function lsb_gen_image($solution)
 	}
 
 	lsb_write_string($image, 0, $solution);
-//	lsb_write_string($image, 1, $solution);
-//	lsb_write_string($image, 2, $solution);
+	//	lsb_write_string($image, 1, $solution);
+	//	lsb_write_string($image, 2, $solution);
 
 	$sessid = GWF_Session::getSessID();
 	$out_path = "challenge/training/stegano/LSB/temp/{$sessid}.png";
-// 	$out_path = 'dbimg/lsb/'.$sessid.'.png';
+	// 	$out_path = 'dbimg/lsb/'.$sessid.'.png';
 
 	imagepng($image, $out_path);
 
@@ -75,7 +75,7 @@ function lsb_write_string($image, $n, $solution)
 	imagefilledrectangle($image2, 0, 0, $width, $height, $white);
 	imagettftext($image2, 24, 10, 100, 100, $black, $font, $solution);
 	lsb_write_string_b($n, $image, $image2);
-//	imagepng($image2, "dbimg/lsb/$n.png");
+	//	imagepng($image2, "dbimg/lsb/$n.png");
 	imagedestroy($image2);
 }
 

@@ -80,7 +80,7 @@ final class PageBuilder_Links extends GWF_Method
 
 		if(true === $write && false === $this->module->writeHTA())
 		{
-				$back .= $this->module->error('err_htaccess_writing');
+			$back .= $this->module->error('err_htaccess_writing');
 		}
 
 		return $back . $this->templateLinks();

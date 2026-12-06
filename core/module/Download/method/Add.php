@@ -164,7 +164,7 @@ final class Download_Add extends GWF_Method
 	private function uploadedFile(GWF_Form $form)
 	{
 		if (false === ($file = $form->getVar('file'))) {
-//			echo $this->module->error('err_file');
+			//			echo $this->module->error('err_file');
 			return;
 		}
 		$tempname = 'dbimg/dl/' . basename($file['tmp_name']);
@@ -214,7 +214,7 @@ final class Download_Add extends GWF_Method
 	##################
 	private function sendModMail(GWF_Download $dl)
 	{
-//		$dl->setVar('', $val);
+		//		$dl->setVar('', $val);
 
 		$user = GWF_Session::getUser();
 		foreach (GWF_UserSelect::getUsers(GWF_Group::STAFF) as $staff)

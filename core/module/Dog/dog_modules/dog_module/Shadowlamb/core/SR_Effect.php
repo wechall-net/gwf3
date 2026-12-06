@@ -2,7 +2,7 @@
 final class SR_Effect
 {
 	const MODE_ONCE = 1; # This effect holds until time is reached.
-//	const MODE_STACK = 2; # This effect repeats every time seconds, the effect is stacked.
+	//	const MODE_STACK = 2; # This effect repeats every time seconds, the effect is stacked.
 	const MODE_REPEAT = 3; # This effect repeats every time seconds.
 	const MODE_TRIGGER = 4; # This effect exectues in time seconds.
 	const MODE_ONCE_EXTEND = 5; # This effect holds until time is reached. Adding the same effect will increase time.

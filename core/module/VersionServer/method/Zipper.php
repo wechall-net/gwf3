@@ -22,8 +22,8 @@ final class VersionServer_Zipper extends GWF_Method
 		// 		'www/robots.txt',
 	);
 
-// 	public static $protected_dirs = array(
-// 	);
+	// 	public static $protected_dirs = array(
+	// 	);
 
 	public static $protected_files = array(
 		// 		'www/protected/config.example.php',
@@ -117,7 +117,7 @@ final class VersionServer_Zipper extends GWF_Method
 		if (!class_exists('ZipArchive', false)) {
 			return $this->module->error('err_no_zip');
 		}
-//		require_once 'core/inc/util/GWF_ZipArchive.php';
+		//		require_once 'core/inc/util/GWF_ZipArchive.php';
 
 		# Post Vars
 		if ('' === ($styles = Common::getPostString('style', '')))
@@ -165,14 +165,14 @@ final class VersionServer_Zipper extends GWF_Method
 		}
 
 		# 3rd Party Core
-//		if (false === ($this->zipDir($archive, 'inc3p'))) {
-//			return $this->module->error('err_zip', array(__FILE__, __LINE__));
-//		}
+		//		if (false === ($this->zipDir($archive, 'inc3p'))) {
+		//			return $this->module->error('err_zip', array(__FILE__, __LINE__));
+		//		}
 
 		# Smarty
-//		if (false === ($this->zipDir($archive, 'smarty_lib'))) {
-//			return $this->module->error('err_zip', array(__FILE__, __LINE__));
-//		}
+		//		if (false === ($this->zipDir($archive, 'smarty_lib'))) {
+		//			return $this->module->error('err_zip', array(__FILE__, __LINE__));
+		//		}
 
 		# JS
 		if (false === ($this->zipDir($archive, 'www/js')))
@@ -196,12 +196,12 @@ final class VersionServer_Zipper extends GWF_Method
 			return $this->module->error('err_zip', array(__FILE__, __LINE__));
 		}
 
-//		if (false === ($this->zipDir($archive, 'img/default/country', false))) {
-//			return $this->module->error('err_zip', array(__FILE__, __LINE__));
-//		}
-//		if (false === ($this->zipDir($archive, 'img/default/smile', false))) {
-//			return $this->module->error('err_zip', array(__FILE__, __LINE__));
-//		}
+		//		if (false === ($this->zipDir($archive, 'img/default/country', false))) {
+		//			return $this->module->error('err_zip', array(__FILE__, __LINE__));
+		//		}
+		//		if (false === ($this->zipDir($archive, 'img/default/smile', false))) {
+		//			return $this->module->error('err_zip', array(__FILE__, __LINE__));
+		//		}
 
 		# Temp
 		if (false === $this->addEmptyDirs($archive, self::$tempdirs)) {
@@ -223,9 +223,9 @@ final class VersionServer_Zipper extends GWF_Method
 		}
 
 		# Protected Dirs
-//		if (false === $this->zipDirs($archive, self::$protected_dirs)) {
-//			return $this->module->error('err_zip', array(__FILE__, __LINE__));
-//		}
+		//		if (false === $this->zipDirs($archive, self::$protected_dirs)) {
+		//			return $this->module->error('err_zip', array(__FILE__, __LINE__));
+		//		}
 
 		# Protected Files
 		if (false === ($this->addFiles($archive, self::$protected_files))) {
@@ -241,7 +241,7 @@ final class VersionServer_Zipper extends GWF_Method
 			return $this->module->error('err_zip', array(__FILE__, __LINE__));
 		}
 
-//		chdir(GWF_WWW_PATH);
+		//		chdir(GWF_WWW_PATH);
 
 		$total_files = $archive->getTotalFilesCounter();
 
@@ -257,26 +257,26 @@ final class VersionServer_Zipper extends GWF_Method
 	private function getModuleExtraDirs()
 	{
 		$back = array();
-//		foreach (GWF_Module::getModules() as $name => $module)
-//		{
-//			if (false !== ($mod = GWF_Module::getModule($name)))
-//			{
-//				$back = array_merge($back, $mod->getExtraDirs());
-//			}
-//		}
+		//		foreach (GWF_Module::getModules() as $name => $module)
+		//		{
+		//			if (false !== ($mod = GWF_Module::getModule($name)))
+		//			{
+		//				$back = array_merge($back, $mod->getExtraDirs());
+		//			}
+		//		}
 		return $back;
 	}
 
 	private function getModuleExtraFiles()
 	{
 		$back = array();
-//		foreach (GWF_Module::getModules() as $name => $module)
-//		{
-//			if (false !== ($mod = GWF_Module::getModule($name)))
-//			{
-//				$back = array_merge($back, $mod->getExtraFiles());
-//			}
-//		}
+		//		foreach (GWF_Module::getModules() as $name => $module)
+		//		{
+		//			if (false !== ($mod = GWF_Module::getModule($name)))
+		//			{
+		//				$back = array_merge($back, $mod->getExtraFiles());
+		//			}
+		//		}
 		return $back;
 	}
 
@@ -403,10 +403,10 @@ final class VersionServer_Zipper extends GWF_Method
 
 	private function isIgnored($fullpath)
 	{
-//		# ignored Modules
-//		if ($this->isIgnoredModule($fullpath)) {
-//			return true;
-//		}
+		//		# ignored Modules
+		//		if ($this->isIgnoredModule($fullpath)) {
+		//			return true;
+		//		}
 
 		# no template dir
 		if (0 === preg_match('#tpl/([^/]+)$#', $fullpath, $matches)) {
@@ -425,7 +425,7 @@ final class VersionServer_Zipper extends GWF_Method
 
 	private function isIgnoredModule($fullpath)
 	{
-//		var_dump($fullpath);
+		//		var_dump($fullpath);
 		return false;
 	}
 }

@@ -22,7 +22,7 @@ final class WeChall_CreateGB extends GWF_Method
 		if (false !== ($gb = $mod_gb->getGuestbook($user->getID()))) {
 			GWF_Website::redirect($gb->hrefEdit());
 			return '';
-//			return $this->module->error('err_have_gb');
+			//			return $this->module->error('err_have_gb');
 		}
 
 		$options = GWF_Guestbook::DEFAULT_OPTIONS;

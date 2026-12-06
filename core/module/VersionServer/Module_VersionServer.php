@@ -16,9 +16,9 @@ final class Module_VersionServer extends GWF_Module
 			));
 	}
 
-//	public function onAddMenu()
-//	{
-//		GWF_TopMenu::addMenu('purchase', $this->getMethodURL('Purchase'), '', $this->isMethodSelected('Purchasee'));
-//	}
+	//	public function onAddMenu()
+	//	{
+	//		GWF_TopMenu::addMenu('purchase', $this->getMethodURL('Purchase'), '', $this->isMethodSelected('Purchasee'));
+	//	}
 }
 ?>

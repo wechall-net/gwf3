@@ -4,10 +4,10 @@ final class Guestbook_EditGB extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
 
-//	public function getHTAccess()
-//	{
-//		return 'RewriteRule ^guestbook/edit/(\d+)$ index.php?mo=Guestbook&me=EditGB&gb=$1'.PHP_EOL;
-//	}
+	//	public function getHTAccess()
+	//	{
+	//		return 'RewriteRule ^guestbook/edit/(\d+)$ index.php?mo=Guestbook&me=EditGB&gb=$1'.PHP_EOL;
+	//	}
 
 	public function execute()
 	{

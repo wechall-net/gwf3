@@ -49,10 +49,10 @@ final class GWF_WeChallInstall
 	private static function createForums(Module_WeChall $module, $dropTable)
 	{
 		$back = '';
-//		if (false === ($module_forum = GWF_Module::getModule('Forum'))) {
-//			return GWF_HTML::err('ERR_MODULE_MISSING', 'Forum');
-//		}
-//		$module_forum->onInclude();
+		//		if (false === ($module_forum = GWF_Module::getModule('Forum'))) {
+		//			return GWF_HTML::err('ERR_MODULE_MISSING', 'Forum');
+		//		}
+		//		$module_forum->onInclude();
 
 		$boards = GDO::table('GWF_ForumBoard');
 

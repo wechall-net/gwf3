@@ -24,7 +24,7 @@ final class Chicago_Shooter extends SR_TalkingNPC
 			case 'no': return $this->reply("");
 			case 'negotiation': return $this->reply("");
 			case 'hello': return $this->reply("");
-			#...
+				#...
 			default:
 				return $this->reply("");
 		}

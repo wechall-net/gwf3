@@ -7,7 +7,7 @@ class SR_AI_chatter extends SR_AIExtension
 	private static function chatwrapper($command, SR_RealNPC $npc, array $args)
 	{
 		$player = self::getPlayer(array_shift($args));
-// 		$npc->setChatPartner($player);
+		// 		$npc->setChatPartner($player);
 		if ($player->isHuman())
 		{
 			return $npc->realnpcfunc('on_' . $command, $args);
@@ -73,9 +73,9 @@ class SR_AI_chatter extends SR_AIExtension
 		return self::onChatResponse($npc, $args);
 	}
 
-// 	public function on_shout(SR_RealNPC $npc, SR_Player $player, $message)
-// 	{
-// 	}
+	// 	public function on_shout(SR_RealNPC $npc, SR_Player $player, $message)
+	// 	{
+	// 	}
 
 	public function ai_on_pm(SR_RealNPC $npc, SR_Player $player, $message)
 	{

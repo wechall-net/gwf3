@@ -6,8 +6,8 @@ final class Item_ScrollOfWisdom extends SR_Item
 	public function getItemPrice() { return 19.95; }
 	public function getItemLevel() { return 8; }
 
-//	public function isItemDropable() { return true; }
-//	public function isItemSellable() { return true; }
+	//	public function isItemDropable() { return true; }
+	//	public function isItemSellable() { return true; }
 	public function isItemTradeable() { return false; }
 
 	public function onItemUse(SR_Player $player, array $args)

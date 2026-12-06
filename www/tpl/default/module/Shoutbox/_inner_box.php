@@ -7,7 +7,7 @@ foreach ($tVars['msgs'] as $msg)
 	$msg instanceof GWF_Shoutbox;
 	$user = $msg->getUser();
 	$style = wcStyleForUser($user);
-//	$style = 'background: #'.$color.'!important;';
+	//	$style = 'background: #'.$color.'!important;';
 
 	echo GWF_Table::rowStart(false, '', '', $style);
 	echo sprintf('<td>%s</td>', $msg->displayUsername()) . PHP_EOL;
@@ -30,7 +30,7 @@ function wcStyleForUser($user)
 
 	$user instanceof GWF_User;
 
-//	var_dump($user);
+	//	var_dump($user);
 
 	$user->loadGroups();
 

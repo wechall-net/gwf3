@@ -50,10 +50,10 @@ final class GWF_FormValidator
 		if (GWF_Form::CSRF_OFF === ($level = $form->getCSRFLevel()))
 		{
 		}
-//		elseif ($level === GWF_Form::CSRF_WEAK)
-//		{
-//
-//		}
+		//		elseif ($level === GWF_Form::CSRF_WEAK)
+		//		{
+		//
+		//		}
 		else#if ($level === GWF_Form::CSRF_STRONG)
 		{
 			if ((false === ($token = GWF_CSRF::validateToken())) || ($token !== $form->getCSRFToken()))
@@ -71,7 +71,7 @@ final class GWF_FormValidator
 			$form->onNewCaptcha();
 			return GWF_HTML::lang('ERR_WRONG_CAPTCHA');
 		}
-//		GWF_Session::remove('php_captcha');
+		//		GWF_Session::remove('php_captcha');
 		$form->onSolvedCaptcha();
 		return false;
 	}
@@ -82,7 +82,7 @@ final class GWF_FormValidator
 		$check_sent = $form->getMethod() === GWF_Form::METHOD_POST ? $_POST : $_GET;
 		$check_need = array();
 
-//		var_dump($_POST);
+		//		var_dump($_POST);
 
 		foreach ($form->getFormData() as $key => $data)
 		{
@@ -123,13 +123,13 @@ final class GWF_FormValidator
 
 				case GWF_Form::SUBMITS:
 				case GWF_Form::SUBMIT_IMGS:
-						foreach (array_keys($data[1]) as $key)
-						{
-//							if (false !== ($i = array_search($key, $check_sent, true))) {
-//								unset ($check_sent[$i]);
-//							}
-							unset($check_sent[$key]);
-						}
+					foreach (array_keys($data[1]) as $key)
+					{
+						//							if (false !== ($i = array_search($key, $check_sent, true))) {
+						//								unset ($check_sent[$i]);
+						//							}
+						unset($check_sent[$key]);
+					}
 					break;
 
 				case GWF_Form::FILE:
@@ -157,7 +157,7 @@ final class GWF_FormValidator
 			}
 		}
 
-//		var_dump($check_need);
+		//		var_dump($check_need);
 
 		foreach ($check_need as $key)
 		{

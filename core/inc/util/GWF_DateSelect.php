@@ -27,13 +27,13 @@ final class GWF_DateSelect
 					$selects['i'] = self::getMinuteInput($aKey, $def);
 				}
 			case GWF_Date::LEN_HOUR;
-				$aKey = $key . 'h';
-				$def = Common::getPost($aKey, substr($default, 8, 2));
-				if ($less_selects === true) {
-					$selects['h'] = self::getFormInput($aKey, self::STRING, $def, 2);
-				} else {
-					$selects['h'] = self::getHourInput($aKey, $def);
-				}
+			$aKey = $key . 'h';
+			$def = Common::getPost($aKey, substr($default, 8, 2));
+			if ($less_selects === true) {
+				$selects['h'] = self::getFormInput($aKey, self::STRING, $def, 2);
+			} else {
+				$selects['h'] = self::getHourInput($aKey, $def);
+			}
 			case GWF_Date::LEN_DAY:
 				$aKey = $key . 'd';
 				$def = Common::getPost($aKey, substr($default, 6, 2));

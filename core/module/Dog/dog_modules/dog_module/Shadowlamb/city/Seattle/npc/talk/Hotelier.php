@@ -6,7 +6,7 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 	const TEMP_WORD1 = 'Seattle_Hotelier_NEGO1';
 	const TEMP_WORD2 = 'Seattle_Hotelier_NEGO2';
 
-// 	public function getName() { return 'The hotelier'; }
+	// 	public function getName() { return 'The hotelier'; }
 	public function getName() { return $this->langNPC('name'); }
 
 	private function calcNegPrice(SR_Player $player)
@@ -37,7 +37,7 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 			case 'nego':
 
 				$this->rply('nego1');
-// 				$this->reply('Negotiation. The art of getting better deals by being smart in a discussion.');
+				// 				$this->reply('Negotiation. The art of getting better deals by being smart in a discussion.');
 				if ($player->getBase('negotiation') < 0)
 				{
 					if (!$player->hasTemp(self::TEMP_WORD2))
@@ -45,7 +45,7 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 						$player->setTemp(self::TEMP_WORD1, 1);
 						$player->setTemp(self::TEMP_WORDN, 1);
 						$this->rply('nego2', array($this->calcNegPrice($player)));
-// 						$this->reply('If you like to, I can teach it to you for ... Let\'s say '.$this->calcNegPrice($player).' Nuyen. What do you say?');
+						// 						$this->reply('If you like to, I can teach it to you for ... Let\'s say '.$this->calcNegPrice($player).' Nuyen. What do you say?');
 					}
 				}
 				return true;
@@ -54,7 +54,7 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 				if ($player->hasTemp(self::TEMP_WORD2))
 				{
 					return $this->rply('nego3');
-// 					$this->reply('Haha! No chummer you pushed too far!');
+					// 					$this->reply('Haha! No chummer you pushed too far!');
 				} elseif ($player->hasTemp(self::TEMP_WORD1))
 				{
 					$back = $this->teachNego($player);
@@ -64,21 +64,21 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 				} else
 				{
 					return $this->rply('yes');
-// 					$this->reply('Please use #sleep to rent a room.');
+					// 					$this->reply('Please use #sleep to rent a room.');
 				}
-// 				return;
+				// 				return;
 
 			case 'no':
 				if ($player->hasTemp(self::TEMP_WORD2))
 				{
 					return $this->rply('no1');
-// 					$this->reply('Ok, then not.');
+					// 					$this->reply('Ok, then not.');
 				} elseif ($player->hasTemp(self::TEMP_WORD1))
 				{
 					if ($player->getTemp(self::TEMP_WORDN) >= self::MAX_NO)
 					{
 						$this->rply('no2');
-// 						$this->reply('Ok ok ... You are the boss.');
+						// 						$this->reply('Ok ok ... You are the boss.');
 						$player->unsetTemp(self::TEMP_WORD1);
 						$player->unsetTemp(self::TEMP_WORDN);
 						$player->setTemp(self::TEMP_WORD2, 1);
@@ -86,23 +86,23 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 					{
 						$player->increaseTemp(self::TEMP_WORDN, 1);
 						$this->rply('no3', array($this->calcNegPrice($player)));
-// 						$this->reply(sprintf('Hmm ok... How about %s Nuyen then?', $this->calcNegPrice($player)));
+						// 						$this->reply(sprintf('Hmm ok... How about %s Nuyen then?', $this->calcNegPrice($player)));
 					}
 				} else
 				{
 					return $this->rply('no4');
-// 					$this->reply('Please come back later.');
+					// 					$this->reply('Please come back later.');
 				}
 				return true;
 
 			default:
 				$this->rply('default', array($price));
-// 				$this->reply("Hello. We offer a room to you for {$price} Nuyen per day and person, and we don't negotiate. We hope you enjoy your stay.");
+				// 				$this->reply("Hello. We offer a room to you for {$price} Nuyen per day and person, and we don't negotiate. We hope you enjoy your stay.");
 				$player->giveKnowledge('words', 'Negotiation');
 				return true;
 		}
 
-// 		$this->reply($msg);
+		// 		$this->reply($msg);
 	}
 
 	private function teachNego(SR_Player $player)
@@ -112,8 +112,8 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 		if ($price > $have)
 		{
 			return $this->rply('poor', array($price, $have));
-// 			$this->reply(sprintf('Chummer, I want %s but you only have %s Nuyen.', $price, $have));
-// 			return;
+			// 			$this->reply(sprintf('Chummer, I want %s but you only have %s Nuyen.', $price, $have));
+			// 			return;
 		}
 
 		$player->giveNuyen(-$price);
@@ -121,9 +121,9 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 		$player->modify();
 
 		$player->message($this->langNPC('pay', array($price, $player->getNuyen())));
-// 		$player->message(sprintf('You hand %s Nuyen to the Hotelier and he teaches you the negotiation skill. You now have %s Nuyen left.', $price, $player->getNuyen()));
+		// 		$player->message(sprintf('You hand %s Nuyen to the Hotelier and he teaches you the negotiation skill. You now have %s Nuyen left.', $price, $player->getNuyen()));
 		return $this->rply('paid');
-// 		$this->reply('Thanks chummer. Hope it will help you on your journey.');
+		// 		$this->reply('Thanks chummer. Hope it will help you on your journey.');
 	}
 
 	private function checkRJ3Quest($player)

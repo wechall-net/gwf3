@@ -13,7 +13,7 @@ final class Spell_hummingbird extends SR_SupportSpell
 
 	public function getManaCost(SR_Player $player, $level)
 	{
-//		$level = $this->getLevel($player);
+		//		$level = $this->getLevel($player);
 		return (($level+2)/2) + 1;
 	}
 

@@ -97,7 +97,7 @@ final class Dog_Plugin
 		$this->scope = strtolower($priv[1]);
 		$this->defdis = strlen($priv) > 2 ? '1' : '0';
 		$this->path = $path;
-// 		$this->trans = NULL;
+		// 		$this->trans = NULL;
 	}
 
 	public function getName() { return $this->name; }

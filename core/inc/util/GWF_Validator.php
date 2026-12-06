@@ -19,19 +19,19 @@ final class GWF_Validator
 		return parse_url($url, PHP_URL_SCHEME) !== null;
 	}
 
-//	public static function filterURL($url, $maxlen=255)
-//	{
-//		if (false === ($pos = strpos($url, '://'))) {
-//			return 'http://'.$url;
-//		}
-//		$protocol = strtolower(substr($url, 0, $pos));
-////		$urlpart = substr($url, $pos+3);
-//		static $allowed = array('http', 'https', 'ftp', 'ftps', 'irc', 'ircs');
-//		if (!in_array($protocol, $allowed, true)) {
-//			return false;
-//		}
-//		return $url;
-//	}
+	//	public static function filterURL($url, $maxlen=255)
+	//	{
+	//		if (false === ($pos = strpos($url, '://'))) {
+	//			return 'http://'.$url;
+	//		}
+	//		$protocol = strtolower(substr($url, 0, $pos));
+	////		$urlpart = substr($url, $pos+3);
+	//		static $allowed = array('http', 'https', 'ftp', 'ftps', 'irc', 'ircs');
+	//		if (!in_array($protocol, $allowed, true)) {
+	//			return false;
+	//		}
+	//		return $url;
+	//	}
 
 	/**
 	 * Is most likely a valid email?
@@ -83,56 +83,56 @@ final class GWF_Validator
 	 * prefix url with http:// if no protocol given.
 	 * Recognized protocols are http and https.
 	 */
-//	public static function validateURL($url)
-//	{
-//		if (stripos($url, "https://") === 0) {
-//			return $url;
-//		}
-//
-//		if (stripos($url, "http://") !== 0) {
-//			$url = "http://".$url;
-//		}
-//
-//		return $url;
-//	}
+	//	public static function validateURL($url)
+	//	{
+	//		if (stripos($url, "https://") === 0) {
+	//			return $url;
+	//		}
+	//
+	//		if (stripos($url, "http://") !== 0) {
+	//			$url = "http://".$url;
+	//		}
+	//
+	//		return $url;
+	//	}
 
 	/**
 	 * Check if input is valid md5.
 	 * @return true if $string is 32 char md5. */
-//	public static function isMD5($string)
-//	{
-//		return preg_match('/^[a-f0-9]{32}$/iD', $string) === 1;
-//	}
+	//	public static function isMD5($string)
+	//	{
+	//		return preg_match('/^[a-f0-9]{32}$/iD', $string) === 1;
+	//	}
 
-//	public static function isValidDate($date, $allowBlank=false, $length=8)
-//	{
-//		return GWF_Time::isValidDate($date, $allowBlank, $length);
-//	}
+	//	public static function isValidDate($date, $allowBlank=false, $length=8)
+	//	{
+	//		return GWF_Time::isValidDate($date, $allowBlank, $length);
+	//	}
 
 	public static function isOctalNumber($string)
 	{
-//		if (is_array($string) || is_object($string))
-//		{
-//			return false;
-//		}
+		//		if (is_array($string) || is_object($string))
+		//		{
+		//			return false;
+		//		}
 		return preg_match('/^[0-7]+$/D', $string) === 1;
 	}
 
 	public static function isDecimalNumber($string)
 	{
-//		if (is_array($string) || is_object($string))
-//		{
-//			return false;
-//		}
+		//		if (is_array($string) || is_object($string))
+		//		{
+		//			return false;
+		//		}
 		return preg_match('/^\d+$/D', $string) === 1;
 	}
 
 	public static function isHexNumber($string)
 	{
-//		if (is_array($string) || is_object($string))
-//		{
-//			return false;
-//		}
+		//		if (is_array($string) || is_object($string))
+		//		{
+		//			return false;
+		//		}
 		return preg_match('/^[0-9A-F+$/iD', $string) === 1;
 	}
 
@@ -274,8 +274,8 @@ final class GWF_Validator
 				return $m->lang('err_' . $key, array($min, $max));
 			}
 		}
-//		intval($arg, 10);
-//		if ($arg < $min || $arg > $max) {
+		//		intval($arg, 10);
+		//		if ($arg < $min || $arg > $max) {
 		if ((bccomp("$arg", "$min")<0) || (bccomp("$arg", "$max")>0)) {
 			if ($unset) {
 				$_POST[$key] = '';

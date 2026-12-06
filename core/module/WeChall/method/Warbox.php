@@ -88,22 +88,22 @@ final class WeChall_Warbox extends GWF_Method
 			$where = '';
 		}
 		return $table->selectAll('*', $where, $orderby, $joins, -1, -1, GDO::ARRAY_O);
-// 		$table = GDO::table('WC_Site');
-// 		$back = array();
-// 		$where = 'site_options&'.WC_Site::IS_WARBOX;
-// 		$where .= $all ? '' : ' AND site_status IN ("up","down")';
-// 		if (false === ($result = $table->selectColumn('site_id', $where)))
-// 		{
-// 			return $back;
-// 		}
-// 		foreach ($result as $siteid)
-// 		{
-// 			if (false !== ($site = WC_Site::getByID_Class($siteid)))
-// 			{
-// 				$back[] = $site;
-// 			}
-// 		}
-// 		return $back;
+		// 		$table = GDO::table('WC_Site');
+		// 		$back = array();
+		// 		$where = 'site_options&'.WC_Site::IS_WARBOX;
+		// 		$where .= $all ? '' : ' AND site_status IN ("up","down")';
+		// 		if (false === ($result = $table->selectColumn('site_id', $where)))
+		// 		{
+		// 			return $back;
+		// 		}
+		// 		foreach ($result as $siteid)
+		// 		{
+		// 			if (false !== ($site = WC_Site::getByID_Class($siteid)))
+		// 			{
+		// 				$back[] = $site;
+		// 			}
+		// 		}
+		// 		return $back;
 	}
 
 	private function genConfig()
@@ -137,17 +137,17 @@ final class WeChall_Warbox extends GWF_Method
 			$output .= GWF_Array::toCSV($data) . "\n";
 		}
 
-// 		$format = '%5s, %15s, %5s, %2s, %64s, %24s, %s'."\n";
-// 		$output = vsprintf('#'.$format, explode(',', 'CLS,IP,prt,RS,warhost,displayname,webhost'));
-// 		foreach ($this->getWarboxes(true) as $warbox)
-// 		{
+		// 		$format = '%5s, %15s, %5s, %2s, %64s, %24s, %s'."\n";
+		// 		$output = vsprintf('#'.$format, explode(',', 'CLS,IP,prt,RS,warhost,displayname,webhost'));
+		// 		foreach ($this->getWarboxes(true) as $warbox)
+		// 		{
 
-// 			$warbox instanceof WC_Warbox;
-// 			$output .= sprintf(' '.$format,
-// 				$warbox->getVar('site_classname'), $warbox->getWarIP(),
-// 				$warbox->getWarPort(), $warbox->getWarReduceScore(),
-// 				$warbox->getWarHost(), $warbox->getSitename(), $warbox->getURL())."\n";
-// 		}
+		// 			$warbox instanceof WC_Warbox;
+		// 			$output .= sprintf(' '.$format,
+		// 				$warbox->getVar('site_classname'), $warbox->getWarIP(),
+		// 				$warbox->getWarPort(), $warbox->getWarReduceScore(),
+		// 				$warbox->getWarHost(), $warbox->getSitename(), $warbox->getURL())."\n";
+		// 		}
 		$_GET['ajax'] = 1;
 		GWF_Website::plaintext();
 		return $output;

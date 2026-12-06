@@ -96,20 +96,20 @@ final class Module_Forum extends GWF_Module
 		GWF_Hook::add(GWF_Hook::ADD_TO_GROUP, array(__CLASS__, 'hookAddToGroup'));
 	}
 
-//	public function onAddMenu()
-//	{
-//		$append = '';
-//		if (false !== ($user = GWF_Session::getUser()))
-//		{
-//			require_once 'GWF_ForumThread.php';
-//			$this->unread_threads = $c = GWF_ForumThread::getUnreadThreadCount($user);
-//			if ($c > 0) {
-//				$append = sprintf('[%d]', $c);
-//			}
-//		}
-//
-//		GWF_TopMenu::addMenu('forum', GWF_WEB_ROOT.'forum', $append, $this->isSelected());
-//	}
+	//	public function onAddMenu()
+	//	{
+	//		$append = '';
+	//		if (false !== ($user = GWF_Session::getUser()))
+	//		{
+	//			require_once 'GWF_ForumThread.php';
+	//			$this->unread_threads = $c = GWF_ForumThread::getUnreadThreadCount($user);
+	//			if ($c > 0) {
+	//				$append = sprintf('[%d]', $c);
+	//			}
+	//		}
+	//
+	//		GWF_TopMenu::addMenu('forum', GWF_WEB_ROOT.'forum', $append, $this->isSelected());
+	//	}
 
 	#############
 	### Hooks ###
@@ -141,21 +141,21 @@ final class Module_Forum extends GWF_Module
 	public function getPostsPerThread() { return $this->getModuleVarInt('posts_per_thread', 10); }
 	public function getThreadsPerPage() { return $this->getModuleVarInt('threads_per_page', 20); }
 	public function getNumLatestThreads() { return $this->getModuleVarInt('num_latest_threads', 8); }
-//	public function getNumLatestThreadsPP() { return $this->getModuleVarInt('num_latest_threads_pp', 20); }
+	//	public function getNumLatestThreadsPP() { return $this->getModuleVarInt('num_latest_threads_pp', 20); }
 	public function getMaxTitleLen() { return $this->getModuleVarInt('max_title_len', 128); }
 	public function getMaxDescrLen() { return $this->getModuleVarInt('max_descr_len', 255); }
 	public function getMaxMessageLen() { return $this->getModuleVarInt('max_message_len', 16384); }
 	public function getMaxSignatureLen() { return $this->getModuleVarInt('max_sig_len', 512); }
 	public function isGuestPostAllowed() { return $this->getModuleVarBool('guest_posts', '1'); }
 	public function isGuestPostModerated() { return true; }# $this->getModerationTime() > 0; }
-//	public function getModerationTime() { return $this->getModuleVarInt('mod_guest_time', GWF_Time::ONE_DAY); }
+	//	public function getModerationTime() { return $this->getModuleVarInt('mod_guest_time', GWF_Time::ONE_DAY); }
 	public function isSearchAllowed() { return $this->getModuleVarBool('search', '1'); }
 	public function getNumLastPostsForReply() { return $this->getPostsPerThread() - 1; }
 	public function getModerationSender() { return $this->getModuleVar('mod_sender', GWF_BOT_EMAIL); }
 	public function getModerationReceiver() { return $this->getModuleVar('mod_receiver', GWF_SUPPORT_EMAIL); }
 	public function isUnreadThreadsEnabled() { return $this->getModuleVarBool('unread', '1'); }
 	public function cfgUseGTranslate() { return $this->getModuleVarBool('gtranslate', '1'); }
-//	public function getSubscriptionSender() { return $this->getModuleVar('subscr_sender', GWF_BOT_EMAIL); }
+	//	public function getSubscriptionSender() { return $this->getModuleVar('subscr_sender', GWF_BOT_EMAIL); }
 	public function cfgMailMicrosleep() { return 200000; }
 	public function cfgThanksEnabled() { return $this->getModuleVarBool('thanks', '1'); }
 	public function cfgVotesEnabled() { return $this->getModuleVarBool('votes', '1'); }

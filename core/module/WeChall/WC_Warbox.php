@@ -76,7 +76,7 @@ final class WC_Warbox extends GDO
 
 	public function hrefFlags()
 	{
-// 		return GWF_WEB_ROOT.'index.php?mo=WeChall&me=Warsolve&boxid='.$this->getID();
+		// 		return GWF_WEB_ROOT.'index.php?mo=WeChall&me=Warsolve&boxid='.$this->getID();
 		return $this->hrefDetails();
 	}
 
@@ -207,58 +207,58 @@ final class WC_Warbox extends GDO
 
 			// score, rank, challssolved, maxscore, usercount, challcount
 			$stats[0] += $score;
-// 			$stats[1]; RANK
+			// 			$stats[1]; RANK
 			$stats[2] += $challs;
 			$stats[3] += $maxscore;
-// 			$stats[4]; USERCOUNT
+			// 			$stats[4]; USERCOUNT
 			$stats[5] += count($flags);
 		}
 	}
 
-// 	public function parseWarboxStats(GWF_User $user, &$stats)
-// 	{
-// 		$warchalls = WC_Warchall::getForBoxAndUser($this, $user);
-// 		if (count($warchalls) > 0)
-// 		{
-// 			$score = 0;
-// 			$challs = 0;
-// 			$maxscore = 0;
-// 			foreach ($warchalls as $chall)
-// 			{
-// 				$chall instanceof WC_Warchall;
+	// 	public function parseWarboxStats(GWF_User $user, &$stats)
+	// 	{
+	// 		$warchalls = WC_Warchall::getForBoxAndUser($this, $user);
+	// 		if (count($warchalls) > 0)
+	// 		{
+	// 			$score = 0;
+	// 			$challs = 0;
+	// 			$maxscore = 0;
+	// 			foreach ($warchalls as $chall)
+	// 			{
+	// 				$chall instanceof WC_Warchall;
 
-// 				if ($chall->getVar('wc_solved_at') !== NULL)
-// 				{
-// 					$score += $chall->getVar('wc_score');
-// 					$challs++;
-// 				}
+	// 				if ($chall->getVar('wc_solved_at') !== NULL)
+	// 				{
+	// 					$score += $chall->getVar('wc_score');
+	// 					$challs++;
+	// 				}
 
-// 				$maxscore += $chall->getVar('wc_score');
-// 			}
+	// 				$maxscore += $chall->getVar('wc_score');
+	// 			}
 
-// 			# Save challcount
-// 			$this->setVar('wb_levels', $this->getVar('wb_levels') + count($warchalls));
+	// 			# Save challcount
+	// 			$this->setVar('wb_levels', $this->getVar('wb_levels') + count($warchalls));
 
-// 			# Save usercount?
-// 			if ($this->getSite()->isNoV1())
-// 			{
-// 			}
+	// 			# Save usercount?
+	// 			if ($this->getSite()->isNoV1())
+	// 			{
+	// 			}
 
-// 			// score, rank, challssolved, maxscore, usercount, challcount
-// 			$stats[0] += $score;
-// // 			$stats[1]; RANK
-// 			$stats[2] += $challs;
-// 			$stats[3] += $maxscore;
-// // 			$stats[4]; USERCOUNT
-// 			$stats[5] += count($warchalls);
+	// 			// score, rank, challssolved, maxscore, usercount, challcount
+	// 			$stats[0] += $score;
+	// // 			$stats[1]; RANK
+	// 			$stats[2] += $challs;
+	// 			$stats[3] += $maxscore;
+	// // 			$stats[4]; USERCOUNT
+	// 			$stats[5] += count($warchalls);
 
-// 		}
+	// 		}
 
-// 		# BAH!
-// 		$levels = $this->getVar('wb_levels'); # Get Cache
-// 		$this->setVar('wb_levels', '-2'); # Invalidate cache -.-
-// 		$this->saveVar('wb_levels', $levels); # Save!
-// 	}
+	// 		# BAH!
+	// 		$levels = $this->getVar('wb_levels'); # Get Cache
+	// 		$this->setVar('wb_levels', '-2'); # Invalidate cache -.-
+	// 		$this->saveVar('wb_levels', $levels); # Save!
+	// 	}
 
 	public function isBlacklisted($level)
 	{

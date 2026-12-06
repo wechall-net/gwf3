@@ -73,18 +73,18 @@ final class WCA_FormSetupMail
 		return new GWF_Form($this, $data);
 	}
 
-//	public function validate_wantmail($chall, $arg)
-//	{
-//		if ($arg === '')
-//		{
-//			return false;
-//		}
-//		if (!GWF_Validator::isValidEmail($email, 255))
-//		{
-//			return $chall->lang('err_email');
-//		}
-//		return false;
-//	}
+	//	public function validate_wantmail($chall, $arg)
+	//	{
+	//		if ($arg === '')
+	//		{
+	//			return false;
+	//		}
+	//		if (!GWF_Validator::isValidEmail($email, 255))
+	//		{
+	//			return $chall->lang('err_email');
+	//		}
+	//		return false;
+	//	}
 }
 
 function warchall1createAccount(WC_Challenge $chall)
@@ -107,28 +107,28 @@ function warchall1createAccount(WC_Challenge $chall)
 	$form = $f->form($chall);
 
 	# Form2
-// 	$f2 = new WCA_FormSetupMail();
-// 	if (false === ($db2 = gdo_db_instance(WARGIZ_DB_HOST, WARGIZ_DB_USER, WARGIZ_DB_PASS, WARGIZ_DB_DB)))
-// 	{
-// 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-// 	}
-// 	$email = '';
-// 	if (false !== ($result = $db2->queryFirst("SELECT am_email FROM gwf_audit_mails WHERE am_username='$eusername'", true)))
-// 	{
-// 		$email = $result['am_email'];
-// 	}
-// 	$form2 = $f2->form($chall, $email);
+	// 	$f2 = new WCA_FormSetupMail();
+	// 	if (false === ($db2 = gdo_db_instance(WARGIZ_DB_HOST, WARGIZ_DB_USER, WARGIZ_DB_PASS, WARGIZ_DB_DB)))
+	// 	{
+	// 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
+	// 	}
+	// 	$email = '';
+	// 	if (false !== ($result = $db2->queryFirst("SELECT am_email FROM gwf_audit_mails WHERE am_username='$eusername'", true)))
+	// 	{
+	// 		$email = $result['am_email'];
+	// 	}
+	// 	$form2 = $f2->form($chall, $email);
 
-// 	$back = '';
-// 	if (isset($_POST['setmail']))
-// 	{
-// 		if (false !== ($error = $form2->validate($chall)))
-// 		{
-// 			return $error;
-// 		}
-// 		$back .= warchall1createEMailB($chall, $db2, $eusername);
+	// 	$back = '';
+	// 	if (isset($_POST['setmail']))
+	// 	{
+	// 		if (false !== ($error = $form2->validate($chall)))
+	// 		{
+	// 			return $error;
+	// 		}
+	// 		$back .= warchall1createEMailB($chall, $db2, $eusername);
 
-// 	}
+	// 	}
 
 	if (isset($_POST['create']))
 	{
@@ -147,18 +147,18 @@ function warchall1createAccount(WC_Challenge $chall)
 
 function warchall1createAccountB(WC_Challenge $chall)
 {
-// 	if (false === ($db = gdo_db_instance(WARBOX_DB_HOST, WARBOX_DB_USER, WARBOX_DB_PASS, WARBOX_DB_DB)))
-// 	{
-// 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-// 	}
+	// 	if (false === ($db = gdo_db_instance(WARBOX_DB_HOST, WARBOX_DB_USER, WARBOX_DB_PASS, WARBOX_DB_DB)))
+	// 	{
+	// 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
+	// 	}
 
-// 	$user = GWF_Session::getUser();
-// 	$username = $db->escape(strtolower($user->getVar('user_name')));
-// 	$pass = $db->escape(@crypt($_POST['password1']));
-// 	if (false === $db->queryWrite("REPLACE INTO war_audit_add_user VALUES('{$username}', '{$pass}')"))
-// 	{
-// 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
-// 	}
+	// 	$user = GWF_Session::getUser();
+	// 	$username = $db->escape(strtolower($user->getVar('user_name')));
+	// 	$pass = $db->escape(@crypt($_POST['password1']));
+	// 	if (false === $db->queryWrite("REPLACE INTO war_audit_add_user VALUES('{$username}', '{$pass}')"))
+	// 	{
+	// 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
+	// 	}
 
 	$url = 'https://warchall.net/admin/create_user.php';
 	$user = GWF_Session::getUser();

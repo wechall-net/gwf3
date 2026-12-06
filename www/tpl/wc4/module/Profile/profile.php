@@ -175,7 +175,7 @@ require_once GWF_CORE_PATH . 'module/WeChall/WC_HistoryUser2.php';
 if ($u->getLevel() > 0)
 {
 	echo wcProfileLastActivity($u, 10, $priv);
-// 	echo '<div class="cb"></div>'.PHP_EOL;
+	// 	echo '<div class="cb"></div>'.PHP_EOL;
 	echo '<section class="profile_graphs">';
 	echo wcProfileGraphRank($u);
 	echo wcProfileGraphScore($u);
@@ -188,9 +188,9 @@ if ($u->getLevel() > 0)
 //if ( (false !== ($mod_links = GWF_Module::getModule('Links'))) && (false !== ($mod_votes = GWF_Module::getModule('Votes'))) )
 if ((false !== ($mod_links = GWF_Module::loadModuleDB('Links', true, true))) && (false !== ($mod_votes = GWF_Module::loadModuleDB('Votes', true))))
 {
-//	$mod_votes->onInclude();
-//	$mod_links->onInclude();
-//	$mod_links->onLoadLanguage();
+	//	$mod_votes->onInclude();
+	//	$mod_links->onInclude();
+	//	$mod_links->onLoadLanguage();
 	echo wcProfileFavLinks($u, $mod_links);
 	echo wcProfileOwnLinks($u, $mod_links);
 }
@@ -199,7 +199,7 @@ if ((false !== ($mod_links = GWF_Module::loadModuleDB('Links', true, true))) && 
 if (WC_Challenge::getScoreForUser($u) > 0)
 {
 	Module_WeChall::includeForums();
-//	GWF_Module::getModule('Forum')->onInclude();
+	//	GWF_Module::getModule('Forum')->onInclude();
 	# Profile Challs
 	$method = $wechall->getMethod('ChallsProfile');
 	$method instanceof WeChall_ChallsProfile;

@@ -47,7 +47,7 @@ abstract class SR_Dungeon extends SR_City
 		if ($announce)
 		{
 			$party->ntice('5021');
-// 			$party->notice(sprintf('You hear the alarm sound!'));
+			// 			$party->notice(sprintf('You hear the alarm sound!'));
 		}
 	}
 

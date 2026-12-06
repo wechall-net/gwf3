@@ -16,8 +16,8 @@ if (!Common::isFile($filename))
 {
 	@unlink($filename);
 	system("ln -s /home/levels/ynori7/6/solution.txt $filename");
-// 	chmod($filename, 0700);
-// 	chown($filename, $username);
-// 	chgrp($filename, $username);
+	// 	chmod($filename, 0700);
+	// 	chown($filename, $username);
+	// 	chgrp($filename, $username);
 }
 ?>

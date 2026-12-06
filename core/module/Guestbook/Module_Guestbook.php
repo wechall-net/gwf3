@@ -31,16 +31,16 @@ final class Module_Guestbook extends GWF_Module
 	###############
 	### Upgrade ###
 	###############
-//	public function onUpgrade_1_01()
-//	{
-//		$gbe = GWF_TABLE_PREFIX.'guestbook_entry';
-//		$query = "ALTER TABLE `$gbe` ADD `gbm_replyto` INT( 11 ) UNSIGNED NOT NULL DEFAULT '0';";
-//		$db = gdo_db();
-//		if (false === $db->queryWrite($query)) {
-//			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
-//		}
-//		return '';
-//	}
+	//	public function onUpgrade_1_01()
+	//	{
+	//		$gbe = GWF_TABLE_PREFIX.'guestbook_entry';
+	//		$query = "ALTER TABLE `$gbe` ADD `gbm_replyto` INT( 11 ) UNSIGNED NOT NULL DEFAULT '0';";
+	//		$db = gdo_db();
+	//		if (false === $db->queryWrite($query)) {
+	//			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
+	//		}
+	//		return '';
+	//	}
 
 	###########
 	### API ###
@@ -75,12 +75,12 @@ final class Module_Guestbook extends GWF_Module
 		return GWF_Guestbook::getByUID($userid);
 	}
 
-//	public function hrefEdit($userid)
-//	{
-//		if (false === ($gb = $this->getGuestbook($userid))) {
-//			return '#';
-//		}
-//		return $gb->hrefEdit();
-//	}
+	//	public function hrefEdit($userid)
+	//	{
+	//		if (false === ($gb = $this->getGuestbook($userid))) {
+	//			return '#';
+	//		}
+	//		return $gb->hrefEdit();
+	//	}
 }
 ?>

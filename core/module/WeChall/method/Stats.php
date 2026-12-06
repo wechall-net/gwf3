@@ -87,15 +87,15 @@ final class WeChall_Stats extends GWF_Method
 			$score1 = $this->user1->getLevel();
 		}
 
-//		if ($score1 <= 0 && $score2 <= 0) {
-//			return $this->module->error('err_graph_empty');
-//		}
+		//		if ($score1 <= 0 && $score2 <= 0) {
+		//			return $this->module->error('err_graph_empty');
+		//		}
 
 		$sel = Common::getRequest('site', false);
 		if (is_array($sel) && count($sel)===0) {
 			$sel = false;
 		}
-//		var_dump($sel);
+		//		var_dump($sel);
 
 		if ($sel === false) {
 			$sel = $this->getSelDefault(false);
@@ -119,7 +119,7 @@ final class WeChall_Stats extends GWF_Method
 
 		$this->sel = $sel;
 
-//		var_dump($sel);
+		//		var_dump($sel);
 
 		return false;
 	}
@@ -267,8 +267,8 @@ final class WeChall_Stats extends GWF_Method
 	private function getSiteEncode()
 	{
 		return implode(',', array_keys($this->sel));
-//		var_dump('SITE_ENCODE');
-//		var_dump($_POST);
+		//		var_dump('SITE_ENCODE');
+		//		var_dump($_POST);
 	}
 
 	private function getImgTitle()
@@ -296,7 +296,7 @@ final class WeChall_Stats extends GWF_Method
 
 	private function onDisplay()
 	{
-//		var_dump($_POST);
+		//		var_dump($_POST);
 
 		if (!(isset($_REQUEST['site']))) {
 			$_REQUEST['site'] = array();

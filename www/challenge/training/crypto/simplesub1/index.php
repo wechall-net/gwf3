@@ -29,7 +29,7 @@ function crypto_sub1_ciphertext(WC_Challenge $chall)
 	WC_CryptoChall::checkPlaintext(strtolower($chall->lang('plaintext')), true, true);
 
 	$solution = WC_CryptoChall::generateSolution($SOLUTION, true);
-//	var_dump($solution);
+	//	var_dump($solution);
 	$chars1 = array('A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z');
 	$chars2 = array('A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z');
 	shuffle($chars1);

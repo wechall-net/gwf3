@@ -49,8 +49,8 @@ final class Shoutbox_Shout extends GWF_Method
 		$table = GDO::table('GWF_Shoutbox');
 
 		$max = $uid === 0 ? $this->module->cfgMaxPerDayGuest() : $this->module->cfgMaxPerDayUser();
-//		$cut = GWF_Time::getDate(GWF_Time::LEN_SECOND, time()-$this->module->cfgTimeout());
-//		$cnt = $table->countRows("shout_uname='$euname' AND shout_date>'$cut'");
+		//		$cut = GWF_Time::getDate(GWF_Time::LEN_SECOND, time()-$this->module->cfgTimeout());
+		//		$cnt = $table->countRows("shout_uname='$euname' AND shout_date>'$cut'");
 
 		# Check captcha
 		if ($this->module->cfgCaptcha()) {

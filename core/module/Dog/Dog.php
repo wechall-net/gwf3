@@ -253,14 +253,14 @@ final class Dog
 	 * @param string $arg
 	 * @return Dog_Channel
 	 */
-// 	public static function getChannelByLongName($arg)
-// 	{
-// 		if (false === ($server = self::getServerBySuffix($arg)))
-// 		{
-// 			return false;
-// 		}
-// 		return $server->getChannelByName(Common::substrUntil($arg, '!', $arg));
-// 	}
+	// 	public static function getChannelByLongName($arg)
+	// 	{
+	// 		if (false === ($server = self::getServerBySuffix($arg)))
+	// 		{
+	// 			return false;
+	// 		}
+	// 		return $server->getChannelByName(Common::substrUntil($arg, '!', $arg));
+	// 	}
 
 	/**
 	 * Get a channel from cache, or load it from db.
@@ -309,7 +309,7 @@ final class Dog
 
 	public static function getOrLoadUserByArg($arg)
 	{
-// 		Dog_Log::debug("Dog::getOrLoadUserByArg($arg)");
+		// 		Dog_Log::debug("Dog::getOrLoadUserByArg($arg)");
 
 		if (false === ($server = self::getServerBySuffix($arg)))
 		{
@@ -424,7 +424,7 @@ final class Dog
 
 		while (false !== ($message = $server->getMessage()))
 		{
-// 			echo 'Rec: '.$message.PHP_EOL;
+			// 			echo 'Rec: '.$message.PHP_EOL;
 			self::processMessage($server, rtrim($message, "\r\n"));
 		}
 	}
@@ -436,8 +436,8 @@ final class Dog
 	 */
 	public static function processFakeMessage($message)
 	{
-				// save values set in processMessage for previous message that
-				// caused this fake message
+		// save values set in processMessage for previous message that
+		// caused this fake message
 		$old_message = self::$LAST_MSG;
 		$old_triggered = self::$TRIGGERED;
 		$old_last_user = self::$LAST_USER;
@@ -455,7 +455,7 @@ final class Dog
 		self::processMessage(self::getServer(), sprintf(':%s PRIVMSG %s :%s%s', $from, $to, $trigger, $message));
 		self::$FAKING_MESSAGE = $old;
 
-				// restore values set in processMessage
+		// restore values set in processMessage
 		self::$LAST_MSG = $old_message;
 		self::$TRIGGERED = $old_triggered;
 		self::$LAST_USER = $old_last_user;
@@ -478,8 +478,8 @@ final class Dog
 	public static function isTriggered()
 	{
 		return self::$TRIGGERED;
-// 		$msg = self::argv(1);
-// 		return Dog_Init::isTrigger(self::getServer(), self::getChannel(), $msg[0]);
+		// 		$msg = self::argv(1);
+		// 		return Dog_Init::isTrigger(self::getServer(), self::getChannel(), $msg[0]);
 	}
 
 	public static function setTriggered()
@@ -516,11 +516,11 @@ final class Dog
 		if (self::$EVENT_ERROR === false)
 		{
 			# Include event hooks
-// 			$path = DOG_PATH.'event_plug/'.$event.'.php';
-// 			if (Common::isFile($path))
-// 			{
-// 				include $path;
-// 			}
+			// 			$path = DOG_PATH.'event_plug/'.$event.'.php';
+			// 			if (Common::isFile($path))
+			// 			{
+			// 				include $path;
+			// 			}
 
 			# Execute module hooks
 			Dog_Module::map('event_' . $event);

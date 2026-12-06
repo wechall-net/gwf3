@@ -40,72 +40,72 @@ if ($user !== false) {
 	if (GWF_User::isStaffS() || WC_SiteAdmin::isSiteAdmin(GWF_Session::getUserID(), $siteid)) {
 		echo WC_HTML::tableRowForm($tLang->lang('ft_edit_site', array($site->displayName())), $site->getEditButton($tVars['module'], GWF_Session::getUser()));
 	}
-	echo WC_HTML::tableRowForm($tLang->lang('th_site_country_detail'), $site->displayCountry());
-	$href = GWF_WEB_ROOT . 'all_sites/' . $site->getLangISO();
-	echo WC_HTML::tableRowForm($tLang->lang('th_site_language'), GWF_HTML::anchor($href, $site->displayLanguage()));
-	echo WC_HTML::tableRowForm($tLang->lang('th_site_tags'), $site->displayTags(true));
-	$warboxes = $tVars['boxcount'] > 0 ? $tVars['boxcount'] . GWF_Button::forward($site->hrefWarboxes(), 'Show Wargames') : '0';
-	if ($is_ranked)
-	{
-		echo WC_HTML::tableRowForm($tLang->lang('th_site_admins'), $site->displaySiteAdmins());
-		echo WC_HTML::tableRowForm($tLang->lang('th_site_autoup'), $site->displayAutoUpdate());
-		echo WC_HTML::tableRowForm($tLang->lang('th_site_has_osr'), $site->displayOnSiteRank());
-// 		if ($warboxes !== '')
-		{
-			echo WC_HTML::tableRowForm($tLang->lang('btn_warboxes'), $warboxes);
-		}
-		echo WC_HTML::tableRowForm($tLang->lang('th_site_score'), $site->getScore());
-		echo WC_HTML::tableRowForm($tLang->lang('th_site_basescore'), $site->getBasescore());
-		echo WC_HTML::tableRowForm($tLang->lang('th_site_usercount'), $site->getUsercount());
-		echo WC_HTML::tableRowForm($tLang->lang('th_site_challcount'), $site->getChallcount());
-		echo WC_HTML::tableRowForm($tLang->lang('th_site_linkcount'), $site->getLinkCount());
-		echo WC_HTML::tableRowForm($tLang->lang('th_site_avg'), $site->displayAvg());
-	} else
+echo WC_HTML::tableRowForm($tLang->lang('th_site_country_detail'), $site->displayCountry());
+$href = GWF_WEB_ROOT . 'all_sites/' . $site->getLangISO();
+echo WC_HTML::tableRowForm($tLang->lang('th_site_language'), GWF_HTML::anchor($href, $site->displayLanguage()));
+echo WC_HTML::tableRowForm($tLang->lang('th_site_tags'), $site->displayTags(true));
+$warboxes = $tVars['boxcount'] > 0 ? $tVars['boxcount'] . GWF_Button::forward($site->hrefWarboxes(), 'Show Wargames') : '0';
+if ($is_ranked)
+{
+	echo WC_HTML::tableRowForm($tLang->lang('th_site_admins'), $site->displaySiteAdmins());
+	echo WC_HTML::tableRowForm($tLang->lang('th_site_autoup'), $site->displayAutoUpdate());
+	echo WC_HTML::tableRowForm($tLang->lang('th_site_has_osr'), $site->displayOnSiteRank());
+	// 		if ($warboxes !== '')
 	{
 		echo WC_HTML::tableRowForm($tLang->lang('btn_warboxes'), $warboxes);
 	}
+	echo WC_HTML::tableRowForm($tLang->lang('th_site_score'), $site->getScore());
+	echo WC_HTML::tableRowForm($tLang->lang('th_site_basescore'), $site->getBasescore());
+	echo WC_HTML::tableRowForm($tLang->lang('th_site_usercount'), $site->getUsercount());
+	echo WC_HTML::tableRowForm($tLang->lang('th_site_challcount'), $site->getChallcount());
+	echo WC_HTML::tableRowForm($tLang->lang('th_site_linkcount'), $site->getLinkCount());
+	echo WC_HTML::tableRowForm($tLang->lang('th_site_avg'), $site->displayAvg());
+} else
+{
+	echo WC_HTML::tableRowForm($tLang->lang('btn_warboxes'), $warboxes);
+}
 
-	# Diff Votes
-	$vdif = $site->getVotesDif();
-	echo GWF_Table::rowStart() .
-		'<th>' . $tLang->lang('th_site_dif') . '</th>' . PHP_EOL .
-		'<td><span id="gwf_vsba_' . $vdif->getID() . '">' . $vdif->displayPercent() . '</span></td>' . PHP_EOL .
-		GWF_Table::rowEnd();
+# Diff Votes
+$vdif = $site->getVotesDif();
+echo GWF_Table::rowStart() .
+	'<th>' . $tLang->lang('th_site_dif') . '</th>' . PHP_EOL .
+	'<td><span id="gwf_vsba_' . $vdif->getID() . '">' . $vdif->displayPercent() . '</span></td>' . PHP_EOL .
+	GWF_Table::rowEnd();
 
-	if ($tVars['can_vote'])
-	{
-		echo WC_HTML::tableRowForm($tLang->lang('th_site_vote_dif'), $site->getVotesDif()->displayButtons());
-	}
+if ($tVars['can_vote'])
+{
+	echo WC_HTML::tableRowForm($tLang->lang('th_site_vote_dif'), $site->getVotesDif()->displayButtons());
+}
 
-	# Fun Votes
-	$vfun = $site->getVotesFun();
-	echo GWF_Table::rowStart() .
-		'<th>' . $tLang->lang('th_site_fun') . '</th>' . PHP_EOL .
-		'<td><span id="gwf_vsba_' . $vfun->getID() . '">' . $vfun->displayPercent() . '</span></td>' . PHP_EOL .
-		GWF_Table::rowEnd();
+# Fun Votes
+$vfun = $site->getVotesFun();
+echo GWF_Table::rowStart() .
+	'<th>' . $tLang->lang('th_site_fun') . '</th>' . PHP_EOL .
+	'<td><span id="gwf_vsba_' . $vfun->getID() . '">' . $vfun->displayPercent() . '</span></td>' . PHP_EOL .
+	GWF_Table::rowEnd();
 
-	if ($tVars['can_vote'])
-	{
-		echo WC_HTML::tableRowForm($tLang->lang('th_site_vote_fun'), $site->getVotesFun()->displayButtons());
-	}
+if ($tVars['can_vote'])
+{
+	echo WC_HTML::tableRowForm($tLang->lang('th_site_vote_fun'), $site->getVotesFun()->displayButtons());
+}
 
-	echo WC_HTML::tableRowForm($tLang->lang('th_site_irc'), $site->displayIRC());
-	if ($telegram = $site->getVar('site_telegram'))
-	{
-		echo WC_HTML::tableRowForm($tLang->lang('th_site_telegram'), $site->getVar('site_telegram'));
-	}
-	if ($telegram = $site->getVar('site_discord'))
-	{
-		echo WC_HTML::tableRowForm($tLang->lang('th_site_discord'), $site->getVar('site_discord'));
-	}
-	if ($telegram = $site->getVar('site_signal'))
-	{
-		echo WC_HTML::tableRowForm($tLang->lang('th_site_signal'), $site->getVar('site_signal'));
-	}
-	if ($telegram = $site->getVar('site_whatsapp'))
-	{
-		echo WC_HTML::tableRowForm($tLang->lang('th_site_whatsapp'), $site->getVar('site_whatsapp'));
-	}
+echo WC_HTML::tableRowForm($tLang->lang('th_site_irc'), $site->displayIRC());
+if ($telegram = $site->getVar('site_telegram'))
+{
+	echo WC_HTML::tableRowForm($tLang->lang('th_site_telegram'), $site->getVar('site_telegram'));
+}
+if ($telegram = $site->getVar('site_discord'))
+{
+	echo WC_HTML::tableRowForm($tLang->lang('th_site_discord'), $site->getVar('site_discord'));
+}
+if ($telegram = $site->getVar('site_signal'))
+{
+	echo WC_HTML::tableRowForm($tLang->lang('th_site_signal'), $site->getVar('site_signal'));
+}
+if ($telegram = $site->getVar('site_whatsapp'))
+{
+	echo WC_HTML::tableRowForm($tLang->lang('th_site_whatsapp'), $site->getVar('site_whatsapp'));
+}
 ?>
 </table>
 
@@ -137,7 +137,7 @@ if ($count > 0)
 
 <?php if ($site->isScored()) {
 	$name = $site->displayName();
-?>
+	?>
 		<?php if ($site->getScore() > 0) { ?>
 			<div class="wc_graph fl"><img src="<?php echo $site->hrefGraphScore(); ?>" title="<?php echo $tLang->lang('it_graph_sitescore', array($name)); ?>" alt="<?php echo $tLang->lang('it_graph_sitescore', array($name)); ?>"></img></div>
 		<?php }?>

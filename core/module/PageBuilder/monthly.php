@@ -27,14 +27,14 @@ function module_PageBuilder_monthly()
 		return '';
 	}
 
-//	$first = $pages[key($pages)];
+	//	$first = $pages[key($pages)];
 	$currdate = $first[3];
 	list($y,$m,$d) = monthlySplit($currdate);
 	$cy = $y;
 	$cm = $m;
 	$cd = $d;
 
-//	$tree = monthlyGetTree($pages);
+	//	$tree = monthlyGetTree($pages);
 
 	$back = '<div class="gwf_pb_monthly fr">' . PHP_EOL;
 	foreach ($tree as $year => $y2)

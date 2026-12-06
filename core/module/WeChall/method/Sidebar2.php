@@ -72,7 +72,7 @@ final class WeChall_Sidebar2 extends GWF_Method
 //			'<tr><td><a href="'.GWF_WEB_ROOT.'register">'.$register.'</a></td><td><a href="'.GWF_WEB_ROOT.'forgot">'.$forgot.'</a></td></tr>'.PHP_EOL.
 //			GWF_Table::end().
 			'</form>' . PHP_EOL;
-//			'</div>'.PHP_EOL;
+		//			'</div>'.PHP_EOL;
 		return $this->sidebox($this->module->lang('ft_signup') . $this->getHideButton(), $box);
 	}
 
@@ -98,8 +98,8 @@ final class WeChall_Sidebar2 extends GWF_Method
 			'<div><a href="' . GWF_WEB_ROOT . 'donations">' . $this->module->lang('rp_donations', array(56)) . '</a></div>' . PHP_EOL .
 #            '<div><a href="https://www.patreon.com/WeChall" target="_blank">0 Patreons</a></div>'.PHP_EOL.
 			'<div><a href="' . GWF_WEB_ROOT . 'shop">' . $this->module->lang('rp_shop', array(1)) . '</a></div>' . PHP_EOL;
-			return
-			$this->sidebox($this->module->lang('rp_stats') . $btn, $box);
+		return
+		$this->sidebox($this->module->lang('rp_stats') . $btn, $box);
 	}
 
 	private function displaySites()

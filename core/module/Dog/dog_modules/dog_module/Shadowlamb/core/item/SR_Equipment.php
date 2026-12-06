@@ -35,13 +35,13 @@ abstract class SR_Equipment extends SR_Usable
 			return false;
 		}
 
-// 		if ($this->isBroken())
-// 		{
-// 			die('HEHE AZBY');
-// // 			$player->msg('', array());
-// // 			$player->message(sprintf('Your %s is broken and needs to get repaired first.', $this->getItemName()));
-// 			return false;
-// 		}
+		// 		if ($this->isBroken())
+		// 		{
+		// 			die('HEHE AZBY');
+		// // 			$player->msg('', array());
+		// // 			$player->message(sprintf('Your %s is broken and needs to get repaired first.', $this->getItemName()));
+		// 			return false;
+		// 		}
 
 		$type = $this->getItemType();
 		$combat = $player->isFighting();
@@ -95,7 +95,7 @@ abstract class SR_Equipment extends SR_Usable
 		$player->healHP(0);
 		$player->healMP(0);
 
-// 		$player->setOption(SR_Player::EQ_DIRTY|SR_Player::INV_DIRTY|SR_Player::STATS_DIRTY);
+		// 		$player->setOption(SR_Player::EQ_DIRTY|SR_Player::INV_DIRTY|SR_Player::STATS_DIRTY);
 
 		return true;
 	}
@@ -125,7 +125,7 @@ abstract class SR_Equipment extends SR_Usable
 	public function onItemUse(SR_Player $player, array $args)
 	{
 		$player->msg('1155');
-// 		$player->message('This equipment has no special usage. You can equip it with '.$c.'equip.');
+		// 		$player->message('This equipment has no special usage. You can equip it with '.$c.'equip.');
 		return false;
 	}
 }

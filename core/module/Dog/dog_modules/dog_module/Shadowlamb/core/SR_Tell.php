@@ -30,7 +30,7 @@ final class SR_Tell extends GDO
 		foreach (array_reverse($result) as $row)
 		{
 			$player->msg('5019', array($row[1]));
-// 			$player->message('OldMessage: '.$row[1]);
+			// 			$player->message('OldMessage: '.$row[1]);
 		}
 
 		return $table->deleteWhere($where);
@@ -38,7 +38,7 @@ final class SR_Tell extends GDO
 
 	public static function tell($pid, $msg)
 	{
-// 		print('TELL: '.$msg.PHP_EOL);
+		// 		print('TELL: '.$msg.PHP_EOL);
 
 		$pid = (int)$pid;
 		$table = self::table(__CLASS__);
@@ -58,11 +58,11 @@ final class SR_Tell extends GDO
 
 		if ($rows > self::MAX_MSGS)
 		{
-// @todo: This is currently broken Oo
-//			if (false === $table->deleteWhere($where, 'sr4tl_time ASC', NULL, 5, 0))
-//			{
-//				return false;
-//			}
+			// @todo: This is currently broken Oo
+			//			if (false === $table->deleteWhere($where, 'sr4tl_time ASC', NULL, 5, 0))
+			//			{
+			//				return false;
+			//			}
 		}
 		return true;
 	}

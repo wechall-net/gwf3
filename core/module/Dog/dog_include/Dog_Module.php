@@ -96,7 +96,7 @@ abstract class Dog_Module
 
 	public function loadTriggers()
 	{
-// 		$this->triggers = array();
+		// 		$this->triggers = array();
 		$s = array('UP', 'DOWN', 'ADD', 'REMOVE');
 		$r = array('++', '--',   '+',   '-');
 		foreach (get_class_methods(get_class($this)) as $method)
@@ -116,15 +116,15 @@ abstract class Dog_Module
 		$this->reply($this->getHelp($trigger, $args));
 	}
 
-// 	public function showHelpForMethod($method, $args=NULL)
-// 	{
-// 		$this->reply($this->getHelpForMethod($method, $args));
-// 	}
+	// 	public function showHelpForMethod($method, $args=NULL)
+	// 	{
+	// 		$this->reply($this->getHelpForMethod($method, $args));
+	// 	}
 
-// 	public function getHelpForMethod($method, $args=NULL)
-// 	{
-// 		return $this->getHelp(substr($method, 3, -3));
-// 	}
+	// 	public function getHelpForMethod($method, $args=NULL)
+	// 	{
+	// 		return $this->getHelp(substr($method, 3, -3));
+	// 	}
 
 	public function getHelp($trigger, $args=NULL)
 	{

@@ -27,13 +27,13 @@ abstract class Dog_ModuleGWF extends Dog_Module
 
 	public function onInstall($flush_tables)
 	{
-// 		return $this->getModule()->onInstall($flush_tables);
+		// 		return $this->getModule()->onInstall($flush_tables);
 	}
 
 	public static function executeHook($hook, $args)
 	{
 		self::executeDogHook($hook, $args);
-// 		self::executeGWFHook($hook, $args);
+		// 		self::executeGWFHook($hook, $args);
 	}
 
 	public static function executeDogHook($hook, $args)

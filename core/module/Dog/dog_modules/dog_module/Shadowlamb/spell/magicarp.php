@@ -8,7 +8,7 @@ final class Spell_magicarp extends SR_Spell
 	public function isOffensive() { return true; }
 	public function getManaCost(SR_Player $player, $level)
 	{
-//		$level = $this->getLevel($player);
+		//		$level = $this->getLevel($player);
 		return 6 + ($level*0.7);
 	}
 	public function cast(SR_Player $player, SR_Player $target, $level, $hits, SR_Player $potion_player)
@@ -19,7 +19,7 @@ final class Spell_magicarp extends SR_Spell
 		$max = $hits*1.5;
 		$sucked = Shadowfunc::diceFloat($min, $max, 1);
 		$target->healMP(-$sucked);
-// 		$append = sprintf('%s lost %s MP.', $target->getName(), $sucked);
+		// 		$append = sprintf('%s lost %s MP.', $target->getName(), $sucked);
 		$this->announceADV($player, $target, $level, '10090', $sucked);
 		return true;
 	}

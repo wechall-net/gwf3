@@ -25,7 +25,7 @@ final class Chicago_SubwayGuy extends SR_TalkingNPC
 			case 'hello': return $this->reply("Hi... Please don't hurt me!");
 			case 'yes': return $this->reply("Don't say {$b}yes{$b} to everything. You can get into a lot of trouble");
 			case 'no': return $this->reply("I wish I'd have said {$b}no{$b}");
-			//case 'negotiation':
+				//case 'negotiation':
 			default:
 				return $this->reply("Leave me alone.");
 		}

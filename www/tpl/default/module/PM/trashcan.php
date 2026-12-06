@@ -24,19 +24,19 @@ foreach ($tVars['pms'] as $pm)
 	echo GWF_Table::column($pm->getReceiver()->display('user_name'));
 	echo GWF_Table::column(GWF_HTML::anchor($pm->getDisplayHREF(), $pm->getVar('pm_title')));
 	echo GWF_Table::column(sprintf('<input type="checkbox" name="pm[%s]" />', $pm->getID()));
-//	$is_read = $pm->isOptionEnabled(GWF_PM::READ);
-//	$is_sender = $pm->getSender()->getID() === $uid;
-//	$is_deleted = $pm->getReceiver()->
-//	$class =  $is_sender ? ($is_read ? 'gwf_pm_read' : 'gwf_pm_unread') : ($is_read ? 'gwf_pm_new' : 'gwf_pm_old');
+	//	$is_read = $pm->isOptionEnabled(GWF_PM::READ);
+	//	$is_sender = $pm->getSender()->getID() === $uid;
+	//	$is_deleted = $pm->getReceiver()->
+	//	$class =  $is_sender ? ($is_read ? 'gwf_pm_read' : 'gwf_pm_unread') : ($is_read ? 'gwf_pm_new' : 'gwf_pm_old');
 
-//	$data[] = array(
-//		sprintf('<span class="%s" />', $pm->getHTMLClass()),
-//		sprintf('%s', GWF_Time::displayDate($pm->getVar('pm_date'))),
-//		sprintf('%s', $pm->getSender()->display('user_name')),
-//		sprintf('%s', $pm->getReceiver()->display('user_name')),
-//		sprintf('%s', GWF_HTML::anchor($pm->getDisplayHREF(), $pm->getVar('pm_title'))),
-//		sprintf('<input type="checkbox" name="pm[%s]" />', $pm->getID()),
-//	);
+	//	$data[] = array(
+	//		sprintf('<span class="%s" />', $pm->getHTMLClass()),
+	//		sprintf('%s', GWF_Time::displayDate($pm->getVar('pm_date'))),
+	//		sprintf('%s', $pm->getSender()->display('user_name')),
+	//		sprintf('%s', $pm->getReceiver()->display('user_name')),
+	//		sprintf('%s', GWF_HTML::anchor($pm->getDisplayHREF(), $pm->getVar('pm_title'))),
+	//		sprintf('<input type="checkbox" name="pm[%s]" />', $pm->getID()),
+	//	);
 }
 echo GWF_Table::end();
 

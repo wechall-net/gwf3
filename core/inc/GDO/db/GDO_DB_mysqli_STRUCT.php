@@ -25,7 +25,7 @@ final class GDO_DB_mysqli_STRUCT
 	public static function changeColumn($tablename, $old_columnname, $new_columnname, array $define)
 	{
 		$col_def = self::getColumnDefineB($tablename, $old_columnname, $define);
-#		print ("ALTER TABLE `$tablename` CHANGE COLUMN `$old_columnname` `$new_columnname` $col_def");
+		#		print ("ALTER TABLE `$tablename` CHANGE COLUMN `$old_columnname` `$new_columnname` $col_def");
 		return GDO::getCurrentDB()->queryWrite("ALTER TABLE `$tablename` CHANGE COLUMN `$old_columnname` `$new_columnname` $col_def");
 	}
 

@@ -48,7 +48,7 @@ abstract class SR_City
 			if (false !== ($mount = $party->getCriticalMount()))
 			{
 				$eta = $mount->getMountTime($eta);
-// 				$eta -= ($mount->getMountTuneup() * 2);
+				// 				$eta -= ($mount->getMountTuneup() * 2);
 			}
 		}
 		$eta += rand(0, $randtime);
@@ -60,7 +60,7 @@ abstract class SR_City
 	{
 		$name = substr($filename, 0, -4);
 		$classname = "{$this->name}_{$name}";
-// 		Dog_Log::debug("Loading NPC $classname...");
+		// 		Dog_Log::debug("Loading NPC $classname...");
 		SR_NPC::$NPC_COUNTER++;
 		require_once $fullpath;
 		$npc = new $classname(NULL);
@@ -71,7 +71,7 @@ abstract class SR_City
 
 	private function checkNPC(SR_NPC $npc)
 	{
-// 		$this->checkNPCLang($npc);
+		// 		$this->checkNPCLang($npc);
 		$this->checkNPCEquipment($npc);
 		$this->checkNPCStats($npc);
 		$this->checkNPCSpells($npc);
@@ -160,7 +160,7 @@ abstract class SR_City
 	{
 		$name = substr($filename, 0, -4);
 		$classname = "{$this->name}_{$name}";
-// 		Dog_Log::debug("Loading Location $classname...");
+		// 		Dog_Log::debug("Loading Location $classname...");
 		SR_Location::$LOCATION_COUNT++;
 		require_once $fullpath;
 		$location = new $classname($classname);
@@ -251,12 +251,12 @@ abstract class SR_City
 	#############
 	public function onArrive(SR_Party $party)
 	{
-// 		$party->notice($this->getArriveText());
+		// 		$party->notice($this->getArriveText());
 		$this->onCityEnter($party);
-// 		if (false !== ($location = $party->getLocationClass('inside')))
-// 		{
-// 			$location->onEnter($party->getLeader());
-// 		}
+		// 		if (false !== ($location = $party->getLocationClass('inside')))
+		// 		{
+		// 			$location->onEnter($party->getLeader());
+		// 		}
 	}
 
 	public function onCityEnter(SR_Party $party)
@@ -326,7 +326,7 @@ abstract class SR_City
 		)
 		{
 			$party->ntice('5024', array($party->getTarget()));
-// 			$party->notice('Your target for hijacking ('.$party->getTarget().') gone away.');
+			// 			$party->notice('Your target for hijacking ('.$party->getTarget().') gone away.');
 			$party->pushAction('outside', $party->getLocation());
 			return false;
 		}
@@ -348,11 +348,11 @@ abstract class SR_City
 		} elseif ($target->getParty()->getCity() !== $party->getCity())
 		{
 			$party->ntice('5025', array($target->getName(), $party->getCity()));
-// 			$party->notice(sprintf('%s has left %s.', $target->getName(), $party->getCity()));
+			// 			$party->notice(sprintf('%s has left %s.', $target->getName(), $party->getCity()));
 		} elseif ($target->getPartyID() === $party->getID())
 		{
 			$party->ntice('5026', array($target->getName()));
-// 			$party->notice(sprintf('%s is in your party now.', $target->getName()));
+			// 			$party->notice(sprintf('%s is in your party now.', $target->getName()));
 		} else
 		{
 			return false;
@@ -388,12 +388,12 @@ abstract class SR_City
 		if (count($possible) === 0)
 		{
 			$party->ntice('5027', array($cityname));
-// 			$party->notice(sprintf('You explored %s again, but it seems you know every single corner of it.', $cityname));
+			// 			$party->notice(sprintf('You explored %s again, but it seems you know every single corner of it.', $cityname));
 			$party->pushAction(SR_Party::ACTION_OUTSIDE, $cityname, 0);
 		} elseif (false === ($l = Shadowfunc::randomData($possible, $total, 500)))
 		{
 			$party->ntice('5028', array($cityname));
-// 			$party->notice(sprintf('You explored %s again, but could not find anything new.', $cityname));
+			// 			$party->notice(sprintf('You explored %s again, but could not find anything new.', $cityname));
 			$party->pushAction(SR_Party::ACTION_OUTSIDE, $cityname, 0);
 		} else
 		{
@@ -401,9 +401,9 @@ abstract class SR_City
 			$n = $l->getName();
 			$party->giveKnowledge('places', $n);
 			$party->ntice('5029', array($n, $l->getFoundText($leader)));
-// 			$party->notice($l->getFoundText($leader));
+			// 			$party->notice($l->getFoundText($leader));
 			$leader->hlp('hlp_in_outside');
-// 			$leader->help('When you find locations, you are outside of them. Use #goto or #enter to enter them. You can #(exp)lore again to find more locations.');
+			// 			$leader->help('When you find locations, you are outside of them. Use #goto or #enter to enter them. You can #(exp)lore again to find more locations.');
 			$party->pushAction(SR_Party::ACTION_OUTSIDE, $n);
 		}
 	}
@@ -424,7 +424,7 @@ abstract class SR_City
 	{
 		$loc = $party->getCity();
 		$party->ntice('5031', array($loc));
-// 		$party->notice(sprintf('You have lost your target and continue in the streets of %s.', $loc));
+		// 		$party->notice(sprintf('You have lost your target and continue in the streets of %s.', $loc));
 		$party->pushAction(SR_Party::ACTION_OUTSIDE, $loc);
 	}
 
@@ -445,7 +445,7 @@ abstract class SR_City
 				$loc = $ep->getLocation();
 				$party->giveKnowledge('places', $loc);
 				$party->ntice('5032', array($target->getName(), $loc, $ep->getMemberCount()));
-// 				$party->notice(sprintf('You found %s at %s with a party of %s members.', $target->getName(), $loc, $ep->getMemberCount()));
+				// 				$party->notice(sprintf('You found %s at %s with a party of %s members.', $target->getName(), $loc, $ep->getMemberCount()));
 				$party->pushAction(SR_Party::ACTION_OUTSIDE, $loc);
 				break;
 			case SR_Party::ACTION_EXPLORE:
@@ -453,7 +453,7 @@ abstract class SR_City
 			case SR_Party::ACTION_HUNT:
 				$loc = $party->getCity();
 				$party->ntice('5033', array($target->getName(), $loc));
-// 				$party->notice(sprintf('You found %s in the streets of %s.', $target->getName(), $loc));
+				// 				$party->notice(sprintf('You found %s in the streets of %s.', $target->getName(), $loc));
 				$party->pushAction(SR_Party::ACTION_OUTSIDE, $loc);
 				$party->talk($ep, true);
 				break;
@@ -524,34 +524,34 @@ abstract class SR_City
 		}
 		return false;
 
-//		$sqkm = $this->getSquareKM();
-//		$possible = array();
-//		$total = 0;
-//		$total_sqkm = $sqkm * 3; // total slots in city
-//
-//		foreach (Shadowrun4::getParties() as $ep)
-//		{
-//			if ( ($ep->isMoving()) && ($p->getCity() === $ep->getCity()) && ($ep->getID() !== $p->getID()) )
-//			{
-////				$total += 50;
-////				$possible[] = array($ep, 50);
-//				$possible[] = array($ep, 1);
-//			}
-//		}
-//
-////		$chance_none = $sqkm * 30 - count($possible);
-////		$chance_none = Common::clamp($chance_none, 50);
-//
-//		$chance_none = $total_sqkm - count($possible);
-//		$chance_none = Common::clamp($chance_none, round($sqkm*2.5)); // at least N empty slots
-//
-//		if (false === ($ep = Shadowfunc::randomData($possible, $total, $chance_none))) {
-//			return false;
-//		}
-//
-//		$p->talk($ep, true);
-//
-//		return true;
+		//		$sqkm = $this->getSquareKM();
+		//		$possible = array();
+		//		$total = 0;
+		//		$total_sqkm = $sqkm * 3; // total slots in city
+		//
+		//		foreach (Shadowrun4::getParties() as $ep)
+		//		{
+		//			if ( ($ep->isMoving()) && ($p->getCity() === $ep->getCity()) && ($ep->getID() !== $p->getID()) )
+		//			{
+		////				$total += 50;
+		////				$possible[] = array($ep, 50);
+		//				$possible[] = array($ep, 1);
+		//			}
+		//		}
+		//
+		////		$chance_none = $sqkm * 30 - count($possible);
+		////		$chance_none = Common::clamp($chance_none, 50);
+		//
+		//		$chance_none = $total_sqkm - count($possible);
+		//		$chance_none = Common::clamp($chance_none, round($sqkm*2.5)); // at least N empty slots
+		//
+		//		if (false === ($ep = Shadowfunc::randomData($possible, $total, $chance_none))) {
+		//			return false;
+		//		}
+		//
+		//		$p->talk($ep, true);
+		//
+		//		return true;
 	}
 
 	private function enemyContact(SR_Party $party, $friendly=false)

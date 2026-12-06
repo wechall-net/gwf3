@@ -40,7 +40,7 @@ final class GWF_NewsCronjob extends GWF_Cronjob
 		$newsid = $item->getID();
 		$sender_mail = $module->cfgSender();
 		$micros = $module->cfgSleepMillis() * 1000;
-//		$newsletter = GDO::table('GWF_Newsletter');
+		//		$newsletter = GDO::table('GWF_Newsletter');
 
 		$db = gdo_db();
 		$nlt = GWF_TABLE_PREFIX . 'newsletter';
@@ -49,15 +49,15 @@ final class GWF_NewsCronjob extends GWF_Cronjob
 			return;
 		}
 
-//		self::log('Sender email is: '.$sender_mail);
+		//		self::log('Sender email is: '.$sender_mail);
 
-//		$recs = $newsletter->selectAll();
-//		$recs = $newsletter->queryAll();
+		//		$recs = $newsletter->selectAll();
+		//		$recs = $newsletter->queryAll();
 		while (false !== ($row = $db->fetchAssoc($result)))
 		{
-//		foreach ($recs as $rec)
-//		{
-//			$rec instanceof GWF_Newsletter;
+			//		foreach ($recs as $rec)
+			//		{
+			//			$rec instanceof GWF_Newsletter;
 			$rec = new GWF_Newsletter($row);
 			if ($rec->hasBeenMailed($newsid)) {
 				continue;
@@ -91,21 +91,21 @@ final class GWF_NewsCronjob extends GWF_Cronjob
 			$mail->setSubject($module->langISO($iso, 'newsletter_title'));
 			$mail->setBody($body);
 
-//			if (GWF_DEBUG_EMAIL) {
-//				$success = true;
-//			}
-//			else
-//			{
-				if (false !== ($user = $rec->getUser())) {
-					$success = $mail->sendToUser($user);
-				}
+			//			if (GWF_DEBUG_EMAIL) {
+			//				$success = true;
+			//			}
+			//			else
+			//			{
+			if (false !== ($user = $rec->getUser())) {
+				$success = $mail->sendToUser($user);
+			}
 
-//			}
-//			else if ($rec->isHTML()) {
-//				$success = $mail->sendAsHTML();
-//			} else {
-//				$success = $mail->sendAsText();
-//			}
+			//			}
+			//			else if ($rec->isHTML()) {
+			//				$success = $mail->sendAsHTML();
+			//			} else {
+			//				$success = $mail->sendAsText();
+			//			}
 
 			if (!$success) {
 				self::error("Can not send email to $receive_mail.");
@@ -116,7 +116,7 @@ final class GWF_NewsCronjob extends GWF_Cronjob
 
 			usleep($micros);
 
-//			return;
+			//			return;
 		}
 
 		$db->free($result);

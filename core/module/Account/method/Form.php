@@ -136,7 +136,7 @@ final class Account_Form extends GWF_Method
 
 		// BTN
 		$buttons = array('change'=>$this->module->lang('btn_submit'),'delete'=>$this->module->lang('btn_delete'));
-//		$data['change'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_submit'), '');
+		//		$data['change'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_submit'), '');
 		$data['buttons'] = array(GWF_Form::SUBMITS, $buttons);
 		return new GWF_Form($this, $data);
 	}
@@ -418,9 +418,9 @@ final class Account_Form extends GWF_Method
 
 		$user = GWF_Session::getUser();
 		$outfile = GWF_PATH . 'extra/temp/gpg/' . $user->getVar('user_id');
-//		if (!is_writable($outfile)) {
-//			return GWF_HTML::err('ERR_WRITE_FILE', array($outfile));
-//		}
+		//		if (!is_writable($outfile)) {
+		//			return GWF_HTML::err('ERR_WRITE_FILE', array($outfile));
+		//		}
 
 		if (false !== ($row = GWF_PublicKey::getKeyForUser($user))) {
 			return $this->module->error('err_gpg_fine');
@@ -436,9 +436,9 @@ final class Account_Form extends GWF_Method
 
 		$file_content = trim($file_content);
 
-//		if ($file_content === '') {
-//			return $this->module->error('err_gpg_setup');
-//		}
+		//		if ($file_content === '') {
+		//			return $this->module->error('err_gpg_setup');
+		//		}
 
 		if (strpos($file_content, '-----BEGIN ') !== 0) {
 			return $this->module->error('err_gpg_raw');

@@ -24,12 +24,12 @@ final class Usergroups_Edit extends GWF_Method
 			return $this->module->error('err_unk_group');
 		}
 
-//		$gid = $group->getID();
-//		$groups = $user->getGroups();
-//		$ugo = $groups[(string)($gid)]['ug_options'];
+		//		$gid = $group->getID();
+		//		$groups = $user->getGroups();
+		//		$ugo = $groups[(string)($gid)]['ug_options'];
 
 		$ugo = $user->getUserGroupOptions($group->getID());
-//		var_dump($ugo);
+		//		var_dump($ugo);
 		if (($ugo&(GWF_UserGroup::LEADER|GWF_UserGroup::CO_LEADER)) === 0) {
 			return $this->module->error('err_unk_group');
 		}
@@ -238,7 +238,7 @@ final class Usergroups_Edit extends GWF_Method
 	public function onKick(GWF_Group $group, $array)
 	{
 		if (!(is_array($array))) { return ''; }
-//		foreach ($array as $username => $stub) { break; }
+		//		foreach ($array as $username => $stub) { break; }
 		$username = key($array);
 
 		if (false === ($user = GWF_User::getByName($username))) {
@@ -270,7 +270,7 @@ final class Usergroups_Edit extends GWF_Method
 		if (!(is_array($array))) { return ''; }
 
 		$username = key($array);
-//		foreach ($array as $username => $stub) { break; }
+		//		foreach ($array as $username => $stub) { break; }
 
 		if (false === ($user = GWF_User::getByName($username))) {
 			return GWF_HTML::err('ERR_UNKNOWN_USER');
@@ -351,7 +351,7 @@ final class Usergroups_Edit extends GWF_Method
 		if (false === ($mod_pm = GWF_Module::loadModuleDB('PM', true, true, true)))
 		{
 			return '';
-//			return $this->sendInviteEMail($user, $group);
+			//			return $this->sendInviteEMail($user, $group);
 		}
 
 		$mod_pm instanceof Module_PM;

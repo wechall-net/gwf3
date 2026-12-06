@@ -102,7 +102,7 @@ abstract class SR_NPCBase extends SR_Player
 	public function onNPCTalkA(SR_Player $player, $word, array $args)
 	{
 		if (empty($word)) {
-//		if ($word === '') {
+			//		if ($word === '') {
 			$word = 'hello';
 		} elseif (is_numeric($word)) {
 			if (false === ($word = $player->getKnowledgeByID('words', $word))) {
@@ -114,13 +114,13 @@ abstract class SR_NPCBase extends SR_Player
 		return $this->onNPCTalk($player, strtolower($word), $args);
 
 		# teach guessed word
-//		foreach (SR_Player::$WORDS as $word2)
-//		{
-//			if (strcasecmp($word, $word2))
-//			{
-//				$player->giveKnowledge('words', $word2);
-//			}
-//		}
+		//		foreach (SR_Player::$WORDS as $word2)
+		//		{
+		//			if (strcasecmp($word, $word2))
+		//			{
+		//				$player->giveKnowledge('words', $word2);
+		//			}
+		//		}
 	}
 
 	/**
@@ -159,17 +159,17 @@ abstract class SR_NPCBase extends SR_Player
 		}
 
 		# base race bonus
-// 		$race_bonus = self::$RACE[$race];
-// 		foreach ($race_bonus as $k => $v)
-// 		{
-// 			# Combat stats don't belong in the db.
-// 			if (SR_Player::isCombatStat($k))
-// 			{
-// 				continue;
-// 			}
+		// 		$race_bonus = self::$RACE[$race];
+		// 		foreach ($race_bonus as $k => $v)
+		// 		{
+		// 			# Combat stats don't belong in the db.
+		// 			if (SR_Player::isCombatStat($k))
+		// 			{
+		// 				continue;
+		// 			}
 
-// 			$data['sr4pl_'.$k] += $v;
-// 		}
+		// 			$data['sr4pl_'.$k] += $v;
+		// 		}
 
 		### Now override with specified values
 		foreach ($mods as $k => $v)
@@ -455,7 +455,7 @@ abstract class SR_NPCBase extends SR_Player
 		{
 			$ny = $this->arena_ny;
 			$player->msg('5125', array(Shadowfunc::displayNuyen($ny)));
-// 			$player->message(sprintf('You get a reward of %s for killing the enemy.', Shadowfunc::displayNuyen($ny)));
+			// 			$player->message(sprintf('You get a reward of %s for killing the enemy.', Shadowfunc::displayNuyen($ny)));
 			$player->giveNuyen($ny);
 		}
 

@@ -37,22 +37,22 @@ foreach ($tVars['links'] as $link)
 	$linkid = $link->getVar('link_id');
 	$style = $link->isInModeration() ? 'background:#fbb;' : '';
 
-//	if ($wv)
-//	{
-		$vote = $link->getVote();
-		if (is_object($vote)) {
-			$vsid = $vote->getVar('vs_id');
-			$votecount = $vote->getVar('vs_count');
-			$voteperc = $vote->getAvgPercent();
-			$ida = ' id="gwf_vsba_' . $vsid . '"';
-			$idc = ' id="gwf_vsbc_' . $vsid . '"';
-		} else {
-			$vsid = 0;
-			$votecount = 0;
-			$voteperc = 50;
-			$ida = $idc = '';
-		}
-//	}
+	//	if ($wv)
+	//	{
+	$vote = $link->getVote();
+	if (is_object($vote)) {
+		$vsid = $vote->getVar('vs_id');
+		$votecount = $vote->getVar('vs_count');
+		$voteperc = $vote->getAvgPercent();
+		$ida = ' id="gwf_vsba_' . $vsid . '"';
+		$idc = ' id="gwf_vsbc_' . $vsid . '"';
+	} else {
+		$vsid = 0;
+		$votecount = 0;
+		$voteperc = 50;
+		$ida = $idc = '';
+	}
+	//	}
 
 	echo GWF_Table::rowStart(true, '', '', $style);
 
@@ -60,7 +60,7 @@ foreach ($tVars['links'] as $link)
 	{
 		$mayEdit = $wv ? $link->mayEdit($user, $staff) : false;
 		echo '<td class="gwf_num">' . ($mayEdit?GWF_Button::edit($link->hrefEdit(), $t_edit):$linkid) . '</td>';
-// 		echo '<td class="gwf_num">'.$linkid.'</td>';
+		// 		echo '<td class="gwf_num">'.$linkid.'</td>';
 		echo '<td colspan="2" class="ri"><em>[' . $perm_text . ']</em></td>';
 		echo '<td class="gwf_num">' . $link->getVar('link_favcount') . '</td>';
 		echo '<td class="gwf_num">' . $link->getVar('link_clicks') . '</td>';
@@ -80,7 +80,7 @@ foreach ($tVars['links'] as $link)
 		$mayEdit = $wv ? $link->mayEdit($user, $staff) : false;
 		echo '<td class="gwf_num">' . ($mayEdit?GWF_Button::edit($link->hrefEdit(), $t_edit):$linkid) . '</td>';
 		echo '<td colspan="2" class="ri">' . $link->displayText($updown) . '</td>';
-	//	echo '<td colspan="2">'.sprintf($link->isInModeration()?'<span style="color:#ff0000">%s</span>':'%s', $link->displayText()).'</td>';
+		//	echo '<td colspan="2">'.sprintf($link->isInModeration()?'<span style="color:#ff0000">%s</span>':'%s', $link->displayText()).'</td>';
 		echo '<td class="gwf_num">' . $link->displayFavCount() . '</td>';
 		echo '<td class="gwf_num">' . $link->displayClickCount() . '</td>';
 
@@ -93,8 +93,8 @@ foreach ($tVars['links'] as $link)
 		{
 			echo sprintf('<td class="gwf_num"><span%s>%s</span></td>', $idc, $votecount);
 			echo sprintf('<td class="gwf_num"><span%s>%.02f%%</span></td>', $ida, $voteperc);
-//			echo '<td class="gwf_num">0</td>';
-//			echo '<td class="gwf_num">50.00%</td>';
+			//			echo '<td class="gwf_num">0</td>';
+			//			echo '<td class="gwf_num">50.00%</td>';
 		}
 
 		if ($user !== false && $wv)
@@ -103,7 +103,7 @@ foreach ($tVars['links'] as $link)
 			echo sprintf('<td class="gwf_tablebutton">%s</td>', $link->displayUnFavButton($t_unfav));
 		} else
 		{
-// 			echo '<td></td><td></td>';
+			// 			echo '<td></td><td></td>';
 		}
 	}
 

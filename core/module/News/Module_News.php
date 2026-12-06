@@ -61,13 +61,13 @@ final class Module_News extends GWF_Module
 	public function cfgSleepMillis() { return $this->getModuleVarInt('newsletter_sleep', 250); }
 	public function cfgFeedItemcount() { return $this->getModuleVarInt('news_per_feed', 6); }
 	public function cfgAllowComments() { return $this->getModuleVarBool('news_comments', '1'); }
-//	public function cfgNewsInForum() { return ( (GWF_Module::getModule('Forum')!==false) && ($this->getModuleVar('news_in_forum', '0')) ); }
+	//	public function cfgNewsInForum() { return ( (GWF_Module::getModule('Forum')!==false) && ($this->getModuleVar('news_in_forum', '0')) ); }
 
 	public function onStartup()
 	{
 		self::$instance = $this;
-//		$this->isMethodSelected('Show');
-//		GWF_Hook::add(GWF_Hook::SHOW_COMMENT_ITEM, self::hookShowCommentItem());
+		//		$this->isMethodSelected('Show');
+		//		GWF_Hook::add(GWF_Hook::SHOW_COMMENT_ITEM, self::hookShowCommentItem());
 	}
 
 	public function execute($methodname)
@@ -82,16 +82,16 @@ final class Module_News extends GWF_Module
 		GWF_Hook::add(GWF_Hook::CHANGE_MAIL, array(__CLASS__, 'onHookChangeMail'));
 	}
 
-//	public function onAddMenu()
-//	{
-//		if ('0' === ($count = $this->getNewsCount())) {
-//			$append = '';
-//		} else {
-//			$append = sprintf('[%d]', $count);
-//		}
-//
-//		GWF_TopMenu::addMenu('news', GWF_WEB_ROOT.'news', $append, $this->isSelected());
-//	}
+	//	public function onAddMenu()
+	//	{
+	//		if ('0' === ($count = $this->getNewsCount())) {
+	//			$append = '';
+	//		} else {
+	//			$append = sprintf('[%d]', $count);
+	//		}
+	//
+	//		GWF_TopMenu::addMenu('news', GWF_WEB_ROOT.'news', $append, $this->isSelected());
+	//	}
 
 	/**
 	 * a hook that checks if we still have forum after a module install.
@@ -135,7 +135,7 @@ final class Module_News extends GWF_Module
 		// Get Edit Method
 		if (false === ($news_edit = $this->getMethod('Edit'))) {
 			return GWF_HTML::err('ERR_METHOD_MISSING', array( 'Edit', 'News')); // return error
-//			return ''; // No edit, quit silently?
+			//			return ''; // No edit, quit silently?
 		} $news_edit instanceof News_Edit;
 
 		// Rebuild forum news

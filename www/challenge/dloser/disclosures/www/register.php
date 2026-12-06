@@ -44,8 +44,8 @@ if (dldc_is_logged_in())
 	if (isset($_POST['register']))
 	{
 		dldc_reqister(trim(Common::getPostString('username')),Common::getPostString('password'),
-				trim(Common::getPostString('email')),
-				trim(Common::getPostString('firstname')), trim(Common::getPostString('lastname')));
+			trim(Common::getPostString('email')),
+			trim(Common::getPostString('firstname')), trim(Common::getPostString('lastname')));
 	}
 	require 'register_form.php';
 }

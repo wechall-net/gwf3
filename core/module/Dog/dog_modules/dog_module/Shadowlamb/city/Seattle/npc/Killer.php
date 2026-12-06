@@ -41,7 +41,7 @@ final class Seattle_Killer extends SR_NPC
 		{
 			$quest->increase('sr4qu_amount', 1);
 			$player->message($quest->lang('kill', array($quest->getAmount(), $quest->getNeededAmount())));
-// 			$player->message(sprintf('Now you killed %d Killers for Mr.Johnson.', $quest->getAmount()));
+			// 			$player->message(sprintf('Now you killed %d Killers for Mr.Johnson.', $quest->getAmount()));
 		}
 		return array();
 	}

@@ -5,8 +5,8 @@ final class Seattle_Blacksmith extends SR_Blacksmith
 
 	public function getNPCS(SR_Player $player) { return array('talk' => 'Seattle_BlackDwarf'); }
 	public function getFoundPercentage() { return 18.00; }
-// 	public function getFoundText(SR_Player $player) { return 'Far outside of town you find a very small store, "The Blacksmith". The store seem ruined, but it seems open.'; }
-// 	public function getEnterText(SR_Player $player) { return 'You enter the blacksmith. There is a poor looking dwarf behind the counter. Use #talk to talk to the poor smith.'; }
+	// 	public function getFoundText(SR_Player $player) { return 'Far outside of town you find a very small store, "The Blacksmith". The store seem ruined, but it seems open.'; }
+	// 	public function getEnterText(SR_Player $player) { return 'You enter the blacksmith. There is a poor looking dwarf behind the counter. Use #talk to talk to the poor smith.'; }
 
 	public function getCommands(SR_Player $player)
 	{
@@ -36,7 +36,7 @@ final class Seattle_Blacksmith extends SR_Blacksmith
 		if (count($args) !== 1)
 		{
 			$bot->reply($this->lang($player, 'usage'));
-// 			$bot->reply('Usage: #reward <attribute|skill>. Will create a new rune.');
+			// 			$bot->reply('Usage: #reward <attribute|skill>. Will create a new rune.');
 			return false;
 		}
 
@@ -59,7 +59,7 @@ final class Seattle_Blacksmith extends SR_Blacksmith
 		} else
 		{
 			$bot->reply($this->lang($player, 'unknown'));
-// 			$bot->reply('This skill or attribute is unknown.');
+			// 			$bot->reply('This skill or attribute is unknown.');
 			return false;
 		}
 
@@ -67,15 +67,15 @@ final class Seattle_Blacksmith extends SR_Blacksmith
 		if (false === ($item = SR_Item::createByName($itemname)))
 		{
 			$bot->reply($this->lang($player, 'broken'));
-// 			$bot->reply('My smith hammer is broken!');
+			// 			$bot->reply('My smith hammer is broken!');
 			return false;
 		}
 
 		$bot->reply($this->lang($player, 'cheers'));
-// 		$bot->reply('The dwarf cheers and get\'s to work.');
+		// 		$bot->reply('The dwarf cheers and get\'s to work.');
 
 		$bot->reply($this->lang($player, 'received', array($itemname)));
-// 		$bot->reply("You received ${itemname}.");
+		// 		$bot->reply("You received ${itemname}.");
 
 		$key = self::REWARD_RUNES;
 		$player->giveItems(array($item));
@@ -83,7 +83,7 @@ final class Seattle_Blacksmith extends SR_Blacksmith
 		if (!$player->hasConst($key))
 		{
 			$bot->reply($this->lang($player, 'rewarded'));
-// 			$bot->reply('You haved used all your #reward now.');
+			// 			$bot->reply('You haved used all your #reward now.');
 		}
 
 		return true;

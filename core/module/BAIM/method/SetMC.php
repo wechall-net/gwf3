@@ -15,7 +15,7 @@ final class BAIM_SetMC extends GWF_Method
 			return $this->module->error('err_not_purchased');
 		}
 
-//		var_dump($this->row);
+		//		var_dump($this->row);
 
 		$back = '';
 		if (false !== Common::getPost('set')) {
@@ -47,9 +47,9 @@ final class BAIM_SetMC extends GWF_Method
 
 	public function validate_mc(Module_BAIM $m, $arg)
 	{
-//		if (!Baim_MC::isValidMC($arg)) {
-//			return $m->lang('err_mc');
-//		}
+		//		if (!Baim_MC::isValidMC($arg)) {
+		//			return $m->lang('err_mc');
+		//		}
 		if (!$this->row->canChange()) {
 			return $m->lang('err_change_freq', array($this->row->displayNextChange()));
 		}
@@ -63,7 +63,7 @@ final class BAIM_SetMC extends GWF_Method
 			return $errors;
 		}
 
-//		$mc = $_POST['mc'];
+		//		$mc = $_POST['mc'];
 		if (false === $row->changeMC(NULL)) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}

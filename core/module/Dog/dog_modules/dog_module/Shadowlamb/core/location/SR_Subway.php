@@ -81,22 +81,22 @@ abstract class SR_Subway extends SR_Location
 			list($target, $price, $time, $level) = $data;
 			$dprice = Shadowfunc::displayNuyen($price);
 			$out .= sprintf($format, $i+1, $target, $dprice);
-// 			$out .= sprintf(', %s:%s(%s)', $i+1, $target, $price);
+			// 			$out .= sprintf(', %s:%s(%s)', $i+1, $target, $price);
 		}
 
 		if ($out === '')
 		{
 			return $bot->rply('1152');
-// 			$out = 'There are no trains planned for today.';
+			// 			$out = 'There are no trains planned for today.';
 		}
 
 		return $bot->rply('5259', array(ltrim($out, ',; ')));
 
-// 		else {
-// 			$out = substr($out, 2);
-// 		}
+		// 		else {
+		// 			$out = substr($out, 2);
+		// 		}
 
-// 		$bot->reply($out);
+		// 		$bot->reply($out);
 	}
 
 	public function on_travel(SR_Player $player, array $args)
@@ -114,7 +114,7 @@ abstract class SR_Subway extends SR_Location
 		if (false === ($target = $this->getSubwayTarget($player, $args[0])))
 		{
 			$bot->rply('1153');
-// 			$bot->reply("This target is unknown. Check available targets with {$c}travel.");
+			// 			$bot->reply("This target is unknown. Check available targets with {$c}travel.");
 			return false;
 		}
 
@@ -123,12 +123,12 @@ abstract class SR_Subway extends SR_Location
 		if (false === ($player->pay($price)))
 		{
 			$bot->rply('1154', array($party->getMemberCount(), $dp));
-// 			$bot->reply(sprintf('You can not afford %d tickets for %s', $party->getMemberCount(), $dp));
+			// 			$bot->reply(sprintf('You can not afford %d tickets for %s', $party->getMemberCount(), $dp));
 			return false;
 		}
 
 		$party->ntice('5200', array($player->getName(), $dp, $target, GWF_Time::humanDuration($time)));
-// 		$party->message($player, " paid the price of $dp and you take the next train to $target. ETA: $eta");
+		// 		$party->message($player, " paid the price of $dp and you take the next train to $target. ETA: $eta");
 		$party->pushAction(SR_Party::ACTION_TRAVEL, $target, $time);
 
 		return true;

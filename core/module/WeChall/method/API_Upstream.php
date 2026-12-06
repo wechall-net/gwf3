@@ -47,7 +47,7 @@ final class WeChall_API_Upstream extends GWF_Method
 			http_response_code(405);
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-// 		die($query);
+		// 		die($query);
 
 		require_once GWF_CORE_PATH . 'module/WeChall/WC_RegAt.php';
 		$regats = GDO::table('WC_RegAt');

@@ -54,7 +54,7 @@ if (!function_exists('fetchDefinitionE'))
 			$example = str_replace("\" ", "\"", $example);
 
 			if(strlen($example) > 800) { $example = substr($example, 0, 800) . '...'; }
-				$output['example'] = $example;
+			$output['example'] = $example;
 		}
 
 		return $output;

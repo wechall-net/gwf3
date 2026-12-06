@@ -24,9 +24,9 @@ foreach ($tVars['titles'] as $d)
 	$title = $d[1];
 	$catid = 0;
 	$cat = 'FOO';
-//	$catid = (int) $d[1];
-//	$cat = $catid === 0 ? GWF_HTML::lang('no_category') : $d[2];
-//	$cat = Common::urlencodeSEO($cat);
+	//	$catid = (int) $d[1];
+	//	$cat = $catid === 0 ? GWF_HTML::lang('no_category') : $d[2];
+	//	$cat = Common::urlencodeSEO($cat);
 	$url = sprintf(GWF_WEB_ROOT . 'news/%s/%d/%s/%s/%s#newsid%s', $iso, $catid, urlencode($cat), $newsid, Common::urlencodeSEO($title), $newsid);
 	$data[] = array(
 		sprintf('<a href="%s">%s</a>', $url, $title),
@@ -41,7 +41,7 @@ echo GWF_Table::display($headers, '', $data, 'date', 'DESC');
 <?php
 foreach ($tVars['news'] as $news)
 {
-?>
+	?>
 <div class="gwf_newsbox_item gwf_tr_<?php $id=1-$id; echo $id; ?>">
 	<div><a name="newsid<?php echo $news['news_id']; ?>"></a></div>
 	
@@ -59,13 +59,13 @@ foreach ($tVars['news'] as $news)
 	<div class="gwf_newsbox_message"><?php echo GWF_Message::display($news['newst_message']); ?></div>
 	
 	<?php
-//	$tid = intval($t['newst_threadid']);
-//	if ($tVars['with_forum'] && $tid > 0)
-//	{
-//		$button_show_forum = GWF_Button::generic($tLang->lang('btn_forum'), $news->hrefThread($tid));
-//		$buttons = $button_show_forum;
-//		echo GWF_HTML::div($buttons, 'gwf_buttons');
-//	}
+	//	$tid = intval($t['newst_threadid']);
+	//	if ($tVars['with_forum'] && $tid > 0)
+	//	{
+	//		$button_show_forum = GWF_Button::generic($tLang->lang('btn_forum'), $news->hrefThread($tid));
+	//		$buttons = $button_show_forum;
+	//		echo GWF_HTML::div($buttons, 'gwf_buttons');
+	//	}
 	?>
 	
 </div>

@@ -39,7 +39,7 @@ if (count($tVars['linked']) > 0)
 		$site->setVars($data);
 		$regat->setVars($data);
 		$siteid = $site->getVar('site_id');
-//		$regat = WC_RegAt::getRegatRow($userid, $siteid);
+		//		$regat = WC_RegAt::getRegatRow($userid, $siteid);
 		$btn_update = sprintf('<input type="submit" name="update[%s]" value="%s" />', $siteid, $tLang->lang('btn_update'));
 		echo GWF_Table::rowStart();
 		echo GWF_Table::column($site->displayStatus());
@@ -60,11 +60,11 @@ if (count($tVars['linked']) > 0)
 			echo GWF_Table::column(sprintf('<input type="submit" name="hidename[%s]" value="%s" />', $siteid, $txthide));
 		}
 
-//		if ($regat->isScored()) {
-//			echo GWF_Table::column(sprintf('<input type="submit" name="scored[%s]" value="%s" />', $siteid, $txtscore));
-//		} else {
-//			echo GWF_Table::column(sprintf('<input type="submit" name="unscored[%s]" value="%s" />', $siteid, $txtunscore));
-//		}
+		//		if ($regat->isScored()) {
+		//			echo GWF_Table::column(sprintf('<input type="submit" name="scored[%s]" value="%s" />', $siteid, $txtscore));
+		//		} else {
+		//			echo GWF_Table::column(sprintf('<input type="submit" name="unscored[%s]" value="%s" />', $siteid, $txtunscore));
+		//		}
 
 		echo sprintf('<td><input type="submit" name="unlink[%s]" value="%s" /></td>', $siteid, $tLang->lang('btn_unlink'));
 

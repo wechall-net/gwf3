@@ -59,7 +59,7 @@ final class GWF_PMOptions extends GDO
 	public static function getPMOptions(GWF_User $user)
 	{
 		$userid = $user->getID();
-//		if (false === ($back = self::table(__CLASS__)->selectFirstObject('*', "pmo_uid=$userid", '', array('pmo_user')))) {
+		//		if (false === ($back = self::table(__CLASS__)->selectFirstObject('*', "pmo_uid=$userid", '', array('pmo_user')))) {
 		if (false === ($back = self::table(__CLASS__)->selectFirstObject('*', "pmo_uid=$userid"))) { # , '', array('pmo_user')))) {
 			return self::createPMOptions($user);
 		}
@@ -78,7 +78,7 @@ final class GWF_PMOptions extends GDO
 		if (false === ($row->replace())) {
 			return false;
 		}
-//		$row->setVar('pmo_uid', $user);
+		//		$row->setVar('pmo_uid', $user);
 		return $row;
 	}
 }

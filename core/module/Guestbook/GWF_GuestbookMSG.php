@@ -44,13 +44,13 @@ final class GWF_GuestbookMSG extends GDO
 	public function isInModeration() { return $this->isOptionEnabled(self::IN_MODERATION); }
 	public function isToggleAllowed() { return $this->isOptionEnabled(self::ALLOW_PUBLIC_TOGGLE); }
 
-//	public function isAdminMessage()
-//	{
-//		if ('0' === ($userid = $this->getVar('gbm_uid'))) {
-//			return false;
-//		}
-//		return GWF_UserGroup::isInGroupName($userid, GWF_Group::ADMIN);
-//	}
+	//	public function isAdminMessage()
+	//	{
+	//		if ('0' === ($userid = $this->getVar('gbm_uid'))) {
+	//			return false;
+	//		}
+	//		return GWF_UserGroup::isInGroupName($userid, GWF_Group::ADMIN);
+	//	}
 
 	public function mayEdit($user)
 	{

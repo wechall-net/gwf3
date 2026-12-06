@@ -91,9 +91,9 @@ final class Shadowcmd_sets extends Shadowcmd
 					$itename = shadowlang::displayItemNameS($itemname);
 				} elseif (false === ($item = $player->getItemByName($itemname, false)))
 				{
-					 $i = "\X02\X0315";
-					 $i2 = "\X02\X03";
-					 $itename = shadowlang::displayItemNameS($itemname);
+					$i = "\X02\X0315";
+					$i2 = "\X02\X03";
+					$itename = shadowlang::displayItemNameS($itemname);
 				} else
 				{
 					$i = $i2 = '';

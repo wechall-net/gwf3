@@ -43,15 +43,15 @@
 <?php $childs = $tVars['boards']; ?>
 <?php if (count($childs) > 0) { ?>
 <?php
-$board_headers = array(
-	array($tLang->lang('th_board'), 'board_title'),
-	array(), # 2 btns
-	array(),
-	array($tLang->lang('th_threadcount'), 'board_threadcount'), # 2 btns
-	array($tLang->lang('th_postcount'), 'board_postcount'), # 2 btns
-);
-$board_headers = GWF_Table::getHeaders2($board_headers, $tVars['board_sort_url'], 'bby', 'bdir');
-?>
+	$board_headers = array(
+		array($tLang->lang('th_board'), 'board_title'),
+		array(), # 2 btns
+		array(),
+		array($tLang->lang('th_threadcount'), 'board_threadcount'), # 2 btns
+		array($tLang->lang('th_postcount'), 'board_postcount'), # 2 btns
+	);
+	$board_headers = GWF_Table::getHeaders2($board_headers, $tVars['board_sort_url'], 'bby', 'bdir');
+	?>
 <table class="ri">
 	<?php echo GWF_Table::displayHeaders($board_headers); ?>
 <?php foreach ($childs as $i => $c) { echo GWF_Table::rowStart(); ?>
@@ -84,29 +84,29 @@ $board_headers = GWF_Table::getHeaders2($board_headers, $tVars['board_sort_url']
 <!-- Threads -->
 <?php if (count($tVars['threads']) > 0) { ?>
 <?php
-$t_headers = array(
-	array($tLang->lang('th_title'), 'thread_title'),
-	array(''),
-	array($tLang->lang('th_firstposter'), 'thread_firstposter'),
-	array($tLang->lang('th_postcount'), 'thread_postcount'),
-	array($tLang->lang('th_lastposter'), 'thread_lastposter'),
-	array($tLang->lang('th_lastdate'), 'thread_lastdate'),
-	array($tLang->lang('th_thanks'), 'thread_thanks'),
-	array($tLang->lang('th_votes_up'), 'thread_votes_up'),
-	array($tLang->lang('th_thread_viewcount'), 'thread_viewcount'),
-);
-$t_headers = GWF_Table::getHeaders2($t_headers, $tVars['thread_sort_url'], 'tby', 'tdir');
-?>
+	$t_headers = array(
+		array($tLang->lang('th_title'), 'thread_title'),
+		array(''),
+		array($tLang->lang('th_firstposter'), 'thread_firstposter'),
+		array($tLang->lang('th_postcount'), 'thread_postcount'),
+		array($tLang->lang('th_lastposter'), 'thread_lastposter'),
+		array($tLang->lang('th_lastdate'), 'thread_lastdate'),
+		array($tLang->lang('th_thanks'), 'thread_thanks'),
+		array($tLang->lang('th_votes_up'), 'thread_votes_up'),
+		array($tLang->lang('th_thread_viewcount'), 'thread_viewcount'),
+	);
+	$t_headers = GWF_Table::getHeaders2($t_headers, $tVars['thread_sort_url'], 'tby', 'tdir');
+	?>
 
 <?php echo $tVars['pagemenu_threads']; ?>
 <table class="ri">
 	<?php echo GWF_Table::displayHeaders($t_headers); ?>
 <?php foreach ($tVars['threads'] as $t) { $t instanceof GWF_ForumThread;
-	$edit = $t->hasEditPermission() ? GWF_Button::edit($t->getEditHREF(), $tLang->lang('btn_edit')) : '';
-	$unread = $t->hasRead($user) ? '' : GWF_Button::bell($tVars['href_unread']);
-	echo GWF_Table::rowStart();
-	$href_lp = $t->getLastPageHREF();
-?>
+		$edit = $t->hasEditPermission() ? GWF_Button::edit($t->getEditHREF(), $tLang->lang('btn_edit')) : '';
+		$unread = $t->hasRead($user) ? '' : GWF_Button::bell($tVars['href_unread']);
+		echo GWF_Table::rowStart();
+		$href_lp = $t->getLastPageHREF();
+		?>
 		<td><a href="<?php echo $t->getPageHREF(1); ?>"><?php echo $t->display('thread_title'); ?></a></td>
 		<td><?php echo $edit . $unread; ?></td>
 		<td><?php echo $t->getFirstPosterLink(); ?></td>
@@ -135,7 +135,7 @@ $t_headers = GWF_Table::getHeaders2($t_headers, $tVars['thread_sort_url'], 'tby'
 <?php
 if ($b->isRoot() && count($tVars['latest_threads']) > 0)
 {
-?>
+	?>
 <table class="ri">
 	<tr>
 		<th colspan="9"><a href="<?php echo GWF_WEB_ROOT; ?>forum/history"><?php echo $tLang->lang('latest_threads'); ?></a></th>
@@ -152,13 +152,13 @@ if ($b->isRoot() && count($tVars['latest_threads']) > 0)
 		<th><?php echo $tLang->lang('th_thread_viewcount'); ?></th>
 	</tr>
 <?php
-	foreach ($tVars['latest_threads'] as $t)
-	{ $t instanceof GWF_ForumThread;
-	$edit = $t->hasEditPermission() ? GWF_Button::edit($t->getEditHREF(), $tLang->lang('btn_edit')) : '';
-	$unread = $t->hasRead($user) ? '' : GWF_Button::bell($tVars['href_unread']);
-	$hrefLastPage = $t->getLastPageHREF();
-	echo GWF_Table::rowStart();
-?>
+		foreach ($tVars['latest_threads'] as $t)
+		{ $t instanceof GWF_ForumThread;
+			$edit = $t->hasEditPermission() ? GWF_Button::edit($t->getEditHREF(), $tLang->lang('btn_edit')) : '';
+			$unread = $t->hasRead($user) ? '' : GWF_Button::bell($tVars['href_unread']);
+			$hrefLastPage = $t->getLastPageHREF();
+			echo GWF_Table::rowStart();
+			?>
 		<td><a href="<?php echo $t->getPageHREF(1); ?>"><?php echo $t->display('thread_title'); ?></a></td>
 		<td><?php echo $edit . $unread; ?></td>
 		<td><?php echo $t->getFirstPosterLink(); ?></td>
@@ -169,9 +169,9 @@ if ($b->isRoot() && count($tVars['latest_threads']) > 0)
 		<td class="gwf_num"><a href="<?php echo $hrefLastPage; ?>"><?php echo $t->getVar('thread_votes_up'); ?></a></td>
 		<td class="gwf_num"><a href="<?php echo $hrefLastPage; ?>"><?php echo $t->getVar('thread_viewcount'); ?></a></td>
 <?php
-	echo GWF_Table::rowEnd();
-	}
-?>
+				echo GWF_Table::rowEnd();
+		}
+	?>
 </table>
 <?php
 }

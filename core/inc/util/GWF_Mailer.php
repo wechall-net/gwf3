@@ -22,16 +22,16 @@ final class GWF_Mail
 	const GPG_PASSPHRASE = ''; #GWF_EMAIL_GPG_SIG_PASS;
 	const GPG_FINGERPRINT = ''; #GWF_EMAIL_GPG_SIG;
 
-// 	private $receiver = '';
-// 	private $receiverName = '';
-// 	private $sender = '';
-// 	private $senderName = '';
-// 	private $subject = '';
-// 	private $body = '';
-// 	private $attachments = array();
-// 	private $headers = array();
-// 	private $gpgKey = '';
-// 	private $resendCheck = false;
+	// 	private $receiver = '';
+	// 	private $receiverName = '';
+	// 	private $sender = '';
+	// 	private $senderName = '';
+	// 	private $subject = '';
+	// 	private $body = '';
+	// 	private $attachments = array();
+	// 	private $headers = array();
+	// 	private $gpgKey = '';
+	// 	private $resendCheck = false;
 
 	private $allowGPG = true;
 
@@ -68,10 +68,10 @@ final class GWF_Mail
 		return self::sendMailS(GWF_BOT_EMAIL, Common::getConst('GWF_ERROR_EMAIL', GWF_ADMIN_EMAIL), GWF_SITENAME . $subject, GWF_Debug::getDebugText($body), false, true);
 	}
 
-// 	private static function br2nl($s, $nl=PHP_EOL)
-// 	{
-// 		return preg_replace('/< *br *\/? *>/i', $nl, $s);
-// 	}
+	// 	private static function br2nl($s, $nl=PHP_EOL)
+	// 	{
+	// 		return preg_replace('/< *br *\/? *>/i', $nl, $s);
+	// 	}
 
 	public function nestedHTMLBody()
 	{
@@ -337,29 +337,29 @@ final class GWF_Mail
 		}
 
 		$signed = false;
-//		if (self::GPG_FINGERPRINT !== '') {
-//			$sign_key = preg_replace('/[^a-z0-9]/i', '', self::GPG_FINGERPRINT);
-//
-//			if (self::GPG_PASSPHRASE==='')
-//			{
-//				if (false === gnupg_addsignkey($gpg, $sign_key)) {
-//					$message .= PHP_EOL.'GnuPG Error: gnupg_addsignkey1() failed.';
-//				}
-//				else {
-//					$signed = true;
-//				}
-//			}
-//			else
-//			{
-//				if (false === gnupg_addsignkey($gpg, $sign_key, self::GPG_PASSPHRASE)) {
-//					$message .= PHP_EOL.'GnuPG Error: gnupg_addsignkey2() failed.';
-//				}
-//				else {
-//					$signed = true;
-//				}
-//			}
-//
-//		}
+		//		if (self::GPG_FINGERPRINT !== '') {
+		//			$sign_key = preg_replace('/[^a-z0-9]/i', '', self::GPG_FINGERPRINT);
+		//
+		//			if (self::GPG_PASSPHRASE==='')
+		//			{
+		//				if (false === gnupg_addsignkey($gpg, $sign_key)) {
+		//					$message .= PHP_EOL.'GnuPG Error: gnupg_addsignkey1() failed.';
+		//				}
+		//				else {
+		//					$signed = true;
+		//				}
+		//			}
+		//			else
+		//			{
+		//				if (false === gnupg_addsignkey($gpg, $sign_key, self::GPG_PASSPHRASE)) {
+		//					$message .= PHP_EOL.'GnuPG Error: gnupg_addsignkey2() failed.';
+		//				}
+		//				else {
+		//					$signed = true;
+		//				}
+		//			}
+		//
+		//		}
 
 		if ($signed === true)
 		{

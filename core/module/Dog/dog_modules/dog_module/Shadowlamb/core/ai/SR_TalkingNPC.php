@@ -7,8 +7,8 @@ require_once 'SR_NPC.php';
  */
 abstract class SR_TalkingNPC extends SR_NPC
 {
-// 	public function getName() { return __CLASS__; }
-// 	public function getName() { return $this->langNPC('name'); }
+	// 	public function getName() { return __CLASS__; }
+	// 	public function getName() { return $this->langNPC('name'); }
 	public function isNPCFriendly(SR_Party $party) { return true; }
 	public function canNPCMeet(SR_Party $party) { return false; }
 
@@ -212,7 +212,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 	{
 		if (false === ($q = $this->getNPCQuest($player)))
 		{
-// 			Dog_Log::debug('No more auto-quests.');
+			// 			Dog_Log::debug('No more auto-quests.');
 			return false;
 		}
 

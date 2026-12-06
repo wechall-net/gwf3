@@ -41,10 +41,10 @@ abstract class GWF_Tree extends GDO
 		return $this->selectAll("{$pre}tree_id, {$pre}tree_name", "$left BETWEEN $l AND $r", "$left ASC");
 	}
 
-//	public function insertTreeItem($name, $pid=0)
-//	{
-//
-//	}
+	//	public function insertTreeItem($name, $pid=0)
+	//	{
+	//
+	//	}
 
 	public function rebuildFullTree()
 	{
@@ -53,8 +53,8 @@ abstract class GWF_Tree extends GDO
 
 	private function rebuildTree($parent, $left)
 	{
-// 		$parent = (int)$parent;
-// 		$left = (int)$left;
+		// 		$parent = (int)$parent;
+		// 		$left = (int)$left;
 		$right = $left + 1;
 
 		$p = $this->getParentColumn();

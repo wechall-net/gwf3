@@ -76,28 +76,28 @@ final class GWF_AutoConfig
 		return 0700;
 
 		# TODO: DOES NOT WORK :(
-// 		$filename = 'protected/chmodtest.txt';
-// 		if (!@touch($filename))
-// 		{
-// 			die('FATAL: Cannot probe for CHMOD mask in '.__CLASS__.'.');
-// 		}
+		// 		$filename = 'protected/chmodtest.txt';
+		// 		if (!@touch($filename))
+		// 		{
+		// 			die('FATAL: Cannot probe for CHMOD mask in '.__CLASS__.'.');
+		// 		}
 
-// 		if (false !== ($chmod = fileperms($filename)))
-// 		{
-// 			var_dump($chmod);
-// 		}
+		// 		if (false !== ($chmod = fileperms($filename)))
+		// 		{
+		// 			var_dump($chmod);
+		// 		}
 
-// 		if (!@unlink($filename))
-// 		{
-// 			die('FATAL: Cannot unlink the CHMOD probe file in '.__CLASS__.'.');
-// 		}
+		// 		if (!@unlink($filename))
+		// 		{
+		// 			die('FATAL: Cannot unlink the CHMOD probe file in '.__CLASS__.'.');
+		// 		}
 
-// 		if ($chmod === false)
-// 		{
-// 			die('FATAL: The CHMOD probe mysteriously failed in '.__CLASS__.'.');
-// 		}
+		// 		if ($chmod === false)
+		// 		{
+		// 			die('FATAL: The CHMOD probe mysteriously failed in '.__CLASS__.'.');
+		// 		}
 
-// 		return $chmod;
+		// 		return $chmod;
 	}
 }
 ?>

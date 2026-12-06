@@ -129,7 +129,7 @@ final class Forum_AddThread extends GWF_Method
 		$options = 0;
 		$options |= $is_mod === false ? 0 : GWF_ForumThread::IN_MODERATION;
 		$options |= $this->board->isGuestView() ? GWF_ForumThread::GUEST_VIEW : 0;
-//		$options |= Common::getPost('guest_view') === false ? 0 : GWF_ForumThread::GUEST_VIEW;
+		//		$options |= Common::getPost('guest_view') === false ? 0 : GWF_ForumThread::GUEST_VIEW;
 		$date = GWF_Time::getDate(GWF_Time::LEN_SECOND);
 
 		$thread = GWF_ForumThread::fakeThread($user, $title, $bid, $gid, 1, $options, $date);
@@ -155,7 +155,7 @@ final class Forum_AddThread extends GWF_Method
 		if (!$is_mod)
 		{
 			$thread->onApprove();
-//			$this->module->cachePostcoun();
+			//			$this->module->cachePostcoun();
 			return $this->module->message('msg_posted', array($thread->getLastPageHREF()));
 		} else
 		{

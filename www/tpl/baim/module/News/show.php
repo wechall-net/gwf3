@@ -30,9 +30,9 @@ foreach ($tVars['titles'] as $d)
 	$title = $d[1];
 	$catid = 0;
 	$cat = 'FOO';
-//	$catid = (int) $d[1];
-//	$cat = $catid === 0 ? GWF_HTML::lang('no_category') : $d[2];
-//	$cat = Common::urlencodeSEO($cat);
+	//	$catid = (int) $d[1];
+	//	$cat = $catid === 0 ? GWF_HTML::lang('no_category') : $d[2];
+	//	$cat = Common::urlencodeSEO($cat);
 	$url = sprintf(GWF_WEB_ROOT . 'news/%s/%d/%s/%s/%s#newsid%s', $iso, $catid, urlencode($cat), $newsid, Common::urlencodeSEO($title), $newsid);
 	echo GWF_Table::column(sprintf('<a href="%s">%s</a>', htmlspecialchars($url), htmlspecialchars($title)));
 	echo GWF_Table::rowEnd();
@@ -43,7 +43,7 @@ echo '</div>' . PHP_EOL;
 echo '<div class="gwf_news_items fr oa">' . PHP_EOL;
 foreach ($tVars['news'] as $news)
 {
-?>
+	?>
 <div class="gwf_newsbox_item">
 	<div><a name="newsid_<?php echo $news['news_id']; ?>"></a></div>
 	
@@ -59,7 +59,7 @@ foreach ($tVars['news'] as $news)
 	<?php #if ($is_staff) { echo '<div class="gwf_newsbox_translate">'.$news->getTranslateSelect().'</div>'; } ?>
 
 	<?php
-	$more = '';
+		$more = '';
 	if (false !== ($comments = GWF_Module::loadModuleDB('Comments', true, true, true)))
 	{
 		$comments instanceof Module_Comments;
@@ -67,9 +67,9 @@ foreach ($tVars['news'] as $news)
 		if (false !== ($c = GWF_Comments::getOrCreateComments('_NEWS_ID_' . $news['news_id'], 0, $gid)));
 		{
 			$c instanceof GWF_Comments;
-//			$more .= '<br/>'.$c->displayMore($tVars['href_comments_more']);
-//			$more .= '<br/>'.$c->displayTopComments();
-//			$more .= '<br/>'.$c->displayReplyForm($tVars['href_comments_reply']);
+			//			$more .= '<br/>'.$c->displayMore($tVars['href_comments_more']);
+			//			$more .= '<br/>'.$c->displayTopComments();
+			//			$more .= '<br/>'.$c->displayReplyForm($tVars['href_comments_reply']);
 			$more .= '<br/>' . $c->displayMore();
 			$more .= '<br/>' . $c->displayTopComments();
 			$more .= '<br/>' . $c->displayReplyForm();

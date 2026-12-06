@@ -3,8 +3,8 @@ final class Module_Language extends GWF_Module
 {
 	public function getVersion() { return 1.02; }
 	public function getAdminSectionURL() { return $this->getMethodURL('EditFiles'); }
-//	public function getDefaultPriority() { return 1; }
-//	public function getDefaultAutoLoad() { return true; }
+	//	public function getDefaultPriority() { return 1; }
+	//	public function getDefaultAutoLoad() { return true; }
 	public function getClasses() { return array('GWF_LangFile'); }
 	public function onLoadLanguage() { return $this->loadLanguage('lang/lang'); }
 	public function onInstall($dropTable)

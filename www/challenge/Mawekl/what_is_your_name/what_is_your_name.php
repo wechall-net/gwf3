@@ -16,7 +16,7 @@ if(isset($_SESSION['whoami']))
 {
 	if($_SESSION['whoami'] === 'Mawekl') {
 		echo 'Welcome Mawekl! Password is ' . $password; } else {
-		echo 'STRANGER! GO AWAY!'; }
+			echo 'STRANGER! GO AWAY!'; }
 } elseif(isset($_GET['who']))
 {
 	$honeypot = ($_GET['honeypot'] * 1337) + 1.7;

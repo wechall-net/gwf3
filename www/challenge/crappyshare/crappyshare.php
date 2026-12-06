@@ -143,14 +143,14 @@
 					{
 						upload_please_by_file($_FILES['file']);
 					}
-					# URL Upload
-					$url = isset($_POST['url']) && is_string($_POST['url']) ? $_POST['url'] : '';
-					$url = trim($url);
-					if ($url !== '')
-					{
-						upload_please_by_url($url);
-					}
-					?>
+# URL Upload
+$url = isset($_POST['url']) && is_string($_POST['url']) ? $_POST['url'] : '';
+$url = trim($url);
+if ($url !== '')
+{
+	upload_please_by_url($url);
+}
+?>
 					<div>
 						<form enctype="multipart/form-data" action="crappyshare.php" method="post">
 							<div><div>Upload File:</div><input type="file" name="file" /></div>

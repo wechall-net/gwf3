@@ -17,19 +17,19 @@ final class GWF_Category extends GWF_Tree
 				'trans' => array(GDO::JOIN, true, array('GWF_CategoryTranslation', 'cat_tree_id', 'cl_catid')),
 			));
 	}
-//	public function getColumnDefines()
-//	{
-//		return array(
-////			'cat_id' => array(GDO::AUTO_INCREMENT),
-////			'cat_name' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::INDEX, true, self::KEY_LENGTH),
-////			'cat_pid' => array(GDO::UINT|GDO::INDEX, 0),
-////			'cat_group' => array(GDO::INDEX|GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, '', self::KEY_LENGTH),
-////			'translations' => array(GDO::PR_ARRAY, 0 , array('GWF_CategoryTranslation', 'catid', 'catid'), 'langid'),
-//		);
-//	}
-//	public function getID() { return $this->getVar('cat_id'); }
-//	public function getKey() { return $this->getVar('cat_name'); }
-//	public function getPID() { return $this->getVar('cat_pid'); }
+	//	public function getColumnDefines()
+	//	{
+	//		return array(
+	////			'cat_id' => array(GDO::AUTO_INCREMENT),
+	////			'cat_name' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::INDEX, true, self::KEY_LENGTH),
+	////			'cat_pid' => array(GDO::UINT|GDO::INDEX, 0),
+	////			'cat_group' => array(GDO::INDEX|GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, '', self::KEY_LENGTH),
+	////			'translations' => array(GDO::PR_ARRAY, 0 , array('GWF_CategoryTranslation', 'catid', 'catid'), 'langid'),
+	//		);
+	//	}
+	//	public function getID() { return $this->getVar('cat_id'); }
+	//	public function getKey() { return $this->getVar('cat_name'); }
+	//	public function getPID() { return $this->getVar('cat_pid'); }
 
 	public function getGroup() { return $this->getVar('cat_group'); }
 
@@ -46,7 +46,7 @@ final class GWF_Category extends GWF_Tree
 	public static function getAllCategories($orderby='cat_tree_key ASC', $group='')
 	{
 		$where = $group === '' ? '' : "cat_group='" . self::escape($group) . "'";
-//		return self::table(__CLASS__)->selectObjects('*', $where, $orderby);
+		//		return self::table(__CLASS__)->selectObjects('*', $where, $orderby);
 		return self::table(__CLASS__)->selectAll('*', $where, $orderby, array('trans'), -1, -1, GDO::ARRAY_O);
 	}
 
@@ -129,38 +129,38 @@ final class GWF_Category extends GWF_Tree
 		return preg_match('/^[a-zA-Z0-9_]{1,' . $len . '}$/D', $key) === 1;
 	}
 
-//	public function getGDOInput($key, $value)
-//	{
-//		$key = GWF_HTML::display($key);
-//		if ($value === '' || $value <= 0) {
-//			$value = false;
-//		} else {
-//			$value = (int) $value;
-//		}
-//
-//		if (false === ($cats = self::getAllCategoriesCached('catid', 'DESC'))) {
-//			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
-//		}
-//
-//		$back = sprintf('<select name="%s">', $key);
-//
-//		$sel = $value === false ? ' selected="selected"' : '';
-//		$back .= sprintf('<option value="0"%s>%s</option>', $sel, GWF_HTML::lang('sel_category'));
-//
-//
-//		$langid = GWF_Language::getCurrentID();
-//
-//		foreach ($cats as $cat)
-//		{
-//			$catid = $cat->getID();
-//			$text = $cat->getTranslation($langid);
-//			$sel = $value === $catid ? ' selected="selected"' : '';
-//			$back .= sprintf('<option value="%s"%s>%s</option>', $catid, $sel, $text);
-//		}
-//
-//		$back .= '</select>';
-//		return $back;
-//	}
+	//	public function getGDOInput($key, $value)
+	//	{
+	//		$key = GWF_HTML::display($key);
+	//		if ($value === '' || $value <= 0) {
+	//			$value = false;
+	//		} else {
+	//			$value = (int) $value;
+	//		}
+	//
+	//		if (false === ($cats = self::getAllCategoriesCached('catid', 'DESC'))) {
+	//			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
+	//		}
+	//
+	//		$back = sprintf('<select name="%s">', $key);
+	//
+	//		$sel = $value === false ? ' selected="selected"' : '';
+	//		$back .= sprintf('<option value="0"%s>%s</option>', $sel, GWF_HTML::lang('sel_category'));
+	//
+	//
+	//		$langid = GWF_Language::getCurrentID();
+	//
+	//		foreach ($cats as $cat)
+	//		{
+	//			$catid = $cat->getID();
+	//			$text = $cat->getTranslation($langid);
+	//			$sel = $value === $catid ? ' selected="selected"' : '';
+	//			$back .= sprintf('<option value="%s"%s>%s</option>', $catid, $sel, $text);
+	//		}
+	//
+	//		$back .= '</select>';
+	//		return $back;
+	//	}
 
 	public static function categoryExists($catid)
 	{

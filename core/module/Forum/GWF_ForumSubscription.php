@@ -233,7 +233,7 @@ final class GWF_ForumSubscription extends GDO
 
 		$addtxt = GWF_HTML::anchor($addtxt, $addtxt);
 		$remtxt = GWF_HTML::anchor($remtxt, $remtxt);
-//		$showtime = GWF_Time::humanDuration($module->getModerationTime());
+		//		$showtime = GWF_Time::humanDuration($module->getModerationTime());
 		$showtime = GWF_HTML::langAdmin('never');
 
 		if (false === ($admin_ids = GDO::table('GWF_UserGroup')->selectColumn('ug_userid', "group_name='admin'", '', array('group'))))

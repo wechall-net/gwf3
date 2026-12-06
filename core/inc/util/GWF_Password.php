@@ -40,11 +40,11 @@ final class GWF_Password
 
 	public static function hashSHA1($string)
 	{
-// 		for ($i = 0; $i < self::ROUNDS; $i++)
-// 		{
-// 			$string = hash('sha1', $string);
-// 		}
-// 		return $string;
+		// 		for ($i = 0; $i < self::ROUNDS; $i++)
+		// 		{
+		// 			$string = hash('sha1', $string);
+		// 		}
+		// 		return $string;
 		return hash('sha1', $string);
 	}
 

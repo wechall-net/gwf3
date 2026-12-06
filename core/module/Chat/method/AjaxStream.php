@@ -28,13 +28,13 @@ final class Chat_AjaxStream extends GWF_Method
 		set_time_limit(0);
 		$t = time();
 		$times = array($t,$t,$t,$t);
-//		$msgtable = new GWF_ChatMsg(false);
+		//		$msgtable = new GWF_ChatMsg(false);
 		$channel = '';
 
 		while (true)
 		{
 			GWF_ChatOnline::setSessOnline($this->module);
-//			GWF_Session::updateLastActivity();
+			//			GWF_Session::updateLastActivity();
 
 			$page = $this->module->getAjaxUpdates($times);
 			# --- Anything happened?

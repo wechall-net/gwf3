@@ -58,7 +58,7 @@ abstract class GDO_Database
 
 	public abstract function transactionStart();
 	public abstract function transactionEnd();
-// 	public abstract function transactionRollback();
+	// 	public abstract function transactionRollback();
 
 	public abstract function queryRead($query);
 	public abstract function queryWrite($query);

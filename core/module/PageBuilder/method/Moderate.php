@@ -17,8 +17,8 @@ final class PageBuilder_Moderate extends GWF_Method
 		{
 			case 'unlock':
 				return $this->onEnable($page);
-// 			case 'accept':
-// 				return $this->onAccept($page);
+				// 			case 'accept':
+				// 				return $this->onAccept($page);
 			case 'delete':
 				return $this->onDelete($page);
 			default:
@@ -149,10 +149,10 @@ final class PageBuilder_Moderate extends GWF_Method
 	}
 
 	# Accept an edit
-// 	public function onAccept(GWF_Page $page)
-// 	{
+	// 	public function onAccept(GWF_Page $page)
+	// 	{
 
-// 	}
+	// 	}
 
 	#######################
 	### ModerationMails ###

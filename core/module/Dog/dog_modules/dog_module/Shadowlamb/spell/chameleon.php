@@ -13,7 +13,7 @@ final class Spell_chameleon extends SR_SupportSpell
 
 	public function getManaCost(SR_Player $player, $level)
 	{
-//		$level = $this->getLevel($player);
+		//		$level = $this->getLevel($player);
 		return (($level+2)/2) + 1;
 	}
 
@@ -25,7 +25,7 @@ final class Spell_chameleon extends SR_SupportSpell
 		$mod = array('charisma'=>$by);
 		$target->addEffects(new SR_Effect($dur, $mod));
 		$this->announceADV($player, $target, $level, '10030', $by, GWF_Time::humanDuration($dur));
-// 		$this->announceADV($player, $target, $level, sprintf('+%s charisma for %s.', $by, GWF_Time::humanDuration($dur)));
+		// 		$this->announceADV($player, $target, $level, sprintf('+%s charisma for %s.', $by, GWF_Time::humanDuration($dur)));
 		return true;
 	}
 }

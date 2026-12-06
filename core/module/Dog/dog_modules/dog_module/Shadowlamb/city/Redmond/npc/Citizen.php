@@ -79,7 +79,7 @@ final class Redmond_Citizen extends SR_HireNPC
 				$player->giveKnowledge('words', 'Shadowrun');
 				break;
 
-			return true;
+				return true;
 		}
 	}
 }

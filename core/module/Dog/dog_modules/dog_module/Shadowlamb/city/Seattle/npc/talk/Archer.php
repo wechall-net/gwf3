@@ -17,34 +17,34 @@ final class Seattle_Archer extends SR_TalkingNPC
 		{
 			case 'bow':
 				return $this->rply($word);
-// 				$msg = "The bow is a silent weapon. The bow skill increase your attack and damage for bows.";
-// 				break;
+				// 				$msg = "The bow is a silent weapon. The bow skill increase your attack and damage for bows.";
+				// 				break;
 
 			case 'shadowrun':
 
 				if ($player->hasTemp($key))
 				{
-// 					$player->unsetTemp($key);
+					// 					$player->unsetTemp($key);
 					return $this->rply('sr1');
-// 					$msg = "Can you help us?";
+					// 					$msg = "Can you help us?";
 				} elseif ($quest->isDone($player))
 				{
 					return $this->rply('sr2');
-// 					$msg = 'Thank you again for your help. There has not been an attack on citizens yet again!';
+					// 					$msg = 'Thank you again for your help. There has not been an attack on citizens yet again!';
 				} elseif ($quest->isInQuest($player))
 				{
 					return $this->rply('sr3');
-// 					$msg = 'Please punish some more of the Angry Elves.';
+					// 					$msg = 'Please punish some more of the Angry Elves.';
 				} else
 				{
 					$this->rply('sr4');
-// 					$msg1 = 'You could do us a favor... Some of the elves in our school got angry, and attacked citizens.';
+					// 					$msg1 = 'You could do us a favor... Some of the elves in our school got angry, and attacked citizens.';
 					$this->rply('sr5');
-// 					$msg = 'Could you please loot some of them, so maybe these dölmers think twice before breaking the laws?';
+					// 					$msg = 'Could you please loot some of them, so maybe these dölmers think twice before breaking the laws?';
 					$player->setTemp($key, 1);
 					return true;
 				}
-// 				break;
+				// 				break;
 
 			case 'yes':
 
@@ -52,7 +52,7 @@ final class Seattle_Archer extends SR_TalkingNPC
 				{
 					$quest->accept($player);
 					$player->unsetTemp($key);
-// 					$msg = 'We await your success.';
+					// 					$msg = 'We await your success.';
 					return $this->rply('yes2');
 				} else
 				{
@@ -65,22 +65,22 @@ final class Seattle_Archer extends SR_TalkingNPC
 				{
 					$player->unsetTemp($key);
 					return $this->rply('no2');
-// 					$msg = 'We wait for the next newbie runner who might accept this quest.';
+					// 					$msg = 'We wait for the next newbie runner who might accept this quest.';
 				} else
 				{
 					return $this->rply('no1');
 				}
-// 				break;
+				// 				break;
 
 			case 'malois':
 				return $this->rply($word);
-// 				$msg = 'What are you talking about?'; break;
+				// 				$msg = 'What are you talking about?'; break;
 
 			default:
 				return $this->rply('default');
-// 				$msg = "Hello, welcome to the seattle archery. Have fun with the range. Also feel free to visit our shop or {$b}learn{$b} the skill of {$b}bow{$b}."; break;
+				// 				$msg = "Hello, welcome to the seattle archery. Have fun with the range. Also feel free to visit our shop or {$b}learn{$b} the skill of {$b}bow{$b}."; break;
 		}
-// 		return $this->reply($msg);
+		// 		return $this->reply($msg);
 	}
 }
 ?>

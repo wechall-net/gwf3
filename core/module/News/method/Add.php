@@ -32,7 +32,7 @@ final class News_Add extends GWF_Method
 		require_once GWF_CORE_PATH . 'module/Category/GWF_CategorySelect.php';
 
 		//key => array(TYPE, default, text, classname)
-//		GWF_Language::setShowSupported(true);
+		//		GWF_Language::setShowSupported(true);
 		$data = array(
 			//			'username' => array(GWF_Form::STRING, GWF_Session::getUser()->getVar('username'), GWF_HTML::lang('username')),
 			'langid' => array(GWF_Form::SELECT, GWF_LangSelect::single(GWF_Language::SUPPORTED, 'langid', $langid), $this->module->lang('th_langid')),
@@ -146,32 +146,32 @@ final class News_Add extends GWF_Method
 
 		$preview = Module_News::displayPreview($news);
 
-//		if ($form->getVar('newsletter') !== false) {
-			$preview = $this->previewNewsletter($news) . $preview;
-//		}
+		//		if ($form->getVar('newsletter') !== false) {
+		$preview = $this->previewNewsletter($news) . $preview;
+		//		}
 
 		return $preview . $this->templateAdd();
 	}
 
-//	private function getNewsletterMessage($message, $email)
-//	{
-//		if (false === ($user = GWF_User::getByEmail($email))) {
-//			$username = $this->module->lang('nl_anrede', array( $email));
-//		}
-//		else {
-//			$username = $this->module->lang('nl_anrede', array( $user->getName()));
-//		}
-//
-//		if (false === ($))
-//		$lin
-//
-//		return $this->module->lang('newsletter_wrap', array( $msg));
-//	}
+	//	private function getNewsletterMessage($message, $email)
+	//	{
+	//		if (false === ($user = GWF_User::getByEmail($email))) {
+	//			$username = $this->module->lang('nl_anrede', array( $email));
+	//		}
+	//		else {
+	//			$username = $this->module->lang('nl_anrede', array( $user->getName()));
+	//		}
+	//
+	//		if (false === ($))
+	//		$lin
+	//
+	//		return $this->module->lang('newsletter_wrap', array( $msg));
+	//	}
 
 	private function previewNewsletter(GWF_News $news)
 	{
 		Module_News::savePreview($news);
-//		var_dump($news);
+		//		var_dump($news);
 		$aTEXT = sprintf('<a href="%s">%s</a>', GWF_WEB_ROOT . 'newsletter/preview/text', $this->module->lang('btn_preview_text'));
 		$aHTML = sprintf('<a href="%s">%s</a>', GWF_WEB_ROOT . 'newsletter/preview/html', $this->module->lang('btn_preview_html'));
 		return $this->module->lang('preview_info', array( $aTEXT, $aHTML));

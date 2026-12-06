@@ -204,7 +204,7 @@ abstract class TGC_Spell
 		}
 	}
 
-######
+	######
 
 	public function executeSpell()
 	{

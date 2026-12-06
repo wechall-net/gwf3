@@ -159,7 +159,7 @@ final class GWF_User extends GDO
 	public function displayProfileLink()
 	{
 		return self::displayProfileLinkS($this->getVar('user_name'));
-//		return GWF_HTML::anchor($this->getProfileHREF(), $this->getVar('user_name'));
+		//		return GWF_HTML::anchor($this->getProfileHREF(), $this->getVar('user_name'));
 	}
 	public function displayProfileLink2()
 	{

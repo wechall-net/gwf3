@@ -33,29 +33,29 @@ $hpm = $player->getMaxHP(); $mpm = $player->getMaxMP();
 
 <?php
 	$skills = array();
-	foreach (SR_Player::$SKILL as $short => $long) {
-		$base = $player->getBase($long);
-		if ($base < 0) {
-			continue;
-		}
-		$skills[$short] =  array($base, $player->get($long));
+foreach (SR_Player::$SKILL as $short => $long) {
+	$base = $player->getBase($long);
+	if ($base < 0) {
+		continue;
 	}
-	if (count($skills) > 0)
+	$skills[$short] =  array($base, $player->get($long));
+}
+if (count($skills) > 0)
+{
+	echo '<tr>';
+	foreach ($skills as $text => $data)
 	{
-		echo '<tr>';
-		foreach ($skills as $text => $data)
-		{
-			echo sprintf('<td>%s</td>', $text);
-		}
-		echo '</tr>';
-		echo '<tr>';
-		foreach ($skills as $text => $data)
-		{
-			$c = $data[0] != $data[1] ? '(' . $data[1] . ')' : '';
-			echo sprintf('<td>%s%s</td>', $data[0], $c);
-		}
-		echo '</tr>';
+		echo sprintf('<td>%s</td>', $text);
 	}
+	echo '</tr>';
+	echo '<tr>';
+	foreach ($skills as $text => $data)
+	{
+		$c = $data[0] != $data[1] ? '(' . $data[1] . ')' : '';
+		echo sprintf('<td>%s%s</td>', $data[0], $c);
+	}
+	echo '</tr>';
+}
 ?>
 
 </table>

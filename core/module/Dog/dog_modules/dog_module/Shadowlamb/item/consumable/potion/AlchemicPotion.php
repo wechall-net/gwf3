@@ -59,7 +59,7 @@ final class Item_AlchemicPotion extends SR_Usable
 
 	public function onUsePotion(SR_Player $player, array $args)
 	{
-// 		echo "Using potion".implode(',', $args).PHP_EOL;
+		// 		echo "Using potion".implode(',', $args).PHP_EOL;
 
 		$receive_bottle = true;
 		$mods = $this->getItemModifiersB();
@@ -84,7 +84,7 @@ final class Item_AlchemicPotion extends SR_Usable
 			if (!$player->isFighting())
 			{
 				$player->msg('1180');
-// 				$player->message('This potion works in combat only.');
+				// 				$player->message('This potion works in combat only.');
 				return false;
 			}
 		}
@@ -94,12 +94,12 @@ final class Item_AlchemicPotion extends SR_Usable
 			if ((!$spell->isOffensive()) && ($target->getID() !== $player->getID()))
 			{
 				$player->msg('1181');
-// 				$player->message('You cannot inject potions into other peoples mouth\'.');
+				// 				$player->message('You cannot inject potions into other peoples mouth\'.');
 				return false;
 			}
 		}
 
-// 		echo "Using potion 2222 ".implode(',', $args).PHP_EOL;
+		// 		echo "Using potion 2222 ".implode(',', $args).PHP_EOL;
 
 		# Dummy player
 		$mods['magic'] = false === isset($mods['magic']) ? $player->getBase('magic') : $mods['magic'];

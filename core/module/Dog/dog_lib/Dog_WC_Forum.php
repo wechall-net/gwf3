@@ -14,7 +14,7 @@ function dog_wc_forum($key, $name, $url, $channels=array(), $limit=5, $onlygids=
 	# Query URL
 	$url = str_replace(array('%DATE%', '%LIMIT%'), array($date, $limit), $url);
 
-//	echo $url.PHP_EOL;
+	//	echo $url.PHP_EOL;
 
 	GWF_HTTP::setTimeout(3);
 	GWF_HTTP::setConnectTimeout(2);
@@ -25,7 +25,7 @@ function dog_wc_forum($key, $name, $url, $channels=array(), $limit=5, $onlygids=
 	GWF_HTTP::setTimeout();
 	GWF_HTTP::setConnectTimeout();
 
-//	echo $content.PHP_EOL;
+	//	echo $content.PHP_EOL;
 
 	# Nothing happened
 	if ($content === '')
@@ -78,7 +78,7 @@ function dog_wc_forum($key, $name, $url, $channels=array(), $limit=5, $onlygids=
 		{
 			if (!in_array($gid, $onlygids, true))
 			{
-//				echo "Not an only gid: $gid\n";
+				//				echo "Not an only gid: $gid\n";
 				continue;
 			}
 		}
@@ -87,7 +87,7 @@ function dog_wc_forum($key, $name, $url, $channels=array(), $limit=5, $onlygids=
 		{
 			if (in_array($gid, $skipgids, true))
 			{
-//				echo "Skipped gid: $gid\n";
+				//				echo "Skipped gid: $gid\n";
 				continue;
 			}
 		}

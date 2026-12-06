@@ -25,7 +25,7 @@ final class Shadowcmd_gmsp extends Shadowcmd
 		}
 
 		if (false === ($target = Shadowrun4::getPlayerByUID($user->getID())))
-//		if (false === ($target = Shadowrun4::getPlayerForUser($user))) {
+		//		if (false === ($target = Shadowrun4::getPlayerForUser($user))) {
 		{
 			$bot->reply(sprintf('The player %s is unknown.', $user->getName()));
 			return false;

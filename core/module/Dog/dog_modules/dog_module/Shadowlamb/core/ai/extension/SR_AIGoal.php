@@ -14,7 +14,7 @@ class SR_AIGoal
 	{
 		foreach ($goals as $goal)
 		{
-			 self::addGoal($npc, $key, $goal);
+			self::addGoal($npc, $key, $goal);
 		}
 	}
 

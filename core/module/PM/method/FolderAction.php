@@ -44,11 +44,11 @@ final class PM_FolderAction extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 		$count += $pms->affectedRows($result);
-//		$del = GWF_PM::FROM_DELETED;
-//		if (false === $pms->update("pm_options=pm_options|$del", "pm_from=$uid AND pm_from_folder=$fid")) {
-//			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
-//		}
-//		$count += $pms->affectedRows();
+		//		$del = GWF_PM::FROM_DELETED;
+		//		if (false === $pms->update("pm_options=pm_options|$del", "pm_from=$uid AND pm_from_folder=$fid")) {
+		//			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
+		//		}
+		//		$count += $pms->affectedRows();
 
 		if ($folderid > 2)
 		{

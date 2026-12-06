@@ -54,9 +54,9 @@ final class GWF_Webspider extends GDO
 	{
 		$ip = str_repeat('0', 32-strlen($ip)) . $ip;
 		return self::table(__CLASS__)->selectVar('wesp_uid', "wesp_ip_min<='$ip' AND wesp_ip_max>='$ip'");
-//		if (false === ($row = self::table(__CLASS__)->selectVar('') FirstObject('*', "wesp_ip_min<='$ip' AND wesp_ip_max>='$ip'"))) {
-//			return false;
-//		}
-//		return $row->getVar('wesp_uid');
+		//		if (false === ($row = self::table(__CLASS__)->selectVar('') FirstObject('*', "wesp_ip_min<='$ip' AND wesp_ip_max>='$ip'"))) {
+		//			return false;
+		//		}
+		//		return $row->getVar('wesp_uid');
 	}
 }

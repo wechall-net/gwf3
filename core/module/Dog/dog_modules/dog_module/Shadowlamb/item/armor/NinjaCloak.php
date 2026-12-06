@@ -6,7 +6,7 @@ final class Item_NinjaCloak extends SR_Armor
 	public function getItemWeight() { return 900; }
 	public function getItemUsetime() { return 60; }
 	public function getItemDescription() { return 'A light ninja cloak. No invisible powers.'; }
-//	public function getItemRequirements() { return array('ninja'=>1); }
+	//	public function getItemRequirements() { return array('ninja'=>1); }
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

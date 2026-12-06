@@ -17,7 +17,7 @@ $cats = array(); # Row cats
 foreach ($tVars['sites'] as $site)
 {
 	$site instanceof WC_Site;
-//	var_dump($site->getGDOData());
+	//	var_dump($site->getGDOData());
 	if ($site->isScored())
 	{
 		$langid = $site->getLangID();
@@ -25,16 +25,16 @@ foreach ($tVars['sites'] as $site)
 			$langs[$langid] = array();
 		}
 		$langs[$langid][] = $site;
-//		$types['active'][] = $site;
+		//		$types['active'][] = $site;
 	}
-//	else
-//	{
-//		$type = $site->getTypeID();
-//		if (!isset($types[$type])) {
-//			$types[$type] = array();
-//		}
-//		$types[$type][] = $site;
-//	}
+	//	else
+	//	{
+	//		$type = $site->getTypeID();
+	//		if (!isset($types[$type])) {
+	//			$types[$type] = array();
+	//		}
+	//		$types[$type][] = $site;
+	//	}
 
 	foreach ($site->getTagArray() as $tag)
 	{
@@ -48,7 +48,7 @@ foreach ($tVars['sites'] as $site)
 		}
 	}
 
-//	$types['all'][] = $site;
+	//	$types['all'][] = $site;
 }
 
 ksort($cats);
@@ -95,7 +95,7 @@ if (count($boxes) > 0)
 		$box instanceof WC_Warbox;
 		$data[] = array($box->getID(), $box->displayName());
 	}
-// 	var_dump($data);
+	// 	var_dump($data);
 	echo GWF_Select::display('wc_boxes_quickjump', $data, Common::getGetString('bid'), "wcSiteQuickqump(this, '{$tVars['mode']}', 2)");
 }
 
@@ -173,18 +173,18 @@ function wcSiteQJSel($text, $sites, $mode, $nqj)
 	{
 		$site instanceof WC_Site;
 
-// 		switch ($mode)
-// 		{
-// 			case 'detail':
-// 				$href = $site->hrefDetail();
-// 				break;
-// 			case 'ranking':
-// 				$href = $site->hrefRanking();
-// 				break;
-// 			case 'history':
-// 				$href = $site->hrefHistory();
-// 				break;
-// 		}
+		// 		switch ($mode)
+		// 		{
+		// 			case 'detail':
+		// 				$href = $site->hrefDetail();
+		// 				break;
+		// 			case 'ranking':
+		// 				$href = $site->hrefRanking();
+		// 				break;
+		// 			case 'history':
+		// 				$href = $site->hrefHistory();
+		// 				break;
+		// 		}
 
 		echo sprintf('<option value="%s">%s</option>', $site->getVar('site_id'), $site->displayName()) . PHP_EOL;
 	}

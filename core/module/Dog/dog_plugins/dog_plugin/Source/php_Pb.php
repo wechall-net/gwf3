@@ -46,7 +46,7 @@ if (!function_exists('fetchFunctionDescription'))
 			if (preg_match_all('/<a href=\"\/manual\/[a-z]+\/(?:.*?)\.php\">(?:<b>)?(.*?)(?:<\/b>)?<\/a><br/i', $res, $matches, PREG_SET_ORDER)) {
 				if ($redirects++ < 2) {
 					return fetchFunctionDescription($matches[0][1]); } else {
-					return $notfoundtext . ' http://' . ($language!='en'?$language . '.':'') . 'php.net/search.php?show=wholesite&pattern=' . $message; }
+						return $notfoundtext . ' http://' . ($language!='en'?$language . '.':'') . 'php.net/search.php?show=wholesite&pattern=' . $message; }
 			} else {
 				$output = $notfoundtext . ' http://' . ($language!='en'?$language . '.':'') . 'php.net/search.php?show=wholesite&pattern=' . $func; }
 		}

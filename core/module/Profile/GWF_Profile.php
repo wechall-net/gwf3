@@ -6,10 +6,10 @@
  */
 final class GWF_Profile extends GDO
 {
-//	const HIDDEN = 0x01;
+	//	const HIDDEN = 0x01;
 	const HIDE_EMAIL = 0x02;
 	const HIDE_COUNTRY = 0x04;
-//	const SHOW_BIRTHDAY = 0x08;
+	//	const SHOW_BIRTHDAY = 0x08;
 	const HIDE_GUESTS = 0x10;
 	const HIDE_ROBOTS = 0x20;
 	const POI_WHITELIST = 0x40;
@@ -60,7 +60,7 @@ final class GWF_Profile extends GDO
 	public function isContactHidden(GWF_User $user) { return $this->isContactHiddenLevel($user->getLevel()); }
 	public function isEMailHidden() { return $this->isOptionEnabled(self::HIDE_EMAIL); }
 	public function isCountryHidden() { return $this->isOptionEnabled(self::HIDE_COUNTRY);}
-//	public function isBirthdayHidden() { return !$this->isOptionEnabled(self::SHOW_BIRTHDAY); }
+	//	public function isBirthdayHidden() { return !$this->isOptionEnabled(self::SHOW_BIRTHDAY); }
 	public function displayAboutMe() { return GWF_Message::display($this->getVar('prof_about_me')); }
 	public function isGuestHidden() { return $this->isOptionEnabled(self::HIDE_GUESTS); }
 	public function isRobotHidden() { return $this->isOptionEnabled(self::HIDE_ROBOTS); }

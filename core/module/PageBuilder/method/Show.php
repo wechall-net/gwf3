@@ -93,25 +93,25 @@ final class PageBuilder_Show extends GWF_Method
 		return false;
 	}
 
-/*
-	private function showPageOLD(GWF_Page $page)
-	{
-		$page->increase('page_views', 1);
+	/*
+		private function showPageOLD(GWF_Page $page)
+		{
+			$page->increase('page_views', 1);
 		
-		GWF_Website::setMetaDescr($page->getVar('page_meta_desc'));
-		GWF_Website::setMetaTags($page->getVar('page_meta_tags'));
-		GWF_Website::setPageTitle($page->getVar('page_title'));
+			GWF_Website::setMetaDescr($page->getVar('page_meta_desc'));
+			GWF_Website::setMetaTags($page->getVar('page_meta_tags'));
+			GWF_Website::setPageTitle($page->getVar('page_title'));
 		
-		$smarty = GWF_Template::getSmarty();
-		$smarty->assign('user', GWF_User::getStaticOrGuest()); // TODO: not required anymore?!
+			$smarty = GWF_Template::getSmarty();
+			$smarty->assign('user', GWF_User::getStaticOrGuest()); // TODO: not required anymore?!
 		
-		ob_start();
-		$smarty->display('db:'.$page->getID());
-		$back = ob_get_contents();
-		ob_end_clean();
-		return $back;
-	}
-*/
+			ob_start();
+			$smarty->display('db:'.$page->getID());
+			$back = ob_get_contents();
+			ob_end_clean();
+			return $back;
+		}
+	*/
 
 	public function showPage(GWF_Page $page)
 	{
@@ -162,7 +162,7 @@ final class PageBuilder_Show extends GWF_Method
 	private function getPageContentSmarty(GWF_Page $page)
 	{
 		$smarty = GWF_Template::getSmarty();
-//		$smarty->assign('user', GWF_User::getStaticOrGuest());
+		//		$smarty->assign('user', GWF_User::getStaticOrGuest());
 		return $smarty->fetch('db:' . $page->getID());
 	}
 
@@ -206,7 +206,7 @@ final class PageBuilder_Show extends GWF_Method
 		$nItems = $comment->countRows($where);
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(Common::getGetInt('cpage'), 1, $nPages);
-//		$from = GWF_PageMenu::getFrom($page, $ipp);
+		//		$from = GWF_PageMenu::getFrom($page, $ipp);
 
 		$href = $this->getMethodHREF('&pageid=' . $thePage->getID() . '&cpage=%PAGE%');
 

@@ -14,7 +14,7 @@ final class GWF_Bootstrap
 		self::unmagicquote();
 
 		# anti register globals
-//		self::unregisterGlobals();
+		//		self::unregisterGlobals();
 	}
 
 	/**
@@ -52,16 +52,16 @@ final class GWF_Bootstrap
 	 * Unregister globals.
 	 * @return void
 	 */
-//	public static function unregisterGlobals()
-//	{
-//		if (ini_get('register_globals') == 1)
-//		{
-// 			$_SESSION = array();
-//			if (is_array($_REQUEST)) foreach(array_keys($_REQUEST) as $v) unset($$v);
-//			if (is_array($_SESSION)) foreach(array_keys($_SESSION) as $v) unset($$v);
-//			if (is_array($_SERVER)) foreach(array_keys($_SERVER) as $v) unset($$v);
-//		}
-//	}
+	//	public static function unregisterGlobals()
+	//	{
+	//		if (ini_get('register_globals') == 1)
+	//		{
+	// 			$_SESSION = array();
+	//			if (is_array($_REQUEST)) foreach(array_keys($_REQUEST) as $v) unset($$v);
+	//			if (is_array($_SESSION)) foreach(array_keys($_SESSION) as $v) unset($$v);
+	//			if (is_array($_SERVER)) foreach(array_keys($_SERVER) as $v) unset($$v);
+	//		}
+	//	}
 }
 
 ###
