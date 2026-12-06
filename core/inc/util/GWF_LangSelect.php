@@ -101,4 +101,3 @@ final class GWF_LangSelect
 		return false;
 	}
 }
-

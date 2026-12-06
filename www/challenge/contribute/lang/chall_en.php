@@ -13,4 +13,3 @@ $lang = array(
     "Thanks in advance for your contribution.<br/>\n".
     "The WeChall Admins<br/>\n",
 );
-

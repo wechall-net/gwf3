@@ -496,4 +496,3 @@ final class GWF_Time
 		return array($l->lang('D1'),$l->lang('D2'),$l->lang('D3'),$l->lang('D4'),$l->lang('D5'),$l->lang('D6'),$l->lang('D0'));
 	}
 }
-

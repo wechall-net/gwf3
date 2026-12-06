@@ -97,4 +97,3 @@ $lang = array(
 	'cfg_vote_guests_timeout' => 'Тайм-аут для гостей',
 	'ft_edit_vs' => 'Редактировать рейтинг',
 );
-

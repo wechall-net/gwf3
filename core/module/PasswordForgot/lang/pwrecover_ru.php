@@ -47,4 +47,3 @@ $lang = array(
 	'cfg_captcha' => 'Использовать капчу',
 	'cfg_mail_sender' => 'Отправитель email',
 );
-

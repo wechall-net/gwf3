@@ -149,4 +149,3 @@ $lang = array(
 	'cfg_link_check_int' => 'Интервал проверок UpDownChecker',
 	'th_link_lang' => 'Язык',
 );
-

@@ -175,4 +175,3 @@ abstract class GWF_Method
         }
     }
 }
-

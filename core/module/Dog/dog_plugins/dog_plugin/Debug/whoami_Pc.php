@@ -22,4 +22,3 @@ $user = Dog::getUser();
 $output = array();
 exec($command, $output);
 $plugin->reply(implode("\t ", $output));
-

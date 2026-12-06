@@ -37,4 +37,3 @@ final class GWF_LangMap extends GDO
 		return $result;
 	}
 }
-

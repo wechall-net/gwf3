@@ -19,4 +19,3 @@ echo GWF_Box::box($info, $title);
 formSolutionbox($chall);
 echo $chall->copyrightFooter();
 require_once('challenge/html_foot.php');
-

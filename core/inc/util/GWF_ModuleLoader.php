@@ -580,4 +580,3 @@ final class GWF_ModuleLoader
 		return gdo_db()->changeColumn($gdo->getTableName(), $old_columnname, $new_columnname, $define);
 	}
 }
-

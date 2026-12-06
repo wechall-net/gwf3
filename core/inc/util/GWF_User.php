@@ -294,4 +294,3 @@ final class GWF_User extends GDO
 		return $this->saveVar('user_data', serialize($userdata));
 	}
 }
-
