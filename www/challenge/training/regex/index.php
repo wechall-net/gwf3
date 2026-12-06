@@ -2,7 +2,7 @@
 chdir('../../../');
 define('GWF_PAGE_TITLE', 'Training: Regex');
 require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 if (false === ($chall = WC_Challenge::getByTitle('Training: Regex'))) {
 	$chall = WC_Challenge::dummyChallenge('Training: Regex', 2, '/challenge/training/regex/index.php', false);
 }
@@ -12,7 +12,7 @@ $level = GWF_Session::getOrDefault('WCC_T_REGEX', 1);
 
 if (false !== ($answer = Common::getPost('answer')))
 {
-	$function = 'train_regex_level_'.$level;
+	$function = 'train_regex_level_' . $level;
 
 	# Users can cause errors... don`t die :) (thx busyr
 	GWF_Debug::setMailOnError(false);
@@ -24,7 +24,7 @@ if (false !== ($answer = Common::getPost('answer')))
 	if ($solved === true)
 	{
 		$level++;
-		$next_func = 'train_regex_level_'.$level;
+		$next_func = 'train_regex_level_' . $level;
 		if (!function_exists($next_func)) {
 			echo GWF_HTML::message('WeChall', $chall->lang('msg_solved'), false);
 			$chall->onChallengeSolved(GWF_Session::getUserID());
@@ -40,7 +40,7 @@ if (false !== ($answer = Common::getPost('answer')))
 	}
 }
 
-echo GWF_Box::box($chall->lang('info_'.$level), $chall->lang('title', array($level)));
+echo GWF_Box::box($chall->lang('info_' . $level), $chall->lang('title', array($level)));
 
 formSolutionbox($chall);
 

@@ -15,7 +15,7 @@ final class GWF_WeChallInstall
 		Module_WeChall::includeForums();
 		$module->onStartup();
 		return
-		self::installMoreClasses($module, $dropTable).
+		self::installMoreClasses($module, $dropTable) .
 		GWF_ModuleLoader::installVars($module, array(
 			'wc_uid' => array('0', 'script'),
 			'wc_basescore' => array('1000', 'int', '1'),
@@ -35,14 +35,14 @@ final class GWF_WeChallInstall
 			'wc_warbox_url' => array('warbox.wechall.net', 'text', '5', '255'),
 			'wc_warbox_port' => array('1336', 'int', '1', '65535'),
 			'wc_logo_url' => array('/', 'text', '1', '255'),
-		)).
-		self::createForums($module, $dropTable).
-		self::createDBIMGDIR($module, $dropTable).
-		self::recalcVotes($module, $dropTable).
-		self::fixSiteLinkCount($module, $dropTable).
-		self::fixChallTags($module).
-		self::fixWeChallUser($module).
-		self::installSiteWeChall($module).
+		)) .
+		self::createForums($module, $dropTable) .
+		self::createDBIMGDIR($module, $dropTable) .
+		self::recalcVotes($module, $dropTable) .
+		self::fixSiteLinkCount($module, $dropTable) .
+		self::fixChallTags($module) .
+		self::fixWeChallUser($module) .
+		self::installSiteWeChall($module) .
 		self::installSiteColors($module);
 	}
 
@@ -164,7 +164,7 @@ final class GWF_WeChallInstall
 	{
 		foreach (self::$more_classes as $classname)
 		{
-			require_once GWF_CORE_PATH.'module/WeChall/'.$classname.'.php';
+			require_once GWF_CORE_PATH . 'module/WeChall/' . $classname . '.php';
 		}
 		return GWF_ModuleLoader::installModuleClassesB($module, self::$more_classes, $dropTable);
 	}
@@ -192,7 +192,7 @@ final class GWF_WeChallInstall
 			'site_authkey' => 'iusdgsdgsiog3!s',
 			'site_xauthkey' => 'rw98t693g!9sg',
 			'site_irc' => 'irc://irc.idlemonkeys.net#wechall',
-			'site_url' => 'http://'.GWF_DOMAIN.GWF_WEB_ROOT,
+			'site_url' => 'http://' . GWF_DOMAIN . GWF_WEB_ROOT,
 			'site_url_mail' => 'index.php?mo=WeChall&me=CrossSite&link=%USERNAME%&email=%EMAIL%&no_session=yes',
 			'site_url_score' => 'index.php?mo=WeChall&me=CrossSite&score=%USERNAME%&no_session=yes',
 			'site_url_profile' => 'profile/%USERNAME%',
@@ -220,7 +220,7 @@ final class GWF_WeChallInstall
 			return $back;
 		}
 
-		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteDescr.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteDescr.php';
 		if (false === WC_SiteDescr::insertDescr($site->getID(), 1, 'Please edit me :)')) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}

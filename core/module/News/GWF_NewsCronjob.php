@@ -10,7 +10,7 @@ final class GWF_NewsCronjob extends GWF_Cronjob
 
 	private static function sendNewsletters(Module_News $module)
 	{
-		require_once GWF_CORE_PATH.'module/News/GWF_Newsletter.php';
+		require_once GWF_CORE_PATH . 'module/News/GWF_Newsletter.php';
 		$news = GDO::table('GWF_News');
 		$newsletter = GDO::table('GWF_Newsletter');
 
@@ -43,7 +43,7 @@ final class GWF_NewsCronjob extends GWF_Cronjob
 //		$newsletter = GDO::table('GWF_Newsletter');
 
 		$db = gdo_db();
-		$nlt = GWF_TABLE_PREFIX.'newsletter';
+		$nlt = GWF_TABLE_PREFIX . 'newsletter';
 		$query = "SELECT * FROM $nlt";
 		if (false === ($result = $db->queryRead($query))) {
 			return;

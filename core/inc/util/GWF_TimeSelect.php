@@ -29,7 +29,7 @@ final class GWF_TimeSelect
 		}
 		$sel2 = GWF_Select::display($name2, $data, substr($selected, 2, 2));
 
-		return $sel1.':'.$sel2;
+		return $sel1 . ':' . $sel2;
 	}
 
 	public static function isValidTime($arg, $allow_zero)

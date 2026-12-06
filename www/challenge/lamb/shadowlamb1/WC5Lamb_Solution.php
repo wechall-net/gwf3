@@ -4,7 +4,7 @@ require_once 'secret.php';
 final class WC5Lamb_Solution extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'chall_shadowlamb_1'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'chall_shadowlamb_1'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -15,7 +15,7 @@ final class WC5Lamb_Solution extends GDO
 	}
 	public static function getSolution1($playername)
 	{
-		$hash = substr(md5(md5($playername).LAMB_PASSWORD2), 2, 16);
+		$hash = substr(md5(md5($playername) . LAMB_PASSWORD2), 2, 16);
 		return sprintf('%s!%s!wisdom', $playername, $hash);
 	}
 
@@ -70,8 +70,8 @@ final class WC5Lamb_Solution extends GDO
 
 	public static function getSolution2($playername)
 	{
-		$hash = substr(md5(md5(md5($playername).LAMB_PASSWORD2)), 3, 16);
-		return $playername.':'.str_replace(array('0','1','2','3','4','5','6','7','8','9'),  array('g','h','i','j','k','l','m','n','o','p'), $hash);
+		$hash = substr(md5(md5(md5($playername) . LAMB_PASSWORD2)), 3, 16);
+		return $playername . ':' . str_replace(array('0','1','2','3','4','5','6','7','8','9'),  array('g','h','i','j','k','l','m','n','o','p'), $hash);
 	}
 	public static function validateSolution2($code)
 	{
@@ -110,7 +110,7 @@ final class WC5Lamb_Solution extends GDO
 	public static function getSolution3($playername)
 	{
 		$pname = strtolower($playername);
-		$hash = substr(md5(LAMB_PASSWORD2.md5($pname).LAMB_PASSWORD2), 2, 16);
+		$hash = substr(md5(LAMB_PASSWORD2 . md5($pname) . LAMB_PASSWORD2), 2, 16);
 		return sprintf('%s!%s!gunda', $pname, $hash);
 	}
 

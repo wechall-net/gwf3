@@ -6,20 +6,20 @@ $lang = array(
 	'pt_settings' => 'Impostazioni del profilo',
 
 	# Meta Tags
-	'mt_profile' => 'Profilo di %s, '.GWF_SITENAME.', %s, Profilo',
-	'mt_settings' => GWF_SITENAME.', Profilo, Impostazioni, Modifica, Contatto, Data',
+	'mt_profile' => 'Profilo di %s, ' . GWF_SITENAME . ', %s, Profilo',
+	'mt_settings' => GWF_SITENAME . ', Profilo, Impostazioni, Modifica, Contatto, Data',
 
 	# Meta Description
-	'md_profile' => 'Profilo di %s su'.GWF_SITENAME.'.',
-	'md_settings' => 'Le tue impostazioni di profile su '.GWF_SITENAME.'.',
+	'md_profile' => 'Profilo di %s su' . GWF_SITENAME . '.',
+	'md_settings' => 'Le tue impostazioni di profile su ' . GWF_SITENAME . '.',
 
 	# Info
 	'pi_help' =>
-	'Per caricare un avatar, utilizza le impostazioni dell\'account principale.<br/>'.
-	'Per aggiungere una firma ai post del forum, utilizza le impostazioni del forum.<br/>'.
-	'I PM e gli altri moduli hanno la loro pagina di impostazioni.<br/>'.
-	'<b>Tutte le informazioni del profilo sono pubbliche, quindi si consiglia di non utilizzare informazioni che non si vuole rendere pubbliche</b>.<br/>'.
-	'Per nascondere l\'indirizzo E-Mail, si assicuri di aver controllato anche la relativa opzione globale nelle impostazioni dell\'account.<br/>'.
+	'Per caricare un avatar, utilizza le impostazioni dell\'account principale.<br/>' .
+	'Per aggiungere una firma ai post del forum, utilizza le impostazioni del forum.<br/>' .
+	'I PM e gli altri moduli hanno la loro pagina di impostazioni.<br/>' .
+	'<b>Tutte le informazioni del profilo sono pubbliche, quindi si consiglia di non utilizzare informazioni che non si vuole rendere pubbliche</b>.<br/>' .
+	'Per nascondere l\'indirizzo E-Mail, si assicuri di aver controllato anche la relativa opzione globale nelle impostazioni dell\'account.<br/>' .
 	'E\' inoltre possibile nascondere il proprio profilo agli utenti non registrati e ai motori di ricerca.',
 
 	# Errors

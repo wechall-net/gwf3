@@ -4,7 +4,7 @@ chdir('../../');
 require_once('challenge/html_head.php');
 define('GWF_PAGE_TITLE', 'Interesting');
 $title = GWF_PAGE_TITLE;
-html_head('Install: '.$title);
+html_head('Install: ' . $title);
 if (!GWF_User::isAdminS())
 {
 	return htmlSendToLogin('Better be admin !');
@@ -21,10 +21,10 @@ if (false === ($bunny = GWF_User::getByName('Easterbunny')))
 }
 $bunny_id = $bunny->getID();
 
-require_once GWF_CORE_PATH.'module/Profile/GWF_ProfilePOI.php';
+require_once GWF_CORE_PATH . 'module/Profile/GWF_ProfilePOI.php';
 $table = GDO::table('GWF_ProfilePOI');
 
-if (!$table->deleteWhere('pp_uid='.$bunny_id))
+if (!$table->deleteWhere('pp_uid=' . $bunny_id))
 {
 	die('DBERR1');
 }

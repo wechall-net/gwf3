@@ -3,16 +3,16 @@
 $lang = array(
 	# page.php
 	'pt_chat' => 'Chat ',
-	'pi_chat' => 'Willkommen zum '.GWF_SITENAME.' Chat.',
+	'pi_chat' => 'Willkommen zum ' . GWF_SITENAME . ' Chat.',
 	'ft_chat' => 'Nachricht senden',
-	'mt_chat' => GWF_SITENAME.', Echtzeit, Web, Chat, Firefox, Ajax, BSD',
-	'md_chat' => GWF_SITENAME.'. Ajax basierter echtzeit chat. unlizensiert / BSD lizens.',
+	'mt_chat' => GWF_SITENAME . ', Echtzeit, Web, Chat, Firefox, Ajax, BSD',
+	'md_chat' => GWF_SITENAME . '. Ajax basierter echtzeit chat. unlizensiert / BSD lizens.',
 
 	# history.php
 	'pt_history' => 'Chat Logbuch',
-	'pi_history' => GWF_SITENAME.' Chat Log',
-	'mt_history' => GWF_SITENAME.', Chat, Javascript, Echtzeit, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
-	'md_history' => GWF_SITENAME.' Chat Logbuch, aka Chat History',
+	'pi_history' => GWF_SITENAME . ' Chat Log',
+	'mt_history' => GWF_SITENAME . ', Chat, Javascript, Echtzeit, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
+	'md_history' => GWF_SITENAME . ' Chat Logbuch, aka Chat History',
 
 	# Buttons
 	'btn_history' => 'Chat Logbuch',
@@ -27,7 +27,7 @@ $lang = array(
 	'err_target_invalid' => 'Ungültiges Ziel. Sie dürfen sich selbst keine Nachrichten senden.',
 	'err_nick_syntax' => 'Ihr Spitzname ist ungültig. Bitte erst a-z dann a-z09_.', # we could be more verbose
 	'err_nick_taken' => 'Ihr Spitzname ist bereits vergeben.',
-	'err_nick_tamper' => 'Bitte nicht den Spitznamen ändern, Betrugsversuch wurde aufgezeichnet!'.'<br/>msg_log_imp', # <-- scareware
+	'err_nick_tamper' => 'Bitte nicht den Spitznamen ändern, Betrugsversuch wurde aufgezeichnet!' . '<br/>msg_log_imp', # <-- scareware
 
 	# Messages
 	'msg_posted' => 'Ihre Nachricht wurde gesendet.',
@@ -65,8 +65,8 @@ $lang = array(
 	'btn_ircchat_full' => 'IRC Vollbild',
 	'pt_irc_chat' => 'IRC Chat ',
 	'pi_irc_chat' => 'IRC WebChat, unterstützt von <a href="%s">Mibbit</a>.',
-	'mt_irc_chat' => GWF_SITENAME.',IRC,Chat,WebChat,Mibbit,Vollbild',
-	'md_irc_chat' => 'Chatten mit '.GWF_SITENAME.' Benutzern und Besuchern.',
+	'mt_irc_chat' => GWF_SITENAME . ',IRC,Chat,WebChat,Mibbit,Vollbild',
+	'md_irc_chat' => 'Chatten mit ' . GWF_SITENAME . ' Benutzern und Besuchern.',
 	'err_iframe' => 'Ihr Browser unterstützt keine iframes.',
 
 	# v2.02 (fixes)

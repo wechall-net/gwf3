@@ -12,7 +12,7 @@ final class Quest_Vegas_Voices extends SR_Quest
 	{
 		if (!$this->isInQuest($player))
 		{
-			return $npc->reply($this->lang('no_quest_'.$npc->getGender()));
+			return $npc->reply($this->lang('no_quest_' . $npc->getGender()));
 		}
 
 		if ($npc->getGender() === 'male')
@@ -20,7 +20,7 @@ final class Quest_Vegas_Voices extends SR_Quest
 			return $npc->reply($this->lang('oops_male'));
 		}
 
-		$key2 = 'Vegas_Citizen_Invite_'.$player->getID();
+		$key2 = 'Vegas_Citizen_Invite_' . $player->getID();
 
 		if (!$npc->hasTemp($key2))
 		{
@@ -29,7 +29,7 @@ final class Quest_Vegas_Voices extends SR_Quest
 
 		$key = $npc->getTemp($key2);
 
-		$npc->reply($this->lang('i_'.$key));
+		$npc->reply($this->lang('i_' . $key));
 
 		if ($key == 4)
 		{

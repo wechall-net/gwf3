@@ -7,9 +7,9 @@ $lang = array(
 
 	# Avatar Gallery
 	'pt_avatars' => 'Avatari Galleria.',
-	'pi_avatars' => ''.GWF_SITENAME.' avatari galleria.',
-	'mt_avatars' => GWF_SITENAME.', Avatari, Galleria',
-	'md_avatars' => 'Käyttäjän avatari galleria '.GWF_SITENAME,
+	'pi_avatars' => '' . GWF_SITENAME . ' avatari galleria.',
+	'mt_avatars' => GWF_SITENAME . ', Avatari, Galleria',
+	'md_avatars' => 'Käyttäjän avatari galleria ' . GWF_SITENAME,
 
 	# Table Headers
 	'th_name' => 'Ryhmän nimi',
@@ -75,10 +75,10 @@ $lang = array(
 	'sel_join_8' => 'Klikka ja liity',
 	'sel_join_16' => 'Skriptin kautta',
 	'sel_view_type' => 'Valitse ryhmän näkyvyys',
-	'sel_view_'.(0x100) => 'Julkinen',
-	'sel_view_'.(0x200) => 'Vain '.GWF_SITENAME.' jäsenille',
-	'sel_view_'.(0x400) => 'Vain ryhmän jäsenille',
-	'sel_view_'.(0x800) => 'Skriptin kautta',
+	'sel_view_' . (0x100) => 'Julkinen',
+	'sel_view_' . (0x200) => 'Vain ' . GWF_SITENAME . ' jäsenille',
+	'sel_view_' . (0x400) => 'Vain ryhmän jäsenille',
+	'sel_view_' . (0x800) => 'Skriptin kautta',
 
 	# Admin
 	'cfg_ug_level' => 'Taso vaadittu ryhmään',
@@ -87,13 +87,13 @@ $lang = array(
 //	'cfg_ug_bid' => 'Alokas palsta',
 
 	# EMails
-	'mail_subj_req' => GWF_SITENAME.': %s haluaa liittyä ryhmääsi',
+	'mail_subj_req' => GWF_SITENAME . ': %s haluaa liittyä ryhmääsi',
 	'mail_body_req' =>
-		'Dear %s,'.PHP_EOL.
-		PHP_EOL.
-		'%s haluaisi liittyä ryhmääsi &quot;%s&quot;.'.PHP_EOL.
-		'Hyväksyäksesi tämän klikkaa linkkiä alempana:'.PHP_EOL.
-		PHP_EOL.
+		'Dear %s,' . PHP_EOL .
+		PHP_EOL .
+		'%s haluaisi liittyä ryhmääsi &quot;%s&quot;.' . PHP_EOL .
+		'Hyväksyäksesi tämän klikkaa linkkiä alempana:' . PHP_EOL .
+		PHP_EOL .
 		'%s',
 
 	# V2.01 finish + your groups
@@ -115,11 +115,11 @@ $lang = array(
 	# v2.04
 	'invite_title' => 'Kutsu %s',
 	'invite_message' =>
-		'Hei %s,'.PHP_EOL.
-		PHP_EOL.
-		'%s juuri lisäsi kutsun käyttäjäryhmään \'%s\'.'.PHP_EOL.
-		'Liittyäksesi ryhmään vieraile sivulla: %s'.PHP_EOL.
-		PHP_EOL.
+		'Hei %s,' . PHP_EOL .
+		PHP_EOL .
+		'%s juuri lisäsi kutsun käyttäjäryhmään \'%s\'.' . PHP_EOL .
+		'Liittyäksesi ryhmään vieraile sivulla: %s' . PHP_EOL .
+		PHP_EOL .
 		'Jos et halua liittyä ryhmään niin voit tehdä jotain muuta järkevää josta en minä tiiä: %s',
 
 	# v2.05 (Jinx Edition)

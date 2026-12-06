@@ -7,9 +7,9 @@ $lang = array(
 
 	# Avatar Gallery
 	'pt_avatars' => 'Benutzerbilder.',
-	'pi_avatars' => 'Die '.GWF_SITENAME.' Avatar Gallerie.',
-	'mt_avatars' => GWF_SITENAME.', Avatar, Gallerie, Benutzerbilder',
-	'md_avatars' => 'Die Benutzerbildgalerie auf '.GWF_SITENAME,
+	'pi_avatars' => 'Die ' . GWF_SITENAME . ' Avatar Gallerie.',
+	'mt_avatars' => GWF_SITENAME . ', Avatar, Gallerie, Benutzerbilder',
+	'md_avatars' => 'Die Benutzerbildgalerie auf ' . GWF_SITENAME,
 
 	# Table Headers
 	'th_name' => 'Gruppe',
@@ -75,10 +75,10 @@ $lang = array(
 	'sel_join_8' => 'Klicken und \'Einfach Beitreten\'',
 	'sel_join_16' => 'Durch ein Skript',
 	'sel_view_type' => 'Sichtbarkeit der Gruppe',
-	'sel_view_'.(0x100) => 'Öffentliches Forum',
-	'sel_view_'.(0x200) => 'Nur Mitglieder von '.GWF_SITENAME,
-	'sel_view_'.(0x400) => 'Nur Mitglieder der Gruppe',
-	'sel_view_'.(0x800) => 'Nur Skripte',
+	'sel_view_' . (0x100) => 'Öffentliches Forum',
+	'sel_view_' . (0x200) => 'Nur Mitglieder von ' . GWF_SITENAME,
+	'sel_view_' . (0x400) => 'Nur Mitglieder der Gruppe',
+	'sel_view_' . (0x800) => 'Nur Skripte',
 
 	# Admin
 	'cfg_ug_level' => 'Benötigter Level zum erzeugen einer Gruppe',
@@ -87,13 +87,13 @@ $lang = array(
 //	'cfg_ug_bid' => 'Parent Board for Usergroup',
 
 	# EMails
-	'mail_subj_req' => GWF_SITENAME.': %s möchte der Gruppe %s beitreten',
+	'mail_subj_req' => GWF_SITENAME . ': %s möchte der Gruppe %s beitreten',
 	'mail_body_req' =>
-		'Hallo %s,'.PHP_EOL.
-		PHP_EOL.
-		'Der Benutzer %s möchte der Gruppe, &quot;%s&quot; beitreten.'.PHP_EOL.
-		'Um den Benutzer aufzunehmen, rufen sie bitte den folgenden Link auf:'.PHP_EOL.
-		PHP_EOL.
+		'Hallo %s,' . PHP_EOL .
+		PHP_EOL .
+		'Der Benutzer %s möchte der Gruppe, &quot;%s&quot; beitreten.' . PHP_EOL .
+		'Um den Benutzer aufzunehmen, rufen sie bitte den folgenden Link auf:' . PHP_EOL .
+		PHP_EOL .
 		'%s',
 
 	# V2.01 finish + your groups
@@ -115,11 +115,11 @@ $lang = array(
 	# v2.04
 	'invite_title' => 'Einladung in die Gruppe %s',
 	'invite_message' =>
-		'Hallo %s,'.PHP_EOL.
-		PHP_EOL.
-		'%s hat Dich eingeladen der Gruppe \'%s\' beizutreten.'.PHP_EOL.
-		'Um dieser Gruppe beizutreten, rufe bitte folgende Seite auf: %s'.PHP_EOL.
-		PHP_EOL.
+		'Hallo %s,' . PHP_EOL .
+		PHP_EOL .
+		'%s hat Dich eingeladen der Gruppe \'%s\' beizutreten.' . PHP_EOL .
+		'Um dieser Gruppe beizutreten, rufe bitte folgende Seite auf: %s' . PHP_EOL .
+		PHP_EOL .
 		'Falls Du nicht dieser Gruppe beitreten möchtest, ignoriere diese Nachricht, oder rufe diese Seite auf: %s',
 
 	# v2.05 (Jinx Edition)

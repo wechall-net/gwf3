@@ -2,8 +2,8 @@
 chdir('../../');
 define('GWF_PAGE_TITLE', 'Table Names');
 require_once('challenge/html_head.php');
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
-$solution = require __DIR__.'/solution.php';
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
+$solution = require __DIR__ . '/solution.php';
 
 if (false === ($chall = WC_Challenge::getByTitle('Table Names'))) {
 	$chall = WC_Challenge::dummyChallenge('Table Names', 6, 'challenge/table_names/index.php', $solution);
@@ -11,7 +11,7 @@ if (false === ($chall = WC_Challenge::getByTitle('Table Names'))) {
 $chall->showHeader();
 $chall->onCheckSolution();
 
-require_once __DIR__.'/secrets.php';
+require_once __DIR__ . '/secrets.php';
 tablenames_login($chall);
 ?>
 <div class="box box_c">

@@ -4,9 +4,9 @@ final class WeChall_HistoryText extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^history/for/([^/]+)/?$ index.php?mo=WeChall&me=HistoryText&username=$1'.PHP_EOL.
-			'RewriteRule ^history/for/([^/]+)/by/page-(\d+)/?$ index.php?mo=WeChall&me=HistoryText&username=$1&page=$2'.PHP_EOL.
-			'RewriteRule ^history/for/([^/]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)/?$ index.php?mo=WeChall&me=HistoryText&username=$1&by=$2&dir=$3&page=$4'.PHP_EOL;
+			'RewriteRule ^history/for/([^/]+)/?$ index.php?mo=WeChall&me=HistoryText&username=$1' . PHP_EOL .
+			'RewriteRule ^history/for/([^/]+)/by/page-(\d+)/?$ index.php?mo=WeChall&me=HistoryText&username=$1&page=$2' . PHP_EOL .
+			'RewriteRule ^history/for/([^/]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)/?$ index.php?mo=WeChall&me=HistoryText&username=$1&by=$2&dir=$3&page=$4' . PHP_EOL;
 	}
 
 	public function execute()
@@ -20,8 +20,8 @@ final class WeChall_HistoryText extends GWF_Method
 
 	private function templateHistory(GWF_User $user)
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteDescr.php';
-		require_once GWF_CORE_PATH.'module/WeChall/WC_HistoryUser2.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteDescr.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_HistoryUser2.php';
 		$uid = $user->getID();
 		$ipp = 50;
 		$history = GDO::table('WC_HistoryUser2');
@@ -45,8 +45,8 @@ final class WeChall_HistoryText extends GWF_Method
 			'sites' => WC_Site::getSites('site_id'),
 //			'data' => $history->select("userhist_uid=$uid", $orderby, $ipp, $from),
 			'data' => $history->selectObjects('*', "userhist_uid=$uid", $orderby, $ipp, $from),
-			'sort_url' => GWF_WEB_ROOT.'history/for/'.$uuname.'/by/%BY%/%DIR%/page-1',
-			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'history/for/'.$uuname.'/by/'.urlencode($by).'/'.urlencode($dir).'/page-%PAGE%'),
+			'sort_url' => GWF_WEB_ROOT . 'history/for/' . $uuname . '/by/%BY%/%DIR%/page-1',
+			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'history/for/' . $uuname . '/by/' . urlencode($by) . '/' . urlencode($dir) . '/page-%PAGE%'),
 		);
 		return $this->module->templatePHP('text_history.php', $tVars);
 	}

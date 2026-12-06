@@ -6,9 +6,9 @@ final class Usergroups_ShowUsers extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^users_in_group/(\d+)/[^/]+$ index.php?mo=Usergroups&me=ShowUsers&gid=$1'.PHP_EOL.
-			'RewriteRule ^users_in_group/(\d+)/[^/]+/by/page-(\d+)$ index.php?mo=Usergroups&me=ShowUsers&gid=$1&page=$2'.PHP_EOL.
-			'RewriteRule ^users_in_group/(\d+)/[^/]+/by/([^/]+)/([ADESC,]+)/page-(\d+)$ index.php?mo=Usergroups&me=ShowUsers&gid=$1&by=$2&dir=$3&page=$4'.PHP_EOL.
+			'RewriteRule ^users_in_group/(\d+)/[^/]+$ index.php?mo=Usergroups&me=ShowUsers&gid=$1' . PHP_EOL .
+			'RewriteRule ^users_in_group/(\d+)/[^/]+/by/page-(\d+)$ index.php?mo=Usergroups&me=ShowUsers&gid=$1&page=$2' . PHP_EOL .
+			'RewriteRule ^users_in_group/(\d+)/[^/]+/by/([^/]+)/([ADESC,]+)/page-(\d+)$ index.php?mo=Usergroups&me=ShowUsers&gid=$1&by=$2&dir=$3&page=$4' . PHP_EOL .
 			'';
 	}
 
@@ -63,13 +63,13 @@ final class Usergroups_ShowUsers extends GWF_Method
 		$page = Common::clamp(Common::getGetInt('page', 1), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 
-		$ug = GWF_TABLE_PREFIX.'usergroup';
+		$ug = GWF_TABLE_PREFIX . 'usergroup';
 		$hidden = GWF_UserGroup::HIDDEN;
 		$conditions = "(SELECT 1 FROM $ug WHERE ug_userid=user_id AND ug_groupid=$gid AND ug_options&$hidden=0)";
 
 		$tVars = array(
-			'sort_url' => GWF_WEB_ROOT.'users_in_group/'.$gid.'/'.$gn.'/by/%BY%/%DIR%/page-1',
-			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.sprintf('users_in_group/%s/%s/by/%s/%s/page-%%PAGE%%', $gid, $gn, urlencode($by), urlencode($dir))),
+			'sort_url' => GWF_WEB_ROOT . 'users_in_group/' . $gid . '/' . $gn . '/by/%BY%/%DIR%/page-1',
+			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . sprintf('users_in_group/%s/%s/by/%s/%s/page-%%PAGE%%', $gid, $gn, urlencode($by), urlencode($dir))),
 			'users' => $users->selectObjects('*', $conditions, $orderby, $ipp, $from),
 		);
 		return $this->module->templatePHP('users.php', $tVars);

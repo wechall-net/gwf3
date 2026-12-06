@@ -10,7 +10,7 @@ final class DOGMOD_Peak extends Dog_Module
 
 	private function getPeakshow() { return $this->getConfig('peakshow', 'c'); }
 	private function hasPeakshow() { return $this->getPeakshow() > 0; }
-	private function peekshowstring() { return $this->lang('peakshow_'.$this->getPeakshow()); }
+	private function peekshowstring() { return $this->lang('peakshow_' . $this->getPeakshow()); }
 
 	public function event_353() { $this->checkPeak(); }
 	public function event_JOIN() { $this->checkPeak(); }

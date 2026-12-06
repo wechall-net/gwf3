@@ -12,7 +12,7 @@
 	$body = $tLang->lang('soft_nachk3_b');
 	foreach ($keys as $i => $txt)
 	{
-		$href = GWF_WEB_ROOT.'nachkalkulation/eisdiele/'.$i;
+		$href = GWF_WEB_ROOT . 'nachkalkulation/eisdiele/' . $i;
 		echo sprintf('<a href="%s">%s</a>', $href, $txt);
 	}
 	?>

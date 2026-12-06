@@ -60,7 +60,7 @@ final class Language_EditFiles extends GWF_Method
 				continue;
 			}
 
-			$fullpath = $path.'/'.$entry;
+			$fullpath = $path . '/' . $entry;
 			if (is_dir($fullpath))
 			{
 				$this->gatherFilesRec($fullpath);
@@ -80,7 +80,7 @@ final class Language_EditFiles extends GWF_Method
 	private function isBranched($fullpath)
 	{
 		$filename = basename($fullpath);
-		return is_file($fullpath.'../'.$filename);
+		return is_file($fullpath . '../' . $filename);
 	}
 
 	private function templateFiles()

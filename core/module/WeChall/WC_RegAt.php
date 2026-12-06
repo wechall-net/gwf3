@@ -13,7 +13,7 @@ final class WC_RegAt extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_regat'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_regat'; }
 	public function getOptionsName() { return 'regat_options'; }
 	public function getColumnDefines()
 	{
@@ -138,9 +138,9 @@ final class WC_RegAt extends GDO
 	private static function calcLinearSite(WC_Site $site)
 	{
 		$regats = self::table(__CLASS__);
-		$warbox = GWF_TABLE_PREFIX.'wc_warbox';
-		$warflag = GWF_TABLE_PREFIX.'wc_warflag';
-		$warflags = GWF_TABLE_PREFIX.'wc_warflags';
+		$warbox = GWF_TABLE_PREFIX . 'wc_warbox';
+		$warflag = GWF_TABLE_PREFIX . 'wc_warflag';
+		$warflags = GWF_TABLE_PREFIX . 'wc_warflags';
 
 		$siteid = $site->getVar('site_id');
 		$joinbox = "JOIN $warbox ON wf_wbid = wb_id";
@@ -273,7 +273,7 @@ final class WC_RegAt extends GDO
 
 	public static function calcTotalscores()
 	{
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
 		return GDO::table('GWF_User')->update("user_level=(SELECT IFNULL(SUM(regat_score), 0) FROM $regat WHERE regat_uid=user_id)");
 	}
 
@@ -334,7 +334,7 @@ final class WC_RegAt extends GDO
 	public function displayOnsiteProfileLink(WC_Site $site)
 	{
 		if ($this->isOnsitenameHidden()) {
-			return '['.GWF_HTML::lang('unknown').']';
+			return '[' . GWF_HTML::lang('unknown') . ']';
 		}
 
 		$onsitename = $this->getVar('regat_onsitename');

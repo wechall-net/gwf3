@@ -67,7 +67,7 @@ final class GWF_IRCUtil
 			$col .= $fg;
 			if ($bg)
 			{
-				$col .= ','.$bg;
+				$col .= ',' . $bg;
 			}
 		}
 		return $col === '' ? $s : "\X03{$col}{$s}\X03";

@@ -2,7 +2,7 @@
 chdir('../../../../');
 require_once('challenge/html_head.php');
 define('GWF_PAGE_TITLE', 'Encodings: URL');
-html_head("Install ".GWF_PAGE_TITLE);
+html_head("Install " . GWF_PAGE_TITLE);
 if (!GWF_User::isAdminS())
 {
 	echo GWF_HTML::err('ERR_NO_PERMISSION');

@@ -6,7 +6,7 @@ final class Forum_AddPoll extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^thread_add_poll/(\d+)/[^/]+$ index.php?mo=Forum&me=AddPoll&tid=$1'.PHP_EOL;
+		return 'RewriteRule ^thread_add_poll/(\d+)/[^/]+$ index.php?mo=Forum&me=AddPoll&tid=$1' . PHP_EOL;
 	}
 
 	private $thread;
@@ -29,7 +29,7 @@ final class Forum_AddPoll extends GWF_Method
 		}
 
 		if (false !== Common::getPost('assign')) {
-			return $this->onAssign().$this->template();
+			return $this->onAssign() . $this->template();
 		}
 
 		return $this->template();

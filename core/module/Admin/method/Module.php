@@ -21,7 +21,7 @@ final class Admin_Module extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return sprintf('RewriteRule ^%s/configure/([a-zA-Z]+)$ index.php?mo=Admin&me=Module&module=$1'.PHP_EOL, Module_Admin::ADMIN_URL_NAME);
+		return sprintf('RewriteRule ^%s/configure/([a-zA-Z]+)$ index.php?mo=Admin&me=Module&module=$1' . PHP_EOL, Module_Admin::ADMIN_URL_NAME);
 	}
 	public function execute()
 	{
@@ -68,7 +68,7 @@ final class Admin_Module extends GWF_Method
 		}
 
 		# Form
-		return $nav.$back.$this->templateModule();
+		return $nav . $back . $this->templateModule();
 	}
 
 	private function sanitize()
@@ -94,7 +94,7 @@ final class Admin_Module extends GWF_Method
 
 		$data = array(
 			'modulename' => array(GWF_Form::SSTRING, $mod->getName(), $m->lang('th_modulename')),
-			'path' => array(GWF_Form::SSTRING, GWF_CORE_PATH.'module/'.$mod->getName(), $m->lang('th_path'), 30),
+			'path' => array(GWF_Form::SSTRING, GWF_CORE_PATH . 'module/' . $mod->getName(), $m->lang('th_path'), 30),
 			'version_db' => array(GWF_Form::SSTRING, $mod->getVersionDB(), $m->lang('th_version_db')),
 			'version_hd' => array(GWF_Form::SSTRING, $mod->getVersion(), $m->lang('th_version_hd')),
 			'div1' => array(GWF_Form::DIVIDER),
@@ -137,7 +137,7 @@ final class Admin_Module extends GWF_Method
 		{
 			if ($var['mv_type'] !== $type)
 			{
-				$back['div_'.$type] = array(GWF_Form::DIVIDER);
+				$back['div_' . $type] = array(GWF_Form::DIVIDER);
 				$type = $var['mv_type'];
 			}
 			$name = $var['mv_key'];
@@ -200,16 +200,16 @@ final class Admin_Module extends GWF_Method
 				$default_txt = $this->module->lang('tt_float', array( $var['mv_min'], $var['mv_max']));
 				break;
 		}
-		$extkey = 'tt_cfg_'.$varname;
+		$extkey = 'tt_cfg_' . $varname;
 		if ($extkey === ($extend = $mod->lang($extkey)))
 		{
 			$extend = '';
 		} else
 		{
-			$extend = "\n".$extend;
+			$extend = "\n" . $extend;
 		}
 
-		return $default_txt.$extend;
+		return $default_txt . $extend;
 	}
 
 	################
@@ -253,18 +253,18 @@ final class Admin_Module extends GWF_Method
 		$type = $varsa['mv_type'];
 		$min = $varsa['mv_min'];
 		$max = $varsa['mv_max'];
-		$transkey = $this->mod->lang('cfg_'.$key);
+		$transkey = $this->mod->lang('cfg_' . $key);
 
 		$ex = 0;
 		if (false === ($val = GWF_ModuleLoader::getVarValue($value, $type, $min, $max, $ex)))
 		{
 			if ($ex)
 			{
-				unset($_POST['mv_'.$key]);
+				unset($_POST['mv_' . $key]);
 				return $this->module->lang('err_arg_range', array($transkey, $min, $max));
 			} else
 			{
-				unset($_POST['mv_'.$key]);
+				unset($_POST['mv_' . $key]);
 				return $this->module->lang('err_arg_type', array($transkey));
 			}
 		}
@@ -276,7 +276,7 @@ final class Admin_Module extends GWF_Method
 
 		if ($type === 'script')
 		{
-			unset($_POST['mv_'.$key]);
+			unset($_POST['mv_' . $key]);
 			return $this->module->lang('err_arg_script', array($transkey));
 		}
 
@@ -308,7 +308,7 @@ final class Admin_Module extends GWF_Method
 		foreach ($vars as $row)
 		{
 			$key = $row['mv_key'];
-			$mvkey = 'mv_'.$key;
+			$mvkey = 'mv_' . $key;
 			if ($row['mv_type'] === 'bool')
 			{
 				$newval = isset($_POST[$mvkey]) ? '1' : '0';
@@ -329,7 +329,7 @@ final class Admin_Module extends GWF_Method
 				}
 			} else
 			{
-				$transkey = $this->mod->lang('cfg_'.$key);
+				$transkey = $this->mod->lang('cfg_' . $key);
 				$messages[] = $this->module->lang('msg_update_var', array($transkey, GWF_HTML::display($newval)));
 			}
 		}
@@ -372,7 +372,7 @@ final class Admin_Module extends GWF_Method
 			return GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__));
 		}
 
-		return $this->module->message('msg_module_'.$enum, array($this->mod->display('module_name')));
+		return $this->module->message('msg_module_' . $enum, array($this->mod->display('module_name')));
 	}
 
 	private function onDefaults()

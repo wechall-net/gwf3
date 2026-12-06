@@ -7,35 +7,35 @@ final class WeChall_Challs extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^all_challs/?$ index.php?mo=WeChall&me=Challs&all=1'.PHP_EOL.
-			'RewriteRule ^all_challs/([a-zA-Z0-9]+)$ index.php?mo=WeChall&me=Challs&tag=$1&all=1'.PHP_EOL.
-			'RewriteRule ^all_challs/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&by=$1&dir=$2&page=$3&all=1'.PHP_EOL.
-			'RewriteRule ^all_challs/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&page=$1&all=1'.PHP_EOL.
-			'RewriteRule ^all_challs/([a-zA-Z0-9]+)/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&page=$2&all=1'.PHP_EOL.
-			'RewriteRule ^all_challs/([a-zA-Z0-9]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&by=$2&dir=$3&page=$4&all=1'.PHP_EOL.
+			'RewriteRule ^all_challs/?$ index.php?mo=WeChall&me=Challs&all=1' . PHP_EOL .
+			'RewriteRule ^all_challs/([a-zA-Z0-9]+)$ index.php?mo=WeChall&me=Challs&tag=$1&all=1' . PHP_EOL .
+			'RewriteRule ^all_challs/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&by=$1&dir=$2&page=$3&all=1' . PHP_EOL .
+			'RewriteRule ^all_challs/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&page=$1&all=1' . PHP_EOL .
+			'RewriteRule ^all_challs/([a-zA-Z0-9]+)/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&page=$2&all=1' . PHP_EOL .
+			'RewriteRule ^all_challs/([a-zA-Z0-9]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&by=$2&dir=$3&page=$4&all=1' . PHP_EOL .
 
-			'RewriteRule ^challs/?$ index.php?mo=WeChall&me=Challs'.PHP_EOL.
-			'RewriteRule ^challs/([a-zA-Z0-9]+)$ index.php?mo=WeChall&me=Challs&tag=$1'.PHP_EOL.
-			'RewriteRule ^challs/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&by=$1&dir=$2&page=$3'.PHP_EOL.
-			'RewriteRule ^challs/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&page=$1'.PHP_EOL.
-			'RewriteRule ^challs/([a-zA-Z0-9]+)/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&page=$2'.PHP_EOL.
-			'RewriteRule ^challs/([a-zA-Z0-9]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&by=$2&dir=$3&page=$4'.PHP_EOL.
-			'RewriteRule ^chall/solvers/(\d+)/[^/]+$ index.php?mo=WeChall&me=Challs&solvers=$1'.PHP_EOL.
-			'RewriteRule ^chall/solvers/(\d+)/[^/]/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&solvers=$1&by=$2&dir=$3&page=$4'.PHP_EOL.
+			'RewriteRule ^challs/?$ index.php?mo=WeChall&me=Challs' . PHP_EOL .
+			'RewriteRule ^challs/([a-zA-Z0-9]+)$ index.php?mo=WeChall&me=Challs&tag=$1' . PHP_EOL .
+			'RewriteRule ^challs/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&by=$1&dir=$2&page=$3' . PHP_EOL .
+			'RewriteRule ^challs/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&page=$1' . PHP_EOL .
+			'RewriteRule ^challs/([a-zA-Z0-9]+)/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&page=$2' . PHP_EOL .
+			'RewriteRule ^challs/([a-zA-Z0-9]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&by=$2&dir=$3&page=$4' . PHP_EOL .
+			'RewriteRule ^chall/solvers/(\d+)/[^/]+$ index.php?mo=WeChall&me=Challs&solvers=$1' . PHP_EOL .
+			'RewriteRule ^chall/solvers/(\d+)/[^/]/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&solvers=$1&by=$2&dir=$3&page=$4' . PHP_EOL .
 
-			'RewriteRule ^solved_challs/?$ index.php?mo=WeChall&me=Challs&filter=solved'.PHP_EOL.
-			'RewriteRule ^solved_challs/([a-zA-Z0-9]+)$ index.php?mo=WeChall&me=Challs&tag=$1&filter=solved'.PHP_EOL.
-			'RewriteRule ^solved_challs/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&by=$1&dir=$2&page=$3&filter=solved'.PHP_EOL.
-			'RewriteRule ^solved_challs/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&page=$1&filter=solved'.PHP_EOL.
-			'RewriteRule ^solved_challs/([a-zA-Z0-9]+)/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&page=$2&filter=solved'.PHP_EOL.
-			'RewriteRule ^solved_challs/([a-zA-Z0-9]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&by=$2&dir=$3&page=$4&filter=solved'.PHP_EOL.
+			'RewriteRule ^solved_challs/?$ index.php?mo=WeChall&me=Challs&filter=solved' . PHP_EOL .
+			'RewriteRule ^solved_challs/([a-zA-Z0-9]+)$ index.php?mo=WeChall&me=Challs&tag=$1&filter=solved' . PHP_EOL .
+			'RewriteRule ^solved_challs/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&by=$1&dir=$2&page=$3&filter=solved' . PHP_EOL .
+			'RewriteRule ^solved_challs/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&page=$1&filter=solved' . PHP_EOL .
+			'RewriteRule ^solved_challs/([a-zA-Z0-9]+)/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&page=$2&filter=solved' . PHP_EOL .
+			'RewriteRule ^solved_challs/([a-zA-Z0-9]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&by=$2&dir=$3&page=$4&filter=solved' . PHP_EOL .
 
-			'RewriteRule ^open_challs/?$ index.php?mo=WeChall&me=Challs&filter=open'.PHP_EOL.
-			'RewriteRule ^open_challs/([a-zA-Z0-9]+)$ index.php?mo=WeChall&me=Challs&tag=$1&filter=open'.PHP_EOL.
-			'RewriteRule ^open_challs/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&by=$1&dir=$2&page=$3&filter=open'.PHP_EOL.
-			'RewriteRule ^open_challs/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&page=$1&filter=open'.PHP_EOL.
-			'RewriteRule ^open_challs/([a-zA-Z0-9]+)/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&page=$2&filter=open'.PHP_EOL.
-			'RewriteRule ^open_challs/([a-zA-Z0-9]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&by=$2&dir=$3&page=$4&filter=open'.PHP_EOL.
+			'RewriteRule ^open_challs/?$ index.php?mo=WeChall&me=Challs&filter=open' . PHP_EOL .
+			'RewriteRule ^open_challs/([a-zA-Z0-9]+)$ index.php?mo=WeChall&me=Challs&tag=$1&filter=open' . PHP_EOL .
+			'RewriteRule ^open_challs/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&by=$1&dir=$2&page=$3&filter=open' . PHP_EOL .
+			'RewriteRule ^open_challs/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&page=$1&filter=open' . PHP_EOL .
+			'RewriteRule ^open_challs/([a-zA-Z0-9]+)/by/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&page=$2&filter=open' . PHP_EOL .
+			'RewriteRule ^open_challs/([a-zA-Z0-9]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=Challs&tag=$1&by=$2&dir=$3&page=$4&filter=open' . PHP_EOL .
 			'';
 	}
 
@@ -59,7 +59,7 @@ final class WeChall_Challs extends GWF_Method
 
 	public function templateChalls($for_userid=false, $from_userid=false, $tag='', $by='', $dir='', $show_cloud=true, $show_empty=true, $show_colors=true)
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_ChallSolved.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_ChallSolved.php';
 		$challs = GDO::table('WC_Challenge');
 
 		$for_userid = (int)$for_userid;
@@ -73,7 +73,7 @@ final class WeChall_Challs extends GWF_Method
 		$solve_filter = Common::getGetString('filter', '');
 		if ($solve_filter === 'solved' or $solve_filter == 'open')
 		{
-			$filter_prefix = $solve_filter.'_';
+			$filter_prefix = $solve_filter . '_';
 		} else {
 			$filter_prefix = '';
 		}
@@ -94,15 +94,15 @@ final class WeChall_Challs extends GWF_Method
 		}
 
 		$orderby = $challs->getMultiOrderby($by, $dir);
-		$tag_2 = $tag == '' ? '' : $tag.'/';
+		$tag_2 = $tag == '' ? '' : $tag . '/';
 
 		$this->setPageDescr($for_userid, $from_userid, $tag, $count);
 
-		$sort_url = 'challs/'.$tag_2.'by/'.$by.'/'.$dir.'/page-1';
+		$sort_url = 'challs/' . $tag_2 . 'by/' . $by . '/' . $dir . '/page-1';
 
 		$tVars = array(
 			'filter_prefix' => $filter_prefix,
-			'sort_url' => GWF_WEB_ROOT.$filter_prefix.'challs/'.$tag_2.'by/%BY%/%DIR%/page-1',
+			'sort_url' => GWF_WEB_ROOT . $filter_prefix . 'challs/' . $tag_2 . 'by/%BY%/%DIR%/page-1',
 			'challs' => $challs->selectObjects('*', $conditions, $orderby),
 			'tags' => $show_cloud ? $this->getTags() : '',
 			'solved_bits' => $solved_bits,
@@ -110,11 +110,11 @@ final class WeChall_Challs extends GWF_Method
 			'tag' => $tag,
 			'by' => $by,
 			'dir' => $dir,
-			'href_all' => GWF_WEB_ROOT.'all_'.$sort_url.'?all=1',
-			'href_scored' => GWF_WEB_ROOT.$sort_url,
-			'href_browse' => GWF_WEB_ROOT.'challenge',
-			'href_solved' => GWF_WEB_ROOT.'solved_'.$sort_url,
-			'href_unsolved' => GWF_WEB_ROOT.'open_'.$sort_url,
+			'href_all' => GWF_WEB_ROOT . 'all_' . $sort_url . '?all=1',
+			'href_scored' => GWF_WEB_ROOT . $sort_url,
+			'href_browse' => GWF_WEB_ROOT . 'challenge',
+			'href_solved' => GWF_WEB_ROOT . 'solved_' . $sort_url,
+			'href_unsolved' => GWF_WEB_ROOT . 'open_' . $sort_url,
 			'sel_scored' => $solve_filter === '' && (!$all),
 			'sel_all' => $all,
 			'sel_solved' => $solve_filter === 'solved',

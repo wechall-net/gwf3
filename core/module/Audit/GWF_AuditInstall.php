@@ -5,8 +5,8 @@ final class GWF_AuditInstall
 	{
 		return GWF_ModuleLoader::installVars($module, array(
 			'logfile' => array(Module_Audit::DEFAULT_LOGFILE, 'text'),
-		)).
-		self::createGroups($module, $dropTable).
+		)) .
+		self::createGroups($module, $dropTable) .
 		self::createDirs($module, $dropTable);
 	}
 
@@ -34,19 +34,19 @@ final class GWF_AuditInstall
 
 	private static function createDirs(Module_Audit $module, $dropTable)
 	{
-		$dirname = GWF_WWW_PATH.'dbimg';
+		$dirname = GWF_WWW_PATH . 'dbimg';
 		if (false === GWF_File::createDir($dirname))
 		{
 			return GWF_HTML::err('ERR_WRITE_FILE', array($dirname));
 		}
-		$dirname = GWF_WWW_PATH.'dbimg/sudosh';
+		$dirname = GWF_WWW_PATH . 'dbimg/sudosh';
 		if (false === GWF_File::createDir($dirname))
 		{
 			return GWF_HTML::err('ERR_WRITE_FILE', array($dirname));
 		}
 		if (false === GWF_HTAccess::protect($dirname))
 		{
-			return GWF_HTML::err('ERR_WRITE_FILE', array($dirname.'.htaccess'));
+			return GWF_HTML::err('ERR_WRITE_FILE', array($dirname . '.htaccess'));
 		}
 		return '';
 	}

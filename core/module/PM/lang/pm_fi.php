@@ -6,8 +6,8 @@ $lang = array(
 	'sel_folder' => 'Valitse kansio',
 
 	# Info
-	'pt_guest' => GWF_SITENAME.' Vieraiden yksityisviestit',
-	'pi_guest' => GWF_SITENAME.'-sivuilla on myös mahdollista lähettää yksityisviesti kirjautumatta sisään, mutta silloin sinuun ei voida ottaa yhteyttä. Näin voit kuitenkin raportoida bugin nopeasti.',
+	'pt_guest' => GWF_SITENAME . ' Vieraiden yksityisviestit',
+	'pi_guest' => GWF_SITENAME . '-sivuilla on myös mahdollista lähettää yksityisviesti kirjautumatta sisään, mutta silloin sinuun ei voida ottaa yhteyttä. Näin voit kuitenkin raportoida bugin nopeasti.',
 	'pi_trashcan' => 'Tämä on roskakorisi. Et voi oikeasti poistaa viestejä, mutta voit palauttaa ne',
 
 	# Buttons
@@ -101,39 +101,39 @@ $lang = array(
 //	'th_pm_options' => 'Asetukset',
 
 	# Welcome PM
-	'wpm_title' => 'Tervetuloa sivustolle '.GWF_SITENAME,
+	'wpm_title' => 'Tervetuloa sivustolle ' . GWF_SITENAME,
 	'wpm_message' =>
-		'Hyvä %s'.PHP_EOL.
-		PHP_EOL.
-		'Tervetuloa sivustolle '.GWF_SITENAME.''.PHP_EOL.
-		PHP_EOL.
-		'Toivottavasti pidät sivuistamme ja viihdyt täällä.'.PHP_EOL,
+		'Hyvä %s' . PHP_EOL .
+		PHP_EOL .
+		'Tervetuloa sivustolle ' . GWF_SITENAME . '' . PHP_EOL .
+		PHP_EOL .
+		'Toivottavasti pidät sivuistamme ja viihdyt täällä.' . PHP_EOL,
 
 	# New PM Email
-	'mail_subj' => GWF_SITENAME.': Uusi yksityisviesti käyttäjältä %s',
+	'mail_subj' => GWF_SITENAME . ': Uusi yksityisviesti käyttäjältä %s',
 	'mail_body' =>
-		'Tervehdys, %s'.PHP_EOL.
-		PHP_EOL.
-		'Sinulle on uusi yksityisviesti sivustolla '.GWF_SITENAME.'.'.PHP_EOL.
-		PHP_EOL.
-		'Käyttäjältä: %s'.PHP_EOL.
-		'Otsikko: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'--------------------------------------------------------------------------'.
-		PHP_EOL.
-		PHP_EOL.
-		'Voit nopeasti:'.PHP_EOL.
-		'Automaattikansioida viestin:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Poistaa viestin:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Terveisin,'.PHP_EOL.
-		GWF_SITENAME.' Robotti'.PHP_EOL,
+		'Tervehdys, %s' . PHP_EOL .
+		PHP_EOL .
+		'Sinulle on uusi yksityisviesti sivustolla ' . GWF_SITENAME . '.' . PHP_EOL .
+		PHP_EOL .
+		'Käyttäjältä: %s' . PHP_EOL .
+		'Otsikko: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'--------------------------------------------------------------------------' .
+		PHP_EOL .
+		PHP_EOL .
+		'Voit nopeasti:' . PHP_EOL .
+		'Automaattikansioida viestin:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Poistaa viestin:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Terveisin,' . PHP_EOL .
+		GWF_SITENAME . ' Robotti' . PHP_EOL,
 
 	# Admin Config
 	'cfg_pm_captcha' => 'Vieraiden täytyy käyttää Captchaa?',

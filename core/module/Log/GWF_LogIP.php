@@ -13,7 +13,7 @@ final class GWF_LogIP extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'log_ip'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'log_ip'; }
 	public function getColumnDefines()
 	{
 		return array(

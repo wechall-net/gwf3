@@ -95,11 +95,11 @@ final class Account_ChangeEmail extends GWF_Method
 		$email1 = Common::getPost('email');
 		$email2 = Common::getPost('email_re');
 		if (!GWF_Validator::isValidEmail($email1)) {
-			return $this->module->error('err_email_invalid').$this->templateChangeMailB($row);
+			return $this->module->error('err_email_invalid') . $this->templateChangeMailB($row);
 		}
 
 		if ($email1 !== $email2) {
-			return $this->module->error('err_email_retype').$this->templateChangeMailB($row);
+			return $this->module->error('err_email_retype') . $this->templateChangeMailB($row);
 		}
 
 		if (GWF_User::getByEmail($email1) !== false) {

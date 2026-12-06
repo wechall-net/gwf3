@@ -5,9 +5,9 @@
 <?php
 for ($i = 1; $i <= 3; $i++)
 {
-	$head = GWF_String::toUpper($tLang->lang('soft_busi_'.$i.'a'));
-	$sub = $tLang->lang('soft_busi_'.$i.'b');
-	$txt = $tLang->lang('soft_busi_'.$i.'c');
+	$head = GWF_String::toUpper($tLang->lang('soft_busi_' . $i . 'a'));
+	$sub = $tLang->lang('soft_busi_' . $i . 'b');
+	$txt = $tLang->lang('soft_busi_' . $i . 'c');
 
 	echo sprintf('<div style="font-size: 18px; margin-bottom: 20px; margin-top: 40px; margin-left: 50px;">%s</div>', $head);
 

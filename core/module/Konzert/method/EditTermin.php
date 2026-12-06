@@ -12,7 +12,7 @@ final class Konzert_EditTermin extends GWF_Method
 
 		if (isset($_POST['edit']))
 		{
-			return $this->onEdit($termin).$this->templateEdit($termin);
+			return $this->onEdit($termin) . $this->templateEdit($termin);
 		}
 
 		return $this->templateEdit($termin);

@@ -117,7 +117,7 @@ final class Module_Chat extends GWF_Module
 			return $user->getVar('user_name');
 		}
 
-		return GWF_SITENAME.'_'.GWF_Random::randomKey(8, '0123456789');
+		return GWF_SITENAME . '_' . GWF_Random::randomKey(8, '0123456789');
 	}
 
 	public function cfgGWFChat() { return $this->getModuleVar('gwf_chat', true); } //Bug ?!

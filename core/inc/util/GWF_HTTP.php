@@ -39,7 +39,7 @@ final class GWF_HTTP
 	{
 		if (substr($url, 0, 1)==='/')
 		{
-			$url = 'http://'.GWF_DOMAIN.GWF_WEB_ROOT.substr($url, 1);
+			$url = 'http://' . GWF_DOMAIN . GWF_WEB_ROOT . substr($url, 1);
 		}
 
 		# Check URL
@@ -159,7 +159,7 @@ final class GWF_HTTP
 
 		if (false === ($received = curl_exec($ch)))
 		{
-			echo GWF_HTML::error('GWF_HTTP', curl_errno($ch).' - '.curl_error($ch));
+			echo GWF_HTML::error('GWF_HTTP', curl_errno($ch) . ' - ' . curl_error($ch));
 		}
 
 		curl_close($ch);
@@ -225,13 +225,13 @@ final class GWF_HTTP
 			$data = array();
 			foreach ($postdata as $key => $value)
 			{
-				$data[] = urlencode($key).'='.urlencode($value);
+				$data[] = urlencode($key) . '=' . urlencode($value);
 			}
 			$postdata = implode("&", $data);
 		}
 		curl_setopt($ch, CURLOPT_POSTFIELDS, $postdata);
 		if (false === ($received = curl_exec($ch))) {
-			echo GWF_HTML::error('GWF_HTTP', curl_errno($ch).' - '.curl_error($ch));
+			echo GWF_HTML::error('GWF_HTTP', curl_errno($ch) . ' - ' . curl_error($ch));
 		}
 		curl_close($ch);
 		return $received;

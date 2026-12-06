@@ -21,7 +21,7 @@ final class Slaytags_MergeTags extends GWF_Method
 		{
 			$back = $this->onMergeTags();
 		}
-		return $back.$this->templateMergeTags();
+		return $back . $this->templateMergeTags();
 	}
 
 	private function formMergeTags()

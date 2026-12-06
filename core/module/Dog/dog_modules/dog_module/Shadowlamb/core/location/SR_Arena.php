@@ -16,7 +16,7 @@ abstract class SR_Arena extends SR_Store
 
 	public function getArenaKey(SR_Player $player)
 	{
-		return '__ARENA_'.$this->getName();
+		return '__ARENA_' . $this->getName();
 	}
 
 	public function on_challenge(SR_Player $player, array $args)

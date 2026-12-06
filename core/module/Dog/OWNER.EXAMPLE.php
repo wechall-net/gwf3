@@ -4,5 +4,5 @@
 $processUser = posix_getpwuid(posix_geteuid());
 $whoami = $processUser['name'];
 return array(
-	$wohami.'{1}',
+	$wohami . '{1}',
 );

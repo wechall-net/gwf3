@@ -67,49 +67,49 @@ $lang = array(
 ############################
 # --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
-	'chmaila_subj' => GWF_SITENAME.': Muuta sähköpostin',
+	'chmaila_subj' => GWF_SITENAME . ': Muuta sähköpostin',
 	'chmaila_body' =>
-		'Hyvä %s,'.PHP_EOL.
-		PHP_EOL.
-		'Olet pyytänyt muuttamaan sähköpostisi '.GWF_SITENAME.'.'.PHP_EOL.
-		'Tehdä niin, sinun täytyy vierailla alla olevaa linkkiä.'.PHP_EOL.
-		'Jos et pyytäny vaihtamaan sähköpostiasi, voit jättää tämän viestin tai ilmoituksen siitä meille.'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Tervehdys'.PHP_EOL.
-		GWF_SITENAME.'  Henkilöstö',
+		'Hyvä %s,' . PHP_EOL .
+		PHP_EOL .
+		'Olet pyytänyt muuttamaan sähköpostisi ' . GWF_SITENAME . '.' . PHP_EOL .
+		'Tehdä niin, sinun täytyy vierailla alla olevaa linkkiä.' . PHP_EOL .
+		'Jos et pyytäny vaihtamaan sähköpostiasi, voit jättää tämän viestin tai ilmoituksen siitä meille.' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Tervehdys' . PHP_EOL .
+		GWF_SITENAME . '  Henkilöstö',
 
 	# CHANGE MAIL B
-	'chmailb_subj' => GWF_SITENAME.': Vahvista sähköpostiosoitteesi',
+	'chmailb_subj' => GWF_SITENAME . ': Vahvista sähköpostiosoitteesi',
 	'chmailb_body' =>
-		'Hyvä %s,'.PHP_EOL.
-		PHP_EOL.
-		'Voit käyttää tätä sähköpostiosoite apusi osoitteen sinun on vahvistettava sen käymällä linkki alla:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Tervehdys'.PHP_EOL.
-		GWF_SITENAME.' Henkilöstö',
+		'Hyvä %s,' . PHP_EOL .
+		PHP_EOL .
+		'Voit käyttää tätä sähköpostiosoite apusi osoitteen sinun on vahvistettava sen käymällä linkki alla:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Tervehdys' . PHP_EOL .
+		GWF_SITENAME . ' Henkilöstö',
 
 	# CHANGE DEMO
-	'chdemo_subj' => GWF_SITENAME.': Muuta Väestörakenteen Asetukset',
+	'chdemo_subj' => GWF_SITENAME . ': Muuta Väestörakenteen Asetukset',
 	'chdemo_body' =>
-		'Hyvä %s'.PHP_EOL.
-		PHP_EOL.
-		'Olet pyytänyt setup tai vaihtaa väestörakenteen asetukset.'.PHP_EOL.
-		'Voit tehdä tämän vain kerran %s, joten varmista tiedot ovat oikein ennen kuin jatkat.'.PHP_EOL.
-		PHP_EOL.
-		'Sukupuoli: %s'.PHP_EOL.
-		'Maa: %s'.PHP_EOL.
-		'Ensisijainen kieli: %s'.PHP_EOL.
-		'Toissijainen kieli: %s'.PHP_EOL.
-		'Syntymäaika: %s'.PHP_EOL.
-		PHP_EOL.
-		'Jos haluat pitää nämä asetukset clickaa alla olevaa linkkiä:'.PHP_EOL.
-		'%s'.
-		PHP_EOL.
-		'Tervehdys'.PHP_EOL.
-		GWF_SITENAME.' Henkilöstö',
+		'Hyvä %s' . PHP_EOL .
+		PHP_EOL .
+		'Olet pyytänyt setup tai vaihtaa väestörakenteen asetukset.' . PHP_EOL .
+		'Voit tehdä tämän vain kerran %s, joten varmista tiedot ovat oikein ennen kuin jatkat.' . PHP_EOL .
+		PHP_EOL .
+		'Sukupuoli: %s' . PHP_EOL .
+		'Maa: %s' . PHP_EOL .
+		'Ensisijainen kieli: %s' . PHP_EOL .
+		'Toissijainen kieli: %s' . PHP_EOL .
+		'Syntymäaika: %s' . PHP_EOL .
+		PHP_EOL .
+		'Jos haluat pitää nämä asetukset clickaa alla olevaa linkkiä:' . PHP_EOL .
+		'%s' .
+		PHP_EOL .
+		'Tervehdys' . PHP_EOL .
+		GWF_SITENAME . ' Henkilöstö',
 
 	# New Flags
 	'th_allow_email' => 'Sallin ihmisten lähettää sähköpostia',
@@ -126,24 +126,24 @@ $lang = array(
 
 	# v2.02 Account Deletion
 	'pt_accrm' => 'Poista tili',
-	'mt_accrm' => 'Poista tilisi '.GWF_SITENAME,
+	'mt_accrm' => 'Poista tilisi ' . GWF_SITENAME,
 	'pi_accrm' =>
-		'Näyttää siltä että haluat poistaa tilisi '.GWF_SITENAME.'.<br/>'.
-		'Olemme surullisia sillä, Tiliäsi ei poisteta, se vain otetaan pois käytöstä .<br/>'.
-		'Kaikki linkit tähän käyttäjänimeen, profiiliin, jne, tulee käyttökelvottmaksi tai Nimetään uudelleen vieraalle. Tämä on peruuttamatonta.<br/>'.
+		'Näyttää siltä että haluat poistaa tilisi ' . GWF_SITENAME . '.<br/>' .
+		'Olemme surullisia sillä, Tiliäsi ei poisteta, se vain otetaan pois käytöstä .<br/>' .
+		'Kaikki linkit tähän käyttäjänimeen, profiiliin, jne, tulee käyttökelvottmaksi tai Nimetään uudelleen vieraalle. Tämä on peruuttamatonta.<br/>' .
 		'Ennen kuin jaktat tilin poistamista, voit jättää meille tiedon syyt(t) miksi poistat sen.<br/>',
 	'th_accrm_note' => 'Merkintä',
 	'btn_accrm' => 'Poista tili',
 	'msg_accrm' => 'Sinun tilisi on merkattu poistetuksi Kaikki viittaukset pitäisi olla poistettu.<br/>kirjauduit ulos.',
-	'ms_accrm' => GWF_SITENAME.': %s Tilin poisto',
+	'ms_accrm' => GWF_SITENAME . ': %s Tilin poisto',
 	'mb_accrm' =>
-		'Dear Staff'.PHP_EOL.
-		''.PHP_EOL.
-		'%s on juuri poistanut tilinsö ja jättänyt tämän merkinnän:'.PHP_EOL.PHP_EOL.
+		'Dear Staff' . PHP_EOL .
+		'' . PHP_EOL .
+		'%s on juuri poistanut tilinsö ja jättänyt tämän merkinnän:' . PHP_EOL . PHP_EOL .
 		'%s',
 	'mb_accrm_empty' =>
-		'Dear Staff'.PHP_EOL.
-		''.PHP_EOL.
+		'Dear Staff' . PHP_EOL .
+		'' . PHP_EOL .
 		'%s on juuri poistanut tilinsö.',
 
 	# v2.03 Email Options
@@ -169,21 +169,21 @@ $lang = array(
 	'err_gpg_fine' => 'You already have a GPG key. Please delete it first.',
 	'msg_gpg_del' => 'Your GPG key has been deleted successfully.',
 	'msg_setup_gpg' => 'Your GPG has been stored and is in use now.',
-	'mails_gpg' => GWF_SITENAME.': Setup GPG Encryption',
+	'mails_gpg' => GWF_SITENAME . ': Setup GPG Encryption',
 	'mailb_gpg' =>
-		'Dear %s,'.PHP_EOL.
-		PHP_EOL.
-		'You have decided to turn on gpg encryption for emails sent by this robot.'.PHP_EOL.
-		'To do so, follow the link below:'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' staff',
+		'Dear %s,' . PHP_EOL .
+		PHP_EOL .
+		'You have decided to turn on gpg encryption for emails sent by this robot.' . PHP_EOL .
+		'To do so, follow the link below:' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' staff',
 
 	# v2.04 Change Password
 	'th_change_pw' => '<a href="%s">Change your password</a>',
-	'err_gpg_raw' => GWF_SITENAME.' does only support ascii armor format for your public GPG key.',
+	'err_gpg_raw' => GWF_SITENAME . ' does only support ascii armor format for your public GPG key.',
 	# v2.05 (fixes)
 	'btn_delete' => 'Delete Account',
 	'err_email_invalid' => 'Your email looks invalid.',
@@ -192,27 +192,27 @@ $lang = array(
 	'err_email_taken' => 'This email address is already in use.',
 	# v3.01 (record IPs)
 	'btn_record_enable' => 'IP Recording',
-	'mail_signature' => GWF_SITENAME.' Security Robot',
-	'mails_record_disabled' => GWF_SITENAME.': IP Recording',
+	'mail_signature' => GWF_SITENAME . ' Security Robot',
+	'mails_record_disabled' => GWF_SITENAME . ': IP Recording',
 	'mailv_record_disabled' => 'IP recording has been disabled for your account.',
-	'mails_record_alert' => GWF_SITENAME.': Security Alert',
+	'mails_record_alert' => GWF_SITENAME . ': Security Alert',
 	'mailv_record_alert' => 'There has been access to your account via an unknown UserAgent or an unknown/suspicious IP.',
 	'mailb_record_alert' =>
-		'Hello %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'UserAgent: %s'.PHP_EOL.
-		'IP address: %s'.PHP_EOL.
-		'Hostname: %s'.PHP_EOL.
-		PHP_EOL.
-		'You can ignore this Email safely or maybe you like to review all IPs:'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Kind Regards'.PHP_EOL.
-		'The %s'.PHP_EOL,
+		'Hello %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'UserAgent: %s' . PHP_EOL .
+		'IP address: %s' . PHP_EOL .
+		'Hostname: %s' . PHP_EOL .
+		PHP_EOL .
+		'You can ignore this Email safely or maybe you like to review all IPs:' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Kind Regards' . PHP_EOL .
+		'The %s' . PHP_EOL,
 	# 4 Checkboxes
 	'th_record_ips' => 'Monitor <a href="%s">IP access</a>',
 	'tt_record_ips' => 'Record access to your account by IP so you can review it. Entries cannot be deleted!',

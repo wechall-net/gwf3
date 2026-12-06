@@ -68,48 +68,48 @@ $lang = array(
 ############################
 # --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
-	'chmaila_subj' => GWF_SITENAME.': Изменение вашего email',
+	'chmaila_subj' => GWF_SITENAME . ': Изменение вашего email',
 	'chmaila_body' =>
-		'Дорогой(ая) %s,'.PHP_EOL.
-		PHP_EOL.
-		'Вы запросили изменение адреса email на сайте '.GWF_SITENAME.'.'.PHP_EOL.
-		'Чтобы подтвердить, перейдите по ссылке ниже.'.PHP_EOL.
-		'Если вы не запрашивали это изменение, просто проигнорируйте письмо или сообщите нам об этом.'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'С уважением,'.PHP_EOL.
-		'Команда '.GWF_SITENAME,
+		'Дорогой(ая) %s,' . PHP_EOL .
+		PHP_EOL .
+		'Вы запросили изменение адреса email на сайте ' . GWF_SITENAME . '.' . PHP_EOL .
+		'Чтобы подтвердить, перейдите по ссылке ниже.' . PHP_EOL .
+		'Если вы не запрашивали это изменение, просто проигнорируйте письмо или сообщите нам об этом.' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'С уважением,' . PHP_EOL .
+		'Команда ' . GWF_SITENAME,
 
 	# CHANGE MAIL B
-	'chmailb_subj' => GWF_SITENAME.': Подтверждение вашего email',
+	'chmailb_subj' => GWF_SITENAME . ': Подтверждение вашего email',
 	'chmailb_body' =>
-		'Дорогой(ая) %s,'.PHP_EOL.
-		PHP_EOL.
-		'Чтобы использовать этот адрес как основной, подтвердите его, перейдя по ссылке ниже:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'С уважением,'.PHP_EOL.
-		'Команда '.GWF_SITENAME,
+		'Дорогой(ая) %s,' . PHP_EOL .
+		PHP_EOL .
+		'Чтобы использовать этот адрес как основной, подтвердите его, перейдя по ссылке ниже:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'С уважением,' . PHP_EOL .
+		'Команда ' . GWF_SITENAME,
 	# CHANGE DEMO
-	'chdemo_subj' => GWF_SITENAME.': Изменение демографических настроек',
+	'chdemo_subj' => GWF_SITENAME . ': Изменение демографических настроек',
 	'chdemo_body' =>
-		'Дорогой(ая) %s'.PHP_EOL.
-		PHP_EOL.
-		'Вы запросили настройку или изменение своих демографических параметров.'.PHP_EOL.
-		'Сделать это можно только один раз в течение %s, поэтому убедитесь, что данные верны.'.PHP_EOL.
-		PHP_EOL.
-		'Пол: %s'.PHP_EOL.
-		'Страна: %s'.PHP_EOL.
-		'Основной язык: %s'.PHP_EOL.
-		'Второй язык: %s'.PHP_EOL.
-		'Дата рождения: %s'.PHP_EOL.
-		PHP_EOL.
-		'Если вы хотите сохранить эти настройки, перейдите по ссылке:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'С уважением,'.PHP_EOL.
-		'Команда '.GWF_SITENAME,
+		'Дорогой(ая) %s' . PHP_EOL .
+		PHP_EOL .
+		'Вы запросили настройку или изменение своих демографических параметров.' . PHP_EOL .
+		'Сделать это можно только один раз в течение %s, поэтому убедитесь, что данные верны.' . PHP_EOL .
+		PHP_EOL .
+		'Пол: %s' . PHP_EOL .
+		'Страна: %s' . PHP_EOL .
+		'Основной язык: %s' . PHP_EOL .
+		'Второй язык: %s' . PHP_EOL .
+		'Дата рождения: %s' . PHP_EOL .
+		PHP_EOL .
+		'Если вы хотите сохранить эти настройки, перейдите по ссылке:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'С уважением,' . PHP_EOL .
+		'Команда ' . GWF_SITENAME,
 
 	# New Flags
 	'th_allow_email' => 'Разрешить другим писать вам на email',
@@ -126,24 +126,24 @@ $lang = array(
 
 	# Account Deletion
 	'pt_accrm' => 'Удаление аккаунта',
-	'mt_accrm' => 'Удаление аккаунта на '.GWF_SITENAME,
+	'mt_accrm' => 'Удаление аккаунта на ' . GWF_SITENAME,
 	'pi_accrm' =>
-		'Похоже, вы хотите удалить свой аккаунт на '.GWF_SITENAME.'.<br/>'.
-		'Нам жаль это слышать. Аккаунт не будет удалён полностью, а только деактивирован.<br/>'.
-		'Все ссылки на ваш профиль и имя станут неактивны или будут заменены на гостя. Это действие необратимо.<br/>'.
+		'Похоже, вы хотите удалить свой аккаунт на ' . GWF_SITENAME . '.<br/>' .
+		'Нам жаль это слышать. Аккаунт не будет удалён полностью, а только деактивирован.<br/>' .
+		'Все ссылки на ваш профиль и имя станут неактивны или будут заменены на гостя. Это действие необратимо.<br/>' .
 		'Перед удалением вы можете оставить комментарий с причиной удаления.<br/>',
 	'th_accrm_note' => 'Комментарий',
 	'btn_accrm' => 'Удалить аккаунт',
 	'msg_accrm' => 'Ваш аккаунт помечен как удалённый, и ссылки на него деактивированы.<br/>Вы вышли из системы.',
-	'ms_accrm' => GWF_SITENAME.': удаление аккаунта %s',
+	'ms_accrm' => GWF_SITENAME . ': удаление аккаунта %s',
 	'mb_accrm' =>
-		'Здравствуйте, команда,'.PHP_EOL.
-		PHP_EOL.
-		'Пользователь %s только что удалил свой аккаунт и оставил сообщение:'.PHP_EOL.PHP_EOL.
+		'Здравствуйте, команда,' . PHP_EOL .
+		PHP_EOL .
+		'Пользователь %s только что удалил свой аккаунт и оставил сообщение:' . PHP_EOL . PHP_EOL .
 		'%s',
 	'mb_accrm_empty' =>
-		'Здравствуйте, команда,'.PHP_EOL.
-		PHP_EOL.
+		'Здравствуйте, команда,' . PHP_EOL .
+		PHP_EOL .
 		'Пользователь %s только что удалил свой аккаунт.',
 
 	# Email Options
@@ -170,42 +170,42 @@ $lang = array(
 	'err_gpg_fine' => 'У вас уже есть GPG-ключ. Сначала удалите его.',
 	'msg_gpg_del' => 'Ваш GPG-ключ успешно удалён.',
 	'msg_setup_gpg' => 'Ваш GPG-ключ сохранён и активирован.',
-	'mails_gpg' => GWF_SITENAME.': Настройка GPG-шифрования',
+	'mails_gpg' => GWF_SITENAME . ': Настройка GPG-шифрования',
 	'mailb_gpg' =>
-		'Дорогой(ая) %s,'.PHP_EOL.
-		PHP_EOL.
-		'Вы решили включить GPG-шифрование для писем от нашего сервера.'.PHP_EOL.
-		'Чтобы активировать, перейдите по ссылке ниже:'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'С уважением,'.PHP_EOL.
-		'Команда '.GWF_SITENAME,
+		'Дорогой(ая) %s,' . PHP_EOL .
+		PHP_EOL .
+		'Вы решили включить GPG-шифрование для писем от нашего сервера.' . PHP_EOL .
+		'Чтобы активировать, перейдите по ссылке ниже:' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'С уважением,' . PHP_EOL .
+		'Команда ' . GWF_SITENAME,
 
 	# Misc Security & Logging
 	'btn_delete' => 'Удалить аккаунт',
 	'err_email_invalid' => 'Ваш адрес email выглядит неверно.',
 	'err_email_taken' => 'Этот email уже используется.',
 	'btn_record_enable' => 'Запись IP',
-	'mail_signature' => GWF_SITENAME.' Security Robot',
-	'mails_record_disabled' => GWF_SITENAME.': Запись IP отключена',
+	'mail_signature' => GWF_SITENAME . ' Security Robot',
+	'mails_record_disabled' => GWF_SITENAME . ': Запись IP отключена',
 	'mailv_record_disabled' => 'Запись IP отключена для вашего аккаунта.',
-	'mails_record_alert' => GWF_SITENAME.': Предупреждение безопасности',
+	'mails_record_alert' => GWF_SITENAME . ': Предупреждение безопасности',
 	'mailv_record_alert' => 'Обнаружен вход с неизвестного IP или UserAgent.',
 	'mailb_record_alert' =>
-		'Здравствуйте, %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'UserAgent: %s'.PHP_EOL.
-		'IP: %s'.PHP_EOL.
-		'Хост: %s'.PHP_EOL.
-		PHP_EOL.
-		'Вы можете проигнорировать это письмо или просмотреть все IP:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'С уважением,'.PHP_EOL.
-		'Команда %s'.PHP_EOL,
+		'Здравствуйте, %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'UserAgent: %s' . PHP_EOL .
+		'IP: %s' . PHP_EOL .
+		'Хост: %s' . PHP_EOL .
+		PHP_EOL .
+		'Вы можете проигнорировать это письмо или просмотреть все IP:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'С уважением,' . PHP_EOL .
+		'Команда %s' . PHP_EOL,
 
 	# 4 Checkboxes
 	'th_record_ips' => 'Отслеживать <a href="%s">IP-доступ</a>',

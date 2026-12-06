@@ -8,15 +8,15 @@ final class WeChall_RankingLang extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^lang_ranking/([a-z]{2})$ index.php?mo=WeChall&me=RankingLang&iso=$1'.PHP_EOL.
-			'RewriteRule ^lang_ranking/([a-z]{2})/for/([^/]+)$ index.php?mo=WeChall&me=RankingLang&iso=$1&username=$2'.PHP_EOL.
-			'RewriteRule ^lang_ranking/([a-z]{2})/page-(\d+)$ index.php?mo=WeChall&me=RankingLang&iso=$1&page=$2'.PHP_EOL;
+			'RewriteRule ^lang_ranking/([a-z]{2})$ index.php?mo=WeChall&me=RankingLang&iso=$1' . PHP_EOL .
+			'RewriteRule ^lang_ranking/([a-z]{2})/for/([^/]+)$ index.php?mo=WeChall&me=RankingLang&iso=$1&username=$2' . PHP_EOL .
+			'RewriteRule ^lang_ranking/([a-z]{2})/page-(\d+)$ index.php?mo=WeChall&me=RankingLang&iso=$1&page=$2' . PHP_EOL;
 	}
 
 	public function execute()
 	{
 		if (false !== ($iso = Common::getPost('iso'))) {
-			GWF_Website::redirect(GWF_WEB_ROOT.'lang_ranking/'.$iso);
+			GWF_Website::redirect(GWF_WEB_ROOT . 'lang_ranking/' . $iso);
 			die();
 		}
 
@@ -47,8 +47,8 @@ final class WeChall_RankingLang extends GWF_Method
 		$ipp = 50;
 		$iso = $lang->getISO();
 		$langid = $lang->getID();
-		$users = GWF_TABLE_PREFIX.'user';
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
+		$users = GWF_TABLE_PREFIX . 'user';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
 
 		# Count number of users playing this language.
 		$query = "SELECT COUNT(DISTINCT regat_uid) AS c FROM $regat WHERE regat_langid=$langid AND regat_options&4=0";
@@ -76,11 +76,11 @@ final class WeChall_RankingLang extends GWF_Method
 
 		# Query Data
 		$query =
-			"SELECT r1.regat_uid AS user_id, user_name, user_level, user_countryid, r1.regat_sid, r1.regat_solved AS solved, r2.sum AS sum ".
-			"FROM $regat AS r1 ".
-			"JOIN (SELECT regat_uid,SUM(regat_score) AS sum FROM $regat WHERE regat_langid=$langid  GROUP BY regat_uid ORDER BY SUM(regat_score) DESC LIMIT $from,$ipp) AS r2 ON r1.regat_uid=r2.regat_uid ".
-			"JOIN $users AS u ON u.user_id=r1.regat_uid ".
-			"WHERE regat_options&4=0 ".
+			"SELECT r1.regat_uid AS user_id, user_name, user_level, user_countryid, r1.regat_sid, r1.regat_solved AS solved, r2.sum AS sum " .
+			"FROM $regat AS r1 " .
+			"JOIN (SELECT regat_uid,SUM(regat_score) AS sum FROM $regat WHERE regat_langid=$langid  GROUP BY regat_uid ORDER BY SUM(regat_score) DESC LIMIT $from,$ipp) AS r2 ON r1.regat_uid=r2.regat_uid " .
+			"JOIN $users AS u ON u.user_id=r1.regat_uid " .
+			"WHERE regat_options&4=0 " .
 			"ORDER BY sum DESC ";
 		if (false === ($result = $db->queryRead($query))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
@@ -96,7 +96,7 @@ final class WeChall_RankingLang extends GWF_Method
 				$data[$uid] = new GWF_User($row);
 			}
 			$sid = $row['regat_sid'];
-			$data[$uid]->setVar('ss_'.$sid, (double)$row['solved']);
+			$data[$uid]->setVar('ss_' . $sid, (double)$row['solved']);
 		}
 		$db->free($result);
 
@@ -104,7 +104,7 @@ final class WeChall_RankingLang extends GWF_Method
 		$tVars = array(
 			'rank' => $from+1,
 			'hlrank' => $hl_rank,
-			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'lang_ranking/'.$iso.'/page-%PAGE%'),
+			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'lang_ranking/' . $iso . '/page-%PAGE%'),
 			'langname' => $lang->displayName(),
 			'users' => $data,
 			'sites' => WC_Site::getSitesLang($langid),
@@ -128,7 +128,7 @@ final class WeChall_RankingLang extends GWF_Method
 			return array(1, 1);
 		}
 
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
 		# Logged in, we show the current user
 //		$query =
 //			"SELECT SUM(regat_score) FROM $regat WHERE regat_uid=$userid HAVING regat_langid=$langid;";

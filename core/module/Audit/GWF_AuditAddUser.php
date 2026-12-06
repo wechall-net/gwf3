@@ -7,7 +7,7 @@
 final class GWF_AuditAddUser extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'audit_add_user'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'audit_add_user'; }
 	public function getColumnDefines()
 	{
 		return array(

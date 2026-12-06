@@ -7,7 +7,7 @@ $headers = array(
 	array($tLang->lang('th_catid'), 'news_catid', 'ASC'),
 	array($tLang->lang('th_langid')),
 	array($tLang->lang('th_title')),
-	array($tLang->lang('th_hidden'), 'news_options&'.GWF_News::HIDDEN, 'DESC'),
+	array($tLang->lang('th_hidden'), 'news_options&' . GWF_News::HIDDEN, 'DESC'),
 );
 
 echo $tVars['page_menu'];
@@ -56,5 +56,5 @@ echo GWF_Table::end();
 
 echo $tVars['page_menu'];
 
-echo GWF_Button::wrap(GWF_Button::add($tLang->lang('btn_add'), GWF_WEB_ROOT.'news/add'));
+echo GWF_Button::wrap(GWF_Button::add($tLang->lang('btn_add'), GWF_WEB_ROOT . 'news/add'));
 ?>

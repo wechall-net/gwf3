@@ -3,7 +3,7 @@ final class BAIM_Main extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^about_baim$ index.php?mo=BAIM&me=Main'.PHP_EOL;
+		return 'RewriteRule ^about_baim$ index.php?mo=BAIM&me=Main' . PHP_EOL;
 	}
 
 	public function getPageMenuLinks()

@@ -4,7 +4,7 @@ require_once 'secret.php';
 final class WC5Dog_Solution extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'chall_shadowlamb_1'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'chall_shadowlamb_1'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -17,7 +17,7 @@ final class WC5Dog_Solution extends GDO
 	public static function getSolutionBlackJack($playername)
 	{
 		$pname = strtolower($playername);
-		$hash = substr(md5(DOG_PASSWORD.md5($pname).DOG_PASSWORD), 1, 16);
+		$hash = substr(md5(DOG_PASSWORD . md5($pname) . DOG_PASSWORD), 1, 16);
 		return sprintf('%s!%s!rich', $pname, $hash);
 	}
 
@@ -53,7 +53,7 @@ final class WC5Dog_Solution extends GDO
 	public static function getSolution4($playername)
 	{
 		$pname = strtolower($playername);
-		$hash = substr(md5(DOG_PASSWORD.md5($pname).DOG_PASSWORD), 2, 16);
+		$hash = substr(md5(DOG_PASSWORD . md5($pname) . DOG_PASSWORD), 2, 16);
 		return sprintf('%s!%s!magic', $pname, $hash);
 	}
 

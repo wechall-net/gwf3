@@ -27,18 +27,18 @@ $lang = array(
 	'th_password2' => 'Ridigitala',
 
 	# The email (beware %s is twice. It`s an email. thats correct!)
-	'mail_subj' => GWF_SITENAME.': Cambia password',
+	'mail_subj' => GWF_SITENAME . ': Cambia password',
 	'mail_body' =>
-		'Caro %1$s,<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'Lei ha richiesto una nuova password su '.GWF_SITENAME.'.<br/>'.PHP_EOL.
-		'Per fare ciò, visiti il link sottostante.<br/>'.PHP_EOL.
-		'Se non ha richiesto un cambiamento della password, ignori questa E-Mail e/o ci contatti a <a href="mailto:%2$s">%2$s</a>.<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'%3$s<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'Cordiali saluti,<br/>'.PHP_EOL.
-		'Il team di '.GWF_SITENAME.PHP_EOL,
+		'Caro %1$s,<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'Lei ha richiesto una nuova password su ' . GWF_SITENAME . '.<br/>' . PHP_EOL .
+		'Per fare ciò, visiti il link sottostante.<br/>' . PHP_EOL .
+		'Se non ha richiesto un cambiamento della password, ignori questa E-Mail e/o ci contatti a <a href="mailto:%2$s">%2$s</a>.<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'%3$s<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'Cordiali saluti,<br/>' . PHP_EOL .
+		'Il team di ' . GWF_SITENAME . PHP_EOL,
 
 	# v2.01 (fixes)
 	'err_weak_pass' => 'La sua password è troppo debole. Deve essere lunga almeno %s caratteri.',

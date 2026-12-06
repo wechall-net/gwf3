@@ -17,7 +17,7 @@ $hintcode = str_replace('"', '\'', $hintcode);
 $hintlink = sprintf('<a href="#" onclick="%1$s">%2$s</a>', $hintcode, $hinttext);
 echo GWF_Box::box($chall->lang('info', array($hintlink)), $chall->lang('title'));
 
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 formSolutionbox($chall);
 
 echo $chall->copyrightFooter();

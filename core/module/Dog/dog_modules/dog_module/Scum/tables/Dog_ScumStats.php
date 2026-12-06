@@ -5,7 +5,7 @@ final class Dog_ScumStats extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_scum_stats'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_scum_stats'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -69,14 +69,14 @@ final class Dog_ScumStats extends GDO
 			$score--;
 			if (false === ($user = $server->getUserByName($name)))
 			{
-				Dog_Log::error('Can not find user '.$name);
+				Dog_Log::error('Can not find user ' . $name);
 				continue;
 			}
 
 			$userid = $user->getID();
 			if (false === ($row = (self::getOrCreateStatsRow($userid))))
 			{
-				Dog_Log::error('Can not find stats for user '.$name);
+				Dog_Log::error('Can not find stats for user ' . $name);
 				continue;
 			}
 			$row->updateRow("scums_games=scums_games+1, scums_won=scums_won+$won, scums_score=scums_score+$score");

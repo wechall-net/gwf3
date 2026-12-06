@@ -91,28 +91,28 @@ final class Dog_Init
 			{
 				self::initModulesDir('dog_module_dev');
 			}
-			self::initModulesDir('dog_module_user_'.Dog::getUnixUsername());
+			self::initModulesDir('dog_module_user_' . Dog::getUnixUsername());
 			self::initModulesDir('dog_module_secret');
 		}
 	}
 
 	private static function initModulesDir($dir)
 	{
-		if (false === ($files = @scandir(DOG_PATH.'dog_modules/'.$dir)))
+		if (false === ($files = @scandir(DOG_PATH . 'dog_modules/' . $dir)))
 		{
-			return Dog_Log::warn('Dog_Init::initModulesDir() - Directory not found: '.((DOG_PATH.'dog_modules/'.$dir)));
+			return Dog_Log::warn('Dog_Init::initModulesDir() - Directory not found: ' . ((DOG_PATH . 'dog_modules/' . $dir)));
 		}
 
 		foreach ($files as $filename)
 		{
 			if ($filename[0] !== '.')
 			{
-				$path = DOG_PATH.'dog_modules/'.$dir.'/'.$filename;
+				$path = DOG_PATH . 'dog_modules/' . $dir . '/' . $filename;
 				if (Common::isDir($path))
 				{
-					$modf = $path.'/DOGMOD_'.$filename.'.php';
+					$modf = $path . '/DOGMOD_' . $filename . '.php';
 					require_once $modf;
-					Dog_Module::createModule($path.'/', $filename);
+					Dog_Module::createModule($path . '/', $filename);
 				}
 			}
 		}
@@ -164,7 +164,7 @@ final class Dog_Init
 	##############
 	### Timers ###
 	##############
-	public static function getTimerDir() { return DOG_PATH.'dog_timer/'; }
+	public static function getTimerDir() { return DOG_PATH . 'dog_timer/'; }
 	public static function initTimers()
 	{
 		# Modules
@@ -176,7 +176,7 @@ final class Dog_Init
 
 		# One timer for each server.
 		$d = self::getTimerDir();
-		$dir =  $d.'all_servers_all';
+		$dir =  $d . 'all_servers_all';
 		foreach (Dog::getServers() as $server)
 		{
 			$server instanceof Dog_Server;
@@ -184,11 +184,11 @@ final class Dog_Init
 		}
 
 		# One timer per server for all servers.
-		$dir = $d.'all_servers_one';
+		$dir = $d . 'all_servers_one';
 		GWF_File::filewalker($dir, true, array(__CLASS__, 'initTimersDir'), false, $server);
 
 		# One timer per server for a single server.
-		$dir = $d.'one_server_one';
+		$dir = $d . 'one_server_one';
 		GWF_File::filewalker($dir, true, array(__CLASS__, 'initTimersDirServer'), false, NULL);
 	}
 
@@ -212,8 +212,8 @@ final class Dog_Init
 
 	public static function initTimersDir($entry, $fullpath, $server)
 	{
-		GWF_File::filewalker($fullpath.'/infinity', true, array(__CLASS__, 'initTimerInfDir'), false, $server);
-		GWF_File::filewalker($fullpath.'/triggered', true, array(__CLASS__, 'initTimerTrigDir'), false, $server);
+		GWF_File::filewalker($fullpath . '/infinity', true, array(__CLASS__, 'initTimerInfDir'), false, $server);
+		GWF_File::filewalker($fullpath . '/triggered', true, array(__CLASS__, 'initTimerTrigDir'), false, $server);
 	}
 
 	public static function initTimerInfDir($entry, $fullpath, $server)

@@ -23,7 +23,7 @@ foreach ($tVars['boxes'] as $box)
 	echo GWF_Table::column($box->display('wb_name'));
 	echo GWF_Table::column($box->displayLink());
 	echo GWF_Table::column($box->getVar('wb_ip'));
-	echo GWF_Table::column(WC_HTML::lang('wb_'.$box->getVar('wb_status')));
+	echo GWF_Table::column(WC_HTML::lang('wb_' . $box->getVar('wb_status')));
 	echo GWF_Table::rowEnd();
 }
 echo GWF_Table::end();

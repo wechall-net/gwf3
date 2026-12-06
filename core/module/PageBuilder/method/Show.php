@@ -7,20 +7,20 @@ final class PageBuilder_Show extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		require_once GWF_CORE_PATH.'module/PageBuilder/GWF_Page.php';
-		require_once GWF_CORE_PATH.'module/PageBuilder/GWF_PB_Rewrites.php';
+		require_once GWF_CORE_PATH . 'module/PageBuilder/GWF_Page.php';
+		require_once GWF_CORE_PATH . 'module/PageBuilder/GWF_PB_Rewrites.php';
 		$pages = GDO::table('GWF_Page')->selectAll('page_id, page_url', 'page_options&1', '', NULL, -1, -1, GDO::ARRAY_N);
 		$back = '';
 
 		if (0 !== ($hpid = $this->module->cfgHomePage()))
 		{
-			$back .= "RewriteRule ^$ index.php?mo=PageBuilder&me=Show&pageid={$hpid}".PHP_EOL;
+			$back .= "RewriteRule ^$ index.php?mo=PageBuilder&me=Show&pageid={$hpid}" . PHP_EOL;
 		}
 
 		foreach ($pages as $page)
 		{
 			$url = GWF_PB_Rewrites::replaceRewriteURL($page[1]);
-			$back .= "RewriteRule ^{$url}/?$ index.php?mo=PageBuilder&me=Show&pageid={$page[0]}".PHP_EOL;
+			$back .= "RewriteRule ^{$url}/?$ index.php?mo=PageBuilder&me=Show&pageid={$page[0]}" . PHP_EOL;
 		}
 		return $back;
 	}
@@ -33,14 +33,14 @@ final class PageBuilder_Show extends GWF_Method
 		# Page exists?
 		if (false === ($page = GWF_Page::getByID(Common::getGetString('pageid'))))
 		{
-			header($_SERVER['SERVER_PROTOCOL']." 404 Not Found");
+			header($_SERVER['SERVER_PROTOCOL'] . " 404 Not Found");
 			return $this->module->error('err_404');
 		}
 
 		# Have permission to see?
 		if (!$this->checkPermission($page))
 		{
-			header($_SERVER['SERVER_PROTOCOL']." 403 Forbidden");
+			header($_SERVER['SERVER_PROTOCOL'] . " 403 Forbidden");
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
 
@@ -163,7 +163,7 @@ final class PageBuilder_Show extends GWF_Method
 	{
 		$smarty = GWF_Template::getSmarty();
 //		$smarty->assign('user', GWF_User::getStaticOrGuest());
-		return $smarty->fetch('db:'.$page->getID());
+		return $smarty->fetch('db:' . $page->getID());
 	}
 
 	private function getPageComments(GWF_Page $thePage)
@@ -186,7 +186,7 @@ final class PageBuilder_Show extends GWF_Method
 
 		$c = $comment->selectObjects('*', $where, 'cmt_date ASC', $ipp, $from);
 
-		$href = $this->getMethodHREF('&pageid='.$thePage->getID());
+		$href = $this->getMethodHREF('&pageid=' . $thePage->getID());
 
 		return $comments->displayComments($c, $href);
 	}
@@ -208,7 +208,7 @@ final class PageBuilder_Show extends GWF_Method
 		$page = Common::clamp(Common::getGetInt('cpage'), 1, $nPages);
 //		$from = GWF_PageMenu::getFrom($page, $ipp);
 
-		$href = $this->getMethodHREF('&pageid='.$thePage->getID().'&cpage=%PAGE%');
+		$href = $this->getMethodHREF('&pageid=' . $thePage->getID() . '&cpage=%PAGE%');
 
 		return GWF_PageMenu::display($page, $nPages, $href);
 	}
@@ -256,7 +256,7 @@ final class PageBuilder_Show extends GWF_Method
 	{
 		$reply = $this->mod_c->getMethod('Reply');
 		$reply instanceof Comments_Reply;
-		$href = $this->getMethodHREF('&pageid='.$page->getID());
+		$href = $this->getMethodHREF('&pageid=' . $page->getID());
 		return $reply->onReply($href);
 	}
 
@@ -268,7 +268,7 @@ final class PageBuilder_Show extends GWF_Method
 		}
 		$reply = $this->mod_c->getMethod('Reply');
 		$reply instanceof Comments_Reply;
-		$href = $this->getMethodHREF('&pageid='.$page->getID());
+		$href = $this->getMethodHREF('&pageid=' . $page->getID());
 		return $reply->templateReply($href);
 	}
 }

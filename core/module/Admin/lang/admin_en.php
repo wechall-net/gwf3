@@ -122,10 +122,10 @@ $lang = array(
 	'th_group_options&4' => 'Moderated List',
 	'th_group_options&8' => 'Click&Join',
 	'th_group_options&16' => '[script] Full',
-	'th_group_options&'.(0x100) => 'Public Visible',
-	'th_group_options&'.(0x200) => 'Member Visible',
-	'th_group_options&'.(0x400) => 'Group Member Only',
-	'th_group_options&'.(0x800) => '[script] Group only',
+	'th_group_options&' . (0x100) => 'Public Visible',
+	'th_group_options&' . (0x200) => 'Member Visible',
+	'th_group_options&' . (0x400) => 'Group Member Only',
+	'th_group_options&' . (0x800) => '[script] Group only',
 	'th_group_id' => 'ID',
 	'th_group_memberc' => '#',
 	'th_group_join' => 'Join Option',
@@ -203,16 +203,16 @@ $lang = array(
 	'btn_add' => 'Add group',
 
 	#v2.09 (impersonation_alert)
-	'mailt_impersonation' => GWF_SITENAME.': %s logged in as %s',
+	'mailt_impersonation' => GWF_SITENAME . ': %s logged in as %s',
 	'mailb_impersonation' =>
-		"Dear %s,\n".
-		"\n".
-		"The admin user %s just used ´LoginAs´ to authenticate as %s.\n".
-		"\n".
-		"If you are this user you probably do not have to worry,\n".
-		"especially if you recently reported a problem within ".GWF_SITENAME.".\n".
-		"If this is not the case and you are worried, please contact us!\n".
-		"\n".
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' Robot'.PHP_EOL,
+		"Dear %s,\n" .
+		"\n" .
+		"The admin user %s just used ´LoginAs´ to authenticate as %s.\n" .
+		"\n" .
+		"If you are this user you probably do not have to worry,\n" .
+		"especially if you recently reported a problem within " . GWF_SITENAME . ".\n" .
+		"If this is not the case and you are worried, please contact us!\n" .
+		"\n" .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' Robot' . PHP_EOL,
 );

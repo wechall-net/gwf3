@@ -3,7 +3,7 @@ $is_staff = $tVars['may_add'];
 ?>
 <?php
 if ($tVars['can_sign']) {
-	echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">'.GWF_Button::generic($tLang->lang('btn_sign'), $tVars['href_sign_news']).'</div></div>';
+	echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">' . GWF_Button::generic($tLang->lang('btn_sign'), $tVars['href_sign_news']) . '</div></div>';
 }
 ?>
 

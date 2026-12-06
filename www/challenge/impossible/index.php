@@ -88,7 +88,7 @@ function foolsdayCheckChallenge(WC_Challenge $chall)
 		return htmlDisplayError($correctmsg);
 	}
 	if ($answer !== $correct) {
-		return htmlDisplayError($chall->lang('wrong').$correctmsg);
+		return htmlDisplayError($chall->lang('wrong') . $correctmsg);
 	}
 
 	return true;

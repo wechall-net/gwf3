@@ -6,8 +6,8 @@ $lang = array(
 	'sel_folder' => 'Vali kaust',
 
 	# Info
-	'pt_guest' => GWF_SITENAME.' Külalise privaatsõnum',
-	'pi_guest' => GWF_SITENAME.' lehel on samuti võimalik saata PS (privaatsõnum) ilma, et oleksite sisse loginud, kuid seljuhul pole võimalik teile tagasi saata sõnumit. See on aga selleks nii, et kiirelt edastada teade vea kohta.',
+	'pt_guest' => GWF_SITENAME . ' Külalise privaatsõnum',
+	'pi_guest' => GWF_SITENAME . ' lehel on samuti võimalik saata PS (privaatsõnum) ilma, et oleksite sisse loginud, kuid seljuhul pole võimalik teile tagasi saata sõnumit. See on aga selleks nii, et kiirelt edastada teade vea kohta.',
 	'pi_trashcan' => 'See on sinu Prügikast, sa ei saa tegelikult sõnumeid kustutada, kuid saad neid taastada.',
 
 	# Buttons
@@ -101,39 +101,39 @@ $lang = array(
 //	'th_pm_options' => 'Seaded',
 
 	# Welcome PM
-	'wpm_title' => 'Teretulemast '.GWF_SITENAME,
+	'wpm_title' => 'Teretulemast ' . GWF_SITENAME,
 	'wpm_message' =>
-		'Lugupeetud %s'.PHP_EOL.
-		PHP_EOL.
-		'Teretulemast '.GWF_SITENAME.''.PHP_EOL.
-		PHP_EOL.
-		'Me loodame, et Sulle meeldib meie sait ja et Sul saab siin meeldiv olema.'.PHP_EOL,
+		'Lugupeetud %s' . PHP_EOL .
+		PHP_EOL .
+		'Teretulemast ' . GWF_SITENAME . '' . PHP_EOL .
+		PHP_EOL .
+		'Me loodame, et Sulle meeldib meie sait ja et Sul saab siin meeldiv olema.' . PHP_EOL,
 
 	# New PM Email
-	'mail_subj' => GWF_SITENAME.': Uus PS %s',
+	'mail_subj' => GWF_SITENAME . ': Uus PS %s',
 	'mail_body' =>
-		'Tervist %s'.PHP_EOL.
-		PHP_EOL.
-		'Sulle on uus PS '.GWF_SITENAME.'.'.PHP_EOL.
-		PHP_EOL.
-		'From: %s'.PHP_EOL.
-		'Title: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'--------------------------------------------------------------------------'.
-		PHP_EOL.
-		PHP_EOL.
-		'Sa võid kiiresti:'.PHP_EOL.
-		'Auto-kausta panna sõnumi:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Kustutada sõnumi:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Parimate soovidega,'.PHP_EOL.
-		'The '.GWF_SITENAME.' Robot'.PHP_EOL,
+		'Tervist %s' . PHP_EOL .
+		PHP_EOL .
+		'Sulle on uus PS ' . GWF_SITENAME . '.' . PHP_EOL .
+		PHP_EOL .
+		'From: %s' . PHP_EOL .
+		'Title: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'--------------------------------------------------------------------------' .
+		PHP_EOL .
+		PHP_EOL .
+		'Sa võid kiiresti:' . PHP_EOL .
+		'Auto-kausta panna sõnumi:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Kustutada sõnumi:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Parimate soovidega,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' Robot' . PHP_EOL,
 
 	# Admin Config
 	'cfg_pm_captcha' => 'Kasuta captchat külalistele??',

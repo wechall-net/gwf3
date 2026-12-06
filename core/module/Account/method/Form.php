@@ -9,7 +9,7 @@ final class Account_Form extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^account/?$ index.php?mo=Account&me=Form'.PHP_EOL;
+		return 'RewriteRule ^account/?$ index.php?mo=Account&me=Form' . PHP_EOL;
 	}
 
 	public function getPageMenuLinks()
@@ -29,19 +29,19 @@ final class Account_Form extends GWF_Method
 			die(GWF_Website::redirect($this->module->getMethodURL('Delete')));
 		}
 		if (false !== (Common::getPost('drop_avatar'))) {
-			return $this->onDeleteAvatar().$this->templateForm();
+			return $this->onDeleteAvatar() . $this->templateForm();
 		}
 		if (false !== (Common::getPost('change'))) {
-			return $this->onChange().$this->templateForm();
+			return $this->onChange() . $this->templateForm();
 		}
 		if (false !== Common::getPost('approvemail')) {
-			return $this->onApproveMail().$this->templateForm();
+			return $this->onApproveMail() . $this->templateForm();
 		}
 		if (false !== Common::getPost('setup_gpg')) {
-			return $this->onSetupGPG().$this->templateForm();
+			return $this->onSetupGPG() . $this->templateForm();
 		}
 		if (false !== Common::getPost('remove_gpg')) {
-			return $this->onRemoveGPG().$this->templateForm();
+			return $this->onRemoveGPG() . $this->templateForm();
 		}
 		return $this->templateForm();
 	}
@@ -198,7 +198,7 @@ final class Account_Form extends GWF_Method
 		$oldfmt = $user->isOptionEnabled(GWF_User::EMAIL_TEXT) ? GWF_User::EMAIL_TEXT : 0;
 		if ($newfmt !== $oldfmt) {
 			$user->saveOption(GWF_User::EMAIL_TEXT, $newfmt > 0);
-			$back .= $this->module->message('msg_email_fmt_'.$newfmt);
+			$back .= $this->module->message('msg_email_fmt_' . $newfmt);
 		}
 
 		# Change EMAIL
@@ -254,7 +254,7 @@ final class Account_Form extends GWF_Method
 		{
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		return $this->module->message('msg_'.$flagname.($newFlag?'_on':'_off'));
+		return $this->module->message('msg_' . $flagname . ($newFlag?'_on':'_off'));
 	}
 
 	##############
@@ -291,7 +291,7 @@ final class Account_Form extends GWF_Method
 		$user = GWF_Session::getUser();
 		$uid = $user->getID();
 
-		if (false === ($file = GWF_Upload::moveTo($file, 'dbimg/avatar/'.$uid))) {
+		if (false === ($file = GWF_Upload::moveTo($file, 'dbimg/avatar/' . $uid))) {
 			return $this->module->error('err_write_avatar');
 		}
 
@@ -417,7 +417,7 @@ final class Account_Form extends GWF_Method
 		}
 
 		$user = GWF_Session::getUser();
-		$outfile = GWF_PATH.'extra/temp/gpg/'.$user->getVar('user_id');
+		$outfile = GWF_PATH . 'extra/temp/gpg/' . $user->getVar('user_id');
 //		if (!is_writable($outfile)) {
 //			return GWF_HTML::err('ERR_WRITE_FILE', array($outfile));
 //		}
@@ -445,7 +445,7 @@ final class Account_Form extends GWF_Method
 		}
 
 		if (false === file_put_contents($outfile, $file_content, GWF_CHMOD)) {
-			return GWF_HTML::err('ERR_WRITE_FILE', array( $outfile)).'(PUTTING)';
+			return GWF_HTML::err('ERR_WRITE_FILE', array( $outfile)) . '(PUTTING)';
 		}
 
 		if (false === ($fingerprint = GWF_PublicKey::grabFingerprint($file_content))) {

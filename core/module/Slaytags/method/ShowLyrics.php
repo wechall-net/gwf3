@@ -16,7 +16,7 @@ final class Slaytags_ShowLyrics extends GWF_Method
 		$user = GWF_User::getStaticOrGuest();
 		$staff = $user->isStaff();
 		$table = GDO::table('Slay_Lyrics');
-		$perm = $staff ? '' : ' AND ssl_options&'.Slay_Lyrics::ENABLED;
+		$perm = $staff ? '' : ' AND ssl_options&' . Slay_Lyrics::ENABLED;
 		$where = "ssl_sid={$sid}{$perm}";
 		$tVars = array(
 			'song' => $song,

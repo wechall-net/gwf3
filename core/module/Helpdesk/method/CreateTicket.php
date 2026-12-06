@@ -16,7 +16,7 @@ final class Helpdesk_CreateTicket extends GWF_Method
 
 	public function execute()
 	{
-		require_once GWF_CORE_PATH.'module/Helpdesk/GWF_HelpdeskTitle.php';
+		require_once GWF_CORE_PATH . 'module/Helpdesk/GWF_HelpdeskTitle.php';
 
 		if (false !== Common::getPost('create')) {
 			return $this->onCreate();
@@ -55,7 +55,7 @@ final class Helpdesk_CreateTicket extends GWF_Method
 	{
 		$form = $this->getForm();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateCT();
+			return $error . $this->templateCT();
 		}
 
 		$options = GWF_HelpdeskTicket::USER_READ;
@@ -74,7 +74,7 @@ final class Helpdesk_CreateTicket extends GWF_Method
 			'hdt_options' => $options,
 		));
 		if (false === $ticket->insert()) {
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateCT();
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)) . $this->templateCT();
 		}
 		$ticket->setVar('hdt_uid', GWF_Session::getUser());
 
@@ -87,7 +87,7 @@ final class Helpdesk_CreateTicket extends GWF_Method
 			'hdm_options' => '0',
 		));
 		if (false === $message->insert()) {
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateCT();
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)) . $this->templateCT();
 		}
 		$message->setVar('hdm_uid', GWF_Session::getUser());
 
@@ -119,7 +119,7 @@ final class Helpdesk_CreateTicket extends GWF_Method
 		$mail->setSender(GWF_BOT_EMAIL);
 		$mail->setReceiver($rec);
 		$mail->setSubject($this->module->langUser($user, 'subj_nt', array($ticket->getID())));
-		$href_work = Common::getAbsoluteURL($this->module->getMethodURL('AssignWork', '&ticket='.$ticket->getID().'&worker='.$user->getID().'&token='.$ticket->getHashcode()), false);
+		$href_work = Common::getAbsoluteURL($this->module->getMethodURL('AssignWork', '&ticket=' . $ticket->getID() . '&worker=' . $user->getID() . '&token=' . $ticket->getHashcode()), false);
 		$mail->setBody($this->module->langUser($user, 'body_nt', array($user->displayUsername(), $ticket->getCreator()->displayUsername(), $ticket->displayTitle($user), $message->displayMessage(), $href_work)));
 		return $mail->sendToUser($user);
 	}

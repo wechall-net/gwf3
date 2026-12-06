@@ -27,8 +27,8 @@ final class DOGMOD_News extends Dog_Module
 		GDO::table('Dog_News')->createTable(false);
 		GDO::table('Dog_NewsFeed')->createTable(false);
 		# 2 default feeds :)
-		echo $this->addFeed('http://www.heise.de/security/news/news.rdf').PHP_EOL;
-		echo $this->addFeed('http://www.wechall.net/news/feed').PHP_EOL;
+		echo $this->addFeed('http://www.heise.de/security/news/news.rdf') . PHP_EOL;
+		echo $this->addFeed('http://www.wechall.net/news/feed') . PHP_EOL;
 	}
 
 	###############
@@ -286,7 +286,7 @@ final class DOGMOD_News extends Dog_Module
 			case 5:
 				return true;
 			default:
-				Dog_Log::error('Unknown runlevel: '. $this->runlevel);
+				Dog_Log::error('Unknown runlevel: ' . $this->runlevel);
 				break;
 		}
 

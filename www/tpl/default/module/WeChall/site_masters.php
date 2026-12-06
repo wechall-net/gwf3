@@ -1,7 +1,7 @@
 <?php
 echo GWF_Button::wrapStart();
-echo GWF_Button::generic(WC_HTML::lang('btn_site_masters_old'), GWF_WEB_ROOT.'old_site_masters', 'generic', '', $tVars['old']===true);
-echo GWF_Button::generic(WC_HTML::lang('btn_site_masters'), GWF_WEB_ROOT.'site_masters', 'generic', '', $tVars['old']===false);
+echo GWF_Button::generic(WC_HTML::lang('btn_site_masters_old'), GWF_WEB_ROOT . 'old_site_masters', 'generic', '', $tVars['old']===true);
+echo GWF_Button::generic(WC_HTML::lang('btn_site_masters'), GWF_WEB_ROOT . 'site_masters', 'generic', '', $tVars['old']===false);
 echo GWF_Button::wrapEnd();
 echo GWF_Box::box($tLang->lang($tVars['old'] ? 'pi_site_masters_old' : 'pi_site_masters'));
 
@@ -30,7 +30,7 @@ foreach ($tVars['masters'] as $master)
 	$user = $master->getUser();
 	echo GWF_Table::rowStart();
 	echo sprintf('<td class="ri">%s</td>', $user->displayCountryFlag());
-	echo sprintf('<td><a href="%s">%s</a></td>', GWF_WEB_ROOT.'profile/'.$user->urlencode('user_name'), $user->displayUsername());
+	echo sprintf('<td><a href="%s">%s</a></td>', GWF_WEB_ROOT . 'profile/' . $user->urlencode('user_name'), $user->displayUsername());
 //	echo sprintf('<td class="ce">%s</td>', $site->display('site_name'));
 	echo sprintf('<td class="ce">%s</td>', $site->displayLink(true, true));
 	echo sprintf('<td class="gwf_date">%s</td>', $master->displayFirstDate());

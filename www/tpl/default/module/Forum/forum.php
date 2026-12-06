@@ -4,11 +4,11 @@
 
 <!-- Title -->
 <?php $options = $user !== false ? GWF_Button::options($tVars['href_options'], $tLang->lang('btn_options')) : ''; ?>
-<?php $newthreads = $tVars['unread_threads'] > 0 ? (GWF_Button::bell($tVars['href_unread'], $tLang->lang('btn_unread')).'['.$tVars['unread_threads'].']') : ''; ?>
+<?php $newthreads = $tVars['unread_threads'] > 0 ? (GWF_Button::bell($tVars['href_unread'], $tLang->lang('btn_unread')) . '[' . $tVars['unread_threads'] . ']') : ''; ?>
 <?php $search = $tVars['module']->isSearchAllowed() ? GWF_Button::search($tVars['href_search'], $tLang->lang('btn_search')) : ''; ?>
 <?php $pollsbtn = GWF_Button::generic($tLang->lang('btn_polls'), $tVars['href_polls']); ?>
 
-<h1><?php echo $options.$search.$newthreads.$tLang->lang('forum_title').$pollsbtn; ?></h1>
+<h1><?php echo $options . $search . $newthreads . $tLang->lang('forum_title') . $pollsbtn; ?></h1>
 
 
 <!-- Nav Tree -->
@@ -57,14 +57,14 @@ if ($b->isRoot() && count($tVars['latest_threads']) > 0)
 			$anchor_thread = GWF_HTML::anchor($t->getPageHREF(1), $t->getVar('thread_title'));
 		}
 		echo GWF_Table::rowStart();
-		echo GWF_Table::column($anchor_board.'<br/>'.$anchor_thread);
+		echo GWF_Table::column($anchor_board . '<br/>' . $anchor_thread);
 //		 GWF_HTML::anchor($t->getPageHREF(1), $t->displayBoardTitle().'<br/>'.$t->display('thread_title'), '', '', false));
-		echo GWF_Table::column($edit.$unread);
+		echo GWF_Table::column($edit . $unread);
 		echo GWF_Table::column($t->getFirstPosterLink());
 		echo GWF_Table::column($t->getVar('thread_postcount'), 'gwf_num');
 		echo GWF_Table::column($t->getLastPosterLink());
 		$btn_next = GWF_Button::next($hrefLastPage, $lastposttxt);
-		echo GWF_Table::column(GWF_HTML::anchor($hrefLastPage, $lastdate, '', '', false).$btn_next, 'gwf_date');
+		echo GWF_Table::column(GWF_HTML::anchor($hrefLastPage, $lastdate, '', '', false) . $btn_next, 'gwf_date');
 		echo GWF_Table::column(GWF_HTML::anchor($hrefLastPage, $t->getVar('thread_thanks')), 'gwf_num');
 		echo GWF_Table::column(GWF_HTML::anchor($hrefLastPage, $t->getVar('thread_votes_up')), 'gwf_num');
 		echo GWF_Table::column(GWF_HTML::anchor($hrefLastPage, $t->getVar('thread_viewcount')), 'gwf_num');
@@ -89,7 +89,7 @@ $board_headers = array(
 	array($tLang->lang('th_postcount'), 'board_postcount'), # 2 btns
 );
 echo GWF_Table::start('fl ri');
-$raw = '<tr><th class="ri" colspan="5">'.$b->display('board_descr').'</th></tr>';
+$raw = '<tr><th class="ri" colspan="5">' . $b->display('board_descr') . '</th></tr>';
 echo GWF_Table::displayHeaders1($board_headers, $tVars['board_sort_url'], 'board_pos', 'ASC', 'bby', 'bdir');
 foreach ($childs as $i => $c) { $c instanceof GWF_ForumBoard; echo GWF_Table::rowStart(); ?>
 		<td>
@@ -153,7 +153,7 @@ foreach ($tVars['threads'] as $t) { $t instanceof GWF_ForumThread;
 	$href_lp = $t->getLastPageHREF();
 ?>
 		<td><a href="<?php echo $t->getPageHREF(1); ?>"><?php echo $t->display('thread_title'); ?></a></td>
-		<td><?php echo $edit.$unread; ?></td>
+		<td><?php echo $edit . $unread; ?></td>
 		<td><?php echo $t->getFirstPosterLink(); ?></td>
 		<td class="gwf_num"><?php echo $t->getVar('thread_postcount'); ?></td>
 		<td><?php echo $t->getLastPosterLink(); ?></td>
@@ -170,7 +170,7 @@ echo $tVars['pagemenu_threads'];
 
 <!-- Board Actions -->
 <?php
-echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">'.PHP_EOL;
+echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">' . PHP_EOL;
 if ($tVars['new_thread_allowed'])
 {
 	echo GWF_Button::generic($tLang->lang('btn_add_thread'), $b->getAddThreadHREF());
@@ -186,7 +186,7 @@ if (!$b->isRoot())
 		echo GWF_Button::generic($tLang->lang('btn_unsubscribe'), $b->getUnSubscribeHREF());
 	}
 }
-echo '</div></div>'.PHP_EOL;
+echo '</div></div>' . PHP_EOL;
 ?>
 
 <!-- Admin Control -->

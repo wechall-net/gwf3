@@ -7,7 +7,7 @@ final class Forum_EditThread extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^forum/edit/thread/([0-9]+)/[^/]+$ index.php?mo=Forum&me=EditThread&tid=$1'.PHP_EOL;
+			'RewriteRule ^forum/edit/thread/([0-9]+)/[^/]+$ index.php?mo=Forum&me=EditThread&tid=$1' . PHP_EOL;
 	}
 
 	/**
@@ -25,10 +25,10 @@ final class Forum_EditThread extends GWF_Method
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
 
-		require_once GWF_CORE_PATH.'module/Forum/GWF_ForumBoardSelect.php';
+		require_once GWF_CORE_PATH . 'module/Forum/GWF_ForumBoardSelect.php';
 
 		if (false !== Common::getPost('edit')) {
-			return $this->onEdit().$this->templateEditThread();
+			return $this->onEdit() . $this->templateEditThread();
 		}
 
 		if (false !== Common::getPost('delete')) {
@@ -109,11 +109,11 @@ final class Forum_EditThread extends GWF_Method
 		$form = $this->getForm();
 
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateEditThread();
+			return $error . $this->templateEditThread();
 		}
 
 		if (false === $t->deleteThread()) {
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateEditThread();
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)) . $this->templateEditThread();
 		}
 
 		GWF_Hook::call('deleteforumthread', GWF_User::getStaticOrGuest(), array($t->getID()));

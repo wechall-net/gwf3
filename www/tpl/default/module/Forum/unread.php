@@ -5,7 +5,7 @@
 <?php } ?>
 
 <h2><?php echo $tLang->lang('pi_unread'); ?></h2>
-<h3><?php echo GWF_Button::generic($tLang->lang('btn_mark_read'), GWF_WEB_ROOT.'index.php?mo=Forum&me=MarkRead'); ?></h3>
+<h3><?php echo GWF_Button::generic($tLang->lang('btn_mark_read'), GWF_WEB_ROOT . 'index.php?mo=Forum&me=MarkRead'); ?></h3>
 
 <?php
 echo $tVars['pagemenu'];

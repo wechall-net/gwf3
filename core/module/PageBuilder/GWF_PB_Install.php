@@ -9,14 +9,14 @@ final class GWF_PB_Install
 			'authors' => array('admin,moderator,publisher', 'text', '0', '1024'),
 			'author_level' => array('0', 'int', '0', '10000000'),
 			'locked_posting' => array(false, 'bool'),
-		)).
-		self::installDirs($module, $dropTable).
+		)) .
+		self::installDirs($module, $dropTable) .
 		self::protectDirs($module);
 	}
 
 	private static function installDirs(Module_PageBuilder $module, $dropTable)
 	{
-		$path = GWF_WWW_PATH.'dbimg/content';
+		$path = GWF_WWW_PATH . 'dbimg/content';
 		$path = $module->getContentPath();
 		if (Common::isDir($path))
 		{
@@ -40,7 +40,7 @@ final class GWF_PB_Install
 // 		{
 // 			return GWF_HTML::err('ERR_WRITE_FILE', array($path));
 // 		}
-		$filename = $path.'/.htaccess';
+		$filename = $path . '/.htaccess';
 		$data = "RewriteEngine On\nRewriteRule (.*) /index.php?mo=PageBuilder&me=ServeContent&filename=$1\n";
 		if (!file_put_contents($filename, $data))
 		{

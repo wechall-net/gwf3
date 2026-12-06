@@ -26,8 +26,8 @@ foreach ($hex as $n)
 	while ($n != 0)
 	{
 		$mod = bcmod($n, '256');
-		printf('%02X'.PHP_EOL, $mod);
-		$c = chr($mod).$c;
+		printf('%02X' . PHP_EOL, $mod);
+		$c = chr($mod) . $c;
 		$n = bcdiv($n, '256');
 	}
 	$out .= $c;

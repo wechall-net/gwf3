@@ -2,7 +2,7 @@
 chdir("../../../");
 define('GWF_PAGE_TITLE', 'The Nap');
 require_once("challenge/html_head.php");
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 if (false === ($chall = WC_Challenge::getByTitle("The Nap"))) {
 	$chall = WC_Challenge::dummyChallenge('The Nap', 0, 'challenge/the_nap');
 }

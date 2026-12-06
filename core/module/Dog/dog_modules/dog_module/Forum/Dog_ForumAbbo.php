@@ -62,7 +62,7 @@ final class Dog_ForumAbbo
 		}
 
 		$bid = $entry->getGroupID();
-		if (strpos(','.$this->exclusive.',', ','.$bid.',') !== false)
+		if (strpos(',' . $this->exclusive . ',', ',' . $bid . ',') !== false)
 		{
 			return false;
 		} elseif ($this->groupids == 0)
@@ -70,7 +70,7 @@ final class Dog_ForumAbbo
 			return true;
 		} else
 		{
-			return strpos(','.$this->groupids.',', ','.$bid.',') !== false;
+			return strpos(',' . $this->groupids . ',', ',' . $bid . ',') !== false;
 		}
 	}
 }

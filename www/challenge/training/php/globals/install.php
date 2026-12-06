@@ -13,11 +13,11 @@ if (!GWF_User::isAdminS())
 function wc_rg_install()
 {
 	$query =
-		"CREATE TABLE IF NOT EXISTS ".GWF_TABLE_PREFIX."wc_chall_reg_glob (".
-		"userid INT(11) AUTO_INCREMENT PRIMARY KEY, ".
-		"username VARCHAR(63) CHARACTER SET utf8 COLLATE utf8_general_ci UNIQUE, ".
-		"password CHAR(32) CHARACTER SET ascii COLLATE ascii_bin, ".
-		"level INT(11) NOT NULL DEFAULT 0 ".
+		"CREATE TABLE IF NOT EXISTS " . GWF_TABLE_PREFIX . "wc_chall_reg_glob (" .
+		"userid INT(11) AUTO_INCREMENT PRIMARY KEY, " .
+		"username VARCHAR(63) CHARACTER SET utf8 COLLATE utf8_general_ci UNIQUE, " .
+		"password CHAR(32) CHARACTER SET ascii COLLATE ascii_bin, " .
+		"level INT(11) NOT NULL DEFAULT 0 " .
 		") ENGINE=myIsam";
 	return gdo_db()->queryWrite($query);
 }
@@ -40,7 +40,7 @@ foreach ($users as $i => $data)
 	list($user, $pass, $level) = $data;
 	$user = $db->escape($user);
 	$pass = md5($pass);
-	$query = "REPLACE INTO ".GWF_TABLE_PREFIX."wc_chall_reg_glob VALUES($i, '$user', '$pass', $level)";
+	$query = "REPLACE INTO " . GWF_TABLE_PREFIX . "wc_chall_reg_glob VALUES($i, '$user', '$pass', $level)";
 	if (false === $db->queryWrite($query)) {
 		die('OOPS');
 	}

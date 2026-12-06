@@ -1,6 +1,6 @@
 <?php
 chdir("../../");
-require_once __DIR__.'/secrets.php';
+require_once __DIR__ . '/secrets.php';
 define('GWF_PAGE_TITLE', 'Trivia');
 require_once("challenge/html_head.php");
 /*
@@ -64,7 +64,7 @@ class Trivia {
 			$back[] = $d;
 		}
 
-		return self::$questionDir."/".GWF_Random::arrayItem($back);
+		return self::$questionDir . "/" . GWF_Random::arrayItem($back);
 	}
 
 	private static $tries = 0;
@@ -90,7 +90,7 @@ class Trivia {
 				continue;
 			}
 
-			$filename = self::$questionDir."/".$d;
+			$filename = self::$questionDir . "/" . $d;
 			$back = array_merge($back, file($filename));
 		}
 
@@ -163,12 +163,12 @@ class Trivia {
 
 	private static function getForm() {
 		return
-			"<form name='trivia' method='post'>".
-			GWF_CSRF::hiddenForm('').
+			"<form name='trivia' method='post'>" .
+			GWF_CSRF::hiddenForm('') .
 //			Session::getCSRF().
-			"<input type='text' name='answer' value=''>".
-			"<input type='submit' name='cmd' value='Answer'>".
-			"</form>".
+			"<input type='text' name='answer' value=''>" .
+			"<input type='submit' name='cmd' value='Answer'>" .
+			"</form>" .
 			"<script>document.trivia.answer.focus();</script>";
 	}
 

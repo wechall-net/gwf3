@@ -58,7 +58,7 @@ final class Register_Admin extends GWF_Method
 		$tVars = array(
 //			'by' => $this->by,
 //			'dir' => $this->dir,
-			'headers' => GWF_Table::displayHeaders1($headers, GWF_WEB_ROOT.'index.php?mo=Register&me=Admin&by=%BY%&dir=%DIR%&page=1'),
+			'headers' => GWF_Table::displayHeaders1($headers, GWF_WEB_ROOT . 'index.php?mo=Register&me=Admin&by=%BY%&dir=%DIR%&page=1'),
 //			'sort_url' => ',
 			'activations' => $this->table->selectAll('*', '', $this->orderby, NULL, $this->ipp, GWF_PageMenu::getFrom($this->page, $this->ipp)),
 			'pagemenu' => $this->getPageMenu(),
@@ -68,7 +68,7 @@ final class Register_Admin extends GWF_Method
 
 	private function getPageMenu()
 	{
-		$href = sprintf(GWF_WEB_ROOT.'index.php?mo=Register&me=Admin&by=%s&dir=%s;&page=%%PAGE%%', urlencode($this->by), urlencode($this->dir));
+		$href = sprintf(GWF_WEB_ROOT . 'index.php?mo=Register&me=Admin&by=%s&dir=%s;&page=%%PAGE%%', urlencode($this->by), urlencode($this->dir));
 		return GWF_PageMenu::display($this->page, $this->nPages, $href);
 	}
 }

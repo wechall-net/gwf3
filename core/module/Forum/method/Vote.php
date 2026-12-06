@@ -6,7 +6,7 @@ final class Forum_Vote extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^forum/vote/(up|down)/post/([0-9]+)/? index.php?mo=Forum&me=Vote&dir=$1&pid=$2'.PHP_EOL;
+		return 'RewriteRule ^forum/vote/(up|down)/post/([0-9]+)/? index.php?mo=Forum&me=Vote&dir=$1&pid=$2' . PHP_EOL;
 	}
 
 	public function execute()
@@ -40,7 +40,7 @@ final class Forum_Vote extends GWF_Method
 		} else {
 			$post->onVoteDown($userid);
 		}
-		return '1:'.$post->getVar('post_votes_up').':'.$post->getVar('post_votes_down');
+		return '1:' . $post->getVar('post_votes_up') . ':' . $post->getVar('post_votes_down');
 //		return $this->module->message('msg_voted');
 	}
 }

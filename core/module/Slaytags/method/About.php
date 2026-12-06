@@ -3,7 +3,7 @@ final class Slaytags_About extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^about_slaytags.html$ index.php?mo=Slaytags&me=About'.PHP_EOL;
+		return 'RewriteRule ^about_slaytags.html$ index.php?mo=Slaytags&me=About' . PHP_EOL;
 	}
 
 	public function execute()

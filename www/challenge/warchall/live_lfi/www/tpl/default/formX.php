@@ -28,28 +28,28 @@ foreach ($tVars['data'] as $key => $data)
 	switch ($data[0])
 	{
 		case GWF_Form::HIDDEN:
-			printf('<input type="hidden" name="%s" value="%s" />'.PHP_EOL, $key, $data[1]);
+			printf('<input type="hidden" name="%s" value="%s" />' . PHP_EOL, $key, $data[1]);
 			break;
 		case GWF_Form::INT:
 		case GWF_Form::STRING:
 		case GWF_Form::STRING_NO_CHECK:
-			printf('<input type="text" name="%s" value="%s" />'.PHP_EOL, $key, $data[1]);
+			printf('<input type="text" name="%s" value="%s" />' . PHP_EOL, $key, $data[1]);
 			break;
 		case GWF_Form::PASSWORD:
-			printf('<input type="password" name="%s" value="" />'.PHP_EOL, $key);
+			printf('<input type="password" name="%s" value="" />' . PHP_EOL, $key);
 			break;
 		case GWF_Form::CHECKBOX:
-			printf('<input type="checkbox" name="%s"%s value="" />'.PHP_EOL, $key, ($data[1]?' checked="checked"':''));
+			printf('<input type="checkbox" name="%s"%s value="" />' . PHP_EOL, $key, ($data[1]?' checked="checked"':''));
 			break;
 		case GWF_Form::SUBMIT:
-			printf('<input type="submit" name="%s" value="%s" />'.PHP_EOL, $key, $data[1]);
+			printf('<input type="submit" name="%s" value="%s" />' . PHP_EOL, $key, $data[1]);
 			break;
 		case GWF_Form::TIME:
 		case GWF_Form::DATE:
 		case GWF_Form::SELECT:
 		case GWF_Form::SSTRING:
 		case GWF_Form::HTML:
-			printf('%s'.PHP_EOL, $data[1]);
+			printf('%s' . PHP_EOL, $data[1]);
 			break;
 
 //		case GWF_Form::CAPTCHA:
@@ -58,7 +58,7 @@ foreach ($tVars['data'] as $key => $data)
 //			break;
 
 		default:
-			GWF3::logDie(sprintf('Your '.__FILE__.' is missing datatype %d', $data[0]));
+			GWF3::logDie(sprintf('Your ' . __FILE__ . ' is missing datatype %d', $data[0]));
 	}
 	echo '</td>';
 }

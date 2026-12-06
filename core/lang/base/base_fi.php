@@ -159,8 +159,8 @@ $lang = array(
 	'alt_flag' => '%s Lippu',
 
 	# v2.01 (copyright)
-	'copy' => '&copy; %s '.GWF_SITENAME.'. Kaikki oikeudet pidätetään.',
-	'copygwf' => GWF_SITENAME.' käyttää <a href="http://gwf.gizmore.org">GWF</a>,:a BSD:n kaltaista web-sivukehikkoa.',
+	'copy' => '&copy; %s ' . GWF_SITENAME . '. Kaikki oikeudet pidätetään.',
+	'copygwf' => GWF_SITENAME . ' käyttää <a href="http://gwf.gizmore.org">GWF</a>,:a BSD:n kaltaista web-sivukehikkoa.',
 
 	# v2.02 (recaptcha+required_fields)
 	'form_required' => '%s pakollinen kenttä.',

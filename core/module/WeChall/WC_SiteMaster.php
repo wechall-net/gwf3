@@ -13,7 +13,7 @@ final class WC_SiteMaster extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_master'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_master'; }
 	public function getOptionsName() { return 'sitemas_options'; }
 	public function getColumnDefines()
 	{

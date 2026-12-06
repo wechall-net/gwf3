@@ -81,7 +81,7 @@ $text = $chall->lang('info', array(BLIGHT3_ATTEMPS, BLIGHT3_CONSEC, $url1, $url2
 htmlTitleBox($chall->lang('title'), $text);
 if (Common::getGetString('highlight') === 'christmas')
 {
-	echo GWF_Message::display('[php title=vuln.php]'.file_get_contents('challenge/Mawekl/light_in_the_darkness/vuln.php').'[/php]');
+	echo GWF_Message::display('[php title=vuln.php]' . file_get_contents('challenge/Mawekl/light_in_the_darkness/vuln.php') . '[/php]');
 }
 ?>
 <div class="box box_c">

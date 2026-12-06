@@ -3,7 +3,7 @@ final class Forum_GetAttach extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^forum/attachment/(\d+)$ index.php?mo=Forum&me=GetAttach&aid=$1'.PHP_EOL;
+		return 'RewriteRule ^forum/attachment/(\d+)$ index.php?mo=Forum&me=GetAttach&aid=$1' . PHP_EOL;
 	}
 
 	public function execute()

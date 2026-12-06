@@ -6,8 +6,8 @@ $lang = array(
 	'sel_folder' => 'Válassz könyvtárat',
 
 	# Info
-	'pt_guest' => GWF_SITENAME.' Vendég privát üzenet',
-	'pi_guest' => GWF_SITENAME.'-on lehetséges, hogy privát üzenetet küldj valakinek anélkül, hogy be lennél jelentkezve, de ilyenkor természetesen nem tud majd visszajelezni. De arra jó, hogy egy hibát gyorsan be lehessen jelenteni.',
+	'pt_guest' => GWF_SITENAME . ' Vendég privát üzenet',
+	'pi_guest' => GWF_SITENAME . '-on lehetséges, hogy privát üzenetet küldj valakinek anélkül, hogy be lennél jelentkezve, de ilyenkor természetesen nem tud majd visszajelezni. De arra jó, hogy egy hibát gyorsan be lehessen jelenteni.',
 	'pi_trashcan' => 'Ez itt a szemetesed, üzeneteket nem tudsz törölni, de vissza tudod állítani őket.',
 
 	# Buttons
@@ -101,39 +101,39 @@ $lang = array(
 //	'th_pm_options' => 'Beállítások',
 
 	# Welcome PM
-	'wpm_title' => 'Üdvözlünk a(z) '.GWF_SITENAME.' oldalán',
+	'wpm_title' => 'Üdvözlünk a(z) ' . GWF_SITENAME . ' oldalán',
 	'wpm_message' =>
-		'Kedves %s'.PHP_EOL.
-		PHP_EOL.
-		'Üdvözlünk a(z) '.GWF_SITENAME.' oldalán.'.PHP_EOL.
-		PHP_EOL.
-		'Reméljük tetszik az oldal, és sok örömet okoz majd.'.PHP_EOL,
+		'Kedves %s' . PHP_EOL .
+		PHP_EOL .
+		'Üdvözlünk a(z) ' . GWF_SITENAME . ' oldalán.' . PHP_EOL .
+		PHP_EOL .
+		'Reméljük tetszik az oldal, és sok örömet okoz majd.' . PHP_EOL,
 
 	# New PM Email
-	'mail_subj' => GWF_SITENAME.': Új privát üzeneted érkezett, melynek feladója: %s',
+	'mail_subj' => GWF_SITENAME . ': Új privát üzeneted érkezett, melynek feladója: %s',
 	'mail_body' =>
-		'Kedves %s'.PHP_EOL.
-		PHP_EOL.
-		'Új privát üzeneted érkezett, feladója: '.GWF_SITENAME.'.'.PHP_EOL.
-		PHP_EOL.
-		'Feladó: %s'.PHP_EOL.
-		'Cím: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'--------------------------------------------------------------------------'.
-		PHP_EOL.
-		PHP_EOL.
-		'Innen egyszerűen tudod:'.PHP_EOL.
-		'Automatikusan mappába helyezni az üzenetet:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Törölni az üzenetet:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Baráti üdvözlettel,'.PHP_EOL.
-		'A(z) '.GWF_SITENAME.' levelező-programja.'.PHP_EOL,
+		'Kedves %s' . PHP_EOL .
+		PHP_EOL .
+		'Új privát üzeneted érkezett, feladója: ' . GWF_SITENAME . '.' . PHP_EOL .
+		PHP_EOL .
+		'Feladó: %s' . PHP_EOL .
+		'Cím: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'--------------------------------------------------------------------------' .
+		PHP_EOL .
+		PHP_EOL .
+		'Innen egyszerűen tudod:' . PHP_EOL .
+		'Automatikusan mappába helyezni az üzenetet:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Törölni az üzenetet:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Baráti üdvözlettel,' . PHP_EOL .
+		'A(z) ' . GWF_SITENAME . ' levelező-programja.' . PHP_EOL,
 
 	# Admin Config
 	'cfg_pm_captcha' => 'Captcha használata vendégek számára?',

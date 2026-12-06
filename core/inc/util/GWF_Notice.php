@@ -11,7 +11,7 @@ final class GWF_Notice
 {
 	public static function loadModuleClass($module, $file)
 	{
-		$path = GWF_CORE_PATH.'module/'.$module.'/'.$file;
+		$path = GWF_CORE_PATH . 'module/' . $module . '/' . $file;
 		if(false === Common::isFile($path))
 		{
 			return false;
@@ -60,7 +60,7 @@ final class GWF_Notice
 
 		$uid = $user->getID();
 		$data = $user->getUserData();
-		$grp = GWF_TABLE_PREFIX.'usergroup';
+		$grp = GWF_TABLE_PREFIX . 'usergroup';
 		$permquery = "(thread_gid=0 OR (SELECT 1 FROM {$grp} WHERE ug_userid={$uid} AND ug_groupid=thread_gid))";
 		$stamp = isset($data['GWF_FORUM_STAMP']) ? $data['GWF_FORUM_STAMP'] : $user->getVar('user_regdate');
 		$regtimequery = sprintf('thread_lastdate>=\'%s\'', $stamp);

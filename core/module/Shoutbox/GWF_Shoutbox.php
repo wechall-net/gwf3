@@ -9,7 +9,7 @@ final class GWF_Shoutbox extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'shoutbox'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'shoutbox'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -44,7 +44,7 @@ final class GWF_Shoutbox extends GDO
 			return $uname;
 //			return GWF_HTML::lang('guest').'_'.$uname;
 		}
-		return GWF_HTML::anchor(GWF_WEB_ROOT.'profile/'.urlencode($uname), GWF_HTML::display($uname));
+		return GWF_HTML::anchor(GWF_WEB_ROOT . 'profile/' . urlencode($uname), GWF_HTML::display($uname));
 	}
 
 	public function displayMessage()

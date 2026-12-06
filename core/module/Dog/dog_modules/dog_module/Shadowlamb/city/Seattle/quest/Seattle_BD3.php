@@ -43,15 +43,15 @@ final class Quest_Seattle_BD3 extends SR_Quest
 		$need = array();
 		if ($need_leg > 0)
 		{
-			$need[$need_leg.' ChainLegs'] = $need_leg;
+			$need[$need_leg . ' ChainLegs'] = $need_leg;
 		}
 		if ($need_armor > 0)
 		{
-			$need[$need_armor.' ChainBodies'] = $need_armor;
+			$need[$need_armor . ' ChainBodies'] = $need_armor;
 		}
 		if ($need_helmet > 0)
 		{
-			$need[$need_helmet.' ChainHelmets'] = $need_helmet;
+			$need[$need_helmet . ' ChainHelmets'] = $need_helmet;
 		}
 
 		if (count($need) === 0)

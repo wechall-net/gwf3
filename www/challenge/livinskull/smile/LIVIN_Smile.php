@@ -31,7 +31,7 @@ final class LIVIN_Smile extends GDO
 	 */
 	public static function showAllSmiles(WC_Challenge $chall)
 	{
-		$input = $chall->lang('test_input_msg').PHP_EOL;
+		$input = $chall->lang('test_input_msg') . PHP_EOL;
 		$paths = array();
 		$patterns = array();
 		$table = self::table(__CLASS__);
@@ -67,7 +67,7 @@ final class LIVIN_Smile extends GDO
 		$ues = str_replace('\\', '', $smiley);
 		$ues = Common::regex('#/([^/]+)/#', $ues);
 
-		$text = 'Test '.$ues.'. Test '.$ues;
+		$text = 'Test ' . $ues . '. Test ' . $ues;
 		echo GWF_Box::box($text, $chall->lang('test_input'));
 
 		# Generate test output :)

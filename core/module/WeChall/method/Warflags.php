@@ -76,10 +76,10 @@ final class WeChall_Warflags extends GWF_Method
 
 		if (isset($_GET['up']))
 		{
-			return $this->onUp().$this->templateOverview();
+			return $this->onUp() . $this->templateOverview();
 		} elseif (isset($_GET['down']))
 		{
-			return $this->onDown().$this->templateOverview();
+			return $this->onDown() . $this->templateOverview();
 		}
 
 		return $this->templateOverview();
@@ -132,7 +132,7 @@ final class WeChall_Warflags extends GWF_Method
 
 	private function hrefAdd()
 	{
-		return $this->getMethodHREF('&add=1&wbid='.$this->warbox->getID());
+		return $this->getMethodHREF('&add=1&wbid=' . $this->warbox->getID());
 	}
 
 	#############
@@ -197,7 +197,7 @@ final class WeChall_Warflags extends GWF_Method
 		$form = $this->formAdd();
 		if (false !== ($error = $form->validate($this->module)))
 		{
-			return $error.$this->templateAdd();
+			return $error . $this->templateAdd();
 		}
 
 		$f = $form->getVar('password');
@@ -223,7 +223,7 @@ final class WeChall_Warflags extends GWF_Method
 
 		if (!$flag->insert())
 		{
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateOverview();
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)) . $this->templateOverview();
 		}
 
 		$site = $this->warbox->getSite();
@@ -237,7 +237,7 @@ final class WeChall_Warflags extends GWF_Method
 		$this->warbox->recalcTotalscore();
 		$site->recalcSite();
 
-		return $this->module->message('msg_add_flag').$this->templateOverview();
+		return $this->module->message('msg_add_flag') . $this->templateOverview();
 	}
 
 	############
@@ -277,7 +277,7 @@ final class WeChall_Warflags extends GWF_Method
 		$form = $this->formEdit();
 		if (false !== ($error = $form->validate($this->module)))
 		{
-			return $error.$this->templateEdit();
+			return $error . $this->templateEdit();
 		}
 
 		$data = array(
@@ -298,7 +298,7 @@ final class WeChall_Warflags extends GWF_Method
 
 		if (!$this->flag->saveVars($data))
 		{
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateOverview();
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)) . $this->templateOverview();
 		}
 
 		$site = $this->warbox->getSite();
@@ -310,7 +310,7 @@ final class WeChall_Warflags extends GWF_Method
 
 		$site->recalcSite();
 
-		return $this->module->message('msg_edit_flag').$this->templateOverview();
+		return $this->module->message('msg_edit_flag') . $this->templateOverview();
 	}
 
 	##########
@@ -370,7 +370,7 @@ final class WeChall_Warflags extends GWF_Method
 	private function formCSV()
 	{
 		$data = array(
-			'pass_csvdata' => array(GWF_Form::MESSAGE_NOBB, self::CSV_COLUMNS.PHP_EOL, $this->l('th_csvdata')),
+			'pass_csvdata' => array(GWF_Form::MESSAGE_NOBB, self::CSV_COLUMNS . PHP_EOL, $this->l('th_csvdata')),
 			'import' => array(GWF_Form::SUBMIT, $this->l('btn_import')),
 		);
 		return new GWF_Form($this, $data);
@@ -451,7 +451,7 @@ final class WeChall_Warflags extends GWF_Method
 		$form = $this->formCSV();
 		if (false !== ($error = $form->validate($this->module)))
 		{
-			return $error.$this->templateOverview();
+			return $error . $this->templateOverview();
 		}
 
 		$back = '';
@@ -560,7 +560,7 @@ final class WeChall_Warflags extends GWF_Method
 
 		$flags = WC_Warflag::getByWarbox($this->warbox, 'wf_order ASC');
 
-		echo self::CSV_COLUMNS.PHP_EOL;
+		echo self::CSV_COLUMNS . PHP_EOL;
 
 		foreach ($flags as $flag)
 		{
@@ -577,7 +577,7 @@ final class WeChall_Warflags extends GWF_Method
 				'',
 				($flag->isWarchall() ? 'SSH':'WEB'),
 			);
-			echo GWF_Array::toCSV($input).PHP_EOL;
+			echo GWF_Array::toCSV($input) . PHP_EOL;
 		}
 		die(0);
 	}

@@ -27,7 +27,7 @@ final class GWF_HTML
 		if (!self::$trans)
 		{
 			GWF_Language::init();
-			self::$trans = new GWF_LangTrans(GWF_CORE_PATH.'lang/base/base');
+			self::$trans = new GWF_LangTrans(GWF_CORE_PATH . 'lang/base/base');
 		}
 	}
 
@@ -75,7 +75,7 @@ final class GWF_HTML
 			foreach ($errors['messages'] as $m)
 			{
 				$m2 = GWF_Debug::shortpath(self::decode($m));
-				$err .= sprintf('0:%d:%s', strlen($m2), $m2).PHP_EOL;
+				$err .= sprintf('0:%d:%s', strlen($m2), $m2) . PHP_EOL;
 			}
 			return $err;
 //			return GWF_Website::addDefaultOutput($err);
@@ -107,7 +107,7 @@ final class GWF_HTML
 			foreach ($messages['messages'] as $m)
 			{
 				$m2 = GWF_Debug::shortpath(self::decode($m));
-				$output .= sprintf('1:%d:%s', strlen($m2), $m2).PHP_EOL;
+				$output .= sprintf('1:%d:%s', strlen($m2), $m2) . PHP_EOL;
 			}
 			return $output;
 // 			return GWF_Website::addDefaultOutput($output);
@@ -130,10 +130,10 @@ final class GWF_HTML
 
 	private static function element($name, $inner_html, $class='', $id='', $style='')
 	{
-		$id = $id === '' ? '' : ' id="'.$id.'"';
-		$class = $class === '' ? '' : ' class="'.$class.'"';
-		$style = $style === '' ? '' : ' style="'.$style.'"';
-		return sprintf('<%s%s%s%s>%s</%s>', $name, $id, $class, $style, $inner_html, $name).PHP_EOL;
+		$id = $id === '' ? '' : ' id="' . $id . '"';
+		$class = $class === '' ? '' : ' class="' . $class . '"';
+		$style = $style === '' ? '' : ' style="' . $style . '"';
+		return sprintf('<%s%s%s%s>%s</%s>', $name, $id, $class, $style, $inner_html, $name) . PHP_EOL;
 	}
 
 	public static function anchor($url, $text=NULL, $title=NULL, $class=NULL, $rel=NULL)
@@ -144,7 +144,7 @@ final class GWF_HTML
 		}
 		$class = $class === NULL ? '' : " class=\"$class\"";
 		$url = htmlspecialchars($url);
-		$title = $title === NULL ? '' : ' title="'.htmlspecialchars($title).'"';
+		$title = $title === NULL ? '' : ' title="' . htmlspecialchars($title) . '"';
 		$rel = $rel ? ' rel=' . htmlspecialchars($rel) . '"': '';
 		return sprintf('<a%s%s href="%s"%s>%s</a>', $class, $rel, $url, $title, htmlspecialchars($text));
 	}

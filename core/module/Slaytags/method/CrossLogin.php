@@ -6,12 +6,12 @@ final class Slaytags_CrossLogin extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^slayradio/cross/login/(\\d+)/([^/]+)/?$ index.php?mo=Slaytags&me=CrossLogin&site=1&uid=$1&token=$2'.PHP_EOL;
+		return 'RewriteRule ^slayradio/cross/login/(\\d+)/([^/]+)/?$ index.php?mo=Slaytags&me=CrossLogin&site=1&uid=$1&token=$2' . PHP_EOL;
 	}
 
 	public function execute()
 	{
-		require_once GWF_CORE_PATH.'module/Slaytags/slay_secrets.php';
+		require_once GWF_CORE_PATH . 'module/Slaytags/slay_secrets.php';
 
 		if (0 === ($site = Common::getGetInt('site')))
 		{

@@ -61,7 +61,7 @@ abstract class SR_Mount extends SR_Equipment
 
 		$back = round($eta * $tuneup);
 
-		printf('!!!!Changed ETA %s to %s. (tuneup=%s)'.PHP_EOL, $eta, $back, $this->getMountTuneup());
+		printf('!!!!Changed ETA %s to %s. (tuneup=%s)' . PHP_EOL, $eta, $back, $this->getMountTuneup());
 
 		return $back;
 	}
@@ -192,7 +192,7 @@ abstract class SR_Mount extends SR_Equipment
 		if (false === $this->onHijackAttempt($player))
 		{
 			$eta = $this->calcHijackTime($player);
-			$party->pushAction(SR_Party::ACTION_HIJACK, $this->getOwner()->getName().' at '.$loc, $eta);
+			$party->pushAction(SR_Party::ACTION_HIJACK, $this->getOwner()->getName() . ' at ' . $loc, $eta);
 		}
 
 		return true;

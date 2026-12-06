@@ -2,8 +2,8 @@
 # (thx SN4K37)
 $lang = array(
 	'info' =>
-		'Quand vous visitez <a href="%1$s">ce lien</a> vous recevez un message.<br/>'.
-		'Renvoyez ce même message à %2$s<br/>'.
+		'Quand vous visitez <a href="%1$s">ce lien</a> vous recevez un message.<br/>' .
+		'Renvoyez ce même message à %2$s<br/>' .
 		'Votre limite de temps est %3$s seconds',
 
 	'err_login' => 'Please login by sending your cookies in the HTTP Header.',

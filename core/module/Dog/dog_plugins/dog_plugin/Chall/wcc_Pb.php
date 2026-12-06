@@ -18,7 +18,7 @@ switch ($plugin->argc())
 		return $plugin->showHelp();
 }
 
-$url = 'http://www.wechall.net/wechallchalls.php?username='.urlencode($username);
+$url = 'http://www.wechall.net/wechallchalls.php?username=' . urlencode($username);
 if (false === ($result = GWF_HTTP::getFromURL($url, false)))
 {
 	return Dog::rply('err_response');

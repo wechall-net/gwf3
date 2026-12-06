@@ -171,15 +171,15 @@
 <?php
 function htmlDisplayError($error)
 {
-	echo '<div class="error">'.$error.'</div>';
+	echo '<div class="error">' . $error . '</div>';
 	return false;
 }
 
 function htmlTitleBox($title, $text)
 {
 	echo '<div class="box">';
-	echo '<div class="title">'.$title.'</div>';
-	echo '<p>'.$text.'</p>';
+	echo '<div class="title">' . $title . '</div>';
+	echo '<p>' . $text . '</p>';
 	echo '</div>';
 }
 
@@ -241,6 +241,6 @@ function upload_please_by_url($url)
  */
 function upload_please_thx($file_data)
 {
-	htmlTitleBox('Thank You For Uploading:', '<div class="thx_result">'.nl2br(htmlspecialchars(substr($file_data,0, 1024)).'</div>'));
+	htmlTitleBox('Thank You For Uploading:', '<div class="thx_result">' . nl2br(htmlspecialchars(substr($file_data,0, 1024)) . '</div>'));
 }
 ?>

@@ -24,14 +24,14 @@ final class GWF_Fancy extends GWF_Method
 // 			if (!GWF_ServerInfo::isApache()) return '';
 
 			# The Fancy htaccess
-			$ret .= '# Fancy Index'.PHP_EOL;
-			$ret .= 'AddType text/html .php'.PHP_EOL; # Needed for fancy. No idea why.
-			$ret .= 'IndexOptions FancyIndexing'.PHP_EOL.
-				'IndexOptions'.
-				' NameWidth='.$this->module->cfgNameWidth().
-				' DescriptionWidth='.$this->module->cfgDescriptionWidth().
-				' IconHeight='.$this->module->cfgIconHeight().
-				' IconWidth='.$this->module->cfgIconWidth().PHP_EOL;
+			$ret .= '# Fancy Index' . PHP_EOL;
+			$ret .= 'AddType text/html .php' . PHP_EOL; # Needed for fancy. No idea why.
+			$ret .= 'IndexOptions FancyIndexing' . PHP_EOL .
+				'IndexOptions' .
+				' NameWidth=' . $this->module->cfgNameWidth() .
+				' DescriptionWidth=' . $this->module->cfgDescriptionWidth() .
+				' IconHeight=' . $this->module->cfgIconHeight() .
+				' IconWidth=' . $this->module->cfgIconWidth() . PHP_EOL;
 			$ret .= 'IndexOptions ';
 			$ret .= $this->module->cfgHTMLTable() ? 'HTMLTable ' : '';
 			$ret .= $this->module->cfgIgnoreClient() ? 'IgnoreClient ' : '';
@@ -43,13 +43,13 @@ final class GWF_Fancy extends GWF_Method
 			$ret .= $this->module->cfgSuppressRules() ? 'SuppressRules ' : '';
 
 			# The Fancy htaccess URLs
-			$ret .= PHP_EOL.PHP_EOL;
+			$ret .= PHP_EOL . PHP_EOL;
 			$ret .=
-				'HeaderName /index.php?mo=GWF&me=Fancy&fancy=head&%{QUERY_STRING}'.PHP_EOL.
-				'ReadmeName /index.php?mo=GWF&me=Fancy&fancy=foot'.PHP_EOL;
+				'HeaderName /index.php?mo=GWF&me=Fancy&fancy=head&%{QUERY_STRING}' . PHP_EOL .
+				'ReadmeName /index.php?mo=GWF&me=Fancy&fancy=foot' . PHP_EOL;
 		}
 
-		return $ret.PHP_EOL;
+		return $ret . PHP_EOL;
 	}
 
 	public function execute()

@@ -3,7 +3,7 @@ final class Konzert_Sponsoren extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^sponsoren.html$ index.php?mo=Konzert&me=Sponsoren'.PHP_EOL;
+		return 'RewriteRule ^sponsoren.html$ index.php?mo=Konzert&me=Sponsoren' . PHP_EOL;
 	}
 
 	public function execute()

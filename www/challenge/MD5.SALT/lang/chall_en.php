@@ -2,13 +2,13 @@
 $lang = array(
 	'title' => 'MD5.SALT',
 	'info' =>
-		'Your mission is to login as Admin.<br/>'.
-		'The application is vulnerable to sql injection, but the signup process seems a bit &quot;weird&quot;.<br/>'.
-		'I am sure you can login as Admin somehow.<br/>'.
-		'It is also possible to register via the login form. Simply enter a new username and your desired password.<br/>'.
-		'<br/>'.
-		'Good luck!<br/>'.
-		'<br/>'.
+		'Your mission is to login as Admin.<br/>' .
+		'The application is vulnerable to sql injection, but the signup process seems a bit &quot;weird&quot;.<br/>' .
+		'I am sure you can login as Admin somehow.<br/>' .
+		'It is also possible to register via the login form. Simply enter a new username and your desired password.<br/>' .
+		'<br/>' .
+		'Good luck!<br/>' .
+		'<br/>' .
 		'Hint: You know the table is called &quot;users&quot; and which holds the columns &quot;username&quot; and &quot;password&quot;.',
 
 	'credits' => 'Thanks go out to %1$s for motivation and idea.',

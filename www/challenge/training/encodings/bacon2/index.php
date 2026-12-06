@@ -2,8 +2,8 @@
 chdir('../../../../');
 define('GWF_PAGE_TITLE', 'Training: Bacon Returns');
 require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH.'module/WeChall/WC_CryptoChall.php';
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/WC_CryptoChall.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/training/encodings/bacon2/index.php', false);
 }
@@ -15,7 +15,7 @@ if (isset($_POST['answer']) && is_string($_POST['answer'])) {
 $SOLUTION = require_once 'challenge/training/encodings/bacon2/secret.php';
 WC_CryptoChall::checkSolution($chall, $SOLUTION, true, false);
 
-$href1 = GWF_WEB_ROOT.'challenge/training/encodings/bacon/index.php';
+$href1 = GWF_WEB_ROOT . 'challenge/training/encodings/bacon/index.php';
 
 echo GWF_Box::box($chall->lang('info', array($href1)), $chall->lang('title'));
 

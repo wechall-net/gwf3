@@ -69,7 +69,7 @@ final class Admin_Superuser extends GWF_Method
 	{
 		$form = $this->getFormPrompt();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templatePrompt();
+			return $error . $this->templatePrompt();
 		}
 
 		$this->module->onEnteredHash();

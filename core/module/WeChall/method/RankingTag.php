@@ -7,9 +7,9 @@ final class WeChall_RankingTag extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^category_ranking$ index.php?mo=WeChall&me=RankingTag'.PHP_EOL.
-			'RewriteRule ^category_ranking/([^/]+)$ index.php?mo=WeChall&me=RankingTag&tag=$1'.PHP_EOL.
-			'RewriteRule ^category_ranking/([^/]+)/page-(\d+)$ index.php?mo=WeChall&me=RankingTag&tag=$1&page=$2'.PHP_EOL;
+			'RewriteRule ^category_ranking$ index.php?mo=WeChall&me=RankingTag' . PHP_EOL .
+			'RewriteRule ^category_ranking/([^/]+)$ index.php?mo=WeChall&me=RankingTag&tag=$1' . PHP_EOL .
+			'RewriteRule ^category_ranking/([^/]+)/page-(\d+)$ index.php?mo=WeChall&me=RankingTag&tag=$1&page=$2' . PHP_EOL;
 	}
 
 	public function execute()
@@ -22,19 +22,19 @@ final class WeChall_RankingTag extends GWF_Method
 
 	private function onQuickjump()
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteCats.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteCats.php';
 		if (false === ($cat = WC_SiteCats::getCatForBit(Common::getPost('category')))) {
-			$location = GWF_WEB_ROOT.'category_ranking';
+			$location = GWF_WEB_ROOT . 'category_ranking';
 		} else {
-			$location = GWF_WEB_ROOT.'category_ranking/'.urlencode($cat);
+			$location = GWF_WEB_ROOT . 'category_ranking/' . urlencode($cat);
 		}
-		header('Location: '.$location);
+		header('Location: ' . $location);
 		return '';
 	}
 
 	private function templateRanking()
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteCats.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteCats.php';
 
 		$tag = Common::getGet('tag', self::DEFAULT_TAG);
 		if (0 === ($bit = WC_SiteCats::getBitForCat($tag))) {
@@ -67,8 +67,8 @@ final class WeChall_RankingTag extends GWF_Method
 			'sites' => WC_Site::getSimilarSitesS($bit, true),
 			'data' => $data,
 			'tag' => $dtag,
-			'form_action' => GWF_WEB_ROOT.'category_ranking',
-			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.sprintf('category_ranking/%s/page-%%PAGE%%', urlencode($tag))),
+			'form_action' => GWF_WEB_ROOT . 'category_ranking',
+			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . sprintf('category_ranking/%s/page-%%PAGE%%', urlencode($tag))),
 			'select' => $this->getTagSelect(),
 		);
 		return $this->module->templatePHP('ranking_tag.php', $tVars);
@@ -96,7 +96,7 @@ final class WeChall_RankingTag extends GWF_Method
 		$db = gdo_db();
 		$bit = (int)$bit;
 		$uid = $user->getVar('user_id');
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
 		$query = "SELECT SUM(regat_score) s FROM $regat WHERE regat_uid=$uid AND regat_tagbits&$bit";
 		if (false === ($result = $db->queryFirst($query))) {
 			return -1;
@@ -110,11 +110,11 @@ final class WeChall_RankingTag extends GWF_Method
 		$bit = (int)$bit;
 		$uid = $user->getVar('user_id');
 		$score = $this->calcScore($user, $bit);
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
-		$query = "SELECT regat_uid, SUM(regat_score) AS sum ".
-			"FROM $regat ".
-			"WHERE regat_tagbits&$bit AND regat_options&4=0 ".
-			"GROUP BY regat_uid ".
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
+		$query = "SELECT regat_uid, SUM(regat_score) AS sum " .
+			"FROM $regat " .
+			"WHERE regat_tagbits&$bit AND regat_options&4=0 " .
+			"GROUP BY regat_uid " .
 			"HAVING sum>$score OR (sum=$score AND regat_uid<$uid)";
 		if (false === ($result = $db->queryRead($query, false))) {
 			return -1;
@@ -127,14 +127,14 @@ final class WeChall_RankingTag extends GWF_Method
 	private function selectPage($bit, $from, $ipp)
 	{
 		$db = gdo_db();
-		$users = GWF_TABLE_PREFIX.'user';
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
+		$users = GWF_TABLE_PREFIX . 'user';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
 		$query =
-			"SELECT user_id, user_name, user_level, user_countryid, B.sum, regat_sid, regat_score, regat_solved ".
-			"FROM $regat AS A ".
-			"JOIN (SELECT regat_uid, SUM(regat_score) AS sum FROM $regat WHERE regat_tagbits&$bit GROUP BY regat_uid ORDER BY sum DESC, regat_uid ASC LIMIT $from, $ipp) AS B ON A.regat_uid = B.regat_uid ".
-			"JOIN $users AS U on user_id=A.regat_uid ".
-			"WHERE regat_options&4=0 AND user_options&0x10000000=0 ".
+			"SELECT user_id, user_name, user_level, user_countryid, B.sum, regat_sid, regat_score, regat_solved " .
+			"FROM $regat AS A " .
+			"JOIN (SELECT regat_uid, SUM(regat_score) AS sum FROM $regat WHERE regat_tagbits&$bit GROUP BY regat_uid ORDER BY sum DESC, regat_uid ASC LIMIT $from, $ipp) AS B ON A.regat_uid = B.regat_uid " .
+			"JOIN $users AS U on user_id=A.regat_uid " .
+			"WHERE regat_options&4=0 AND user_options&0x10000000=0 " .
 			"ORDER BY sum DESC, user_id ASC";
 
 		$back = array();
@@ -149,7 +149,7 @@ final class WeChall_RankingTag extends GWF_Method
 				$back[$uid] = new GWF_User($row);
 			}
 			$sid = $row['regat_sid'];
-			$back[$uid]->setVar('ss_'.$sid, $row['regat_solved']);
+			$back[$uid]->setVar('ss_' . $sid, $row['regat_solved']);
 		}
 
 		$db->free($result);
@@ -161,7 +161,7 @@ final class WeChall_RankingTag extends GWF_Method
 	{
 		$db = gdo_db();
 		$bit = (int)$bit;
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
 		$query = "SELECT COUNT(DISTINCT(regat_uid)) c FROM $regat WHERE regat_tagbits&$bit AND regat_options&4=0";
 		if (false === ($result = $db->queryFirst($query))) {
 			return 0;
@@ -172,7 +172,7 @@ final class WeChall_RankingTag extends GWF_Method
 	private function getTagSelect()
 	{
 		$db = gdo_db();
-		$cats = GWF_TABLE_PREFIX.'wc_sitecat';
+		$cats = GWF_TABLE_PREFIX . 'wc_sitecat';
 		$query = "SELECT DISTINCT sitecat_bit, sitecat_name FROM $cats ORDER BY sitecat_name ASC";
 		if (false === ($result = $db->queryRead($query))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));

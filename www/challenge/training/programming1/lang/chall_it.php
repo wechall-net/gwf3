@@ -1,8 +1,8 @@
 <?php
 $lang = array(
 	'info' =>
-		'Quando visiti <a href="%1$s">questo link</a> riceverai un messaggio.<br/>'.
-		'Invia lo stesso messaggio a %2$s<br/>'.
+		'Quando visiti <a href="%1$s">questo link</a> riceverai un messaggio.<br/>' .
+		'Invia lo stesso messaggio a %2$s<br/>' .
 		'Il tempo limite è di %3$s secondi',
 
 	'err_login' => 'Per favore, effettua il login inviando il cookie di autenticazione nell\'header HTTP.',

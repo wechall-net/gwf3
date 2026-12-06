@@ -2,8 +2,8 @@
 
 $lang = array(
 	# Default GB Name
-	'default_title' => 'Il Guestbook di'.GWF_SITENAME,
-	'default_descr' => 'Il Guestbook di '.GWF_SITENAME,
+	'default_title' => 'Il Guestbook di' . GWF_SITENAME,
+	'default_descr' => 'Il Guestbook di ' . GWF_SITENAME,
 
 	# Errors
 	'err_gb' => 'Il guestbook non esiste.',
@@ -76,26 +76,26 @@ $lang = array(
 
 	# v2.01 fixes and mail
 	'cfg_gb_level' => 'Livello minimo per la creazione del Guestbook',
-	'mails_signed' => GWF_SITENAME.': Firma sul Guestbook',
+	'mails_signed' => GWF_SITENAME . ': Firma sul Guestbook',
 	'mailb_signed' =>
-		'Caro %s'.PHP_EOL.
-		PHP_EOL.
-		'Il guestbook di %s è stato firmato da %s (%s)'.PHP_EOL.
-		'Messaggio:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Può mostrare automaticamente questa voce visitando il link:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Caro %s' . PHP_EOL .
+		PHP_EOL .
+		'Il guestbook di %s è stato firmato da %s (%s)' . PHP_EOL .
+		'Messaggio:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Può mostrare automaticamente questa voce visitando il link:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'E-Mail necesssaria per firmare?',
-	'mails2_signed' => GWF_SITENAME.':  Firma sul Guestbook',
+	'mails2_signed' => GWF_SITENAME . ':  Firma sul Guestbook',
 	'mailb2_signed' =>
-		'Caro %s'.PHP_EOL.
-		PHP_EOL.
-		'Il guestbook di %s è stato firmato da %s (%s)'.PHP_EOL.
-		'Messaggio:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Caro %s' . PHP_EOL .
+		PHP_EOL .
+		'Il guestbook di %s è stato firmato da %s (%s)' . PHP_EOL .
+		'Messaggio:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# v2.03 (Delete entry)
 	'btn_del_entry' => 'Cancella voce',

@@ -6,7 +6,7 @@
 final class GWF_PageHistory extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'page_history'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'page_history'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -44,7 +44,7 @@ final class GWF_PageHistory extends GDO
 	 */
 	public static function onDelete(GWF_Page $page)
 	{
-		return self::table(__CLASS__)->deleteWhere('ph_pid='.$page->getID());
+		return self::table(__CLASS__)->deleteWhere('ph_pid=' . $page->getID());
 	}
 }
 ?>

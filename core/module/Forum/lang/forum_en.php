@@ -58,13 +58,13 @@ $lang = array(
 	'msg_marked_read' => 'Successfully marked %s threads as read.',
 
 	# Titles
-	'forum_title' => GWF_SITENAME.' Forums',
+	'forum_title' => GWF_SITENAME . ' Forums',
 	'ft_add_board' => 'Add a new Board',
 	'ft_add_thread' => 'Add a new Thread',
 	'ft_edit_board' => 'Edit existing Board',
 	'ft_edit_thread' => 'Edit Thread',
 	'ft_options' => 'Setup your Forum options',
-	'pt_thread' => '%2$s ['.GWF_SITENAME.']->%1$s',
+	'pt_thread' => '%2$s [' . GWF_SITENAME . ']->%1$s',
 	'ft_reply' => 'Reply to the Thread',
 	'pt_board' => '%s',
 //	'pt_board' => '%s ['.GWF_SITENAME.']',
@@ -171,66 +171,66 @@ $lang = array(
 	'latest_threads' => 'Latest Activities',
 
 	# Moderation EMail
-	'modmail_subj' => GWF_SITENAME.': Moderate Post',
+	'modmail_subj' => GWF_SITENAME . ': Moderate Post',
 	'modmail_body' =>
-		'Dear Staff'.PHP_EOL.
-		PHP_EOL.
-		'There is a new Post or Thread in the '.GWF_SITENAME.' Forums that needs moderation.'.PHP_EOL.
-		PHP_EOL.
-		'Board: %s'.PHP_EOL.
-		'Thread: %s'.PHP_EOL.
-		'From: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'To delete the post use this link:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'To allow this post use this link:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'The post will get automatically shown after %s'.PHP_EOL.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' Team'.PHP_EOL,
+		'Dear Staff' . PHP_EOL .
+		PHP_EOL .
+		'There is a new Post or Thread in the ' . GWF_SITENAME . ' Forums that needs moderation.' . PHP_EOL .
+		PHP_EOL .
+		'Board: %s' . PHP_EOL .
+		'Thread: %s' . PHP_EOL .
+		'From: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'To delete the post use this link:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'To allow this post use this link:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'The post will get automatically shown after %s' . PHP_EOL .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' Team' . PHP_EOL,
 
 	# New Post EMail
-	'submail_subj' => GWF_SITENAME.': New Post: "%s" by %s in %s',
+	'submail_subj' => GWF_SITENAME . ': New Post: "%s" by %s in %s',
 	'submail_body' =>
-		'Dear %s'.PHP_EOL.
-		PHP_EOL.
-		'There are %s new Post(s) in the '.GWF_SITENAME.' Forums'.PHP_EOL.
-		PHP_EOL.
-		'Board: %s'.PHP_EOL.
-		'Thread: %s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL. # Multiple msgs possible
-		PHP_EOL.
-		PHP_EOL.
-		'To view the thread please visit this page:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'To unsubscribe from this thread follow the link below:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'To unsubscribe from the whole board, you can follow this link:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' Team'.PHP_EOL,
+		'Dear %s' . PHP_EOL .
+		PHP_EOL .
+		'There are %s new Post(s) in the ' . GWF_SITENAME . ' Forums' . PHP_EOL .
+		PHP_EOL .
+		'Board: %s' . PHP_EOL .
+		'Thread: %s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL . # Multiple msgs possible
+		PHP_EOL .
+		PHP_EOL .
+		'To view the thread please visit this page:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'To unsubscribe from this thread follow the link below:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'To unsubscribe from the whole board, you can follow this link:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' Team' . PHP_EOL,
 
 	'submail_body_part' =>  # that`s the %s above
-		'From: %s'.PHP_EOL.
-		'Title: %s'.PHP_EOL.
-		'Message:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
+		'From: %s' . PHP_EOL .
+		'Title: %s' . PHP_EOL .
+		'Message:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
 		PHP_EOL,
 
 	# v2.01 (last seen)
@@ -297,8 +297,8 @@ $lang = array(
 	'lang_board_descr' => 'For %s language',
 	'lang_root_title' => 'Foreign language',
 	'lang_root_descr' => 'Non english boards',
-	'md_board' => GWF_SITENAME.' Forums. %s',
-	'mt_board' => GWF_SITENAME.', Forum, Guest Posts, Alternate, Forum, Software',
+	'md_board' => GWF_SITENAME . ' Forums. %s',
+	'mt_board' => GWF_SITENAME . ', Forum, Guest Posts, Alternate, Forum, Software',
 
 	# v2.10 subscribers
 	'subscribers' => '%s have subscribed to this thread and receive emails on new posts.',

@@ -44,7 +44,7 @@ final class GWF_VersionFiles extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'vs_files'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'vs_files'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -145,8 +145,8 @@ final class GWF_VersionFiles extends GDO
 	public static function hash($string)
 	{
 		return
-			substr(GWF_Password::md5($string), 0, 16).
-			substr(GWF_Password::hashSHA1($string), 0, 16).
+			substr(GWF_Password::md5($string), 0, 16) .
+			substr(GWF_Password::hashSHA1($string), 0, 16) .
 			substr(GWF_Password::hashCRC32($string), 0, 8);
 	}
 
@@ -170,7 +170,7 @@ final class GWF_VersionFiles extends GDO
 
 		foreach (VersionServer_Zipper::$protected_files as $fullpath)
 		{
-			self::populateFile(GWF_WWW_PATH.'protected', $fullpath);
+			self::populateFile(GWF_WWW_PATH . 'protected', $fullpath);
 		}
 
 // 		foreach (VersionServer_Zipper::$protected_dirs as $fullpath)
@@ -180,7 +180,7 @@ final class GWF_VersionFiles extends GDO
 
 		foreach (VersionServer_Zipper::$rootfiles as $fullpath)
 		{
-			self::populateFile(GWF_PATH, GWF_PATH.$fullpath);
+			self::populateFile(GWF_PATH, GWF_PATH . $fullpath);
 		}
 
 //		foreach (self::$whitelist as $data)
@@ -209,7 +209,7 @@ final class GWF_VersionFiles extends GDO
 				continue;
 			}
 
-			$fullpath = $path.'/'.$entry;
+			$fullpath = $path . '/' . $entry;
 			if (is_dir($fullpath)) {
 				self::populateRec($basedir, $fullpath);
 			} else {

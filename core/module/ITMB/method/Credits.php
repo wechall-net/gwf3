@@ -9,7 +9,7 @@ final class ITMB_Credits extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^itmb/credits/?$ index.php?mo=ITMB&me=Credits'.PHP_EOL;
+		return 'RewriteRule ^itmb/credits/?$ index.php?mo=ITMB&me=Credits' . PHP_EOL;
 	}
 
 	public function execute()

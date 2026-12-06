@@ -7,13 +7,13 @@ if (!$tVars['jquery']) {
 ?>
 
 <?php
-echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">'.PHP_EOL;
+echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">' . PHP_EOL;
 if ($tVars['jquery']) {
 	$onclick = "wcjsHideJQuery('#wcrl_slide'); return false;";
 	echo GWF_Button::delete('#', $tLang->lang('btn_close'), '', $onclick);
 }
 //echo WC_HTML::button($tLang->lang('btn_ranking'), $site->hrefRanking(true));
-echo '</div></div>'.PHP_EOL;
+echo '</div></div>' . PHP_EOL;
 ?>
 
 <?php
@@ -33,7 +33,7 @@ if ($user !== false) {
 <table>
 	<thead>
 		<tr>
-			<th colspan="2" id="wc_site_detail_head"><?php echo $site->displayLogo(32, $tLang->lang('hover_logo', array($site->displayName()))).$site->displayLink(true, true); ?></th>
+			<th colspan="2" id="wc_site_detail_head"><?php echo $site->displayLogo(32, $tLang->lang('hover_logo', array($site->displayName()))) . $site->displayLink(true, true); ?></th>
 		</tr>
 	</thead>
 	<?php
@@ -41,10 +41,10 @@ if ($user !== false) {
 		echo WC_HTML::tableRowForm($tLang->lang('ft_edit_site', array($site->displayName())), $site->getEditButton($tVars['module'], GWF_Session::getUser()));
 	}
 	echo WC_HTML::tableRowForm($tLang->lang('th_site_country_detail'), $site->displayCountry());
-	$href = GWF_WEB_ROOT.'all_sites/'.$site->getLangISO();
+	$href = GWF_WEB_ROOT . 'all_sites/' . $site->getLangISO();
 	echo WC_HTML::tableRowForm($tLang->lang('th_site_language'), GWF_HTML::anchor($href, $site->displayLanguage()));
 	echo WC_HTML::tableRowForm($tLang->lang('th_site_tags'), $site->displayTags(true));
-	$warboxes = $tVars['boxcount'] > 0 ? $tVars['boxcount'].GWF_Button::forward($site->hrefWarboxes(), 'Show Wargames') : '0';
+	$warboxes = $tVars['boxcount'] > 0 ? $tVars['boxcount'] . GWF_Button::forward($site->hrefWarboxes(), 'Show Wargames') : '0';
 	if ($is_ranked)
 	{
 		echo WC_HTML::tableRowForm($tLang->lang('th_site_admins'), $site->displaySiteAdmins());
@@ -67,9 +67,9 @@ if ($user !== false) {
 
 	# Diff Votes
 	$vdif = $site->getVotesDif();
-	echo GWF_Table::rowStart().
-		'<th>'.$tLang->lang('th_site_dif').'</th>'.PHP_EOL.
-		'<td><span id="gwf_vsba_'.$vdif->getID().'">'.$vdif->displayPercent().'</span></td>'.PHP_EOL.
+	echo GWF_Table::rowStart() .
+		'<th>' . $tLang->lang('th_site_dif') . '</th>' . PHP_EOL .
+		'<td><span id="gwf_vsba_' . $vdif->getID() . '">' . $vdif->displayPercent() . '</span></td>' . PHP_EOL .
 		GWF_Table::rowEnd();
 
 	if ($tVars['can_vote'])
@@ -79,9 +79,9 @@ if ($user !== false) {
 
 	# Fun Votes
 	$vfun = $site->getVotesFun();
-	echo GWF_Table::rowStart().
-		'<th>'.$tLang->lang('th_site_fun').'</th>'.PHP_EOL.
-		'<td><span id="gwf_vsba_'.$vfun->getID().'">'.$vfun->displayPercent().'</span></td>'.PHP_EOL.
+	echo GWF_Table::rowStart() .
+		'<th>' . $tLang->lang('th_site_fun') . '</th>' . PHP_EOL .
+		'<td><span id="gwf_vsba_' . $vfun->getID() . '">' . $vfun->displayPercent() . '</span></td>' . PHP_EOL .
 		GWF_Table::rowEnd();
 
 	if ($tVars['can_vote'])
@@ -124,7 +124,7 @@ if ($count > 0)
 	$i = 0;
 	foreach ($tVars['latest_players'] as $username)
 	{
-		echo sprintf('<td class="gwf_td_%d">%s</td>', $i%2, GWF_HTML::anchor(GWF_WEB_ROOT.'profile/'.urlencode($username), $username));
+		echo sprintf('<td class="gwf_td_%d">%s</td>', $i%2, GWF_HTML::anchor(GWF_WEB_ROOT . 'profile/' . urlencode($username), $username));
 		if (($i % $cols) === ($cols-1)) {
 			echo '</tr><tr>';
 		}

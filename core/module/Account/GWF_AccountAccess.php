@@ -9,7 +9,7 @@ final class GWF_AccountAccess extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'acc_acc'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'acc_acc'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -65,7 +65,7 @@ final class GWF_AccountAccess extends GDO
 
 	private static function hash_check($field, $hash, $quote='"')
 	{
-		return $hash === null ? $field.' IS NULL' : $field.'='.$quote.GDO::escape($hash).$quote;
+		return $hash === null ? $field . ' IS NULL' : $field . '=' . $quote . GDO::escape($hash) . $quote;
 	}
 
 	private static function hash($value)
@@ -82,7 +82,7 @@ final class GWF_AccountAccess extends GDO
 		$ua = self::uahash();
 		if ($user->isOptionEnabled(GWF_User::ALERT_UAS))
 		{
-			if (!$table->selectVar('1', "accacc_uid={$user->getID()} AND ".self::hash_check('accacc_ua',$ua)))
+			if (!$table->selectVar('1', "accacc_uid={$user->getID()} AND " . self::hash_check('accacc_ua',$ua)))
 			{
 				$alert = true;
 			}
@@ -92,7 +92,7 @@ final class GWF_AccountAccess extends GDO
 		$ip = GWF_IP6::getIP(GWF_IP_EXACT);
 		if ($user->isOptionEnabled(GWF_User::ALERT_IPS))
 		{
-			if (!$table->selectVar('1', "accacc_uid={$user->getID()} AND accacc_ip='".$table->escape($ip)."'"))
+			if (!$table->selectVar('1', "accacc_uid={$user->getID()} AND accacc_ip='" . $table->escape($ip) . "'"))
 			{
 				$alert = true;
 			}
@@ -102,7 +102,7 @@ final class GWF_AccountAccess extends GDO
 		if ($user->isOptionEnabled(GWF_User::ALERT_ISPS))
 		{
 			$isp = self::isphash();
-			if (!$table->selectVar('1', "accacc_uid={$user->getID()} AND ".self::hash_check('accacc_isp',$isp)))
+			if (!$table->selectVar('1', "accacc_uid={$user->getID()} AND " . self::hash_check('accacc_isp',$isp)))
 			{
 				$alert = true;
 			}

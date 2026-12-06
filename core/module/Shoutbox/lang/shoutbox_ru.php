@@ -1,13 +1,13 @@
 <?php
 $lang = array(
 	# Box
-	'box_title' => 'Мини-чат '.GWF_SITENAME,
+	'box_title' => 'Мини-чат ' . GWF_SITENAME,
 
 	# History
-	'pt_history' => 'История мини-чата '.GWF_SITENAME.' (Страница %s из %s)',
-	'pi_history' => 'Мини-чат сайта '.GWF_SITENAME,
-	'mt_history' => GWF_SITENAME.', Мини-чат, История',
-	'md_history' => 'Мини-чат на '.GWF_SITENAME.' предназначен для коротких сообщений, не требующих отдельной темы на форуме.',
+	'pt_history' => 'История мини-чата ' . GWF_SITENAME . ' (Страница %s из %s)',
+	'pi_history' => 'Мини-чат сайта ' . GWF_SITENAME,
+	'mt_history' => GWF_SITENAME . ', Мини-чат, История',
+	'md_history' => 'Мини-чат на ' . GWF_SITENAME . ' предназначен для коротких сообщений, не требующих отдельной темы на форуме.',
 
 	# Errors
 	'err_flood_time' => 'Пожалуйста, подождите %s перед тем как отправить новое сообщение.',
@@ -38,18 +38,18 @@ $lang = array(
 
 	# v1.01 (EMail moderation)
 	'cfg_sb_email_moderation' => 'Модерация по email',
-	'emod_subj' => GWF_SITENAME.': Новое сообщение в мини-чате',
+	'emod_subj' => GWF_SITENAME . ': Новое сообщение в мини-чате',
 	'emod_body' =>
-		'Здравствуйте, команда,'.PHP_EOL.
-		PHP_EOL.
-		'В мини-чате появилось новое сообщение.'.PHP_EOL.
-		PHP_EOL.
-		'От: %s'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Удалить сообщение можно по ссылке: %s'.PHP_EOL.
-		PHP_EOL.
-		'С уважением,'.PHP_EOL.
+		'Здравствуйте, команда,' . PHP_EOL .
+		PHP_EOL .
+		'В мини-чате появилось новое сообщение.' . PHP_EOL .
+		PHP_EOL .
+		'От: %s' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Удалить сообщение можно по ссылке: %s' . PHP_EOL .
+		PHP_EOL .
+		'С уважением,' . PHP_EOL .
 		'Скрипт GWF3',
 
 	# monnino fixes

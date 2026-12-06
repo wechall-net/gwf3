@@ -8,7 +8,7 @@ final class PasswordForgot_Form extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^recovery$ index.php?mo=PasswordForgot&me=Form'.PHP_EOL;
+		return 'RewriteRule ^recovery$ index.php?mo=PasswordForgot&me=Form' . PHP_EOL;
 //		$rewrites = array('recovery', 'passwort_vergessen', 'Dimenticati_il_Password');
 //		return $this->getHTAccessMethods($rewrites);
 	}
@@ -56,7 +56,7 @@ final class PasswordForgot_Form extends GWF_Method
 		$form = $this->getForm();
 
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->form();
+			return $errors . $this->form();
 		}
 
 		$email = Common::getPost('email', '');
@@ -66,12 +66,12 @@ final class PasswordForgot_Form extends GWF_Method
 
 		# nothing found
 		if ($user1 === false && $user2 === false) {
-			return $this->module->error('err_not_found').$this->form();
+			return $this->module->error('err_not_found') . $this->form();
 		}
 
 		# Two different users
 		if ($user1 !== false && $user2 !== false && ($user1->getID() !== $user2->getID())) {
-			return $this->module->error('err_not_same_user').$this->form();
+			return $this->module->error('err_not_same_user') . $this->form();
 		}
 
 		# pick the user and send him mail
@@ -103,14 +103,14 @@ final class PasswordForgot_Form extends GWF_Method
 		$mail->setSubject($this->module->lang('mail_subj'));
 		$mail->setBody($body);
 
-		return $mail->sendToUser($user) ? $this->module->message('msg_sent_mail', array('<em>'.GWF_HTML::display(GWF_HTML::lang('unknown')).'</em>')) : GWF_HTML::err('ERR_MAIL_SENT');
+		return $mail->sendToUser($user) ? $this->module->message('msg_sent_mail', array('<em>' . GWF_HTML::display(GWF_HTML::lang('unknown')) . '</em>')) : GWF_HTML::err('ERR_MAIL_SENT');
 	}
 
 	private function getRequestLink(GWF_User $user)
 	{
 		$userid = $user->getID();
 
-		require_once GWF_CORE_PATH.'module/Account/GWF_AccountChange.php';
+		require_once GWF_CORE_PATH . 'module/Account/GWF_AccountChange.php';
 
 		if (false === ($token = GWF_AccountChange::createToken($userid, 'pass'))) {
 			return 'ERR';

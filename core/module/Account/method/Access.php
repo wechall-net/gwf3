@@ -109,7 +109,7 @@ final class Account_Access extends GWF_Method
 		$country = GWF_Country::getByIDOrUnknown($data['user_countryid'])->display('country_name');
 		$lang1 = GWF_Language::getByIDOrUnknown($data['user_langid'])->display('lang_nativename');
 		$lang2 = GWF_Language::getByIDOrUnknown($data['user_langid2'])->display('lang_nativename');
-		$gender = GWF_HTML::lang('gender_'.$data['user_gender']);
+		$gender = GWF_HTML::lang('gender_' . $data['user_gender']);
 
 		$birthdate = $data['user_birthdate'] > 0 ? GWF_Time::displayDate($data['user_birthdate'], true, 1) : GWF_HTML::lang('unknown');
 		$link = self::getChangeLink($user->getID(), $token);

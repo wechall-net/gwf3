@@ -27,7 +27,7 @@ if (false !== Common::getGet('login')) {
 
 if (false !== Common::getGet('highlight')) {
 	$msg = file_get_contents('challenge/addslashes/addslashes.include');
-	$msg = '[code=php title=addslashes.include]'.$msg.'[/code]';
+	$msg = '[code=php title=addslashes.include]' . $msg . '[/code]';
 	echo GWF_Box::box(GWF_Message::display($msg));
 }
 

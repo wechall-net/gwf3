@@ -33,9 +33,9 @@ function gdo_db()
  */
 function gdo_db_instance($host, $user, $pass, $database, $type='mysqli', $charset='utf8')
 {
-	$classname = 'GDO_DB_'.$type;
-	require_once GWF_CORE_PATH.'inc/GDO/db/GDO_Database.php';
-	require_once GWF_CORE_PATH.'inc/GDO/db/'.$classname.'.php';
+	$classname = 'GDO_DB_' . $type;
+	require_once GWF_CORE_PATH . 'inc/GDO/db/GDO_Database.php';
+	require_once GWF_CORE_PATH . 'inc/GDO/db/' . $classname . '.php';
 
 	$db = new $classname();
 
@@ -175,7 +175,7 @@ abstract class GDO
 	################
 	public function getID() { return $this->getVar($this->getAutoColName()); }
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { die('Please override GDO::getTableName() for '.$this->getClassName().PHP_EOL); }
+	public function getTableName() { die('Please override GDO::getTableName() for ' . $this->getClassName() . PHP_EOL); }
 	public function getOptionsName() { return 'options'; }
 	public function getColumnDefines() { return array(); }
 
@@ -474,7 +474,7 @@ abstract class GDO
 		$groupby = $this->getGroupBy($groupby);
 		$orderby = $this->getOrderBy($orderby);
 		$limit = self::getLimit($limit, $from);
-		$query = "SELECT {$columns} FROM `{$table}` t ".$join.$where.$groupby.$orderby.$limit;
+		$query = "SELECT {$columns} FROM `{$table}` t " . $join . $where . $groupby . $orderby . $limit;
 // 		echo "$query<br/>\n";
 // 		GWF_Website::addDefaultOutput("$query<br/>\n");
 		return self::$CURRENT_DB->queryRead($query);
@@ -629,7 +629,7 @@ abstract class GDO
 			{
 				if (is_array($join))
 				{
-					$back .= $this->getJoin('join_'.$i, $join, $type);
+					$back .= $this->getJoin('join_' . $i, $join, $type);
 				}
 			}
 		}
@@ -663,7 +663,7 @@ abstract class GDO
 			while ($i < $len)
 			{
 //				$cond .= sprintf(' AND `%s`.`%s`=`%s`.`%s`', $this->getTableName(), );
-				$cond .= ' AND '.$valid[$i++].'='.$valid[$i++];
+				$cond .= ' AND ' . $valid[$i++] . '=' . $valid[$i++];
 //				$cond .= ' AND '.$valid[$i++].'='.$c.'.'.$valid[$i++];
 			}
 			$cond = substr($cond, 5);
@@ -723,17 +723,17 @@ abstract class GDO
 
 	private function getWhere($where)
 	{
-		return $where === '' ? '' : ' WHERE '.$where;
+		return $where === '' ? '' : ' WHERE ' . $where;
 	}
 
 	private function getOrderBy($orderby)
 	{
-		return $orderby === '' ? '' : ' ORDER BY '.$orderby;
+		return $orderby === '' ? '' : ' ORDER BY ' . $orderby;
 	}
 
 	private function getGroupBy($groupby)
 	{
-		return $groupby === '' ? '' : ' GROUP BY '.$groupby;
+		return $groupby === '' ? '' : ' GROUP BY ' . $groupby;
 	}
 
 	/**
@@ -795,8 +795,8 @@ abstract class GDO
 		$keys = $vals = '';
 		foreach ($data as $k => $v)
 		{
-			$keys .= ',`'.$k.'`';
-			$vals .= $v === NULL ? ',NULL' : ',\''.$db->escape($v).'\'';
+			$keys .= ',`' . $k . '`';
+			$vals .= $v === NULL ? ',NULL' : ',\'' . $db->escape($v) . '\'';
 		}
 		$type = $replace ? 'REPLACE' : 'INSERT';
 		$query = sprintf("%s INTO `{$tablename}` (%s) VALUES (%s)", $type, substr($keys,1), substr($vals,1));
@@ -834,7 +834,7 @@ abstract class GDO
 		$groupby = $this->getGroupBy($groupby);
 		$orderby = $this->getOrderBy($orderby);
 		$limit = self::getLimit($limit, $from);
-		$query = "DELETE t.* FROM `{$tablename}` t".$join.$where.$groupby.$orderby.$limit;
+		$query = "DELETE t.* FROM `{$tablename}` t" . $join . $where . $groupby . $orderby . $limit;
 		return $db->queryWrite($query);
 	}
 
@@ -879,7 +879,7 @@ abstract class GDO
 			if ($this->gdo_data[$k] !== $v)
 			{
 				$this->gdo_data[$k] = $v;
-				$v = $v === NULL ? 'NULL' : '\''.static::escape($v).'\'';
+				$v = $v === NULL ? 'NULL' : '\'' . static::escape($v) . '\'';
 				$set .= sprintf(",`%s`=%s", $k, $v);
 			}
 		}
@@ -908,7 +908,7 @@ abstract class GDO
 			$limit = static::getLimit($limit, $from);
 			$where = $this->getWhere($where);
 			$groupby = $this->getGroupBy($groupby);
-			$query = "UPDATE `{$tablename}`{$joins} SET ".$set.$where.$groupby.$limit;
+			$query = "UPDATE `{$tablename}`{$joins} SET " . $set . $where . $groupby . $limit;
 			return self::$CURRENT_DB->queryWrite($query);
 		}
 		return true;
@@ -926,7 +926,7 @@ abstract class GDO
 	 */
 	public function countRows($where='', $joins=NULL, $groupby='')
 	{
-		$field = $groupby === '' ? '1' : 'DISTINCT(`'.self::escapeIdentifier($groupby).'`)';
+		$field = $groupby === '' ? '1' : 'DISTINCT(`' . self::escapeIdentifier($groupby) . '`)';
 		if (false === ($result = $this->selectFirst("COUNT($field)", $where, '', $joins, self::ARRAY_N)))
 		{
 			return false;
@@ -1114,10 +1114,10 @@ abstract class GDO
 				continue;
 			}
 //			echo "$c is ".$this->gdo_data[$c].'<br/>'.PHP_EOL;
-			$hash .= '::'.$c.'::'.$this->gdo_data[$c];
+			$hash .= '::' . $c . '::' . $this->gdo_data[$c];
 		}
 //		var_dump($hash);
-		return substr(md5($hash.GWF_SECRET_SALT), 0, 12);
+		return substr(md5($hash . GWF_SECRET_SALT), 0, 12);
 	}
 
 	public function lock($string)

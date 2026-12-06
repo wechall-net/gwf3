@@ -2,7 +2,7 @@
 final class WC_Warflags extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_warflags'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_warflags'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -48,7 +48,7 @@ final class WC_Warflags extends GDO
 
 	public static function getLastAttemptTime(GWF_User $user)
 	{
-		return self::table(__CLASS__)->selectVar('MAX(wf_last_attempt)', 'wf_uid='.$user->getID());
+		return self::table(__CLASS__)->selectVar('MAX(wf_last_attempt)', 'wf_uid=' . $user->getID());
 	}
 
 	public static function insertFailure(WC_Warflag $flag, GWF_User $user)

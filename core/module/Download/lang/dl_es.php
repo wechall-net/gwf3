@@ -2,8 +2,8 @@
 $lang = array(
 	# Page Titles
 	'pt_list' => 'Sección de descarga',
-	'mt_list' => 'Sección de descarga, descargas, descargas exclusivas, '.GWF_SITENAME,
-	'md_list' => 'Descargas exclusivas en '.GWF_SITENAME.'.',
+	'mt_list' => 'Sección de descarga, descargas, descargas exclusivas, ' . GWF_SITENAME,
+	'md_list' => 'Descargas exclusivas en ' . GWF_SITENAME . '.',
 
 	# Page Info
 	'pi_add' => 'Para mejor experiencia del usuario cargue su archivo primero, será almacenado en su sesión. Luego modifique las opciones.<br/>El tamaño máximo de archivo es %s.',
@@ -70,7 +70,7 @@ $lang = array(
 	# Order
 	'order_title' => 'Descarga token para %s (Token: %s)',
 	'order_descr' => 'Token de descarga comprado para %s. Válido para %s. Token: %s',
-	'msg_purchased' => 'Su pago ha sido recibido y el token de descarga ha sido insertado.<br/>Su token es \'%s\' y es válida para %s.<br/><b>Escribe el token abajo si no tienes una cuenta en '.GWF_SITENAME.'!</b><br/>Sino, simplemente <a href="%s">siga este enlace</a>.',
+	'msg_purchased' => 'Su pago ha sido recibido y el token de descarga ha sido insertado.<br/>Su token es \'%s\' y es válida para %s.<br/><b>Escribe el token abajo si no tienes una cuenta en ' . GWF_SITENAME . '!</b><br/>Sino, simplemente <a href="%s">siga este enlace</a>.',
 
 	# v2.01 (+col)
 	'th_purchases' => 'Compras',
@@ -85,7 +85,7 @@ $lang = array(
 	'tt_dl_guest_down' => 'Los invitados pueden descargar este archivo',
 	'ft_reup' => 'Re-subir el archivo',
 	'order_descr2' => 'Token de descargas compradas para %s. Token: %s.',
-	'msg_purchased2' => 'Su pago ha sido recibido y el token de descarga ha sido insertado.<br/>Su token es \'%s\'.<br/><b>Escribe el token abajo si no tienes una cuenta en '.GWF_SITENAME.'!</b><br/>Sino, simplemente <a href="%s">siga este enlace</a>.',
+	'msg_purchased2' => 'Su pago ha sido recibido y el token de descarga ha sido insertado.<br/>Su token es \'%s\'.<br/><b>Escribe el token abajo si no tienes una cuenta en ' . GWF_SITENAME . '!</b><br/>Sino, simplemente <a href="%s">siga este enlace</a>.',
 	'err_group' => 'Usted necesita estar en el grupo de usuarios %s para descargar este archivo.',
 	'err_level' => 'Necesitas un nivel de usuario %s para descargar este archivo.',
 	'err_guest' => 'Los invitados no podrán descargar este archivo.',
@@ -102,29 +102,29 @@ $lang = array(
 	'msg_enabled' => 'The download has been enabled.',
 	'msg_uploaded_mod' => 'Your file has been uploaded successfully, but has to be reviewed before it is released.',
 
-	'mod_mail_subj' => GWF_SITENAME.': Upload Moderation',
+	'mod_mail_subj' => GWF_SITENAME . ': Upload Moderation',
 	'mod_mail_body' =>
-		'Dear %s'.PHP_EOL.
-		PHP_EOL.
-		'There has been a new file uploaded to '.GWF_SITENAME.' which requires moderation.'.PHP_EOL.
-		PHP_EOL.
-		'From: %s'.PHP_EOL.
-		'File: %s (%s)'.PHP_EOL.
-		'Mime: %s'.PHP_EOL.
-		'Size: %s'.PHP_EOL.
-		'Desc: %s'.PHP_EOL.
-		PHP_EOL.
-		'You can download the file here:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'You can allow the download here:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'You can delete the download here:'.PHP_EOL.
-		'%10$s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' script!',
+		'Dear %s' . PHP_EOL .
+		PHP_EOL .
+		'There has been a new file uploaded to ' . GWF_SITENAME . ' which requires moderation.' . PHP_EOL .
+		PHP_EOL .
+		'From: %s' . PHP_EOL .
+		'File: %s (%s)' . PHP_EOL .
+		'Mime: %s' . PHP_EOL .
+		'Size: %s' . PHP_EOL .
+		'Desc: %s' . PHP_EOL .
+		PHP_EOL .
+		'You can download the file here:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'You can allow the download here:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'You can delete the download here:' . PHP_EOL .
+		'%10$s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' script!',
 );
 ?>

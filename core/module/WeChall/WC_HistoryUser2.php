@@ -13,7 +13,7 @@ final class WC_HistoryUser2 extends GDO implements GWF_RSSItem
 	### RSS ###
 	###########
 	public function getRSSTitle() { return WC_HTML::lang('siterssi_title', array($this->getSite()->displayName())); }
-	public function getRSSDescription() { return $this->getUser()->getVar('user_name').' '.$this->displayComment(); }
+	public function getRSSDescription() { return $this->getUser()->getVar('user_name') . ' ' . $this->displayComment(); }
 	public function getRSSLink() { return null; }
 // 	public function getRSSLink() { return GWF_WEB_ROOT.'site/history/'.$this->getSite()->displayName(); }
 // 	public function getRSSGUID() { return null; } #$this->getRSSLink(); }
@@ -24,7 +24,7 @@ final class WC_HistoryUser2 extends GDO implements GWF_RSSItem
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_user_history2'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_user_history2'; }
 	public function getOptionsName() { return 'userhist_options'; }
 	public function getColumnDefines()
 	{
@@ -59,7 +59,7 @@ final class WC_HistoryUser2 extends GDO implements GWF_RSSItem
 	public function getSite() { return $this->getVar('userhist_sid'); }
 	public function displayDate() { return GWF_Time::displayTimestamp($this->getVar('userhist_date')); }
 	public function displayPercent() { return sprintf('%.02f%%', $this->getVar('userhist_percent')/100); }
-	public function displayComment() { return WC_HTML::lang('userhist_'.$this->getVar('userhist_type'), array($this->getSite()->displayName(), $this->getVar('userhist_gain_score'), sprintf('%.02f', $this->getVar('userhist_percent')/100), sprintf('%.02f', $this->getVar('userhist_gain_perc')/100) )); }
+	public function displayComment() { return WC_HTML::lang('userhist_' . $this->getVar('userhist_type'), array($this->getSite()->displayName(), $this->getVar('userhist_gain_score'), sprintf('%.02f', $this->getVar('userhist_percent')/100), sprintf('%.02f', $this->getVar('userhist_gain_perc')/100) )); }
 	public function displayUser() { return $this->getVar('userhist_uid')->displayProfileLink(); }
 	##############
 	### Static ###

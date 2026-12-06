@@ -23,7 +23,7 @@ $lang = array(
 	'err_can_order' => 'Non è autorizzato ad effettuare questo ordine.',
 	'err_paysite' => 'Questo Processore di Pagamento (Payment Processor) è sconosciuto.',
 	'err_order' => 'L\'ordine non è stato trovato.',
-	'err_token' => 'Il suo toekn per '.GWF_SITENAME.' è invalido.',
+	'err_token' => 'Il suo toekn per ' . GWF_SITENAME . ' è invalido.',
 	'err_xtoken' => 'Il suo token per %s è invalido.',
 	'err_crit' => 'Si è verificato un errore durante l\'esecuzione dell\'ordine.<br/>La preghiamo di contattare l\'amministratore del sito e comunicare il token del suo ordine: %s.',
 

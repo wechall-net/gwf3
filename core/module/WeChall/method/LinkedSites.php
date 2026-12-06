@@ -13,14 +13,14 @@ final class WeChall_LinkedSites extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^linked_sites$ index.php?mo=WeChall&me=LinkedSites'.PHP_EOL.
-			'RewriteRule ^link_site/(\d+)/[^/]+/to/(\d+)/as/([^/]+)/([^/]+)$ index.php?mo=WeChall&me=LinkedSites&site=$1&userid=$2&onsitename=$3&link=$4'.PHP_EOL;
+			'RewriteRule ^linked_sites$ index.php?mo=WeChall&me=LinkedSites' . PHP_EOL .
+			'RewriteRule ^link_site/(\d+)/[^/]+/to/(\d+)/as/([^/]+)/([^/]+)$ index.php?mo=WeChall&me=LinkedSites&site=$1&userid=$2&onsitename=$3&link=$4' . PHP_EOL;
 	}
 
 	public function execute()
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_Freeze.php';
-		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_Freeze.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_RegAt.php';
 
 		if (false !== ($token = Common::getGet('link')))
 		{
@@ -35,31 +35,31 @@ final class WeChall_LinkedSites extends GWF_Method
 		# Hide and Show
 		if (false !== ($array = Common::getPost('showname')))
 		{
-			return $this->onHide($array, 0).$this->templateSites();
+			return $this->onHide($array, 0) . $this->templateSites();
 		}
 		if (false !== ($array = Common::getPost('hidename')))
 		{
-			return $this->onHide($array, 1).$this->templateSites();
+			return $this->onHide($array, 1) . $this->templateSites();
 		}
 
 		# Link and UnLink
 		if (false !== (Common::getPost('link')))
 		{
-			return $this->onLinkSite().$this->templateSites();
+			return $this->onLinkSite() . $this->templateSites();
 		}
 		if (false !== ($array = Common::getPost('unlink')))
 		{
-			return $this->onUnLinkSite($array).$this->templateSites();
+			return $this->onUnLinkSite($array) . $this->templateSites();
 		}
 
 		# Update
 		if (false !== ($array = Common::getPost('update')))
 		{
-			return $this->onUpdate($array).$this->templateSites();
+			return $this->onUpdate($array) . $this->templateSites();
 		}
 		if (false !== (Common::getPost('update_all')))
 		{
-			return $this->onUpdateAll().$this->templateSites();
+			return $this->onUpdateAll() . $this->templateSites();
 		}
 		if (false !== ($siteid = Common::getGet('quick_update')))
 		{
@@ -87,18 +87,18 @@ final class WeChall_LinkedSites extends GWF_Method
 
 		$tVars = array(
 			'form_link' => $form_link === false ? '' : $form_link->templateX($this->module->lang('ft_link_site')),
-			'action' => GWF_WEB_ROOT.'linked_sites',
+			'action' => GWF_WEB_ROOT . 'linked_sites',
 			'linked' => $this->getLinkedSites(GWF_Session::getUserID(), $orderby),
 			'form_update_all' => $form_all->templateX(),
 			'can_link' => count($this->not_linked) > 0,
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=WeChall&me=LinkedSites&by=%BY%&dir=%DIR%',
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=WeChall&me=LinkedSites&by=%BY%&dir=%DIR%',
 		);
 		return $this->module->templatePHP('linked_sites.php', $tVars);
 	}
 
 	private function getLinkedSites($userid, $orderby)
 	{
-		return GDO::table('WC_RegAt')->selectAll('*', 'regat_uid='.$userid, $orderby, array('site'));
+		return GDO::table('WC_RegAt')->selectAll('*', 'regat_uid=' . $userid, $orderby, array('site'));
 	}
 
 	public function getFormLink()
@@ -311,13 +311,13 @@ final class WeChall_LinkedSites extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-		require_once GWF_CORE_PATH.'module/WeChall/WC_FirstLink.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_FirstLink.php';
 		if (false === WC_FirstLink::insertFirstLink($user, $site, $onsitename, $regat2->getOnsiteScore()))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-		return $error->display($this->module->lang('btn_linked_sites')).$this->module->message('msg_site_linked', array($site->displayName()));
+		return $error->display($this->module->lang('btn_linked_sites')) . $this->module->message('msg_site_linked', array($site->displayName()));
 	}
 
 	###################
@@ -347,7 +347,7 @@ final class WeChall_LinkedSites extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-		return $this->module->message('msg_hide_sitename_'.$status, array($site->displayName()));
+		return $this->module->message('msg_hide_sitename_' . $status, array($site->displayName()));
 	}
 
 	##############
@@ -401,7 +401,7 @@ final class WeChall_LinkedSites extends GWF_Method
 		$user = GWF_User::getByID($userid);
 		$new_totalscore = $user->getVar('user_level');
 
-		require_once GWF_CORE_PATH.'module/WeChall/WC_HistoryUser2.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_HistoryUser2.php';
 		WC_HistoryUser2::insertEntry($user, $site, 'unlink', 0, $regat->getOnsiteScore(), $new_totalscore-$old_totalscore);
 
 		return $this->module->message('msg_site_unlinked', array($site->displayName()));
@@ -440,7 +440,7 @@ final class WeChall_LinkedSites extends GWF_Method
 
 		$result = $site->onUpdateUser($user);
 
-		return $back.$result->display('WeChall');
+		return $back . $result->display('WeChall');
 	}
 
 	private function onUpdateAll()

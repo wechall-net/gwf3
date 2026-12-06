@@ -22,7 +22,7 @@ echo GWF_Box::box($chall->lang('info', array('index.php?show=source', 'index.php
 # Show highlighted src
 if (isset($_GET['highlight']))
 {
-	$source = '[PHP title=regex2/index.php]'.file_get_contents('challenge/training/regex2/index.php').'[/PHP]';
+	$source = '[PHP title=regex2/index.php]' . file_get_contents('challenge/training/regex2/index.php') . '[/PHP]';
 	echo GWF_Box::box(GWF_Message::display($source, true, false));
 }
 

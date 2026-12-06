@@ -6,8 +6,8 @@ $lang = array(
 	'sel_folder' => 'Wybierz folder',
 
 	# Info
-	'pt_guest' => GWF_SITENAME.' PW Gościa',
-	'pi_guest' => 'Na '.GWF_SITENAME.' istnieje możliwość wysłania prywatnej wiadomości będąc niezalogowanym, jednak nie otrzymasz wiadomości zwrotnej. Taki wariant wysyłania wiadomości pozwala na szybkie zgłaszanie błędów..',
+	'pt_guest' => GWF_SITENAME . ' PW Gościa',
+	'pi_guest' => 'Na ' . GWF_SITENAME . ' istnieje możliwość wysłania prywatnej wiadomości będąc niezalogowanym, jednak nie otrzymasz wiadomości zwrotnej. Taki wariant wysyłania wiadomości pozwala na szybkie zgłaszanie błędów..',
 	'pi_trashcan' => 'To jest Twój PW-Kosz, nie musisz trwale usuwać wiadomości, ale możesz przechowywać je tutaj.',
 
 	# Buttons
@@ -101,39 +101,39 @@ $lang = array(
 //	'th_pm_options' => 'Opcje',
 
 	# Welcome PM
-	'wpm_title' => 'Witamy na '.GWF_SITENAME,
+	'wpm_title' => 'Witamy na ' . GWF_SITENAME,
 	'wpm_message' =>
-		'Drogi %s'.PHP_EOL.
-		PHP_EOL.
-		'Witamy na '.GWF_SITENAME.''.PHP_EOL.
-		PHP_EOL.
-		'Mamy nadzieję, że polubisz tą stronę i znajdziesz tu masę rozrywki.'.PHP_EOL,
+		'Drogi %s' . PHP_EOL .
+		PHP_EOL .
+		'Witamy na ' . GWF_SITENAME . '' . PHP_EOL .
+		PHP_EOL .
+		'Mamy nadzieję, że polubisz tą stronę i znajdziesz tu masę rozrywki.' . PHP_EOL,
 
 	# New PM Email
-	'mail_subj' => GWF_SITENAME.': Nowe PW od %s',
+	'mail_subj' => GWF_SITENAME . ': Nowe PW od %s',
 	'mail_body' =>
-		'Cześć %s'.PHP_EOL.
-		PHP_EOL.
-		'Pojawiła się nowa prywatna wiadomość na '.GWF_SITENAME.'.'.PHP_EOL.
-		PHP_EOL.
-		'Od: %s'.PHP_EOL.
-		'Tytuł: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'--------------------------------------------------------------------------'.
-		PHP_EOL.
-		PHP_EOL.
-		'Możesz szybko:'.PHP_EOL.
-		'Skatalogować Wiadomość:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Usuń wiadomość:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Pozdrawiam,'.PHP_EOL.
-		'Wiadomość została wysłana automatycznie przez robota '.GWF_SITENAME.PHP_EOL,
+		'Cześć %s' . PHP_EOL .
+		PHP_EOL .
+		'Pojawiła się nowa prywatna wiadomość na ' . GWF_SITENAME . '.' . PHP_EOL .
+		PHP_EOL .
+		'Od: %s' . PHP_EOL .
+		'Tytuł: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'--------------------------------------------------------------------------' .
+		PHP_EOL .
+		PHP_EOL .
+		'Możesz szybko:' . PHP_EOL .
+		'Skatalogować Wiadomość:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Usuń wiadomość:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Pozdrawiam,' . PHP_EOL .
+		'Wiadomość została wysłana automatycznie przez robota ' . GWF_SITENAME . PHP_EOL,
 		//no sense to translate admin-config - PHmaster
 	# Admin Config
 	'cfg_pm_captcha' => 'Używać Captcha dla Gości?',

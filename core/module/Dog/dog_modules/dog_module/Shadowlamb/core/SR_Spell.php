@@ -7,7 +7,7 @@ abstract class SR_Spell
 	### Abstract ###
 	################
 	public function displayType() { return 'Magic Spell'; }
-	public function displayClass() { return 'Class '.$this->getSpellLevel(); }
+	public function displayClass() { return 'Class ' . $this->getSpellLevel(); }
 	public function getSpellLevel() { return 1; } # spells own level
 	public function getRange() { return -1; }
 	public function getRequirements() { return array(); }
@@ -41,7 +41,7 @@ abstract class SR_Spell
 	public static function includeSpell($filename, $fullpath)
 	{
 		$spellname = substr($filename, 0, -4);
-		$classname = 'Spell_'.$spellname;
+		$classname = 'Spell_' . $spellname;
 // 		Dog_Log::debug("SR_Spell::includeSpell($classname)");
 		require_once $fullpath;
 		self::$spells[$spellname] = new $classname($spellname);

@@ -5,9 +5,9 @@ final class WeChall_Donations extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-		'RewriteCond %{QUERY_STRING} thx=([^&]+)'.PHP_EOL.
-		'RewriteRule ^donations/?$ index.php?mo=WeChall&me=Donations&thx=$1'.PHP_EOL.
-		'RewriteRule ^donations/?$ index.php?mo=WeChall&me=Donations'.PHP_EOL;
+		'RewriteCond %{QUERY_STRING} thx=([^&]+)' . PHP_EOL .
+		'RewriteRule ^donations/?$ index.php?mo=WeChall&me=Donations&thx=$1' . PHP_EOL .
+		'RewriteRule ^donations/?$ index.php?mo=WeChall&me=Donations' . PHP_EOL;
 	}
 
 	public function execute()

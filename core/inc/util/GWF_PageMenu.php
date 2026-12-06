@@ -58,7 +58,7 @@ final class GWF_PageMenu
 		$page = abs((int)$page);
 		if ($nPages < 2) { return ''; }
 		$pages = array();
-		$pages[1] = " href=\"".self::replaceHref($href, 1)."\"";
+		$pages[1] = " href=\"" . self::replaceHref($href, 1) . "\"";
 		$start = $page - $npm;
 		if ($start > 2) {
 			$pages[2] = false;
@@ -67,7 +67,7 @@ final class GWF_PageMenu
 		}
 		for ($i = $start; $i < $page; $i++)
 		{
-			$pages[$i] = " href=\"".self::replaceHref($href, $i)."\"";
+			$pages[$i] = " href=\"" . self::replaceHref($href, $i) . "\"";
 		}
 
 		$end = $page + $npm;
@@ -77,13 +77,13 @@ final class GWF_PageMenu
 
 		for ($i = $page+1; $i <= $end; $i++)
 		{
-			$pages[$i] = " href=\"".self::replaceHref($href, $i)."\"";
+			$pages[$i] = " href=\"" . self::replaceHref($href, $i) . "\"";
 		}
 		if ($end+1 < $nPages) {
 			$pages[$nPages-1] = false;
 		}
 
-		$pages[$nPages] = " href=\"".self::replaceHref($href, $nPages)."\"";
+		$pages[$nPages] = " href=\"" . self::replaceHref($href, $nPages) . "\"";
 
 		if ($page !== false) {
 			$pages[$page] = '';
@@ -128,7 +128,7 @@ final class GWF_PageMenu
 			if ($l === $letter) {
 				$href2 = '';
 			} else {
-				$href2 = ' href="'.$href.'"';
+				$href2 = ' href="' . $href . '"';
 			}
 			$back[$l] = self::replaceLetterHREF($href2, $l);
 		}

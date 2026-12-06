@@ -5,7 +5,7 @@ final class GWF_ProfilePOIWhitelist extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'profile_poi_whitelist'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'profile_poi_whitelist'; }
 	public function getColumnDefines()
 	{
 		return array(

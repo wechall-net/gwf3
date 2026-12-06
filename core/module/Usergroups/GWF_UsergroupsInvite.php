@@ -9,7 +9,7 @@ final class GWF_UsergroupsInvite extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'ug_invite'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'ug_invite'; }
 	public function getColumnDefines()
 	{
 		return array(

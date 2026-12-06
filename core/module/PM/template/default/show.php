@@ -8,18 +8,18 @@ $s = $pm->getFromID() === $u->getID();
 if (isset($tVar['transid'])) {
 	$transid = $tVars['transid'];
 } else {
-	$transid = 'pm_trans_'.$pm->getVar('pm_id');
+	$transid = 'pm_trans_' . $pm->getVar('pm_id');
 }
 
 $box = '';
 foreach ($tVars['unread'] as $unread)
 {
-	$box .= '<div>'.GWF_HTML::anchor($unread->getDisplayHREF(), $unread->getVar('pm_title')).'</div>'.PHP_EOL;
+	$box .= '<div>' . GWF_HTML::anchor($unread->getDisplayHREF(), $unread->getVar('pm_title')) . '</div>' . PHP_EOL;
 }
 if ($box !== '') {
 	echo '<div class="fl">';
 	echo GWF_Box::box($box);
-	echo '</div>'.PHP_EOL;
+	echo '</div>' . PHP_EOL;
 }
 ?>
 
@@ -29,9 +29,9 @@ if ($box !== '') {
 		<div class="gwf_pm_date gwf_date"><?php echo $pm->displayDate(); ?></div>
 		<div class="gwf_pm_sender">
 		<?php if ($s) {
-			echo $tLang->lang('th_pm_to').'&nbsp;'.$pm->getReceiver()->displayProfileLink();
+			echo $tLang->lang('th_pm_to') . '&nbsp;' . $pm->getReceiver()->displayProfileLink();
 		 } else {
-			echo $tLang->lang('th_pm_from').'&nbsp;'.$pm->getSender()->displayProfileLink();
+			echo $tLang->lang('th_pm_from') . '&nbsp;' . $pm->getSender()->displayProfileLink();
 		 }
 		?>
 		</div>
@@ -63,12 +63,12 @@ if ($box !== '') {
 		}
 		$buttons .= GWF_Button::options($pm->getAutoFolderHREF(), $tLang->lang('btn_autofolder'));
 		if (!$pm->isGuestPM()) {
-			$buttons .= GWF_Button::reply($pm->getReplyHREF(), $tLang->lang('btn_reply')).PHP_EOL.GWF_Button::quote($pm->getQuoteHREF(), $tLang->lang('btn_quote'));
+			$buttons .= GWF_Button::reply($pm->getReplyHREF(), $tLang->lang('btn_reply')) . PHP_EOL . GWF_Button::quote($pm->getQuoteHREF(), $tLang->lang('btn_quote'));
 		}
 		$u2 = $pm->getOtherUser($u);
 		$buttons .= GWF_Button::ignore($pm->getIgnoreHREF($pm->getOtherUser($u)), $tLang->lang('btn_ignore', array( $u2->display('user_name'))));
 
-		$buttons .= GWF_Button::translate($pm->getTranslateHREF(), $tLang->lang('btn_translate'), '', 'gwfGoogleTrans(\''.$transid.'\'); return false;');
+		$buttons .= GWF_Button::translate($pm->getTranslateHREF(), $tLang->lang('btn_translate'), '', 'gwfGoogleTrans(\'' . $transid . '\'); return false;');
 
 		if (false !== ($nexts = $pm->getReplyToNext())) {
 			foreach ($nexts as $next) {

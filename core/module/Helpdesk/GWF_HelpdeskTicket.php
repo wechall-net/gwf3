@@ -14,7 +14,7 @@ final class GWF_HelpdeskTicket extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'helpdesk_ticket'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'helpdesk_ticket'; }
 	public function getOptionsName() { return 'hdt_options'; }
 	public function getColumnDefines()
 	{
@@ -88,17 +88,17 @@ final class GWF_HelpdeskTicket extends GDO
 		$helpdesk = GWF_Module::getModule('Helpdesk');
 		$titles = $helpdesk->langUser($user, 'titles');
 		if (!isset($titles[$t])) {
-			return 'MISSING: '.$t;
+			return 'MISSING: ' . $t;
 		}
 		return $titles[$t];
 	}
 
-	public function displayStatus() { return GWF_Module::getModule('Helpdesk')->lang('status_'.$this->getStatus()); }
+	public function displayStatus() { return GWF_Module::getModule('Helpdesk')->lang('status_' . $this->getStatus()); }
 
 	public function displayShowLink($text)
 	{
 		$id = $this->getID();
-		return GWF_HTML::anchor(GWF_WEB_ROOT.'index.php?mo=Helpdesk&me=Ticket&ticket='.$id, $text, 'Ticket #'.$id);
+		return GWF_HTML::anchor(GWF_WEB_ROOT . 'index.php?mo=Helpdesk&me=Ticket&ticket=' . $id, $text, 'Ticket #' . $id);
 	}
 }
 ?>

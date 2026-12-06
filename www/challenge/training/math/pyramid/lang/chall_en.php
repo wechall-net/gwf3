@@ -2,20 +2,20 @@
 $lang = array(
 	'title' => 'Math - Math Pyramid',
 	'info' =>
-		'This is the first release of a math challenge.<br/>'.
-		'You have to come up with the shortest solution (%1$s chars or less) for a geometric function.<br/>'.
-		'And the story goes like:<br/>'.
-		'<br/>'.
-		'Pharao %3$s wants a <b>square-based pyramid</b>, where all the eight edges are of the same length \'a\'.<br/>'.
-		'Please support him with a formula to calculate the volume for a given side length.<br/>'.
-		'Your co-workers already drew a sketch how the pyramid looks like from front-view:<br/>'.
-		'%2$s<br/>'.
-		'<br/>'.
-		'Example Formula: a^3/3*sqrt(a*a)<br/>'.
-		'Notation Hints: sqrt(), a^2, etc.<br/>'.
-		'<br/>'.
-		'Enjoy!<br/>'.
-		'<br/>'.
+		'This is the first release of a math challenge.<br/>' .
+		'You have to come up with the shortest solution (%1$s chars or less) for a geometric function.<br/>' .
+		'And the story goes like:<br/>' .
+		'<br/>' .
+		'Pharao %3$s wants a <b>square-based pyramid</b>, where all the eight edges are of the same length \'a\'.<br/>' .
+		'Please support him with a formula to calculate the volume for a given side length.<br/>' .
+		'Your co-workers already drew a sketch how the pyramid looks like from front-view:<br/>' .
+		'%2$s<br/>' .
+		'<br/>' .
+		'Example Formula: a^3/3*sqrt(a*a)<br/>' .
+		'Notation Hints: sqrt(), a^2, etc.<br/>' .
+		'<br/>' .
+		'Enjoy!<br/>' .
+		'<br/>' .
 		'Thanks go out to %3$s for the idea, %4$s for testing, %5$s for a copy of EvalMath and %6$s for writing the EvalMath class.',
 
 	'th_formula' => 'Your formula',

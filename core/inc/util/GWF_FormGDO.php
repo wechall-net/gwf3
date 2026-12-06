@@ -57,51 +57,51 @@ final class GWF_FormGDO
 	{
 		$gdo_d = (int)$d[0];
 
-		$ttk = 'tt_'.$c;
+		$ttk = 'tt_' . $c;
 		if ($ttk === ($tt = $module->lang($ttk))) { $tt = ''; }
 
 		# GDO Object
 		if (($gdo_d & GDO::OBJECT) === GDO::OBJECT)
 		{
-			return array(GWF_Form::SELECT, self::getObjectSelect($module, $gdo, $c, $d[2][0]), $module->lang('th_'.$c), $tt);
+			return array(GWF_Form::SELECT, self::getObjectSelect($module, $gdo, $c, $d[2][0]), $module->lang('th_' . $c), $tt);
 		}
 		# Numbers
 		if (($gdo_d & GDO::TINYINT) === GDO::TINYINT)
 		{
-			return array(GWF_Form::INT, $gdo->getVar($c, ''), $module->lang('th_'.$c), $tt, 4);
+			return array(GWF_Form::INT, $gdo->getVar($c, ''), $module->lang('th_' . $c), $tt, 4);
 		}
 		if (($gdo_d & GDO::MEDIUMINT) === GDO::MEDIUMINT)
 		{
-			return array(GWF_Form::INT, $gdo->getVar($c, ''), $module->lang('th_'.$c), $tt, 7);
+			return array(GWF_Form::INT, $gdo->getVar($c, ''), $module->lang('th_' . $c), $tt, 7);
 		}
 		if (($gdo_d & GDO::BIGINT) === GDO::BIGINT)
 		{
-			return array(GWF_Form::INT, $gdo->getVar($c, ''), $module->lang('th_'.$c), $tt, 16);
+			return array(GWF_Form::INT, $gdo->getVar($c, ''), $module->lang('th_' . $c), $tt, 16);
 		}
 		if (($gdo_d & GDO::INT) === GDO::INT)
 		{
-			return array(GWF_Form::INT, $gdo->getVar($c, ''), $module->lang('th_'.$c), $tt, 11);
+			return array(GWF_Form::INT, $gdo->getVar($c, ''), $module->lang('th_' . $c), $tt, 11);
 		}
 		if (($gdo_d & GDO::DECIMAL) === GDO::DECIMAL)
 		{
-			return array(GWF_Form::FLOAT, $gdo->getVar($c, ''), $module->lang('th_'.$c), $tt, 16);
+			return array(GWF_Form::FLOAT, $gdo->getVar($c, ''), $module->lang('th_' . $c), $tt, 16);
 		}
 		# Text
 		if (($gdo_d & GDO::CHAR) === GDO::CHAR)
 		{
-			return array(GWF_Form::STRING, $gdo->getVar($c, ''), $module->lang('th_'.$c), $tt, $d[2]);
+			return array(GWF_Form::STRING, $gdo->getVar($c, ''), $module->lang('th_' . $c), $tt, $d[2]);
 		}
 		if (($gdo_d & GDO::VARCHAR) === GDO::VARCHAR)
 		{
-			return array(GWF_Form::STRING, $gdo->getVar($c, ''), $module->lang('th_'.$c), $tt, $d[2]);
+			return array(GWF_Form::STRING, $gdo->getVar($c, ''), $module->lang('th_' . $c), $tt, $d[2]);
 		}
 		if (($gdo_d & GDO::MESSAGE) === GDO::MESSAGE)
 		{
-			return array(GWF_Form::MESSAGE, $gdo->getVar($c, ''), $module->lang('th_'.$c), $tt);
+			return array(GWF_Form::MESSAGE, $gdo->getVar($c, ''), $module->lang('th_' . $c), $tt);
 		}
 		if (($gdo_d & GDO::TEXT) === GDO::TEXT)
 		{
-			return array(GWF_Form::STRING, $gdo->getVar($c, ''), $module->lang('th_'.$c), $tt, 40);
+			return array(GWF_Form::STRING, $gdo->getVar($c, ''), $module->lang('th_' . $c), $tt, 40);
 		}
 		# Enum
 		if (($gdo_d & GDO::ENUM) === GDO::ENUM)
@@ -117,7 +117,7 @@ final class GWF_FormGDO
 
 	private static function getEnumDataFromGDO(GWF_Module $module, GDO $gdo, $c, $d, $tt)
 	{
-		return array(GWF_Form::SELECT, self::getEnumSelect($module, $gdo, $c), $module->lang('th_'.$c), $tt);
+		return array(GWF_Form::SELECT, self::getEnumSelect($module, $gdo, $c), $module->lang('th_' . $c), $tt);
 	}
 
 	private static function getEnumSelect(GWF_Module $module, GDO $gdo, $c)
@@ -126,7 +126,7 @@ final class GWF_FormGDO
 		$d = $gdo->getColumnDefines();
 		foreach ($d[$c][2] as $enum)
 		{
-			$data[] = array($enum, $module->lang($c.'_'.$enum));
+			$data[] = array($enum, $module->lang($c . '_' . $enum));
 		}
 		return GWF_Select::display($c, $data, $gdo->getVar($c));
 	}
@@ -138,7 +138,7 @@ final class GWF_FormGDO
 			return GWF_CountrySelect::single($c, $gdo->getVar($c));
 		}
 
-		die('Unsupported object in GWF_FormGDO::getObjectSelect: '.$classname);
+		die('Unsupported object in GWF_FormGDO::getObjectSelect: ' . $classname);
 	}
 
 	##########################

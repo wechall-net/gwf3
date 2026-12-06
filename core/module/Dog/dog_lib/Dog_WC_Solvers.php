@@ -4,13 +4,13 @@
 function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 {
 	# Date we want to query
-	$lastdate = GWF_Settings::getSetting('DOG_SOLVERS_DATE_'.$key, '');
+	$lastdate = GWF_Settings::getSetting('DOG_SOLVERS_DATE_' . $key, '');
 	if (strlen($lastdate) !== 14)
 	{
 		$lastdate = date('YmdHis');
-		GWF_Settings::setSetting('DOG_SOLVERS_DATE_'.$key, $lastdate);
+		GWF_Settings::setSetting('DOG_SOLVERS_DATE_' . $key, $lastdate);
 	}
-	$lastpair = GWF_Settings::getSetting('DOG_SOLVERS_PAIR_'.$key, '');
+	$lastpair = GWF_Settings::getSetting('DOG_SOLVERS_PAIR_' . $key, '');
 
 	# Query URL
 	$url = str_replace(array('%DATE%'), array($lastdate), $url);
@@ -52,7 +52,7 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 		if (count($thedata) !== 12)
 		{
 			$badlines++;
-			echo 'Invalid line in dog_wc_solvers: '.$line.PHP_EOL;
+			echo 'Invalid line in dog_wc_solvers: ' . $line . PHP_EOL;
 			if ($badlines > 3)
 			{
 				echo "BAD URL IS: $url\n";
@@ -119,7 +119,7 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 				{
 					$channel instanceof Dog_Channel;
 					$channel = $channel->getName();
-					echo $channel.PHP_EOL;
+					echo $channel . PHP_EOL;
 					foreach ($channels as $c)
 					{
 						if (!strcasecmp($c, $channel))
@@ -137,8 +137,8 @@ function dog_wc_solvers($key, $name, $url, $channels, $max_solvercount, $format)
 	# Save state
 	if ($changed)
 	{
-		GWF_Settings::setSetting('DOG_SOLVERS_DATE_'.$key, $latestdate);
-		GWF_Settings::setSetting('DOG_SOLVERS_PAIR_'.$key, $firstpair);
+		GWF_Settings::setSetting('DOG_SOLVERS_DATE_' . $key, $latestdate);
+		GWF_Settings::setSetting('DOG_SOLVERS_PAIR_' . $key, $firstpair);
 	}
 }
 

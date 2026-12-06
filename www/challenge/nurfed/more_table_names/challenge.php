@@ -3,7 +3,7 @@ $secret = require('secret.php');
 chdir('../../../');
 define('GWF_PAGE_TITLE', 'Table Names II');
 require_once('challenge/html_head.php');
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {
@@ -17,7 +17,7 @@ if (false !== Common::getGet('login'))
 	$username = Common::getGetString('username', '');
 	$password = Common::getGetString('password', '');
 
-	if (preg_match('/statistics|tables|columns|table_constraints|key_column_usage|partitions|schema_privileges|schemata|database|schema\(\)/i', $username.$password))
+	if (preg_match('/statistics|tables|columns|table_constraints|key_column_usage|partitions|schema_privileges|schemata|database|schema\(\)/i', $username . $password))
 	{
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('on_match'));
 	} else

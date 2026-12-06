@@ -2,8 +2,8 @@
 $lang = array(
 	# Page titles
 	'pt_list' => 'Allalaadimiste osakond',
-	'mt_list' => 'Allalaadimiste osakond, Allalaadimised, Eksklusiivsed allalaadimised, '.GWF_SITENAME,
-	'md_list' => 'Exclusive downloads on '.GWF_SITENAME.'.',
+	'mt_list' => 'Allalaadimiste osakond, Allalaadimised, Eksklusiivsed allalaadimised, ' . GWF_SITENAME,
+	'md_list' => 'Exclusive downloads on ' . GWF_SITENAME . '.',
 
 	# Page info
 	'pi_add' => 'Saamaks parimat kogemust, lae oma fail kõigepealt üles, see pannakse sinu sessiooni. Hiljem muuda valikuid.<br/>Üleslaadimiste maksimum on %s.',
@@ -70,7 +70,7 @@ $lang = array(
 	# Order
 	'order_title' => 'Tõmbamismärk %s eest (Token: %s)',
 	'order_descr' => 'Ostsite tõmbamismrgi %s eest. Kehtivusaeg %s. Märk: %s',
-	'msg_purchased' => 'Makse on laekunud ning tõmbamismärk on sisestatud.<br/>Sinu tõmbamismärk on\'%s\' ja see kehtib %s.<br/><b>Juhul kui sul pole kontot '.GWF_SITENAME.', kirjuta oma tõmbamismärk üles!</b><br/>Või siis mine sellele lingile <a href="%s"> </a>.',
+	'msg_purchased' => 'Makse on laekunud ning tõmbamismärk on sisestatud.<br/>Sinu tõmbamismärk on\'%s\' ja see kehtib %s.<br/><b>Juhul kui sul pole kontot ' . GWF_SITENAME . ', kirjuta oma tõmbamismärk üles!</b><br/>Või siis mine sellele lingile <a href="%s"> </a>.',
 
 	# v2.01 (+col)
 	'th_purchases' => 'Ostud',
@@ -85,7 +85,7 @@ $lang = array(
 	'tt_dl_guest_down' => 'Kas külalised tohivad seda faili tõmmata?',
 	'ft_reup' => 'Lae fail uuesti üles',
 	'order_descr2' => 'Tõmbamismärk ostetud %s eest. Tõmbamismärk: %s.',
-	'msg_purchased2' => 'Makse on laekunud ning tõmbamismärk on sisestatud.<br/>Sinu tõmbamismärk on\'%s\' ja see kehtib %s.<br/><b>Juhul kui sul pole kontot '.GWF_SITENAME.', kirjuta oma tõmbamismärk üles!</b><br/>Või siis mine sellele lingile <a href="%s"> </a>.',
+	'msg_purchased2' => 'Makse on laekunud ning tõmbamismärk on sisestatud.<br/>Sinu tõmbamismärk on\'%s\' ja see kehtib %s.<br/><b>Juhul kui sul pole kontot ' . GWF_SITENAME . ', kirjuta oma tõmbamismärk üles!</b><br/>Või siis mine sellele lingile <a href="%s"> </a>.',
 	'err_group' => 'Et tõmmata seda faili, pead olema kasutajagrupis %s.',
 	'err_level' => 'Sa pead olema kasutajatasemel %s, et seda faili tõmmata.',
 	'err_guest' => 'Külalistele on selle faili tõmbamine keelatud.',
@@ -102,29 +102,29 @@ $lang = array(
 	'msg_enabled' => 'The download has been enabled.',
 	'msg_uploaded_mod' => 'Your file has been uploaded successfully, but has to be reviewed before it is released.',
 
-	'mod_mail_subj' => GWF_SITENAME.': Upload Moderation',
+	'mod_mail_subj' => GWF_SITENAME . ': Upload Moderation',
 	'mod_mail_body' =>
-		'Dear %s'.PHP_EOL.
-		PHP_EOL.
-		'There has been a new file uploaded to '.GWF_SITENAME.' which requires moderation.'.PHP_EOL.
-		PHP_EOL.
-		'From: %s'.PHP_EOL.
-		'File: %s (%s)'.PHP_EOL.
-		'Mime: %s'.PHP_EOL.
-		'Size: %s'.PHP_EOL.
-		'Desc: %s'.PHP_EOL.
-		PHP_EOL.
-		'You can download the file here:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'You can allow the download here:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'You can delete the download here:'.PHP_EOL.
-		'%10$s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' script!',
+		'Dear %s' . PHP_EOL .
+		PHP_EOL .
+		'There has been a new file uploaded to ' . GWF_SITENAME . ' which requires moderation.' . PHP_EOL .
+		PHP_EOL .
+		'From: %s' . PHP_EOL .
+		'File: %s (%s)' . PHP_EOL .
+		'Mime: %s' . PHP_EOL .
+		'Size: %s' . PHP_EOL .
+		'Desc: %s' . PHP_EOL .
+		PHP_EOL .
+		'You can download the file here:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'You can allow the download here:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'You can delete the download here:' . PHP_EOL .
+		'%10$s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' script!',
 );
 ?>

@@ -6,7 +6,7 @@
 final class GWF_CommentsIgnore extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'comments_ignore'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'comments_ignore'; }
 	public function getColumnDefines()
 	{
 		return array(

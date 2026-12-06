@@ -18,7 +18,7 @@ echo GWF_Box::box($chall->lang('info', array($href1, $href2, 'php0818.php')), $c
 # -------------------------- #
 if (isset($_GET['highlight']))
 {
-	$message = '[PHP title=PHP0818]'.file_get_contents('challenge/noother/php0818/php0818.php').'[/PHP]';
+	$message = '[PHP title=PHP0818]' . file_get_contents('challenge/noother/php0818/php0818.php') . '[/PHP]';
 	echo GWF_Box::box(GWF_Message::display($message));
 }
 # -------------------------- #

@@ -22,7 +22,7 @@ final class Slay_Song extends GDO
 	const HAS_DOWNLOAD = 0x01;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'slay_song'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'slay_song'; }
 	public function getOptionsName() { return 'ss_options'; }
 	public function getColumnDefines()
 	{
@@ -64,10 +64,10 @@ final class Slay_Song extends GDO
 	public function getTags() { return Slay_Tag::getTags($this); }
 	public function displayDuration() { return GWF_Time::humanDuration($this->getVar('ss_duration')); }
 	public function displayKey() { return $this->getVar('ss_key'); }
-	public function hrefTag() { return GWF_WEB_ROOT.'index.php?mo=Slaytags&me=Tag&stid='.$this->getID(); }
-	public function hrefEdit() { return GWF_WEB_ROOT.'index.php?mo=Slaytags&me=EditSong&stid='.$this->getID(); }
-	public function hrefLyrics() { return GWF_WEB_ROOT.'index.php?mo=Slaytags&me=AddLyrics&stid='.$this->getID(); }
-	public function hrefShowLyrics() { return GWF_WEB_ROOT.'index.php?mo=Slaytags&me=ShowLyrics&stid='.$this->getID(); }
+	public function hrefTag() { return GWF_WEB_ROOT . 'index.php?mo=Slaytags&me=Tag&stid=' . $this->getID(); }
+	public function hrefEdit() { return GWF_WEB_ROOT . 'index.php?mo=Slaytags&me=EditSong&stid=' . $this->getID(); }
+	public function hrefLyrics() { return GWF_WEB_ROOT . 'index.php?mo=Slaytags&me=AddLyrics&stid=' . $this->getID(); }
+	public function hrefShowLyrics() { return GWF_WEB_ROOT . 'index.php?mo=Slaytags&me=ShowLyrics&stid=' . $this->getID(); }
 	public function hrefRKO()
 	{
 		if (0 === ($kw_id = $this->getInt('ss_rko_id')))
@@ -138,9 +138,9 @@ final class Slay_Song extends GDO
 	{
 		if (0 == ($taggers = $this->getVar('ss_taggers')))
 		{
-			return '0.'.str_repeat('0', $precision);
+			return '0.' . str_repeat('0', $precision);
 		}
-		return sprintf('%.0'.$precision.'f', $this->getVote($tag)/$this->getVar('ss_taggers')*100);
+		return sprintf('%.0' . $precision . 'f', $this->getVote($tag)/$this->getVar('ss_taggers')*100);
 	}
 
 	private function loadVotes()

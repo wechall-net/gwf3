@@ -10,7 +10,7 @@ final class Guestbook_Moderate extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^guestbook/edit/(\d+)$ index.php?mo=Guestbook&me=Moderate&gbid=$1'.PHP_EOL;
+		return 'RewriteRule ^guestbook/edit/(\d+)$ index.php?mo=Guestbook&me=Moderate&gbid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -34,7 +34,7 @@ final class Guestbook_Moderate extends GWF_Method
 
 		# Edit Guestbook
 		if (false !== (Common::getPost('edit'))) {
-			return $this->onEdit($gb).$this->templateEditGB($gb);
+			return $this->onEdit($gb) . $this->templateEditGB($gb);
 		}
 
 		# Edit Single Entry
@@ -175,7 +175,7 @@ final class Guestbook_Moderate extends GWF_Method
 
 		$form = $this->getEntryForm($gb, $gbm);
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->templateEditEntry($gb, $gbmid);
+			return $errors . $this->templateEditEntry($gb, $gbmid);
 		}
 
 		if ($delete)
@@ -220,7 +220,7 @@ final class Guestbook_Moderate extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 
-		return $this->module->message('msg_gbm_mod_'.($state ? '1' : '0'));
+		return $this->module->message('msg_gbm_mod_' . ($state ? '1' : '0'));
 	}
 
 	#####################
@@ -241,7 +241,7 @@ final class Guestbook_Moderate extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 
-		return $this->module->message('msg_gbm_pub_'.($state ? '1' : '0'));
+		return $this->module->message('msg_gbm_pub_' . ($state ? '1' : '0'));
 	}
 }
 

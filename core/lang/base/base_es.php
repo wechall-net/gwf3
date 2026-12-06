@@ -146,8 +146,8 @@ $lang = array(
 	'alt_flag' => 'Bandera de %s',
 
 	# v2.01 (copyright)
-	'copy' => '&copy; %s '.GWF_SITENAME.'. Todos los derechos reservados.',
-	'copygwf' => GWF_SITENAME.' está usando <a href="http://gwf.gizmore.org">GWF</a>, the BSD-Like Website Framework.',
+	'copy' => '&copy; %s ' . GWF_SITENAME . '. Todos los derechos reservados.',
+	'copygwf' => GWF_SITENAME . ' está usando <a href="http://gwf.gizmore.org">GWF</a>, the BSD-Like Website Framework.',
 
 	# v2.02 (recaptcha+required_fields)
 	'form_required' => '%s es requerido.',

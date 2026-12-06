@@ -30,7 +30,7 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 		$calldata = array($repo->getGDOData());
 		$callback = array($this, 'after_pull');
 		$callargs = array($repo->getID());
-		$includes = array($this->getPath().'workers/Dog_CVS_Git_Worker.php');
+		$includes = array($this->getPath() . 'workers/Dog_CVS_Git_Worker.php');
 		if (!Dog::getWorker()->async_method('Dog_CVS_Git_Worker', 'pull', $calldata, $callback, $callargs, $includes))
 		{
 			return $this->error('err_worker');
@@ -111,7 +111,7 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 		$argv = $this->argv();
 		if (count($argv) !== 2)
 		{
-			return $this->showHelp('repo_'.$worker_method);
+			return $this->showHelp('repo_' . $worker_method);
 		}
 
 		if (false === ($repo = $this->getRepoForRead()))
@@ -122,7 +122,7 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 		$calldata = array($argv[1], $repo->getGDOData());
 		$callback = null;
 		$callargs = array();
-		$includes = array($this->getPath().'workers/Dog_CVS_Git_Worker.php');
+		$includes = array($this->getPath() . 'workers/Dog_CVS_Git_Worker.php');
 
 		if (!Dog::getWorker()->async_method('Dog_CVS_Git_Worker', $worker_method, $calldata, $callback, $callargs, $includes))
 		{
@@ -289,7 +289,7 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 			return Dog::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-		call_user_func(array($this, 'checkout_'.$type), $repo);
+		call_user_func(array($this, 'checkout_' . $type), $repo);
 	}
 
 	private function checkout_svn(Dog_Repo $repo)
@@ -302,7 +302,7 @@ final class DOGMOD_Slaylert extends DOGMOD_GWF
 		$calldata = array($repo->getGDOData());
 		$callback = array($this, 'after_checkout');
 		$callargs = array($repo->getID());
-		$includes = array($this->getPath().'workers/Dog_CVS_Git_Worker.php');
+		$includes = array($this->getPath() . 'workers/Dog_CVS_Git_Worker.php');
 		if (!Dog::getWorker()->async_method('Dog_CVS_Git_Worker', 'checkout', $calldata, $callback, $callargs, $includes))
 		{
 			$this->rply('err_worker');

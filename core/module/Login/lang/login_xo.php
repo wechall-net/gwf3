@@ -2,7 +2,7 @@
 # By Lazer :)
 define('GWF_JP_SITENAME', '競争します');
 $lang = array(
-	'pt_login' => 'ログオン'.GWF_JP_SITENAME,
+	'pt_login' => 'ログオン' . GWF_JP_SITENAME,
 	'title_login' => '',
 
 	'th_username' => 'ログイン',
@@ -17,12 +17,12 @@ $lang = array(
 	'err_blocked' => '%s分に再度データを転送することができます。',
 
 	'welcome' =>
-		'%s こんにちは。'.GWF_JP_SITENAME.'にようこそ<br/><br/>'.
-		'Wir hoffen, dass Sie unsere Seite mögen und Spaß beim Browsen haben.<br/>'.
+		'%s こんにちは。' . GWF_JP_SITENAME . 'にようこそ<br/><br/>' .
+		'Wir hoffen, dass Sie unsere Seite mögen und Spaß beim Browsen haben.<br/>' .
 		'Falls Sie Fragen haben, zögern Sie nicht, uns zu kontaktieren.',
 
 	'welcome_back' =>
-		'Willkommen zurück auf '.GWF_SITENAME.', %s.<br/><br/>'.
+		'Willkommen zurück auf ' . GWF_SITENAME . ', %s.<br/><br/>' .
 		'Ihre letzte Aktivität war am %s von dieser IP-Addresse: %s.',
 
 	'logout_info' => 'Sie sind nun ausgeloggt.',
@@ -56,17 +56,17 @@ $lang = array(
 	'info_cleared' => 'Ihre Login Aufzeichnung wurde zuletzt am %s gelöscht, von dieser IP: %s / %s',
 
 	# v2.02 (email alerts)
-	'alert_subj' => GWF_SITENAME.': Login failures',
+	'alert_subj' => GWF_SITENAME . ': Login failures',
 	'alert_body' =>
-		'Dear %s,'.PHP_EOL.
-		PHP_EOL.
-		'There was a failed login attempt from this IP: %s.'.PHP_EOL.
-		PHP_EOL.
-		'We just let you know.'.PHP_EOL.
-		PHP_EOL.
-		'Sincerely,'.
-		PHP_EOL.
-		'The '.GWF_SITENAME.' script',
+		'Dear %s,' . PHP_EOL .
+		PHP_EOL .
+		'There was a failed login attempt from this IP: %s.' . PHP_EOL .
+		PHP_EOL .
+		'We just let you know.' . PHP_EOL .
+		PHP_EOL .
+		'Sincerely,' .
+		PHP_EOL .
+		'The ' . GWF_SITENAME . ' script',
 
 	# monnino fixes
 	'cfg_send_alerts' => 'Alarm senden',

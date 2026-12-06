@@ -109,7 +109,7 @@ class GWF_Form
 				return $this->getDate($key, $this->form_data[$key][4], $_POST);
 
 			case self::TIME:
-				return sprintf('%02s%02s', Common::getPostString($key.'h', '00'), Common::getPostString($key.'i', '00'));
+				return sprintf('%02s%02s', Common::getPostString($key . 'h', '00'), Common::getPostString($key . 'i', '00'));
 
 			case self::CHECKBOX:
 				return isset($_POST[$key]);
@@ -139,7 +139,7 @@ class GWF_Form
 				return $this->getDate($key, $this->form_data[$key][4], $_GET);
 
 			case self::TIME:
-				return sprintf('%02s%02s', Common::getGetString($key.'h', '00'), Common::getGetString($key.'i', '00'));
+				return sprintf('%02s%02s', Common::getGetString($key . 'h', '00'), Common::getGetString($key . 'i', '00'));
 
 			case self::CHECKBOX:
 				return isset($_GET[$key]);
@@ -174,14 +174,14 @@ class GWF_Form
 		$back = '';
 		switch ($len)
 		{
-			case 14: $back = $array[$key.'s'].$back;
-			case 12: $back = $array[$key.'i'].$back;
-			case 10: $back = $array[$key.'h'].$back;
-			case 8: $back = $array[$key.'d'].$back;
-			case 6: $back = $array[$key.'m'].$back;
-			case 4: $back = $array[$key.'y'].$back;
+			case 14: $back = $array[$key . 's'] . $back;
+			case 12: $back = $array[$key . 'i'] . $back;
+			case 10: $back = $array[$key . 'h'] . $back;
+			case 8: $back = $array[$key . 'd'] . $back;
+			case 6: $back = $array[$key . 'm'] . $back;
+			case 4: $back = $array[$key . 'y'] . $back;
 				break;
-			default: die('Form Date Length is invalid for '.$key);
+			default: die('Form Date Length is invalid for ' . $key);
 		}
 
 //		var_dump($back);
@@ -303,7 +303,7 @@ class GWF_Form
 					break;
 
 				case self::TIME:
-					$this->form_data[$key][1] = GWF_TimeSelect::select($key.'h', $key.'i', $data[1]);
+					$this->form_data[$key][1] = GWF_TimeSelect::select($key . 'h', $key . 'i', $data[1]);
 					break;
 
 				case self::ENUM:
@@ -403,7 +403,7 @@ class GWF_Form
 				case self::HEADLINE:
 					break;
 				default:
-					$hash .= '_'.$k;
+					$hash .= '_' . $k;
 			}
 		}
 
@@ -447,16 +447,16 @@ class GWF_Form
 		}
 
 		return
-			'<div>'.PHP_EOL.
-			sprintf('<form action="%s" enctype="%s" method="%s">', htmlspecialchars($action), $encoding, htmlspecialchars($method)).PHP_EOL.
-			($usecsrf ? sprintf('<div>%s</div>', GWF_CSRF::hiddenForm('')).PHP_EOL : '');
+			'<div>' . PHP_EOL .
+			sprintf('<form action="%s" enctype="%s" method="%s">', htmlspecialchars($action), $encoding, htmlspecialchars($method)) . PHP_EOL .
+			($usecsrf ? sprintf('<div>%s</div>', GWF_CSRF::hiddenForm('')) . PHP_EOL : '');
 	}
 
 	public static function end()
 	{
 		return
-			'</form>'.PHP_EOL.
-			'</div>'.PHP_EOL;
+			'</form>' . PHP_EOL .
+			'</div>' . PHP_EOL;
 	}
 
 	public static function hidden($key, $value)
@@ -466,14 +466,14 @@ class GWF_Form
 
 	public static function buttonImage($key, $src)
 	{
-		return sprintf('<input type="image" name="%s" src="%s" />', htmlspecialchars($key), GWF_WEB_ROOT.htmlspecialchars($src));
+		return sprintf('<input type="image" name="%s" src="%s" />', htmlspecialchars($key), GWF_WEB_ROOT . htmlspecialchars($src));
 	}
 
 	public static function captcha()
 	{
 		return
-			sprintf('<img src="%sCaptcha/%s" onclick="this.src=\'%sCaptcha/?\'+(new Date()).getTime();" />'.PHP_EOL,
-			GWF_WEB_ROOT, '?v='.time(), GWF_WEB_ROOT);
+			sprintf('<img src="%sCaptcha/%s" onclick="this.src=\'%sCaptcha/?\'+(new Date()).getTime();" />' . PHP_EOL,
+			GWF_WEB_ROOT, '?v=' . time(), GWF_WEB_ROOT);
 	}
 
 	public static function checkbox($name, $checked=false, $id='', $onclick='')

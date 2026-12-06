@@ -13,7 +13,7 @@ final class GWF_Ban extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'ban'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'ban'; }
 	public function getOptionsName() { return 'ban_options'; }
 	public function getColumnDefines()
 	{

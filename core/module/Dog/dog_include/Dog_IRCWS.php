@@ -1,5 +1,5 @@
 <?php
-require_once(GWF_CORE_PATH.'inc/3p/phpws/websocket.server.php');
+require_once(GWF_CORE_PATH . 'inc/3p/phpws/websocket.server.php');
 
 final class Dog_IRCWS implements IWebSocketServerObserver, Dog_IRC, GWF_WSI
 {
@@ -68,11 +68,11 @@ final class Dog_IRCWS implements IWebSocketServerObserver, Dog_IRC, GWF_WSI
 			declare(ticks = 1);
 			if (false === pcntl_signal(SIGINT, array($this, 'SIGINT')))
 			{
-				die('Cannot install SIGINT handler in '.__FILE__.PHP_EOL);
+				die('Cannot install SIGINT handler in ' . __FILE__ . PHP_EOL);
 			}
 			if (false === pcntl_signal(SIGCHLD, array($this, 'SIGINT')))
 			{
-				die('Cannot install SIGCHLD handler in '.__FILE__.PHP_EOL);
+				die('Cannot install SIGCHLD handler in ' . __FILE__ . PHP_EOL);
 			}
 
 			if (!$this->initQueues())
@@ -80,7 +80,7 @@ final class Dog_IRCWS implements IWebSocketServerObserver, Dog_IRC, GWF_WSI
 				die('Cannot get message queue :(');
 			}
 
-			$this->socket = new WebSocketServer('tcp://0.0.0.0:'.$server->getPort(), 'rob_hubbard_fanclub!');
+			$this->socket = new WebSocketServer('tcp://0.0.0.0:' . $server->getPort(), 'rob_hubbard_fanclub!');
 			$this->socket->addObserver($this);
 			$this->socket->initQueue((int)$server->getID());
 
@@ -151,7 +151,7 @@ final class Dog_IRCWS implements IWebSocketServerObserver, Dog_IRC, GWF_WSI
 
 		$this->sendToUser($user->getId(), 'XLIN1');
 		$this->users[$user->getId()] = $dog_user;
-		$this->addToQueue($user, $dog_user, 'PRIVMSG Dog :.login '.$data[2]);
+		$this->addToQueue($user, $dog_user, 'PRIVMSG Dog :.login ' . $data[2]);
 		return true;
 	}
 
@@ -216,14 +216,14 @@ final class Dog_IRCWS implements IWebSocketServerObserver, Dog_IRC, GWF_WSI
 	{
 		$message = sprintf(":%s!%s@websocket %s", $dog_user->getName(), $dog_user->getName(), $message);
 		echo "Adding $message\n";
-		msg_send($this->queue_in, 1, $user->getId().':'.$message, false);
+		msg_send($this->queue_in, 1, $user->getId() . ':' . $message, false);
 	}
 
 	private function sendToUser($id, $message)
 	{
 		echo "Send to user: $message\n";
 		#$user->sendFrame(WebSocketFrame::create(WebSocketOpcode::TextFrame, $message));
-		msg_send($this->queue_out, 1, $id.':'.$message, false);
+		msg_send($this->queue_out, 1, $id . ':' . $message, false);
 	}
 
 	public function onConnect(IWebSocketConnection $user)

@@ -7,7 +7,7 @@ final class GWF_AccountChange extends GDO
 {
 	const TOKEN_LENGTH = 24;
 
-	public function getTableName() { return GWF_TABLE_PREFIX.'accchange'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'accchange'; }
 	public function getClassName() { return __CLASS__; }
 
 	public function getColumnDefines()

@@ -21,7 +21,7 @@ Minuutti 2: 3 viestiä lähetetty<br/>
 Minuutti 3: 4 viestiä lähetetty<br/>
 Ja jos nämä lisätään 3 minuuttia tekee 9 viestiä.<br/>
 <br/>
-Huomautuksia: 0xfffbadc0ded on hexademikaalinen luvun 17.591.026.060.781 (Tämä on noin 20 triljoonaa minuuttia).'.
+Huomautuksia: 0xfffbadc0ded on hexademikaalinen luvun 17.591.026.060.781 (Tämä on noin 20 triljoonaa minuuttia).' .
 'Lähetä sinun vastauksesi meille.',
 );
 

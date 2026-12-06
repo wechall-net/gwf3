@@ -9,8 +9,8 @@ class GWF_Captcha extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^Captcha/?$ index.php?mo=GWF&me=Captcha'.PHP_EOL.
-			'RewriteRule ^Captcha/([^/]+)$ index.php?mo=GWF&me=Captcha&chars=$1'.PHP_EOL;
+			'RewriteRule ^Captcha/?$ index.php?mo=GWF&me=Captcha' . PHP_EOL .
+			'RewriteRule ^Captcha/([^/]+)$ index.php?mo=GWF&me=Captcha&chars=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -19,7 +19,7 @@ class GWF_Captcha extends GWF_Method
 		GWF3::setConfig('store_last_url', false);
 
 		# Load the Captcha class
-		require(GWF_CORE_PATH.'inc/3p/Class_Captcha.php');
+		require(GWF_CORE_PATH . 'inc/3p/Class_Captcha.php');
 
 		# disable Logging
 		GWF3::setConfig('log_request', false);

@@ -68,49 +68,49 @@ $lang = array(
 ############################
 # --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
-	'chmaila_subj' => GWF_SITENAME.': EMail ändern',
+	'chmaila_subj' => GWF_SITENAME . ': EMail ändern',
 	'chmaila_body' =>
-		'Liebe/Lieber %s,'.PHP_EOL.
-		PHP_EOL.
-		'Sie haben angefragt Ihre EMail auf '.GWF_SITENAME.' zu ändern.'.PHP_EOL.
-		'Um die Änderung abzuschließen, folgen Sie bitte dem Link unterhalb dieses Textes.'.PHP_EOL.
-		'Falls Sie die Änderung nicht selbst beantragt haben sollten, können sie diese Mail ignorieren, oder uns darüber informieren.'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Freundliche Grüße'.PHP_EOL.
-		'Das '.GWF_SITENAME.' Team',
+		'Liebe/Lieber %s,' . PHP_EOL .
+		PHP_EOL .
+		'Sie haben angefragt Ihre EMail auf ' . GWF_SITENAME . ' zu ändern.' . PHP_EOL .
+		'Um die Änderung abzuschließen, folgen Sie bitte dem Link unterhalb dieses Textes.' . PHP_EOL .
+		'Falls Sie die Änderung nicht selbst beantragt haben sollten, können sie diese Mail ignorieren, oder uns darüber informieren.' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Freundliche Grüße' . PHP_EOL .
+		'Das ' . GWF_SITENAME . ' Team',
 
 	# CHANGE MAIL B
-	'chmailb_subj' => GWF_SITENAME.': EMail bestätigen',
+	'chmailb_subj' => GWF_SITENAME . ': EMail bestätigen',
 	'chmailb_body' =>
-		'Liebe/Lieber %s,'.PHP_EOL.
-		PHP_EOL.
-		'Um diese EMail als ihre Kontakt-Adresse zu verwenden, müssen Sie dies noch bestätigen indem Sie den folgenden Link aufrufen:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Freundliche Grüße'.PHP_EOL.
-		'Das '.GWF_SITENAME.' Team',
+		'Liebe/Lieber %s,' . PHP_EOL .
+		PHP_EOL .
+		'Um diese EMail als ihre Kontakt-Adresse zu verwenden, müssen Sie dies noch bestätigen indem Sie den folgenden Link aufrufen:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Freundliche Grüße' . PHP_EOL .
+		'Das ' . GWF_SITENAME . ' Team',
 
 	# CHANGE DEMO
-	'chdemo_subj' => GWF_SITENAME.': Demographische Einstellungen',
+	'chdemo_subj' => GWF_SITENAME . ': Demographische Einstellungen',
 	'chdemo_body' =>
-		'Liebe/Lieber %s,'.PHP_EOL.
-		PHP_EOL.
-		'Sie haben angefragt ihre demographischen Einstellungen festzulegen oder zu ändern.'.PHP_EOL.
-		'Dies können Sie nur einmal alle %s ausführen, also stellen Sie bitte sicher, dass Ihre Angaben korrekt sind bevor Sie fortfahren.'.PHP_EOL.
-		PHP_EOL.
-		'Geschlecht: %s'.PHP_EOL.
-		'Land: %s'.PHP_EOL.
-		'Muttersprache: %s'.PHP_EOL.
-		'Fremdsprache: %s'.PHP_EOL.
-		'Geburtstag: %s'.PHP_EOL.
-		PHP_EOL.
-		'Wenn Sie diese Einstellungen übernehmen möchten, rufen Sie bitte den folgenden Link auf:'.PHP_EOL.
-		'%s'.
-		PHP_EOL.
-		'Freundliche Grüße'.PHP_EOL.
-		'Das '.GWF_SITENAME.' Team',
+		'Liebe/Lieber %s,' . PHP_EOL .
+		PHP_EOL .
+		'Sie haben angefragt ihre demographischen Einstellungen festzulegen oder zu ändern.' . PHP_EOL .
+		'Dies können Sie nur einmal alle %s ausführen, also stellen Sie bitte sicher, dass Ihre Angaben korrekt sind bevor Sie fortfahren.' . PHP_EOL .
+		PHP_EOL .
+		'Geschlecht: %s' . PHP_EOL .
+		'Land: %s' . PHP_EOL .
+		'Muttersprache: %s' . PHP_EOL .
+		'Fremdsprache: %s' . PHP_EOL .
+		'Geburtstag: %s' . PHP_EOL .
+		PHP_EOL .
+		'Wenn Sie diese Einstellungen übernehmen möchten, rufen Sie bitte den folgenden Link auf:' . PHP_EOL .
+		'%s' .
+		PHP_EOL .
+		'Freundliche Grüße' . PHP_EOL .
+		'Das ' . GWF_SITENAME . ' Team',
 
 	# New Flags
 	'th_allow_email' => 'Anderen Erlauben ihnen eine EMail zu senden',
@@ -127,24 +127,24 @@ $lang = array(
 
 	# v2.02 Account Deletion
 	'pt_accrm' => 'Konto Löschen',
-	'mt_accrm' => 'Ihr Konto auf '.GWF_SITENAME.' löschen.',
+	'mt_accrm' => 'Ihr Konto auf ' . GWF_SITENAME . ' löschen.',
 	'pi_accrm' =>
-		'Sie möchten ihr Konto auf '.GWF_SITENAME.' löschen.<br/>'.
-		'Das ist schade. Ihr Konto wird nicht vollständig gelöscht, aber alle Verweise werden entfernt und Ihr Konto ist danach unbrauchbar.<br/>'.
-		'Alle Verknüpfungen und Verweise zu Ihrem Konto werden als Gast angezeigt, dies kann nicht rückgängig gemacht werden.<br/>'.
+		'Sie möchten ihr Konto auf ' . GWF_SITENAME . ' löschen.<br/>' .
+		'Das ist schade. Ihr Konto wird nicht vollständig gelöscht, aber alle Verweise werden entfernt und Ihr Konto ist danach unbrauchbar.<br/>' .
+		'Alle Verknüpfungen und Verweise zu Ihrem Konto werden als Gast angezeigt, dies kann nicht rückgängig gemacht werden.<br/>' .
 		'Bevor sie Ihr Konto endgültig löschen, können Sie uns eine Nachricht hinterlassen, falls Sie mit uns unzufrieden waren.<br/>',
 	'th_accrm_note' => 'Notiz',
 	'btn_accrm' => 'Konto Löschen',
 	'msg_accrm' => 'Ihr Konto wurde als gelöscht markiert. Alle Verweise wurden gelöscht.<br/>Sie wurden aus dem System ausgeloggt.',
-	'ms_accrm' => GWF_SITENAME.': %s Konto gelöscht',
+	'ms_accrm' => GWF_SITENAME . ': %s Konto gelöscht',
 	'mb_accrm' =>
-		'Liebes Team'.PHP_EOL.
-		''.PHP_EOL.
-		'Der Benutzer %s hat soeben sein Konto gelöscht und diese Nachricht hinterlassen:'.PHP_EOL.PHP_EOL.
+		'Liebes Team' . PHP_EOL .
+		'' . PHP_EOL .
+		'Der Benutzer %s hat soeben sein Konto gelöscht und diese Nachricht hinterlassen:' . PHP_EOL . PHP_EOL .
 		'%s',
 	'mb_accrm_empty' =>
-		'Liebes Team'.PHP_EOL.
-		''.PHP_EOL.
+		'Liebes Team' . PHP_EOL .
+		'' . PHP_EOL .
 		'Der Benutzer %s hat soeben sein Konto gelöscht.',
 
 	# v2.03 Email Options
@@ -170,21 +170,21 @@ $lang = array(
 	'err_gpg_fine' => 'Sie haben bereits einen GPG Schlüssel. Bitte löschen Sie diesen zuerst.',
 	'msg_gpg_del' => 'Ihr GPG Schlüssel wurde erfolgreich gelöscht.',
 	'msg_setup_gpg' => 'Ihr GPG Schlüssel wurde gespeichert und ab jetzt verwendet.',
-	'mails_gpg' => GWF_SITENAME.': GPG Verschlüsselung einrichten',
+	'mails_gpg' => GWF_SITENAME . ': GPG Verschlüsselung einrichten',
 	'mailb_gpg' =>
-		'Liebe/Lieber %s,'.PHP_EOL.
-		PHP_EOL.
-		'Sie wollen die GPG Verschlüsselung für unsere EMails aktivieren.'.PHP_EOL.
-		'Klicken Sie zum Bestätigen auf den folgenden Link:'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Freundliche Grüße'.PHP_EOL.
-		'Das '.GWF_SITENAME.' Team',
+		'Liebe/Lieber %s,' . PHP_EOL .
+		PHP_EOL .
+		'Sie wollen die GPG Verschlüsselung für unsere EMails aktivieren.' . PHP_EOL .
+		'Klicken Sie zum Bestätigen auf den folgenden Link:' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Freundliche Grüße' . PHP_EOL .
+		'Das ' . GWF_SITENAME . ' Team',
 
 	# v2.04 Change Password
 	'th_change_pw' => '<a href="%s">Passwort ändern</a>',
-	'err_gpg_raw' => GWF_SITENAME.' unterstützt nur das ASCII Armor Format für GPG Schlüssel.',
+	'err_gpg_raw' => GWF_SITENAME . ' unterstützt nur das ASCII Armor Format für GPG Schlüssel.',
 	# v2.05 (fixes)
 	'btn_delete' => 'Account löschen',
 	'err_email_invalid' => 'Ihre EMail scheint ungültig zu sein.',
@@ -194,27 +194,27 @@ $lang = array(
 
 	# v3.01 (record IPs)
 	'btn_record_enable' => 'IP Aufzeichnung',
-	'mail_signature' => GWF_SITENAME.' Security Bot',
-	'mails_record_disabled' => GWF_SITENAME.': IP Aufzeichnung',
+	'mail_signature' => GWF_SITENAME . ' Security Bot',
+	'mails_record_disabled' => GWF_SITENAME . ': IP Aufzeichnung',
 	'mailv_record_disabled' => 'Aufzeichnen von IPs wurde für Ihr Konto deaktiviert.',
-	'mails_record_alert' => GWF_SITENAME.': Sicherheitshinweis',
+	'mails_record_alert' => GWF_SITENAME . ': Sicherheitshinweis',
 	'mailv_record_alert' => 'Auf Ihr Konto wurde von einem unbekannten Browser oder einer auffälligen IP aus zugegriffen.',
 	'mailb_record_alert' =>
-		'Hallo %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'UserAgent: %s'.PHP_EOL.
-		'IP Adresse: %s'.PHP_EOL.
-		'Hostname: %s'.PHP_EOL.
-		PHP_EOL.
-		'Sie können diese Email ignorieren, oder auch alle verschiedenen IPs einsehen:'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Viele Grüße'.PHP_EOL.
-		'Der %s'.PHP_EOL,
+		'Hallo %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'UserAgent: %s' . PHP_EOL .
+		'IP Adresse: %s' . PHP_EOL .
+		'Hostname: %s' . PHP_EOL .
+		PHP_EOL .
+		'Sie können diese Email ignorieren, oder auch alle verschiedenen IPs einsehen:' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Viele Grüße' . PHP_EOL .
+		'Der %s' . PHP_EOL,
 	# 4 Checkboxes
 	'th_record_ips' => '<a href="%s">IPs aufzeichnen</a>',
 	'tt_record_ips' => 'Zeichnet alle IPs auf, die auf Ihr Konto zugreifen, und bietet eine Übersicht dieser. Einträge können nicht gelöscht werden!',

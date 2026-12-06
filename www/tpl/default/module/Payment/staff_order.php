@@ -2,7 +2,7 @@
 $order = $tVars['order']; $order instanceof GWF_Order;
 
 $status = $order->getVar('order_status');
-$status_text = $tLang->lang('status_'.$status);
+$status_text = $tLang->lang('status_' . $status);
 switch ($status)
 {
 	case GWF_Order::CREATED:
@@ -56,9 +56,9 @@ echo GWF_Table::end();
 
 echo $tVars['form_exec'];
 
-echo '<div>'.PHP_EOL;
+echo '<div>' . PHP_EOL;
 echo $tVars['display'];
-echo '</div>'.PHP_EOL;
+echo '</div>' . PHP_EOL;
 
 //echo $tVars['form_edit'];
 

@@ -28,13 +28,13 @@ final class Shadowcmd_gm extends Shadowcmd
 		}
 
 		$var = $args[1];
-		if (!$target->hasVar('sr4pl_'.$var))
+		if (!$target->hasVar('sr4pl_' . $var))
 		{
 			$bot->reply(sprintf('The var %s does not exist.', $var));
 			return false;
 		}
 
-		$old = $target->getVar('sr4pl_'.$var);
+		$old = $target->getVar('sr4pl_' . $var);
 
 		if (count($args) === 2)
 		{

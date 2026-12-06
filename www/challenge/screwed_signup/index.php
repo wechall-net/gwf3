@@ -16,8 +16,8 @@ switch (Common::getGet('hl'))
 }
 
 if (isset($highlight)) {
-	$msg = file_get_contents('challenge/screwed_signup/'.$highlight);
-	$msg = '[code=php title='.$highlight.']'.$msg.'[/code]';
+	$msg = file_get_contents('challenge/screwed_signup/' . $highlight);
+	$msg = '[code=php title=' . $highlight . ']' . $msg . '[/code]';
 	echo GWF_Box::box(GWF_Message::display($msg, true, true, true));
 }
 

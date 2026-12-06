@@ -5,8 +5,8 @@ $lang = array(
 	'sel_folder' => 'Wählen Sie einen Ordner',
 
 	# Info
-	'pt_guest' => GWF_SITENAME.' Gäste PN',
-	'pi_guest' => 'Auf '.GWF_SITENAME.' können Sie auch als Gast eine PN senden. Der Benutzer muss dies explizit erlauben, außerdem kann er Ihnen keine Antwort schreiben. Dennoch kann es benutzt werden um schnell einen Fehler zu melden.',
+	'pt_guest' => GWF_SITENAME . ' Gäste PN',
+	'pi_guest' => 'Auf ' . GWF_SITENAME . ' können Sie auch als Gast eine PN senden. Der Benutzer muss dies explizit erlauben, außerdem kann er Ihnen keine Antwort schreiben. Dennoch kann es benutzt werden um schnell einen Fehler zu melden.',
 
 	'pi_trashcan' => 'Hier ist ihr PN-Papierkorb. Nachrichten können nicht wirklich gelöscht werden. Sie können aber Nachrichten aus dem Papierkorb wiederherstellen.',
 
@@ -102,39 +102,39 @@ $lang = array(
 //	'th_pm_options' => 'Einstellungen',
 
 	# Welcome PM
-	'wpm_title' => 'Willkommen auf '.GWF_SITENAME,
+	'wpm_title' => 'Willkommen auf ' . GWF_SITENAME,
 	'wpm_message' =>
-		'Hallo %s'.PHP_EOL.
-		PHP_EOL.
-		'Willkommen auf '.GWF_SITENAME.''.PHP_EOL.
-		PHP_EOL.
-		'Wir hoffen du magst unsere Webseite und hast Spaß damit.'.PHP_EOL,
+		'Hallo %s' . PHP_EOL .
+		PHP_EOL .
+		'Willkommen auf ' . GWF_SITENAME . '' . PHP_EOL .
+		PHP_EOL .
+		'Wir hoffen du magst unsere Webseite und hast Spaß damit.' . PHP_EOL,
 
 	# New PM Email
-	'mail_subj' => GWF_SITENAME.': PN von %s',
+	'mail_subj' => GWF_SITENAME . ': PN von %s',
 	'mail_body' =>
-		'Hallo %s'.PHP_EOL.
-		PHP_EOL.
-		'Es gibt eine neue private Nachricht für dich auf '.GWF_SITENAME.'.'.PHP_EOL.
-		PHP_EOL.
-		'Von: %s'.PHP_EOL.
-		'Titel: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'--------------------------------------------------------------------------'.
-		PHP_EOL.
-		PHP_EOL.
-		'Du kannst sofort...'.PHP_EOL.
-		'Diese Nachricht automatisch einsortieren:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Diese Nachricht löschen:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Hochachtungsvoll,'.PHP_EOL.
-		'Das '.GWF_SITENAME.' Script'.PHP_EOL,
+		'Hallo %s' . PHP_EOL .
+		PHP_EOL .
+		'Es gibt eine neue private Nachricht für dich auf ' . GWF_SITENAME . '.' . PHP_EOL .
+		PHP_EOL .
+		'Von: %s' . PHP_EOL .
+		'Titel: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'--------------------------------------------------------------------------' .
+		PHP_EOL .
+		PHP_EOL .
+		'Du kannst sofort...' . PHP_EOL .
+		'Diese Nachricht automatisch einsortieren:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Diese Nachricht löschen:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Hochachtungsvoll,' . PHP_EOL .
+		'Das ' . GWF_SITENAME . ' Script' . PHP_EOL,
 
 	# Admin Config
 	'cfg_pm_captcha' => 'Gäste-CAPTCHA?',

@@ -5,7 +5,7 @@ final class Dog_SlapStats extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_slap_stats'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_slap_stats'; }
 	public function getColumnDefines()
 	{
 		return array(

@@ -97,7 +97,7 @@ final class DOGMOD_AutoLogin extends Dog_Module
 
 	private function sendNickservStatus(Dog_Server $server, $username)
 	{
-		$server->sendPRIVMSG('NickServ', 'STATUS '.$username);
+		$server->sendPRIVMSG('NickServ', 'STATUS ' . $username);
 	}
 
 	private function triedAutoLogin($userid)

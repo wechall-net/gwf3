@@ -2,9 +2,9 @@
 
 chdir("../../../");
 require_once("challenge/gwf_include.php");
-$levels = require_once __DIR__.'/levels.php';
+$levels = require_once __DIR__ . '/levels.php';
 if ($levels[0]['key'] === ($key = Common::getGet('key'))) {
-	GWF_Website::redirect(GWF_WEB_ROOT.$levels[0]['url']);
+	GWF_Website::redirect(GWF_WEB_ROOT . $levels[0]['url']);
 	die();
 }
 

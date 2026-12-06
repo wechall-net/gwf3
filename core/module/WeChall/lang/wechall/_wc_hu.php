@@ -35,8 +35,8 @@ $lang = array(
 	# Cat Ranking
 	'pi_tagrank' => '%s kategória legjobb játékosai.<br/>Itt minden oldal számít, ahol van valamilyen %s típusú rejtvény, így nem túl pontos.',
 	'pt_tagrank' => '%s ranglista',
-	'mt_tagrank' => GWF_SITENAME.', %s, ranglista, %s ranglista',
-	'md_tagrank' => '%s ranglista '.GWF_SITENAME.'. Oldal %s/%s.',
+	'mt_tagrank' => GWF_SITENAME . ', %s, ranglista, %s ranglista',
+	'md_tagrank' => '%s ranglista ' . GWF_SITENAME . '. Oldal %s/%s.',
 
 	# Lang Ranking
 	'logo2_hover' => '%s megoldott %s%%-ot a(z) %s oldalon',
@@ -44,8 +44,8 @@ $lang = array(
 	'pit_langrank' => '%s ranglista',
 	'pi_langrank' => 'A legjobb játékosok a(z) %s oldalon.',
 	'pt_rankingc' => 'Országos ranglista',
-	'mt_ranking_lang' => GWF_SITENAME.', Ranglista, %s, Challenge, Oldalak, Lista, Challenge',
-	'md_ranking_lang' => 'A legjobb hackerek a(z) %s oldalon, regisztrálva a '.GWF_SITENAME.' oldalon. Oldal %s/%s.',
+	'mt_ranking_lang' => GWF_SITENAME . ', Ranglista, %s, Challenge, Oldalak, Lista, Challenge',
+	'md_ranking_lang' => 'A legjobb hackerek a(z) %s oldalon, regisztrálva a ' . GWF_SITENAME . ' oldalon. Oldal %s/%s.',
 
 	# User Graphs
 	'alt_challvotes' => 'Challenge szavazatok',
@@ -61,17 +61,17 @@ $lang = array(
 
 	# Sitemaster News
 	'mnews_title' => 'Oldalmester hírek',
-	'mnews_body' => 'Néhány játékos 100%%-ot oldott meg egy adott oldalon. Szép munka :)'.PHP_EOL.'[url=%s]Itt nézheted meg az összes oldalmestert[/url].',
+	'mnews_body' => 'Néhány játékos 100%%-ot oldott meg egy adott oldalon. Szép munka :)' . PHP_EOL . '[url=%s]Itt nézheted meg az összes oldalmestert[/url].',
 	'mnews_item' => '[url=/profile/%s]%s[/url] 100%%-ot ért el a(z) [url=%s]%s[/url] oldalon miután %s let hozzákapcsolva a profilhoz, és innen kezdve: %s.',
 
 	# Challenge News
 	'cnews_title' => 'Új rejtvények vannak',
-	'cnews_body' => 'Új rejtvéányeket találhatsz az alábbi hozzád kapcsolt oldal(ak)on:'.PHP_EOL.'[url=%s]Kattints ide, hogy olvasottként jelöld meg ezt az üzenetet.[/url]'.PHP_EOL.PHP_EOL,
+	'cnews_body' => 'Új rejtvéányeket találhatsz az alábbi hozzád kapcsolt oldal(ak)on:' . PHP_EOL . '[url=%s]Kattints ide, hogy olvasottként jelöld meg ezt az üzenetet.[/url]' . PHP_EOL . PHP_EOL,
 	'cnews_item' => '%s új rejtvény van a(z) %s  oldalon (Összesen %s)',
 
 	# Birthday News!
 	'bdnews_title' => 'Boldog születésnapot!',
-	'bdnews_body_init' => 'A következő felhasználóknak van a héten születésnapjuk:'.PHP_EOL.'[url=%s]Kattints ide, hogy olvasottként jelöld meg ezt az üzenetet.[/url]'.PHP_EOL.PHP_EOL,
+	'bdnews_body_init' => 'A következő felhasználóknak van a héten születésnapjuk:' . PHP_EOL . '[url=%s]Kattints ide, hogy olvasottként jelöld meg ezt az üzenetet.[/url]' . PHP_EOL . PHP_EOL,
 	'Yesterday' => 'Tegnap',
 	'Today' => 'Ma',
 	'Tomorrow' => 'Holnap',
@@ -200,7 +200,7 @@ $lang = array(
 	'lp_language' => 'Nyelv',
 
 	# Footer
-	'footer_1' => '©2008-%s wechall.net; <a href="%s">Minden kód</a> a <a href="'.GWF_WEB_ROOT.'wechall_license">WeChall Public License</a> szerint van licenszelve; itt <a href="'.GWF_WEB_ROOT.'contact">írhatsz nekünk</a>.',
+	'footer_1' => '©2008-%s wechall.net; <a href="%s">Minden kód</a> a <a href="' . GWF_WEB_ROOT . 'wechall_license">WeChall Public License</a> szerint van licenszelve; itt <a href="' . GWF_WEB_ROOT . 'contact">írhatsz nekünk</a>.',
 	'footer_2' => '%s felhasználó volt online ekkor: %s - %s oldalt szolgált ki eddig  aszerver.',
 
 	# Register
@@ -426,18 +426,18 @@ $lang = array(
 	'chall_solution_desc' => 'Megoldások a(z) %s rejtvényhez',
 
 	# EMail on Link Site
-	'mail_link_subj' => GWF_SITENAME.': profil kapcsolása %s',
+	'mail_link_subj' => GWF_SITENAME . ': profil kapcsolása %s',
 	'mail_link_body' =>
-		'Hello %s'.PHP_EOL.
-		PHP_EOL.
-		'Úgy tűnik, hogy megpróbáltad hozzákapcsolni a %s profilodat a '.GWF_SITENAME.'.'.PHP_EOL.
-		'Kérlek igazold, hogy valóban hozzád tartozik ez az e-mail cím. Ehhez kattints az alábbi linkre'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Ha nem te akartad hozzákapcsolni az oldalt a profilodhoz, értesíts minket '.GWF_ADMIN_EMAIL.', vagy egyszerűen hagyd figyelmen kívül.'.PHP_EOL.
-		PHP_EOL.
-		'Üdvözlettel'.PHP_EOL.
+		'Hello %s' . PHP_EOL .
+		PHP_EOL .
+		'Úgy tűnik, hogy megpróbáltad hozzákapcsolni a %s profilodat a ' . GWF_SITENAME . '.' . PHP_EOL .
+		'Kérlek igazold, hogy valóban hozzád tartozik ez az e-mail cím. Ehhez kattints az alábbi linkre' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Ha nem te akartad hozzákapcsolni az oldalt a profilodhoz, értesíts minket ' . GWF_ADMIN_EMAIL . ', vagy egyszerűen hagyd figyelmen kívül.' . PHP_EOL .
+		PHP_EOL .
+		'Üdvözlettel' . PHP_EOL .
 		'WeChall Script',
 
 	# Admin config
@@ -476,8 +476,8 @@ $lang = array(
 	# Join Box
 	'sites_join_t' => 'Hogyan lehet oldalt a WeChall-hoz adni?',
 	'sites_join_b' =>
-		'If you are a challenge site administrator, please read <a href="%s">join.php</a>.<br/>'.
-		'If you want your favorite site to get added you can try to contact their admins.<br/>'.
+		'If you are a challenge site administrator, please read <a href="%s">join.php</a>.<br/>' .
+		'If you want your favorite site to get added you can try to contact their admins.<br/>' .
 		'Please do not post about WeChall in their public forums, instead write them an email or pm.',
 
 	# V4.01 (more stuff)
@@ -502,11 +502,11 @@ $lang = array(
 	'msg_linkmail_sent' => 'E-mailt küldtünk a címedre. Kérlek kövesd a benne található utasításokat.',
 
 	'pt_stats' => 'Statisztikák %s',
-	'md_stats' => GWF_SITENAME.' Statisztikák  %s.',
-	'mt_stats' => GWF_SITENAME.', Statisztikák, %s, Grafikonok',
+	'md_stats' => GWF_SITENAME . ' Statisztikák  %s.',
+	'mt_stats' => GWF_SITENAME . ', Statisztikák, %s, Grafikonok',
 	'pt_stats2' => 'Statisztikák %s és %s között',
-	'md_stats2' => GWF_SITENAME.' Statisztikák %s és %s között.',
-	'mt_stats2' => GWF_SITENAME.', Statisztikák, %s, versus, %s, Grafikonok',
+	'md_stats2' => GWF_SITENAME . ' Statisztikák %s és %s között.',
+	'mt_stats2' => GWF_SITENAME . ', Statisztikák, %s, versus, %s, Grafikonok',
 
 	'stat_high' => 'Magas rang',
 	'stat_med' => 'Közepes rang',
@@ -519,10 +519,10 @@ $lang = array(
 
 	# v4.02
 	'btn_all_sites' => 'Minden oldal',
-	'pt_sites_5' => 'Minden oldal itt: '.GWF_SITENAME,
-	'pt_sites_5_tagged' => 'Oldalak %s típusú rejtvényekkel '.GWF_SITENAME,
+	'pt_sites_5' => 'Minden oldal itt: ' . GWF_SITENAME,
+	'pt_sites_5_tagged' => 'Oldalak %s típusú rejtvényekkel ' . GWF_SITENAME,
 	'th_site_country_detail' => 'Oldal eredeti országa',
-	'site_detail_uinfo' => '%s -nak %s/%s pontja van a %s (%s%%). Ranglistán %s '.GWF_SITENAME.', összesen %s pont.',
+	'site_detail_uinfo' => '%s -nak %s/%s pontja van a %s (%s%%). Ranglistán %s ' . GWF_SITENAME . ', összesen %s pont.',
 
 	# v4.03
 	'ft_signup' => 'Bejelentkezés',
@@ -540,9 +540,9 @@ $lang = array(
 	'err_site_down' => '%s jelenleg nem működik.',
 
 	# v4.05 (Private History)
-	'ft_settings' => GWF_SITENAME.' Settings',
+	'ft_settings' => GWF_SITENAME . ' Settings',
 	'btn_set_settings' => 'Save Settings',
-	'btn_wc_settings' => GWF_SITENAME.' Settings',
+	'btn_wc_settings' => GWF_SITENAME . ' Settings',
 	'th_priv_history' => 'Private History',
 	'tt_priv_history' => 'You can toggle your profile a bit more private, and not show dates of last activity.',
 	'msg_priv_hist_0' => 'Your history is now showing dates of last activity again.',

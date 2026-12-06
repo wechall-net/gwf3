@@ -53,7 +53,7 @@ final class Shadowcmd_hunt extends Shadowcmd
 
 		$city = $p->getCityClass();
 		$eta = round($city->getExploreETA($p) * 1.2);
-		$p->pushAction(SR_Party::ACTION_HUNT, $target->getName().' in '.$city->getName(), $eta);
+		$p->pushAction(SR_Party::ACTION_HUNT, $target->getName() . ' in ' . $city->getName(), $eta);
 		$p->setContactEta(rand(10,20));
 		$p->ntice('5134', array($target->getName(), GWF_Time::humanDuration($eta)));
 // 		$p->notice(sprintf('You start to hunt %s. ETA: %s.', $target->getName(), GWF_Time::humanDuration($eta)));

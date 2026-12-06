@@ -26,7 +26,7 @@ final class GWF_VoteMulti extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'vote_multi'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'vote_multi'; }
 	public function getOptionsName() { return 'vm_options'; }
 	public function getColumnDefines()
 	{
@@ -70,8 +70,8 @@ final class GWF_VoteMulti extends GDO
 	#############
 	### HREFs ###
 	#############
-	public function hrefEdit() { return GWF_WEB_ROOT.'index.php?mo=Votes&me=EditPoll&vmid='.$this->getVar('vm_id'); }
-	public function hrefShow() { return GWF_WEB_ROOT.'show_poll/'.$this->getVar('vm_id').'/'.$this->urlencodeSEO('vm_title'); }
+	public function hrefEdit() { return GWF_WEB_ROOT . 'index.php?mo=Votes&me=EditPoll&vmid=' . $this->getVar('vm_id'); }
+	public function hrefShow() { return GWF_WEB_ROOT . 'show_poll/' . $this->getVar('vm_id') . '/' . $this->urlencodeSEO('vm_title'); }
 
 	###############
 	### Display ###
@@ -148,7 +148,7 @@ final class GWF_VoteMulti extends GDO
 	{
 		if ($user instanceof GWF_User)
 		{
-			$ug = GWF_TABLE_PREFIX.'usergroup';
+			$ug = GWF_TABLE_PREFIX . 'usergroup';
 			$uid = $user->getID();
 			$lvl = $user->getLevel();
 			return " (vm_level<=$lvl AND (vm_gid=0 OR (SELECT 1 FROM $ug WHERE ug_groupid=vm_gid AND ug_userid=$uid)))";
@@ -250,7 +250,7 @@ final class GWF_VoteMulti extends GDO
 		} else
 		{
 			$uid = $user->getVar('user_id');
-			$uname = '_y_'.$user->getVar('user_name');
+			$uname = '_y_' . $user->getVar('user_name');
 		}
 
 		if (false === ($name = $t->selectVar('vm_name', "vm_uid=$uid", 'vm_date DESC'))) {
@@ -263,7 +263,7 @@ final class GWF_VoteMulti extends GDO
 			}
 		}
 //		$count = $t->countRows("vm_uid=$uid") + 1;
-		return $uname.'_'.$count;
+		return $uname . '_' . $count;
 	}
 
 	################

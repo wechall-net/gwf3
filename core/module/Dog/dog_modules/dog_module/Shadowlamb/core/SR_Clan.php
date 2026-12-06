@@ -19,7 +19,7 @@ final class SR_Clan extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_clan'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_clan'; }
 	public function getOptionsName() { return 'sr4cl_options'; }
 	public function getColumnDefines()
 	{

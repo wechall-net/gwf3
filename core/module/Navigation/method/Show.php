@@ -8,12 +8,12 @@ final class Navigation_Show extends GWF_Method
 	protected $_tpl = 'show.tpl';
 
 	/** @todo rethink */
-	public function stylesheet($path) { GWF_Website::addCSS(GWF_WEB_ROOT.$path); return $this; }
+	public function stylesheet($path) { GWF_Website::addCSS(GWF_WEB_ROOT . $path); return $this; }
 
 	public function execute()
 	{
 		# Plaintext if called directly
-		if($_GET['mo'].'_'.$_GET['me'] === __CLASS__) {
+		if($_GET['mo'] . '_' . $_GET['me'] === __CLASS__) {
 			$_GET['ajax'] = 1; }
 
 		# The navigation called should have pid == 0
@@ -21,7 +21,7 @@ final class Navigation_Show extends GWF_Method
 
 		# Select all subnavigations from $name
 		$id = GWF_Navigations::getIdByName($name);
-		if (false === ($selects = GDO::table('GWF_Navigations')->selectAll('navis_id', 'navis_pid='.$id)))
+		if (false === ($selects = GDO::table('GWF_Navigations')->selectAll('navis_id', 'navis_pid=' . $id)))
 		{
 			//$this->module->error();
 			$selects = array();
@@ -72,7 +72,7 @@ final class Navigation_Show extends GWF_Method
 		$navi['subs'] = array();
 		$navi['links'] = (false !== ($links = $t->selectAll($cols, $where, 'navi_position', array($pb)))) ? $links : array();
 
-		if (false === ($subs = $navis->selectAll('navis_id', 'navis_pid='.$nsid/*TODO:, 'position'*/)))
+		if (false === ($subs = $navis->selectAll('navis_id', 'navis_pid=' . $nsid/*TODO:, 'position'*/)))
 		{
 			$subs = array(); # TODO: error
 		}

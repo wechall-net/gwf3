@@ -57,13 +57,13 @@ $lang = array(
 	'msg_voted' => 'Спасибо за ваш голос.',
 	'msg_marked_read' => 'Успешно помечено как прочитанные тем: %s.',
 	# Titles
-	'forum_title' => 'Форумы '.GWF_SITENAME,
+	'forum_title' => 'Форумы ' . GWF_SITENAME,
 	'ft_add_board' => 'Добавить новый раздел',
 	'ft_add_thread' => 'Создать новую тему',
 	'ft_edit_board' => 'Редактировать раздел',
 	'ft_edit_thread' => 'Редактировать тему',
 	'ft_options' => 'Настройки форума',
-	'pt_thread' => '%2$s ['.GWF_SITENAME.']->%1$s',
+	'pt_thread' => '%2$s [' . GWF_SITENAME . ']->%1$s',
 	'ft_reply' => 'Ответить в теме',
 	'pt_board' => '%s',
 //	'pt_board' => '%s ['.GWF_SITENAME.']',
@@ -169,66 +169,66 @@ $lang = array(
 	'latest_threads' => 'Последние активности',
 
 	# Moderation EMail
-	'modmail_subj' => GWF_SITENAME.': Модерация сообщения',
+	'modmail_subj' => GWF_SITENAME . ': Модерация сообщения',
 	'modmail_body' =>
-		'Здравствуйте, команда'.PHP_EOL.
-		PHP_EOL.
-		'В форумах '.GWF_SITENAME.' появилось новое сообщение или тема, требующие модерации.'.PHP_EOL.
-		PHP_EOL.
-		'Раздел: %s'.PHP_EOL.
-		'Тема: %s'.PHP_EOL.
-		'От: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Чтобы удалить сообщение, используйте ссылку:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Чтобы одобрить сообщение, используйте ссылку:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Сообщение будет автоматически показано после %s'.PHP_EOL.
-		PHP_EOL.
-		'С уважением,'.PHP_EOL.
-		'Команда '.GWF_SITENAME.PHP_EOL,
+		'Здравствуйте, команда' . PHP_EOL .
+		PHP_EOL .
+		'В форумах ' . GWF_SITENAME . ' появилось новое сообщение или тема, требующие модерации.' . PHP_EOL .
+		PHP_EOL .
+		'Раздел: %s' . PHP_EOL .
+		'Тема: %s' . PHP_EOL .
+		'От: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Чтобы удалить сообщение, используйте ссылку:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Чтобы одобрить сообщение, используйте ссылку:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Сообщение будет автоматически показано после %s' . PHP_EOL .
+		PHP_EOL .
+		'С уважением,' . PHP_EOL .
+		'Команда ' . GWF_SITENAME . PHP_EOL,
 
 	# New Post EMail
-	'submail_subj' => GWF_SITENAME.': Новое сообщение: "%s", автор %s, в %s',
+	'submail_subj' => GWF_SITENAME . ': Новое сообщение: "%s", автор %s, в %s',
 	'submail_body' =>
-		'Здравствуйте, %s'.PHP_EOL.
-		PHP_EOL.
-		'В форумах '.GWF_SITENAME.' появилось новых сообщений: %s'.PHP_EOL.
-		PHP_EOL.
-		'Раздел: %s'.PHP_EOL.
-		'Тема: %s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL. # Multiple msgs possible
-		PHP_EOL.
-		PHP_EOL.
-		'Чтобы открыть тему, перейдите по ссылке:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Чтобы отписаться от этой темы, используйте ссылку ниже:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Чтобы отписаться от всего раздела, используйте ссылку:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'С уважением,'.PHP_EOL.
-		'Команда '.GWF_SITENAME.PHP_EOL,
+		'Здравствуйте, %s' . PHP_EOL .
+		PHP_EOL .
+		'В форумах ' . GWF_SITENAME . ' появилось новых сообщений: %s' . PHP_EOL .
+		PHP_EOL .
+		'Раздел: %s' . PHP_EOL .
+		'Тема: %s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL . # Multiple msgs possible
+		PHP_EOL .
+		PHP_EOL .
+		'Чтобы открыть тему, перейдите по ссылке:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Чтобы отписаться от этой темы, используйте ссылку ниже:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Чтобы отписаться от всего раздела, используйте ссылку:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'С уважением,' . PHP_EOL .
+		'Команда ' . GWF_SITENAME . PHP_EOL,
 
 	'submail_body_part' =>  # that`s the %s above
-		'От: %s'.PHP_EOL.
-		'Заголовок: %s'.PHP_EOL.
-		'Сообщение:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
+		'От: %s' . PHP_EOL .
+		'Заголовок: %s' . PHP_EOL .
+		'Сообщение:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
 		PHP_EOL,
 
 	# v2.01 (last seen)
@@ -295,8 +295,8 @@ $lang = array(
 	'lang_board_descr' => 'Для языка: %s',
 	'lang_root_title' => 'Иноязычные разделы',
 	'lang_root_descr' => 'Неанглоязычные разделы',
-	'md_board' => 'Форумы '.GWF_SITENAME.'. %s',
-	'mt_board' => GWF_SITENAME.', Форум, Гостевые посты, Альтернатива, Форум, Софт',
+	'md_board' => 'Форумы ' . GWF_SITENAME . '. %s',
+	'mt_board' => GWF_SITENAME . ', Форум, Гостевые посты, Альтернатива, Форум, Софт',
 
 	# v2.10 subscribers
 	'subscribers' => '%s подписались на эту тему и получают письма о новых сообщениях.',

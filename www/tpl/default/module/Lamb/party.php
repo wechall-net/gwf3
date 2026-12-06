@@ -14,7 +14,7 @@ foreach ($party->getMembers() as $member)
 
 if (false !== ($ep = $party->getEnemyParty()))
 {
-	echo '<p>Enemy Party</p>'.PHP_EOL;
+	echo '<p>Enemy Party</p>' . PHP_EOL;
 	$i = 1;
 	foreach ($ep->getMembers() as $member)
 	{

@@ -12,7 +12,7 @@ final class Dog_Note extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_note'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_note'; }
 	public function getOptionsName() { return 'lnote_options'; }
 	public function getColumnDefines()
 	{
@@ -88,7 +88,7 @@ final class Dog_Note extends GDO
 		}
 		$othername = $this->getUsername($otherid);
 		$b = chr(2);
-		return sprintf($b.'Note %s %s (%s - %s) ago:'.$b.' %s ('.$b.'ID: %s'.$b.')', $fromto, $othername, $date, $ago, $this->getVar('lnote_msg'), $this->getID());
+		return sprintf($b . 'Note %s %s (%s - %s) ago:' . $b . ' %s (' . $b . 'ID: %s' . $b . ')', $fromto, $othername, $date, $ago, $this->getVar('lnote_msg'), $this->getID());
 	}
 }
 ?>

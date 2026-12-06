@@ -7,7 +7,7 @@ if (!GWF_User::isAdminS()) {
 	return htmlSendToLogin("You need to be admin");
 }
 $title = "Sudoku I";
-$solution = require __DIR__.'/solution.php';
+$solution = require __DIR__ . '/solution.php';
 $score = 4;
 $url = "challenge/sudoku1";
 $creators = "Gizmore";

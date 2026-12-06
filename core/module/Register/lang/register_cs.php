@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	'pt_register' => 'Registrace na '.GWF_SITENAME,
+	'pt_register' => 'Registrace na ' . GWF_SITENAME,
 
 	'title_register' => 'Registrace',
 
@@ -28,28 +28,28 @@ $lang = array(
 	'msg_activated' => 'Tvůj účet je aktivován. Nyní je možné se přihlásit.',
 	'msg_registered' => 'Děkujeme za registraci.',
 
-	'regmail_subject' => 'Registrace na '.GWF_SITENAME,
+	'regmail_subject' => 'Registrace na ' . GWF_SITENAME,
 	'regmail_body' =>
-		'Ahoj %s<br/>'.
-		'<br/>'.
-		'Děkujeme za registraci na '.GWF_SITENAME.'.<br/>'.
-		'Pro dokončení registrace je potřeba aktivovat tvůj účet navštívením odkazu uvedeného níže.<br/>'.
-		'Pokud ses neregistroval na '.GWF_SITENAME.', tak tento email ignoruj nebo nás kontaktuj na '.GWF_SUPPORT_EMAIL.'.<br/>'.
-		'<br/>'.
-		'%s<br/>'.
-		'<br/>'.
-		'%s'.
-		'S pozdravem,<br/>'.
-		GWF_SITENAME.' Team.',
+		'Ahoj %s<br/>' .
+		'<br/>' .
+		'Děkujeme za registraci na ' . GWF_SITENAME . '.<br/>' .
+		'Pro dokončení registrace je potřeba aktivovat tvůj účet navštívením odkazu uvedeného níže.<br/>' .
+		'Pokud ses neregistroval na ' . GWF_SITENAME . ', tak tento email ignoruj nebo nás kontaktuj na ' . GWF_SUPPORT_EMAIL . '.<br/>' .
+		'<br/>' .
+		'%s<br/>' .
+		'<br/>' .
+		'%s' .
+		'S pozdravem,<br/>' .
+		GWF_SITENAME . ' Team.',
 	'err_tos' => 'Je nutné souhlasit s EULA.',
 
 	'regmail_ptbody' =>
-		'Údaje pro přihlášení:<br/><b>'.
-		'Uživatelské jméno: %s<br/>'.
-		'Heslo: %s<br/>'.
-		'</b><br/>'.
-		'Tento email je dobré smazat a uložit si heslo někde jinde.<br/>'.
-		'Hesla neukládáme v otevřené podobě, doporučujeme dělat to samé.<br/>'.
+		'Údaje pro přihlášení:<br/><b>' .
+		'Uživatelské jméno: %s<br/>' .
+		'Heslo: %s<br/>' .
+		'</b><br/>' .
+		'Tento email je dobré smazat a uložit si heslo někde jinde.<br/>' .
+		'Hesla neukládáme v otevřené podobě, doporučujeme dělat to samé.<br/>' .
 		'<br/>',
 
 	### Admin Config ###
@@ -71,10 +71,10 @@ $lang = array(
 	'th_token' => 'Token',
 	'th_timestamp' => 'Čas registrace',
 	'th_ip' => 'Reg IP',
-	'tt_username' => 'Uživatelské jméno musí začínat písmenem.'.PHP_EOL.'Může obsahovat jen písmena, číslice a podtržítko. Délka musí být 3 - %s znaků.',
+	'tt_username' => 'Uživatelské jméno musí začínat písmenem.' . PHP_EOL . 'Může obsahovat jen písmena, číslice a podtržítko. Délka musí být 3 - %s znaků.',
 	'tt_email' => 'Pro registraci je vyžadován platný email.',
 
-	'info_no_cookie' => 'Tvůj prohlížeč nepodporuje cookies nebo nejsou povoleny pro '.GWF_SITENAME.', cookies jsou potřeba pro přihlášení.',
+	'info_no_cookie' => 'Tvůj prohlížeč nepodporuje cookies nebo nejsou povoleny pro ' . GWF_SITENAME . ', cookies jsou potřeba pro přihlášení.',
 
 	# v2.01 (fixes)
 	'msg_mail_sent' => 'Email s instrukcemi jak aktivovat účet byl odeslán.',

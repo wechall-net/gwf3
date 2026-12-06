@@ -43,12 +43,12 @@ while (false !== ($row = $table->fetch($result, GDO::ARRAY_A)))
 {
 	$user->setGDOData($row);
 	echo GWF_Table::rowStart();
-	echo sprintf('<td class="gwf_date">%s</td>', GWF_Time::displayDate($row['wccc_start'])).PHP_EOL;
-	echo sprintf('<td>%s</td>', $user->displayProfileLink()).PHP_EOL;
-	echo sprintf('<td class="gwf_num">%ss</td>', $row['wccc_time']).PHP_EOL;
-	echo sprintf('<td class="gwf_num">%s</td>', $row['wccc_count']).PHP_EOL;
-	echo sprintf('<td class="gwf_num">%s</td>', $row['wccc_solved']).PHP_EOL;
-	echo sprintf('<td class="gwf_num">%.02f%%</td>', $row['wccc_rate']).PHP_EOL;
+	echo sprintf('<td class="gwf_date">%s</td>', GWF_Time::displayDate($row['wccc_start'])) . PHP_EOL;
+	echo sprintf('<td>%s</td>', $user->displayProfileLink()) . PHP_EOL;
+	echo sprintf('<td class="gwf_num">%ss</td>', $row['wccc_time']) . PHP_EOL;
+	echo sprintf('<td class="gwf_num">%s</td>', $row['wccc_count']) . PHP_EOL;
+	echo sprintf('<td class="gwf_num">%s</td>', $row['wccc_solved']) . PHP_EOL;
+	echo sprintf('<td class="gwf_num">%.02f%%</td>', $row['wccc_rate']) . PHP_EOL;
 	echo GWF_Table::rowEnd();
 }
 $table->free($result);

@@ -5,8 +5,8 @@ final class Links_Search extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^link/search$ index.php?mo=Links&me=Search'.PHP_EOL.
-			'RewriteRule ^link/search/([^/]+)$ index.php?mo=Links&me=Search&term=$1'.PHP_EOL;
+			'RewriteRule ^link/search$ index.php?mo=Links&me=Search' . PHP_EOL .
+			'RewriteRule ^link/search/([^/]+)$ index.php?mo=Links&me=Search&term=$1' . PHP_EOL;
 	}
 
 	public function getPageMenuLinks()
@@ -80,7 +80,7 @@ final class Links_Search extends GWF_Method
 	{
 		$form = $adv ? $this->getFormAdv() : $this->getFormQuick();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateSearch(array(), $adv ? '' : $_REQUEST['term']);
+			return $error . $this->templateSearch(array(), $adv ? '' : $_REQUEST['term']);
 		}
 		if ($adv === true)
 		{
@@ -113,7 +113,7 @@ final class Links_Search extends GWF_Method
 	{
 		$table = GDO::table('GWF_Links');
 		if (false === ($matches = $table->searchAdv(GWF_Session::getUser(), $form->getVars()))) {
-			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateSearch(array(), '');
+			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)) . $this->templateSearch(array(), '');
 		}
 		return $this->templateSearch($matches, '');
 	}

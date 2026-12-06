@@ -18,10 +18,10 @@ if (false === ($file = Common::getGetString('f', false)))
 		dldc_die($content);
 	} elseif (isset($_GET['hl']))
 	{
-		$content = '<div class="code">'.GWF_Message::display('[P'.'HP]'.$content.'[/P'.'HP]').'</div>';
+		$content = '<div class="code">' . GWF_Message::display('[P' . 'HP]' . $content . '[/P' . 'HP]') . '</div>';
 	} else
 	{
-		$content = "<code>\n".htmlspecialchars($content)."\n</code>";
+		$content = "<code>\n" . htmlspecialchars($content) . "\n</code>";
 	}
 }
 ?>

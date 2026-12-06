@@ -6,8 +6,8 @@ $lang = array(
 	'sel_folder' => 'Zgjidhni një dosje',
 
 	# Info
-	'pt_guest' => GWF_SITENAME.' Mysafir PN',
-	'pi_guest' => 'Më '.GWF_SITENAME.' ato gjithashtu mund të dërgojë një PN si mysafir. Perdoruesi duhet në mënyrë eksplicite lejen e tij, ai mund të shkruani atyre një përgjigje. Megjithatë, ajo mund të përdoret për të shpejt të raportojnë një gabim.',
+	'pt_guest' => GWF_SITENAME . ' Mysafir PN',
+	'pi_guest' => 'Më ' . GWF_SITENAME . ' ato gjithashtu mund të dërgojë një PN si mysafir. Perdoruesi duhet në mënyrë eksplicite lejen e tij, ai mund të shkruani atyre një përgjigje. Megjithatë, ajo mund të përdoret për të shpejt të raportojnë një gabim.',
 
 	'pi_trashcan' => 'Këtu është PN-plehra. Mesazhet nuk mund te fshihet me të vërtetë. Megjithatë, ju mund të rivendosur mesazhe nga plehra.',
 
@@ -103,39 +103,39 @@ $lang = array(
 //	'th_pm_options' => 'Einstellungen',
 
 	# Welcome PM
-	'wpm_title' => 'Mirë se vini në '.GWF_SITENAME,
+	'wpm_title' => 'Mirë se vini në ' . GWF_SITENAME,
 	'wpm_message' =>
-		'Hallo %s'.PHP_EOL.
-		PHP_EOL.
-		'Mirë se vini në '.GWF_SITENAME.''.PHP_EOL.
-		PHP_EOL.
-		'Ne shpresojmë që ju si faqen tonë të internetit dhe të argëtohen me të.'.PHP_EOL,
+		'Hallo %s' . PHP_EOL .
+		PHP_EOL .
+		'Mirë se vini në ' . GWF_SITENAME . '' . PHP_EOL .
+		PHP_EOL .
+		'Ne shpresojmë që ju si faqen tonë të internetit dhe të argëtohen me të.' . PHP_EOL,
 
 	# New PM Email
-	'mail_subj' => GWF_SITENAME.': Të PN %s',
+	'mail_subj' => GWF_SITENAME . ': Të PN %s',
 	'mail_body' =>
-		'Hallo %s'.PHP_EOL.
-		PHP_EOL.
-		'Nuk është një mesazh të ri privat në për ju '.GWF_SITENAME.'.'.PHP_EOL.
-		PHP_EOL.
-		'E: %s'.PHP_EOL.
-		'Titull: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'--------------------------------------------------------------------------'.
-		PHP_EOL.
-		PHP_EOL.
-		'Ju tani mund të ...'.PHP_EOL.
-		'Ky mesazh automatikisht do lloj:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Kjo fshini mesazh:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'I juaji sinqerisht,'.PHP_EOL.
-		''.GWF_SITENAME.' Dorëshkrim'.PHP_EOL,
+		'Hallo %s' . PHP_EOL .
+		PHP_EOL .
+		'Nuk është një mesazh të ri privat në për ju ' . GWF_SITENAME . '.' . PHP_EOL .
+		PHP_EOL .
+		'E: %s' . PHP_EOL .
+		'Titull: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'--------------------------------------------------------------------------' .
+		PHP_EOL .
+		PHP_EOL .
+		'Ju tani mund të ...' . PHP_EOL .
+		'Ky mesazh automatikisht do lloj:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Kjo fshini mesazh:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'I juaji sinqerisht,' . PHP_EOL .
+		'' . GWF_SITENAME . ' Dorëshkrim' . PHP_EOL,
 
 	# Admin Config
 	'cfg_pm_captcha' => 'Mysafir-CAPTCHA?',

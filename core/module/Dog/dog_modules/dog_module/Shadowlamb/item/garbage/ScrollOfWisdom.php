@@ -21,7 +21,7 @@ final class Item_ScrollOfWisdom extends SR_Item
 	public function getSolution(SR_Player $player)
 	{
 		$pname = strtolower($player->getName());
-		$hash = substr(md5(md5($pname).LAMB_PASSWORD2), 2, 16);
+		$hash = substr(md5(md5($pname) . LAMB_PASSWORD2), 2, 16);
 		return sprintf('%s!%s!wisdom', $pname, $hash);
 	}
 }

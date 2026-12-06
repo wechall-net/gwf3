@@ -33,7 +33,7 @@ if (count($tVars['pms']) > 0)
 	echo $tVars['pagemenu'];
 	echo sprintf('<form id="gwf_pm_form" method="post" action="%s">', $tVars['form_action']);
 	echo GWF_Table::start();
-	echo '<thead><tr><th colspan="5">'.$tVars['folder']->display('pmf_name').'</th></tr></thead>'.PHP_EOL;
+	echo '<thead><tr><th colspan="5">' . $tVars['folder']->display('pmf_name') . '</th></tr></thead>' . PHP_EOL;
 	foreach ($tVars['pms'] as $pm)
 	{
 		$pm instanceof GWF_PM;
@@ -47,9 +47,9 @@ if (count($tVars['pms']) > 0)
 		$icon = sprintf('<a href="%s" class="gwf_pm_icon %s" title="%s" ></a>', $href, $html_class, $tLang->lang($html_class));
 //		echo GWF_Table::column();
 		echo GWF_Table::column(sprintf('<a href="%s">%s</a>', $href, GWF_Time::displayDate($pm->getVar('pm_date'))), 'gwf_date');
-		echo GWF_Table::column($uid === $fromid ? $own : $reply.sprintf('%s', $pm->getSender()->displayProfileLink()));
-		echo GWF_Table::column($uid === $toid ? $own : $reply.sprintf('%s', $pm->getReceiver()->displayProfileLink()));
-		echo GWF_Table::column("$icon ".GWF_HTML::anchor($href, $pm->getVar('pm_title')));
+		echo GWF_Table::column($uid === $fromid ? $own : $reply . sprintf('%s', $pm->getSender()->displayProfileLink()));
+		echo GWF_Table::column($uid === $toid ? $own : $reply . sprintf('%s', $pm->getReceiver()->displayProfileLink()));
+		echo GWF_Table::column("$icon " . GWF_HTML::anchor($href, $pm->getVar('pm_title')));
 		echo GWF_Table::column(sprintf('<input type="checkbox" name="pm[%s]" />', $pm->getID()));
 		echo GWF_Table::rowEnd();
 	}
@@ -58,10 +58,10 @@ if (count($tVars['pms']) > 0)
 	echo GWF_Table::rowEnd();
 	$headers = GWF_Table::getHeaders2($headers, $tVars['sort_url']);
 	$btns =
-		'<input type="submit" name="delete" value="Delete" />'.
-		$tVars['folder_select'].
+		'<input type="submit" name="delete" value="Delete" />' .
+		$tVars['folder_select'] .
 		'<input type="submit" name="move" value="Move" />';
-	$raw_body = '<tr><td colspan="5">'.$btns.'</td></tr>';
+	$raw_body = '<tr><td colspan="5">' . $btns . '</td></tr>';
 	echo $raw_body;
 	echo GWF_Table::end();
 	echo sprintf('</form>');

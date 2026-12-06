@@ -51,7 +51,7 @@ final class WC_AutoChangelog
 						{
 							$username = htmlspecialchars(trim($username));
 							$username = isset($users[$username]) ? $users[$username] : $username;
-							$thx .= sprintf('<a title="%s" href="%sprofile/%s">%s</a>'.PHP_EOL, $username, GWF_WEB_ROOT, $username);
+							$thx .= sprintf('<a title="%s" href="%sprofile/%s">%s</a>' . PHP_EOL, $username, GWF_WEB_ROOT, $username);
 						}
 					}
 				}
@@ -59,12 +59,12 @@ final class WC_AutoChangelog
 				# TODO: HTML formatting
 				$creator = isset($users[$log['creator-displayname']]) ? $users[$log['creator-displayname']] : $log['creator-displayname'];
 
-				$pattern = 'Revision: %s; by <a href="%s/profile/%s">%s</a>; on %s;'.PHP_EOL.'  %s'.PHP_EOL.'%s'.PHP_EOL;
+				$pattern = 'Revision: %s; by <a href="%s/profile/%s">%s</a>; on %s;' . PHP_EOL . '  %s' . PHP_EOL . '%s' . PHP_EOL;
 				$back .= sprintf($pattern, $log['version-name'], GWF_WEB_ROOT, $creator, $creator, $log['date'], str_replace("\n", "\n  ", $comment), $thx);
 			}
 		}
 
-		if (false === file_put_contents(GWF_WWW_PATH.self::$outfile, $back))
+		if (false === file_put_contents(GWF_WWW_PATH . self::$outfile, $back))
 		{
 			# TODO
 		}

@@ -6,8 +6,8 @@ $lang = array(
 	'sel_folder' => 'Elija carpeta',
 
 	# Info
-	'pt_guest' => GWF_SITENAME.' PM de invitado',
-	'pi_guest' => 'En '.GWF_SITENAME.' es también posible enviar un mensaje privado a alguien sin estar conectado a una cuenta, pero no es posible recibir contestación. Sin embargo, puede ser usado para informar de errores rápidamente.',
+	'pt_guest' => GWF_SITENAME . ' PM de invitado',
+	'pi_guest' => 'En ' . GWF_SITENAME . ' es también posible enviar un mensaje privado a alguien sin estar conectado a una cuenta, pero no es posible recibir contestación. Sin embargo, puede ser usado para informar de errores rápidamente.',
 	'pi_trashcan' => 'Esta es su papelera, no puede borrar mensajes completamente, pero puede restaurarlos.',
 
 	# Buttons
@@ -101,39 +101,39 @@ $lang = array(
 //	'th_pm_options' => 'Opciones',
 
 	# Welcome PM
-	'wpm_title' => 'Bienvenido/a a '.GWF_SITENAME,
+	'wpm_title' => 'Bienvenido/a a ' . GWF_SITENAME,
 	'wpm_message' =>
-		'Estimado/a %s'.PHP_EOL.
-		PHP_EOL.
-		'Bienvenido/a a '.GWF_SITENAME.''.PHP_EOL.
-		PHP_EOL.
-		'Esperamos que le guste nuestro sitio y disfrute con él.'.PHP_EOL,
+		'Estimado/a %s' . PHP_EOL .
+		PHP_EOL .
+		'Bienvenido/a a ' . GWF_SITENAME . '' . PHP_EOL .
+		PHP_EOL .
+		'Esperamos que le guste nuestro sitio y disfrute con él.' . PHP_EOL,
 
 	# New PM Email
-	'mail_subj' => GWF_SITENAME.': Nuevo PM de %s',
+	'mail_subj' => GWF_SITENAME . ': Nuevo PM de %s',
 	'mail_body' =>
-		'Hola %s'.PHP_EOL.
-		PHP_EOL.
-		'Hay un nuevo PM para ti en '.GWF_SITENAME.'.'.PHP_EOL.
-		PHP_EOL.
-		'De: %s'.PHP_EOL.
-		'Título: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'--------------------------------------------------------------------------'.
-		PHP_EOL.
-		PHP_EOL.
-		'Usted puede rápidamente:'.PHP_EOL.
-		'Autoarchivar este PM:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Borrar este PM:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Atentamente,'.PHP_EOL.
-		'El Robot de '.GWF_SITENAME.''.PHP_EOL,
+		'Hola %s' . PHP_EOL .
+		PHP_EOL .
+		'Hay un nuevo PM para ti en ' . GWF_SITENAME . '.' . PHP_EOL .
+		PHP_EOL .
+		'De: %s' . PHP_EOL .
+		'Título: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'--------------------------------------------------------------------------' .
+		PHP_EOL .
+		PHP_EOL .
+		'Usted puede rápidamente:' . PHP_EOL .
+		'Autoarchivar este PM:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Borrar este PM:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Atentamente,' . PHP_EOL .
+		'El Robot de ' . GWF_SITENAME . '' . PHP_EOL,
 
 	# Admin Config
 	'cfg_pm_captcha' => 'Usar Captcha para invitados',

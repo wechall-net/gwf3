@@ -2,12 +2,12 @@
 $lang = array(
 	'title' => 'Regex Mini',
 	'info' =>
-		'We are trying hard to make a secure site.<br/>'.PHP_EOL.
-		'So far, we got a secure definition of a username.<br/>'.PHP_EOL.
-		'Unless you prove otherwise.<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'Again you are given <a href="%1$s">the source</a>, also as <a href="%2$s">highlighted version</a>.<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
+		'We are trying hard to make a secure site.<br/>' . PHP_EOL .
+		'So far, we got a secure definition of a username.<br/>' . PHP_EOL .
+		'Unless you prove otherwise.<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'Again you are given <a href="%1$s">the source</a>, also as <a href="%2$s">highlighted version</a>.<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
 		'&copy;Softworx(tm) 2011',
 
 	'username' => 'Username',

@@ -80,7 +80,7 @@ abstract class SR_Elevator extends SR_Entrance
 	#############
 	public function getElevatorKey()
 	{
-		return 'SL_ELEV_'.$this->getElevatorCity();#.'_'.$this->getShortName();
+		return 'SL_ELEV_' . $this->getElevatorCity();#.'_'.$this->getShortName();
 	}
 
 	public function getElevatorFlags(SR_Player $player)
@@ -124,7 +124,7 @@ abstract class SR_Elevator extends SR_Entrance
 			return false;
 		}
 
-		return $city->getLocation($cityname.'_'.$this->getShortName());
+		return $city->getLocation($cityname . '_' . $this->getShortName());
 	}
 
 	private function getElevatorCityNameN($n)
@@ -135,7 +135,7 @@ abstract class SR_Elevator extends SR_Entrance
 			return $c;
 		} elseif ($n < 0)
 		{
-			return $c.'C'.abs($n);
+			return $c . 'C' . abs($n);
 		} else
 		{
 			return sprintf('%s%02d', $c, $n+1);

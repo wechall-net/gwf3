@@ -2,20 +2,20 @@
 $lang = array(
 	'title' => 'Matematica - Piramide matematica',
 	'info' =>
-		'Questa è la prima sfida matematica del sito.<br/>'.
-		'Devi trovare una soluzione breve (massimo %1$s caratteri) per una funzione geometrica.<br/>'.
-		'Ecco la nostra storia:<br/>'.
-		'<br/>'.
-		'Il faraone %3$s vuole una <b>piramide a base quadrata</b>, dove tutti i vertici abbiano la stessa lunghezza \'a\'.<br/>'.
-		'Quello che serve è una formula che calcoli il volume della piramide per una data lunghezza del vertice.<br/>'.
-		'I tuoi colleghi hanno già disegnato uno schizzo della piramide vista di fronte:<br/>'.
-		'%2$s<br/>'.
-		'<br/>'.
-		'Esempio formula: a^3/3*sqrt(a*a)<br/>'.
-		'Aiuto per la notazione: sqrt(), a^2, etc.<br/>'.
-		'<br/>'.
-		'Buon divertimento!<br/>'.
-		'<br/>'.
+		'Questa è la prima sfida matematica del sito.<br/>' .
+		'Devi trovare una soluzione breve (massimo %1$s caratteri) per una funzione geometrica.<br/>' .
+		'Ecco la nostra storia:<br/>' .
+		'<br/>' .
+		'Il faraone %3$s vuole una <b>piramide a base quadrata</b>, dove tutti i vertici abbiano la stessa lunghezza \'a\'.<br/>' .
+		'Quello che serve è una formula che calcoli il volume della piramide per una data lunghezza del vertice.<br/>' .
+		'I tuoi colleghi hanno già disegnato uno schizzo della piramide vista di fronte:<br/>' .
+		'%2$s<br/>' .
+		'<br/>' .
+		'Esempio formula: a^3/3*sqrt(a*a)<br/>' .
+		'Aiuto per la notazione: sqrt(), a^2, etc.<br/>' .
+		'<br/>' .
+		'Buon divertimento!<br/>' .
+		'<br/>' .
 		'Grazie a %3$s per l\'idea, %4$s per il testing, %5$s per una copia di EvalMath e %6$s per aver scritto la classe EvalMath.',
 
 	'th_formula' => 'La tua formula',

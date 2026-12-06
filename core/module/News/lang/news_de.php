@@ -29,8 +29,8 @@ $lang = array(
 	# Main
 	'title' => 'Neuigkeiten',
 	'pt_news' => 'Neuigkeiten vom %s',
-	'mt_news' => 'News, Neuigkeiten, '.GWF_SITENAME.', %s',
-	'md_news' => 'Neues auf '.GWF_SITENAME.'. Seite %s von %s.',
+	'mt_news' => 'News, Neuigkeiten, ' . GWF_SITENAME . ', %s',
+	'md_news' => 'Neues auf ' . GWF_SITENAME . '. Seite %s von %s.',
 
 	# Table Headers
 	'th_email' => 'Ihre EMail',
@@ -55,24 +55,24 @@ $lang = array(
 	'msg_no_news' => 'Es gibt keine neuen Nachrichten in dieser Kategorie.',
 
 	# Newsletter
-	'newsletter_title' => GWF_SITENAME.': Newsletter',
+	'newsletter_title' => GWF_SITENAME . ': Newsletter',
 	'anrede' => 'Hallo %s',
 	'newsletter_wrap' =>
-		'%s, '.PHP_EOL.
-		PHP_EOL.
-		'Du hast dich für den Newsletter auf '.GWF_SITENAME.' eingetragen, und es gibt Neuigkeiten.'.PHP_EOL.
-		'Um dich vom Newsletter auszutragen, rufe folgende Seite auf:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'Und hier die Neuigkeiten auf '.GWF_SITENAME.':'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL,
+		'%s, ' . PHP_EOL .
+		PHP_EOL .
+		'Du hast dich für den Newsletter auf ' . GWF_SITENAME . ' eingetragen, und es gibt Neuigkeiten.' . PHP_EOL .
+		'Um dich vom Newsletter auszutragen, rufe folgende Seite auf:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'Und hier die Neuigkeiten auf ' . GWF_SITENAME . ':' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# Types
 	'type_none' => 'Wählen sie ein Format',
@@ -112,7 +112,7 @@ $lang = array(
 	'cfg_news_per_feed' => 'Nachrichten pro RSS Feed Seite',
 
 	# RSS2 Feed
-	'rss_title' => GWF_SITENAME.' Nachrichten Feed',
+	'rss_title' => GWF_SITENAME . ' Nachrichten Feed',
 
 	# V2.03 (News + Forum)
 	'cfg_news_in_forum' => 'Nachrichten ins Forum posten',
@@ -123,7 +123,7 @@ $lang = array(
 	'btn_forum' => 'Im Forum diskutieren',
 
 	# V3.00 (fixes)
-	'rss_img_title' => GWF_SITENAME.'  Logo',
+	'rss_img_title' => GWF_SITENAME . '  Logo',
 	'cfg_news_comments' => 'Kommentare aktivieren',
 
 	# v3.01 (deletion)

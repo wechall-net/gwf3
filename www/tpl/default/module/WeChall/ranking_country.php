@@ -5,7 +5,7 @@ $headers = array(
 	array($tLang->lang('th_score')),
 );
 
-echo GWF_Box::box($tLang->lang('pi_crank', array($tVars['cname'])), GWF_Country::displayFlagS($tVars['cid']).' '.$tLang->lang('pt_crank', array($tVars['cname'], $tVars['page'])));
+echo GWF_Box::box($tLang->lang('pi_crank', array($tVars['cname'])), GWF_Country::displayFlagS($tVars['cid']) . ' ' . $tLang->lang('pt_crank', array($tVars['cname'], $tVars['page'])));
 
 WC_HTML::rankingPageButtons();
 
@@ -28,5 +28,5 @@ foreach ($tVars['data'] as $user)
 }
 echo GWF_Table::end();
 echo $tVars['page_menu'];
-echo GWF_Box::box($tLang->lang('scorefaq_box', array(GWF_WEB_ROOT.'scoring_faq')));
+echo GWF_Box::box($tLang->lang('scorefaq_box', array(GWF_WEB_ROOT . 'scoring_faq')));
 ?>

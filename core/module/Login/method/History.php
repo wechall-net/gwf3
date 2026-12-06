@@ -5,10 +5,10 @@ final class Login_History extends GWF_Method
 
 	public function execute()
 	{
-		require_once GWF_CORE_PATH.'module/Login/GWF_LoginCleared.php';
-		require_once GWF_CORE_PATH.'module/Login/GWF_LoginHistory.php';
+		require_once GWF_CORE_PATH . 'module/Login/GWF_LoginCleared.php';
+		require_once GWF_CORE_PATH . 'module/Login/GWF_LoginHistory.php';
 		if (false !== Common::getPost('clear')) {
-			return $this->onClear().$this->templateHistory();
+			return $this->onClear() . $this->templateHistory();
 		}
 		return $this->templateHistory();
 	}
@@ -44,7 +44,7 @@ final class Login_History extends GWF_Method
 			'tablehead' => GWF_Table::displayHeaders2($headers),
 			'history' => $history->selectObjects('*', $conditions, $orderby, $ipp, $from),
 //			'sort_url' => $this->module->getMethodURL('History', '&by=%BY%&dir=%DIR%&page=1'),
-			'pagemenu' => GWF_PageMenu::display($page, $nPages, $this->module->getMethodURL('History', '&by='.urlencode($by).'&dir='.urlencode($dir).'&page=%PAGE%')),
+			'pagemenu' => GWF_PageMenu::display($page, $nPages, $this->module->getMethodURL('History', '&by=' . urlencode($by) . '&dir=' . urlencode($dir) . '&page=%PAGE%')),
 			'form' => $form->templateX($this->module->lang('ft_clear')),
 			'cleared' => $cleared,
 		);

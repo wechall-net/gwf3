@@ -4,14 +4,14 @@ $key2 = file_get_contents('key2.key');
 chdir('../../../');
 define('GWF_PAGE_TITLE', '2013 New Years Special');
 require_once('challenge/html_head.php');
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/quangntenemy/2013NYS/index.php', false);
 }
 $chall->showHeader();
 
-require_once GWF_CORE_PATH.'module/WeChall/WC_CryptoChall.php';
+require_once GWF_CORE_PATH . 'module/WeChall/WC_CryptoChall.php';
 $SOLUTION = WC_CryptoChall::generateSolution($secret, true);
 
 if (!($bot = GWF_User::getByName('Silvester2013')))

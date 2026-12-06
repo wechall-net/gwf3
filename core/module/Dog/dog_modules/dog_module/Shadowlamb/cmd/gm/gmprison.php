@@ -30,7 +30,7 @@ final class Shadowcmd_gmprison extends Shadowcmd
 		$a = $p->getAction();
 		if ($a !== SR_Party::ACTION_INSIDE && $a !== SR_Party::ACTION_OUTSIDE)
 		{
-			$bot->reply('The party with '.$args[0].' is moving.');
+			$bot->reply('The party with ' . $args[0] . ' is moving.');
 			return false;
 		}
 

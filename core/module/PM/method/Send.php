@@ -9,10 +9,10 @@ final class PM_Send extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^pm/create$ index.php?mo=PM&me=Send'.PHP_EOL.
-			'RewriteRule ^pm/reply/to/(\d+)/ index.php?mo=PM&me=Send&reply=$1'.PHP_EOL.
-			'RewriteRule ^pm/quote/reply/to/(\d+)/ index.php?mo=PM&me=Send&quote=$1'.PHP_EOL.
-			'RewriteRule ^pm/send/to/([^/]+)$ index.php?mo=PM&me=Send&to=$1'.PHP_EOL;
+			'RewriteRule ^pm/create$ index.php?mo=PM&me=Send' . PHP_EOL .
+			'RewriteRule ^pm/reply/to/(\d+)/ index.php?mo=PM&me=Send&reply=$1' . PHP_EOL .
+			'RewriteRule ^pm/quote/reply/to/(\d+)/ index.php?mo=PM&me=Send&quote=$1' . PHP_EOL .
+			'RewriteRule ^pm/send/to/([^/]+)$ index.php?mo=PM&me=Send&to=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -142,15 +142,15 @@ final class PM_Send extends GWF_Method
 	private function create()
 	{
 		if ((false === ($this->rec = GWF_User::getByName(Common::getPost('username')))) && (false === ($this->rec = GWF_User::getByName(Common::getPost('username_sel'))))) {
-			return GWF_HTML::err('ERR_UNKNOWN_USER').$this->module->requestMethodB('Overview');
+			return GWF_HTML::err('ERR_UNKNOWN_USER') . $this->module->requestMethodB('Overview');
 		}
-		GWF_Website::redirect(GWF_WEB_ROOT.'pm/send/to/'.$this->rec->urlencode('user_name'));
+		GWF_Website::redirect(GWF_WEB_ROOT . 'pm/send/to/' . $this->rec->urlencode('user_name'));
 		die();
 	}
 	private function create2()
 	{
 		if (false === ($this->rec = GWF_User::getByName(Common::getGet('to')))) {
-			return GWF_HTML::err('ERR_UNKNOWN_USER').$this->module->requestMethodB('Overview');
+			return GWF_HTML::err('ERR_UNKNOWN_USER') . $this->module->requestMethodB('Overview');
 		}
 		return $this->templateSend();
 	}
@@ -187,7 +187,7 @@ final class PM_Send extends GWF_Method
 		{
 			$re = $this->module->cfgRE();
 			$old = $this->pm->getVar('pm_title');
-			return (Common::startsWith($old, $re)) ? $old : $re.$old;
+			return (Common::startsWith($old, $re)) ? $old : $re . $old;
 		}
 	}
 
@@ -262,12 +262,12 @@ final class PM_Send extends GWF_Method
 		$tVars = array(
 			'pm' => $preview,
 			'actions' => false,
-			'title' => $preview->display('pm_title').' ('.$this->module->lang('ft_preview').')',
+			'title' => $preview->display('pm_title') . ' (' . $this->module->lang('ft_preview') . ')',
 			'unread' => array(),#GWF_PM::getUnreadPMs($this->module, GWF_Session::getUserID()),
 			'translated' => '',
 		);
 		$preview_t = $this->module->templatePHP('show.php', $tVars);
-		return $errors.$this->templateSend($preview_t);
+		return $errors . $this->templateSend($preview_t);
 	}
 
 	public function getReceiver()
@@ -284,7 +284,7 @@ final class PM_Send extends GWF_Method
 	{
 		$form = $this->getForm();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateSend();
+			return $error . $this->templateSend();
 		}
 
 		# Get reply to field
@@ -312,10 +312,10 @@ final class PM_Send extends GWF_Method
 			case '-4':
 				return GWF_HTML::err('ERR_MAIL_SENT');
 			default:
-				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__.' - Code: '.$result));
+				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__ . ' - Code: ' . $result));
 		}
 
-		return $mail.$this->module->message('msg_sent');
+		return $mail . $this->module->message('msg_sent');
 	}
 
 	##################

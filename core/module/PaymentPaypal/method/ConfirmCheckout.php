@@ -28,7 +28,7 @@ final class PaymentPaypal_ConfirmCheckout extends GWF_Method
 		/* Build a second API request to PayPal, using the token as the
 			ID to get the details on the payment authorization
 		*/
-		$nvpstr = "&TOKEN=".urlencode($paypaltoken);
+		$nvpstr = "&TOKEN=" . urlencode($paypaltoken);
 
 		/* Make the API call and store the results in an array.  If the
 			call was a success, show the authorization details, and provide

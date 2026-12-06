@@ -8,9 +8,9 @@ final class Forum_History extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^forum/history/by/page-(\d+)$ index.php?mo=Forum&me=History&by=&dir=&page=$1'.PHP_EOL.
-			'RewriteRule ^forum/history/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Forum&me=History&by=$1&dir=$2&page=$3'.PHP_EOL.
-			'RewriteRule ^forum/history$ index.php?mo=Forum&me=History&by=thread_lastdate&dir=ASC'.PHP_EOL;
+			'RewriteRule ^forum/history/by/page-(\d+)$ index.php?mo=Forum&me=History&by=&dir=&page=$1' . PHP_EOL .
+			'RewriteRule ^forum/history/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Forum&me=History&by=$1&dir=$2&page=$3' . PHP_EOL .
+			'RewriteRule ^forum/history$ index.php?mo=Forum&me=History&by=thread_lastdate&dir=ASC' . PHP_EOL;
 	}
 
 	public function getPageMenuLinks()
@@ -19,7 +19,7 @@ final class Forum_History extends GWF_Method
 				array(
 						'page_url' => 'forum/history',
 						'page_title' => 'Forum History',
-						'page_meta_desc' => 'History of the '.GWF_SITENAME." Forum",
+						'page_meta_desc' => 'History of the ' . GWF_SITENAME . " Forum",
 				),
 		);
 	}
@@ -66,7 +66,7 @@ final class Forum_History extends GWF_Method
 		$tVars = array(
 			'by' => $this->by,
 			'dir' => $this->dir,
-			'sort_url' => GWF_WEB_ROOT.'forum/history/by/%BY%/%DIR%/page-1',
+			'sort_url' => GWF_WEB_ROOT . 'forum/history/by/%BY%/%DIR%/page-1',
 			'pagemenu' => GWF_PageMenu::display($this->page, $this->nPages, sprintf('%sforum/history/by/%s/%s/page-%%PAGE%%', GWF_WEB_ROOT, $this->by, $this->dir)),
 			'threads' => ($this->threads->selectObjects('*', $this->conditions, $this->orderby, $this->tpp, GWF_PageMenu::getFrom($this->page, $this->tpp))),
 		);

@@ -58,13 +58,13 @@ $lang = array(
 		'msg_marked_read' => '%s threads sono stati impostati come già letti.',
 
 		# Titles
-		'forum_title' => 'Forums di '.GWF_SITENAME,
+		'forum_title' => 'Forums di ' . GWF_SITENAME,
 		'ft_add_board' => 'Aggiungi sezione',
 		'ft_add_thread' => 'Crea thread',
 		'ft_edit_board' => 'Aggiungi sezione preesistente',
 		'ft_edit_thread' => 'Modifica thread',
 		'ft_options' => 'Impostazioni del forum',
-		'pt_thread' => ' %2$s ['.GWF_SITENAME.']->%1$s',
+		'pt_thread' => ' %2$s [' . GWF_SITENAME . ']->%1$s',
 		'ft_reply' => 'Replica al thread',
 		'pt_board' => '%s ',
 		//	'pt_board' => '%s ['.GWF_SITENAME.']',
@@ -171,66 +171,66 @@ $lang = array(
 		'latest_threads' => 'Ultime attività',
 
 		# Moderation EMail
-		'modmail_subj' => GWF_SITENAME.': Modera post',
+		'modmail_subj' => GWF_SITENAME . ': Modera post',
 		'modmail_body' =>
-		'Cari membri dello Staff'.PHP_EOL.
-		PHP_EOL.
-		'C\'è un nuovo post o thread sui forum di '.GWF_SITENAME.' che richiede la vostra moderazione.'.PHP_EOL.
-		PHP_EOL.
-		'Sezione: %s'.PHP_EOL.
-		'Thread: %s'.PHP_EOL.
-		'Da: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Per cancellare il post, utilizzate questo link:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Per autorizzare il post, utilizzate questo link:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Il post sarà visualizzato automaticamente in %s'.PHP_EOL.
-		PHP_EOL.
-		'Cordiali saluti,'.PHP_EOL.
-		'Il team di '.GWF_SITENAME.PHP_EOL,
+		'Cari membri dello Staff' . PHP_EOL .
+		PHP_EOL .
+		'C\'è un nuovo post o thread sui forum di ' . GWF_SITENAME . ' che richiede la vostra moderazione.' . PHP_EOL .
+		PHP_EOL .
+		'Sezione: %s' . PHP_EOL .
+		'Thread: %s' . PHP_EOL .
+		'Da: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Per cancellare il post, utilizzate questo link:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Per autorizzare il post, utilizzate questo link:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Il post sarà visualizzato automaticamente in %s' . PHP_EOL .
+		PHP_EOL .
+		'Cordiali saluti,' . PHP_EOL .
+		'Il team di ' . GWF_SITENAME . PHP_EOL,
 
 		# New Post EMail
-		'submail_subj' => GWF_SITENAME.': Nuovo Post: "%s" by %s in %s',
+		'submail_subj' => GWF_SITENAME . ': Nuovo Post: "%s" by %s in %s',
 		'submail_body' =>
-		'Caro %s'.PHP_EOL.
-		PHP_EOL.
-		'Ci sono %s nuovi Post(s) nel forum di '.GWF_SITENAME.PHP_EOL.
-		PHP_EOL.
-		'Sezione: %s'.PHP_EOL.
-		'Thread: %s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL. # Multiple msgs possible
-		PHP_EOL.
-		PHP_EOL.
-		'Per vedere il thread visita il link seguente:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Per rimuovere la sottoscrizione da questo thread visita il link seguente:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Per rimuovere la sottoscrizione da tutti i thread, puoi usare il link seguente:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Cordiali saluti,'.PHP_EOL.
-		'Il team di '.GWF_SITENAME.PHP_EOL,
+		'Caro %s' . PHP_EOL .
+		PHP_EOL .
+		'Ci sono %s nuovi Post(s) nel forum di ' . GWF_SITENAME . PHP_EOL .
+		PHP_EOL .
+		'Sezione: %s' . PHP_EOL .
+		'Thread: %s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL . # Multiple msgs possible
+		PHP_EOL .
+		PHP_EOL .
+		'Per vedere il thread visita il link seguente:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Per rimuovere la sottoscrizione da questo thread visita il link seguente:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Per rimuovere la sottoscrizione da tutti i thread, puoi usare il link seguente:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Cordiali saluti,' . PHP_EOL .
+		'Il team di ' . GWF_SITENAME . PHP_EOL,
 
 		'submail_body_part' =>  # that`s the %s above
-		'Da: %s'.PHP_EOL.
-		'Titolo: %s'.PHP_EOL.
-		'Messaggio:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
+		'Da: %s' . PHP_EOL .
+		'Titolo: %s' . PHP_EOL .
+		'Messaggio:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
 		PHP_EOL,
 
 		# v2.01 (last seen)
@@ -297,8 +297,8 @@ $lang = array(
 		'lang_board_descr' => 'Per la lingua %s',
 		'lang_root_title' => 'Lingua straniera',
 		'lang_root_descr' => 'Sezioni non in inglese',
-		'md_board' => 'Forums di '.GWF_SITENAME.'. %s',
-		'mt_board' => GWF_SITENAME.', Forum, Guest Posts, Alternativo, Forum, Software',
+		'md_board' => 'Forums di ' . GWF_SITENAME . '. %s',
+		'mt_board' => GWF_SITENAME . ', Forum, Guest Posts, Alternativo, Forum, Software',
 
 		# v2.10 subscribers
 		'subscribers' => '%s utenti hanno sottoscritto il thread e ricevo le E-Mail di notifica.',

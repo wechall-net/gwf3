@@ -10,7 +10,7 @@ final class GWF_UserGroup extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'usergroup'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'usergroup'; }
 	public function getOptionsName() { return 'ug_options'; }
 	public function getColumnDefines()
 	{
@@ -44,7 +44,7 @@ final class GWF_UserGroup extends GDO
 
 	public static function fixGroupMC()
 	{
-		$ug = GWF_TABLE_PREFIX.'usergroup';
+		$ug = GWF_TABLE_PREFIX . 'usergroup';
 		return GDO::table('GWF_Group')->update("group_memberc=(SELECT COUNT(*) FROM $ug WHERE ug_groupid=group_id)");
 	}
 

@@ -19,7 +19,7 @@ final class SR_ClanHistory extends GDO
 	const ADD_STORAGE = 11;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_clan_history'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_clan_history'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -63,7 +63,7 @@ final class SR_ClanHistory extends GDO
 	 */
 	public static function getHistMessage(SR_Player $player, $time, $pname, $action, $iname, $amt)
 	{
-		$key = 'ch_'.$action;
+		$key = 'ch_' . $action;
 		switch ($action)
 		{
 			case self::CREATE: $args = array($pname, $iname); break;
@@ -90,7 +90,7 @@ final class SR_ClanHistory extends GDO
 // 			case self::ADD_MEMBERS: return sprintf('%s has purchased more member slots and the clan can now hold up to %s.', $pname, $amt);
 // 			case self::ADD_WEALTH: return sprintf('%s has purchased more nuyen capacity and the clan can now hold up to %s.', $pname, Shadowfunc::displayNuyen($amt));
 // 			case self::ADD_STORAGE: return sprintf('%s has purchased more storage room and the clan can now hold up to %s.', $pname, Shadowfunc::displayWeight($amt));
-			default: return 'ERR ACTION: '.$action;
+			default: return 'ERR ACTION: ' . $action;
 		}
 		return $player->lang($key, $args);
 	}

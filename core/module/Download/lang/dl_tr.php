@@ -2,8 +2,8 @@
 $lang = array (
 	# Sayfa Başlıkları
 	'pt_list' => 'Download Bölümü',
-	'mt_list' => 'Download Bölümü, Downloads, Exclusive downloads,'. GWF_SITENAME,
-	'md_list' => GWF_SITENAME.'üzerinde özel yüklemeler.',
+	'mt_list' => 'Download Bölümü, Downloads, Exclusive downloads,' . GWF_SITENAME,
+	'md_list' => GWF_SITENAME . 'üzerinde özel yüklemeler.',
 
 	# Sayfa Bilgisi
 	'pi_add' => 'en iyi kullanıcı deneyimi için öncelikle dosya upload, o oturum içine saklanan alırsınız. Daha sonra seçenekleri değiştirmez. Maksimum yükleme boyutu <br/>%s olarak ayarlanır.',
@@ -70,7 +70,7 @@ $lang = array (
 	# Sipariş
 	'order_title' => 'İndir %s (Simgesi: %s için token)',
 	'order_descr' => '%s işareti download satın aldı. Geçerli %s için. Simgesi: %s',
-	'msg_purchased' => 'Ödemeniz alındı ve bir indirme token eklenmiştir. Your token<br/>\'%s\' ve %s için geçerlidir.<br/><b>Yaz olduğu sen at '.GWF_SITENAME.'</b><br/>sadece <a href="%s">hiçbir hesabınız varsa aşağıya simge</a> bu linki izleyin.',
+	'msg_purchased' => 'Ödemeniz alındı ve bir indirme token eklenmiştir. Your token<br/>\'%s\' ve %s için geçerlidir.<br/><b>Yaz olduğu sen at ' . GWF_SITENAME . '</b><br/>sadece <a href="%s">hiçbir hesabınız varsa aşağıya simge</a> bu linki izleyin.',
 
 	# V2.01 (+ col)
 	'th_purchases' => 'Alımlar',
@@ -85,7 +85,7 @@ $lang = array (
 	'tt_dl_guest_down' => 'Mayıs misafirler bu dosyayı download?',
 	'ft_reup' => 'Yeniden yükle Dosya ',
 	'order_descr2' => 'im %s download için satın aldı. Simgesi: %s.',
-	'msg_purchased2' => 'Ödemeniz alındı ve bir indirme token eklenmiştir. Your token <br/>%s<br/><b>Yaz token aşağı hiçbir hesabınız varsa '.GWF_SITENAME.'!</b><br/>deki Else sadece <a href="%s">bu linki</a>izleyin.',
+	'msg_purchased2' => 'Ödemeniz alındı ve bir indirme token eklenmiştir. Your token <br/>%s<br/><b>Yaz token aşağı hiçbir hesabınız varsa ' . GWF_SITENAME . '!</b><br/>deki Else sadece <a href="%s">bu linki</a>izleyin.',
 	'err_group' => 'Siz olması gerekiyor grubunun bu dosyayı indirmek için.',
 	'err_level' => 'Siz bu dosyayı indirmek için %s of userlevel ihtiyacım var.',
 	'err_guest' => 'Misafirler bu dosyayı indirmek için izniniz yok.',
@@ -102,29 +102,29 @@ $lang = array (
 	'msg_enabled' => 'The download has been enabled.',
 	'msg_uploaded_mod' => 'Your file has been uploaded successfully, but has to be reviewed before it is released.',
 
-	'mod_mail_subj' => GWF_SITENAME.': Upload Moderation',
+	'mod_mail_subj' => GWF_SITENAME . ': Upload Moderation',
 	'mod_mail_body' =>
-		'Dear %s'.PHP_EOL.
-		PHP_EOL.
-		'There has been a new file uploaded to '.GWF_SITENAME.' which requires moderation.'.PHP_EOL.
-		PHP_EOL.
-		'From: %s'.PHP_EOL.
-		'File: %s (%s)'.PHP_EOL.
-		'Mime: %s'.PHP_EOL.
-		'Size: %s'.PHP_EOL.
-		'Desc: %s'.PHP_EOL.
-		PHP_EOL.
-		'You can download the file here:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'You can allow the download here:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'You can delete the download here:'.PHP_EOL.
-		'%10$s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' script!',
+		'Dear %s' . PHP_EOL .
+		PHP_EOL .
+		'There has been a new file uploaded to ' . GWF_SITENAME . ' which requires moderation.' . PHP_EOL .
+		PHP_EOL .
+		'From: %s' . PHP_EOL .
+		'File: %s (%s)' . PHP_EOL .
+		'Mime: %s' . PHP_EOL .
+		'Size: %s' . PHP_EOL .
+		'Desc: %s' . PHP_EOL .
+		PHP_EOL .
+		'You can download the file here:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'You can allow the download here:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'You can delete the download here:' . PHP_EOL .
+		'%10$s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' script!',
 );
 ?>

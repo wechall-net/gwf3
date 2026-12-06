@@ -1,7 +1,7 @@
 <?php
 
 $lang = array(
-	'pt_register' => 'Registreeri '.GWF_SITENAME,
+	'pt_register' => 'Registreeri ' . GWF_SITENAME,
 
 	'title_register' => 'Registreeri',
 
@@ -29,28 +29,28 @@ $lang = array(
 	'msg_activated' => 'Teie kasutaja on nüüd aktiveeritud. Palun proovige nüüd sisse logida.',
 	'msg_registered' => 'Aitäh, et registreerusite.',
 
-	'regmail_subject' => 'Registreeri '.GWF_SITENAME,
+	'regmail_subject' => 'Registreeri ' . GWF_SITENAME,
 	'regmail_body' =>
-		'Tere %s<br/>'.
-		'<br/>'.
-		'Täname registreerimast '.GWF_SITENAME.'.<br/>'.
-		'Et lõpetada registreerimine, peate te oma kasutaja aktiveerima, külastades allolevat linki.<br/>'.
-		'Kui sa ei registreerinud leheküljel '.GWF_SITENAME.', palun ignoreeri seda kirja või kontakteeru meiega '.GWF_SUPPORT_EMAIL.'.<br/>'.
-		'<br/>'.
-		'%s<br/>'.
-		'<br/>'.
-		'%s'.
-		'Siirad tervitused,<br/>'.
-		'The '.GWF_SITENAME.' Meeskond.',
+		'Tere %s<br/>' .
+		'<br/>' .
+		'Täname registreerimast ' . GWF_SITENAME . '.<br/>' .
+		'Et lõpetada registreerimine, peate te oma kasutaja aktiveerima, külastades allolevat linki.<br/>' .
+		'Kui sa ei registreerinud leheküljel ' . GWF_SITENAME . ', palun ignoreeri seda kirja või kontakteeru meiega ' . GWF_SUPPORT_EMAIL . '.<br/>' .
+		'<br/>' .
+		'%s<br/>' .
+		'<br/>' .
+		'%s' .
+		'Siirad tervitused,<br/>' .
+		'The ' . GWF_SITENAME . ' Meeskond.',
 	'err_tos' => 'Te peate nõustuma EULA-ga.',
 
 	'regmail_ptbody' =>
-		'Teie sisselogimisandmed on:<br/><b>'.
-		'kasutajanimi: %s<br/>'.
-		'Salasõna: %s<br/>'.
-		'</b><br/>'.
-		'On hea mõte kustutada see e-mail ning salvestada oma parool teise kohta.<br/>'.
-		'Me ei salvesta oma paroole tekstina, ka teie ei tohiks seda teha.<br/>'.
+		'Teie sisselogimisandmed on:<br/><b>' .
+		'kasutajanimi: %s<br/>' .
+		'Salasõna: %s<br/>' .
+		'</b><br/>' .
+		'On hea mõte kustutada see e-mail ning salvestada oma parool teise kohta.<br/>' .
+		'Me ei salvesta oma paroole tekstina, ka teie ei tohiks seda teha.<br/>' .
 		'<br/>',
 
 	### Admin Config ###
@@ -72,10 +72,10 @@ $lang = array(
 	'th_token' => 'Märk',
 	'th_timestamp' => 'Registreerimise aeg',
 	'th_ip' => 'Registreerimise IP',
-	'tt_username' => 'Kasutajanimi peab algama tähega.'.PHP_EOL.'See võib sisaldada ainult tähti, numbreid ning alljooni. Pikkus peab olema 3-%s tähte.',
+	'tt_username' => 'Kasutajanimi peab algama tähega.' . PHP_EOL . 'See võib sisaldada ainult tähti, numbreid ning alljooni. Pikkus peab olema 3-%s tähte.',
 	'tt_email' => 'Registreerimiseks on vaja tõest e-maili.',
 
-	'info_no_cookie' => 'Teie brauser ei toeta küpsiseid või ei ole need lubatud '.GWF_SITENAME.' jaoks, kuid küpsised peavad olema sisselogimiseks lubatud.',
+	'info_no_cookie' => 'Teie brauser ei toeta küpsiseid või ei ole need lubatud ' . GWF_SITENAME . ' jaoks, kuid küpsised peavad olema sisselogimiseks lubatud.',
 
 	# v2.01 (fixes)
 	'msg_mail_sent' => 'E-mail kasutaja aktiveerimise instruktsioonidega on saadetud teie poolt sisestatud e-mailile.',

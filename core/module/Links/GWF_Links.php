@@ -25,7 +25,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 	## GDO ###
 	##########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'links'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'links'; }
 	public function getOptionsName() { return 'link_options'; }
 	public function getColumnDefines()
 	{
@@ -129,20 +129,20 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 	 * @param string $href
 	 * @return GWF_Links
 	 */
-	public static function getByHREF($href) { return self::table(__CLASS__)->selectVar('1', "link_href='".self::escape($href)."'"); }
+	public static function getByHREF($href) { return self::table(__CLASS__)->selectVar('1', "link_href='" . self::escape($href) . "'"); }
 
 	#############
 	### HREFs ###
 	#############
-	public function hrefEdit() { return GWF_WEB_ROOT.'index.php?mo=Links&me=Edit&lid='.$this->getVar('link_id'); }
-	public function hrefRedirect() { return GWF_WEB_ROOT.'links/redirect/'.$this->getVar('link_id').'/'.$this->urlencode('link_descr'); }
+	public function hrefEdit() { return GWF_WEB_ROOT . 'index.php?mo=Links&me=Edit&lid=' . $this->getVar('link_id'); }
+	public function hrefRedirect() { return GWF_WEB_ROOT . 'links/redirect/' . $this->getVar('link_id') . '/' . $this->urlencode('link_descr'); }
 
 	############
 	### Ajax ###
 	############
 	public function getOnClick()
 	{
-		return 'return gwfLinksRedirect('.$this->getVar('link_id').');';
+		return 'return gwfLinksRedirect(' . $this->getVar('link_id') . ');';
 	}
 
 	###############
@@ -162,10 +162,10 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 	{
 		$href = $this->getVar('link_href');
 		if (Common::startsWith($href, '/')) {
-			$href = GWF_WEB_ROOT.substr($href, 1);
+			$href = GWF_WEB_ROOT . substr($href, 1);
 		}
 
-		$class = $class === '' ? '' : ' class="'.$class.'"';
+		$class = $class === '' ? '' : ' class="' . $class . '"';
 
 		return sprintf('<a%s href="%s" onclick="%s">%s</a>', $class, GWF_HTML::display($href), $this->getOnClick(), $this->display('link_descr'));
 	}
@@ -222,7 +222,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 
 	public function hrefFavorite($bool=true)
 	{
-		return GWF_WEB_ROOT.'index.php?mo=Links&me=Favorite&lid='.$this->getVar('link_id').'&'.($bool?'my':'no').'=favorite';
+		return GWF_WEB_ROOT . 'index.php?mo=Links&me=Favorite&lid=' . $this->getVar('link_id') . '&' . ($bool?'my':'no') . '=favorite';
 	}
 
 	################
@@ -264,7 +264,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 			'link_favcount' => 0,
 			'link_options' => $options,
 			'link_voteid' => 0,
-			'link_readby' => $user === false ? ':' : ':'.$user->getVar('user_id').':',
+			'link_readby' => $user === false ? ':' : ':' . $user->getVar('user_id') . ':',
 			'link_tags' => $tags,
 			'link_popular' => 0,
 			'link_lang' => $langid,
@@ -292,7 +292,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		if (false === ($tag = GWF_LinksTag::getByName($tag))) {
 			return '1';
 		}
-		$ltm = GWF_TABLE_PREFIX.'links_tagmap';
+		$ltm = GWF_TABLE_PREFIX . 'links_tagmap';
 		$tid = $tag->getID();
 //		echo "(SELECT 1 FROM $ltm WHERE ltm_lid=link_id AND ltm_tid=$tid)";
 		return "SELECT 1 FROM $ltm WHERE ltm_lid=link_id AND ltm_ltid=$tid";
@@ -442,7 +442,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 	{
 		if (is_object($user))
 		{
-			return strpos($this->getVar('link_readby'), ':'.$user->getID().':') !== false;
+			return strpos($this->getVar('link_readby'), ':' . $user->getID() . ':') !== false;
 		} else
 		{
 			return !GWF_Time::isToday($this->getVar('link_date'));
@@ -453,7 +453,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 	{
 		if (is_object($user) && !$this->hasRead($user))
 		{
-			return $this->saveVar('link_readby', $this->getVar('link_readby').$user->getID().':');
+			return $this->saveVar('link_readby', $this->getVar('link_readby') . $user->getID() . ':');
 		}
 		return true;
 	}
@@ -500,7 +500,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		$maxvote = $module->cfgVoteMax();
 		$guestvotes = $module->cfgGuestVotes();
 
-		if (false === ($vs = Module_Votes::installVoteScoreTable('link_'.$link_id, $minvote, $maxvote, $guestvotes))) {
+		if (false === ($vs = Module_Votes::installVoteScoreTable('link_' . $link_id, $minvote, $maxvote, $guestvotes))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 

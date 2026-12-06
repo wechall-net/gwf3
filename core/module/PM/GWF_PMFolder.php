@@ -6,7 +6,7 @@ final class GWF_PMFolder extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'pm_folder'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'pm_folder'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -49,7 +49,7 @@ final class GWF_PMFolder extends GDO
 	{
 		return array_merge(
 			GWF_PMFolder::getDefaultFolders(),
-			GDO::table('GWF_PMFolder')->selectObjects('*', 'pmf_uid='.intval($userid), $orderby)
+			GDO::table('GWF_PMFolder')->selectObjects('*', 'pmf_uid=' . intval($userid), $orderby)
 //			GDO::table('GWF_PMFolder')->select('pmf_uid='.intval($userid), $orderby)
 		);
 	}
@@ -59,7 +59,7 @@ final class GWF_PMFolder extends GDO
 	#############
 	public function getOverviewHREF()
 	{
-		return GWF_WEB_ROOT.sprintf('pm/folder/%d/%s/by/pm_date/DESC/page-1', $this->getID(), $this->urlencodeSEO('pmf_name'));
+		return GWF_WEB_ROOT . sprintf('pm/folder/%d/%s/by/pm_date/DESC/page-1', $this->getID(), $this->urlencodeSEO('pmf_name'));
 	}
 
 	################
@@ -168,7 +168,7 @@ final class GWF_PMFolder extends GDO
 	 */
 	public static function repairFolderCount()
 	{
-		return self::table(__CLASS__)->update("pmf_count=(SELECT COUNT(*) FROM ".GWF_TABLE_PREFIX.'pm'." WHERE pm_to_folder=pmf_id OR pm_from_folder=pmf_id)");
+		return self::table(__CLASS__)->update("pmf_count=(SELECT COUNT(*) FROM " . GWF_TABLE_PREFIX . 'pm' . " WHERE pm_to_folder=pmf_id OR pm_from_folder=pmf_id)");
 	}
 }
 

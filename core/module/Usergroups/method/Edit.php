@@ -7,7 +7,7 @@ final class Usergroups_Edit extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^edit_usergroup/(\d+)/[^/]+$ index.php?mo=Usergroups&me=Edit&gid=$1'.PHP_EOL;
+		return 'RewriteRule ^edit_usergroup/(\d+)/[^/]+$ index.php?mo=Usergroups&me=Edit&gid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -35,11 +35,11 @@ final class Usergroups_Edit extends GWF_Method
 		}
 
 		if (false !== ($array = Common::getPostArray('kick'))) {
-			return $this->onKick($group, $array).$this->templateEdit($group);
+			return $this->onKick($group, $array) . $this->templateEdit($group);
 		}
 
 		if (false !== ($array = Common::getPostArray('accept'))) {
-			return $this->onAccept($group, $array).$this->templateEdit($group);
+			return $this->onAccept($group, $array) . $this->templateEdit($group);
 		}
 
 		if (false !== ($array = Common::getPostArray('co'))) {
@@ -94,12 +94,12 @@ final class Usergroups_Edit extends GWF_Method
 
 		$tVars = array(
 			'group' => $group,
-			'form_action' => GWF_WEB_ROOT.'edit_usergroup/'.$group->getVar('group_id').'/'.$group->urlencodeSEO('group_name'),
+			'form_action' => GWF_WEB_ROOT . 'edit_usergroup/' . $group->getVar('group_id') . '/' . $group->urlencodeSEO('group_name'),
 			'form_edit' => $form->templateY($this->module->lang('ft_edit')),
 			'form_invite' => $form_invite->templateX($this->module->lang('ft_invite')),
 			'form_delete' => $formDelete,
-			'pagemenu_members' => GWF_PageMenu::display($pageM, $nPagesM, GWF_WEB_ROOT.'index.php?mo=Usergroups&me=Edit&memberpage=%PAGE%&requestpage='.$pageR),
-			'pagemenu_requests' => GWF_PageMenu::display($pageR, $nPagesR, GWF_WEB_ROOT.'index.php?mo=Usergroups&me=Edit&requestpage=%PAGE%&memberpage='.$pageM),
+			'pagemenu_members' => GWF_PageMenu::display($pageM, $nPagesM, GWF_WEB_ROOT . 'index.php?mo=Usergroups&me=Edit&memberpage=%PAGE%&requestpage=' . $pageR),
+			'pagemenu_requests' => GWF_PageMenu::display($pageR, $nPagesR, GWF_WEB_ROOT . 'index.php?mo=Usergroups&me=Edit&requestpage=%PAGE%&memberpage=' . $pageM),
 			'users' => $this->getMembers($group),
 			'requests' => $this->getJoinRequests($group),
 		);
@@ -178,7 +178,7 @@ final class Usergroups_Edit extends GWF_Method
 	{
 		$form = $this->getForm($group);
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->templateEdit($group);
+			return $errors . $this->templateEdit($group);
 		}
 
 		$options = 0;
@@ -197,10 +197,10 @@ final class Usergroups_Edit extends GWF_Method
 		}
 
 		if (false !== ($errors = $this->module->adjustFlags($group))) {
-			return $errors.$this->templateEdit($group);
+			return $errors . $this->templateEdit($group);
 		}
 
-		return $this->module->message('msg_edited').$this->templateEdit($group);
+		return $this->module->message('msg_edited') . $this->templateEdit($group);
 	}
 
 	private function changeGroupName(GWF_Group $group, $new_name)
@@ -223,8 +223,8 @@ final class Usergroups_Edit extends GWF_Method
 		}
 
 		if (false === $board->saveVars(array(
-			'board_title' => 'Usergroup: '.$new_name,
-			'board_descr' => 'Board for the '.$new_name.' group',
+			'board_title' => 'Usergroup: ' . $new_name,
+			'board_descr' => 'Board for the ' . $new_name . ' group',
 		))) {
 			return false;
 		}
@@ -297,11 +297,11 @@ final class Usergroups_Edit extends GWF_Method
 	{
 		$form = $this->getFormInvite($group);
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->templateEdit($group);
+			return $errors . $this->templateEdit($group);
 		}
 
 		if (false === ($user = GWF_User::getByName($_POST['username']))) {
-			return GWF_HTML::err('ERR_UNKNOWN_USER').$this->templateEdit($group);
+			return GWF_HTML::err('ERR_UNKNOWN_USER') . $this->templateEdit($group);
 		}
 
 		$back = '';
@@ -309,13 +309,13 @@ final class Usergroups_Edit extends GWF_Method
 		{
 			if (false === GWF_UsergroupsInvite::invite($user->getID(), $group->getID()))
 			{
-				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateEdit($group);
+				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)) . $this->templateEdit($group);
 			}
 		}
 
 		$back = $this->sendInvitePM($user, $group);
 
-		return $back.$this->module->message('msg_invited', array($user->displayUsername())).$this->templateEdit($group);
+		return $back . $this->module->message('msg_invited', array($user->displayUsername())) . $this->templateEdit($group);
 	}
 
 	#################
@@ -329,8 +329,8 @@ final class Usergroups_Edit extends GWF_Method
 	private function getPMMessage(GWF_User $user, GWF_Group $group, $bbcode=true)
 	{
 		# bbcode urls, no web root needed
-		$href_join = '/index.php?mo=Usergroups&me=Join&gid='.$group->getVar('group_id');
-		$href_deny = '/index.php?mo=Usergroups&me=Join&deny='.$group->getVar('group_id');
+		$href_join = '/index.php?mo=Usergroups&me=Join&gid=' . $group->getVar('group_id');
+		$href_deny = '/index.php?mo=Usergroups&me=Join&deny=' . $group->getVar('group_id');
 		$founder = $group->getFounder();
 
 		if ($bbcode === true)
@@ -370,21 +370,21 @@ final class Usergroups_Edit extends GWF_Method
 	private function onSetPriv(GWF_Group $group, array $array, $flag, $bool)
 	{
 		if (false === ($user = GWF_User::getByName(key($array)))) {
-			return GWF_HTML::err('ERR_UNKNOWN_USER').$this->templateEdit($group);
+			return GWF_HTML::err('ERR_UNKNOWN_USER') . $this->templateEdit($group);
 		}
 
 		$uname = $user->displayUsername();
 
 		if (false === ($row = GDO::table('GWF_UserGroup')->getRow($user->getID(), $group->getID()))) {
-			return $this->module->error('err_not_in_group', $uname).$this->templateEdit($group);
+			return $this->module->error('err_not_in_group', $uname) . $this->templateEdit($group);
 		}
 
 		if (false === $row->saveOption($flag, $bool)) {
-			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateEdit($group);
+			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)) . $this->templateEdit($group);
 		}
 
 		return
-			$this->module->message('msg_ugf_'.$flag.'_'.intval($bool), array($uname)).
+			$this->module->message('msg_ugf_' . $flag . '_' . intval($bool), array($uname)) .
 			$this->templateEdit($group);
 	}
 
@@ -419,15 +419,15 @@ final class Usergroups_Edit extends GWF_Method
 	{
 		$form = $this->formDelete($group);
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateEdit($group);
+			return $error . $this->templateEdit($group);
 		}
 
 		if ($group->getFounderID() !== GWF_Session::getUserID()) {
-			return GWF_HTML::err('ERR_NO_PERMISSION').$this->templateEdit($group);
+			return GWF_HTML::err('ERR_NO_PERMISSION') . $this->templateEdit($group);
 		}
 
 		$acl = GDO::table('GWF_UserGroup');
-		if (false === $acl->deleteWhere('ug_groupid='.$group->getVar('group_id'))) {
+		if (false === $acl->deleteWhere('ug_groupid=' . $group->getVar('group_id'))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 		$n2 = $acl->affectedRows();

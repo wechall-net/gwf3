@@ -11,10 +11,10 @@ final class Forum_Subscribe extends GWF_Method
 	{
 		$c = GWF_Random::TOKEN_LEN;
 		return
-			'RewriteRule ^forum/subscribe/to/([0-9]+)/[^/]+$ index.php?mo=Forum&me=Subscribe&tid=$1&sub=me'.PHP_EOL.
-			'RewriteRule ^forum/unsubscribe/from/([0-9]+)/[^/]+$ index.php?mo=Forum&me=Subscribe&tid=$1&unsub=me'.PHP_EOL.
-			'RewriteRule ^forum/unsubscribe/([0-9]+)/([0-9a-zA-Z]{'.$c.'})/from/([0-9]+)/[^/]+$ index.php?mo=Forum&me=Subscribe&uid=$1&ext_thread=$2&tid=$3'.PHP_EOL.
-			'RewriteRule ^forum/unsubscribe/([0-9]+)/([0-9a-zA-Z]{'.$c.'})/from/all$ index.php?mo=Forum&me=Subscribe&uid=$1&ext_all=$2'.PHP_EOL;
+			'RewriteRule ^forum/subscribe/to/([0-9]+)/[^/]+$ index.php?mo=Forum&me=Subscribe&tid=$1&sub=me' . PHP_EOL .
+			'RewriteRule ^forum/unsubscribe/from/([0-9]+)/[^/]+$ index.php?mo=Forum&me=Subscribe&tid=$1&unsub=me' . PHP_EOL .
+			'RewriteRule ^forum/unsubscribe/([0-9]+)/([0-9a-zA-Z]{' . $c . '})/from/([0-9]+)/[^/]+$ index.php?mo=Forum&me=Subscribe&uid=$1&ext_thread=$2&tid=$3' . PHP_EOL .
+			'RewriteRule ^forum/unsubscribe/([0-9]+)/([0-9a-zA-Z]{' . $c . '})/from/all$ index.php?mo=Forum&me=Subscribe&uid=$1&ext_all=$2' . PHP_EOL;
 	}
 
 	/**
@@ -145,7 +145,7 @@ final class Forum_Subscribe extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-		return $this->module->message('msg_unsub_all', array(GWF_WEB_ROOT.'forum'));
+		return $this->module->message('msg_unsub_all', array(GWF_WEB_ROOT . 'forum'));
 	}
 
 	private function onUnSubscribeExtThread($token)

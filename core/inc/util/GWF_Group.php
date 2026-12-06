@@ -27,7 +27,7 @@ final class GWF_Group extends GDO
 	const VISIBLE_GROUP = 0x1000; # Is visible in group list
 	const VISIBLE_MEMBERS = 0x2000; # Is memberlist always visible
 
-	public function getTableName() { return GWF_TABLE_PREFIX.'group'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'group'; }
 	public function getClassName() { return __CLASS__; }
 	public function getOptionsName() { return 'group_options'; }
 	public function getColumnDefines()
@@ -73,9 +73,9 @@ final class GWF_Group extends GDO
 			case self::MODERATE:
 			case self::FREE:
 			case self::SYSTEM:
-				return $module->lang('th_group_options&'.$flag);
+				return $module->lang('th_group_options&' . $flag);
 			default:
-				return 'ERR_GRP_FLAG'.$flag;
+				return 'ERR_GRP_FLAG' . $flag;
 		}
 	}
 
@@ -88,9 +88,9 @@ final class GWF_Group extends GDO
 			case self::COMUNITY:
 			case self::HIDDEN:
 			case self::SCRIPT:
-				return $module->lang('th_group_options&'.$flag);
+				return $module->lang('th_group_options&' . $flag);
 			default:
-				return 'ERR_GRP_FLAG'.$flag;
+				return 'ERR_GRP_FLAG' . $flag;
 		}
 	}
 }

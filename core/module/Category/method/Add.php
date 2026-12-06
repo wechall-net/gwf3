@@ -9,7 +9,7 @@ final class Category_Add extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^category/add/?$ index.php?mo=Category&me=Add'.PHP_EOL;
+		return 'RewriteRule ^category/add/?$ index.php?mo=Category&me=Add' . PHP_EOL;
 //		return $this->getHTAccessMethod();
 	}
 
@@ -72,7 +72,7 @@ final class Category_Add extends GWF_Method
 	{
 		$form = $this->getForm();
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->templateAdd();
+			return $errors . $this->templateAdd();
 		}
 		$cat = new GWF_Category(array(
 			'cat_tree_id' => 0,
@@ -83,7 +83,7 @@ final class Category_Add extends GWF_Method
 			'cat_group' => $form->getVar('group'),
 		));
 		if (false === ($cat->insert())) {
-			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateAdd();
+			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)) . $this->templateAdd();
 		}
 
 		$cat->rebuildFullTree();

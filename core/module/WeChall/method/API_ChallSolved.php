@@ -29,7 +29,7 @@ final class WeChall_API_ChallSolved extends GWF_Method
 
 	public function templateOutput($date, $amt)
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_ChallSolved.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_ChallSolved.php';
 		$table = GDO::table('WC_ChallSolved');
 
 		if (false === ($result = $table->selectAll('*', "csolve_date>='{$date}'", 'csolve_date DESC', NULL, $amt)))
@@ -53,7 +53,7 @@ final class WeChall_API_ChallSolved extends GWF_Method
 			$row['solvecount'] = $chall->getVar('chall_solvecount');
 			$row['curl'] = $chall->getVar('chall_url');
 			$row = array_map(array(__CLASS__, 'escapeCSV'), $row);
-			$back .= implode('::', $row).PHP_EOL;
+			$back .= implode('::', $row) . PHP_EOL;
 		}
 		return $back;
 	}

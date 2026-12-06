@@ -3,7 +3,7 @@ $solution = require 'solution.php';
 chdir('../../../');
 define('GWF_PAGE_TITLE', 'LoFi');
 require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/guesswork/LoFi/index.php', $solution);
 }
@@ -32,7 +32,7 @@ if ((false === ($user = GWF_Session::getUser())) ||
 		$user2 = GWF_User::getByName('Gizmore');
 		$posts = array(
 			GWF_ForumPost::fakePost($user1, $chall->lang('msg_title'), $msg1, 0, 0, 0, '20220430023137', true),
-			GWF_ForumPost::fakePost($user2, 'Re: '.$chall->lang('msg_title'), $msg2, 0, 0, 0, '20220430023142', true),
+			GWF_ForumPost::fakePost($user2, 'Re: ' . $chall->lang('msg_title'), $msg2, 0, 0, 0, '20220430023142', true),
 		);
 
 		$tVars = array(

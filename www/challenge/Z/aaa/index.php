@@ -2,7 +2,7 @@
 chdir("../../../");
 define('GWF_PAGE_TITLE', 'AAA');
 require_once("challenge/html_head.php");
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 
 if (false === ($chall = WC_Challenge::getByTitle("Anderson Application Auditing"))) {
 	$chall = WC_Challenge::dummyChallenge('Anderson Application Auditing');

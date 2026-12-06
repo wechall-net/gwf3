@@ -12,7 +12,7 @@ final class GWF_Newsletter extends GDO
 	const WANT_REMINDER = 0x04;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'newsletter'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'newsletter'; }
 	public function getOptionsName() { return 'nl_options'; }
 	public function getColumnDefines()
 	{
@@ -61,12 +61,12 @@ final class GWF_Newsletter extends GDO
 
 	public function hasBeenMailed($newsid)
 	{
-		return strpos($this->getVar('nl_mailed_ids'), ':'.intval($newsid).':') !== false;
+		return strpos($this->getVar('nl_mailed_ids'), ':' . intval($newsid) . ':') !== false;
 	}
 
 	public function setBeenMailed($newsid)
 	{
-		return $this->saveVar('nl_mailed_ids', $this->getVar('nl_mailed_ids').intval($newsid).':');
+		return $this->saveVar('nl_mailed_ids', $this->getVar('nl_mailed_ids') . intval($newsid) . ':');
 	}
 
 	###
@@ -208,18 +208,18 @@ final class GWF_Newsletter extends GDO
 		$key = GWF_HTML::display($key);
 		$value = (int)$value;
 
-		$back = sprintf('<select name="%s">'.PHP_EOL, $key);
+		$back = sprintf('<select name="%s">' . PHP_EOL, $key);
 
 		$sel = GWF_HTML::selected($value === 0);
-		$back .= sprintf('<option value="%d"%s>%s</option>'.PHP_EOL, 0, $sel, $module->lang('type_none'));
+		$back .= sprintf('<option value="%d"%s>%s</option>' . PHP_EOL, 0, $sel, $module->lang('type_none'));
 
 		$sel = GWF_HTML::selected($value === self::WANT_TEXT);
-		$back .= sprintf('<option value="%d"%s>%s</option>'.PHP_EOL, self::WANT_TEXT, $sel, $module->lang('type_text'));
+		$back .= sprintf('<option value="%d"%s>%s</option>' . PHP_EOL, self::WANT_TEXT, $sel, $module->lang('type_text'));
 
 		$sel = GWF_HTML::selected($value === self::WANT_HTML);
-		$back .= sprintf('<option value="%d"%s>%s</option>'.PHP_EOL, self::WANT_HTML, $sel, $module->lang('type_html'));
+		$back .= sprintf('<option value="%d"%s>%s</option>' . PHP_EOL, self::WANT_HTML, $sel, $module->lang('type_html'));
 
-		$back .= '</select>'.PHP_EOL;
+		$back .= '</select>' . PHP_EOL;
 
 		return $back;
 	}
@@ -245,7 +245,7 @@ final class GWF_Newsletter extends GDO
 
 	public function getUnsignHREF()
 	{
-		return GWF_WEB_ROOT.sprintf('newsletter/unsubscribe/%s/%s', $this->getEmail(), $this->getToken());
+		return GWF_WEB_ROOT . sprintf('newsletter/unsubscribe/%s/%s', $this->getEmail(), $this->getToken());
 	}
 
 	############

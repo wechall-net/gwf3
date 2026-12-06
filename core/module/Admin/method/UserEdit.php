@@ -18,10 +18,10 @@ final class Admin_UserEdit extends GWF_Method
 		$nav = $this->module->templateNav();
 
 		if (false !== Common::getPost('edit')) {
-			return $nav.$this->onEdit().$this->templateUserEdit();
+			return $nav . $this->onEdit() . $this->templateUserEdit();
 		}
 
-		return $nav.$this->templateUserEdit();
+		return $nav . $this->templateUserEdit();
 	}
 
 	private function sanitize()
@@ -66,7 +66,7 @@ final class Admin_UserEdit extends GWF_Method
 		$tVars = array(
 			'form' => $form->templateY($this->module->lang('ft_useredit', array( $u->displayUsername()))),
 			'href_login_as' => Module_Admin::getLoginAsURL($u->urlencode('user_name')),
-			'href_user_groups' => GWF_WEB_ROOT.'index.php?mo=Admin&me=UserGroup&uid='.$u->getID(),
+			'href_user_groups' => GWF_WEB_ROOT . 'index.php?mo=Admin&me=UserGroup&uid=' . $u->getID(),
 			'user' => $u,
 		);
 		return $this->module->templatePHP('user_edit.php', $tVars);
@@ -191,7 +191,7 @@ final class Admin_UserEdit extends GWF_Method
 		if ($newFlag)
 		{
 			$uid = $this->user->getID();
-			GDO::table('GWF_Session')->deleteWhere('sess_user='.$uid);
+			GDO::table('GWF_Session')->deleteWhere('sess_user=' . $uid);
 		}
 
 		$key = $newFlag === true ? 'msg_deleted' : 'msg_undeleted';

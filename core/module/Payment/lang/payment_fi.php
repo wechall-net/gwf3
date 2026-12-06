@@ -23,7 +23,7 @@ $lang = array(
 	'err_can_order' => 'Sinä et saa ostaa tätä.',
 	'err_paysite' => 'Tämä maksuprosessori on tuntematon.',
 	'err_order' => 'Ostosta ei löytynyt.',
-	'err_token' => 'Antamasi '.GWF_SITENAME.' sivunimi on epäkelpo.',
+	'err_token' => 'Antamasi ' . GWF_SITENAME . ' sivunimi on epäkelpo.',
 	'err_xtoken' => 'Sinun %s merkki on epäkelpo.',
 	'err_crit' => 'Tapahtui virhe käsiteltäessäsi ostostasi.<br/>Ole hyvä ja ota yhteyttä sivun ylläpitäjään ja kerro ostosi koodi: %s.',
 

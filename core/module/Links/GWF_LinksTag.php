@@ -9,7 +9,7 @@ final class GWF_LinksTag extends GDO
 	## GDO ###
 	##########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'links_tag'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'links_tag'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -30,7 +30,7 @@ final class GWF_LinksTag extends GDO
 	#############
 	### HREFs ###
 	#############
-	public function hrefOverview() { return GWF_WEB_ROOT.'links/'.$this->urlencode('lt_name'); }
+	public function hrefOverview() { return GWF_WEB_ROOT . 'links/' . $this->urlencode('lt_name'); }
 
 	##############
 	### Static ###
@@ -42,7 +42,7 @@ final class GWF_LinksTag extends GDO
 	 */
 	public static function getByName($tagname)
 	{
-		return self::table(__CLASS__)->selectFirstObject('*', "lt_name='".self::escape($tagname)."'");
+		return self::table(__CLASS__)->selectFirstObject('*', "lt_name='" . self::escape($tagname) . "'");
 	}
 
 	/**
@@ -66,7 +66,7 @@ final class GWF_LinksTag extends GDO
 		static $last_orderby = true;
 
 		if ($last_orderby === $orderby) {
-			if ($tags === true) { die('WRONG_ARGS_ERR in '.__FILE__.' line '.__LINE__); }
+			if ($tags === true) { die('WRONG_ARGS_ERR in ' . __FILE__ . ' line ' . __LINE__); }
 			return $tags;
 		} else {
 			$tags = true;

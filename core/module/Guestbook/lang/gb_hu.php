@@ -2,8 +2,8 @@
 
 $lang = array(
 	# Default GB Name
-	'default_title' => GWF_SITENAME.' Vendégkönyv',
-	'default_descr' => 'A(z) '.GWF_SITENAME.' Vendégkönyve',
+	'default_title' => GWF_SITENAME . ' Vendégkönyv',
+	'default_descr' => 'A(z) ' . GWF_SITENAME . ' Vendégkönyve',
 
 	# Errors
 	'err_gb' => 'A vendégkönyv nem létezik.',
@@ -76,26 +76,26 @@ $lang = array(
 
 	# v2.01 fixes and mail
 	'cfg_gb_level' => 'Minimum szint a vendégkönyv szerkesztéséhez',
-	'mails_signed' => GWF_SITENAME.': Vendégkönyv aláírva',
+	'mails_signed' => GWF_SITENAME . ': Vendégkönyv aláírva',
 	'mailb_signed' =>
-		'Kedves %s'.PHP_EOL.
-		PHP_EOL.
-		'A %s vendégkönyvet aláírta: %s (%s)'.PHP_EOL.
-		'Üzenet:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Automatikusan meg tudod jeleníteni ezt a bejegyzést azáltal, hogy ráklikkelsz az alábbi linkre:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Kedves %s' . PHP_EOL .
+		PHP_EOL .
+		'A %s vendégkönyvet aláírta: %s (%s)' . PHP_EOL .
+		'Üzenet:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Automatikusan meg tudod jeleníteni ezt a bejegyzést azáltal, hogy ráklikkelsz az alábbi linkre:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'E-mail küldése új bejegyzés esetén?',
-	'mails2_signed' => GWF_SITENAME.': Vendégkönyv aláírva',
+	'mails2_signed' => GWF_SITENAME . ': Vendégkönyv aláírva',
 	'mailb2_signed' =>
-		'Kedves %s'.PHP_EOL.
-		PHP_EOL.
-		'A %s vendégkönyv alá lett írva %s (%s)'.PHP_EOL.
-		'Üzenet:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Kedves %s' . PHP_EOL .
+		PHP_EOL .
+		'A %s vendégkönyv alá lett írva %s (%s)' . PHP_EOL .
+		'Üzenet:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# v2.03 (Delete entry)
 	'btn_del_entry' => 'Bejegyzés törlése',

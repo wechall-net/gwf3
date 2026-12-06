@@ -8,7 +8,7 @@ final class Account_Delete extends GWF_Method
 	public function isLoginRequired() { return true; }
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^account/delete$ index.php?mo=Account&me=Delete'.PHP_EOL;
+		return 'RewriteRule ^account/delete$ index.php?mo=Account&me=Delete' . PHP_EOL;
 	}
 
 	public function getPageMenuLinks()
@@ -56,7 +56,7 @@ final class Account_Delete extends GWF_Method
 		$form = $this->getForm();
 		if (false !== ($errors = $form->validate($this->module)))
 		{
-			return $errors.$this->templateDelete();
+			return $errors . $this->templateDelete();
 		}
 
 		$user = GWF_Session::getUser();
@@ -74,7 +74,7 @@ final class Account_Delete extends GWF_Method
 		$this->onSendEmail($user, $note);
 
 		# Release user email
-		$user->saveVar('user_email', $user->getValidMail().'_deleted');
+		$user->saveVar('user_email', $user->getValidMail() . '_deleted');
 		$user->saveOption(GWF_User::MAIL_APPROVED, false);
 
 		# Mark deleted

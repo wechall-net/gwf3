@@ -37,7 +37,7 @@ class SR_AICMD
 			if (preg_match('/([a-z_]+)(\([^\)]+\))?([-+*\\/]\\d+)?/i', $func, $matches))
 			{
 				$funcname = $matches[1];
-				$classname = 'ShadowAI_'.$funcname;
+				$classname = 'ShadowAI_' . $funcname;
 				if (class_exists($classname))
 				{
 					$args = isset($matches[1]) ? explode(',', $matches[1]) : NULL;

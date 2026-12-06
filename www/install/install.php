@@ -44,9 +44,9 @@ GWF_Debug::setDieOnError(false);
 
 GWF_Language::initEnglish();
 GWF_HTML::init();
-GWF_Log::init(false, true, GWF_WWW_PATH.'protected/logs');
+GWF_Log::init(false, true, GWF_WWW_PATH . 'protected/logs');
 
-require_once GWF_CORE_PATH.'inc/install/GWF_InstallFunctions.php';
+require_once GWF_CORE_PATH . 'inc/install/GWF_InstallFunctions.php';
 
 if (false !== Common::getPost('core')) {
 	$success = true;
@@ -65,7 +65,7 @@ if (false !== Common::getPost('users')) {
 	install_default_users();
 }
 if (false !== Common::getPost('gwf23')) {
-	require_once GWF_CORE_PATH.'inc/install/upgrade/install23.php';
+	require_once GWF_CORE_PATH . 'inc/install/upgrade/install23.php';
 }
 
 ?>

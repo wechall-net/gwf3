@@ -1,21 +1,21 @@
 <?php
 $lang = array(
 	'msg_solved' =>
-		'Wow, ce l\'hai fatto!<br/>'.
-		'Hai risolto la sfida.<br/>'.
-		'Ma... non sei loggato.<br/>'.
+		'Wow, ce l\'hai fatto!<br/>' .
+		'Hai risolto la sfida.<br/>' .
+		'Ma... non sei loggato.<br/>' .
 		'Beh...Ti darò la password magica: %s.',
 
 	'box_title' => 'Domanda %s',
 	'box_info' =>
-		'Tempo limite: %s secondi.<br/>'.PHP_EOL.
-		'Categoria: %s.<br/>'.PHP_EOL.
-		'Domanda:<br/>'.PHP_EOL.
-		'%s<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'Aiuto: %s<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Tempo limite: %s secondi.<br/>' . PHP_EOL .
+		'Categoria: %s.<br/>' . PHP_EOL .
+		'Domanda:<br/>' . PHP_EOL .
+		'%s<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'Aiuto: %s<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	'err_timeout' => 'Tempo scaduto.',
 	'err_answer_missing' => 'Devi inviare una risposta.',

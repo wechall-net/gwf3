@@ -43,7 +43,7 @@ final class Dog_Auth
 
 		if ($server->isTwitch())
 		{
-			$conn->send('PASS '.$pass);
+			$conn->send('PASS ' . $pass);
 			$conn->send("NICK {$nick->getName()}");
 			$conn->send("CAP REQ :twitch.tv/commands");
 // 	        $conn->send("CAP REQ :twitch.tv/tags");
@@ -59,7 +59,7 @@ final class Dog_Auth
 		{
 			if ($server->isBNC())
 			{
-				return $conn->send('PASS '.$pass);
+				return $conn->send('PASS ' . $pass);
 			} else
 			{
 				return $conn->send("PRIVMSG NickServ :IDENTIFY $pass");

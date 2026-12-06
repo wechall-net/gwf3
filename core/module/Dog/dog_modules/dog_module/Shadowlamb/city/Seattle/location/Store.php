@@ -48,7 +48,7 @@ final class Seattle_Store extends SR_Store
 		if ($this->isMaloisHere($player))
 		{
 // 			return parent::getHelpText($player)." Use #talk to talk to Malois.";
-			return parent::getHelpText($player).' '.$this->lang($player, 'help');
+			return parent::getHelpText($player) . ' ' . $this->lang($player, 'help');
 		} else
 		{
 			return parent::getHelpText($player);

@@ -6,7 +6,7 @@
 final class WC_Warchalls extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_warchalls'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_warchalls'; }
 	public function getColumnDefines()
 	{
 		return array(

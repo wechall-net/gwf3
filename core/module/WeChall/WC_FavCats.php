@@ -2,7 +2,7 @@
 final class WC_FavCats extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_fav_cat'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_fav_cat'; }
 	public function getColumnDefines()
 	{
 		return array(

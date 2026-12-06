@@ -5,7 +5,7 @@ if (false !== ($channel = Dog::getChannel()))
 	{
 		$user instanceof Dog_User;
 
-		echo $user->displayName().': '.$channel->getPriv($user).PHP_EOL;
+		echo $user->displayName() . ': ' . $channel->getPriv($user) . PHP_EOL;
 	}
 }
 ?>

@@ -11,7 +11,7 @@ final class Module_Slaytags extends GWF_Module
 
 	public function onStartup()
 	{
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'tpl/slay/js/slay.js');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'tpl/slay/js/slay.js');
 		GWF_Website::addJavascriptOnload('slayInit();');
 	}
 

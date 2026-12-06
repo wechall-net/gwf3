@@ -9,7 +9,7 @@ final class Module_Contact extends GWF_Module
 {
 	# Module
 	public function onLoadLanguage() { return $this->loadLanguage('lang/contact'); }
-	public function onAddMenu() { GWF_TopMenu::addMenu('contact', GWF_WEB_ROOT.'contact', '', $this->isSelected()); }
+	public function onAddMenu() { GWF_TopMenu::addMenu('contact', GWF_WEB_ROOT . 'contact', '', $this->isSelected()); }
 	public function onInstall($dropTable)
 	{
 		return GWF_ModuleLoader::installVars($this, array(

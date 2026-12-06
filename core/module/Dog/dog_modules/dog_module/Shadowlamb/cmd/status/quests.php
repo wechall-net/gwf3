@@ -219,7 +219,7 @@ final class Shadowcmd_quests extends Shadowcmd
 				return $player->message(Shadowrun4::lang($errcode)); # There are no quests here.
 			}
 
-			$section = Shadowrun4::lang('qu_'.$section);
+			$section = Shadowrun4::lang('qu_' . $section);
 
 			return $player->msg('5069', array($section, $page, $nPages, ltrim($message, ',; ')));
 // 			self::reply($player, Shadowrun4::lang('5009', array($section, $page, $nPages, substr($message, 2))));

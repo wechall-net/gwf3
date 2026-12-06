@@ -1,8 +1,8 @@
 <?php
-echo '<div class="gwf_buttons">'.PHP_EOL;
+echo '<div class="gwf_buttons">' . PHP_EOL;
 echo GWF_Button::generic($tLang->lang('btn_fix_counters'), $tVars['href_fix_counters']);
 echo GWF_Button::generic($tLang->lang('btn_cleanup'), $tVars['href_cleanup']);
-echo '</div>'.PHP_EOL;
+echo '</div>' . PHP_EOL;
 
 if (count($tVars['posts_mod']) > 0)
 {
@@ -30,13 +30,13 @@ if (count($tVars['posts_mod']) > 0)
 		if ($thread->isInModeration()) {
 			$token = $thread->getToken();
 			$tid = $thread->getID();
-			$href_approve = GWF_WEB_ROOT.'index.php?mo=Forum&me=Moderate&yes_thread='.$tid.'&token='.$token;
-			$href_delete = GWF_WEB_ROOT.'index.php?mo=Forum&me=Moderate&no_thread='.$tid.'&token='.$token;
+			$href_approve = GWF_WEB_ROOT . 'index.php?mo=Forum&me=Moderate&yes_thread=' . $tid . '&token=' . $token;
+			$href_delete = GWF_WEB_ROOT . 'index.php?mo=Forum&me=Moderate&no_thread=' . $tid . '&token=' . $token;
 		} else {
 			$token = $post->getToken();
 			$pid = $post->getID();
-			$href_approve = GWF_WEB_ROOT.'index.php?mo=Forum&me=Moderate&yes_post='.$pid.'&token='.$token;
-			$href_delete = GWF_WEB_ROOT.'index.php?mo=Forum&me=Moderate&no_post='.$pid.'&token='.$token;
+			$href_approve = GWF_WEB_ROOT . 'index.php?mo=Forum&me=Moderate&yes_post=' . $pid . '&token=' . $token;
+			$href_delete = GWF_WEB_ROOT . 'index.php?mo=Forum&me=Moderate&no_post=' . $pid . '&token=' . $token;
 		}
 
 		echo GWF_Table::rowStart();

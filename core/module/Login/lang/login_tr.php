@@ -1,6 +1,6 @@
 <?php
 $lang = array (
-	'pt_login' => 'Giriş '. GWF_SITENAME,
+	'pt_login' => 'Giriş ' . GWF_SITENAME,
 	'title_login' => 'Giriş',
 
 	'th_username' => 'Kullanıcı Adı',
@@ -15,11 +15,11 @@ $lang = array (
 	'err_blocked' => 'Seni tekrar deneyin kadar %s Lütfen bekleyiniz.',
 
 	'welcome' =>
-		'Hoşgeldiniz için '.GWF_SITENAME.', %s.<br/><br/>'.
-		'Biz site gibi umut ve tarama yaparken eğlenin.<br/>'.
+		'Hoşgeldiniz için ' . GWF_SITENAME . ', %s.<br/><br/>' .
+		'Biz site gibi umut ve tarama yaparken eğlenin.<br/>' .
 		'Eğer bizimle irtibata geçmekten çekinmeyin sorularım var!',
 	'welcome_back' =>
-		'Geri'. GWF_SITENAME.' hoş geldiniz, %s.<br/><br/>'.
+		'Geri' . GWF_SITENAME . ' hoş geldiniz, %s.<br/><br/>' .
 		'Son aktivitesi %s bu IP adresinden oldu: %s.',
 
 	'logout_info' => 'Şimdi çıktınız.',
@@ -29,7 +29,7 @@ $lang = array (
 	'cfg_max_tries' => 'Maksimum Giriş Denemeleri',
 	'cfg_try_exceed' => 'içinde bu Süresi',
 
-	'info_no_cookie' => 'Tarayıcınız veya çerezleri desteklemiyor için '.GWF_SITENAME.' onlara izin vermez. Ama aşçı giriş için gereklidir.',
+	'info_no_cookie' => 'Tarayıcınız veya çerezleri desteklemiyor için ' . GWF_SITENAME . ' onlara izin vermez. Ama aşçı giriş için gereklidir.',
 
 	'th_bind_ip' => 'için sınırla Session Bu IP',
 	'tt_bind_ip' => 'bir güvenlik ölçüm çerez hırsızlığı önlemek için.',
@@ -53,17 +53,17 @@ $lang = array (
 	'info_cleared' => 'Your login history was last cleared at %s from this IP: %s / %s',
 
 	# v2.02 (email alerts)
-	'alert_subj' => GWF_SITENAME.': Login failures',
+	'alert_subj' => GWF_SITENAME . ': Login failures',
 	'alert_body' =>
-		'Dear %s,'.PHP_EOL.
-		PHP_EOL.
-		'There was a failed login attempt from this IP: %s.'.PHP_EOL.
-		PHP_EOL.
-		'We just let you know.'.PHP_EOL.
-		PHP_EOL.
-		'Sincerely,'.
-		PHP_EOL.
-		'The '.GWF_SITENAME.' script',
+		'Dear %s,' . PHP_EOL .
+		PHP_EOL .
+		'There was a failed login attempt from this IP: %s.' . PHP_EOL .
+		PHP_EOL .
+		'We just let you know.' . PHP_EOL .
+		PHP_EOL .
+		'Sincerely,' .
+		PHP_EOL .
+		'The ' . GWF_SITENAME . ' script',
 
 	# monnino fixes
 	'cfg_send_alerts' => 'Send alerts',

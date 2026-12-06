@@ -6,7 +6,7 @@ final class PoolTool_MatchIP extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^pray\.php$ index.php?mo=PoolTool&me=MatchIP'.PHP_EOL;
+		return 'RewriteRule ^pray\.php$ index.php?mo=PoolTool&me=MatchIP' . PHP_EOL;
 	}
 
 	public function execute()
@@ -66,12 +66,12 @@ final class PoolTool_MatchIP extends GWF_Method
 	{
 		$form = $this->getForm();
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->templateMatcher();
+			return $errors . $this->templateMatcher();
 		}
 
 		$date = $form->getVar('date');
-		$datea = $date.$form->getVar('hour_a');
-		$dateb = $date.$form->getVar('hour_b');
+		$datea = $date . $form->getVar('hour_a');
+		$dateb = $date . $form->getVar('hour_b');
 
 		$check = $this->parseIPs($form->getVar('ips'));
 

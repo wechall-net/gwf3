@@ -15,7 +15,7 @@ final class Votes_EditPoll extends GWF_Method
 		}
 
 		if (false !== Common::getPost('edit')) {
-			return $this->onEdit($poll, $user).$this->templateEdit($poll, $user);
+			return $this->onEdit($poll, $user) . $this->templateEdit($poll, $user);
 		}
 
 		return $this->templateEdit($poll, $user);

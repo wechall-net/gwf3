@@ -6,7 +6,7 @@ final class WeChall_SiteEdit extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^site/edit/(\d+)/? index.php?mo=WeChall&me=SiteEdit&siteid=$1'.PHP_EOL;
+		return 'RewriteRule ^site/edit/(\d+)/? index.php?mo=WeChall&me=SiteEdit&siteid=$1' . PHP_EOL;
 	}
 
 	/**
@@ -16,7 +16,7 @@ final class WeChall_SiteEdit extends GWF_Method
 
 	public function execute()
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteAdmin.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteAdmin.php';
 
 		if (false === ($site = WC_Site::getByID(Common::getGet('siteid'))))
 		{
@@ -33,21 +33,21 @@ final class WeChall_SiteEdit extends GWF_Method
 		}
 
 		if (false !== Common::getPost('add_sitemin')) {
-			return $this->onAddSitemin($site, $is_admin).$this->templateEdit($site, $is_admin);
+			return $this->onAddSitemin($site, $is_admin) . $this->templateEdit($site, $is_admin);
 		}
 		if (false !== Common::getPost('rem_sitemin')) {
-			return $this->onRemSitemin($site, $is_admin).$this->templateEdit($site, $is_admin);
+			return $this->onRemSitemin($site, $is_admin) . $this->templateEdit($site, $is_admin);
 		}
 
 		if (false !== Common::getPost('rem_logo')) {
-			return $this->onRemLogo($site, $is_admin).$this->templateEdit($site, $is_admin);
+			return $this->onRemLogo($site, $is_admin) . $this->templateEdit($site, $is_admin);
 		}
 		if (false !== Common::getPost('set_logo')) {
-			return $this->onSetLogo($site, $is_admin).$this->templateEdit($site, $is_admin);
+			return $this->onSetLogo($site, $is_admin) . $this->templateEdit($site, $is_admin);
 		}
 
 		if (false !== (Common::getPost('edit'))) {
-			return $this->onEdit($site, $is_admin).$this->templateEdit($site, $is_admin);
+			return $this->onEdit($site, $is_admin) . $this->templateEdit($site, $is_admin);
 		}
 		return $this->templateEdit($site, $is_admin);
 	}
@@ -60,11 +60,11 @@ final class WeChall_SiteEdit extends GWF_Method
 		$tVars = array(
 			'form' => $form->templateY($this->module->lang('ft_edit_site', array($site->displayName()))),
 			'href_update_all' => $this->module->hrefDDOS($site->getVar('site_id')),
-			'href_update_one' => $this->module->getMethodURL('SiteUpdateUser', '&siteid='.$site->getVar('site_id')),
+			'href_update_one' => $this->module->getMethodURL('SiteUpdateUser', '&siteid=' . $site->getVar('site_id')),
 			'form_logo' => $form_logo->templateY($this->module->lang('ft_edit_site_logo', array($site->displayName()))),
 			'form_site_admin' => $form_sitemin->templateX($this->module->lang('ft_edit_site_admin', array($site->displayName()))),
-			'href_edit_descr' => $this->module->getMethodURL('SiteDescr', '&siteid='.$site->getVar('site_id')),
-			'href_edit_boxes' => $this->module->getMethodURL('Warboxes', '&siteid='.$site->getVar('site_id')),
+			'href_edit_descr' => $this->module->getMethodURL('SiteDescr', '&siteid=' . $site->getVar('site_id')),
+			'href_edit_boxes' => $this->module->getMethodURL('Warboxes', '&siteid=' . $site->getVar('site_id')),
 			'site' => $site,
 		);
 		return $this->module->templatePHP('site_edit.php', $tVars);
@@ -158,7 +158,7 @@ final class WeChall_SiteEdit extends GWF_Method
 		foreach (WC_Site::$STATES as $state)
 		{
 			$sel = GWF_HTML::selected($site->getStatus() === $state);
-			$back .= sprintf('<option value="%s"%s>%s</option>', $state, $sel, $this->module->lang('site_state_'.$state));
+			$back .= sprintf('<option value="%s"%s>%s</option>', $state, $sel, $this->module->lang('site_state_' . $state));
 		}
 		return $back . '</select>';
 	}
@@ -225,7 +225,7 @@ final class WeChall_SiteEdit extends GWF_Method
 		}
 
 		$sid = $site->getID();
-		$filename = 'dbimg/logo/'.$sid;
+		$filename = 'dbimg/logo/' . $sid;
 		if (false === ($file = GWF_Upload::moveTo($file, $filename))) {
 			return $this->module->error('err_write_logo', array($filename));
 		}
@@ -234,7 +234,7 @@ final class WeChall_SiteEdit extends GWF_Method
 		if (false === ($img = imagecreatefromstring(file_get_contents($filename)))) {
 			return $this->module->error('err_no_logo');
 		}
-		$filenamegif = 'dbimg/logo_gif/'.$sid.'.gif';
+		$filenamegif = 'dbimg/logo_gif/' . $sid . '.gif';
 		if (false === imagegif($img, $filenamegif)) {
 			return $this->module->error('err_write_logo', array($filenamegif));
 		}
@@ -375,7 +375,7 @@ final class WeChall_SiteEdit extends GWF_Method
 			if ($site->getTags() !== $new_tags) {
 				echo GWF_HTML::message('WeChall', 'Fixing challenge site tags..');
 				$site->saveVar('site_tags', str_replace(' ', '', $new_tags));
-				require_once GWF_CORE_PATH.'module/WeChall/WC_SiteCats.php';
+				require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteCats.php';
 				WC_SiteCats::fixCatBits();
 			}
 		}

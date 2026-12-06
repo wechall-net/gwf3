@@ -19,7 +19,7 @@ final class GWF_ForumThread extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'forumthread'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'forumthread'; }
 	public function getOptionsName() { return 'thread_options'; }
 	public function getColumnDefines()
 	{
@@ -67,7 +67,7 @@ final class GWF_ForumThread extends GDO
 	public function isDeleted() { return $this->isOptionEnabled(self::DELETED); }
 	public function isInModeration() { return $this->isOptionEnabled(self::IN_MODERATION); }
 	public function isGuestView() { return $this->isOptionEnabled(self::GUEST_VIEW); }
-	public function getToken() { return GWF_Password::getToken($this->getVar('thread_title').$this->getVar('thread_lastdate')); }
+	public function getToken() { return GWF_Password::getToken($this->getVar('thread_title') . $this->getVar('thread_lastdate')); }
 	public function displayFirstDate() { return GWF_Time::displayDate($this->getVar('thread_firstdate')); }
 	public function displayLastDate() { return GWF_Time::displayDate($this->getVar('thread_lastdate')); }
 	public function displayBoardTitle() { return $this->getBoard()->display('board_title'); }
@@ -78,7 +78,7 @@ final class GWF_ForumThread extends GDO
 	public function setVisible($visible=true) { return $this->saveOption(self::INVISIBLE, !$visible); }
 	public function isInvisible() { return $this->isOptionEnabled(self::INVISIBLE); }
 
-	public function markUnRead($lastposterid) { $this->saveVar('thread_unread', ':'.intval($lastposterid).':'); }
+	public function markUnRead($lastposterid) { $this->saveVar('thread_unread', ':' . intval($lastposterid) . ':'); }
 
 	/**
 	 * @return GWF_ForumBoard
@@ -114,7 +114,7 @@ final class GWF_ForumThread extends GDO
 	#############
 	public function hrefAddPoll()
 	{
-		return GWF_WEB_ROOT.'thread_add_poll/'.$this->getID().'/'.$this->urlencodeSEO('thread_title');
+		return GWF_WEB_ROOT . 'thread_add_poll/' . $this->getID() . '/' . $this->urlencodeSEO('thread_title');
 	}
 
 	public function getPostHREF(GWF_ForumPost $post, $term='')
@@ -125,22 +125,22 @@ final class GWF_ForumThread extends GDO
 		$cut = $post->getVar('post_date');
 		$nItems = $post->countRows("post_tid=$tid AND post_date<'$cut'");
 		$page = GWF_PageMenu::getPagecount($ipp, $nItems+1);
-		return $this->getPageHREF($page, $term).'#post'.$post->getID();
+		return $this->getPageHREF($page, $term) . '#post' . $post->getID();
 	}
 
 	public function getLastPageHREF($censored=false)
 	{
 		$module = Module_Forum::getInstance();
 		$last_page = GWF_PageMenu::getPagecount($module->getPostsPerThread(), $this->getPostCount());
-		return $this->getPageHREF($last_page, '', $censored).'#post'.$this->getVar('thread_lastpost');
+		return $this->getPageHREF($last_page, '', $censored) . '#post' . $this->getVar('thread_lastpost');
 	}
 
 	public function getPageHREF($page, $term='', $censored=false)
 	{
-		$page = $page == 1 ? '' : '-p'.intval($page,10);
+		$page = $page == 1 ? '' : '-p' . intval($page,10);
 		$title = $censored === false ? $this->urlencodeSEO('thread_title') : GWF_HTML::lang('unknown');
-		$term = $term === '' ? '' : '-'.urlencode($term);
-		return GWF_WEB_ROOT.sprintf('forum-t%s/%s%s.html%s', $this->getID(), $title, $page, $term);
+		$term = $term === '' ? '' : '-' . urlencode($term);
+		return GWF_WEB_ROOT . sprintf('forum-t%s/%s%s.html%s', $this->getID(), $title, $page, $term);
 	}
 
 	public function getReplyHREF()
@@ -191,7 +191,7 @@ final class GWF_ForumThread extends GDO
 
 	public function getEditHREF()
 	{
-		return GWF_WEB_ROOT.sprintf('forum/edit/thread/%s/%s', $this->getVar('thread_tid'), $this->urlencode('thread_title'));
+		return GWF_WEB_ROOT . sprintf('forum/edit/thread/%s/%s', $this->getVar('thread_tid'), $this->urlencode('thread_title'));
 	}
 
 	###################
@@ -200,9 +200,9 @@ final class GWF_ForumThread extends GDO
 	public static function getPermQuery()
 	{
 		if ('0' === ($uid = GWF_Session::getUserID())) {
-			return 'thread_gid=0 AND thread_options&'.self::GUEST_VIEW;
+			return 'thread_gid=0 AND thread_options&' . self::GUEST_VIEW;
 		} else {
-			$grp = GWF_TABLE_PREFIX.'usergroup';
+			$grp = GWF_TABLE_PREFIX . 'usergroup';
 			return "(thread_gid=0 OR (SELECT 1 FROM $grp WHERE ug_userid=$uid AND ug_groupid=thread_gid))";
 		}
 	}
@@ -472,7 +472,7 @@ final class GWF_ForumThread extends GDO
 			'thread_votes_up' => 0,
 			'thread_votes_down' => 0,
 
-			'thread_unread' => $user === false ? ':' : ':'.$user->getID().':',
+			'thread_unread' => $user === false ? ':' : ':' . $user->getID() . ':',
 
 			'thread_pollid' => 0,
 
@@ -600,7 +600,7 @@ final class GWF_ForumThread extends GDO
 		} else {
 			$uid = $user->getVar('user_id');
 			return $this->saveVars(array(
-				'thread_unread' => $this->getVar('thread_unread').$uid.':',
+				'thread_unread' => $this->getVar('thread_unread') . $uid . ':',
 				'thread_force_unread' => str_replace(":$uid:", ':', $this->getVar('thread_force_unread')),
 			));
 		}

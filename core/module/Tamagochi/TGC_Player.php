@@ -8,7 +8,7 @@ final class TGC_Player extends GDO
 	private $lng = null;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'tgc_players'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'tgc_players'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -137,14 +137,14 @@ final class TGC_Player extends GDO
 	public function lat() { return $this->lat; }
 	public function lng() { return $this->lng; }
 
-	public function level($skill) { return (int)$this->getVar('p_'.$skill.'_level'); }
+	public function level($skill) { return (int)$this->getVar('p_' . $skill . '_level'); }
 	public function sumLevel() { return $this->fighterLevel() + $this->ninjaLevel() + $this->priestLevel() + $this->wizardLevel(); }
 	public function fighterLevel() { return $this->level('fighter'); }
 	public function ninjaLevel() { return $this->level('ninja'); }
 	public function priestLevel() { return $this->level('priest'); }
 	public function wizardLevel() { return $this->level('wizard'); }
 
-	public function xp($skill) { return (int)$this->getVar('p_'.$skill.'_xp'); }
+	public function xp($skill) { return (int)$this->getVar('p_' . $skill . '_xp'); }
 	public function fighterXP() { return $this->xp('fighter'); }
 	public function ninjaXP() { return $this->xp('ninja'); }
 	public function priestXP() { return $this->xp('priest'); }
@@ -180,7 +180,7 @@ final class TGC_Player extends GDO
 	public function disconnect($reason="NO_REASON")
 	{
 		if ($this->isConnected()) {
-			$this->send("CLOSE:".$reason);
+			$this->send("CLOSE:" . $reason);
 			$this->connectionInterface = null;
 			$this->connectionInterface = null;
 			$this->jsonUser = null;
@@ -282,7 +282,7 @@ final class TGC_Player extends GDO
 		$oldLevel = (int)$this->getVar($levelvar);
 		$newLevel = TGC_Logic::levelForXP($xp);
 		if ($oldLevel !== $newLevel) {
-			return $this->saveVar($levelvar, $newLevel.'');
+			return $this->saveVar($levelvar, $newLevel . '');
 		}
 		return false;
 	}
@@ -303,7 +303,7 @@ final class TGC_Player extends GDO
 
 	private function onLevelChanged($skill, $mid)
 	{
-		$newLevel = $this->getVar('p_'.$skill.'_level');
+		$newLevel = $this->getVar('p_' . $skill . '_level');
 
 		$payload = array(
 			'name' => $this->getName(),
@@ -320,7 +320,7 @@ final class TGC_Player extends GDO
 
 	public function giveXP($skill, $xp, $mid=TGC_Commands::DEFAULT_MID)
 	{
-		$this->increase('p_'.$skill.'_xp', $xp);
+		$this->increase('p_' . $skill . '_xp', $xp);
 		if ($this->rehashSkill($skill)) {
 			$this->onLevelChanged($skill, $mid);
 		}

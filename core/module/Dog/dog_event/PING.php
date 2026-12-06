@@ -1,6 +1,6 @@
 <?php # PING :irc.giz.org
 $serv = Dog::getServer();
-$serv->sendRAW('PONG '.Dog::argv(0), false);
+$serv->sendRAW('PONG ' . Dog::argv(0), false);
 #echo $serv->getNick()->getNick().PHP_EOL;
 // if ($serv->getID()==58)
 // {

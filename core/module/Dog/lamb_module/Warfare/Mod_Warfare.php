@@ -141,7 +141,7 @@ final class DOGMOD_Warfare extends Dog_Module
 			return "Cannot resolve hostname $message.";
 		}
 		$this->addIP($server, $ip);
-		return "Added $host / $ip  to the scanning queue (on IRC ".$server->getDomain().").";
+		return "Added $host / $ip  to the scanning queue (on IRC " . $server->getDomain() . ").";
 	}
 
 	private function addIP(Dog_Server $server, $ip, $host='localhost', $user='localhost')
@@ -196,7 +196,7 @@ final class DOGMOD_Warfare extends Dog_Module
 	###############
 	public function scanTimer(Dog_Server $server, $args)
 	{
-		echo __METHOD__.PHP_EOL;
+		echo __METHOD__ . PHP_EOL;
 		switch ($this->status)
 		{
 			case 0: case 2: $this->onPopIP($server); break;

@@ -106,12 +106,12 @@ final class Chat_Ajax_OLD extends GWF_Method
 			$kicked = GWF_ChatOnline::getKicked($last);
 			foreach ($joined as $j)
 			{
-				printf('+%s'.PHP_EOL, $j->display('chaton_name'));
+				printf('+%s' . PHP_EOL, $j->display('chaton_name'));
 				$sent_stuff = true;
 			}
 			foreach ($kicked as $k)
 			{
-				printf('-%s'.PHP_EOL, $k->display('chaton_name'));
+				printf('-%s' . PHP_EOL, $k->display('chaton_name'));
 				$sent_stuff = true;
 			}
 			$last = time();
@@ -128,7 +128,7 @@ final class Chat_Ajax_OLD extends GWF_Method
 	{
 		foreach ($array as $online)
 		{
-			printf('%s%s'.PHP_EOL, $c, $online->display('chaton_name'));
+			printf('%s%s' . PHP_EOL, $c, $online->display('chaton_name'));
 		}
 	}
 
@@ -148,7 +148,7 @@ final class Chat_Ajax_OLD extends GWF_Method
 		$i = 0;
 		while($i < 10)
 		{
-			echo '+Foo'.PHP_EOL;
+			echo '+Foo' . PHP_EOL;
 
 			flush();
 //			GWF_Javascript::flush();
@@ -209,7 +209,7 @@ final class Chat_Ajax_OLD extends GWF_Method
 //			}
 //			echo '+Foo'.PHP_EOL;
 
-			echo '+Foo'.PHP_EOL;
+			echo '+Foo' . PHP_EOL;
 //			flush();
 
 			GWF_Javascript::flush();

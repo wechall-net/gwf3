@@ -6,7 +6,7 @@
 final class GWF_CommentsOptions extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'comments_options'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'comments_options'; }
 	public function getColumnDefines()
 	{
 		return array(

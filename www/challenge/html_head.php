@@ -6,7 +6,7 @@ $_GET['me'] = 'null';
 
 require_once 'protected/config.php';
 require_once '../gwf3.class.php';
-$gwf = new GWF3(dirname(dirname(__FILE__).'../'), array(
+$gwf = new GWF3(dirname(dirname(__FILE__) . '../'), array(
 	'init' => true, # Init?
 	'bootstrap' => false, # Init GWF_Bootstrap?
 	'website_init' => true, # Init GWF_Website?
@@ -32,15 +32,15 @@ if (false === ($wechall = GWF_Module::loadModuleDB('WeChall', true, true)))
 
 if (defined('GWF_PAGE_TITLE')) {
 	GWF_Website::setPageTitle(GWF_PAGE_TITLE);
-	GWF_Website::setMetaDescr(GWF_PAGE_TITLE.' challenge on WeChall');
-	GWF_Website::setMetaTags(GWF_PAGE_TITLE.', Challenge, WeChall');
+	GWF_Website::setMetaDescr(GWF_PAGE_TITLE . ' challenge on WeChall');
+	GWF_Website::setMetaTags(GWF_PAGE_TITLE . ', Challenge, WeChall');
 }
 
 # Include Needed Modules
 //GWF_Module::getModule('Votes', true);
 GWF_Module::loadModuleDB('Forum', true);
 //GWF_Module::getModule('WeChall', true)->onLoadLanguage();
-require_once GWF_CORE_PATH.'module/WeChall/WC_ChallSolved.php';
+require_once GWF_CORE_PATH . 'module/WeChall/WC_ChallSolved.php';
 //GWF_ForumBoard::init(true);
 
 if (isset($_GET['ajax']))

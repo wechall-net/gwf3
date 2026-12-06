@@ -38,7 +38,7 @@ final class Forum_Subscriptions extends GWF_Method
 	private function getIntro(GWF_ForumOptions $fopt)
 	{
 		$mode = $fopt->getVar('fopt_subscr');
-		$modetxt = $this->module->lang('submode_'.$mode);
+		$modetxt = $this->module->lang('submode_' . $mode);
 		return $this->module->lang('submode', array($modetxt));
 	}
 

@@ -6,8 +6,8 @@ define('GWF_CORE_VERSION', '4.00-2016.Nov.7');
 if (!defined('GWF_LANG_ADMIN')) { define('GWF_LANG_ADMIN', 'en'); }
 if (!defined('GWF_ERRORS_TO_SMARTY')) { define('GWF_ERRORS_TO_SMARTY', true); }
 if (!defined('GWF_ICON_SET')) { define('GWF_ICON_SET', 'default'); }
-if (!defined('GWF_SMARTY_PATH')) { define('GWF_SMARTY_PATH', GWF_CORE_PATH.'inc/3p/smarty/Smarty.class.php'); }
-if (!defined('GWF_SMARTY_DIRS')) { define('GWF_SMARTY_DIRS', GWF_PATH.'extra/temp/smarty/'); }
+if (!defined('GWF_SMARTY_PATH')) { define('GWF_SMARTY_PATH', GWF_CORE_PATH . 'inc/3p/smarty/Smarty.class.php'); }
+if (!defined('GWF_SMARTY_DIRS')) { define('GWF_SMARTY_DIRS', GWF_PATH . 'extra/temp/smarty/'); }
 if (!defined('GWF_SUPPORTED_LANGS')) { define('GWF_SUPPORTED_LANGS', 'en;de;fr;it;pl;hu;es;bs;et;fi;ur;tr;sq;nl;ru;cs;sr;lv'); }
 
 /**
@@ -26,16 +26,16 @@ class GWF3
 
 	public static function init($basepath=NULL)
 	{
-		define('GWF_PATH', __DIR__.'/');
-		$basepath = $basepath === NULL ? GWF_PATH.'www' : $basepath;
-		define('GWF_WWW_PATH', $basepath.'/');
-		define('GWF_CORE_PATH', GWF_PATH.'core/');
+		define('GWF_PATH', __DIR__ . '/');
+		$basepath = $basepath === NULL ? GWF_PATH . 'www' : $basepath;
+		define('GWF_WWW_PATH', $basepath . '/');
+		define('GWF_CORE_PATH', GWF_PATH . 'core/');
 
 		# Require the Database
-		require_once GWF_CORE_PATH.'inc/GDO/GDO.php';
+		require_once GWF_CORE_PATH . 'inc/GDO/GDO.php';
 
 		# Require the util
-		require_once GWF_CORE_PATH.'inc/util/Common.php';
+		require_once GWF_CORE_PATH . 'inc/util/Common.php';
 
 		# The GWF autoloader
 		spl_autoload_register(array(__CLASS__,'onAutoloadClass'));
@@ -45,7 +45,7 @@ class GWF3
 	{
 		if (substr($classname, 0, 4) === $prefix)
 		{
-			require_once GWF_CORE_PATH.'inc/util/'.$classname.'.php';
+			require_once GWF_CORE_PATH . 'inc/util/' . $classname . '.php';
 		}
 	}
 
@@ -70,11 +70,11 @@ class GWF3
 		$root = GWF_WEB_ROOT_NO_LANG;
 		if (isset($_SERVER['REQUEST_URI'])) # Non CLI?
 		{
-			if (preg_match('#^'.GWF_WEB_ROOT_NO_LANG.'([a-z]{2})/#', $_SERVER['REQUEST_URI'], $matches)) # Match lang from url.
+			if (preg_match('#^' . GWF_WEB_ROOT_NO_LANG . '([a-z]{2})/#', $_SERVER['REQUEST_URI'], $matches)) # Match lang from url.
 			{
-				if (strpos(';'.GWF_SUPPORTED_LANGS.';', $matches[1]) !== false)
+				if (strpos(';' . GWF_SUPPORTED_LANGS . ';', $matches[1]) !== false)
 				{
-					$root .= $matches[1].'/'; # web_root is lang extended
+					$root .= $matches[1] . '/'; # web_root is lang extended
 				}
 			}
 		}

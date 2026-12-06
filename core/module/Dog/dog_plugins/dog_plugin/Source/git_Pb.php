@@ -65,11 +65,11 @@ $dirs = array(
 
 foreach ($dirs as $dir)
 {
-	GWF_File::filewalker(GWF_PATH.$dir, 'dog_git_helper4', true, true, $message);
+	GWF_File::filewalker(GWF_PATH . $dir, 'dog_git_helper4', true, true, $message);
 }
 
 # Print results
-$url = $repos.'tree/master/';
+$url = $repos . 'tree/master/';
 switch (count($__DOG_GIT_RESULTS))
 {
 	case 0:
@@ -79,7 +79,7 @@ switch (count($__DOG_GIT_RESULTS))
 		$out = '';
 		foreach ($__DOG_GIT_RESULTS as $result)
 		{
-			$out .= ' | '.$url.$result;
+			$out .= ' | ' . $url . $result;
 		}
 		return Dog::reply(substr($out, 3));
 
@@ -91,7 +91,7 @@ switch (count($__DOG_GIT_RESULTS))
 		$out = '';
 		foreach ($__DOG_GIT_RESULTS as $result)
 		{
-			$out .= ', '.basename($result);
+			$out .= ', ' . basename($result);
 		}
 		return $plugin->rply('out', array(count($__DOG_GIT_RESULTS), substr($out, 2)));
 }

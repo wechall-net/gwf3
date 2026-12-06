@@ -7,8 +7,8 @@ final class WeChall_WeChallSettings extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^wechall_settings$ index.php?mo=WeChall&me=WeChallSettings'.PHP_EOL.
-			'RewriteRule ^favorite_sites/remove/(\d+)$ index.php?mo=WeChall&me=WeChallSettings&remove=$1'.PHP_EOL;
+			'RewriteRule ^wechall_settings$ index.php?mo=WeChall&me=WeChallSettings' . PHP_EOL .
+			'RewriteRule ^favorite_sites/remove/(\d+)$ index.php?mo=WeChall&me=WeChallSettings&remove=$1' . PHP_EOL;
 	}
 
 //	public function getHTAccess()
@@ -21,15 +21,15 @@ final class WeChall_WeChallSettings extends GWF_Method
 
 	public function execute()
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteFavorites.php';
-		require_once GWF_CORE_PATH.'module/WeChall/WC_FavCats.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteFavorites.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_FavCats.php';
 
 		if (false !== (Common::getPost('add_fav'))) {
-			return $this->onMarkFavorite().$this->templateFavSites();
+			return $this->onMarkFavorite() . $this->templateFavSites();
 		}
 
 		if (false !== Common::getPost('add_favcat')) {
-			return $this->onAddFavCat().$this->templateFavSites();
+			return $this->onAddFavCat() . $this->templateFavSites();
 		}
 
 		if (false !== ($sid = Common::getPost('quickjump'))) {
@@ -41,11 +41,11 @@ final class WeChall_WeChallSettings extends GWF_Method
 		}
 
 		if (false !== ($cat = Common::getGetString('remcat', false))) {
-			return $this->onRemFavCat($cat).$this->templateFavSites();
+			return $this->onRemFavCat($cat) . $this->templateFavSites();
 		}
 
 		if (false !== ($sid = Common::getGet('remove'))) {
-			return $this->onRemoveFavorite($sid).$this->templateFavSites();
+			return $this->onRemoveFavorite($sid) . $this->templateFavSites();
 		}
 
 		return
@@ -66,9 +66,9 @@ final class WeChall_WeChallSettings extends GWF_Method
 			'form_cat' => $form_favcat->templateX($this->module->lang('ft_favcats')),
 			'favcats' => WC_FavCats::getFavCats($userid),
 //			'sort_url' => GWF_WEB_ROOT.'favorite_sites/by/%BY%/%DIR%',
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=WeChall&me=WeChallSettings',
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=WeChall&me=WeChallSettings',
 		);
-		return $this->module->templatePHP('site_favorites.php', $tVars).$this->templateWeChallSettings();
+		return $this->module->templatePHP('site_favorites.php', $tVars) . $this->templateWeChallSettings();
 	}
 
 	private function getForm($userid)
@@ -91,7 +91,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 
 	private function getFavcatSelect($userid)
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteCats.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteCats.php';
 		if (false === ($cats = WC_SiteCats::getAllCats())) {
 			return '';
 		}
@@ -155,7 +155,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 		if (false === ($url = Common::getPost('favsites'))) {
 			return $this->module->error('err_site');
 		}
-		header('Location: '.$url);
+		header('Location: ' . $url);
 		die();
 	}
 
@@ -195,7 +195,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 	{
 		$form = $this->formWCSettings();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateFavSites();
+			return $error . $this->templateFavSites();
 		}
 
 		$back = '';
@@ -223,7 +223,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 		$old_xss = isset($data['WC_NO_XSS']);
 		if ($new_xss !== $old_xss)
 		{
-			require_once GWF_CORE_PATH.'module/WeChall/WC_HistoryUser2.php';
+			require_once GWF_CORE_PATH . 'module/WeChall/WC_HistoryUser2.php';
 			$noxss = WC_HistoryUser2::NO_XSS;
 			if ($new_xss === false) {
 				unset($data['WC_NO_XSS']);
@@ -237,7 +237,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 				$where = "";
 			}
 			$changed = 1;
-			if (false === GDO::table('WC_HistoryUser2')->update($set, $where."userhist_uid=$uid")) {
+			if (false === GDO::table('WC_HistoryUser2')->update($set, $where . "userhist_uid=$uid")) {
 				$back .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
@@ -264,7 +264,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 		$new_hide_rank = isset($_POST['hide_rank']);
 		if ($old_hide_rank !== $new_hide_rank)
 		{
-			require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
+			require_once GWF_CORE_PATH . 'module/WeChall/WC_RegAt.php';
 			if ($new_hide_rank === false) {
 				unset($data['WC_HIDE_RANK']);
 				$user->saveOption(0x10000000, false);
@@ -302,7 +302,7 @@ final class WeChall_WeChallSettings extends GWF_Method
 			}
 		}
 
-		return $back.$this->templateFavSites();
+		return $back . $this->templateFavSites();
 	}
 
 	public function validate_favcat($m, $v) { return WC_SiteCats::isValidCatName($v) ? false : $m->lang('err_cat'); }

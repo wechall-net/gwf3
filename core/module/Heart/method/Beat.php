@@ -54,10 +54,10 @@ final class Heart_Beat extends GWF_Method
 		foreach ($u_count as $uid => $cnt)
 		{
 			$multi = $cnt > 1 ? "(x$cnt)" : '';
-			$profiles .= ', '.$u_users[$uid].$multi;
+			$profiles .= ', ' . $u_users[$uid] . $multi;
 		}
 
-		$profiles = $profiles === '' ? '.' : ': '.substr($profiles, 2).'.';
+		$profiles = $profiles === '' ? '.' : ': ' . substr($profiles, 2) . '.';
 
 		return sprintf('%s Online%s', $total, $profiles);
 	}

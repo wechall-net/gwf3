@@ -2,8 +2,8 @@
 chdir('../../../../');
 define('GWF_PAGE_TITLE', 'Training: Baconian');
 require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH.'module/WeChall/WC_CryptoChall.php';
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/WC_CryptoChall.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/training/encodings/bacon/index.php', false);
 }
@@ -36,7 +36,7 @@ function bacon_prepare_hidden(WC_Challenge $chall)
 	$solution = WC_CryptoChall::generateSolution($SOLUTION, true, false);
 	$hidden = $chall->lang('hidden', array($solution));
 	$hidden = str_replace(' ', 'X', $hidden);
-	$hidden = strtoupper($hidden).'XX';
+	$hidden = strtoupper($hidden) . 'XX';
 
 	return $hidden;
 }

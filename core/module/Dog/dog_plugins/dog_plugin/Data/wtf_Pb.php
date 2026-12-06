@@ -18,7 +18,7 @@ if (!function_exists('fetchDefinitionE'))
 	function fetchDefinitionE(Dog_Plugin $plugin, $term) {
 		$output = array();
 
-		$url = 'https://www.urbandictionary.com/define.php?term='.urlencode($term);
+		$url = 'https://www.urbandictionary.com/define.php?term=' . urlencode($term);
 		$res = GWF_HTTP::getFromUrl($url);
 		if ($res === false)
 		{
@@ -37,7 +37,7 @@ if (!function_exists('fetchDefinitionE'))
 			$definition = str_replace('  ', ' ', $definition); }
 
 		if (strlen($definition) > 800) {
-			$definition = substr($definition, 0 ,800).'...'; }
+			$definition = substr($definition, 0 ,800) . '...'; }
 
 		$output['definition'] = $definition;
 
@@ -53,7 +53,7 @@ if (!function_exists('fetchDefinitionE'))
 
 			$example = str_replace("\" ", "\"", $example);
 
-			if(strlen($example) > 800) { $example = substr($example, 0, 800).'...'; }
+			if(strlen($example) > 800) { $example = substr($example, 0, 800) . '...'; }
 				$output['example'] = $example;
 		}
 

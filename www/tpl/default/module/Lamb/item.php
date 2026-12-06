@@ -7,7 +7,7 @@ $name = $item->getItemName();
 <div>
 	<div><img src="<?php echo $tVars['img']; ?>" width="32" height="32" alt="<?php echo $name; ?>" title="<?php echo $name; ?>" /></div>
 	<div><?php echo $item->getItemInfo($player); ?></div>
-	<div><?php echo $name.' - '.$item->getItemDescription(); ?></div>
+	<div><?php echo $name . ' - ' . $item->getItemDescription(); ?></div>
 	<table>
 		<?php
 		foreach ($item->getItemModifiers($player) as $k => $v)

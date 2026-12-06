@@ -14,7 +14,7 @@ final class SR_KillProtect extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_killprotect'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_killprotect'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -55,7 +55,7 @@ final class SR_KillProtect extends GDO
 
 		foreach (self::$CACHE as $entry)
 		{
-			$search = $killer->getID().':'.$victim->getID().':';
+			$search = $killer->getID() . ':' . $victim->getID() . ':';
 			$pos = strpos($entry, $search);
 			if ($pos !== false)
 			{

@@ -45,12 +45,12 @@ final class GWF_QuickSearch
 
 	public static function search(GDO $gdo, array $fields, $term, $orderby='', $limit=-1, $from=0, $where='')
 	{
-		$where = $where === '' ? '' : ' AND ('.$where.')';
+		$where = $where === '' ? '' : ' AND (' . $where . ')';
 		if (false === ($conditions = self::getQuickSearchConditions($gdo, $fields, $term)))
 		{
 			return array();
 		}
-		$where = $conditions.$where;
+		$where = $conditions . $where;
 		return $gdo->selectObjects('*', $where, $orderby, $limit, $from);
 	}
 
@@ -82,7 +82,7 @@ final class GWF_QuickSearch
 // 		}
 
 		# Concat the Fields, (we are doing a full search anyway)
-		$concat = 'CONCAT('.implode(', ":", ', $fields).')';
+		$concat = 'CONCAT(' . implode(', ":", ', $fields) . ')';
 
 		$prev = array(self::SEARCH_EMPTY, '');
 		$prevnot = false;

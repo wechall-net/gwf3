@@ -32,7 +32,7 @@ final class GWF_Obfuscate
 
 			if(isset(self::$unicodeLookalikes[$char]))
 			{
-				return mb_substr($s, 0, $i).self::$unicodeLookalikes[$char].mb_substr($s, $i+1);
+				return mb_substr($s, 0, $i) . self::$unicodeLookalikes[$char] . mb_substr($s, $i+1);
 			}
 		}
 
@@ -42,6 +42,6 @@ final class GWF_Obfuscate
 	private static function placeSofthyphen($s)
 	{
 		$pos = rand(1, mb_strlen($s)-1);
-		return mb_substr($s, 0, $pos)."\xC2\xAD".mb_substr($s, $pos);
+		return mb_substr($s, 0, $pos) . "\xC2\xAD" . mb_substr($s, $pos);
 	}
 }

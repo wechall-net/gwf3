@@ -8,7 +8,7 @@ if (!GWF_User::isAdminS()) {
 }
 
 $title = "PHP 0816";
-$solution = require __DIR__.'/solution.php';
+$solution = require __DIR__ . '/solution.php';
 $score = 5;
 $url = "challenge/php0816/index.php";
 $creators = "Gizmore";

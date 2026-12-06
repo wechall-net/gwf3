@@ -68,49 +68,49 @@ $lang = array(
 ############################
 # --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
-	'chmaila_subj' => GWF_SITENAME.': Change your EMail',
+	'chmaila_subj' => GWF_SITENAME . ': Change your EMail',
 	'chmaila_body' =>
-		'Dear %s,'.PHP_EOL.
-		PHP_EOL.
-		'You requested to change your email on '.GWF_SITENAME.'.'.PHP_EOL.
-		'To do so, you have to visit the URL below.'.PHP_EOL.
-		'In case you did not request to change your email, you can ignore this mail or alert us about it.'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' staff',
+		'Dear %s,' . PHP_EOL .
+		PHP_EOL .
+		'You requested to change your email on ' . GWF_SITENAME . '.' . PHP_EOL .
+		'To do so, you have to visit the URL below.' . PHP_EOL .
+		'In case you did not request to change your email, you can ignore this mail or alert us about it.' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' staff',
 
 	# CHANGE MAIL B
-	'chmailb_subj' => GWF_SITENAME.': Confirm your EMail',
+	'chmailb_subj' => GWF_SITENAME . ': Confirm your EMail',
 	'chmailb_body' =>
-		'Dear %s,'.PHP_EOL.
-		PHP_EOL.
-		'To use this email address as your main contact address you have to confirm it by visiting the URL below:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' staff',
+		'Dear %s,' . PHP_EOL .
+		PHP_EOL .
+		'To use this email address as your main contact address you have to confirm it by visiting the URL below:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' staff',
 
 	# CHANGE DEMO
-	'chdemo_subj' => GWF_SITENAME.': Change Demographic Settings',
+	'chdemo_subj' => GWF_SITENAME . ': Change Demographic Settings',
 	'chdemo_body' =>
-		'Dear %s'.PHP_EOL.
-		PHP_EOL.
-		'You have requested to setup or change your demographic settings.'.PHP_EOL.
-		'You can do this only once within %s, so please make sure the information is correct before you continue.'.PHP_EOL.
-		PHP_EOL.
-		'Gender: %s'.PHP_EOL.
-		'Country: %s'.PHP_EOL.
-		'Primary Language: %s'.PHP_EOL.
-		'Secondary Language: %s'.PHP_EOL.
-		'Day of Birth: %s'.PHP_EOL.
-		PHP_EOL.
-		'If you want to keep these settings, please use the link below:'.PHP_EOL.
-		'%s'.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' staff',
+		'Dear %s' . PHP_EOL .
+		PHP_EOL .
+		'You have requested to setup or change your demographic settings.' . PHP_EOL .
+		'You can do this only once within %s, so please make sure the information is correct before you continue.' . PHP_EOL .
+		PHP_EOL .
+		'Gender: %s' . PHP_EOL .
+		'Country: %s' . PHP_EOL .
+		'Primary Language: %s' . PHP_EOL .
+		'Secondary Language: %s' . PHP_EOL .
+		'Day of Birth: %s' . PHP_EOL .
+		PHP_EOL .
+		'If you want to keep these settings, please use the link below:' . PHP_EOL .
+		'%s' .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' staff',
 
 	# New Flags
 	'th_allow_email' => 'Allow people to EMail you',
@@ -127,24 +127,24 @@ $lang = array(
 
 	# v2.02 Account Deletion
 	'pt_accrm' => 'Delete your Account',
-	'mt_accrm' => 'Delete your account on '.GWF_SITENAME,
+	'mt_accrm' => 'Delete your account on ' . GWF_SITENAME,
 	'pi_accrm' =>
-		'It seems like you want to delete your account on '.GWF_SITENAME.'.<br/>'.
-		'We are sad to hear that, also your account will not be deleted, just disabled.<br/>'.
-		'All links to this username, profiles, etc, will become unusable or renamed to guest. This is irreversible.<br/>'.
+		'It seems like you want to delete your account on ' . GWF_SITENAME . '.<br/>' .
+		'We are sad to hear that, also your account will not be deleted, just disabled.<br/>' .
+		'All links to this username, profiles, etc, will become unusable or renamed to guest. This is irreversible.<br/>' .
 		'Before you continue to disable your account, you may leave us a note with the reason(s) for your deletion.<br/>',
 	'th_accrm_note' => 'Note',
 	'btn_accrm' => 'Delete Account',
 	'msg_accrm' => 'Your account got marked as deleted and all references should have been deleted.<br/>You got logged out.',
-	'ms_accrm' => GWF_SITENAME.': %s account deletion',
+	'ms_accrm' => GWF_SITENAME . ': %s account deletion',
 	'mb_accrm' =>
-		'Dear Staff'.PHP_EOL.
-		''.PHP_EOL.
-		'The user %s has just deleted his account and left this note:'.PHP_EOL.PHP_EOL.
+		'Dear Staff' . PHP_EOL .
+		'' . PHP_EOL .
+		'The user %s has just deleted his account and left this note:' . PHP_EOL . PHP_EOL .
 		'%s',
 	'mb_accrm_empty' =>
-		'Dear Staff'.PHP_EOL.
-		''.PHP_EOL.
+		'Dear Staff' . PHP_EOL .
+		'' . PHP_EOL .
 		'The user %s has just deleted his account.',
 
 	# v2.03 Email Options
@@ -170,21 +170,21 @@ $lang = array(
 	'err_gpg_fine' => 'You already have a GPG key. Please delete it first.',
 	'msg_gpg_del' => 'Your GPG key has been deleted successfully.',
 	'msg_setup_gpg' => 'Your GPG has been stored and is in use now.',
-	'mails_gpg' => GWF_SITENAME.': Setup GPG Encryption',
+	'mails_gpg' => GWF_SITENAME . ': Setup GPG Encryption',
 	'mailb_gpg' =>
-		'Dear %s,'.PHP_EOL.
-		PHP_EOL.
-		'You have decided to turn on gpg encryption for emails sent by this robot.'.PHP_EOL.
-		'To do so, follow the link below:'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' staff',
+		'Dear %s,' . PHP_EOL .
+		PHP_EOL .
+		'You have decided to turn on gpg encryption for emails sent by this robot.' . PHP_EOL .
+		'To do so, follow the link below:' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' staff',
 
 	# v2.04 Change Password
 	'th_change_pw' => '<a href="%s">Change your password</a>',
-	'err_gpg_raw' => GWF_SITENAME.' does only support ascii armor format for your public GPG key.',
+	'err_gpg_raw' => GWF_SITENAME . ' does only support ascii armor format for your public GPG key.',
 	# v2.05 (fixes)
 	'btn_delete' => 'Delete Account',
 	'err_email_invalid' => 'Your email looks invalid.',
@@ -193,27 +193,27 @@ $lang = array(
 
 	# v3.01 (record IPs)
 	'btn_record_enable' => 'IP Recording',
-	'mail_signature' => GWF_SITENAME.' Security Robot',
-	'mails_record_disabled' => GWF_SITENAME.': IP Recording',
+	'mail_signature' => GWF_SITENAME . ' Security Robot',
+	'mails_record_disabled' => GWF_SITENAME . ': IP Recording',
 	'mailv_record_disabled' => 'IP recording has been disabled for your account.',
-	'mails_record_alert' => GWF_SITENAME.': Security Alert',
+	'mails_record_alert' => GWF_SITENAME . ': Security Alert',
 	'mailv_record_alert' => 'There has been access to your account via an unknown UserAgent or an unknown/suspicious IP.',
 	'mailb_record_alert' =>
-		'Hello %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'UserAgent: %s'.PHP_EOL.
-		'IP address: %s'.PHP_EOL.
-		'Hostname: %s'.PHP_EOL.
-		PHP_EOL.
-		'You can ignore this Email safely or maybe you like to review all IPs:'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Kind Regards'.PHP_EOL.
-		'The %s'.PHP_EOL,
+		'Hello %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'UserAgent: %s' . PHP_EOL .
+		'IP address: %s' . PHP_EOL .
+		'Hostname: %s' . PHP_EOL .
+		PHP_EOL .
+		'You can ignore this Email safely or maybe you like to review all IPs:' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Kind Regards' . PHP_EOL .
+		'The %s' . PHP_EOL,
 	# 4 Checkboxes
 	'th_record_ips' => 'Monitor <a href="%s">IP access</a>',
 	'tt_record_ips' => 'Record access to your account by IP so you can review it. Entries cannot be deleted!',

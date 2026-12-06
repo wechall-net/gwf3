@@ -6,20 +6,20 @@ $lang = array(
 	'pt_settings' => 'Profile settings',
 
 	# Meta Tags
-	'mt_profile' => '%s`s profile, '.GWF_SITENAME.', %s, Profile',
-	'mt_settings' => GWF_SITENAME.', Profile, Settings, Edit, Contact, Data',
+	'mt_profile' => '%s`s profile, ' . GWF_SITENAME . ', %s, Profile',
+	'mt_settings' => GWF_SITENAME . ', Profile, Settings, Edit, Contact, Data',
 
 	# Meta Description
-	'md_profile' => '%s`s profile on '.GWF_SITENAME.'.',
-	'md_settings' => 'Your profile settings on '.GWF_SITENAME.'.',
+	'md_profile' => '%s`s profile on ' . GWF_SITENAME . '.',
+	'md_settings' => 'Your profile settings on ' . GWF_SITENAME . '.',
 
 	# Info
 	'pi_help' =>
-		'To upload an avatar, use the main account settings.<br/>'.
-		'To add a Signature to Forum Posts, use the forum settings.<br/>'.
-		'Also PM and other modules have their own, separate setting pages.<br/>'.
-		'<b>All profile settings here are publicly visible, so do not give too much away of yourself</b>.<br/>'.
-		'If you hide your email, double check your account settings, as there is a global EMail flag too.<br/>'.
+		'To upload an avatar, use the main account settings.<br/>' .
+		'To add a Signature to Forum Posts, use the forum settings.<br/>' .
+		'Also PM and other modules have their own, separate setting pages.<br/>' .
+		'<b>All profile settings here are publicly visible, so do not give too much away of yourself</b>.<br/>' .
+		'If you hide your email, double check your account settings, as there is a global EMail flag too.<br/>' .
 		'It is possible to hide your profile from guests or search engines.',
 
 	# Errors

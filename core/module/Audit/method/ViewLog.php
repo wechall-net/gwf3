@@ -5,7 +5,7 @@ class Audit_ViewLog extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^warscript/([^/_]+)_([^/_]+)_(\\d+)_([a-zA-Z0-9]+)\.html$ index.php?mo=Audit&me=ViewLog&euser=$1&user=$2&id=$3&token=$4'.PHP_EOL;
+		return 'RewriteRule ^warscript/([^/_]+)_([^/_]+)_(\\d+)_([a-zA-Z0-9]+)\.html$ index.php?mo=Audit&me=ViewLog&euser=$1&user=$2&id=$3&token=$4' . PHP_EOL;
 	}
 
 	public function execute()

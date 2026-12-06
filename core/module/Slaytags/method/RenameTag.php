@@ -17,7 +17,7 @@ final class Slaytags_RenameTag extends GWF_Method
 		{
 			$back = $this->onRenameTag();
 		}
-		return $back.$this->templateRenameTag();
+		return $back . $this->templateRenameTag();
 	}
 
 	private function formRenameTag()

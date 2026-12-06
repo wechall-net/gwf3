@@ -2,15 +2,15 @@
 $lang = array(
 	# page.php
 	'pt_chat' => 'Chattti',
-	'pi_chat' => 'Tervetuloa '.GWF_SITENAME.' chattiin.',
+	'pi_chat' => 'Tervetuloa ' . GWF_SITENAME . ' chattiin.',
 	'ft_chat' => 'Lähetä viesti',
-	'mt_chat' => GWF_SITENAME.', Realtime, Web, Chat, Firefox, Ajax',
-	'md_chat' => GWF_SITENAME.' Ajax-pohjainen reaaliaikainen web-chat, BDS-kaltainen. Vaatii Javascriptin ja toimii parhaiten Netscape -selaimella.',
+	'mt_chat' => GWF_SITENAME . ', Realtime, Web, Chat, Firefox, Ajax',
+	'md_chat' => GWF_SITENAME . ' Ajax-pohjainen reaaliaikainen web-chat, BDS-kaltainen. Vaatii Javascriptin ja toimii parhaiten Netscape -selaimella.',
 
 	# history.php
 	'pt_history' => 'Chatti Historia',
-	'pi_history' => GWF_SITENAME.' Chatti Historia',
-	'mt_history' => GWF_SITENAME.', Chat, Javascript, Realtime, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
+	'pi_history' => GWF_SITENAME . ' Chatti Historia',
+	'mt_history' => GWF_SITENAME . ', Chat, Javascript, Realtime, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
 	'md_history' => 'Chatti Historia',
 
 	# Buttons
@@ -64,8 +64,8 @@ $lang = array(
 	'btn_ircchat_full' => 'IRC koko näyttö',
 	'pt_irc_chat' => 'IRC Chatti',
 	'pi_irc_chat' => 'IRC WebbiChatin tarjoaa <a>Mibbit</a>.',
-	'mt_irc_chat' => GWF_SITENAME.',IRC,Chatti,WebChatti',
-	'md_irc_chat' => 'Chattaa '.GWF_SITENAME.' vierailijoita ja jäseniä.',
+	'mt_irc_chat' => GWF_SITENAME . ',IRC,Chatti,WebChatti',
+	'md_irc_chat' => 'Chattaa ' . GWF_SITENAME . ' vierailijoita ja jäseniä.',
 	'err_iframe' => 'Selaimesi ei tue iframea.',
 
 	# v2.02 (fixes)

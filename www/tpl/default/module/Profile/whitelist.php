@@ -10,19 +10,19 @@ $headers = array(
 
 echo '<div class="fl">';
 echo $tVars['form_settings']->templateX($tVars['module']->lang('ft_settings'));
-echo '</div>'.PHP_EOL;
+echo '</div>' . PHP_EOL;
 echo '<div class="fl">';
 echo $tVars['form_add']->templateX($tLang->lang('ft_add_whitelist'));
-echo '</div>'.PHP_EOL;
+echo '</div>' . PHP_EOL;
 echo '<div class="fl">';
 echo $tVars['form_clear']->templateX($tLang->lang('ft_clear_pois'));
-echo '</div>'.PHP_EOL;
+echo '</div>' . PHP_EOL;
 
-echo '<div class="cb"></div>'.PHP_EOL;
+echo '<div class="cb"></div>' . PHP_EOL;
 
 echo $tVars['page_menu'];
 
-echo '<form method="post" action="'.htmlspecialchars($tVars['form_action']).'">'.PHP_EOL;
+echo '<form method="post" action="' . htmlspecialchars($tVars['form_action']) . '">' . PHP_EOL;
 echo sprintf('<div>%s</div>', GWF_CSRF::hiddenForm('poi_whitelisting'));
 echo GWF_Table::start('gwf_mass_toggle');
 echo GWF_Table::displayHeaders1($headers, $tVars['sort_url']);
@@ -32,7 +32,7 @@ $result = $table->select('user_id, user_countryid, country_name, user_name, user
 while (false !== ($row = $table->fetch($result, GDO::ARRAY_N)))
 {
 	echo GWF_Table::rowStart();
-	echo GWF_Table::column('<input type="checkbox" name="user['.$row[0].']" />');
+	echo GWF_Table::column('<input type="checkbox" name="user[' . $row[0] . ']" />');
 	echo GWF_Table::column(GWF_Country::displayFlagS2($row[1], $row[2]));
 	echo GWF_Table::column(sprintf('<a href="%2$sprofile/%1$s">%1$s</a>', htmlspecialchars($row[3]), GWF_WEB_ROOT));
 	echo GWF_Table::column($row[4], 'gwf_num');

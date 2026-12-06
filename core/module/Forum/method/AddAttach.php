@@ -10,7 +10,7 @@ final class Forum_AddAttach extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^forum/add/attachment/to/post/(\d+)/[^/]+$ index.php?mo=Forum&me=AddAttach&pid=$1'.PHP_EOL;
+		return 'RewriteRule ^forum/add/attachment/to/post/(\d+)/[^/]+$ index.php?mo=Forum&me=AddAttach&pid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -55,7 +55,7 @@ final class Forum_AddAttach extends GWF_Method
 	{
 		$form = $this->formAdd();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateAdd();
+			return $error . $this->templateAdd();
 		}
 
 		$file = $form->getVar('file');

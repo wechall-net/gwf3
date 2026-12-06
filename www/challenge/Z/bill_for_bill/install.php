@@ -6,7 +6,7 @@ if (!GWF_User::isAdminS()) {
 	return htmlSendToLogin("You need to be admin");
 }
 $title = "bill for Bill";
-$solution = require_once __DIR__.'/solution.php';
+$solution = require_once __DIR__ . '/solution.php';
 $score = 4;
 $url = "challenge/bill_for_bill/index.php";
 $creators = "Z";

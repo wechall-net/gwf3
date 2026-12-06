@@ -118,7 +118,7 @@ final class Module_Usergroups extends GWF_Module
 		return $board;
 	}
 
-	public function hrefCreate() { return GWF_WEB_ROOT.'index.php?mo=Usergroups&me=Create'; }
+	public function hrefCreate() { return GWF_WEB_ROOT . 'index.php?mo=Usergroups&me=Create'; }
 //	public function hrefEdit() { return GWF_WEB_ROOT.'index.php?mo=Usergroups&me=Edit'; }
 
 	public function adjustFlags(GWF_Group $group)
@@ -233,7 +233,7 @@ final class Module_Usergroups extends GWF_Module
 		$jointypes = array(GWF_Group::FULL, GWF_Group::INVITE, GWF_Group::MODERATE, GWF_Group::FREE, GWF_Group::SYSTEM);
 		foreach ($jointypes as $type)
 		{
-			$data[] = array($type, $this->lang('sel_join_'.$type));
+			$data[] = array($type, $this->lang('sel_join_' . $type));
 		}
 		return GWF_Select::display($name, $data, intval($selected));
 	}
@@ -246,7 +246,7 @@ final class Module_Usergroups extends GWF_Module
 		$jointypes = array(GWF_Group::VISIBLE, GWF_Group::COMUNITY, GWF_Group::HIDDEN, GWF_Group::SCRIPT);
 		foreach ($jointypes as $type)
 		{
-			$data[] = array($type, $this->lang('sel_view_'.$type));
+			$data[] = array($type, $this->lang('sel_view_' . $type));
 		}
 		return GWF_Select::display($name, $data, intval($selected));
 	}
@@ -292,9 +292,9 @@ final class Module_Usergroups extends GWF_Module
 	###############
 	### Buttons ###
 	###############
-	public function hrefUsers() { return GWF_WEB_ROOT.'users'; }
-	public function hrefGroups() { return GWF_WEB_ROOT.'my_groups'; }
-	public function hrefGallery() { return GWF_WEB_ROOT.'avatar/gallery'; }
+	public function hrefUsers() { return GWF_WEB_ROOT . 'users'; }
+	public function hrefGroups() { return GWF_WEB_ROOT . 'my_groups'; }
+	public function hrefGallery() { return GWF_WEB_ROOT . 'avatar/gallery'; }
 	public function hrefSearchUser() { return $this->getMethodURL('Search'); }
 	public function getUserGroupButtons()
 	{

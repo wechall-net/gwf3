@@ -7,7 +7,7 @@ if (!GWF_User::isAdminS()) {
 }
 
 $title = "Flow Over Astronomy";
-$solution = require_once __DIR__.'/solution.php';
+$solution = require_once __DIR__ . '/solution.php';
 $score = 3;
 $url = "challenge/FlowOverAstronomy/index.php";
 $creators = "anto";

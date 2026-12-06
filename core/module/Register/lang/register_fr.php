@@ -2,7 +2,7 @@
 /** BY awe **/
 
 $lang = array(
-	'pt_register' => 'S\'enregistrer sur '.GWF_SITENAME,
+	'pt_register' => 'S\'enregistrer sur ' . GWF_SITENAME,
 
 	'title_register' => 'Enregistrer',
 
@@ -30,28 +30,28 @@ $lang = array(
 	'msg_activated' => 'Votre compte est maintenant activé. Merci d\'essayer de vous connecter.',
 	'msg_registered' => 'Merci de vous êtes enregistré.',
 
-	'regmail_subject' => 'Enregistrement sur '.GWF_SITENAME,
+	'regmail_subject' => 'Enregistrement sur ' . GWF_SITENAME,
 	'regmail_body' =>
-		'Bonjour %s<br/>'.
-		'<br/>'.
-		'Merci pour votre enregistrement sur '.GWF_SITENAME.'.<br/>'.
-		'Pour compléter votre enregistrement, vous devez d\'abord activer votre compte, en visitant le lien suivant.<br/>'.
-		'Si vous ne vous êtes pas enregistré sur '.GWF_SITENAME.', merci d\'ignorer ce mail, ou contactez nous à '.GWF_SUPPORT_EMAIL.'.<br/>'.
-		'<br/>'.
-		'%s<br/>'.
-		'<br/>'.
-		'%s'.
-		'Cordialement,<br/>'.
-		'L\'équipe '.GWF_SITENAME,
+		'Bonjour %s<br/>' .
+		'<br/>' .
+		'Merci pour votre enregistrement sur ' . GWF_SITENAME . '.<br/>' .
+		'Pour compléter votre enregistrement, vous devez d\'abord activer votre compte, en visitant le lien suivant.<br/>' .
+		'Si vous ne vous êtes pas enregistré sur ' . GWF_SITENAME . ', merci d\'ignorer ce mail, ou contactez nous à ' . GWF_SUPPORT_EMAIL . '.<br/>' .
+		'<br/>' .
+		'%s<br/>' .
+		'<br/>' .
+		'%s' .
+		'Cordialement,<br/>' .
+		'L\'équipe ' . GWF_SITENAME,
 	'err_tos' => 'Vous devez être d\'accord avec l\'EULA.',
 
 	'regmail_ptbody' =>
-		'Vos identifiants de connexion sont:<br/><b>'.
-		'Username: %s<br/>'.
-		'Password: %s<br/>'.
-		'</b><br/>'.
-		'Vous devriez détruire cet email et sauvegarder le mot de passe autrepart.<br/>'.
-		'Nous ne stockons pas votre mot de passe en clair, vous ne devriez pas le faire non plus.<br/>'.
+		'Vos identifiants de connexion sont:<br/><b>' .
+		'Username: %s<br/>' .
+		'Password: %s<br/>' .
+		'</b><br/>' .
+		'Vous devriez détruire cet email et sauvegarder le mot de passe autrepart.<br/>' .
+		'Nous ne stockons pas votre mot de passe en clair, vous ne devriez pas le faire non plus.<br/>' .
 		'<br/>',
 
 	### Admin Config ###
@@ -73,10 +73,10 @@ $lang = array(
 	'th_token' => 'Token ',
 	'th_timestamp' => 'Date d\'enregistrement',
 	'th_ip' => 'Enregistrer l\'IP',
-	'tt_username' => 'Le nom d\'utilisateur doit commencer avec la lettre.'.PHP_EOL.'Il doit contenir seulement des lettres, chiffres et l\'underscore. Length has to be 3 - %s chars.',
+	'tt_username' => 'Le nom d\'utilisateur doit commencer avec la lettre.' . PHP_EOL . 'Il doit contenir seulement des lettres, chiffres et l\'underscore. Length has to be 3 - %s chars.',
 	'tt_email' => 'Un EMail valide est nécessaire pour s\'enregistrer.',
 
-	'info_no_cookie' => 'Votre navigateur ne supporte pas les cookies ou ne les autorise pas pour '.GWF_SITENAME.', mais les cookies sont nécessaires pour se connecter.',
+	'info_no_cookie' => 'Votre navigateur ne supporte pas les cookies ou ne les autorise pas pour ' . GWF_SITENAME . ', mais les cookies sont nécessaires pour se connecter.',
 
 	# v2.01 (fixes)
 	'msg_mail_sent' => 'Un EMail contenant les instructions pour activer votre compte vous a été envoyé.',

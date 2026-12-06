@@ -155,7 +155,7 @@ abstract class SR_NPCBase extends SR_Player
 		$race_base = self::$RACE_BASE[$race];
 		foreach ($race_base as $k => $v)
 		{
-			$data['sr4pl_'.$k] = $v;
+			$data['sr4pl_' . $k] = $v;
 		}
 
 		# base race bonus
@@ -174,7 +174,7 @@ abstract class SR_NPCBase extends SR_Player
 		### Now override with specified values
 		foreach ($mods as $k => $v)
 		{
-			$data['sr4pl_'.$k] = $v;
+			$data['sr4pl_' . $k] = $v;
 		}
 
 		### Apply difficulty patch
@@ -221,7 +221,7 @@ abstract class SR_NPCBase extends SR_Player
 		{
 			if (false === ($npc = Shadowrun4::getNPC($classname)))
 			{
-				Dog_Log::error('Unknown NPC classname in createEnemyParty: '.$classname);
+				Dog_Log::error('Unknown NPC classname in createEnemyParty: ' . $classname);
 				return false;
 			}
 			$npcs[] = $npc;
@@ -234,7 +234,7 @@ abstract class SR_NPCBase extends SR_Player
 			$npc instanceof SR_NPC;
 			if (false === $npc->spawn($party))
 			{
-				Dog_Log::error('Failed to spawn NPC: '.$npc->getNPCClassName());
+				Dog_Log::error('Failed to spawn NPC: ' . $npc->getNPCClassName());
 			}
 		}
 
@@ -254,7 +254,7 @@ abstract class SR_NPCBase extends SR_Player
 	{
 		if (false === ($npc = Shadowrun4::getNPC($classname)))
 		{
-			return Dog_Log::error('Unknown NPC classname in createEnemyNPC: '.$classname);
+			return Dog_Log::error('Unknown NPC classname in createEnemyNPC: ' . $classname);
 		}
 
 		if ($party === NULL)
@@ -265,12 +265,12 @@ abstract class SR_NPCBase extends SR_Player
 			}
 		} elseif (!($party instanceof SR_Party))
 		{
-			return Dog_Log::error('WRONG ARG IN in createEnemyNPC: '.$party);
+			return Dog_Log::error('WRONG ARG IN in createEnemyNPC: ' . $party);
 		}
 
 		if (false === ($npc = $npc->spawn($party)))
 		{
-			return Dog_Log::error('Failed to spawn NPC: '.$npc->getNPCClassName());
+			return Dog_Log::error('Failed to spawn NPC: ' . $npc->getNPCClassName());
 		}
 
 		if (false === $party->updateMembers())
@@ -396,7 +396,7 @@ abstract class SR_NPCBase extends SR_Player
 				Shadowfunc::randLoot($player, (int)$this->getBase('level'), $this->getNPCHighChanceDrops()),
 				$this->generateNPCLoot($player)
 			);
-			$player->giveItems($items, 'looting '.$this->getName());
+			$player->giveItems($items, 'looting ' . $this->getName());
 		}
 	}
 

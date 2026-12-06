@@ -49,34 +49,34 @@ Põhjusel, et Playray sai valitud oli puhas õnnetus. Ma ei teadnud, kohapeal en
 ####
 	'key.dat' => '%s-%s',
 	'readme.txt' =>
-		"Tere %s\r\n\r\n".
-		"Aitäh ostmast B.AiM\r\n\r\n".
-		"Sissejuhatus:\r\n".
-		"Käivita B.AiM.exe. Liiguta akna laua kohal, nii paberisse vastet servad piljardilaud (Experiment natuke oma parima kogemus). Alternatiivina võid klõpsata Vaade-> Auto_Adjust Klõpsata aknad automaatselt. Niipea, kui oled pannud valge palli, liiguta hiirt eemal tabelis asukohad pallid laual. Pärast seda võite hakata eesmärk ja vajuta pallid. Soovitav on keelata varjude parem määr skaneerimine pallid!\r\n\r\n".
-		"Tuntud vead:\r\n".
-		" Mõnes süsteemis võib see juhtunud, et mäng aeglustub ja pallid liiguvad aeglaselt. See on tuntud probleem mõnede Java versioonid ja ei ole viga põhjustatud B. AIM! See peaks aitama installige uusim Java Runtime Environment.\r\n\r\n".
-		"Programm on viirusevaba!".
-		"Kui said selle mujalt, ole ettevaatlik.\r\n\r\n".
-		"Kivi kotti B.AiM\r\n".
-		"- Autor -\r\n\r\n\r\n".
-		"Kui tekib probleeme, saada meile e-mail, me püüame aidata support@baim.gizmore.org.\r\n".
-		"Vahetades arvutit saad oma koopia lunastada veebilehelt Kasutaja-Lunasta alt.\r\n\r\n".
-		"Pairmate sooviedga\r\n".
+		"Tere %s\r\n\r\n" .
+		"Aitäh ostmast B.AiM\r\n\r\n" .
+		"Sissejuhatus:\r\n" .
+		"Käivita B.AiM.exe. Liiguta akna laua kohal, nii paberisse vastet servad piljardilaud (Experiment natuke oma parima kogemus). Alternatiivina võid klõpsata Vaade-> Auto_Adjust Klõpsata aknad automaatselt. Niipea, kui oled pannud valge palli, liiguta hiirt eemal tabelis asukohad pallid laual. Pärast seda võite hakata eesmärk ja vajuta pallid. Soovitav on keelata varjude parem määr skaneerimine pallid!\r\n\r\n" .
+		"Tuntud vead:\r\n" .
+		" Mõnes süsteemis võib see juhtunud, et mäng aeglustub ja pallid liiguvad aeglaselt. See on tuntud probleem mõnede Java versioonid ja ei ole viga põhjustatud B. AIM! See peaks aitama installige uusim Java Runtime Environment.\r\n\r\n" .
+		"Programm on viirusevaba!" .
+		"Kui said selle mujalt, ole ettevaatlik.\r\n\r\n" .
+		"Kivi kotti B.AiM\r\n" .
+		"- Autor -\r\n\r\n\r\n" .
+		"Kui tekib probleeme, saada meile e-mail, me püüame aidata support@baim.gizmore.org.\r\n" .
+		"Vahetades arvutit saad oma koopia lunastada veebilehelt Kasutaja-Lunasta alt.\r\n\r\n" .
+		"Pairmate sooviedga\r\n" .
 		"B.AiM tiim",
 ####
 	'dl_info_t' => 'B.AiM tõmbamisinfo',
 	'dl_info_b' =>
-		'Mõned näpunäited B.AiM<br/>'.
-		'<br/>'.
-		'The official support will end on <b>%s</b>.<br/>'.
-		'Iga koopia on unikaalne, sa ei või seda jagada.<br/>'.
-		'Iga koopia töötab ühe arvutiga, vahetades arvutit saad selle lunastada uuesti, aga võid nii teha iga %s järel.<br/>'.
-		'<br/>'.
-		'Hetkel saab osta ainult läbi <a href="https://www.paypal.com/en">PayPal</a> ExpressCheckout and <a href="http://www.paysafecard.com">PaySafeCard</a>.<br/>'.
-		'Et osta läbi Paypaly, vajuta nuppu 3 korda. 1) Choose PayPal, 2) GoTo Paypal, 3) Tule tagasi ja jälgi.<br/>'.
-		'Et osta läbi PaySafe, pead andma meile oma PIN/ID läbi emaili ja me lunastame su koopia.<br/>'.
-		'<br/>'.
-		'On võimalik, et server on vahel maas.<br/>'.
+		'Mõned näpunäited B.AiM<br/>' .
+		'<br/>' .
+		'The official support will end on <b>%s</b>.<br/>' .
+		'Iga koopia on unikaalne, sa ei või seda jagada.<br/>' .
+		'Iga koopia töötab ühe arvutiga, vahetades arvutit saad selle lunastada uuesti, aga võid nii teha iga %s järel.<br/>' .
+		'<br/>' .
+		'Hetkel saab osta ainult läbi <a href="https://www.paypal.com/en">PayPal</a> ExpressCheckout and <a href="http://www.paysafecard.com">PaySafeCard</a>.<br/>' .
+		'Et osta läbi Paypaly, vajuta nuppu 3 korda. 1) Choose PayPal, 2) GoTo Paypal, 3) Tule tagasi ja jälgi.<br/>' .
+		'Et osta läbi PaySafe, pead andma meile oma PIN/ID läbi emaili ja me lunastame su koopia.<br/>' .
+		'<br/>' .
+		'On võimalik, et server on vahel maas.<br/>' .
 //		'Me üritame serveri alati kiiresti üles saada.Lubame, et teenus püsib vähemalt 12 kuud.<br/>'.
 		'Mida me <b>ei saa</b> garanteerida, on see, et B.aim töötab igavesti, aga me proovime parandada iga vea.',
 

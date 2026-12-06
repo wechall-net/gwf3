@@ -1,5 +1,5 @@
 <?php
-require_once DOG_PATH.'dog_lib/Dog_WC_Solvers.php';
+require_once DOG_PATH . 'dog_lib/Dog_WC_Solvers.php';
 
 $url = 'https://www.revolutionelite.co.uk/w3ch4ll/solvers_revel.php?datestamp=%DATE%';
 $format = "%s \x02%s\x02 has just solved \x02%s\x02. This challenge has been solved %d times. (http://revolutionelite.co.uk)";

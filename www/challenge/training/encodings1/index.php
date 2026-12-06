@@ -2,7 +2,7 @@
 chdir("../../../");
 define('GWF_PAGE_TITLE', 'Training: Encodings I');
 require_once("challenge/html_head.php");
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 if (false === ($chall = WC_Challenge::getByTitle("Training: Encodings I"))) {
 	$chall = WC_Challenge::dummyChallenge('Training: Encodings I');
 }
@@ -11,7 +11,7 @@ $chall->onCheckSolution();
 ?>
 
 <div class="box box_c">
-	<?php echo $chall->lang('info', array(GWF_WEB_ROOT.'tools/JPK')); ?>
+	<?php echo $chall->lang('info', array(GWF_WEB_ROOT . 'tools/JPK')); ?>
 	<br/>
 	<br/>
 <pre>

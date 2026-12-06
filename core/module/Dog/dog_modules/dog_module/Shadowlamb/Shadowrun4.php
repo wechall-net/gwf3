@@ -30,7 +30,7 @@ final class Shadowrun4
 	{
 		$iso = $player->getLangISO();
 		$x = is_numeric($key) && ($iso === 'bot') ? 'X' : '';
-		return DOGMOD_Shadowlamb::instance()->langISO($iso, $key, $args).$x;
+		return DOGMOD_Shadowlamb::instance()->langISO($iso, $key, $args) . $x;
 	}
 	public static function hasLang($key)
 	{
@@ -515,16 +515,16 @@ final class Shadowrun4
 		Dog_Timer::addTimer(array(__CLASS__, 'shadowTimer'), NULL, self::TICKLEN, false);
 	}
 
-	public static function getShadowDir() { return DOG_PATH.'dog_modules/dog_module/Shadowlamb/'; }
-	public static function initCmds($dir='') { GWF_File::filewalker($dir.'cmd', array(__CLASS__, 'includeFile')); }
-	public static function initCore($dir='') { GWF_File::filewalker($dir.'core', array(__CLASS__, 'includeFile')); }
-	public static function initItems($dir='') { GWF_File::filewalker($dir.'item', array('SR_Item', 'includeItem')); SR_SetItems::validateSets(); }
-	public static function initSpells($dir='') { GWF_File::filewalker($dir.'spell', array('SR_Spell', 'includeSpell')); }
+	public static function getShadowDir() { return DOG_PATH . 'dog_modules/dog_module/Shadowlamb/'; }
+	public static function initCmds($dir='') { GWF_File::filewalker($dir . 'cmd', array(__CLASS__, 'includeFile')); }
+	public static function initCore($dir='') { GWF_File::filewalker($dir . 'core', array(__CLASS__, 'includeFile')); }
+	public static function initItems($dir='') { GWF_File::filewalker($dir . 'item', array('SR_Item', 'includeItem')); SR_SetItems::validateSets(); }
+	public static function initSpells($dir='') { GWF_File::filewalker($dir . 'spell', array('SR_Spell', 'includeSpell')); }
 	private static function initCityAfter() { foreach (self::$cities as $city) { $city instanceof SR_City; $city->onInit(); } }
 
 	private static function reloadParties()
 	{
-		$table = GWF_TABLE_PREFIX.'sr4_party';
+		$table = GWF_TABLE_PREFIX . 'sr4_party';
 		$query = "SELECT * FROM $table WHERE sr4pa_action='talk' OR sr4pa_action='fight' OR sr4pa_action='sleep' OR sr4pa_action='travel' OR sr4pa_action='explore' OR sr4pa_action='goto' OR sr4pa_action='hunt'";
 		$db = gdo_db();
 		if (false === ($result = $db->queryRead($query))) {
@@ -560,12 +560,12 @@ final class Shadowrun4
 		);
 		foreach ($cities as $city)
 		{
-			GWF_File::filewalker($dir.'city', false, array(__CLASS__, 'initCityBase'), false, $city);
+			GWF_File::filewalker($dir . 'city', false, array(__CLASS__, 'initCityBase'), false, $city);
 		}
 
 		# And the rest for backwards compatible
 // 		Dog_Log::debug('Init remaining / new areas...');
-		GWF_File::filewalker($dir.'city', false, array(__CLASS__, 'initCityBase'), false, NULL);
+		GWF_File::filewalker($dir . 'city', false, array(__CLASS__, 'initCityBase'), false, NULL);
 	}
 
 	public static function initCityBase($entry, $fullpath, $cityname)
@@ -594,7 +594,7 @@ final class Shadowrun4
 		foreach (self::$cities as $city)
 		{
 			$city instanceof SR_City;
-			$fullpath = self::getShadowDir().'city/'.$city->getName().'/npc';
+			$fullpath = self::getShadowDir() . 'city/' . $city->getName() . '/npc';
 			if (Common::isDir($fullpath))
 			{
 				GWF_File::filewalker($fullpath, array($city, 'initNPCS'));
@@ -616,7 +616,7 @@ final class Shadowrun4
 				{
 					if (false === ($npc = SR_Player::getRealNPCByName($classname)))
 					{
-						GWF_Log::logCritical('Cannot create real npc with classname: '.$classname);
+						GWF_Log::logCritical('Cannot create real npc with classname: ' . $classname);
 					}
 
 					$party = $npc->getParty(false);
@@ -649,7 +649,7 @@ final class Shadowrun4
 		foreach (self::$cities as $city)
 		{
 			$city instanceof SR_City;
-			$fullpath = self::getShadowDir().'city/'.$city->getName().'/location';
+			$fullpath = self::getShadowDir() . 'city/' . $city->getName() . '/location';
 			if (Common::isDir($fullpath))
 			{
 				GWF_File::filewalker($fullpath, array($city, 'initLocations'));
@@ -672,7 +672,7 @@ final class Shadowrun4
 		foreach (self::$cities as $city)
 		{
 			$city instanceof SR_City;
-			$fullpath = self::getShadowDir().'city/'.$city->getName().'/quest';
+			$fullpath = self::getShadowDir() . 'city/' . $city->getName() . '/quest';
 			if (Common::isDir($fullpath))
 			{
 				GWF_File::filewalker($fullpath, array($city, 'initQuests'));
@@ -698,7 +698,7 @@ final class Shadowrun4
 
 		if (false === ($player = self::getPlayerForUser($user)))
 		{
-			return Dog::reply('Can not get Player for user '.$user->getName().'.');
+			return Dog::reply('Can not get Player for user ' . $user->getName() . '.');
 		}
 
 		SR_Tell::onTell($player);

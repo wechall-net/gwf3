@@ -139,7 +139,7 @@ class SR_Player extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_player'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_player'; }
 	public function getOptionsName() { return 'sr4pl_options'; }
 	public function getColumnDefines()
 	{
@@ -198,11 +198,11 @@ class SR_Player extends GDO
 			'sr4pl_game_ai' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 		);
 
-		foreach (self::$FEELINGS as $key) { $back['sr4pl_'.$key] = array(GDO::MEDIUMINT, 10000); }
-		foreach (self::$ATTRIBUTE as $key) { $back['sr4pl_'.$key] = array(GDO::INT, 0); }
+		foreach (self::$FEELINGS as $key) { $back['sr4pl_' . $key] = array(GDO::MEDIUMINT, 10000); }
+		foreach (self::$ATTRIBUTE as $key) { $back['sr4pl_' . $key] = array(GDO::INT, 0); }
 // 		foreach (self::$EQUIPMENT as $key) { $back['sr4pl_'.$key] = array(GDO::UINT, 0); }
-		foreach (self::$SKILL as $key) { $back['sr4pl_'.$key] = array(GDO::INT, -1); }
-		foreach (self::$KNOWLEDGE as $key) { $back['sr4pl_'.$key] = array(GDO::INT, -1); }
+		foreach (self::$SKILL as $key) { $back['sr4pl_' . $key] = array(GDO::INT, -1); }
+		foreach (self::$KNOWLEDGE as $key) { $back['sr4pl_' . $key] = array(GDO::INT, -1); }
 		return $back;
 	}
 
@@ -227,7 +227,7 @@ class SR_Player extends GDO
 	public function getNam() { return $this->getVar('sr4pl_name'); }
 	public function getName() { return sprintf('%s{%d}', $this->getNam(), $this->getSID()); }
 	public function displayName() { return sprintf("\X02%s{%s}\X02", $this->getNam(), $this->getSID()) ; }
-	public function displayNameNB() { return $this->getEnum().'-'.trim($this->displayName(), "\X02"); }
+	public function displayNameNB() { return $this->getEnum() . '-' . trim($this->displayName(), "\X02"); }
 	public function getShortName() { return $this->getNam(); }
 	public function isFighting() { return $this->getParty()->isFighting(); }
 	public function isDead() { return $this->getHP() <= 0 || $this->isOptionEnabled(self::DEAD); }
@@ -480,8 +480,8 @@ class SR_Player extends GDO
 	{
 		echo "SR_Player::getByID($player_id);\n";
 		$db = gdo_db();
-		$users = GWF_TABLE_PREFIX.'dog_users';
-		$players = GWF_TABLE_PREFIX.'sr4_player';
+		$users = GWF_TABLE_PREFIX . 'dog_users';
+		$players = GWF_TABLE_PREFIX . 'sr4_player';
 		$player_id = (int)$player_id;
 // 		if (false === ($result = $db->queryFirst("SELECT p.*, u.* FROM $players p LEFT JOIN $users u ON user_id=sr4pl_uid WHERE sr4pl_id=$player_id", true))) {
 		if (false === ($result = $db->queryFirst("SELECT p.* FROM $players p WHERE sr4pl_id=$player_id", true))) {
@@ -545,7 +545,7 @@ class SR_Player extends GDO
 // 			{
 // 				$v *= 1000;
 // 			}
-			$mods['sr4pl_'.$k] = $v;
+			$mods['sr4pl_' . $k] = $v;
 			unset($mods[$k]);
 		}
 		return $this->saveVars($mods);
@@ -682,13 +682,13 @@ class SR_Player extends GDO
 			'sr4pl_combat_ai' => NULL,
 			'sr4pl_game_ai' => NULL,
 		);
-		foreach (self::$ATTRIBUTE as $key) { $back['sr4pl_'.$key] = 0; }
-		foreach (self::$FEELINGS as $key) { $back['sr4pl_'.$key] = 10000; }
+		foreach (self::$ATTRIBUTE as $key) { $back['sr4pl_' . $key] = 0; }
+		foreach (self::$FEELINGS as $key) { $back['sr4pl_' . $key] = 10000; }
 		$back['sr4pl_magic'] = -1;
 //		$back['sr4pl_essence'] = 6;
 // 		foreach (self::$EQUIPMENT as $key) { $back['sr4pl_'.$key] = 0; }
-		foreach (self::$SKILL as $key) { $back['sr4pl_'.$key] = -1; }
-		foreach (self::$KNOWLEDGE as $key) { $back['sr4pl_'.$key] = -1; }
+		foreach (self::$SKILL as $key) { $back['sr4pl_' . $key] = -1; }
+		foreach (self::$KNOWLEDGE as $key) { $back['sr4pl_' . $key] = -1; }
 		return $back;
 	}
 
@@ -755,7 +755,7 @@ class SR_Player extends GDO
 
 		if (false === ($user = $this->getUser()))
 		{
-			return Dog_Log::error('User does not exist: '.$this->getName());
+			return Dog_Log::error('User does not exist: ' . $this->getName());
 		}
 
 		$user->setUIStates();
@@ -803,8 +803,8 @@ class SR_Player extends GDO
 	private $sr4_bank;
 
 	public function get($field) { return $this->sr4_data_modified[$field]; }
-	public function getBase($field) { return $this->getVar('sr4pl_'.$field); }
-	public function saveBase($field, $value) { return $this->saveVar('sr4pl_'.$field, $value); }
+	public function getBase($field) { return $this->getVar('sr4pl_' . $field); }
+	public function saveBase($field, $value) { return $this->saveVar('sr4pl_' . $field, $value); }
 
 	/**
 	 * @return SR_Party
@@ -1082,7 +1082,7 @@ class SR_Player extends GDO
 	{
 		foreach ($fields as $f)
 		{
-			$this->sr4_data_modified[$f] = $this->gdo_data['sr4pl_'.$f];
+			$this->sr4_data_modified[$f] = $this->gdo_data['sr4pl_' . $f];
 		}
 	}
 
@@ -1231,7 +1231,7 @@ class SR_Player extends GDO
 		{
 			$s .= sprintf(',%s:%s', $name, $level);
 		}
-		return $this->saveVar('sr4pl_known_spells', $s.',');
+		return $this->saveVar('sr4pl_known_spells', $s . ',');
 	}
 
 	public function setSpellData(array $data)
@@ -1241,7 +1241,7 @@ class SR_Player extends GDO
 		{
 			$s .= sprintf(',%s:%s', $name, $level);
 		}
-		return $this->setVar('sr4pl_known_spells', $s.',');
+		return $this->setVar('sr4pl_known_spells', $s . ',');
 	}
 
 	public function getSpellBaseLevel($spellname)
@@ -2255,12 +2255,12 @@ class SR_Player extends GDO
 	###############
 	public function getKnowledge($field)
 	{
-		return $this->getVar('sr4pl_known_'.$field);
+		return $this->getVar('sr4pl_known_' . $field);
 	}
 
 	public function getKnowledgeByID($field, $id)
 	{
-		$k = explode(',', trim($this->getVar('sr4pl_known_'.$field), ','));
+		$k = explode(',', trim($this->getVar('sr4pl_known_' . $field), ','));
 		$id = (int)$id;
 		if ($id < 1 || $id > count($k)) {
 			return false;
@@ -2308,7 +2308,7 @@ class SR_Player extends GDO
 				continue;
 			}
 			$k = $this->getKnowledge($field);
-			if (false === $this->saveVar('sr4pl_known_'.$field, $k.$knowledge.','))
+			if (false === $this->saveVar('sr4pl_known_' . $field, $k . $knowledge . ','))
 			{
 				return false;
 			}
@@ -2324,7 +2324,7 @@ class SR_Player extends GDO
 
 			if ($announce)
 			{
-				$this->msg('5250', array($this->lang('ks_'.$field), $knowledge, $field));
+				$this->msg('5250', array($this->lang('ks_' . $field), $knowledge, $field));
 // 				$this->message(sprintf('You know a new %s: %s.', $txt[$field], $b.$knowledge.$b));
 			}
 		}
@@ -2341,12 +2341,12 @@ class SR_Player extends GDO
 // 			return true;
 		}
 		$k = $this->getKnowledge($field);
-		if (false === $this->saveVar('sr4pl_known_'.$field, str_ireplace(",$knowledge,", ',', $k)))
+		if (false === $this->saveVar('sr4pl_known_' . $field, str_ireplace(",$knowledge,", ',', $k)))
 		{
 			return false;
 		}
 
-		return $this->msg('5046', array($this->lang('ks_'.$field), $knowledge));
+		return $this->msg('5046', array($this->lang('ks_' . $field), $knowledge));
 // 		$this->message(sprintf('You surely forgot about the %s: %s.', $field, $knowledge));
 // 		return true;
 	}
@@ -2379,7 +2379,7 @@ class SR_Player extends GDO
 	private function heal($field, $gain)
 	{
 		$old = $this->getBase($field);
-		$max = $this->get('max_'.$field);
+		$max = $this->get('max_' . $field);
 		$new = round(Common::clamp($old+$gain, 0.0, $max), 2);
 // 		$this->setOption(SR_Player::STATS_DIRTY, true);
 		$this->updateField($field, $new);
@@ -2512,7 +2512,7 @@ class SR_Player extends GDO
 	##############
 	public function updateField($field, $value)
 	{
-		if (false === ($this->saveVar('sr4pl_'.$field, $value))) {
+		if (false === ($this->saveVar('sr4pl_' . $field, $value))) {
 			return false;
 		}
 //		$this->modify();
@@ -2521,7 +2521,7 @@ class SR_Player extends GDO
 
 	public function increaseField($field, $by=1)
 	{
-		return $this->increase('sr4pl_'.$field, $by);
+		return $this->increase('sr4pl_' . $field, $by);
 	}
 
 	##############
@@ -2581,7 +2581,7 @@ class SR_Player extends GDO
 		}
 
 		$target = $targets[array_rand($targets)];
-		return '# '.$target->getEnum();
+		return '# ' . $target->getEnum();
 	}
 
 	/**
@@ -2761,7 +2761,7 @@ class SR_Player extends GDO
 				$this->unequip($item, false);
 			}
 			$this->removeFromInventory($item);
-			$killer->giveItems(array($item), 'killing '.$this->getName());
+			$killer->giveItems(array($item), 'killing ' . $this->getName());
 			$this->msg('5255', array($item->getAmount(), $item->getItemName()));
 // 			$this->message(sprintf('You lost your %s.', $item->getItemName()));
 		}

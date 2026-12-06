@@ -2,8 +2,8 @@
 
 $lang = array(
 	# Default GB Name
-	'default_title' => GWF_SITENAME.' Külalisteraamat',
-	'default_descr' => 'The '.GWF_SITENAME.' Külalisteraamat',
+	'default_title' => GWF_SITENAME . ' Külalisteraamat',
+	'default_descr' => 'The ' . GWF_SITENAME . ' Külalisteraamat',
 
 	# Errors
 	'err_gb' => 'Külalisteraamatut ei ole.',
@@ -76,26 +76,26 @@ $lang = array(
 
 	# v2.01 fixes and mail
 	'cfg_gb_level' => 'Minimaalne tase, et teha külalisteraamatut',
-	'mails_signed' => GWF_SITENAME.': Külalisteraamat märgistatud',
+	'mails_signed' => GWF_SITENAME . ': Külalisteraamat märgistatud',
 	'mailb_signed' =>
-		'Kallis meeskond'.PHP_EOL.
-		PHP_EOL.
-		'%s külalisteraamat sai märgistatud %s poolt(%s)'.PHP_EOL.
-		'Sõnum:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Saad seda postitust automaatselt näidata, kui külastad:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Kallis meeskond' . PHP_EOL .
+		PHP_EOL .
+		'%s külalisteraamat sai märgistatud %s poolt(%s)' . PHP_EOL .
+		'Sõnum:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Saad seda postitust automaatselt näidata, kui külastad:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'EMail on new entry?',
-	'mails2_signed' => GWF_SITENAME.': Guestbook signed',
+	'mails2_signed' => GWF_SITENAME . ': Guestbook signed',
 	'mailb2_signed' =>
-		'Dear %s'.PHP_EOL.
-		PHP_EOL.
-		'The %s guestbook got signed by %s (%s)'.PHP_EOL.
-		'Message:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Dear %s' . PHP_EOL .
+		PHP_EOL .
+		'The %s guestbook got signed by %s (%s)' . PHP_EOL .
+		'Message:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# v2.03 (Delete entry)
 	'btn_del_entry' => 'Delete entry',

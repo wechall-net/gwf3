@@ -93,7 +93,7 @@ class GWF_NaviInstall
 	 */
 	public static function createPageMenuCategory()
 	{
-		require_once GWF_CORE_PATH.'module/Category/Module_Category.php';
+		require_once GWF_CORE_PATH . 'module/Category/Module_Category.php';
 		# TODO: get module...
 		# TODO: isEnabled
 		if(false === ($cat = GWF_Category::getByKey('PageMenu')))
@@ -228,7 +228,7 @@ class GWF_NaviInstall
 					}
 
 					# Get the ID of the inserted GWF_NaviPage # TODO: a more comfortable way?
-					if (false === ($pb = $pagevars->selectFirst('page_id', "page_url='".$pbvars['page_url']."'")))
+					if (false === ($pb = $pagevars->selectFirst('page_id', "page_url='" . $pbvars['page_url'] . "'")))
 					{
 						return GWF_HTML::error('ERR_DATABASE', array(__FILE__, __LINE__));
 					}

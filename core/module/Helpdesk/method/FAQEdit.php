@@ -49,7 +49,7 @@ final class Helpdesk_FAQEdit extends GWF_Method
 	{
 		$form = $this->formEdit($faq);
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateEdit($faq);
+			return $error . $this->templateEdit($faq);
 		}
 
 		if (false === $faq->saveVars(array(
@@ -60,17 +60,17 @@ final class Helpdesk_FAQEdit extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-		return $this->module->message('msg_faq_edit').$this->templateEdit($faq);
+		return $this->module->message('msg_faq_edit') . $this->templateEdit($faq);
 	}
 
 	private function onDelete(GWF_HelpdeskFAQ $faq)
 	{
 		$form = $this->formEdit($faq);
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateEdit($faq);
+			return $error . $this->templateEdit($faq);
 		}
 
-		return $this->module->message('msg_faq_del').$this->module->execute('FAQ');
+		return $this->module->message('msg_faq_del') . $this->module->execute('FAQ');
 	}
 }
 ?>

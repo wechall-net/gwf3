@@ -57,13 +57,13 @@ $lang = array(
 	'msg_marked_read' => 'Onnistuneesti merkitty %s aihetta luetuiksi.',
 
 	# Titles
-	'forum_title' => GWF_SITENAME.' Foorumit',
+	'forum_title' => GWF_SITENAME . ' Foorumit',
 	'ft_add_board' => 'Lisää uusi alue',
 	'ft_add_thread' => 'Lisää uusi aihe',
 	'ft_edit_board' => 'Muokkaa olemassaolevaa aluetta',
 	'ft_edit_thread' => 'Muokkaa aihetta',
 	'ft_options' => 'Säädä foorumiasetuksesi',
-	'pt_thread' => '%2$s ['.GWF_SITENAME.']->%1$s ',
+	'pt_thread' => '%2$s [' . GWF_SITENAME . ']->%1$s ',
 	'ft_reply' => 'Vastaa aiheeseen',
 	'pt_board' => '%s ',
 //	'pt_board' => '%s ['.GWF_SITENAME.']',
@@ -170,66 +170,66 @@ $lang = array(
 	'latest_threads' => 'Viimeisimmät aktiviteetit',
 
 	# Moderation EMail
-	'modmail_subj' => GWF_SITENAME.': Moderoi viestiä',
+	'modmail_subj' => GWF_SITENAME . ': Moderoi viestiä',
 	'modmail_body' =>
-		'Hyvä ylläpito'.PHP_EOL.
-		PHP_EOL.
-		'Sivulla '.GWF_SITENAME. 'on uusi viesti tai aihe, joka tarvitsee moderointia.'.PHP_EOL.
-		PHP_EOL.
-		'Alue: %s'.PHP_EOL.
-		'Aihe: %s'.PHP_EOL.
-		'Mistä: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Poistaaksesi viestin käytä tätä linkkiä:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Salliaksesi tämän viestin käytä tätä linkkiä:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Viesti näytetään automaattisesti %s jälkeen'.PHP_EOL.
-		PHP_EOL.
-		'Terveiset'.PHP_EOL.
-		GWF_SITENAME.' Tiimi'.PHP_EOL,
+		'Hyvä ylläpito' . PHP_EOL .
+		PHP_EOL .
+		'Sivulla ' . GWF_SITENAME . 'on uusi viesti tai aihe, joka tarvitsee moderointia.' . PHP_EOL .
+		PHP_EOL .
+		'Alue: %s' . PHP_EOL .
+		'Aihe: %s' . PHP_EOL .
+		'Mistä: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Poistaaksesi viestin käytä tätä linkkiä:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Salliaksesi tämän viestin käytä tätä linkkiä:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Viesti näytetään automaattisesti %s jälkeen' . PHP_EOL .
+		PHP_EOL .
+		'Terveiset' . PHP_EOL .
+		GWF_SITENAME . ' Tiimi' . PHP_EOL,
 
 	# New Post EMail
-	'submail_subj' => GWF_SITENAME.': Uusi viesti: "%s" by %s in %s',
+	'submail_subj' => GWF_SITENAME . ': Uusi viesti: "%s" by %s in %s',
 	'submail_body' =>
-		'Hyvä %s'.PHP_EOL.
-		PHP_EOL.
-		GWF_SITENAME.' Forums, Sivulla on %s uutta viestiä'.PHP_EOL.
-		PHP_EOL.
-		'Alue: %s'.PHP_EOL.
-		'Aihe: %s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL. # Multiple msgs possible
-		PHP_EOL.
-		PHP_EOL.
-		'To view the thread please visit this page:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Poistaaksesi itsesi tämän aiheen ilmoituslistalta käytä allaolevaa linkkiä:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Poistaaksesi itsesi koko alueen ilmoituslistalta käytä tätä linkkiä:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Terveisin'.PHP_EOL.
-		GWF_SITENAME.' Tiimi'.PHP_EOL,
+		'Hyvä %s' . PHP_EOL .
+		PHP_EOL .
+		GWF_SITENAME . ' Forums, Sivulla on %s uutta viestiä' . PHP_EOL .
+		PHP_EOL .
+		'Alue: %s' . PHP_EOL .
+		'Aihe: %s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL . # Multiple msgs possible
+		PHP_EOL .
+		PHP_EOL .
+		'To view the thread please visit this page:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Poistaaksesi itsesi tämän aiheen ilmoituslistalta käytä allaolevaa linkkiä:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Poistaaksesi itsesi koko alueen ilmoituslistalta käytä tätä linkkiä:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Terveisin' . PHP_EOL .
+		GWF_SITENAME . ' Tiimi' . PHP_EOL,
 
 	'submail_body_part' =>  # that`s the %s above
-		'Lähettäjä: %s'.PHP_EOL.
-		'Otsikko: %s'.PHP_EOL.
-		'Viesti:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
+		'Lähettäjä: %s' . PHP_EOL .
+		'Otsikko: %s' . PHP_EOL .
+		'Viesti:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
 		PHP_EOL,
 
 	# v2.01 (last seen)
@@ -296,8 +296,8 @@ $lang = array(
 	'lang_board_descr' => 'For %s language',
 	'lang_root_title' => 'Ulkomaiset kielet',
 	'lang_root_descr' => 'Muut kuin englannin kieliset laudat',
-	'md_board' => GWF_SITENAME.' Foorumit. %s',
-	'mt_board' => GWF_SITENAME.', Foorumi, Viereiden vastaukset, Vaihtoehtoinen, Foorumi, Ohjelmisto',
+	'md_board' => GWF_SITENAME . ' Foorumit. %s',
+	'mt_board' => GWF_SITENAME . ', Foorumi, Viereiden vastaukset, Vaihtoehtoinen, Foorumi, Ohjelmisto',
 
 	# v2.10 subscribers
 	'subscribers' => '%s on lisännyt aiheen seurantalistalle ja vastaanottaa sähköpostia uusista viesteistä.',

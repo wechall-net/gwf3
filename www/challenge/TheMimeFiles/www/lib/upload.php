@@ -15,7 +15,7 @@ function uploadFile(array $file)
 {
 	if ($file['error'])
 	{
-		echo "Error " . html($file['error']). " - Your upload failed!";
+		echo "Error " . html($file['error']) . " - Your upload failed!";
 		return false;
 	}
 

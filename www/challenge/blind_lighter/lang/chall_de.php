@@ -2,15 +2,15 @@
 $lang = array(
 	'title' => 'Geblendet vom Feuerzeug',
 	'info' =>
-		'Dieses Challenge ist der Nachfolger des &quot;Blinded by the light&quot; Challenge.<br/>'.PHP_EOL.
-		'Wieder ist deine Aufgabe einen md5 Hash aus der Datenbank zu extrahieren.<br/>'.PHP_EOL.
-		'Dieses mal ist dein Limit für diese &quot;blinde&quot; Sicherheitslücke jedoch auf nur %s Anfragen angesetzt.<br/>'.PHP_EOL.
-		'Um zu beweisen das du diese Aufgabe lösen kannst, musst du dies ausserdem %s mal erfolgreich hintereinander schaffen, ohne dir einen Schnitzer zu leisten.<br/>'.PHP_EOL.
-		'Natürlich darfst du dir wieder <a href="%s">den Quelltext ansehen</a>, gerne auch <a href="%s">mit Syntax Highlighting</a>.<br/>'.PHP_EOL.
-		'Um die Aufgabe neu zu starten kannst du einen <a href="%s">Reset ausführen</a>.<br/>'.PHP_EOL.
-		'%s<br/>'.PHP_EOL.
-		'Vielen Dank an %s für seine Hilfe beim Entwickeln und Testen der Challenge.<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
+		'Dieses Challenge ist der Nachfolger des &quot;Blinded by the light&quot; Challenge.<br/>' . PHP_EOL .
+		'Wieder ist deine Aufgabe einen md5 Hash aus der Datenbank zu extrahieren.<br/>' . PHP_EOL .
+		'Dieses mal ist dein Limit für diese &quot;blinde&quot; Sicherheitslücke jedoch auf nur %s Anfragen angesetzt.<br/>' . PHP_EOL .
+		'Um zu beweisen das du diese Aufgabe lösen kannst, musst du dies ausserdem %s mal erfolgreich hintereinander schaffen, ohne dir einen Schnitzer zu leisten.<br/>' . PHP_EOL .
+		'Natürlich darfst du dir wieder <a href="%s">den Quelltext ansehen</a>, gerne auch <a href="%s">mit Syntax Highlighting</a>.<br/>' . PHP_EOL .
+		'Um die Aufgabe neu zu starten kannst du einen <a href="%s">Reset ausführen</a>.<br/>' . PHP_EOL .
+		'%s<br/>' . PHP_EOL .
+		'Vielen Dank an %s für seine Hilfe beim Entwickeln und Testen der Challenge.<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
 		'Viel Erfolg!',
 
 	'msg_reset' => 'Dein Passwort wurde aus Sicherheitsgründen verwürfelt.',

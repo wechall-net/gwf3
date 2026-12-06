@@ -29,7 +29,7 @@ final class Seattle_Citizen1 extends SR_HireNPC
 
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
-		$key = 'Seattle_Citizen_Hire_'.$player->getID();
+		$key = 'Seattle_Citizen_Hire_' . $player->getID();
 
 		$b = chr(2);
 		switch ($word)

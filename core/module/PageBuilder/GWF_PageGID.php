@@ -6,7 +6,7 @@
 final class GWF_PageGID extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'page_gid'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'page_gid'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -42,7 +42,7 @@ final class GWF_PageGID extends GDO
 
 	public static function onDelete(GWF_Page $page)
 	{
-		return self::table(__CLASS__)->deleteWhere('pgid_oid='.$page->getID());
+		return self::table(__CLASS__)->deleteWhere('pgid_oid=' . $page->getID());
 	}
 }
 ?>

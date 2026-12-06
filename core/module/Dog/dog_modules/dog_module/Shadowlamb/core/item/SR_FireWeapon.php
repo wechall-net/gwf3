@@ -31,7 +31,7 @@ abstract class SR_FireWeapon extends SR_Weapon
 
 	public function displayRequirements(SR_Player $player)
 	{
-		return $this->displayRequireAmmo($player).parent::displayRequirements($player);
+		return $this->displayRequireAmmo($player) . parent::displayRequirements($player);
 	}
 
 	private function displayRequireAmmo(SR_Player $player)

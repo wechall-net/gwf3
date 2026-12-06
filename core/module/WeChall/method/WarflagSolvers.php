@@ -8,7 +8,7 @@ final class WeChall_WarflagSolvers extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^(\d+)-solvers-for- /index.php?mo=WeChall&me=WarflagSolvers&flag=$1'.PHP_EOL;
+		return 'RewriteRule ^(\d+)-solvers-for- /index.php?mo=WeChall&me=WarflagSolvers&flag=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -50,7 +50,7 @@ final class WeChall_WarflagSolvers extends GWF_Method
 			'rank' => $from+1,
 			'sort_url' => NULL,
 			'solvercount' => $nItems,
-			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT."index.php?mo=WeChall&me=WarflagSolvers&flag={$fid}&page=%PAGE%"),
+			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . "index.php?mo=WeChall&me=WarflagSolvers&flag={$fid}&page=%PAGE%"),
 		);
 		return $this->module->templatePHP('warflag_solvers.php', $tVars);
 	}

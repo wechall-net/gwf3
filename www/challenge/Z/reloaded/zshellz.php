@@ -2,7 +2,7 @@
 chdir('../../../');
 define('GWF_PAGE_TITLE', 'Z - Reloaded (ZZhellZ');
 require_once 'challenge/gwf_include.php';
-GWF_Website::addCSS(GWF_WEB_ROOT.'challenge/Z/reloaded/css/zshellz2.css');
+GWF_Website::addCSS(GWF_WEB_ROOT . 'challenge/Z/reloaded/css/zshellz2.css');
 require_once('challenge/html_head.php');
 require_once('challenge/Z/reloaded/zshellz_answers.php');
 
@@ -64,7 +64,7 @@ function zreloadShowShell($shellid, $narrator, $level, $onfocus=true)
 {
 	global $prompt, $title;
 
-	$sn = 'zreload_shell_'.$shellid;
+	$sn = 'zreload_shell_' . $shellid;
 	if (!GWF_Session::exists($sn))
 	{
 		GWF_Session::set($sn, array());
@@ -106,7 +106,7 @@ input.focus();
 
 function zreloadPrintShell($shellid)
 {
-	$sn = 'zreload_shell_'.$shellid;
+	$sn = 'zreload_shell_' . $shellid;
 	if (!GWF_Session::exists($sn))
 	{
 		GWF_Session::set($sn, array());
@@ -118,7 +118,7 @@ function zreloadPrintShell($shellid)
 	$back = '';
 	foreach ($lines as $line)
 	{
-		$back .= '<div>'.$line.'</div>';
+		$back .= '<div>' . $line . '</div>';
 	}
 	return $back;
 }
@@ -229,7 +229,7 @@ function zreloadGetShellConfig($shellid){
 	global $zshellz;
 	if (!isset($zshellz[$shellid]))
 	{
-		htmlDisplayError('Unknown Shell ID in '.__FILE__.' Line '.__LINE__);
+		htmlDisplayError('Unknown Shell ID in ' . __FILE__ . ' Line ' . __LINE__);
 		return array('ERR', 'ERR');
 	}
 	return $zshellz[$shellid];
@@ -243,7 +243,7 @@ function zreloadAppendToShell($shellid, $input, $withPrompt=false, $withXSS=fals
 	{
 //		$shellcfg = zreloadGetShellConfig($shellid);
 //		$prompt = $shellcfg[1];
-		$input = $prompt.' '.$input;
+		$input = $prompt . ' ' . $input;
 	}
 
 	if (!$withXSS)
@@ -252,7 +252,7 @@ function zreloadAppendToShell($shellid, $input, $withPrompt=false, $withXSS=fals
 #		$input = nl2br($input);
 	}
 
-	$sessname = 'zreload_shell_'.$shellid;
+	$sessname = 'zreload_shell_' . $shellid;
 
 	if (!GWF_Session::exists($sessname))
 	{
@@ -276,7 +276,7 @@ function zreloadClearShells()
 
 function zreloadClearShell($shellid)
 {
-	GWF_Session::set('zreload_shell_'.$shellid, array());
+	GWF_Session::set('zreload_shell_' . $shellid, array());
 }
 
 function zreloadCheckInput($shellid, $input, array $answers)
@@ -288,7 +288,7 @@ function zreloadCheckInput($shellid, $input, array $answers)
 	# replace multi spaces.
 	$input = preg_replace('/[ ]{2,}/', ' ', $input);
 	$input_cmd = Common::substrUntil($input, ' ');
-	$function = 'zreload_func_'.$input_cmd;
+	$function = 'zreload_func_' . $input_cmd;
 
 	foreach ($answers as $answer)
 	{
@@ -320,7 +320,7 @@ function zreloadCheckInput($shellid, $input, array $answers)
 			break;
 		} elseif ($input_cmd === $answer_cmd && $allowcmd)
 		{
-			$output = 'Yes, you have to use '.$answer_cmd.'.';
+			$output = 'Yes, you have to use ' . $answer_cmd . '.';
 			break;
 		} elseif (function_exists($function) && $allowcmd)
 		{
@@ -331,7 +331,7 @@ function zreloadCheckInput($shellid, $input, array $answers)
 			$output = '';
 		} elseif ($allowcmd)
 		{
-			$output = 'Unknown command: '.htmlspecialchars($input_cmd);
+			$output = 'Unknown command: ' . htmlspecialchars($input_cmd);
 		} elseif ($noresponse)
 		{
 			$output = 'Authentication failure.';
@@ -400,8 +400,8 @@ function zreload_func_man($shellid, $args)
 		return;
 	}
 	$args = htmlspecialchars($args, ENT_QUOTES);
-	$href = 'http://en.lmgtfy.com/?q=man+'.$args;
-	$a = '<a style="color: #ccf;" href="'.$href.'">man pages for '.$args.'</a>';
+	$href = 'http://en.lmgtfy.com/?q=man+' . $args;
+	$a = '<a style="color: #ccf;" href="' . $href . '">man pages for ' . $args . '</a>';
 	$txt = sprintf('Here are the %s.', $a);
 	zreloadAppendToShell($shellid, $txt, false, true);
 }

@@ -4,7 +4,7 @@ final class GWF_DownloadToken extends GDO
 	const TOKEN_LEN = 12;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'down_token'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'down_token'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -17,7 +17,7 @@ final class GWF_DownloadToken extends GDO
 
 	public static function checkToken(Module_Download $module, GWF_Download $dl, $user, $token)
 	{
-		if (0 === preg_match('/^[a-z0-9_]{'.self::TOKEN_LEN.'}$/iD', $token))
+		if (0 === preg_match('/^[a-z0-9_]{' . self::TOKEN_LEN . '}$/iD', $token))
 		{
 			return false;
 		}

@@ -36,8 +36,8 @@ $lang = array(
 	# Cat Ranking
 	'pi_tagrank' => 'Nejlepší hráči v kategorii %s.<br/>Všimni si, že se sčítají všechny stránky, které obsahují nějaké %s hádanky, hodnota tedy není příliš vypovídající.',
 	'pt_tagrank' => '%s žebříček',
-	'mt_tagrank' => GWF_SITENAME.', %s, Žebříček, %s Žebříček',
-	'md_tagrank' => '%s žebříček na '.GWF_SITENAME.'. Strana %s z %s.',
+	'mt_tagrank' => GWF_SITENAME . ', %s, Žebříček, %s Žebříček',
+	'md_tagrank' => '%s žebříček na ' . GWF_SITENAME . '. Strana %s z %s.',
 
 	# Lang Ranking
 	'logo2_hover' => '%s vyřešil %s%% na %s',
@@ -45,8 +45,8 @@ $lang = array(
 	'pit_langrank' => '%s žebříček',
 	'pi_langrank' => 'Nejlepší hráči na %s stránkách.',
 	'pt_rankingc' => 'Žebříček států',
-	'mt_ranking_lang' => GWF_SITENAME.', Ranking, %s, Challenge, Sites, List, Cross, Challenge, Site, Sites',
-	'md_ranking_lang' => 'Nejlepší hackeři na %s stránkách, registrováno na '.GWF_SITENAME.'. Stránka %s z %s.',
+	'mt_ranking_lang' => GWF_SITENAME . ', Ranking, %s, Challenge, Sites, List, Cross, Challenge, Site, Sites',
+	'md_ranking_lang' => 'Nejlepší hackeři na %s stránkách, registrováno na ' . GWF_SITENAME . '. Stránka %s z %s.',
 
 	# User Graphs
 	'alt_challvotes' => 'Hlasování',
@@ -62,17 +62,17 @@ $lang = array(
 
 	# Sitemaster News
 	'mnews_title' => 'Sitemaster novinky',
-	'mnews_body' => 'Někteří hráči vyřešili 100%% úloh na některé stránce. Výborně! :)'.PHP_EOL.'[url=%s]Zde[/url] si můžeš prohlédnout všechny sitemaster uživatele.',
+	'mnews_body' => 'Někteří hráči vyřešili 100%% úloh na některé stránce. Výborně! :)' . PHP_EOL . '[url=%s]Zde[/url] si můžeš prohlédnout všechny sitemaster uživatele.',
 	'mnews_item' => '[url=/profile/%s]%s[/url] vyřešil 100%% na [url=%s]%s[/url] za %s od připojení, začínal na %s.',
 
 	# Challenge News
 	'cnews_title' => 'Nové hádanky',
-	'cnews_body' => 'Na některé z tvých připojených stránek přibyli nové hádanky:'.PHP_EOL.'[url=%s]Označ jako přečtené[/url]'.PHP_EOL.PHP_EOL,
+	'cnews_body' => 'Na některé z tvých připojených stránek přibyli nové hádanky:' . PHP_EOL . '[url=%s]Označ jako přečtené[/url]' . PHP_EOL . PHP_EOL,
 	'cnews_item' => 'Přibylo %s nových hádanek na %s (%s celkem)',
 
 	# Birthday News!
 	'bdnews_title' => 'Všechno nejlepší k narozeninám!',
-	'bdnews_body_init' => 'Tito uživatelé mají tento týden narozeniny:'.PHP_EOL.'[url=%s]Označ jako přečtené[/url]'.PHP_EOL.PHP_EOL,
+	'bdnews_body_init' => 'Tito uživatelé mají tento týden narozeniny:' . PHP_EOL . '[url=%s]Označ jako přečtené[/url]' . PHP_EOL . PHP_EOL,
 	'Yesterday' => 'Včera',
 	'Today' => 'Dnes',
 	'Tomorrow' => 'Zítra',
@@ -201,7 +201,7 @@ $lang = array(
 	'lp_language' => 'Jazyk',
 
 	# Footer
-	'footer_1' => '©2008-%s by wechall.net; <a href="%s">All code</a> runs under the terms of the <a href="'.GWF_WEB_ROOT.'wechall_license">WeChall Public License</a>; You can <a href="'.GWF_WEB_ROOT.'contact">contact us here</a>.',
+	'footer_1' => '©2008-%s by wechall.net; <a href="%s">All code</a> runs under the terms of the <a href="' . GWF_WEB_ROOT . 'wechall_license">WeChall Public License</a>; You can <a href="' . GWF_WEB_ROOT . 'contact">contact us here</a>.',
 	'footer_2' => '%s uživatelů bylo online %s - %s stránek bylo odesláno',
 
 	# Register
@@ -427,18 +427,18 @@ $lang = array(
 	'chall_solution_desc' => 'Řešení pro hádanku %s',
 
 	# EMail on Link Site
-	'mail_link_subj' => GWF_SITENAME.': Připojení účtu k %s',
+	'mail_link_subj' => GWF_SITENAME . ': Připojení účtu k %s',
 	'mail_link_body' =>
-		'Ahoj %s'.PHP_EOL.
-		PHP_EOL.
-		'Zdá se že jsi připojil svůj účet %s k '.GWF_SITENAME.'.'.PHP_EOL.
-		'Pro potvrzení, že jde o tvůj účet, prosím, klikni na odkaz dole.'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Pokud jsi nepožadoval připojení účtu, tak nás můžeš informovat odesláním emailu na '.GWF_ADMIN_EMAIL.', nebo tuto výzvu ignoruj.'.PHP_EOL.
-		PHP_EOL.
-		'S pozdravem'.PHP_EOL.
+		'Ahoj %s' . PHP_EOL .
+		PHP_EOL .
+		'Zdá se že jsi připojil svůj účet %s k ' . GWF_SITENAME . '.' . PHP_EOL .
+		'Pro potvrzení, že jde o tvůj účet, prosím, klikni na odkaz dole.' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Pokud jsi nepožadoval připojení účtu, tak nás můžeš informovat odesláním emailu na ' . GWF_ADMIN_EMAIL . ', nebo tuto výzvu ignoruj.' . PHP_EOL .
+		PHP_EOL .
+		'S pozdravem' . PHP_EOL .
 		'The WeChall Script',
 
 	# Admin config
@@ -477,8 +477,8 @@ $lang = array(
 	# Join Box
 	'sites_join_t' => 'Jak přidat další stránku na WeChall',
 	'sites_join_b' =>
-		'Pokud jsi administrátor stránky s hádankami, prosím, čti <a href="%s">join.php</a>.<br/>'.
-		'Pokud chceš, aby se tvoje oblíbená stránka připojila, tak zkus kontaktovat její administrátory.<br/>'.
+		'Pokud jsi administrátor stránky s hádankami, prosím, čti <a href="%s">join.php</a>.<br/>' .
+		'Pokud chceš, aby se tvoje oblíbená stránka připojila, tak zkus kontaktovat její administrátory.<br/>' .
 		'Prosím nepište o WeChall na jejich veřejném fóru, raději napište email nebo pm.',
 
 	# V4.01 (more stuff)
@@ -503,11 +503,11 @@ $lang = array(
 	'msg_linkmail_sent' => 'Email byl odeslán na emailovou adresu, která byla použitá při registraci na stránce. Pro přidání účtu, prosím, pokračuj instrukcemi v emailu.',
 
 	'pt_stats' => 'Statistiky pro %s',
-	'md_stats' => GWF_SITENAME.' statistiky pro %s.',
-	'mt_stats' => GWF_SITENAME.', Stats, Statistiky, %s, Graphs',
+	'md_stats' => GWF_SITENAME . ' statistiky pro %s.',
+	'mt_stats' => GWF_SITENAME . ', Stats, Statistiky, %s, Graphs',
 	'pt_stats2' => 'Statistiky pro %s vs %s',
-	'md_stats2' => GWF_SITENAME.' statistiky pro %s versus %s.',
-	'mt_stats2' => GWF_SITENAME.', Stats, Statistics, %s, versus, %s, Graphs',
+	'md_stats2' => GWF_SITENAME . ' statistiky pro %s versus %s.',
+	'mt_stats2' => GWF_SITENAME . ', Stats, Statistics, %s, versus, %s, Graphs',
 
 	'stat_high' => 'Vysoké hodnocení',
 	'stat_med' => 'Střední hodnocení',
@@ -520,10 +520,10 @@ $lang = array(
 
 	# v4.02
 	'btn_all_sites' => 'Všechny stránky',
-	'pt_sites_5' => 'Všechny stránky na '.GWF_SITENAME,
-	'pt_sites_5_tagged' => 'Stránky s %s hádankami na '.GWF_SITENAME,
+	'pt_sites_5' => 'Všechny stránky na ' . GWF_SITENAME,
+	'pt_sites_5_tagged' => 'Stránky s %s hádankami na ' . GWF_SITENAME,
 	'th_site_country_detail' => 'Země původu stránky',
-	'site_detail_uinfo' => '%s má skóre %s/%s na %s (%s%%). Pořadí %s na '.GWF_SITENAME.', skóre %s bodů.',
+	'site_detail_uinfo' => '%s má skóre %s/%s na %s (%s%%). Pořadí %s na ' . GWF_SITENAME . ', skóre %s bodů.',
 
 	# v4.03
 	'ft_signup' => 'Přihlášení',
@@ -541,9 +541,9 @@ $lang = array(
 	'err_site_down' => '%s je mimo provoz.',
 
 	# v4.05 (Private History)
-	'ft_settings' => GWF_SITENAME.' nastavení',
+	'ft_settings' => GWF_SITENAME . ' nastavení',
 	'btn_set_settings' => 'Ulož nastavení',
-	'btn_wc_settings' => GWF_SITENAME.' nastavení',
+	'btn_wc_settings' => GWF_SITENAME . ' nastavení',
 	'th_priv_history' => 'Soukromá historie',
 	'tt_priv_history' => 'Tvůj profil může být více privátní, nebude zobrazovat datum posledních akttivit.',
 	'msg_priv_hist_0' => 'Tvoje historie nyní opět zobrazuje datum posledních aktivit.',

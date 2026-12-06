@@ -13,10 +13,10 @@ final class Download_Add extends GWF_Method
 			return $this->onAdd();
 		}
 		if (false !== (Common::getPost('upload'))) {
-			return $this->onUpload().$this->templateAdd();
+			return $this->onUpload() . $this->templateAdd();
 		}
 		if (false !== (Common::getPost('remove'))) {
-			return $this->onRemove().$this->templateAdd();
+			return $this->onRemove() . $this->templateAdd();
 		}
 
 		return $this->templateAdd();
@@ -85,7 +85,7 @@ final class Download_Add extends GWF_Method
 		$form = $this->getForm();
 		if (false !== ($errors = $form->validate($this->module)))
 		{
-			return $errors.$this->templateAdd();
+			return $errors . $this->templateAdd();
 		}
 
 		if (false === ($file = $this->getFile()))
@@ -97,7 +97,7 @@ final class Download_Add extends GWF_Method
 		$tempname = $file['tmp_name'];
 		if (!file_exists($tempname))
 		{
-			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateAdd();
+			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)) . $this->templateAdd();
 		}
 
 		$mod = $this->module->isModerated($this->module);
@@ -129,25 +129,25 @@ final class Download_Add extends GWF_Method
 			'dl_expire' => GWF_TimeConvert::humanToSeconds($form->getVar('expire')),
 		));
 		if (false === $dl->insert()) {
-			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateAdd();
+			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)) . $this->templateAdd();
 		}
 
 		$dlid = $dl->getID();
-		$filename = 'dbimg/dl/'.$dlid;
+		$filename = 'dbimg/dl/' . $dlid;
 
 		if (false === GWF_Upload::moveTo($file, $filename))
 		{
-			return GWF_HTML::err('ERR_WRITE_FILE', array( $filename)).$this->templateAdd();
+			return GWF_HTML::err('ERR_WRITE_FILE', array( $filename)) . $this->templateAdd();
 		}
 
 		if (false === @unlink($tempname))
 		{
-			return GWF_HTML::err('ERR_WRITE_FILE', array( $tempname)).$this->templateAdd();
+			return GWF_HTML::err('ERR_WRITE_FILE', array( $tempname)) . $this->templateAdd();
 		}
 
 		if (false === $dl->createVotes($this->module))
 		{
-			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateAdd();
+			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)) . $this->templateAdd();
 		}
 
 		$this->clearFile();
@@ -167,7 +167,7 @@ final class Download_Add extends GWF_Method
 //			echo $this->module->error('err_file');
 			return;
 		}
-		$tempname = 'dbimg/dl/'.basename($file['tmp_name']);
+		$tempname = 'dbimg/dl/' . basename($file['tmp_name']);
 		if (false === ($file = GWF_Upload::moveTo($file, $tempname))) {
 			echo GWF_HTML::err('ERR_WRITE_FILE', array( $tempname));
 		}

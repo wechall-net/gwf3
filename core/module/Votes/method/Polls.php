@@ -4,9 +4,9 @@ final class Votes_Polls extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^show_poll/(\d+)/[^/]+$ index.php?mo=Votes&me=Polls&show=$1'.PHP_EOL.
-			'RewriteRule ^poll_overview$ index.php?mo=Votes&me=Polls'.PHP_EOL.
-			'RewriteRule ^poll_overview/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Votes&me=Polls&by=$1&dir=$2&page=$3'.PHP_EOL;
+			'RewriteRule ^show_poll/(\d+)/[^/]+$ index.php?mo=Votes&me=Polls&show=$1' . PHP_EOL .
+			'RewriteRule ^poll_overview$ index.php?mo=Votes&me=Polls' . PHP_EOL .
+			'RewriteRule ^poll_overview/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Votes&me=Polls&by=$1&dir=$2&page=$3' . PHP_EOL;
 	}
 
 	public function execute()
@@ -41,11 +41,11 @@ final class Votes_Polls extends GWF_Method
 		}
 
 		$tVars = array(
-			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'poll_overview/by/'.urlencode($by).'/'.urlencode($dir).'/page-%PAGE%'),
+			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'poll_overview/by/' . urlencode($by) . '/' . urlencode($dir) . '/page-%PAGE%'),
 			'polls' => $polls,
-			'sort_url' => GWF_WEB_ROOT.'poll_overview/by/%BY%/%DIR%/page-1',
+			'sort_url' => GWF_WEB_ROOT . 'poll_overview/by/%BY%/%DIR%/page-1',
 			'may_add_poll' => Module_Votes::mayAddPoll($user),
-			'href_add_poll' => GWF_WEB_ROOT.'poll/add',
+			'href_add_poll' => GWF_WEB_ROOT . 'poll/add',
 		);
 		return $this->module->templatePHP('polls.php', $tVars);
 	}
@@ -53,7 +53,7 @@ final class Votes_Polls extends GWF_Method
 	private function templatePoll($pollid)
 	{
 		if (false === ($poll = GWF_VoteMulti::getByID($pollid))) {
-			return $this->module->error('err_poll').$this->templatePolls();
+			return $this->module->error('err_poll') . $this->templatePolls();
 		}
 
 		return $poll->showResults(300);

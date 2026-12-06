@@ -9,7 +9,7 @@ final class GWF_AccountDelete extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'acc_rm'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'acc_rm'; }
 	public function getColumnDefines()
 	{
 		return array(

@@ -47,7 +47,7 @@ final class Dog_Server extends GDO
 	private $nick = NULL;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_servers'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_servers'; }
 	public function getOptionsName() { return 'serv_options'; }
 	public function getColumnDefines()
 	{
@@ -190,7 +190,7 @@ final class Dog_Server extends GDO
 			return $this->saveOption(self::LOGGING_ON, false) && $this->saveOption(self::LOGGING_OFF, true);
 		} else
 		{
-			return Dog_Log::warn('Invalid logging mode in Server->setLogging: '.$mode);
+			return Dog_Log::warn('Invalid logging mode in Server->setLogging: ' . $mode);
 		}
 	}
 
@@ -303,7 +303,7 @@ final class Dog_Server extends GDO
 
 				if (false !== ($channel = Dog::getChannel()))
 				{
-					$this->sendPRIVMSG($channel->getName(), $username.': '.$message);
+					$this->sendPRIVMSG($channel->getName(), $username . ': ' . $message);
 				} else
 				{
 					$this->sendPRIVMSG($username, $message);
@@ -346,7 +346,7 @@ final class Dog_Server extends GDO
 
 	public function sendCTCP($to, $message)
 	{
-		$this->sendNOTICE($to, chr(1).$message.chr(1));
+		$this->sendNOTICE($to, chr(1) . $message . chr(1));
 	}
 
 	public function sendNOTICE($to, $message)

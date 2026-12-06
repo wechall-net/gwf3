@@ -4,7 +4,7 @@ final class Slay_SongTag extends GDO
 	const SCALE = 10000;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'slay_songtag'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'slay_songtag'; }
 	public function getColumnDefines()
 	{
 		return array(

@@ -27,7 +27,7 @@ final class GWF_InstallWizardLanguage
 
 	private static function getByISO($iso)
 	{
-		require_once GWF_CORE_PATH.'inc/install/data/GWF_LanguageData.php';
+		require_once GWF_CORE_PATH . 'inc/install/data/GWF_LanguageData.php';
 
 		$i = 0;
 		foreach (GWF_LanguageData::getLanguages() as $lang)

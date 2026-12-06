@@ -10,7 +10,7 @@ class SR_AI_chatter extends SR_AIExtension
 // 		$npc->setChatPartner($player);
 		if ($player->isHuman())
 		{
-			return $npc->realnpcfunc('on_'.$command, $args);
+			return $npc->realnpcfunc('on_' . $command, $args);
 		}
 	}
 
@@ -43,7 +43,7 @@ class SR_AI_chatter extends SR_AIExtension
 
 	public static function onChatResponse(SR_RealNPC $npc, array $args)
 	{
-		echo $npc->getClassName().'->'.__FUNCTION__."\n";
+		echo $npc->getClassName() . '->' . __FUNCTION__ . "\n";
 
 		$player = $npc->getChatPartner();
 		$quest = $npc->getNPCQuest($player);

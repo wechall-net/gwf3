@@ -7,7 +7,7 @@ $headers = array(
 	array($tLang->lang('th_catid'), 'news_catid', 'ASC'),
 	array($tLang->lang('th_langid')),
 	array($tLang->lang('th_title')),
-	array($tLang->lang('th_hidden'), 'news_options&'.GWF_News::HIDDEN, 'DESC'),
+	array($tLang->lang('th_hidden'), 'news_options&' . GWF_News::HIDDEN, 'DESC'),
 );
 
 echo $tVars['page_menu'];
@@ -42,7 +42,7 @@ foreach ($tVars['news'] as $item)
 		echo GWF_Table::column($cat);
 		echo GWF_Table::column(GWF_Language::getByID($langid)->display('lang_nativename'));
 		$title = $t['newst_title'];
-		$href = GWF_WEB_ROOT.sprintf('news/edit/%d-%s/langid-%d', $newsid, Common::urlencodeSEO($title), $langid);
+		$href = GWF_WEB_ROOT . sprintf('news/edit/%d-%s/langid-%d', $newsid, Common::urlencodeSEO($title), $langid);
 		echo GWF_Table::column(sprintf('<a href="%s">%s</a>', $href, htmlspecialchars($title)));
 		echo GWF_Table::column($icon);
 		echo GWF_Table::rowEnd();
@@ -52,6 +52,6 @@ echo GWF_Table::end();
 
 echo $tVars['page_menu'];
 
-$buttons = GWF_Button::add($tLang->lang('btn_add'), GWF_WEB_ROOT.'news/add');
+$buttons = GWF_Button::add($tLang->lang('btn_add'), GWF_WEB_ROOT . 'news/add');
 echo GWF_Button::wrap($buttons);
 ?>

@@ -17,7 +17,7 @@ final class GWF_Profile extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'profile'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'profile'; }
 	public function getOptionsName() { return 'prof_options'; }
 	public function getColumnDefines()
 	{

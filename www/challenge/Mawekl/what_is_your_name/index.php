@@ -7,8 +7,8 @@ if (isset($_GET['show']))
 chdir('../../../');
 define('GWF_PAGE_TITLE', 'What is your Name?');
 require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH.'module/WeChall/WC_CryptoChall.php';
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/WC_CryptoChall.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 5, 'challenge/Mawekl/what_is_your_name/index.php', false);
@@ -36,7 +36,7 @@ htmlTitleBox($chall->lang('title'), $text);
 
 if (Common::getGetString('highlight') === 'christmas')
 {
-	echo GWF_Message::display('[php title=who.php]'.file_get_contents('challenge/Mawekl/what_is_your_name/who.php').'[/php]');
+	echo GWF_Message::display('[php title=who.php]' . file_get_contents('challenge/Mawekl/what_is_your_name/who.php') . '[/php]');
 }
 
 formSolutionbox($chall);

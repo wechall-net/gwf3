@@ -67,7 +67,7 @@ final class Shadowcmd_gmt extends Shadowcmd
 			case SR_Party::ACTION_TRAVEL:
 			case SR_Party::ACTION_DELETE:
 			default:
-				$bot->reply('Cannot #gmt because target action is '.$a.'!');
+				$bot->reply('Cannot #gmt because target action is ' . $a . '!');
 				return false;
 		}
 

@@ -9,7 +9,7 @@ final class GWF_Webspider extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'web_spiders'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'web_spiders'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -52,7 +52,7 @@ final class GWF_Webspider extends GDO
 	 */
 	public static function getSpiderByIPHex128($ip)
 	{
-		$ip = str_repeat('0', 32-strlen($ip)).$ip;
+		$ip = str_repeat('0', 32-strlen($ip)) . $ip;
 		return self::table(__CLASS__)->selectVar('wesp_uid', "wesp_ip_min<='$ip' AND wesp_ip_max>='$ip'");
 //		if (false === ($row = self::table(__CLASS__)->selectVar('') FirstObject('*', "wesp_ip_min<='$ip' AND wesp_ip_max>='$ip'"))) {
 //			return false;

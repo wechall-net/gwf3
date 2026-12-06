@@ -1,5 +1,5 @@
 <?php
-require_once Shadowrun4::getShadowDir().'city/Delaware/quest/Delaware_Exams5.php';
+require_once Shadowrun4::getShadowDir() . 'city/Delaware/quest/Delaware_Exams5.php';
 final class Quest_Chicago_Uni6 extends Quest_Delaware_Exams5
 {
 	public function getQuestName() { return 'MasterBachelor'; }

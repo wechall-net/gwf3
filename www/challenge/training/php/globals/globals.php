@@ -18,7 +18,7 @@ if (isset($_POST['password']) && isset($_POST['username']) && is_string($_POST['
 {
 	$uname = GDO::escape($_POST['username']);
 	$pass = md5($_POST['password']);
-	$query = "SELECT level FROM ".GWF_TABLE_PREFIX."wc_chall_reg_glob WHERE username='$uname' AND password='$pass'";
+	$query = "SELECT level FROM " . GWF_TABLE_PREFIX . "wc_chall_reg_glob WHERE username='$uname' AND password='$pass'";
 	$db = gdo_db();
 	if (false === ($row = $db->queryFirst($query))) {
 		echo GWF_HTML::error('Register Globals', $chall->lang('err_failed'));

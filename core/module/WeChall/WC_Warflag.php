@@ -8,7 +8,7 @@ final class WC_Warflag extends GDO
 	public static $STATUS = array('blueprint', 'alpha', 'beta', 'up', 'down', 'dead');
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_warflag'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_warflag'; }
 	public function getOptionsName() { return 'wf_options'; }
 	public function getColumnDefines()
 	{
@@ -47,8 +47,8 @@ final class WC_Warflag extends GDO
 	public function isWarchall() { return $this->isOptionEnabled(self::WARCHALL); }
 // 	public function isMultisolve() { return $this->isOptionEnabled(self::MULTISOVE); }
 
-	public function hrefEdit() { return GWF_WEB_ROOT.sprintf('index.php?mo=WeChall&me=Warflags&edit=%s&wbid=%s', $this->getID(), $this->getVar('wf_wbid')); }
-	public function hrefSolvers() { return GWF_WEB_ROOT.sprintf('%s-solvers-for-%s.html', $this->getID(), $this->urlencodeSEO('wf_title')); }
+	public function hrefEdit() { return GWF_WEB_ROOT . sprintf('index.php?mo=WeChall&me=Warflags&edit=%s&wbid=%s', $this->getID(), $this->getVar('wf_wbid')); }
+	public function hrefSolvers() { return GWF_WEB_ROOT . sprintf('%s-solvers-for-%s.html', $this->getID(), $this->urlencodeSEO('wf_title')); }
 
 	public function getTitle() { return $this->getVar('wf_title'); }
 
@@ -150,7 +150,7 @@ final class WC_Warflag extends GDO
 
 	public static function getByWarbox(WC_Warbox $warbox, $orderby='')
 	{
-		return self::table(__CLASS__)->selectAll('*', 'wf_wbid='.$warbox->getID(), $orderby, array('warbox', 'solver', 'site'), -1, -1, GDO::ARRAY_O);
+		return self::table(__CLASS__)->selectAll('*', 'wf_wbid=' . $warbox->getID(), $orderby, array('warbox', 'solver', 'site'), -1, -1, GDO::ARRAY_O);
 	}
 
 	public static function getByWarboxAndPos(WC_Warbox $box, $pos)

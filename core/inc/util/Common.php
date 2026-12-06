@@ -62,10 +62,10 @@ final class Common
 	{
 		$ch = '_';
 		$search = array( ' ', '<', '>', '"', "'", '/', '#', '?', '!', ':', ')', '(', '[', ']', ',', '+', '_', '@',	        '&',	       '%');
-		$replace = array($ch, $ch, $ch, $ch, $ch, $ch, $ch, '',  '',  '',  '',  '',  '',  '',  '',  '',  $ch, $ch.'at'.$ch, $ch.'and'.$ch, $ch);
+		$replace = array($ch, $ch, $ch, $ch, $ch, $ch, $ch, '',  '',  '',  '',  '',  '',  '',  '',  '',  $ch, $ch . 'at' . $ch, $ch . 'and' . $ch, $ch);
 		$back = str_replace($search, $replace, $string);
 		$back = preg_replace('/[^a-z0-9]/i', $ch, $back);
-		$back = preg_replace('/'.$ch.'{2,}/', $ch, $back);
+		$back = preg_replace('/' . $ch . '{2,}/', $ch, $back);
 		$back = trim($back, $ch);
 		return $back === '' ? '_title_' : $back;
 	}
@@ -229,7 +229,7 @@ final class Common
 		{
 			return $msg;
 		}
-		return (false === ($pos = strrpos($msg, ' ', -(strlen($msg)-$limit)))) ? $msg : substr($msg, 0, $pos).$append;
+		return (false === ($pos = strrpos($msg, ' ', -(strlen($msg)-$limit)))) ? $msg : substr($msg, 0, $pos) . $append;
 	}
 
 	/**

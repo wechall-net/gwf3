@@ -1,7 +1,7 @@
 <?php
 require_once 'protected/config.php';
 require_once '../gwf3.class.php';
-$gwf = new GWF3(dirname(dirname(__FILE__).'../'), array(
+$gwf = new GWF3(dirname(dirname(__FILE__) . '../'), array(
 		'init' => true, # Init?
 		'bootstrap' => false, # Init GWF_Bootstrap?
 		'website_init' => true, # Init GWF_Website?

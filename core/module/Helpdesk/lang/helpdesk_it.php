@@ -115,48 +115,48 @@ $lang = array(
 	'status_unsolved' => 'Irrisolvibile',
 
 	### EMails ###
-	'subj_nt' => 'Nuovo ticket #%s su '.GWF_SITENAME,
+	'subj_nt' => 'Nuovo ticket #%s su ' . GWF_SITENAME,
 	'body_nt' =>
-		'Caro %s, '.PHP_EOL.
-		PHP_EOL.
-		'Un nuovo ticket dell\'helpdesk è stato creato su '.GWF_SITENAME.'.'.PHP_EOL.
-		'Da: %s'.PHP_EOL.
-		'Titolo: %s'.PHP_EOL.
-		'Messaggio:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Puoi richiedere di lavorare su questo ticket immediatamente visitando il link sottostante:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Caro %s, ' . PHP_EOL .
+		PHP_EOL .
+		'Un nuovo ticket dell\'helpdesk è stato creato su ' . GWF_SITENAME . '.' . PHP_EOL .
+		'Da: %s' . PHP_EOL .
+		'Titolo: %s' . PHP_EOL .
+		'Messaggio:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Puoi richiedere di lavorare su questo ticket immediatamente visitando il link sottostante:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
-	'subj_nmu' => 'Ticket #%s su '.GWF_SITENAME,
+	'subj_nmu' => 'Ticket #%s su ' . GWF_SITENAME,
 	'body_nmu' =>
-		'Caro %s, '.PHP_EOL.
-		PHP_EOL.
-		'Qualcuno ha replicato al suo ticket dell\'helpdesk.'.PHP_EOL.
-		PHP_EOL.
-		'Da: %s'.PHP_EOL.
-		'Messaggio:'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Se è soddisfatto della risposta e il problema è risolto, la preghiamo di chiudere il ticket visitando il link sottostante:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Altrimenti, imposto il messaggio come letto visitando il link sottostante:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Caro %s, ' . PHP_EOL .
+		PHP_EOL .
+		'Qualcuno ha replicato al suo ticket dell\'helpdesk.' . PHP_EOL .
+		PHP_EOL .
+		'Da: %s' . PHP_EOL .
+		'Messaggio:' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Se è soddisfatto della risposta e il problema è risolto, la preghiamo di chiudere il ticket visitando il link sottostante:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Altrimenti, imposto il messaggio come letto visitando il link sottostante:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
-	'subj_nms' => ' Ticket #%s '.GWF_SITENAME,
+	'subj_nms' => ' Ticket #%s ' . GWF_SITENAME,
 	'body_nms' =>
-		'Salve %s, '.PHP_EOL.
-		PHP_EOL.
-		'Qualcuno ha replicato al ticket dell\'helpdesk.'.PHP_EOL.
-		'Da: %s'.PHP_EOL.
-		'Messaggio:'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'La preghiamo di impostare il messaggio come letto visitando il link sottostante:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Salve %s, ' . PHP_EOL .
+		PHP_EOL .
+		'Qualcuno ha replicato al ticket dell\'helpdesk.' . PHP_EOL .
+		'Da: %s' . PHP_EOL .
+		'Messaggio:' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'La preghiamo di impostare il messaggio come letto visitando il link sottostante:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# monnino fixes
 	'cfg_maxlen_message' => 'Lunghezza massima messaggio',

@@ -16,8 +16,8 @@ final class Shadowcmd_weight extends Shadowcmd
 			$mw = $member->get('max_weight');
 			$b = $we > $mw ? chr(2) : '';
 			$total += $we;
-			$summand = sprintf('%s/%s', $b.Shadowfunc::displayWeight($we).$b, Shadowfunc::displayWeight($mw));
-			$back .= sprintf($format, $member->getEnum(), $b.$member->getName().$b, $summand);
+			$summand = sprintf('%s/%s', $b . Shadowfunc::displayWeight($we) . $b, Shadowfunc::displayWeight($mw));
+			$back .= sprintf($format, $member->getEnum(), $b . $member->getName() . $b, $summand);
 // 			$back .= sprintf(', %s(%s/%s)', $b.$member->getName().$b, $b.Shadowfunc::displayWeight($we).$b, Shadowfunc::displayWeight($mw));
 		}
 		return $player->msg('5064', array(Shadowfunc::displayWeight($total), ltrim($back, ',; ')));

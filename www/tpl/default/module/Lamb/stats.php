@@ -51,7 +51,7 @@ $hpm = $player->getMaxHP(); $mpm = $player->getMaxMP();
 		echo '<tr>';
 		foreach ($skills as $text => $data)
 		{
-			$c = $data[0] != $data[1] ? '('.$data[1].')' : '';
+			$c = $data[0] != $data[1] ? '(' . $data[1] . ')' : '';
 			echo sprintf('<td>%s%s</td>', $data[0], $c);
 		}
 		echo '</tr>';

@@ -3,8 +3,8 @@ define('LSB_IMAGE_PATH', 'challenge/training/stegano/LSB/gizmore2.png');
 chdir('../../../../');
 define('GWF_PAGE_TITLE', 'Training: LSB');
 require_once 'challenge/html_head.php';
-require_once GWF_CORE_PATH.'module/WeChall/WC_CryptoChall.php';
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/WC_CryptoChall.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, '/challenge/training/stegano/LSB/index.php', false);
 }
@@ -41,11 +41,11 @@ require_once('challenge/html_foot.php');
 function lsb_gen_image($solution)
 {
 	if (false === ($image = imagecreatefrompng(LSB_IMAGE_PATH))) {
-		return GWF_WEB_ROOT.'error/Can_not_create_img';
+		return GWF_WEB_ROOT . 'error/Can_not_create_img';
 	}
 
 	if (false === imageistruecolor($image)) {
-		return GWF_WEB_ROOT.'error/Image_not_true_color';
+		return GWF_WEB_ROOT . 'error/Image_not_true_color';
 	}
 
 	lsb_write_string($image, 0, $solution);
@@ -67,7 +67,7 @@ function lsb_write_string($image, $n, $solution)
 {
 	$width = imagesx($image);
 	$height = imagesy($image);
-	$font = GWF_PATH.'extra/font/teen.ttf';
+	$font = GWF_PATH . 'extra/font/teen.ttf';
 	$black = imagecolorallocate($image, 0, 0, 0);
 	$white = imagecolorallocate($image, 255, 255, 255);
 

@@ -97,7 +97,7 @@ final class GWF_TimeConvert
 		foreach ($units as $text => $mod)
 		{
 			if (0 < ($remainder = $duration % $mod)) {
-				$calced[] = $remainder.$text;
+				$calced[] = $remainder . $text;
 			}
 			$duration = intval($duration / $mod);
 			if ($duration === 0) {
@@ -106,7 +106,7 @@ final class GWF_TimeConvert
 		}
 
 		if (count($calced) === 0) {
-			return '0'.key($units);
+			return '0' . key($units);
 		}
 
 		$calced = array_reverse($calced, true);

@@ -12,7 +12,7 @@ final class Dog_GreetMsg extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_greetmsg'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_greetmsg'; }
 	public function getOptionsName() { return 'dgm_options'; }
 	public function getColumnDefines()
 	{

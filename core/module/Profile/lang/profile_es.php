@@ -6,20 +6,20 @@ $lang = array(
 	'pt_settings' => 'Configuración del perfil',
 
 	# Meta Tags
-	'mt_profile' => '%s`s perfil, '.GWF_SITENAME.', %s, Perfil',
-	'mt_settings' => GWF_SITENAME.', perfil, Configuracion, Editar, Contacto, Data',
+	'mt_profile' => '%s`s perfil, ' . GWF_SITENAME . ', %s, Perfil',
+	'mt_settings' => GWF_SITENAME . ', perfil, Configuracion, Editar, Contacto, Data',
 
 	# Meta Description
-	'md_profile' => '%s`s perfil en '.GWF_SITENAME.'.',
-	'md_settings' => 'Usted configuracion del perfil en'.GWF_SITENAME.'.',
+	'md_profile' => '%s`s perfil en ' . GWF_SITENAME . '.',
+	'md_settings' => 'Usted configuracion del perfil en' . GWF_SITENAME . '.',
 
 	# Info
 	'pi_help' =>
-		'Para subir una imagen, utilice la configuración de la cuenta principal.<br/>'.
-		'Para añadir una firma a los mensajes del foro, usa el foro ajustes.<br/>'.
-		'También módulos PM y otros tienen sus propias páginas, separadas de establecimiento.<br/>'.
-		'<b> Todos los ajustes son visibles a los seres humanos </b>.<br/>'.
-		'Si oculta usted email, revise usted configuración de la cuenta, ya que hay una bandera mundial email también.<br/>'.
+		'Para subir una imagen, utilice la configuración de la cuenta principal.<br/>' .
+		'Para añadir una firma a los mensajes del foro, usa el foro ajustes.<br/>' .
+		'También módulos PM y otros tienen sus propias páginas, separadas de establecimiento.<br/>' .
+		'<b> Todos los ajustes son visibles a los seres humanos </b>.<br/>' .
+		'Si oculta usted email, revise usted configuración de la cuenta, ya que hay una bandera mundial email también.<br/>' .
 		'Es posible ocultar usted perfil de clientes o de los motores de búsqueda.',
 
 	# Errors

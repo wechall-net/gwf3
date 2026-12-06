@@ -14,7 +14,7 @@ final class Dog_User extends GDO
 	private $last_msg = 0.0; // microtime of last triggered command
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_users'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_users'; }
 	public function getOptionsName() { return 'user_options'; }
 	public function getColumnDefines()
 	{
@@ -43,7 +43,7 @@ final class Dog_User extends GDO
 	public function getGUID() { return $this->getVar('user_guid'); }
 	public function getGWFUser() { return GWF_User::getByID($this->getGUID()); }
 	public function getName() { return $this->getVar('user_name'); }
-	public function getFullName() { return $this->getName().'{'.$this->getSID().'}'; }
+	public function getFullName() { return $this->getName() . '{' . $this->getSID() . '}'; }
 	public function getPass() { return $this->getVar('user_pass'); }
 	public function getLangISO() { return $this->getVar('user_lang'); }
 	public function isLoggedIn() { return $this->logged_in; }

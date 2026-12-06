@@ -201,7 +201,7 @@ abstract class SR_City
 	 */
 	public function getLocation($name)
 	{
-		$name = str_replace(strtolower($this->getName()).'_', '', strtolower($name));
+		$name = str_replace(strtolower($this->getName()) . '_', '', strtolower($name));
 		return isset($this->locations[$name]) ? $this->locations[$name] : false;
 	}
 

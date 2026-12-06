@@ -93,12 +93,12 @@ final class Download_Edit extends GWF_Method
 	{
 		$form = $this->getForm($dl);
 		if (false !== ($err = $form->validate($this->module))) {
-			return $err.$this->templateEdit($dl);
+			return $err . $this->templateEdit($dl);
 		}
 
 		if (GWF_User::isAdminS()) {
 			if (false === $dl->saveVar('dl_price', $form->getVar('price'))) {
-				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateEdit($dl);
+				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)) . $this->templateEdit($dl);
 			}
 		}
 
@@ -118,10 +118,10 @@ final class Download_Edit extends GWF_Method
 			'dl_expire' => GWF_TimeConvert::humanToSeconds($form->getVar('expire')),
 		)))
 		{
-			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateEdit($dl);
+			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)) . $this->templateEdit($dl);
 		}
 
-		return $this->module->message('msg_edited').$this->templateEdit($dl);
+		return $this->module->message('msg_edited') . $this->templateEdit($dl);
 	}
 
 	private function onDelete(GWF_Download $dl)
@@ -141,22 +141,22 @@ final class Download_Edit extends GWF_Method
 	{
 		$form = $this->getFormReup($dl);
 		if (false !== ($err = $form->validate($this->module))) {
-			return $err.$this->templateEdit($dl);
+			return $err . $this->templateEdit($dl);
 		}
 
 		if (false === ($file = $form->getVar('file')))
 		{
-			return $this->module->error('err_file').$this->templateEdit($dl);
+			return $this->module->error('err_file') . $this->templateEdit($dl);
 		}
 
 		if ($this->module->isModerated($this->module))
 		{
-			return GWF_HTML::err('ERR_NO_PERMISSION').$this->templateEdit($dl);
+			return GWF_HTML::err('ERR_NO_PERMISSION') . $this->templateEdit($dl);
 		}
 
-		$tempname = 'dbimg/dl/'.$dl->getVar('dl_id');
+		$tempname = 'dbimg/dl/' . $dl->getVar('dl_id');
 		if (false === ($file = GWF_Upload::moveTo($file, $tempname))) {
-			return GWF_HTML::err('ERR_WRITE_FILE', array( $tempname)).$this->templateEdit($dl);
+			return GWF_HTML::err('ERR_WRITE_FILE', array( $tempname)) . $this->templateEdit($dl);
 		}
 
 		if (false === $dl->saveVars(array(
@@ -167,7 +167,7 @@ final class Download_Edit extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 
-		return $this->module->message('msg_uploaded').$this->templateEdit($dl);
+		return $this->module->message('msg_uploaded') . $this->templateEdit($dl);
 	}
 }
 ?>

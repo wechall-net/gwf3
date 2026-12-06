@@ -1,7 +1,7 @@
 <?php
 final class Helpdesk_FAQ extends GWF_Method
 {
-	private function onGenerate() { require_once GWF_CORE_PATH.'module/Helpdesk/GWF_FAQ_Generator.php'; return GWF_FAQ_Generator::generate($this->module); }
+	private function onGenerate() { require_once GWF_CORE_PATH . 'module/Helpdesk/GWF_FAQ_Generator.php'; return GWF_FAQ_Generator::generate($this->module); }
 
 	public function getPageMenuLinks()
 	{
@@ -18,14 +18,14 @@ final class Helpdesk_FAQ extends GWF_Method
 	{
 		$back = '';
 
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/module/Helpdesk/helpdesk.js');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/module/Helpdesk/helpdesk.js');
 		GWF_Website::addJavascriptOnload('helpdeskInit();');
 
 		if (Common::getGetString('generate') === 'now') {
 			$back .= $this->onGenerate();
 		}
 
-		return $back.$this->templateFAQ();
+		return $back . $this->templateFAQ();
 	}
 
 	public function templateFAQ()
@@ -80,7 +80,7 @@ final class Helpdesk_FAQ extends GWF_Method
 			$back['q'] = $row['hdf_question'];
 			$back['a'] = array(GWF_Message::display($row['hdf_answer']));
 		}
-		$back['href_edit'] = $this->module->getMethodURL('FAQEdit', '&faqid='.$row['hdf_id']);
+		$back['href_edit'] = $this->module->getMethodURL('FAQEdit', '&faqid=' . $row['hdf_id']);
 		return $back;
 	}
 }

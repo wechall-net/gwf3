@@ -5,8 +5,8 @@ final class Guestbook_Sign extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^guestbook/sign/(\d+)$ index.php?mo=Guestbook&me=Sign&gbid=$1'.PHP_EOL.
-			'RewriteRule ^guestbook/sign/(\d+)/in/reply/to/(\d+)$ index.php?mo=Guestbook&me=Sign&gbid=$1&msgid=$2'.PHP_EOL;
+			'RewriteRule ^guestbook/sign/(\d+)$ index.php?mo=Guestbook&me=Sign&gbid=$1' . PHP_EOL .
+			'RewriteRule ^guestbook/sign/(\d+)/in/reply/to/(\d+)$ index.php?mo=Guestbook&me=Sign&gbid=$1&msgid=$2' . PHP_EOL;
 	}
 
 	public function execute()
@@ -102,7 +102,7 @@ final class Guestbook_Sign extends GWF_Method
 	{
 		$form = $this->getForm($gb);
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->templateSign($gb);
+			return $errors . $this->templateSign($gb);
 		}
 
 		if ($gb->isLocked()) {
@@ -111,7 +111,7 @@ final class Guestbook_Sign extends GWF_Method
 
 		if (false === ($user = GWF_Session::getUser())) {
 			$userid = 0;
-			$username = 'G#'.$form->getVar('username');
+			$username = 'G#' . $form->getVar('username');
 		} else {
 			$userid = $user->getVar('user_id');
 			$username = $user->getVar('user_name');
@@ -136,7 +136,7 @@ final class Guestbook_Sign extends GWF_Method
 		));
 
 		if (false === $gbm->insert()) {
-			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateSign($gb);
+			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)) . $this->templateSign($gb);
 		}
 
 		$mod_append = $gb->isModerated() ? '_mod' : '';
@@ -147,7 +147,7 @@ final class Guestbook_Sign extends GWF_Method
 			$this->sendEmailSign($gb, $gbm);
 		}
 
-		return $this->module->message('msg_signed'.$mod_append).$this->module->requestMethodB('Show');
+		return $this->module->message('msg_signed' . $mod_append) . $this->module->requestMethodB('Show');
 	}
 
 	##################
@@ -170,7 +170,7 @@ final class Guestbook_Sign extends GWF_Method
 		$mail->setReceiver($rec);
 		$mail->setSubject($this->module->langAdmin('mails_signed'));
 
-		$link = Common::getAbsoluteURL('index.php?mo=Guestbook&me=Unlock&set_moderation=0&gbid='.$gb->getID().'&gbmid='.$gbm->getID().'&gbmtoken='.$gbm->getHashcode());
+		$link = Common::getAbsoluteURL('index.php?mo=Guestbook&me=Unlock&set_moderation=0&gbid=' . $gb->getID() . '&gbmid=' . $gbm->getID() . '&gbmtoken=' . $gbm->getHashcode());
 		$link = GWF_HTML::anchor($link, $link);
 
 		$mail->setBody($this->module->langAdmin('mailb_signed', array($recname, $gb->displayTitle(), $gbm->displayUsername(), $gbm->displayEMail(true), $gbm->display('gbm_message'), $link)));

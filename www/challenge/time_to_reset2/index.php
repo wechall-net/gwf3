@@ -10,7 +10,7 @@ if (isset($_GET['show']))
 
 define('GWF_PAGE_TITLE', 'Time to Reset II');
 require_once('challenge/html_head.php'); # output start of website
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 
 # Get the challenge
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
@@ -31,12 +31,12 @@ if (isset($_POST['solve']))
 
 echo GWF_Website::getDefaultOutput();
 
-$noother = sprintf('<a href="'.GWF_WEB_ROOT.'profile/noother">noother</a>');
+$noother = sprintf('<a href="' . GWF_WEB_ROOT . 'profile/noother">noother</a>');
 echo GWF_Box::box($chall->lang('info', array($noother, 'reset.php', 'index.php?show=source', 'index.php?highlight=christmas')), $chall->lang('title'));
 
 if (Common::getGetString('highlight') === 'christmas')
 {
-	$source = '[PHP title=reset.php]'.trim(file_get_contents('challenge/time_to_reset2/reset.php')).'[/PHP]';
+	$source = '[PHP title=reset.php]' . trim(file_get_contents('challenge/time_to_reset2/reset.php')) . '[/PHP]';
 	echo GWF_Box::box(GWF_BBCode::decode($source));
 }
 

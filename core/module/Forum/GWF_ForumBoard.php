@@ -19,7 +19,7 @@ final class GWF_ForumBoard extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'forumboard'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'forumboard'; }
 	public function getOptionsName() { return 'board_options'; }
 
 	public function getColumnDefines()
@@ -101,17 +101,17 @@ final class GWF_ForumBoard extends GDO
 
 	public function getShowBoardHREF()
 	{
-		return GWF_WEB_ROOT.'forum-b'.$this->getVar('board_bid').'/'.$this->urlencodeSEO('board_title').'.html';
+		return GWF_WEB_ROOT . 'forum-b' . $this->getVar('board_bid') . '/' . $this->urlencodeSEO('board_title') . '.html';
 	}
 
 	public function getMoveUpHREF()
 	{
-		return GWF_WEB_ROOT.sprintf('index.php?mo=Forum&me=Move&up=%s&bid=%s', $this->getVar('board_bid'), Common::getGet('bid', '1'));
+		return GWF_WEB_ROOT . sprintf('index.php?mo=Forum&me=Move&up=%s&bid=%s', $this->getVar('board_bid'), Common::getGet('bid', '1'));
 	}
 
 	public function getMoveDownHREF()
 	{
-		return GWF_WEB_ROOT.sprintf('index.php?mo=Forum&me=Move&down=%s&bid=%s', $this->getVar('board_bid'), Common::getGet('bid', '1'));
+		return GWF_WEB_ROOT . sprintf('index.php?mo=Forum&me=Move&down=%s&bid=%s', $this->getVar('board_bid'), Common::getGet('bid', '1'));
 	}
 
 	###################
@@ -273,14 +273,14 @@ final class GWF_ForumBoard extends GDO
 	 */
 	public static function getPermQuery()
 	{
-		$visible = GWF_User::isInGroupS('moderator') ? '' : " AND board_options&".self::INVISIBLE."=0";
+		$visible = GWF_User::isInGroupS('moderator') ? '' : " AND board_options&" . self::INVISIBLE . "=0";
 
 		if ('0' === ($uid = GWF_Session::getUserID()))
 		{
-			return 'board_gid=0 and board_options&'.self::GUEST_VIEW.$visible;
+			return 'board_gid=0 and board_options&' . self::GUEST_VIEW . $visible;
 		} else
 		{
-			$grp = GWF_TABLE_PREFIX.'usergroup';
+			$grp = GWF_TABLE_PREFIX . 'usergroup';
 			$invisible = GWF_User::isInGroupS('moderator') ? '0' : self::INVISIBLE;
 			return "((board_gid=0) OR (SELECT 1 FROM $grp WHERE ug_userid=$uid AND ug_groupid=board_gid))$visible";
 		}
@@ -537,12 +537,12 @@ final class GWF_ForumBoard extends GDO
 
 	public function getSubscribeHREF()
 	{
-		return GWF_WEB_ROOT.'index.php?mo=Forum&me=SubscribeBoard&subscribe='.$this->getID();
+		return GWF_WEB_ROOT . 'index.php?mo=Forum&me=SubscribeBoard&subscribe=' . $this->getID();
 	}
 
 	public function getUnSubscribeHREF()
 	{
-		return GWF_WEB_ROOT.'index.php?mo=Forum&me=SubscribeBoard&unsubscribe='.$this->getID();
+		return GWF_WEB_ROOT . 'index.php?mo=Forum&me=SubscribeBoard&unsubscribe=' . $this->getID();
 	}
 }
 ?>

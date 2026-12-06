@@ -25,7 +25,7 @@ switch ($n)
 	case 0: case 1:
 	case 2: case 3:
 	case 4:
-		return $plugin->rply('m'.$n);
+		return $plugin->rply('m' . $n);
 	case 5:
 		return $plugin->rply('m5', array(Dog::getUser()->displayName()));
 }

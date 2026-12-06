@@ -4,7 +4,7 @@ final class PoolTool_About extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^about_pooltool$ index.php?mo=PoolTool&me=About'.PHP_EOL;
+		return 'RewriteRule ^about_pooltool$ index.php?mo=PoolTool&me=About' . PHP_EOL;
 	}
 
 	public function execute()

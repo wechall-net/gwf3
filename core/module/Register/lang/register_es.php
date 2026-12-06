@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	'pt_register' => 'Registrarse en '.GWF_SITENAME,
+	'pt_register' => 'Registrarse en ' . GWF_SITENAME,
 	'title_register' => 'Registro',
 	'th_username' => 'Nombre de usuario',
 	'th_password' => 'Contraseña',
@@ -23,28 +23,28 @@ $lang = array(
 	'msg_activated' => 'Cuenta activada. Por favor, intente acceder.',
 	'msg_registered' => 'Gracias por registrarse.',
 
-	'regmail_subject' => 'Registro en '.GWF_SITENAME,
+	'regmail_subject' => 'Registro en ' . GWF_SITENAME,
 	'regmail_body' =>
-		'Hola %s'.PHP_EOL.
-	'Gracias por registrarse en '.GWF_SITENAME.'.'.PHP_EOL.
-	'Para completar el registro, tiene que activar la cuenta primero, visitando el siguiente enlace.'.PHP_EOL.
-	'Si no se registró en '.GWF_SITENAME.', por favor, ignore este email o contacte con nosotros en '.GWF_SUPPORT_EMAIL.'.'.PHP_EOL.
-	''.PHP_EOL.
-	'%s'.PHP_EOL.
-	''.PHP_EOL.
-	'%s'.PHP_EOL.
-	'Atentamente,'.PHP_EOL.
-	'El personal de '.GWF_SITENAME.'',
+		'Hola %s' . PHP_EOL .
+	'Gracias por registrarse en ' . GWF_SITENAME . '.' . PHP_EOL .
+	'Para completar el registro, tiene que activar la cuenta primero, visitando el siguiente enlace.' . PHP_EOL .
+	'Si no se registró en ' . GWF_SITENAME . ', por favor, ignore este email o contacte con nosotros en ' . GWF_SUPPORT_EMAIL . '.' . PHP_EOL .
+	'' . PHP_EOL .
+	'%s' . PHP_EOL .
+	'' . PHP_EOL .
+	'%s' . PHP_EOL .
+	'Atentamente,' . PHP_EOL .
+	'El personal de ' . GWF_SITENAME . '',
 
 	'err_tos' => 'Debe aceptar el Acuerdo de Licencia del Usuario Final (EULA).',
 
 	'regmail_ptbody' =>
-		'Sus datos de acceso son:'.PHP_EOL.
-		'<b>Nombre de usuario: %s'.PHP_EOL.
-		'Contraseña: %s</b>'.PHP_EOL.
-		''.PHP_EOL.
-		'Es una buena idea borrar este email y guardar la contraseña en otro sitio.'.PHP_EOL.
-		'No guardamos su contraseña en texto plano, y usted tampoco debería.'.PHP_EOL,
+		'Sus datos de acceso son:' . PHP_EOL .
+		'<b>Nombre de usuario: %s' . PHP_EOL .
+		'Contraseña: %s</b>' . PHP_EOL .
+		'' . PHP_EOL .
+		'Es una buena idea borrar este email y guardar la contraseña en otro sitio.' . PHP_EOL .
+		'No guardamos su contraseña en texto plano, y usted tampoco debería.' . PHP_EOL,
 
 	### Admin Config ###
 	'cfg_auto_login' => 'Acceder automáticamente después de activación',
@@ -65,9 +65,9 @@ $lang = array(
 	'th_token' => 'Token',
 	'th_timestamp' => 'Tiempo de registro',
 	'th_ip' => 'Registrar IP',
-	'tt_username' => 'Nombre de usuario debe empezar por una letra.'.PHP_EOL.'Sólo puede contener letras, dígitos y guión bajo. Length has to be 3 - %s chars.',
+	'tt_username' => 'Nombre de usuario debe empezar por una letra.' . PHP_EOL . 'Sólo puede contener letras, dígitos y guión bajo. Length has to be 3 - %s chars.',
 	'tt_email' => 'Se requiere un email válido para el registro.',
-	'info_no_cookie' => 'Su navegador no soporta cookies o no las permite para '.GWF_SITENAME.', pero las cookies son necesarias para acceder.',
+	'info_no_cookie' => 'Su navegador no soporta cookies o no las permite para ' . GWF_SITENAME . ', pero las cookies son necesarias para acceder.',
 
 	# v2.01 (fixes)
 	'msg_mail_sent' => 'Se le ha enviado un correo con instrucciones para activar su cuenta.',

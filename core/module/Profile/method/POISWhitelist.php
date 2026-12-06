@@ -22,7 +22,7 @@ final class Profile_POISWhitelist extends GWF_Method
 		{
 			$back .= $this->onSaveSettings();
 		}
-		return $back.$this->templateWhitelist();
+		return $back . $this->templateWhitelist();
 	}
 
 	private function templateWhitelist()
@@ -40,7 +40,7 @@ final class Profile_POISWhitelist extends GWF_Method
 		$dir = Common::getGetString('dir', 'ASC');
 		$by = $table->getWhitelistedBy($by);
 		$dir = $table->getWhitelistedDirS($dir);
-		$pagehref = GWF_WEB_ROOT."index.php?mo=Profile&me=POISWhitelist&by=$by&dir=$dir&page=%PAGE%";
+		$pagehref = GWF_WEB_ROOT . "index.php?mo=Profile&me=POISWhitelist&by=$by&dir=$dir&page=%PAGE%";
 		$tVars = array(
 			'form_add' => $this->formAdd(),
 			'form_clear' => $this->formClear(),
@@ -51,8 +51,8 @@ final class Profile_POISWhitelist extends GWF_Method
 			'dir' => $dir,
 			'ipp' => $ipp,
 			'from' => $from,
-			'form_action' => GWF_WEB_ROOT.'index.php?mo=Profile&me=POISWhitelist',
-			'sort_url' => GWF_WEB_ROOT."index.php?mo=Profile&me=POISWhitelist&by=%BY%&dir=%DIR%&page=1",
+			'form_action' => GWF_WEB_ROOT . 'index.php?mo=Profile&me=POISWhitelist',
+			'sort_url' => GWF_WEB_ROOT . "index.php?mo=Profile&me=POISWhitelist&by=%BY%&dir=%DIR%&page=1",
 			'page_menu' => GWF_PageMenu::display($page, $nPages, $pagehref),
 		);
 		$back = $this->module->templatePHP('whitelist.php', $tVars);

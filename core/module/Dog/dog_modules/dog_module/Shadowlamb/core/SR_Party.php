@@ -43,7 +43,7 @@ final class SR_Party extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_party'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_party'; }
 	public function getOptionsName() { return 'sr4pa_options'; }
 	public function getColumnDefines()
 	{
@@ -439,7 +439,7 @@ final class SR_Party extends GDO
 		{
 			if (!in_array($cmd, $new_cmds))
 			{
-				$out .= ',-'.$cmd;
+				$out .= ',-' . $cmd;
 			}
 		}
 
@@ -447,7 +447,7 @@ final class SR_Party extends GDO
 		{
 			if (!in_array($cmd, $old_cmds))
 			{
-				$out .= ',+'.$cmd;
+				$out .= ',+' . $cmd;
 			}
 		}
 
@@ -803,7 +803,7 @@ final class SR_Party extends GDO
 		if (NULL === ($bans = $this->getVar('sr4pa_ban'))) {
 			$bans = $pid;
 		} else {
-			$bans .= ','.$pid;
+			$bans .= ',' . $pid;
 		}
 		return $this->saveVar('sr4pa_ban', $bans);
 	}
@@ -1123,7 +1123,7 @@ final class SR_Party extends GDO
 	 */
 	public function message(SR_Player $player, $message)
 	{
-		$this->notice($player->getEnum().'-'.$player->getName().$message);
+		$this->notice($player->getEnum() . '-' . $player->getName() . $message);
 	}
 
 	#################
@@ -1364,7 +1364,7 @@ final class SR_Party extends GDO
 		$pid = $player->getID();
 		$new_d = 0;
 		$this->movePlayerB($pid, $by, $new_d);
-		$busy = $busy > 0 ? ', '.Shadowfunc::displayBusy($player->busy($busy)) : '.';
+		$busy = $busy > 0 ? ', ' . Shadowfunc::displayBusy($player->busy($busy)) : '.';
 
 		$by = round($by, 1);
 		$new_d = round($new_d, 1);
@@ -1564,8 +1564,8 @@ final class SR_Party extends GDO
 			$level = $with_levels ? Shadowfunc::displayLevel($player) : '';
 			$rmod = $player->isOptionEnabled(SR_Player::RUNNING_MODE) ? '[RM]' : '';
 			$pbot = $player->isOptionEnabled(SR_Player::PLAYER_BOT) ? '[BOT]' : '';
-			$race = '['.Shadowfunc::translateVariable($player, '_'.$player->getRace()).']';
-			$back .= sprintf(', %s-%s%s%s%s%s%s', $b.($player->getEnum()).$b, $player->getName(), $dist, $level, $pbot, $rmod, $race);
+			$race = '[' . Shadowfunc::translateVariable($player, '_' . $player->getRace()) . ']';
+			$back .= sprintf(', %s-%s%s%s%s%s%s', $b . ($player->getEnum()) . $b, $player->getName(), $dist, $level, $pbot, $rmod, $race);
 		}
 		return substr($back, 2);
 	}
@@ -1596,7 +1596,7 @@ final class SR_Party extends GDO
 		}
 
 		$done = $this->isDone($sr_time);
-		call_user_func(array($this, 'on_'.$this->getAction()), $done);
+		call_user_func(array($this, 'on_' . $this->getAction()), $done);
 	}
 
 	public function on_delete($done)

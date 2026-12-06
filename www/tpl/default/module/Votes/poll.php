@@ -17,7 +17,7 @@ $voterow = $user === false ? GWF_VoteMultiRow::getVoteRowGuest($pid, GWF_IP6::ge
 <tr><td colspan="4"><input type="hidden" name="vmid" value="<?php echo $pid; ?>" /></td></tr>
 <?php
 $i = 1;
-$lang_votes = '&nbsp;'.$tLang->lang('voted');
+$lang_votes = '&nbsp;' . $tLang->lang('voted');
 foreach($o as $i => $opt)
 {
 	if ($reveal) {
@@ -43,7 +43,7 @@ foreach($o as $i => $opt)
 	if (!$reveal) {
 		$percent2 = '???.??';
 	}
-	echo sprintf('<td style="width: %dpx; white-space: nowrap;"><div style="width: %dpx; background: #%s; margin-top:1px;">'.$format.'%%</div></td>', $tVars['pixels'], $percent, $color, $percent2);
+	echo sprintf('<td style="width: %dpx; white-space: nowrap;"><div style="width: %dpx; background: #%s; margin-top:1px;">' . $format . '%%</div></td>', $tVars['pixels'], $percent, $color, $percent2);
 	if ($may_vote) {
 		echo sprintf('<td><input type="checkbox"%s onclick="%s" name="opt[%d]" /></td>', $checked, $onclick, $i);
 	} else {

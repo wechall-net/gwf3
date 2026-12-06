@@ -56,12 +56,12 @@ final class Module_Profile extends GWF_Module
 	{
 		if (false === ($lat = Common::getGetString($varname, false)))
 		{
-			$this->ajaxError('Missing parameter "'.$varname.'".');
+			$this->ajaxError('Missing parameter "' . $varname . '".');
 		}
 		$lat = (float)$lat;
 		if ($lat < -90 || $lat > 90)
 		{
-			$this->ajaxError('Invalid parameter "'.$varname.'".');
+			$this->ajaxError('Invalid parameter "' . $varname . '".');
 		}
 		return $lat;
 	}
@@ -70,12 +70,12 @@ final class Module_Profile extends GWF_Module
 	{
 		if (false === ($lon = Common::getGetString($varname, false)))
 		{
-			$this->ajaxError('Missing parameter "'.$varname.'".');
+			$this->ajaxError('Missing parameter "' . $varname . '".');
 		}
 		$lon = (float)$lon;
 		if ($lon < -180 || $lon > 180)
 		{
-			$this->ajaxError('Invalid parameter "'.$varname.'".');
+			$this->ajaxError('Invalid parameter "' . $varname . '".');
 		}
 		return $lon;
 	}

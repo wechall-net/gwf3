@@ -24,7 +24,7 @@ $lang = array(
 	'err_can_order' => 'Sa ei tohi seda tellida.',
 	'err_paysite' => 'Makseviis on tundmatu.',
 	'err_order' => 'Makset ei leitud.',
-	'err_token' => 'Sinu '.GWF_SITENAME.' token on vigane.',
+	'err_token' => 'Sinu ' . GWF_SITENAME . ' token on vigane.',
 	'err_xtoken' => 'Sinu %s token on vigane.',
 	'err_crit' => 'Ostu aeg ilmnes viga.<br/>Palun kontakteeru administraatoriga: %s.',
 

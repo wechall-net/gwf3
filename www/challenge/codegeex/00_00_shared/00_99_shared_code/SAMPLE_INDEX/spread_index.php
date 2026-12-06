@@ -4,7 +4,7 @@
  */
 chdir(__DIR__);
 chdir('../../../../../');
-require_once getcwd().'/protected/config.php'; # <-- You might need to adjust this path.
+require_once getcwd() . '/protected/config.php'; # <-- You might need to adjust this path.
 require_once '../gwf3.class.php';
 $gwf = new GWF3(getcwd(), array());
 

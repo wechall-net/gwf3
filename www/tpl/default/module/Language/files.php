@@ -33,7 +33,7 @@ foreach ($files as $file)
 	if ($iso !== 'en') {
 		continue;
 	}
-	$href = GWF_WEB_ROOT.'index.php?mo=Language&amp;me=EditFiles&amp;filename='.urlencode($fullpath);
+	$href = GWF_WEB_ROOT . 'index.php?mo=Language&amp;me=EditFiles&amp;filename=' . urlencode($fullpath);
 	$count = $counter[$fullpath];
 	echo GWF_Table::rowStart();
 	echo sprintf('<td><a href="%s">%s</a></td>', $href, GWF_HTML::display($fullpath));

@@ -45,7 +45,7 @@ final class GWF_User extends GDO
 	###########
 	### GDO ###
 	###########
-	public function getTableName() { return GWF_TABLE_PREFIX.'user'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'user'; }
 	public function getClassName() { return __CLASS__; }
 	public function getOptionsName() { return 'user_options'; }
 	public function getColumnDefines()
@@ -97,21 +97,21 @@ final class GWF_User extends GDO
 	 * @param int $userid
 	 * @return GWF_User
 	 */
-	public static function getByID($id) { return self::table(__CLASS__)->selectFirstObject('*', 'user_id=\''.self::escape($id).'\''); }
+	public static function getByID($id) { return self::table(__CLASS__)->selectFirstObject('*', 'user_id=\'' . self::escape($id) . '\''); }
 
 	/**
 	 * Get a user by name.
 	 * @param string $username
 	 * @return GWF_User
 	 */
-	public static function getByName($name) { return self::table(__CLASS__)->selectFirstObject('*', 'user_name=\''.self::escape($name).'\''); }
+	public static function getByName($name) { return self::table(__CLASS__)->selectFirstObject('*', 'user_name=\'' . self::escape($name) . '\''); }
 
 	/**
 	 * Get a user by EMail.
 	 * @param string $email
 	 * @return GWF_User
 	 */
-	public static function getByEmail($email) { return self::table(__CLASS__)->selectFirstObject('*', 'user_email=\''.self::escape($email).'\''); }
+	public static function getByEmail($email) { return self::table(__CLASS__)->selectFirstObject('*', 'user_email=\'' . self::escape($email) . '\''); }
 
 	/**
 	 * Get all users inside a group.
@@ -152,7 +152,7 @@ final class GWF_User extends GDO
 	###############
 	### Profile ###
 	###############
-	public function getProfileHREF() { return GWF_WEB_ROOT.'profile/'.$this->urlencode('user_name'); }
+	public function getProfileHREF() { return GWF_WEB_ROOT . 'profile/' . $this->urlencode('user_name'); }
 	public function displayUsername() { return $this->display('user_name'); }
 	public function getGenderSelect($name='gender') { return GWF_Gender::select($name, Common::getPostString($name, $this->getVar('user_gender'))); }
 	public function getCountrySelect($name='country') { return GWF_CountrySelect::single($name, Common::getPostString($name, $this->getCountryID())); }
@@ -236,7 +236,7 @@ final class GWF_User extends GDO
 		if ($this->groups === true)
 		{
 			$this->groups = GDO::table('GWF_UserGroup')->selectArrayMap(
-				'group_name, t.*, group_founder, group_id, group_options', 'ug_userid='.$this->getID(), '', array('group'), self::ARRAY_O, -1, -1, 'group_name'
+				'group_name, t.*, group_founder, group_id, group_options', 'ug_userid=' . $this->getID(), '', array('group'), self::ARRAY_O, -1, -1, 'group_name'
 			);
 		}
 		return $this->groups;

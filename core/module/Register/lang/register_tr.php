@@ -1,6 +1,6 @@
 <?php
 $lang = array (
-'pt_register' => 'Kayıt Ol güncellenmiştir'. GWF_SITENAME,
+'pt_register' => 'Kayıt Ol güncellenmiştir' . GWF_SITENAME,
 
 'title_register' => 'Kayıt',
 
@@ -28,29 +28,29 @@ $lang = array (
 'msg_activated' => 'yoru hesabı artık etkin. Lütfen şimdi giriş çalışın.',
 'msg_registered' => 'Kayıt olduğunuz için teşekkürler.',
 
-'regmail_subject' => 'Kayıt Ol güncellenmiştir '.GWF_SITENAME,
+'regmail_subject' => 'Kayıt Ol güncellenmiştir ' . GWF_SITENAME,
 'regmail_body' =>
-	'Merhaba %s<br/>'.
-	'<br/>'.
-	'Güncellenmiştir '.GWF_SITENAME.' kayıt için teşekkür ederiz.<br/>'.
-	'Kaydı tamamlamak için, var öncelikle aşağıdaki bağlantıyı ziyaret ederek hesabınızın etkinleştirin.<br/>'.
-	'Sen güncellenmiştir '.GWF_SITENAME.' kayıt etmediyseniz, Bu mail görmezden ya da güncellenmiştir '.GWF_SUPPORT_EMAIL.' lütfen bizi arayınız.<br/>'.
-	'<br/>'.
-	'%s<br/>'.
-	'<br/>'.
-	'%s'.
-	'Saygılarımızla<br/>'.
-	GWF_SITENAME.' Takım.',
+	'Merhaba %s<br/>' .
+	'<br/>' .
+	'Güncellenmiştir ' . GWF_SITENAME . ' kayıt için teşekkür ederiz.<br/>' .
+	'Kaydı tamamlamak için, var öncelikle aşağıdaki bağlantıyı ziyaret ederek hesabınızın etkinleştirin.<br/>' .
+	'Sen güncellenmiştir ' . GWF_SITENAME . ' kayıt etmediyseniz, Bu mail görmezden ya da güncellenmiştir ' . GWF_SUPPORT_EMAIL . ' lütfen bizi arayınız.<br/>' .
+	'<br/>' .
+	'%s<br/>' .
+	'<br/>' .
+	'%s' .
+	'Saygılarımızla<br/>' .
+	GWF_SITENAME . ' Takım.',
 
 'err_tos' => 'Bu EULA kabul etmek var.',
 
 'regmail_ptbody' =>
-	'Your Giriş Credentials şunlardır: <br/>'.
+	'Your Giriş Credentials şunlardır: <br/>' .
 	'Kullanıcı adı: %s<br/>.',
 	'Parola: %s<br/>.',
-	'<br/>'.
-	'Bu iyi bir fikir bu e-postayı silmek ve şifrenizi başka yerde mağazası.<br/>'.
-	'Biz düz yazı şifrenizi saklamiyoruz, yapmanız gerektiğine ya.<br/>'.
+	'<br/>' .
+	'Bu iyi bir fikir bu e-postayı silmek ve şifrenizi başka yerde mağazası.<br/>' .
+	'Biz düz yazı şifrenizi saklamiyoruz, yapmanız gerektiğine ya.<br/>' .
 	'<br/>',
 
 # # # Admin Config # # #
@@ -72,10 +72,10 @@ $lang = array (
 'th_token' => 'Simgesi',
 'th_timestamp' => 'Kayıt Time',
 'th_ip' => 'Reg IP',
-'tt_username' => 'kullanıcı adı bir harf ile başlamalı.'.PHP_EOL.'Sadece harfler, rakamlar ve altçizgi içerebilir.'.PHP_EOL.'Süre 3 olmalı - %s Karakter.',
+'tt_username' => 'kullanıcı adı bir harf ile başlamalı.' . PHP_EOL . 'Sadece harfler, rakamlar ve altçizgi içerebilir.' . PHP_EOL . 'Süre 3 olmalı - %s Karakter.',
 'tt_email' => 'Geçerli bir EMail kayıt için gereklidir.',
 
-'info_no_cookie' => 'Tarayıcınız veya çerezleri desteklemiyor için '. GWF_SITENAME.' onlara izin vermez, Ama aşçı giriş için gereklidir.',
+'info_no_cookie' => 'Tarayıcınız veya çerezleri desteklemiyor için ' . GWF_SITENAME . ' onlara izin vermez, Ama aşçı giriş için gereklidir.',
 
 # V2.01 (sabit)
 'msg_mail_sent' => 'talimatlarla bir e-posta gönderildi hesabınızı aktif hale getirmek için.',

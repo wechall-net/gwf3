@@ -4,8 +4,8 @@ final class Forum_IRC extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteCond %{QUERY_STRING} datestamp=([^&]+)&limit=([^&]+)'.PHP_EOL.
-			'RewriteRule ^nimda_forum.php$ index.php?mo=Forum&me=IRC&datestamp=%1&limit=%2&no_session=true&ajax=true'.PHP_EOL;
+			'RewriteCond %{QUERY_STRING} datestamp=([^&]+)&limit=([^&]+)' . PHP_EOL .
+			'RewriteRule ^nimda_forum.php$ index.php?mo=Forum&me=IRC&datestamp=%1&limit=%2&no_session=true&ajax=true' . PHP_EOL;
 	}
 
 	public function getPageMenuLinks()
@@ -62,7 +62,7 @@ final class Forum_IRC extends GWF_Method
 			$back .= '::';
 			$back .= $thread->getVar('thread_gid');
 			$back .= '::';
-			$back .= 'https://'.GWF_DOMAIN.$thread->getLastPageHREF($locked==='1');
+			$back .= 'https://' . GWF_DOMAIN . $thread->getLastPageHREF($locked==='1');
 			$back .= '::';
 			$back .= $locked === '1' ? $unknown : $this->getLastPosterName($thread);
 			$back .= '::';

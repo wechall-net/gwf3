@@ -5,9 +5,9 @@ final class News_Sign extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^newsletter/subscribe$ index.php?mo=News&me=Sign&sign=sign'.PHP_EOL.
+			'RewriteRule ^newsletter/subscribe$ index.php?mo=News&me=Sign&sign=sign' . PHP_EOL .
 //			'RewriteRule ^newsletter/unsubscribe_now$ index.php?mo=News&me=Sign&_unsign=now'.PHP_EOL.
-			'RewriteRule ^newsletter/unsubscribe/([a-zA-Z0-9\._@\+\-]+)/([a-zA-Z0-9]+)$ index.php?mo=News&me=Sign&unsign=$2&email=$1'.PHP_EOL;
+			'RewriteRule ^newsletter/unsubscribe/([a-zA-Z0-9\._@\+\-]+)/([a-zA-Z0-9]+)$ index.php?mo=News&me=Sign&unsign=$2&email=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -95,7 +95,7 @@ final class News_Sign extends GWF_Method
 
 		if (false !== ($error = $form->validate($this->module)))
 		{
-			return $error.$this->templateSign();
+			return $error . $this->templateSign();
 		}
 
 		$email = $form->getVar('email');
@@ -105,7 +105,7 @@ final class News_Sign extends GWF_Method
 		$newsletter = new GWF_Newsletter(false);
 		if (false === ($row = $newsletter->getRow($email)))
 		{
-			return $this->onNewSign($email, $type, $langid).$this->templateSign();
+			return $this->onNewSign($email, $type, $langid) . $this->templateSign();
 		}
 
 		$back = '';
@@ -119,7 +119,7 @@ final class News_Sign extends GWF_Method
 			$back .= $this->module->message('msg_changed_type');
 			$row->saveType($type);
 		}
-		return $back.$this->templateSign();
+		return $back . $this->templateSign();
 	}
 
 	private function onNewSign($email, $type, $langid)

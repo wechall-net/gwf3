@@ -17,7 +17,7 @@ if (count($tVars['ignores']) > 0)
 	foreach ($tVars['ignores'] as $row)
 	{
 		echo GWF_Table::rowStart();
-		$del_href = GWF_WEB_ROOT.'index.php?mo=PM&me=Options&unignore='.urlencode($row[0]);
+		$del_href = GWF_WEB_ROOT . 'index.php?mo=PM&me=Options&unignore=' . urlencode($row[0]);
 		echo GWF_Table::column(GWF_HTML::display($row[0]));
 		echo GWF_Table::column(GWF_HTML::display($row[1]));
 		echo GWF_Table::column(GWF_Button::delete($del_href));

@@ -22,7 +22,7 @@ echo GWF_Box::box($tLang->lang('solved_by_text', array($title)), $tLang->lang('s
 
 echo $tVars['pagemenu'];
 
-echo '<table>'.PHP_EOL;
+echo '<table>' . PHP_EOL;
 echo GWF_Table::displayHeaders2($headers, $tVars['sort_url']);
 foreach ($tVars['users'] as $user)
 {
@@ -37,7 +37,7 @@ foreach ($tVars['users'] as $user)
 	}
 	echo GWF_Table::rowEnd();
 }
-echo '</table>'.PHP_EOL;
+echo '</table>' . PHP_EOL;
 
 echo $tVars['pagemenu'];
 

@@ -51,8 +51,8 @@ final class GWF_TableGDO
 		$pagemenu = $pageURL === '' ? '' : GWF_PageMenu::display($page, $nPages, $pageURL);
 
 		return
-			$pagemenu.
-			self::display2($headers, $data).
+			$pagemenu .
+			self::display2($headers, $data) .
 			$pagemenu;
 	}
 
@@ -97,7 +97,7 @@ final class GWF_TableGDO
 		{
 			$curV = array_key_exists($field, $cur) ? $cur[$field] : '';
 			$headers[] = array(
-				$module->lang('th_'.$field),
+				$module->lang('th_' . $field),
 				$curV === 'ASC' ? self::getTHeadURL($sortURL, $cur, $field, 'ASC', $field) : self::getTHeadURL($sortURL, $cur, $field, 'ASC'),
 				$curV === 'DESC' ? self::getTHeadURL($sortURL, $cur, $field, 'DESC', $field) : self::getTHeadURL($sortURL, $cur, $field, 'DESC'),
 				$curV === 'ASC',

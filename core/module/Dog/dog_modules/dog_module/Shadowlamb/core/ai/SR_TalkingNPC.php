@@ -72,7 +72,7 @@ abstract class SR_TalkingNPC extends SR_NPC
 		$b = chr(2);
 		$player = $this->chat_partner;
 		$p = $player->getParty();
-		$message = sprintf('%s says: "%s"', $b.$this->getName().$b, $message);
+		$message = sprintf('%s says: "%s"', $b . $this->getName() . $b, $message);
 		if ($p->isTalking())
 		{
 			$p->notice($message);

@@ -8,7 +8,7 @@ final class WeChall_Ajax extends GWF_Method
 			return '';
 		}
 		$db = gdo_db();
-		$users = GWF_TABLE_PREFIX.'user';
+		$users = GWF_TABLE_PREFIX . 'user';
 		$query = "SELECT user_name FROM $users WHERE user_name LIKE '$letter%' ORDER BY user_name ASC";
 		if (false === ($result = $db->queryRead($query))) {
 			return '';
@@ -19,7 +19,7 @@ final class WeChall_Ajax extends GWF_Method
 			$back[] = $row[0];
 		}
 		$db->free($result);
-		return '('.json_encode($back).');';
+		return '(' . json_encode($back) . ');';
 	}
 }
 ?>

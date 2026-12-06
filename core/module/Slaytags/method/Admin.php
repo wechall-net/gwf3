@@ -9,12 +9,12 @@ final class Slaytags_Admin extends GWF_Method
 
 		if (isset($_POST['recalc']))
 		{
-			return $this->onRecalcTags().$this->templateAdmin();
+			return $this->onRecalcTags() . $this->templateAdmin();
 		}
 
 		if (isset($_POST['cleanup_ut']))
 		{
-			return $this->onCleanupUntagged().$this->templateAdmin();
+			return $this->onCleanupUntagged() . $this->templateAdmin();
 		}
 
 		return $this->templateAdmin();

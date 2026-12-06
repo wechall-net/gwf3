@@ -3,16 +3,16 @@ final class Konzert_Biography extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^biography.html$ index.php?mo=Konzert&me=Biography'.PHP_EOL;
+		return 'RewriteRule ^biography.html$ index.php?mo=Konzert&me=Biography' . PHP_EOL;
 	}
 
 	public function execute()
 	{
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/jq/color.js');
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/jq/ghostwriter.js');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/jq/color.js');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/jq/ghostwriter.js');
 		GWF_Website::addJavascriptOnload('initGhostwriter(); initBiographySlideshow();');
 
-		$this->module->setNextHREF(GWF_WEB_ROOT.'repertoire.html');
+		$this->module->setNextHREF(GWF_WEB_ROOT . 'repertoire.html');
 
 		return $this->templateBiography();
 	}

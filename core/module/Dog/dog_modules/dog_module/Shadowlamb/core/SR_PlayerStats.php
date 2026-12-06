@@ -5,7 +5,7 @@ final class SR_PlayerStats extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_player_stats'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_player_stats'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -100,7 +100,7 @@ final class SR_PlayerStats extends GDO
 			return false;
 		}
 
-		return $stats->increase('sr4ps_kill_'.$column, 1);
+		return $stats->increase('sr4ps_kill_' . $column, 1);
 	}
 }
 ?>

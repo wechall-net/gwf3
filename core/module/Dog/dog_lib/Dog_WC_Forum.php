@@ -2,14 +2,14 @@
 function dog_wc_forum($key, $name, $url, $channels=array(), $limit=5, $onlygids=false, $skipgids=false)
 {
 	# Date we want to query
-	$date = GWF_Settings::getSetting('DOG_FORUM_DATE_'.$key, date('Ymd000000'));
+	$date = GWF_Settings::getSetting('DOG_FORUM_DATE_' . $key, date('Ymd000000'));
 	if (strlen($date) !== 14)
 	{
 		$date = date('Ymd000000');
 	}
 
 	# We already know these threads for the current data stored
-	$known = GWF_Settings::getSetting('DOG_FORUM_LAST_'.$key, ',');
+	$known = GWF_Settings::getSetting('DOG_FORUM_LAST_' . $key, ',');
 
 	# Query URL
 	$url = str_replace(array('%DATE%', '%LIMIT%'), array($date, $limit), $url);
@@ -49,7 +49,7 @@ function dog_wc_forum($key, $name, $url, $channels=array(), $limit=5, $onlygids=
 		if (count($thedata) !== 6)
 		{
 			$badlines++;
-			echo 'Invalid line in dog_wc_forum: '.$line.PHP_EOL;
+			echo 'Invalid line in dog_wc_forum: ' . $line . PHP_EOL;
 			if ($badlines === 1)
 			{
 				echo "BAD URL IS: $url\n";
@@ -93,7 +93,7 @@ function dog_wc_forum($key, $name, $url, $channels=array(), $limit=5, $onlygids=
 		}
 
 		# Duplicate output?
-		if (($lastdate === $date) && (strpos($known, ','.$threadid.',') !== false)) {
+		if (($lastdate === $date) && (strpos($known, ',' . $threadid . ',') !== false)) {
 			continue;
 		}
 
@@ -107,10 +107,10 @@ function dog_wc_forum($key, $name, $url, $channels=array(), $limit=5, $onlygids=
 		}
 
 		# Mark this thread as known for this datestamp
-		$new_known .= $threadid.',';
+		$new_known .= $threadid . ',';
 
 		if (strpos($url, 'http') !== 0) {
-			$url = 'http://'.$url;
+			$url = 'http://' . $url;
 		}
 
 		# Output message
@@ -145,7 +145,7 @@ function dog_wc_forum($key, $name, $url, $channels=array(), $limit=5, $onlygids=
 				{
 					$channel instanceof Dog_Channel;
 					$channel = $channel->getName();
-					echo $channel.PHP_EOL;
+					echo $channel . PHP_EOL;
 					foreach ($channels as $c)
 					{
 						if (!strcasecmp($c, $channel))
@@ -163,8 +163,8 @@ function dog_wc_forum($key, $name, $url, $channels=array(), $limit=5, $onlygids=
 	# Save state
 	if ($changed)
 	{
-		GWF_Settings::setSetting('DOG_FORUM_DATE_'.$key, $lastdate);
-		GWF_Settings::setSetting('DOG_FORUM_LAST_'.$key, $new_known);
+		GWF_Settings::setSetting('DOG_FORUM_DATE_' . $key, $lastdate);
+		GWF_Settings::setSetting('DOG_FORUM_LAST_' . $key, $new_known);
 	}
 }
 

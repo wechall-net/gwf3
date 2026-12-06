@@ -2,12 +2,12 @@
 $lang = array(
 	'title' => 'Crackcha',
 	'info' =>
-		'In this challenge your mission is to crack the WC4_Captcha.<br/><br/>'.
-		'To start cracking, please request <a href="%1$s">%1$s</a> first.<br/>'.
-		'You then have %5$s to solve at least %6$s captchas.<br/>'.
-		'You can request the next captcha from <a href="%2$s">%2$s</a>.<br/>'.
-		'Submit your answer to <a href="%3$s">%3$s?answer=[letters]</a><br/><br/>'.
-		'There is also a <a href="%4$s">highscore table</a> for cracking attemps.<br/><br/>'.
+		'In this challenge your mission is to crack the WC4_Captcha.<br/><br/>' .
+		'To start cracking, please request <a href="%1$s">%1$s</a> first.<br/>' .
+		'You then have %5$s to solve at least %6$s captchas.<br/>' .
+		'You can request the next captcha from <a href="%2$s">%2$s</a>.<br/>' .
+		'Submit your answer to <a href="%3$s">%3$s?answer=[letters]</a><br/><br/>' .
+		'There is also a <a href="%4$s">highscore table</a> for cracking attemps.<br/><br/>' .
 		'Good Luck!',
 
 //	'btn_submit' => 'Crackya',

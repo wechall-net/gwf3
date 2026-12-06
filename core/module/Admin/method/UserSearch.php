@@ -12,9 +12,9 @@ final class Admin_UserSearch extends GWF_Method
 		$nav = $this->module->templateNav();
 
 		if (false !== Common::getPost('search') || false !== Common::getGet('term')) {
-			return $nav.$this->onSearch();
+			return $nav . $this->onSearch();
 		}
-		return $nav.$this->templateSearch();
+		return $nav . $this->templateSearch();
 	}
 
 	public function getForm()
@@ -93,8 +93,8 @@ final class Admin_UserSearch extends GWF_Method
 			'hits' => $hits,
 			'users' => $users->selectObjects('*', $conditions, $orderby, $ipp, $from),
 			'term' => $term,
-			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'index.php?mo=Admin&me=UserSearch&term='.urlencode($term).'&by='.urlencode($by).'&dir='.urlencode($dir).'&page=%PAGE%'),
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=Admin&me=UserSearch&term='.urlencode($term).'&by=%BY%&dir=%DIR%&page=1',
+			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'index.php?mo=Admin&me=UserSearch&term=' . urlencode($term) . '&by=' . urlencode($by) . '&dir=' . urlencode($dir) . '&page=%PAGE%'),
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=Admin&me=UserSearch&term=' . urlencode($term) . '&by=%BY%&dir=%DIR%&page=1',
 		);
 		return $this->module->templatePHP('user_search.php', $tVars);
 	}

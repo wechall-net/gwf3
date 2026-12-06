@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	'pt_register' => 'Rekisteröidy sivulle '.GWF_SITENAME,
+	'pt_register' => 'Rekisteröidy sivulle ' . GWF_SITENAME,
 
 	'title_register' => 'Rekisteröidy',
 
@@ -28,28 +28,28 @@ $lang = array(
 	'msg_activated' => 'Tunnuksesi on nyt aktivoitu. Ole hyvä ja yritä kirjautua sisään.',
 	'msg_registered' => 'Kiitos rekisteröitymisestä.',
 
-	'regmail_subject' => 'Rekisteröinti sivustolla '.GWF_SITENAME,
+	'regmail_subject' => 'Rekisteröinti sivustolla ' . GWF_SITENAME,
 	'regmail_body' =>
-		'Tervehdys, %s<br/>'.
-		'<br/>'.
-		'Kiitos rekisteröitymisestäsi sivustolle '.GWF_SITENAME.'.<br/>'.
-		'Suorittaaksesi rekisteröitymisesi loppuun sinun täytyy ensin aktivoida tunnuksesi vierailemalla allaolevassa linkissä.<br/>'.
-		'Jos et rekisteröitynyt sivustolle '.GWF_SITENAME.', ole hyvä ja jätä tämä viesti huomiotta tai ota meihin yhteyttä: '.GWF_SUPPORT_EMAIL.'.<br/>'.
-		'<br/>'.
-		'%s<br/>'.
-		'<br/>'.
-		'%s'.
-		'Terveisin,<br/>'.
-		GWF_SITENAME.'-tiimi.',
+		'Tervehdys, %s<br/>' .
+		'<br/>' .
+		'Kiitos rekisteröitymisestäsi sivustolle ' . GWF_SITENAME . '.<br/>' .
+		'Suorittaaksesi rekisteröitymisesi loppuun sinun täytyy ensin aktivoida tunnuksesi vierailemalla allaolevassa linkissä.<br/>' .
+		'Jos et rekisteröitynyt sivustolle ' . GWF_SITENAME . ', ole hyvä ja jätä tämä viesti huomiotta tai ota meihin yhteyttä: ' . GWF_SUPPORT_EMAIL . '.<br/>' .
+		'<br/>' .
+		'%s<br/>' .
+		'<br/>' .
+		'%s' .
+		'Terveisin,<br/>' .
+		GWF_SITENAME . '-tiimi.',
 	'err_tos' => 'Sinun täytyy hyväksyä Loppukäyttäjänä lisenssisopimus (EULA).',
 
 	'regmail_ptbody' =>
-		'Kirjautumistietosi ovat:<br/><b>'.
-		'Käyttäjänimi: %s<br/>'.
-		'Salasana: %s<br/>'.
-		'</b><br/>'.
-		'Olisi hyvä idea poistaa tämä sähköpostiviesti ja varastoida salasana jonnekkin muualle.<br/>'.
-		'Me emme varastoi salasanaasi suojaamattomana, eikä sinunkaan tulisi tehdä niin.<br/>'.
+		'Kirjautumistietosi ovat:<br/><b>' .
+		'Käyttäjänimi: %s<br/>' .
+		'Salasana: %s<br/>' .
+		'</b><br/>' .
+		'Olisi hyvä idea poistaa tämä sähköpostiviesti ja varastoida salasana jonnekkin muualle.<br/>' .
+		'Me emme varastoi salasanaasi suojaamattomana, eikä sinunkaan tulisi tehdä niin.<br/>' .
 		'<br/>',
 
 	### Admin Config ###
@@ -71,10 +71,10 @@ $lang = array(
 	'th_token' => 'Koodi',
 	'th_timestamp' => 'Rekisteröintiaika',
 	'th_ip' => 'Rekisteröinnin IP-osoite',
-	'tt_username' => 'Käyttäjänimen tulee alkaa kirjaimella.'.PHP_EOL.'Se saa sisältää ainoastaan kirjaimia, numeroita ja alaviivoja. Pituuden tulee olla 3 - %s merkkiä.',
+	'tt_username' => 'Käyttäjänimen tulee alkaa kirjaimella.' . PHP_EOL . 'Se saa sisältää ainoastaan kirjaimia, numeroita ja alaviivoja. Pituuden tulee olla 3 - %s merkkiä.',
 	'tt_email' => 'Voimassaoleva sähköpostiosoite vaaditaan rekisteröintiin.',
 
-	'info_no_cookie' => 'Selaimesi ei tue keksejä (Cookies) tai ei salli niitä sivustolla '.GWF_SITENAME.', mutta keksejä tarvitaan sisäänkirjautumiseen.',
+	'info_no_cookie' => 'Selaimesi ei tue keksejä (Cookies) tai ei salli niitä sivustolla ' . GWF_SITENAME . ', mutta keksejä tarvitaan sisäänkirjautumiseen.',
 
 	# v2.01 (fixes)
 	'msg_mail_sent' => 'Aktivointiohjeet sisältävä sähköpostiviesti on lähetetty sähköpostiosoitteeseesi.',

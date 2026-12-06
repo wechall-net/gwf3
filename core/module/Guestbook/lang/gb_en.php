@@ -2,8 +2,8 @@
 
 $lang = array(
 	# Default GB Name
-	'default_title' => GWF_SITENAME.' Guestbook',
-	'default_descr' => 'The '.GWF_SITENAME.' Guestbook',
+	'default_title' => GWF_SITENAME . ' Guestbook',
+	'default_descr' => 'The ' . GWF_SITENAME . ' Guestbook',
 
 	# Errors
 	'err_gb' => 'The guestbook does not exist.',
@@ -76,26 +76,26 @@ $lang = array(
 
 	# v2.01 fixes and mail
 	'cfg_gb_level' => 'Min Level to create a guestbook',
-	'mails_signed' => GWF_SITENAME.': Guestbook signed',
+	'mails_signed' => GWF_SITENAME . ': Guestbook signed',
 	'mailb_signed' =>
-		'Dear %s'.PHP_EOL.
-		PHP_EOL.
-		'The %s guestbook got signed by %s (%s)'.PHP_EOL.
-		'Message:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'You can automagically show this entry by visiting:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Dear %s' . PHP_EOL .
+		PHP_EOL .
+		'The %s guestbook got signed by %s (%s)' . PHP_EOL .
+		'Message:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'You can automagically show this entry by visiting:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'EMail on new entry?',
-	'mails2_signed' => GWF_SITENAME.': Guestbook signed',
+	'mails2_signed' => GWF_SITENAME . ': Guestbook signed',
 	'mailb2_signed' =>
-		'Dear %s'.PHP_EOL.
-		PHP_EOL.
-		'The %s guestbook got signed by %s (%s)'.PHP_EOL.
-		'Message:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Dear %s' . PHP_EOL .
+		PHP_EOL .
+		'The %s guestbook got signed by %s (%s)' . PHP_EOL .
+		'Message:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# v2.03 (Delete entry)
 	'btn_del_entry' => 'Delete entry',

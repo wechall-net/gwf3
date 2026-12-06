@@ -68,18 +68,18 @@ $lang = array(
 	###################
 	### Lyrics Mail ###
 	###################
-	'mail_subj_lyri' => GWF_SITENAME.': Lyrics added',
+	'mail_subj_lyri' => GWF_SITENAME . ': Lyrics added',
 	'mail_body_lyri' =>
-		'Hello %1$s'.PHP_EOL.
-		PHP_EOL.
-		'The user %2$s has just added lyrics to %3$s - %4$s'.PHP_EOL.
-		PHP_EOL.
-		'%5$s'.PHP_EOL.
-		PHP_EOL.
-		'You can delete it here:'.PHP_EOL.
-		'%6$s'.PHP_EOL.
-		PHP_EOL.
-		'Sincerely'.PHP_EOL.
+		'Hello %1$s' . PHP_EOL .
+		PHP_EOL .
+		'The user %2$s has just added lyrics to %3$s - %4$s' . PHP_EOL .
+		PHP_EOL .
+		'%5$s' . PHP_EOL .
+		PHP_EOL .
+		'You can delete it here:' . PHP_EOL .
+		'%6$s' . PHP_EOL .
+		PHP_EOL .
+		'Sincerely' . PHP_EOL .
 		'The Slaytagginsite',
 
 	# config

@@ -23,7 +23,7 @@ final class Dog_IRCPriv
 		return preg_replace("/[^$valid]/", '', $chars);
 	}
 
-	public static function displayChar($char) { return Dog::lang('priv_'.$char); }
+	public static function displayChar($char) { return Dog::lang('priv_' . $char); }
 
 	public static function displayBits($bits, $p='p')
 	{

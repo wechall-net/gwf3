@@ -3,10 +3,10 @@ $lang = array(
 	'your_box' => 'Il tuo computer',
 	'title' => 'Vai alla sfida',
 	'info' =>
-		'Prima di inizare la sfida ti consiglio di salvere tutte le informazioni e le soluzioni che riceverai,<br/>'.
-		'poichè poi ti serviranno, molto probabilmente, nelle parti successive della sfida.<br/>'.
-		'Specialmente se vedi delle password nella casella del narratore.<br/>'.
-		'<br/>'.
+		'Prima di inizare la sfida ti consiglio di salvere tutte le informazioni e le soluzioni che riceverai,<br/>' .
+		'poichè poi ti serviranno, molto probabilmente, nelle parti successive della sfida.<br/>' .
+		'Specialmente se vedi delle password nella casella del narratore.<br/>' .
+		'<br/>' .
 		'<a href="%1$s" title="Start the challenge">Inizia la sfida</a>',
 
 	### Narrator ###
@@ -27,22 +27,22 @@ $lang = array(
 	### After (prompts?) ###
 	'after_1' => '  ', # none
 	'after_2' =>
-		'Starting nmap V. 2.54BETA25'.PHP_EOL.
-		'Insufficient responses for TCP sequencing (3), OS detection may be less accurate'.PHP_EOL.
-		'Interesting ports on 10.2.2.2:'.PHP_EOL.
-		'(The 1539 ports scanned but not shown below are in state: closed)'.PHP_EOL.
-		'Port    State           Service         Version'.PHP_EOL.
-		'22/tcp  open            ssh             OpenSSH 2.2.0 (protocol 1.0)'.PHP_EOL.
-		'...'.PHP_EOL.
-		'No exact OS matches for host'.PHP_EOL.
-		'...'.PHP_EOL.
-		'Nmap run completed -- 1 IP address (1 host up) scanneds '.PHP_EOL,
+		'Starting nmap V. 2.54BETA25' . PHP_EOL .
+		'Insufficient responses for TCP sequencing (3), OS detection may be less accurate' . PHP_EOL .
+		'Interesting ports on 10.2.2.2:' . PHP_EOL .
+		'(The 1539 ports scanned but not shown below are in state: closed)' . PHP_EOL .
+		'Port    State           Service         Version' . PHP_EOL .
+		'22/tcp  open            ssh             OpenSSH 2.2.0 (protocol 1.0)' . PHP_EOL .
+		'...' . PHP_EOL .
+		'No exact OS matches for host' . PHP_EOL .
+		'...' . PHP_EOL .
+		'Nmap run completed -- 1 IP address (1 host up) scanneds ' . PHP_EOL,
 	'after_3' => 'Right :) ',
 	'after_4' =>
-		'Connecting to 10.2.2.2:ssh ... successful.'.PHP_EOL.
-		'Attempting to exploit SSHv1 CRC32 ... successful.'.PHP_EOL.
-		'Reseting root password to "Z1ON0101".'.PHP_EOL.
-		'System open: Access Level <9> '.PHP_EOL,
+		'Connecting to 10.2.2.2:ssh ... successful.' . PHP_EOL .
+		'Attempting to exploit SSHv1 CRC32 ... successful.' . PHP_EOL .
+		'Reseting root password to "Z1ON0101".' . PHP_EOL .
+		'System open: Access Level <9> ' . PHP_EOL,
 	'after_5' => 'Password: ',
 	'after_6' => 'Welcome to the gateway server, root. ',
 	'after_7' => 'Welcome to MSSQL. We put the screws in your database! ',

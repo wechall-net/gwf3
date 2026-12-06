@@ -2,7 +2,7 @@
 final class Slay_Tag extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'slay_tag'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'slay_tag'; }
 //	public function getOptionsName() { return 'st_options'; }
 	public function getColumnDefines()
 	{
@@ -67,7 +67,7 @@ final class Slay_Tag extends GDO
 	public static function getNameByID($id)
 	{
 		$id = (int)$id;
-		return self::table(__CLASS__)->selectVar('st_name', 'st_id='.$id);
+		return self::table(__CLASS__)->selectVar('st_name', 'st_id=' . $id);
 	}
 }
 ?>

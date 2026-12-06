@@ -3,7 +3,7 @@
 final class GWF_ChatMsg extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'chatmsg'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'chatmsg'; }
 	public function getOptionsName() { return 'chatmsg_options'; }
 	public function getColumnDefines()
 	{

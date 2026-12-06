@@ -27,8 +27,8 @@ function LVSM_refresh()
 	{
 		if (1 === preg_match('/(.*)\.(?:gif|jpg|png|jpeg)$/', $file, $matches))
 		{
-			$rule = '/:'.preg_quote($matches[1]).':/';
-			$path = '/challenge/livinskull/smile/smiles/'.$file;
+			$rule = '/:' . preg_quote($matches[1]) . ':/';
+			$path = '/challenge/livinskull/smile/smiles/' . $file;
 			$path = sprintf('<img src="%s" />', htmlspecialchars($path));
 			LIVIN_Smile::onAddSmiley($rule, $path);
 		}

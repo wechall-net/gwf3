@@ -79,7 +79,7 @@ abstract class Dog_Worker
 		{
 			if (!GWF_Callback::isCallback($callbacks[$i]))
 			{
-				GWF_Log::logCritical("GWF_Worker::proc_with_callback() - Invalid callback $i: ".GWF_Callback::printCallback($callbacks[$i]));
+				GWF_Log::logCritical("GWF_Worker::proc_with_callback() - Invalid callback $i: " . GWF_Callback::printCallback($callbacks[$i]));
 				$callbacks[$i] = null;
 			}
 		}

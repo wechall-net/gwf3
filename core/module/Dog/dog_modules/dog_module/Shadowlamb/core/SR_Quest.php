@@ -71,7 +71,7 @@ class SR_Quest extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_quest'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_quest'; }
 	public function getOptionsName() { return 'sr4qu_options'; }
 	public function getColumnDefines()
 	{
@@ -95,7 +95,7 @@ class SR_Quest extends GDO
 	public function getTriggers() { return array(); }
 	public function getQuestTriggers() { return array(); }
 	public function checkQuest(SR_NPC $npc, SR_Player $player) {}
-	public function getTempKey() { return 'SR4QT1_'.$this->getName(); }
+	public function getTempKey() { return 'SR4QT1_' . $this->getName(); }
 	public function getAmount() { return $this->getVar('sr4qu_amount'); }
 	public function getAmountPercent() { return round(100*$this->getAmount()/$this->getNeededAmount(), 2); }
 	public function saveAmount($amt)
@@ -265,7 +265,7 @@ class SR_Quest extends GDO
 			$quest = self::createQuest($player, $name);
 		} else
 		{
-			$classname = 'Quest_'.$name;
+			$classname = 'Quest_' . $name;
 			$quest = new $classname($data);
 			$quest instanceof SR_Quest; # code hint
 		}
@@ -286,7 +286,7 @@ class SR_Quest extends GDO
 		require_once $fullpath;
 		# Instance
 		$cname = substr($entry,0,-4);
-		$classname = 'Quest_'.$cname;
+		$classname = 'Quest_' . $cname;
 		$quest = new $classname();
 		$quest instanceof SR_Quest;
 		$quest->setGDOData(array(
@@ -315,7 +315,7 @@ class SR_Quest extends GDO
 	{
 		if (!isset(self::$QUEST_FLAGS[$section]))
 		{
-			return Dog_Log::error(__METHOD__.': Invalid section!');
+			return Dog_Log::error(__METHOD__ . ': Invalid section!');
 		}
 		$uid = $player->getID();
 		$bits_in = self::$QUEST_FLAGS[$section][0];
@@ -332,7 +332,7 @@ class SR_Quest extends GDO
 			return false;
 		}
 
-		$classname = 'Quest_'.$row['sr4qu_name'];
+		$classname = 'Quest_' . $row['sr4qu_name'];
 		return new $classname($row);
 	}
 
@@ -351,7 +351,7 @@ class SR_Quest extends GDO
 		$back = array();
 		while (false !== ($row = $table->fetch($result, GDO::ARRAY_A)))
 		{
-			$classname = 'Quest_'.$row['sr4qu_name'];
+			$classname = 'Quest_' . $row['sr4qu_name'];
 			$quest = new $classname($row);
 			$back[] = $quest;
 		}
@@ -370,7 +370,7 @@ class SR_Quest extends GDO
 		$back = array();
 		while (false !== ($row = $table->fetch($result, GDO::ARRAY_A)))
 		{
-			$classname = 'Quest_'.$row['sr4qu_name'];
+			$classname = 'Quest_' . $row['sr4qu_name'];
 			$quest = new $classname($row);
 			$quest instanceof SR_Quest;
 			$quest->setCityName(self::$QUESTS[$row['sr4qu_name']]->getCityName());
@@ -382,7 +382,7 @@ class SR_Quest extends GDO
 
 	private static function createQuest(SR_Player $player, $name)
 	{
-		$classname = 'Quest_'.$name;
+		$classname = 'Quest_' . $name;
 		$quest = new $classname(array(
 			'sr4qu_uid' => $player->getID(),
 			'sr4qu_name' => $name,
@@ -397,7 +397,7 @@ class SR_Quest extends GDO
 
 	public static function deletePlayer(SR_Player $player)
 	{
-		return self::table(__CLASS__)->deleteWhere('sr4qu_uid='.$player->getID());
+		return self::table(__CLASS__)->deleteWhere('sr4qu_uid=' . $player->getID());
 	}
 
 	public static function optionsToString($opts)
@@ -493,13 +493,13 @@ class SR_Quest extends GDO
 				return $npc->reply('What do you say, chummer?');
 
 			case $this->getTrigger():
-				return $npc->reply('Description reply for Quest '.$this->getName());
+				return $npc->reply('Description reply for Quest ' . $this->getName());
 
 			case 'yes':
-				return $npc->reply('Accept reply for Quest '.$this->getName());
+				return $npc->reply('Accept reply for Quest ' . $this->getName());
 
 			case 'no':
-				return $npc->reply('Deny reply for Quest '.$this->getName());
+				return $npc->reply('Deny reply for Quest ' . $this->getName());
 		}
 		return true;
 	}
@@ -525,14 +525,14 @@ class SR_Quest extends GDO
 		if (0 < ($ny = $this->getRewardNuyen()))
 		{
 			$player->giveNuyen($ny);
-			$nystr = ', '.Shadowfunc::displayNuyen($ny);
+			$nystr = ', ' . Shadowfunc::displayNuyen($ny);
 		}
 
 		# XP
 		if (0 < ($xp = $this->getRewardXP()))
 		{
 			$player->giveXP($xp);
-			$xpstr = ', '.$xp.' XP';
+			$xpstr = ', ' . $xp . ' XP';
 		}
 
 		# Items
@@ -554,7 +554,7 @@ class SR_Quest extends GDO
 
 		if ($player->getLangISO() !== 'bot')
 		{
-			$out = $nystr.$xpstr;#.$itemstr;
+			$out = $nystr . $xpstr;#.$itemstr;
 			if ($out !== '')
 			{
 				$player->msg('5240', substr($out, 2));

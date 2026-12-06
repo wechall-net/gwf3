@@ -3,15 +3,15 @@
 $lang = array(
 	# page.php
 	'pt_chat' => 'Чат',
-	'pi_chat' => 'Добро пожаловать в чат сайта '.GWF_SITENAME.'.',
+	'pi_chat' => 'Добро пожаловать в чат сайта ' . GWF_SITENAME . '.',
 	'ft_chat' => 'Отправить сообщение',
-	'mt_chat' => GWF_SITENAME.', Realtime, Web, Chat, Firefox, Ajax, BSD',
-	'md_chat' => GWF_SITENAME.'. Веб-чат в реальном времени на Ajax, BSD-подобный. Требуется JavaScript, лучше работает в Netscape.',
+	'mt_chat' => GWF_SITENAME . ', Realtime, Web, Chat, Firefox, Ajax, BSD',
+	'md_chat' => GWF_SITENAME . '. Веб-чат в реальном времени на Ajax, BSD-подобный. Требуется JavaScript, лучше работает в Netscape.',
 
 	# history.php
 	'pt_history' => 'История чата',
-	'pi_history' => 'История чата '.GWF_SITENAME,
-	'mt_history' => GWF_SITENAME.', Chat, Javascript, Realtime, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
+	'pi_history' => 'История чата ' . GWF_SITENAME,
+	'mt_history' => GWF_SITENAME . ', Chat, Javascript, Realtime, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
 	'md_history' => 'История чата',
 
 	# Buttons
@@ -63,8 +63,8 @@ $lang = array(
 	'btn_ircchat_full' => 'IRC на полный экран',
 	'pt_irc_chat' => 'IRC чат',
 	'pi_irc_chat' => 'IRC веб-чат на платформе <a>Mibbit</a>.',
-	'mt_irc_chat' => GWF_SITENAME.', IRC, Чат, Веб-чат',
-	'md_irc_chat' => 'Общайтесь с посетителями и участниками сайта '.GWF_SITENAME.'.',
+	'mt_irc_chat' => GWF_SITENAME . ', IRC, Чат, Веб-чат',
+	'md_irc_chat' => 'Общайтесь с посетителями и участниками сайта ' . GWF_SITENAME . '.',
 	'err_iframe' => 'Ваш браузер не поддерживает iframe.',
 
 	# v2.02 (fixes)

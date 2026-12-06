@@ -9,7 +9,7 @@ final class WC_SiteAdmin extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_site_admin'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_site_admin'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -56,7 +56,7 @@ final class WC_SiteAdmin extends GDO
 
 	public static function getSiteAdmins($siteid)
 	{
-		return self::table(__CLASS__)->selectObjects('*', 'siteadmin_sid='.intval($siteid));
+		return self::table(__CLASS__)->selectObjects('*', 'siteadmin_sid=' . intval($siteid));
 	}
 }
 

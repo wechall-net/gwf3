@@ -2,7 +2,7 @@
 function dog_svn_info($key, $repo, $user='', $pass='', $displayurl='', $channels=array())
 {
 	$keyshort = $key;
-	$key = 'DOG_SVNINFO_REVISION_'.$key;
+	$key = 'DOG_SVNINFO_REVISION_' . $key;
 	$svninfo = new GWF_SvnInfo();
 
 	$svninfo->setRepository($repo, $user, $pass);
@@ -33,7 +33,7 @@ function dog_svn_info($key, $repo, $user='', $pass='', $displayurl='', $channels
 
 		if ($displayurl != '')
 		{
-			$msg .= ' ( '.str_replace('%REV%', $entry['version-name'], $displayurl).' )';
+			$msg .= ' ( ' . str_replace('%REV%', $entry['version-name'], $displayurl) . ' )';
 		}
 
 		if (count($channels) === 0)

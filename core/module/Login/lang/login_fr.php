@@ -2,7 +2,7 @@
 /** BY awe **/
 
 $lang = array(
-	'pt_login' => 'Se connecter à '.GWF_SITENAME,
+	'pt_login' => 'Se connecter à ' . GWF_SITENAME,
 	'title_login' => 'Connexion',
 
 	'th_username' => 'Pseudo',
@@ -17,12 +17,12 @@ $lang = array(
 	'err_blocked' => 'Merci d\'attendre %s avant une nouvelle tentative.',
 
 	'welcome' =>
-		'Bienvenue sur '.GWF_SITENAME.', %s.<br/><br/>'.
-		'Nous espérons que vous appréciez notre site et que vous vous amusez en naviguant.<br/>'.
+		'Bienvenue sur ' . GWF_SITENAME . ', %s.<br/><br/>' .
+		'Nous espérons que vous appréciez notre site et que vous vous amusez en naviguant.<br/>' .
 		'Si vous avez des questions, n\'hésitez pas à nous contacter!',
 
 	'welcome_back' =>
-		'Bon retour sur '.GWF_SITENAME.', %s.<br/><br/>'.
+		'Bon retour sur ' . GWF_SITENAME . ', %s.<br/><br/>' .
 		'Votre dernière activité était le %s avec l\'IP: %s.',
 
 	'logout_info' => 'Vous êtes à présent déconnecté.',
@@ -32,7 +32,7 @@ $lang = array(
 	'cfg_max_tries' => 'Maximum tentatives Login',
 	'cfg_try_exceed' => 'pendant cette Durée',
 
-	'info_no_cookie' => 'Votre Naviguateur ne supporte pas les cookies ou ne les accepte pas pour '.GWF_SITENAME.', mais les cookies sont nécessaires pour la connexion.',
+	'info_no_cookie' => 'Votre Naviguateur ne supporte pas les cookies ou ne les accepte pas pour ' . GWF_SITENAME . ', mais les cookies sont nécessaires pour la connexion.',
 
 	'th_bind_ip' => 'Restreindre la session à cette IP',
 	'tt_bind_ip' => 'Une mesure de sécurité pour prévenir le vol de cookie.',
@@ -55,17 +55,17 @@ $lang = array(
 	'info_cleared' => 'Your login history was last cleared at %s from this IP: %s / %s',
 
 	# v2.02 (email alerts)
-	'alert_subj' => GWF_SITENAME.': Login failures',
+	'alert_subj' => GWF_SITENAME . ': Login failures',
 	'alert_body' =>
-		'Dear %s,'.PHP_EOL.
-		PHP_EOL.
-		'There was a failed login attempt from this IP: %s.'.PHP_EOL.
-		PHP_EOL.
-		'We just let you know.'.PHP_EOL.
-		PHP_EOL.
-		'Sincerely,'.
-		PHP_EOL.
-		'The '.GWF_SITENAME.' script',
+		'Dear %s,' . PHP_EOL .
+		PHP_EOL .
+		'There was a failed login attempt from this IP: %s.' . PHP_EOL .
+		PHP_EOL .
+		'We just let you know.' . PHP_EOL .
+		PHP_EOL .
+		'Sincerely,' .
+		PHP_EOL .
+		'The ' . GWF_SITENAME . ' script',
 
 	# monnino fixes
 	'cfg_send_alerts' => 'Send alerts',

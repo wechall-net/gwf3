@@ -5,7 +5,7 @@ function cron_level_5($entry, $fullpath, $args=NULL)
 	$home = $fullpath;
 	$username = $entry;
 
-	$dir = $fullpath.'/level';
+	$dir = $fullpath . '/level';
 	if (false === ($stat = @stat($dir)))
 	{
 		return;
@@ -16,7 +16,7 @@ function cron_level_5($entry, $fullpath, $args=NULL)
 		return;
 	}
 
-	$filename = $home.'/level/5/solution.txt';
+	$filename = $home . '/level/5/solution.txt';
 	if (!Common::isFile($filename))
 	{
 		// Create solution file

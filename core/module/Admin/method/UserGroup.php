@@ -16,7 +16,7 @@ final class Admin_UserGroup extends GWF_Method
 		$user->loadGroups();
 
 		if (false !== Common::getPost('add_to_group')) {
-			return $this->onAddToGroup($user).$this->showGroups($user);
+			return $this->onAddToGroup($user) . $this->showGroups($user);
 		}
 
 		return $this->showGroups($user);
@@ -55,7 +55,7 @@ final class Admin_UserGroup extends GWF_Method
 		$form = $this->getFormAdd($user);
 
 		$tVars = array(
-			'form_action' => $this->getMethodHref('&uid='.$user->getID()),
+			'form_action' => $this->getMethodHref('&uid=' . $user->getID()),
 			'form_add' => $form->templateX($this->module->lang('ft_add_to_group')),
 			'user' => $user,
 			'groups' => $user->getGroups(),

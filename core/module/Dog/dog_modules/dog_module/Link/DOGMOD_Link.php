@@ -35,10 +35,10 @@ final class DOGMOD_Link extends Dog_Module
 	public function collectorEnabled($collector='collect')
 	{
 		if (Dog::getUser()===false) { return false; }
-		$user = $this->getCollectConf($collector.'_user', 'u');
-		$chan = $this->getCollectConf($collector.'_chan', 'c');
-		$serv = $this->getCollectConf($collector.'_serv', 's');
-		$glob = $this->getCollectConf($collector.'_glob', 'g');
+		$user = $this->getCollectConf($collector . '_user', 'u');
+		$chan = $this->getCollectConf($collector . '_chan', 'c');
+		$serv = $this->getCollectConf($collector . '_serv', 's');
+		$glob = $this->getCollectConf($collector . '_glob', 'g');
 
 		if (false !== Dog::getChannel())
 		{
@@ -86,7 +86,7 @@ final class DOGMOD_Link extends Dog_Module
 
 		if (false === ($description = $this->getDescription($url)))
 		{
-			Dog_Log::error('Mod_Link::onAdd() failed. URL: '.$url);
+			Dog_Log::error('Mod_Link::onAdd() failed. URL: ' . $url);
 			return false;
 		}
 
@@ -130,14 +130,14 @@ final class DOGMOD_Link extends Dog_Module
 
 		if ($content === false)
 		{
-			Dog_Log::error('Mod_Link::getDescription(): getFromURL() failed. URL: '.$url);
+			Dog_Log::error('Mod_Link::getDescription(): getFromURL() failed. URL: ' . $url);
 			return false;
 		}
 
 		list ($head, $content) = preg_split("/[\r\n]{4}/", $content, 2);
 		$type = Common::regex('/Content-Type: *(.*)/Di', $head);
 
-		echo $type.PHP_EOL;
+		echo $type . PHP_EOL;
 
 		if (Common::startsWith($type, 'image'))
 		{
@@ -160,11 +160,11 @@ final class DOGMOD_Link extends Dog_Module
 		if (1 === preg_match('#(< *meta.*description[^>]*>)#i', $content, $matchesB)) {
 			$tag = $matchesB[1];
 			if (1 === preg_match('#content=["\']([^"\']+)["\']#', $tag, $matchesB)) {
-				$descr = ' - '.$this->decode($matchesB[1], $in_charset);
+				$descr = ' - ' . $this->decode($matchesB[1], $in_charset);
 			}
 		}
 
-		return array('html', $title.' - '.$descr);
+		return array('html', $title . ' - ' . $descr);
 	}
 
 	private function decode($s, $in_charset)
@@ -269,7 +269,7 @@ final class DOGMOD_Link extends Dog_Module
 		if ('' === ($message = $this->msgarg()))
 		{
 			$a = $by > 0 ? '++' : '--';
-			$this->showHelp('link'.$a);
+			$this->showHelp('link' . $a);
 		} elseif (false === ($link = Dog_Link::getByID($message)))
 		{
 			$this->rply('err_link_id', array(intval($message)));

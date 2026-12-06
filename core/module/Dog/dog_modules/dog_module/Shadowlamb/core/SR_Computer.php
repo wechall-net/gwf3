@@ -44,7 +44,7 @@ abstract class SR_Computer
 	{
 		if (!isset(self::$COMPUTERS[$computer]))
 		{
-			$classname = 'PC_'.$computer;
+			$classname = 'PC_' . $computer;
 			if (!class_exists($classname))
 			{
 				return false;

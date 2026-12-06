@@ -16,7 +16,7 @@ final class GWF_SmartyFile
 	private static $instance; public static function init() { self::$instance = new self(); } public static function instance() { return self::$instance; }
 	public function __call($name, $args)
 	{
-		$path = GWF_CORE_PATH.str_replace('_', '/', $name).'.php';
+		$path = GWF_CORE_PATH . str_replace('_', '/', $name) . '.php';
 		if (false === Common::isFile($path))
 		{
 			return GWF_HTML::err('ERR_FILE_NOT_FOUND', array(htmlspecialchars($path)));

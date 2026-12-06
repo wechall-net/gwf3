@@ -3,7 +3,7 @@ $solution = require 'password.php';
 chdir('../../../');
 define('GWF_PAGE_TITLE', 'Old Years Eve 2020');
 require_once('challenge/html_head.php');
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 5, 'challenge/special/Old_Years_Eve_2020/index.php', $solution);

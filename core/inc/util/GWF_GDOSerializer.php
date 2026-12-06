@@ -8,7 +8,7 @@ final class GWF_GDOSerializer
 {
 	public static function serializeHTTP(GDO $gdo)
 	{
-		$back = '1:'.PHP_EOL;
+		$back = '1:' . PHP_EOL;
 		self::serializeHTTPGDO('', $gdo, $back);
 		return $back;
 	}
@@ -18,7 +18,7 @@ final class GWF_GDOSerializer
 		$gdo_data = $gdo->getGDOData();
 		# GDO Header
 		if ($key !== '') {
-			$back .= sprintf('G:%s:%s:%d:'.PHP_EOL, $key, $gdo->getClassName(), count($gdo_data));
+			$back .= sprintf('G:%s:%s:%d:' . PHP_EOL, $key, $gdo->getClassName(), count($gdo_data));
 		}
 		foreach ($gdo_data as $key => $value)
 		{
@@ -34,7 +34,7 @@ final class GWF_GDOSerializer
 
 	public static function serializeHTTPArray($key, $value, &$back)
 	{
-		$back .= sprintf('A:%s:%d:'.PHP_EOL, $key, count($value));
+		$back .= sprintf('A:%s:%d:' . PHP_EOL, $key, count($value));
 		foreach ($value as $k => $v)
 		{
 			if (is_object($v)) {
@@ -49,7 +49,7 @@ final class GWF_GDOSerializer
 
 	public static function serializeHTTPPrimitive($key, $value, &$back)
 	{
-		$back .= sprintf('D:%s:%d:%s'.PHP_EOL, $key, strlen($value), $value);
+		$back .= sprintf('D:%s:%d:%s' . PHP_EOL, $key, strlen($value), $value);
 	}
 }
 ?>

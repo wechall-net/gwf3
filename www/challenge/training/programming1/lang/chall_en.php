@@ -1,8 +1,8 @@
 <?php
 $lang = array(
 	'info' =>
-		'When you visit <a href="%1$s">this link</a> you receive a message.<br/>'.
-		'Submit the same message back to %2$s<br/>'.
+		'When you visit <a href="%1$s">this link</a> you receive a message.<br/>' .
+		'Submit the same message back to %2$s<br/>' .
 		'Your timelimit is %3$s seconds',
 
 	'err_login' => 'Please login by sending your cookies in the HTTP Header.',

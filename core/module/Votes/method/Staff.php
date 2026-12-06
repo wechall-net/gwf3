@@ -43,9 +43,9 @@ final class Votes_Staff extends GWF_Method
 		$orderby = $votes->getMultiOrderby($by, $dir);
 
 		$tVars = array(
-			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.sprintf('index.php?mo=Votes&me=Staff&by=%s&dir=%s&page=%%PAGE%%', urlencode($by), urlencode($dir))),
+			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . sprintf('index.php?mo=Votes&me=Staff&by=%s&dir=%s&page=%%PAGE%%', urlencode($by), urlencode($dir))),
 			'votes' => $votes->selectObjects('*', '', $orderby, $ipp, $from),
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=Votes&me=Staff&by=%BY%&dir=%DIR%',
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=Votes&me=Staff&by=%BY%&dir=%DIR%',
 		);
 
 		return $this->module->templatePHP('staff.php', $tVars);

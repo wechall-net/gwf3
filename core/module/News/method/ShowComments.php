@@ -3,7 +3,7 @@ final class News_ShowComments extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^news-comments-(\\d+)-[^/]+-page-(\\d+)\\.html$ index.php?mo=News&me=ShowComments&newsid=$1&cpage=$2'.PHP_EOL;
+		return 'RewriteRule ^news-comments-(\\d+)-[^/]+-page-(\\d+)\\.html$ index.php?mo=News&me=ShowComments&newsid=$1&cpage=$2' . PHP_EOL;
 	}
 
 	public function execute()
@@ -64,8 +64,8 @@ final class News_ShowComments extends GWF_Method
 
 		$c = GDO::table('GWF_Comment')->selectObjects('*', $where, 'cmt_date ASC', $ipp, $from);
 
-		$href = GWF_WEB_ROOT.'news-comments-'.$news->getID().'-'.$news->displayTitle().'-page-'.$page.'.html';
-		$hrefp = GWF_WEB_ROOT.'news-comments-'.$news->getID().'-'.$news->displayTitle().'-page-%PAGE%.html';
+		$href = GWF_WEB_ROOT . 'news-comments-' . $news->getID() . '-' . $news->displayTitle() . '-page-' . $page . '.html';
+		$hrefp = GWF_WEB_ROOT . 'news-comments-' . $news->getID() . '-' . $news->displayTitle() . '-page-%PAGE%.html';
 		$tVars = array(
 			'news' => $news,
 			'newsitem' => Module_News::displayBoxB(array($news)),
@@ -82,7 +82,7 @@ final class News_ShowComments extends GWF_Method
 		$nItems = $comments->getVar('cmts_count');
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(Common::getGetInt('cpage'), 1, $nPages);
-		$href = GWF_WEB_ROOT.'news-comments-'.$news->getID().'-'.$news->displayTitle().'-page-'.$page.'.html';
+		$href = GWF_WEB_ROOT . 'news-comments-' . $news->getID() . '-' . $news->displayTitle() . '-page-' . $page . '.html';
 
 		$me = $mod_c->getMethod('Reply');
 		$me instanceof Comments_Reply;

@@ -5,7 +5,7 @@ final class Dog_Lang
 
 	public static function init()
 	{
-		self::$LANG = new GWF_LangTrans(DOG_PATH.'dog_lang/dog');
+		self::$LANG = new GWF_LangTrans(DOG_PATH . 'dog_lang/dog');
 	}
 
 	public static function lang($key, $args=NULL)

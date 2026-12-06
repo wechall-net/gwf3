@@ -2,13 +2,13 @@
 $lang = array(
 	'title' => 'MD5.SALT ',
 	'info' =>
-		'La tua missione è quella di accedere come Admin.<br/>'.
-		'L\'applicazione è vulnerabile a SQL Injection, ma il processo di iscrizione sembra un pò &quot;strano&quot;.<br/>'.
-		'Sono sicuto che potrai accedere come Admin in qualche modo.<br/>'.
-		'E\' inoltre possibile registrarsi tramite il form di login. Entra semplicemente un nuovo nome utente e la tua password.<br/>'.
-		'<br/>'.
-		'Buona fortuna!<br/>'.
-		'<br/>'.
+		'La tua missione è quella di accedere come Admin.<br/>' .
+		'L\'applicazione è vulnerabile a SQL Injection, ma il processo di iscrizione sembra un pò &quot;strano&quot;.<br/>' .
+		'Sono sicuto che potrai accedere come Admin in qualche modo.<br/>' .
+		'E\' inoltre possibile registrarsi tramite il form di login. Entra semplicemente un nuovo nome utente e la tua password.<br/>' .
+		'<br/>' .
+		'Buona fortuna!<br/>' .
+		'<br/>' .
 		'Aiuto: Sai che la tabella è chiamata &quot;users&quot; e che contiene le colonne &quot;username&quot; e &quot;password&quot;.',
 
 	'credits' => 'Grazie a %1$s per la motivazione e l\'idea.',

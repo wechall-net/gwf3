@@ -11,11 +11,11 @@
 <!-- Title -->
 <?php $options = GWF_User::isLoggedIn() ? GWF_Button::options($tVars['href_options'], $tLang->lang('btn_options')) : ''; ?>
 <?php $bell = GWF_Button::bell($tVars['href_unread'], $tLang->lang('btn_unread')); ?>
-<?php $newthreads = $tVars['unread_threads'] > 0 ? sprintf('[%s]', $tVars['unread_threads']).$bell : ''; ?>
+<?php $newthreads = $tVars['unread_threads'] > 0 ? sprintf('[%s]', $tVars['unread_threads']) . $bell : ''; ?>
 <?php $search = GWF_Button::search($tVars['href_search'], $tLang->lang('btn_search')); ?>
 <?php $pollsbtn = GWF_Button::generic($tLang->lang('btn_polls'), $tVars['href_polls']); ?>
 
-<h1><?php echo $options.$tLang->lang('forum_title').$search.$newthreads.$pollsbtn; ?></h1>
+<h1><?php echo $options . $tLang->lang('forum_title') . $search . $newthreads . $pollsbtn; ?></h1>
 
 <hr/>
 
@@ -56,7 +56,7 @@ $board_headers = GWF_Table::getHeaders2($board_headers, $tVars['board_sort_url']
 	<?php echo GWF_Table::displayHeaders($board_headers); ?>
 <?php foreach ($childs as $i => $c) { echo GWF_Table::rowStart(); ?>
 		<td>
-			<div><a href="<?php echo $c->getShowBoardHREF(); ?>"><?php echo $c->display('board_title').'&nbsp;-&nbsp;'.$c->display('board_descr'); ?></a></div>
+			<div><a href="<?php echo $c->getShowBoardHREF(); ?>"><?php echo $c->display('board_title') . '&nbsp;-&nbsp;' . $c->display('board_descr'); ?></a></div>
 		</td>
 		<td>
 			<?php if ($is_mod) { ?>
@@ -108,7 +108,7 @@ $t_headers = GWF_Table::getHeaders2($t_headers, $tVars['thread_sort_url'], 'tby'
 	$href_lp = $t->getLastPageHREF();
 ?>
 		<td><a href="<?php echo $t->getPageHREF(1); ?>"><?php echo $t->display('thread_title'); ?></a></td>
-		<td><?php echo $edit.$unread; ?></td>
+		<td><?php echo $edit . $unread; ?></td>
 		<td><?php echo $t->getFirstPosterLink(); ?></td>
 		<td class="gwf_num"><?php echo $t->getPostCount(); ?></td>
 		<td><?php echo $t->getLastPosterLink(); ?></td>
@@ -160,7 +160,7 @@ if ($b->isRoot() && count($tVars['latest_threads']) > 0)
 	echo GWF_Table::rowStart();
 ?>
 		<td><a href="<?php echo $t->getPageHREF(1); ?>"><?php echo $t->display('thread_title'); ?></a></td>
-		<td><?php echo $edit.$unread; ?></td>
+		<td><?php echo $edit . $unread; ?></td>
 		<td><?php echo $t->getFirstPosterLink(); ?></td>
 		<td class="gwf_num"><?php echo $t->getPostCount(); ?></td>
 		<td><?php echo $t->getLastPosterLink(); ?></td>

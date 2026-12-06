@@ -28,9 +28,9 @@ abstract class TGC_Spell
 	public function beforeCast() {}
 	public function afterCast() {}
 
-	public function ownMessage() { return self::$m->lang('spell_'.$this->getCodenameLowercase().'_own', array($this->getCodename(), $this->power, $this->effect, $this->duration)); }
-	public function meMessage() { return self::$m->lang('spell_'.$this->getCodenameLowercase().'_me', array($this->power, $this->power, $this->effect, $this->duration)); }
-	public function otherMessage() { return self::$m->lang('spell_'.$this->getCodenameLowercase().'_other', array($this->power, $this->power, $this->effect, $this->duration)); }
+	public function ownMessage() { return self::$m->lang('spell_' . $this->getCodenameLowercase() . '_own', array($this->getCodename(), $this->power, $this->effect, $this->duration)); }
+	public function meMessage() { return self::$m->lang('spell_' . $this->getCodenameLowercase() . '_me', array($this->power, $this->power, $this->effect, $this->duration)); }
+	public function otherMessage() { return self::$m->lang('spell_' . $this->getCodenameLowercase() . '_other', array($this->power, $this->power, $this->effect, $this->duration)); }
 
 	##############
 	### Getter ###
@@ -50,7 +50,7 @@ abstract class TGC_Spell
 		$runes = explode(',', preg_replace('/[^A-Z,]/', '', $runes));
 		$withoutFirst = array_slice($runes, 1);
 		$classname = implode('', $withoutFirst);
-		$filename = GWF_CORE_PATH."module/Tamagochi/spells/$classname.php";
+		$filename = GWF_CORE_PATH . "module/Tamagochi/spells/$classname.php";
 		if (file_exists($filename) && is_file($filename))
 		{
 			require_once $filename;
@@ -172,7 +172,7 @@ abstract class TGC_Spell
 		{
 			if (!$this->canTargetSelf())
 			{
-				$this->player->sendError('ERR_'.$this->type.'_SELF');
+				$this->player->sendError('ERR_' . $this->type . '_SELF');
 			} else
 			{
 				$this->doCast();
@@ -181,7 +181,7 @@ abstract class TGC_Spell
 		{
 			if (!$this->canTargetOther())
 			{
-				$this->player->sendError('ERR_'.$this->type.'_OTHER');
+				$this->player->sendError('ERR_' . $this->type . '_OTHER');
 			} else
 			{
 				$this->doCast();
@@ -194,7 +194,7 @@ abstract class TGC_Spell
 		if ($this->failedOfDifficulty())
 		{
 			$this->giveXP(0.25);
-			$this->player->sendError('ERR_'.$this->type.'_FAILED');
+			$this->player->sendError('ERR_' . $this->type . '_FAILED');
 		} else
 		{
 			$this->giveXP(1.00);

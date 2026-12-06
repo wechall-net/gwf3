@@ -7,7 +7,7 @@ if (!GWF_User::isAdminS())
 {
 	return htmlSendToLogin("Better be admin !");
 }
-$solution = require __DIR__.'/solution.php';
+$solution = require __DIR__ . '/solution.php';
 $score = 4;
 $url = "challenge/quangntenemy/QMine/index.php";
 $creators = "quangntenemy";

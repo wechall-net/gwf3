@@ -22,7 +22,7 @@ class Shadowcmd_hp extends Shadowcmd
 		{
 			$member instanceof SR_Player;
 			$hpmp = $member->getBase($what);
-			$hpmmpm = $member->get('max_'.$what);
+			$hpmmpm = $member->get('max_' . $what);
 			$b2 = '';
 			$b1 = 0;
 			if ($what === 'hp')

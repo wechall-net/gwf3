@@ -17,7 +17,7 @@ final class WC_Challenge extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_chall'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_chall'; }
 	public function getOptionsName() { return 'chall_options'; }
 	public function getColumnDefines()
 	{
@@ -84,7 +84,7 @@ final class WC_Challenge extends GDO
 	 */
 	public function getGroup() { return GWF_Group::getByID($this->getVar('chall_gid')); }
 
-	public function getSolverHREF() { return GWF_WEB_ROOT.'challenge_solvers_for/'.$this->getVar('chall_id').'/'.$this->urlencode('chall_title'); }
+	public function getSolverHREF() { return GWF_WEB_ROOT . 'challenge_solvers_for/' . $this->getVar('chall_id') . '/' . $this->urlencode('chall_title'); }
 
 	/**
 	 * Get a challenge by title.
@@ -185,7 +185,7 @@ final class WC_Challenge extends GDO
 	 */
 	public function getHREF()
 	{
-		return GWF_WEB_ROOT.$this->getVar('chall_url');
+		return GWF_WEB_ROOT . $this->getVar('chall_url');
 	}
 
 	public function displayLink($solved=true)
@@ -206,7 +206,7 @@ final class WC_Challenge extends GDO
 		$tags = explode(',', trim($this->getVar('chall_tags'), ', '));
 		foreach ($tags as $tag)
 		{
-			$back .= sprintf(', <a href="%s">%s</a>', GWF_WEB_ROOT.'challs/'.urlencode($tag), htmlspecialchars($tag));
+			$back .= sprintf(', <a href="%s">%s</a>', GWF_WEB_ROOT . 'challs/' . urlencode($tag), htmlspecialchars($tag));
 		}
 		return substr($back, 1);
 	}
@@ -219,7 +219,7 @@ final class WC_Challenge extends GDO
 		{
 			if ($c !== '')
 			{
-				$creators[] = "<a href=\"".GWF_WEB_ROOT."profile/$c\">$c</a>";# GWF_HTML::anchor(GWF_WEB_ROOT.'profile/'.urlencode($c), $c);
+				$creators[] = "<a href=\"" . GWF_WEB_ROOT . "profile/$c\">$c</a>";# GWF_HTML::anchor(GWF_WEB_ROOT.'profile/'.urlencode($c), $c);
 			}
 		}
 		return GWF_Array::implodeHuman($creators);
@@ -262,7 +262,7 @@ final class WC_Challenge extends GDO
 		$back = '';
 		if ($help_link === true)
 		{
-			$back .= $this->getChallBoardLink().' ';
+			$back .= $this->getChallBoardLink() . ' ';
 		}
 		if ($sol_link === true)
 		{
@@ -282,8 +282,8 @@ final class WC_Challenge extends GDO
 			return '';
 		}
 
-		require_once GWF_CORE_PATH.'module/Votes/GWF_VoteScore.php';
-		require_once GWF_CORE_PATH.'module/Votes/GWF_VoteScoreRow.php';
+		require_once GWF_CORE_PATH . 'module/Votes/GWF_VoteScore.php';
+		require_once GWF_CORE_PATH . 'module/Votes/GWF_VoteScoreRow.php';
 
 		if (false === ($votes = $this->getVotesDif()))
 		{
@@ -294,7 +294,7 @@ final class WC_Challenge extends GDO
 
 		$title = WC_HTML::lang('alt_challvotes');
 		$alt = WC_HTML::lang('btn_vote');
-		$imgurl = GWF_WEB_ROOT."tpl/wc4/ico/vote{$d}.gif";
+		$imgurl = GWF_WEB_ROOT . "tpl/wc4/ico/vote{$d}.gif";
 
 		return
 			sprintf('&nbsp;<a href="%s"><img title="%s" alt="%s" src="%s" /></a>&nbsp;<span title="diffi">%.01f</span>',
@@ -304,7 +304,7 @@ final class WC_Challenge extends GDO
 
 	public function getEditHREF()
 	{
-		return GWF_WEB_ROOT.'chall/edit/'.$this->getVar('chall_id').'/'.$this->urlencode('chall_title');
+		return GWF_WEB_ROOT . 'chall/edit/' . $this->getVar('chall_id') . '/' . $this->urlencode('chall_title');
 	}
 
 	public function getEditButton()
@@ -344,7 +344,7 @@ final class WC_Challenge extends GDO
 	#########################
 	public static function repairSolveCount()
 	{
-		$solved = GWF_TABLE_PREFIX.'wc_chall_solved';
+		$solved = GWF_TABLE_PREFIX . 'wc_chall_solved';
 		return self::table(__CLASS__)->update("chall_solvecount=(SELECT COUNT(*) FROM $solved WHERE csolve_cid=chall_id AND csolve_date!='')");
 	}
 
@@ -367,7 +367,7 @@ final class WC_Challenge extends GDO
 			}
 			if (false === ($user = GWF_User::getByName($c))) {
 				if ($verbose) {
-					echo GWF_HTML::error('WC_Chall_Install', 'Unknown creator for challenge: '.htmlspecialchars($c));
+					echo GWF_HTML::error('WC_Chall_Install', 'Unknown creator for challenge: ' . htmlspecialchars($c));
 				}
 			} else {
 				$back[] = $user;
@@ -396,7 +396,7 @@ final class WC_Challenge extends GDO
 			'chall_creator' => ',',
 			'chall_creator_name' => ',',
 			'chall_url' => $url,
-			'chall_tags' => ','.$tags.',',
+			'chall_tags' => ',' . $tags . ',',
 			'chall_score' => $score,
 			'chall_title' => $title,
 			'chall_views' => 0,
@@ -487,7 +487,7 @@ final class WC_Challenge extends GDO
 
 		// Voting tables.
 		if (false === ($this->getVotesDif())) {
-			if (false === ($votes = Module_Votes::installVoteScoreTable('ch_dif_'.$challid, 0, 10, false, false, GWF_VoteScore::SHOW_RESULT_VOTED, false))) {
+			if (false === ($votes = Module_Votes::installVoteScoreTable('ch_dif_' . $challid, 0, 10, false, false, GWF_VoteScore::SHOW_RESULT_VOTED, false))) {
 				echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 				$success = false;
 			} else {
@@ -496,7 +496,7 @@ final class WC_Challenge extends GDO
 		}
 
 		if (false === ($this->getVotesEdu())) {
-			if (false === ($votes = Module_Votes::installVoteScoreTable('ch_edu_'.$challid, 0, 10, false, false, GWF_VoteScore::SHOW_RESULT_VOTED, false))) {
+			if (false === ($votes = Module_Votes::installVoteScoreTable('ch_edu_' . $challid, 0, 10, false, false, GWF_VoteScore::SHOW_RESULT_VOTED, false))) {
 				echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 				$success = false;
 			} else {
@@ -505,7 +505,7 @@ final class WC_Challenge extends GDO
 		}
 
 		if (false === ($this->getVotesFun())) {
-			if (false === ($votes = Module_Votes::installVoteScoreTable('ch_fun_'.$challid, 0, 10, false, false, GWF_VoteScore::SHOW_RESULT_VOTED, false))) {
+			if (false === ($votes = Module_Votes::installVoteScoreTable('ch_fun_' . $challid, 0, 10, false, false, GWF_VoteScore::SHOW_RESULT_VOTED, false))) {
 				echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 				$success = false;
 			} else {
@@ -553,7 +553,7 @@ final class WC_Challenge extends GDO
 
 			if (false === ($board = $this->getBoard())) {
 				if (false === ($board = GWF_ForumBoard::createBoard(
-					'Challenge: '.$this->getTitle(),
+					'Challenge: ' . $this->getTitle(),
 				$module->langAdmin('chall_help_desc', array($this->getTitle())),
 					$module->cfgChallengeBoardID(),
 					GWF_ForumBoard::ALLOW_THREADS|GWF_ForumBoard::GUEST_VIEW
@@ -566,7 +566,7 @@ final class WC_Challenge extends GDO
 			}
 			if (false === ($board = $this->getSolutionBoard())) {
 				if (false === ($board = GWF_ForumBoard::createBoard(
-					'Solution: '.$this->getTitle(),
+					'Solution: ' . $this->getTitle(),
 				$module->langAdmin('chall_solution_desc', array($this->getTitle())),
 					$module->cfgSolutionBoardID(),
 					GWF_ForumBoard::ALLOW_THREADS|GWF_ForumBoard::GUEST_VIEW,
@@ -604,8 +604,8 @@ final class WC_Challenge extends GDO
 			$create_by_cacheN = ',';
 			foreach ($creators as $user)
 			{
-				$create_by_cache .= $user->getVar('user_id').',';
-				$create_by_cacheN .= $user->getVar('user_name').',';
+				$create_by_cache .= $user->getVar('user_id') . ',';
+				$create_by_cacheN .= $user->getVar('user_name') . ',';
 			}
 
 			if (false === $this->saveVars(array(
@@ -656,7 +656,7 @@ final class WC_Challenge extends GDO
 		}
 		# Delete Solved
 		require_once 'WC_ChallSolved.php';
-		GDO::table('WC_ChallSolved')->deleteWhere('csolve_cid='.$this->getID());
+		GDO::table('WC_ChallSolved')->deleteWhere('csolve_cid=' . $this->getID());
 
 		# Delete Challenge
 		return $this->delete();
@@ -693,17 +693,17 @@ final class WC_Challenge extends GDO
 
 	public function hrefVotes()
 	{
-		return GWF_WEB_ROOT.'challvotes/'.$this->getVar('chall_id').'/'.urlencode($this->getVar('chall_title'));
+		return GWF_WEB_ROOT . 'challvotes/' . $this->getVar('chall_id') . '/' . urlencode($this->getVar('chall_title'));
 	}
 
 	public function hrefSolvers()
 	{
-		return GWF_WEB_ROOT.'challenge_solvers_for/'.$this->getVar('chall_id').'/'.urlencode($this->getVar('chall_title'));
+		return GWF_WEB_ROOT . 'challenge_solvers_for/' . $this->getVar('chall_id') . '/' . urlencode($this->getVar('chall_title'));
 	}
 
 	public function hrefChallenge()
 	{
-		return GWF_WEB_ROOT.$this->getVar('chall_url');
+		return GWF_WEB_ROOT . $this->getVar('chall_url');
 	}
 
 	#########################
@@ -856,7 +856,7 @@ final class WC_Challenge extends GDO
 
 		# Increase solvecount.
 		$cid = $this->getID();
-		$solved = GWF_TABLE_PREFIX.'wc_chall_solved';
+		$solved = GWF_TABLE_PREFIX . 'wc_chall_solved';
 		$this->updateRow("chall_solvecount=(SELECT COUNT(*) FROM {$solved} WHERE csolve_cid={$cid} AND csolve_date!='')");
 
 		return true;
@@ -868,8 +868,8 @@ final class WC_Challenge extends GDO
 	public static function getScoreForUser(GWF_User $user)
 	{
 		$db = gdo_db();
-		$challs = GWF_TABLE_PREFIX.'wc_chall';
-		$solved = GWF_TABLE_PREFIX.'wc_chall_solved';
+		$challs = GWF_TABLE_PREFIX . 'wc_chall';
+		$solved = GWF_TABLE_PREFIX . 'wc_chall_solved';
 		$userid = $user->getVar('user_id');
 		$query = "SELECT SUM(chall_score) s FROM $solved INNER JOIN $challs ON chall_id=csolve_cid WHERE csolve_uid=$userid AND csolve_date!=''";
 		if (false === ($result = $db->queryFirst($query))) {
@@ -975,9 +975,9 @@ final class WC_Challenge extends GDO
 		{
 			echo WC_HTML::displayMenu();
 			echo WC_HTML::displayHeader();
-			echo '<div id="wc_banner_space"></div>'.PHP_EOL;
+			echo '<div id="wc_banner_space"></div>' . PHP_EOL;
 			echo WC_HTML::displaySidebar2();
-			echo '<div id="page">'.PHP_EOL;
+			echo '<div id="page">' . PHP_EOL;
 		}
 
 		GWF_ForumBoard::init(true, false);
@@ -989,19 +989,19 @@ final class WC_Challenge extends GDO
 			$isSolved = WC_ChallSolved::hasSolved($uid, $this->getID());
 		}
 
-		$div = '&nbsp;|&nbsp;'.PHP_EOL; // divider space
+		$div = '&nbsp;|&nbsp;' . PHP_EOL; // divider space
 		$href_votes = $this->hrefVotes();
 
-		echo '<div class="chall_head box box_c">'.PHP_EOL;
-		echo '<span>'.$this->displayBoardLinks(true, $isSolved).'</span>'.PHP_EOL.$div;
-		echo '<span>'.WC_HTML::lang('score').': '.$this->getVar('chall_score').'</span>'.PHP_EOL.$div;
-		echo '<span class="gwf_num" title="'.WC_HTML::lang('th_dif').'">'.sprintf('<a class="gwf_num" href="%s">%s</a>', $href_votes, $this->displayDif()).'</span>'.PHP_EOL;
-		echo '<span class="gwf_num" title="'.WC_HTML::lang('th_edu').'">'.sprintf('<a class="gwf_num" href="%s">%s</a>', $href_votes, $this->displayEdu()).'</span>'.PHP_EOL;
-		echo '<span class="gwf_num" title="'.WC_HTML::lang('th_fun').'">'.sprintf('<a class="gwf_num" href="%s">%s</a>', $href_votes, $this->displayFun()).'</span>'.$div.PHP_EOL;
-		echo '<span>'.GWF_HTML::anchor($this->hrefSolvers(), WC_HTML::lang('chall_solvecount', array($this->getVar('chall_solvecount')))).'</span>'.PHP_EOL.$div;
-		echo '<span>'.$this->getVar('chall_views').' '.WC_HTML::lang('views').'</span>'.PHP_EOL.$div;
-		echo '<span>'.WC_HTML::lang('chall_added').' '.GWF_Time::displayDate($this->getVar('chall_date')).'</span>';
-		echo '</div>'.PHP_EOL;
+		echo '<div class="chall_head box box_c">' . PHP_EOL;
+		echo '<span>' . $this->displayBoardLinks(true, $isSolved) . '</span>' . PHP_EOL . $div;
+		echo '<span>' . WC_HTML::lang('score') . ': ' . $this->getVar('chall_score') . '</span>' . PHP_EOL . $div;
+		echo '<span class="gwf_num" title="' . WC_HTML::lang('th_dif') . '">' . sprintf('<a class="gwf_num" href="%s">%s</a>', $href_votes, $this->displayDif()) . '</span>' . PHP_EOL;
+		echo '<span class="gwf_num" title="' . WC_HTML::lang('th_edu') . '">' . sprintf('<a class="gwf_num" href="%s">%s</a>', $href_votes, $this->displayEdu()) . '</span>' . PHP_EOL;
+		echo '<span class="gwf_num" title="' . WC_HTML::lang('th_fun') . '">' . sprintf('<a class="gwf_num" href="%s">%s</a>', $href_votes, $this->displayFun()) . '</span>' . $div . PHP_EOL;
+		echo '<span>' . GWF_HTML::anchor($this->hrefSolvers(), WC_HTML::lang('chall_solvecount', array($this->getVar('chall_solvecount')))) . '</span>' . PHP_EOL . $div;
+		echo '<span>' . $this->getVar('chall_views') . ' ' . WC_HTML::lang('views') . '</span>' . PHP_EOL . $div;
+		echo '<span>' . WC_HTML::lang('chall_added') . ' ' . GWF_Time::displayDate($this->getVar('chall_date')) . '</span>';
+		echo '</div>' . PHP_EOL;
 
 		echo sprintf('<h2><a href="%s">%s</a><span class="wc_chall_tagtitle"> (%s)</span></h2>', $this->getHREF(), $this->display('chall_title'), trim($this->displayTags()));
 	}
@@ -1013,7 +1013,7 @@ final class WC_Challenge extends GDO
 		if ($alt === NULL) {
 			$alt = WC_HTML::lang('alt_solboard');
 			$sol = WC_HTML::lang('solutions');
-			$ico = GWF_WEB_ROOT.'tpl/wc4/ico/solutionboard.gif';
+			$ico = GWF_WEB_ROOT . 'tpl/wc4/ico/solutionboard.gif';
 		}
 
 		if (false !== ($b = $this->getSolutionBoard())) {
@@ -1028,7 +1028,7 @@ final class WC_Challenge extends GDO
 		if ($alt === NULL) {
 			$alt = WC_HTML::lang('alt_challboard');
 			$help = WC_HTML::lang('helpboard');
-			$icon = GWF_WEB_ROOT.'tpl/wc4/ico/challboard.gif';
+			$icon = GWF_WEB_ROOT . 'tpl/wc4/ico/challboard.gif';
 		}
 		if (false !== ($b = $this->getBoard())) {
 			$href = $b->getShowBoardHREF();
@@ -1041,9 +1041,9 @@ final class WC_Challenge extends GDO
 	{
 		$now = date('Y');
 		$cye = intval(substr($this->getVar('chall_date'), 0, 4), 10);
-		$years = $cye == $now ? $now : $cye.'-'.$now;
+		$years = $cye == $now ? $now : $cye . '-' . $now;
 
-		return '<div class="box box_c">&copy;&nbsp;'.$years.'&nbsp;'.WC_HTML::lang('by').'&nbsp;'.$this->displayCreators().'</div>';
+		return '<div class="box box_c">&copy;&nbsp;' . $years . '&nbsp;' . WC_HTML::lang('by') . '&nbsp;' . $this->displayCreators() . '</div>';
 	}
 
 	##############################
@@ -1059,7 +1059,7 @@ final class WC_Challenge extends GDO
 	{
 		if ($this->challLang === true)
 		{
-			$this->challLang = new GWF_LangTrans(dirname($this->getVar('chall_url')).'/lang/chall');
+			$this->challLang = new GWF_LangTrans(dirname($this->getVar('chall_url')) . '/lang/chall');
 		}
 		return $this->challLang;
 	}

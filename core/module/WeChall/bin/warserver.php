@@ -122,12 +122,12 @@ if ($use_ssl)
 warscore_debug("CREATING SOCKET FOR $stream_url");
 if (false === ($server_socket = @stream_socket_server($stream_url, $errno, $errstr, STREAM_SERVER_BIND|STREAM_SERVER_LISTEN, $stream_context)))
 {
-	warscore_die('cannot create socket: '.$errstr);
+	warscore_die('cannot create socket: ' . $errstr);
 }
 
 function warscore_debug($message)
 {
-	echo '['.date('c').'] warserver.php ('.getmypid().') '.$message.PHP_EOL;
+	echo '[' . date('c') . '] warserver.php (' . getmypid() . ') ' . $message . PHP_EOL;
 }
 
 function warscore_die($message)
@@ -138,7 +138,7 @@ function warscore_die($message)
 
 function warscore_send($socket, $message)
 {
-	warscore_debug('SENDING: '.$message);
+	warscore_debug('SENDING: ' . $message);
 	@fwrite($socket, $message);
 	fclose($socket);
 	die(0);
@@ -239,7 +239,7 @@ function warscore_function($socket, $pid)
 	{
 		warscore_error($socket, 'No data received!');
 	}
-	warscore_debug('GOT FIRST LINE: '.trim($first_line));
+	warscore_debug('GOT FIRST LINE: ' . trim($first_line));
 
 	if ($first_line === "\n")
 	{
@@ -259,13 +259,13 @@ function warscore_function($socket, $pid)
 	{
 		warscore_error($socket, 'No username sent!');
 	}
-	warscore_debug('GOT USERNAME: '.$username);
+	warscore_debug('GOT USERNAME: ' . $username);
 
 	if (false === ($token = Common::substrUntil(fgets($socket), "\n", false)))
 	{
 		warscore_error($socket, 'No token sent!');
 	}
-	warscore_debug('GOT TOKEN: '.$token);
+	warscore_debug('GOT TOKEN: ' . $token);
 
 	warscore_verify_user_and_token($socket, $username, $token, $user);
 
@@ -279,7 +279,7 @@ function warscore_v2($socket, $boxes, $client_port)
 		warscore_error($socket, 'No version received!');
 	}
 
-	warscore_debug('GOT VERSION: '.trim($version));
+	warscore_debug('GOT VERSION: ' . trim($version));
 
 	if ($version !== "WARSOLVEv2\n")
 	{
@@ -293,7 +293,7 @@ function warscore_v2($socket, $boxes, $client_port)
 		warscore_error($socket, 'No JSON data received!');
 	}
 
-	warscore_debug('GOT JSON: '.trim($json));
+	warscore_debug('GOT JSON: ' . trim($json));
 
 	if (null === ($data = json_decode($json, true, 2)))
 	{
@@ -344,7 +344,7 @@ function warscore_find_warboxes($socket, $box_ip, &$boxes)
 		warscore_error($socket, 'Connected from unknown Warbox!');
 	}
 
-	warscore_debug("GOT N BOXES: ".count($boxes));
+	warscore_debug("GOT N BOXES: " . count($boxes));
 }
 
 function warscore_verify_user_and_token($socket, $username, $token, &$gwf_user)
@@ -373,7 +373,7 @@ function warscore_ident_required($socket, $user, $boxes, $client_port)
 	{
 		$ident_ip = $box->getVar('wb_ip');
 		$ident_port = $box->getVar('wb_port');
-		$seen_key = $ident_ip.':'.$ident_port;
+		$seen_key = $ident_ip . ':' . $ident_port;
 		if (!isset($seen[$seen_key]))
 		{
 			$seen[$seen_key] = true;
@@ -417,7 +417,7 @@ function warscore_identd($socket, WC_Warbox $box, GWF_User $user, $identd_ip, $i
 			} else
 			{
 				socket_close($socket2);
-				warscore_error($socket, 'Invalid response from identd: '.$in);
+				warscore_error($socket, 'Invalid response from identd: ' . $in);
 			}
 		}
 	}
@@ -566,7 +566,7 @@ function warscore_check_level_password($socket, $box, $user, $level, $password_h
 		return;
 	}
 
-	warscore_debug("FOUND LEVEL $level ON BOX ID ".$box->getID());
+	warscore_debug("FOUND LEVEL $level ON BOX ID " . $box->getID());
 
 	if (false === ($flag = WC_Warflag::getByWarboxAndLevel($box,$level)))
 	{

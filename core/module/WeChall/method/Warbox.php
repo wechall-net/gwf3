@@ -46,7 +46,7 @@ final class WeChall_Warbox extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^warboxes/?$ /index.php?mo=WeChall&me=Warbox'.PHP_EOL;
+		return 'RewriteRule ^warboxes/?$ /index.php?mo=WeChall&me=Warbox' . PHP_EOL;
 	}
 
 	private function templateToken()
@@ -125,7 +125,7 @@ final class WeChall_Warbox extends GWF_Method
 			'wb_blacklist',
 			'wb_launched_at',
 		);
-		$output = GWF_Array::toCSV($vars)."\n";
+		$output = GWF_Array::toCSV($vars) . "\n";
 		foreach ($this->getWarboxes(true) as $warbox)
 		{
 			$warbox instanceof WC_Warbox;
@@ -134,7 +134,7 @@ final class WeChall_Warbox extends GWF_Method
 			{
 				$data[] = $warbox->getVar($var);
 			}
-			$output .= GWF_Array::toCSV($data)."\n";
+			$output .= GWF_Array::toCSV($data) . "\n";
 		}
 
 // 		$format = '%5s, %15s, %5s, %2s, %64s, %24s, %s'."\n";

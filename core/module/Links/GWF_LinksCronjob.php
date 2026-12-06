@@ -39,7 +39,7 @@ final class GWF_LinksCronjob extends GWF_Cronjob
 		# Get HREF
 		$href = $link->getVar('link_href');
 		if (strpos($href, '/') === 0) {
-			$href = 'http://'.GWF_DOMAIN.GWF_WEB_ROOT.substr($href, 1);
+			$href = 'http://' . GWF_DOMAIN . GWF_WEB_ROOT . substr($href, 1);
 		}
 
 		if (GWF_HTTP::pageExists($href))

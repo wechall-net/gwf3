@@ -15,7 +15,7 @@ final class GWF_ForumAttachment extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'forumattach'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'forumattach'; }
 	public function getOptionsName() { return 'fatt_options'; }
 	public function getColumnDefines()
 	{
@@ -35,10 +35,10 @@ final class GWF_ForumAttachment extends GDO
 	#############
 	### HREFs ###
 	#############
-	public function dbimgPath() { return 'dbimg/forum_attach/'.$this->getVar('fatt_aid'); }
-	public function hrefDownload() { return GWF_WEB_ROOT.'forum/attachment/'.$this->getVar('fatt_aid'); }
-	public function hrefDownloadSEO() { $this->hrefDownload().'/'.$this->urlencodeSEO('fatt_filename'); }
-	public function hrefEdit() { return GWF_WEB_ROOT.'index.php?mo=Forum&me=EditAttach&aid='.$this->getVar('fatt_aid'); }
+	public function dbimgPath() { return 'dbimg/forum_attach/' . $this->getVar('fatt_aid'); }
+	public function hrefDownload() { return GWF_WEB_ROOT . 'forum/attachment/' . $this->getVar('fatt_aid'); }
+	public function hrefDownloadSEO() { $this->hrefDownload() . '/' . $this->urlencodeSEO('fatt_filename'); }
+	public function hrefEdit() { return GWF_WEB_ROOT . 'index.php?mo=Forum&me=EditAttach&aid=' . $this->getVar('fatt_aid'); }
 	##############
 	### Static ###
 	##############
@@ -53,7 +53,7 @@ final class GWF_ForumAttachment extends GDO
 
 	public static function getAttachments($post_id)
 	{
-		return self::table(__CLASS__)->selectObjects('*', 'fatt_pid='.(int)$post_id, 'fatt_date ASC');
+		return self::table(__CLASS__)->selectObjects('*', 'fatt_pid=' . (int)$post_id, 'fatt_date ASC');
 	}
 
 	###################

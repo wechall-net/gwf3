@@ -56,7 +56,7 @@ final class WeChall_API_Site extends GWF_Method
 			$site->getVar('site_basescore'),
 			$site->getVar('site_avg')*100,
 			$site->getVar('site_score')
-		).PHP_EOL;
+		) . PHP_EOL;
 	}
 
 	private function escapeCSV($string)

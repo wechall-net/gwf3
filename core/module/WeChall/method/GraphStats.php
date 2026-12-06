@@ -16,10 +16,10 @@ final class WeChall_GraphStats extends GWF_Method
 	{
 		return
 //			'RewriteRule ^wechall\.stats\.(\d{4})\.(\d\d)\.(\d\d)\.\.([0-9,]*|all)\.(\d+)\.(\d+)\.([a-zA-Z_]+)\.jpg$ index.php?mo=WeChall&me=GraphStats&y=$1&m=$2&d=$3&opt=$4&sites=&w=$6&h=$7&user1=$8&no_session=true'.PHP_EOL.
-			'RewriteRule ^wechall\.stats\.(\d{4})\.(\d\d)\.(\d\d)\.([a-z,]*)\.([0-9,]*|all)\.(\d+)\.(\d+)\.([^\.]+)\.jpg$ index.php?mo=WeChall&me=GraphStats&y=$1&m=$2&d=$3&opt=$4&sites=$5&w=$6&h=$7&user1=$8&no_session=true'.PHP_EOL.
-			'RewriteRule ^wechall\.stats\.(\d+)\.month\.(\d{4})\.(\d\d)\.(\d\d)\.([a-z,]*)\.([0-9,]*|all)\.(\d+)\.(\d+)\.([^\.]+)\.jpg$ index.php?mo=WeChall&me=GraphStats&nm=$1&y=$2&m=$3&d=$4&opt=$5&sites=$6&w=$7&h=$8&user1=$9&no_session=true'.PHP_EOL.
-			'RewriteRule ^wechall\.stats\.(\d{4})\.(\d\d)\.(\d\d)\.([a-z,]*)\.([0-9,]*|all)\.(\d+)\.(\d+)\.([^\.]+)\.vs\.([^\.]+)\.jpg$ index.php?mo=WeChall&me=GraphStats&y=$1&m=$2&d=$3&opt=$4&sites=$5&w=$6&h=$7&user1=$8&user2=$9&no_session=true'.PHP_EOL.
-			'RewriteRule ^wechall\.stats\.(\d+)\.month\.(\d{4})\.(\d\d)\.(\d\d)\.([a-z,]*)\.([0-9,]*|all)\.(\d+)\.(\d+)\.([^\.]+)\.vs\.([^\.]+)\.jpg$ index.php?mo=WeChall&me=GraphStats&nm=$1&y=$2&m=$3&d=$4&opt=$5&sites=$6&w=$7&h=$8&user1=$9&user2=$10&no_session=true'.PHP_EOL;
+			'RewriteRule ^wechall\.stats\.(\d{4})\.(\d\d)\.(\d\d)\.([a-z,]*)\.([0-9,]*|all)\.(\d+)\.(\d+)\.([^\.]+)\.jpg$ index.php?mo=WeChall&me=GraphStats&y=$1&m=$2&d=$3&opt=$4&sites=$5&w=$6&h=$7&user1=$8&no_session=true' . PHP_EOL .
+			'RewriteRule ^wechall\.stats\.(\d+)\.month\.(\d{4})\.(\d\d)\.(\d\d)\.([a-z,]*)\.([0-9,]*|all)\.(\d+)\.(\d+)\.([^\.]+)\.jpg$ index.php?mo=WeChall&me=GraphStats&nm=$1&y=$2&m=$3&d=$4&opt=$5&sites=$6&w=$7&h=$8&user1=$9&no_session=true' . PHP_EOL .
+			'RewriteRule ^wechall\.stats\.(\d{4})\.(\d\d)\.(\d\d)\.([a-z,]*)\.([0-9,]*|all)\.(\d+)\.(\d+)\.([^\.]+)\.vs\.([^\.]+)\.jpg$ index.php?mo=WeChall&me=GraphStats&y=$1&m=$2&d=$3&opt=$4&sites=$5&w=$6&h=$7&user1=$8&user2=$9&no_session=true' . PHP_EOL .
+			'RewriteRule ^wechall\.stats\.(\d+)\.month\.(\d{4})\.(\d\d)\.(\d\d)\.([a-z,]*)\.([0-9,]*|all)\.(\d+)\.(\d+)\.([^\.]+)\.vs\.([^\.]+)\.jpg$ index.php?mo=WeChall&me=GraphStats&nm=$1&y=$2&m=$3&d=$4&opt=$5&sites=$6&w=$7&h=$8&user1=$9&user2=$10&no_session=true' . PHP_EOL;
 	}
 
 	private static $COLORS = array(
@@ -180,11 +180,11 @@ final class WeChall_GraphStats extends GWF_Method
 //		echo 'Numbers';
 //		var_dump($this->withNumbers);
 
-		$dir = dirname(GWF_JPGRAPH_PATH).'/';
-		require_once $dir.'jpgraph.php';
-		require_once $dir.'jpgraph_date.php';
-		require_once $dir.'jpgraph_line.php';
-		require_once $dir.'jpgraph_plotline.php';
+		$dir = dirname(GWF_JPGRAPH_PATH) . '/';
+		require_once $dir . 'jpgraph.php';
+		require_once $dir . 'jpgraph_date.php';
+		require_once $dir . 'jpgraph_line.php';
+		require_once $dir . 'jpgraph_plotline.php';
 
 		$xdata = array();
 		$ydata = array();
@@ -212,7 +212,7 @@ final class WeChall_GraphStats extends GWF_Method
 			$ylast[$uid2] = array();
 		}
 
-		require_once GWF_CORE_PATH.'module/WeChall/WC_HistoryUser2.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_HistoryUser2.php';
 		$history = GDO::table('WC_HistoryUser2');
 		$where = "(userhist_uid=$uid1$where2) AND userhist_date BETWEEN $start AND $end";
 		$orderby = 'userhist_date ASC';
@@ -335,7 +335,7 @@ final class WeChall_GraphStats extends GWF_Method
 					$lineplot->value->Show();
 				}
 				if($this->withIcons) {
-					$path = 'dbimg/logo_gif/' . $siteid.'.gif';
+					$path = 'dbimg/logo_gif/' . $siteid . '.gif';
 					if (is_readable($path)) {
 						$lineplot->mark->SetType(MARK_IMG, $path, 0.5);
 					}
@@ -391,7 +391,7 @@ final class WeChall_GraphStats extends GWF_Method
 
 		$inc++;
 
-		$used[$siteid] = array('#'.$color, $style);
+		$used[$siteid] = array('#' . $color, $style);
 
 		return $used[$siteid];
 	}

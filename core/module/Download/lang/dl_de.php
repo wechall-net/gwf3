@@ -2,8 +2,8 @@
 $lang = array(
 	# Page Titles
 	'pt_list' => 'Download Bereich',
-	'mt_list' => 'Download Bereich, Downloads, Exklusive Downloads, '.GWF_SITENAME,
-	'md_list' => 'Exklusive Downloads auf '.GWF_SITENAME.'.',
+	'mt_list' => 'Download Bereich, Downloads, Exklusive Downloads, ' . GWF_SITENAME,
+	'md_list' => 'Exklusive Downloads auf ' . GWF_SITENAME . '.',
 
 	# Page Info
 	'pi_add' => 'Am besten laden Sie zuerst Ihre Datei hoch. Diese wird dann in Ihrer Session gespeichert. Danach können Sie weiterhin Optionen ändern.<br/>Die maximale Dateigröße beträgt %s.',
@@ -70,7 +70,7 @@ $lang = array(
 	# Order
 	'order_title' => 'Download-Code für %s (Code: %s)',
 	'order_descr' => 'Erworbenes Download-Token für %s. Gültig für %s. Code: %s',
-	'msg_purchased' => 'Wir haben ihre Zahlung erhalten und ein Download-Code wurde erzeugt.<br/>Ihr Code lautet \'%s\' und ist für %s gültig.<br/><b>Schreiben Sie Ihren Code auf, falls Sie kein Konto auf '.GWF_SITENAME.' haben!</b><br/>Ansonsten loggen Sie sich bitte ein und <a href="%s">rufen den Download-Link auf</a>.',
+	'msg_purchased' => 'Wir haben ihre Zahlung erhalten und ein Download-Code wurde erzeugt.<br/>Ihr Code lautet \'%s\' und ist für %s gültig.<br/><b>Schreiben Sie Ihren Code auf, falls Sie kein Konto auf ' . GWF_SITENAME . ' haben!</b><br/>Ansonsten loggen Sie sich bitte ein und <a href="%s">rufen den Download-Link auf</a>.',
 
 	# v2.01 (+col)
 	'th_purchases' => 'Käufe',
@@ -85,7 +85,7 @@ $lang = array(
 	'tt_dl_guest_down' => 'Können Gäste den Download herunterladen?',
 	'ft_reup' => 'Datei neu hochladen',
 	'order_descr2' => 'Erworbener Download-Code für %s. Code: %s.',
-	'msg_purchased2' => 'Wir haben ihre Zahlung erhalten und ein Download-Code wurde erzeugt.<br/>Ihr Code lautet \'%s\'.<br/><b>Schreiben Sie Ihren Code auf, falls Sie kein Konto auf '.GWF_SITENAME.' haben!</b><br/>Ansonsten loggen Sie sich bitte ein und <a href="%s">rufen den Download-Link auf</a>.',
+	'msg_purchased2' => 'Wir haben ihre Zahlung erhalten und ein Download-Code wurde erzeugt.<br/>Ihr Code lautet \'%s\'.<br/><b>Schreiben Sie Ihren Code auf, falls Sie kein Konto auf ' . GWF_SITENAME . ' haben!</b><br/>Ansonsten loggen Sie sich bitte ein und <a href="%s">rufen den Download-Link auf</a>.',
 	'err_group' => 'Sie müssen sich in der Benutzergruppe &quot;%s&quot; befinden, um diese Datei herunterzuladen.',
 	'err_level' => 'Sie benötigen einen Benutzerlevel von %s, um diese Datei herunterzuladen.',
 	'err_guest' => 'Gäste dürfen diese Datei nicht herunterladen.',
@@ -102,29 +102,29 @@ $lang = array(
 	'msg_enabled' => 'The download has been enabled.',
 	'msg_uploaded_mod' => 'Your file has been uploaded successfully, but has to be reviewed before it is released.',
 
-	'mod_mail_subj' => GWF_SITENAME.': Upload Moderation',
+	'mod_mail_subj' => GWF_SITENAME . ': Upload Moderation',
 	'mod_mail_body' =>
-		'Dear %s'.PHP_EOL.
-		PHP_EOL.
-		'There has been a new file uploaded to '.GWF_SITENAME.' which requires moderation.'.PHP_EOL.
-		PHP_EOL.
-		'From: %s'.PHP_EOL.
-		'File: %s (%s)'.PHP_EOL.
-		'Mime: %s'.PHP_EOL.
-		'Size: %s'.PHP_EOL.
-		'Desc: %s'.PHP_EOL.
-		PHP_EOL.
-		'You can download the file here:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'You can allow the download here:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'You can delete the download here:'.PHP_EOL.
-		'%10$s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' script!',
+		'Dear %s' . PHP_EOL .
+		PHP_EOL .
+		'There has been a new file uploaded to ' . GWF_SITENAME . ' which requires moderation.' . PHP_EOL .
+		PHP_EOL .
+		'From: %s' . PHP_EOL .
+		'File: %s (%s)' . PHP_EOL .
+		'Mime: %s' . PHP_EOL .
+		'Size: %s' . PHP_EOL .
+		'Desc: %s' . PHP_EOL .
+		PHP_EOL .
+		'You can download the file here:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'You can allow the download here:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'You can delete the download here:' . PHP_EOL .
+		'%10$s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' script!',
 );
 ?>

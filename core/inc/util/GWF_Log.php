@@ -78,12 +78,12 @@ final class GWF_Log
 			return '';
 		}
 
-		$back = Common::getServer('REQUEST_METHOD', '').' ';
+		$back = Common::getServer('REQUEST_METHOD', '') . ' ';
 		$back .= Common::getServer('REQUEST_URI', '');
 
 		if (false === $post && count($_POST) > 0)
 		{
-			$back .= self::$POST_DELIMITER .'POSTDATA'.self::stripPassword($_POST);
+			$back .= self::$POST_DELIMITER . 'POSTDATA' . self::stripPassword($_POST);
 		}
 		return $back;
 	}
@@ -120,7 +120,7 @@ final class GWF_Log
 			{
 				$v = GWF_Array::implode(',', $v);
 			}
-			$back .= self::$POST_DELIMITER.$k.'=>'.$v;
+			$back .= self::$POST_DELIMITER . $k . '=>' . $v;
 		}
 		return self::shortString($back);
 	}
@@ -133,14 +133,14 @@ final class GWF_Log
 	########################
 	### Default logfiles ###
 	########################
-	public static function logCron($message) { self::rawLog('cron', $message, 0); echo $message.PHP_EOL; } # TODO: remove echo
+	public static function logCron($message) { self::rawLog('cron', $message, 0); echo $message . PHP_EOL; } # TODO: remove echo
 	public static function logError($message) { self::log('error', $message, self::GWF_ERROR); }
 	public static function logMessage($message) { self::log('message', $message, self::GWF_MESSAGE); }
 	public static function logWarning($message) { self::log('warning', $message, self::GWF_WARNING); }
 	public static function logCritical($message)
 	{
 		self::log('critical', $message, self::GWF_CRITICAL);
-		self::log('critical_details', GWF_Debug::backtrace(print_r($_GET, true).PHP_EOL.self::stripPassword($_POST).PHP_EOL.$message, false), self::GWF_CRITICAL); // TODO: formating
+		self::log('critical_details', GWF_Debug::backtrace(print_r($_GET, true) . PHP_EOL . self::stripPassword($_POST) . PHP_EOL . $message, false), self::GWF_CRITICAL); // TODO: formating
 	}
 	public static function logInstall($message) { self::log('install', $message, self::_NONE); }
 	public static function logHTTP($message) { self::rawLog('http', $message, self::HTTP_ERROR); }
@@ -206,7 +206,7 @@ final class GWF_Log
 			$time = date('H:i');
 			$ip = (false === isset($_SERVER['REMOTE_ADDR']) || self::isDisabled(self::IP))
 				? '' : $_SERVER['REMOTE_ADDR'];
-			$username = self::$username === false ? '' : ':'.self::$username;
+			$username = self::$username === false ? '' : ':' . self::$username;
 
 			self::logB($filename, sprintf(self::$logformat, $time, $ip, $username, $message));
 		}
@@ -217,7 +217,7 @@ final class GWF_Log
 		# log it?
 		if (self::isEnabled($logmode))
 		{
-			self::logB($filename, $message.PHP_EOL);
+			self::logB($filename, $message . PHP_EOL);
 		}
 	}
 
@@ -248,7 +248,7 @@ final class GWF_Log
 		if (false === is_file($filename))
 		{
 			$bool = true;
-			$bool = $bool && (false !== file_put_contents($filename, '<?php die(2); ?>'.PHP_EOL));
+			$bool = $bool && (false !== file_put_contents($filename, '<?php die(2); ?>' . PHP_EOL));
 			$bool = $bool && @chmod($filename, GWF_CHMOD&0666);
 			if (false === $bool)
 			{

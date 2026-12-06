@@ -2,15 +2,15 @@
 $lang = array(
 	'title' => 'Smile!',
 	'info' =>
-		'Wir arbeiten hart an einem besseren WeChall und bitten Dich um Hilfe.<br/>'.
-		'Im besonderen benötigen wir neue Smileys im BB_Decoder.<br/>'.
-		'Wir haben ein kleines <a href="%5$s">Web-Formular</a> programmiert um diese einzusenden.<br/>'.
-		'<br/>'.
-		'Wär echt dufte wenn Du uns ein paar Smileys und Ersetzungsregeln zukommen lassen könntest, wa!<br/>'.
-		'<br/>'.
-		'Oh ... wieder einmal kannst du den Quelltext einsehen.<br/>'.
-		'Es gibt zwei Dateien: <a href="%1$s">smile.php</a> (<a href="%2$s">mit Syntax Highlighting</a>)<br/>'.
-		'und: <a href="%3$s">Livin_Smile.php</a> (<a href="%4$s">mit Syntax Highlighting</a>)'.
+		'Wir arbeiten hart an einem besseren WeChall und bitten Dich um Hilfe.<br/>' .
+		'Im besonderen benötigen wir neue Smileys im BB_Decoder.<br/>' .
+		'Wir haben ein kleines <a href="%5$s">Web-Formular</a> programmiert um diese einzusenden.<br/>' .
+		'<br/>' .
+		'Wär echt dufte wenn Du uns ein paar Smileys und Ersetzungsregeln zukommen lassen könntest, wa!<br/>' .
+		'<br/>' .
+		'Oh ... wieder einmal kannst du den Quelltext einsehen.<br/>' .
+		'Es gibt zwei Dateien: <a href="%1$s">smile.php</a> (<a href="%2$s">mit Syntax Highlighting</a>)<br/>' .
+		'und: <a href="%3$s">Livin_Smile.php</a> (<a href="%4$s">mit Syntax Highlighting</a>)' .
 		'<br/>',
 
 	# Form

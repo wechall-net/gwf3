@@ -142,8 +142,8 @@ final class Comments_Reply extends GWF_Method
 		$username = htmlspecialchars($username);
 		$www = htmlspecialchars(Common::getPostString('www', ''));
 		$email = htmlspecialchars(Common::getPostString('email', ''));
-		$href_approve = Common::getAbsoluteURL('index.php?mo=Comments&me=Moderate&show='.$comment->getID().'&ctoken='.$comment->getHashcode());
-		$href_delete = Common::getAbsoluteURL('index.php?mo=Comments&me=Moderate&delete='.$comment->getID().'&ctoken='.$comment->getHashcode());
+		$href_approve = Common::getAbsoluteURL('index.php?mo=Comments&me=Moderate&show=' . $comment->getID() . '&ctoken=' . $comment->getHashcode());
+		$href_delete = Common::getAbsoluteURL('index.php?mo=Comments&me=Moderate&delete=' . $comment->getID() . '&ctoken=' . $comment->getHashcode());
 
 		$args = array($admin->displayUsername(), $username, $email, $www, $comment->display('cmt_message'), $href_approve, $href_delete);
 
@@ -182,7 +182,7 @@ final class Comments_Reply extends GWF_Method
 		$username = htmlspecialchars($username);
 		$www = htmlspecialchars(Common::getPostString('www', ''));
 		$email = htmlspecialchars(Common::getPostString('email', ''));
-		$href_delete = Common::getAbsoluteURL('index.php?mo=Comments&me=Moderate&delete='.$comment->getID().'&ctoken='.$comment->getHashcode());
+		$href_delete = Common::getAbsoluteURL('index.php?mo=Comments&me=Moderate&delete=' . $comment->getID() . '&ctoken=' . $comment->getHashcode());
 
 		$args = array($admin->displayUsername(), $username, $email, $www, $comment->display('cmt_message'), $href_delete);
 

@@ -5,7 +5,7 @@ if (!GWF_User::isAdminS()) {
 	return;
 }
 $title = "Morsed";
-$solution = require_once __DIR__.'/solution.php';
+$solution = require_once __DIR__ . '/solution.php';
 $score = 6;
 $url = "challenge/morsed";
 $creators = "Gizmore";

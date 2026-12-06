@@ -9,7 +9,7 @@
 final class Module_GWF extends GWF_Module
 {
 	public function getVersion() { return 3.11; }
-	public function onInstall($dropTable) { require_once GWF_CORE_PATH.'module/GWF/GWF_InstallGWF.php'; return GWF_InstallGWF::onInstall($this, $dropTable); }
+	public function onInstall($dropTable) { require_once GWF_CORE_PATH . 'module/GWF/GWF_InstallGWF.php'; return GWF_InstallGWF::onInstall($this, $dropTable); }
 	public function onLoadLanguage() { return $this->loadLanguage('lang/gwf'); }
 
 //	public function cfgDesign() { return $this->getModuleVar('Design', GWF_Template::getDesign()); }
@@ -39,7 +39,7 @@ final class Module_GWF extends GWF_Module
 	public function cfgCaptchaBG() { $bgcolor = $this->getModuleVar('CaptchaBGColor', 'FFFFFF'); return false === self::validate_CaptchaColor($bgcolor) ? 'FFFFFF' : $bgcolor;; }
 	public function cfgCaptchaFont()
 	{
-		$default = GWF_PATH.'extra/font/teen.ttf';
+		$default = GWF_PATH . 'extra/font/teen.ttf';
 		$paths = explode(',', $this->getModuleVar('CaptchaFont', $default));
 		return false === self::validate_CaptchaFont($paths) ? (array)$default : $paths;
 	}

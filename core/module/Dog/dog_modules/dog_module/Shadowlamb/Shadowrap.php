@@ -82,11 +82,11 @@ final class Shadowrap
 
 		foreach($table as $key => $value)
 		{
-			$s = sprintf('%-'.($maxWidths[-1]+1).'s',$key) ;
+			$s = sprintf('%-' . ($maxWidths[-1]+1) . 's',$key) ;
 			foreach ($value as $k => $v)
 			{
 				$charcounts = count_chars($v,0);
-				$s .= sprintf('| %-'.($maxWidths[$k]+1+$charcounts[2]).'s', $v);
+				$s .= sprintf('| %-' . ($maxWidths[$k]+1+$charcounts[2]) . 's', $v);
 			}
 			$this->reply(Shadowrun4::lang($langkey, array($s)));
 // 			$this->reply($s);

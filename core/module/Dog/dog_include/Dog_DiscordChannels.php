@@ -2,7 +2,7 @@
 final class Dog_DiscordChannels extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_discord_channels'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_discord_channels'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -49,6 +49,6 @@ final class Dog_DiscordChannels extends GDO
 	public static function getDogChannelByGuildId($server, $guildId)
 	{
 		$entry = self::getEntryByGuildId($guildId);
-		return Dog_Channel::getForServer($server->getID(), '#'.$entry->getName());
+		return Dog_Channel::getForServer($server->getID(), '#' . $entry->getName());
 	}
 }

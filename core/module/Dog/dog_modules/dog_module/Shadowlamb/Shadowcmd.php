@@ -270,7 +270,7 @@ class Shadowcmd
 		$bold = $cmd[0] === "\X02" ? "\X02" : '';
 		$cmd = trim($cmd, "\X02");
 		$cmd = self::translate($cmd);
-		return $bold.$cmd.$bold;
+		return $bold . $cmd . $bold;
 	}
 
 	public static function shortcut_bolded($cmd)
@@ -278,7 +278,7 @@ class Shadowcmd
 		$bold = $cmd[0] === "\X02" ? "\X02" : '';
 		$cmd = trim($cmd, "\X02");
 		$cmd = self::shortcut($cmd);
-		return $bold.$cmd.$bold;
+		return $bold . $cmd . $bold;
 	}
 
 // 	public static function boldify_longs($cmd)
@@ -424,8 +424,8 @@ class Shadowcmd
 	public static function onLoadLanguage()
 	{
 		$dir = Shadowrun4::getShadowDir();
-		self::$LANG_CMDS = new GWF_LangTrans($dir.'lang/cmds/cmds');
-		self::$LANG_COMMANDS = new GWF_LangTrans($dir.'lang/commands/commands');
+		self::$LANG_CMDS = new GWF_LangTrans($dir . 'lang/cmds/cmds');
+		self::$LANG_COMMANDS = new GWF_LangTrans($dir . 'lang/commands/commands');
 		return true;
 	}
 
@@ -563,13 +563,13 @@ class Shadowcmd
 
 		$player->setTimestamp(time());
 
-		$classname = 'Shadowcmd_'.$command;
+		$classname = 'Shadowcmd_' . $command;
 		if (class_exists($classname))
 		{
 			return call_user_func(array($classname, 'execute'), $player, $args);
 		}
 
-		$function = 'on_'.$command;
+		$function = 'on_' . $command;
 		$location = $player->getParty()->getLocationClass('inside');
 		if (($location !== false) && (method_exists($location, $function)))
 		{

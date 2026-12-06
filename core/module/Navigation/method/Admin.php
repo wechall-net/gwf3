@@ -11,9 +11,9 @@ class Navigation_Admin extends GWF_Method
 
 	public function getHTAccess()
 	{
-		$back  = 'RewriteRule ^navigation/admin/?$ index.php?mo=Navigation&me=Admin'.PHP_EOL;
-		$back .= 'RewriteRule ^navigation/admin/(?:new|add)/?$ index.php?mo=Navigation&me=Edit&action=new'.PHP_EOL;
-		$back .= 'RewriteRule ^navigation/admin/(delete|copy)/([0-9]+)(/[A-Za-z\s]*)?$ index.php?mo=Navigation&me=Admin&action=$1&nid=$2&nname=$3'.PHP_EOL;
+		$back  = 'RewriteRule ^navigation/admin/?$ index.php?mo=Navigation&me=Admin' . PHP_EOL;
+		$back .= 'RewriteRule ^navigation/admin/(?:new|add)/?$ index.php?mo=Navigation&me=Edit&action=new' . PHP_EOL;
+		$back .= 'RewriteRule ^navigation/admin/(delete|copy)/([0-9]+)(/[A-Za-z\s]*)?$ index.php?mo=Navigation&me=Admin&action=$1&nid=$2&nname=$3' . PHP_EOL;
 		return $back;
 	}
 
@@ -47,7 +47,7 @@ class Navigation_Admin extends GWF_Method
 		{
 			$back .= $this->onEdit($delete);
 		}
-		return $back.$this->templateAdmin();
+		return $back . $this->templateAdmin();
 	}
 
 	private function onDelete($nid)

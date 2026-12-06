@@ -2,7 +2,7 @@
 chdir('../../../');
 define('GWF_PAGE_TITLE', 'Preg Evasion');
 require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 4, 'challenge/noother/preg_evasion/index.php', false);
 }
@@ -18,7 +18,7 @@ $form = the_form($chall, $validator);
 if (isset($_GET['source']))
 {
 	$code = file_get_contents('challenge/noother/preg_evasion/index.php');
-	echo GWF_Message::display('[code lang=php title=preg_evasion]'.$code.'[/code]');
+	echo GWF_Message::display('[code lang=php title=preg_evasion]' . $code . '[/code]');
 }
 
 # Your trigger

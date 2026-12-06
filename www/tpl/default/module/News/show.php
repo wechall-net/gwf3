@@ -11,7 +11,7 @@ if ($tVars['can_sign'])
 
 echo $tVars['page_menu'];
 
-echo '<div class="cb"></div>'.PHP_EOL;
+echo '<div class="cb"></div>' . PHP_EOL;
 
 foreach ($tVars['news'] as $news) {
 if($news['newst_message'] !== NULL)
@@ -35,15 +35,15 @@ if($news['newst_message'] !== NULL)
 		{
 			$comments instanceof Module_Comments;
 			$gid = GWF_Group::getByName(GWF_Group::MODERATOR)->getID();
-			if (false !== ($c = GWF_Comments::getOrCreateComments('_NEWS_ID_'.$news['news_id'], 0, $gid)));
+			if (false !== ($c = GWF_Comments::getOrCreateComments('_NEWS_ID_' . $news['news_id'], 0, $gid)));
 			{
 				$c instanceof GWF_Comments;
 	//			$more .= '<br/>'.$c->displayMore($tVars['href_comments_more']);
 	//			$more .= '<br/>'.$c->displayTopComments();
 	//			$more .= '<br/>'.$c->displayReplyForm($tVars['href_comments_reply']);
-				$more .= '<br/>'.$c->displayMore();
-				$more .= '<br/>'.$c->displayTopComments();
-				$more .= '<br/>'.$c->displayReplyForm();
+				$more .= '<br/>' . $c->displayMore();
+				$more .= '<br/>' . $c->displayTopComments();
+				$more .= '<br/>' . $c->displayReplyForm();
 			}
 		}
 	}

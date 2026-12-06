@@ -4,7 +4,7 @@ class SR_AI_explorer extends SR_AI_traveller
 {
 	public function ai_goal(SR_RealNPC $npc)
 	{
-		echo __CLASS__.__FUNCTION__.': '.$npc->getClassName();
+		echo __CLASS__ . __FUNCTION__ . ': ' . $npc->getClassName();
 
 		$cityname = $this->getCityname();
 		$currcity = $npc->getParty(false)->getCity();

@@ -4,7 +4,7 @@ final class GWF_Country extends GDO
 	###########
 	### GDO ###
 	###########
-	public function getTableName() { return GWF_TABLE_PREFIX.'country'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'country'; }
 	public function getClassName() { return __CLASS__; }
 	public function getColumnDefines()
 	{
@@ -50,7 +50,7 @@ final class GWF_Country extends GDO
 		if ($id === 0) {
 			return self::getUnknown();
 		}
-		if (false !== ($c = self::table(__CLASS__)->selectFirstObject('*', 'country_id='.$id))) {
+		if (false !== ($c = self::table(__CLASS__)->selectFirstObject('*', 'country_id=' . $id))) {
 			return $c;
 		}
 		return self::getUnknown();
@@ -102,7 +102,7 @@ final class GWF_Country extends GDO
 	### ISO Names ###
 	#################
 	private static $COUNTRY_NAMES = true;
-	private static function initCountryNames() { if (self::$COUNTRY_NAMES === true) { self::$COUNTRY_NAMES = new GWF_LangTrans(GWF_CORE_PATH.'lang/country/countries'); } }
+	private static function initCountryNames() { if (self::$COUNTRY_NAMES === true) { self::$COUNTRY_NAMES = new GWF_LangTrans(GWF_CORE_PATH . 'lang/country/countries'); } }
 	public function displayName() { return $this->displayNameISO(GWF_Language::getCurrentISO()); }
 	public function displayNameISO($iso)
 	{

@@ -3,7 +3,7 @@ $secret = require 'secret.php';
 chdir('../../');
 define('GWF_PAGE_TITLE', "Gid Gud");
 require_once('challenge/html_head.php');
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 4, 'challenge/gidgud/index.php', false);
@@ -12,7 +12,7 @@ if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 $chall->showHeader();
 
 $sid = GWF_Session::getSessSID();
-$hash = md5($sid.$secret.$secret.$sid);
+$hash = md5($sid . $secret . $secret . $sid);
 $url = 'https://gidgud.wechall.net?sessid=' . $sid . '&sessh=' . $hash;
 
 if ($sid == 0)
@@ -27,7 +27,7 @@ if (isset($_POST['answer']))
 		echo $error;
 	} else
 	{
-		$solution = md5($sid.$secret.$sid.$secret.$sid);
+		$solution = md5($sid . $secret . $sid . $secret . $sid);
 		if (strtolower((string)$_POST['answer']) === strtolower($solution))
 		{
 			$chall->onChallengeSolved();

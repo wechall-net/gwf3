@@ -13,7 +13,7 @@ final class GWF_PublicKey extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'gpg'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'gpg'; }
 	public function getOptionsName() { return 'gpg_options'; }
 	public function getColumnDefines()
 	{
@@ -27,10 +27,10 @@ final class GWF_PublicKey extends GDO
 	##############
 	### Static ###
 	##############
-	public static function removeKey($userid) { return self::table(__CLASS__)->deleteWhere('gpg_uid='.(int)$userid); }
+	public static function removeKey($userid) { return self::table(__CLASS__)->deleteWhere('gpg_uid=' . (int)$userid); }
 	public static function updateKey($userid, $file_content) { return self::table(__CLASS__)->insertAssoc(array('gpg_uid'=>$userid,'gpg_pubkey'=>$file_content), true); }
 	public static function getKeyForUser(GWF_User $user) { return self::getKeyForUID($user->getID()); }
-	public static function getKeyForUID($userid) { return self::table(__CLASS__)->selectVar('gpg_pubkey', 'gpg_uid='.(int)$userid); }
+	public static function getKeyForUID($userid) { return self::table(__CLASS__)->selectVar('gpg_pubkey', 'gpg_uid=' . (int)$userid); }
 	public static function getFingerprintForUser(GWF_User $user) { return self::getFingerprintForUID($user->getID()); }
 	public static function getFingerprintForUID($userid)
 	{

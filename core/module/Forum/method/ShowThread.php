@@ -14,16 +14,16 @@ final class Forum_ShowThread extends GWF_Method
 		if ($this->module->cfgOldURLS())
 		{
 			$back .=
-			'RewriteRule ^forum/show/thread/([0-9]+)/[^/]+/?$ index.php?mo=Forum&me=ShowThread&tid=$1&page=1'.PHP_EOL.
-			'RewriteRule ^forum/show/thread/([0-9]+)/[^/]+/page-([0-9]+)/?$ index.php?mo=Forum&me=ShowThread&tid=$1&page=$2'.PHP_EOL.
-			'RewriteRule ^forum/show/thread/([0-9]+)/[^/]+/page-([0-9]+)/(.+)$ index.php?mo=Forum&me=ShowThread&tid=$1&page=$2&term=$3'.PHP_EOL;
+			'RewriteRule ^forum/show/thread/([0-9]+)/[^/]+/?$ index.php?mo=Forum&me=ShowThread&tid=$1&page=1' . PHP_EOL .
+			'RewriteRule ^forum/show/thread/([0-9]+)/[^/]+/page-([0-9]+)/?$ index.php?mo=Forum&me=ShowThread&tid=$1&page=$2' . PHP_EOL .
+			'RewriteRule ^forum/show/thread/([0-9]+)/[^/]+/page-([0-9]+)/(.+)$ index.php?mo=Forum&me=ShowThread&tid=$1&page=$2&term=$3' . PHP_EOL;
 		}
 		return
-			$back.
-			'RewriteRule ^forum-t([0-9]+)/[^/]+-p([0-9]+)\.html$ index.php?mo=Forum&me=ShowThread&tid=$1&page=$2'.PHP_EOL.
-			'RewriteRule ^forum-t([0-9]+)/[^/]+-p([0-9]+).html-([^/]+)$ index.php?mo=Forum&me=ShowThread&tid=$1&page=$2&term=$3'.PHP_EOL.
-			'RewriteRule ^forum-t([0-9]+)/[^/]+\.html$ index.php?mo=Forum&me=ShowThread&tid=$1&page=1'.PHP_EOL.
-			'RewriteRule ^forum-t([0-9]+)/[^/]+\.html-([^/]+)$ index.php?mo=Forum&me=ShowThread&tid=$1&page=1&term=$2'.PHP_EOL.
+			$back .
+			'RewriteRule ^forum-t([0-9]+)/[^/]+-p([0-9]+)\.html$ index.php?mo=Forum&me=ShowThread&tid=$1&page=$2' . PHP_EOL .
+			'RewriteRule ^forum-t([0-9]+)/[^/]+-p([0-9]+).html-([^/]+)$ index.php?mo=Forum&me=ShowThread&tid=$1&page=$2&term=$3' . PHP_EOL .
+			'RewriteRule ^forum-t([0-9]+)/[^/]+\.html$ index.php?mo=Forum&me=ShowThread&tid=$1&page=1' . PHP_EOL .
+			'RewriteRule ^forum-t([0-9]+)/[^/]+\.html-([^/]+)$ index.php?mo=Forum&me=ShowThread&tid=$1&page=1&term=$2' . PHP_EOL .
 			'';
 	}
 
@@ -54,10 +54,10 @@ final class Forum_ShowThread extends GWF_Method
 			return $error;
 		}
 
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/module/Forum/gwf_forum.js');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/module/Forum/gwf_forum.js');
 		if ($this->module->cfgUseGTranslate())
 		{
-			GWF_Website::addJavascript(Common::getProtocol().'://www.google.com/jsapi');
+			GWF_Website::addJavascript(Common::getProtocol() . '://www.google.com/jsapi');
 			GWF_Website::addJavascriptInline('google.load("language", "1");');
 		}
 
@@ -133,7 +133,7 @@ final class Forum_ShowThread extends GWF_Method
 
 	private function getPageMenu()
 	{
-		$href = GWF_WEB_ROOT.sprintf('forum-t%s/%s-p%%PAGE%%.html', $this->thread->getID(), $this->thread->urlencodeSEO('thread_title'));
+		$href = GWF_WEB_ROOT . sprintf('forum-t%s/%s-p%%PAGE%%.html', $this->thread->getID(), $this->thread->urlencodeSEO('thread_title'));
 		return GWF_PageMenu::display($this->page, $this->nPages, $href);
 	}
 }

@@ -12,7 +12,7 @@ abstract class Dog_Conf extends GDO
 	protected abstract function getConfColumnName(); # conf_sid
 	protected abstract function getConfColumnDefine(); #getIntegerColumnDefine()
 
-	public function getTableName() { return GWF_TABLE_PREFIX.strtolower($this->getClassName()); }
+	public function getTableName() { return GWF_TABLE_PREFIX . strtolower($this->getClassName()); }
 	public function getColumnDefines()
 	{
 		return array(
@@ -58,21 +58,21 @@ abstract class Dog_Conf extends GDO
 
 	private function getCached($id, $key)
 	{
-		if (isset(self::$CACHE[$this->getClassName()][$id.':'.$key]))
+		if (isset(self::$CACHE[$this->getClassName()][$id . ':' . $key]))
 		{
-			return self::$CACHE[$this->getClassName()][$id.':'.$key];
+			return self::$CACHE[$this->getClassName()][$id . ':' . $key];
 		}
 		return false;
 	}
 
 	public function setCache($id, $key, $value)
 	{
-		self::$CACHE[$this->getClassName()][$id.':'.$key] = $value;
+		self::$CACHE[$this->getClassName()][$id . ':' . $key] = $value;
 	}
 
 	public function unsetCache($id, $key)
 	{
-		unset(self::$CACHE[$this->getClassName()][$id.':'.$key]);
+		unset(self::$CACHE[$this->getClassName()][$id . ':' . $key]);
 	}
 
 	public function set($id, $key, $value)
@@ -153,12 +153,12 @@ final class Dog_Conf_Mod_Chan extends Dog_ConfText
 {
 	public function getClassName() { return __CLASS__; }
 	public function getConfColumnName() { return 'conf_mcid'; }
-	public static function getConf($mod, $cid, $key, $def) { return self::table(__CLASS__)->get($cid.':'.$mod, $key, $def); }
-	public static function setConf($mod, $cid, $key, $val) { return self::table(__CLASS__)->set($cid.':'.$mod, $key, $val); }
+	public static function getConf($mod, $cid, $key, $def) { return self::table(__CLASS__)->get($cid . ':' . $mod, $key, $def); }
+	public static function setConf($mod, $cid, $key, $val) { return self::table(__CLASS__)->set($cid . ':' . $mod, $key, $val); }
 	public static function isModuleDisabled($mod, $cid, $def='0') { return self::getConf($mod, $cid, 'disabled', $def) === '1'; }
 	public static function setModuleDisabled($mod, $cid, $disabled='1') { return self::setConf($mod, $cid, 'disabled', $disabled); }
-	public static function isTriggerDisabled($mod, $cid, $trg, $def='0') { return self::getConf($mod, $cid, $trg.':disabled', $def) === '1'; }
-	public static function setTriggerDisabled($mod, $cid, $trg, $disabled='1') { return self::setConf($mod, $cid, $trg.':disabled', $disabled); }
+	public static function isTriggerDisabled($mod, $cid, $trg, $def='0') { return self::getConf($mod, $cid, $trg . ':disabled', $def) === '1'; }
+	public static function setTriggerDisabled($mod, $cid, $trg, $disabled='1') { return self::setConf($mod, $cid, $trg . ':disabled', $disabled); }
 }
 
 # 5.Module Server
@@ -166,12 +166,12 @@ final class Dog_Conf_Mod_Serv extends Dog_ConfText
 {
 	public function getClassName() { return __CLASS__; }
 	public function getConfColumnName() { return 'conf_msid'; }
-	public static function getConf($mod, $sid, $key, $def) { return self::table(__CLASS__)->get($sid.':'.$mod, $key, $def); }
-	public static function setConf($mod, $sid, $key, $val) { return self::table(__CLASS__)->set($sid.':'.$mod, $key, $val); }
+	public static function getConf($mod, $sid, $key, $def) { return self::table(__CLASS__)->get($sid . ':' . $mod, $key, $def); }
+	public static function setConf($mod, $sid, $key, $val) { return self::table(__CLASS__)->set($sid . ':' . $mod, $key, $val); }
 	public static function isModuleDisabled($mod, $sid, $def='0') { return self::getConf($mod, $sid, 'disabled', $def) === '1'; }
 	public static function setModuleDisabled($mod, $sid, $disabled='1') { return self::setConf($mod, $sid, 'disabled', $disabled); }
-	public static function isTriggerDisabled($mod, $sid, $trg, $def='0') { return self::getConf($mod, $sid, $trg.':disabled', $def) === '1'; }
-	public static function setTriggerDisabled($mod, $sid, $trigger, $disabled='1') { return self::setConf($mod, $sid, $trigger.':disabled', $disabled); }
+	public static function isTriggerDisabled($mod, $sid, $trg, $def='0') { return self::getConf($mod, $sid, $trg . ':disabled', $def) === '1'; }
+	public static function setTriggerDisabled($mod, $sid, $trigger, $disabled='1') { return self::setConf($mod, $sid, $trigger . ':disabled', $disabled); }
 }
 
 # 6.Module User
@@ -179,8 +179,8 @@ final class Dog_Conf_Mod_User extends Dog_ConfText
 {
 	public function getClassName() { return __CLASS__; }
 	public function getConfColumnName() { return 'conf_muid'; }
-	public static function getConf($mod, $uid, $key, $def) { return self::table(__CLASS__)->get($uid.':'.$mod, $key, $def); }
-	public static function setConf($mod, $uid, $key, $val) { return self::table(__CLASS__)->set($uid.':'.$mod, $key, $val); }
+	public static function getConf($mod, $uid, $key, $def) { return self::table(__CLASS__)->get($uid . ':' . $mod, $key, $def); }
+	public static function setConf($mod, $uid, $key, $val) { return self::table(__CLASS__)->set($uid . ':' . $mod, $key, $val); }
 }
 
 # 7.Plugin (Global)
@@ -199,8 +199,8 @@ final class Dog_Conf_Plug_Chan extends Dog_ConfText
 {
 	public function getClassName() { return __CLASS__; }
 	public function getConfColumnName() { return 'conf_pcid'; }
-	public static function getConf($plg, $cid, $key, $def) { return self::table(__CLASS__)->get($cid.':'.$plg, $key, $def); }
-	public static function setConf($plg, $cid, $key, $val) { return self::table(__CLASS__)->set($cid.':'.$plg, $key, $val); }
+	public static function getConf($plg, $cid, $key, $def) { return self::table(__CLASS__)->get($cid . ':' . $plg, $key, $def); }
+	public static function setConf($plg, $cid, $key, $val) { return self::table(__CLASS__)->set($cid . ':' . $plg, $key, $val); }
 	public static function setDisabled($plg, $cid, $disabled='1') { return self::setConf($plg, $cid, 'disabled', $disabled); }
 	public static function isDisabled($plg, $cid, $def='0') { return self::getConf($plg, $cid, 'disabled', $def) === '1'; }
 }
@@ -210,8 +210,8 @@ final class Dog_Conf_Plug_Serv extends Dog_ConfText
 {
 	public function getClassName() { return __CLASS__; }
 	public function getConfColumnName() { return 'conf_psid'; }
-	public static function getConf($plg, $sid, $key, $def) { return self::table(__CLASS__)->get($sid.':'.$plg, $key, $def); }
-	public static function setConf($plg, $sid, $key, $val) { return self::table(__CLASS__)->set($sid.':'.$plg, $key, $val); }
+	public static function getConf($plg, $sid, $key, $def) { return self::table(__CLASS__)->get($sid . ':' . $plg, $key, $def); }
+	public static function setConf($plg, $sid, $key, $val) { return self::table(__CLASS__)->set($sid . ':' . $plg, $key, $val); }
 	public static function setDisabled($plg, $sid, $disabled='1') { return self::setConf($plg, $sid, 'disabled', $disabled); }
 	public static function isDisabled($plg, $sid) { return self::getConf($plg, $sid, 'disabled', '0') === '1'; }
 }
@@ -221,8 +221,8 @@ final class Dog_Conf_Plug_User extends Dog_ConfText
 {
 	public function getClassName() { return __CLASS__; }
 	public function getConfColumnName() { return 'conf_puid'; }
-	public static function getConf($plg, $uid, $key, $def) { return self::table(__CLASS__)->get($uid.':'.$plg, $key, $def); }
-	public static function setConf($plg, $uid, $key, $val) { return self::table(__CLASS__)->set($uid.':'.$plg, $key, $val); }
+	public static function getConf($plg, $uid, $key, $def) { return self::table(__CLASS__)->get($uid . ':' . $plg, $key, $def); }
+	public static function setConf($plg, $uid, $key, $val) { return self::table(__CLASS__)->set($uid . ':' . $plg, $key, $val); }
 }
 
 # 11.User

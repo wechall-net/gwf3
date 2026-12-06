@@ -29,7 +29,7 @@ for ($i = 0; $i < $len; $i++)
 		$dec = bcadd($dec, ord($utf[$j]));
 	}
 
-	$out .= ' '.GWF_Numeric::baseConvert($dec, 10, 16);
+	$out .= ' ' . GWF_Numeric::baseConvert($dec, 10, 16);
 }
 
 Dog::reply(substr($out, 1));

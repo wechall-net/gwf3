@@ -11,7 +11,7 @@ final class GWF_News extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'news'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'news'; }
 	public function getOptionsName() { return 'news_options'; }
 	public function getColumnDefines()
 	{
@@ -32,7 +32,7 @@ final class GWF_News extends GDO
 	public function getDate() { return $this->getVar('news_date'); }
 	public function getCategoryID() { return $this->getVar('news_catid'); }
 	public function getUser() { return $this->getVar('news_userid'); }
-	public function getCommentsKey() { return '_NEWS_ID_'.$this->getVar('news_id'); }
+	public function getCommentsKey() { return '_NEWS_ID_' . $this->getVar('news_id'); }
 
 	public function isHidden() { return $this->isOptionEnabled(self::HIDDEN); }
 	public function isToBeMailed() { return $this->isOptionEnabled(self::MAIL_ME); }
@@ -293,23 +293,23 @@ final class GWF_News extends GDO
 
 	public function getTranslations()
 	{
-		return GDO::table('GWF_NewsTranslation')->selectArrayMap('newst_langid,newst_title,newst_message,news.*,user.*', 'newst_newsid='.$this->getID(), 'newst_langid ASC', array('news','user'));
+		return GDO::table('GWF_NewsTranslation')->selectArrayMap('newst_langid,newst_title,newst_message,news.*,user.*', 'newst_newsid=' . $this->getID(), 'newst_langid ASC', array('news','user'));
 	}
 
 	public function getTranslateSelect()
 	{
-		$back = '<form method="post" action="'.GWF_WEB_ROOT.'news/edit'.'">';
-		$back .= '<div>'.PHP_EOL;
+		$back = '<form method="post" action="' . GWF_WEB_ROOT . 'news/edit' . '">';
+		$back .= '<div>' . PHP_EOL;
 		$back .= GWF_Form::hidden('newsid', $this->getID());
-		$back .= '<select name="translate">'.PHP_EOL;
+		$back .= '<select name="translate">' . PHP_EOL;
 		$langs = GWF_Language::getSupportedLanguages();
 		foreach ($langs as $lang)
 		{
-			$back .= sprintf('<option value="%s">%s</option>', $lang->getID(), $lang->display('lang_nativename')).PHP_EOL;
+			$back .= sprintf('<option value="%s">%s</option>', $lang->getID(), $lang->display('lang_nativename')) . PHP_EOL;
 		}
-		$back .= '</select>'.PHP_EOL;
-		$back .= '<input type="submit" name="quicktranslate" value="Translate" />'.PHP_EOL;
-		$back .= '</div>'.PHP_EOL;
+		$back .= '</select>' . PHP_EOL;
+		$back .= '<input type="submit" name="quicktranslate" value="Translate" />' . PHP_EOL;
+		$back .= '</div>' . PHP_EOL;
 		$back .= '</form>';
 		return $back;
 	}
@@ -439,7 +439,7 @@ final class GWF_News extends GDO
 		$catid = $this->getVar('news_catid');
 		$cat = Common::urlencodeSEO($this->getCategoryTitle($langid));
 		$title = Common::urlencodeSEO($this->getTitleL($langid));
-		return GWF_WEB_ROOT.sprintf('news/%s/%s/%s/%s/%s#newsid_%s', $lang->getVar('lang_iso'), $catid, $cat, $newsid, $title, $newsid);
+		return GWF_WEB_ROOT . sprintf('news/%s/%s/%s/%s/%s#newsid_%s', $lang->getVar('lang_iso'), $catid, $cat, $newsid, $title, $newsid);
 	}
 
 	public function hrefThread($thread_id)
@@ -453,17 +453,17 @@ final class GWF_News extends GDO
 
 	public function hrefEdit(GWF_Language $lang)
 	{
-		return GWF_WEB_ROOT.'news/edit/'.$this->getVar('news_id').'-'.$this->getTitle().'/langid-'.$lang->getVar('lang_id');
+		return GWF_WEB_ROOT . 'news/edit/' . $this->getVar('news_id') . '-' . $this->getTitle() . '/langid-' . $lang->getVar('lang_id');
 	}
 
 	public function hrefEnable()
 	{
-		return GWF_WEB_ROOT.'index.php?mo=News&me=Toggle&hidden=0&newsid='.$this->getID();
+		return GWF_WEB_ROOT . 'index.php?mo=News&me=Toggle&hidden=0&newsid=' . $this->getID();
 	}
 
 	public function hrefDisable()
 	{
-		return GWF_WEB_ROOT.'index.php?mo=News&me=Toggle&hidden=1&newsid='.$this->getID();
+		return GWF_WEB_ROOT . 'index.php?mo=News&me=Toggle&hidden=1&newsid=' . $this->getID();
 	}
 }
 ?>

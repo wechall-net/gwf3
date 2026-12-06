@@ -2,14 +2,14 @@
 $lang = array(
 	'title' => 'Warchall - Chapter I (Warchall begins)',
 	'info' =>
-		'You are now becoming a linux superhacker.<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'Create an SSH account with the form below.<br/>'.PHP_EOL.
-		'Then enter the 6 solutions to level 0-5 separated by comma.<br/>'.PHP_EOL.
-		'Example: bitwarrior,Solution1,Solution2,Solution3,Solution4,Solution5<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'Proudly presented by the The Warchall(tm) Staff<br/>'.PHP_EOL.
-		'<b>Thanks and shouts to xd-- for idea, motivation and inspiration!</b><br/>'.PHP_EOL.
+		'You are now becoming a linux superhacker.<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'Create an SSH account with the form below.<br/>' . PHP_EOL .
+		'Then enter the 6 solutions to level 0-5 separated by comma.<br/>' . PHP_EOL .
+		'Example: bitwarrior,Solution1,Solution2,Solution3,Solution4,Solution5<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'Proudly presented by the The Warchall(tm) Staff<br/>' . PHP_EOL .
+		'<b>Thanks and shouts to xd-- for idea, motivation and inspiration!</b><br/>' . PHP_EOL .
 		'',
 
 	'err_login' => 'You need to be logged in to create an SSH account for this challenge.',

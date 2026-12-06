@@ -30,7 +30,7 @@ final class Payment_Staff extends GWF_Method
 		$op2 = $o ? 'AND' : 'OR';
 		$conditions = "(order_status$op'$paid' $op2 order_status$op'$exec')";
 		$bit = $o ? 'o' : 't';
-		$sortURL = $this->getMethodHref('&'.$bit.'=1&by=%BY%&dir=%DIR%');
+		$sortURL = $this->getMethodHref('&' . $bit . '=1&by=%BY%&dir=%DIR%');
 		return GWF_TableGDO::display($this->module, $orders, GWF_Session::getUser(), $sortURL, $conditions, 25, true, array('order_uid'));
 	}
 
@@ -64,7 +64,7 @@ final class Payment_Staff extends GWF_Method
 
 		$o = Common::getGet('o') !== false;
 		$bit = $o ? 'o' : 't';
-		$sortURL = $this->getMethodHref('&'.$bit.'=1&by=%BY%&dir=%DIR%');
+		$sortURL = $this->getMethodHref('&' . $bit . '=1&by=%BY%&dir=%DIR%');
 
 		$fields = $orders->getSearchableFields($user);
 

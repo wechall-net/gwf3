@@ -7,7 +7,7 @@ final class Contact_Form extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^contact/?$ index.php?mo=Contact&me=Form'.PHP_EOL;
+		return 'RewriteRule ^contact/?$ index.php?mo=Contact&me=Form' . PHP_EOL;
 	}
 
 	public function execute()
@@ -67,8 +67,8 @@ final class Contact_Form extends GWF_Method
 	{
 		$admin = GWF_Group::getByName('admin')->getID();
 		$staff = GWF_Group::getByName('staff')->getID();
-		$u = GWF_TABLE_PREFIX.'user';
-		$ug = GWF_TABLE_PREFIX.'usergroup';
+		$u = GWF_TABLE_PREFIX . 'user';
+		$ug = GWF_TABLE_PREFIX . 'usergroup';
 		$db = gdo_db();
 		$query = "SELECT DISTINCT user_name FROM {$ug} AS ug INNER JOIN {$u} AS u ON u.user_id=ug_userid WHERE ug_groupid={$admin} OR ug_groupid={$staff}";
 		if (false === ($result = $db->queryRead($query))) {
@@ -78,7 +78,7 @@ final class Contact_Form extends GWF_Method
 		while (false !== ($row = $db->fetchRow($result)))
 		{
 			$name = $row[0];
-			$back .= sprintf(', <a href="%s">%s</a>', GWF_WEB_ROOT.'profile/'.urlencode($name), GWF_HTML::display($name));
+			$back .= sprintf(', <a href="%s">%s</a>', GWF_WEB_ROOT . 'profile/' . urlencode($name), GWF_HTML::display($name));
 		}
 		$db->free($result);
 		return substr($back, 2);
@@ -88,7 +88,7 @@ final class Contact_Form extends GWF_Method
 	{
 		$form = $this->getForm();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateForm();
+			return $error . $this->templateForm();
 		}
 
 		return $this->onSendB($form->getVar('email'), $form->getVar('message'));

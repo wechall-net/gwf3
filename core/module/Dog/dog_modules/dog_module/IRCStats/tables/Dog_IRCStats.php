@@ -2,7 +2,7 @@
 final class Dog_IRCStats extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_ircstats'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_ircstats'; }
 	public function getColumnDefines()
 	{
 		return array(

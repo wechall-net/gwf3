@@ -5,7 +5,7 @@ final class GDO_DB_mysqli_STRUCT
 	{
 		$db = GDO::getCurrentDB();
 		$col_def = self::getColumnDefines($tablename, $defines);
-		$query = "CREATE TABLE IF NOT EXISTS `$tablename` ($col_def) ENGINE=".GWF_DB_ENGINE;
+		$query = "CREATE TABLE IF NOT EXISTS `$tablename` ($col_def) ENGINE=" . GWF_DB_ENGINE;
 		return $db->queryWrite($query);
 	}
 
@@ -61,12 +61,12 @@ final class GDO_DB_mysqli_STRUCT
 		# PK
 		if ($have_auto && count($pks) !== 1)
 		{
-			die(sprintf(__FILE__.' : table `%s` has an auto_increment column but more primary keys!', $tablename).PHP_EOL);
+			die(sprintf(__FILE__ . ' : table `%s` has an auto_increment column but more primary keys!', $tablename) . PHP_EOL);
 		}
 
 		if (count($pks) > 0)
 		{
-			$back[] = 'PRIMARY KEY('.implode(',',$pks).')';
+			$back[] = 'PRIMARY KEY(' . implode(',',$pks) . ')';
 		}
 
 		return implode(', ', $back);
@@ -98,19 +98,19 @@ final class GDO_DB_mysqli_STRUCT
 		{
 			if (!isset($define[2]) || !is_array($define[2]) || count($define[2]) !== 2)
 			{
-				die(sprintf(__FILE__.' : Table `%s` has an invalid 3rd parameter for decimal column `%s`. Try array(digits,digits).', $tablename, $columname));
+				die(sprintf(__FILE__ . ' : Table `%s` has an invalid 3rd parameter for decimal column `%s`. Try array(digits,digits).', $tablename, $columname));
 			}
 			$def = self::getDecimalDefine($define[2]);
 		} elseif (($type & GDO::CHAR) || ($type & GDO::VARCHAR))
 		{
 			if (!isset($define[2]) || $define[2] < 1)
 			{
-				die(sprintf(__FILE__.' : Table `%s` is missing 3rd parameter in column `%s`', $tablename, $columname).PHP_EOL);
+				die(sprintf(__FILE__ . ' : Table `%s` is missing 3rd parameter in column `%s`', $tablename, $columname) . PHP_EOL);
 			}
 
 			if (false === ($charset = self::getCharsetDefine($type)))
 			{
-				die(sprintf(__FILE__.' : Table `%s` has no charset for column `%s`', $tablename, $columname).PHP_EOL);
+				die(sprintf(__FILE__ . ' : Table `%s` has no charset for column `%s`', $tablename, $columname) . PHP_EOL);
 			}
 
 			if ($type & GDO::CHAR)
@@ -124,14 +124,14 @@ final class GDO_DB_mysqli_STRUCT
 		{
 			if ((false === ($charset = self::getCharsetDefine($type))))
 			{
-				die(sprintf(__FILE__.' : Table `%s` has no charset for column `%s`', $tablename, $columname).PHP_EOL);
+				die(sprintf(__FILE__ . ' : Table `%s` has no charset for column `%s`', $tablename, $columname) . PHP_EOL);
 			}
 			$def = self::getTextDefine($type);
 		} elseif ($type&GDO::ENUM)
 		{
 			if (!isset($define[2]) || !is_array($define[2]) || count($define[2])===0)
 			{
-				die(sprintf(__FILE__.' : Table `%s` has no valid enums in column `%s`', $tablename, $columname).PHP_EOL);
+				die(sprintf(__FILE__ . ' : Table `%s` has no valid enums in column `%s`', $tablename, $columname) . PHP_EOL);
 			}
 			$def = self::getEnumDefine($type, $define[2]);
 		} elseif ($type&GDO::BLOB)
@@ -145,7 +145,7 @@ final class GDO_DB_mysqli_STRUCT
 			return false;
 		} else
 		{
-			die(sprintf(__FILE__.' : Table `%s` column `%s` has an unknown type: %08x', $tablename, $columname, $type).PHP_EOL);
+			die(sprintf(__FILE__ . ' : Table `%s` column `%s` has an unknown type: %08x', $tablename, $columname, $type) . PHP_EOL);
 		}
 
 		return " $def$unsigned$charset$default$autoinc$unique";
@@ -153,7 +153,7 @@ final class GDO_DB_mysqli_STRUCT
 
 	private static function getEnumDefine($type, array $enums)
 	{
-		$e = "'".implode("','", $enums)."'";
+		$e = "'" . implode("','", $enums) . "'";
 		return "ENUM($e)";
 	}
 
@@ -186,7 +186,7 @@ final class GDO_DB_mysqli_STRUCT
 
 	private static function getTextBlobSizedDefine($type, $t)
 	{
-		if ($type & GDO::TINY) { return 'TINY'.$t; } elseif ($type & GDO::MEDIUM) { return 'MEDIUM'.$t; } elseif ($type & GDO::BIG) { return 'LONG'.$t; } else { return $t; }
+		if ($type & GDO::TINY) { return 'TINY' . $t; } elseif ($type & GDO::MEDIUM) { return 'MEDIUM' . $t; } elseif ($type & GDO::BIG) { return 'LONG' . $t; } else { return $t; }
 	}
 
 	private static function getDefaultDefine($default)
@@ -204,7 +204,7 @@ final class GDO_DB_mysqli_STRUCT
 			if ($type & GDO::CASE_I) { return ' CHARACTER SET ascii COLLATE ascii_general_ci'; } elseif ($type & GDO::CASE_S) { return ' CHARACTER SET ascii COLLATE ascii_bin'; } else { return false; }
 		} elseif ($type & GDO::UTF8)
 		{
-			if ($type & GDO::CASE_I) { return ' CHARACTER SET '.GWF_DB_CHARSET.' COLLATE '.GWF_DB_CHARSET.'_general_ci'; } elseif ($type & GDO::CASE_S) { return ' CHARACTER SET '.GWF_DB_CHARSET.' COLLATE '.GWF_DB_CHARSET.'_bin'; } else { return false; }
+			if ($type & GDO::CASE_I) { return ' CHARACTER SET ' . GWF_DB_CHARSET . ' COLLATE ' . GWF_DB_CHARSET . '_general_ci'; } elseif ($type & GDO::CASE_S) { return ' CHARACTER SET ' . GWF_DB_CHARSET . ' COLLATE ' . GWF_DB_CHARSET . '_bin'; } else { return false; }
 		} else
 		{
 			return false;

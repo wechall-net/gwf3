@@ -9,8 +9,8 @@ final class Register_Activate extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^activate/([a-zA-Z0-9]+)$ index.php?mo=Register&me=Activate&token=$1&mail=yes'.PHP_EOL.
-			'RewriteRule ^quick_activate/([a-zA-Z0-9]+)$ index.php?mo=Register&me=Activate&token=$1'.PHP_EOL;
+			'RewriteRule ^activate/([a-zA-Z0-9]+)$ index.php?mo=Register&me=Activate&token=$1&mail=yes' . PHP_EOL .
+			'RewriteRule ^quick_activate/([a-zA-Z0-9]+)$ index.php?mo=Register&me=Activate&token=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -86,7 +86,7 @@ final class Register_Activate extends GWF_Method
 			{
 				return GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 			}
-			GWF_Website::redirect(GWF_WEB_ROOT.'welcome');
+			GWF_Website::redirect(GWF_WEB_ROOT . 'welcome');
 		} else
 		{
 			return $module->message('msg_activated');

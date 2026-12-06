@@ -6,7 +6,7 @@ if (!GWF_User::isAdminS()) {
 	return;
 }
 $title = "Paranoid";
-$solution = require_once __DIR__.'/solution.php';
+$solution = require_once __DIR__ . '/solution.php';
 $score = 4;
 $url = "challenge/paranoid/index.php";
 $creators = "Gizmore";

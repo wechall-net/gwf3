@@ -67,50 +67,50 @@ $lang = array(
 # --- EMAIL --- #
 # DEĞİŞİM POSTA A
 #BURAYA ALINMIŞTIR
-'chmaila_subj' => GWF_SITENAME. ': Değiştirin EMail',
+'chmaila_subj' => GWF_SITENAME . ': Değiştirin EMail',
 'chmaila_body' =>
-	'Sevgili %s'. PHP_EOL.
-	PHP_EOL.
-	'Sen '.GWF_SITENAME.' e-postanıza değiştirmek istedi.'.PHP_EOL.
-	'Bunu yapmak için, ziyaret etmek için aşağıdaki adresi.'. PHP_EOL.
-	'Eğer, e-posta değişikliği talep etmedim, bu mail görmezden gelebilirsiniz ya da bu konuda bize uyarı.'.PHP_EOL.
-	PHP_EOL.
-	'%s'. PHP_EOL.
-	PHP_EOL.
-	'Saygılarımızla'.PHP_EOL.
-	''. GWF_SITENAME. ' personel',
+	'Sevgili %s' . PHP_EOL .
+	PHP_EOL .
+	'Sen ' . GWF_SITENAME . ' e-postanıza değiştirmek istedi.' . PHP_EOL .
+	'Bunu yapmak için, ziyaret etmek için aşağıdaki adresi.' . PHP_EOL .
+	'Eğer, e-posta değişikliği talep etmedim, bu mail görmezden gelebilirsiniz ya da bu konuda bize uyarı.' . PHP_EOL .
+	PHP_EOL .
+	'%s' . PHP_EOL .
+	PHP_EOL .
+	'Saygılarımızla' . PHP_EOL .
+	'' . GWF_SITENAME . ' personel',
 
 # DEĞİŞİM MAIL B
-'chmailb_subj' => GWF_SITENAME. ': Onaylayın EMail',
+'chmailb_subj' => GWF_SITENAME . ': Onaylayın EMail',
 'chmailb_body' =>
-	'Sevgili %s'. PHP_EOL.
-	PHP_EOL.
-	'Eğer aşağıdaki adresi ziyaret ederek onaylamak zorunda ana ulaşım adresi:'. PHP_EOL.
-	'Bu e-posta adresini kullanın.'.
-	'%s'. PHP_EOL.
-	PHP_EOL.
-	'Saygılarımızla'.PHP_EOL.
-	GWF_SITENAME.' personel',
+	'Sevgili %s' . PHP_EOL .
+	PHP_EOL .
+	'Eğer aşağıdaki adresi ziyaret ederek onaylamak zorunda ana ulaşım adresi:' . PHP_EOL .
+	'Bu e-posta adresini kullanın.' .
+	'%s' . PHP_EOL .
+	PHP_EOL .
+	'Saygılarımızla' . PHP_EOL .
+	GWF_SITENAME . ' personel',
 
 # DEĞİŞİM DEMO
-'chdemo_subj' => GWF_SITENAME. ': Değişim Demografik Ayarlar',
+'chdemo_subj' => GWF_SITENAME . ': Değişim Demografik Ayarlar',
 'chdemo_body' =>
-	'Sevgili %s'. PHP_EOL.
-	PHP_EOL.
-	'You kurulum talep ettiniz veya demografik ayarlarını değiştirmek.'. PHP_EOL.
-	'You %s sadece bir kez içinde, bu nedenle bilgilerin doğru önce devam olduğundan emin olun bunu yapabilirsiniz.'.PHP_EOL.
-	PHP_EOL.
-	'Cinsiyet: %s'.PHP_EOL.
-	'Ülke: %s'.PHP_EOL.
-	'Birincil Dil: %s'. PHP_EOL.
-	'Ortaöğretim Dil: %s'. PHP_EOL.
-	'Doğum Günü: %s'. PHP_EOL.
-	PHP_EOL.
-	'Bu ayarları tutmak için, aşağıdaki bağlantıyı:'. PHP_EOL. ### ??? kullanmak istiyorsanız lütfen. ???
-	'%s'.
-	PHP_EOL.
-	'Saygılarımızla'. PHP_EOL.
-	GWF_SITENAME. ' personel ',
+	'Sevgili %s' . PHP_EOL .
+	PHP_EOL .
+	'You kurulum talep ettiniz veya demografik ayarlarını değiştirmek.' . PHP_EOL .
+	'You %s sadece bir kez içinde, bu nedenle bilgilerin doğru önce devam olduğundan emin olun bunu yapabilirsiniz.' . PHP_EOL .
+	PHP_EOL .
+	'Cinsiyet: %s' . PHP_EOL .
+	'Ülke: %s' . PHP_EOL .
+	'Birincil Dil: %s' . PHP_EOL .
+	'Ortaöğretim Dil: %s' . PHP_EOL .
+	'Doğum Günü: %s' . PHP_EOL .
+	PHP_EOL .
+	'Bu ayarları tutmak için, aşağıdaki bağlantıyı:' . PHP_EOL . ### ??? kullanmak istiyorsanız lütfen. ???
+	'%s' .
+	PHP_EOL .
+	'Saygılarımızla' . PHP_EOL .
+	GWF_SITENAME . ' personel ',
 
 # Yeni Bayraklar
 'th_allow_email' => 'İzin kişi EMail size',
@@ -127,24 +127,24 @@ $lang = array(
 
 # V2.02 Hesap Silme
 'pt_accrm' => 'Sil Hesap',
-'mt_accrm' => 'Sil hesabınızda üzerine'. GWF_SITENAME,
+'mt_accrm' => 'Sil hesabınızda üzerine' . GWF_SITENAME,
 'pi_accrm' =>
-	'Size üzerine '.GWF_SITENAME.' hesabınızı silmek ister gibi görünüyor.<br/>'.
-	'Biz, bu da silmiş olmayacaktır duymak üzücü olan, sadece özürlü. <br/>'.
-	'Bu kullanıcı adı, profiller, vs Tüm bağlantıları, kullanışsız olacak ya da konuk olarak değiştirildi. Bu geri döndürülemez.<br/>'.
+	'Size üzerine ' . GWF_SITENAME . ' hesabınızı silmek ister gibi görünüyor.<br/>' .
+	'Biz, bu da silmiş olmayacaktır duymak üzücü olan, sadece özürlü. <br/>' .
+	'Bu kullanıcı adı, profiller, vs Tüm bağlantıları, kullanışsız olacak ya da konuk olarak değiştirildi. Bu geri döndürülemez.<br/>' .
 	'Hesabınızı devre dışı devam etmeden önce, bize Silmek için sebep (ler).<br/>', # ??? Ile ilgili bir not
 'th_accrm_note' => 'Not',
 'btn_accrm' => 'Sil Hesap',
 'msg_accrm' => 'Hesabınız olarak silinir ve tüm başvuruları silinmiş var gerektiğini işaretlenmiş var. Sen oturum var.<br/>',
-'ms_accrm' => GWF_SITENAME. ': %s hesap silinmesi',
+'ms_accrm' => GWF_SITENAME . ': %s hesap silinmesi',
 'mb_accrm' =>
-	'Sevgili Çalışanlar'. PHP_EOL.
-	PHP_EOL.
-	'Kullanıcı %s sadece onun silmiş olabilir ve bu notu:'. PHP_EOL.PHP_EOL.
+	'Sevgili Çalışanlar' . PHP_EOL .
+	PHP_EOL .
+	'Kullanıcı %s sadece onun silmiş olabilir ve bu notu:' . PHP_EOL . PHP_EOL .
 	'%s',
 'mb_accrm_empty' =>
-	'Sevgili Çalışanlar'. PHP_EOL.
-	PHP_EOL.
+	'Sevgili Çalışanlar' . PHP_EOL .
+	PHP_EOL .
 	'Kullanıcı %s sadece onun silmiş olabilir.',
 
 	# v2.03 Email Options
@@ -170,22 +170,22 @@ $lang = array(
 	'err_gpg_fine' => 'You already have a GPG key. Please delete it first.',
 	'msg_gpg_del' => 'Your GPG key has been deleted successfully.',
 	'msg_setup_gpg' => 'Your GPG has been stored and is in use now.',
-	'mails_gpg' => GWF_SITENAME.': Setup GPG Encryption',
+	'mails_gpg' => GWF_SITENAME . ': Setup GPG Encryption',
 	'mailb_gpg' =>
-		'Dear %s,'.PHP_EOL.
-		PHP_EOL.
-		'You have decided to turn on gpg encryption for emails sent by this robot.'.PHP_EOL.
-		'To do so, follow the link below:'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' staff',
+		'Dear %s,' . PHP_EOL .
+		PHP_EOL .
+		'You have decided to turn on gpg encryption for emails sent by this robot.' . PHP_EOL .
+		'To do so, follow the link below:' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' staff',
 
 	# v2.04 Change Password
 	'th_change_pw' => '<a href="%s">Change your password</a>',
 
-	'err_gpg_raw' => GWF_SITENAME.' does only support ascii armor format for your public GPG key.',
+	'err_gpg_raw' => GWF_SITENAME . ' does only support ascii armor format for your public GPG key.',
 	# v2.05 (fixes)
 	'btn_delete' => 'Delete Account',
 	'err_email_invalid' => 'Your email looks invalid.',
@@ -194,27 +194,27 @@ $lang = array(
 
 	# v3.01 (record IPs)
 	'btn_record_enable' => 'IP Recording',
-	'mail_signature' => GWF_SITENAME.' Security Robot',
-	'mails_record_disabled' => GWF_SITENAME.': IP Recording',
+	'mail_signature' => GWF_SITENAME . ' Security Robot',
+	'mails_record_disabled' => GWF_SITENAME . ': IP Recording',
 	'mailv_record_disabled' => 'IP recording has been disabled for your account.',
-	'mails_record_alert' => GWF_SITENAME.': Security Alert',
+	'mails_record_alert' => GWF_SITENAME . ': Security Alert',
 	'mailv_record_alert' => 'There has been access to your account via an unknown UserAgent or an unknown/suspicious IP.',
 	'mailb_record_alert' =>
-		'Hello %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'UserAgent: %s'.PHP_EOL.
-		'IP address: %s'.PHP_EOL.
-		'Hostname: %s'.PHP_EOL.
-		PHP_EOL.
-		'You can ignore this Email safely or maybe you like to review all IPs:'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Kind Regards'.PHP_EOL.
-		'The %s'.PHP_EOL,
+		'Hello %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'UserAgent: %s' . PHP_EOL .
+		'IP address: %s' . PHP_EOL .
+		'Hostname: %s' . PHP_EOL .
+		PHP_EOL .
+		'You can ignore this Email safely or maybe you like to review all IPs:' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Kind Regards' . PHP_EOL .
+		'The %s' . PHP_EOL,
 	# 4 Checkboxes
 	'th_record_ips' => 'Monitor <a href="%s">IP access</a>',
 	'tt_record_ips' => 'Record access to your account by IP so you can review it. Entries cannot be deleted!',

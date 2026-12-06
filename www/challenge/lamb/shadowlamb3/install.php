@@ -2,7 +2,7 @@
 chdir("../../../");
 require_once("challenge/html_head.php");
 define('GWF_PAGE_TITLE', 'Shadowlamb - Chapter III');
-html_head("Install: ".GWF_PAGE_TITLE);
+html_head("Install: " . GWF_PAGE_TITLE);
 if (!GWF_User::isAdminS()) {
 	return htmlSendToLogin("Better be admin !");
 }

@@ -10,7 +10,7 @@ final class GWF_AuditLog extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'audit_log'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'audit_log'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -28,11 +28,11 @@ final class GWF_AuditLog extends GDO
 	public function getID() { return $this->getVar('al_id'); }
 	public function isRoot() { return ($this->getVar('al_eusername') === 'root') || ($this->getVar('al_username') === 'root'); }
 	public function isScript() { return $this->getVar('al_type') === 'script'; }
-	public function hrefReplay() { return GWF_WEB_ROOT.sprintf('warplay/%s_%s_%s_%s.html', $this->urlencode('al_eusername'), $this->urlencode('al_username'), $this->getID(), $this->urlencode('al_rand')); }
-	public function hrefView() { return GWF_WEB_ROOT.sprintf('warscript/%s_%s_%s_%s.html', $this->urlencode('al_eusername'), $this->urlencode('al_username'), $this->getID(), $this->urlencode('al_rand')); }
+	public function hrefReplay() { return GWF_WEB_ROOT . sprintf('warplay/%s_%s_%s_%s.html', $this->urlencode('al_eusername'), $this->urlencode('al_username'), $this->getID(), $this->urlencode('al_rand')); }
+	public function hrefView() { return GWF_WEB_ROOT . sprintf('warscript/%s_%s_%s_%s.html', $this->urlencode('al_eusername'), $this->urlencode('al_username'), $this->getID(), $this->urlencode('al_rand')); }
 	public function displayDate() { return GWF_Time::displayTimestamp($this->getVar('al_time_start')); }
 	public function getFileName() { return self::getFilenameS($this->getID()); }
-	public static function getFilenameS($id) { return GWF_WWW_PATH.'dbimg/sudosh/'.$id;}
+	public static function getFilenameS($id) { return GWF_WWW_PATH . 'dbimg/sudosh/' . $id;}
 	public function getFileData() { return file_get_contents($this->getFileName()); }
 	public function isCompleted() { return $this->getVar('al_time_end') !== NULL; }
 	// 	public function displayScriptMail() { return $this->getVar('al_data'); }

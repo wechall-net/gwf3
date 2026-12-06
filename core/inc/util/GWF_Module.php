@@ -14,7 +14,7 @@ class GWF_Module extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'module'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'module'; }
 	public function getOptionsName() { return 'module_options'; }
 	public function getColumnDefines()
 	{
@@ -29,7 +29,7 @@ class GWF_Module extends GDO
 	}
 
 	public function getID() { return $this->getVar('module_id'); }
-	public function getDir() { return GWF_CORE_PATH.'module/'.$this->getName(); }
+	public function getDir() { return GWF_CORE_PATH . 'module/' . $this->getName(); }
 	public function getName() { return $this->getVar('module_name'); }
 	public function getLang() { return $this->lang; }
 	public function getVersion() { return 1.00; }
@@ -48,12 +48,12 @@ class GWF_Module extends GDO
 	public function getModuleVarBool($var, $default='0') { return $this->getModuleVar($var, $default) === '1'; }
 	public function getModuleVarString($var, $default='') { return $this->getModuleVar($var, $default); }
 	public function getClasses() { return array(); }
-	public function getMethodURL($method, $app='') { return GWF_WEB_ROOT.'index.php?mo='.$this->getName().'&me='.$method.$app; } # FIXME: RESTful URIs
+	public function getMethodURL($method, $app='') { return GWF_WEB_ROOT . 'index.php?mo=' . $this->getName() . '&me=' . $method . $app; } # FIXME: RESTful URIs
 	public function getAdminSectionURL() { return '#'; }
 	public function hasAdminSection() { return $this->getAdminSectionURL() !== '#'; }
 	public function isEnabled() { return $this->isOptionEnabled(self::ENABLED); }
 	public function isInstalled() { return $this->getVersionDB() > 0; }
-	public function getModuleFilePath($file) { return GWF_CORE_PATH.'module/'.$this->getName().'/'.$file; }
+	public function getModuleFilePath($file) { return GWF_CORE_PATH . 'module/' . $this->getName() . '/' . $file; }
 	public function isMethodSelected($method) { return ($_GET['mo'] === $this->getName()) && ($_GET['me'] === $method); }
 
 	/**
@@ -106,7 +106,7 @@ class GWF_Module extends GDO
 			$mod = $this->getName();
 			# Check for branch first
 			$path2 = Common::substrFrom($path, 'lang/', $path); # remove lang/ from beginning.
-			$branchfile = GWF_WWW_PATH.'lang/module/'.$mod.'/'.$path2; # Branchfile
+			$branchfile = GWF_WWW_PATH . 'lang/module/' . $mod . '/' . $path2; # Branchfile
 			if(Common::isDir(dirname($branchfile)))
 			{
 				$path3 = $branchfile;
@@ -128,12 +128,12 @@ class GWF_Module extends GDO
 	public function langAdmin($key, $args=NULL) { return $this->lang->langAdmin($key, $args); }
 	public function langUser(GWF_User $user, $key, $args=NULL) { return $this->lang->langUser($user, $key, $args); }
 	public function langISO($iso, $key, $args=NULL) { return $this->lang->langISO($iso, $key, $args); }
-	public function includeAjaxLang($iso=NULL) { GWF_Website::addJavascriptInline('var LANG_'.$this->getName().' = '.json_encode($this->getLang()->getTrans($iso)).';'); }
+	public function includeAjaxLang($iso=NULL) { GWF_Website::addJavascriptInline('var LANG_' . $this->getName() . ' = ' . json_encode($this->getLang()->getTrans($iso)) . ';'); }
 	public function ajaxErr($err, $args=NULL) { $this->ajaxError($this->lang($err, $args)); }
 	public function ajaxError($error)
 	{
-		header($_SERVER['SERVER_PROTOCOL'].' 401 Dumb Request');
-		die('{error:"'.str_replace('"', '\\"', $error).'"}');
+		header($_SERVER['SERVER_PROTOCOL'] . ' 401 Dumb Request');
+		die('{error:"' . str_replace('"', '\\"', $error) . '"}');
 	}
 
 	################
@@ -149,7 +149,7 @@ class GWF_Module extends GDO
 	public function templatePHP($file, $tVars=array())
 	{
 		$name = $this->getName();
-		return $this->coreTemplatePHP(GWF_WWW_PATH."tpl/%DESIGN%/module/{$name}/{$file}", $tVars);
+		return $this->coreTemplatePHP(GWF_WWW_PATH . "tpl/%DESIGN%/module/{$name}/{$file}", $tVars);
 	}
 
 	public function coreTemplatePHP($file, $tVars=array()) {
@@ -180,8 +180,8 @@ class GWF_Module extends GDO
 	{
 		if (false === isset(self::$MODULES[$modulename]))
 		{
-			$enabled = $check_enabled ? ' AND module_options&'.self::ENABLED : '';
-			if (false === ($data = self::table(__CLASS__)->selectFirst('*', 'module_name=\''.self::escape($modulename).'\''.$enabled)))
+			$enabled = $check_enabled ? ' AND module_options&' . self::ENABLED : '';
+			if (false === ($data = self::table(__CLASS__)->selectFirst('*', 'module_name=\'' . self::escape($modulename) . '\'' . $enabled)))
 			{
 				return false;
 			}
@@ -235,8 +235,8 @@ class GWF_Module extends GDO
 			if (false === ($module = self::initModuleB($modulename, $data)))
 			{
 				# TODO...
-				$msg[] = 'Could not autoload module '.$modulename;
-				GWF_Log::logError('Could not autoload module '.$modulename);
+				$msg[] = 'Could not autoload module ' . $modulename;
+				GWF_Log::logError('Could not autoload module ' . $modulename);
 			}
 		}
 		return true;
@@ -255,10 +255,10 @@ class GWF_Module extends GDO
 		$pre = GWF_CORE_PATH;
 		$path = "module/{$modulename}/{$classname}.php";
 		# for using modules which aren't in include_path
-		if (false === Common::isFile($pre.$path))
+		if (false === Common::isFile($pre . $path))
 		{
 			# required if GWF is in include_path
-			if (false === Common::isFile(GWF_WWW_PATH.$path))
+			if (false === Common::isFile(GWF_WWW_PATH . $path))
 			{
 				return false;
 			} else
@@ -266,7 +266,7 @@ class GWF_Module extends GDO
 				$pre = GWF_WWW_PATH;
 			}
 		}
-		require_once $pre.$path;
+		require_once $pre . $path;
 		self::$MODULES[$modulename] = $m = new $classname($data);
 		if (false === $m->loadVars())
 		{
@@ -370,7 +370,7 @@ class GWF_Module extends GDO
 	 */
 	public function includeClass($class)
 	{
-		require_once GWF_CORE_PATH.'module/'.$this->getName().'/'.$class.'.php';
+		require_once GWF_CORE_PATH . 'module/' . $this->getName() . '/' . $class . '.php';
 	}
 
 	/**
@@ -381,19 +381,19 @@ class GWF_Module extends GDO
 	{
 		$name = $this->getName();
 		$methodname = str_replace('/', '', str_replace("\0", '', $methodname)); # LFI
-		$path = GWF_CORE_PATH."module/$name/method/$methodname.php";
+		$path = GWF_CORE_PATH . "module/$name/method/$methodname.php";
 		if (false === Common::isFile($path))
 		{
-			if (false === Common::isFile(GWF_PATH.$path))
+			if (false === Common::isFile(GWF_PATH . $path))
 			{
 				return false;
 			} else
 			{
-				$path = GWF_PATH.$path;
+				$path = GWF_PATH . $path;
 			}
 		}
 		require_once $path;
-		$classname = $name.'_'.$methodname;
+		$classname = $name . '_' . $methodname;
 		if (!class_exists($classname))
 		{
 			return false;

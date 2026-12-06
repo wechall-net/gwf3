@@ -4,7 +4,7 @@ function Upgrade_WeChall_1_02(Module_WeChall $module)
 	var_dump('TRIGGERED Upgrade_WeChall_1_02 (csolve_time_taken, csolve_tries)');
 
 	$db = gdo_db();
-	$solved = GWF_TABLE_PREFIX.'wc_chall_solved';
+	$solved = GWF_TABLE_PREFIX . 'wc_chall_solved';
 	$query = "ALTER TABLE $solved ADD COLUMN csolve_time_taken INT(11) UNSIGNED NOT NULL DEFAULT 0";
 	if (false === ($db->queryWrite($query))) {
 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));

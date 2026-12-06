@@ -14,7 +14,7 @@ final class Shadowcmd_gms extends Shadowcmd
 			return false;
 		} elseif (false !== ($npc = Shadowrun4::getPlayerByPID($args[0]))) {
 		} else {
-			$bot->reply('The player '.$args[0].' is not in memory.');
+			$bot->reply('The player ' . $args[0] . ' is not in memory.');
 			return false;
 		}
 

@@ -2,7 +2,7 @@
 chdir("../../");
 define('GWF_PAGE_TITLE', 'Count, don\'t wonder');
 require_once("challenge/html_head.php");
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 if (false === ($chall = WC_Challenge::getByTitle("Count, don't wonder"))) {
 	$chall = WC_Challenge::dummyChallenge("Count, don't wonder");
 }

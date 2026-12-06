@@ -2,8 +2,8 @@
 $lang = array(
 	# Page Titles
 	'pt_list' => 'Sezione Download',
-	'mt_list' => 'Sezione Download, Downloads, Downloads esclusivi, '.GWF_SITENAME,
-	'md_list' => 'Downloads esclusivi su '.GWF_SITENAME.'.',
+	'mt_list' => 'Sezione Download, Downloads, Downloads esclusivi, ' . GWF_SITENAME,
+	'md_list' => 'Downloads esclusivi su ' . GWF_SITENAME . '.',
 
 	# Page Info
 	'pi_add' => 'Per avere un\'esperienza migliore carica prima il tuo file, che verrà salvato nella sessione. Dopodichè, modifca le opzioni.<br/>I file caricati non devono occupare più di %s.',
@@ -70,7 +70,7 @@ $lang = array(
 	# Order
 	'order_title' => 'Token per il download di %s (Token: %s)',
 	'order_descr' => 'Comprato il token per il download di %s. Valido per %s. Token: %s',
-	'msg_purchased' => 'Il pagamento è stato ricevuto e il token per il download è stato inserito.<br/>Il suo token è \'%s\' ed è valido per %s.<br/><b>Si ricordi di salvare il token ricevuto se non ha un account su '.GWF_SITENAME.'!</b><br/>Altrimenti, segue semplicemente questo <a href="%s">link</a>.',
+	'msg_purchased' => 'Il pagamento è stato ricevuto e il token per il download è stato inserito.<br/>Il suo token è \'%s\' ed è valido per %s.<br/><b>Si ricordi di salvare il token ricevuto se non ha un account su ' . GWF_SITENAME . '!</b><br/>Altrimenti, segue semplicemente questo <a href="%s">link</a>.',
 
 	# v2.01 (+col)
 	'th_purchases' => 'Acquisti',
@@ -85,7 +85,7 @@ $lang = array(
 	'tt_dl_guest_down' => 'Gli utenti non registrati potranno scaricare questo file?',
 	'ft_reup' => 'Ricarica il file',
 	'order_descr2' => 'Acquistato il token per il download di %s. Token: %s.',
-	'msg_purchased2' => 'Il pagamento è stato ricevuto e il token per il download è stato inserito.<br/>Il suo token è \'%s\'.<br/><b>Si ricordi di salvare il token ricevuto se non ha un account su '.GWF_SITENAME.'!</b><br/>Altrimenti, segue semplicemente questo <a href="%s">link</a>.',
+	'msg_purchased2' => 'Il pagamento è stato ricevuto e il token per il download è stato inserito.<br/>Il suo token è \'%s\'.<br/><b>Si ricordi di salvare il token ricevuto se non ha un account su ' . GWF_SITENAME . '!</b><br/>Altrimenti, segue semplicemente questo <a href="%s">link</a>.',
 	'err_group' => 'E\' necessario essere nel gruppo %s per poter scaricare questo file.',
 	'err_level' => 'E\' necessario un livello utente di %s per poter scaricare questo file.',
 	'err_guest' => 'Gli utenti non registrati non sono autorizzati a scaricare questo file.',
@@ -102,29 +102,29 @@ $lang = array(
 	'msg_enabled' => 'Il download è stato attivato.',
 	'msg_uploaded_mod' => 'Il suo file è stato caricato con successo, ma deve essere controllato prima che possa essere autorizzato.',
 
-	'mod_mail_subj' => GWF_SITENAME.': Moderazione Upload',
+	'mod_mail_subj' => GWF_SITENAME . ': Moderazione Upload',
 	'mod_mail_body' =>
-		'Cari %s'.PHP_EOL.
-		PHP_EOL.
-		'Un nuovo file è stato caricato su '.GWF_SITENAME.', ed esso richiede il vostro controllo.'.PHP_EOL.
-		PHP_EOL.
-		'Da: %s'.PHP_EOL.
-		'File: %s (%s)'.PHP_EOL.
-		'Mime: %s'.PHP_EOL.
-		'Dimensione: %s'.PHP_EOL.
-		'Descrizione: %s'.PHP_EOL.
-		PHP_EOL.
-		'Potete scaricare il file qui:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Potete autorizzare il download del fil qui:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Potete cancellare il file qui:'.PHP_EOL.
-		'%10$s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Distinti saluti'.PHP_EOL.
-		'Gli script di '.GWF_SITENAME,
+		'Cari %s' . PHP_EOL .
+		PHP_EOL .
+		'Un nuovo file è stato caricato su ' . GWF_SITENAME . ', ed esso richiede il vostro controllo.' . PHP_EOL .
+		PHP_EOL .
+		'Da: %s' . PHP_EOL .
+		'File: %s (%s)' . PHP_EOL .
+		'Mime: %s' . PHP_EOL .
+		'Dimensione: %s' . PHP_EOL .
+		'Descrizione: %s' . PHP_EOL .
+		PHP_EOL .
+		'Potete scaricare il file qui:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Potete autorizzare il download del fil qui:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Potete cancellare il file qui:' . PHP_EOL .
+		'%10$s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Distinti saluti' . PHP_EOL .
+		'Gli script di ' . GWF_SITENAME,
 );
 ?>

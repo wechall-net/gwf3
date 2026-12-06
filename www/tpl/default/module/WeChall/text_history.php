@@ -11,7 +11,7 @@ echo GWF_Box::box($tLang->lang('pi_texthis', $args), $tLang->lang('pt_texthis', 
 
 echo $tVars['page_menu'];
 
-echo '<table>'.PHP_EOL;
+echo '<table>' . PHP_EOL;
 echo GWF_Table::displayHeaders2($headers, $tVars['sort_url']);
 
 //$sitecache = array();
@@ -31,13 +31,13 @@ foreach ($tVars['data'] as $row)
 //	}
 
 	echo GWF_Table::rowStart();
-	echo sprintf('<td>%s</td>', $row->getSite()->displayName()).PHP_EOL;
+	echo sprintf('<td>%s</td>', $row->getSite()->displayName()) . PHP_EOL;
 	echo sprintf('<td class="gwf_num">%s</td>', $row->displayPercent());
 	echo sprintf('<td class="gwf_date">%s</td>', ($priv === true ? $unknown : $row->displayDate()));
 	echo sprintf('<td>%s</td>', $row->displayComment());
 	echo GWF_Table::rowEnd();
 }
-echo '</table>'.PHP_EOL;
+echo '</table>' . PHP_EOL;
 
 echo $tVars['page_menu'];
 ?>

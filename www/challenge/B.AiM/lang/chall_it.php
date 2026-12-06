@@ -2,12 +2,12 @@
 $lang = array(
 	'title' => 'B.AiM ',
 	'info' =>
-		'%s e %s sono orgogliosi di presentare: la sfida realistica di cracking B.AiM.<br/>'.
-		'La tua missione è semplice: crackare una <a href="%s">vera applicazione</a>.<br/>'.
-		'Per far ciò, registrati al sito, scarica la demo e modificala per farla funzionare senza connessione internet e senza il file key.dat.<br/>'.
-		'<br/>'.
-		'Per favore, invia l\'exe modificato a %s e in copia carbone a %s. Titolo: BAiM cracked by %s<br/>'.
-		'<br/>'.
+		'%s e %s sono orgogliosi di presentare: la sfida realistica di cracking B.AiM.<br/>' .
+		'La tua missione è semplice: crackare una <a href="%s">vera applicazione</a>.<br/>' .
+		'Per far ciò, registrati al sito, scarica la demo e modificala per farla funzionare senza connessione internet e senza il file key.dat.<br/>' .
+		'<br/>' .
+		'Per favore, invia l\'exe modificato a %s e in copia carbone a %s. Titolo: BAiM cracked by %s<br/>' .
+		'<br/>' .
 		'Buona fortuna!',
 
 	'form_title' => 'Imposta utente come solutore',

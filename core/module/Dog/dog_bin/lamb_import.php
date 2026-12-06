@@ -1,7 +1,7 @@
 <?php
 class Lamb_Server{const BNC_MODE=1;}
 
-$lamb_conf = GWF_PATH.'core/module/Lamb/lamb_bin/Lamb_Config.php';
+$lamb_conf = GWF_PATH . 'core/module/Lamb/lamb_bin/Lamb_Config.php';
 require_once $lamb_conf;
 
 $db = gdo_db();
@@ -233,7 +233,7 @@ if (!$db->queryWrite('ALTER TABLE dog_dog_channels ADD COLUMN chan_triggers VARC
 
 # Fix Server hosts
 GDO::table('Dog_Server')->deleteWhere('serv_host=""');
-GDO::table('Dog_Server')->update('serv_options='.Dog_Server::DEFAULT_OPTIONS);
+GDO::table('Dog_Server')->update('serv_options=' . Dog_Server::DEFAULT_OPTIONS);
 $servers = GDO::table('Dog_Server');
 foreach ($servers->selectAll('*', '', '', NULL, -1, -1, GDO::ARRAY_O) as $server)
 {
@@ -285,7 +285,7 @@ foreach ($LAMB_CFG['servers'] as $srv)
 foreach ($servers->selectAll('*', '', '', NULL, -1, -1, GDO::ARRAY_O) as $server)
 {
 	$server instanceof Dog_Server;
-	if (false === $nicks->selectVar('1', 'nick_sid='.$server->getID()))
+	if (false === $nicks->selectVar('1', 'nick_sid=' . $server->getID()))
 	{
 		$nicks->insertAssoc(array(
 			'nick_sid' => $server->getID(),

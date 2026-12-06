@@ -5,7 +5,7 @@ final class GWF_NaviPage extends GDO
 	const ENABLED = 0x01;
 	const REMOVEABLE = 0x02;
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'navi_page'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'navi_page'; }
 	public function getOptionsName() { return 'page_options'; }
 	public function getColumnDefines()
 	{
@@ -52,8 +52,8 @@ final class GWF_NaviPage extends GDO
 	public function getMode() { return $this->getOptions() & GWF_Page::MODES; }
 	public function wantComments() { return $this->isOptionEnabled(GWF_Page::COMMENTS); }
 
-	public function hrefEdit() { return GWF_WEB_ROOT.'index.php?mo=PageBuilder&me=Edit&pageid='.$this->getID(); }
-	public function hrefShow() { return GWF_WEB_ROOT.$this->getVar('page_url'); }
+	public function hrefEdit() { return GWF_WEB_ROOT . 'index.php?mo=PageBuilder&me=Edit&pageid=' . $this->getID(); }
+	public function hrefShow() { return GWF_WEB_ROOT . $this->getVar('page_url'); }
 
 	public function displayLang()
 	{

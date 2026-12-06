@@ -1,13 +1,13 @@
 <?php
 $lang = array(
 	# Box
-	'box_title' => GWF_SITENAME.' Huutoloota',
+	'box_title' => GWF_SITENAME . ' Huutoloota',
 
 	# History
-	'pt_history' => GWF_SITENAME.' Huutoloodan historia (Sivu %s / %s)',
-	'pi_history' => ' '.GWF_SITENAME.' Huutoloota',
-	'mt_history' => GWF_SITENAME.', Huutoloota, Historia',
-	'md_history' => ''.GWF_SITENAME.' huutoloota on pienille viesteille mitkä eivät tarvitse foorumilla omaa aihetta.',
+	'pt_history' => GWF_SITENAME . ' Huutoloodan historia (Sivu %s / %s)',
+	'pi_history' => ' ' . GWF_SITENAME . ' Huutoloota',
+	'mt_history' => GWF_SITENAME . ', Huutoloota, Historia',
+	'md_history' => '' . GWF_SITENAME . ' huutoloota on pienille viesteille mitkä eivät tarvitse foorumilla omaa aihetta.',
 
 	# Virheet
 	'err_flood_time' => 'Odota %s ennen kuin huudat uudestaan.',
@@ -38,18 +38,18 @@ $lang = array(
 
 	# v1.01 (EMail moderation)
 	'cfg_sb_email_moderation' => 'EMail moderation',
-	'emod_subj' => GWF_SITENAME.': New shoutbox entry',
+	'emod_subj' => GWF_SITENAME . ': New shoutbox entry',
 	'emod_body' =>
-		'Dear staff,'.PHP_EOL.
-		''.PHP_EOL.
-		'There is a new entry in the shoutbox.'.PHP_EOL.
-		''.PHP_EOL.
-		'From: %s'.PHP_EOL.
-		'%s'.PHP_EOL.
-		''.PHP_EOL.
-		'You can delete it via %s'.PHP_EOL.
-		''.PHP_EOL.
-		'Regards'.PHP_EOL.
+		'Dear staff,' . PHP_EOL .
+		'' . PHP_EOL .
+		'There is a new entry in the shoutbox.' . PHP_EOL .
+		'' . PHP_EOL .
+		'From: %s' . PHP_EOL .
+		'%s' . PHP_EOL .
+		'' . PHP_EOL .
+		'You can delete it via %s' . PHP_EOL .
+		'' . PHP_EOL .
+		'Regards' . PHP_EOL .
 		'The GWF3 script',
 );
 ?>

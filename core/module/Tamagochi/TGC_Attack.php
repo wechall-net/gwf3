@@ -27,7 +27,7 @@ final class TGC_Attack
 		$ac = $a->getVar('p_active_color'); $dc = $d->getVar('p_active_color');
 		$ae = $a->getVar('p_active_element'); $de = $d->getVar('p_active_element');
 
-		$slaps = require(GWF_CORE_PATH.'module/Tamagochi/slapdata/slaps.php');
+		$slaps = require(GWF_CORE_PATH . 'module/Tamagochi/slapdata/slaps.php');
 
 		$adverb = $this->randomItem($slaps['adverbs']);
 		$verb = $this->randomItem($slaps['verbs']);

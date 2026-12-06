@@ -10,7 +10,7 @@ if (isset($_GET['show']))
 
 define('GWF_PAGE_TITLE', 'Time to Reset II');
 require_once('challenge/html_head.php'); # output start of website
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 
 # Get the challenge
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
@@ -38,7 +38,7 @@ if (isset($_POST['reset']))
 
 echo GWF_Website::getDefaultOutput();
 
-echo $form->templateY($chall->lang('ft_reset'), GWF_WEB_ROOT.'challenge/time_to_reset2/reset.php');
+echo $form->templateY($chall->lang('ft_reset'), GWF_WEB_ROOT . 'challenge/time_to_reset2/reset.php');
 
 # Print Challenge Footer
 echo $chall->copyrightFooter();

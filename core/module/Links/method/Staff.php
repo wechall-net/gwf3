@@ -45,7 +45,7 @@ final class Links_Staff extends GWF_Method
 		$this->user = GWF_Session::getUser();
 		$this->by = $links->getWhitelistedBy(Common::getGetString('by'), self::DEFAULT_BY);
 		$this->dir =  GDO::getWhitelistedDirS(Common::getGetString('dir'), self::DEFAULT_DIR);
-		$this->orderby = $this->by.' '.$this->dir;
+		$this->orderby = $this->by . ' ' . $this->dir;
 		$this->ipp = $this->module->cfgLinksPerPage();
 		$this->nItems = $links->countRows();
 		$this->nPages = GWF_PageMenu::getPagecount($this->ipp, $this->nItems);

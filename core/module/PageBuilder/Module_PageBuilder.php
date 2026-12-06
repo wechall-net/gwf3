@@ -28,7 +28,7 @@ final class Module_PageBuilder extends GWF_Module
 	public function setHomePage($pageid) { return $this->saveModuleVar('home_page', $pageid); }
 
 	public function writeHTA() { return GWF_ModuleLoader::reinstallHTAccess(); }
-	public function getContentPath() { return GWF_WWW_PATH.'dbimg/content'; }
+	public function getContentPath() { return GWF_WWW_PATH . 'dbimg/content'; }
 
 	#############
 	### Hooks ###

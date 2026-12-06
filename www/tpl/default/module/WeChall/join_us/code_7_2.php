@@ -39,7 +39,7 @@ foreach ($lines as $line)
 	list($threadid, $lastdate, $lock, $url, $username, $title) = explode('::', $line);
 
 	# Duplicate output?
-	if (($lastdate === $date) && (strpos($known, ','.$threadid.',') !== false)) {
+	if (($lastdate === $date) && (strpos($known, ',' . $threadid . ',') !== false)) {
 		continue;
 	}
 
@@ -53,7 +53,7 @@ foreach ($lines as $line)
 	}
 
 	# Mark this thread as known for this datestamp
-	$new_known .= $threadid.',';
+	$new_known .= $threadid . ',';
 
 	# Output message
 	if ($lock === ' locked') {

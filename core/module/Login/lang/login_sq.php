@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	'pt_login' => 'Lidhem me '.GWF_SITENAME,
+	'pt_login' => 'Lidhem me ' . GWF_SITENAME,
 	'title_login' => 'Lidhem',
 
 	'th_username' => 'Emri i përdoruesit',
@@ -15,12 +15,12 @@ $lang = array(
 	'err_blocked' => 'Ju lutem prisni %s përpara se të provoni përsëri.',
 
 	'welcome' =>
-		'Mirë se vini në'.GWF_SITENAME.', %s.<br/><br/>'.
-		'Ne shpresojmë që ju si faqen tonë dhe të argëtohen ndërsa në shfletim.<br/>'.
+		'Mirë se vini në' . GWF_SITENAME . ', %s.<br/><br/>' .
+		'Ne shpresojmë që ju si faqen tonë dhe të argëtohen ndërsa në shfletim.<br/>' .
 		'Nëse keni pyetje, ju lutem mos hezitoni të na kontaktoni.',
 
 	'welcome_back' =>
-		'Mirë se vini përsëri në'.GWF_SITENAME.', %s.<br/><br/>'.
+		'Mirë se vini përsëri në' . GWF_SITENAME . ', %s.<br/><br/>' .
 		'Aktiviteti i saj e fundit ishte më %s nga kjo IP Address: %s.',
 
 	'logout_info' => 'Ju tani janë jashtë.',
@@ -54,17 +54,17 @@ $lang = array(
 	'info_cleared' => 'Your login history was last cleared at %s from this IP: %s / %s',
 
 	# v2.02 (email alerts)
-	'alert_subj' => GWF_SITENAME.': Login failures',
+	'alert_subj' => GWF_SITENAME . ': Login failures',
 	'alert_body' =>
-		'Dear %s,'.PHP_EOL.
-		PHP_EOL.
-		'There was a failed login attempt from this IP: %s.'.PHP_EOL.
-		PHP_EOL.
-		'We just let you know.'.PHP_EOL.
-		PHP_EOL.
-		'Sincerely,'.
-		PHP_EOL.
-		'The '.GWF_SITENAME.' script',
+		'Dear %s,' . PHP_EOL .
+		PHP_EOL .
+		'There was a failed login attempt from this IP: %s.' . PHP_EOL .
+		PHP_EOL .
+		'We just let you know.' . PHP_EOL .
+		PHP_EOL .
+		'Sincerely,' .
+		PHP_EOL .
+		'The ' . GWF_SITENAME . ' script',
 
 	# monnino fixes
 	'cfg_send_alerts' => 'Send alerts',

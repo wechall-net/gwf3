@@ -72,7 +72,7 @@ final class Shadowcmd_sets extends Shadowcmd
 		{
 			$modstr .= sprintf($format, $key, $value);
 		}
-		$modstr = $i.trim($modstr, ',; ').$i2;
+		$modstr = $i . trim($modstr, ',; ') . $i2;
 
 		$itemstr = '';
 		$format = ', %s%s%s';

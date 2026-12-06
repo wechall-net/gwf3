@@ -21,7 +21,7 @@ final class Usergroups_Create extends GWF_Method
 //		}
 
 		if (false !== Common::getPost('create')) {
-			return $this->onCreate().$this->module->requestMethodB('ShowGroups');
+			return $this->onCreate() . $this->module->requestMethodB('ShowGroups');
 		}
 		return $this->templateCreate();
 	}
@@ -53,7 +53,7 @@ final class Usergroups_Create extends GWF_Method
 	{
 		$form = $this->formCreate();
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->templateCreate();
+			return $errors . $this->templateCreate();
 		}
 
 		$user = GWF_Session::getUser();
@@ -105,7 +105,7 @@ final class Usergroups_Create extends GWF_Method
 
 		$groupid = $group->getID();
 		$options = GWF_ForumBoard::ALLOW_THREADS;
-		if (false === ($board = GWF_ForumBoard::createBoard('Usergroup: '.$name, 'Board for the '.$name.' group', $pid, $options, $groupid))) {
+		if (false === ($board = GWF_ForumBoard::createBoard('Usergroup: ' . $name, 'Board for the ' . $name . ' group', $pid, $options, $groupid))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 

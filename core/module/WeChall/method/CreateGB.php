@@ -28,8 +28,8 @@ final class WeChall_CreateGB extends GWF_Method
 		$options = GWF_Guestbook::DEFAULT_OPTIONS;
 		$gb = new GWF_Guestbook(array(
 			'gb_uid' => $user->getID(),
-			'gb_title' => $user->getVar('user_name').'s Guestbook',
-			'gb_descr' => $user->getVar('user_name').'s Guestbook',
+			'gb_title' => $user->getVar('user_name') . 's Guestbook',
+			'gb_descr' => $user->getVar('user_name') . 's Guestbook',
 			'gb_date' => GWF_Time::getDate(GWF_Date::LEN_SECOND),
 			'gb_options' => $options,
 		));
@@ -38,7 +38,7 @@ final class WeChall_CreateGB extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-		return $this->module->message('msg_created_gb', array(GWF_WEB_ROOT.'guestbook/edit/'.$gb->getID()));
+		return $this->module->message('msg_created_gb', array(GWF_WEB_ROOT . 'guestbook/edit/' . $gb->getID()));
 	}
 }
 

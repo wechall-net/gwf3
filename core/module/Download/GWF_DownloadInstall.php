@@ -18,8 +18,8 @@ final class GWF_DownloadInstall
 				'dl_moderators' => array('moderator', 'text', 0, 63),
 				'dl_moderated' => array(true, 'bool'),
 				'dl_min_level' => array('0', 'int', 0, 1000000),
-			)).
-			self::dropVotes($module, $dropTable).
+			)) .
+			self::dropVotes($module, $dropTable) .
 			self::installDlDirs($module, $dropTable);
 	}
 
@@ -43,7 +43,7 @@ final class GWF_DownloadInstall
 		{
 			if (false === GWF_HTAccess::protect($dir))
 			{
-				return GWF_HTML::err('ERR_WRITE_FILE', array( $dir.'/.htaccess'));
+				return GWF_HTML::err('ERR_WRITE_FILE', array( $dir . '/.htaccess'));
 			} else
 			{
 				return '';
@@ -57,7 +57,7 @@ final class GWF_DownloadInstall
 
 		if (false === GWF_HTAccess::protect($dir))
 		{
-			return GWF_HTML::err('ERR_WRITE_FILE', array( $dir.'/.htaccess'));
+			return GWF_HTML::err('ERR_WRITE_FILE', array( $dir . '/.htaccess'));
 		}
 
 		return '';

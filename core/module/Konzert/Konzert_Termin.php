@@ -4,7 +4,7 @@ final class Konzert_Termin extends GDO
 	const ENABLED = 0x01;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'konz_termin'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'konz_termin'; }
 	public function getOptionsName() { return 'kt_options'; }
 	public function getColumnDefines()
 	{
@@ -42,7 +42,7 @@ final class Konzert_Termin extends GDO
 
 	public function hrefEdit()
 	{
-		return GWF_WEB_ROOT.'index.php?mo=Konzert&me=EditTermin&ktid='.$this->getID();
+		return GWF_WEB_ROOT . 'index.php?mo=Konzert&me=EditTermin&ktid=' . $this->getID();
 	}
 
 	public function displayDate()
@@ -53,7 +53,7 @@ final class Konzert_Termin extends GDO
 	public function displayTime()
 	{
 		$time = sprintf('%04d', $this->getVar('kt_time'));
-		return $time[0].$time[1].':'.$time[2].$time[3];
+		return $time[0] . $time[1] . ':' . $time[2] . $time[3];
 	}
 
 	public function displayTickets()

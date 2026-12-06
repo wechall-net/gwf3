@@ -44,7 +44,7 @@ foreach($tVars['inputs'] as $input)
 				echo sprintf('<tr><td class="gwf_form_head" colspan="3">%s%s</td></tr>', $input[2], $tooltip);
 				break;
 			case GWF_Form::SUBMITS:
-				echo '<tr><td colspan="3">'.$input[1].'</td></tr>';
+				echo '<tr><td colspan="3">' . $input[1] . '</td></tr>';
 				break;
 			case GWF_Form::CAPTCHA:
 				echo sprintf('<tr><td>%s</td><td>%s</td><td>%s</td></tr>', GWF_HTML::lang('th_captcha1'), GWF_Button::tooltip(GWF_HTML::lang('tt_captcha1')), $input[1][1]);

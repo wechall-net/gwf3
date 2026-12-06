@@ -9,7 +9,7 @@ error_reporting(E_ALL & ~E_STRICT & ~E_DEPRECATED);
 ### Try to find GWF automagically ###
 #####################################
 $gwf_path = '';
-$inc_path = '../:../GWF3/:'.get_include_path();
+$inc_path = '../:../GWF3/:' . get_include_path();
 foreach (explode(':', $inc_path) as $path)
 {
 	$path = rtrim($path, '/\\');
@@ -31,7 +31,7 @@ define('GWF_DETECT_PATH', $gwf_path);
 ########################
 ### Include GWF core ###
 ########################
-require_once $gwf_path.'gwf3.class.php';
+require_once $gwf_path . 'gwf3.class.php';
 
 ###################################
 ### Try to load the config file ###
@@ -42,7 +42,7 @@ if (is_file($config_path) && is_readable($config_path))
 	require_once $config_path;
 } else # Or autoconfig
 {
-	require_once GWF_CORE_PATH.'inc/install/GWF_AutoConfig.php';
+	require_once GWF_CORE_PATH . 'inc/install/GWF_AutoConfig.php';
 	GWF_AutoConfig::configure();
 }
 
@@ -60,5 +60,5 @@ if (!GWF_IP6::isLocal())
 ######################
 ### Call Installer ###
 ######################
-require_once GWF_CORE_PATH.'inc/install/install.php';
+require_once GWF_CORE_PATH . 'inc/install/install.php';
 ?>

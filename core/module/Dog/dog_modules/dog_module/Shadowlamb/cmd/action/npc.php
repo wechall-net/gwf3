@@ -1,5 +1,5 @@
 <?php
-require_once Shadowrun4::getShadowDir().'cmd/gm/gmd.php';
+require_once Shadowrun4::getShadowDir() . 'cmd/gm/gmd.php';
 final class Shadowcmd_npc extends Shadowcmd_gmd
 {
 	public static function isCombatCommand() { return true; }

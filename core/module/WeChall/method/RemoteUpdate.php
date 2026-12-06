@@ -8,16 +8,16 @@ final class WeChall_RemoteUpdate extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteCond %{QUERY_STRING} (.*)'.PHP_EOL.
-			'RewriteRule ^remoteupdate.php$ index.php?mo=WeChall&me=RemoteUpdate&%1'.PHP_EOL;
+			'RewriteCond %{QUERY_STRING} (.*)' . PHP_EOL .
+			'RewriteRule ^remoteupdate.php$ index.php?mo=WeChall&me=RemoteUpdate&%1' . PHP_EOL;
 	}
 
 	public function execute()
 	{
-		$syntax = 'syntax: ' . Common::getAbsoluteURL('remoteupdate.php'). '?sitename=FOO&username=BAR';
+		$syntax = 'syntax: ' . Common::getAbsoluteURL('remoteupdate.php') . '?sitename=FOO&username=BAR';
 		$server = htmlspecialchars($_SERVER['SERVER_NAME'], ENT_QUOTES);
-		$unknownsite = 'Join us: '.Common::getAbsoluteURL('join_us');# "Join us: http://$server/join.php";
-		$unknownuser = 'Register at '.Common::getAbsoluteURL('register').' for global ranking. Please note that the username is case sensitive for remoteupdates.';
+		$unknownsite = 'Join us: ' . Common::getAbsoluteURL('join_us');# "Join us: http://$server/join.php";
+		$unknownuser = 'Register at ' . Common::getAbsoluteURL('register') . ' for global ranking. Please note that the username is case sensitive for remoteupdates.';
 
 		// flag for images. 0=normal text, 1=default image, we can assign different image styles to higher numbers
 		$img = (int)Common::getGet('img', 0);

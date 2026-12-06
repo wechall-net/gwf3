@@ -2,12 +2,12 @@
 chdir("../../");
 require_once("challenge/html_head.php");
 $title = 'Impossible n\'est pas français';
-html_head('Install '.$title);
+html_head('Install ' . $title);
 if (!GWF_User::isAdminS()) {
 	return htmlSendToLogin("Better be admin !");
 }
 
-$solution = require_once __DIR__.'/solution.php';
+$solution = require_once __DIR__ . '/solution.php';
 $score = 3;
 $url = "challenge/impossible/index.php";
 $creators = "CommComm";

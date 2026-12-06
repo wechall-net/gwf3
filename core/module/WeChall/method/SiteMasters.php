@@ -8,17 +8,17 @@ final class WeChall_SiteMasters extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^site_masters$ index.php?mo=WeChall&me=SiteMasters'.PHP_EOL.
-			'RewriteRule ^site_masters/by/page-(\d+)$ index.php?mo=WeChall&me=SiteMasters&page=$1'.PHP_EOL.
-			'RewriteRule ^site_masters/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=SiteMasters&by=$1&dir=$2&page=$3'.PHP_EOL.
-			'RewriteRule ^old_site_masters$ index.php?mo=WeChall&me=SiteMasters&old=1'.PHP_EOL.
-			'RewriteRule ^old_site_masters/by/page-(\d+)$ index.php?mo=WeChall&me=SiteMasters&page=$1&old=1'.PHP_EOL.
-			'RewriteRule ^old_site_masters/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=SiteMasters&by=$1&dir=$2&page=$3&old=1'.PHP_EOL;
+			'RewriteRule ^site_masters$ index.php?mo=WeChall&me=SiteMasters' . PHP_EOL .
+			'RewriteRule ^site_masters/by/page-(\d+)$ index.php?mo=WeChall&me=SiteMasters&page=$1' . PHP_EOL .
+			'RewriteRule ^site_masters/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=SiteMasters&by=$1&dir=$2&page=$3' . PHP_EOL .
+			'RewriteRule ^old_site_masters$ index.php?mo=WeChall&me=SiteMasters&old=1' . PHP_EOL .
+			'RewriteRule ^old_site_masters/by/page-(\d+)$ index.php?mo=WeChall&me=SiteMasters&page=$1&old=1' . PHP_EOL .
+			'RewriteRule ^old_site_masters/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=SiteMasters&by=$1&dir=$2&page=$3&old=1' . PHP_EOL;
 	}
 
 	public function execute()
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteDescr.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteDescr.php';
 		return $this->masterTable(Common::getGet('old')==='1');
 	}
 
@@ -36,9 +36,9 @@ final class WeChall_SiteMasters extends GWF_Method
 		$dir = Common::getGet('dir', 'DESC');
 		$orderby = $masters->getMultiOrderby($by, $dir);
 		$tVars = array(
-			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.$pre.'site_masters/by/'.urlencode($by).'/'.urlencode($dir).'/page-%PAGE%'),
+			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . $pre . 'site_masters/by/' . urlencode($by) . '/' . urlencode($dir) . '/page-%PAGE%'),
 			'masters' => $masters->selectObjects('*', $conditions, $orderby, $ipp, $from),
-			'sort_url' => GWF_WEB_ROOT.$pre.'site_masters/by/%BY%/%DIR%/page-1',
+			'sort_url' => GWF_WEB_ROOT . $pre . 'site_masters/by/%BY%/%DIR%/page-1',
 			'old' => $old,
 		);
 		return $this->module->templatePHP('site_masters.php', $tVars);

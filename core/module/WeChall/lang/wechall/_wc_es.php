@@ -36,8 +36,8 @@ $lang = array(
 	# Cat Ranking
 	'pi_tagrank' => 'Los mejores jugadores en la categoría %s.<br/>Ten en cuenta que aquí se suman todos los retos de %s, así que no es muy representativo.',
 	'pt_tagrank' => '%s clasificación',
-	'mt_tagrank' => GWF_SITENAME.', %s, Clasificación, %s Clasificación',
-	'md_tagrank' => '%s clasificación en '.GWF_SITENAME.'. Página %s de %s.',
+	'mt_tagrank' => GWF_SITENAME . ', %s, Clasificación, %s Clasificación',
+	'md_tagrank' => '%s clasificación en ' . GWF_SITENAME . '. Página %s de %s.',
 
 	# Lang Ranking
 	'logo2_hover' => '%s resuelto %s%% en %s',
@@ -45,8 +45,8 @@ $lang = array(
 	'pit_langrank' => '%s clasificación',
 	'pi_langrank' => 'Los mejores jugadores en %s sitios.',
 	'pt_rankingc' => 'Clasificación por país',
-	'mt_ranking_lang' => GWF_SITENAME.', Clasificación, %s, Reto, Sitios, Lista, Cruzado, Reto, Sitio, Sitios',
-	'md_ranking_lang' => 'Los mejores hackers en %s sitios, registrados en '.GWF_SITENAME.'. Página %s de %s.',
+	'mt_ranking_lang' => GWF_SITENAME . ', Clasificación, %s, Reto, Sitios, Lista, Cruzado, Reto, Sitio, Sitios',
+	'md_ranking_lang' => 'Los mejores hackers en %s sitios, registrados en ' . GWF_SITENAME . '. Página %s de %s.',
 
 	# User Graphs
 	'alt_challvotes' => 'Votos del reto',
@@ -62,17 +62,17 @@ $lang = array(
 
 	# Sitemaster News
 	'mnews_title' => 'Noticias de maestros',
-	'mnews_body' => 'Algun(os) jugador(es) han alcanzado el 100%% en algún sitio. Muy bien hecho :)'.PHP_EOL.'Puedes [url=%s]ver a todos los maestros aquí[/url].',
+	'mnews_body' => 'Algun(os) jugador(es) han alcanzado el 100%% en algún sitio. Muy bien hecho :)' . PHP_EOL . 'Puedes [url=%s]ver a todos los maestros aquí[/url].',
 	'mnews_item' => '[url=/profile/%s]%s[/url] alcanzó 100%% en [url=%s]%s[/url] después de %s de vincularse, comenzando desde %s.',
 
 	# Challenge News
 	'cnews_title' => 'Hay nuevos retos',
-	'cnews_body' => 'Hay nuevos retos disponibles en alguno de tus sitios:'.PHP_EOL.'[url=%s]Clic aquí para marcar como leído[/url]'.PHP_EOL.PHP_EOL,
+	'cnews_body' => 'Hay nuevos retos disponibles en alguno de tus sitios:' . PHP_EOL . '[url=%s]Clic aquí para marcar como leído[/url]' . PHP_EOL . PHP_EOL,
 	'cnews_item' => 'Hay %s retos nuevos en %s (%s en total)',
 
 	# Birthday News!
 	'bdnews_title' => '¡Feliz cumpleaños!',
-	'bdnews_body_init' => 'Los siguientes usuarios cumplen años esta semana:'.PHP_EOL.'[url=%s]Clic aquí para marcar como leído[/url]'.PHP_EOL.PHP_EOL,
+	'bdnews_body_init' => 'Los siguientes usuarios cumplen años esta semana:' . PHP_EOL . '[url=%s]Clic aquí para marcar como leído[/url]' . PHP_EOL . PHP_EOL,
 	'Yesterday' => 'Ayer',
 	'Today' => 'Hoy',
 	'Tomorrow' => 'Mañana',
@@ -201,7 +201,7 @@ $lang = array(
 	'lp_language' => 'Idioma',
 
 	# Footer
-	'footer_1' => '©2008 - %s por WeChall.net; <a href="%s">Todo el código</a> está bajo los términos de la <a href="'.GWF_WEB_ROOT.'wechall_license">Licencia pública WeChall</a>; Puedes <a href="'.GWF_WEB_ROOT.'contact">contactar con nosotros aquí</a>.',
+	'footer_1' => '©2008 - %s por WeChall.net; <a href="%s">Todo el código</a> está bajo los términos de la <a href="' . GWF_WEB_ROOT . 'wechall_license">Licencia pública WeChall</a>; Puedes <a href="' . GWF_WEB_ROOT . 'contact">contactar con nosotros aquí</a>.',
 	'footer_2' => '%s usuarios estaban en línea el %s<br/>%s páginas han sido mostradas hasta ahora',
 
 	# Register
@@ -427,18 +427,18 @@ $lang = array(
 	'chall_solution_desc' => 'Soluciones para el reto %s',
 
 	# EMail on Link Site
-	'mail_link_subj' => GWF_SITENAME.': Cuenta vinculada a %s',
+	'mail_link_subj' => GWF_SITENAME . ': Cuenta vinculada a %s',
 	'mail_link_body' =>
-		'Hola %s'.PHP_EOL.
-		PHP_EOL.
-		'Parece que tratas de vincular tu %s cuenta a '.GWF_SITENAME.'.'.PHP_EOL.
-		'Para confirmar que eres el propietario de esta cuenta, por favor visita el enlace de abajo.'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Si no has solicitado vincular la cuenta, puedes avisarnos escribiéndonos un correo electrónico a '.GWF_ADMIN_EMAIL.', o simplemente ignóralo.'.PHP_EOL.
-		PHP_EOL.
-		'Saludos'.PHP_EOL.
+		'Hola %s' . PHP_EOL .
+		PHP_EOL .
+		'Parece que tratas de vincular tu %s cuenta a ' . GWF_SITENAME . '.' . PHP_EOL .
+		'Para confirmar que eres el propietario de esta cuenta, por favor visita el enlace de abajo.' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Si no has solicitado vincular la cuenta, puedes avisarnos escribiéndonos un correo electrónico a ' . GWF_ADMIN_EMAIL . ', o simplemente ignóralo.' . PHP_EOL .
+		PHP_EOL .
+		'Saludos' . PHP_EOL .
 		'The WeChall Script',
 
 	# Admin config
@@ -477,8 +477,8 @@ $lang = array(
 	# Join Box
 	'sites_join_t' => 'Como agregar otros sitios a WeChall',
 	'sites_join_b' =>
-		'Si eres el administrador de un sitio, por favor lee <a href="%s">join.php</a>.<br/>'.
-		'Si quieres que tu sitio favorito sea agregado, puedes intentar contactar con sus administradores.<br/>'.
+		'Si eres el administrador de un sitio, por favor lee <a href="%s">join.php</a>.<br/>' .
+		'Si quieres que tu sitio favorito sea agregado, puedes intentar contactar con sus administradores.<br/>' .
 		'Por favor no escribas publicaciones en foros públicos sobre WeChall, en lugar de eso, escríbenos un correo electrónico o un PM.',
 
 	# V4.01 (more stuff)
@@ -503,11 +503,11 @@ $lang = array(
 	'msg_linkmail_sent' => 'Un correo electrónico ha sido enviado a tu dirección de correo electrónico. Por favor sigue las instrucciones para vincular tu cuenta.',
 
 	'pt_stats' => 'Estado para %s',
-	'md_stats' => GWF_SITENAME.' Estadísticas para %s.',
-	'mt_stats' => GWF_SITENAME.', Estado, Estadísticas, %s, Gráficos',
+	'md_stats' => GWF_SITENAME . ' Estadísticas para %s.',
+	'mt_stats' => GWF_SITENAME . ', Estado, Estadísticas, %s, Gráficos',
 	'pt_stats2' => 'Estado de %s versus %s',
-	'md_stats2' => GWF_SITENAME.' Estadísticas de %s versus %s.',
-	'mt_stats2' => GWF_SITENAME.', Estado, Estadísticas, %s, Versus, %s, Gráficos',
+	'md_stats2' => GWF_SITENAME . ' Estadísticas de %s versus %s.',
+	'mt_stats2' => GWF_SITENAME . ', Estado, Estadísticas, %s, Versus, %s, Gráficos',
 
 	'stat_high' => 'Puntuación alta',
 	'stat_med' => 'Puntuación media',
@@ -520,10 +520,10 @@ $lang = array(
 
 	# v4.02
 	'btn_all_sites' => 'Todos los sitios',
-	'pt_sites_5' => 'Todos los sitios que aparecen en '.GWF_SITENAME,
-	'pt_sites_5_tagged' => 'Sitios con %s retos en '.GWF_SITENAME,
+	'pt_sites_5' => 'Todos los sitios que aparecen en ' . GWF_SITENAME,
+	'pt_sites_5_tagged' => 'Sitios con %s retos en ' . GWF_SITENAME,
 	'th_site_country_detail' => 'País de origen del sitio',
-	'site_detail_uinfo' => '%s tiene una puntuación de %s/%s en %s (%s%%). Clasificado %s dentro de '.GWF_SITENAME.', puntuando %s puntos.',
+	'site_detail_uinfo' => '%s tiene una puntuación de %s/%s en %s (%s%%). Clasificado %s dentro de ' . GWF_SITENAME . ', puntuando %s puntos.',
 
 	# v4.03
 	'ft_signup' => 'Registro',
@@ -541,9 +541,9 @@ $lang = array(
 	'err_site_down' => '%s esta caído actualmente.',
 
 	# v4.05 (Private History)
-	'ft_settings' => GWF_SITENAME.' Ajustes',
+	'ft_settings' => GWF_SITENAME . ' Ajustes',
 	'btn_set_settings' => 'Guardar ajustes',
-	'btn_wc_settings' => GWF_SITENAME.' Ajustes',
+	'btn_wc_settings' => GWF_SITENAME . ' Ajustes',
 	'th_priv_history' => 'Historial privado',
 	'tt_priv_history' => 'Puedes cambiar tu perfil a un poco más privado, y no mostrar las fechas de la última actividad.',
 	'msg_priv_hist_0' => 'Tu historial está mostrando de nuevo las fechas de la última actividad.',

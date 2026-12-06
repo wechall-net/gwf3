@@ -50,7 +50,7 @@ final class Module_Ban extends GWF_Module
 
 	private function onStartupMessages(array $msgs)
 	{
-		$output = $this->lang('info').'<br/>';
+		$output = $this->lang('info') . '<br/>';
 		$disable = false;
 		foreach ($msgs as $ban)
 		{
@@ -58,7 +58,7 @@ final class Module_Ban extends GWF_Module
 			$msg = $ban->display('ban_msg');
 
 			if ($ban->isWarning()) {
-				$href = GWF_WEB_ROOT.'index.php?mo=Ban&me=MarkRead&bid='.$ban->getID();
+				$href = GWF_WEB_ROOT . 'index.php?mo=Ban&me=MarkRead&bid=' . $ban->getID();
 				$this->error('info_warning', array($msg, $href), true, true);
 			} elseif ($ban->isPermanent()) {
 				$disable = true;

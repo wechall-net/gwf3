@@ -6,7 +6,7 @@ final class Slay_Lyrics extends GDO
 	const ENABLED = 0x01;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'slay_lyrics'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'slay_lyrics'; }
 	public function getOptionsName() { return 'ssl_options'; }
 	public function getColumnDefines()
 	{
@@ -24,7 +24,7 @@ final class Slay_Lyrics extends GDO
 
 	public function isEnabled() { return $this->isOptionEnabled(self::ENABLED); }
 	public function isEdited() { return $this->getVar('ssl_edit_date') !== NULL; }
-	public function hrefEdit() { return GWF_WEB_ROOT.'index.php?mo=Slaytags&me=EditLyrics&uid='.$this->getVar('ssl_uid').'&sid='.$this->getVar('ssl_sid'); }
+	public function hrefEdit() { return GWF_WEB_ROOT . 'index.php?mo=Slaytags&me=EditLyrics&uid=' . $this->getVar('ssl_uid') . '&sid=' . $this->getVar('ssl_sid'); }
 
 	public static function getByIDs($sid, $uid)
 	{
@@ -58,7 +58,7 @@ final class Slay_Lyrics extends GDO
 	public static function getLyricsCount(Slay_Song $song, $enabled_only=true)
 	{
 		$sid = $song->getID();
-		$enabled = $enabled_only ? ('ssl_options&'.self::ENABLED) : '1';
+		$enabled = $enabled_only ? ('ssl_options&' . self::ENABLED) : '1';
 		return self::table(__CLASS__)->selectVar('count(ssl_uid)', "ssl_sid={$sid} AND ($enabled)");
 	}
 

@@ -14,10 +14,10 @@ final class Admin_SetPass extends GWF_Method
 
 		if (Common::getPost('setup') !== false)
 		{
-			return $nav.$this->onSetup();
+			return $nav . $this->onSetup();
 		}
 
-		return $nav.$this->templateSetup();
+		return $nav . $this->templateSetup();
 	}
 
 	#############
@@ -51,7 +51,7 @@ final class Admin_SetPass extends GWF_Method
 		$form = $this->getFormSetup();
 		if (false !== ($error = $form->validate($this->module)))
 		{
-			return $error.$this->templatePrompt();
+			return $error . $this->templatePrompt();
 		}
 
 		$plain = $newpass = $form->getVar('new_pass');

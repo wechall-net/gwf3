@@ -5,7 +5,7 @@ final class WeChall_ChallVotes extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^challvotes/(\d+)/[^/]+$ index.php?mo=WeChall&me=ChallVotes&cid=$1'.PHP_EOL;
+			'RewriteRule ^challvotes/(\d+)/[^/]+$ index.php?mo=WeChall&me=ChallVotes&cid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -18,10 +18,10 @@ final class WeChall_ChallVotes extends GWF_Method
 			return $this->module->error('err_chall');
 		}
 
-		require_once GWF_CORE_PATH.'module/WeChall/WC_ChallSolved.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_ChallSolved.php';
 
 		if (false !== (Common::getPost('vote'))) {
-			return $this->onVote($chall).$this->templateVotes($chall);
+			return $this->onVote($chall) . $this->templateVotes($chall);
 		}
 
 		return $this->templateVotes($chall);

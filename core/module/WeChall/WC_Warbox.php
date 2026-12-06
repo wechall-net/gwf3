@@ -8,7 +8,7 @@ final class WC_Warbox extends GDO
 	const RECYCLE_TOKENS = 0x04;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_warbox'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_warbox'; }
 	public function getOptionsName() { return 'wb_options'; }
 	public function getColumnDefines()
 	{
@@ -82,12 +82,12 @@ final class WC_Warbox extends GDO
 
 	public function hrefDetails()
 	{
-		return GWF_WEB_ROOT.sprintf('%s-levels-on-%s.html', $this->getID(), $this->urlencodeSEO('wb_name'));
+		return GWF_WEB_ROOT . sprintf('%s-levels-on-%s.html', $this->getID(), $this->urlencodeSEO('wb_name'));
 	}
 
 	public function hrefPlayers()
 	{
-		return GWF_WEB_ROOT.sprintf('%s-players-on-%s.html', $this->getID(), $this->urlencodeSEO('wb_name'));
+		return GWF_WEB_ROOT . sprintf('%s-players-on-%s.html', $this->getID(), $this->urlencodeSEO('wb_name'));
 	}
 
 	public function displayName()
@@ -276,7 +276,7 @@ final class WC_Warbox extends GDO
 		{
 			foreach (explode(',', $list) as $pattern)
 			{
-				if (preg_match('/^'.$pattern.'$/D', $level))
+				if (preg_match('/^' . $pattern . '$/D', $level))
 				{
 					return true;
 				}
@@ -298,7 +298,7 @@ final class WC_Warbox extends GDO
 
 	public static function getBoxes(WC_Site $site, $orderby='')
 	{
-		return self::getAllBoxes('wb_sid='.$site->getID(), $orderby);
+		return self::getAllBoxes('wb_sid=' . $site->getID(), $orderby);
 	}
 
 	public static function getBoxCount(WC_Site $site)

@@ -22,7 +22,7 @@ final class Item_WeddingRing extends SR_Ring
 			case 'ynori7': $partner = 'CPUkiller'; break;
 			case 'CPUkiller': $partner = 'ynori7'; break;
 		}
-		return 'Your wedding ring. You are currently married to '.$partner.'.';
+		return 'Your wedding ring. You are currently married to ' . $partner . '.';
 	}
 
 	public function getItemDropChance() { return 12.00; }

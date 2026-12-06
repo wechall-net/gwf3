@@ -7,9 +7,9 @@ $lang = array(
 
 	# Avatar Gallery
 	'pt_avatars' => 'Galleria degli Avatar.',
-	'pi_avatars' => 'La galleria degli avatar di '.GWF_SITENAME,
-	'mt_avatars' => GWF_SITENAME.', Avatar, Galleria',
-	'md_avatars' => 'Galleria avatar dell\'utente su '.GWF_SITENAME,
+	'pi_avatars' => 'La galleria degli avatar di ' . GWF_SITENAME,
+	'mt_avatars' => GWF_SITENAME . ', Avatar, Galleria',
+	'md_avatars' => 'Galleria avatar dell\'utente su ' . GWF_SITENAME,
 
 	# Table Headers
 	'th_name' => 'Nome del gruppo',
@@ -75,10 +75,10 @@ $lang = array(
 	'sel_join_8' => 'Clicca ed unisciti',
 	'sel_join_16' => 'Pieno (invito tramite script)',
 	'sel_view_type' => 'Seleziona la visibilità del gruppo',
-	'sel_view_'.(0x100) => 'Forum pubblico',
-	'sel_view_'.(0x200) => 'Solo membri di '.GWF_SITENAME,
-	'sel_view_'.(0x400) => 'Solo membri di questo gruppo',
-	'sel_view_'.(0x800) => 'Tramite script',
+	'sel_view_' . (0x100) => 'Forum pubblico',
+	'sel_view_' . (0x200) => 'Solo membri di ' . GWF_SITENAME,
+	'sel_view_' . (0x400) => 'Solo membri di questo gruppo',
+	'sel_view_' . (0x800) => 'Tramite script',
 
 	# Admin
 	'cfg_ug_level' => 'Livello utente necessario per creare un gruppo',
@@ -87,13 +87,13 @@ $lang = array(
 //	'cfg_ug_bid' => 'Parent Board for Usergroup',
 
 	# EMails
-	'mail_subj_req' => GWF_SITENAME.': %s vuole unirsi al gruppo %s',
+	'mail_subj_req' => GWF_SITENAME . ': %s vuole unirsi al gruppo %s',
 	'mail_body_req' =>
-		'Caro %s,'.PHP_EOL.
-		PHP_EOL.
-		'%s vorrebbe unirsi al gruppo &quot;%s&quot;.'.PHP_EOL.
-		'Per accettare questa richiesta, visiti il link sottostante:'.PHP_EOL.
-		PHP_EOL.
+		'Caro %s,' . PHP_EOL .
+		PHP_EOL .
+		'%s vorrebbe unirsi al gruppo &quot;%s&quot;.' . PHP_EOL .
+		'Per accettare questa richiesta, visiti il link sottostante:' . PHP_EOL .
+		PHP_EOL .
 		'%s',
 
 	# V2.01 finish + your groups
@@ -115,11 +115,11 @@ $lang = array(
 	# v2.04
 	'invite_title' => 'Invito per %s',
 	'invite_message' =>
-		'Salve %s,'.PHP_EOL.
-		PHP_EOL.
-		'%s l\'ha appena invitata nel suo gruppo \'%s\'.'.PHP_EOL.
-		'Per unirsi al suo gruppo, può visitare questo link: %s'.PHP_EOL.
-		PHP_EOL.
+		'Salve %s,' . PHP_EOL .
+		PHP_EOL .
+		'%s l\'ha appena invitata nel suo gruppo \'%s\'.' . PHP_EOL .
+		'Per unirsi al suo gruppo, può visitare questo link: %s' . PHP_EOL .
+		PHP_EOL .
 		'Se non vuole unirsi al gruppo, può tranquillamente ignorare questo PM, o rifiutare la richiesta visitando questo link: %s',
 
 	# v2.05 (Jinx Edition)

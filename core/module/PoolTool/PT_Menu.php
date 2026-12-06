@@ -6,21 +6,21 @@ final class PT_Menu
 		$module = Module_PoolTool::getInstance();
 
 		return
-			'<div id="ptmenu">'.
-			self::displayMiniMenu($module).
-			self::displayMenuLang($module).
-			self::displayMenuNews($module).
-			self::displayMenuAbout($module).
-			self::displayMenuTutorial($module).
-			self::displayMenuDownload($module).
-			self::displayMenuLogo($module).
-			self::displayMenuChat($module).
-			self::displayMenuForum($module).
-			self::displayMenuPM($module).
-			self::displayMenuGuestbook($module).
-			self::displayMenuContact($module).
-			self::displayMenuLinks($module).
-			self::displayMenuLang2($module).
+			'<div id="ptmenu">' .
+			self::displayMiniMenu($module) .
+			self::displayMenuLang($module) .
+			self::displayMenuNews($module) .
+			self::displayMenuAbout($module) .
+			self::displayMenuTutorial($module) .
+			self::displayMenuDownload($module) .
+			self::displayMenuLogo($module) .
+			self::displayMenuChat($module) .
+			self::displayMenuForum($module) .
+			self::displayMenuPM($module) .
+			self::displayMenuGuestbook($module) .
+			self::displayMenuContact($module) .
+			self::displayMenuLinks($module) .
+			self::displayMenuLang2($module) .
 //			self::displayMenuAdmin($module).
 //			self::displayMenuSignup($module).
 			'</div>';
@@ -30,8 +30,8 @@ final class PT_Menu
 	{
 		$l = GWF_Module::getModule('PoolTool')->getLanguage();
 		return
-			GWF_Button::wrapStart().
-			GWF_Button::generic($l->lang('menu_profile'), GWF_WEB_ROOT.'profile_settings').
+			GWF_Button::wrapStart() .
+			GWF_Button::generic($l->lang('menu_profile'), GWF_WEB_ROOT . 'profile_settings') .
 			GWF_Button::wrapEnd();
 	}
 
@@ -62,7 +62,7 @@ final class PT_Menu
 	{
 		$sel = Common::getGet('mo') === 'News';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'news';
+		$href = GWF_WEB_ROOT . 'news';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_news'));
 	}
 
@@ -70,7 +70,7 @@ final class PT_Menu
 	{
 		$sel = Common::getGet('mo') === 'PoolTool' && Common::getGet('me') === 'About';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'about_pooltool';
+		$href = GWF_WEB_ROOT . 'about_pooltool';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_about'));
 	}
 
@@ -78,7 +78,7 @@ final class PT_Menu
 	{
 		$sel = Common::getGet('mo') === 'Download';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'downloads';
+		$href = GWF_WEB_ROOT . 'downloads';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_dl'));
 	}
 
@@ -86,20 +86,20 @@ final class PT_Menu
 	{
 		$sel = Common::getGet('mo') === 'PoolTool' && Common::getGet('me') === 'Tutorial';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'pooltool_tutorial';
+		$href = GWF_WEB_ROOT . 'pooltool_tutorial';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_tut'));
 	}
 
 	private static function displayMenuLogo(Module_PoolTool $module)
 	{
-		return sprintf('<a href="%s"><img src="%s" alt="Pooltool Logo"/></a>', GWF_WEB_ROOT.'about_pooltool', GWF_WEB_ROOT.'tpl/pt/img/banner.gif');
+		return sprintf('<a href="%s"><img src="%s" alt="Pooltool Logo"/></a>', GWF_WEB_ROOT . 'about_pooltool', GWF_WEB_ROOT . 'tpl/pt/img/banner.gif');
 	}
 
 	private static function displayMenuChat(Module_PoolTool $module)
 	{
 		$sel = Common::getGet('mo') === 'Chat';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'irc_chat';
+		$href = GWF_WEB_ROOT . 'irc_chat';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_chat'));
 	}
 
@@ -107,19 +107,19 @@ final class PT_Menu
 	{
 		$sel = Common::getGet('mo') === 'Forum';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'forum';
+		$href = GWF_WEB_ROOT . 'forum';
 
 		$app = '';
 		if (false !== ($user = GWF_Session::getUser()))
 		{
-			require_once GWF_CORE_PATH.'module/Forum/GWF_ForumThread.php';
+			require_once GWF_CORE_PATH . 'module/Forum/GWF_ForumThread.php';
 			$count = GWF_ForumThread::getUnreadThreadCount($user);
 			if ($count > 0) {
 				$app = " [$count]";
 			}
 		}
 
-		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_forum').$app);
+		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_forum') . $app);
 	}
 
 	private static function displayMenuPM(Module_PoolTool $module)
@@ -129,17 +129,17 @@ final class PT_Menu
 		}
 		$sel = Common::getGet('mo') === 'PM';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'pm';
+		$href = GWF_WEB_ROOT . 'pm';
 
 		$count = self::getUnreadPMCount($user);
 		$app = $count === '0' ? '' : " [$count]";
 
-		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_pm').$app);
+		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_pm') . $app);
 	}
 	private static function getUnreadPMCount(GWF_User $user)
 	{
 		$db = gdo_db();
-		$pms = GWF_TABLE_PREFIX.'pm';
+		$pms = GWF_TABLE_PREFIX . 'pm';
 		$uid = $user->getVar('user_id');
 		$query = "SELECT COUNT(*) c FROM $pms WHERE pm_owner=$uid AND (pm_options&1=0)";
 		$result = $db->queryFirst($query, false);
@@ -150,7 +150,7 @@ final class PT_Menu
 	{
 		$sel = Common::getGet('mo') === 'Guestbook';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'guestbook';
+		$href = GWF_WEB_ROOT . 'guestbook';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_gb'));
 	}
 
@@ -158,7 +158,7 @@ final class PT_Menu
 	{
 		$sel = Common::getGet('mo') === 'Contact';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'contact';
+		$href = GWF_WEB_ROOT . 'contact';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_contact'));
 	}
 
@@ -166,7 +166,7 @@ final class PT_Menu
 	{
 		$sel = Common::getGet('mo') === 'Links';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'links';
+		$href = GWF_WEB_ROOT . 'links';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_links'));
 	}
 
@@ -196,9 +196,9 @@ final class PT_Menu
 	{
 		$sel = Common::getGet('mo') === 'Account';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'account';
+		$href = GWF_WEB_ROOT . 'account';
 		$uname = GWF_Session::getUser()->displayUsername();
-		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_account')."[$uname]");
+		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_account') . "[$uname]");
 	}
 
 	private static function displayMenuAdmin(Module_PoolTool $module)
@@ -208,7 +208,7 @@ final class PT_Menu
 		}
 		$sel = Common::getGet('mo') === 'Admin';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'nanny';
+		$href = GWF_WEB_ROOT . 'nanny';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_admin'));
 	}
 
@@ -216,27 +216,27 @@ final class PT_Menu
 	{
 		$sel = Common::getGetString('mo') === 'Helpdesk' ? ' class="menu_sel"' : '';
 		$append = self::helpdeskAppend();
-		return sprintf('<a %shref="%s">%s</a>', $sel, GWF_WEB_ROOT.'helpdesk', $module->lang('menu_helpdesk').$append);
+		return sprintf('<a %shref="%s">%s</a>', $sel, GWF_WEB_ROOT . 'helpdesk', $module->lang('menu_helpdesk') . $append);
 	}
 
 	private static function helpdeskAppend()
 	{
 		$db = gdo_db();
-		$tickets = GWF_TABLE_PREFIX.'helpdesk_ticket';
+		$tickets = GWF_TABLE_PREFIX . 'helpdesk_ticket';
 		$uid = GWF_Session::getUserID();
 		$query = "SELECT COUNT(*) c FROM $tickets WHERE hdt_uid=$uid AND (hdt_options&2=0)";
 		$result = $db->queryFirst($query);
 		if ($result['c'] < 1) {
 			return '';
 		}
-		return '['.$result['c'].']';
+		return '[' . $result['c'] . ']';
 	}
 
 	private static function displayMenuLogout(Module_PoolTool $module)
 	{
 		$sel = Common::getGet('mo') === 'Logout';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'logout';
+		$href = GWF_WEB_ROOT . 'logout';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_logout'));
 	}
 
@@ -244,7 +244,7 @@ final class PT_Menu
 	{
 		$sel = Common::getGet('mo') === 'Login';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'login';
+		$href = GWF_WEB_ROOT . 'login';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_login'));
 	}
 
@@ -252,7 +252,7 @@ final class PT_Menu
 	{
 		$sel = Common::getGet('mo') === 'Register';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'register';
+		$href = GWF_WEB_ROOT . 'register';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_register'));
 	}
 }

@@ -4,10 +4,10 @@ $lang = array(
 	'err_login' => 'You need to login to try this challenge.',
 	'title' => 'Description',
 	'info' =>
-		'Your mission is to <a href="%1$s">purchase</a> 10 items, but you have not enough money to do so.<br/>'.
-		'When clicking <a href="%2$s">this link</a> you will get 1 cent for clicking it, but you can only click 50 times.<br/>'.
-		'When clicking <a href="%3$s">this link</a> your stats will reset.<br/>'.
-		'Navigate <a href="%4$s">here to see your stats</a>.<br/><br/>'.
+		'Your mission is to <a href="%1$s">purchase</a> 10 items, but you have not enough money to do so.<br/>' .
+		'When clicking <a href="%2$s">this link</a> you will get 1 cent for clicking it, but you can only click 50 times.<br/>' .
+		'When clicking <a href="%3$s">this link</a> your stats will reset.<br/>' .
+		'Navigate <a href="%4$s">here to see your stats</a>.<br/><br/>' .
 		'Good luck.', #<br/><br/>'.
 		#'<i>Note: Do not change the userid. The userid is needed because I could not call session_start() for this challenge.<br/>The userid is your wechall userid, so in theory you can check out other user`s stats or play with their accounts.</i> (will get fixed)' FIXME,
 
@@ -17,8 +17,8 @@ $lang = array(
 	# Stats
 	'stats_title' => 'Your stats',
 	'stats_info' =>
-		'Money in account: %1$s<br/>'.
-		'Total clicks made: %2$s<br/>'.
+		'Money in account: %1$s<br/>' .
+		'Total clicks made: %2$s<br/>' .
 		'Items purchased: %3$s',
 
 	# Buy

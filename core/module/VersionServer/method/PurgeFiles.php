@@ -31,7 +31,7 @@ final class VersionServer_PurgeFiles extends GWF_Method
 	{
 		$form = $this->formPurge();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templatePurge();
+			return $error . $this->templatePurge();
 		}
 
 		$table = GDO::table('GWF_VersionFiles');

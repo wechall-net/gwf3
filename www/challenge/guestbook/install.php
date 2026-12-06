@@ -6,7 +6,7 @@ if (!GWF_User::isAdminS()) {
 	return htmlSendToLogin("Better be admin !");
 }
 
-require_once __DIR__.'/secrets.php';
+require_once __DIR__ . '/secrets.php';
 
 require_once 'gbook.include';
 
@@ -14,7 +14,7 @@ gbook_createTables();
 gbook_insertRows();
 
 $title = 'The Guestbook';
-$solution = require_once __DIR__.'/solution.php';
+$solution = require_once __DIR__ . '/solution.php';
 $score = 4;
 $url = "challenge/guestbook/index.php";
 $creators = "Gizmore";

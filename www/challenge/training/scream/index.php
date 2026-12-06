@@ -3,8 +3,8 @@ $secret = require 'secret.php';
 chdir('../../../');
 define('GWF_PAGE_TITLE', "Scream!");
 require_once('challenge/html_head.php');
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
-require(GWF_CORE_PATH.'module/WeChall/WC_CryptoChall.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/WC_CryptoChall.php');
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/training/scream/index.php', false);

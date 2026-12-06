@@ -6,7 +6,7 @@ final class Profile_LinkSite extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^profile/link_external$ index.php?mo=Profile&me=LinkSite'.PHP_EOL;
+		return 'RewriteRule ^profile/link_external$ index.php?mo=Profile&me=LinkSite' . PHP_EOL;
 	}
 
 	public function getPageMenuLinks()

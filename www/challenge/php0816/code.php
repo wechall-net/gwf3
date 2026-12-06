@@ -113,7 +113,7 @@ function php0816Highlighter()
 
 	if (false === ($text = @file_get_contents($filename)))
 	{
-		echo '<div>File not Found: '.htmlspecialchars($filename, ENT_QUOTES).'</div>';
+		echo '<div>File not Found: ' . htmlspecialchars($filename, ENT_QUOTES) . '</div>';
 		return false;
 	}
 
@@ -122,10 +122,10 @@ function php0816Highlighter()
 	foreach ($highlights as $highlight)
 	{
 		$stlye = 'color:#CD7F32; background-color:white; padding: 0 8px;';
-		$text = str_replace($highlight, '<b style="'.$stlye.'">'.$highlight.'</b>', $text);
+		$text = str_replace($highlight, '<b style="' . $stlye . '">' . $highlight . '</b>', $text);
 	}
 
-	echo '<pre>'.$text.'</pre>';
+	echo '<pre>' . $text . '</pre>';
 }
 
 $cwd = getcwd();

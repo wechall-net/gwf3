@@ -82,7 +82,7 @@ if (!function_exists('inet_pton'))
 			foreach ($ip as $seg) {
 				$res .= str_pad($seg, 4, '0', STR_PAD_LEFT);
 			}
-			return pack('H'.strlen($res), $res);
+			return pack('H' . strlen($res), $res);
 		}
 		return false;
 	}

@@ -5,8 +5,8 @@ final class Download_Download extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^download/(\d+)/[^/]+$ index.php?mo=Download&me=Download&id=$1'.PHP_EOL.
-			'RewriteRule ^download/(\d+)/[^/]+/([a-zA-Z0-9]+)$ index.php?mo=Download&me=Download&id=$1&token=$2'.PHP_EOL;
+			'RewriteRule ^download/(\d+)/[^/]+$ index.php?mo=Download&me=Download&id=$1' . PHP_EOL .
+			'RewriteRule ^download/(\d+)/[^/]+/([a-zA-Z0-9]+)$ index.php?mo=Download&me=Download&id=$1&token=$2' . PHP_EOL;
 	}
 
 	public function execute()
@@ -142,7 +142,7 @@ final class Download_Download extends GWF_Method
 		$this->dl = $dl;
 		$form = $this->getTokenForm($dl);
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->module->requestMethodB('List');
+			return $errors . $this->module->requestMethodB('List');
 		}
 		return $this->templateOnDownload($dl, $token);
 	}

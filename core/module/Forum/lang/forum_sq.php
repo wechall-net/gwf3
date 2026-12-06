@@ -58,13 +58,13 @@ $lang = array(
 	'msg_marked_read' => 'Ka qenë %s Temat shënuar si të lexuar.',
 
 	# Titles
-	'forum_title' => GWF_SITENAME.' Forum',
+	'forum_title' => GWF_SITENAME . ' Forum',
 	'ft_add_board' => 'Bordit të ri',
 	'ft_add_thread' => 'Shto Tema të reja',
 	'ft_edit_board' => 'redaktimi Bordi',  #Deutsche Version ist hier falsch!#
 	'ft_edit_thread' => 'redaktimi Theme',
 	'ft_options' => 'Mundësitë e zgjedhjes Forumi Vendosja',
-	'pt_thread' => '%2$s  ['.GWF_SITENAME.']->%1$s',
+	'pt_thread' => '%2$s  [' . GWF_SITENAME . ']->%1$s',
 	'ft_reply' => 'Përgjigju temës',
 	'pt_board' => '%s ',
 //	'pt_board' => '%s ['.GWF_SITENAME.']',
@@ -171,66 +171,66 @@ $lang = array(
 	'latest_threads' => 'Temat e fundit',
 
 	# Moderation EMail
-	'modmail_subj' => GWF_SITENAME.': mesazhin moderues',
+	'modmail_subj' => GWF_SITENAME . ': mesazhin moderues',
 	'modmail_body' =>
-		'moderatorët e nderuar'.PHP_EOL.
-		PHP_EOL.
-		'Es gibt eine neue Nachricht im '.GWF_SITENAME.' Forumi moderim e nevojshme.'.PHP_EOL.
-		PHP_EOL.
-		'Bordi: %s'.PHP_EOL.
-		'Temë: %s'.PHP_EOL.
-		'Nga: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Për të fshirë mesazhin, ata e quajnë këtë faqe:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Për të parë mesazhin, ata e quajnë këtë faqe:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Mesazhi është automatikisht mas %s përshtatshme.'.PHP_EOL.
-		PHP_EOL.
-		'Përshëndetje'.PHP_EOL.
-		''.GWF_SITENAME.' Teami'.PHP_EOL,
+		'moderatorët e nderuar' . PHP_EOL .
+		PHP_EOL .
+		'Es gibt eine neue Nachricht im ' . GWF_SITENAME . ' Forumi moderim e nevojshme.' . PHP_EOL .
+		PHP_EOL .
+		'Bordi: %s' . PHP_EOL .
+		'Temë: %s' . PHP_EOL .
+		'Nga: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Për të fshirë mesazhin, ata e quajnë këtë faqe:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Për të parë mesazhin, ata e quajnë këtë faqe:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Mesazhi është automatikisht mas %s përshtatshme.' . PHP_EOL .
+		PHP_EOL .
+		'Përshëndetje' . PHP_EOL .
+		'' . GWF_SITENAME . ' Teami' . PHP_EOL,
 
 	# New Post EMail
-	'submail_subj' => GWF_SITENAME.': Forumin e ri: "%s" by %s in %s',
+	'submail_subj' => GWF_SITENAME . ': Forumin e ri: "%s" by %s in %s',
 	'submail_body' =>
-		'Përshëndetje %s'.PHP_EOL.
-		PHP_EOL.
-		'Ka %s mesazh te rea '.GWF_SITENAME.' Forum'.PHP_EOL.
-		PHP_EOL.
-		'Bordi: %s'.PHP_EOL.
-		'Temë: %s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL. # Multiple msgs possible
-		PHP_EOL.
-		PHP_EOL.
-		'To view the thread please visit this page:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Për të përfunduar Abbonement për këtë çështje ata e quajnë këtë faqe:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Për të anulojë të gjitha Abbonements, ata mund të hyrë në këtë faqe:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'I juaji sinqerisht,'.PHP_EOL.
-		''.GWF_SITENAME.' Teami'.PHP_EOL,
+		'Përshëndetje %s' . PHP_EOL .
+		PHP_EOL .
+		'Ka %s mesazh te rea ' . GWF_SITENAME . ' Forum' . PHP_EOL .
+		PHP_EOL .
+		'Bordi: %s' . PHP_EOL .
+		'Temë: %s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL . # Multiple msgs possible
+		PHP_EOL .
+		PHP_EOL .
+		'To view the thread please visit this page:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Për të përfunduar Abbonement për këtë çështje ata e quajnë këtë faqe:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Për të anulojë të gjitha Abbonements, ata mund të hyrë në këtë faqe:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'I juaji sinqerisht,' . PHP_EOL .
+		'' . GWF_SITENAME . ' Teami' . PHP_EOL,
 
 	'submail_body_part' =>  # that`s the %s above
-		'Nga: %s'.PHP_EOL.
-		'Titull: %s'.PHP_EOL.
-		'Mesazh:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
+		'Nga: %s' . PHP_EOL .
+		'Titull: %s' . PHP_EOL .
+		'Mesazh:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
 		PHP_EOL,
 
 	# v2.01 (last seen)
@@ -297,8 +297,8 @@ $lang = array(
 	'lang_board_descr' => 'Për %s Gjuhë',
 	'lang_root_title' => 'Në gjuhë të tjera',
 	'lang_root_descr' => 'Bordet Jo-Anglisht',
-	'md_board' => GWF_SITENAME.' Forum. %s',
-	'mt_board' => GWF_SITENAME.', Forum, Mysafir Lajme, Alternativ, Forum, Program',
+	'md_board' => GWF_SITENAME . ' Forum. %s',
+	'mt_board' => GWF_SITENAME . ', Forum, Mysafir Lajme, Alternativ, Forum, Program',
 
 	# v2.10 subscribers
 	'subscribers' => '%s janë regjistruar në këtë temë dhe të marrin mesazhe email me një mesazh të ri.',

@@ -76,7 +76,7 @@ final class WC_CryptoChall
 			$back .= PHP_EOL;
 		}
 
-		return "<pre style=\"font-family: monospace;\">\n".$back."\n</pre>\n";
+		return "<pre style=\"font-family: monospace;\">\n" . $back . "\n</pre>\n";
 	}
 
 	public static function checkPlaintext($pt, $lowercase=false, $check_utf8=true)

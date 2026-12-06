@@ -7,7 +7,7 @@ final class GWF_Category extends GWF_Tree
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'category'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'category'; }
 	public function getColumnDefines()
 	{
 		return array_merge(parent::getColumnDefines(),
@@ -45,7 +45,7 @@ final class GWF_Category extends GWF_Tree
 
 	public static function getAllCategories($orderby='cat_tree_key ASC', $group='')
 	{
-		$where = $group === '' ? '' : "cat_group='".self::escape($group)."'";
+		$where = $group === '' ? '' : "cat_group='" . self::escape($group) . "'";
 //		return self::table(__CLASS__)->selectObjects('*', $where, $orderby);
 		return self::table(__CLASS__)->selectAll('*', $where, $orderby, array('trans'), -1, -1, GDO::ARRAY_O);
 	}
@@ -75,7 +75,7 @@ final class GWF_Category extends GWF_Tree
 
 	public function loadTranslationsB()
 	{
-		return GDO::table('GWF_CategoryTranslation')->selectArrayMap('cl_langid, cl_translation', 'cl_catid='.$this->getID());
+		return GDO::table('GWF_CategoryTranslation')->selectArrayMap('cl_langid, cl_translation', 'cl_catid=' . $this->getID());
 	}
 
 	public function getTranslations()
@@ -126,7 +126,7 @@ final class GWF_Category extends GWF_Tree
 	{
 		$key = (string)$key;
 		$len = self::KEY_LENGTH;
-		return preg_match('/^[a-zA-Z0-9_]{1,'.$len.'}$/D', $key) === 1;
+		return preg_match('/^[a-zA-Z0-9_]{1,' . $len . '}$/D', $key) === 1;
 	}
 
 //	public function getGDOInput($key, $value)

@@ -14,7 +14,7 @@ final class PageBuilder_ServeContent extends GWF_Method
 		}
 
 		$path = $this->module->getContentPath();
-		$filename = $path.'/'.$filename;
+		$filename = $path . '/' . $filename;
 
 		if (!Common::isFile($filename))
 		{

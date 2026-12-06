@@ -3,7 +3,7 @@ final class Register_Form extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^register/?$ index.php?mo=Register&me=Form&se=1'.PHP_EOL;
+		return 'RewriteRule ^register/?$ index.php?mo=Register&me=Form&se=1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -65,7 +65,7 @@ final class Register_Form extends GWF_Method
 	{
 		$form = $this->getForm();
 		$tVars = array(
-			'form' => $form->templateY($this->module->lang('title_register'), GWF_WEB_ROOT.'register'),
+			'form' => $form->templateY($this->module->lang('title_register'), GWF_WEB_ROOT . 'register'),
 			'cookie_info' => GWF_Session::haveCookies() ? '' : GWF_HTML::err('ERR_COOKIES_REQUIRED', NULL, false),
 		);
 		return $this->module->template('register.tpl', $tVars);
@@ -77,7 +77,7 @@ final class Register_Form extends GWF_Method
 
 		$errorsA = $errorsB = '';
 		if ((false !== ($errorsA = $form->validate($this->module))) || (false !== ($errorsB = $this->onRegisterB()))) {
-			return $errorsA.$errorsB.$this->templateForm();
+			return $errorsA . $errorsB . $this->templateForm();
 		}
 
 		$username = Common::getPost('username');
@@ -86,7 +86,7 @@ final class Register_Form extends GWF_Method
 		$birthdate = sprintf('%04d%02d%02d', Common::getPost('birthdatey'), Common::getPost('birthdatem'), Common::getPost('birthdated'));
 		$default_country = $this->module->cfgDetectCountry() ? GWF_IP2Country::detectCountryID() : 0;
 		$countryid = $form->getVar('countryid', $default_country);
-		require_once GWF_CORE_PATH.'module/Register/GWF_UserActivation.php';
+		require_once GWF_CORE_PATH . 'module/Register/GWF_UserActivation.php';
 		$token = GWF_UserActivation::generateToken();
 		$ua = new GWF_UserActivation(array(
 			'username' => $username,
@@ -100,13 +100,13 @@ final class Register_Form extends GWF_Method
 		));
 
 		if (false === ($ua->insert())) {
-			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateForm();
+			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)) . $this->templateForm();
 		}
 
 		if ($this->module->wantEmailActivation()) {
 			return $this->sendEmail($username, $email, $token, $password);
 		} else {
-			GWF_Website::redirect(GWF_WEB_ROOT.'quick_activate/'.$token);
+			GWF_Website::redirect(GWF_WEB_ROOT . 'quick_activate/' . $token);
 		}
 		return $this->module->message('msg_registered');
 	}
@@ -139,7 +139,7 @@ final class Register_Form extends GWF_Method
 		$mail->setSender(GWF_BOT_EMAIL);
 		$mail->setReceiver($email);
 		$mail->setSubject($this->module->lang('regmail_subject'));
-		$href = Common::getAbsoluteURL('activate/'.$token);
+		$href = Common::getAbsoluteURL('activate/' . $token);
 		$a = GWF_HTML::anchor($href, $href);
 		if ($this->module->isPlaintextInEmail()) {
 			$pt = $this->module->lang('regmail_ptbody', array(htmlspecialchars($username), htmlspecialchars($password)));

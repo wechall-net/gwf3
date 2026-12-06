@@ -34,10 +34,10 @@ $lang = array(
 	'pt_links' => 'Kõik lingid',
 	'pt_linksec' => '%s lingid',
 	'pt_new_links' => 'Uued lingid',
-	'mt_links' => GWF_SITENAME.', Link, List, kõik lingid',
-	'md_links' => 'Kõik lingid '.GWF_SITENAME.'.',
-	'mt_linksec' => GWF_SITENAME.', Link, List, Lingid %s kohta',
-	'md_linksec' => '%s linke '.GWF_SITENAME.'.',
+	'mt_links' => GWF_SITENAME . ', Link, List, kõik lingid',
+	'md_links' => 'Kõik lingid ' . GWF_SITENAME . '.',
+	'mt_linksec' => GWF_SITENAME . ', Link, List, Lingid %s kohta',
+	'md_linksec' => '%s linke ' . GWF_SITENAME . '.',
 
 	# Errors
 	'err_gid' => 'Kasutajagrupp on vigane.',
@@ -115,28 +115,28 @@ $lang = array(
 	'btn_search_adv' => 'Täpsem otsing',
 
 	# Staff EMail
-	'mail_subj' => GWF_SITENAME.': Uus Link',
+	'mail_subj' => GWF_SITENAME . ': Uus Link',
 	'mail_body' =>
-		'Lugupeetud Staff,'.PHP_EOL.
-		PHP_EOL.
-		'Ühe külalise poolt, kes vajab modereerimist, on postitatud uus link:'.PHP_EOL.
-		PHP_EOL.
-		'Kirjeldus: %s'.PHP_EOL.
-		'Detailne Kirjeldus.: %s'.PHP_EOL.
-		'HREF / URL : %s'.PHP_EOL.
-		PHP_EOL.
-		'Sa võid kas: '.PHP_EOL.
-		'1) Heakskiita lingi külastades %s'.PHP_EOL.
-		'Or:'.PHP_EOL.
-		'2) Tagasi võtta lingi külastades %s'.PHP_EOL.
-		PHP_EOL.
-		'Parimate soovidega,'.PHP_EOL.
-		'The '.GWF_SITENAME.' Script'.PHP_EOL,
+		'Lugupeetud Staff,' . PHP_EOL .
+		PHP_EOL .
+		'Ühe külalise poolt, kes vajab modereerimist, on postitatud uus link:' . PHP_EOL .
+		PHP_EOL .
+		'Kirjeldus: %s' . PHP_EOL .
+		'Detailne Kirjeldus.: %s' . PHP_EOL .
+		'HREF / URL : %s' . PHP_EOL .
+		PHP_EOL .
+		'Sa võid kas: ' . PHP_EOL .
+		'1) Heakskiita lingi külastades %s' . PHP_EOL .
+		'Or:' . PHP_EOL .
+		'2) Tagasi võtta lingi külastades %s' . PHP_EOL .
+		PHP_EOL .
+		'Parimate soovidega,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' Script' . PHP_EOL,
 
 	# v2.01 (SEO)
 	'pt_search' => 'Search links',
-	'md_search' => 'Search links on the '.GWF_SITENAME.' website.',
-	'mt_search' => 'Search,'.GWF_SITENAME.',Links',
+	'md_search' => 'Search links on the ' . GWF_SITENAME . ' website.',
+	'mt_search' => 'Search,' . GWF_SITENAME . ',Links',
 
 	# v2.02 (permitted)
 	'permtext_in_mod' => 'This link is in moderation',

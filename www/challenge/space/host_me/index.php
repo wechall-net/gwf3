@@ -18,9 +18,9 @@ $chall->showHeader();
 require_once 'challenge/space/host_me/host_me.php';
 
 $filename = 'challenge/space/host_me/host_me.php';
-$message = '[PHP]'.file_get_contents($filename).'[/PHP]';
+$message = '[PHP]' . file_get_contents($filename) . '[/PHP]';
 $message = GWF_Message::display($message);
-echo GWF_Box::box($chall->lang('info', array($message, GWF_WEB_ROOT.'profile/space')), $chall->lang('title'));
+echo GWF_Box::box($chall->lang('info', array($message, GWF_WEB_ROOT . 'profile/space')), $chall->lang('title'));
 
 GWF_Debug::setDieOnError(false);
 GWF_Debug::setMailOnError(false);

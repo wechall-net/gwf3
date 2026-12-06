@@ -3,7 +3,7 @@ require_once 'Pockets.php';
 class Item_LeatherBag extends Item_Pockets
 {
 	const BAG_WEIGHT = 1000;
-	public function getItemDescription() { 'A bag allows you to carry '.Shadowfunc::displayWeight(self::BAG_WEIGHT).' more weight.'; }
+	public function getItemDescription() { 'A bag allows you to carry ' . Shadowfunc::displayWeight(self::BAG_WEIGHT) . ' more weight.'; }
 	public function getItemPrice() { return 65.00; }
 	public function getItemLevel() { return 2; }
 // 	public function getMountWeight() { return 0; }

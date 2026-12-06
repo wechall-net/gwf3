@@ -27,9 +27,9 @@ $lang = array(
 	'err_unsign' => 'Hiba történt.',
 
 	# Main
-	'title' => GWF_SITENAME.' Hírek',
-	'pt_news' => GWF_SITENAME.' Hírek innen: %s',
-	'mt_news' => 'Hírek, '.GWF_SITENAME.', %s',
+	'title' => GWF_SITENAME . ' Hírek',
+	'pt_news' => GWF_SITENAME . ' Hírek innen: %s',
+	'mt_news' => 'Hírek, ' . GWF_SITENAME . ', %s',
 	'md_news' => 'WeChall Hírek, Oldal: %s / %s.',
 
 	# Table Headers
@@ -58,19 +58,19 @@ $lang = array(
 	'newsletter_title' => 'WeChall: Hírek',
 	'anrede' => 'Kedves %s',
 	'newsletter_wrap' =>
-		'%s, '.PHP_EOL.
-		PHP_EOL.
-		'Feliratkoztál a hírújságra, és némi hír akad a számodra.'.PHP_EOL.
-		'A leiratkozáshoz kattints az alábbi linkre:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Az újság cikkek itt vannak felsorolva:'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL,
+		'%s, ' . PHP_EOL .
+		PHP_EOL .
+		'Feliratkoztál a hírújságra, és némi hír akad a számodra.' . PHP_EOL .
+		'A leiratkozáshoz kattints az alábbi linkre:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Az újság cikkek itt vannak felsorolva:' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# Types
 	'type_none' => 'Válassz formátumot',
@@ -120,7 +120,7 @@ $lang = array(
 	'btn_forum' => 'Megbeszélés a fórumban',
 
 	# V3.00 (fixes)
-	'rss_img_title' => GWF_SITENAME.' Logo',
+	'rss_img_title' => GWF_SITENAME . ' Logo',
 	'cfg_news_comments' => 'Enable comments',
 );
 ?>

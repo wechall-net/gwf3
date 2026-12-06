@@ -5,8 +5,8 @@ $lang = array(
 	'sel_folder' => 'Выберите папку',
 
 	# Info
-	'pt_guest' => 'Гостевое личное сообщение '.GWF_SITENAME,
-	'pi_guest' => 'На '.GWF_SITENAME.' можно отправить личное сообщение без входа в систему, но ответить вам не смогут. Это удобно для быстрого сообщения об ошибке.',
+	'pt_guest' => 'Гостевое личное сообщение ' . GWF_SITENAME,
+	'pi_guest' => 'На ' . GWF_SITENAME . ' можно отправить личное сообщение без входа в систему, но ответить вам не смогут. Это удобно для быстрого сообщения об ошибке.',
 	'pi_trashcan' => 'Это ваша корзина. Сообщения не удаляются навсегда, вы можете их восстановить.',
 
 	# Buttons
@@ -97,38 +97,38 @@ $lang = array(
 	'th_pm_message' => 'Сообщение',
 
 	# Welcome PM
-	'wpm_title' => 'Добро пожаловать на '.GWF_SITENAME,
+	'wpm_title' => 'Добро пожаловать на ' . GWF_SITENAME,
 	'wpm_message' =>
-		'Здравствуйте, %s'.PHP_EOL.
-		PHP_EOL.
-		'Добро пожаловать на '.GWF_SITENAME.'.'.PHP_EOL.
-		PHP_EOL.
-		'Надеемся, вам понравится наш сайт и вы хорошо проведёте время!'.PHP_EOL,
+		'Здравствуйте, %s' . PHP_EOL .
+		PHP_EOL .
+		'Добро пожаловать на ' . GWF_SITENAME . '.' . PHP_EOL .
+		PHP_EOL .
+		'Надеемся, вам понравится наш сайт и вы хорошо проведёте время!' . PHP_EOL,
 
 	# New PM Email
-	'mail_subj' => GWF_SITENAME.': Новое личное сообщение от %s',
+	'mail_subj' => GWF_SITENAME . ': Новое личное сообщение от %s',
 	'mail_body' =>
-		'Здравствуйте, %s'.PHP_EOL.
-		PHP_EOL.
-		'Для вас есть новое личное сообщение на '.GWF_SITENAME.'.'.PHP_EOL.
-		PHP_EOL.
-		'От: %s'.PHP_EOL.
-		'Тема: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'--------------------------------------------------------------------------'.PHP_EOL.
-		PHP_EOL.
-		'Быстрые действия:'.PHP_EOL.
-		'Автосортировка сообщения:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Удалить сообщение:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'С уважением,'.PHP_EOL.
-		'Робот '.GWF_SITENAME.PHP_EOL,
+		'Здравствуйте, %s' . PHP_EOL .
+		PHP_EOL .
+		'Для вас есть новое личное сообщение на ' . GWF_SITENAME . '.' . PHP_EOL .
+		PHP_EOL .
+		'От: %s' . PHP_EOL .
+		'Тема: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'--------------------------------------------------------------------------' . PHP_EOL .
+		PHP_EOL .
+		'Быстрые действия:' . PHP_EOL .
+		'Автосортировка сообщения:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Удалить сообщение:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'С уважением,' . PHP_EOL .
+		'Робот ' . GWF_SITENAME . PHP_EOL,
 
 	# Admin Config
 	'cfg_pm_captcha' => 'Использовать капчу для гостей?',

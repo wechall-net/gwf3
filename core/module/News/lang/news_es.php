@@ -8,11 +8,11 @@ $lang = array(
 	'err_msg_too_short' => 'Mensaje demasiado corto.',
 
 	# Main
-	'title' => 'Noticias de '.GWF_SITENAME,
+	'title' => 'Noticias de ' . GWF_SITENAME,
 	//'info' => 'Nuestra contribución a su éxito no debería limitarse sólo a los productos.<br/>Una parte de nuestro conocimiento está disponible aquí.<br/>Algunos artículos están sólo disponibles para usuarios registrados.',
-	'pt_news' => GWF_SITENAME.' Noticia de %s',
-	'mt_news' => 'Noticias, '.GWF_SITENAME.', %s',
-	'md_news' => 'Noticias '.GWF_SITENAME.', página %s de %s.',
+	'pt_news' => GWF_SITENAME . ' Noticia de %s',
+	'mt_news' => 'Noticias, ' . GWF_SITENAME . ', %s',
+	'md_news' => 'Noticias ' . GWF_SITENAME . ', página %s de %s.',
 
 	# Table Headers
 	'th_email' => 'Email',
@@ -37,22 +37,22 @@ $lang = array(
 	'msg_no_news' => 'Todavía no hay noticias en esta categoría.',
 
 	# Newsletter
-	'newsletter_title' => GWF_SITENAME.': Noticias',
+	'newsletter_title' => GWF_SITENAME . ': Noticias',
 	'anrede' => 'Estimado/a %s',
 	'newsletter_wrap' =>
-		'%s, '.PHP_EOL.
-		PHP_EOL.
-		'Se inscribió al boletín informativo y hay noticias nuevas para usted.'.PHP_EOL.
-		'Para anular la suscripción al boletín, siga el enlace siguiente:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'El artículo del boletín es:'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL,
+		'%s, ' . PHP_EOL .
+		PHP_EOL .
+		'Se inscribió al boletín informativo y hay noticias nuevas para usted.' . PHP_EOL .
+		'Para anular la suscripción al boletín, siga el enlace siguiente:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'El artículo del boletín es:' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# Types
 	'type_none' => 'Elegir formato',
@@ -93,7 +93,7 @@ $lang = array(
 	'cfg_news_per_feed' => 'Noticias por página',
 
 	# RSS2 Feed
-	'rss_title' => GWF_SITENAME.' Feed de noticias',
+	'rss_title' => GWF_SITENAME . ' Feed de noticias',
 
 	# Edit
 	'ft_edit' => 'Editar noticias (en %s)',
@@ -126,7 +126,7 @@ $lang = array(
 	'btn_forum' => 'Discutir en el foro',
 
 	# V3.00 (fixes)
-	'rss_img_title' => GWF_SITENAME.' Logo',
+	'rss_img_title' => GWF_SITENAME . ' Logo',
 	'cfg_news_comments' => 'Enable comments',
 );
 

@@ -14,7 +14,7 @@ final class GWF_RSS
 
 	public static function displayCData($data)
 	{
-		return '<![CDATA['.htmlspecialchars($data).']]>';
+		return '<![CDATA[' . htmlspecialchars($data) . ']]>';
 	}
 
 	public function __construct($title=null, $descr=null, array $items=null, $webURL=null, $feedURL=null)

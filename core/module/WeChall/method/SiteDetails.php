@@ -4,7 +4,7 @@ final class WeChall_SiteDetails extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^site/details/(\d+)/.*$ index.php?mo=WeChall&me=SiteDetails&sid=$1'.PHP_EOL;
+		return 'RewriteRule ^site/details/(\d+)/.*$ index.php?mo=WeChall&me=SiteDetails&sid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -14,9 +14,9 @@ final class WeChall_SiteDetails extends GWF_Method
 			return $this->onQuickJump();
 		}
 
-		require_once(GWF_CORE_PATH.'module/WeChall/WC_RegAt.php');
-		require_once(GWF_CORE_PATH.'module/WeChall/WC_SiteAdmin.php');
-		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteDescr.php';
+		require_once(GWF_CORE_PATH . 'module/WeChall/WC_RegAt.php');
+		require_once(GWF_CORE_PATH . 'module/WeChall/WC_SiteAdmin.php');
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteDescr.php';
 
 		if (isset($_GET['url']))
 		{
@@ -53,7 +53,7 @@ final class WeChall_SiteDetails extends GWF_Method
 			'can_vote' => $site->canVote(GWF_User::getStaticOrGuest()),
 		);
 		$ajax = isset($_GET['ajax']) ? '_ajax' : '';
-		return $this->module->templatePHP('site_detail'.$ajax.'.php', $tVars);
+		return $this->module->templatePHP('site_detail' . $ajax . '.php', $tVars);
 	}
 
 	private function getLatestPlayers($time, $siteid)
@@ -67,7 +67,7 @@ final class WeChall_SiteDetails extends GWF_Method
 	{
 		$jumps = Common::getPost('quickjumps');
 		if (!is_array($jumps)) {
-			return $this->module->error('err_site').'1';
+			return $this->module->error('err_site') . '1';
 		}
 
 		foreach ($jumps as $key => $value)
@@ -77,15 +77,15 @@ final class WeChall_SiteDetails extends GWF_Method
 			}
 
 			if (false === ($site = WC_Site::getByID($value))) {
-				return $this->module->error('err_site').'2';
+				return $this->module->error('err_site') . '2';
 			}
 
 			$sid = $site->getVar('site_id');
-			GWF_Website::redirect(GWF_WEB_ROOT.'site/details/'.$sid.'/'.$site->urlencodeSEO('site_name'));
+			GWF_Website::redirect(GWF_WEB_ROOT . 'site/details/' . $sid . '/' . $site->urlencodeSEO('site_name'));
 			return '';
 		}
 
-		return $this->module->error('err_site').'3';
+		return $this->module->error('err_site') . '3';
 	}
 }
 

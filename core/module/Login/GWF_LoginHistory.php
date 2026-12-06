@@ -5,7 +5,7 @@ final class GWF_LoginHistory extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'login_history'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'login_history'; }
 	public function getColumnDefines()
 	{
 		return array(

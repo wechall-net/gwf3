@@ -110,7 +110,7 @@ final class GDO_DB_mysqli extends GDO_Database
 
 	public function fetchObject($result)
 	{
-		die('NOT IMPLEMENTED: '.__METHOD__);
+		die('NOT IMPLEMENTED: ' . __METHOD__);
 	}
 
 	public function numRows($result)
@@ -174,25 +174,25 @@ final class GDO_DB_mysqli extends GDO_Database
 
 	public function createTable($tablename, array $defines)
 	{
-		require_once GWF_CORE_PATH.'inc/GDO/db/GDO_DB_mysqli_STRUCT.php';
+		require_once GWF_CORE_PATH . 'inc/GDO/db/GDO_DB_mysqli_STRUCT.php';
 		return GDO_DB_mysqli_STRUCT::createTable($tablename, $defines);
 	}
 
 	public function createColumn($tablename, $columnname, array $define)
 	{
-		require_once GWF_CORE_PATH.'inc/GDO/db/GDO_DB_mysqli_STRUCT.php';
+		require_once GWF_CORE_PATH . 'inc/GDO/db/GDO_DB_mysqli_STRUCT.php';
 		return GDO_DB_mysqli_STRUCT::createColumn($tablename, $columnname, $define);
 	}
 
 	public function renameTable($old_tablename, $new_tablename)
 	{
-		require_once GWF_CORE_PATH.'inc/GDO/db/GDO_DB_mysqli_STRUCT.php';
+		require_once GWF_CORE_PATH . 'inc/GDO/db/GDO_DB_mysqli_STRUCT.php';
 		return GDO_DB_mysqli_STRUCT::renameTable($old_tablename, $new_tablename);
 	}
 
 	public function changeColumn($tablename, $old_columnname, $new_columnname, array $define)
 	{
-		require_once GWF_CORE_PATH.'inc/GDO/db/GDO_DB_mysqli_STRUCT.php';
+		require_once GWF_CORE_PATH . 'inc/GDO/db/GDO_DB_mysqli_STRUCT.php';
 		return GDO_DB_mysqli_STRUCT::changeColumn($tablename, $old_columnname, $new_columnname, $define);
 	}
 

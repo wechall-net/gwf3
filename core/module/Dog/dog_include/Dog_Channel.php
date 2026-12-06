@@ -16,7 +16,7 @@ final class Dog_Channel extends GDO
 	private $privs = array();
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_channels'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_channels'; }
 	public function getOptionsName() { return 'chan_options'; }
 	public function getColumnDefines()
 	{
@@ -36,7 +36,7 @@ final class Dog_Channel extends GDO
 	public function getSID() { return $this->getVar('chan_sid'); }
 	public function getName() { return $this->getVar('chan_name'); }
 	public function displayName() { return $this->getName(); }
-	public function displayLongName() { return $this->getServer()->displayName().$this->getName(); }
+	public function displayLongName() { return $this->getServer()->displayName() . $this->getName(); }
 	public function displayLang() { return GWF_Language::displayNameByISO($this->getLangISO()); }
 	public function getLangISO() { return $this->getVar('chan_lang'); }
 	public function getTriggers() { return $this->getVar('chan_triggers'); }

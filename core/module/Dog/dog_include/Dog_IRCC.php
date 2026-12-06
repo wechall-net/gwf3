@@ -47,7 +47,7 @@ final class Dog_IRCC implements Dog_IRC
 				STREAM_CLIENT_CONNECT,
 				$this->context)))
 		{
-			Dog_Log::error("Dog_IRC::connect() ERROR: stream_socket_client(): URL={$url} CONNECT_TIMEOUT=".$server->getTimeout());
+			Dog_Log::error("Dog_IRC::connect() ERROR: stream_socket_client(): URL={$url} CONNECT_TIMEOUT=" . $server->getTimeout());
 			return Dog_Log::error(sprintf('Dog_IRC::connect() $errno=%d; $errstr=%s', $errno, $errstr));
 		}
 
@@ -82,7 +82,7 @@ final class Dog_IRCC implements Dog_IRC
 
 	public function disconnect($message)
 	{
-		$this->send('QUIT :'.$message);
+		$this->send('QUIT :' . $message);
 //		$this->hard_disconnect();
 	}
 
@@ -241,7 +241,7 @@ final class Dog_IRCC implements Dog_IRC
 
 		if ($len <= $split_len)
 		{
-			return $this->send($prefix.$message);
+			return $this->send($prefix . $message);
 		}
 
 		$i = 0;
@@ -258,10 +258,10 @@ final class Dog_IRCC implements Dog_IRC
 				}
 				$m = substr($message, $i, $j-$i/*-1*/);
 				$i = $j+1;
-				$this->send($prefix.$m);
+				$this->send($prefix . $m);
 			} else
 			{
-				$this->send($prefix.substr($message, $i));
+				$this->send($prefix . substr($message, $i));
 				$i = $len;
 			}
 		}

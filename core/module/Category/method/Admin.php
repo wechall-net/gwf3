@@ -6,7 +6,7 @@ final class Category_Admin extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^category/admin/?$ index.php?mo=Category&me=Admin'.PHP_EOL;
+		return 'RewriteRule ^category/admin/?$ index.php?mo=Category&me=Admin' . PHP_EOL;
 //		return $this->getHTAccessMethod();
 	}
 
@@ -33,7 +33,7 @@ final class Category_Admin extends GWF_Method
 			'by' => 'catid',
 			'dir' => 'asc',
 			'sort_url' => '',
-			'url_new' => GWF_WEB_ROOT.'category/add',
+			'url_new' => GWF_WEB_ROOT . 'category/add',
 		);
 		return $this->module->templatePHP('admin.php', $tVars);
 	}

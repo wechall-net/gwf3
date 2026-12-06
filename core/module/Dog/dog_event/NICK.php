@@ -22,7 +22,7 @@ if ($old_user)
 	$serv->removeUser($old_user);
 
 	echo "OLD DOG: {$old_user->getName()}\n";
-	echo "OLD DOG: ".Dog::getNickname()."\n";
+	echo "OLD DOG: " . Dog::getNickname() . "\n";
 
 	if ($old_user->getName() === Dog::getNickname())
 	{

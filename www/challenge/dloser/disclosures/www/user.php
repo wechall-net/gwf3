@@ -2,7 +2,7 @@
 class DLDC_User extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dldc_users'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dldc_users'; }
 	public function getColumnDefines()
 	{
 		return array(

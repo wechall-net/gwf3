@@ -103,7 +103,7 @@ final class Prison_Block1 extends SR_Location
 	public function getSolution(SR_Player $player)
 	{
 		$pname = strtolower($player->getName());
-		$hash = substr(md5(LAMB_PASSWORD2.md5($pname).LAMB_PASSWORD2), 2, 16);
+		$hash = substr(md5(LAMB_PASSWORD2 . md5($pname) . LAMB_PASSWORD2), 2, 16);
 		return sprintf('%s!%s!gunda', $pname, $hash);
 	}
 }

@@ -12,7 +12,7 @@ if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 $sess = GWF_User::isLoggedIn() ? GWF_User::getStaticOrGuest()->displayUsername() : GWF_Session::getSessID();
 $payload = $chall->lang('payload', array($sess));
 $nonce_zero = GWF_Skein::hashString($payload);
-$payload = '<pre style="word-break:break-all; white-space:pre-wrap;">'.$payload.'</pre>';
+$payload = '<pre style="word-break:break-all; white-space:pre-wrap;">' . $payload . '</pre>';
 $difficultyString = '00000000';
 
 if (isset($_POST['answer']))
@@ -27,7 +27,7 @@ if (isset($_POST['answer']))
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_nonce_fmt'), false);
 	} else
 	{
-		$hash = GWF_Skein::hashString($nonce_zero.$nonce);
+		$hash = GWF_Skein::hashString($nonce_zero . $nonce);
 		if (Common::startsWith($hash, $difficultyString))
 		{
 			$chall->onChallengeSolved();
@@ -41,9 +41,9 @@ if (isset($_POST['answer']))
 $chall->showHeader();
 
 $hrefSpecs = '/challenge/britcoin/britcoinspecs.grfc';
-echo GWF_Box::box($chall->lang('info', array($hrefSpecs, $payload, $nonce_zero, $difficultyString)), $chall->lang('title').' – '.$chall->lang('subtitle'));
+echo GWF_Box::box($chall->lang('info', array($hrefSpecs, $payload, $nonce_zero, $difficultyString)), $chall->lang('title') . ' – ' . $chall->lang('subtitle'));
 
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 formSolutionbox($chall);
 
 echo $chall->copyrightFooter();

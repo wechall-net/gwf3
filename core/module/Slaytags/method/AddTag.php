@@ -50,7 +50,7 @@ final class Slaytags_AddTag extends GWF_Method
 		$form = $this->formAddTag();
 		if (false !== ($error = $form->validate($this->module)))
 		{
-			return $error.$this->templateAddTag();
+			return $error . $this->templateAddTag();
 		}
 
 		$user = GWF_Session::getUser();
@@ -63,7 +63,7 @@ final class Slaytags_AddTag extends GWF_Method
 			'st_name' => $form->getVar('tag'),
 		), false);
 
-		$href = $this->module->getMethodURL('Tag', '&stid='.Common::getGetInt('stid', '0'));
+		$href = $this->module->getMethodURL('Tag', '&stid=' . Common::getGetInt('stid', '0'));
 		return $this->module->message('msg_tag_added', array($href));
 	}
 }

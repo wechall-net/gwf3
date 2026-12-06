@@ -11,7 +11,7 @@ final class Dog_QuitJoinChannel extends Dog_QuitJoin
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_quit_join_c'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_quit_join_c'; }
 	public function getOptionsName() { return 'dqj_options'; }
 	public function getColumnDefines()
 	{

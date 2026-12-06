@@ -24,7 +24,7 @@ final class GWF_InstallGWF
 			'mail' => array('404,403', 'text'),
 			# Captcha Config
 			'CaptchaBGColor' => array('FFFFFF', 'text'),
-			'CaptchaFont' => array(GWF_PATH.'extra/font/teen.ttf', 'text'),
+			'CaptchaFont' => array(GWF_PATH . 'extra/font/teen.ttf', 'text'),
 			'CaptchaWidth' => array('210', 'int'),
 			'CaptchaHeight' => array('42', 'int'),
 			# Security

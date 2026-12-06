@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	'pt_register' => 'Regisztrálás itt: '.GWF_SITENAME,
+	'pt_register' => 'Regisztrálás itt: ' . GWF_SITENAME,
 
 	'title_register' => 'Regisztrálás',
 
@@ -28,28 +28,28 @@ $lang = array(
 	'msg_activated' => 'Sikeres aktiválás. Próbálj meg belépni.',
 	'msg_registered' => 'Köszönjük, hogy regisztráltálT.',
 
-	'regmail_subject' => 'Regisztráció : '.GWF_SITENAME,
+	'regmail_subject' => 'Regisztráció : ' . GWF_SITENAME,
 	'regmail_body' =>
-		'Hello %s<br/>'.
-		'<br/>'.
-		'Köszönjük hogy regisztráltál a(z) '.GWF_SITENAME.' oldalra.<br/>'.
-		'A regisztráció befejezéséhez először aktiválnod kell a fiókot. Ezt úgy teheted meg, hogy az alábbi URL-t meglátogatod.<br/>'.
-		'Ha nem regisztráltál a(z) '.GWF_SITENAME.' oldalon, hagyd figyelmen kívül vagy lépj kapcsolatba velünk: '.GWF_SUPPORT_EMAIL.'.<br/>'.
-		'<br/>'.
-		'%s<br/>'.
-		'<br/>'.
-		'%s'.
-		'Üdvözlettel,<br/>'.
-		'A(z) '.GWF_SITENAME.' csapata.',
+		'Hello %s<br/>' .
+		'<br/>' .
+		'Köszönjük hogy regisztráltál a(z) ' . GWF_SITENAME . ' oldalra.<br/>' .
+		'A regisztráció befejezéséhez először aktiválnod kell a fiókot. Ezt úgy teheted meg, hogy az alábbi URL-t meglátogatod.<br/>' .
+		'Ha nem regisztráltál a(z) ' . GWF_SITENAME . ' oldalon, hagyd figyelmen kívül vagy lépj kapcsolatba velünk: ' . GWF_SUPPORT_EMAIL . '.<br/>' .
+		'<br/>' .
+		'%s<br/>' .
+		'<br/>' .
+		'%s' .
+		'Üdvözlettel,<br/>' .
+		'A(z) ' . GWF_SITENAME . ' csapata.',
 	'err_tos' => 'Hiba: Egyet kell értened az EULA-val a regisztrációhoz.',
 
 	'regmail_ptbody' =>
-		'A belépési adataid:<br/><b>'.
-		'Felhasználói név: %s<br/>'.
-		'Jelszó: %s<br/>'.
-		'</b><br/>'.
-		'Jó ötlet törölni ezt az e-mailt és a jelszót máshol tárolni.<br/>'.
-		'Mi sem tároljuk a jelszavad nyílt szöveges formában, így te se tedd ezt.<br/>'.
+		'A belépési adataid:<br/><b>' .
+		'Felhasználói név: %s<br/>' .
+		'Jelszó: %s<br/>' .
+		'</b><br/>' .
+		'Jó ötlet törölni ezt az e-mailt és a jelszót máshol tárolni.<br/>' .
+		'Mi sem tároljuk a jelszavad nyílt szöveges formában, így te se tedd ezt.<br/>' .
 		'<br/>',
 
 	### Admin Config ###
@@ -71,10 +71,10 @@ $lang = array(
 	'th_token' => 'Token',
 	'th_timestamp' => 'Regisztráció ideje',
 	'th_ip' => 'Regisztrációs IP',
-	'tt_username' => 'A felhasználói névnek betűvel kell kezdődnie.'.PHP_EOL.'Csak betűt, számot és alulvonást tartalmazhat. Length has to be 3 - %s chars.',
+	'tt_username' => 'A felhasználói névnek betűvel kell kezdődnie.' . PHP_EOL . 'Csak betűt, számot és alulvonást tartalmazhat. Length has to be 3 - %s chars.',
 	'tt_email' => 'Érvényes e-mail cím szükséges a regisztrációhoz.',
 
-	'info_no_cookie' => 'A böngésződ vagy nem támogatja a sütiket, nincs engedélyezve a(z) '.GWF_SITENAME.' oldal számára, pedig a sütik nélkül nem tudod használni az oldalt.',
+	'info_no_cookie' => 'A böngésződ vagy nem támogatja a sütiket, nincs engedélyezve a(z) ' . GWF_SITENAME . ' oldal számára, pedig a sütik nélkül nem tudod használni az oldalt.',
 
 	# v2.01 (fixes)
 	'msg_mail_sent' => 'Egy E-mailt küldtünk neked, amiben benne van, hogyan tudod aktiválni a fiókodat.',

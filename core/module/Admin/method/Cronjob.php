@@ -10,7 +10,7 @@ final class Admin_Cronjob extends GWF_Method
 
 	public function execute()
 	{
-		return $this->module->templateNav().$this->templateCronjob();
+		return $this->module->templateNav() . $this->templateCronjob();
 	}
 
 	private function templateCronjob()

@@ -39,7 +39,7 @@ final class GWF_Website
 
 		GWF_HTML::init();
 
-		self::addLink(GWF_WEB_ROOT.'favicon.ico', 'img/x-icon', 'shortcut icon');
+		self::addLink(GWF_WEB_ROOT . 'favicon.ico', 'img/x-icon', 'shortcut icon');
 		self::addMeta(array('Content-Type', 'text/html; charset=utf-8', 1));
 	}
 
@@ -68,8 +68,8 @@ final class GWF_Website
 	public static function isHTML() { return false === strpos(GWF_DEFAULT_DOCTYPE, 'xhtml'); }
 	public static function getBirthdate() { return GWF_Settings::getSetting('gwf_site_birthdate', date('Ymd')); } //TODO: move to other file
 	public static function getDefaultOutput() { return self::$_output; }
-	public static function displayPageTitle() { return htmlspecialchars(self::$_page_title_pre.self::$_page_title.self::$_page_title_post); }
-	public static function indent(&$str, $num=1) { return str_replace("\n", "\n".  str_repeat("\t", $num), $str); }
+	public static function displayPageTitle() { return htmlspecialchars(self::$_page_title_pre . self::$_page_title . self::$_page_title_post); }
+	public static function indent(&$str, $num=1) { return str_replace("\n", "\n" . str_repeat("\t", $num), $str); }
 
 	public static function redirect($url) { header('Location: ' . $url); }
 	public static function redirectMeta($url, $seconds) { header(sprintf('refresh: %d; url=%s', $seconds, $url)); }
@@ -78,7 +78,7 @@ final class GWF_Website
 		$url = GWF_WEB_ROOT;
 		if (false !== ($url2 = GWF_Session::getLastURL()))
 		{
-			$url = GWF_WEB_ROOT.ltrim($url2, '/');
+			$url = GWF_WEB_ROOT . ltrim($url2, '/');
 		}
 		self::redirect($url);
 	}
@@ -115,7 +115,7 @@ final class GWF_Website
 	public static function parseLink($href)
 	{
 		$url = parse_url(urldecode($href));
-		$scheme = isset($url['scheme']) ? $url['scheme'].'://' : '';
+		$scheme = isset($url['scheme']) ? $url['scheme'] . '://' : '';
 		$host = isset($url['host']) ? htmlspecialchars($url['host']) : '';
 		$port = isset($url['port']) ? sprintf(':%d', $url['port']) : '';
 		$path = isset($url['path']) ? htmlspecialchars($url['path']) : '';
@@ -154,8 +154,8 @@ final class GWF_Website
 		{
 			list($href, $type, $rel, $media, $title) = $link;
 			$media = self::$_media[$media];
-			$media = $media === '' ? '' : ' media="'.$media.'"';
-			$title = $title === '' ? '' : ' title="'.$title.'"';
+			$media = $media === '' ? '' : ' media="' . $media . '"';
+			$title = $title === '' ? '' : ' title="' . $title . '"';
 
 			$back .= sprintf('<link rel="%s" type="%s" href="%s"%s%s%s', $rel, $type, $href, $media, $title, self::$xhtml);
 		}
@@ -177,7 +177,7 @@ final class GWF_Website
 	{
 		foreach($paths as $path)
 		{
-			self::addCSS($pre.$path.$after);
+			self::addCSS($pre . $path . $after);
 		}
 	}
 
@@ -247,13 +247,13 @@ final class GWF_Website
 		{
 			$back .= sprintf('<script type="text/javascript" src="%s"></script>', htmlspecialchars($js));
 		}
-		return $back.self::displayJavascriptInline();
+		return $back . self::displayJavascriptInline();
 	}
 
 	public static function displayJavascriptInline()
 	{
-		$inline_defines = sprintf('var GWF_WEB_ROOT = \'%s\'; var GWF_DOMAIN = \'%s\';'.PHP_EOL, GWF_WEB_ROOT, GWF_DOMAIN);
-		return sprintf('<script type="text/javascript">%s</script>', $inline_defines.self::$_javascript_inline.self::displayJavascriptOnload());
+		$inline_defines = sprintf('var GWF_WEB_ROOT = \'%s\'; var GWF_DOMAIN = \'%s\';' . PHP_EOL, GWF_WEB_ROOT, GWF_DOMAIN);
+		return sprintf('<script type="text/javascript">%s</script>', $inline_defines . self::$_javascript_inline . self::displayJavascriptOnload());
 	}
 
 	private static function displayJavascriptOnload()
@@ -302,11 +302,11 @@ final class GWF_Website
 
 	public static function getHTMLBody($page)
 	{
-		return self::getHTMLbody_head() . self::getDefaultOutput() .  $page . self::getHTMLbody_foot();
+		return self::getHTMLbody_head() . self::getDefaultOutput() . $page . self::getHTMLbody_foot();
 	}
 
 	public static function displayPage($page)
 	{
-		return self::getHTMLHead() . self::getHTMLBody($page) . PHP_EOL.'</html>';
+		return self::getHTMLHead() . self::getHTMLBody($page) . PHP_EOL . '</html>';
 	}
 }

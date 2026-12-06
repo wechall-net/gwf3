@@ -69,7 +69,7 @@ class GWF_Message {
 		if(!isset(self::$bbSmileyPath))
 		{
 			$path = sprintf('img/%s/smile/', GWF_ICON_SET);
-			if(is_dir(GWF_WWW_PATH.$path))
+			if(is_dir(GWF_WWW_PATH . $path))
 			{
 				self::$bbSmileyPath = $path;
 			} else

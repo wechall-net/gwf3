@@ -16,8 +16,8 @@ $is_admin = GWF_User::isStaffS();
 if ($is_admin) {
 	$headers[] = array($tLang->lang('th_csolve_time_taken'), 'csolve_time_taken');
 }
-echo '<table class="wc_chall_table" id="wc_profile_challenges">'.PHP_EOL;
-$raw = '<tr><th colspan="'.count($headers).'">'.$tVars['table_title'].'</th></tr>';
+echo '<table class="wc_chall_table" id="wc_profile_challenges">' . PHP_EOL;
+$raw = '<tr><th colspan="' . count($headers) . '">' . $tVars['table_title'] . '</th></tr>';
 echo GWF_Table::displayHeaders1($headers, $tVars['sort_url'], '', '', 'pcby', 'pcdir', $raw);
 
 $chall = new WC_Challenge(false);
@@ -30,29 +30,29 @@ foreach ($tVars['data'] as $row)
 
 	echo GWF_Table::rowStart();
 
-	echo '<td class="gwf_num">'.$row['chall_score'].'</td>'.PHP_EOL;
-	echo '<td class="nowrap" colspan="2">'.$chall->displayLink($solved).'</td>'.PHP_EOL;
-	echo '<td class="gwf_num"><a href="'.$chall->getSolverHREF().'">'.$row['chall_solvecount'].'</a></td>'.PHP_EOL;
-	echo '<td class="gwf_date">'.$chall->displayAge().'</td>'.PHP_EOL;
-	echo '<td class="gwf_num">'.sprintf('<a href="%s">%s</a>', $href_votes, $chall->displayDif()).'</td>'.PHP_EOL;
-	echo '<td class="gwf_num">'.sprintf('<a href="%s">%s</a>', $href_votes, $chall->displayEdu()).'</td>'.PHP_EOL;
-	echo '<td class="gwf_num">'.sprintf('<a href="%s">%s</a>', $href_votes, $chall->displayFun()).'</td>'.PHP_EOL;
+	echo '<td class="gwf_num">' . $row['chall_score'] . '</td>' . PHP_EOL;
+	echo '<td class="nowrap" colspan="2">' . $chall->displayLink($solved) . '</td>' . PHP_EOL;
+	echo '<td class="gwf_num"><a href="' . $chall->getSolverHREF() . '">' . $row['chall_solvecount'] . '</a></td>' . PHP_EOL;
+	echo '<td class="gwf_date">' . $chall->displayAge() . '</td>' . PHP_EOL;
+	echo '<td class="gwf_num">' . sprintf('<a href="%s">%s</a>', $href_votes, $chall->displayDif()) . '</td>' . PHP_EOL;
+	echo '<td class="gwf_num">' . sprintf('<a href="%s">%s</a>', $href_votes, $chall->displayEdu()) . '</td>' . PHP_EOL;
+	echo '<td class="gwf_num">' . sprintf('<a href="%s">%s</a>', $href_votes, $chall->displayFun()) . '</td>' . PHP_EOL;
 	if ($solved) {
-		echo '<td class="gwf_date">'.GWF_Time::displayDate($row['csolve_date']).'</td>'.PHP_EOL;
+		echo '<td class="gwf_date">' . GWF_Time::displayDate($row['csolve_date']) . '</td>' . PHP_EOL;
 	} else {
-		echo '<td></td>'.PHP_EOL;
+		echo '<td></td>' . PHP_EOL;
 	}
-	echo '<td>'.$chall->displayBoardLinks(true, $solved).'</td>'.PHP_EOL;
+	echo '<td>' . $chall->displayBoardLinks(true, $solved) . '</td>' . PHP_EOL;
 	if ($is_admin) {
 		if ($solved) {
 			$seconds = $row['csolve_time_taken'];
 			if ($seconds === '0') {
-				echo '<td class="gwf_date">???</td>'.PHP_EOL;
+				echo '<td class="gwf_date">???</td>' . PHP_EOL;
 			} else {
-				echo '<td class="gwf_date">'.GWF_Time::humanDuration($seconds).'</td>'.PHP_EOL;
+				echo '<td class="gwf_date">' . GWF_Time::humanDuration($seconds) . '</td>' . PHP_EOL;
 			}
 		} else {
-			echo '<td></td>'.PHP_EOL;
+			echo '<td></td>' . PHP_EOL;
 		}
 	}
 
@@ -60,5 +60,5 @@ foreach ($tVars['data'] as $row)
 //	var_dump($row);
 }
 
-echo '</table>'.PHP_EOL;
+echo '</table>' . PHP_EOL;
 ?>

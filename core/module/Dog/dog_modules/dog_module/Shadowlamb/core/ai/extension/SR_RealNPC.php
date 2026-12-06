@@ -30,9 +30,9 @@ abstract class SR_RealNPC extends SR_RealNPCBase
 
 	public function msg($key, $args=NULL)
 	{
-		echo "AI MSG: $key ".implode(', ', $args)."\n";
+		echo "AI MSG: $key " . implode(', ', $args) . "\n";
 		$this->setChatPartner(Shadowcmd::$CURRENT_PLAYER);
-		$this->realnpcfunc('msg_'.$key, $args);
+		$this->realnpcfunc('msg_' . $key, $args);
 		return true;
 	}
 
@@ -56,7 +56,7 @@ abstract class SR_RealNPC extends SR_RealNPCBase
 	{
 		$action = $this->getParty()->getAction();
 		$prefix = $this->isFighting() ? 'aic_' : 'ai_';
-		$method_name = $prefix.$function_name;
+		$method_name = $prefix . $function_name;
 		$min = 10001;
 		$max = 0;
 
@@ -113,8 +113,8 @@ abstract class SR_RealNPC extends SR_RealNPCBase
 		echo "ai_pushed_action\n";
 		var_dump(func_get_args());
 		$this->realnpcfunc('before_pushing_action');
-		$this->realnpcfunc('completed_'.$oldaction);
-		$this->realnpcfunc('beginning_'.$newaction);
+		$this->realnpcfunc('completed_' . $oldaction);
+		$this->realnpcfunc('beginning_' . $newaction);
 		$this->realnpcfunc('after_pushing_action');
 	}
 

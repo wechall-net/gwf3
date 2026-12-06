@@ -4,15 +4,15 @@ $userid = GWF_Session::getUserID();
 $can = $tVars['module']->cfgAllowedPOIs();
 $have = GWF_ProfilePOI::getPOICount($userid);
 $left = $can - $have;
-$href_settings = GWF_WEB_ROOT.'profile_settings';
-$href_whitelist = GWF_WEB_ROOT.'index.php?mo=Profile&amp;me=POISWhitelist';
+$href_settings = GWF_WEB_ROOT . 'profile_settings';
+$href_whitelist = GWF_WEB_ROOT . 'index.php?mo=Profile&amp;me=POISWhitelist';
 echo GWF_Box::box($tLang->lang('poi_info', array($left, $can, $href_settings, $href_whitelist)));
 
 echo GWF_Box::box($tLang->lang('poi_privacy'), $tLang->lang('poi_privacy_t'));
 
 echo GWF_Box::box($tLang->lang('poi_stats', array($tVars['total'], $tVars['visible'])), $tLang->lang('poi_stats_t'));
 
-$usage = '<ul><li>'.implode('</li><li>', $tLang->lang('poi_usage_data')).'</li></ul>'.PHP_EOL;
+$usage = '<ul><li>' . implode('</li><li>', $tLang->lang('poi_usage_data')) . '</li></ul>' . PHP_EOL;
 echo GWF_Box::box($usage, $tLang->lang('poi_usage'));
 
 $helper  = '<div id="poi_init">';
@@ -21,7 +21,7 @@ $helper .= sprintf('<button onclick="window.gwf.profile.init(true)" >%s</button>
 $helper .= '</div>';
 $helper .= sprintf('<div><input id="jump_address" type="text" placeholder="%s" /></div>', $tLang->lang('ph_poi_jump'));
 
-echo '<div id="poi_helper">'.GWF_Box::box($helper, $tLang->lang('poi_helper')).'</div>'.PHP_EOL;
+echo '<div id="poi_helper">' . GWF_Box::box($helper, $tLang->lang('poi_helper')) . '</div>' . PHP_EOL;
 ?>
 <div id="profile_map"></div>
 <script type="text/javascript">

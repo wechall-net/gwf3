@@ -12,7 +12,7 @@ final class Slaytags_AddLyrics extends GWF_Method
 
 		if (isset($_POST['add']))
 		{
-			return $this->onAddLyrics($song).$this->templateAddLyrics($song);
+			return $this->onAddLyrics($song) . $this->templateAddLyrics($song);
 		}
 
 		return $this->templateAddLyrics($song);

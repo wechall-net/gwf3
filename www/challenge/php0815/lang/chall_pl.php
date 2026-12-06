@@ -3,10 +3,10 @@
 $lang = array(
 	'title' => 'PHP 0815 skrypt',
 
-	'Mam <a href="%1$s">skrypt</a>, który jest podatny na SQL Injection.<br/>'.
-	'Twoim zadaniem jest wskazanie sposobu na jego naprawę.<br/>'.
-	'Rozwiązaniem jest najktórsza zmiana, gwarantująca, że skrypt nadal będzie działać.<br/>'.
-	'Jeśli myślisz, że <i>&quot;urldecode()&quot;</i> naprawi problem, po prostu wpisz to jako rozwiązanie.<br/>'.
+	'Mam <a href="%1$s">skrypt</a>, który jest podatny na SQL Injection.<br/>' .
+	'Twoim zadaniem jest wskazanie sposobu na jego naprawę.<br/>' .
+	'Rozwiązaniem jest najktórsza zmiana, gwarantująca, że skrypt nadal będzie działać.<br/>' .
+	'Jeśli myślisz, że <i>&quot;urldecode()&quot;</i> naprawi problem, po prostu wpisz to jako rozwiązanie.<br/>' .
 	'Jest to rodzaj treningowego zadania, nie krępuj się rozmawiać o nim na forum. :)',
 
 	'08151' => 'Good job, you typecasted $show to an integer value. The real world solution is (int) or intval() or even settype()',

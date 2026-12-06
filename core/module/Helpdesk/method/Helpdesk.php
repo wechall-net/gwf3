@@ -5,7 +5,7 @@ final class Helpdesk_Helpdesk extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^helpdesk/?$ index.php?mo=Helpdesk&me=Helpdesk'.PHP_EOL;
+		return 'RewriteRule ^helpdesk/?$ index.php?mo=Helpdesk&me=Helpdesk' . PHP_EOL;
 	}
 
 	public function getPageMenuLinks()
@@ -14,7 +14,7 @@ final class Helpdesk_Helpdesk extends GWF_Method
 				array(
 						'page_url' => 'helpdesk',
 						'page_title' => 'Helpdesk',
-						'page_meta_desc' => GWF_SITENAME.' Helpdesk',
+						'page_meta_desc' => GWF_SITENAME . ' Helpdesk',
 				),
 		);
 	}

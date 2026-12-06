@@ -9,7 +9,7 @@ final class SR_Bounty extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_bounty'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_bounty'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -125,13 +125,13 @@ final class SR_Bounty extends GDO
 
 	private static function sumBounty(SR_Player $victim)
 	{
-		return self::table(__CLASS__)->selectVar('SUM(sr4bo_bounty)', 'sr4bo_victim='.$victim->getID());
+		return self::table(__CLASS__)->selectVar('SUM(sr4bo_bounty)', 'sr4bo_victim=' . $victim->getID());
 	}
 
 	public static function onKilledByHuman(SR_Player $killer, SR_Player $victim)
 	{
 		$b = chr(2);
-		$where = 'sr4bo_victim='.$victim->getID();
+		$where = 'sr4bo_victim=' . $victim->getID();
 		$bounty = self::table(__CLASS__)->selectAll('sr4bo_id, sr4bo_bounty', $where, '');
 		$sum = 0;
 		foreach ($bounty as $data)

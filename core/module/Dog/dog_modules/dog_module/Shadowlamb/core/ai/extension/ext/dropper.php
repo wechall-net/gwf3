@@ -13,7 +13,7 @@ class SR_AI_dropper extends SR_AIExtension
 			foreach (self::getUnwantedItems(5000) as $item)
 			{
 				$item instanceof SR_Item;
-				SR_AIGoal::addGoal($npc, 'cleanup', new SR_AIGoal('drop '.$item->getItemName(), $item->getVar('urgengy')));
+				SR_AIGoal::addGoal($npc, 'cleanup', new SR_AIGoal('drop ' . $item->getItemName(), $item->getVar('urgengy')));
 				break;
 			}
 		}

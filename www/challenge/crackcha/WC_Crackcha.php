@@ -2,7 +2,7 @@
 final class WC_Crackcha extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_chall_crackcha'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_chall_crackcha'; }
 	public function getColumnDefines()
 	{
 		return array(

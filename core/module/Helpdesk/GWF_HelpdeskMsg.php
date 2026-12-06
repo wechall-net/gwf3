@@ -12,7 +12,7 @@ final class GWF_HelpdeskMsg extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'helpdesk_msg'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'helpdesk_msg'; }
 	public function getOptionsName() { return 'hdm_options'; }
 	public function getColumnDefines()
 	{
@@ -29,7 +29,7 @@ final class GWF_HelpdeskMsg extends GDO
 	public static function getByID($id) { return self::table(__CLASS__)->getBy('hdm_id', $id); }
 	public function getID() { return $this->getVar('hdm_id'); }
 	public function isFAQ() { return $this->isOptionEnabled(self::FAQ); }
-	public function hrefFAQ($mode) { return GWF_WEB_ROOT.'index.php?mo=Helpdesk&me=Ticket&message='.$this->getID().'&ticket='.$this->getVar('hdm_tid').'&msgfaq='.$mode; }
+	public function hrefFAQ($mode) { return GWF_WEB_ROOT . 'index.php?mo=Helpdesk&me=Ticket&message=' . $this->getID() . '&ticket=' . $this->getVar('hdm_tid') . '&msgfaq=' . $mode; }
 	/**
 	 * Get the author of this message.
 	 * @return GWF_User

@@ -65,7 +65,7 @@ final class GWF_Mail
 
 	public static function sendDebugMail($subject, $body)
 	{
-		return self::sendMailS(GWF_BOT_EMAIL, Common::getConst('GWF_ERROR_EMAIL', GWF_ADMIN_EMAIL), GWF_SITENAME.$subject, GWF_Debug::getDebugText($body), false, true);
+		return self::sendMailS(GWF_BOT_EMAIL, Common::getConst('GWF_ERROR_EMAIL', GWF_ADMIN_EMAIL), GWF_SITENAME . $subject, GWF_Debug::getDebugText($body), false, true);
 	}
 
 // 	private static function br2nl($s, $nl=PHP_EOL)
@@ -145,13 +145,13 @@ final class GWF_Mail
 		$subject = $this->getUTF8Subject();
 		$contentType = $html ? 'text/html' : 'text/plain';
 		$headers .=
-			"Content-Type: $contentType; charset=utf-8".self::HEADER_NEWLINE
-			."MIME-Version: 1.0".self::HEADER_NEWLINE
-			."Content-Transfer-Encoding: 8bit".self::HEADER_NEWLINE
-			."X-Mailer: PHP".self::HEADER_NEWLINE
-			.'From: '.$from.self::HEADER_NEWLINE
-			.'Reply-To: '.$from.self::HEADER_NEWLINE
-			.'Return-Path: '.$from;
+			"Content-Type: $contentType; charset=utf-8" . self::HEADER_NEWLINE
+			. "MIME-Version: 1.0" . self::HEADER_NEWLINE
+			. "Content-Transfer-Encoding: 8bit" . self::HEADER_NEWLINE
+			. "X-Mailer: PHP" . self::HEADER_NEWLINE
+			. 'From: ' . $from . self::HEADER_NEWLINE
+			. 'Reply-To: ' . $from . self::HEADER_NEWLINE
+			. 'Return-Path: ' . $from;
 		$encrypted = $this->encrypt($message);
 		if (GWF_DEBUG_EMAIL & 16)
 		{
@@ -172,13 +172,13 @@ final class GWF_Mail
 		$bound_mix = "GWF3-MIX-{$random_hash}";
 		$bound_alt = "GWF3-ALT-{$random_hash}";
 		$headers =
-			"Content-Type: multipart/mixed; boundary=\"{$bound_mix}\"".self::HEADER_NEWLINE
-			."MIME-Version: 1.0".self::HEADER_NEWLINE
-			."Content-Transfer-Encoding: 8bit".self::HEADER_NEWLINE
-			."X-Mailer: PHP".self::HEADER_NEWLINE
-			.'From: '.$from.self::HEADER_NEWLINE
-			.'Reply-To: '.$from.self::HEADER_NEWLINE
-			.'Return-Path: '.$from;
+			"Content-Type: multipart/mixed; boundary=\"{$bound_mix}\"" . self::HEADER_NEWLINE
+			. "MIME-Version: 1.0" . self::HEADER_NEWLINE
+			. "Content-Transfer-Encoding: 8bit" . self::HEADER_NEWLINE
+			. "X-Mailer: PHP" . self::HEADER_NEWLINE
+			. 'From: ' . $from . self::HEADER_NEWLINE
+			. 'Reply-To: ' . $from . self::HEADER_NEWLINE
+			. 'Return-Path: ' . $from;
 
 		$message  = "--$bound_mix\n";
 		$message .= "Content-Type: multipart/alternative; boundary=\"$bound_alt\"\n";
@@ -248,7 +248,7 @@ final class GWF_Mail
 		$myhash = $this->computeSentHash();
 		$timeout = time() - self::$RESEND_THRESHOLD;
 
-		$filename = GWF_WWW_PATH.self::$RESEND_PATH;
+		$filename = GWF_WWW_PATH . self::$RESEND_PATH;
 
 		if ($fh = fopen($filename, 'c+'))
 		{
@@ -293,8 +293,8 @@ final class GWF_Mail
 
 	private function computeSentHash()
 	{
-		$b = $this->subject.$this->body;
-		return crc32($b).md5($b).substr(sha1($b), 0, 32);
+		$b = $this->subject . $this->body;
+		return crc32($b) . md5($b) . substr(sha1($b), 0, 32);
 	}
 
 	private function setupGPG(GWF_User $user)
@@ -320,19 +320,19 @@ final class GWF_Mail
 
 		if (false === function_exists('gnupg_init'))
 		{
-			return $message.PHP_EOL.'GnuPG Error: gnupg extension is missing.';
+			return $message . PHP_EOL . 'GnuPG Error: gnupg extension is missing.';
 		}
 
 		if (false === ($gpg = gnupg_init()))
 		{
-			return $message.PHP_EOL.'GnuPG Error: gnupg_init() failed.';
+			return $message . PHP_EOL . 'GnuPG Error: gnupg_init() failed.';
 		}
 
 		if ($this->gpgKey !== '')
 		{
 			if (false === gnupg_addencryptkey($gpg, $this->gpgKey))
 			{
-				return $message.PHP_EOL.'GnuPG Error: gnupg_addencryptkey() failed.';
+				return $message . PHP_EOL . 'GnuPG Error: gnupg_addencryptkey() failed.';
 			}
 		}
 
@@ -364,13 +364,13 @@ final class GWF_Mail
 		if ($signed === true)
 		{
 			if (false === ($back = gnupg_encryptsign($gpg, $message))) {
-				return $message.PHP_EOL.'GnuPG Error: gnupg_encryptsign() failed.';
+				return $message . PHP_EOL . 'GnuPG Error: gnupg_encryptsign() failed.';
 			}
 		} else
 		{
 			if (false === ($back = gnupg_encrypt($gpg, $message))) {
 				return #$message.PHP_EOL.
-					'GnuPG Error: gnupg_encrypt() failed.'.PHP_EOL.'Message has been removed!';
+					'GnuPG Error: gnupg_encrypt() failed.' . PHP_EOL . 'Message has been removed!';
 			}
 		}
 

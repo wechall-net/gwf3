@@ -25,12 +25,12 @@ $lang = array(
 	'md_about' => 'PoolTool on huijaamisohjelma Aapelin biljardiin. PoolTool on Java-pohjainen ja perustuu avoimeen lähdekoodiin.',
 
 	'about' =>
-		'PoolTool huijaus / apuohjelma <a href="http://aapeli.com">Aapelin</a> biljardiin ja sen ovat luoneet <em>theAnswer</em> ja <em>Gizmore</em>. PoolTool on tehty käyttäen <a href="http://www.java.com/en/download/manual.jsp">Javaa</a> ja käyttääksesi sitä sinulla pitäisi olla Java-versio 5 tai uudempi. Ohjelma on tarkoitettu vain opetuskäyttöön <b>emmekä me käytä sitä toisia pelaajia vastaan</b>.<br/>'.
-		'<br/>'.
-		'<a href="http://en.wikipedia.org/wiki/Cheating_in_online_games">Huijaaminen</a> pilaa hauskan pelaamisen ja pitkällä aikavälillä pelaajan . Joten käytä sitä vain opetustarkoituksiin.<br/>'.
-		'<br/>'.
-		'Huom: <b>PoolToolin ei auta taitavia pelaajia.</b><br/>'.
-		'Tällähetkellä PoolTool toimii vain Aapelissa. Muissa peleissä toimiminen saattaisi vaatia vain pieniä muutoksia koodiin.<br/>'.
+		'PoolTool huijaus / apuohjelma <a href="http://aapeli.com">Aapelin</a> biljardiin ja sen ovat luoneet <em>theAnswer</em> ja <em>Gizmore</em>. PoolTool on tehty käyttäen <a href="http://www.java.com/en/download/manual.jsp">Javaa</a> ja käyttääksesi sitä sinulla pitäisi olla Java-versio 5 tai uudempi. Ohjelma on tarkoitettu vain opetuskäyttöön <b>emmekä me käytä sitä toisia pelaajia vastaan</b>.<br/>' .
+		'<br/>' .
+		'<a href="http://en.wikipedia.org/wiki/Cheating_in_online_games">Huijaaminen</a> pilaa hauskan pelaamisen ja pitkällä aikavälillä pelaajan . Joten käytä sitä vain opetustarkoituksiin.<br/>' .
+		'<br/>' .
+		'Huom: <b>PoolToolin ei auta taitavia pelaajia.</b><br/>' .
+		'Tällähetkellä PoolTool toimii vain Aapelissa. Muissa peleissä toimiminen saattaisi vaatia vain pieniä muutoksia koodiin.<br/>' .
 		'Jos haluat kokeilla PoolToolia, katso Opas-sivu.<br/>',
 	'faq_info' => 'Vastauksia usein kysyttyihin kysymyksiin:',
 	'faqq_1' => 'Jos et pidä huijaamisesta, miksi julkaisit PoolToolin internetissä?',
@@ -63,22 +63,22 @@ $lang = array(
 	'tut_1' => 'Aluksi sinun pitää säätää jotain asetuksia jotta PoolTool toimisi täydellisesti:<br/><b>Ota varjot pois käytöstä.</b>',
 	'tut_2' => 'Ensin sinun on aloitettava blirjardi aapelissa.',
 	'tut_3' =>
-		'Käynnistettyäsi aapelin avaa PoolTool. PoolToolin käynnistämiseen on monta tapaa:<br/><br/>'.
-		'1. kokeile avata PoolTool*.jar tuplaklikkaamalla sitä. <b>tai</b><br/>'.
-		'2. oikeaclickaa PoolToolia ja valitse avaas ovelluksessa->Java. <b>TAI</b><br/>'.
-		'3. avaa cmd . (jotta voit avata sen mene -> käynnistä-> suorita ja kirjoita "cmd")<br/>'.
-		'&nbsp;&nbsp;&nbsp;Vaihda nykyisen toimivan PoolToolin sijaintia.<br/>'.
+		'Käynnistettyäsi aapelin avaa PoolTool. PoolToolin käynnistämiseen on monta tapaa:<br/><br/>' .
+		'1. kokeile avata PoolTool*.jar tuplaklikkaamalla sitä. <b>tai</b><br/>' .
+		'2. oikeaclickaa PoolToolia ja valitse avaas ovelluksessa->Java. <b>TAI</b><br/>' .
+		'3. avaa cmd . (jotta voit avata sen mene -> käynnistä-> suorita ja kirjoita "cmd")<br/>' .
+		'&nbsp;&nbsp;&nbsp;Vaihda nykyisen toimivan PoolToolin sijaintia.<br/>' .
 		'&nbsp;&nbsp;&nbsp;käytä tätä komentoa: <b>java -jar PoolTool*</b><br/>',
 	'tut_4' =>
-		'Keskitytään nyt käyttöön:<br/><br/>'.
+		'Keskitytään nyt käyttöön:<br/><br/>' .
 		'PoolToolissa toimii <b>Kuvat</b>. Se scannaa pallojen paikat, ja laskee lyönnit tämän perusteella. Jotta voit ottaa kuvan paina <b>Load Table</b>. jotkut asiat pitää olla näkyvissä, jotta  PoolTool voi tunnsitaa pallot ja pöydän. <b>kaikki pallot ja ylä vasen kulma pöydästä pitää näkyä</b>.',
 	'tut_5' =>
-		'kun pallot on scannattu, voit valita pallon ja pussin. Ei ole väliä mitkä valitset. ohjelma on hyvä ja tähtää mihin vain, jotta pallo menisi valittuun pussiin. Algoritmia voidaan parantaa, vaikka.<br/><br/>'.
-		'<b>jotta voit valita pallon tai pussin, simppelisti klickaa niitä PoolToolissa.</b><br/>'.
+		'kun pallot on scannattu, voit valita pallon ja pussin. Ei ole väliä mitkä valitset. ohjelma on hyvä ja tähtää mihin vain, jotta pallo menisi valittuun pussiin. Algoritmia voidaan parantaa, vaikka.<br/><br/>' .
+		'<b>jotta voit valita pallon tai pussin, simppelisti klickaa niitä PoolToolissa.</b><br/>' .
 		'aijon klickata vihreää palloa pooltoolissa. se vaihtaa väriään valittaessa.<br/>',
 	'tut_6' => 'Nyt valitsin halutun reiän. klickaa reikää aivan kuin palloa. Nyt reiänkin värin pitäisi vaihtua.',
 	'tut_7' =>
-		'ehkä olet jo huomannut, PoolTool laskee välittömästi ja näyttää sen. jos pallo muuttuu punaiseksi, se blockaa lyöntiä, olemalla pallon ja pussin välissä. mahdottomat lyönnit ovat merkattuina mahdottomiksi. valkoiset viivat näyttävät pallon reitin. (tämä on tällä hetkellä laskettu väärin.)<br/><br/>'.
+		'ehkä olet jo huomannut, PoolTool laskee välittömästi ja näyttää sen. jos pallo muuttuu punaiseksi, se blockaa lyöntiä, olemalla pallon ja pussin välissä. mahdottomat lyönnit ovat merkattuina mahdottomiksi. valkoiset viivat näyttävät pallon reitin. (tämä on tällä hetkellä laskettu väärin.)<br/><br/>' .
 		'nyt voit painaa <b>Aim</b> tai <b>Shoot</b>. Aim asettaa hiiren oikeaanpaikkaan. sen jälkeen voit pitää hiirtä pohjassa päättääksesi voimakkuuden. Shoot lyö välittömästi pallon pussiin, maksimi voimalla. tämä saattaa olla tarkempaa, riippuu sinun taidoista hallita hiiri.',
 
 	# Matcher

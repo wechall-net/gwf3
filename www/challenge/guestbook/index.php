@@ -1,11 +1,11 @@
 <?php
-require_once __DIR__.'/secrets.php';
-require_once __DIR__.'gbook.include';
+require_once __DIR__ . '/secrets.php';
+require_once __DIR__ . 'gbook.include';
 
 chdir('../../');
 define('GWF_PAGE_TITLE', 'The Guestbook');
 require_once('challenge/html_head.php');
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, '/challenge/guestbook/index.php', false);
 }
@@ -22,7 +22,7 @@ if (false !== Common::getPost('sign')) {
 } elseif (Common::getGet('highlight') === 'christmas')
 {
 	$msg = file_get_contents('challenge/guestbook/gbook.include');
-	$msg = '[code=php title=gbook.php.inc]'.$msg.'[/code]';
+	$msg = '[code=php title=gbook.php.inc]' . $msg . '[/code]';
 	echo GWF_Box::box(GWF_Message::display($msg, true, false, false));
 }
 

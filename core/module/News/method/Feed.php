@@ -5,8 +5,8 @@ final class News_Feed extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^news/feed$ index.php?mo=News&me=Feed'.PHP_EOL.
-			'RewriteRule ^news/feed/([a-zA-Z]{2})$ index.php?mo=News&me=Feed&iso=$1'.PHP_EOL;
+			'RewriteRule ^news/feed$ index.php?mo=News&me=Feed' . PHP_EOL .
+			'RewriteRule ^news/feed/([a-zA-Z]{2})$ index.php?mo=News&me=Feed&iso=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -48,7 +48,7 @@ final class News_Feed extends GWF_Method
 		);
 
 		echo
-			'<?xml version="1.0" encoding="UTF-8" ?>'.PHP_EOL.
+			'<?xml version="1.0" encoding="UTF-8" ?>' . PHP_EOL .
 			$this->module->templatePHP('feed.php', $tVars);
 
 		die();

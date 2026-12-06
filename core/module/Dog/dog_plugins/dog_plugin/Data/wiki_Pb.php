@@ -19,7 +19,7 @@ if (!function_exists('getWikiText'))
 	{
 		$term = str_replace(" ","_",$term);
 		$term[0] = strtoupper($term[0]);
-		$content = GWF_HTTP::getFromUrl($wikiurl.str_replace("%23","#",urlencode($term)));
+		$content = GWF_HTTP::getFromUrl($wikiurl . str_replace("%23","#",urlencode($term)));
 
 		if($content === false || stristr($content, $notfound))
 		{
@@ -39,7 +39,7 @@ if (!function_exists('getWikiText'))
 			$row = trim(strip_tags($row));
 			if (!empty($row))
 			{
-				$content.= $row." ";
+				$content.= $row . " ";
 			}
 		}
 
@@ -47,7 +47,7 @@ if (!function_exists('getWikiText'))
 		$content = str_replace(chr(160)," ",$content);
 
 		$output['text'] = $content;
-		$output['link'] = $wikiurl.urlencode($term);
+		$output['link'] = $wikiurl . urlencode($term);
 		return $output;
 	}
 }
@@ -60,7 +60,7 @@ if (false === ($result = getWikiText($message, 'http://en.wikipedia.org/wiki/', 
 $maxlength = (int)$plugin->getConf('maxlen', 433);
 
 $output = substr($result['text'], 0, $maxlength - (strlen($result['link']) + 6));
-$output .= '... ('.$result['link'].')';
+$output .= '... (' . $result['link'] . ')';
 
 Dog::reply($output);
 ?>

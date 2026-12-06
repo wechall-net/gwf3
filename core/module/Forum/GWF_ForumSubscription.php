@@ -9,7 +9,7 @@ final class GWF_ForumSubscription extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'forumsubscr'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'forumsubscr'; }
 
 	public function getColumnDefines()
 	{
@@ -202,8 +202,8 @@ final class GWF_ForumSubscription extends GDO
 		$title = $threadtxt;
 		$tid = $thread->getID();
 		$token = $thread->getToken();
-		$addtxt = Common::getAbsoluteURL('index.php?mo=Forum&me=Moderate&yes_thread='.$tid.'&token='.$token);
-		$remtxt = Common::getAbsoluteURL('index.php?mo=Forum&me=Moderate&no_thread='.$tid.'&token='.$token);
+		$addtxt = Common::getAbsoluteURL('index.php?mo=Forum&me=Moderate&yes_thread=' . $tid . '&token=' . $token);
+		$remtxt = Common::getAbsoluteURL('index.php?mo=Forum&me=Moderate&no_thread=' . $tid . '&token=' . $token);
 
 		return self::sendModMail($module, $boardtxt, $threadtxt, $usertxt, $title, $message, $addtxt, $remtxt);
 	}
@@ -218,8 +218,8 @@ final class GWF_ForumSubscription extends GDO
 		$message = $post->displayMessage(array(), true);
 		$pid = $post->getID();
 		$token = $post->getToken();
-		$addtxt = Common::getAbsoluteURL('index.php?mo=Forum&me=Moderate&yes_post='.$pid.'&token='.$token);
-		$remtxt = Common::getAbsoluteURL('index.php?mo=Forum&me=Moderate&no_post='.$pid.'&token='.$token);
+		$addtxt = Common::getAbsoluteURL('index.php?mo=Forum&me=Moderate&yes_post=' . $pid . '&token=' . $token);
+		$remtxt = Common::getAbsoluteURL('index.php?mo=Forum&me=Moderate&no_post=' . $pid . '&token=' . $token);
 
 		return self::sendModMail($module, $boardtxt, $threadtxt, $usertxt, $title, $message, $addtxt, $remtxt);
 	}
@@ -281,10 +281,10 @@ final class GWF_ForumSubscription extends GDO
 		{
 			$last_poster = $post->getPosterName();
 			$msg_block .=
-				'FROM: '.$post->getPosterName().PHP_EOL.
-				'TITLE: '.$post->displayTitle().PHP_EOL.
-				PHP_EOL.
-				$post->displayMessage().PHP_EOL.PHP_EOL;
+				'FROM: ' . $post->getPosterName() . PHP_EOL .
+				'TITLE: ' . $post->displayTitle() . PHP_EOL .
+				PHP_EOL .
+				$post->displayMessage() . PHP_EOL . PHP_EOL;
 		}
 
 		foreach ($users as $user)
@@ -301,13 +301,13 @@ final class GWF_ForumSubscription extends GDO
 
 		if (false === ($receiver = $user->getValidMail()))
 		{
-			GWF_Log::logCron('[ERROR] User '.$username.' has no valid email.');
+			GWF_Log::logCron('[ERROR] User ' . $username . ' has no valid email.');
 			return false;
 		}
 
 		if (false === ($options = GWF_ForumOptions::getUserOptions($user)))
 		{
-			GWF_Log::logCron('[ERROR] User '.$username.' has no valid forum options.');
+			GWF_Log::logCron('[ERROR] User ' . $username . ' has no valid forum options.');
 			return;
 		}
 
@@ -330,10 +330,10 @@ final class GWF_ForumSubscription extends GDO
 
 		if (false === $mail->sendToUser($user))
 		{
-			GWF_Log::logCron('[ERROR] Can not send mail to '.$username.'; EMail: '.$receiver);
+			GWF_Log::logCron('[ERROR] Can not send mail to ' . $username . '; EMail: ' . $receiver);
 		} else
 		{
-			GWF_Log::logCron('[+] Successfully sent Email to '.$username.'; EMail: '.$receiver);
+			GWF_Log::logCron('[+] Successfully sent Email to ' . $username . '; EMail: ' . $receiver);
 		}
 	}
 }

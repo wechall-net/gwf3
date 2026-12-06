@@ -87,16 +87,16 @@ final class GWF_BBCodeItem
 
 		if ($raw)
 		{
-			return $this->fulltag.$this->renderChilds($htmlspecial, $nl2br, $raw);
+			return $this->fulltag . $this->renderChilds($htmlspecial, $nl2br, $raw);
 		}
 
-		$method_name = 'render_'.$this->tag;
+		$method_name = 'render_' . $this->tag;
 		if (method_exists($this, $method_name))
 		{
 			return call_user_func(array($this, $method_name), $htmlspecial, $nl2br, $raw);
 		} else
 		{
-			return $this->fulltag.$this->renderChilds($htmlspecial, $nl2br, $raw);
+			return $this->fulltag . $this->renderChilds($htmlspecial, $nl2br, $raw);
 		}
 	}
 
@@ -153,7 +153,7 @@ final class GWF_BBCodeItem
 
 		if ($href[0]==='/')
 		{
-			return GWF_WEB_ROOT.substr($href, 1);
+			return GWF_WEB_ROOT . substr($href, 1);
 		}
 
 		if (false === ($pos = strpos($href, '://')))
@@ -196,9 +196,9 @@ final class GWF_BBCodeItem
 		}
 
 		$head = $lang;
-		$head .= ' '.GWF_HTML::lang('code');
+		$head .= ' ' . GWF_HTML::lang('code');
 
-		$head .= $title === '' ? '' : ' '.GWF_HTML::lang('for').' <cite>'.$title.'</cite>';
+		$head .= $title === '' ? '' : ' ' . GWF_HTML::lang('for') . ' <cite>' . $title . '</cite>';
 
 		if (!GWF_GESHI_PATH)
 		{
@@ -206,7 +206,7 @@ final class GWF_BBCodeItem
 			$pre .= sprintf('<div>%s</div>', $head);
 			$pre .= '<code>';
 			$after = '</code></div>';
-			return $pre.$this->renderChilds($htmlspecial, $nl2br, true).$after;
+			return $pre . $this->renderChilds($htmlspecial, $nl2br, true) . $after;
 		} else
 		{
 			require_once GWF_GESHI_PATH;
@@ -239,7 +239,7 @@ final class GWF_BBCodeItem
 			$pre = '<div class="gwf_bb_code">';
 			$pre .= sprintf('<div>%s%s<button class="gwf_copy_code_btn" onclick="return bbCopyCode(this)" data-copied="%s">%s</button></div>', $geshi_a, $head, GWF_HTML::lang('copied'), GWF_HTML::lang('copy_code'));
 			$after = '</div>';
-			return $pre.$geshi->parse_code().$after;
+			return $pre . $geshi->parse_code() . $after;
 		}
 	}
 
@@ -248,41 +248,41 @@ final class GWF_BBCodeItem
 	############
 	public function render_b($htmlspecial, $nl2br, $raw)
 	{
-		return '<strong>'.$this->renderChilds($htmlspecial, $nl2br, $raw).'</strong>';
+		return '<strong>' . $this->renderChilds($htmlspecial, $nl2br, $raw) . '</strong>';
 	}
 
 	public function render_u($htmlspecial, $nl2br, $raw)
 	{
-		return '<ins>'.$this->renderChilds($htmlspecial, $nl2br, $raw).'</ins>';
+		return '<ins>' . $this->renderChilds($htmlspecial, $nl2br, $raw) . '</ins>';
 	}
 
 	public function render_s($htmlspecial, $nl2br, $raw)
 	{
-		return '<del>'.$this->renderChilds($htmlspecial, $nl2br, $raw).'</del>';
+		return '<del>' . $this->renderChilds($htmlspecial, $nl2br, $raw) . '</del>';
 	}
 
 	public function render_i($htmlspecial, $nl2br, $raw)
 	{
-		return '<em>'.$this->renderChilds($htmlspecial, $nl2br, $raw).'</em>';
+		return '<em>' . $this->renderChilds($htmlspecial, $nl2br, $raw) . '</em>';
 	}
 
 	public function render_ul($htmlspecial, $nl2br, $raw)
 	{
-		return '<ul>'.$this->renderChilds($htmlspecial, $nl2br, $raw).'</ul>';
+		return '<ul>' . $this->renderChilds($htmlspecial, $nl2br, $raw) . '</ul>';
 	}
 
 	public function render_ol($htmlspecial, $nl2br, $raw)
 	{
-		return '<ol>'.$this->renderChilds($htmlspecial, $nl2br, $raw).'</ol>';
+		return '<ol>' . $this->renderChilds($htmlspecial, $nl2br, $raw) . '</ol>';
 	}
 
 	public function render_pre($htmlspecial, $nl2br, $raw) {
-		return '<pre>'.$this->renderChilds($htmlspecial, $nl2br, $raw).'</pre>';
+		return '<pre>' . $this->renderChilds($htmlspecial, $nl2br, $raw) . '</pre>';
 	}
 
 	public function render_li($htmlspecial, $nl2br, $raw)
 	{
-		return '<li>'.$this->renderChilds($htmlspecial, $nl2br, $raw).'</li>';
+		return '<li>' . $this->renderChilds($htmlspecial, $nl2br, $raw) . '</li>';
 	}
 
 	public function render_colour($htmlspecial, $nl2br, $raw)
@@ -447,7 +447,7 @@ final class GWF_BBCodeItem
 
 		$after = '</blockquote>';
 
-		return $pre.$this->renderChilds($htmlspecial, $nl2br, $raw).$after;
+		return $pre . $this->renderChilds($htmlspecial, $nl2br, $raw) . $after;
 	}
 
 	public function render_spoiler($htmlspecial, $nl2br, $raw)
@@ -460,7 +460,7 @@ final class GWF_BBCodeItem
 
 		# Javascript:
 		static $spoil_id = 0; $spoil_id++;
-		$id = 'gwf_bb_spoiler_'.$spoil_id;
+		$id = 'gwf_bb_spoiler_' . $spoil_id;
 		$link_txt = GWF_HTML::lang('bbspoiler_info');
 		if (isset($_SERVER['REDIRECT_QUERY_STRING']))
 		{
@@ -473,11 +473,11 @@ final class GWF_BBCodeItem
 			return $this->renderChilds($htmlspecial, $nl2br, $raw);
 		}
 
-		$href_no_js = htmlspecialchars(GWF_WEB_ROOT.'index.php?'.$href_no_js.'&show_spoilers=please');
+		$href_no_js = htmlspecialchars(GWF_WEB_ROOT . 'index.php?' . $href_no_js . '&show_spoilers=please');
 
 		return
-			'<nav><a href="'.$href_no_js.'" onclick="toggleHidden(\''.$id.'\'); return false;">'.$link_txt.'</a></nav>'.PHP_EOL.
-			'<section class="gwf_bb_spoiler" id="'.$id.'">'.$this->renderChilds().'</section>'.PHP_EOL;
+			'<nav><a href="' . $href_no_js . '" onclick="toggleHidden(\'' . $id . '\'); return false;">' . $link_txt . '</a></nav>' . PHP_EOL .
+			'<section class="gwf_bb_spoiler" id="' . $id . '">' . $this->renderChilds() . '</section>' . PHP_EOL;
 	}
 
 	public function render_noparse($htmlspecial, $nl2br, $raw)

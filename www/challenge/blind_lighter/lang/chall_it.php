@@ -2,15 +2,15 @@
 $lang = array(
 	'title' => 'Blinded by the lighter ',
 	'info' =>
-		'Questa sfida è il seguito di &quot;Blinded by the light&quot;.<br/>'.PHP_EOL.
-		'La tua missione è ancora quella di estrarre dal database una hash md5.<br/>'.PHP_EOL.
-		'Questa volta il limite per questa blind sql injection è %s query.<br/>'.PHP_EOL.
-		'Inoltre, devi portare a termine questo compito per %s volte consecutive, per dimostrare che hai risolto lo sfida.<br/>'.PHP_EOL.
-		'Ti viene dato il <a href="%s">codice sorgente</a> dello script vulnerabile, anche in <a href="%s">versione evidenziata</a>.<br/>'.PHP_EOL.
-		'Per far ripartire la sfida, puoi <a href="%s">eseguire un reset</a>.<br/>'.PHP_EOL.
-		'%s<br/>'.PHP_EOL.
-		'Grazie a %s per il suo aiuto nello sviluppo e nel testing della sfida.<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
+		'Questa sfida è il seguito di &quot;Blinded by the light&quot;.<br/>' . PHP_EOL .
+		'La tua missione è ancora quella di estrarre dal database una hash md5.<br/>' . PHP_EOL .
+		'Questa volta il limite per questa blind sql injection è %s query.<br/>' . PHP_EOL .
+		'Inoltre, devi portare a termine questo compito per %s volte consecutive, per dimostrare che hai risolto lo sfida.<br/>' . PHP_EOL .
+		'Ti viene dato il <a href="%s">codice sorgente</a> dello script vulnerabile, anche in <a href="%s">versione evidenziata</a>.<br/>' . PHP_EOL .
+		'Per far ripartire la sfida, puoi <a href="%s">eseguire un reset</a>.<br/>' . PHP_EOL .
+		'%s<br/>' . PHP_EOL .
+		'Grazie a %s per il suo aiuto nello sviluppo e nel testing della sfida.<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
 		'Buona fortuna!',
 
 	'msg_reset' => 'La tua password è stata cambiata per ragioni di sicurezza.',
