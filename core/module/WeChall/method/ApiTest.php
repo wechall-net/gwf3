@@ -4,7 +4,7 @@ final class WeChall_ApiTest extends GWF_Method
 	public function execute()
 	{
 		$result = array();
-		
+
 		$valid_token = GWF_CSRF::validateToken();
 		$result['token'] = GWF_CSRF::generateToken('api_test_token');
 		if (!$valid_token)

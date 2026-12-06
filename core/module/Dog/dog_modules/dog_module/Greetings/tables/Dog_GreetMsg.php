@@ -2,12 +2,12 @@
 final class Dog_GreetMsg extends GDO
 {
 	const ENABLED = 0x01;
-	 
+
 	const MODE_CHAN = 0x10;
 	const MODE_NOTICE = 0x20;
 	const MODE_PRIVMSG = 0x40;
 	const MODES = 0x70;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -22,7 +22,7 @@ final class Dog_GreetMsg extends GDO
 			'dgm_options' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	############
 	### Mode ###
 	############
@@ -30,12 +30,12 @@ final class Dog_GreetMsg extends GDO
 	{
 		return $this->getInt('dgm_options')&self::MODES;
 	}
-	
+
 	public function setGreetMode($mode)
 	{
 		return $this->saveOption(self::MODES, false) && $this->saveOption($mode, true);
 	}
-	
+
 	###############
 	### Enabled ###
 	###############
@@ -43,17 +43,17 @@ final class Dog_GreetMsg extends GDO
 	{
 		return $this->saveOption(self::ENABLED, $bool);
 	}
-	
+
 	public function isEnabled()
 	{
 		return $this->isOptionEnabled(self::ENABLED);
 	}
-	
+
 	public function isDisabled()
 	{
 		return !$this->isOptionEnabled(self::ENABLED);
 	}
-	
+
 	###############
 	### Message ###
 	###############
@@ -66,7 +66,7 @@ final class Dog_GreetMsg extends GDO
 		));
 		return $msg->replace();
 	}
-	
+
 	/**
 	 * @param Dog_Server $server
 	 * @param Dog_Channel $channel

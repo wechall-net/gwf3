@@ -11,7 +11,7 @@ $lang = array(
 		'Sinä kuitenkin epäonnistut jokatapauksessa, koska käytin [url=%6$s]htmlspecialchars()[/url] estääkseni XSS:n.'.PHP_EOL.
 		PHP_EOL.
 		'[i]Gizmore - March, 23th 2009[/i]',
-		
+
 	'input_title' => 'Input box',
 	'input_info' =>
 		'<form action="" method="post">'.PHP_EOL.
@@ -19,7 +19,7 @@ $lang = array(
 		'<div>Input: <input type="text" name="input" size="60" value="%1$s" /></div>'.PHP_EOL.
 		'<div><input type="submit" name="exploit" value="Exploit It" /></div>'.PHP_EOL.
 		'</form>'.PHP_EOL,
-	
+
 	'output_title' => 'Your output',
 	'click_me' => 'Click me',
 	'output_info' =>
@@ -27,9 +27,9 @@ $lang = array(
 		'Use the form above, to exploit the link.<br/>'.PHP_EOL.
 		PHP_EOL.
 		'%1$s',
-		
+
 	'solve_note' => 'Your solution is the same line of code, but with an easy fix for it.',
-		
+
 	'fun_msg_1' => 'Yeah! olet korjannut sen!',
 	'fun_msg_2' => 'No, seriously, maybe alter the line of code before pressing submit.',
 	'msg_close' => 'Sinä näytät olevan hyvin lähellä :)',

@@ -22,7 +22,7 @@ $lang = array(
 'temple' => '',
 'smithing' => '',
 'ninja' => '',
-		
+
 'bear' => 'There are some furious creatures!',
 );
 ?>

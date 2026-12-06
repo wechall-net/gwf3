@@ -114,12 +114,12 @@ final class GWF_FormGDO
 		}
 		die(sprintf('UNRECOGNIZED GDO TYPE in %s: %08x', __METHOD__, $gdo_d));
 	}
-	
+
 	private static function getEnumDataFromGDO(GWF_Module $module, GDO $gdo, $c, $d, $tt)
 	{
 		return array(GWF_Form::SELECT, self::getEnumSelect($module, $gdo, $c), $module->lang('th_'.$c), $tt);
 	}
-	
+
 	private static function getEnumSelect(GWF_Module $module, GDO $gdo, $c)
 	{
 		$data = array();
@@ -137,10 +137,10 @@ final class GWF_FormGDO
 		{
 			return GWF_CountrySelect::single($c, $gdo->getVar($c));
 		}
-		
+
 		die('Unsupported object in GWF_FormGDO::getObjectSelect: '.$classname);
 	}
-	
+
 	##########################
 	### Some default forms ###
 	##########################
@@ -200,7 +200,7 @@ final class GWF_FormGDO
 				$filtered[$c] = $gdo->getColumnDefine($c);
 			}
 		}
-	
+
 		$data = array();
 		foreach ($filtered as $c => $define)
 		{

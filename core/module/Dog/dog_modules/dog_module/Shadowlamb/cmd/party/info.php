@@ -5,7 +5,7 @@ final class Shadowcmd_info extends Shadowcmd
 	{
 		$p = $player->getParty();
 		$bot = Shadowrap::instance($player);
-		
+
 		if ($p->isInsideLocation())
 		{
 			$l = $p->getLocationClass();

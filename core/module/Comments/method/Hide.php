@@ -12,17 +12,17 @@ final class Comments_Hide extends GWF_Method
 		{
 			return $this->module->error('err_comments');
 		}
-		
+
 		if (!$comments->canModerate(GWF_Session::getUser()))
 		{
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		if (false === $comment->onVisible(false))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_hide');
 	}
 }

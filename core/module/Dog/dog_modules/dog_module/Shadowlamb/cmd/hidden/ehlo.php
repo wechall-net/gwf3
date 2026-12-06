@@ -15,15 +15,15 @@ final class Shadowcmd_ehlo extends Shadowcmd
 			'y_max' => SR_Player::MAX_SD,
 			'max_members' => SR_Party::MAX_MEMBERS+2, # (+2 hireling)
 		);
-		
+
 		# You can tell me any other output format.
 		$out = self::toExidousFormat($data);
-	
+
 		# Output to Exi client :)
 		return $player->message($out);
 		return $player->message('9009: '.$out);
 	}
-	
+
 	/**
 	 * Simple name value pairs.
 	 * @param array $data

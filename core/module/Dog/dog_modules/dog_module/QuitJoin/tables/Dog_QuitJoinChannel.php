@@ -6,7 +6,7 @@
 final class Dog_QuitJoinChannel extends Dog_QuitJoin
 {
 	const ENABLED = 1;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -24,14 +24,14 @@ final class Dog_QuitJoinChannel extends Dog_QuitJoin
 			'dqj_options' => array(GDO::UINT|GDO::INDEX, 0),
 		);
 	}
-	
+
 	public static function isChannelEnabled(Dog_Channel $channel)
 	{
 		$cid = $channel->getID();
 		$enabled = self::ENABLED;
 		return self::table(__CLASS__)->selectVar('1', "dqj_cid={$cid} AND dqj_options&{$enabled}") === '1';
 	}
-	
+
 	public static function isChannelRecord(Dog_Channel $channel, $duration)
 	{
 		if (false === ($row = self::getChannelRecord($channel))) {
@@ -39,21 +39,21 @@ final class Dog_QuitJoinChannel extends Dog_QuitJoin
 		}
 		return $duration < $row->getVar('dqj_duration');
 	}
-	
+
 	public static function getChannelRecord(Dog_Channel $channel)
 	{
 		return self::table(__CLASS__)->getBy('dqj_cid', $channel->getID());
 	}
-	
+
 	public static function getOrCreateRow(Dog_Channel $channel)
 	{
 		if (false !== ($row = self::getChannelRecord($channel))) {
 			return $row;
 		}
-		
+
 		return self::createChannelRecord($channel);
 	}
-	
+
 	public static function createChannelRecord(Dog_Channel $channel)
 	{
 		$row = new self(array(
@@ -69,9 +69,9 @@ final class Dog_QuitJoinChannel extends Dog_QuitJoin
 			return false;
 		}
 		return $row;
-		
+
 	}
-	
+
 	public function displayUser()
 	{
 		$id = $this->getVar('dqj_uid');
@@ -83,13 +83,13 @@ final class Dog_QuitJoinChannel extends Dog_QuitJoin
 		$id = $this->getVar('dqj_cid');
 		return GDO::table('Dog_Channel')->selectVar('chan_name', "chan_id={$id}");
 	}
-	
+
 	public function displayServer()
 	{
 		$id = $this->getVar('dqj_sid');
 		return GDO::table('Dog_Server')->selectVar('serv_host', "serv_id={$id}");
 	}
-	
+
 	public function displayTime()
 	{
 		return sprintf('%.03fs', $this->getVar('dqj_duration'));

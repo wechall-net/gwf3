@@ -19,7 +19,7 @@ $lang = array(
 		'<br/>'.PHP_EOL.
 		'Aiuto addizionale: la chiave segreta è lunga 11 caratteri e contiene solo le lettere a-zA-Z.<br/>'.PHP_EOL.
 		'Grazie a %6$s e %7$s per il feedback ed il testing della sfida.<br/>'.PHP_EOL,
-		
+
 	'message' => 'Ciao, sembra che tu sia in grado di leggere questo testo. Questo è fantastico! Sarebbe bello se tu potessi lasciare un messaggio nella sezione delle soluzioni, dicendoci come hai fatto a risolverla. Oh, quasi dimenticavo di dirti la tua password: %1$s. Nel caso in cui stai ancora cercando di risolvere la sfida senza successo, ecco ancora un pò di testo cifrato. Questa è la fine del messaggio.',
 
 	'title_src' => 'Codice sorgente di <b>&quot;%1$s&quot;</b>',

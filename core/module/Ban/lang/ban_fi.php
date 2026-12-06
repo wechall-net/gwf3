@@ -31,7 +31,7 @@ $lang = array(
 	'msg_tempbanned' => 'Käyttäjä %s Kiellettään %s asti.',
 	'msg_warned' => 'Käyttäjää %s varoitettiin.',
 	'msg_marked_read' => 'Viesti merkitty luetuksi.',
-	
+
 	# Info
 	'info_warning' => 'Sait varoituksen!<br/>%s<br/><a href="%s">Clickaa luetuksi tästä</a>.',
 	'info_tempban' => 'Sinut kielto loppuu %s!<br/>%s',

@@ -109,10 +109,10 @@ $lang = array(
 
 	# V2.02 finish2
 	'btn_groups' => 'Группы пользователей',
-		
+
 	# V2.03 finish3
 	'btn_users' => 'Пользователи',
-		
+
 	# v2.04
 	'invite_title' => 'Приглашение в %s',
 	'invite_message' =>
@@ -164,7 +164,7 @@ $lang = array(
 	'th_haswww' => 'Веб-сайт',
 	'th_gender' => 'Пол',
 	'err_minlevel' => 'Указанный минимальный уровень неверен.',
-		
+
 	# v2.08 (Quickjoin)
 	'btn_join' => 'Вступить',
 );

@@ -3,7 +3,7 @@ final class Delaware extends SR_City
 {
 	const TIME_TO_CHICAGO = 600;
 	const TIME_TO_VEGAS = 1200;
-	
+
 	public function getImportNPCS()
 	{
 		return
@@ -22,7 +22,7 @@ final class Delaware extends SR_City
 		$this->onEventWallet($party);
 		return false;
 	}
-	
+
 	public function getRespawnLocation(SR_Player $player)
 	{
 		if ( ($player->getNuyen() > 200) && ($player->hasKnowledge('places', 'Delaware_Hotel')) )
@@ -34,7 +34,7 @@ final class Delaware extends SR_City
 			return Shadowrun4::getCity('Seattle')->getRespawnLocation($player);
 		}
 	}
-	
+
 	public function onEventWallet(SR_Party $party)
 	{
 		foreach ($party->getMembers() as $member)

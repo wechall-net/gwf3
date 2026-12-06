@@ -17,7 +17,7 @@ final class Language_CodeLangs extends GWF_Method
 		$this->niceArray($langs, 'perl', 'Perl');
 		$this->niceArray($langs, 'cpp', 'CPP');
 		$this->niceArray($langs, 'php', 'PHP');
-		
+
 		$back = $this->module->lang('th_lang').':'.PHP_EOL;
 		$back .= '<select id="bb_code_lang_sel_'.$key.'">'.PHP_EOL;
 		$back .= '<option value="0">'.$this->module->lang('th_lang').'</option>'.PHP_EOL;
@@ -30,7 +30,7 @@ final class Language_CodeLangs extends GWF_Method
 		$back .= '<input type="submit" value="'.$this->module->lang('btn_code').'" onclick="return bbInsertCodeNow(\''.$key.'\');" />'.PHP_EOL;
 		return $back;
 	}
-	
+
 	private function niceArray(array &$array, $search, $replace)
 	{
 		if (false !== ($index = array_search($search, $array)))

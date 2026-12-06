@@ -34,7 +34,7 @@ echo GWF_Box::box($chall->lang('new_info', array($url2)), $chall->lang('title'))
 require_once 'challenge/B.AiM/baim_solve_form.php';
 if (WC_BaimForms::hasPermission()) {
 	echo GWF_Box::box($chall->lang('info_unlock', array('solved_it.php')), $chall->lang('form_title'));
-	
+
 }
 
 echo $chall->copyrightFooter();

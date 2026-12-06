@@ -10,10 +10,10 @@ function Upgrade_GWF_3_04(Module_GWF $module)
 	{
 		return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 	}
-	
+
 	$modules = GWF_TABLE_PREFIX.'module';
 	$query = "ALTER TABLE `$modules` ADD UNIQUE `module_name` ( `module_name` )";
-	
+
 	return '';
 }
 ?>

@@ -10,7 +10,7 @@ final class Redmond_BlackDwarf extends SR_TalkingNPC
 		$quest instanceof Quest_Redmond_Blacksmith;
 		$has = $quest->isInQuest($player);
 		$done = $quest->isDone($player);
-		
+
 		switch ($word)
 		{
 			case 'yes':
@@ -27,7 +27,7 @@ final class Redmond_BlackDwarf extends SR_TalkingNPC
 // 					$this->reply('Yes chummer!');
 				}
 				break;
-				
+
 			case 'no':
 				if ($player->hasTemp(self::TEMP_WORD))
 				{
@@ -41,7 +41,7 @@ final class Redmond_BlackDwarf extends SR_TalkingNPC
 // 					$this->reply('No what?');
 				}
 				break;
-				
+
 			case 'runecrafting': case 'rune': case 'runes':
 			case 'smithing': case 'smith':
 				if ($has)
@@ -72,7 +72,7 @@ final class Redmond_BlackDwarf extends SR_TalkingNPC
 					$player->setTemp(self::TEMP_WORD, true);
 				}
 				break;
-				
+
 			case 'hello':
 				if ($has)
 				{
@@ -85,7 +85,7 @@ final class Redmond_BlackDwarf extends SR_TalkingNPC
 // 					$this->reply("Hello. I am Galdor and I master the art of {$b}smithing{$b} and {$b}runecrafting{$b}.");
 				}
 				break;
-				
+
 			default:
 				$this->rply('default', array($word));
 // 				$this->reply("I don`t know anything about $word.");

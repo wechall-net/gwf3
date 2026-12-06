@@ -87,7 +87,7 @@ $lang = array(
 		PHP_EOL.
 		'Automatikusan meg tudod jeleníteni ezt a bejegyzést azáltal, hogy ráklikkelsz az alábbi linkre:'.PHP_EOL.
 		'%s'.PHP_EOL,
-		
+
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'E-mail küldése új bejegyzés esetén?',
 	'mails2_signed' => GWF_SITENAME.': Vendégkönyv aláírva',
@@ -97,7 +97,7 @@ $lang = array(
 		'A %s vendégkönyv alá lett írva %s (%s)'.PHP_EOL.
 		'Üzenet:'.PHP_EOL.
 		'%s'.PHP_EOL,
-		
+
 	# v2.03 (Delete entry)
 	'btn_del_entry' => 'Bejegyzés törlése',
 	'msg_e_deleted' => 'A bejegyzés törölve lett.',

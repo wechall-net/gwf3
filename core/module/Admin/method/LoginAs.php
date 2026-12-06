@@ -7,7 +7,7 @@ final class Admin_LoginAs extends GWF_Method
 	##############
 	public function getUserGroups() { return GWF_Group::ADMIN; }
 
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -22,19 +22,19 @@ final class Admin_LoginAs extends GWF_Method
 	public function execute()
 	{
 		$nav = $this->module->templateNav();
-		
+
 		if (false !== Common::getPost('login')) {
 			return $nav.$this->onLoginAs();
 		}
-		
+
 		return $nav.$this->templateLoginAs();
 	}
-	
+
 	################
 	### Login As ###
 	################
 	public function validate_username(Module_Admin $module, $arg) { return false; }
-	
+
 	public function getForm()
 	{
 		$data = array(
@@ -43,7 +43,7 @@ final class Admin_LoginAs extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function templateLoginAs()
 	{
 		$form = $this->getForm();
@@ -52,28 +52,28 @@ final class Admin_LoginAs extends GWF_Method
 		);
 		return $this->module->template('login_as.tpl', $tVars);
 	}
-	
+
 	public function onLoginAs()
 	{
 		$form = $this->getForm();
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error.$this->templateLoginAs();
 		}
-		
+
 		if (false === ($user = GWF_User::getByName($form->getVar('username')))) {
 			return GWF_HTML::lang('ERR_UNKNOWN_USER');
 		}
-		
+
 		# Alert
 		$initiator = GWF_Session::getUser();
 		$this->sendAlertMails($initiator, $user);
-		
+
 		# Auth
 		GWF_Session::onLogin($user);
-		
+
 		return $this->module->message('msg_login_as', array($user->displayUsername()));
 	}
-	
+
 	##################
 	### Alert Mail ###
 	##################
@@ -93,7 +93,7 @@ final class Admin_LoginAs extends GWF_Method
 			}
 		}
 	}
-	
+
 	private function sendAlertMail(GWF_User $initiator, GWF_User $target, GWF_User $to)
 	{
 		if (!$to->hasValidMail()) {
@@ -114,5 +114,5 @@ final class Admin_LoginAs extends GWF_Method
 		)));
 		$email->sendToUser($to);
 	}
-		
+
 }

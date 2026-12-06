@@ -27,22 +27,22 @@ final class Chat_Mibbit extends GWF_Method
 				),
 		);
 	}
-		
+
 	public function execute()
 	{
 		return $this->templateMibbit();
 	}
-	
+
 	private function templateMibbit()
 	{
 		if (!$this->module->cfgMibbit()) {
 			return GWF_HTML::err('ERR_MODULE_DISABLED', array( 'Chat_Mibbit'));
 		}
-		
+
 		GWF_Website::setPageTitle($this->module->lang('pt_irc_chat'));
 		GWF_Website::setMetaTags($this->module->lang('mt_irc_chat'));
 		GWF_Website::setMetaDescr($this->module->lang('md_irc_chat'));
-		
+
 		$tVars = array(
 			'href_webchat' => GWF_WEB_ROOT.'chat',
 			'href_ircchat' => GWF_WEB_ROOT.'irc_chat',

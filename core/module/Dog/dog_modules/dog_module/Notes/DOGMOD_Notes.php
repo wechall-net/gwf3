@@ -6,7 +6,7 @@ final class DOGMOD_Notes extends Dog_Module
 		$server = Dog::getServer();
 // 		$this->onJoinTell($server, $server->getUserByName(Dog::argv(0)));
 	}
-	
+
 	public function event_join()
 	{
 	    if ($user = Dog::getUser())
@@ -14,12 +14,12 @@ final class DOGMOD_Notes extends Dog_Module
     		$this->onJoinTell(Dog::getServer(), $user);
 	    }
 	}
-	
+
 	public function trigger_login(Dog_User $user)
 	{
 		$this->onJoinTell(Dog::getServer(), $user);
 	}
-	
+
 	public function onJoinTell(Dog_Server $server, Dog_User $user)
 	{
 		if ($user->isRegistered() && (!$user->isLoggedIn()))
@@ -32,7 +32,7 @@ final class DOGMOD_Notes extends Dog_Module
 			return;
 		}
 		$username = $user->getName();
-		
+
 		if ($count == 1)
 		{
 			$user->sendPRIVMSG($this->lang('note1'));
@@ -41,13 +41,13 @@ final class DOGMOD_Notes extends Dog_Module
 		{
 			$user->sendPRIVMSG($this->lang('note2'));
 		}
-		
+
 		for ($i = 0; $i < $count; $i++)
 		{
 			$user->sendPRIVMSG($this->readNext($server, $user));
 		}
 	}
-	
+
 	public function readNext(Dog_Server $server, Dog_User $user)
 	{
 		$userid = $user->getID();
@@ -57,7 +57,7 @@ final class DOGMOD_Notes extends Dog_Module
 		}
 		return $note->displayNote($server, $userid);
 	}
-	
+
 	################
 	### Commands ###
 	################
@@ -79,7 +79,7 @@ final class DOGMOD_Notes extends Dog_Module
 		}
 		$this->reply($out);
 	}
-	
+
 	public function onHelp()
 	{
 		$message = $this->argv(0);
@@ -89,7 +89,7 @@ final class DOGMOD_Notes extends Dog_Module
 		}
 		$this->showHelp($message);
 	}
-	
+
 	public function onSend(Dog_Server $server, Dog_User $user, $message)
 	{
 // 		$c = Dog::getTrigger();
@@ -98,17 +98,17 @@ final class DOGMOD_Notes extends Dog_Module
 			return $this->lang('help_send');
 		}
 		$message = Common::substrFrom($message, ' ');
-		
+
 		if (false === ($user_to = Dog_User::getForServer($server->getID(), $nickname)))
 		{
 			return Dog::lang('err_user');
 		}
-		
+
 		if (false === Dog_Note::isWithinLimits($user->getID()))
 		{
 			return $this->lang('err_limit', array(Dog_Note::LIMIT_AMT, GWF_Time::humanDuration(Dog_Note::LIMIT_TIME)));
 		}
-		
+
 		if (false !== ($channel = Dog::getChannel()))
 		{
 			if (false !== $channel->getUserByName($nickname))
@@ -116,7 +116,7 @@ final class DOGMOD_Notes extends Dog_Module
 				return $this->lang('err_in_chan', array($nickname));
 			}
 		}
-		
+
 		if (false === Dog_Note::insertNote($user, $user_to, $message))
 		{
 			return GWF_HTML::lang('ERR_DATABASE', array(__FILE__, __LINE__));
@@ -124,17 +124,17 @@ final class DOGMOD_Notes extends Dog_Module
 
 		return $this->lang('msg_sent', array($nickname));
 	}
-	
+
 	public function onRead(Dog_Server $server, Dog_User $user, $message)
 	{
 		return 'STUB FUNCTION';
 	}
-	
+
 	public function onDelete(Dog_Server $server, Dog_User $user, $message)
 	{
 		return 'STUB FUNCTION';
 	}
-	
+
 	public function onSearch(Dog_Server $server, Dog_User $user, $message)
 	{
 		return 'STUB FUNCTION';

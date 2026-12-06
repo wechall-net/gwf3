@@ -44,12 +44,12 @@ function lsb_gen_image($solution)
 	if (false === ($image = imagecreatefrompng(LSB_IMAGE_PATH))) {
 		return GWF_WEB_ROOT.'error/Can_not_create_img';
 	}
-	
+
 	if (false === imageistruecolor($image)) {
 		return GWF_WEB_ROOT.'error/Image_not_true_color';
 	}
-	
-	
+
+
 	lsb_write_string($image, 0, $solution);
 //	lsb_write_string($image, 1, $solution);
 //	lsb_write_string($image, 2, $solution);
@@ -57,11 +57,11 @@ function lsb_gen_image($solution)
 	$sessid = GWF_Session::getSessID();
 	$out_path = "challenge/training/stegano/LSB/temp/{$sessid}.png";
 // 	$out_path = 'dbimg/lsb/'.$sessid.'.png';
-	
+
 	imagepng($image, $out_path);
-	
+
 	imagedestroy($image);
-	
+
 	return $out_path;
 }
 
@@ -72,7 +72,7 @@ function lsb_write_string($image, $n, $solution)
 	$font = GWF_PATH.'extra/font/teen.ttf';
 	$black = imagecolorallocate($image, 0, 0, 0);
 	$white = imagecolorallocate($image, 255, 255, 255);
-	
+
 	$image2 = imagecreatetruecolor($width, $height);
 	imagefilledrectangle($image2, 0, 0, $width, $height, $white);
 	imagettftext($image2, 24, 10, 100, 100, $black, $font, $solution);
@@ -93,7 +93,7 @@ function lsb_write_string_b($n, $image, $image2)
 	$bit = 1 << $bit;
 	$width = imagesx($image);
 	$height = imagesy($image);
-	
+
 	for ($y = 0; $y < $height; $y++)
 	{
 		for ($x = 0; $x < $width; $x++)

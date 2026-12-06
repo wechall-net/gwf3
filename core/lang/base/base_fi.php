@@ -181,7 +181,7 @@ $lang = array(
 	'quote_from' => 'Lainaus käyttäjältä %s',
 	'code' => 'code',
 	'for' => 'for',
-	
+
 	# 2.05 Bits
 	'yes' => 'Kyllä',
 	'no' => 'Ei',

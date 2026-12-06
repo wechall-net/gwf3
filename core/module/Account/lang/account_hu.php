@@ -80,7 +80,7 @@ $lang = array(
 		PHP_EOL.
 		'Üdvözlettel'.PHP_EOL.
 		GWF_SITENAME.' csapata',
-				
+
 	# CHANGE MAIL B
 	'chmailb_subj' => GWF_SITENAME.': E-mail cím megerősítése',
 	'chmailb_body' => 
@@ -91,7 +91,7 @@ $lang = array(
 		PHP_EOL.
 		'Üdvözlettel'.PHP_EOL.
 		GWF_SITENAME.' csapata',
-		
+
 	# CHANGE DEMO
 	'chdemo_subj' => GWF_SITENAME.': Földrajzi beállítások megváltoztatása',
 	'chdemo_body' =>
@@ -116,15 +116,15 @@ $lang = array(
 	'th_allow_email' => 'Mások is küldhetnek neked e-mailt',
 	'msg_allow_email_on' => 'Így már mások is tudnak e-mailt küldeni neked anélkül, hogy felfednéd a valós e-mail címedet.',
 	'msg_allow_email_off' => 'E-mail kontakt kikapcsolva.',
-		
+
 	'th_show_bday' => 'Látható a születésnapod',
 	'msg_show_bday_on' => 'A születésnapod mostantól ki lesz hirdetve azok számára, akiket ez érdekel.',
 	'msg_show_bday_off' => 'A születésnapod nem lesz kihirdetve a késöbbiekben.',
-		
+
 	'th_show_obday' => 'Mutasd mások születésnapját',
 	'msg_show_obday_on' => 'Most már láthatod mások születésnapját a hírekben.',
 	'msg_show_obday_off' => 'Mostantól nem fogod látni mások születésnapját a hírekben.',
-		
+
 	# v2.02 Account Deletion
 	'pt_accrm' => 'Saját felhasználó törlése',
 	'mt_accrm' => 'Saját felhasználó törlése a WeChall-ról',

@@ -11,7 +11,7 @@ final class Seattle_Ares extends SR_Store
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
 	public function getHelpText(SR_Player $player) { return $this->lang($player, 'help'); }
-	
+
 	public function getStoreItems(SR_Player $player)
 	{
 		return array(
@@ -37,6 +37,6 @@ final class Seattle_Ares extends SR_Store
 			array('Ammo_Shotgun', 100.0, 69.95),
 		);
 	}
-	
+
 }
 ?>

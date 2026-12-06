@@ -8,7 +8,7 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 		$num = $quest1->getNeededAmount();
 		$has1 = $quest1->isInQuest($player);
 		$done1 = $quest1->isDone($player);
-		
+
 		if ($player->hasTemp('Redmond_AresDwarf_I_sr'))
 		{
 			if ($word === 'yes')
@@ -31,7 +31,7 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 			}
 			return true;
 		}
-		
+
 		if ($word === 'shadowrun')
 		{
 			if ($has1 || $done1) {
@@ -55,7 +55,7 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 				$player->setTemp('Redmond_AresDwarf_I_sr', true);
 			}
 		}
-		
+
 		else
 		{
 			if ($has1 === true) {
@@ -71,7 +71,7 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 			} 
 		}
 	}
-	
+
 	private function checkQuest1(SR_Player $player, SR_Quest $quest1)
 	{
 		if ($quest1->isDone($player))
@@ -79,11 +79,11 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 			return $this->rply('thx2');
 // 			return $this->reply('We have enogh knives now to play with. Thanks again for your help.');
 		}
-		
+
 		$have = $quest1->getAmount();
 		$need = $quest1->getNeededAmount();
 		$have = $quest1->giveQuesties($player, $this, 'Knife', $have, $need, true);
-		
+
 		if ($have >= $need)
 		{
 			$quest1->onSolve($player);
@@ -93,7 +93,7 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 			$this->rply('pls', array($need-$have));
 // 			$this->reply(sprintf('Could you please bring me %d more knives?', $need));
 		}
-		
+
 		return true;
 	}
 }

@@ -9,24 +9,24 @@ final class News_Sign extends GWF_Method
 //			'RewriteRule ^newsletter/unsubscribe_now$ index.php?mo=News&me=Sign&_unsign=now'.PHP_EOL.
 			'RewriteRule ^newsletter/unsubscribe/([a-zA-Z0-9\._@\+\-]+)/([a-zA-Z0-9]+)$ index.php?mo=News&me=Sign&unsign=$2&email=$1'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if (false !== ($token = Common::getGet('unsign'))) {
 			return $this->onUnsign(Common::getGet('email', ''), $token);
 		}
-		
+
 		if (!$this->module->isNewsletterForGuests() && !GWF_User::isLoggedIn()) {
 			return GWF_HTML::err('ERR_LOGIN_REQUIRED');
 		}
-		
+
 		if (false !== (Common::getPost('sign'))) {
 			return $this->onSign();
 		}
-		
+
 		return $this->templateSign(); 
 	}
-	
+
 	private function getForm($row)
 	{
 		$user = GWF_User::getStaticOrGuest();
@@ -42,17 +42,17 @@ final class News_Sign extends GWF_Method
 			$type = $row->getType();
 			$langid = $row->getLangID();
 		}
-		
+
 		$data = array(
 			'email' => array(GWF_Form::STRING, $email, $this->module->lang('th_email')),
 			'type' => array(GWF_Form::SELECT, GWF_Newsletter::getTypeSelectB($this->module, 'type', $type), $this->module->lang('th_type')),
 			'langid' => array(GWF_Form::SELECT, GWF_LangSelect::single(GWF_Language::SUPPORTED, 'langid', $langid), $this->module->lang('th_langid')),
 			'sign' => array(GWF_Form::SUBMIT, $this->module->lang('btn_sign'), ''),
 		);
-		
+
 		return new GWF_Form(GDO::table('GWF_Newsletter'), $data);
 	}
-	
+
 	private function templateSign()
 	{
 		$user = GWF_Session::getUser();
@@ -66,7 +66,7 @@ final class News_Sign extends GWF_Method
 		);
 		return $this->module->templatePHP('sign.php', $tVars);
 	}
-	
+
 	private function getSignInfo()
 	{
 		if (false === ($user = GWF_Session::getUser())) {
@@ -82,33 +82,33 @@ final class News_Sign extends GWF_Method
 		}
 		return $this->module->lang($key);
 	}
-	
+
 	private function onSign()
 	{
 		if (!$this->module->isNewsletterForGuests() && !GWF_Session::isLoggedIn())
 		{
 			return GWF_HTML::err('ERR_LOGIN_REQUIRED');
 		}
-		
+
 		$user = GWF_Session::getUser();
 		$row = GWF_Newsletter::getRowForUser($user);
 		$form = $this->getForm($row);
-		
+
 		if (false !== ($error = $form->validate($this->module)))
 		{
 			return $error.$this->templateSign();
 		}
-		
+
 		$email = $form->getVar('email');
 		$type = (int) $form->getVar('type');
 		$langid = $form->getVar('langid');
-		
+
 		$newsletter = new GWF_Newsletter(false);
 		if (false === ($row = $newsletter->getRow($email)))
 		{
 			return $this->onNewSign($email, $type, $langid).$this->templateSign();
 		}
-		
+
 		$back = '';
 		if ($langid !== $row->getVar('nl_langid'))
 		{
@@ -122,7 +122,7 @@ final class News_Sign extends GWF_Method
 		}
 		return $back.$this->templateSign();
 	}
-	
+
 	private function onNewSign($email, $type, $langid)
 	{
 		$subscribe = new GWF_Newsletter(array(
@@ -145,16 +145,16 @@ final class News_Sign extends GWF_Method
 		if (false === ($nl = $nl->getRow($email))) {
 			return $this->module->error('err_unsign');
 		}
-		
+
 		if ($nl->getVar('nl_unsign') !== $token) {
 			return $this->module->error('err_unsign');
 		}
-		
+
 		$nl->delete();
-		
+
 		return $this->module->message('msg_unsigned');
 	}
-	
+
 }
 
 ?>

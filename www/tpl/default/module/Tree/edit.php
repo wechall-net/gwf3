@@ -16,11 +16,11 @@ function showTree(GWF_Tree $gdo)
 		echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		return false;
 	}
-	
+
 	$stack = array();
-	
+
 	$class = urlencode(Common::getGetString('class'));
-	
+
 	while (false !== ($node = $gdo->fetch($result, GDO::ARRAY_A)))
 	{
 		while ( (count($stack) > 0) && ($stack[count($stack)-1] < $node['right']) )
@@ -30,13 +30,13 @@ function showTree(GWF_Tree $gdo)
 		$btnU = sprintf('<a href="index.php?mo=Tree&me=Edit&class=%s&up=%s">^</a>', $class, $node['id']);
 		$btnD = sprintf('<a href="index.php?mo=Tree&me=Edit&class=%s&down=%s">v</a>', $class, $node['id']);
 		echo str_repeat('  ',count($stack)) . $node['key'] . ' ' . $btnU . ' ' . $btnD . PHP_EOL;
-		
+
 		$stack[] = $node['right'];
 	}
-	
+
 	$gdo->free($result);
-	
-	
+
+
 }
 
 ?>

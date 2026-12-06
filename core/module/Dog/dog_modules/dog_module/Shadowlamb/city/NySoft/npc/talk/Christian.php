@@ -2,7 +2,7 @@
 final class NySoft_Christian extends SR_TalkingNPC
 {
 	public function getName() { return 'Christian'; }
-	
+
 	public function getNPCQuests(SR_Player $player)
 	{
 		return array('NySoft_Priorities');

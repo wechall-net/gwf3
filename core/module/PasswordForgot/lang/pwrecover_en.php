@@ -12,7 +12,7 @@ $lang = array(
 
 	'pt_request' => 'Request a new password',
 	'pt_change' => 'Change your password',
-	
+
 	'info_request' => 'Here you can request a new password for your account.<br/>Simply submit your username <b>or</b> email, and we will send you further instructions to your email address.',
 	'info_change' => 'You can now enter a new password for your account, %s.',
 
@@ -43,7 +43,7 @@ $lang = array(
 
 	# v2.01 (fixes)
 	'err_weak_pass' => 'Your password is too weak. Minimum are %s chars.',
-		
+
 	#monnino fixes
 	'cfg_captcha' => 'Use Captcha',
 	'cfg_mail_sender' => 'E-Mail sender',

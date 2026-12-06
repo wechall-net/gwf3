@@ -81,7 +81,7 @@ $lang = array(
 		PHP_EOL.
 		'Freundliche Grüße'.PHP_EOL.
 		'Das '.GWF_SITENAME.' Team',
-				
+
 	# CHANGE MAIL B
 	'chmailb_subj' => GWF_SITENAME.': EMail bestätigen',
 	'chmailb_body' => 
@@ -92,7 +92,7 @@ $lang = array(
 		PHP_EOL.
 		'Freundliche Grüße'.PHP_EOL.
 		'Das '.GWF_SITENAME.' Team',
-		
+
 	# CHANGE DEMO
 	'chdemo_subj' => GWF_SITENAME.': Demographische Einstellungen',
 	'chdemo_body' =>
@@ -117,11 +117,11 @@ $lang = array(
 	'th_allow_email' => 'Anderen Erlauben ihnen eine EMail zu senden',
 	'msg_allow_email_on' => 'Ihnen kann nun über diese Webseite eine EMail gesendet werden, ohne ihre Adresse zu offenbaren.',
 	'msg_allow_email_off' => 'EMail Kontakt wurde für Ihr Konto deaktiviert.',
-		
+
 	'th_show_bday' => 'Ihren Geburtstag anzeigen?',
 	'msg_show_bday_on' => 'Ihr Geburtstag wird nun Mitgliedern bekannt gegeben, welche dies möchten.',
 	'msg_show_bday_off' => 'Ihr Geburtstag ist nun versteckt.',
-		
+
 	'th_show_obday' => 'Andere Geburtstage anzeigen',
 	'msg_show_obday_on' => 'Sie werden von nun an über Geburtstage informiert.',
 	'msg_show_obday_off' => 'Sie werden nun nicht mehr über Geburtstage informiert.',

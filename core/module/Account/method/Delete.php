@@ -10,7 +10,7 @@ final class Account_Delete extends GWF_Method
 	{
 		return 'RewriteRule ^account/delete$ index.php?mo=Account&me=Delete'.PHP_EOL;
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -28,10 +28,10 @@ final class Account_Delete extends GWF_Method
 		{
 			return $this->onDelete();
 		}
-		
+
 		return $this->templateDelete();
 	}
-	
+
 	private function templateDelete()
 	{
 		$form = $this->getForm();
@@ -40,7 +40,7 @@ final class Account_Delete extends GWF_Method
 		);
 		return $this->module->template('delete.tpl', $tVars);
 	}
-	
+
 	private function getForm()
 	{
 		$data = array(
@@ -49,7 +49,7 @@ final class Account_Delete extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function validate_note(Module_Account $m, $arg) { return GWF_Validator::validateString($m, 'note', $arg, 0, 4096, false); }
 	private function onDelete()
 	{
@@ -58,25 +58,25 @@ final class Account_Delete extends GWF_Method
 		{
 			return $errors.$this->templateDelete();
 		}
-		
+
 		$user = GWF_Session::getUser();
-		
+
 		if ($user->isBot())
 		{
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		$note = $form->getVar('note', '');
 		if ($note !== '')
 		{
 			GWF_AccountDelete::insertNote($user, $note);
 		}
 		$this->onSendEmail($user, $note);
-		
+
 		# Release user email
 		$user->saveVar('user_email', $user->getValidMail().'_deleted');
 		$user->saveOption(GWF_User::MAIL_APPROVED, false);
-		
+
 		# Mark deleted
 		$user->saveOption(GWF_User::DELETED, true);
 		GWF_Hook::call(GWF_Hook::DELETE_USER, $user);
@@ -84,10 +84,10 @@ final class Account_Delete extends GWF_Method
 		# Logout
 		GWF_Session::onLogout();
 		GWF_Hook::call(GWF_Hook::LOGOUT, $user);
-		
+
 		return $this->module->message('msg_accrm');
 	}
-	
+
 	private function onSendEmail(GWF_User $user, $note)
 	{
 		$mail = new GWF_Mail();
@@ -102,5 +102,5 @@ final class Account_Delete extends GWF_Method
 		}
 		return $mail->sendAsHTML(GWF_STAFF_EMAILS);
 	}
-	
+
 }

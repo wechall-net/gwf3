@@ -30,7 +30,7 @@ function salesman_on_request_problem(WC_Challenge $chall)
 	if (salesman_has_problem()) {
 		return salesman_fail($chall);
 	}
-	
+
 	$list = salesman_gen_pricelist($chall);
 	return salesman_gen_problem($chall, $list);
 }
@@ -79,17 +79,17 @@ function salesman_check_answer_B(WC_Challenge $chall, $answer)
 // 	{
 // 		return true;
 // 	}
-	
+
 	if (0 === preg_match_all('/((\\d+)([A-Z]+))/i', $answer, $matches))
 	{
 		echo $chall->lang('err_format').PHP_EOL;
 		return false;
 	}
-	
+
 	GWF_Session::remove('WCC_TR_CU_LEVEL_HAS_PB');
-	
+
 	$list = GWF_Session::get('WCC_TR_CU_LIST');
-	
+
 	$amounts = $matches[2];
 	$names = $matches[3];
 	$len = count($names);
@@ -101,55 +101,55 @@ function salesman_check_answer_B(WC_Challenge $chall, $answer)
 	{
 		$name = $names[$i];
 		$amt = $amounts[$i];
-		
+
 		if (!is_numeric($amt)) {
 			echo $chall->lang('err_item_num', array($name)).PHP_EOL;
 			continue;
 		}
-		
+
 		$amt = (int) $amt;
 		if ($amt < 0) {
 			echo $chall->lang('err_item_num', array($name)).PHP_EOL;
 			continue;
 		}
-		
+
 		if (isset($stocks[$name])) {
 			$stocks[$name] += $amt;
 		} else {
 			$stocks[$name] = $amt;
 		}
-		
+
 		if ($stocks[$name] > $stock) {
 			echo $chall->lang('err_item_stock', array($stocks[$name], $name, $stock)).PHP_EOL;
 			continue;
 		}
-		
+
 		$amount += $amt;
 
 		if (!array_key_exists($name, $list)) {
 			echo $chall->lang('err_item', array($name)).PHP_EOL;
 			continue;
 		}
-		
+
 		$p = $list[$name];
-		
+
 		$price += $amt * $p;
 	}
 
 	$correct = true;
-	
+
 	$correct_amt = salesman_itemcount();
 	if ($amount !== $correct_amt) {
 		echo $chall->lang('err_item_count', array($amount, $correct_amt)).PHP_EOL;
 		$correct = false;
 	}
-	
+
 	$correct_price = GWF_Session::get('WCC_TR_CU_PRICE');
 	if ($price !== $correct_price) {
 		echo $chall->lang('err_price', array($price, $correct_price)).PHP_EOL;
 		$correct = false;
 	}
-	
+
 	$now = microtime(true);
 	$start = GWF_Session::get('WCC_TR_CU_TIME');
 	$needed = $now - $start;
@@ -157,7 +157,7 @@ function salesman_check_answer_B(WC_Challenge $chall, $answer)
 		echo $chall->lang('err_timeout', array(sprintf('%.02f', $needed), WCC_TR_CU_TIMEOUT)).PHP_EOL;
 		$correct = false;
 	}
-	
+
 	return $correct;
 }
 
@@ -193,12 +193,12 @@ function salesman_gen_problem(WC_Challenge $chall, array $list)
 	}
 	$stock = max($stock);
 	$back .= sprintf("%sItems=%d%sSum=%d%sStock=%d%sLevel=%d%s", PHP_EOL, $count, PHP_EOL, $price, PHP_EOL, $stock, PHP_EOL, $level, PHP_EOL);
-	
+
 	GWF_Session::set('WCC_TR_CU_PRICE', $price);
 	GWF_Session::set('WCC_TR_CU_LEVEL_HAS_PB', true);
 	GWF_Session::set('WCC_TR_CU_TIME', microtime(true));
 	GWF_Session::set('WCC_TR_CU_STOCK', $stock);
-	
+
 	return $back;
 }
 
@@ -235,19 +235,19 @@ function salesman_gen_pricelist(WC_Challenge $chall)
 	);
 	$level = salesman_getLevel();
 	$count = WCC_TR_CU_ITEMS_MIN + (WCC_TR_CU_ITEMS_LEVEL*($level-1));
-	
+
 	shuffle($product_names);
-	
+
 	$list = array();
-	
+
 	for ($i = 0; $i < $count; $i++)
 	{
 		$item = array_pop($product_names);
 		$list[$item] = rand(WCC_TR_CU_MIN_PRICE, WCC_TR_CU_MAX_PRICE);
 	}
-	
+
 	GWF_Session::set('WCC_TR_CU_LIST', $list);
-	
+
 	return $list;
 }
 

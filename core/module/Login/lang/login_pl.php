@@ -4,7 +4,7 @@ $lang = array(
 
 	'pt_login' => 'Zaloguj do '.GWF_SITENAME,
 	'title_login' => 'Zaloguj',
-	
+
 	'th_username' => 'Użytkownik',
 	'th_password' => 'Hasło',
 	'th_login' => 'Logowanie',
@@ -33,7 +33,7 @@ $lang = array(
 	'cfg_try_exceed' => 'w tym przedziale czasowym',
 
 	'info_no_cookie' => 'Twoja przeglądarka nie obsługuje cookies lub ma je wyłączone dla strony '.GWF_SITENAME.'. Cookies są wymagane dla poprawnego działania strony.',
-	
+
 	'th_bind_ip' => 'Ogranicz sesję do tego adresu IP',
 	'tt_bind_ip' => 'Poprawka bezpieczeństwa zapobiegająca kradzieży cookies.',
 

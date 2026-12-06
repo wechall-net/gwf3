@@ -15,7 +15,7 @@ final class SR_BountyHistory extends GDO
 			'sr4bh_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 		);
 	}
-	
+
 	public static function onKilled(SR_Player $killer, SR_Player $victim, $bountyid)
 	{
 		return self::insertAssoc(array(

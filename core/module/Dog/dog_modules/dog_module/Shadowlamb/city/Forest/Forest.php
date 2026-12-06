@@ -5,18 +5,18 @@ final class Forest extends SR_City
 	public function getMinLevel() { return 21; }
 	public function getSquareKM() { return 20; }
 	public function getImportNPCS() { return array('Seattle_Robber', 'Redmond_Ork', 'TrollCellar_Imp', 'TrollCellar_CaveTroll', 'Vegas_Troll', 'Forest_SmallZombieBear', 'Forest_ZombieBear', 'Vegas_Ninja'); }
-	
+
 	public function getRespawnLocation(SR_Player $player)
 	{
 		return Shadowrun4::getCity('Seattle')->getRespawnLocation($player);
 	}
-	
+
 	public function onEvents(SR_Party $party)
 	{
 		$this->onEventMushroom($party);
 		return false;
 	}
-	
+
 	private function onEventMushroom(SR_Party $party)
 	{
 		foreach ($party->getMembers() as $member)

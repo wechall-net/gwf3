@@ -30,32 +30,32 @@ final class GWF_UsergroupsInvite extends GDO
 		));
 		return $entry->replace();
 	}
-	
+
 	public static function invite($userid, $groupid)
 	{
 		return self::store($userid, $groupid, 'invite');
 	}
-	
+
 	public static function request($userid, $groupid)
 	{
 		return self::store($userid, $groupid, 'request');
 	}
-	
+
 	public static function countInvites($groupid)
 	{
 		return self::count(intval($groupid), 'invite');
 	}
-	
+
 	public static function countRequests($groupid)
 	{
 		return self::count(intval($groupid), 'request');
 	}
-	
+
 	private static function count($groupid, $type)
 	{
 		return self::table(__CLASS__)->countRows("ugi_gid=$groupid AND ugi_type='$type'");
 	}
-	
+
 	/**
 	 * @param $userid
 	 * @param $groupid
@@ -65,7 +65,7 @@ final class GWF_UsergroupsInvite extends GDO
 	{
 		return self::getTypeRow($userid, $groupid, 'invite');
 	}
-	
+
 	/**
 	 * @param $userid
 	 * @param $groupid
@@ -75,14 +75,14 @@ final class GWF_UsergroupsInvite extends GDO
 	{
 		return self::getTypeRow($userid, $groupid, 'request');
 	}
-	
+
 	private static function getTypeRow($userid, $groupid, $type)
 	{
 		$userid = (int) $userid;
 		$groupid = (int) $groupid;
 		return self::table(__CLASS__)->selectFirstObject('*', "ugi_uid=$userid AND ugi_gid=$groupid AND ugi_type='$type'");
 	}
-	
+
 	public function deny()
 	{
 		return $this->saveVar('ugi_type', 'denied');

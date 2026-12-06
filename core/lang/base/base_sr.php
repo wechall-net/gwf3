@@ -188,7 +188,7 @@ $lang = array(
 	# 2.05 Bits
 	'yes' => 'Yes',
 	'no' => 'No',
-	
+
 	# 2.06 spoiler
 	'bbspoiler_info' => 'Click for spoiler',
 

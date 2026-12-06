@@ -1,5 +1,5 @@
 <?php
- 
+
 $lang = array(
 
 	# Errors
@@ -224,7 +224,7 @@ $lang = array(
 		PHP_EOL.
 		'Kind Regards,'.PHP_EOL.
 		'The '.GWF_SITENAME.' Team'.PHP_EOL,
-		
+
 	'submail_body_part' =>  # that`s the %s above
 		'From: %s'.PHP_EOL.
 		'Title: %s'.PHP_EOL.
@@ -233,7 +233,7 @@ $lang = array(
 		PHP_EOL.
 		'<hr/>'.PHP_EOL.
 		PHP_EOL,
-		
+
 	# v2.01 (last seen)
 	'last_seen' => 'Last Seen: %s',
 
@@ -255,7 +255,7 @@ $lang = array(
 	'th_thread_pollid' => 'Your Poll',
 	'pi_poll_add' => 'Here you can assign a poll to your thread, or create a new one.<br/>After creation you need to assign your poll to your thread here again.',
 	'sel_poll' => 'Select one poll',
-		
+
 	# v2.05 (refinish)
 	'th_hidden' => 'Is Hidden?',
 	'th_thread_viewcount' => 'Views',
@@ -265,15 +265,15 @@ $lang = array(
 	'th_guest_view' => 'Guest Viewable?',
 	'pt_history' => 'Forum history - Page %s / %s',
 	'btn_unread' => 'New Threads',
-		
+
 	# v2.06 (Admin Area)
 	'th_approve' => 'Approve',
 	'th_delete' => 'Delete',
-		
+
 	# v2.07 rerefinish
 	'btn_pm' => 'PM',
 	'permalink' => 'link',
-		
+
 	# v2.08 (attachment)
 	'cfg_postcount' => 'Postcount',
 	'msg_attach_added' => 'Your attachment has been uploaded. <a href="%s">Click here to return to your post.</a>',
@@ -300,7 +300,7 @@ $lang = array(
 	'lang_root_descr' => 'Non english boards',
 	'md_board' => GWF_SITENAME.' Forums. %s',
 	'mt_board' => GWF_SITENAME.', Forum, Guest Posts, Alternate, Forum, Software',
-		
+
 	# v2.10 subscribers
 	'subscribers' => '%s have subscribed to this thread and receive emails on new posts.',
 	'th_hide_subscr' => 'Hide your subscriptions?',
@@ -309,11 +309,11 @@ $lang = array(
 	'txt_lastpost' => 'Goto last post',
 	'err_thank_self' => 'You cannot thank yourself for a post.',
 	'err_vote_self' => 'You cannot vote your own posts.',
-		
+
 	# v3.00 fixes 12
 	'info_hidden_attach_guest' => 'You need to login to see an attachment.',
 	'msg_cleanup' => 'I have deleted %s threads and %s posts that have been in moderation.',
-		
+
 	# v1.05 (subscriptions)
 	'submode' => 'Your global subscription mode is set to: &quot;%s&quot;.',
 	'submode_all' => 'The whole board',
@@ -324,19 +324,19 @@ $lang = array(
 	'btn_subscriptions' => 'Manage Subscriptions',
 	'msg_subscrboard' => 'You have manually subscribed to this board and receive email on new posts.<br/>Click <a href="%s">here to return to the board</a>.',
 	'msg_unsubscrboard' => 'You have unsubscribed from this board and do not receive emails for it anymore.<br/>Click <a href="%s">here to return to your subscription overview</a>.',
-		
+
 	# v1.06 (Post limits)
 	'err_post_timeout' => 'You have just recently posted. Please wait %s.',
 	'err_post_level' => 'You need a minimum userlevel of %s to post.',
 	'cfg_post_timeout' => 'Minimum time between two posts',
 	'cfg_post_min_level' => 'Minimum level to post',
-		
+
 	# monnino fixes
 	'btn_cleanup' => 'Clean up',
 	'btn_fix_counters' => 'Fix Counters',
 	'cfg_guest_captcha' => 'Guest Captcha?',
 	'cfg_gwf2_rewrites' => 'Use old gwf2 forum rewrite rules',
-	
+
 );
 
 ?>

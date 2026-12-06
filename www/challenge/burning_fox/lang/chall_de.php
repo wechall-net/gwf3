@@ -7,13 +7,13 @@ $lang = array(
 		'Sie können die portable Version von diesem Ordner herunterladen. Dateiname :&quot;burningfox.zip&quot;.<br/>'.
 		'<br/>'.
 		'Viel Erfolg!',
-		
+
 	'disc_title' => 'Haftungsausschluss',
 	'disclaimer' =>
 		'Firefox ist ein eingetragenes Markenzeichen der Mozilla Organisation und Quelloffen.<br/>'.PHP_EOL.
 		'Sir dürfen den Quelltext verteilen, aber nicht neu unter dem selben Namen vertreiben.<br/>'.PHP_EOL.
 		'<br/>'.PHP_EOL.
 		'Mozilla\'s Firefox wird seit 2003 täglich von gizmore genutzt, und nach ihm gibt es immernoch keinen besseren Browser.',
-		
+
 );
 ?>

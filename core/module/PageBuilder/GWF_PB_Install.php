@@ -13,7 +13,7 @@ final class GWF_PB_Install
 		self::installDirs($module, $dropTable).
 		self::protectDirs($module);
 	}
-	
+
 	private static function installDirs(Module_PageBuilder $module, $dropTable)
 	{
 		$path = GWF_WWW_PATH.'dbimg/content';

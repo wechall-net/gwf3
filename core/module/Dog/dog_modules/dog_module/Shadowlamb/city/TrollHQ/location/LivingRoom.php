@@ -19,7 +19,7 @@ final class TrollHQ_LivingRoom extends SR_SearchRoom
 // 			return "You enter the room. You see {$c} Trolls playing cards.";
 		}
 	}
-	
+
 	public function getTrollCount(SR_Player $player)
 	{
 		$c2 = SR_PlayerVar::getVal($player, 'THQLVTRC', 0);
@@ -32,32 +32,32 @@ final class TrollHQ_LivingRoom extends SR_SearchRoom
 		$c = $mc * 2 + 1;
 		return Common::clamp($c, 1, 10);
 	}
-	
+
 	public function onEnter(SR_Player $player)
 	{
 		if (false === parent::onEnter($player))
 		{
 			return false;
 		}
-		
+
 		if (0 === ($count = $this->getTrollCount($player)))
 		{
 			return true;
 		}
 		$party = $player->getParty();
-		
+
 		$trolls = array();
 		for ($i = 0; $i < $count; $i++)
 		{
 			$trolls[] = 'Delaware_Troll';
 		}
-		
+
 		SR_PlayerVar::setVal($player, 'THQLVTRC', 1);
-		
+
 		SR_NPC::createEnemyParty($trolls)->fight($party);
 		return true;
 	}
-	
+
 	public function onCityEnter(SR_Party $party)
 	{
 		$player = $party->getLeader();

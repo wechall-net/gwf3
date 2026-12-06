@@ -29,12 +29,12 @@ final class Delaware_Citizen extends SR_HireNPC
 			'base_hp' => rand(10, 18),
 		);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$key = 'Seattle_Citizen_Hire_'.$player->getID();
 		$key2 = 'Seattle_Citizen_Invite_'.$player->getID();
-		
+
 		$b = chr(2);
 		switch ($word)
 		{
@@ -46,17 +46,17 @@ final class Delaware_Citizen extends SR_HireNPC
 					$player->giveKnowledge('words', 'Hire');
 					return true;
 				}
-				
+
 				return $this->seraphimQuest($player, $word, $args);
 
 			case 'no':
 				return $this->reply("Yo chummer, you're on a run?");
-				
+
 			case 'hire':
-				
+
 				$ch = $player->get('charisma');
 				$re = $player->get('reputation');
-				
+
 				if ($player->getParty()->hasHireling()) {
 					$this->reply('You already have a hireling. So I say no anway.');
 				}
@@ -76,13 +76,13 @@ final class Delaware_Citizen extends SR_HireNPC
 					$this->reply("Ok, let's go!");
 				}
 				break;
-				
+
 			case 'invite':
 				$quest = SR_Quest::getQuest($player, 'Seattle_Barkeeper');
 				$quest instanceof Quest_Seattle_Barkeeper;
 				$quest->onTryInvite($this, $player);
 				break;
-				
+
 			default:
 			case 'hello':
 				$this->reply("Hello chummer. Are you on a {$b}Shadowrun{$b}?");
@@ -98,10 +98,10 @@ final class Delaware_Citizen extends SR_HireNPC
 	{
 		$quest = SR_Quest::getQuest($player, 'Delaware_Seraphim2');
 		$quest instanceof Quest_Delaware_Seraphim2;
-		
+
 		$race = $this->getRace();
 		$gender = $this->getGender();
-		
+
 		$player->message($quest->lang('offer'));
 // 		$player->message('You offer the citizen a job as troll in the SecondHand ...');
 
@@ -116,19 +116,19 @@ final class Delaware_Citizen extends SR_HireNPC
 			return $this->reply($quest->lang('u_yes'));
 // 			return $this->reply("You found someone already. Go tell Seraphim, damnit!");
 		}
-		
+
 		if ($gender === 'female')
 		{
 			return $this->reply($quest->lang('no_thx'));
 // 			return $this->reply('A job in the SecondHand? No thanks.');
 		}
-		
+
 		if ( ($race !== 'troll') && ($race !== 'halftroll') )
 		{
 			return $this->reply($quest->lang('no_wtf'));
 // 			return $this->reply('A job in the SecondHand? .. As troll ... Ok wtf? Oo');
 		}
-		
+
 		switch (rand(1,3))
 		{
 			case 1:
@@ -141,7 +141,7 @@ final class Delaware_Citizen extends SR_HireNPC
 				return $this->onAcceptJob($player, $word, $args);
 		}
 	}
-	
+
 	public function onAcceptJob(SR_Player $player, $word, array $args)
 	{
 		$quest = SR_Quest::getQuest($player, 'Delaware_Seraphim2');

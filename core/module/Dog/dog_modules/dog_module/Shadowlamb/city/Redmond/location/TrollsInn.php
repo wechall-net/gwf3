@@ -3,7 +3,7 @@ final class Redmond_TrollsInn extends SR_Location
 {
 	public function getNPCS(SR_Player $player) { return array('ttb' => 'Redmond_Barkeeper', 'ttj' => 'Redmond_Johnson', 'ttg' => 'Redmond_Reginald', 'tts' => 'Redmond_Soldier'); }
 	public function getFoundPercentage() { return 20.00; }
-	
+
 // 	public function getFoundText(SR_Player $player) { return sprintf('In a small sidestreet you found a pub called Trolls\' Inn. You have a bad feeling in this area.'); }
 // 	public function getEnterText(SR_Player $player) { return 'You are about to enter the Trolls\' Inn ...'; }
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
@@ -13,14 +13,14 @@ final class Redmond_TrollsInn extends SR_Location
 	public function onEnter(SR_Player $player)
 	{
 		$p = $player->getParty();
-		
+
 		if ($p->getMin('level', true) < 1)
 		{
 			$this->partyMessage($player, 'afraid', array(1));
 // 			$p->notice('You are too afraid to go in there. (Each party member needs a minimum level of 1)');
 			return true;
 		}
-		
+
 		foreach ($p->getMembers() as $member)
 		{
 			$member instanceof SR_Player;
@@ -40,7 +40,7 @@ final class Redmond_TrollsInn extends SR_Location
 
 		parent::onEnter($player);
 // 		$p->pushAction(SR_Party::ACTION_INSIDE);
-		
+
 		$b = chr(2);
 		$c = Shadowrun4::SR_SHORTCUT;
 		$this->partyMessage($player, 'enter1');
@@ -51,6 +51,6 @@ final class Redmond_TrollsInn extends SR_Location
 // 		$p->help("Use {$b}{$c}ttb{$b}(arkeeper), {$b}{$c}ttg{$b}(uest), {$b}{$c}ttj{$b}(ohnson) and {$b}{$c}tts{$b}(oldier) to talk to the persons.");
 		return true;
 	}
-	
+
 }
 ?>

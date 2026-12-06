@@ -5,7 +5,7 @@ $lang = array(
 
 	'heat_off' => 'Hai arrestato il sistema di riscaldamento dell\'edificio.',
 	'heat_on' => 'Hai rimesso in funzione il sistema di riscaldamento dell\'edificio.',
-		
+
 	'sour' => 'Oh no... tutto il tuo latte è diventato rancido!',
 );
 ?>

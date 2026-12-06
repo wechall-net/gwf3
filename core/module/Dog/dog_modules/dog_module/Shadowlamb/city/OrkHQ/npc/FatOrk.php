@@ -4,7 +4,7 @@ final class OrkHQ_FatOrk extends SR_NPC
 	public function getNPCLevel() { return 5; }
 	public function getNPCPlayerName() { return 'FatOrk'; }
 	public function canNPCMeet(SR_Party $party) { return false; }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -18,7 +18,7 @@ final class OrkHQ_FatOrk extends SR_NPC
 			'nuyen' => rand(0, 35),
 		);
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -29,12 +29,12 @@ final class OrkHQ_FatOrk extends SR_NPC
 			'shield' => 'SmallShield',
 		);
 	}
-	
+
 	public function getNPCInventory()
 	{
 		return array('Bacon');
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		if (rand(1, 10) <= 5) {

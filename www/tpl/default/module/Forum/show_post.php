@@ -8,16 +8,16 @@
 //	var_dump($user);
 	$opts = $post->getUserOptions(true);
 	$pid = (string)$post->getID();
-	
+
 	$trd = isset($trd) ? 1-$trd : 1;
 	$term = '';
-	
+
 	if (!is_array($tVars['term'])) {
 		$tVars['term'] = $tVars['term'] === '' ? array() : explode('+', $tVars['term']);
 	}
 
 	$class = 'gwf_' . $user->isAdmin() ? 'admin' : ($user->isStaff() ? 'staff' : ($user->isGuest() ? 'guest' : ($user->isBot() ? 'bot' : ($user->isWebspider() ? 'webspider' : 'user'))));
-	
+
 #echo GWF_Table::rowStartB();
 ?>
 <div class="gwf_post">
@@ -144,7 +144,7 @@ if ($actions) {
 			}
 			$action_div = GWF_HTML::div($buttons, 'gwf_buttons');
 		} 
-		
+
 		echo GWF_HTML::div($edit_by.$action_div, 'gwf_post_foot');
 		?>
 <?php # echo GWF_Table::rowEnd(); ?>

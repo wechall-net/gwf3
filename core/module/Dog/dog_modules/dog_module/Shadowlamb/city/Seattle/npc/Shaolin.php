@@ -32,7 +32,7 @@ final class Seattle_Shaolin extends SR_NPC
 			'wisdom' => 2,
 			'base_mp' => rand(8, 16),
 		);
-		
+
 	}
 }
 ?>

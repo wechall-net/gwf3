@@ -4,14 +4,14 @@ final class Forest_Wolf extends SR_NPC
 	public function getNPCLevel() { return 15; }
 	public function getNPCPlayerName() { return 'Wolf'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 50.00; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
 			'weapon' => 'Claws',
 		);
 	}
-	
+
 	public function getNPCModifiers()
 	{
 		return array(

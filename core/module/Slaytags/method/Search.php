@@ -4,7 +4,7 @@ final class Slaytags_Search extends GWF_Method
 	const IPP = 50;
 	const BY = 'ss_id';
 	const DIR = 'ASC';
-	
+
 	public function execute()
 	{
 		require_once GWF_CORE_PATH.'module/Slaytags/Slay_TagSelect.php';
@@ -13,7 +13,7 @@ final class Slaytags_Search extends GWF_Method
 		{
 			return $this->onSearch();
 		}
-		
+
 		return $this->templateSearch();
 	}
 
@@ -32,7 +32,7 @@ final class Slaytags_Search extends GWF_Method
 		);
 		return $this->module->template('search.tpl', $tVars);
 	}
-	
+
 	private function formSearch()
 	{
 		$data = array();
@@ -46,13 +46,13 @@ final class Slaytags_Search extends GWF_Method
 		$data['page'] = array(GWF_Form::HIDDEN, 1);
 		return new GWF_Form($this, $data, 'get', 0);
 	}
-	
+
 	public function validate_searchtag($m, $arg) { return Slay_TagSelect::validateTag($m, $arg, true, true, 'searchtag'); }
 	public function validate_searchterm($m, $arg) { return GWF_Validator::validateString($m, 'searchterm', $arg, 0, 63, true); }
 	public function validate_by($m, $arg) { return false; }
 	public function validate_dir($m, $arg) { return false; }
 	public function validate_page($m, $arg) { return false; }
-		
+
 	private function onSearch()
 	{
 		$form = $this->formSearch();
@@ -60,7 +60,7 @@ final class Slaytags_Search extends GWF_Method
 		{
 			return $error.$this->templateSearch();
 		}
-		
+
 		$ipp = self::IPP;
 		$term = $form->getVar('searchterm');
 		$tagname = NULL;
@@ -81,8 +81,8 @@ final class Slaytags_Search extends GWF_Method
 			$joins[] = 'searchtag';
 		}
 		$where = "(({$where}) OR (ssl_lyrics LIKE '%{$term2}%')) AND ($term3)";
-		
-		
+
+
 		$nItems = $table->countRows($where, $joins);
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(Common::getGetInt('page'), 1, $nPages);
@@ -91,9 +91,9 @@ final class Slaytags_Search extends GWF_Method
 		$by = Common::getGetString('by', self::BY);
 		$dir = Common::getGetString('dir', self::DIR);
 		$orderby = $table->getMultiOrderby($by, $dir, false, $whitelist);
-		
+
 		$matches = $table->selectAll('*', $where, $orderby, $joins, $ipp, $from, GDO::ARRAY_O);
-		
+
 		$headers = array(
 			array(),
 			array($this->module->lang('L'), '(ss_lyrics>0)'),
@@ -111,7 +111,7 @@ final class Slaytags_Search extends GWF_Method
 			$headers[] = array($this->module->lang(Slay_Tag::getNameByID($tag)), 'sst_count');
 		}
 		$headers[] = array($this->module->lang('th_tags'));
-		
+
 		$tVars = array(
 			'form' => $form->templateX($this->module->lang('ft_search'), GWF_WEB_ROOT.'index.php'),
 			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.sprintf('index.php?mo=Slaytags&me=Search&searchterm=%s&searchtag=%s&by=%s&dir=%s&page=%%PAGE%%', urlencode($term), $tag, urlencode($by), urlencode($dir))),
@@ -122,9 +122,9 @@ final class Slaytags_Search extends GWF_Method
 			'singletag' => $tagname,
 			'no_match' => (count($matches)===0),
 		);
-		
+
 		return $this->module->template('search.tpl', $tVars);
 	}
-	
+
 }
 ?>

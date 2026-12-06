@@ -14,41 +14,41 @@ final class Download_Download extends GWF_Method
 		if (false === ($dl = GWF_Download::getByID(Common::getGet('id')))) {
 			return $this->module->error('err_dlid');
 		}
-		
+
 		$user = GWF_Session::getUser();
-		
+
 		if (false !== ($error = $this->module->mayDownload($user, $dl))) {
 			return $error;
 		}
-		
+
 		if (false !== Common::getPost('dl_token')) {
 			return $this->onDownloadByToken($dl, Common::getPost('token'));
 		}
-		
+
 		if (false !== Common::getPost('on_order_2_x')) {
 			return $this->onOrder($dl);
 		}
-		
+
 		if (false !== ($token = Common::getGet('token'))) {
 			return $this->templateOnDownload($dl, $token);
 		}
-		
+
 		if ($dl->isPaidContent() && !GWF_DownloadToken::checkUser($this->module, $dl, $user)) {
 			return $this->templatePay($dl);
 		}
-		
+
 		return $this->templateOnDownload($dl);
 	}
-	
+
 	public function templateOnDownload(GWF_Download $dl, $token=false)
 	{
 		# submit this file pls
 		$path = $dl->getDownloadPath();
-		
+
 		if (!is_file($path)||!is_readable($path)) {
 			return GWF_HTML::err('ERR_FILE_NOT_FOUND', array( $path));
 		}
-		
+
 		$user = GWF_User::getStaticOrGuest();
 		if ($dl->isPaidContent())
 		{
@@ -56,19 +56,19 @@ final class Download_Download extends GWF_Method
 				return GWF_HTML::err('ERR_NO_PERMISSION');
 			}
 		}
-		
+
 		GWF_Hook::call(GWF_Hook::DOWNLOAD, $user, array($dl));
-		
+
 		# Downloaded one more time
 		$dl->increase('dl_count', 1);
-		
+
 		$this->sendTheFile($dl);
 	}
-	
+
 	public function sendTheFile(GWF_Download $dl)
 	{
 		GWF3::setConfig('store_last_url', false);
-		
+
 		$realpath = $dl->getCustomDownloadPath();
 		# http header
 		$mime = $dl->getVar('dl_mime'); # currently i am looking for pecl filetype?
@@ -82,25 +82,25 @@ final class Download_Download extends GWF_Method
 		GWF_Upload::stream($realpath);
 		die(0);
 	}
-	
-	
+
+
 	private function templatePay(GWF_Download $dl)
 	{
 		if (false === ($mod_pay = GWF_Module::getModule('Payment'))) {
 			return GWF_HTML::err('ERR_MODULE_MISSING', array( 'Payment'));
 		}
-		
+
 		$user = GWF_User::getStaticOrGuest();
 		$form = $this->getTokenForm($dl);
-		
+
 		$tVars = array(
 			'form' => $form->templateX($this->module->lang('ft_token')),
 			'order' => Module_Payment::displayOrderS($this->module, $dl, $user),
 		);
-		
+
 		return $this->module->templatePHP('paid_content.php', $tVars);
 	}
-	
+
 	private function getTokenForm(GWF_Download $dl)
 	{
 		$data = array(
@@ -110,22 +110,22 @@ final class Download_Download extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function onOrder(GWF_Download $dl)
 	{
 		// Check for Payment, as it`s not a required dependency.
 		if (false === ($mod_pay = GWF_Module::getModule('Payment'))) {
 			return GWF_HTML::err('ERR_MODULE_MISSING', array( 'Payment'));
 		}
-		
+
 		$user = GWF_User::getStaticOrGuest();
 		$paysite = Common::getPost('paysite', 'xx');
-		
+
 		$dl->setVar('your_token', GWF_DownloadToken::generateToken());
-		
+
 		return Module_Payment::displayOrder2S($this->module, $dl, $user, $paysite);
 	}
-	
+
 
 	private $dl = false;
 	private $user = false;
@@ -138,7 +138,7 @@ final class Download_Download extends GWF_Method
 		}
 		return $m->lang('err_token');
 	}
-	
+
 	private function onDownloadByToken(GWF_Download $dl, $token)
 	{
 		$this->dl = $dl;

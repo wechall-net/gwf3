@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	
+
 	# Messages
 	'msg_news_added' => 'El componente Noticias ha sido añadido correctamente.',
 
@@ -59,18 +59,18 @@ $lang = array(
 	'type_none' => 'Elegir formato',
 	'type_text' => 'Texto plano',
 	'type_html' => 'HTML simple',
-		
+
 	# Sign
 	'sign_title' => 'Suscribir a las noticias',
 	'sign_info_none' => 'No está conectado o no se inscribió al boletín todavía.',
 	'ft_sign' => 'Suscribir a las noticias',
 	'btn_sign' => 'Suscribir',
-		
+
 	# Add
 	'ft_add' => 'Añadir nueva entrada',
 	'btn_add' => 'Añadir noticias',
 	'btn_preview' => 'Previsualizar (¡Primero!)',
-		
+
 	# Admin Config
 	'cfg_newsletter_guests' => 'Permitir a los invitados suscribirse al boletín',
 	'cfg_news_per_adminpage' => 'Noticias por página de administración',
@@ -89,14 +89,14 @@ $lang = array(
 	'msg_unsigned' => 'Se ha dado de baja del boletín.',
 	'msg_changed_type' => 'Ha cambiado el formato de su suscripción al boletín.',
 	'msg_changed_lang' => 'Ha cambiado su idioma preferido de su suscripción al boletín.',
-		
+
 	'cfg_newsletter_sleep' => 'Dormir N milisegundos después de cada correo',
 	'cfg_news_per_feed' => 'Noticias por página',
-		
+
 	# RSS2 Feed
 	'rss_title' => GWF_SITENAME.' Feed de noticias',
 
-		
+
 	# Edit
 	'ft_edit' => 'Editar noticias (en %s)',
 	'btn_edit' => 'Editar',
@@ -104,7 +104,7 @@ $lang = array(
 	'th_transid' => 'Traducción',
 	'th_mail_me' => 'Enviar como boletín',
 	'th_hidden' => '¿Ocultar?',
-		
+
 	# News v2.02 (refinish 2)
 	'btn_unsign' => 'Darse de baja del boletín',
 	'err_email' => 'Su email no es válido.',
@@ -126,7 +126,7 @@ $lang = array(
 	'th_hidden' => 'Oculto',
 	'th_visible' => 'Visible',
 	'btn_forum' => 'Discutir en el foro',
-		
+
 	# V3.00 (fixes)
 	'rss_img_title' => GWF_SITENAME.' Logo',
 	'cfg_news_comments' => 'Enable comments',

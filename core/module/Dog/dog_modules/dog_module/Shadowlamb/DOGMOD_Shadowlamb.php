@@ -10,14 +10,14 @@ final class DOGMOD_Shadowlamb extends Dog_Module
 			'servtrig' => 's,x,s,"#,"', # server owner string
 		);
 	}
-	
+
 	private static $INSTANCE;
 	public static function instance() { return self::$INSTANCE; }
 	public function __construct()
 	{
 		self::$INSTANCE = $this;
 	}
-	
+
 	################
 	### Triggers ###
 	################
@@ -84,20 +84,20 @@ final class DOGMOD_Shadowlamb extends Dog_Module
 		}
 		die('HA!');
 	}
-	
+
 	public function onInitTimers()
 	{
 		Shadowrun4::init();
 		Shadowrun4::initTimers();
 	}
-	
+
 	public function onLoadLanguage()
 	{
 		parent::onLoadLanguage();
 // 		Shadowcmd::onLoadLanguage();
 // 		Shadowlang::onLoadLanguage();
 	}
-	
+
 	public function event_QUIT()
 	{
 		if (false !== ($user = Dog::getUser()))
@@ -105,7 +105,7 @@ final class DOGMOD_Shadowlamb extends Dog_Module
 			Shadowrun4::onQuit(Dog::getServer(), Dog::getUser(), Dog::argv(0));
 		}
 	}
-	
+
 	public function event_privmsg()
 	{
 		$message = $this->msg();
@@ -113,7 +113,7 @@ final class DOGMOD_Shadowlamb extends Dog_Module
 		{
 			return;
 		}
-		
+
 		# Triggered in channel?
 		if (false !== ($channel = Dog::getChannel()))
 		{
@@ -129,7 +129,7 @@ final class DOGMOD_Shadowlamb extends Dog_Module
 			Shadowrun4::onTrigger(Dog::getUser(), substr($message, 1));
 		}
 	}
-	
+
 	################
 	### Commands ###
 	################

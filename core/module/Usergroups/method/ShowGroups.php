@@ -2,7 +2,7 @@
 final class Usergroups_ShowGroups extends GWF_Method
 {
 	public function isLoginRequired() { return false; }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^my_groups$ index.php?mo=Usergroups&me=ShowGroups'.PHP_EOL;
@@ -11,19 +11,19 @@ final class Usergroups_ShowGroups extends GWF_Method
 	public function execute()
 	{
 		GWF_Module::loadModuleDB('Forum',true);
-		
+
 		if (false !== ($array = Common::getPostArray('part')))
 		{
 			return $this->onPart($array).$this->templateGroups();
 		}
-		
+
 		if (false !== ($array = Common::getPostArray('join')))
 		{
 			return $this->onJoin($array).$this->templateGroups();
 		}
 		return $this->templateGroups();
 	}
-	
+
 	private function templateGroups()
 	{
 		$ipp = 20;
@@ -57,29 +57,29 @@ final class Usergroups_ShowGroups extends GWF_Method
 		{
 			return GWF_HTML::error('Part Group', $error);
 		}
-		
+
 		$gid = key($array);
-		
+
 		if (false === ($group = GWF_Group::getByID($gid)))
 		{
 			return $this->module->error('err_unk_group');
 		}
-		
+
 		if ($group->getFounder()->getID() === GWF_Session::getUserID())
 		{
 			return $this->module->error('err_kick_leader');
 		}
-		
+
 		$gid = $group->getID();
 		$uid = GWF_Session::getUserID();
 		if (false === GDO::table('GWF_UserGroup')->deleteWhere("ug_userid={$uid} AND ug_groupid={$gid}"))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return '';
 	}
-	
+
 	private function onJoin($array)
 	{
 		if (false !== ($error = GWF_Form::validateCSRF_WeakS()))

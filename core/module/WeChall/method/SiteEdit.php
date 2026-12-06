@@ -3,27 +3,27 @@
 final class WeChall_SiteEdit extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^site/edit/(\d+)/? index.php?mo=WeChall&me=SiteEdit&siteid=$1'.PHP_EOL;
 	}
-	
+
 	/**
 	 * @var WC_Site
 	 */
 	private $site;
-	
+
 	public function execute()
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteAdmin.php';
-		
+
 		if (false === ($site = WC_Site::getByID(Common::getGet('siteid'))))
 		{
 			return $this->module->error('err_site');
 		}
 		$this->site = $site;
-		
+
 		if (false === ($is_admin = GWF_User::isInGroupS(GWF_Group::STAFF)))
 		{
 			if (false === ($site->isSiteAdmin(GWF_Session::getUser())))
@@ -31,27 +31,27 @@ final class WeChall_SiteEdit extends GWF_Method
 				return GWF_HTML::err('ERR_NO_PERMISSION');
 			}
 		}
-		
+
 		if (false !== Common::getPost('add_sitemin')) {
 			return $this->onAddSitemin($site, $is_admin).$this->templateEdit($site, $is_admin);
 		}
 		if (false !== Common::getPost('rem_sitemin')) {
 			return $this->onRemSitemin($site, $is_admin).$this->templateEdit($site, $is_admin);
 		}
-		
+
 		if (false !== Common::getPost('rem_logo')) {
 			return $this->onRemLogo($site, $is_admin).$this->templateEdit($site, $is_admin);
 		}
 		if (false !== Common::getPost('set_logo')) {
 			return $this->onSetLogo($site, $is_admin).$this->templateEdit($site, $is_admin);
 		}
-		
+
 		if (false !== (Common::getPost('edit'))) {
 			return $this->onEdit($site, $is_admin).$this->templateEdit($site, $is_admin);
 		}
 		return $this->templateEdit($site, $is_admin);
 	}
-	
+
 	public function templateEdit(WC_Site $site, $is_admin)
 	{
 		$form = $this->getForm($site, $is_admin);
@@ -73,9 +73,9 @@ final class WeChall_SiteEdit extends GWF_Method
 	public function getForm(WC_Site $site, $is_admin)
 	{
 		$data = array();
-		
+
 		$data['site_name'] = array(GWF_Form::STRING, $site->getVar('site_name'), $this->module->lang('th_site_name'));
-		
+
 		if ($is_admin)
 		{
 			$data['site_classname'] = array(GWF_Form::STRING, $site->getVar('site_classname'), $this->module->lang('th_site_classname'));
@@ -86,9 +86,9 @@ final class WeChall_SiteEdit extends GWF_Method
 			$data['site_spc'] = array(GWF_Form::INT, $site->getVar('site_spc'), $this->module->lang('th_site_spc'));
 			$data['site_color'] = array(GWF_Form::STRING, $site->getVar('site_color'), $this->module->lang('th_site_color'));
 		}
-		
+
 		$data['site_status'] = array(GWF_Form::SELECT, $this->getStatusSelect($site), $this->module->lang('th_site_status'));
-		
+
 		$data['no_urlencode'] = array(GWF_Form::CHECKBOX, $site->isOptionEnabled(WC_Site::NO_URLENCODE), $this->module->lang('th_no_urlencode'));
 		$data['auto_update'] = array(GWF_Form::CHECKBOX, $site->hasAutoUpdate(), $this->module->lang('th_autoupdate'));
 		$data['onsite_rank'] = array(GWF_Form::CHECKBOX, $site->hasOnSiteRank(), $this->module->lang('th_site_has_osr'));
@@ -98,27 +98,27 @@ final class WeChall_SiteEdit extends GWF_Method
 		{
 			$data['linear'] = array(GWF_Form::CHECKBOX, $site->isLinear(), $this->module->lang('th_linear'));
 		}
-		
+
 		$data['div0'] = array(GWF_Form::DIVIDER);
-		
+
 		if ($is_admin)
 		{
 			$data['divi0'] = array(GWF_Form::HEADLINE, $this->module->lang('pi_site_tags', array($site->displayTags(true))));
 			$data['site_tags'] = array(GWF_Form::STRING, $site->getVar('site_tags'), $this->module->lang('th_site_tags'));
 		}
-		
+
 		$data['site_country'] = array(GWF_Form::SELECT, GWF_CountrySelect::single('site_country', Common::getPostString('site_country', $site->getCountryID())), $this->module->lang('th_site_country2'));
 		if ($is_admin)
 		{
 			$data['site_language'] = array(GWF_Form::SELECT, GWF_LangSelect::single(0, 'site_language', $site->getLangID()), $this->module->lang('th_site_language2'));
 		}
-		
+
 		if ($is_admin)
 		{
 			$data['site_joindate'] = array(GWF_Form::STRING, $site->getVar('site_joindate'), $this->module->lang('th_site_joindate'), '', GWF_Date::LEN_SECOND);
 		}
 		$data['site_launchdate'] = array(GWF_Form::DATE, $site->getVar('site_launchdate'), $this->module->lang('th_site_launchdate'), '', GWF_Date::LEN_DAY);
-		
+
 		if ($is_admin)
 		{
 			$data['site_authkey'] = array(GWF_Form::STRING, $site->getVar('site_authkey'), $this->module->lang('th_site_authkey'));
@@ -137,7 +137,7 @@ final class WeChall_SiteEdit extends GWF_Method
 		$data['site_url_mail'] = array(GWF_Form::STRING, $site->getVar('site_url_mail'), $this->module->lang('th_site_url_mail'));
 		$data['site_url_score'] = array(GWF_Form::STRING, $site->getVar('site_url_score'), $this->module->lang('th_site_url_score'));
 		$data['site_url_profile'] = array(GWF_Form::STRING, $site->getVar('site_url_profile'), $this->module->lang('th_site_url_profile'));
-		
+
 		$data['div4'] = array(GWF_Form::DIVIDER);
 		$data['div5'] = array(GWF_Form::HEADLINE, $this->l('pi_warboxes'));
 		$data['no_v1'] = array(GWF_Form::CHECKBOX, $site->isNoV1(), $this->l('th_no_v1'), $this->l('tt_no_v1'));
@@ -148,10 +148,10 @@ final class WeChall_SiteEdit extends GWF_Method
 //		$data['site_description'] = array(GWF_Form::MESSAGE, $site->getVar('site_description'), $this->module->lang('th_site_description'));
 
 		$data['edit'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_edit_site'));
-		
+
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function getStatusSelect(WC_Site $site, $name='site_status')
 	{
 		$back = sprintf('<select name="%s">', $name);
@@ -185,7 +185,7 @@ final class WeChall_SiteEdit extends GWF_Method
 		$data['cmd'] = array(GWF_Form::SUBMITS, $buttons);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function getFormSiteAdmin(WC_Site $site, $is_admin)
 	{
 		$data = array(
@@ -195,7 +195,7 @@ final class WeChall_SiteEdit extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	####################
 	### Logo Actions ###
 	####################
@@ -203,19 +203,19 @@ final class WeChall_SiteEdit extends GWF_Method
 	{
 		$site->saveOption(WC_Site::HAS_LOGO, false);
 	}
-	
+
 	public function onSetLogo(WC_Site $site, $is_admin)
 	{
 		$form = $this->getFormLogo($site, $is_admin);
 		if (false !== ($errors = $form->validate($this->module))) {
 			return $errors;
 		}
-		
+
 		# Upload Icon
 		if (false === ($file = $form->getVar('new_logo'))) {
 			return $this->module->error('err_no_logo');
 		}
-		
+
 //		if (!(GWF_Upload::isImageFile($file))) {
 //			return $this->module->error('err_no_logo');
 //		}
@@ -223,13 +223,13 @@ final class WeChall_SiteEdit extends GWF_Method
 		if (false === GWF_Upload::resizeImage($file, 32, 32, 32, 32)) {
 			return $this->module->error('err_no_logo');
 		}
-		
+
 		$sid = $site->getID();
 		$filename = 'dbimg/logo/'.$sid;
 		if (false === ($file = GWF_Upload::moveTo($file, $filename))) {
 			return $this->module->error('err_write_logo', array($filename));
 		}
-		
+
 		# Convert to GIF
 		if (false === ($img = imagecreatefromstring(file_get_contents($filename)))) {
 			return $this->module->error('err_no_logo');
@@ -239,11 +239,11 @@ final class WeChall_SiteEdit extends GWF_Method
 			return $this->module->error('err_write_logo', array($filenamegif));
 		}
 		imagedestroy($img);
-		
+
 		$site->increase('site_logo_v', 1);
 		$site->saveOption(WC_Site::HAS_LOGO);
 	}
-	
+
 	##################
 	### Validators ###
 	##################
@@ -301,7 +301,7 @@ final class WeChall_SiteEdit extends GWF_Method
 // 		}
 // 		return false;
 // 	}
-	
+
 // 	public function validate_warscrd(Module_WeChall $m, $arg)
 // 	{
 // 		if (false !== ($error = GWF_Validator::validateInt($m, 'warscrd', $arg, 0, 999999, true)))
@@ -432,21 +432,21 @@ final class WeChall_SiteEdit extends GWF_Method
 		if (false !== ($errors = $form->validate($this->module))) {
 			return $errors;
 		}
-		
+
 		if (false === ($user = GWF_User::getByName($_POST['username']))) {
 			return GWF_HTML::err('ERR_UNKNOWN_USER');
 		}
-		
+
 		if (true === WC_SiteAdmin::isSiteAdmin($user->getID(), $site->getID())) {
 			return $this->module->error('err_sitemin_dup', array($user->displayUsername(), $site->displayName()));
 		}
-		
+
 		if (false === WC_SiteAdmin::makeSiteAdmin($user->getID(), $site->getID())) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_sitemin_add', array($user->displayUsername(), $site->displayName()));
-		
+
 	}
 
 	public function onRemSitemin(WC_Site $site, $is_admin)
@@ -455,21 +455,21 @@ final class WeChall_SiteEdit extends GWF_Method
 		if (false !== ($errors = $form->validate($this->module))) {
 			return $errors;
 		}
-		
+
 		if (false === ($user = GWF_User::getByName($_POST['username']))) {
 			return GWF_HTML::err('ERR_UNKNOWN_USER');
 		}
-		
+
 		if (false === WC_SiteAdmin::isSiteAdmin($user->getID(), $site->getID())) {
 			return $this->module->error('err_not_sitemin', array($user->displayUsername(), $site->displayName()));
 		}
-		
+
 		if (false === WC_SiteAdmin::remSiteAdmin($user->getID(), $site->getID())) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_sitemin_rem', array($user->displayUsername(), $site->displayName()));
-		
+
 	}
 }
 

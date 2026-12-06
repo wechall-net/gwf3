@@ -8,10 +8,10 @@ final class ShadowAI_dice extends SR_AICMD
 	public static function decideCombat(SR_Player $player, array $args)
 	{
 		$args = SR_AIDecision::filterDecisions($args);
-		
+
 		$total = 0;
 		$data = array();
-		
+
 		foreach ($args as $decision)
 		{
 			$decision instanceof SR_AIDecision;
@@ -19,7 +19,7 @@ final class ShadowAI_dice extends SR_AICMD
 			$total += $chance;
 			$data[] = array($decision, $chance);
 		}
-		
+
 		$rand = Shadowfunc::randomData($data, $total);
 		return $rand === false ? NULL : $rand; 
 	}

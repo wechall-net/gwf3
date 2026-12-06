@@ -6,7 +6,7 @@ final class GWF_News extends GDO
 	const HIDDEN = 0x01;
 	const MAIL_ME = 0x02;
 	const MAILED = 0x04;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -33,11 +33,11 @@ final class GWF_News extends GDO
 	public function getCategoryID() { return $this->getVar('news_catid'); }
 	public function getUser() { return $this->getVar('news_userid'); }
 	public function getCommentsKey() { return '_NEWS_ID_'.$this->getVar('news_id'); }
-	
+
 	public function isHidden() { return $this->isOptionEnabled(self::HIDDEN); }
 	public function isToBeMailed() { return $this->isOptionEnabled(self::MAIL_ME); }
 	public function hasBeenMailed() { return $this->isOptionEnabled(self::MAILED); }
-	
+
 	/**
 	 * Get a news by ID.
 	 * @param $newsid
@@ -47,7 +47,7 @@ final class GWF_News extends GDO
 	{
 		return self::table(__CLASS__)->getRow($newsid);
 	}
-	
+
 	public static function newNews($date, $catid, $userid, $langid, $title, $message, $fake=false, $options=0)
 	{
 		$news = new GWF_News(array(
@@ -57,7 +57,7 @@ final class GWF_News extends GDO
 			'news_readby' => ':',
 			'news_options' => $options,
 		));
-		
+
 		if ($fake === false)
 		{
 			if (false === ($news->insert())) {
@@ -68,7 +68,7 @@ final class GWF_News extends GDO
 		{
 			$news->setVar('news_id', '0');
 		}
-		
+
 		$transdata = array(
 			'newst_langid' => $langid,
 			'newst_newsid' => $news->getID(),
@@ -92,15 +92,15 @@ final class GWF_News extends GDO
 			$news->setVar('news_userid', GWF_User::getByID($userid));
 			$news->translations = array($transdata);
 		}
-		
+
 		return $news; 
 	}
-	
+
 	public static function preview($date, $catid, $userid, $langid, $title, $message)
 	{
 		return self::newNews($date, $catid, $userid, $langid, $title, $message, true, 0);
 	}
-	
+
 	public static function getNewsQuick($amount, $catid, $page, $langid)
 	{
 		$db = gdo_db();
@@ -116,7 +116,7 @@ final class GWF_News extends GDO
 		$joins = array('t1','t2', 'news_userid');
 		return self::table(__CLASS__)->selectAll($fields, $where, 'news_date DESC', $joins, $amount, $from);
 	}
-	
+
 	public static function getTitlesQuick($catid, $langid)
 	{
 		$catid = (int)$catid;
@@ -131,7 +131,7 @@ final class GWF_News extends GDO
 		$joins = array('t1','t2');
 		return GDO::table(__CLASS__)->selectAll($fields, $where, $orderby, $joins, -1, -1, GDO::ARRAY_N);
 	}
-	
+
 	public static function getNews($amount, $catid=0, $page=1, $orderby='news_date DESC', $hidden=true)
 	{
 		$catid = (int) $catid;
@@ -142,7 +142,7 @@ final class GWF_News extends GDO
 		$from = GWF_PageMenu::getFrom($page, $amount);
 		return GDO::table(__CLASS__)->selectObjects('*', $condition, $orderby, $amount, $from);
 	}
-	
+
 	/**
 	 * @return array
 	 */
@@ -153,19 +153,19 @@ final class GWF_News extends GDO
 			return $data;
 		}
 	}
-	
+
 	public function getFirstTitle()
 	{
 		$t = $this->getFirstTranslation();
 		return $t['newst_title'];
 	}
-	
+
 	public function getFirstMessage()
 	{
 		$t = $this->getFirstTranslation();
 		return $t['newst_message'];
 	}
-	
+
 	private $chosenTrans = true;
 	public function getTranslation()
 	{
@@ -175,7 +175,7 @@ final class GWF_News extends GDO
 		}
 		return $this->chosenTrans;
 	}
-	
+
 	private $translations = NULL;
 	public function getTranslationB($__langid)
 	{
@@ -201,25 +201,25 @@ final class GWF_News extends GDO
 				return $data;
 			}
 		}
-		
+
 		if ($first === true)
 		{
 			return false;
 		}
-		
+
 		return $first;
 	}
-	
+
 	public function displayDate()
 	{
 		return GWF_Time::displayDate($this->getVar('news_date'));
 	}
-	
+
 	public function rssDate()
 	{
 		return GWF_Time::rssDate($this->getVar('news_date'));
 	}
-	
+
 	public function getTitle()
 	{
 		if (false === ($translation = $this->getTranslation())) {
@@ -227,23 +227,23 @@ final class GWF_News extends GDO
 		}
 		return $translation['newst_title'];
 	}
-	
+
 	public function displayTitle()
 	{
 		return GWF_HTML::display($this->getTitle());
 	}
-	
+
 	public function getTitleL($langid)
 	{
 		$t = $this->getTranslationB($langid);
 		return $t['newst_title'];
 	}
-	
+
 	public function displayTitleL($langid)
 	{
 		return GWF_HTML::display($this->getTitleL($langid));
 	}
-	
+
 	public function getMessage()
 	{
 		if (false === ($translation = $this->getTranslation()))
@@ -252,12 +252,12 @@ final class GWF_News extends GDO
 		}
 		return $translation['newst_message'];
 	}
-	
+
 	public function displayMessage()
 	{
 		return GWF_Message::display($this->getMessage());
 	}
-	
+
 	public function displayAuthor()
 	{
 		if (false === ($user = ($this->getVar('news_userid'))) 
@@ -266,19 +266,19 @@ final class GWF_News extends GDO
 		}
 		return $user->display('user_name');
 	}
-	
+
 	public function getCategory()
 	{
 		if (false === ($cat = GWF_Category::getByID($this->getCategoryID())))
 		{
 			return false;
 		}
-		
+
 		$cat->loadTranslations();
-		
+
 		return $cat;		
 	}
-	
+
 	public function getCategoryTitle($langid=0)
 	{
 		if (false === ($cat = $this->getCategory()))
@@ -287,17 +287,17 @@ final class GWF_News extends GDO
 		}
 		return $cat->getTranslation($langid);
 	}
-	
+
 	public function displayCategory()
 	{
 		return GWF_HTML::display($this->getCategoryTitle());
 	}
-	
+
 	public function getTranslations()
 	{
 		return GDO::table('GWF_NewsTranslation')->selectArrayMap('newst_langid,newst_title,newst_message,news.*,user.*', 'newst_newsid='.$this->getID(), 'newst_langid ASC', array('news','user'));
 	}
-	
+
 	public function getTranslateSelect()
 	{
 		$back = '<form method="post" action="'.GWF_WEB_ROOT.'news/edit'.'">';
@@ -315,13 +315,13 @@ final class GWF_News extends GDO
 		$back .= '</form>';
 		return $back;
 	}
-	
+
 	public static function getTitles($catid)
 	{
 		if (false === ($news = self::getNews(0, $catid, 1, 'news_date DESC', false))) {
 			return array();
 		}
-		
+
 		$back = array();
 		foreach ($news as $id => $item)
 		{
@@ -334,7 +334,7 @@ final class GWF_News extends GDO
 		}
 		return $back;
 	}
-	
+
 	public static function getCategories()
 	{
 		$langid = GWF_Language::getCurrentID();
@@ -345,14 +345,14 @@ final class GWF_News extends GDO
 			{
 				continue;
 			}
-			
+
 			$cat->loadTranslations();
-			
+
 			$back[] = $cat->getTranslation($langid);
 		}
 		return $back;
 	}
-	
+
 	public static function getFakeNews($title, $message)
 	{
 		return self::newNews(GWF_Time::getDate(), 0, 0, GWF_Language::getCurrentID(), $title, $message, true);
@@ -371,7 +371,7 @@ final class GWF_News extends GDO
 // 			),
 // 		));
 	}
-	
+
 	/**
 	 * 
 	 * @param $newsid
@@ -385,37 +385,37 @@ final class GWF_News extends GDO
 		$news->loadTranslations();
 		return $news;
 	}
-	
+
 	public function loadTranslations()
 	{
 		$this->gdo_data['news_trans'] = $this->getTranslations();
 	}
-	
+
 	public function getNewsletterMessage(Module_News $module, $email)
 	{
 		if (false === ($nl = GWF_Newsletter::getByEmail($email))) {
 			$nl = GWF_Newsletter::getPreviewRow($email);
 		}
-		
+
 		if (false === ($user = GWF_User::getByEmail($email))) {
 			$username = $module->lang('anrede', array( $email));
 		}
 		else {
 			$username = $module->lang('anrede', array( $user->getName()));
 		}
-		
+
 		$unsign = $nl->getUnsignAnchor();
-		
+
 		return $module->lang('newsletter_wrap', array( $username, $unsign, $this->getTitle(), $this->displayMessage()));
 	}
-	
+
 	public function saveTranslation($langid, $title, $message)
 	{
 		$langid = (int)$langid;
 		$newsid = $this->getID();
-		
+
 		$threadid = GDO::table('GWF_NewsTranslation')->selectVar('newst_threadid', "newst_newsid=$newsid AND newst_langid=$langid");
-		
+
 		$data = array(
 			'newst_langid' => $langid,
 			'newst_newsid' => $newsid,
@@ -424,17 +424,17 @@ final class GWF_News extends GDO
 			'newst_threadid' => $threadid,
 			'newst_options' => 0,
 		);
-		
+
 		$trans = new GWF_NewsTranslation($data);
 		if (false === ($trans->replace())) {
 			return false;
 		}
-		
+
 		$this->gdo_data['news_trans'][$langid] = $data;
 
 		return true;
 	}
-	
+
 	public function hrefShow(GWF_Language $lang)
 	{
 		$langid = $lang->getID();
@@ -444,21 +444,21 @@ final class GWF_News extends GDO
 		$title = Common::urlencodeSEO($this->getTitleL($langid));
 		return GWF_WEB_ROOT.sprintf('news/%s/%s/%s/%s/%s#newsid_%s', $lang->getVar('lang_iso'), $catid, $cat, $newsid, $title, $newsid);
 	}
-	
+
 	public function hrefThread($thread_id)
 	{
 		if (false === ($thread = GWF_ForumThread::getByID($thread_id))) {
 			return '#';
 		}
-		
+
 		return $thread->getLastPageHREF();
 	}
-	
+
 	public function hrefEdit(GWF_Language $lang)
 	{
 		return GWF_WEB_ROOT.'news/edit/'.$this->getVar('news_id').'-'.$this->getTitle().'/langid-'.$lang->getVar('lang_id');
 	}
-	
+
 	public function hrefEnable()
 	{
 		return GWF_WEB_ROOT.'index.php?mo=News&me=Toggle&hidden=0&newsid='.$this->getID();

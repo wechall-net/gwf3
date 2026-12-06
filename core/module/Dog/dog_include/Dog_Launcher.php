@@ -21,7 +21,7 @@ final class Dog_Launcher
 	public static function kill($kill = true) { self::$KILL = $kill; self::$CLEANED = true; }
 	public static function SIGINT() { echo PHP_EOL; self::cleanup('I have catched a SIGINT!'); }
 	public static function shouldRestart() { return self::$KILL; }
-	
+
 	public static function cleanup($message='Clean shutdown!')
 	{
 		GWF_CachedCounter::persist();
@@ -43,7 +43,7 @@ final class Dog_Launcher
 		}
 		die(0);
 	}
-	
+
 	public static function error_handler($errno, $errstr, $errfile, $errline, $errcontext=null)
 	{
 		GWF_Debug::error_handler($errno, $errstr, $errfile, $errline, $errcontext);
@@ -52,11 +52,11 @@ final class Dog_Launcher
 			self::cleanup('Fatal PHP Error :O');
 		}
 	}
-	
+
 	public static function shutdown()
 	{
 		$error = error_get_last();
-		
+
 		if ($error && $error['type'] != 0)
 		{
 			self::cleanup('Fatal PHP Error :O');

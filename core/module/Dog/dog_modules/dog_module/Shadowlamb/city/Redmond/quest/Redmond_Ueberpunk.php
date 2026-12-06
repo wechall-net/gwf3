@@ -16,7 +16,7 @@ final class Quest_Redmond_Ueberpunk extends SR_Quest
 // 			$npc->reply('Bring me the head of that Ueberpunk scumbag. I will reward you well.');
 		}
 	}
-	
+
 	public function onQuestSolve(SR_Player $player)
 	{
 // 		$xp = 3;

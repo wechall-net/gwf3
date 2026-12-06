@@ -27,11 +27,11 @@ final class Redmond_Ueberpunk extends SR_NPC
 			'pistols' => rand(2, 3),
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$back = array();
-		
+
 		# Free scroll
 		$key = 'RED_FIR_UBER';
 		if ('0' === SR_PlayerVar::getVal($player, $key, '0'))
@@ -39,16 +39,16 @@ final class Redmond_Ueberpunk extends SR_NPC
 			SR_PlayerVar::setVal($player, $key, '1');
 			$back[] = 'ScrollOfWisdom';
 		}
-		
+
 		# Free head
 		$quest = SR_Quest::getQuest($player, 'Redmond_Ueberpunk');
 		if ( ($quest->isInQuest($player)) && (false === $player->getInvItemByName('UeberpunkHead')) )
 		{
 			$back[] = 'UeberpunkHead';
 		}
-		
+
 		return $back;
 	}
-	
+
 }
 ?>

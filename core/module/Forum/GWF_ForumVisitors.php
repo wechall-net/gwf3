@@ -15,7 +15,7 @@ final class GWF_ForumVisitors extends GDO
 			'fowa_tid' => array(GDO::UINT, true),
 		);
 	}
-	
+
 	####################
 	### Set Watching ###
 	####################
@@ -33,21 +33,21 @@ final class GWF_ForumVisitors extends GDO
 		if (false === $row->replace()) {
 			return false;
 		}
-		
+
 		# Delete old
 		$cut = time() - $cut;
 		if (false === $row->deleteWhere("fowa_time<$cut")) {
 			return false;
 		}
-		
+
 		# Set new amount
 		if (false === $thread->saveVar('thread_watchers', $row->countRows("fowa_tid=$tid"))) {
 			return false;
 		}
-		
+
 		return true;
 	}
-	
+
 }
 
 ?>

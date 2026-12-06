@@ -225,7 +225,7 @@ $lang = array(
 		PHP_EOL.
 		'Atentamente'.PHP_EOL.
 		'El equipo de '.GWF_SITENAME.''.PHP_EOL,
-		
+
 	'submail_body_part' =>  # that`s the %s above
 		'De: %s'.PHP_EOL.
 		'Título: %s'.PHP_EOL.
@@ -245,7 +245,7 @@ $lang = array(
 	# v2.03 (Merge)
 	'msg_merged' => 'Los temas han sido añadidos.',
 	'th_viewcount' => 'Vistas',
-	
+
 	# v2.04 (Polls)
 	'ft_add_poll' => 'Asignar una de sus encuestas',
 	'btn_assign' => 'Asignar',
@@ -266,11 +266,11 @@ $lang = array(
 	'th_guest_view' => 'Es visible por anónimo',
 	'pt_history' => 'historia del foro - Página %s / %s',
 	'btn_unread' => 'Temas Nuevos',
-		
+
 	# v2.06 (Admin Area)
 	'th_approve' => 'Aprobar',
 	'th_delete' => 'Borrar',
-	
+
 	# v2.07 rerefinish
 	'btn_pm' => 'PM',
 	'permalink' => 'link',
@@ -292,7 +292,7 @@ $lang = array(
 	'th_file_name' => 'Archivo',
 	'th_file_size' => 'Tamaño',
 	'th_downloads' => 'Descargas',
-		
+
 	# v2.09 Lang Boards
 	'cfg_lang_boards' => 'Crear lenguaje de foros',
 	'lang_board_title' => 'Foro %s',
@@ -314,7 +314,7 @@ $lang = array(
 	# v3.00 fixes 12
 	'info_hidden_attach_guest' => 'You need to login to see an attachment.',
 	'msg_cleanup' => 'I have deleted %s threads and %s posts that have been in moderation.',
-		
+
 	# v1.05 (subscriptions)
 	'submode' => 'Your global subscription mode is set to: &quot;%s&quot;.',
 	'submode_all' => 'The whole board',

@@ -13,21 +13,21 @@ final class Dog_SlapItem extends GDO
 			'lsi_id' => array(GDO::AUTO_INCREMENT),
 			'lsi_type' => array(GDO::ENUM, GDO::NOT_NULL, self::$TYPES),
 			'lsi_name' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
-		
+
 			'lsi_damage' => array(GDO::INT, GDO::NOT_NULL),
-			
+
 			# Stats
 			'lsi_count_a' => array(GDO::UINT, 0), // attack 
 			'lsi_count_as' => array(GDO::UINT, 0),// attack with score
 		);
 	}
 	public function getID() { return $this->getVar('lsi_id'); }
-	
+
 	public static function getByID($id)
 	{
 		return self::table(__CLASS__)->getBy('lsi_id', $id);
 	}
-	
+
 	public static function getSlapRow($type, $name, $damage)
 	{
 		$type = self::escape($type);
@@ -41,7 +41,7 @@ final class Dog_SlapItem extends GDO
 		}
 		return $row;
 	}
-	
+
 	public static function createSlapRow($type, $name, $damage)
 	{
 		$row = new self(array(
@@ -57,7 +57,7 @@ final class Dog_SlapItem extends GDO
 		}
 		return $row;
 	}
-	
+
 	/**
 	 * @param enum $type
 	 * @param string $name

@@ -23,24 +23,24 @@ class GWF3
 		GWF_Language::initEnglish();
 		GWF_Website::init(false);
 	}
-	
+
 	public static function init($basepath=NULL)
 	{
 		define('GWF_PATH', __DIR__.'/');
 		$basepath = $basepath === NULL ? GWF_PATH.'www' : $basepath;
 		define('GWF_WWW_PATH', $basepath.'/');
 		define('GWF_CORE_PATH', GWF_PATH.'core/');
-		
+
 		# Require the Database
 		require_once GWF_CORE_PATH.'inc/GDO/GDO.php';
 
 		# Require the util
 		require_once GWF_CORE_PATH.'inc/util/Common.php';
-		
+
 		# The GWF autoloader
 		spl_autoload_register(array(__CLASS__,'onAutoloadClass'));
 	}
-	
+
 	public static function onAutoloadClass($classname, $prefix='GWF_')
 	{
 		if (substr($classname, 0, 4) === $prefix)
@@ -48,22 +48,22 @@ class GWF3
 			require_once GWF_CORE_PATH.'inc/util/'.$classname.'.php';
 		}
 	}
-	
+
 	public static function getDesign()
 	{
 		return GWF_DEFAULT_DESIGN;
 	}
-	
+
 	public static function getMo()
 	{
 		return Common::getGetString('mo', GWF_DEFAULT_MODULE);
 	}
-	
+
 	public static function getMe()
 	{
 		return Common::getGetString('me', GWF_DEFAULT_METHOD);
 	}
-	
+
 	public static function onDefineWebRoot() 
 	{
 		# Web Root

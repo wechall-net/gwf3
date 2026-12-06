@@ -6,16 +6,16 @@ final class TGC_Player extends GDO
 	private $secret = null;
 	private $lat = null;
 	private $lng = null;
-	
+
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'tgc_players'; }
 	public function getColumnDefines()
 	{
 		return array(
 			'p_uid' => array(GDO::PRIMARY_KEY|GDO::UINT),
-				
+
 			'p_last_slap' => array(GDO::DATE, GDO::NULL, 14),
-				
+
 			'p_active_color' => array(GDO::ENUM, TGC_Const::NONE, TGC_Const::$COLORS),
 			'p_active_element' => array(GDO::ENUM, TGC_Const::NONE, TGC_Const::$ELEMENTS),
 			'p_active_skill' => array(GDO::ENUM, TGC_Const::NONE, TGC_Const::$SKILLS),
@@ -35,16 +35,16 @@ final class TGC_Player extends GDO
 			'p_ninja_level' => array(GDO::UINT, 0),
 			'p_priest_level' => array(GDO::UINT, 0),
 			'p_wizard_level' => array(GDO::UINT, 0),
-				
+
 			'user' => array(GDO::JOIN, GDO::NOT_NULL, array('GWF_User', 'p_uid', 'user_id')),
 		);
 	}
-	
+
 	public function fullPlayerDTO(GWF_User $user)
 	{
 		return array_merge($this->playerDTO(), $this->ownPlayerDTO(), array('name' => $user->getVar('user_name'), 'gender' => $user->getVar('user_gender')));
 	}
-	
+
 	public function playerDTO()
 	{
 		return array(
@@ -58,7 +58,7 @@ final class TGC_Player extends GDO
 			'wl' => (int)$this->getVar('p_wizard_level'),
 		);
 	}
-	
+
 	public function ownPlayerDTO()
 	{
 		return array(
@@ -73,7 +73,7 @@ final class TGC_Player extends GDO
 			'wx' => (int)$this->getVar('p_wizard_xp'),
 		);
 	}
-	
+
 	private static function createPlayer(GWF_User $user)
 	{
 		$player = new self(array(
@@ -99,7 +99,7 @@ final class TGC_Player extends GDO
 		$player->setVar('user_name', $user->getVar('user_name'));
 		return $player;
 	}
-	
+
 	public static function getJSONUser()
 	{
 		if (0 == ($uid = GWF_Session::getUserID())) {
@@ -107,13 +107,13 @@ final class TGC_Player extends GDO
 		}
 		return self::table('GWF_User')->selectFirst("user_id, user_regdate, user_gender, user_lastlogin, user_lastactivity, user_birthdate, user_countryid, user_langid, user_langid2", "user_id=$uid");
 	}
-	
+
 	private function getSecret()
 	{
 		$uid = $this->getVar('p_uid');
 		return substr(self::table('GWF_User')->selectVar('user_password', "user_id=$uid", '', array('user')), TGC_Const::SECRET_CUT);
 	}
-	
+
 	public static function getCurrent($create=false)
 	{
 		$uid = GWF_Session::getUserID();
@@ -128,7 +128,7 @@ final class TGC_Player extends GDO
 		}
 		return false;
 	}
-	
+
 	###############
 	### Getters ###
 	###############
@@ -136,14 +136,14 @@ final class TGC_Player extends GDO
 	public function getGender() { return $this->getVar('user_gender'); }
 	public function lat() { return $this->lat; }
 	public function lng() { return $this->lng; }
-	
+
 	public function level($skill) { return (int) $this->getVar('p_'.$skill.'_level'); }
 	public function sumLevel() { return $this->fighterLevel() + $this->ninjaLevel() + $this->priestLevel() + $this->wizardLevel(); }
 	public function fighterLevel() { return $this->level('fighter'); }
 	public function ninjaLevel() { return $this->level('ninja'); }
 	public function priestLevel() { return $this->level('priest'); }
 	public function wizardLevel() { return $this->level('wizard'); }
-	
+
 	public function xp($skill) { return (int) $this->getVar('p_'.$skill.'_xp'); }
 	public function fighterXP() { return $this->xp('fighter'); }
 	public function ninjaXP() { return $this->xp('ninja'); }
@@ -158,17 +158,17 @@ final class TGC_Player extends GDO
 		GWF_Log::logCron(sprintf("%s: %s", $this->getName(), $i18nKey));
 		return $this->sendCommand('ERR', $i18nKey);
 	}
-	
+
 	public function sendJSONCommand($command, $object)
 	{
 		return $this->sendCommand($command, json_encode($object));
 	}
-	
+
 	public function sendCommand($command, $payload)
 	{
 		return $this->send("$command:$payload");
 	}
-	
+
 	public function send($messageText)
 	{
 		if ($this->isConnected()) {
@@ -189,17 +189,17 @@ final class TGC_Player extends GDO
 			$this->lng = null;
 		}
 	}
-	
+
 	public function isConnected()
 	{
 		return $this->connectionInterface !== null;
 	}
-	
+
 	public function hasPosition()
 	{
 		return $this->lat !== null;
 	}
-	
+
 	public function setPosition($lat, $lng)
 	{
 		if ($lat && $lng) {
@@ -207,7 +207,7 @@ final class TGC_Player extends GDO
 			$this->lng = $lng;
 		}
 	}
-	
+
 	public function setConnectionInterface($conn)
 	{
 		if ($this->isConnected()) {
@@ -216,12 +216,12 @@ final class TGC_Player extends GDO
 		$this->connectionInterface = $conn;
 		$this->rehash();
 	}
-	
+
 	public function getInterfaceConnection()
 	{
 		return $this->connectionInterface;
 	}
-	
+
 	###################
 	### For Near me ###
 	###################
@@ -232,7 +232,7 @@ final class TGC_Player extends GDO
 		}
 		return TGC_Logic::arePlayersNearEachOther($this, $player);
 	}
-	
+
 	public function forNearMe($callback, $payload)
 	{
 		foreach (TGC_Global::$PLAYERS as $name=> $player) {
@@ -241,7 +241,7 @@ final class TGC_Player extends GDO
 			}
 		}
 	}
-	
+
 	###########
 	### API ###
 	###########
@@ -249,15 +249,15 @@ final class TGC_Player extends GDO
 	{
 		$this->setPosition($newLat, $newLng);
 	}
-	
+
 	public function getStatsHash()
 	{
 		$g = substr($this->getVar('user_gender'), 0, 1);
 		$sum = $this->getVar('p_fighter_level') + $this->getVar('p_ninja_level') + $this->getVar('p_priest_level') + $this->getVar('p_wizard_level');
 		return sprintf('%s%d', $g, $sum);
 	}
-	
-	
+
+
 	##############
 	### Rehash ###
 	##############
@@ -267,7 +267,7 @@ final class TGC_Player extends GDO
 		$this->rehashJSONUser();
 		$this->rehashSecret();
 	}
-	
+
 	private function rehashLevels()
 	{
 		$this->rehashSkill('fighter');
@@ -275,7 +275,7 @@ final class TGC_Player extends GDO
 		$this->rehashSkill('priest');
 		$this->rehashSkill('wizard');
 	}
-	
+
 	private function rehashSkill($skill)
 	{
 		$xp = $this->getVar(sprintf('p_%s_xp', $skill));
@@ -287,38 +287,38 @@ final class TGC_Player extends GDO
 		}
 		return false;
 	}
-	
+
 	private function rehashJSONUser()
 	{
 		if ($this->jsonUser === null) {
 			$this->jsonUser = self::getJSONUser();
 		}
 	}
-	
+
 	private function rehashSecret()
 	{
 		if ($this->secret === null) {
 			$this->secret = $this->getSecret();
 		}
 	}
-	
+
 	private function onLevelChanged($skill, $mid)
 	{
 		$newLevel = $this->getVar('p_'.$skill.'_level');
-		
+
 		$payload = array(
 			'name' => $this->getName(),
 			'level' => $newLevel,
 			'skill' => $skill,
 		);
-		
+
 		$payload = TGC_Commands::payload(json_encode($payload), $mid);
-		
+
 		self::forNearMe(function($player, $payload) {
 			$player->sendCommand('LVLUP', $payload);
 		}, $payload);
 	}
-	
+
 	public function giveXP($skill, $xp, $mid=TGC_Commands::DEFAULT_MID)
 	{
 		$this->increase('p_'.$skill.'_xp', $xp);
@@ -326,5 +326,5 @@ final class TGC_Player extends GDO
 			$this->onLevelChanged($skill, $mid);
 		}
 	}
-	
+
 }

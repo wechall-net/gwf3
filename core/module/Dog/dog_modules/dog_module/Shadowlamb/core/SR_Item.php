@@ -28,12 +28,12 @@ class SR_Item extends GDO
 {
 	const BROKEN = -2;
 	const IMMORTAL = -1;
-	
+
 	####################
 	### Static Items ###
 	####################
 	private static $items = array();
-	
+
 	/**
 	 * @param string $name
 	 * @return SR_Item
@@ -54,7 +54,7 @@ class SR_Item extends GDO
 			Dog_Log::error("SR_Item::initItem($fullpath) failed: no such class: $classname");
 			die();
 		}
-		
+
 		$item = new $classname(array(
 			'sr4it_id' => 0,
 			'sr4it_uid' => 0,
@@ -65,16 +65,16 @@ class SR_Item extends GDO
 			'sr4it_modifiers' => NULL,
 			'sr4it_duration' => -1,
 		));
-		
+
 		self::$items[$itemname] = $item;
 	}
-	
+
 	public static function deleteAllItems(SR_Player $player)
 	{
 		$pid = $player->getID();
 		return self::table(__CLASS__)->deleteWhere("sr4it_uid=$pid");
 	}
-	
+
 	###########
 	### GDO ###
 	###########
@@ -95,9 +95,9 @@ class SR_Item extends GDO
 			'sr4it_microtime' => array(GDO::DECIMAL|GDO::INDEX, NULL, array(12,6)),
 		);
 	}
-	
+
 	public function __toString() { return $this->getName().'{'.$this->getID().'}'; }
-	
+
 	public function getID() { return $this->getInt('sr4it_id'); }
 	public function getName() { return $this->getVar('sr4it_name'); }
 	public function getOwner() { return Shadowrun4::getPlayerByPID($this->getOwnerID()); }
@@ -107,13 +107,13 @@ class SR_Item extends GDO
 	public function getAmount() { return $this->getVar('sr4it_amount'); }
 	public function getHealth() { return $this->getVar('sr4it_health'); }
 	public function getModifiers() { return $this->getVar('sr4it_modifiers'); }
-	
+
 	public function isEquipped(SR_Player $player) { return false; }
 	public function setOwnerID($pid) { $this->setVar('sr4it_uid', $pid); }
 	public function setAmount($amt) { $this->setVar('sr4it_amount', $amt); }
 	public function getMicrotime() { return $this->getVar('sr4it_microtime'); }
 	public function saveMicrotime($microtime) { return $this->saveVar('sr4it_microtime', $microtime); }
-	
+
 	public function getPosition() { return $this->getVar('sr4it_position'); }
 
 	public function changePosition($position)
@@ -132,7 +132,7 @@ class SR_Item extends GDO
 			'sr4it_microtime' => microtime(true),
 		));
 	}
-	
+
 	##################
 	### StaticLoad ###
 	##################
@@ -148,7 +148,7 @@ class SR_Item extends GDO
 			Dog_Log::error(sprintf('SR_Item::instance() failed: Unknown itemname: %s.', $itemname));
 			return false;
 		}
-		
+
 		$classname = 'Item_'.$itemname;
 
 		if ($data === NULL)
@@ -170,18 +170,18 @@ class SR_Item extends GDO
 		else {
 			$is_null = false;
 		}
-		
+
 		$back = new $classname($data);
-		
+
 		if ($is_null === true)
 		{
 			$back->setVar('sr4it_ammo', $back->getBulletsMax());
 			$back->setVar('sr4it_duration', $back->getItemDuration());
 		}
-		
+
 		return $back;
 	}
-	
+
 	/**
 	 * @param unknown_type $itemid
 	 * @return SR_Item
@@ -191,7 +191,7 @@ class SR_Item extends GDO
 		if (0 >= ($itemid = (int) $itemid)) {
 			return false;
 		}
-		
+
 		$db = gdo_db();
 		$table = GWF_TABLE_PREFIX.'sr4_item';
 		if (false === ($result = $db->queryFirst("SELECT * FROM $table WHERE sr4it_id=$itemid"))) {
@@ -206,7 +206,7 @@ class SR_Item extends GDO
 
 		return $item;
 	}
-	
+
 	public static function checkModifiers($modstring)
 	{
 		foreach (explode(',', $modstring) as $modstr)
@@ -220,7 +220,7 @@ class SR_Item extends GDO
 		}
 		return true;
 	}
-	
+
 	private static function isValidModifier($k)
 	{
 		return
@@ -232,7 +232,7 @@ class SR_Item extends GDO
 			||(SR_Spell::getSpell($k) !== false)
 			);
 	}
-	
+
 	/**
 	 * LeatherVest_of_strength:1,quickness:4,marm:4,foo:4
 	 * @param string $itemname
@@ -243,7 +243,7 @@ class SR_Item extends GDO
 	public static function createByName($itemname, $amount=true, $insert=true)
 	{
 // 		printf("%s(%s, %s, %s)\n", __METHOD__, $itemname, $amount, $insert);
-		
+
 		if ($amount === true)
 		{
 // 			printf("%s(%s, %s, %s)\n", __METHOD__, $itemname, $amount, $insert);
@@ -253,7 +253,7 @@ class SR_Item extends GDO
 				$itemname = $matches[2];
 			}
 		}
-		
+
 		$name = Common::substrUntil($itemname, '_of_', $itemname);
 		if (!array_key_exists($name, self::$items))
 		{
@@ -274,9 +274,9 @@ class SR_Item extends GDO
 				return false;
 			}
 		}
-		
+
 		$item = self::instance($name);
-		
+
 		if ($amount === true || $amount === false) # not a number
 		{
 			$amount = self::$items[$name]->getItemDefaultAmount();
@@ -307,14 +307,14 @@ class SR_Item extends GDO
 		$item->initModifiersB();
 		return $item;
 	}
-	
+
 	############
 	### Item ###
 	############
 	private $store_price = false;
 	public function setStorePrice($price) { $this->store_price = $price; }
 	public function getStorePrice() { return $this->store_price === false ? $this->getItemPrice() : $this->store_price; }
-	
+
 	private $modifiers = NULL;
 // 	public function getItemModifiersW(SR_Player $player) { return array(); }
 	public function getItemModifiersB() { return $this->modifiers; }
@@ -335,7 +335,7 @@ class SR_Item extends GDO
 		}
 		$this->modifiers = count($modifiers) ? $modifiers : NULL;
 	}
-	
+
 	public function addModifiers(array $modifers, $update=true)
 	{
 		foreach ($modifers as $k => $v)
@@ -348,7 +348,7 @@ class SR_Item extends GDO
 		}
 		return $update === false ? true : $this->updateModifiers();
 	}
-	
+
 	public function updateModifiers()
 	{
 		if (count($this->modifiers) === 0) {
@@ -364,7 +364,7 @@ class SR_Item extends GDO
 		}
 		return $this->saveVar('sr4it_modifiers', $modstring);		
 	}
-	
+
 	/**
 	 * Get raw database full item name including modifiers.
 	 * @example Foo_of_bar:1,foobar:2
@@ -384,7 +384,7 @@ class SR_Item extends GDO
 		}
 		return $back.'_of_'.substr($mod, 1);
 	}
-	
+
 	public function deleteItem(SR_Player $owner, $modify=true)
 	{
 		if (false === $owner->removeFromPlayer($this, $modify))
@@ -399,19 +399,19 @@ class SR_Item extends GDO
 		}
 		return true;
 	}
-	
+
 	public function getItemModifier(SR_Player $player, $field)
 	{
 		$values = $this->getItemModifiers($player);
 		return $values[$field];
 	}
-	
+
 	public function getItemModifiers(SR_Player $player)
 	{
 		$back = array_merge($this->getItemModifiersA($player), $this->getItemModifiersBArray());
 		return $back;
 	}
-	
+
 	public function getItemModifiersAndWeight(SR_Player $player)
 	{
 		$weight = $this->getItemWeightStacked();
@@ -426,7 +426,7 @@ class SR_Item extends GDO
 // 			? $this->displayPacked($player)
 // 			: $this->displayItemInfo($player);
 	}
-	
+
 	public function displayItemInfo($player)
 	{
 		return $player->lang('fmt_examine', array(
@@ -445,7 +445,7 @@ class SR_Item extends GDO
 			$this->displayWorth(),
 		));
 	}
-	
+
 	public function displayPacked(SR_Player $player)
 	{
 		return $player->lang('fmt_exx', array(
@@ -461,7 +461,7 @@ class SR_Item extends GDO
 			$this->getItemUsetime(),
 		));
 	}
-	
+
 	public function getNamePacked(SR_Player $player)
 	{
 		$back = '';
@@ -476,7 +476,7 @@ class SR_Item extends GDO
 		}
 		return $back;
 	}
-	
+
 	public function displayDescription(SR_Player $player)
 	{
 		if ($player->getLangISO() === 'bot')
@@ -485,14 +485,14 @@ class SR_Item extends GDO
 		}
 		return Shadowlang::displayItemdescr($player, $this);
 	}
-		
+
 	private function displayRange(SR_Player $player)
 	{
 		$range = $this->getItemRange();
 // 		return $range <= 0 ? '' : sprintf(" \X02Range\X02: %s.", Shadowfunc::displayDistance($range, 1));
 		return $range <= 0 ? '' : $player->lang('range', array(Shadowfunc::displayDistance($range, 1)));
 	}
-	
+
 	private function displayUseTime(SR_Player $player)
 	{
 		if ($this instanceof SR_Weapon)
@@ -506,7 +506,7 @@ class SR_Item extends GDO
 			return '';
 		}
 	}
-	
+
 	public function getRealAttackTime()
 	{
 		$t = $this->getAttackTime(); # normal seconds
@@ -518,7 +518,7 @@ class SR_Item extends GDO
 		$mod = round($mod * SR_Player::ATTACK_TIME_SECONDS, 1); # to seconds
 		return $t - $mod;
 	}
-	
+
 	private function displayWorth()
 	{
 		$price = $this->getItemPrice();
@@ -530,7 +530,7 @@ class SR_Item extends GDO
 		}
 		return '';
 	}
-	
+
 	/**
 	 * Use the amount of an item. Delete item when empty.
 	 * @param SR_Player $player
@@ -561,15 +561,15 @@ class SR_Item extends GDO
 		{
 			return $this->deleteItem($player, $modify);
 		}
-		
+
 		if ($modify)
 		{
 			$player->modify();
 		}
-		
+
 		return true;
 	}
-	
+
 	###############
 	### Display ###
 	###############
@@ -579,17 +579,17 @@ class SR_Item extends GDO
 	public function displayEquipmentType(SR_Player $player) { return Shadowrun4::langPlayer($player, $this->getItemType()); }
 	public function displayLevel(SR_Player $player) { return Shadowfunc::displayALevel($this->getItemLevel()); }
 	public function displayRequirements(SR_Player $player) { return Shadowfunc::getRequirements($player, $this->getItemRequirements()); }
-	
+
 	public function displayModifiersA(SR_Player $player)
 	{
 		if ('' === ($out = Shadowfunc::displayModifiers($player, $this->getItemModifiersA($player))))
 		{
 			return '';
 		}
-		
+
 		return ($player->getLangISO() === 'bot') ? $out : " {$out}.";
 	}
-	
+
 	/**
 	 * Display Rune Modifiers.
 	 * @param SR_Player $player
@@ -604,14 +604,14 @@ class SR_Item extends GDO
 // 		$b = chr(2);
 // 		return sprintf(' %sModifiers%s: %s.', $b, $b, Shadowfunc::getModifiers($this->getItemModifiersB()));
 	}
-	
+
 	public function displaySetModifiers(SR_Player $player)
 	{
 		if (false === ($set = SR_SetItems::getSetForItem($this->getName())))
 		{
 			return '';
 		}
-		
+
 		if (SR_SetItems::hasSet($player, $set))
 		{
 			$b = $i = "\X02\X036";
@@ -625,14 +625,14 @@ class SR_Item extends GDO
 		}
 		return ' '.Shadowrun4::lang('set_modifiers', array($b, $set, $b2, $i, Shadowfunc::displayModifiers($player, SR_SetItems::getModifiersForSet($set)), $i2));
 	}
-	
+
 	private function displayWeightB()
 	{
 		return ('' === ($s = $this->displayWeight())) ? '' : Shadowrun4::lang('weight', array($s));
 // 		$b = chr(2);
 // 		return ('' === ($s = $this->displayWeight())) ? '' : " {$b}Weight{$b}: {$s}.";
 	}
-	
+
 	public function displayWeight()
 	{
 //		$weight = $this->getItemWeightStacked();
@@ -649,7 +649,7 @@ class SR_Item extends GDO
 		}
 		return $w;
 	}
-	
+
 	public function getItemPriceStatted()
 	{
 		$price = $this->getItemPrice();
@@ -658,7 +658,7 @@ class SR_Item extends GDO
 		}
 		return $price + SR_Rune::calcPrice($mods);
 	}
-	
+
 	public function getInventoryID()
 	{
 		if (false === ($owner = $this->getOwner()))
@@ -667,11 +667,11 @@ class SR_Item extends GDO
 		}
 
 		$index = $owner->getInventory()->getGroupedIndex($this->getItemName());
-		
+
 		return $index === false ? -1 : $index+1;
 	}
-	
-	
+
+
 	######################
 	### Item Overrides ###
 	######################
@@ -717,21 +717,21 @@ class SR_Item extends GDO
 // 		$player->message('You can not use this item.');
 		return false;
 	}
-	
+
 	public function onItemEquip(SR_Player $player)
 	{
 		$player->msg('1014');
 // 		$player->message('You can not equip this item.');
 		return false;
 	}
-	
+
 	public function onItemUnequip(SR_Player $player)
 	{
 		$player->msg('1014');
 // 		$player->message('You can not equip this item.');
 		return false;
 	}
-	
+
 	############
 	### Util ###
 	############
@@ -748,7 +748,7 @@ class SR_Item extends GDO
 					{
 						$v *= 1000;
 					}
-					
+
 					if (isset($back[$k]))
 					{
 						$back[$k] += $v;
@@ -762,7 +762,7 @@ class SR_Item extends GDO
 		}
 		return $back;
 	}
-	
+
 	/**
 	 * Multiply a player stat and return as modifiers. Used by cyberware and MON_Rings.
 	 * @param SR_Player $player
@@ -783,8 +783,8 @@ class SR_Item extends GDO
 		}
 		return $back;
 	}
-	
-	
+
+
 	################
 	### Duration ###
 	################
@@ -811,20 +811,20 @@ class SR_Item extends GDO
 			return sprintf(" \X02Best before\X02: %s.", GWF_Time::humanDuration($this->getDuration()-Shadowrun4::getTime()));
 		}
 	}
-	
+
 	public function setRandomDuration()
 	{
 		$max = round($this->getItemDuration());
 		$min = round($max / 2);
 		$this->setVar('sr4it_duration', rand($min, $max));
 	}
-	
+
 	public function setDuration($dur)
 	{
 		$dur += Shadowrun4::getTime();
 		return $this->saveVars(array('sr4it_duration' => $dur));
 	}
-	
+
 	public function alterDuration($by)
 	{
 		if (0 === ($by = ((int)$by)))
@@ -836,10 +836,10 @@ class SR_Item extends GDO
 		{
 			return $this->saveVars(array('sr4it_duration' => $d+$by));
 		}
-		
+
 		return true;
 	}
-	
+
 	public function isBreaking()
 	{
 		if ($this->isItemStackable())
@@ -865,17 +865,17 @@ class SR_Item extends GDO
 		}
 		return $this->onBreak();
 	}
-	
+
 	public function isBroken()
 	{
 		return $this->getVar('sr4it_duration') == self::BROKEN;
 	}
-	
+
 	public function isImmortal()
 	{
 		return $this->getVar('sr4it_duration') == self::IMMORTAL;
 	}
-	
+
 	public function onBreak()
 	{
 		$player = $this->getOwner();
@@ -886,14 +886,14 @@ class SR_Item extends GDO
 		}
 		return true;
 	}
-	
+
 	public static function canMergeModifiersLength(SR_item $item, SR_Rune $rune)
 	{
 		$string = $item->getItemName();
 		$string .= '_ofxxxxxxx_'.$rune->displayModifiersB($item->getOwner());
 		return strlen($string) <= 255;
 	}
-	
+
 	/**
 	 * Sort items by type.
 	 * @param SR_Item $a
@@ -906,7 +906,7 @@ class SR_Item extends GDO
 		{
 			return $back;
 		}
-		
+
 		if (0 !== ($back = strcmp($a->getItemSubType(), $b->getItemSubType())))
 		{
 			return $back;

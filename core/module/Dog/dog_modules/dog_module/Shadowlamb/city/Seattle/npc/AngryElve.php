@@ -28,7 +28,7 @@ final class Seattle_AngryElve extends SR_NPC
 			'base_hp' => rand(4, 9),
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$quest = SR_Quest::getQuest($player, 'Seattle_Archery');
@@ -40,6 +40,6 @@ final class Seattle_AngryElve extends SR_NPC
 		}
 		return array();
 	}
-	
+
 }
 ?>

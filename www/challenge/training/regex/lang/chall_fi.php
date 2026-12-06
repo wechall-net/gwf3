@@ -11,7 +11,7 @@ $lang = array(
 
 	'msg_next_level' => 'Oikein, katsotaan löydätkö oikean ratkaisun myös seuraavaan ongelmaan.',
 	'msg_solved' => 'Hyvin tehty, tämä riittää hyvin ensimmäiseksi oppitunniksi säännöllisiä lausekkeita. Tehtävä suoritettu.',
-	
+
 	# Levels
 	'info_1' =>
 		'Sinun tavoitteesi tässä haasteessa on oppia regex syntaksi.<br/>'.PHP_EOL.

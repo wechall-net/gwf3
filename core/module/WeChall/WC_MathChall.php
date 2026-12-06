@@ -14,11 +14,11 @@ final class WC_MathChall extends GDO
 			'wmc_solution' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
 		);
 	}
-	
+
 	public static function insertSolution($cid, $uid, $solution)
 	{
 		$table = self::table(__CLASS__);
-		
+
 		$cid = (int)$cid;
 		$uid = (int)$uid;
 		$esol = $table->escape($solution);
@@ -34,19 +34,19 @@ final class WC_MathChall extends GDO
 			'wmc_solution' => $solution,
 		));
 	}
-	
+
 	public static function calcToken(WC_Challenge $chall, $length)
 	{
 		$rand = $chall->getVar('chall_token');
 		$challid = $chall->getVar('chall_title');
 		return md5($rand.$challid.$rand.$length.$rand.$challid.$rand);
 	}
-	
+
 	public static function checkToken(WC_Challenge $chall, $length, $token)
 	{
 		return self::calcToken($chall, $length) === $token;
 	}
-	
+
 	public static function getLimitedHREF(WC_Challenge $chall, $length)
 	{
 		$challid = $chall->getVar('chall_id');

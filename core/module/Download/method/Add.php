@@ -2,13 +2,13 @@
 final class Download_Add extends GWF_Method
 {
 	const SESS_FILE = 'GWF_DL_TFILE';
-	
+
 	public function execute()
 	{
 		if (false === $this->module->mayUpload(GWF_Session::getUser())) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		if (false !== (Common::getPost('add'))) {
 			return $this->onAdd();
 		}
@@ -18,10 +18,10 @@ final class Download_Add extends GWF_Method
 		if (false !== (Common::getPost('remove'))) {
 			return $this->onRemove().$this->templateAdd();
 		}
-		
+
 		return $this->templateAdd();
 	}
-	
+
 	private function templateAdd()
 	{
 		$form = $this->getForm();
@@ -32,11 +32,11 @@ final class Download_Add extends GWF_Method
 		);
 		return $this->module->templatePHP('add.php', $tVars);
 	}
-	
+
 	private function getForm()
 	{
 		$data = array();
-		
+
 		if (false === ($file = $this->getFile())) {
 			$name = '';
 			$size = '';
@@ -44,9 +44,9 @@ final class Download_Add extends GWF_Method
 			$_POST['filename'] = $name = $file['name'];
 			$size = $file['size'];
 		}
-		
+
 		$data['filename'] = array(GWF_Form::STRING, $name, $this->module->lang('th_dl_filename'));
-		
+
 		if ($file === false) {
 			$data['file'] = array(GWF_Form::FILE_OPT, '', $this->module->lang('th_file'));
 			if (GWF_User::isLoggedIn()) {
@@ -61,17 +61,17 @@ final class Download_Add extends GWF_Method
 		if (GWF_User::isAdminS()) {
 			$data['price'] = array(GWF_Form::FLOAT, '0.00', $this->module->lang('th_dl_price'));
 		}
-		
+
 		$data['expire'] = array(GWF_Form::STRING, '0 seconds', $this->module->lang('th_dl_expire'), $this->module->lang('tt_dl_expire'));
 		$data['guest_view'] = array(GWF_Form::CHECKBOX, false, $this->module->lang('th_dl_guest_view'), $this->module->lang('tt_dl_guest_view'));
 		$data['guest_down'] = array(GWF_Form::CHECKBOX, false, $this->module->lang('th_dl_guest_down'), $this->module->lang('tt_dl_guest_down'));
-		
+
 		$data['adult'] = array(GWF_Form::CHECKBOX, false, $this->module->lang('th_adult'));
-		
+
 		if (GWF_User::isLoggedIn()) {
 			$data['huname'] = array(GWF_Form::CHECKBOX, false, $this->module->lang('th_huname'));
 		}
-		
+
 		$data['descr'] = array(GWF_Form::MESSAGE, '', $this->module->lang('th_dl_descr'));
 		if (!GWF_User::isLoggedIn() && $this->module->cfgGuestCaptcha()) {
 			$data['captcha'] = array(GWF_Form::CAPTCHA);
@@ -79,7 +79,7 @@ final class Download_Add extends GWF_Method
 		$data['add'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_add'));
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function onAdd()
 	{
 		$form = $this->getForm();
@@ -93,7 +93,7 @@ final class Download_Add extends GWF_Method
 			$this->uploadedFile($form);
 			$file = $form->getVar('file');
 		}
-		
+
 		$tempname = $file['tmp_name'];
 		if (!file_exists($tempname))
 		{
@@ -101,7 +101,7 @@ final class Download_Add extends GWF_Method
 		}
 
 		$mod = $this->module->isModerated($this->module);
-		
+
 		$userid = GWF_Session::getUserID();
 		$options = 0;
 		$options |= isset($_POST['adult']) ? GWF_Download::ADULT : 0;
@@ -109,7 +109,7 @@ final class Download_Add extends GWF_Method
 		$options |= isset($_POST['guest_view']) ? GWF_Download::GUEST_VISIBLE : 0;
 		$options |= isset($_POST['guest_down']) ? GWF_Download::GUEST_DOWNLOAD : 0;
 		$options |= $mod ? 0 : GWF_Download::ENABLED;
-		
+
 		$dl = new GWF_Download(array(
 			'dl_id' => 0,
 			'dl_uid' => $userid,
@@ -131,37 +131,37 @@ final class Download_Add extends GWF_Method
 		if (false === $dl->insert()) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateAdd();
 		}
-		
+
 		$dlid = $dl->getID();
 		$filename = 'dbimg/dl/'.$dlid;
-		
+
 		if (false === GWF_Upload::moveTo($file, $filename))
 		{
 			return GWF_HTML::err('ERR_WRITE_FILE', array( $filename)).$this->templateAdd();
 		}
-		
+
 		if (false === @unlink($tempname))
 		{
 			return GWF_HTML::err('ERR_WRITE_FILE', array( $tempname)).$this->templateAdd();
 		}
-		
+
 		if (false === $dl->createVotes($this->module))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateAdd();
 		}
-		
+
 		$this->clearFile();
-		
+
 		if ($mod)
 		{
 			$this->sendModMail($dl);
 			return $this->module->message('msg_uploaded_mod');
 		}
-		
-		
+
+
 		return $this->module->message('msg_uploaded');
 	}
-	
+
 	private function uploadedFile(GWF_Form $form)
 	{
 		if (false === ($file = $form->getVar('file'))) {
@@ -174,17 +174,17 @@ final class Download_Add extends GWF_Method
 		}
 		GWF_Session::set(self::SESS_FILE, $file);
 	}
-	
+
 	private function clearFile()
 	{
 		GWF_Session::remove(self::SESS_FILE);
 	}
-	
+
 	private function getFile()
 	{
 		return GWF_Session::getOrDefault(self::SESS_FILE, false);
 	}
-	
+
 	private function onUpload()
 	{
 		$form = $this->getForm();
@@ -193,12 +193,12 @@ final class Download_Add extends GWF_Method
 		}
 		$this->uploadedFile($form);
 	}
-	
+
 	private function onRemove()
 	{
 		$this->clearFile();
 	}
-	
+
 	##################
 	### Validators ###
 	##################
@@ -216,32 +216,32 @@ final class Download_Add extends GWF_Method
 	private function sendModMail(GWF_Download $dl)
 	{
 //		$dl->setVar('', $val);
-		
+
 		$user = GWF_Session::getUser();
 		foreach (GWF_UserSelect::getUsers(GWF_Group::STAFF) as $staff)
 		{
 			$this->sendModMailB($dl, $user, new GWF_User($staff));
 		}
 	}
-	
+
 	private function sendModMailB(GWF_Download $dl, GWF_User $uploader, GWF_User $staff)
 	{
 		if ('' === ($rec = $staff->getValidMail()))
 		{
 			return;
 		}
-		
+
 		$mail = new GWF_Mail();
 		$mail->setSender(GWF_BOT_EMAIL);
 		$mail->setReceiver($rec);
 		$mail->setSubject($this->module->langUser($staff, 'mod_mail_subj'));
-		
+
 		$token = $dl->getHashcode();
 		$dlid = $dl->getID();
 		$url1 = "index.php?mo=Download&me=Moderate&token={$token}&dlid={$dlid}&action=download";
 		$url2 = "index.php?mo=Download&me=Moderate&token={$token}&dlid={$dlid}&action=allow";
 		$url3 = "index.php?mo=Download&me=Moderate&token={$token}&dlid={$dlid}&action=delete";
-		
+
 		$args = array(
 			$staff->displayUsername(),
 			$uploader->displayUsername(),
@@ -254,9 +254,9 @@ final class Download_Add extends GWF_Method
 			Common::getAbsoluteURL($url2, true),
 			Common::getAbsoluteURL($url3, true),
 		);
-		
+
 		$mail->setBody($this->module->langUser($staff, 'mod_mail_body', $args));
-		
+
 		$mail->sendToUser($staff);
 	}
 }

@@ -8,11 +8,11 @@ final class Quest_Chicago_ShrineMonksEquip extends SR_Quest
 		'Hakama' => 3,
 		'SteelNunchaku' => 3,
 	);
-	
+
 	public function getQuestName() { return 'Ninjitsu'; }
 	public function getRewardXP() { return 15; }
 	public function getRewardNuyen() { return 750; }
-	
+
 	public function getQuestDescription()
 	{
 		$out = array();
@@ -23,7 +23,7 @@ final class Quest_Chicago_ShrineMonksEquip extends SR_Quest
 		}
 		return sprintf('Bring %s to the monks in Chicago Shrine.', GWF_Array::implodeHuman($out));
 	}
-	
+
 	public function getMonkData()
 	{
 		$data = $this->getQuestData();
@@ -36,7 +36,7 @@ final class Quest_Chicago_ShrineMonksEquip extends SR_Quest
 		}
 		return $data;
 	}
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have_before = $this->getMonkData();
@@ -45,15 +45,15 @@ final class Quest_Chicago_ShrineMonksEquip extends SR_Quest
 		foreach (self::$NEED as $itemname => $amt)
 		{
 			$have[$itemname] = $this->giveQuesties($player, $npc, $itemname, $have[$itemname], $amt);
-			
+
 			if ($have[$itemname] >= $amt)
 			{
 				$completed++;
 			}
 		}
-		
+
 		$this->saveQuestData($have);
-		
+
 		if ($completed >= count($have))
 		{
 			$npc->reply('You are a true warrior and worthwhile for our clan.');
@@ -66,7 +66,7 @@ final class Quest_Chicago_ShrineMonksEquip extends SR_Quest
 			return $npc->reply('I see your mission is not completed yet.');
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)
@@ -83,7 +83,7 @@ final class Quest_Chicago_ShrineMonksEquip extends SR_Quest
 				return $npc->reply('May buddha guide your path.');
 		}
 	}
-	
+
 	private function getQuestionOut(SR_Player $player)
 	{
 		$back = array();

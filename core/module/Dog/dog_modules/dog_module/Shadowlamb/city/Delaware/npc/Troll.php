@@ -5,7 +5,7 @@ final class Delaware_Troll extends SR_NPC
 	public function getNPCPlayerName() { return 'Troll'; }
 	public function canNPCMeet(SR_Party $party) { return true; }
 	public function getNPCMeetPercent(SR_Party $party) { return 60.00; }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -19,7 +19,7 @@ final class Delaware_Troll extends SR_NPC
 			'nuyen' => rand(25, 50),
 		);
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -30,7 +30,7 @@ final class Delaware_Troll extends SR_NPC
 			'legs' => 'Trousers',
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$quest = SR_Quest::getQuest($player, 'Delaware_DallasJ3');

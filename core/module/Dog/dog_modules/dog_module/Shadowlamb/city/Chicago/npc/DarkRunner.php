@@ -15,7 +15,7 @@ final class Chicago_DarkRunner extends SR_NPC
 			'shield' => 'KevlarShield',
 		);
 	}
-	
+
 	public function getNPCCyberware()
 	{
 		return array(
@@ -24,7 +24,7 @@ final class Chicago_DarkRunner extends SR_NPC
 	}
 
 	public function getNPCInventory() { return array('Ammo_7mm', 'Ammo_7mm', 'Nihonto', 'Stimpatch'); }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(

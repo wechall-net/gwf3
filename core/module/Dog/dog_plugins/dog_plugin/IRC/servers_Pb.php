@@ -29,9 +29,9 @@ if ($argc === 0)
 		$active += $server->isConnected() ? 1 : 0;
 		$total++;
 	}
-	
+
 	$plugin->rply('servers', array($active, $total, substr($out, 2)));
-	
+
 }
 elseif ($argc === 1)
 {

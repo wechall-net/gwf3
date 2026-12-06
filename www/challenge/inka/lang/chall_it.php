@@ -20,7 +20,7 @@ $lang = array(
 		'Grazie anche a una certa libreria esterna... ma non ti posso dire quale è...<br/>'.PHP_EOL.
 		'%s<br/>'.PHP_EOL.
 		'Buona fortuna!',
-	
+
 	'err_no_question' => 'Non hai richiesto alcuna domanda!',
 	'err_wrong' => 'Sbagliato, sbagliato, sbagliato! La risposta corretta sarebbe stata: %s',
 	'err_slow' => 'Lento, lento, lento! Hai impiegato %.02fs ma il limite p di %.02f.',

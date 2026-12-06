@@ -86,7 +86,7 @@ else switch(GWF_STEP)
 	case '10': $page = GWF_InstallWizard::wizard_10(); break; # Clear Caches
 	case '11': $page = GWF_InstallWizard::wizard_11(); break; # Protect install folder
 	case '12': $page = GWF_InstallWizard::wizard_12(); break; # Protect install folder
-	
+
 	default:
 	case '0': $page = GWF_InstallWizard::wizard_0(); break; # List Status
 }

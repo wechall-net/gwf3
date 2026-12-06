@@ -10,12 +10,12 @@ final class Admin_Groups extends GWF_Method
 	private $page;
 	private $nPages;
 	private $nGroups;
-	
+
 	##################
 	### GWF_Method ###
 	##################
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -26,7 +26,7 @@ final class Admin_Groups extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 //		if (false !== ($error = $this->sanitize())) {
@@ -35,7 +35,7 @@ final class Admin_Groups extends GWF_Method
 //		
 		return $this->module->templateNav().$this->templateGroups();
 	}
-	
+
 	################
 	### Sanitize ###
 	################
@@ -43,7 +43,7 @@ final class Admin_Groups extends GWF_Method
 //	{
 //		return false;
 //	}
-	
+
 	##############
 	### Groups ###
 	##############
@@ -68,7 +68,7 @@ final class Admin_Groups extends GWF_Method
 		);
 		return $this->module->templatePHP('groups.php', $tVars);
 	}
-	
+
 }
 
 ?>

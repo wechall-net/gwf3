@@ -2,11 +2,11 @@
 final class Redmond_Teacher extends SR_TalkingNPC
 {
 	const TEMP_PISSED = 'Redmond_Teacher_pissed';
-	
+
 	public function getName() { return 'Filöen'; }
 	public function getNPCModifiers() { return array('race' => 'elve'); }
 	public function getNPCQuests(SR_Player $player) { return array('Redmond_Temple'); }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{ 
 		if (true === $this->onNPCQuestTalk($player, $word, $args))

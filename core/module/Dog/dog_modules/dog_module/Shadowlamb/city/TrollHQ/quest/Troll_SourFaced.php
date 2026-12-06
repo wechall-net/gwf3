@@ -3,26 +3,26 @@ final class Quest_Troll_SourFaced extends SR_QuestMultiItem
 {
 	public function getQuestName() { return $this->lang('title'); }
 	public function getQuestDescription() { return $this->lang('descr', array($this->getQuestDescriptionStats())); }
-	
+
 	public function getRewardXP() { return 8; }
 	public function getRewardNuyen() { return 200; }
-	
+
 	public function getQuestDataItems(SR_Player $player)
 	{
 		return array('SourMilk' => 5);
 	}
-	
+
 	public function onQuestMIGiven($npc, SR_Player $player)
 	{
 		$npc instanceof SR_TalkingNPC;
 	}
-	
+
 	public function onQuestMIMore($npc, SR_Player $player)
 	{
 		$npc instanceof SR_TalkingNPC;
 		$npc->reply($this->lang('more', array($this->getQuestDescriptionStats())));
 	}
-	
+
 	public function onQuestMISolved($npc, SR_Player $player)
 	{
 		$npc instanceof SR_TalkingNPC;

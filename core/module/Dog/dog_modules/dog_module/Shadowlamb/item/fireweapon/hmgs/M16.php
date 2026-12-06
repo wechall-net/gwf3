@@ -2,7 +2,7 @@
 final class Item_M16 extends SR_HMG
 {
 	public function getItemLevel() { return 25; }
-	
+
 	public function getAttackTime() { return 38; }
 	public function getAmmoName() { return 'Ammo_5mm'; }
 	public function getBulletsMax() { return 20; }

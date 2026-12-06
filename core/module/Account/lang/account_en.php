@@ -81,7 +81,7 @@ $lang = array(
 		PHP_EOL.
 		'Kind Regards,'.PHP_EOL.
 		'The '.GWF_SITENAME.' staff',
-				
+
 	# CHANGE MAIL B
 	'chmailb_subj' => GWF_SITENAME.': Confirm your EMail',
 	'chmailb_body' => 
@@ -92,7 +92,7 @@ $lang = array(
 		PHP_EOL.
 		'Kind Regards,'.PHP_EOL.
 		'The '.GWF_SITENAME.' staff',
-		
+
 	# CHANGE DEMO
 	'chdemo_subj' => GWF_SITENAME.': Change Demographic Settings',
 	'chdemo_body' =>
@@ -117,15 +117,15 @@ $lang = array(
 	'th_allow_email' => 'Allow people to EMail you',
 	'msg_allow_email_on' => 'People can now send you email without spoiling your email address.',
 	'msg_allow_email_off' => 'EMail contact turned off.',
-		
+
 	'th_show_bday' => 'Show your birthday',
 	'msg_show_bday_on' => 'Your birthday is now announced to members who like that feature.',
 	'msg_show_bday_off' => 'Your birthday is not announced anymore.',
-		
+
 	'th_show_obday' => 'Show other birthdays',
 	'msg_show_obday_on' => 'You will now see other peoples birthdays.',
 	'msg_show_obday_off' => 'You ignore birthday announces now.',
-		
+
 	# v2.02 Account Deletion
 	'pt_accrm' => 'Delete your Account',
 	'mt_accrm' => 'Delete your account on '.GWF_SITENAME,
@@ -147,7 +147,7 @@ $lang = array(
 		'Dear Staff'.PHP_EOL.
 		''.PHP_EOL.
 		'The user %s has just deleted his account.',
-		
+
 	# v2.03 Email Options
 	'th_email_fmt' => 'Preferred EMail Format',
 	'email_fmt_text' => 'Plain Text',
@@ -182,7 +182,7 @@ $lang = array(
 		PHP_EOL.
 		'Kind Regards,'.PHP_EOL.
 		'The '.GWF_SITENAME.' staff',
-		
+
 	# v2.04 Change Password
 	'th_change_pw' => '<a href="%s">Change your password</a>',
 	'err_gpg_raw' => GWF_SITENAME.' does only support ascii armor format for your public GPG key.',
@@ -191,7 +191,7 @@ $lang = array(
 	'err_email_invalid' => 'Your email looks invalid.',
 	# v3.00 (fixes3)
 	'err_email_taken' => 'This email address is already in use.',
-		
+
 	# v3.01 (record IPs)
 	'btn_record_enable' => 'IP Recording',
 	'mail_signature' => GWF_SITENAME.' Security Robot',
@@ -235,7 +235,7 @@ $lang = array(
 	'tt_alert_isps' => 'Sends you an email when your ISP / hostname changes. (not recommended)',
 	'msg_alert_isps_on' => 'Security Alert Email will be sent when your hostname changes significantly. Recording needs to be enabled.',
 	'msg_alert_isps_off' => 'ISP/hostname changes are now ignored.',
-		
+
 	'th_date' => 'Date',
 	'th_ua' => 'UserAgent',
 	'th_ip' => 'IP Address',

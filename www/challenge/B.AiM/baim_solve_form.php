@@ -37,7 +37,7 @@ final class WC_BaimForms
 		if (false === ($user = GWF_User::getByName($_POST['username']))) {
 			return GWF_HTML::err('ERR_UNKNOWN_USER');
 		}
-		
+
 		GWF_Module::getModule('Forum');
 		$module->includeForums();
 		$this->chall->onChallengeSolved($user->getID());

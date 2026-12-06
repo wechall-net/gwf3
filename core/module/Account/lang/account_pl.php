@@ -79,19 +79,19 @@ $lang = array(
 		PHP_EOL.
 		'Pozdrawia'.PHP_EOL.
 		'Ekipa '.GWF_SITENAME,
-				
+
 	# CHANGE MAIL B
 	'chmailb_subj' => GWF_SITENAME.': Potwierdź swój adres email',
 	'chmailb_body' => 
 		'Drogi %s,'.PHP_EOL.
 		PHP_EOL.
-		
+
 		'Aby używać tego adresu email jako głównego adresu kontaktowego musisz potiwerdzić go odwiedzając poniższy adres URL:'.PHP_EOL.
 		'%s'.PHP_EOL.
 		PHP_EOL.
 		'Pozdrawia'.PHP_EOL.
 		'Ekipa '.GWF_SITENAME,
-		
+
 	# CHANGE DEMO
 	'chdemo_subj' => GWF_SITENAME.': Zmień ustawienia główne',
 	'chdemo_body' =>
@@ -116,11 +116,11 @@ $lang = array(
 	'th_allow_email' => 'Pozwól ludziom pisać do mnie',
 	'msg_allow_email_on' => 'Inni mogą teraz wysyłać ci wiadomości bez znajomości twojego adresu email.',
 	'msg_allow_email_off' => 'Kontakt emailowy wyłączony.',
-		
+
 	'th_show_bday' => 'Show your birthday',
 	'msg_show_bday_on' => 'Your birthday is now announced to members who like that feature.',
 	'msg_show_bday_off' => 'Your birthday is not announced anymore.',
-		
+
 	'th_show_obday' => 'Show other birthdays',
 	'msg_show_obday_on' => 'You will now see other peoples birthdays.',
 	'msg_show_obday_off' => 'You ignore birthday announces now.',

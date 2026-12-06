@@ -3,7 +3,7 @@ $lang = array(
 
 	'pt_login' => 'Kirjaudu sisään kohteeseen '.GWF_SITENAME,
 	'title_login' => 'Kirjaudu sisään',
-	
+
 	'th_username' => 'Käyttäjänimi',
 	'th_password' => 'Salasana',
 	'th_login' => 'Kirjautuminen',
@@ -32,7 +32,7 @@ $lang = array(
 	'cfg_try_exceed' => 'tämän ajan sisällä',
 
 	'info_no_cookie' => 'Selaimesi ei tue keksejä (Cookies), tai ei salli niitä '.GWF_SITENAME.'-sivuilla, mutta kirjautuminen vaatii keksit',
-	
+
 	'th_bind_ip' => 'Rajoita istunto tähän IP-osoitteeseen',
 	'tt_bind_ip' => 'Turvatoimi keksivarkaiden varalle.',
 
@@ -66,7 +66,7 @@ $lang = array(
 		'Sincerely,'.
 		PHP_EOL.
 		'The '.GWF_SITENAME.' script',
-		
+
 	# monnino fixes
 	'cfg_send_alerts' => 'Send alerts',
 	'err_already_logged_in' => 'You are already logged in.',

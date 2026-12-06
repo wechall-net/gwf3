@@ -14,7 +14,7 @@ final class SR_PlayerVar extends GDO
 			'sr4pv_val' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S, GDO::NOT_NULL),
 		);
 	}
-	
+
 	public static function getVal(SR_Player $player, $key, $default=false)
 	{
 		$uid = $player->getID();
@@ -25,7 +25,7 @@ final class SR_PlayerVar extends GDO
 		}
 		return $val;
 	}
-	
+
 	public static function setVal(SR_Player $player, $key, $value)
 	{
 		return self::table(__CLASS__)->insertAssoc(array(
@@ -34,12 +34,12 @@ final class SR_PlayerVar extends GDO
 			'sr4pv_val' => $value,
 		), true);
 	}
-	
+
 	public static function increaseVal(SR_Player $player, $key, $by)
 	{
 		return self::setVal($player, $key, self::getVal($player, $key)+$by);
 	}
-	
+
 	public static function deletePlayer(SR_Player $player)
 	{
 		return self::table(__CLASS__)->deleteWhere('sr4pv_uid='.$player->getID());

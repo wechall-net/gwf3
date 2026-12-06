@@ -22,7 +22,7 @@ final class Quest_Redmond_Johnson_1 extends SR_Quest
 // 			$npc->reply(sprintf('My informants told me you killed %d of %d lamers so far. Now go and kill %d more, chummer.', $amt, $max, $need));
 		}
 	}
-	
+
 	public function onQuestSolve(SR_Player $player)
 	{
 		$ny = $this->getRewardNuyen();

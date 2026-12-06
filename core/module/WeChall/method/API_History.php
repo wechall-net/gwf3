@@ -8,12 +8,12 @@ final class WeChall_API_History extends GWF_Method
 		'WeLikeWeChall', # gizmore
 		'YashiraFTW!',   # Yashira
 	);
-	
+
 	private $user = false;
 	private $site = false;
 	private $limit = 20;
 	private $time = false;
-	
+
 //	public function getHTAccess()
 //	{
 //		return
@@ -26,20 +26,20 @@ final class WeChall_API_History extends GWF_Method
 	{
 		$_GET['ajax'] = 1;
 		GWF_Website::plaintext();
-		
+
 		if (false !== ($error = $this->sanitize())) {
 			die ($error);
 		}
 
 		die($this->history());
 	}
-	
+
 	private function sanitize()
 	{
 		if (false === Common::getGet('no_session')) {
 			return 'The mandatory parameter \'no_session\' is not set. Try \'&no_session=1\'.';
 		}
-		
+
 		# Validate Date
 		if (false !== ($date = Common::getGet('datestamp')))
 		{
@@ -48,7 +48,7 @@ final class WeChall_API_History extends GWF_Method
 				$this->time = GWF_Time::getTimestamp($date);
 			}
 		}
-		
+
 		# Validate username
 		if (false !== ($username = Common::getGet('username')))
 		{
@@ -59,7 +59,7 @@ final class WeChall_API_History extends GWF_Method
 				return $error;
 			}
 		}
-		
+
 		# Validate sitename
 		if (false !== ($sitename = Common::getGet('sitename')))
 		{
@@ -82,8 +82,8 @@ final class WeChall_API_History extends GWF_Method
 			$max_limit = self::MAX_LIMIT_SINGLE;
 		}
 		$this->limit = Common::clamp(Common::getGet('limit', self::DEFAULT_LIMIT), 1, $max_limit);
-		
-		
+
+
 //		if (!isset($no_block))
 //		{
 //			require_once 'core/module/WeChall/WC_API_Block.php';
@@ -92,10 +92,10 @@ final class WeChall_API_History extends GWF_Method
 //				return $this->module->error('err_api_block');
 //			}
 //		}
-		
+
 		return false;
 	}
-	
+
 	private function history()
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_HistoryUser2.php';
@@ -111,9 +111,9 @@ final class WeChall_API_History extends GWF_Method
 		if ($this->time !== false) {
 			$conditions[] = "userhist_date>=$this->time";
 		}
-		
+
 //		var_dump($conditions);
-		
+
 		$conditions = implode(' AND ', $conditions);
 		$users = GWF_TABLE_PREFIX.'user';
 		$sites = GWF_TABLE_PREFIX.'wc_site';
@@ -130,7 +130,7 @@ final class WeChall_API_History extends GWF_Method
 			"ORDER BY userhist_date DESC ".
 			"LIMIT ".$this->limit;
 		$db = gdo_db();
-		
+
 		if (false === ($result = $db->queryRead($query))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
@@ -141,15 +141,15 @@ final class WeChall_API_History extends GWF_Method
 			$back = $this->outputEntry($entry) . $back;
 		}
 		$db->free($result);
-		
+
 		return $back;
 	}
-	
+
 	private function escapeCSV($string)
 	{
 		return str_replace(array(':', "\n"), array('\\:', "\\\n"), $string);
 	}
-	
+
 	private function outputEntry(array $entry)
 	{
 		$priv_hist = ($entry[12] & 0x01) === 0x01;

@@ -23,7 +23,7 @@ foreach ($tVars['users'] as $user)
 {
 	$uid = $user->getID();
 	$hrefForms = $tVars['module']->getMethodURL('Staff', '&forms='.$uid);
-	
+
 	echo GWF_Table::rowStart();
 	echo GWF_Table::column(GWF_HTML::anchor($hrefForms, $uid));
 	echo GWF_Table::column(GWF_HTML::anchor($hrefForms, $user->display('ssyu_fiscale')));

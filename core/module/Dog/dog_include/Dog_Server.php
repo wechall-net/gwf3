@@ -26,7 +26,7 @@ final class Dog_Server extends GDO
 	const TWITCH = 0x800;
 	const DEFAULT_OPTIONS = 0x11;
 	const LOGBITS = 0x03;
-	
+
 	/**
 	 * @var Dog_IRC
 	 */
@@ -34,18 +34,18 @@ final class Dog_Server extends GDO
 	private $next_connect = 0;
 	private $channels = array();
 	private $users = array();
-	
+
 	private $attempt = 0;
 	private $nicknum = 0;
-	
+
 	private $msgs_sent = 0;
 	private $msgs_time = 0;
-	
+
 	/**
 	 * @var Dog_Nick
 	 */
 	private $nick = NULL;
-	
+
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'dog_servers'; }
 	public function getOptionsName() { return 'serv_options'; }
@@ -97,12 +97,12 @@ final class Dog_Server extends GDO
 	public function setConf($key, $val='1') { return Dog_Conf_Plug_Serv::setConf('servers', $this->getID(), $key, $val); }
 	public function isWebsocket() { return $this->isOptionEnabled(self::WS); }
 	public function isDiscord() { return $this->isOptionEnabled(self::DISCORD); }
-    
+
 	/**
 	 * @return Dog_Nick
 	 */
 	public function getNick() { return $this->nick; }
-	
+
 	public function setNickName($nickname)
 	{
 		$this->setNick(new Dog_Nick(array(
@@ -111,7 +111,7 @@ final class Dog_Server extends GDO
 			'nick_name' => $nickname,
 		)));
 	}
-	
+
 	/**
 	 * @return Dog_IRC
 	 */
@@ -135,7 +135,7 @@ final class Dog_Server extends GDO
 		$ehost = self::escape($host);
 		return self::table(__CLASS__)->selectFirstObject('*', "serv_host = '$ehost'");
 	}
-	
+
 	/**
 	 * Get or create a server. Check for servers in DB that have same TLD.
 	 * @param string $host
@@ -157,7 +157,7 @@ final class Dog_Server extends GDO
 			'serv_triggers' => NULL,
 			'serv_options' => $options,
 		));
-		
+
 		if (false === $server->insert())
 		{
 			return false;
@@ -165,7 +165,7 @@ final class Dog_Server extends GDO
 		$server->setup();
 		return $server;
 	}
-	
+
 	private function setup()
 	{
 		return GDO::table('Dog_Nick')->insertAssoc(array(
@@ -176,10 +176,10 @@ final class Dog_Server extends GDO
 			'nick_options' => 0,
 		));
 	}
-	
+
 	public function setLogging($mode)
 	{
-		
+
 		if ($mode === NULL)
 		{
 			return $this->saveOption(self::LOGBITS, false);
@@ -197,7 +197,7 @@ final class Dog_Server extends GDO
 			return Dog_Log::warn('Invalid logging mode in Server->setLogging: '.$mode);
 		}
 	}
-	
+
 	public function setupConnection()
 	{
 		if ($this->isWebsocket())
@@ -213,12 +213,12 @@ final class Dog_Server extends GDO
 			$this->connection = new Dog_IRCC();
 		}
 	}
-	
+
 	public function connect() {
 		if ($this->next_connect > microtime(true)) {
 			return false;
 		}
-			
+
 		$this->attempt++;
 		echo "Dog_IRC::connect() to {$this->getURL()}{$this->displaySSL()} attempt {$this->attempt}.\n";
 		$this->setConnectIn($this->getNextConnectTime());
@@ -229,20 +229,20 @@ final class Dog_Server extends GDO
 				$connector instanceof Dog_User;
 				$connector->sendPRIVMSG(Dog::lang('err_connecting', array($this->displayLongName())));
 			}
-			
+
 			if ( ($this->attempt > 3) && (!$this->hasConnectedOnce()) )
 			{
 				Dog::removeServer($this);
 				$this->delete();
 			}
-			
+
 			return false;
 		}
-		
+
 		$this->attempt = 0;
 		return Dog_Auth::connect($this);
 	}
-	
+
 	public function disconnect($message)
 	{
 		if ($this->connection !== NULL)
@@ -250,7 +250,7 @@ final class Dog_Server extends GDO
 			# Disconnect
 // 			Dog_Log::debug('Disconnect from '.$this->getHost());
 			$this->connection->disconnect($message);
-			
+
 			# Reset attributes
 // 			$this->connection = NULL;
 			$this->next_connect = 0;
@@ -263,12 +263,12 @@ final class Dog_Server extends GDO
 			$this->setConnectIn($this->getNextConnectTime());
 		}
 	}
-	
+
 	private function getNextConnectTime()
 	{
 		return Common::clamp($this->attempt * 10, 10, 900);
 	}
-	
+
 	public function getMessage()
 	{
 		if ($this->connection->alive())
@@ -283,7 +283,7 @@ final class Dog_Server extends GDO
 						return $msg;
 					}
 				}
-				
+
 				# Assume it is really broken but not evil.
 				# Try to fix it.
 				$msg = Encoding::toUTF8($raw_msg);
@@ -293,12 +293,12 @@ final class Dog_Server extends GDO
 		}
 		return false;
 	}
-	
+
 	private function getReplyTarget()
 	{
 		return false === ($channel = Dog::getChannel()) ? Dog::getUser()->getName() : $channel->getName();
 	}
-	
+
 	public function reply($message)
 	{
 		if ('' !== ($message = trim($message)))
@@ -306,7 +306,7 @@ final class Dog_Server extends GDO
 			if (false !== ($user = Dog::getUser()))
 			{
 				$username = Dog::getUser()->getName();
-				
+
 				if (false !== ($channel = Dog::getChannel()))
 				{
 					$this->sendPRIVMSG($channel->getName(), $username.': '.$message);
@@ -318,7 +318,7 @@ final class Dog_Server extends GDO
 			}
 		}
 	}
-	
+
 	private function logOutput($to, $message)
 	{
 		if ($this->isLogging())
@@ -334,7 +334,7 @@ final class Dog_Server extends GDO
 			}
 		}
 	}
-	
+
 	public function sendRAW($message, $queued=true)
 	{
 		if ($queued)
@@ -344,7 +344,7 @@ final class Dog_Server extends GDO
 			$this->connection->send($message);
 		}
 	}
-	
+
 	public function sendPRIVMSG($to, $message)
 	{
 		$this->logOutput($to, $message);
@@ -355,23 +355,23 @@ final class Dog_Server extends GDO
 	{
 		$this->sendNOTICE($to, chr(1).$message.chr(1));
 	}
-	
+
 	public function sendNOTICE($to, $message)
 	{
 		$this->logOutput($to, $message);
 		$this->connection->sendNOTICE($to, $message);
 	}
-	
+
 	public function sendAction($to, $message)
 	{
 		$this->connection->sendAction($to, $message);
 	}
-	
+
 	public function replyAction($message)
 	{
 		$this->sendAction($this->getReplyTarget(), $message);
 	}
-	
+
 	/**
 	 * @param string $name
 	 * @return Dog_Channel
@@ -388,22 +388,22 @@ final class Dog_Server extends GDO
 		}
 		return false;
 	}
-	
+
 	public function addChannel(Dog_Channel $channel)
 	{
 		$this->channels[$channel->getID()] = $channel;
 	}
-	
+
 	public function removeChannel(Dog_Channel $channel)
 	{
 		unset($this->channels[$channel->getID()]);
 	}
-	
+
 	public function addUser(Dog_User $user)
 	{
 		$this->users[$user->getID()] = $user;
 	}
-	
+
 	public function removeUser(Dog_User $user)
 	{
 		foreach($this->channels as $channel)
@@ -413,12 +413,12 @@ final class Dog_Server extends GDO
 		}
 		unset($this->users[$user->getID()]);
 	}
-	
+
 	public function getUsers()
 	{
 		return $this->users;
 	}
-	
+
 	public function getUserByID($uid)
 	{
 		return isset($this->users[$uid]) ? $this->users[$uid] : false;
@@ -436,7 +436,7 @@ final class Dog_Server extends GDO
 		}
 		return false;
 	}
-	
+
 	public function joinChannel(Dog_Channel $channel)
 	{
 		$this->sendRAW("JOIN {$channel->getName()}");
@@ -446,7 +446,7 @@ final class Dog_Server extends GDO
 	{
 		$this->sendRAW("PART {$channel->getName()}");
 	}
-	
+
 	public function sendQueue()
 	{
 		$now = microtime(true);

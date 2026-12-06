@@ -13,7 +13,7 @@ final class Chicago_CombatDrone extends SR_NPC
 	}
 
 	public function getNPCInventory() { return array('Ammo_7mm', 'Ammo_7mm', 'Ammo_7mm', 'Ammo_7mm', 'Ammo_7mm'); }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -29,7 +29,7 @@ final class Chicago_CombatDrone extends SR_NPC
 			'base_hp' => rand(18, 22),
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		if (rand(0,1))

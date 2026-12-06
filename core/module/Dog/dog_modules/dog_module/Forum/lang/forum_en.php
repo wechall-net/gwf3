@@ -10,11 +10,11 @@ $lang = array(
 	'err_response' => 'The board %s does respond invalid.',
 	'err_not_linked' => 'The board %s is not even linked here?!',
 	'err_already_linked' => 'The board %s was already linked.',
-		
+
 	'msg_added' => 'I have added %s to the available forums.',
 	'msg_disabled' => '%s has been disabled network wide.',
 	'msg_linked' => '%s activities will be announcend here.',
 	'msg_unlinked' => 'No more %s activities here.',
-	
+
 	'msg_entry' => '[%s] - %s has posted in "%s": %s',
 );

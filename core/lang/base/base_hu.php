@@ -182,7 +182,7 @@ $lang = array(
 	'quote_from' => 'Idézet tőle: %s',
 	'code' => 'kód',
 	'for' => 'részére',
-	
+
 	# 2.05 Bits
 	'yes' => 'Igen',
 	'no' => 'Nem',

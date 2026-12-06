@@ -5,7 +5,7 @@ final class Heart_Beat extends GWF_Method
 	public function execute()
 	{
 		GWF3::setConfig('log_request', false);
-		
+
 		$_GET['ajax'] = 1;
 		$cut = time()-GWF_ONLINE_TIMEOUT;
 		$user = new GWF_User();
@@ -15,18 +15,18 @@ final class Heart_Beat extends GWF_Method
 		{
 			return;
 		}
-	
+
 		$guest = 0;
 		$member = 0;
 		$total = 0;
-		
+
 		$u_count = array();
 		$u_users = array();
 		while (false !== ($row = $table->fetch($result, GDO::ARRAY_A)))
 		{
 			$total++;
 			$uid = $row['sess_user'];
-			
+
 			if ($uid == 0)
 			{
 				$guest++;
@@ -39,7 +39,7 @@ final class Heart_Beat extends GWF_Method
 			{
 				continue;
 			}
-			
+
 			if (isset($u_count[$uid]))
 			{
 				$u_count[$uid]++;
@@ -51,15 +51,15 @@ final class Heart_Beat extends GWF_Method
 			}
 		}
 		$table->free($result);
-		
+
 		foreach ($u_count as $uid => $cnt)
 		{
 			$multi = $cnt > 1 ? "(x$cnt)" : '';
 			$profiles .= ', '.$u_users[$uid].$multi;
 		}
-		
+
 		$profiles = $profiles === '' ? '.' : ': '.substr($profiles, 2).'.';
-		
+
 		return sprintf('%s Online%s', $total, $profiles);
 	}
 }

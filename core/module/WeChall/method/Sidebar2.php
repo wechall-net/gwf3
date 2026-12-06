@@ -8,12 +8,12 @@ final class WeChall_Sidebar2 extends GWF_Method
 			GWF_Website::redirectBack();
 		}
 	}
-	
+
 	public function displayShowButton()
 	{
 		return GWF_Button::add();
 	}
-	
+
 	public function display()
 	{
 		$this->module->onInclude();
@@ -27,7 +27,7 @@ final class WeChall_Sidebar2 extends GWF_Method
 			$this->displayOnline().
 			'</div>'.PHP_EOL;
 	}
-	
+
 	private function sidebox($title, $content='')
 	{
 		return
@@ -38,14 +38,14 @@ final class WeChall_Sidebar2 extends GWF_Method
 			'</div>'.PHP_EOL.
 			'</div>'.PHP_EOL;
 	}
-	
+
 	private function displayLogin()
 	{
 		if ( (GWF_Session::isLoggedIn()) ) #|| (!GWF_Session::haveCookies()) )
 		{
 			return '';
 		}
-		
+
 		$formhash = '_username_password_bind_ip';
 		$formhash = GWF_Password::getToken($formhash);
 		$username = $this->module->lang('th_user_name');
@@ -54,7 +54,7 @@ final class WeChall_Sidebar2 extends GWF_Method
 		$register = $this->module->lang('menu_register');
 		$forgot = $this->module->lang('btn_forgot_pw');
 		$login = $this->module->lang('btn_login');
-		
+
 		$box = 
 //			'<div id="sidebar_login">'.PHP_EOL.
 			'<form action="'.GWF_WEB_ROOT.'login" method="post" id="wc_toplogin">'.PHP_EOL.
@@ -75,19 +75,19 @@ final class WeChall_Sidebar2 extends GWF_Method
 //			'</div>'.PHP_EOL;
 		return $this->sidebox($this->module->lang('ft_signup').$this->getHideButton(), $box);
 	}
-	
+
 	private function getHideButton()
 	{
 		return '<span class="">'.GWF_Button::delete($this->getMethodHref('&rightpanel=0'), $this->module->lang('btn_sidebar_on')).'</span>';
 	}
-	
+
 	private function displayStats()
 	{
 		$db = gdo_db();
 		$posts = GWF_TABLE_PREFIX.'forumpost';
 		$postcount = $db->queryFirst("SELECT COUNT(*) c FROM $posts");
 		$postcount = $postcount['c'];
-		
+
 		$btn = GWF_Session::isLoggedIn() ? $this->getHideButton() : '';
 
 		$box = 
@@ -101,11 +101,11 @@ final class WeChall_Sidebar2 extends GWF_Method
 			return
 			$this->sidebox($this->module->lang('rp_stats').$btn, $box);
 	}
-	
+
 	private function displaySites()
 	{
 		$sites = array_reverse(WC_Site::getActiveSites());
-		
+
 		if (0 === ($count = count($sites))) {
 			return '';
 		}
@@ -131,7 +131,7 @@ final class WeChall_Sidebar2 extends GWF_Method
 		}
 		return $this->sidebox($this->module->lang('rp_topusers', array($amount)), $box);
 	}
-	
+
 	private function displayActive($amount=20)
 	{
 		$db = gdo_db();
@@ -151,10 +151,10 @@ final class WeChall_Sidebar2 extends GWF_Method
 			$title = $this->module->lang('li_last_active', array(GWF_HTML::display($row[1]), round($row[3]*100, 2), GWF_HTML::display($row[4])));
 			$box .= sprintf('<div><a href="%s" title="%s">%s</a></div>', $href, $title, GWF_HTML::display($row[1]));
 		}
-		
+
 		return $this->sidebox($this->module->lang('rp_last_active', array($amount)), $box);
 	}
-	
+
 	private function displayOnline($max=20)
 	{
 		$cut = $this->module->cfgLastActiveTime();
@@ -165,23 +165,23 @@ final class WeChall_Sidebar2 extends GWF_Method
 		$conditions = "user_lastactivity>$cutt AND user_options&$hidden=0 AND user_options&$deleted=0";
 		$count = $users->countRows($conditions);
 		$href = GWF_WEB_ROOT.'users/with/All/by/user_lastactivity/DESC/page-1';
-		
+
 		$box = sprintf('<div>%s</div>', $this->module->lang('lp_last_online2', array($href, $count)));
-		
+
 		$users2 = $users->selectObjects('*', $conditions, 'user_lastactivity DESC', $max);
 		foreach ($users2 as $user)
 		{
 			$user instanceof GWF_User;
 			$box .= '<div>'.$user->displayProfileLink().'</div>';
 		}
-		
+
 		if ($count > $max)
 		{
 			$box .= '<div><a href="'.$href.'">'.$this->module->lang('more_online').'</a></div>';
 		}
-		
+
 		return $this->sidebox($this->module->lang('lp_last_online', array(GWF_Time::humanDuration($cut, 1))), $box);
 	}
-	
+
 }
 ?>

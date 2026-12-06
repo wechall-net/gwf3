@@ -10,7 +10,7 @@ final class Tamagochi_Ping extends GWF_Method
 	{
 		return 'RewriteRule ^tgc/ping/?$ index.php?mo=Tamagochi&me=Ping'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		$user = TGC_Player::getJSONUser();
@@ -26,10 +26,10 @@ final class Tamagochi_Ping extends GWF_Method
 		http_response_code($code);
 		die(json_encode($tVars));
 	}
-	
+
 	private function getUserSecret(GWF_User $user)
 	{
 		return sprintf("%s:%s:%s", $user->getID(), $user->getVar('user_name'), substr($user->getVar('user_password'), TGC_Const::SECRET_CUT));
 	}
-	
+
 }

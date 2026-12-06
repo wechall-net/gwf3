@@ -14,7 +14,7 @@ $lang = array(
 	'th_register' => 'Регистрация',
 
 	'btn_register' => 'Регистрация',
-	
+
 
 	'err_register' => 'Произошла ошибка во время регистрации.',
 	'err_name_invalid' => 'Неверное имя пользователя.',
@@ -25,7 +25,7 @@ $lang = array(
 	'err_email_invalid' => 'Неверный email.',
 	'err_email_taken' => 'Указанный email уже используется.',
 	'err_activate' => 'Произошла ошибка во время активации. Did you click the activation link twice?',
-		
+
 	'msg_activated' => 'Ваша учетная запись теперь активирована. Вы можете войти.',
 	'msg_registered' => 'Спасибо за регистрацию.',
 

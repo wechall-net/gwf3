@@ -15,14 +15,14 @@ final class WC_CodegeexChallenge
 	private $cgxNumber = 0;
 	private $challenge = null;
 	private $directory = null;
-	
+
 	public function __construct($cgxNumber, WC_Challenge $challenge, $directory)
 	{
 		$this->cgxNumber = $cgxNumber;
 		$this->challenge = $challenge;
 		$this->directory = $directory;
 	}
-	
+
 	##############
 	### Static ###
 	##############
@@ -40,7 +40,7 @@ final class WC_CodegeexChallenge
 		$challenge = self::getWeChallChallenge($cwd, $title, $number);
 		return new self($number, $challenge, $cwd);
 	}
-	
+
 	private static function getWeChallChallenge($cwd, $title, $number)
 	{
 		if ($chall = WC_Challenge::getByTitle($title, false))
@@ -53,7 +53,7 @@ final class WC_CodegeexChallenge
         $solution = self::parseSolution2($cwd);
 		return WC_Challenge::dummyChallenge($title, $score, $url, $solution, 0, self::getCreators($cwd), ['Training', 'CGX']);
 	}
-	
+
 	private static function getCreators($cwd)
 	{
 		$path = "{$cwd}creators.php";
@@ -63,7 +63,7 @@ final class WC_CodegeexChallenge
 		}
 		return include $path;
 	}
-	
+
 	/**
 	 * Extract title from CGX README.md.
 	 * 
@@ -102,7 +102,7 @@ final class WC_CodegeexChallenge
 			}
 		}
 	}
-	
+
 	private static function parseNumber($title)
 	{
 		$matches = null;
@@ -112,13 +112,13 @@ final class WC_CodegeexChallenge
 		}
 		return $matches[1];
 	}
-	
+
 	private static function parseScore($cwd)
 	{
 		$path = "{$cwd}score.php";
 		return is_file($path) ? include $path : 0;
 	}
-	
+
 	###########
 	### API ###
 	###########
@@ -126,22 +126,22 @@ final class WC_CodegeexChallenge
 	{
 		return $this->cgxNumber;
 	}
-	
+
 	public function getChallenge()
 	{
 		return $this->challenge;
 	}
-	
+
 	public function getScore()
 	{
 		return $this->challenge->getScore();
 	}
-	
+
 	public function getSolution()
 	{
 		return $this->parseSolution();
 	}
-	
+
 	/**
 	 * Check if this entry has an interactive problem for the user.
 	 * @return boolean
@@ -151,7 +151,7 @@ final class WC_CodegeexChallenge
 		$path = $this->directory . 'flag.php';
 		return is_file($path);
 	}
-	
+
 	public function getFlag(): ?string
 	{
 		$sesskey = sprintf('CGX#%s#FLAG', $this->cgxNumber);
@@ -164,7 +164,7 @@ final class WC_CodegeexChallenge
 		}
 		return $flag;
 	}
-	
+
 	public function getProblem()
 	{
 		$sesskey = sprintf('CGX#%s#PRB', $this->cgxNumber);
@@ -177,13 +177,13 @@ final class WC_CodegeexChallenge
 		}
 		return $problem;
 	}
-	
+
 	public function hasVideo()
 	{
 		$path = $this->directory . 'video.php';
 		return file_exists($path);
 	}
-	
+
 	##############
 	### Render ###
 	##############
@@ -201,7 +201,7 @@ final class WC_CodegeexChallenge
 		}
 		return GWF_Box::box($text, $chall->lang('title'));
 	}
-	
+
 	public function getSolverBox()
 	{
 		if (!$this->hasProblem())
@@ -211,7 +211,7 @@ final class WC_CodegeexChallenge
 				WC_HTML::lang('solver'));
 		}
 	}
-	
+
 	public function getDraftBox()
 	{
         return $this->getDraft();
@@ -219,7 +219,7 @@ final class WC_CodegeexChallenge
 //			$this->getDraft(),
 //			WC_HTML::lang('draft', [$this->getNumber()]));
 	}
-	
+
 	public function getVideoBoxes()
 	{
 		$title = $this->challenge->getTitle();
@@ -240,7 +240,7 @@ final class WC_CodegeexChallenge
 		}
 		return $back;
 	}
-	
+
 	public function getVideoBox($key, $title, $url)
 	{
 		$expand = @$_GET['video'] == $key;
@@ -251,7 +251,7 @@ final class WC_CodegeexChallenge
 			$this->getVideoBoxContent($key, $title, $url, $expand),
 			$anchor);
 	}
-	
+
 	public function getProblemBox()
 	{
 		$description = '';
@@ -265,7 +265,7 @@ final class WC_CodegeexChallenge
 			WC_HTML::lang('problem_box', [$description, $problem]),
 			WC_HTML::lang('problem', [$this->getNumber()]));
 	}
-	
+
 	/**
 	 * Mark a challenge as solved, for video tutorial challenges without a problem.
 	 */
@@ -284,7 +284,7 @@ final class WC_CodegeexChallenge
 			}
 		}
 	}
-	
+
 	###############
 	### Private ###
 	###############
@@ -319,14 +319,14 @@ EOF;
 			return "<a href=\"{$url}\">{$t}</a>\n";
 		}
 	}
-	
+
 	private function parseFlag(): ?string
 	{
 // 		$user = GWF_User::getStaticOrGuest();
 		$path = $this->directory . 'flag.php';
 		return include $path;
 	}
-	
+
 	private function parseProblem()
 	{
 		$user = GWF_User::getStaticOrGuest();
@@ -365,7 +365,7 @@ EOF;
 		}
 		return WC_HTML::lang('vid');
 	}
-	
+
 	private function getSolverContent()
 	{
 		$rand = ((float)rand())*0.01+1.00; # Just to confuse some lamerz :P
@@ -374,5 +374,5 @@ EOF;
 		$anch = "<a href=\"{$indx}?mark_solved={$rand}\">$here</a>";
 		return WC_HTML::lang('solver_box', [$anch]);
 	}
-	
+
 }

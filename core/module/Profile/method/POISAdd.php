@@ -5,7 +5,7 @@ final class Profile_POISAdd extends GWF_Method
 	{
 		GWF_Website::plaintext();
 		GWF3::setConfig('store_last_url', false);
-		
+
 		$lat = $this->module->lat();
 		$lon = $this->module->lon();
 		$descr = trim(Common::getGetString('pp_descr'));
@@ -17,7 +17,7 @@ final class Profile_POISAdd extends GWF_Method
 		{
 			$this->module->ajaxError('Permission error!');
 		}
-		
+
 		$count = $id === 0 ? GWF_ProfilePOI::getPOICount($uid) : 0;
 		$max_pois = $this->module->cfgAllowedPOIs();
 		if ($count >= $max_pois)

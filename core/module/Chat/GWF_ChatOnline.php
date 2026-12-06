@@ -14,12 +14,12 @@ final class GWF_ChatOnline extends GDO
 			'chaton_timeleft' => array(GDO::UINT, 0), # time when kicked.
 		);
 	}
-	
+
 	public static function getRandomNickS($sessid)
 	{
 		return 'U#'.abs(crc32(md5($sessid)));
 	}
-	
+
 	/**
 	 * Someone requested chat stuff.
 	 * @param Module_Chat $module
@@ -28,14 +28,14 @@ final class GWF_ChatOnline extends GDO
 	public static function onRequest(Module_Chat $module)
 	{
 //		GWF_ChatMsg::cleanupTable($module);
-		
+
 		$time = time();
 		$sessid = GWF_Session::getSessID();
-		
+
 		if (false === ($nick = $module->getNickname())) {
 			$nick = self::getRandomNickS($sessid);
 		}
-		
+
 		$table = self::table(__CLASS__);
 		if (false === ($row = $table->getRow($sessid))) { # Unknown row
 			$row = new self(array(
@@ -78,10 +78,10 @@ final class GWF_ChatOnline extends GDO
 		}
 
 		self::cleanupTable($module);
-		
+
 		return '';
 	}
-	
+
 	public static function setSessOnline(Module_Chat $module)
 	{
 		self::onRequest($module);
@@ -109,7 +109,7 @@ final class GWF_ChatOnline extends GDO
 		$time = time();
 		return self::table(__CLASS__)->update("chaton_timeleft=$time", "chaton_timeleft=0 AND chaton_timeaccess<=$cut");
 	}
-	
+
 	/**
 	 * Get all users that are online.
 	 * @return array
@@ -119,7 +119,7 @@ final class GWF_ChatOnline extends GDO
 		$chaton = new self(false);
 		return $chaton->selectAll('*', "chaton_timeleft=0", 'chaton_name ASC');
 	}
-	
+
 	public static function getJoined($cut)
 	{
 		$cut = (int) $cut;

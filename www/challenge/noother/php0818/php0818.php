@@ -33,7 +33,7 @@ function noother_says_correct($number)
 			return false;
 		}
 	}
-	
+
 	# Allow the magic number ...
 	return $number == "3735929054";
 }

@@ -19,19 +19,19 @@ final class GWF_LinksTag extends GDO
 //			'ltmap' => array(GDO::JOIN, NULL, array('GWF_LinksTagMap', 'lt_id', 'ltm_ltid')),
 		);
 	}
-	
+
 	##################
 	### Convinient ###
 	##################
 	public function getID() { return $this->getVar('lt_id'); }
 	public function getCount() { return $this->getVar('lt_count'); }
 	public function displayName() { return $this->display('lt_name'); }
-	
+
 	#############
 	### HREFs ###
 	#############
 	public function hrefOverview() { return GWF_WEB_ROOT.'links/'.$this->urlencode('lt_name'); }
-	
+
 	##############
 	### Static ###
 	##############
@@ -44,7 +44,7 @@ final class GWF_LinksTag extends GDO
 	{
 		return self::table(__CLASS__)->selectFirstObject('*', "lt_name='".self::escape($tagname)."'");
 	}
-	
+
 	/**
 	 * Check if a tag exists. Return a default value if not.
 	 * @param string $tagname
@@ -54,7 +54,7 @@ final class GWF_LinksTag extends GDO
 	{
 		return self::getByName($tagname) === false ? $default : $tagname;
 	}
-	
+
 	/**
 	 * Get the cached cloud.
 	 * @param string $orderby
@@ -64,7 +64,7 @@ final class GWF_LinksTag extends GDO
 	{
 		static $tags = true;
 		static $last_orderby = true;
-		
+
 		if ($last_orderby === $orderby) {
 			if ($tags === true) { die('WRONG_ARGS_ERR in '.__FILE__.' line '.__LINE__); }
 			return $tags;
@@ -76,7 +76,7 @@ final class GWF_LinksTag extends GDO
 		$tags = $table = self::table(__CLASS__)->selectObjects('*', '', $orderby);
 		return $tags;
 	}
-	
+
 	####################
 	### Add / Remove ###
 	####################
@@ -91,7 +91,7 @@ final class GWF_LinksTag extends GDO
 		}
 		return $tag->increase('lt_count', 1);
 	}
-	
+
 	public static function removeTag(GWF_Links $link, $tagname)
 	{
 		if (false === ($tag = self::getByName($tagname))) {

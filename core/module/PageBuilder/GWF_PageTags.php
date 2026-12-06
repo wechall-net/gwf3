@@ -17,7 +17,7 @@ final class GWF_PageTags extends GDO
 			'ptag_count' => array(GDO::UINT|GDO::INDEX, 0),
 		);
 	}
-	
+
 	#################
 	### Insertion ###
 	#################
@@ -33,9 +33,9 @@ final class GWF_PageTags extends GDO
 		{
 			return GWF_Error::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$pid = $page->getID();
-		
+
 		foreach (explode(',', $tags) as $tag)
 		{
 			$tag = trim($tag);
@@ -47,15 +47,15 @@ final class GWF_PageTags extends GDO
 				}
 			}
 		}
-		
+
 		if (false === self::cleanupTags())
 		{
 			return false;
 		}
-		
+
 		return true;
 	}
-	
+
 	private static function insertTag($tag, $pid, $langid)
 	{
 		# Insert tagname
@@ -78,17 +78,17 @@ final class GWF_PageTags extends GDO
 				return GWF_Error::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
-		
+
 		# Insert into map
 		$data = array('ptm_pid' => $pid, 'ptm_tid' => $tid);
 		if (false === GDO::table('GWF_PageTagMap')->insertAssoc($data, true))
 		{
 			return GWF_Error::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return true;
 	}
-	
+
 	###############
 	### Cleanup ###
 	###############
@@ -110,7 +110,7 @@ final class GWF_PageTags extends GDO
 		}
 		return true;
 	}
-	
+
 	#############
 	### Cloud ###
 	#############

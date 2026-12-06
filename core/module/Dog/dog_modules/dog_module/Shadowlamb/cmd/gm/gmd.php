@@ -15,7 +15,7 @@ class Shadowcmd_gmd extends Shadowcmd
 			$player->message(Shadowhelp::getHelp($player, 'gmd'));
 			return false;
 		}
-		
+
 		$username = array_shift($args);
 		$remote = Shadowrun4::getPlayerByShortName($username);
 		if ($remote === -1)
@@ -30,7 +30,7 @@ class Shadowcmd_gmd extends Shadowcmd
 		}
 		return self::onRemote($player, $remote, $args);
 	}
-	
+
 	/**
 	 * Execute a remote command.
 	 * @param SR_Player $player

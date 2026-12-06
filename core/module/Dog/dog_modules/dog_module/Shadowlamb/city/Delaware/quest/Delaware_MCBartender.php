@@ -17,7 +17,7 @@ final class Quest_Delaware_MCBartender extends SR_Quest
 	}
 	public function getNeededAmount() { return 5; }
 	public function getRewardNuyen() { return 1200; }
-	
+
 	public function getDrinkData()
 	{
 		$data = $this->getQuestData();
@@ -25,14 +25,14 @@ final class Quest_Delaware_MCBartender extends SR_Quest
 		if (!isset($data['A'])) $data['A'] = 0;
 		return $data;
 	}
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$data = $this->getDrinkData();
 		$data['A'] = $this->giveQuesties($player, $npc, 'Alcopop', $data['A'], self::NEED_ALCO);
 		$data['S'] = $this->giveQuesties($player, $npc, 'SparklingWine', $data['S'], self::NEED_SPARK);
 		$this->saveQuestData($data);
-		
+
 		if ( ($data['S'] >= self::NEED_SPARK) && ($data['A'] >= self::NEED_ALCO) )
 		{
 			$npc->reply($this->lang('thx'));
@@ -45,7 +45,7 @@ final class Quest_Delaware_MCBartender extends SR_Quest
 // 			return $npc->reply(sprintf("I still need %d SparklingWine and %d Alcopops", (self::NEED_SPARK-$data['S']), (self::NEED_ALCO-$data['A'])));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$ns = self::NEED_SPARK;

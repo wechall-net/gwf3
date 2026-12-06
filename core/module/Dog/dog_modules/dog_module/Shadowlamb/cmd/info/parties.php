@@ -2,7 +2,7 @@
 final class Shadowcmd_parties extends Shadowcmd
 {
 	const PPP = 10; # Parties Per Page
-	
+
 	public static function execute(SR_Player $player, array $args)
 	{
 		$pp = Shadowrun4::getParties();

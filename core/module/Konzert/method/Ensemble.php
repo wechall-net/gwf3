@@ -13,16 +13,16 @@ final class Konzert_Ensemble extends GWF_Method
 		GWF_Website::addJavascriptOnload('initGhostwriter();');
 
 		$this->module->setNextHREF(GWF_WEB_ROOT.'presseberichte.html');
-		
+
 		return $this->templateEnsemble();
 	}
-	
+
 	private function templateEnsemble()
 	{
 		$l = new GWF_LangTrans($this->module->getModuleFilePath('lang/ensemble'));
-		
+
 		GWF_Website::setPageTitle($l->lang('page_title'));
-		
+
 		$tVars = array(
 			'title' => $l->lang('title'),
 			'text' => $l->lang('text'),

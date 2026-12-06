@@ -18,12 +18,12 @@ final class Renraku04_Militia extends SR_NPC
 	{
 		return array('Ammo_7mm', 'Ammo_7mm', 'Ammo_7mm', 'Ammo_7mm', 'Ammo_7mm', 'Ammo_7mm', 'Stimpatch', 'NinjaSword', 'Flashbang');
 	}
-	
+
 	public function getNPCCyberware()
 	{
 		return array('DermalPlates','WiredReflexes');
 	}
-	
+
 	public function getNPCModifiers() {
 		return array(
 			'race' => 'halfelve',

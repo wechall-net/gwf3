@@ -11,7 +11,7 @@ $lang = array(
         '<br/>'.
         '¡Disfruta!!',
     'content' => 'Mi nombre es %1$s y iChall.',
- 
+
     'btn_go' => 'Servidor creado. Por favor prueba mi servidor.',
     'err_file_not_found' => 'Tu servidor parece no estar disponible.',
     'err_wrong' => 'Tu contenido (%3$s bytes)<br/>%1$s<br/>es distinto del pedido (%4$s bytes)<br/>%2$s<br/>\'Por favor arreglalo!',

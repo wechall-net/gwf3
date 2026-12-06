@@ -27,40 +27,40 @@ final class DOGMOD_Repo extends Dog_Module
 	{
 		$this->reply($cmd);
 	}
-	
+
 	private function onCheckout(array $argv)
 	{
 		if (count($argv) < 3)
 		{
 			return $this->showRepoHelp('checkout');
 		}
-		
+
 		$type = strtolower($argv[0]);
 		if (!Dog_Repo::isValidType($type))
 		{
 			return $this->error('err_type');
 		}
-		
+
 		$url = $argv[1];
 		if ( (!GWF_Validator::isValidURL($url)) || (!GWF_HTTP::pageExists($url)) )
 		{
 // 			return $this->error('err_url');
 		}
-		
+
 		$name = $argv[2];
 		if (!Dog_Repo::isNameValid($name))
 		{
 			return $this->error('err_name_invalid');
 		}
-		
+
 		if (Dog_Repo::repoExists($name, $url))
 		{
 			return $this->error('err_dup');
 		}
-		
+
 		$user = NULL;
 		$pass = NULL;
-		
+
 		if (isset($argv[3]))
 		{
 			$user = $argv[3];
@@ -76,15 +76,15 @@ final class DOGMOD_Repo extends Dog_Module
 			'repo_pass' => $pass,
 			'repo_options' => '0',
 		));
-		
+
 		if (!$repo->insert())
 		{
 			return $this->error('err_database');
 		}
-		
+
 		$this->rply('msg_checking_out', array($name));
 
 		$repo->checkout();
 	}
-	
+
 }

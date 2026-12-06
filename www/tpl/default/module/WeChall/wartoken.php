@@ -17,7 +17,7 @@ if (count($tVars['warboxes']) > 0)
 	{
 		$box instanceof WC_Warbox;
 		$site = $box->getSite();
-		
+
 		if ($old_id !== $site->getID())
 		{
 			$old_id = $site->getID();
@@ -32,10 +32,10 @@ if (count($tVars['warboxes']) > 0)
 				array('Flags'),
 				array('Update'),
 			);
-			
+
 			$boxes_out .= GWF_Table::displayHeaders1($headers);
 		}
-		
+
 		$boxes_out .= GWF_Table::rowStart();
 		$boxes_out .= GWF_Table::column($box->getID());
 		$boxes_out .= GWF_Table::column($box->displayLink());
@@ -45,7 +45,7 @@ if (count($tVars['warboxes']) > 0)
 		$boxes_out .= GWF_Table::column($box->displayLevels(), 'gwf_num');
 		$boxes_out .= GWF_Table::column(WC_HTML::lang('wb_'.$box->getVar('wb_status')), 'gwf_num');
 		$boxes_out .= GWF_Table::column(GWF_Button::forward($box->hrefFlags()));
-		
+
 		if ($box->hasWarFlags())
 		{
 			$boxes_out .= GWF_Table::column(GWF_Button::forward($box->hrefFlags()));
@@ -54,7 +54,7 @@ if (count($tVars['warboxes']) > 0)
 		{
 			$boxes_out .= GWF_Table::column(WC_HTML::lang('info_see_below'));
 		}
-		
+
 		$boxes_out .= GWF_Table::rowEnd();
 	}
 	$boxes_out .= GWF_Table::end();

@@ -29,11 +29,11 @@ final class Chicago_Blackmarket extends SR_Store
 	public function getFoundPercentage()  { return 15; }
 	public function getNPCS(SR_Player $player) { return array('talk' => 'Chicago_BMGuy'); }
 	public function isPVP() { return true; }
-	
+
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
 	public function getHelpText(SR_Player $player) { return $this->lang($player, 'help'); }
-	
+
 	public function onEnter(SR_Player $player)
 	{
 		$p = $player->getParty();
@@ -45,12 +45,12 @@ final class Chicago_Blackmarket extends SR_Store
 				$names[] = $member->getName();
 			}
 		}
-		
+
 		if (count($names) === 0)
 		{
 			return parent::onEnter($player);
 		}
-		
+
 		$this->partyMessage($player, 'oops', array(GWF_Array::implodeHuman($names)));
 		return false;
 	}

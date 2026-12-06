@@ -24,7 +24,7 @@ final class PaymentPaypal_ConfirmCheckout extends GWF_Method
 		if ($order->getOrderXToken() !== $paypaltoken) {
 			return Module_Payment::instance()->error("err_xtoken", array(GWF_HTML::display($this->module->getSiteName())));
 		}
-		
+
 		/* Build a second API request to PayPal, using the token as the
 			ID to get the details on the payment authorization
 		*/

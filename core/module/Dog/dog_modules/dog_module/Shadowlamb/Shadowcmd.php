@@ -8,9 +8,9 @@
 class Shadowcmd
 {
 	public static function isCombatCommand() { return false; }
-	
+
 	public static function getCommandName() { return Common::substrFrom(__CLASS__, '_'); }
-	
+
 	#################
 	### Shortcuts ###
 	#################
@@ -18,22 +18,22 @@ class Shadowcmd
 	{
 		return Shadowfunc::unshortcut(strtolower($cmd), self::$LANG_CMDS->getTrans(self::$CURRENT_PLAYER->getLangISO()));
 	}
-	
+
 	private static function shortcut($cmd)
 	{
 		return Shadowfunc::shortcut(strtolower($cmd), self::$LANG_CMDS->getTrans(self::$CURRENT_PLAYER->getLangISO()));
 	}
-	
+
 	public static function translate($cmd)
 	{
 		return Shadowfunc::unshortcut(strtolower($cmd), self::$LANG_COMMANDS->getTrans(self::$CURRENT_PLAYER->getLangISO()));
 	}
-	
+
 	public static function untranslate($cmd)
 	{
 		return Shadowfunc::shortcut(strtolower($cmd), self::$LANG_COMMANDS->getTrans(self::$CURRENT_PLAYER->getLangISO()));
 	}
-	
+
 	################
 	### Triggers ###
 	################
@@ -69,22 +69,22 @@ class Shadowcmd
 		'travel' => array(),
 		'hijack' => array(),
 	);
-	
+
 	# Bold overrides
 	private static $BOLD = array();
 	private static $NON_BOLD = array('exit','brew');
-	
+
 	public static $CURRENT_PLAYER = NULL;
-	
+
 	# Command lang files
 	private static $LANG_CMDS = NULL;
 	private static $LANG_COMMANDS = NULL;
-	
+
 	public static function getCommandShortcutMap()
 	{
 		return self::$LANG_CMDS->getTrans(self::$CURRENT_PLAYER->getLangISO());
 	}
-	
+
 	############
 	### Help ###
 	############
@@ -92,13 +92,13 @@ class Shadowcmd
 	{
 		return Shadowhelp::getHelp($player, static::getCommandName());
 	}
-	
+
 	public static function showHelp(SR_Player $player)
 	{
 		$player->message(self::getHelp($player));
 		return false;
 	}
-	
+
 	##########################
 	### Get valid commands ###
 	##########################
@@ -108,46 +108,46 @@ class Shadowcmd
 		{
 			return array_merge(self::$CMDS_ALWAYS_CREATE, array('reset'));
 		}
-		
+
 		if (false === $player->isCreated())
 		{
 			return self::$CMDS_ALWAYS_CREATE;
 		}
-		
+
 		if (false === ($party = $player->getParty()))
 		{
 			return array();
 		}
-		
+
 		$action = $party->getAction();
 		$leader = $player->isLeader();
-		
+
 		$commands = array();
-		
+
 		# Allways commands
 		if (!$hidden_only)
 		{
 			$commands = array_merge($commands, self::$CMDS_ALWAYS);
 		}
-		
+
 		# Always
 		if ($show_hidden)
 		{
 			$commands = array_merge($commands, self::$CMDS_ALWAYS_CREATE);
 		}
-		
+
 		# GM commands
 		if ($show_hidden && $player->isGM())
 		{
 			$commands = array_merge($commands, self::$CMDS_GM);
 		}
-		
+
 		# Hidden commands
 		if ($show_hidden)
 		{
 			$commands = array_merge($commands, self::$CMDS_ALWAYS_HIDDEN);
 		}
-		
+
 		# Player actions
 		if (!$hidden_only)
 		{
@@ -161,7 +161,7 @@ class Shadowcmd
 				$commands[] = 'brew';
 			}
 		}
-		
+
 		# Leader actions
 		if ($leader)
 		{
@@ -169,7 +169,7 @@ class Shadowcmd
 			{
 				$commands = array_merge($commands, self::$CMDS_LEADER_ALWAYS);
 			}
-			
+
 			if (!$hidden_only)
 			{
 				# Outside location?
@@ -181,12 +181,12 @@ class Shadowcmd
 						$commands[] = 'enter';
 					}
 				}
-				
+
 				# Action
 				$commands = array_merge($commands, self::$CMDS_LEADER[$action]);
 			}
 		}
-		
+
 		# Location commands
 		if (!$hidden_only)
 		{
@@ -237,7 +237,7 @@ class Shadowcmd
 		{
 			$commands = array_values(array_diff($commands, self::$REALLY_HIDDEN));
 		}
-		
+
 		if ($boldify)
 		{
 // 			if ($long_versions === true)
@@ -249,13 +249,13 @@ class Shadowcmd
 				$commands = array_map(array(__CLASS__, 'boldify'), $commands);				
 // 			}
 		}
-		
+
 		# Shortcut
 		if (!$long_versions)
 		{
 			$commands = array_map(array(__CLASS__, 'shortcut_bolded'), $commands);
 		}
-		
+
 		# Translate
 		if ($translate)
 		{
@@ -265,7 +265,7 @@ class Shadowcmd
 		# \o/
 		return $commands;
 	}
-	
+
 	public static function translate_bolded($cmd)
 	{
 		$bold = $cmd[0] === "\X02" ? "\X02" : '';
@@ -273,7 +273,7 @@ class Shadowcmd
 		$cmd = self::translate($cmd);
 		return $bold.$cmd.$bold;
 	}
-	
+
 	public static function shortcut_bolded($cmd)
 	{
 		$bold = $cmd[0] === "\X02" ? "\X02" : '';
@@ -281,7 +281,7 @@ class Shadowcmd
 		$cmd = self::shortcut($cmd);
 		return $bold.$cmd.$bold;
 	}
-	
+
 // 	public static function boldify_longs($cmd)
 // 	{
 // 		$short = self::untranslate($cmd);
@@ -292,7 +292,7 @@ class Shadowcmd
 // 		}
 // 		return "\X02{$cmd}\X02";
 // 	}
-	
+
 	public static function boldify($cmd)
 	{
 // 		$cmd_trans = $cmd;
@@ -326,12 +326,12 @@ class Shadowcmd
 				}
 			}
 		}
-		
+
 		# Here we have location commands ... and
 		# Bold it
 		return "\X02{$cmd}\X02";
 	}
-	
+
 	################
 	### Checkers ###
 	################
@@ -352,7 +352,7 @@ class Shadowcmd
 // 		$c = Shadowrun4::SR_SHORTCUT;
 // 		return 'You did not start the game yet. Type '.$c.'start <race> <gender> to start your journey in Shadowlamb.';
 	}
-	
+
 	/**
 	 * Check if the player is leader of a party. Return false on success and string on error.
 	 * @param SR_Player $player
@@ -371,7 +371,7 @@ class Shadowcmd
 		$player->msg('1032'); # 'This command is only available to the party leader.';
 		return false;
 	}
-	
+
 	/**
 	 * Check if the party can move. Return false on success and string on error.
 	 * @param SR_Player $player
@@ -413,7 +413,7 @@ class Shadowcmd
 // 		return false;
 // 		return $back === '' ? false : 'You cannot move because '.substr($back, 2).'.';
 	}
-	
+
 	############
 	### Init ###
 	############
@@ -422,7 +422,7 @@ class Shadowcmd
 // 		Dog_Log::debug(__METHOD__);
 		return self::onLoadLanguage();
 	}
-	
+
 	public static function onLoadLanguage()
 	{
 		$dir = Shadowrun4::getShadowDir();
@@ -430,14 +430,14 @@ class Shadowcmd
 		self::$LANG_COMMANDS = new GWF_LangTrans($dir.'lang/commands/commands');
 		return true;
 	}
-	
+
 	###############
 	### Trigger ###
 	###############
 	public static function onTrigger(SR_Player $player, $message)
 	{
 		self::$CURRENT_PLAYER = $player;
-		
+
 		if ($player->isFighting())
 		{
 			$cmd = Common::substrUntil($message, ' ', $message);
@@ -451,7 +451,7 @@ class Shadowcmd
 		}
 		return self::onExecute($player, $message);
 	}
-	
+
 	############
 	### Exec ###
 	############
@@ -540,7 +540,7 @@ class Shadowcmd
 
 		$command = self::unshortcut(array_shift($args));
 		$command = self::untranslate($command);
-		
+
 		$commands = self::getCurrentCommands($player);
 
 		if (false === in_array($command, $commands, true))
@@ -564,9 +564,9 @@ class Shadowcmd
 			}
 			return false;
 		}
-		
+
 		$player->setTimestamp(time());
-		
+
 		$classname = 'Shadowcmd_'.$command;
 		if (class_exists($classname))
 		{
@@ -579,16 +579,16 @@ class Shadowcmd
 		{
 			return call_user_func(array($location, $function), $player, $args);
 		}
-		
+
 		if ( ($location !== false) && ($location->hasTalkCommand($player, $command)) )
 		{
 			return call_user_func(array($location, $command), $player, $args);
 		}
-		
+
 		$player->message("Error: The function $function does not exist.");
 		return false;
 	}
-	
+
 	#############
 	### Reply ###
 	#############
@@ -596,7 +596,7 @@ class Shadowcmd
 	{
 		return self::reply($player, $player->lang($key, $args));
 	}
-	
+
 	public static function reply(SR_Player $player, $message)
 	{
 		return $player->isNPC() || ($player->isFighting() && self::isCombatCommand()) ?

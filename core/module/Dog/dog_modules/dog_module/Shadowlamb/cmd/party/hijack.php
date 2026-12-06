@@ -9,11 +9,11 @@ final class Shadowcmd_hijack extends Shadowcmd
 			return $player->msg('1031');
 // 			return $player->message('This command only works when you are outside a location.');
 		}
-		
+
 		$bot = Shadowrap::instance($player);
-		
+
 		$loc = $location->getName();
-		
+
 		if (count($args) > 1)
 		{
 			return $bot->reply(Shadowhelp::getHelp($player, 'hijack'));
@@ -44,14 +44,14 @@ final class Shadowcmd_hijack extends Shadowcmd
 				}
 			}
 		}
-		
+
 		if (count($victims) === 0)
 		{
 			$player->msg('5128');
 			return false;
 // 			return $player->message('You see no mounts from other players to rob.');
 		}
-		
+
 		$format = $player->lang('fmt_sumlist');
 		if (count($args) === 0)
 		{
@@ -66,23 +66,23 @@ final class Shadowcmd_hijack extends Shadowcmd
 			return $player->msg('5130', array(ltrim($out, ',; ')));
 // 			return $bot->reply(substr($out, 2));
 		}
-		
+
 		if (false === ($target = Shadowfunc::getTarget($victims, $args[0], true)))
 		{
 			$player->msg('5128');
 // 			$player->message('You see no mounts from other players to rob.');
 			return false;
 		}
-		
+
 		$mount = $target->getMount();
-		
+
 		if ($mount->getMountWeight() === 0)
 		{
 			$player->msg('1037');
 // 			$player->message('This mount cannot store anything.');
 			return false;
 		}
-		
+
 		return $mount->initHijackBy($player);
 	}
 }

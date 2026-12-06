@@ -2,7 +2,7 @@
 abstract class SR_Spell
 {
 	const MAX_ESSENCE = 9;
-	
+
 	################
 	### Abstract ###
 	################
@@ -16,7 +16,7 @@ abstract class SR_Spell
 	public abstract function getCastTime($level);
 	public abstract function getManaCost(SR_Player $player, $level);
 	public abstract function cast(SR_Player $player, SR_Player $target, $level, $hits, SR_Player $potion_player);
-	
+
 	const MODE_SPELL = 0;
 	const MODE_POTION = 1;
 	const MODE_BREW = 2;
@@ -25,14 +25,14 @@ abstract class SR_Spell
 	public function isCastMode() { return $this->mode === self::MODE_SPELL; }
 	public function isBrewMode() { return $this->mode === self::MODE_BREW; }
 	public function isPotionMode() { return $this->mode === self::MODE_POTION; }
-	
+
 	##############
 	### Loader ###
 	##############
 	private static $spells = array();
 	public static function getSpells() { return self::$spells; }
 	public static function getTotalSpellCount() { return count(self::$spells); }
-	
+
 	/**
 	 * @param string $name
 	 * @return SR_Spell
@@ -46,7 +46,7 @@ abstract class SR_Spell
 		require_once $fullpath;
 		self::$spells[$spellname] = new $classname($spellname);
 	}
-	
+
 	#############
 	### Spell ###
 	#############
@@ -56,11 +56,11 @@ abstract class SR_Spell
 	public function getLevel(SR_Player $player) { return $player->getSpellLevel($this->getName()); }
 	public function getBaseLevel(SR_Player $player) { return $player->getSpellBaseLevel($this->getName()); }
 	public function getEffectiveLevel(SR_Player $player) { return $this->getLevel($player); }
-	
+
 	private $caster = NULL;
 	public function setCaster(SR_Player $player) { $this->caster = $player; }
 	public function getCaster() { return $this->caster; }
-	
+
 	/**
 	 * @param SR_Player $player
 	 * @param array $args
@@ -76,7 +76,7 @@ abstract class SR_Spell
 		{
 			$target = Shadowfunc::getFriendlyTarget($player, $args[0]);
 		}
-		
+
 		if ($target === false)
 		{
 			if (true === $verbose)
@@ -85,10 +85,10 @@ abstract class SR_Spell
 			}
 // 			$player->message('The target is unknown');
 		}
-		
+
 		return $target;
 	}
-	
+
 	####################
 	### Requirements ###
 	####################
@@ -125,12 +125,12 @@ abstract class SR_Spell
 		}
 		return $back === '' ? false : substr($back, 2);
 	}
-	
+
 	public function displayRequirements()
 	{
 		return Shadowfunc::getRequirements($player, $this->getRequirements());
 	}
-	
+
 	#################
 	### Base Cast ###
 	#################
@@ -165,7 +165,7 @@ abstract class SR_Spell
 //				$args[] = rand(1, $player->getEnemyParty()->getMemberCount());
 			}
 		}
-		
+
 		else
 		{
 			if (count($args) === 0)
@@ -173,7 +173,7 @@ abstract class SR_Spell
 				$args[] = $player->getName();
 			}
 		}
-		
+
 		if ($this->mode === self::MODE_BREW)
 		{
 			# Dummy player
@@ -183,9 +183,9 @@ abstract class SR_Spell
 		{
 			return false;
 		}
-		
+
 		$level = $this->getLevel($this->getCaster());
-		
+
 		if ($this->mode === self::MODE_BREW)
 		{
 			$level = $wanted_level;
@@ -210,30 +210,30 @@ abstract class SR_Spell
 				$level = $wanted_level;
 			}
 		}
-		
+
 		$mp_faktor = $this->mode === self::MODE_BREW ? 1.5 : 1.0;
-		
+
 		$need = round($this->getManaCost($player, $level)*$mp_faktor, 1);
 		$need = Common::clamp($need, 1, 1000000);
 		$have = $player->getMP();
-		
+
 		if ( ($need > $have) && (false === $this->isPotionMode()) )
 		{
 			$player->msg('1055', array($need, $this->getName(), $level, $have));
 // 			$player->message(sprintf('You need %s MP to cast %s, but you only have %s.', $need, $this->getName(), $have));
 			return false;
 		}
-		
+
 		$hits = $this->dice($this->getCaster(), $target, $level);
-		
+
 		echo "!!! CASTED $hits hits !!!\n";
-		
+
 		$busy = '';
 		if ($player->isFighting())
 		{
 			$busy = Shadowfunc::displayBusy($player->busy($this->getCastTime($level)));
 		}
-		
+
 // 		if ($hits < $target->get('essence'))
 // 		{
 // 			$waste = round($need/2, 1);
@@ -242,20 +242,20 @@ abstract class SR_Spell
 // // 			$player->message(sprintf('You failed to cast %s. %s MP wasted.%s', $this->getName(), $waste, $busy));
 // 			return false;
 // 		}
-		
+
 		if (false === $this->isPotionMode())
 		{
 			$player->healMP(-$need);
 		}		
-		
+
 		if ($this->mode === self::MODE_BREW)
 		{
 			return true;
 		}
-		
+
 		return $this->cast($player, $target, $level, $hits, $player);
 	}
-	
+
 	public function dice(SR_Player $player, SR_Player $target, $level)
 	{
 		return $this->isOffensive() ? $this->diceOffensive($player, $target, $level) : $this->diceDefensive($player, $target, $level);
@@ -278,7 +278,7 @@ abstract class SR_Spell
 		echo "Dice Offensive with $dices dices and defense $defense\n";
 		return Shadowfunc::dicePoolB($dices, $defense);
 // 		return Shadowfunc::dicePool($dices, $defense, 4);
-		
+
 	}
 
 	private function diceDefensive(SR_Player $player, SR_Player $target, $level)
@@ -301,7 +301,7 @@ abstract class SR_Spell
 // 		return rand($hits/2, $hits);
 // 		return $hits;
 	}
-	
+
 	################
 	### Announce ###
 	################
@@ -320,7 +320,7 @@ abstract class SR_Spell
 
 		# 9 args
 		$args = array($player->displayName(), $level, $this->getName(), $target->displayName(), $arg1, $arg2, $arg3, Shadowfunc::displayBusy($player->getBusyLeft()));
-		
+
 		# Announce
 		$p = $player->getParty();
 		$ep = $target->getParty();
@@ -332,12 +332,12 @@ abstract class SR_Spell
 		if ($this->isCastMode())
 		{
 			# 10 args
-			
+
 			# TODO: this 12 args
 // 			$args[] = $this->getManaCost($player, $level);
 // 			$args[] = $player->getMP();
 // 			$args[] = $player->getMaxMP();
-			
+
 			# Old spell style 10 args
 			$gain = $this->getManaCost($player, $level);
 			$oldmp = $player->getMP() + $gain;
@@ -345,11 +345,11 @@ abstract class SR_Spell
 			$args[] = Shadowfunc::displayMPGain($oldmp, -$gain, $maxmp); 
 		}
 		$args[] = $arg4;
-		
+
 		$p->ntice($key_friend, $args);
-		
+
 	}
-	
+
 	#####################
 	### Single Damage ###
 	#####################
@@ -376,16 +376,16 @@ abstract class SR_Spell
 			$this->announceADV($player, $target, $level, $key, $damage, $hp, $maxhp, $arg4);
 			return true;
 		}
-		
+
 		$p = $player->getParty();
 		$mc = $p->getMemberCount();
-		
-		
+
+
 		$target->dealDamage($damage);
 		if ($target->isDead())
 		{
 // 			$append = $append_ep = ' and kills them with '.$damage.' damage';
-			
+
 			$this->announceADV($player, $target, $level, $key, $damage, '0', $maxhp, $arg4);
 
 			# Loot him!
@@ -397,7 +397,7 @@ abstract class SR_Spell
 			{
 				$target->resetXP();
 			}
-			
+
 			foreach ($p->getMembers() as $member)
 			{
 				$lxp = $xp/$mc;
@@ -410,9 +410,9 @@ abstract class SR_Spell
 				$member->msg('5105', array(Shadowfunc::displayNuyen($ny), $lxp));
 // 				$member->message(sprintf('You loot %s Nuyen and %s XP.', $ny, $lxp));
 			}
-			
+
 			$p->givePartyXP($pxp);
-			
+
 			$target->gotKilledBy($player);
 
 		}
@@ -485,7 +485,7 @@ abstract class SR_SupportSpell extends SR_Spell
 		$hits += rand(-10, +10);
 		return round($hits * (5.0 + $level * 0.5));
 	}
-	
+
 	public function getSpellIncrement(SR_Player $player, SR_Player $target, $level, $hits)
 	{
 		return round(sqrt($hits)/8, 2);

@@ -14,5 +14,5 @@ $lang = array(
 		'Happy Challenging!<br/>'.
 		' - gizmore and x',
 	'problem' => 'Please convert this binary data to a decimal number.',
-	
+
 );

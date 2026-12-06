@@ -12,18 +12,18 @@ $lang = array(
 
 	'pt_helpdesk' => 'Helpdesk',
 	'pi_helpdesk' => 'Welcome to the helpdesk. Feel free to create new tickets and get them resolved.',
-	
+
 	'pt_new_ticket' => 'Helpdesk - Create a new ticket',
 	'pi_new_ticket' => 'Please try to support us with as much relevant data as possible. What was the expected result? What did you try?', 
 
 	'pt_faq' => 'Frequently asked questions',
 	'pi_faq' => 'Browse frequently asked questions that have been generated from the helpdesk tickets.',
-	
+
 	'ft_new_ticket' => 'Create a new ticket',
 	'ft_reply' => 'Reply to the ticket',
 	'ft_add_faq' => 'Add an FAQ entry',
 	'ft_edit_faq' => 'Edit an FAQ entry',
-	
+
 	'btn_reply' => 'Reply',
 	'btn_new_ticket' => 'New Ticket',
 	'btn_my_tickets' => 'My Tickets',
@@ -46,7 +46,7 @@ $lang = array(
 	'btn_edit_faq' => 'Edit FAQ',
 	'btn_rem_faq' => 'Remove FAQ',
 	'btn_gen_faq' => 'Generate FAQ',
-	
+
 	'err_token' => 'The token does not match.',
 	'err_not_open' => 'This ticket is not open.',
 	'err_ticket' => 'This ticket is unknown.',
@@ -62,7 +62,7 @@ $lang = array(
 	'err_answer' => 'The answer has to be between %s and %s chars long.',
 	'err_faq' => 'The FAQ entry could not be found.',
 	'err_confirm_delete' => 'Please checkmark the deletion box to confirm the deletion.',
-	
+
 	'msg_created' => 'Your ticket has been created.',
 	'msg_assigned' => 'Ticket #%s is now assigned to %s.',
 	'msg_raised' => 'The priority has been raised by %s.',
@@ -82,7 +82,7 @@ $lang = array(
 	'msg_faq_add' => 'A new FAQ entry has been added.',
 	'msg_faq_del' => 'The FAQ entry has been deleted.',
 	'msg_faq_edit' => 'The FAQ entry has been edited.',
-	
+
 	'th_tid' => '#',
 	'th_prio' => 'Pri',
 	'th_creator' => 'Created by',
@@ -101,19 +101,19 @@ $lang = array(
 	'th_question' => 'Question',
 	'th_answer' => 'Answer',
 	'th_confirm_del' => 'Delete',
-	
+
 	'info_ticket_faq' => 'The user allows this ticket in the faq.',
 	'info_ticket_nofaq' => 'The user does not allow this ticket in the faq.',
 	'info_ticket_infaq' => 'The ticket is listed in the faq.',
 	'info_ticket_noinfaq' => 'The ticket is not listed in the faq.',
 	'info_msg_faq' => 'This message is shown in the faq.',
 	'info_msg_nofaq' => 'This message is not shown in the faq.',
-	
+
 	'status_open' => 'Open',
 	'status_working' => 'Processing',
 	'status_solved' => 'Closed',
 	'status_unsolved' => 'Unsolveable',
-	
+
 	### EMails ###
 	'subj_nt' => 'New '.GWF_SITENAME.' Ticket #%s',
 	'body_nt' =>
@@ -127,7 +127,7 @@ $lang = array(
 		PHP_EOL.
 		'You can immediately claim to work on this ticket by visiting this page:'.PHP_EOL.
 		'%s'.PHP_EOL,
-		
+
 	'subj_nmu' => GWF_SITENAME.' Ticket #%s',
 	'body_nmu' =>
 		'Dear %s, '.PHP_EOL.
@@ -157,7 +157,7 @@ $lang = array(
 		PHP_EOL.
 		'Please mark the message as read by visiting this page:'.PHP_EOL.
 		'%s'.PHP_EOL,
-	
+
 	# monnino fixes
 	'cfg_maxlen_message' => 'Message max length',
 	'cfg_maxlen_title' => 'Title max length',

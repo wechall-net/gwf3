@@ -62,7 +62,7 @@ $lang = array(
 	'err_no_options' => 'Ha dimenticato di specificare un\'opzione per il sondaggio.',
 	'err_no_multi' => 'Può scegliere una sola opzione.',
 	'err_poll_off' => 'Il sondaggio è temporaneamente disabilitato.',
-	
+
 	'msg_poll_edit' => 'Il sondaggio è stato modificato con successo.',
 	'msg_mvote_added' => 'Il sondaggio è stato aggiunto con successo.',
 
@@ -84,7 +84,7 @@ $lang = array(
 	# v3.00 (fixes)
 	'err_gid' => 'La preghiamo di selezionare un gruppo valido.',
 	'msg_voted_ajax' => 'Grazie per il suo voto.',
-		
+
 	#monnino fixes
 	'cfg_vote_guests' => 'Permetti voto agli utenti non registrati',
 	'cfg_vote_iconlimit' => 'Limite icone',

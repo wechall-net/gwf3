@@ -14,12 +14,12 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 			'vsco_designs' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S), # purchased designs (default, gwf, wc, wc4...)
 		);
 	}
-	
+
 	public function getClient()
 	{
 		return GWF_Client::getByID($this->getVar('vsco_uid'));
 	}
-	
+
 	###############
 	### Modules ###
 	###############
@@ -27,12 +27,12 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 	{
 		return explode(',', $this->getVar('vsco_modules'));
 	}
-	
+
 	public function getDesignNames()
 	{
 		return explode(',', $this->getVar('vsco_designs'));
 	}
-	
+
 	public function getModules()
 	{
 		$mods = GWF_Module::loadModulesFS();
@@ -46,13 +46,13 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 		}
 		return $back;
 	}
-	
+
 	public function getDesigns()
 	{
 		$have = $this->getDesignNames();
 		$designs = GWF_Design::getDesigns();
 		$back = array();
-		
+
 		foreach ($have as $design)
 		{
 			if (isset($designs[$design]))
@@ -60,11 +60,11 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 				$back[$design] = GWF_Design::getPrice($design);
 			}
 		}
-		
+
 		return $back;
-		
+
 	}
-	
+
 	#################
 	### GWF_Order ###
 	#################
@@ -78,7 +78,7 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 	public function getOrderHeight() { return 0.0; }
 	public function getOrderDepth() { return 0.0; }
 	public function getOrderWeight() { return 0.0; }
-	
+
 	public function getOrderModuleName() { return 'VersionServer'; }
 	public function getOrderPrice(GWF_User $user)
 	{
@@ -94,11 +94,11 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 				$price += $mod->getPrice();
 			}
 		}
-		
+
 		$have_designs = $client->getDesignNames();
 		$new_designs = $this->getDesignNames();
 		$designs = GWF_Design::getDesigns();
-		
+
 		foreach ($new_designs as $design)
 		{
 			if (!in_array($design, $have_designs, true))
@@ -106,16 +106,16 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 				$price += $designs[$design];
 			}
 		}
-		
+
 		return $price;
-		
+
 	}
 	public function getOrderItemName(GWF_Module $module, $lang_iso) { return $module->lang('order_title'); }
 	public function getOrderDescr(GWF_Module $module, $lang_iso) { return $module->lang('order_descr'); }
 	public function getOrderStock(GWF_User $user) { return 1; }
 	public function getOrderCancelURL(GWF_User $user) { return GWF_WEB_ROOT.'index.php?mo=VersionServer&me=Purchase'; }
 	public function getOrderSuccessURL(GWF_User $user) { return GWF_WEB_ROOT.'index.php?mo=VersionServer&me=Purchase'; }
-	
+
 	public function displayOrder(GWF_Module $module)
 	{
 		$tVars = array(
@@ -125,7 +125,7 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 		);
 		return $module->templatePHP('_order.php', $tVars);
 	}
-	
+
 	public function executeOrder(GWF_Module $module, GWF_User $user)
 	{
 		$client = $this->getClient();
@@ -135,11 +135,11 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 		if (false === $client->mergeDesigns($this->getDesignNames())) {
 			return false;
 		}
-		
+
 		$module->message('msg_purchased', array($client->getVar('vsc_token')), true, true);
-		
+
 		return true;
 	} 
-	
+
 }
 ?>

@@ -43,7 +43,7 @@ final class GWF_LangTrans
 	{
 		return $this->translate(self::getBrowserISO(), $key, $args);
 	}
-	
+
 	/**
 	 * Check if language file has a key.
 	 * @param string $key

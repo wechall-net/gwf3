@@ -25,9 +25,9 @@ if ($argc === 2)
 
 if ($argc === 1)
 {
-	
+
 	$servchan = $argv[0];
-	
+
 }
 else
 {

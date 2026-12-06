@@ -14,7 +14,7 @@ final class WeChall_HistoryText extends GWF_Method
 		if (false === ($user = GWF_User::getByName(Common::getGet('username')))) {
 			return GWF_HTML::err('ERR_UNKNOWN_USER');
 		}
-		
+
 		return $this->templateHistory($user);
 	}
 
@@ -32,13 +32,13 @@ final class WeChall_HistoryText extends GWF_Method
 		$by = Common::getGet('by', '');
 		$dir = Common::getGet('dir', '');
 		$orderby = $history->getMultiOrderby($by, $dir);
-		
+
 		$uuname = $user->urlencode2('user_name');
 		$duname = $user->displayUsername();
 		GWF_Website::setPageTitle($this->module->lang('pt_texthis', array($duname)));
 		GWF_Website::setMetaDescr($this->module->lang('md_texthis', array($duname)));
 		GWF_Website::setMetaTags($this->module->lang('mt_texthis', array($duname)));
-		
+
 		$tVars = array(
 			'user' => $user,
 			'duname' => $duname,

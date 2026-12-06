@@ -8,7 +8,7 @@ final class WC_SiteMaster extends GDO
 {
 	const IS_OLD = 0x00;
 	const IS_NEW = 0x01;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -28,7 +28,7 @@ final class WC_SiteMaster extends GDO
 			'sitemas_options' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	##################
 	### Convinient ###
 	##################
@@ -40,7 +40,7 @@ final class WC_SiteMaster extends GDO
 	 * @return WC_Site
 	 */
 	public function getSite() { return $this->getVar('sitemas_sid'); }
-	
+
 	###############
 	### Display ###
 	###############
@@ -48,35 +48,35 @@ final class WC_SiteMaster extends GDO
 	{
 		$date1 = $this->getVar('sitemas_firstdate');
 		$date2 = $this->getVar('sitemas_date');
-		
+
 		$timestamp1 = GWF_Time::getTimestamp($date1);
 		$timestamp2 = GWF_Time::getTimestamp($date2);
-		
+
 		$diff = $timestamp2 - $timestamp1;
-		
+
 		return GWF_Time::humanDuration($diff, 2);
 	}
-	
+
 	public function displayStartPerc()
 	{
 		return sprintf('%.02f%%', $this->getVar('sitemas_startperc') / 100);
 	}
-	
+
 	public function displayCurrPerc()
 	{
 		return sprintf('%.02f%%', $this->getFloat('sitemas_currperc') * 100);
 	}
-	
+
 	public function displayDate()
 	{
 		return GWF_Time::displayDate($this->getVar('sitemas_date'));
 	}
-	
+
 	public function displayFirstDate()
 	{
 		return GWF_Time::displayDate($this->getVar('sitemas_firstdate'));
 	}
-	
+
 	##############
 	### Static ###
 	##############
@@ -91,7 +91,7 @@ final class WC_SiteMaster extends GDO
 		if (false === ($row = WC_HistoryUser2::getFirstRow($userid, $siteid))) {
 			return false;
 		}
-		
+
 		if (self::isSiteMaster($userid, $siteid)) {
 			if (WECHALL_DEBUG_SCORING)
 			{
@@ -99,7 +99,7 @@ final class WC_SiteMaster extends GDO
 			}
 			return true;
 		}
-		
+
 		$entry = new self(array(
 			'sitemas_uid' => $userid,
 			'sitemas_sid' => $siteid,
@@ -108,36 +108,36 @@ final class WC_SiteMaster extends GDO
 			'sitemas_startperc' => $row->getVar('userhist_percent'),
 			'sitemas_currperc' => '1',
 			'sitemas_options' => self::IS_NEW,
-		
+
 		));
-		
+
 		if (WECHALL_DEBUG_SCORING)
 		{
 			echo GWF_HTML::message('WeChall', 'Reached Site Master!');
 		}
-		
+
 		return $entry->replace();
 	}
-	
+
 	public static function isSiteMaster($userid, $siteid)
 	{
 		return self::table(__CLASS__)->getRow($userid, $siteid) !== false;
 	}
-	
+
 	public static function unmarkSiteMaster($userid, $siteid, $curr_percent)
 	{
 		if (WECHALL_DEBUG_SCORING)
 		{
 			echo GWF_HTML::message('WeChall', 'Unmark Site Master!');
 		}
-		
+
 		$curr_percent = (float) $curr_percent;
-		
+
 		$userid = (int)$userid;
 		$siteid = (int)$siteid;
 		return self::table(__CLASS__)->update("sitemas_options=sitemas_options-1, sitemas_currperc=$curr_percent", "sitemas_uid=$userid AND sitemas_sid=$siteid AND sitemas_options&1");
 	}
-	
+
 	/**
 	 * Get all masters within this $timestamp
 	 * @param int $timestamp
@@ -148,12 +148,12 @@ final class WC_SiteMaster extends GDO
 		$cut = GWF_Time::getDate(GWF_Date::LEN_SECOND, time()-$timestamp);
 		return self::table(__CLASS__)->selectObjects('*', "sitemas_date>'$cut'", 'sitemas_date DESC');
 	}
-	
+
 	public static function countMasters($timestamp)
 	{
 		$cut = GWF_Time::getDate(GWF_Date::LEN_SECOND, time()-$timestamp);
 		return self::table(__CLASS__)->countRows("sitemas_date>'$cut'");
 	}
-	
+
 }
 ?>

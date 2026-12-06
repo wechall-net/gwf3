@@ -220,7 +220,7 @@ Webhacking.kr
 // 	{
 // 		printf("Rank %s: %s (%s)", $rank++, $leets[$row[1]]->displayUsername(), $row[0]);
 // 	}
-	
+
 // 	if ($rank > 10)
 // 	{
 // 		break;
@@ -307,7 +307,7 @@ foreach ($newcomerdata as $sid => $data)
 	{
 		$newcomerdata[$sid]['avgusers'] = 0;
 	}
-	
+
 	foreach ($data['avgchalls'] as $k => $v)
 	{
 		if ($v == 0)
@@ -344,7 +344,7 @@ foreach ($newcomerdata as $sid => $data)
 uasort($newcomerdata, function($a, $b){
 	return $b['avgchalls'] - $a['avgchalls'];
 });
-	
+
 foreach ($newcomerdata as $sid => $data)
 {
 	$site = $allSites[$sid];

@@ -17,22 +17,22 @@ final class DOGMOD_AutoJoin extends Dog_Module
 	{
 		$server = Dog::getServer();
 		$sid = $server->getID();
-		
+
 		$table = GDO::table('Dog_Channel');
 		if (false === ($result = $table->select('*', "chan_sid={$sid} AND chan_options&".Dog_Channel::AUTO_JOIN)))
 		{
 			return;
 		}
-		
+
 		while (false !== ($channel = $table->fetch($result, GDO::ARRAY_O)))
 		{
 			$channel instanceof Dog_Channel;
 			$server->joinChannel($channel);
 		}
-		
+
 		$table->free($result);
 	}
-	
+
 	/**
 	 * Rejoin on kick :)
 	 */
@@ -47,16 +47,16 @@ final class DOGMOD_AutoJoin extends Dog_Module
 			}
 		}
 	}
-	
+
 	public function on_autojoin_Pb()
 	{
 		$user = Dog::getUser();
 		$channel = Dog::getChannel();
 		$server = Dog::getServer();
-		
+
 		$argv = $this->argv();
 		$argc = count($argv);
-		
+
 		switch ($argc)
 		{
 			# .autojoin
@@ -67,10 +67,10 @@ final class DOGMOD_AutoJoin extends Dog_Module
 				} else {
 					return $this->showStatus($channel);
 				}
-		
+
 			# .autojoin 0|1|#channel
 			case 1:
-			
+
 				if (Dog_Var::isValid('b', $argv[0]))
 				{
 					if ($channel === false)
@@ -88,7 +88,7 @@ final class DOGMOD_AutoJoin extends Dog_Module
 				{
 					return $this->showStatus($channel);
 				}
-				
+
 			# .autojoin #channel 0|1
 			case 2:
 
@@ -96,19 +96,19 @@ final class DOGMOD_AutoJoin extends Dog_Module
 				{
 					return Dog::rply('err_channel');
 				}
-					
+
 				return $this->setEnabled($server, $channel, $user, Dog_Var::parseValue('b', $argv[1]));
 		}
-		
+
 		$this->showHelp('autojoin');
 	}
-	
+
 	private function showStatus(Dog_Channel $channel)
 	{
 		$key = $channel->isOptionEnabled(Dog_Channel::AUTO_JOIN) ? 'is_on' : 'is_off';
 		return $this->rply($key, array($channel->displayName()));
 	}
-	
+
 	private function setEnabled(Dog_Server $server, Dog_Channel $channel, Dog_User $user, $value)
 	{
 		if (!Dog::hasChanPermission($server, $channel, $user, 'a', true)
@@ -116,7 +116,7 @@ final class DOGMOD_AutoJoin extends Dog_Module
 		{
 			return $this->rply('no_perm');
 		}
-		
+
 		if ($channel->isOptionEnabled(Dog_Channel::AUTO_JOIN) === $value)
 		{
 			return $this->rply('no_change', array($channel->displayName()));

@@ -4,14 +4,14 @@ final class Forest_Bear extends SR_NPC
 	public function getNPCLevel() { return 17; }
 	public function getNPCPlayerName() { return 'Bear'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 50.00; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
 			'weapon' => 'Claws',
 		);
 	}
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -27,7 +27,7 @@ final class Forest_Bear extends SR_NPC
 			'base_hp' => rand(50, 60),
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		return array('Fur', 'RawMeat');

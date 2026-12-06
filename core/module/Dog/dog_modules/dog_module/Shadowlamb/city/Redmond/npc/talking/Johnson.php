@@ -2,16 +2,16 @@
 final class Redmond_Johnson extends SR_TalkingNPC
 {
 	const TEMP_WORD = 'Redmond_Johnson_sr';
-	
+
 	public function getName() { return 'Mr. Johnson'; }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		if (true === SR_Quest::getQuest($player, 'Chicago_OwlJohnsonRoundtrip')->onRoundtripShow($player, $this))
 		{
 			return true;
 		}
-		
+
 		$quests = array(
 			SR_Quest::getQuest($player, 'Redmond_Johnson_1'),
 			SR_Quest::getQuest($player, 'Redmond_Johnson_2'),
@@ -31,7 +31,7 @@ final class Redmond_Johnson extends SR_TalkingNPC
 		$has = $q === false ? false : $q->isInQuest($player);
 		$t = $player->hasTemp(self::TEMP_WORD);
 
-		
+
 		switch ($word)
 		{
 			case 'seattle':
@@ -43,7 +43,7 @@ final class Redmond_Johnson extends SR_TalkingNPC
 				$this->rply('blackmarket');
 // 				$this->reply('Listen, there is no blackmarket in Redmond. And I never heard of a blackmarket anyway.');
 				break;
-			
+
 			case 'yes':
 				if ($t === true)
 				{
@@ -58,7 +58,7 @@ final class Redmond_Johnson extends SR_TalkingNPC
 // 					$this->reply('Don`t try to get funny.');
 				}
 				break;
-				
+
 			case 'no':
 				if ($t === true)
 				{
@@ -72,7 +72,7 @@ final class Redmond_Johnson extends SR_TalkingNPC
 // 					$this->reply('Yes I am. No` get outta my smoke scumbag.');
 				}
 				break;
-				
+
 			case 'shadowrun':
 				if ($q === false)
 				{
@@ -119,7 +119,7 @@ final class Redmond_Johnson extends SR_TalkingNPC
 					$player->setTemp(self::TEMP_WORD, true);
 				}
 				break;
-				
+
 			default:
 			case 'hello':
 				if ($q === false)

@@ -29,7 +29,7 @@ final class GWF_PMInstall
 		self::installPMBotID($module).
 		self::fixDatabase($module);
 	}
-	
+
 	private static function installFolders(Module_PM $module)
 	{
 		$folders = new GWF_PMFolder(false);
@@ -46,34 +46,34 @@ final class GWF_PMInstall
 		}
 		return '';
 	}
-	
+
 	private static function installPMBotID(Module_PM $module)
 	{
 		if (false !== ($user = $module->cfgBotUser())) {
 			return '';
 		}
-		
+
 		if ($module->cfgOwnBot()) {
 			return self::installPMBot($module);
 		}
 		else {
 			self::installAdminAsPMBot($module);
 		}
-		
+
 	}
-	
+
 	private static function installAdminAsPMBot(Module_PM $module)
 	{
 		if (false === ($admin = GDO::table('GWF_UserGroup')->selectFirst('ug_userid', 'group_name="admin"', 'ug_userid ASC', array('group')))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		if (false === GWF_ModuleLoader::saveModuleVar($module, 'pm_bot_uid', $admin['ug_userid'])) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 		return '';
 	}
-	
+
 	private static function installPMBot(Module_PM $module)
 	{
 		$user = new GWF_User(array(
@@ -91,14 +91,14 @@ final class GWF_PMInstall
 		if (false === ($user->insert())) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		if (false === GWF_ModuleLoader::saveModuleVar($module, 'pm_bot_uid', $user->getID())) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		return '';
 	}
-	
+
 	private static function fixDatabase(Module_PM $module)
 	{
 		return '';

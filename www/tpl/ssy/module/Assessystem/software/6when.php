@@ -4,9 +4,9 @@
 <span class="ssy800v_R ssy_st_out3">
 	<span class="ssy_small_softbox">
 	<?php
-	
+
 	$index = Common::clamp(intval(Common::getGet('index')), 1, 5);
-	
+
 	for ($i = 1; $i <= 5; $i++)
 	{
 		$href = GWF_WEB_ROOT.$tLang->lang('menu_U221').'/'.$i;

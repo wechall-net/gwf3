@@ -2,28 +2,28 @@
 abstract class SR_Bazar extends SR_Location
 {
 	public function getAbstractClassName() { return __CLASS__; }
-	
+
 	const FEE = 4.5;
 	const POP_FEE = 50;
 	const WTB_FEE = 5.5;
-	
+
 	const SLOT_PRICE = 10;
 //	const MAX_SLOTS = 20;
 	const MIN_SLOTS = 2;
 	const MAX_SLOTS_BUY = 20;
 	const MAX_SLOTS_WTB = 10;
-	
+
 	const MAX_SLOT_PRICE = 6000;
-	
+
 	const MIN_PRICE = 50;
 	const MAX_PRICE = 1234567890;
-	
+
 	const TEMP_PAGE = 'BAZAR_PAGE';
 	const TEMP_SEARCH = 'BAZAR_SEARCH';
-	
+
 	const TEMP_BUY_CONFIRM = 'BAZAR_BUY';
 	const TEMP_BBUY_CONFIRM = 'BAZAR_BBUY';
-	
+
 	################
 	### Location ###
 	################
@@ -31,34 +31,34 @@ abstract class SR_Bazar extends SR_Location
 	{
 		return 50.0;
 	}
-	
+
 	public function getHelpText(SR_Player $player)
 	{
 		return $player->lang('hlp_bazar');
 // 		return "In the bazar you can sell your items. You can use #push, #pop, #view, #search, #buy, #bestbuy, #buyslot, #slogan and #price here.";
 	}
-	
+
 	public function getCommands(SR_Player $player)
 	{
 		return array('push', 'pop', 'view', 'search', 'buy', 'bestbuy', 'buyslot', 'slogan', 'price',/* 'wtb', 'nowtb', 'wts'*/);
 	}
-	
+
 	public function getBazarSlots(SR_Player $player)
 	{
 		return self::MIN_SLOTS + SR_PlayerVar::getVal($player, '__BAZAAR_SLOTS', 0);
 	}
-	
+
 	public function getWTBSlots(SR_Player $player)
 	{
 		return ceil($this->getBazarSlots($player)/2);
 	}
-	
+
 	public function getFoundText(SR_Player $player)
 	{
 		return $player->lang('stub_found_bazar');
 // 		return "You found the local bazar, a place where you can offer your items and purchase them.";
 	}
-	
+
 	public function getEnterText(SR_Player $player)
 	{
 		return $player->lang('stub_enter_bazar', array(
@@ -68,19 +68,19 @@ abstract class SR_Bazar extends SR_Location
 // 		$items = SR_BazarShop::getTotalItemCount();
 // 		return "You enter the bazar. You see {$shops} shops with a total of {$items} items.";
 	}
-	
+
 	public function getAreaSize()
 	{
 		return 600;
 	}
-	
+
 	############
 	### View ###
 	############
 	public function on_view(SR_Player $player, array $args)
 	{
 		$count = count($args);
-		
+
 		if ($count === 0)
 		{
 			return $this->onViewAllShops($player, 1);
@@ -102,7 +102,7 @@ abstract class SR_Bazar extends SR_Location
 			return Shadowhelp::getHelp($player, 'bazar_view');
 		}
 	}
-	
+
 	public function onViewAllShops(SR_Player $player, $page)
 	{
 		$ipp = 10;
@@ -139,7 +139,7 @@ abstract class SR_Bazar extends SR_Location
 		return $player->msg('5149', array($page, $nPages, substr($out, 2)));
 // 		return $player->message("Shops (Page {$page}/{$nPages}): {$out}.");
 	}
-	
+
 	public function onViewShop(SR_Player $player, $pname)
 	{
 		$i_table = GDO::table('SR_BazarItem');
@@ -150,14 +150,14 @@ abstract class SR_Bazar extends SR_Location
 // 			$player->message("{$pname} does not have a shop.");
 			return false;
 		}
-		
+
 		$epname = GDO::escape($pname);
 		if (false === ($result = $i_table->select('sr4ba_iname, sr4ba_price, sr4ba_iamt', "sr4ba_pname='$epname'", 'sr4ba_price DESC')))
 		{
 			$player->message('Database error!');
 			return false;
 		}
-		
+
 		$itemcount = 0;
 		$out = '';
 		$format = $player->lang('fmt_bazar_shop');
@@ -169,20 +169,20 @@ abstract class SR_Bazar extends SR_Location
 			$itemcount++;
 		}
 		$i_table->free($result);
-		
+
 		if ($out === '')
 		{
 			return $player->msg('1107', array($pname));
 // 			return $player->message(sprintf("%s's shop is empty.", $pname));
 		}
-		
+
 		$player->msg('5150', array($pname, $shop->getSlogan()));
 		$player->msg('5151', array($itemcount, substr($out, 2)));
 // 		$player->message($shop->getSlogan());
 // 		$player->message(sprintf("%d Items: %s.", $itemcount, substr($out, 2)));
 		return true;
 	}
-	
+
 	public function onViewShopItem(SR_Player $player, $pname, $iname)
 	{
 		if (false === ($shop = SR_BazarShop::getShop($pname)))
@@ -213,7 +213,7 @@ abstract class SR_Bazar extends SR_Location
 // 		$out = sprintf("%s sells one of %d items for \X02%s\X02: %s.", $pname, $bi->getVar('sr4ba_iamt'), Shadowfunc::displayNuyen($price), $item->getItemInfo($player));
 // 		return $player->message($out);
 	}
-	
+
 	############
 	### Push ###
 	############
@@ -224,13 +224,13 @@ abstract class SR_Bazar extends SR_Location
 			$player->message(Shadowhelp::getHelp($player, 'bazar_push'));
 			return false;
 		}
-		
+
 //		$nSlots = $this->getBazarSlots($player);
 
 		$pname = $player->getName();
-		
+
 		$iname = $args[0];
-		
+
 		$price = round(intval($args[1]));
 		if ($price < self::MIN_PRICE)
 		{
@@ -244,7 +244,7 @@ abstract class SR_Bazar extends SR_Location
 // 			$player->message("Your price exceeds the max price.");
 			return false;
 		}
-		
+
 		$amt = isset($args[2]) ? ((int)$args[2]) : 0;
 		if ($amt < 0)
 		{
@@ -254,18 +254,18 @@ abstract class SR_Bazar extends SR_Location
 		}
 		$amt = Common::clamp($amt, 1);
 
-		
+
 		if (false === ($item = $player->getInvItem($iname)))
 		{
 			$player->msg('1029');
 // 			$player->message("You don't have this item in your inventory.");
 			return false;
 		}
-		
+
 		$iname = $item->getItemName();
-		
+
 		$bitem = SR_BazarItem::getBazarItem($pname, $iname);
-		
+
 		if ($bitem === false)
 		{
 			if (!$this->hasFreeSlot($player))
@@ -359,7 +359,7 @@ abstract class SR_Bazar extends SR_Location
 			return true;
 // 			return $player->message(sprintf('You now offer %d %s for %s each in your bazar.', $amt, $iname, $dprice));
 		}
-		
+
 		# Add to bazar stack
 		else
 		{
@@ -430,7 +430,7 @@ abstract class SR_Bazar extends SR_Location
 // 			return $player->message(sprintf('You now offer %d %s in your bazar for %s each.', $bitem->getVar('sr4ba_iamt'), $iname, Shadowfunc::displayNuyen($price2)));
 		}
 	}
-	
+
 	public function hasFreeSlot(SR_Player $player)
 	{
 		$pname = $player->getName();
@@ -442,7 +442,7 @@ abstract class SR_Bazar extends SR_Location
 		$avail_slots = $this->getBazarSlots($player);
 		return $used_slots < $avail_slots; 
 	}
-	
+
 	###########
 	### Pop ###
 	###########
@@ -451,12 +451,12 @@ abstract class SR_Bazar extends SR_Location
 		$fee = self::POP_FEE * $amt;
 		return Shadowfunc::calcBuyPrice($fee, $player);
 	}
-	
+
 	public function onViewOwnShop(SR_Player $player)
 	{
 		return $this->onViewShop($player, $player->getName());
 	}
-	
+
 	public function on_pop(SR_Player $player, array $args)
 	{
 		$c = count($args);
@@ -574,7 +574,7 @@ abstract class SR_Bazar extends SR_Location
 		return $player->msg('5154', array(Shadowfunc::displayNuyen($fee), $amt, $iname));
 // 		return $player->message(sprintf('You pay the fee of %s and remove %d %s from your bazar and put it into your inventory.', Shadowfunc::displayNuyen($fee), $amt, $iname));
 	}
-	
+
 	###########
 	### Buy ###
 	###########
@@ -582,11 +582,11 @@ abstract class SR_Bazar extends SR_Location
 	{
 		return $price * round(self::FEE / 100 + 1.00, 2);
 	}
-	
+
 	public function on_buy(SR_Player $player, array $args)
 	{
 		$count = count($args);
-		
+
 		# Bad args?
 		if ( ($count === 0) || ($count > 4) )
 		{
@@ -602,37 +602,37 @@ abstract class SR_Bazar extends SR_Location
 // 			$player->message('You cannot buy items from your own shop.');
 			return false;
 		}
-		
+
 		# Show single shop?
 		if ($count === 1)
 		{
 			return $this->onViewShop($player, $pname);
 		}
-		
+
 		$iname = $args[1];
 		$amt = isset($args[2]) ? intval($args[2], 10) : 1;
-		
+
 		if (false === ($shop = SR_BazarShop::getShop($pname)))
 		{
 			$player->msg('1106', array($pname));
 // 			$player->message('This player does not have a shop.');
 			return false;
 		}
-		
+
 		if (false === ($bi = SR_BazarItem::getBazarItem($pname, $iname)))
 		{
 			$player->msg('1108');
 // 			$player->message('This shop does not offer this item.');
 			return false;
 		}
-		
+
 		if ($amt > $bi->getVar('sr4ba_iamt'))
 		{
 			$player->msg('1116', array($amt, $iname, $bi->getVar('sr4ba_iamt')));
 // 			$player->message(sprintf('You tried to purchase %d %s, but the shop only offers %d.', $amt, $iname, $bi->getVar('sr4ba_iamt')));
 			return false;
 		}
-		
+
 		$price = $this->calcBuyPrice($bi->getVar('sr4ba_price')) * $amt;
 		if ($price > $player->getNuyen())
 		{
@@ -640,15 +640,15 @@ abstract class SR_Bazar extends SR_Location
 // 			$player->message(sprintf('The price for %d %s is %s in this shop, but you only have %s.', $amt, $iname, Shadowfunc::displayNuyen($price), $player->displayNuyen()));
 			return false;
 		}
-		
-		
+
+
 		if (false === ($item = $bi->createItemClass()))
 		{
 			$player->message('The item seems invalid! Report this to gizmore!');
 			return false;
 		}
 		$iname = $item->getItemName();
-		
+
 		# Confirm!
 		$msg = sprintf('%s::%s::%s::%s', $pname, $iname, $amt, $price);
 		$old_msg = $player->getTemp(self::TEMP_BUY_CONFIRM, '');
@@ -659,7 +659,7 @@ abstract class SR_Bazar extends SR_Location
 // 			$player->message(sprintf('You attempt to purchase %d %s from %s for %s. Retype to confirm.', $amt, $iname, $pname, Shadowfunc::displayNuyen($price)));
 			return true;
 		}
-		
+
 		# Do it!
 		if ($item->isItemStackable())
 		{
@@ -667,7 +667,7 @@ abstract class SR_Bazar extends SR_Location
 			$player->giveItem($item2);
 			$player->getParty()->ntice('5156', array($player->getName(), $amt, $iname, $pname));
 		}
-		
+
 		else
 		{
 			for ($i = 0; $i < $amt; $i++)
@@ -686,31 +686,31 @@ abstract class SR_Bazar extends SR_Location
 			return false;
 		}
 
-		
+
 		if (false === $bi->onPurchased($amt))
 		{
 			$player->message('Database error 19!');
 			return false;
 		}
-		
+
 		if (false === $bi->onPayOwner($player, $amt))
 		{
 			$player->message('Shop owner could not be paid, because the player is probably deleted.(BUG?!)');
 //			return false;
 		}
-		
+
 		if (false === ($shop->fixItemCount()))
 		{
 			$player->message('Database Error 21!');
 		}
-		
+
 		SR_BazarHistory::insertPurchase($player->getName(), $pname, $iname, $bi->getVar('sr4ba_price'), $amt);
-		
+
 		$player->giveNuyen(-$price);
-		
+
 		return true;
 	}
-	
+
 	###############
 	### Buyslot ###
 	###############
@@ -740,7 +740,7 @@ abstract class SR_Bazar extends SR_Location
 			return false;
 		}
 	}
-	
+
 	private function onBuyslotInfo(SR_Player $player)
 	{
 		$pname = $player->getName();
@@ -757,7 +757,7 @@ abstract class SR_Bazar extends SR_Location
 		$player->msg('5157', array($used_slots, $avail_slots, Shadowfunc::displayNuyen($price), Shadowcmd::translate('buyslot')));
 // 		return $player->message(sprintf('You currently have %d of %d bazar slots in use. Another slot would cost you %s. Type #buyslot yesplease to confirm.', $used_slots, $avail_slots, Shadowfunc::displayNuyen($price)));
 	}
-	
+
 	private function calcBuySlotPrice(SR_Player $player)
 	{
 		$ps = SR_PlayerVar::getVal($player, '__BAZAAR_SLOTS', 0);
@@ -765,18 +765,18 @@ abstract class SR_Bazar extends SR_Location
 		{
 			return -1;
 		}
-		
+
 		$price = self::SLOT_PRICE;
 		for ($i = 0; $i < $ps; $i++)
 		{
 			$price += $price;
 		}
-		
+
 		$price = Common::clamp($price, 0, self::MAX_SLOT_PRICE);
-		
+
 		return $price;
 	}
-	
+
 	private function onBuySlot(SR_Player $player)
 	{
 		$price = $this->calcBuySlotPrice($player);
@@ -812,7 +812,7 @@ abstract class SR_Bazar extends SR_Location
 		$player->msg('5158', array(Shadowfunc::displayNuyen($price), $avail_slots+1));
 // 		return $player->message(sprintf('You pay the fee of %s and now have %s bazar slots.', Shadowfunc::displayNuyen($price), $avail_slots+1));
 	}
-	
+
 	##############
 	### Slogan ###
 	##############
@@ -820,7 +820,7 @@ abstract class SR_Bazar extends SR_Location
 	{
 		return count($args) === 0 ? $this->onShowSlogan($player) : $this->onSetSlogan($player, implode(' ', $args));
 	}
-	
+
 	private function onShowSlogan(SR_Player $player)
 	{
 		$pname = $player->getName();
@@ -834,7 +834,7 @@ abstract class SR_Bazar extends SR_Location
 		return $player->msg('5150', array($pname, $shop->getSlogan()));
 // 		return $player->message(sprintf('Your shop\'s slogan: %s.', $shop->getSlogan()));
 	}
-	
+
 	private function onSetSlogan(SR_Player $player, $new_slogan)
 	{
 		$pname = $player->getName();
@@ -864,12 +864,12 @@ abstract class SR_Bazar extends SR_Location
 			$player->message('Database error!');
 			return false;
 		}
-		
+
 		$player->msg('5159', array($new_slogan));
 // 		$player->message(sprintf('Your slogan has been set to: %s.', $new_slogan));
 		return true;
 	}
-	
+
 	#############
 	### Price ###
 	#############
@@ -923,7 +923,7 @@ abstract class SR_Bazar extends SR_Location
 		return $player->msg('5153', array($amt, $iname, $dprice));
 // 		return $player->message(sprintf('You now offer %d %s for %s each.', $bitem->getVar('sr4ba_iamt'), $iname, Shadowfunc::displayNuyen($price2)));
 	}
-	
+
 	##############
 	### Search ###
 	##############
@@ -1023,7 +1023,7 @@ abstract class SR_Bazar extends SR_Location
 			$player->message(Shadowhelp::getHelp($player, 'bazar_bestbuy'));
 			return false;
 		}
-		
+
 		# Wanted Price
 		$total = $args[1];
 		if ($total < self::MIN_PRICE)
@@ -1038,7 +1038,7 @@ abstract class SR_Bazar extends SR_Location
 // 			$player->message(sprintf('You want to purchase items worth %s, but you only have %s.', Shadowfunc::displayNuyen($total), $player->displayNuyen()));
 			return false;
 		}
-		
+
 		# Wanted Amount
 		$amt = isset($args[2]) ? ((int)$args[2]) : 1;
 		if ( ($amt < 1) || ($amt > 1234567123) )
@@ -1047,7 +1047,7 @@ abstract class SR_Bazar extends SR_Location
 // 			$player->message(sprintf('Please buy a positive amount of items.'));
 			return false;
 		}
-		
+
 		# Search
 		$table = GDO::table('SR_BazarItem');
 		$iname = $args[0];
@@ -1058,16 +1058,16 @@ abstract class SR_Bazar extends SR_Location
 //			$player->message(Shadowhelp::getHelp($player, 'bazar_bestbuy'));
 //			return false;
 //		}
-		
+
 		if (false === ($result = $table->select('sr4ba_iname,sr4ba_price,sr4ba_iamt', $conditions, 'sr4ba_price ASC')))
 		{
 			$player->message('Database Error');
 			return false;
 		}
-		
+
 		$have_price = 0;
 		$have_amt = 0;
-		
+
 		while (false !== ($row = $table->fetch($result, GDO::ARRAY_N)))
 		{
 			list($_name, $_price, $_amt) = $row;
@@ -1087,7 +1087,7 @@ abstract class SR_Bazar extends SR_Location
 				break;
 			}
 		}
-		
+
 		$table->free($result);
 
 		# Check Result
@@ -1098,7 +1098,7 @@ abstract class SR_Bazar extends SR_Location
 			$player->unsetTemp(self::TEMP_BBUY_CONFIRM);
 			return false;
 		}
-		
+
 		if ($have_price > $total)
 		{
 			$player->msg('5162', array(Shadowfunc::displayNuyen($total), $amt, $iname, Shadowfunc::displayNuyen($have_price)));
@@ -1106,7 +1106,7 @@ abstract class SR_Bazar extends SR_Location
 			$player->unsetTemp(self::TEMP_BBUY_CONFIRM);
 			return false;
 		}
-		
+
 		$msg = implode(' ', $args);
 		$old_msg = $player->getTemp(self::TEMP_BBUY_CONFIRM, '');
 		if ($old_msg === $msg)
@@ -1122,7 +1122,7 @@ abstract class SR_Bazar extends SR_Location
 			return true;
 		}
 	}
-	
+
 	private function onBestBuy2(SR_Player $player, $iname, $amt, $total)
 	{
 		if (false === ($item = SR_Item::createByName($iname, 1, false)))
@@ -1130,7 +1130,7 @@ abstract class SR_Bazar extends SR_Location
 			$player->message('The item seems invalid. Report to gizmore!');
 			return false;
 		}
-		
+
 		$table = GDO::table('SR_BazarItem');
 		$einame = GDO::escape($iname);
 		$conditions = "sr4ba_iname='$einame'";
@@ -1139,55 +1139,55 @@ abstract class SR_Bazar extends SR_Location
 			$player->message('Datbase error 2!');
 			return false;
 		}
-		
+
 		$buyer = $player->getName();
 		$have_amt = 0;
 		$have_price = 0;
-		
+
 		while (false !== ($bitem = $table->fetch($result, GDO::ARRAY_O)))
 		{
 			$bitem instanceof SR_BazarItem;
-			
+
 			$_amt = $bitem->getVar('sr4ba_iamt');
 			$need = $amt - $have_amt;
 			if ($_amt > $need)
 			{
 				$_amt = $need;
 			}
-			
+
 			$have_amt += $_amt;
-			
+
 			if (false === $bitem->onPurchased($_amt))
 			{
 				$player->message('Database error 3!');
 				return false;
 			}
-			
+
 			if (false === $bitem->onPayOwner($player, $_amt))
 			{
 				$player->message('Database error 5!');
 				return false;
 			}
-			
-			
+
+
 			$_price = $bitem->getVar('sr4ba_price');
 			$_price = $this->calcBuyPrice($_price) * $_amt;
 			$have_price += $_price;
-			
+
 			$seller = $bitem->getVar('sr4ba_pname');
 			if (false === SR_BazarHistory::insertPurchase($buyer, $seller, $iname, $bitem->getVar('sr4ba_price'), $_amt))
 			{
 				$player->message('Database error 4!');
 				return false;
 			}
-			
+
 			if ($have_amt >= $amt)
 			{
 				break;
 			}
 		}
 		$table->free($result);
-		
+
 		# Stackable
 		if ($item->isItemStackable())
 		{
@@ -1228,16 +1228,16 @@ abstract class SR_Bazar extends SR_Location
 			$player->getParty()->ntice('5156', array($player->getName(), $amt, $iname, '!Shadowlamb!'));
 // 			$player->getParty()->notice(sprintf('%s purchased %d %s from the bazar.', $player->getName(), $amt, $iname));
 		}
-		
+
 		SR_BazarShop::fixAllItemCounts();
-		
+
 		$player->giveNuyen(-$have_price);
 		$player->msg('5164', array($amt, $iname, Shadowfunc::displayNuyen($have_price)));
 // 		$player->message(sprintf('You purchased %d %s for a total price of %s.', $amt, $iname, Shadowfunc::displayNuyen($have_price)));
-		
+
 		return true;
 	}
-	
+
 	###########
 	### WTB ###
 	###########
@@ -1261,7 +1261,7 @@ abstract class SR_Bazar extends SR_Location
 				return Dog::reply(Shadowhelp::getHelp($player, 'wtb'));
 		}
 	}
-	
+
 	private function showYourWTB(SR_Player $player)
 	{
 		$items = SR_BazarWTB::getItemsForPlayer($player);
@@ -1276,7 +1276,7 @@ abstract class SR_Bazar extends SR_Location
 		$out = $itemcount === 0 ? $player->lang('none') : substr($out, 2);
 		Dog::reply($player->lang('5311', array($out)));
 	}
-	
+
 	private function onAddWTB(SR_Player $player, array $args)
 	{
 		$have = $this->getWTBSlots($player);
@@ -1285,7 +1285,7 @@ abstract class SR_Bazar extends SR_Location
 		{
 			return Dog::reply($player->lang('1191'));
 		}
-		
+
 		$price = round($args[1]);
 		if ($price < self::MIN_PRICE)
 		{
@@ -1295,28 +1295,28 @@ abstract class SR_Bazar extends SR_Location
 		{
 			return Dog::reply($player->lang('1110'));
 		}
-		
+
 		$amt = $args[2];
 		if ( (!Common::isNumeric($amt)) || ($amt < 1) )
 		{
 			return Dog::reply($player->lang('1038'));
 		}
-		
+
 		if (false === ($item = SR_Item::createByName($args[0], $amt, false)))
 		{
 			return Dog::reply($player->lang('1192'));
 		}
-		
+
 		if ($item->isItemStatted())
 		{
 			return Dog::reply($player->lang('1193'));
 		}
-		
+
 		if (false === SR_BazarWTB::insertEntry($player, $item, $price))
 		{
 			return Dog::reply('Database Error 1b');
 		}
-		
+
 	}
 
 	/**
@@ -1327,9 +1327,9 @@ abstract class SR_Bazar extends SR_Location
 	 */
 	public function on_nowtb(SR_Player $player, array $args)
 	{
-		
+
 	}
-	
+
 	/**
 	 * wts id: show lists
 	 * wts id: show page
@@ -1339,8 +1339,8 @@ abstract class SR_Bazar extends SR_Location
 	 */
 	public function on_wts(SR_Player $player, array $args)
 	{
-	
+
 	}
-	
+
 }
 ?>

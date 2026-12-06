@@ -13,17 +13,17 @@ final class WeChall_ChallVotes extends GWF_Method
 		if (false === ($mod_votes = GWF_Module::loadModuleDB('Votes', true))) {
 			return GWF_HTML::err('ERR_MODULE_MISSING', array('Votes'));
 		}
-		
+
 		if (false === ($chall = WC_Challenge::getByID(Common::getGet('cid', 0)))) {
 			return $this->module->error('err_chall');
 		}
-		
+
 		require_once GWF_CORE_PATH.'module/WeChall/WC_ChallSolved.php';
-		
+
 		if (false !== (Common::getPost('vote'))) {
 			return $this->onVote($chall).$this->templateVotes($chall);
 		}
-		
+
 		return $this->templateVotes($chall);
 	}
 
@@ -31,13 +31,13 @@ final class WeChall_ChallVotes extends GWF_Method
 	{
 		$user = GWF_User::getStaticOrGuest();
 		$userid = $user->getID();
-		
+
 		$has_solved = WC_ChallSolved::hasSolved($userid, $chall->getID());
 
 		Module_WeChall::includeForums();
-		
+
 		$form_vote = $this->getFormVote($chall, $has_solved, $userid);
-		
+
 		$tVars = array(
 			'chall' => $chall,
 			'has_solved' => $has_solved,
@@ -45,7 +45,7 @@ final class WeChall_ChallVotes extends GWF_Method
 		);
 		return $this->module->templatePHP('chall_votes.php', $tVars);
 	}
-	
+
 	private function getFormVote(WC_Challenge $chall, $has_solved, $userid)
 	{
 		$fun = $edu = $dif = 0;
@@ -61,7 +61,7 @@ final class WeChall_ChallVotes extends GWF_Method
 				$fun = $vsr->getScore();
 			}
 		}
-		
+
 		$data = array(
 			'dif' => array(GWF_Form::INT, $dif, $this->module->lang('th_dif'), '', 2),
 			'edu' => array(GWF_Form::INT, $edu, $this->module->lang('th_edu'), '', 2),
@@ -70,7 +70,7 @@ final class WeChall_ChallVotes extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function validate_dif(Module_WeChall $m, $arg) { return GWF_Validator::validateInt($m, 'dif', $arg, 0, 10, true); }
 	public function validate_edu(Module_WeChall $m, $arg) { return GWF_Validator::validateInt($m, 'edu', $arg, 0, 10, true); }
 	public function validate_fun(Module_WeChall $m, $arg) { return GWF_Validator::validateInt($m, 'fun', $arg, 0, 10, true); }
@@ -83,13 +83,13 @@ final class WeChall_ChallVotes extends GWF_Method
 		if (!WC_ChallSolved::hasSolved($userid, $chall->getID())) {
 			return $this->module->error('err_chall_vote');
 		}
-		
+
 		$form = $this->getFormVote($chall, false, $userid);
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error;
 		}
-		
-		
+
+
 		if (false !== ($vs = $chall->getVotesDif())) {
 			$vs->onUserVoteSafe($_POST['dif'], $userid);
 		}
@@ -99,18 +99,18 @@ final class WeChall_ChallVotes extends GWF_Method
 		if (false !== ($vs = $chall->getVotesFun())) {
 			$vs->onUserVoteSafe($_POST['fun'], $userid);
 		}
-		
+
 		if (false === WC_ChallSolved::setVoted($userid, $chall->getID(), true)) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		if (false === $chall->onRecalcVotes()) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_chall_voted');
 	}
-	
+
 }
 
 ?>

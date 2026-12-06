@@ -21,14 +21,14 @@ final class Chat_History extends GWF_Method
 				),
 		);
 	}
-		
+
 	public function execute()
 	{
 		$this->sanitize();
-		
+
 		return $this->templateHistory();
 	}
-	
+
 	private $channel = '';
 	private $page = 1;
 	private $nPages = 1;
@@ -37,18 +37,18 @@ final class Chat_History extends GWF_Method
 	private function sanitize()
 	{
 		$this->ipp = $this->module->getHistmsgPerPage();
-		
+
 		$channel = Common::getGet('channel', '');
 		if (Common::startsWith($channel, 'G-')) {
 			$channel = 'G#'.substr($channel, 2);
 		}
-		
+
 		$this->channel = $this->module->getWhitelistedChannel($channel);
 		$this->nItems = $this->module->countHistoryMessages($this->channel);
 		$this->nPages = GWF_PageMenu::getPagecount($this->ipp, $this->nItems);
 		$this->page = Common::clamp((int)Common::getGet('page', $this->nPages), 1, $this->nPages);
 	}
-	
+
 	private function templateHistory()
 	{
 		$pagemenuHREF = $this->channel === '' ? 'chat/history/page-%PAGE%' : 'chat/history/for/'.$this->channel.'/page-%PAGE%';

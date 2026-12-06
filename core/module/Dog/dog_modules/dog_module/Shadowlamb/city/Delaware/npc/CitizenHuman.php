@@ -29,24 +29,24 @@ final class Delaware_CitizenHuman extends SR_HireNPC
 			'base_hp' => rand(10, 18),
 		);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$key = 'Seattle_Citizen_Hire_'.$player->getID();
 		$key2 = 'Seattle_Citizen_Invite_'.$player->getID();
-		
+
 		$b = chr(2);
 		switch ($word)
 		{
 			case 'shadowrun':
 			case 'no':
 				return $this->reply("Yo chummer, you're on a run?");
-				
+
 			case 'hire':
-				
+
 				$ch = $player->get('charisma');
 				$re = $player->get('reputation');
-				
+
 				if ($player->getParty()->hasHireling()) {
 					$this->reply('You already have a hireling. So I say no anway.');
 				}
@@ -66,13 +66,13 @@ final class Delaware_CitizenHuman extends SR_HireNPC
 					$this->reply("Ok, let's go!");
 				}
 				break;
-				
+
 			case 'invite':
 				$quest = SR_Quest::getQuest($player, 'Seattle_Barkeeper');
 				$quest instanceof Quest_Seattle_Barkeeper;
 				$quest->onTryInvite($this, $player);
 				break;
-				
+
 			default:
 			case 'hello':
 				$this->reply("Hello chummer. Are you on a {$b}Shadowrun{$b}?");

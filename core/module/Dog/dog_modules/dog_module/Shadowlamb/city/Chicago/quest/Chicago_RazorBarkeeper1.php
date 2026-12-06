@@ -6,7 +6,7 @@ final class Quest_Chicago_RazorBarkeeper1 extends SR_Quest
 	public function getQuestDescription() { return sprintf('Kill %d/%d bums and report your heroic feat to The Razor Barkeeper, Chicago.', $this->getAmount(), $this->getNeededAmount()); }
 	public function getRewardXP() { return 2; }
 	public function getRewardNuyen() { return 5000; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if ($this->getAmount() >= $this->getNeededAmount())
@@ -20,12 +20,12 @@ final class Quest_Chicago_RazorBarkeeper1 extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();
 		$dp = $this->displayRewardNuyen();
-	
+
 		switch ($word)
 		{
 			case 'shadowrun':

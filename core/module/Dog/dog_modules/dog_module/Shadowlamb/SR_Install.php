@@ -5,9 +5,9 @@ final class SR_Install
 	public static function onInstall($dropTable=false)
 	{
 		Dog_Log::debug(__METHOD__);
-		
+
 		$dir = Shadowrun4::getShadowDir();
-		
+
 		foreach (self::$TABLES as $classname)
 		{
 			require_once $dir.'core/'.$classname.'.php';
@@ -20,15 +20,15 @@ final class SR_Install
 				}
 			}
 		}
-		
+
 		return true;
 	}
-	
+
 	##############################
 	### Language file creation ###
 	##############################
 	private static function getEmptyLangFile() { return '<?php'.PHP_EOL.'$lang = array('.PHP_EOL.');'.PHP_EOL.'?>'.PHP_EOL; }
-	
+
 	public static function onCreateLangFiles()
 	{
 		$player = Shadowrun4::getDummyPlayer();
@@ -54,8 +54,8 @@ final class SR_Install
 // 			(true === self::createItemLangFile()) &&
 // 			(true === self::createHelpLangFile());
 	}
-	
-	
+
+
 // 	private static function createNPCLangFiles()
 // 	{
 // 		foreach (Shadowrun4::getCities() as $city)
@@ -66,7 +66,7 @@ final class SR_Install
 // 			{
 // 				continue;
 // 			}
-			
+
 // 			# NPC langdir for city
 // 			$dir = sprintf('%scity/%s/lang/npc', Shadowrun4::getShadowDir(), $city->getName());
 // 			if (false === GWF_File::createDir($dir))
@@ -74,7 +74,7 @@ final class SR_Install
 // 				echo GWF_HTML::err('ERR_WRITE_FILE', array($dir));
 // 				return false;
 // 			}
-			
+
 // 			foreach ($npcs as $npc)
 // 			{
 // 				if ($npc instanceof SR_TalkingNPC)
@@ -88,7 +88,7 @@ final class SR_Install
 // 		}
 // 		return true;
 // 	}
-	
+
 // 	private static function createNPCLangFile(SR_City $city, SR_NPC $npc)
 // 	{
 // 		$cl = $npc->getNPCClassName();
@@ -98,9 +98,9 @@ final class SR_Install
 // 			echo GWF_HTML::err('ERR_WRITE_FILE', array($dir));
 // 			return false;
 // 		}
-			
+
 // 		$en = "{$dir}/{$cl}_en.php";
-			
+
 // 		if (true === Common::isFile($en))
 // 		{
 // 			$content = file_get_contents($en);
@@ -109,17 +109,17 @@ final class SR_Install
 // 		{
 // 			return GWF_File::writeFile($en, self::getEmptyLangFile());
 // 		}
-		
+
 // 		if ($content === self::getEmptyLangFile())
 // 		{
 // 			return true;
 // 		}
-		
+
 // 		# Copy english to translations.
 // 		foreach (Lamb::instance()->getISOCodes() as $iso)
 // 		{
 // 			$p = "{$dir}/{$cl}_{$iso}.php";
-			
+
 // 			if (false === Common::isFile($p))
 // 			{
 // 				if (false === GWF_File::writeFile($p, $content))
@@ -135,7 +135,7 @@ final class SR_Install
 // 	{
 // 		$isos = Lamb::instance()->getISOCodes();
 // 		$empty = self::getEmptyLangFile();
-		
+
 // 		foreach (SR_Quest::getQuests() as $quest)
 // 		{
 // 			$quest instanceof SR_Quest;
@@ -146,9 +146,9 @@ final class SR_Install
 // 				echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 // 				return false;
 // 			}
-			
+
 // 			$e = "{$dir}/{$cl}_en.php";
-			
+
 // 			if (Common::isFile($e))
 // 			{
 // 				# Have an english?
@@ -164,18 +164,18 @@ final class SR_Install
 // 				}
 // 				continue;
 // 			}
-			
+
 // 			# English still empty?
 // 			if ($content === $empty)
 // 			{
 // 				continue;
 // 			}
-			
+
 // // 			# Copy english content if file does not exist yet.
 // // 			foreach ($isos as $iso)
 // // 			{
 // // 				$p = "{$path}/{$cl}_{$iso}.php";
-			
+
 // // 				if (false === Common::isFile($p))
 // // 				{
 // // 					if (false === GWF_File::writeFile($p, $content))
@@ -186,10 +186,10 @@ final class SR_Install
 // // 				}
 // // 			}
 // 		}
-		
+
 // 		return true;
 // 	}
-	
+
 // 	private static function createLocationLangFiles()
 // 	{
 // 		foreach (Shadowrun4::getCities() as $city)
@@ -197,12 +197,12 @@ final class SR_Install
 // 			$city instanceof SR_City;
 // 			foreach ($city->getLocations() as $location)
 // 			{
-				
+
 // 			}
 // 		}
 // 		$isos = Lamb::instance()->getISOCodes();
 // 		$empty = self::getEmptyLangFile();
-		
+
 // 		foreach (SR_Quest::getQuests() as $quest)
 // 		{
 // 			$quest instanceof SR_Quest;
@@ -213,9 +213,9 @@ final class SR_Install
 // 				echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 // 				return false;
 // 			}
-			
+
 // 			$e = "{$path}/{$cl}_en.php";
-			
+
 // 			if (Common::isFile($e))
 // 			{
 // 				# Have an english?
@@ -231,18 +231,18 @@ final class SR_Install
 // 				}
 // 				continue;
 // 			}
-			
+
 // 			# English still empty?
 // 			if ($content === $empty)
 // 			{
 // 				continue;
 // 			}
-			
+
 // // 			# Copy english content if file does not exist yet.
 // // 			foreach ($isos as $iso)
 // // 			{
 // // 				$p = "{$path}/{$cl}_{$iso}.php";
-			
+
 // // 				if (false === Common::isFile($p))
 // // 				{
 // // 					if (false === GWF_File::writeFile($p, $content))
@@ -253,40 +253,40 @@ final class SR_Install
 // // 				}
 // // 			}
 // 		}
-		
+
 // 		return true;
 // 	}
-	
+
 	private static function createItemLangFile()
 	{
 // 		printf("%s\n", __METHOD__);
-		
+
 		$langfile = Shadowlang::getItemfile();
-		
+
 		$items = SR_Item::getAllItems();
 		usort($items, array('SR_Item', 'sort_type_asc'));
-		
+
 		$old_type = '';
-		
+
 // 		printf("%s: sorted items...\n", __METHOD__);
-		
+
 		foreach (Dog_Lang::getISOCodes() as $iso)
 		{
 			$path = sprintf('%slang/item/shadowitems_%s.php', Shadowrun4::getShadowDir(), $iso);
-			
+
 			if (false === Common::isFile($path))
 			{
 				continue;
 			}
-			
+
 			$out = '<?php'.PHP_EOL;
 			$out .= '$lang = array('.PHP_EOL;
-		
+
 			foreach ($items as $item)
 			{
 				$item instanceof SR_Item;
-				
-				
+
+
 				$type = $item->getItemType();
 				if ($old_type !== $type)
 				{
@@ -295,7 +295,7 @@ final class SR_Install
 					$out .= PHP_EOL;
 					$out .= '# '.$type.PHP_EOL;
 				}
-				
+
 				$key = $item->getName();
 				if ($key === ($trans = $langfile->langISO($iso, $key)))
 				{
@@ -308,8 +308,8 @@ final class SR_Install
 					$out .= sprintf("'%s' => '%s',", $key, str_replace("'", '\\\'', $trans));
 				}
 				$out .= PHP_EOL;
-				
-				
+
+
 				$key .= '__desc__';
 				if ($key === ($trans = $langfile->langISO($iso, $key)))
 				{
@@ -320,23 +320,23 @@ final class SR_Install
 					$out .= sprintf("'%s' => '%s',", $key, str_replace("'", '\\\'', $trans));
 				}
 				$out .= PHP_EOL;
-				
+
 			}
 			$out .= ');'.PHP_EOL;
 			$out .= '?>'.PHP_EOL;
-			
+
 			GWF_File::writeFile($path, $out);
 		}
-		
+
 		return true;
 	}
-	
+
 	private static function createHelpLangFile()
 	{
 		# Get current english from src.
 		$help = Shadowhelp::getAllHelp();
 		$help = self::prepareHelpArrayForLangFiles($help);
-	
+
 		# Update existing.
 		foreach (Dog_Lang::getISOCodes() as $iso)
 		{
@@ -345,13 +345,13 @@ final class SR_Install
 			{
 				$lang = GWF_Language::getEnglish();
 			}
-				
+
 			if (false === self::createHelpLangFileB($lang, $path, $help, false))
 			{
 				return false;
 			}
 		}
-		
+
 		# Build english from source.
 		$path = Shadowrun4::getShadowDir()-'lang/item/shadowitems_en.php';
 		return self::createHelpLangFileB(GWF_Language::getEnglish(), $path, $help, true);
@@ -376,22 +376,22 @@ final class SR_Install
 		# TODO: Rewrite shadowhelp lang files.
 		return true;
 	}
-	
+
 	private static function createItemTypeFile()
 	{
 		$out = '<?php'."\n\$lang = array(\n";
-		
+
 		$player = Shadowrun4::getDummyPlayer();
-		
+
 		$data = array();
 		foreach (SR_Item::getAllItems() as $item)
 		{
 			$item instanceof SR_Item;
 			$data[(int)$item->getItemUUID()] = $player->lang($item->displayType());
 		}
-		
+
 		ksort($data);
-		
+
 		foreach ($data as $uuid => $type)
 		{
 			$out .= sprintf("'%d'=>'%s',\n", $uuid, $type);
@@ -402,12 +402,12 @@ final class SR_Install
 		file_put_contents($outfile, $out);
 		return true;
 	}
-	
+
 	private static function createStatUUIDFile()
 	{
 		return true;
 	}
-	
+
 	private static function createItemDataFile()
 	{
 		$out = '<?php'."\n\$lang = array(\n";
@@ -418,9 +418,9 @@ final class SR_Install
 			$item instanceof SR_Item;
 			$data[(int)$item->getItemUUID()] = $player->lang($item->displayPacked($player));
 		}
-		
+
 		ksort($data);
-		
+
 		foreach ($data as $uuid => $type)
 		{
 			$out .= sprintf("'%d'=>'%s',\n", $uuid, $type);

@@ -2,7 +2,7 @@
 final class Shadowcmd_running_mode extends Shadowcmd
 {
 	const WORD = 'I_AM_RUNNER';
-	
+
 	public static function execute(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
@@ -12,7 +12,7 @@ final class Shadowcmd_running_mode extends Shadowcmd
 // 			$player->message('Your party is moving. Try this command when idle.');
 			return false;
 		}
-		
+
 		if ($player->isRunner())
 		{
 			$player->msg('5075');

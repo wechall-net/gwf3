@@ -11,13 +11,13 @@ final class Konzert_Impressum extends GWF_Method
 		$this->module->setNextHREF(GWF_WEB_ROOT.'sponsoren.html');
 		return $this->templateImpressum();
 	}
-	
+
 	private function templateImpressum()
 	{
 		$l = new GWF_LangTrans($this->module->getModuleFilePath('lang/impressum'));
-		
+
 		GWF_Website::setPageTitle($l->lang('page_title'));
-		
+
 		$tVars = array(
 			'l' => $l,
 		);

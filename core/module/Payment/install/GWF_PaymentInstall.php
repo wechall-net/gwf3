@@ -17,14 +17,14 @@ final class GWF_PaymentInstall
 			)).
 			self::installCurrencies($module, $dropTable);
 	}
-	
+
 	public static function installCurrencies(Module_Payment $module, $dropTable)
 	{
 		$path = GWF_CORE_PATH.'/module/Payment/install/_currencies.txt';
 		if (false === ($fh = @fopen($path, 'r'))) {
 			return GWF_HTML::err('ERR_FILE_NOT_FOUND', array( $path));
 		}
-		
+
 		$n = 0;
 		$errors = array();
 		while (false !== ($line = fgets($fh)))
@@ -41,7 +41,7 @@ final class GWF_PaymentInstall
 				$errors[] = sprintf('Error in currency file %s line %d.', $path, $n);
 				continue;
 			}
-			
+
 			list($countryname, $currency, $char, $iso, $fracname, $multi) = $cols;
 			if (false === ($c = GWF_Country::getByName(($countryname)))) {
 				$errors[] = sprintf('Unknown Country %s in currency file %s line %d.', $countryname, $path, $n);
@@ -76,7 +76,7 @@ final class GWF_PaymentInstall
 			}
 		}
 		fclose($fh);
-		
+
 		return GWF_HTML::error('Install Currencies', $errors);
 	}
 }

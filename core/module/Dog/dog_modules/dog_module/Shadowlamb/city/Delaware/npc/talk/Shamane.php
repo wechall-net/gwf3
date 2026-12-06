@@ -6,7 +6,7 @@ final class Delaware_Shamane extends SR_TalkingNPC
 {
 	public function getName() { return $this->langNPC('name'); }
 // 	public function getName() { return 'The magician'; }
-	   
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 // 		$b = chr(2); # bold

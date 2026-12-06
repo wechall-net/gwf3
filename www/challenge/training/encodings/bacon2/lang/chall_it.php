@@ -18,7 +18,7 @@ $lang = array(
 		'Per decodificare il messaggio si applica il metodo inverso. Ogni lettera con il primo font nel falso messagigo è rimpiazzata con una A ed ogni lettera con il secondo font è rimpiazzata con una B. Dopodichè si utilizza l\'alfabeto baconiano per recuperare il messaggio originale.'.PHP_EOL.
 		'Qualsiasi metodo di scrittura del messaggio che permette due distinte rappresentazioni per ogni carattere può essere usato per il cifrario di Bacon. Francis Bacon ha preparato lui stesso un alfabeto Bilaterale[2] per lettere maiuscole e minuscole scritte a mano aventi due forme alternative, una da usare per le A, l\'altra per le B. Questo è stato pubblicato come una tavola illustrata nel suo De Augmentis Scientiarum (L\'avanzamento del sapere).'.PHP_EOL.
 		'Siccome qualsiasi messaggio della lunghezza giusta può essere utilizzato per nascondervi il messaggio, quest\'ultimo è realmente nascosto in piena vista. Il falso messaggio può riguardare qualsiasi cosa e quindi può ingannare una persona che stesse cercando il vero messaggio.',
-		
+
 	'hidden' => 'Puoi leggere il messaggio nascosto quindi ti devo dire la soluzione composta da dodice lettere casuali %1$s',
 );
 ?>

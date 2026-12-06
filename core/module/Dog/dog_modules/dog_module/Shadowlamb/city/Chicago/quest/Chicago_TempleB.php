@@ -12,13 +12,13 @@ final class Quest_Chicago_TempleB extends SR_Quest
 		$have_before = $this->getAmount();
 		$need = $this->getNeededAmount();
 		$have = $this->giveQuesties($player, $npc, 'Hematite', $have_before, $need);
-	
+
 		if ($have > $have_before)
 		{
 			$npc->reply('Thank you very much.');
 			$this->saveAmount($have);
 		}
-	
+
 		if ($have >= $need)
 		{
 			$npc->reply('Excellent. When you have brought all stones to their temples, i will help you with your magic knowledge.');
@@ -29,13 +29,13 @@ final class Quest_Chicago_TempleB extends SR_Quest
 			return $npc->reply(sprintf('We could still need %d Hematite(s).', $need-$have));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();
 		$ny = $this->getRewardNuyen();
 		$dny = Shadowfunc::displayNuyen($ny);
-	
+
 		switch ($word)
 		{
 			case 'shadowrun':
@@ -53,6 +53,6 @@ final class Quest_Chicago_TempleB extends SR_Quest
 		}
 		return true;
 	}
-	
+
 }
 ?>

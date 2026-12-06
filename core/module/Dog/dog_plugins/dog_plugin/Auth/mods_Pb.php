@@ -41,7 +41,7 @@ elseif ($argc === 2)
 {
 	$sign = $argv[1][0];
 	$privs = Dog_IRCPriv::filterPrivsToEdit($argv[1]);
-	
+
 	# Alter Privs
 	if (false === ($user = Dog::getOrLoadUserByArg($argv[0])))
 	{

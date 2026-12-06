@@ -21,7 +21,7 @@ if (false !== ($answer = Common::getPostString('answer', false)))
 		$wlen = 128/4;
 		$nlen = $wlen - $slen;
 		$solution = str_repeat('0', $nlen).$solution;
-		
+
 		$answer = strtoupper($answer);
 		$solution = strtoupper($solution);
 		if ( ($answer === $solution) || (substr($answer, 2) === $solution) )

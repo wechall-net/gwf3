@@ -5,7 +5,7 @@ final class SR_AIView implements ArrayAccess
 	private $object; # Can be anything
 	private $type; # Hold the classname / type of object.
 	private $childs; # All the vars!
-	
+
 	public function __construct(SR_Player $player, $object)
 	{
 		$this->player = $player;
@@ -13,7 +13,7 @@ final class SR_AIView implements ArrayAccess
 		$this->type = get_class($object);
 //		$this->createView($object);
 	}
-	
+
 //	private function createView($object)
 //	{
 //		if (is_array($object))
@@ -26,7 +26,7 @@ final class SR_AIView implements ArrayAccess
 //				$this->vars = array();
 //		}
 //	}
-	
+
 	public function offsetExists(mixed $offset): bool
 	{
 		if (isset($this->childs[$offset]))
@@ -39,21 +39,21 @@ final class SR_AIView implements ArrayAccess
 		{
 			return false;
 		}
-		
+
 		return true;
 	}
-	
+
 	public function offsetGet(mixed $offset): mixed
 	{
-		
+
 		return $this->vars[$offset];
 	}
-	
+
 	public function offsetSet(mixed $offset, mixed $value): void
 	{
 		$this->vars[$offset] = $value;
 	}
-	
+
 	public function offsetUnset(mixed $offset): void
 	{
 		unset($this->vars[$offset]);

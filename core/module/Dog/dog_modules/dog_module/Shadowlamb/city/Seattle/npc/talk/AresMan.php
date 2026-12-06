@@ -4,9 +4,9 @@ final class Seattle_AresMan extends SR_TalkingNPC
 // 	public function getName() { return 'The salesman'; }
 	public function getName() { return $this->langNPC('name'); }
 	public function getNPCModifiers() { return array('race' => 'human'); }
-	
+
 	private $price = 500;
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2);
@@ -16,7 +16,7 @@ final class Seattle_AresMan extends SR_TalkingNPC
 			case 'gizmore':
 				return $this->rply('gizmore');
 				#$msg = 'We have multiple gizmo and gadgets.'; break;
-			
+
 			case "blackmarket":
 				if ($player->hasTemp($bm))
 				{
@@ -40,7 +40,7 @@ final class Seattle_AresMan extends SR_TalkingNPC
 // 					$msg = "Yes, have a good day sir.";
 				}
 				break;
-				
+
 			case 'no':
 				if ($player->hasTemp($bm)) {
 					$player->unsetTemp($bm);
@@ -48,18 +48,18 @@ final class Seattle_AresMan extends SR_TalkingNPC
 				return $this->rply('no');
 // 				$msg = "If life gives you lemons... You might be interested in a few fireweapons.";
 				break;
-				
+
 			case 'malois':
 				return $this->rply('malois');
 // 				$msg = 'Never heard of that.'; break;
-				
+
 			default:
 				return $this->rply('default');
 // 				$msg = "Good day sir. How can I help you?"; break;
 		}
 		return $this->reply($msg);
 	}
-	
+
 	private function buyPermission (SR_Player $player)
 	{
 		if ($player->hasConst("SEATTLE_BM", 1))
@@ -84,6 +84,6 @@ final class Seattle_AresMan extends SR_TalkingNPC
 		return $this->rply('purchase');
 // 		$this->reply('Ok, here is your permission to enter the blackmarket. And you don\'t know me!');
 	}
-	
+
 }
 ?>

@@ -8,8 +8,8 @@ $lang = array(
 		'Bienvenue &agrave; vous sur le style de ces challenges d\'entra&icirc;nement de WeChall :)<br/>'.
 		'<br/>'.
 		'Enjoy!',
-		
+
 	'plaintext' => 'Salut ici snake je vous dis le mot pour passer le gros chien du fameux cesar %1$s.',
 );
-	
+
 ?>

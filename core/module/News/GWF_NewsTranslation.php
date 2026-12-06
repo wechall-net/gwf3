@@ -3,7 +3,7 @@ final class GWF_NewsTranslation extends GDO
 {
 	# Options
 	const MAILED = 0x01;
-	
+
 	###########
 	### GDO ###
 	###########

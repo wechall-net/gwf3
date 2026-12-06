@@ -137,7 +137,7 @@ final class GWF_Debug
 		{
 		    return;
 		}
-		
+
 		# Log as critical!
 		if (class_exists('GWF_Log'))
 		{

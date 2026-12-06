@@ -26,13 +26,13 @@ final class Quest_Delaware_Seraphim2 extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function isWorkerFound()
 	{
 		$data = $this->getQuestData();
 		return isset($data['WORKER']);
 	}
-        
+
 	public function getWorkerName()
 	{
 		$data = $this->getQuestData();
@@ -49,7 +49,7 @@ final class Quest_Delaware_Seraphim2 extends SR_Quest
 		$data['WORKER'] = $name;
 		return $this->saveQuestData($data);
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();

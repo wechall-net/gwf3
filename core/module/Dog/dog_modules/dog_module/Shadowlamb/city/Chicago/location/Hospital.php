@@ -2,16 +2,16 @@
 final class Chicago_Hospital extends SR_Hospital
 {
 	public function getHealPrice() { return 350; }
-	
+
 	public function getNPCS(SR_Player $player) { return array('talk' => 'Chicago_HospitalDoctor'); }
-	
+
 	public function getFoundPercentage() { return 65.00; }
-	
+
 	public function getStoreItems(SR_Player $player)
 	{
 		$back = array();
 		$rep = $player->get('reputation');
-		
+
 		$back[] = array('Headcomputer');
 		$back[] = array('SmartGoggles');
 		$back[] = array('Sporn');
@@ -24,7 +24,7 @@ final class Chicago_Hospital extends SR_Hospital
 		$back[] = array('WiredReflexes');
 		if ($rep >= 2) $back[] = array('WiredReflexesV2');
 		if ($rep >= 3) $back[] = array('WiredReflexesV3');
-		
+
 		return $back;
 	}
 }

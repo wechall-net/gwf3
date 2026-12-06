@@ -24,7 +24,7 @@ final class GWF_Log
 	const HTTP_POST = 0x200;
 	const IP = 0x400;
 	const BUFFERED = 0x1000;
-	
+
 	const _NONE = 0x00;
 	const _ALL = 0x17ff;
 	const _DEFAULT = self::_ALL;
@@ -61,7 +61,7 @@ final class GWF_Log
 	public static function disable($bits) { self::$logbits &= (~$bits); }
 
 	public static function setLogFormat($format) { self::$logformat = $format; }
-	
+
 	public static function enableBuffer() { self::enable(self::BUFFERED); }
 	public static function disableBuffer() { self::flush();	self::disable(self::BUFFERED); }
 	public static function isBuffered() { return self::isEnabled(self::BUFFERED); }

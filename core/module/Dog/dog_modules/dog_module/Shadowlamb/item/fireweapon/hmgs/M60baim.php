@@ -2,7 +2,7 @@
 final class Item_M60baim extends SR_HMG
 {
 	public function getItemLevel() { return 38; }
-	
+
 	public function getAttackTime() { return 45; }
 	public function getAmmoName() { return 'Ammo_7mm'; }
 	public function getBulletsMax() { return 50; }

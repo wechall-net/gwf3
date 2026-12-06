@@ -2,7 +2,7 @@
 $lang = array(
 	'conf_max_players' => 'Max number of players. Should be a multiple of 4.',
 	'conf_reset_time' => 'Game idle time required to allow a reset.',
-		
+
 	'help_scum' => 'Scum is a cardgame. Use: %CMD% help to learn how to play.',
 	'help_about' => 'Scum is a cardgame. Check out the rules at wikipedia: http://en.wikipedia.org/wiki/Asshole_%28game%29. Try .scum help commands',
 	'help_help' => 'Use %T%scum help <command> to get a description for the specified command. Commands: help, init, join, start, abort | cards, pass, <cards to play>',
@@ -21,7 +21,7 @@ $lang = array(
 	'msg_stats' => '%s has played %d games and won %d. Points: %d',
 	'msg_inited' => 'New game initiated. You joined the scum. %d more people may type %sscum join.',
 	'msg_aborted' => 'The game has been aborted.',
-		
+
 	'your_cards' => 'Your cards: %s.',
 );
 ?>

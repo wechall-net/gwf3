@@ -30,7 +30,7 @@ $lang = array(
 	'solved_by_text' => 'Сви који су решили %s, разврстано по датуму.',
 	'newsrow_linkt' => 'Данашња повезивања налога',
 	'newsrow_link' => '%s је повезао/повезала свој налог на %s са решених %s%%.',
-	
+
 	# Quick Update
 	'th_quickupdate' => 'Quick Update',
 
@@ -428,7 +428,7 @@ $lang = array(
 	'chall_help_desc' => 'Помоћ за %s Изазов',
 	'chall_solution_desc' => 'Решење за %s Изазов',
 
-	
+
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': Повежи Налог са %s',
 	'mail_link_body' => 
@@ -443,7 +443,7 @@ $lang = array(
 		PHP_EOL.
 		'Поштовање'.PHP_EOL.
 		'The WeChall Script',
-		
+
 	# Admin config
 	'cfg_wc_basescore' => 'WeChall`s own basescore',	
 	'cfg_wc_graph_w' => 'Global Graph Width',
@@ -460,8 +460,8 @@ $lang = array(
 	'cfg_wc_lpt' => 'Latest Players Time',
 	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',	
 
-	
-	
+
+
 	'pt_sitefav' => 'Ваши омиљени challenge сајтови',
 	'pi_sitefav' => 'Овде можете изабрати омиљене сајтове, који се појављују као брзи линк у заглављу, као и у вашем профилу.',
 	'btn_fav_sites' => 'Омиљени Сајтови',
@@ -470,27 +470,27 @@ $lang = array(
 	'ft_favsites' => 'Додај омиљени Сајт',
 	'th_sel_favsite' => 'Одабери Сајт',
 	'btn_add_favsite' => 'Додај',
-	
+
 	'pt_site_detail' => '%s Детаљи',
 	'mt_site_detail' => '%s, Challenge, Site, Details, Overview, WeChall',
 	'md_site_detail' => 'Детаљи са %s challenge сајта на WeChall-у',
-	
+
 	# Statgraph
 	'err_end_date' => 'Крајњи датум није добар.',
 	'percentage' => 'Проценат',
-	
+
 	# Join Box
 	'sites_join_t' => 'Како додати друге сајтове на WeChall',
 	'sites_join_b' => 
 		'Ако сте администратор неког challenge сајта, молимо вас да прочитате <a href="%s">join.php</a>.<br/>'.
 		'Ако желите да ваш омиљени сајт буде додат, можете покушати контактирати његовог администратора.<br/>'.
 		'Молимо вас да не остављате поруке о WeChall-у на јавним форумима, уместо тога им пишите на мејл или пошаљите приватну поруку(pm).',
-		
+
 	# V4.01 (more stuff)
 	'menu_groups' => 'Групе',
 	'btn_site_masters' => 'Сајт Експерти',
 	'cfg_wc_active_time' => 'Активно време корисника (Sidebar)', 
-	
+
 	# v4.02 (Freeze)
 	'err_frozen' => 'Ваш налог је замрзнут. Није вам дозвољено да уклоните повезане сајтове.',
 	'err_site_ban' => 'Званично сте бановани са %s. Не можете се повезати.',
@@ -499,21 +499,21 @@ $lang = array(
 	'btn_unfreeze' => 'Уклони',
 	'msg_frozen' => 'Корисник %s је сада обележен као банован са %s.',
 	'msg_unfrozen' => 'Кориснику %s је уклоњен бан са %s.',
-	
+
 	# v4.03 (finish)
 	'scorefaq_box' => 'Како <a href="%s">Бодовање</a> функционише на WeChall-у',
 	'err_bot_challenge' => 'Ботовима није дозвољено да решавају Изазове.',
-		
+
 	# v4.04 (fixes+stats)
 	'msg_linkmail_sent' => 'Мејл је послат на вашу адресу са сајта. Молимо вас да пратите инструкције како би сте повезали ваш налог.',
-	
+
 	'pt_stats' => 'Статистика за %s',
 	'md_stats' => GWF_SITENAME.' statistics for %s.',
 	'mt_stats' => GWF_SITENAME.', Stats, Statistics, %s, Graphs',
 	'pt_stats2' => 'Stats for %s vs %s',
 	'md_stats2' => GWF_SITENAME.' статистика за %s против %s.',
 	'mt_stats2' => GWF_SITENAME.', Stats, Statistics, %s, versus, %s, Graphs',
-	
+
 	'stat_high' => 'Високо Рангиран',
 	'stat_med' => 'Средње Рангиран',
 	'stat_low' => 'Ниско Рангиран',
@@ -522,14 +522,14 @@ $lang = array(
 	'chk_icons' => 'Иконице',
 	'chk_values' => 'Вредности',
 	'chk_zoom' => 'Увеличај',
-	
+
 	# v4.02
 	'btn_all_sites' => 'Сви Сајтови',
 	'pt_sites_5' => 'All sites listed on '.GWF_SITENAME,
 	'pt_sites_5_tagged' => 'Sites with %s challenges on '.GWF_SITENAME,
 	'th_site_country_detail' => 'Држава из које сајт потиче',
 	'site_detail_uinfo' => '%s has a score of %s/%s on %s (%s%%). Rank %s within '.GWF_SITENAME.', scoring %s points.',
-		
+
 	# v4.03
 	'ft_signup' => 'Креирај Налог',
 	'th_password' => 'Шифра',
@@ -538,13 +538,13 @@ $lang = array(
 	'btn_login' => 'Пријавите се',
 	'bd_over' => 'Задњих %s',
 	'bd_soon' => 'Следећих %s',
-		
+
 	'btn_close' => 'Затвори',
 	'btn_guestbook' => 'Guestbook',
-		
+
 	# v4.04 
 	'err_site_down' => '%s тренутно не ради.',
-		
+
 	# v4.05 (Private History)
 	'ft_settings' => GWF_SITENAME.' Подешавања',
 	'btn_set_settings' => 'Ѕапамти Подешавања',
@@ -562,37 +562,37 @@ $lang = array(
 	'userhist_ban' => 'Добијен бан на %s (%s поена)',
 	'userhist_unban' => 'Скинут бан са %s',
 	'userhist_unknown' => 'Налог је ажуриран на %s',
-	
+
 	# v4.07 (More settings and join us)
 	'tt_no_xss' => 'Можете се искључити из одређених унакрсних-сајт-захтева, који се обављају преко WeChall API.',
 	'th_no_xss' => 'Сакрити API',
 	'msg_no_xss_0' => 'Ваши подаци на налогу су видљиви за WeChall API.',
 	'msg_no_xss_1' => 'Ваши подаци на налогу су сад скривени од WeChall API.',
 	'menu_join' => 'Придружите се',
-		
+
 	# v4.08 (XSS Pass)
 	'th_xss_pass' => 'API Шифра',
 	'tt_xss_pass' => 'Можете подесити шифру за API позиве, тако да их поуздани корисници увек могу користити.',
 	'msg_xss_pass_0' => 'Уклонили сте вашу приватну шифру за API позив.',
 	'msg_xss_pass_1' => 'Ваша приватна шифра за API позив је подешена.<br/>Да би сте заштитили ваш налог од API позива морате чекирати и checkbox.',
 	'err_api_block' => 'Please wait until you do your next request. If you need to do more requests, please contact us for a masterkey.',
-		
+
 	# v4.09 (onsiterank)
 	'th_site_has_osr' => 'Has OnSiteRank',
 	'btn_site_masters_old' => 'Стари Експерти',
 	'btn_site_details' => 'Детаљи',
-	
+
 	# v4.10 (hardlink)
 	'msg_hardlinked' => 'Корисник %s се повезао са %s под именом %s.',
 	'err_onsitename_taken' => 'Корисничко име %s на %s је већ узето од %s.',
-	
+
 	# v4.11
 	'err_solution_block' => 'Унели сте много одговора за кратко време. Молимо,сачекајте %s до следећег уноса.',
 
 	'err_link_account_hts' => 'Комбинација Username/EMail не постоји на сајту %1$s.<br/>На %1$s морате посредно потврдити wechall налог.<br/><a href="http://www.hackthissite.org/pages/user/affiliate.php">http://www.hackthissite.org/pages/user/affiliate.php</a>',
-		
+
 	'th_spc' => 'SpC',
-		
+
 	# v4.12
 	'msg_wmc_sol_inserted' => 'Ваше решење дужине %s је унешено у базу.<br/>You may <a href="%s">look up solutions</a> with length >= %1$s now.',
 	'th_length' => 'Дужина',
@@ -606,7 +606,7 @@ $lang = array(
 	'menu_stats2' => 'Stats',
 	'stat_vs' => 'Против',
 	'btn_show_stats_none' => 'No Sites',
-		
+
 	# v4.14
 	'ft_favcats' => 'Додај омиљену категорију',
 	'th_sel_favcat' => 'Одабери категорију',
@@ -623,7 +623,7 @@ $lang = array(
 	'err_site_powarg' => 'The powarg is invalid.',
 	'th_site_spc' => 'Basescore per chall',
 	'th_site_powarg' => 'pow() exponent',
-		
+
 	# v4.16 (multilang descr)
 	'th_is_default' => 'Is default?',
 	'btn_add' => 'Add',
@@ -641,7 +641,7 @@ $lang = array(
 	'msg_add_descr' => 'The description has been added.',
 	'msg_def_descr' => 'The default description has been changed to %s.',
 	'btn_edit_site_descr' => 'Edit Site Descriptions',
-		
+
 	# v4.17 (Hide ranking)
 	'th_hide_rank' => 'Hide your ranks',
 	'tt_hide_rank' => 'Remove yourself from the ranking tables.',

@@ -39,7 +39,7 @@ final class Shadowcmd_set_distance extends Shadowcmd
 // 		$player->message(sprintf("Your default combat distance has been set to %.01f meters.", $d));
 // 		return true;
 	}
-	
+
 	private static function showDistances(SR_Player $player)
 	{
 		$p = $player->getParty();
@@ -55,6 +55,6 @@ final class Shadowcmd_set_distance extends Shadowcmd
 		}
 		return $player->msg($key, array(ltrim($out, ',; ')));
 	}
-	
+
 }
 ?>

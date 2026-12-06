@@ -8,7 +8,7 @@ $lang = array(
 		'Again you are given <a href="%1$s">the sourcecode</a>, also as <a href="%2$s">highlighted version</a>.<br/>'.
 		'<br/>'.
 		'Good Luck!',
-	
+
 	'th_name' => 'Candidate',
 	'th_count' => 'Votecount',
 	'th_vote' => 'Vote!',

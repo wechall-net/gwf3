@@ -42,7 +42,7 @@ foreach ($tVars['downloads'] as $dl)
 	echo $dl->isUsernameHidden() ? '<td></td>' : sprintf('<td><a href="%s">%s</a></td>', GWF_WEB_ROOT.'profile/'.$u->urlencode('user_name'), $u->display('user_name'));
 	echo sprintf('<td class="gwf_num"><a id="gwf_vsba_%d" href="%s" onclick="%s">%.02f%%</a></td>', $v->getID(), $href, $onclick, $v->getAvgPercent());
 	echo sprintf('<td class="nowrap">%s</td>', $v->displayButtons());
-	
+
 	echo GWF_Table::rowEnd();
 }
 echo GWF_Table::end();

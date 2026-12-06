@@ -15,7 +15,7 @@ final class Quest_Redmond_AresDwarf_I extends SR_Quest
 // 		$player->message(sprintf('The dwarf cheers and hands you %s. You also gained %s XP.', Shadowfunc::displayNuyen($ny), $xp));
 // 		$player->giveXP($xp);
 // 		$player->giveNuyen($ny);
-		
+
 		$quest2 = SR_Quest::getQuest($player, 'Redmond_AresDwarf_II');
 		$quest2 instanceof Quest_Redmond_AresDwarf_II;
 		if ($quest2->isDone($player))

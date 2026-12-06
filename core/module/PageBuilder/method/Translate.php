@@ -15,21 +15,21 @@ final class PageBuilder_Translate extends GWF_Method
 	private $user;
 	private $is_author = false;
 	private $locked_mode = false;
-	
+
 	public function execute()
 	{
 		if (false === ($this->page = GWF_Page::getByID(Common::getGetString('pageid'))))
 		{
 			return $this->module->lang('err_page');
 		}
-		
+
 		if ($this->page->isLocked())
 		{
 			return $this->module->lang('err_locked');
 		}
-		
+
 		$this->user = GWF_User::getStaticOrGuest();
-		
+
 		if (false === ($this->is_author = $this->module->isAuthor($this->user)))
 		{
 			if (false === $this->module->cfgLockedPosting())
@@ -41,22 +41,22 @@ final class PageBuilder_Translate extends GWF_Method
 				$this->locked_mode = true;
 			}
 		}
-		
+
 		$back = '';
 		if (isset($_POST['translate']))
 		{
 			$back .= $this->onTranslate($this->page);
 		}
-		
+
 		elseif (isset($_POST['upload']))
 		{
 			require_once GWF_CORE_PATH.'module/PageBuilder/PB_Uploader.php';
 			$back .= PB_Uploader::onUpload($this->module);
 		}
-		
+
 		return $back.$this->templateTranslate($this->page);
 	}
-	
+
 	private function templateTranslate(GWF_Page $page)
 	{
 		$form = $this->formTranslate($page);
@@ -81,7 +81,7 @@ final class PageBuilder_Translate extends GWF_Method
 		}
 		return Common::getGetString('to_lang_id', true);
 	}
-	
+
 	private function formTranslate(GWF_Page $page)
 	{
 		$data = array(
@@ -97,7 +97,7 @@ final class PageBuilder_Translate extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function validate_title($m, $arg) { return GWF_Validator::validateString($m, 'title', $arg, 4, 255, false); }
 	public function validate_descr($m, $arg) { return GWF_Validator::validateString($m, 'descr', $arg, 4, 255, false); }
 	public function validate_tags($m, $arg) { return GWF_Validator::validateString($m, 'tags', $arg, 4, 255, false); }
@@ -109,17 +109,17 @@ final class PageBuilder_Translate extends GWF_Method
 		{
 			return $error;
 		}
-		
+
 		$lid = (int)$arg;
 		$oid = $this->page->getOtherID();
 		if (false === GDO::table('GWF_Page')->selectVar('1', "page_otherid={$oid} AND page_lang={$lid}"))
 		{
 			return false;
 		}
-		
+
 		return $m->lang('err_dup_lid');
 	}
-	
+
 	private function onTranslate(GWF_Page $page)
 	{
 		$form = $this->formTranslate($page);
@@ -127,7 +127,7 @@ final class PageBuilder_Translate extends GWF_Method
 		{
 			return $error;
 		}
-		
+
 		$options = 0;
 		$options |= GWF_Page::ENABLED;
 		$options |= GWF_Page::TRANSLATION;
@@ -135,14 +135,14 @@ final class PageBuilder_Translate extends GWF_Method
 		$options |= $this->locked_mode ? GWF_Page::LOCKED : 0;
 		$options |= $page->getMode();
 		$options |= $page->getShowFlags();
-		
+
 		$gstring = $page->getVar('page_groups');
 		$tags = ','.trim(trim($form->getVar('tags')), ',').',';
-		
+
 		$author = GWF_User::getStaticOrGuest();
 		$time = time();
 		$date = GWF_Time::getDate(GWF_Time::LEN_SECOND, $time);
-		
+
 		$newpage = new GWF_Page(array(
 			'page_id' => '0',
 			'page_otherid' => $page->getID(),
@@ -163,38 +163,38 @@ final class PageBuilder_Translate extends GWF_Method
 			'page_options' => $options,
 			'page_inline_css' => $page->getVar('page_inline_css'),
 		));
-		
+
 		if (false === $newpage->insert())
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
 		}
-		
+
 // 		if (false === GWF_PageGID::updateGIDs($newpage, $gstring))
 // 		{
 // 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
 // 		}
-		
+
 		if (false === GWF_PageTags::updateTags($newpage, $tags, $form->getVar('lang')))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
 		}
-		
+
 		if (false === $this->module->writeHTA())
 		{
 			return GWF_HTML::err('ERR_GENERAL', array(__FILE__,__LINE__));
 		}
-		
+
 		if ($this->locked_mode)
 		{
 			$this->module->sendModMails();
 			return $this->module->message('msg_added_locked');
 		}
-		
+
 		if (false === GWF_PageHistory::push($newpage))
 		{
 			GWF_Error::err('ERR_DATABASE', array(__FILE__,__LINE__));
 		}
-		
+
 		return $this->module->message('msg_trans');
 	}
 }

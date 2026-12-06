@@ -22,7 +22,7 @@ final class Redmond_Cyberpunk extends SR_NPC
 			'distance' => rand(0, 2),
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$quest = SR_Quest::getQuest($player, 'Redmond_Punks');
@@ -30,15 +30,15 @@ final class Redmond_Cyberpunk extends SR_NPC
 		{
 			$quest->onKilledPunk($player);
 		}
-		
+
 		$quest = SR_Quest::getQuest($player, 'Redmond_AresDwarf_II');
 		if ($quest->isInQuest($player))
 		{
 			return array('PunkScalp');
 		}
-		
+
 		return array();
 	}
-	
+
 }
 ?>

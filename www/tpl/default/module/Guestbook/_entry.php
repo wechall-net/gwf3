@@ -1,6 +1,6 @@
 <?php
 echo '<div class="gwf_gb_entry">';
-	
+
 	echo '<div class="gwf_gbe_head">'.PHP_EOL;
 		echo sprintf('<div class="gwf_date">%s</div>', $e->displayDate()).PHP_EOL;
 		echo sprintf('<div>%s</div>', $e->displayUsernameLink()).PHP_EOL;
@@ -9,7 +9,7 @@ echo '<div class="gwf_gb_entry">';
 	echo '</div>'.PHP_EOL;
 
 	echo sprintf('<div class="gwf_gbe_msg">%s</div>', $e->displayMessage()).PHP_EOL;
-	
+
 	if ($tVars['can_moderate'])
 	{
 		echo '<div class="gwf_gbe_foot">'.PHP_EOL;

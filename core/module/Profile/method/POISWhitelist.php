@@ -2,7 +2,7 @@
 final class Profile_POISWhitelist extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function execute()
 	{
 		$back = '';
@@ -62,7 +62,7 @@ final class Profile_POISWhitelist extends GWF_Method
 		$back = $this->module->templatePHP('whitelist.php', $tVars);
 		return $back;
 	}
-	
+
 	private function formAdd()
 	{
 		$data = array(
@@ -71,7 +71,7 @@ final class Profile_POISWhitelist extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function validate_user_name(Module_Profile $m, $arg)
 	{
 		if (!($this->user_to_add = GWF_User::getByName($arg)))
@@ -91,7 +91,7 @@ final class Profile_POISWhitelist extends GWF_Method
 		{
 			return $error;
 		}
-		
+
 		if (!GDO::table('GWF_ProfilePOIWhitelist')->insertAssoc(array(
 			'pw_uida' => GWF_Session::getUserID(),
 			'pw_uidb' => $this->user_to_add->getID(),
@@ -100,7 +100,7 @@ final class Profile_POISWhitelist extends GWF_Method
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_white_added', $_POST['user_name']);
 	}
 
@@ -112,7 +112,7 @@ final class Profile_POISWhitelist extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function onClear($white, $pois)
 	{
 		$form = $this->formClear();
@@ -120,9 +120,9 @@ final class Profile_POISWhitelist extends GWF_Method
 		{
 			return $error;
 		}
-		
+
 		$userid = GWF_Session::getUserID();
-		
+
 		if ($white)
 		{
 			if (!GDO::table('GWF_ProfilePOIWhitelist')->deleteWhere("pw_uida=$userid"))
@@ -140,7 +140,7 @@ final class Profile_POISWhitelist extends GWF_Method
 			return $this->module->message('msg_pois_cleared');
 		}
 	}
-	
+
 	private function onDelete()
 	{
 		if (false !== ($error = GWF_Form::validateCSRF_WeakS()))
@@ -167,7 +167,7 @@ final class Profile_POISWhitelist extends GWF_Method
 		}
 		return '';
 	}
-	
+
 	private function formSettings()
 	{
 		$profile = GWF_Profile::getProfile(GWF_Session::getUserID());
@@ -176,9 +176,9 @@ final class Profile_POISWhitelist extends GWF_Method
 			'save_settings' => array(GWF_Form::SUBMIT, $this->l('btn_edit')),
 		);
 		return new GWF_Form($this, $data);
-		
+
 	}
-	
+
 	private function onSaveSettings()
 	{
 		$form = $this->formSettings();
@@ -193,6 +193,6 @@ final class Profile_POISWhitelist extends GWF_Method
 		}
 		return $this->module->message('msg_edited');
 	}
-	
-	
+
+
 }

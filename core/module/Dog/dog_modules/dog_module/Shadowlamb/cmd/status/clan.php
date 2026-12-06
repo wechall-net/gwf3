@@ -8,13 +8,13 @@ final class Shadowcmd_clan extends Shadowcmd
 	public static function execute(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
-		
+
 		# Own info
 		if (count($args) === 0)
 		{
 			return self::showClanInfo($player, $player);
 		}
-		
+
 		# 1 Numeric == clan history.
 		if ( (count($args) === 1) && Common::isNumeric($args[0]))
 		{
@@ -23,7 +23,7 @@ final class Shadowcmd_clan extends Shadowcmd
 				$bot->reply(Shadowhelp::getHelp($player, 'clan'));
 				return false;
 			}
-			
+
 			return self::showHistoryPage($player, (int)$args[0]);
 		}
 
@@ -36,7 +36,7 @@ final class Shadowcmd_clan extends Shadowcmd
 				return self::showMembers($player, $page);
 			}
 		}
-		
+
 		# Show another player.
 		if (count($args) !== 1)
 		{
@@ -57,7 +57,7 @@ final class Shadowcmd_clan extends Shadowcmd
 		}
 		return self::showClanInfo($player, $target);
 	}
-	
+
 	/**
 	 * Show clan statistics for a player.
 	 * @param SR_Player $player
@@ -92,7 +92,7 @@ final class Shadowcmd_clan extends Shadowcmd
 // 		);
 // 		return $bot->reply($message);
 	}
-	
+
 	/**
 	 * Show one member page for your clan.
 	 * @param SR_Player $player
@@ -147,7 +147,7 @@ final class Shadowcmd_clan extends Shadowcmd
 		return $player->msg('5040', array($nItems, $page, $nPages, ltrim($back, ',; ')));
 // 		return Shadowrap::instance($player)->reply(sprintf('%d ClanMembers page %d/%d: %s.', $nItems, $page, $nPages, substr($back, 2)));
 	}
-	
+
 	/**
 	 * Show one history page for your clan.
 	 * @param SR_Player $player

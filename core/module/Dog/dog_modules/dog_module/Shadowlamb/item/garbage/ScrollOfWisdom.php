@@ -5,11 +5,11 @@ final class Item_ScrollOfWisdom extends SR_Item
 	public function getItemWeight() { return 250; }
 	public function getItemPrice() { return 19.95; }
 	public function getItemLevel() { return 8; }
-	
+
 //	public function isItemDropable() { return true; }
 //	public function isItemSellable() { return true; }
 	public function isItemTradeable() { return false; }
-	
+
 	public function onItemUse(SR_Player $player, array $args)
 	{
 		$this->deleteItem($player);
@@ -17,7 +17,7 @@ final class Item_ScrollOfWisdom extends SR_Item
 		$player->message(sprintf('The scroll puffs into magic challenging dust.'));
 		return true;
 	}
-	
+
 	public function getSolution(SR_Player $player)
 	{
 		$pname = strtolower($player->getName());

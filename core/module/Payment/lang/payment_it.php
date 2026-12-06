@@ -31,7 +31,7 @@ $lang = array(
 	# Messages
 	'msg_paid' => 'Grazie per il suo acquisto. Il suo ordine è stato eseguito con successo.',
 	'msg_executed' => 'L\'ordine è stato eseguito manualmente.',
-	
+
 	# Buttons
 	'btn_show_cart' => 'Vai al Carrello',
 	'btn_add_to_cart' => 'Aggiungi al Carrello',

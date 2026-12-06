@@ -6,32 +6,32 @@
 final class Category_Edit extends GWF_Method
 {
 	public function getUserGroups() { return array(GWF_Group::STAFF, GWF_Group::ADMIN); }
-	
+
 	private static $cat = false;
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^category/edit/([0-9]+)/? index.php?mo=Category&me=Edit&catid=$1'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if (false === ($cat = GWF_Category::getByID(Common::getGet('catid'))))
 		{
 			return $this->module->error('err_cat');
 		}
-		
+
 		$cat->loadTranslations();
-		
+
 		self::$cat = $cat;
-		
+
 		if (false !== (Common::getPost('edit'))) {
 			return $this->onEdit($cat).$this->templateEdit($cat);
 		}
-		
+
 		return $this->templateEdit($cat);
 	}
-	
+
 	public function getForm(GWF_Category $cat)
 	{
 //		static $form = true;
@@ -54,12 +54,12 @@ final class Category_Edit extends GWF_Method
 //		}
 		return $form;
 	}
-	
+
 	private function getParentSelect(GWF_Category $cat)
 	{
 		$id = $cat->getID();
 		$group = $cat->getEscaped('cat_group');
-		
+
 		$data = array(array('0', $this->module->lang('sel_parent')));
 		$table = GDO::table('GWF_Category');
 		if (false !== ($result = $table->select('cat_tree_id, cat_tree_key', "cat_group='$group' AND cat_tree_id != $id")))
@@ -72,7 +72,7 @@ final class Category_Edit extends GWF_Method
 		}
 		return GWF_Select::display('parent', $data, Common::getPostString('parent', $cat->getParentID()));
 	}
-	
+
 	private function getFormLangs(GWF_Category $cat)
 	{
 		$back = array();
@@ -85,7 +85,7 @@ final class Category_Edit extends GWF_Method
 		}
 		return $back;
 	}
-	
+
 	public function templateEdit(GWF_Category $cat)
 	{
 		$form = $this->getForm($cat);
@@ -95,7 +95,7 @@ final class Category_Edit extends GWF_Method
 		);
 		return $this->module->templatePHP('edit.php', $tVars);
 	}
-	
+
 	public function validate_trans(Module_Category $module, $key)
 	{
 		return false;
@@ -121,41 +121,41 @@ final class Category_Edit extends GWF_Method
 			$_POST['langid'] = 0;
 			return $this->module->lang('err_invalid_langid');
 		}
-		
+
 		if (self::$cat->getTranslation($langid) !== false) {
 			$_POST['langid'] = 0;
 			return $this->module->lang('err_dup_langid');
 		}
-		
+
 		return false;
 	}
-	
+
 	public function validate_newtrans(Module_Category $module, $s)
 	{
 		return false;
 	}
-	
+
 	public function validate_group(Module_Category $module, $g)
 	{
 		return false;
 	}
-	
+
 	public function validate_parent(Module_Category $module, $p)
 	{
 		if ($p === '0')
 		{
 			return false;
 		}
-		
+
 		if ( ($p === self::$cat->getID()) || (false === ($cat = GWF_Category::getByID($p))) || ($cat->getGroup() !== self::$cat->getGroup()) )
 		{
 			return $this->module->lang('err_parent');
 		}
-		
+
 		return false;
 	}
-	
-	
+
+
 	public function onEdit(GWF_Category $cat)
 	{
 		$keyOld = $cat->getKey();
@@ -167,19 +167,19 @@ final class Category_Edit extends GWF_Method
 //		if ('' !== ($error = $form->validateVars(array('key', 'langid')))) {
 //			return $error;
 //		}
-		
+
 		// new translation
 		$back = '';
 		if (0 !== ($langid = (int)Common::getPost('langid', 0)))
 		{
-		
+
 			$trans = Common::getPost('newtrans');
 			if (false === $cat->saveTranslation($langid, $trans)) {
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			}
 			$back .= $this->module->message('msg_trans_added', array(GWF_Language::getByID($langid)->display('lang_name'), GWF_HTML::display($keyOld), GWF_HTML::display($trans)));
 		}
-		
+
 		// change key!
 		$keyNew = $form->getVar('key');
 		if ($keyOld !== $keyNew)
@@ -187,7 +187,7 @@ final class Category_Edit extends GWF_Method
 			$cat->saveVar('key', $keyNew);
 			$back .= $this->module->message('msg_new_key', array(GWF_HTML::display($keyOld), GWF_HTML::display($keyNew)));
 		}
-		
+
 		# Change tree
 		$parent = $form->getVar('parent', '0');
 		$oldpar = $cat->getParentID();
@@ -203,7 +203,7 @@ final class Category_Edit extends GWF_Method
 				$back .= $this->module->message('msg_new_parent');
 			}
 		}
-		
+
 		if (!isset($_POST['trans']) || !is_array($_POST['trans']))
 		{
 			$_POST['trans'] = array();
@@ -221,7 +221,7 @@ final class Category_Edit extends GWF_Method
 				$back .= $this->module->message('msg_trans_changed', array($langname, GWF_HTML::display($textNew)));
 			}
 		}
-		
+
 		return $back;
 	}
 }

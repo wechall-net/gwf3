@@ -7,14 +7,14 @@ final class Quest_Vegas_DarkBonds extends SR_QuestMultiItem
 			'MoonGem' => 30,
 		);
 	}
-	
+
 	public function getRewardXP() { return 15; }
 	public function getRewardNuyen() { return 2500; }
 	public function getQuestDescription() { return $this->lang('descr', array($this->getQuestDescriptionStats())); }
 
 	public function onQuestMIGiven($npc, SR_Player $player) { $npc->reply($this->lang('more')); }
 	public function onQuestMISolved($npc, SR_Player $player) { $npc->reply($this->lang('thx')); }
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)

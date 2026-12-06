@@ -3,9 +3,9 @@ final class Item_WeddingRing extends SR_Ring
 {
 	public function getItemLevel() { return -1; }
 	public function getItemPrice() { return 900; }
-	
+
 	public function isItemDropable() { return false; }
-	
+
 	public function getItemDescription()
 	{
 		if (false === ($user = Dog::getUser()))
@@ -16,7 +16,7 @@ final class Item_WeddingRing extends SR_Ring
 		{
 			$username = $user->getName();
 		}
-		
+
 		$partner = 'Your PC';
 		switch ($username)
 		{
@@ -25,7 +25,7 @@ final class Item_WeddingRing extends SR_Ring
 		}
 		return 'Your wedding ring. You are currently married to '.$partner.'.';
 	}
-	
+
 	public function getItemDropChance() { return 12.00; }
 	public function getItemModifiersA(SR_Player $player)
 	{

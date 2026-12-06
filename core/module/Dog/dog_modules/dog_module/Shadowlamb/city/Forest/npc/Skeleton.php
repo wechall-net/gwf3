@@ -6,7 +6,7 @@ final class Forest_Skeleton extends SR_NPC
 	public function getNPCLevel() { return 21; }
 	public function getNPCPlayerName() { return 'Skeleton'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 30.00; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -17,7 +17,7 @@ final class Forest_Skeleton extends SR_NPC
 			'boots' => 'ChainBoots',
 		);
 	}
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -33,7 +33,7 @@ final class Forest_Skeleton extends SR_NPC
 			'base_hp' => rand(30, 50),
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		# Increase some temp counter
@@ -48,7 +48,7 @@ final class Forest_Skeleton extends SR_NPC
 				SR_PlayerVar::setVal($player, Forest_Clearing::SWORDKEY, '1');
 			}
 		}
-		
+
 		# A bone \o/
 		return array('Bone');
 	}

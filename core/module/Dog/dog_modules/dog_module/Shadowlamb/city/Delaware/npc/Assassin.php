@@ -5,7 +5,7 @@ final class Delaware_Assassin extends SR_NPC
 	public function getNPCPlayerName() { return 'Assassin'; }
 	public function canNPCMeet(SR_Party $party) { return true; }
 	public function getNPCMeetPercent(SR_Party $party) { return 40.00; }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -20,7 +20,7 @@ final class Delaware_Assassin extends SR_NPC
 			'nuyen' => rand(25, 50),
 		);
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(

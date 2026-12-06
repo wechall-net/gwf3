@@ -17,14 +17,14 @@ final class GWF_AccountDelete extends GDO
 			'accrm_note' => array(GDO::MESSAGE),
 		);
 	}
-	
+
 	public static function insertNote(GWF_User $user, $note)
 	{
 		# no empty notes
 		if ($note === '') {
 			return false;
 		}
-		
+
 		# insert it
 		$entry = new self(array(
 			'accrm_uid' => $user->getVar('user_id'),

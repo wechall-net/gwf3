@@ -33,7 +33,7 @@ final class GWF_BBCode
 				list($path, $alt) = $data;
 				$alt = htmlspecialchars($alt, ENT_QUOTES);
 				$src = GWF_WEB_ROOT.self::$smileyPath.$path;
-	
+
 				self::$smileysReplace[$txt] = sprintf('<img src="%s" title="%s" alt="%s" />', $src, $alt, $alt);
 			}
 			$init = false;
@@ -84,9 +84,9 @@ final class GWF_BBCode
 					$read_len = $close_bracket - $i + 1;
 					$full_tag = substr($message, $i, $read_len);
 					$i += $read_len;
-		
+
 					list($tag, $params, $is_closing) = self::parseTag($curr, $full_tag);
-		
+
 					if ($tag === NULL)
 					{
 						$curr->addTextChild($full_tag);

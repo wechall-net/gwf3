@@ -5,10 +5,10 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 	const TEMP_WORDN = 'Seattle_Hotelier_NEGON';
 	const TEMP_WORD1 = 'Seattle_Hotelier_NEGO1';
 	const TEMP_WORD2 = 'Seattle_Hotelier_NEGO2';
-	
+
 // 	public function getName() { return 'The hotelier'; }
 	public function getName() { return $this->langNPC('name'); }
-	
+
 	private function calcNegPrice(SR_Player $player)
 	{
 		$price = 10000;
@@ -16,7 +16,7 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 		$price -= $try * 1000;
 		return $price;
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$price = 40;
@@ -130,7 +130,7 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 		return $this->rply('paid');
 // 		$this->reply('Thanks chummer. Hope it will help you on your journey.');
 	}
-	
+
 	private function checkRJ3Quest($player)
 	{
 		$quest = SR_Quest::getQuest($player, 'Redmond_Johnson_3');
@@ -140,6 +140,6 @@ final class Seattle_Hotelier extends SR_TalkingNPC
 		}
 		return false;
 	}
-	
+
 }
 ?>

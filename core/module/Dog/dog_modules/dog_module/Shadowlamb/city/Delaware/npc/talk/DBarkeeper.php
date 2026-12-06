@@ -10,13 +10,13 @@ final class Delaware_DBarkeeper extends SR_TalkingNPC
 		{
 			return true;
 		}
-		
+
 		switch ($word)
 		{
 			default:
 				return $this->rply('default');
 		}
-		
+
 	}
 }
 ?>

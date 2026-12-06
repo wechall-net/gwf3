@@ -6,24 +6,24 @@ final class Admin_UserEdit extends GWF_Method
 	 * @var GWF_User
 	 */
 	private $user;
-	
+
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function execute()
 	{
 		if (false !== ($error = $this->sanitize())) {
 			return $error;
 		}
-		
+
 		$nav = $this->module->templateNav();
-		
+
 		if (false !== Common::getPost('edit')) {
 			return $nav.$this->onEdit().$this->templateUserEdit();
 		}
-		
+
 		return $nav.$this->templateUserEdit();
 	}
-	
+
 	private function sanitize()
 	{
 		if (false === ($this->user = GWF_User::getByID(Common::getGet('uid')))) {
@@ -31,7 +31,7 @@ final class Admin_UserEdit extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function getForm()
 	{
 		$u = $this->user;
@@ -78,44 +78,44 @@ final class Admin_UserEdit extends GWF_Method
 	public function validate_username(Module_Admin $module, $arg)
 	{
 		$_POST['username'] = $arg = trim($arg);
-		
+
 		if (mb_strtolower($this->user->getVar('user_name'))
 		    === mb_strtolower($arg))
 		{
 			return false;
 		}
-		
+
 		if (GWF_User::getByName($arg) !== false)
 		{
 			return $this->module->lang('err_username_taken');
 		}
-		
+
 		if (!GWF_Validator::isValidUsername($arg))
 		{
 			return $this->module->lang('err_username');
 		}
-		
+
 		return false;
 	}
-	
+
 	public function validate_level($m, $arg)
 	{
 		return GWF_Validator::validateInt($m, 'level', $arg, '-2000000000', '2000000000', true);
 	}
-	
+
 	public function validate_email(Module_Admin $module, $arg)
 	{
 		$arg = trim($arg);
 		$_POST['email'] = $arg;
 		return GWF_Validator::isValidEmail($arg) ? false : $this->module->lang('err_email');
 	}
-	
+
 	public function validate_password(Module_Admin $module, $arg) { return false; }
 	public function validate_gender(Module_Admin $module, $arg) { return GWF_Gender::isValidGender($arg) ? false : $this->module->lang('err_gender'); }
 	public function validate_country(Module_Admin $module, $arg) { return GWF_CountrySelect::validate_countryid($arg, true); }
 	public function validate_lang1(Module_Admin $module, $arg) { return GWF_LangSelect::validate_langid($arg, true); }
 	public function validate_lang2(Module_Admin $module, $arg) { return GWF_LangSelect::validate_langid($arg, true); }
-	
+
 	###############
 	### On Edit ###
 	###############
@@ -127,12 +127,12 @@ final class Admin_UserEdit extends GWF_Method
 		{
 			return $error;
 		}
-		
+
 		if ($form->getVar('email') !== $u->getVar('user_email'))
 		{
 			GWF_Hook::call(GWF_Hook::CHANGE_MAIL, $u, array($u->getVar('user_email'), $form->getVar('email')));
 		}
-		
+
 		if (false === $u->saveVars(array(
 			'user_countryid' => $form->getVar('country'),
 			'user_langid' => $form->getVar('lang1'),
@@ -143,7 +143,7 @@ final class Admin_UserEdit extends GWF_Method
 		))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		$msgs = array_merge(
 			$this->onEditFlags('bot', $u->isBot(), GWF_User::BOT),
 			$this->onEditFlags('showemail', $u->isOptionEnabled(GWF_User::SHOW_EMAIL), GWF_User::SHOW_EMAIL),
@@ -156,10 +156,10 @@ final class Admin_UserEdit extends GWF_Method
 		);
 
 		$msgs[] = $this->module->lang('msg_user_edited');
-		
+
 		return GWF_HTML::messageA('Account', $msgs);
 	}
-	
+
 	private function onEditFlags($key, $oldFlag, $bits)
 	{
 		$newFlag = Common::getPost($key) !== false;
@@ -173,70 +173,70 @@ final class Admin_UserEdit extends GWF_Method
 		$key = sprintf('msg_%s_%s', $key, $newFlag === true ? '1' : '0');
 		return array($this->module->lang($key));
 	}
-	
+
 	private function onEditDeleteFlag($oldFlag, $newFlag)
 	{
 		$u = $this->user;
 		if ($oldFlag === $newFlag) {
 			return array();
 		}
-		
+
 		if (false === $u->saveOption(GWF_User::DELETED, $newFlag)) {
 			GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__), true, true);
 			return array();
 		}
 
 		GWF_Hook::call(GWF_Hook::DELETE_USER, $u);
-		
+
 		if ($newFlag)
 		{
 			$uid = $this->user->getID();
 			GDO::table('GWF_Session')->deleteWhere('sess_user='.$uid);
 		}
-		
+
 		$key = $newFlag === true ? 'msg_deleted' : 'msg_undeleted';
 		return array($this->module->lang($key));
 	}
-	
+
 	private function onEditUsername($oldName, $newName)
 	{
 		$u = $this->user;
 		if ($oldName === $newName) {
 			return array();
 		}
-		
+
 		if (false === GWF_Hook::call(GWF_Hook::CHANGE_UNAME, $u, array($newName))) {
 			return array(GWF_HTML::err('ERR_HOOK', array( 'Change UNAME')));
 		}
-		
+
 		if (false === $u->saveVar('user_name', $newName)) {
 			GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__), true, true);
 			return array();
 		}
-		
+
 		return array($this->module->lang('msg_username_changed', array(GWF_HTML::display($oldName), GWF_HTML::display($newName))));
 	}
-	
+
 	private function onEditPassword($newpass)
 	{
 		$user = $this->user;
-		
+
 		if ($newpass === '') {
 			return array();
 		}
-		
+
 		unset($_POST['password']); 
-		
+
 		if (false === $user->saveVar('user_password' , GWF_Password::hashPasswordS($newpass))) {
 			GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__), true, true);
 			return array();
 		}
-		
+
 		GWF_Hook::call(GWF_Hook::CHANGE_PASSWD, $user, array($newpass, ''));
-		
+
 		return array($this->module->lang('msg_userpass_changed', array( $user->displayUsername(), GWF_HTML::display($newpass))));
 	}
-	
+
 } 
 
 ?>

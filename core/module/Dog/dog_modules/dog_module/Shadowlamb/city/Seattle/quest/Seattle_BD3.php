@@ -4,10 +4,10 @@ final class Quest_Seattle_BD3 extends SR_Quest
 	const NEED_LEG = 3;
 	const NEED_ARMOR = 3;
 	const NEED_HELMET = 4;
-	
+
 	const REWARD_XP = 4;
 	const REWARD_NUYEN = 1500;
-	
+
 // 	public function getQuestName() { return 'PoorSmith3'; }
 	public function getQuestDescription()
 	{
@@ -19,27 +19,27 @@ final class Quest_Seattle_BD3 extends SR_Quest
 // 			$data['LEG'], self::NEED_LEG, $data['ARMOR'], self::NEED_ARMOR, $data['HELMET'], self::NEED_HELMET
 // 		);
 	}
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if ($this->isDone($player))
 		{
 			return false;
 		}
-		
+
 		$data = $this->getQuestData();
 		if (!isset($data['LEG'])) { $data = array('LEG'=>0,'ARMOR'=>0,'HELMET'=>0); }
-		
+
 		$data['LEG'] = $this->giveQuesties($player, $npc, 'ChainLegs', $data['LEG'], self::NEED_LEG);
 		$data['ARMOR'] = $this->giveQuesties($player, $npc, 'ChainBody', $data['ARMOR'], self::NEED_ARMOR);
 		$data['HELMET'] = $this->giveQuesties($player, $npc, 'ChainHelmet', $data['HELMET'], self::NEED_HELMET);
-		
+
 		$this->saveQuestData($data);
-		
+
 		$need_leg = self::NEED_LEG - $data['LEG'];
 		$need_armor = self::NEED_ARMOR - $data['ARMOR'];
 		$need_helmet = self::NEED_HELMET - $data['HELMET'];
-		
+
 		$need = array();
 		if ($need_leg > 0)
 		{
@@ -53,7 +53,7 @@ final class Quest_Seattle_BD3 extends SR_Quest
 		{
 			$need[$need_helmet.' ChainHelmets'] = $need_helmet;
 		}
-		
+
 		if (count($need) === 0)
 		{
 			$npc->reply($this->lang('thx1'));
@@ -72,7 +72,7 @@ final class Quest_Seattle_BD3 extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)

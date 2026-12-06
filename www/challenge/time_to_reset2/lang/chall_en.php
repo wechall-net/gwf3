@@ -13,11 +13,11 @@ $lang = array(
 		'Good Luck!<br/>'.PHP_EOL,
 
 	'err_email' => 'Your email looks invalid.',
-		
+
 	'ft_reset' => 'Request a Password reset',
 	'th_email' => 'Your email',
 	'btn_reset' => 'Reset',
-		
+
 	'mail_subj' => 'TTR2: Reset the password', # TTR2!
 	'mail_body' =>
 		'Dear User,'.PHP_EOL.
@@ -26,9 +26,9 @@ $lang = array(
 		''.PHP_EOL.
 		'Cheers!'.PHP_EOL.
 		'Lamb3'.PHP_EOL,
-		
+
 	'msg_mail_sent' => 'We probably have sent an email to you.',
-		
+
 	'msg_reset_own' => 'Woho, you have somehow gathered the reset token for %s!',
 );
 ?>

@@ -23,7 +23,7 @@ $lang = array(
 	'tt_filename' => 'Esempio di nome file: /challenge/livinskull/smile/smiles/lol.jpg',
 	'th_upload' => 'Carica Smiley',
 	'btn_upload' => 'Carica',
-	
+
 	'test_input' => 'Esempio input smiley',
 	'test_output' => 'Esempio output smiley',
 	'test_input_msg' => 'Questo è un test',
@@ -37,7 +37,7 @@ $lang = array(
 	'err_path' => 'La tua regola non ha immagini valide, per cui non è stata caricata.',
 	'err_xss' => 'Il percorso del tuo smiley sembra contenere degli input pericolosi.',
 	'err_ascii' => 'Assicurati che il tuo input contiene solo caratteri ASCII a 7 bit.',
-		
+
 	'msg_rule_added' => 'Grazie per aver aggiunto un altra regola smiley!',
 	'msg_uploaded' => 'Grazie per aver aggiunto uno smiley. Usa questo rimpiazzo per i tuoi pattern: %1$s',
 );

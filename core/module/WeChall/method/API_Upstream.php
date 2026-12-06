@@ -18,9 +18,9 @@ final class WeChall_API_Upstream extends GWF_Method
 			http_response_code(405);
 			die('The mandatory parameter \'lastid\' is not set. Try \'&lastid=0\'.');
 		}
-		
+
 		$limit = Common::clamp(Common::getGetInt('limit', 10), 1, 100);
-		
+
 		$conditions = "userhist_date>=$time AND regat_options&4=0";
 		$users = GWF_TABLE_PREFIX.'user';
 		$sites = GWF_TABLE_PREFIX.'wc_site';
@@ -48,7 +48,7 @@ final class WeChall_API_Upstream extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 // 		die($query);
-		
+
 		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
 		$regats = GDO::table('WC_RegAt');
 		$json = array(
@@ -60,7 +60,7 @@ final class WeChall_API_Upstream extends GWF_Method
 		while ($regat = $regats->fetch($result, GDO::ARRAY_O))
 		{
 			$t = (int)$regat->getVar('userhist_date');
-			
+
 			if ($t === $time)
 			{
 				$sid = (int)$regat->getVar('userhist_sid');
@@ -70,25 +70,25 @@ final class WeChall_API_Upstream extends GWF_Method
 					continue;
 				}
 			}
-			
+
 			$afterTotal = (int)$regat->getVar('userhist_totalscore');
 			$gainTotal = (int)$regat->getVar('userhist_gain_score');
 			$beforeTotal = $afterTotal- $gainTotal;
-			
+
 			$maxscore = (int)$regat->getVar('site_maxscore');
-			
+
 			$beforePercent = (int)$beforeTotal / $maxscore;
 			$afterPercent = (int)$afterTotal / $maxscore;
-			
+
 			$beforeSite = (int)$regat->getVar('onsite_score_before');
 			$afterSite = (int)$regat->getVar('regat_onsitescore');
-			
+
 			$beforeSiteRank = (int)$regat->getVar('onsite_rank_before');
 			$afterSiteRank = (int)$regat->getVar('userhist_onsiterank');
-			
+
 			$beforeGlobalRank = (int)$regat->getVar('global_rank_before');
 			$afterGlobalRank = (int)$regat->getVar('userhist_rank');
-			
+
 			$json['result'][] = array(
 				'username' => $regat->getVar('user_name'),
 // 				'globalrank' => (int)$regat->getVar('global_rank'),

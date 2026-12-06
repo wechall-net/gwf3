@@ -3,7 +3,7 @@ final class TrollHQ_ChiefCook extends SR_NPC
 {
 	public function getNPCLevel() { return 18; }
 	public function getNPCPlayerName() { return 'CookingTroll'; }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -18,7 +18,7 @@ final class TrollHQ_ChiefCook extends SR_NPC
 			'nuyen' => rand(40, 80),
 		);
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(

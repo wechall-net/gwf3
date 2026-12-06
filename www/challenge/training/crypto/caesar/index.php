@@ -27,7 +27,7 @@ function crypto_caesar_1_ciphertext(WC_Challenge $chall)
 {
 	global $SOLUTION;
 	WC_CryptoChall::checkPlaintext(strtoupper($chall->lang('plaintext')));
-	
+
 	$solution = WC_CryptoChall::generateSolution($SOLUTION, true, true);
 	$pt = $chall->lang('plaintext', array($solution));
 	$pt = strtoupper($pt);

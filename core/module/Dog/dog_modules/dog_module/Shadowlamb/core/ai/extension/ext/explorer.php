@@ -5,10 +5,10 @@ class SR_AI_explorer extends SR_AI_traveller
 	public function ai_goal(SR_RealNPC $npc)
 	{
 		echo __CLASS__.__FUNCTION__.': '.$npc->getClassName();
-		
+
 		$cityname = $this->getCityname();
 		$currcity = $npc->getParty(false)->getCity();
-		
+
 		if ($currcity === $cityname)
 		{
 			if (self::canExplore($cityname))
@@ -17,7 +17,7 @@ class SR_AI_explorer extends SR_AI_traveller
 			}
 		}
 	}
-	
+
 	public static function canExplore(SR_RealNPC $npc, $cityname)
 	{
 		return true;

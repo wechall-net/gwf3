@@ -7,17 +7,17 @@ final class Shadowcmd_say extends Shadowcmd
 		{
 			return false;
 		}
-		
+
 		$p = $player->getParty();
 		$ep = $p->getEnemyParty();
 		$pname = $player->getName();
-		
+
 		if ($p->isTalking() && ($ep !== false) )
 		{
 			$p->ntice('5085', array($pname, $message));
 			$ep->ntice('5085', array($pname, $message));
 			$p->setContactEta(60);
-			
+
 			$el = $ep->getLeader();
 			if ($el->isNPC())
 			{

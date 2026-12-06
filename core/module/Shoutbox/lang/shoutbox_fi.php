@@ -13,7 +13,7 @@ $lang = array(
 	'err_flood_time' => 'Odota %s ennen kuin huudat uudestaan.',
 	'err_flood_limit' => 'Olet ylittänyt rajasi %s viestiä päivässä.',
 	'err_message' => 'Viestisi täytyy olla %s:stä %s:een merkkiä pitkä.',
-	
+
 	# Viestit
 	'msg_shouted' => 'Huuto lähetetty.<br/>Go back to <a href="%s">%s</a>.',
 	'msg_deleted' => 'Viesti poistettu.',

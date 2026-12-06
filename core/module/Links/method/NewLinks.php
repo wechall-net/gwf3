@@ -7,7 +7,7 @@ final class Links_NewLinks extends GWF_Method
 {
 	const DEFAULT_BY = 'link_date';
 	const DEFAULT_DIR = 'ASC';
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -18,21 +18,21 @@ final class Links_NewLinks extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		GWF_Website::setPageTitle($this->module->lang('pt_new_links'));
 		GWF_Website::setMetaTags($this->module->lang('mt_new_links'));
-		
+
 		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/module/Links/gwf_links.js');
-		
+
 		if (Common::getGet('markread') !== false) {
 			return $this->onMarkAllRead().$this->templateNewLinks();
 		}
-		
+
 		return $this->templateNewLinks();
 	}
-	
+
 	private function templateNewLinks()
 	{
 		$user = GWF_Session::getUser();
@@ -57,19 +57,19 @@ final class Links_NewLinks extends GWF_Method
 		);
 		return $this->module->templatePHP('new_links.php', $tVars);
 	}
-	
+
 	private function onMarkAllRead()
 	{
 		if (false === ($user = GWF_Session::getUser())) {
 			return '';
 		}
-		
+
 		$table = GWF_Links::table('GWF_Links');
-		
+
 		if (false === ($result = $table->select('*'))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		while (false !== ($link = $table->fetch($result, GDO::ARRAY_O)))
 		{
 			$link instanceof GWF_Links;
@@ -79,13 +79,13 @@ final class Links_NewLinks extends GWF_Method
 			}
 		}
 		$table->free($result);
-		
+
 		$data = $user->getUserData();
 		$data[Module_Links::USERDATA_MARK] = GWF_Time::getDate(GWF_Date::LEN_SECOND);
 		if (false === $user->saveUserData($data)) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_marked_all_read');
 	}
 }

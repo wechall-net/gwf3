@@ -7,7 +7,7 @@ $cat = array_shift($tVars['cats']);
 
 while (count($tVars['cats']) !== 0)
 {
-	
+
 }
 
 
@@ -20,16 +20,16 @@ foreach ($tVars['cats'] as $cat)
 	{
 		$tabs[$id] = $tabs[$pid].'+-';
 	}
-	
+
 	$tab = $tabs[$pid];
 	echo $tab;
-	
+
 	$moveup = sprintf('<a href="%sindex.php?mo=Category&me=Tree&up=%s">^</a>', GWF_WEB_ROOT, $cat['id']);
 	$movedo = sprintf('<a href="%sindex.php?mo=Category&me=Tree&up=%s">v</a>', GWF_WEB_ROOT, $cat['id']);
-	
+
 	echo $cat['id'].'['.$cat['key'].']'.$moveup.' '.$movedo.PHP_EOL;
-	
-	
+
+
 }
 echo '</pre>'.PHP_EOL;
 

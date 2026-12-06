@@ -7,7 +7,7 @@ final class Konzert_Install
 		)).
 		self::installDefaultTermine($module);
 	}
-	
+
 	private static function installDefaultTermine()
 	{
 		$table = GDO::table('Konzert_Termin');
@@ -15,9 +15,9 @@ final class Konzert_Install
 		{
 			return '';
 		}
-		
+
 		$defaults = array(
-			
+
 			array(
 				"20111112", # date
 				"2000", # time
@@ -26,7 +26,7 @@ final class Konzert_Install
 				"Altes Kurhaus Aachen<br/>Kurhausstr. 2<br/>52062 Aachen<br/>Eingang: Klangbrücke", # loc
 				'', #tickets
 			),
-			
+
 			array(
 				"20120121",
 				"2000",
@@ -35,7 +35,7 @@ final class Konzert_Install
 				"Bürgerhaus Rees<br/>Markt 1<br/>46459 Rees", # loc
 				'', # tickets
 			),
-			
+
 			array(
 				"20120204",
 				"2000",
@@ -44,7 +44,7 @@ final class Konzert_Install
 				"Forum Wasserturm<br/>Rheinstrasse 10<br/>Meerbusch-Lank",
 				"", # tickets
 			),
-			
+
 			array(
 				"20120303",
 				"1930",
@@ -53,7 +53,7 @@ final class Konzert_Install
 				"Veranstaltungszentrum<br/>Vaßbendersaal,Schützenhaus<br/>Schützenplatz 1<br/>42853 Remscheid",
 				"", # tickets
 			),
-			
+
 			array(
 				"20120317",
 				"",
@@ -62,7 +62,7 @@ final class Konzert_Install
 				"Rathaussaal<br/>Rathausplatz 1<br/>47551 Bedburg-Hau",
 				"", # tickets
 			),
-			
+
 			array(
 				"20120324",
 				"",
@@ -71,7 +71,7 @@ final class Konzert_Install
 				"Rathaussaal<br/>Rathausplatz 1<br/>47551 Bedburg-Hau",
 				"", # tickets
 			),
-			
+
 			array(
 				"20120421",
 				"1930",
@@ -80,7 +80,7 @@ final class Konzert_Install
 				"Rittergut Haus Martfeld<br/>Haus Martfeld 1<br/>58332 Schwelm",
 				"", # tickets
 			),
-			
+
 			array(
 				"20120428",
 				"2000",
@@ -89,7 +89,7 @@ final class Konzert_Install
 				"Kulturzentrum Rheinkamp<br/>Kopernikusstraße 11<br/>47445 Moers",
 				"", # tickets
 			),
-			
+
 			array(
 				"20120518",
 				"",
@@ -106,7 +106,7 @@ final class Konzert_Install
 				"Hotel &amp; Spa<br/>Das Tegernsee",
 				"", # tickets 
 			),
-			
+
 //			array(
 //				"20120517",
 //				"1600",
@@ -115,7 +115,7 @@ final class Konzert_Install
 //				"Restaurant im Nationalpark Eifel<br/>im großen Kursaal<br/>Kurhausstraße 5<br/>53937 Schleiden",
 //				"", # tickets
 //			),
-			
+
 			array(
 				"20120714",
 				"",
@@ -124,7 +124,7 @@ final class Konzert_Install
 				"<a href=\"http://www.chateaujemeppe.eu\">Chateau Jemeppe</a><br/>Rue Felix Lefevre 24<br/>6900 Hargimont Belgique<br/>Tel. 084 22 59 01",
 				"", # tickets
 			),
-			
+
 			array(
 				"20120922",
 				"1930",
@@ -133,7 +133,7 @@ final class Konzert_Install
 				"Wandelhalle",
 				"", # tickets
 			),
-	
+
 			array(
 				"20121003",
 				"1600",
@@ -145,11 +145,11 @@ final class Konzert_Install
 		);
 
 		$back = '';
-		
+
 		foreach ($defaults as $data)
 		{
 			list($date, $time, $prog, $city, $loc, $tic) = $data;
-			
+
 			if (false === $table->insertAssoc(array(
 				'kt_id' => 0,
 				'kt_date' => $date,
@@ -164,7 +164,7 @@ final class Konzert_Install
 				$back .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
-		
+
 		return $back;
 	}
 }

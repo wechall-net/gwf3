@@ -20,7 +20,7 @@ foreach ($dec as $n)
 		$out .= '?';
 		continue;
 	}
-	
+
 	$c = '';
 	while ($n > 0)
 	{

@@ -6,7 +6,7 @@ final class Quest_Redmond_Johnson_2 extends SR_Quest
 
 	public function getRewardXP() { return 5; }
 	public function getRewardNuyen() { return 650; }
-		
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$data = $this->getQuestData();
@@ -23,7 +23,7 @@ final class Quest_Redmond_Johnson_2 extends SR_Quest
 			}
 		}
 		$this->saveQuestData($data);
-		
+
 		if (isset($data['J']) && isset($data['H']))
 		{
 			$this->onSolve($player);
@@ -45,7 +45,7 @@ final class Quest_Redmond_Johnson_2 extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function onQuestSolve(SR_Player $player)
 	{
 		return $player->message($this->lang('reward', array($this->displayRewardNuyen(), $this->getRewardXP())));

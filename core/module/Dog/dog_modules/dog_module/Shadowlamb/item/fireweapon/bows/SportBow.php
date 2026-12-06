@@ -8,9 +8,9 @@ final class Item_SportBow extends SR_Bow
 	public function getItemWeight() { return 950; }
 	public function getItemPrice() { return 150; }
 	public function getItemDescription() { return 'A sporting bow. Can do some damage too.'; }
-	
+
 	public function getItemRequirements() { return array(); }
-	
+
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

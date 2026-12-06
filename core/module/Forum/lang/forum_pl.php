@@ -223,7 +223,7 @@ $lang = array(
 		PHP_EOL.
 		'Pozdrawiamy'.PHP_EOL.
 		'Nasz '.GWF_SITENAME.' zespół WeChall'.PHP_EOL,
-		
+
 	'submail_body_part' =>  # that`s the %s above
 		'Od: %s'.PHP_EOL.
 		'Tytuł: %s'.PHP_EOL.
@@ -232,7 +232,7 @@ $lang = array(
 		PHP_EOL.
 		'<hr/>'.PHP_EOL.
 		PHP_EOL,
-		
+
 	# v2.01 (last seen)
 	'last_seen' => 'Ostatnio widziany: %s',
 
@@ -254,7 +254,7 @@ $lang = array(
 	'th_thread_pollid' => 'Twoja ankieta',
 	'pi_poll_add' => 'Tutaj możesz dołączyć ankietę do tematu, bądź stworzyć nową.<br/>Po jej stworzeniu musisz ponownie dołączyć ja do wątku..',
 	'sel_poll' => 'Wybierz ankietę',
-		
+
 	# v2.05 (refinish)
 	'th_hidden' => 'Czy ukryty?',
 	'th_thread_viewcount' => 'Obejrzeń',
@@ -264,15 +264,15 @@ $lang = array(
 	'th_guest_view' => 'Udostępnić wgląd dla gości?',
 	'pt_history' => 'Historia forum - Strona %s / %s',
 	'btn_unread' => 'Nowe wątki',
-		
+
 	# v2.06 (Admin Area)
 	'th_approve' => 'Akceptuj',
 	'th_delete' => 'Usuń',
-		
+
 	# v2.07 rerefinish
 	'btn_pm' => 'PM',
 	'permalink' => 'link',
-		
+
 	# v2.08 (attachment)
 	'cfg_postcount' => 'Postcount',
 	'msg_attach_added' => 'Your attachment has been uploaded. <a href="%s">Click here to return to your post.</a>',
@@ -299,7 +299,7 @@ $lang = array(
 	'lang_root_descr' => 'Non english boards',
 	'md_board' => GWF_SITENAME.' Forums. %s',
 	'mt_board' => GWF_SITENAME.', Forum, Guest Posts, Alternate, Forum, Software',
-		
+
 	# v2.10 subscribers
 	'subscribers' => '%s have subscribed to this thread and receive emails on new posts.',
 	'th_hide_subscr' => 'Hide your subscriptions?',
@@ -312,7 +312,7 @@ $lang = array(
 	# v3.00 fixes 12
 	'info_hidden_attach_guest' => 'You need to login to see an attachment.',
 	'msg_cleanup' => 'I have deleted %s threads and %s posts that have been in moderation.',
-		
+
 	# v1.05 (subscriptions)
 	'submode' => 'Your global subscription mode is set to: &quot;%s&quot;.',
 	'submode_all' => 'The whole board',

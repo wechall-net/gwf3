@@ -19,20 +19,20 @@ final class WeChall_RankingLang extends GWF_Method
 			GWF_Website::redirect(GWF_WEB_ROOT.'lang_ranking/'.$iso);
 			die();
 		}
-		
+
 		if (false === ($lang = GWF_Language::getByISO(Common::getGet('iso')))) {
 			if (false === ($lang = GWF_Language::getByISO('en'))) {
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
-		
+
 		if (false !== ($username = Common::getGet('username'))) {
 			return $this->templateRankingFor($lang, $username);
 		}
-		
+
 		return $this->templateRanking($lang, GWF_Session::getUser());
 	}
-	
+
 	private function templateRankingFor(GWF_Language $lang, $username)
 	{
 		if (false === ($user = GWF_User::getByName($username))) {
@@ -40,7 +40,7 @@ final class WeChall_RankingLang extends GWF_Method
 		}
 		return $this->templateRanking($lang, $user);
 	}
-	
+
 	private function templateRanking(GWF_Language $lang, $user)
 	{
 		$db = gdo_db();
@@ -55,16 +55,16 @@ final class WeChall_RankingLang extends GWF_Method
 		if (false === ($result = $db->queryFirst($query))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		# Page Menu
 		$nItems = intval($result['c']);
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		list($page, $hl_rank) = $this->getPageRank($langid, $ipp, $user);
-		
+
 		GWF_Website::setPageTitle($this->module->lang('pt_langrank', array($lang->displayName(), $page, $nPages)));
 		GWF_Website::setMetaTags($this->module->lang('mt_ranking_lang', array($lang->displayName())));
 		GWF_Website::setMetaDescr($this->module->lang('md_ranking_lang', array($lang->displayName(), $page, $nPages)));
-		
+
 //		echo 'PAGE:';
 //		var_dump($page);
 //		
@@ -73,7 +73,7 @@ final class WeChall_RankingLang extends GWF_Method
 //		
 		$page = Common::clamp($page, 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		
+
 		# Query Data
 		$query =
 			"SELECT r1.regat_uid AS user_id, user_name, user_level, user_countryid, r1.regat_sid, r1.regat_solved AS solved, r2.sum AS sum ".
@@ -85,9 +85,9 @@ final class WeChall_RankingLang extends GWF_Method
 		if (false === ($result = $db->queryRead($query))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 //		var_dump($query);
-		
+
 		$data = array();
 		while (false !== ($row = $db->fetchAssoc($result)))
 		{
@@ -113,7 +113,7 @@ final class WeChall_RankingLang extends GWF_Method
 		);
 		return $this->module->templatePHP('ranking_lang.php', $tVars);
 	}
-	
+
 	private function getPageRank($langid, $ipp, $user)
 	{
 //		return array(1,1);
@@ -122,28 +122,28 @@ final class WeChall_RankingLang extends GWF_Method
 			$page = (int) $page;
 			return array($page, ($page-1)*$ipp+1);
 		}
-		
+
 		# Not logged in, so default is page1, rank1 (unless specified)
 		if ($user === false || $user->isOptionEnabled(0x10000000)) {
 			return array(1, 1);
 		}
-		
+
 		$regat = GWF_TABLE_PREFIX.'wc_regat';
 		# Logged in, we show the current user
 //		$query = 
 //			"SELECT SUM(regat_score) FROM $regat WHERE regat_uid=$userid HAVING regat_langid=$langid;";	 
 //		$query = "SELECT COUNT(*) AS c FROM gwf_wc_regat GROUP BY regat_uid WHERE SUM(regat_score)>1234 HAVING regat_langid=1";
-		
+
 //		$query = "SELECT COUNT(*) AS c FROM $regat WHERE regat_langid=$langid GROUP BY regat_uid HAVING SUM(regat_score) > 1234";
-		
+
 //		$query = "SELECT v1a.userid, COUNT(v1b.userid) AS cnt FROM v1 AS v1a JOIN v1 AS v1b ON (v1a.total, v1a.userid) <= (v1b.total, v1b.userid) GROUP BY v1a.userid ORDER BY cnt ASC"
 //		$query = "SELECT v1a.regat_uid, COUNT(v1b.regat_uid) AS cnt FROM $regat AS v1a JOIN $regat AS v1b ON (SUM(regat_score), v1a.regat_uid) <= (SUM(regat_score), v1b.userid) GROUP BY v1a.regat_uid ORDER BY cnt ASC";
 //		SELECT regat_onsitename, SUM(regat_score) AS total FROM gwf_wc_regat WHERE regat_langid=1 GROUP BY regat_uid, regat_langid ORDER BY total DESC LIMIT 3;
-		
+
 //		$query = "SELECT regat_uid, SUM(regat_score) AS total FROM gwf_wc_regat WHERE regat_langid=1 GROUP BY regat_uid ORDER BY total DESC LIMIT 1;";
 //		$query = "SELECT COUNT(*) AS c FROM $regat AS r1 JOIN (SELECT SUM(regat_score) AS total FROM gwf_wc_regat WHERE regat_langid=1 GROUP BY regat_uid) AS r2 WHERE total>1234";
 //		$query = "SELECT COUNT(*) FROM $regat WHERE SUM(regat_score) > 80000 GROUP BY regat_uid HAVING regat_langid=1";
-		
+
 		# YAY \o/ 
 		#SELECT SUM(regat_score) FROM gwf_wc_regat WHERE regat_langid=1 GROUP BY regat_uid HAVING SUM(regat_score)>180000;
 		$db = gdo_db();
@@ -156,7 +156,7 @@ final class WeChall_RankingLang extends GWF_Method
 			return array(1, 1);
 		}
 		$score = $result['s'];
-		
+
 		$query = "SELECT SUM(regat_score) FROM $regat WHERE regat_langid=$langid GROUP BY regat_uid HAVING (SUM(regat_score)>($score)) OR (SUM(regat_score)=($score) AND regat_uid<$userid)";
 		if (false === ($result = $db->queryRead($query))) {
 			$db->free($result);

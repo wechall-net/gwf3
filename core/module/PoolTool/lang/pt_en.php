@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	
+
 	# Menu
 	'menu_dl' => 'Download',
 	'menu_about' => 'About',
@@ -94,7 +94,7 @@ $lang = array(
 	'th_hour_a' => 'From Hour',
 	'th_hour_b' => 'To Hour',
 	'th_ips' => 'IPs',
-		
+
 	# monnino fixes
 	'cfg_ptmpw' => 'PoolTool Password',
 );

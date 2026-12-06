@@ -20,13 +20,13 @@ final class Shadowcmd_gmprison extends Shadowcmd
 			$bot->reply('The player name is ambigious.');
 			return false;
 		}
-		
+
 		if (false === $target->isCreated())
 		{
 			$bot->reply(sprintf('The player %s has not started a game yet.', $args[0]));
 			return false;
 		}
-		
+
 		$p = $target->getParty();
 		$a = $p->getAction();
 		if ($a !== SR_Party::ACTION_INSIDE && $a !== SR_Party::ACTION_OUTSIDE)
@@ -34,9 +34,9 @@ final class Shadowcmd_gmprison extends Shadowcmd
 			$bot->reply('The party with '.$args[0].' is moving.');
 			return false;
 		}
-		
+
 		$p->pushAction(SR_Party::ACTION_INSIDE, 'Prison_Block1');
-		
+
 	}
 }
 ?>

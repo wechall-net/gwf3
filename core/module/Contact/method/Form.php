@@ -93,14 +93,14 @@ final class Contact_Form extends GWF_Method
 
 		return $this->onSendB($form->getVar('email'), $form->getVar('message'));
 	}
-	
+
 	private function onSendB($email, $message)
 	{
 		$admin = GWF_Group::ADMIN;
 		if (false === ($adminids = GDO::table('GWF_UserGroup')->selectColumn('ug_userid', "group_name='{$admin}'", '', array('group')))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		$send_to = array();
 		foreach ($adminids as $userid)
 		{

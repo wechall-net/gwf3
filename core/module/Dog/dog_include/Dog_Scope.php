@@ -5,12 +5,12 @@ final class Dog_Scope
 	 * @var Dog_User
 	 */
 	private $user;
-	
+
 	/**
 	 * @var Dog_Channel
 	 */
 	private $channel;
-	
+
 	/**
 	 * @var Dog_Server
 	 */
@@ -22,22 +22,22 @@ final class Dog_Scope
 		$this->channel = $chan;
 		$this->server = $serv;
 	}
-	
+
 	public function getUser()
 	{
 		return $this->user;
 	}
-	
+
 	public function getChannel()
 	{
 		return $this->channel;
 	}
-	
+
 	public function getServer()
 	{
 		return $this->server;
 	}
-	
+
 	public function __toString()
 	{
 		$uid = $this->user ? $this->user->getID() : '?';
@@ -45,5 +45,5 @@ final class Dog_Scope
 		$sid = $this->server ? $this->server->getID() : '?';
 		return sprintf('SCOPE(U:%s,C:%s,S:%s)', $uid, $cid, $sid);
 	}
-	
+
 }

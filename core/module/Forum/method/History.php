@@ -12,7 +12,7 @@ final class Forum_History extends GWF_Method
 			'RewriteRule ^forum/history/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Forum&me=History&by=$1&dir=$2&page=$3'.PHP_EOL.
 			'RewriteRule ^forum/history$ index.php?mo=Forum&me=History&by=thread_lastdate&dir=ASC'.PHP_EOL;
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -23,16 +23,16 @@ final class Forum_History extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		if (false === ($error = $this->sanitize())) {
 			return $error;
 		}
-		
+
 		return $this->templateLatest();
 	}
-	
+
 	######################
 	### Sanitize These ###
 	######################
@@ -45,7 +45,7 @@ final class Forum_History extends GWF_Method
 	private $dir;
 	private $orderby;
 	private $conditions;
-	
+
 	private function sanitize()
 	{
 		$this->threads = GDO::table('GWF_ForumThread');
@@ -58,11 +58,11 @@ final class Forum_History extends GWF_Method
 		$this->dir = $_GET['dir'] = Common::getGet('dir', 'ASC');
 		$this->orderby = $this->threads->getMultiOrderby($this->by, $this->dir);
 	}
-	
+
 	private function templateLatest()
 	{
 		GWF_Website::setPageTitle($this->module->lang('pt_history', array($this->page, $this->nPages)));
-		
+
 		$tVars = array(
 			'by' => $this->by,
 			'dir' => $this->dir,
@@ -72,5 +72,5 @@ final class Forum_History extends GWF_Method
 		);
 		return $this->module->templatePHP('history.php', $tVars);
 	}
-	
+
 }

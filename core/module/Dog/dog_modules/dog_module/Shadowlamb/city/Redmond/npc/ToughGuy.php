@@ -23,6 +23,6 @@ final class Redmond_ToughGuy extends SR_NPC
 			'distance' => rand(0, 2),
 		);
 	}
-	
+
 }
 ?>

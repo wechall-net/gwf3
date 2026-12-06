@@ -12,7 +12,7 @@ final class Seattle_DElve2 extends SR_TalkingNPC
 		}
 		$quest1 = SR_Quest::getQuest($player, 'Renraku_I');
 		$quest2 = SR_Quest::getQuest($player, 'Renraku_II');
-		
+
 		switch ($word)
 		{
 			case 'experiment':
@@ -24,7 +24,7 @@ final class Seattle_DElve2 extends SR_TalkingNPC
 					$quest2->accept($player);
 				}
 				return true;
-				
+
 			case 'renraku':
 			default:
 				if ($quest1->isInQuest($player))

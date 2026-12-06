@@ -15,7 +15,7 @@ final class Dog_Plugin
 	public static function getPlugDirSecret() { return DOG_PATH.'dog_plugins/dog_plugin_secret'; }
 	public static function getPlugDirUser() { return DOG_PATH.'dog_plugins/dog_plugin_user_'.Dog::getUnixUsername(); }
 	public static function sort_power_descending(Dog_Plugin $a, Dog_Plugin $b) { return $a->getPower() - $b->getPower(); }
-	
+
 	/**
 	 * Get a plugin by name.
 	 * @param string $name
@@ -26,7 +26,7 @@ final class Dog_Plugin
 		self::getPlugins($name);
 		return count(self::$PLUGIN) > 0 ? self::$PLUGIN[0] : false;
 	}
-	
+
 	/**
 	 * Get plugin by name and check permissions.
 	 * @param Dog_Server $serv
@@ -49,7 +49,7 @@ final class Dog_Plugin
 		}
 		return count($back) > 0 ? $back[0] : false;
 	}
-	
+
 	public static function getPlugins($name)
 	{
 		self::$PLUGIN = array();
@@ -63,7 +63,7 @@ final class Dog_Plugin
 		usort(self::$PLUGIN, array(__CLASS__, 'sort_power_descending'));
 		return self::$PLUGIN;
 	}
-	
+
 	/**
 	 * Filewalker for getPlugins
 	 * @see GWF_File::filewalker
@@ -79,8 +79,8 @@ final class Dog_Plugin
 	#####################
 	### END OF STATIC ###
 	#####################
-	
-	
+
+
 	#####################
 	### Plugin Object ###
 	#####################
@@ -90,7 +90,7 @@ final class Dog_Plugin
 	private $defdis;# 1=defaultDisabled, 0=normal
 	private $path;  # file to include
 	private $trans; # lang file
-	
+
 	public function __construct($name, $path, $priv='Pb')
 	{
 		$this->name = strtolower($name);
@@ -100,7 +100,7 @@ final class Dog_Plugin
 		$this->path = $path;
 // 		$this->trans = NULL;
 	}
-	
+
 	public function getName() { return $this->name; }
 	public function displayName() { return $this->name; }
 	public function msg() { return trim(Common::substrFrom(Dog::getIRCMsg()->getArg(1), ' ', '')); }
@@ -120,7 +120,7 @@ final class Dog_Plugin
 	public function getScope() { return $this->scope; }
 	public function isInScope($serv, $chan) { return Dog::isInScope($serv, $chan, $this->scope); }
 	public function hasPermission($serv, $chan, $user) { return Dog::hasPermission($serv, $chan, $user, $this->priv, $this->scope); }
-	
+
 	/**
 	 * Check if plugin is enabled for server and optional channel.
 	 * @param Dog_Server $server
@@ -138,8 +138,8 @@ final class Dog_Plugin
 		}
 		return true;
 	}
-	
-	
+
+
 	############
 	### Lang ###
 	############
@@ -152,14 +152,14 @@ final class Dog_Plugin
 		if ($this->trans === NULL)
 		{
 			$this->trans = array();
-			
+
 			if  ( (false !== ($file = file_get_contents($this->path)))
 				&&(preg_match('/\\$lang *= *([^;]+)\);/i', $file, $match)) )
 			{
 				$this->trans = eval("return {$match[1]});");
 			}
 		}
-		
+
 		return $this->trans;
 	}
 	public function rplyAction($key, $args=NULL) { return $this->replyAction($this->lang($key, $args)); }
@@ -171,31 +171,31 @@ final class Dog_Plugin
 	{
 		return $this->langISO(Dog::getLangISO(), $key, $args);
 	}
-	
+
 	public function langISO($iso, $key, $args=NULL)
 	{
 		$lang = $this->loadLang();
-		
+
 		if (!isset($lang[$iso]))
 		{
 			$iso = 'en';
 		}
-		
+
 		if ( (!isset($lang[$iso])) || (!isset($lang[$iso][$key])) )
 		{
 			return $this->langNotFound($key, $args);
 		}
-		
+
 		return $this->replaceArgs($lang[$iso][$key], $args);
 	}
-	
+
 	private function replaceArgs($back, $args=NULL)
 	{
 		$t = Dog::getTrigger();
 		$back = str_replace(array('%BOT%', '%CMD%', '%T%'), array(Dog::getNickname(), $t.$this->name, $t), $back);
 		return $args === NULL ? $back : vsprintf($back, $args);
 	}
-	
+
 	private function langNotFound($key, $args=NULL)
 	{
 		return $key.print_r($args, true);
@@ -226,17 +226,17 @@ final class Dog_Plugin
 		}
 		return $row === false ? array() : Dog_Var::parseConfigVars(trim(substr($row, strlen($MAGIC))), NULL, $this->name);
 	}
-	
+
 	public function showConfigVarNames($scope)
 	{
 		Dog::rply('msg_plgvars', array($this->displayName(), Dog_Var::showVarNames($this->getConfigVars(), $scope)));
 	}
-	
+
 	public function showConfigVar($scope, $varname)
 	{
 		Dog_Var::showVar($this->getConfigVars(), $varname, $this, $this->lang("conf_$varname"), $scope);
 	}
-	
+
 	public function setConfigVar($scope, $varname, $value)
 	{
 		Dog_Var::setVar($this->getConfigVars(), $varname, $value, $scope);

@@ -2,9 +2,9 @@
 final class BAIM_Admin extends GWF_Method
 {
 	private $user;
-	
+
 	public function getUserGroups() { return 'admin'; }
-	
+
 	public function execute()
 	{
 		if (false !== Common::getPost('newdemo')) {
@@ -15,7 +15,7 @@ final class BAIM_Admin extends GWF_Method
 		}
 		return $this->templateAdmin();
 	}
-	
+
 	private function templateAdmin()
 	{
 		$form_flush = $this->formFlushDemo();
@@ -26,7 +26,7 @@ final class BAIM_Admin extends GWF_Method
 		);
 		return $this->module->templatePHP('admin.php', $tVars);
 	}
-	
+
 	### More Demo
 	private function formNewDemo()
 	{
@@ -36,7 +36,7 @@ final class BAIM_Admin extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function validate_username($m, $arg)
 	{
 		if (false === ($this->user = GWF_User::getByName($arg))) {
@@ -44,7 +44,7 @@ final class BAIM_Admin extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function onNewDemo()
 	{
 		$form_new_demo = $this->formNewDemo();
@@ -60,21 +60,21 @@ final class BAIM_Admin extends GWF_Method
 		$emc = $table->escape($emc);
 		$demo = BAIM_MC::DEMO;
 		$count = $table->countRows("bmc_mc='$emc' AND bmc_options&$demo");
-		
+
 		if ($count > 1) {
 			return $this->module->error('err_mc_cheater');
 		}
-		
+
 		elseif ($count === 0) {
 			return $this->module->error('err_no_mc_set');
 		}
-		
+
 		if (false === $mc->delete()) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 		return $this->module->message('msg_new_demo', array($this->user->displayUsername()));
 	}
-	
+
 	### Flush all demo
 	private function formFlushDemo()
 	{
@@ -83,6 +83,6 @@ final class BAIM_Admin extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 }
 ?>

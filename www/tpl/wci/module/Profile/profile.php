@@ -140,7 +140,7 @@ if (!$p->isContactHidden($user) || $is_admin)
 	if ('' !== ($v = $p->display('prof_irc'))) {
 		echo gwfProfileRow($tLang->lang('th_irc'), $v);
 	}
-	
+
 	$buttons = '';
 	if ('' !== ($email = $u->getValidMail())) {
 		$txt = $tLang->lang('at_mailto', array($u->displayUsername()));
@@ -151,14 +151,14 @@ if (!$p->isContactHidden($user) || $is_admin)
 // 	if (GWF_Session::isLoggedIn()) {
 // 		$buttons .= GWF_Button::generic($tLang->lang('btn_pm'), $u->getPMHref());
 // 	}
-	
+
 	if ($buttons !== '') {
 		echo GWF_Table::rowStart();
 		echo "<td colspan=\"2\" class=\"ce\">$buttons</td>".PHP_EOL;
 		echo GWF_Table::rowEnd();
 	}
-	
-	
+
+
 }
 # Fav Sites
 echo wcProfileFavSites($u->getID());

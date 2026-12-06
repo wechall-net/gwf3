@@ -9,7 +9,7 @@ final class TrollHQ_SleepChamber extends SR_SearchRoom
 	public function getLockLevel() { return 0; }
 	public function getFoundPercentage() { return 50.0; }
 	public function getSearchLevel() { return 5; }
-	
+
 	public function onEnter(SR_Player $player)
 	{
 		if (parent::onEnter($player))

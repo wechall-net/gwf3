@@ -10,12 +10,12 @@ class SR_AI_traveller extends SR_AIExtension
 		}
 		return $city;
 	}
-	
+
 	public function getCityname()
 	{
 		return $this->getCity()->getName();
 	}
-	
+
 	public function ai_goal(SR_RealNPC $npc)
 	{
 		echo __CLASS__.__FUNCTION__.': '.$npc->getClassName();

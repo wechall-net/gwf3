@@ -9,13 +9,13 @@ final class Redmond extends SR_City
 	public function getMinLevel() { return 0; }
 
 	public function getImportNPCS() { return array('Seattle_BlackOp'); }
-	
+
 	public function onEvents(SR_Party $party)
 	{
 		$this->onEventWallet($party);
 		return false;
 	}
-	
+
 	public function onEventWallet(SR_Party $party)
 	{
 		foreach ($party->getMembers() as $member)

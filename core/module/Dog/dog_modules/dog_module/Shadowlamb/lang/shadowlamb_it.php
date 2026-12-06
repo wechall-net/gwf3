@@ -278,7 +278,7 @@ $lang = array(
 ##########################
 '0000' => 'Non hai ancora iniziato il gioco. Digita #inizia razza genere per iniziare a giocare.',
 '0001' => 'Devi effettuare il login per giocare.',
-		
+
 '1002' => 'Ti serve un livello minimo di %s per urlare.', # level
 '1004' => 'Non hai alcuna quest in %s.', # section
 '1006' => 'Non hai i requisiti richiesti: %s.', # statted-list

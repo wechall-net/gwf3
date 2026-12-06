@@ -19,7 +19,7 @@ $lang = array(
         '<br/>'.PHP_EOL.
         'Indice supplémentaire : la clé secrète fait 11 caractères, et contient seulement [a-zA-Z].<br/>'.PHP_EOL.
         'Merci à %6$s et %7$s pour leurs tests et retours sur le challenge.<br/>'.PHP_EOL,
- 
+
     'message' => 'Bonjour, il paraît que vous êtes capable de lire ce texte. C\'est étonnant ! Ce serait bien si vous pouviez laisser un message dans le forum des solutions, nous disant comment vous l\'avez résolu. Oh, j ai oublié de vous donner le mot de passe : %1$s. Dans le cas ou vous essayez encore et que vous n\'avez pas de chance, vous avez peut-être besoin de plus de texte chiffré, donc ce texte est là pour ça. Merci à grimmjowbo pour la traduction.',
 
     'title_src' => 'Code source de <b>&quot;%1$s&quot;</b>',

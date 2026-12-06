@@ -34,7 +34,7 @@ $name = $item->getItemName();
 			echo Module_Lamb::equipButton($item, $player);
 			echo Module_Lamb::dropButton($item, $player);
 		}
-		
+
 		if ($location !== false && $location instanceof SR_Store) {
 			echo Module_Lamb::sellButton($item, $player);
 		}

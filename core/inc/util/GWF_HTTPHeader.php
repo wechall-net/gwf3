@@ -150,7 +150,7 @@ final class GWF_HTTPHeader
 		}
 		return PHP_SAPI === 'cli';
 	}
- 
+
 	/**
 	 * remove response headers
 	 *

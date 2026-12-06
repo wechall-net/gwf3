@@ -11,22 +11,22 @@ final class Dog_Timer
 	private $delay;
 	private $repeat;
 	private $args;
-	
+
 	private static $TIMERS = array();
 	private static $LAST_TIME = NULL;
 	private static $MICROS = 50000;
-	
+
 	public static function init($millis)
 	{
 		self::$LAST_TIME = self::$LAST_TIME === NULL ? microtime(true) : self::$LAST_TIME;
 		self::$MICROS = $millis * 1000;
 	}
-	
+
 	public static function flush()
 	{
 		self::$TIMERS = array();
 	}
-	
+
 	public static function addTimer($func, $args, $delay, $repeat=true)
 	{
 		if ($delay < 0.200)
@@ -35,12 +35,12 @@ final class Dog_Timer
 		}
 		self::$TIMERS[] = new self($func, $args, $delay, $repeat);
 	}
-	
+
 	public static function sleepAndTrigger()
 	{
 		# Trigger
 		self::trigger();
-		
+
 		# Sleep
 		$elapsed = microtime(true) - self::$LAST_TIME;
 		$elapsed *= 1000000;
@@ -50,7 +50,7 @@ final class Dog_Timer
 		}
 		self::$LAST_TIME = microtime(true);
 	}
-	
+
 	private static function trigger()
 	{
 		$now = microtime(true);
@@ -60,7 +60,7 @@ final class Dog_Timer
 			if ($timer->triggers($now))
 			{
 				$timer->execute();
-				
+
 				if (!$timer->repeating($now))
 				{
 					unset(self::$TIMERS[$i]);
@@ -68,7 +68,7 @@ final class Dog_Timer
 			}
 		}
 	}
-	
+
 	public function __construct($func, $args, $delay, $repeat=true)
 	{
 		$this->func = $func;
@@ -77,12 +77,12 @@ final class Dog_Timer
 		$this->delay = $delay;
 		$this->repeat = $repeat;
 	}
-	
+
 	public function triggers($now)
 	{
 		return $this->time <= $now;
 	}
-	
+
 	public function repeating($now)
 	{
 		if (!$this->repeat)
@@ -92,7 +92,7 @@ final class Dog_Timer
 		$this->time = $now + $this->delay;
 		return true;
 	}
-	
+
 	public function execute()
 	{
 	    if (is_array($this->func))

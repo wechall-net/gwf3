@@ -7,7 +7,7 @@ final class Quest_Redmond_Temple extends SR_Quest
 	public function getRewardXP() { return 5; }
 	public function getRewardItems() { return array('Amulet_of_max_mp:10'); }
 	public function getNeededAmount() { return 25; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if ($this->getAmount() >= $this->getNeededAmount())
@@ -22,7 +22,7 @@ final class Quest_Redmond_Temple extends SR_Quest
 // 			$npc->reply(sprintf('I see you have told %d/%d citizens about the temple. Do some more work please.', $this->getAmount(), $this->getNeededAmount()));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();
@@ -50,7 +50,7 @@ final class Quest_Redmond_Temple extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function onMerchandize(SR_TalkingNPC $npc, SR_Player $player)
 	{
 		$npc->reply($this->lang('m_'.rand(0,4)));

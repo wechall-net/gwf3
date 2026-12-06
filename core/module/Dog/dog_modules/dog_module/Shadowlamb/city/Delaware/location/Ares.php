@@ -10,7 +10,7 @@ final class Delaware_Ares extends SR_Store
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
 	public function getHelpText(SR_Player $player) { return parent::getHelpText($player).' '.$this->lang($player, 'help'); }
-	
+
 	public function getStoreItems(SR_Player $player)
 	{
 		return array(

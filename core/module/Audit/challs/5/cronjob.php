@@ -4,7 +4,7 @@ function cron_level_5($entry, $fullpath, $args=NULL)
 {
 	$home = $fullpath;
 	$username = $entry;
-	
+
 	$dir = $fullpath.'/level';
 	if (false === ($stat = @stat($dir)))
 	{
@@ -15,7 +15,7 @@ function cron_level_5($entry, $fullpath, $args=NULL)
 	{
 		return;
 	}
-	
+
 	$filename = $home.'/level/5/solution.txt';
 	if (!Common::isFile($filename))
 	{
@@ -25,7 +25,7 @@ function cron_level_5($entry, $fullpath, $args=NULL)
 		@chmod($tmp, '0700');
 		@chown($tmp, $username);
 		@chgrp($tmp, $username);
-		
+
 		// Copy it to user home
 		@rename($tmp, $filename);
 	}

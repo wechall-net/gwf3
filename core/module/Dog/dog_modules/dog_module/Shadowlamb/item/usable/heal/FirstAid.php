@@ -7,7 +7,7 @@ final class Item_FirstAid extends SR_HealItem
 	public function getItemUseTime(){ return 50; }
 	public function getItemPrice() { return 150; }
 	public function isItemFriendly() { return true; }
-	
+
 	public function onItemUse(SR_Player $player, array $args)
 	{
 		if (false === ($target = $this->getFriendlyTarget($player, isset($args[0])?$args[0]:'') )) {
@@ -18,13 +18,13 @@ final class Item_FirstAid extends SR_HealItem
 		if ($oldhp >= $maxhp) {
 			return $player->message(sprintf('%s does not need to get healed.', $target->getName()));
 		}
-		
+
 		$bio = $player->get('biotech');
 		$mingain = 50 + $bio*7;
 		$maxgain = 120 + $bio*12;
 		$gain = round(rand($mingain, $maxgain) / 10, 2);
 		$gained = $target->healHP($gain);
-		
+
 		$message = sprintf(' %s.', Shadowfunc::displayHPGain($oldhp, $gained, $maxhp));
 		$this->announceUsage($player, $target, $message);
 		return true;

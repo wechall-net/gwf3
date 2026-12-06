@@ -11,12 +11,12 @@ final class Quest_Delaware_MCGuest11 extends SR_Quest
 // 	public function getQuestDescription() { return sprintf('Kill %d / %d %s and return to the MacLarens pub.', $this->getAmount(), $this->getNeededAmount(), self::EMO_TYPE); }
 	public function getNeededAmount() { return 10; }
 	public function getRewardNuyen() { return 500; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have = $this->getAmount();
 		$need = $this->getNeededAmount();
-		
+
 		if ($have >= $need)
 		{
 			$npc->reply($this->lang('thx'));
@@ -29,7 +29,7 @@ final class Quest_Delaware_MCGuest11 extends SR_Quest
 // 			return $npc->reply(sprintf("Please kill %d more %s.", $need-$have, self::EMO_TYPE));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();
@@ -55,7 +55,7 @@ final class Quest_Delaware_MCGuest11 extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function onKill(SR_Player $player)
 	{
 		if ($this->isInQuest($player))

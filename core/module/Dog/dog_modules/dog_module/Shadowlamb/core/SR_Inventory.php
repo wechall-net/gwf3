@@ -12,7 +12,7 @@ class SR_Inventory
 	private $inventory;
 	private $cached_grouped = null;
 	private $change_handlers = array();
-	
+
 
 
 	######################
@@ -127,14 +127,14 @@ class SR_Inventory
 			$this->cached_grouped[$name] = array($item->getAmount(), array($id => $item));
 		}
 	}
-	
+
 	private function increaseGroupAmount($item_name, $amount)
 	{
 		if ($this->cached_grouped === null)
 		{
 			return;
 		}
-		
+
 		$this->cached_grouped[$item_name][0] += $amount;
 	}
 
@@ -163,7 +163,7 @@ class SR_Inventory
 		{
 			return;
 		}
-		
+
 		$new_grouped = array();
 		$group1 = &$this->cached_grouped[$item_name1];
 		$group2 = &$this->cached_grouped[$item_name2];
@@ -210,12 +210,12 @@ class SR_Inventory
 	{
 		return count($this->inventory);
 	}
-	
+
 	public function getMaxNumItems()
 	{
 		return $this->size_limit;
 	}
-	
+
 	public function hasRoom($for=1)
 	{
 		if ($this->size_limit === false)
@@ -452,7 +452,7 @@ class SR_Inventory
 
 		return false;
 	}
-	
+
 	public function getItemBySubstring($substr, $requesting_player, $prefer_fullname=true, $verbose=true)
 	{
 		if ($prefer_fullname)
@@ -465,7 +465,7 @@ class SR_Inventory
 		}
 
 		$found_item = false;
-		
+
 		# Reverse search on full name
 		$iso = $requesting_player->getLangISO();
 		for ($item = end($this->inventory); false !== $item; $item = prev($this->inventory))
@@ -484,10 +484,10 @@ class SR_Inventory
 				$found_item = $item;
 			}
 		}
-		
+
 		return $found_item;
 	}
-	
+
 	public function getItem($str, $requesting_player)
 	{
 		if (Common::isNumeric($str))
@@ -605,7 +605,7 @@ class SR_Inventory
 
 		return true;
 	}
-	
+
 	public function itemAmountChanged(SR_Item $item, $amount_change, $modify=true)
 	{
 		if ($item->getPosition() !== $this->type) // make sure it's in here
@@ -618,7 +618,7 @@ class SR_Inventory
 			$name = $item->getItemName();
 			$this->cached_grouped[$name][0] += $amount_change;
 		}
-		
+
 		$this->onChanged();
 
 		return true;
@@ -715,7 +715,7 @@ class SR_Inventory
 				$new_inv[$item2->getID()] = $item2;
 				$last_microtime = $item1->getMicrotime();
 				$item2->saveMicrotime($last_microtime);
-			
+
 			}
 			else if ($current_index == $index2)
 			{
@@ -762,7 +762,7 @@ class SR_Inventory
 					}
 					$last_microtime = $item->getMicrotime();
 				}
-				
+
 			} // if
 
 			$current_index++;

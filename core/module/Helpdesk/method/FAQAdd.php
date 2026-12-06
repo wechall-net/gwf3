@@ -2,7 +2,7 @@
 final class Helpdesk_FAQAdd extends GWF_Method
 {
 	public function getUserGroups() { return array('admin','staff'); }
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -13,7 +13,7 @@ final class Helpdesk_FAQAdd extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		if (isset($_POST['add'])) {
@@ -30,7 +30,7 @@ final class Helpdesk_FAQAdd extends GWF_Method
 		);
 		return $this->module->template('faq_add.tpl', $tVars);
 	}
-	
+
 	private function formAdd()
 	{
 		$data = array(
@@ -45,14 +45,14 @@ final class Helpdesk_FAQAdd extends GWF_Method
 	public function validate_lang($m, $arg) { return GWF_LangSelect::validate_langid($arg, true); }
 	public function validate_question($m, $arg) { return GWF_Validator::validateString($m, 'question', $arg, 4, $m->cfgMaxTitleLen(), false); }
 	public function validate_answer($m, $arg) { return GWF_Validator::validateString($m, 'answer', $arg, 8, $m->cfgMaxMessageLen(), false); }
-	
+
 	private function onAdd()
 	{
 		$form = $this->formAdd();
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error.$this->templateAdd();
 		}
-		
+
 		$faq = new GWF_HelpdeskFAQ(array(
 			'hdf_id' => 0,
 			'hdf_tid' => 0,
@@ -60,11 +60,11 @@ final class Helpdesk_FAQAdd extends GWF_Method
 			'hdf_answer' => $form->getVar('answer'),
 			'hdf_langid' => $form->getVar('lang'),
 		));
-		
+
 		if (false === ($faq->insert())) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateAdd();
 		}
-		
+
 		return $this->module->message('msg_faq_add');
 	}
 }

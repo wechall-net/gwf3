@@ -1,12 +1,12 @@
 <?php
 $lang = array(
-		
+
 	'err_no_mail' => 'Sadly you need to login, so we know where to send emails to.',
 	'msg_mail_sent' => 'We have sent mail to Rudolph, Santa, Sylvester and %s.',
-		
+
 	'p1_subj' => 'Merry Christmas',
 	'p1_body' => 'Wow such mail, very present, such gifted!',
-		
+
 	'p2_subj' => 'Happy New Year!',
 	'p2_body' =>
 		'Dear Challenger,<br/>'.PHP_EOL.
@@ -16,7 +16,7 @@ $lang = array(
 		'<br/>'.PHP_EOL.
 		'We wish you all Happy Challenging!<br/>'.PHP_EOL.
 		'quangtnenemy &amp; gizmore<br/>'.PHP_EOL,
-		
+
 	'title1' => '2013 New Year Special',
 	'info1' =>
 		'Hello %1$s<br/>'.PHP_EOL.

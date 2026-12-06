@@ -3,7 +3,7 @@
 final class PM_Trashcan extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -14,27 +14,27 @@ final class PM_Trashcan extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		if (false !== ($error = $this->sanitize())) {
 			return $error;
 		}
-		
+
 		if (false !== Common::getPost('empty')) {
 			return $this->onEmpty().$this->trashcan();
 		}
-		
+
 		if (false !== (Common::getPost('restore'))) {
 			return $this->onRestore(Common::getPost('pm')).$this->trashcan();
 		}
 		if (false !== ($pmid = Common::getGet('undelete'))) {
 			return $this->onRestore(array($pmid=>'on')).$this->trashcan();
 		}
-		
+
 		return $this->trashcan();
 	}
-	
+
 	private function sanitize()
 	{
 		$pms = GDO::table('GWF_PM');
@@ -45,7 +45,7 @@ final class PM_Trashcan extends GWF_Method
 		$ipp = $this->module->cfgPMPerPage();
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(intval(Common::getGet('page', 1)), 1, $nPages);
-		
+
 		$by = Common::getGet('by', '');
 		$dir = Common::getGet('dir', '');
 		$from = GWF_PageMenu::getFrom($page, $ipp);
@@ -54,12 +54,12 @@ final class PM_Trashcan extends GWF_Method
 
 		$href = $this->getMethodHref(sprintf('&by=%s&dir=%s&page=%%PAGE%%', urlencode($by), urlencode($dir)));
 		$this->pagemenu = GWF_PageMenu::display($page, $nPages, $href);
-		
+
 		$this->sortURL = $this->getMethodHref(sprintf('&by=%%BY%%&dir=%%DIR%%&page=1'));
-		
+
 		return false;
 	}
-	
+
 	private function trashcan()
 	{
 		if ($this->module->cfgAllowDelete()) {
@@ -67,7 +67,7 @@ final class PM_Trashcan extends GWF_Method
 		} else {
 			$form_empty = '';
 		}
-		
+
 		$tVars = array(
 			'pagemenu' => $this->pagemenu,
 			'pms' => $this->trash,
@@ -77,13 +77,13 @@ final class PM_Trashcan extends GWF_Method
 		);
 		return $this->module->templatePHP('trashcan.php', $tVars);
 	}
-	
+
 	private function onRestore($ids)
 	{
 		if (!(is_array($ids))) {
 			return ''; #$this->module->error('err_delete');
 		}
-		
+
 		$user = GWF_Session::getUser();
 		$count = 0;
 		foreach ($ids as $id => $stub)
@@ -99,13 +99,13 @@ final class PM_Trashcan extends GWF_Method
 			}
 			$count++;
 		}
-		
+
 		$this->sanitize();
-		
+
 		return $this->module->message('msg_restored', array($count));
-		
+
 	}
-	
+
 	#############
 	### Empty ###
 	#############
@@ -125,15 +125,15 @@ final class PM_Trashcan extends GWF_Method
 
 		$user = GWF_Session::getUser();
 		$uid = $user->getVar('user_id');
-		
+
 		$form = $this->formEmpty();
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error;
 		}
-		
+
 		$pms = GDO::table('GWF_PM');
 		$del = GWF_PM::OWNER_DELETED;
-		
+
 		if (false === ($result = $pms->deleteWhere("pm_owner=$uid AND pm_options&$del"))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}

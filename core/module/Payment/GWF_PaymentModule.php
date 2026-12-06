@@ -14,7 +14,7 @@ abstract class GWF_PaymentModule extends GWF_Module
 	public abstract function getSupportedCurrencies();
 	public abstract function displayPaysiteButton(GWF_Module $module, GWF_Order $order, GWF_Orderable $gdo, GWF_User $user);
 	public function canAfford($user, $price) { return $price > 0; }
-	
+
 	##################
 	### GWF_Module ###
 	##################
@@ -31,7 +31,7 @@ abstract class GWF_PaymentModule extends GWF_Module
 	}
 	public function cfgSiteFeeBuy() { return (float)$this->getModuleVar('fee_buy', '1.00'); }
 	public function cfgSiteFeeSell() { return (float)$this->getModuleVar('fee_sell', '2.00'); }
-	
+
 //	public function onStartup()
 //	{
 //		if (false !== ($mod_payment = self::getModule('Payment'))) {
@@ -46,22 +46,22 @@ abstract class GWF_PaymentModule extends GWF_Module
 //		require_once 'GWF_Order.php';
 //		return parent::onRequest();
 //	}
-	
+
 //	public function onLoadLanguage()
 //	{
 //		return Module_Payment::instance()->onLoadLanguage();
 //	}
-	
+
 	#####################
 	### Accessability ###
 	#####################
 	private static $payment_modules = array();
-	
+
 	public static function registerPaymentModule(GWF_PaymentModule $module)
 	{
 		self::$payment_modules[$module->getSiteNameToken()] = $module;
 	}
-	
+
 	/**
 	 * @param string $sitename_token (2 or 3 chars)
 	 * @return GWF_PaymentModule
@@ -70,7 +70,7 @@ abstract class GWF_PaymentModule extends GWF_Module
 	{
 		return isset(self::$payment_modules[$sitename_token]) ? self::$payment_modules[$sitename_token] : false;
 	}
-	
+
 	public static function displayPaymentButtons(GWF_Orderable $gdo, $price_total)
 	{
 		$user = GWF_Session::getUser();
@@ -85,7 +85,7 @@ abstract class GWF_PaymentModule extends GWF_Module
 		}
 		return $back;
 	}
-	
+
 	public static function displayPaymentButton(GWF_PaymentModule $module, $mode='2', $order_token=false)
 	{
 		$i = ' style="display:inline;" ';

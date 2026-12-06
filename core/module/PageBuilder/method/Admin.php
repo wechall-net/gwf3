@@ -13,7 +13,7 @@ final class PageBuilder_Admin extends GWF_Method
 	const SHOW_DISABLED = 2;
 	const SHOW_LOCKED = 3;
 	const SHOW_REVS = 4;
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -24,31 +24,31 @@ final class PageBuilder_Admin extends GWF_Method
 			),
 		);
 	}
-	
+
 	public function execute()
 	{
 		return $this->templateAdmin();
 	}
-	
+
 	private function templateAdmin()
 	{
 		$ipp = 50;
 		$pages = GDO::table('GWF_Page');
-		
+
 		$by = Common::getGetString('by', 'page_id');
 		$dir = Common::getGetString('dir', 'ASC');
 		$orderby = $pages->getMultiOrderby($by, $dir);
-		
+
 		$mode = $this->getMode();
 		$where = $this->getWhere($mode);
-		
+
 		$nItems = $pages->countRows($where);
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(Common::getGetInt('page', 1), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		
+
 		$href_base = GWF_WEB_ROOT.'index.php?mo=PageBuilder&me=Admin&mode=';
-		
+
 		$tVars = array(
 			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'index.php?mo=PageBuilder&me=Admin&mode='.$mode.'&by='.urlencode($by).'&dir='.urlencode($dir).'&page=%PAGE%'),
 			'pages' => $pages->selectAll('*', $where, $orderby, NULL, $ipp, $from, GDO::ARRAY_O),
@@ -59,10 +59,10 @@ final class PageBuilder_Admin extends GWF_Method
 			'href_disableds' => $href_base.self::SHOW_DISABLED,
 			'href_locked' => $href_base.self::SHOW_LOCKED,
 		);
-		
+
 		return $this->module->template('admin.tpl', $tVars);
 	}
-	
+
 	private function getMode()
 	{
 		return Common::clamp(Common::getGetInt('mode', 1), 1, self::NUM_MODES);

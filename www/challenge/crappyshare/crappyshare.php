@@ -194,7 +194,7 @@ function upload_please_by_file(array $file)
 	{
 		// Thanks
 		upload_please_thx(file_get_contents($file['tmp_name']));
-		
+
 		// Delete temp file
 		if (false === @unlink($file['tmp_name']))
 		{

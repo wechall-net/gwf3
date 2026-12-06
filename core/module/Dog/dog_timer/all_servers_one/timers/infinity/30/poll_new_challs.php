@@ -18,15 +18,15 @@ foreach ($lines as $line)
 	}
 	foreach ($data as $i => $d) { $data[$i] = str_replace('\\:', ':', $d); }
 	list($sitename, $class, $status, $url, $purl, $users, $links, $challs, $basescore, $avg, $score) = $data;
-	
+
 	if ($status !== 'up') {
 		continue;
 	}
-	
+
 	$setname = "DOG_SITECC_$class";
-	
+
 	$old = GWF_Settings::getSetting($setname, false);
-	
+
 	if ( ($old != $challs) && ($old !== false) )
 	{
 		$amt = $challs - $old;
@@ -39,7 +39,7 @@ foreach ($lines as $line)
 		{
 			$s instanceof Dog_Server;
 			$c = $s->getChannels();
-			
+
 			if (count($c) > 0)
 			{
 				$c = array_shift($c);
@@ -52,7 +52,7 @@ foreach ($lines as $line)
 				}
 			}
 		}
-		
+
 		if (isset($map[$sitename]))
 		{
 			$chan = $map[$sitename];
@@ -69,7 +69,7 @@ foreach ($lines as $line)
 				}
 			}
 		}
-		
+
 		GWF_Settings::setSetting($setname, $challs);
 	}
 }

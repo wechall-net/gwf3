@@ -10,5 +10,5 @@ class SR_AI_questgiver extends SR_AI_chatter
 		$this->ai_say_message('No thanks.');
 		$this->ai_give($player, $item);
 	}
-	
+
 }

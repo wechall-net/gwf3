@@ -7,7 +7,7 @@ final class GWF_CategorySelect
 		{
 			return GWF_HTML::err('ERR_MODULE_MISSING', array('Category'));
 		}
-		
+
 		$langid = GWF_Language::getCurrentID();
 		$data = array();
 		$data[] = array('0', $mod_cat->lang('th_sel'));
@@ -23,7 +23,7 @@ final class GWF_CategorySelect
 		}
 		return GWF_Select::display($name, $data, $selected);
 	}
-	
+
 	public static function validateCat($arg, $allowZero=true)
 	{
 		if ( ( ($arg == 0) && ($allowZero) ) || (GWF_Category::categoryExists($arg)) )

@@ -8,28 +8,28 @@ final class GWF_Page extends GDO
 	const ENABLED = 0x01;
 	const REVISION = 0x02;
 	const TRANSLATION = 0x04;
-	
+
 	const LOGIN_REQUIRED = 0x08; # S
-	
+
 	const SHOW_AUTHOR = 0x10;
 	const SHOW_TRANS = 0x20; # S
 	const SHOW_MODIFIED = 0x40; # S
 	const SHOW_SIMILAR = 0x80; # S
 	const SHOW_FLAGS = 0xF0;
-	
+
 	const STICKYBITS = 0x70E8; # Copied to all translations
-	
+
 	const SMARTY = 0x100;
 	const HTML = 0x200;
 	const BBCODE = 0x400;
 	const MODES = 0x700;
-	
+
 	const COMMENTS = 0x800;
-	
+
 	const INDEXED = 0x1000; # S
 	const FOLLOW = 0x2000; # S
 	const IN_SITEMAP = 0x4000; # S
-	
+
 	const LOCKED = 0x8000; # Not published and in review
 
 	public function getClassName() { return __CLASS__; }
@@ -64,7 +64,7 @@ final class GWF_Page extends GDO
 			'tags' => array(GDO::JOIN, GDO::NULL, array('GWF_PageTagMap', 'page_otherid', 'ptm_pid')),
 		);
 	}
-	
+
 	/**
 	 * Get a page by ID.
 	 * @param int $id
@@ -78,7 +78,7 @@ final class GWF_Page extends GDO
 	 * @return GWF_Page|false
 	 */
 	public static function getByURL($url) { return self::table(__CLASS__)->getBy('page_url', $url); }
-	
+
 	/**
 	 * Get the root page for this page.
 	 * @return GWF_Page|false
@@ -87,10 +87,10 @@ final class GWF_Page extends GDO
 	{
 		return self::getByID($this->getOtherID());
 	}
-	
+
 	public function getID() { return $this->getVar('page_id'); }
 	public function getOtherID() { return $this->getVar('page_otherid'); }
-	
+
 	public function isRoot() { return $this->getID() === $this->getOtherID(); }
 	public function isLocked() { return $this->isOptionEnabled(self::LOCKED); }
 	public function isEnabled() { return $this->isOptionEnabled(self::ENABLED); }
@@ -98,7 +98,7 @@ final class GWF_Page extends GDO
 	public function getMode() { return $this->getOptions() & self::MODES; }
 	public function wantComments() { return $this->isOptionEnabled(self::COMMENTS); }
 	public function getShowFlags() { return $this->getOptions() & self::SHOW_FLAGS; }
-	
+
 	/**
 	 * Get the comments thread.
 	 * @return GWF_Comments
@@ -111,10 +111,10 @@ final class GWF_Page extends GDO
 		}
 		return GWF_Comments::getOrCreateComments('_GWF_PBC_'.$this->getID(), $this->getVar('page_author'));
 	}
-	
+
 	public function hrefEdit() { return GWF_WEB_ROOT.'index.php?mo=PageBuilder&me=Edit&pageid='.$this->getID(); }
 	public function hrefShow() { return GWF_WEB_ROOT.$this->getVar('page_url'); }
-	
+
 	public function displayLang()
 	{
 		if (false === ($lang = GWF_Language::getByID($this->getVar('page_lang'))))
@@ -123,7 +123,7 @@ final class GWF_Page extends GDO
 		}
 		return $lang->displayName();
 	}
-	
+
 	/**
 	 * This checks if a user is page owner.
 	 * @param GWF_User $user
@@ -133,7 +133,7 @@ final class GWF_Page extends GDO
 	{
 		return $user->isUser() ? $user->getID() === $this->getVar('page_author') : false;
 	}
-	
+
 	#############
 	### Hooks ###
 	#############

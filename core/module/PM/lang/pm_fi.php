@@ -9,7 +9,7 @@ $lang = array(
 	'pt_guest' => GWF_SITENAME.' Vieraiden yksityisviestit',
 	'pi_guest' => GWF_SITENAME.'-sivuilla on myös mahdollista lähettää yksityisviesti kirjautumatta sisään, mutta silloin sinuun ei voida ottaa yhteyttä. Näin voit kuitenkin raportoida bugin nopeasti.',
 	'pi_trashcan' => 'Tämä on roskakorisi. Et voi oikeasti poistaa viestejä, mutta voit palauttaa ne',
-	
+
 	# Buttons
 	'btn_ignore' => 'Laita %s sivuutuslistallesi',
 	'btn_ignore2' => 'Sivuuta (jätä huomiotta)',
@@ -79,7 +79,7 @@ $lang = array(
 
 	# Tooltips
 	'tt_pmo_auto_folder' => 'Jos yksittäinen käyttäjä lähettää sinulle tämän määrän yksityisviestejä, hänen viestinsä sijoitetaan automaattisesti omaan kansioon.',
-	
+
 	# Table Headers
 	'th_pmo_options&1' => 'Sähköposti-ilmoitus uusista yksityisviesteistä',
 	'th_pmo_options&2' => 'Salli vieraiden lähettää minulle yksityisviestejä',
@@ -109,7 +109,7 @@ $lang = array(
 		'Tervetuloa sivustolle '.GWF_SITENAME.''.PHP_EOL.
 		PHP_EOL.
 		'Toivottavasti pidät sivuistamme ja viihdyt täällä.'.PHP_EOL,
-		
+
 	# New PM Email
 	'mail_subj' => GWF_SITENAME.': Uusi yksityisviesti käyttäjältä %s',
 	'mail_body' =>
@@ -135,7 +135,7 @@ $lang = array(
 		PHP_EOL.
 		'Terveisin,'.PHP_EOL.
 		GWF_SITENAME.' Robotti'.PHP_EOL,
-		
+
 	# Admin Config
 	'cfg_pm_captcha' => 'Vieraiden täytyy käyttää Captchaa?',
 	'cfg_pm_causes_mail' => 'Salli sähköposti-ilmoitus yksityisviestistä?',
@@ -153,17 +153,17 @@ $lang = array(
 	'cfg_pm_re' => 'Korosta otsikkoa',
 	'cfg_pm_limit_timeout' => 'Yksityisviestirajan aikakatkaisu',
 	'cfg_pm_fname_len' => 'Kansion nimen enimmäispituus',
-	
+
 	# v2.01
 	'err_ignore_admin' => 'Et voi lisätä Adminia sivuutuslistallesi.',
 	'btn_new_folder' => 'Uusi kansio',
-		
+
 	# v2.02
 	'msg_mail_sent' => 'Sähköpostiviesti lähetetty käyttäjälle %s sisältäen alkuperäisen viestisi.',
-		
+
 	# v2.03 SEO
 	'pt_pm' => 'Lähetä yksityisviesti',
-		
+
 	# v2.04 fixes
 	'ft_new_folder' => 'Luo uusi kansio',
 

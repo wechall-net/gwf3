@@ -2,7 +2,7 @@
 final class Admin_BaseCFG extends GWF_Method
 {
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function execute()
 	{
 		if (false !== Common::getPost('gpg_create')) {
@@ -10,7 +10,7 @@ final class Admin_BaseCFG extends GWF_Method
 		}
 		return $this->templateBase();
 	}
-	
+
 	private function templateBase()
 	{
 		$form = $this->formGPGSig();
@@ -19,7 +19,7 @@ final class Admin_BaseCFG extends GWF_Method
 		);
 		return $this->module->template('base_cfg.php', $tVars);
 	}
-	
+
 	###########
 	### GPG ###
 	###########
@@ -31,7 +31,7 @@ final class Admin_BaseCFG extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function formGPGSig()
 	{
 		$data = array(
@@ -40,14 +40,14 @@ final class Admin_BaseCFG extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function onGPGSig()
 	{
 		$form = $this->formGPGSig();
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error;
 		}
-		
+
 		return $this->module->message('msg_gpg_key', array($this->gpg_fingerprint));
 	}
 }

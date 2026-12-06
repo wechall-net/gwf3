@@ -2,7 +2,7 @@
 final class Item_Challenger extends SR_HMG
 {
 	public function getItemLevel() { return 32; }
-	
+
 	public function getAttackTime() { return 42; }
 	public function getAmmoName() { return 'Ammo_9mm'; }
 	public function getBulletsMax() { return 30; }

@@ -6,7 +6,7 @@ final class Download_Staff extends GWF_Method
 
 	public function execute()
 	{
-		
+
 	}
 }
 

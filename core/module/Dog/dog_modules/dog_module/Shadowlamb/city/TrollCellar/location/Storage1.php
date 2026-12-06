@@ -8,7 +8,7 @@ final class TrollCellar_Storage1 extends SR_SearchRoom
 
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
-	
+
 	public function getSearchLoot(SR_Player $player)
 	{
 		$amt = SR_PlayerVar::getVal($player, 'TR_CE_1', 0);

@@ -22,14 +22,14 @@ $lang = array(
 	'btn_bundle' => 'Bundle',
 	'btn_missing' => 'Missing',
 	'btn_code' => 'Submit Sourcecode',
-	
+
 	'ft_checker' => 'Check Language',
 	'ft_bundle' => 'Bundle Lang Files',
 
 	'msg_bundled' => 'Bundled language files in %s (%s files).',
 
 	'err_zip' => 'An error occurred in zip archive in %s line %s.',
-		
+
 	# v1.01
 	'err_probsum' => 'We found a total of %d errors, %d warnings and %d missing files.',
 	'err_missing_en_files' => 'The following %d directories do not contain an english file:',

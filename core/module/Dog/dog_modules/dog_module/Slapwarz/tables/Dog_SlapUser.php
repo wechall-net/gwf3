@@ -11,7 +11,7 @@ final class Dog_SlapUser extends GDO
 			'slapu_malus_c' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	public static function removePoints($userid, $points)
 	{
 		if (false === ($row = GDO::table(__CLASS__)->getRow($userid))) {

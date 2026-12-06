@@ -4,7 +4,7 @@ final class GWF_AdminWebSpiders
 //	const SPIDER_FILE = 'spider_msn.dat';
 //	const SPIDER_FILE = 'spider_test.dat';
 	const SPIDER_FILE = 'spider.dat';
-	
+
 	public static function installHide(Module_Admin $module, $hide)
 	{
 		$users = GDO::table('GWF_User');
@@ -23,38 +23,38 @@ final class GWF_AdminWebSpiders
 		}
 		return '';
 	}
-	
+
 	public static function install(Module_Admin $module, $dropTables)
 	{
 //		if ($module->cfgRobotUsers() === false) {
 //			return '';
 //		}
-		
+
 		$users = GDO::table('GWF_User');
 		$users->deleteWhere("user_name LIKE '[%]'");
 		printf('Deleted %d bots.<br/>', $users->affectedRows());
-		
+
 		GDO::table('GWF_Webspider')->createTable(true);
-		
+
 		$filename = GWF_CORE_PATH.'module/Admin/'.self::SPIDER_FILE;
 		if (false === ($fh = fopen($filename, 'r'))) {
 			return GWF_HTML::err('ERR_FILE_NOT_FOUND', $filename);
 		}
-		
+
 		$ips = array();
 		$botname = '';
-		
+
 		while (true)
 		{
 			if (false === ($line = fgets($fh))) {
 				break;
 			}
 			$line = trim($line);
-			
+
 			if ($line === '' || Common::startsWith($line, '#')) {
 				continue;
 			}
-			
+
 			if (Common::startsWith($line, '['))
 			{
 				if ($botname !== '') {
@@ -70,16 +70,16 @@ final class GWF_AdminWebSpiders
 				$ips[] = $line;
 			}
 		}
-		
+
 		if ($botname !== '') {
 			self::install_spider($botname, $ips);
 			$ips = array();
 		}
 		fclose($fh);
-		
+
 		return '';
 	}
-	
+
 	private static function insert_bot($botname)
 	{
 		$user = new GWF_User(array(
@@ -107,12 +107,12 @@ final class GWF_AdminWebSpiders
 		if (false === ($user->insert())) {
 			return false;
 		}
-		
+
 		echo "Inserted new Bot: $botname<br/>";
-		
+
 		return $user;
 	}
-	
+
 	private static function install_spider($botname, $ips)
 	{
 		GWF_Numeric::setInputCharset('0123456789abcdef');
@@ -171,13 +171,13 @@ final class GWF_AdminWebSpiders
 		}
 //		var_dump($ranged);
 	}
-	
+
 	private static function convertToHex($ip)
 	{
 		$ip = GWF_Numeric::baseConvert($ip, 10, 16);
 		return str_repeat('0', 32-strlen($ip)).$ip;
 	}
-	
+
 	private static function merge_ranges(array $ranged)
 	{
 		$back = array();
@@ -189,13 +189,13 @@ final class GWF_AdminWebSpiders
 			$curr = array_pop($ranged);
 			list($ipmin, $ipmax) = $curr;
 //			echo "Checking range $ipmin-$ipmax<br/>";
-			
+
 			# So now lets see if any of the remaining can merge it...
 			foreach ($ranged as $i => $range2)
 			{
 				list($ipmin2, $ipmax2) = $range2;
 //				echo "..against $ipmin2-$ipmax2<br/>";
-				
+
 				# this range completely covers the other range
 				if ( (bccomp($ipmin, $ipmin2) <= 0) && (bccomp($ipmax, $ipmax2) >= 0) )
 //				if ( ($ipmin <= $ipmin2) && ($ipmax >= $ipmax2))
@@ -214,7 +214,7 @@ final class GWF_AdminWebSpiders
 					$curr = false;
 					break;
 				}
-				
+
 				# The other range walks from left into this range
 				elseif ( (bccomp($ipmin, $ipmin2) <= 0) && (bccomp($ipmax, $ipmin2) >= 0) )
 //				elseif ($ipmin <= $ipmin2 && $ipmax >= $ipmin2)
@@ -224,7 +224,7 @@ final class GWF_AdminWebSpiders
 					$curr = false;
 					break;
 				}
-				
+
 				# The other range walks from right into this range
 				elseif ( (bccomp($ipmax, $ipmin2) >= 0) && (bccomp($ipmax2, $ipmax) >= 0) )
 //				elseif ($ipmax >= $ipmin2 && $ipmax2 >= $ipmax)
@@ -251,16 +251,16 @@ final class GWF_AdminWebSpiders
 					break;
 				}
 			}
-			
+
 			if ($curr !== false) {
 //				echo "Could not merge range.<br/>";
 				$back[] = $curr;
 			}
 		}
-		
+
 		return array_merge($ranged, $back);
 	}
-	
+
 	private static function merge_into_ranges(array &$ranged, $ip)
 	{
 		foreach ($ranged as $i => $range)
@@ -281,12 +281,12 @@ final class GWF_AdminWebSpiders
 		$ranged[] = array($ip, $ip);
 		return true;
 	}
-	
+
 	private static function is_ip_range($ip)
 	{
 		return substr_count($ip, '.') < 3;
 	}
-	
+
 	private static function get_ip_range($ip)
 	{
 		$count = 3 - substr_count($ip, '.');
@@ -298,6 +298,6 @@ final class GWF_AdminWebSpiders
 			GWF_Numeric::baseConvert(GWF_IP6::getIP(GWF_IP6::HEX_128, $ipmax), 16, 10),
 		);
 	}
-	
+
 }
 ?>

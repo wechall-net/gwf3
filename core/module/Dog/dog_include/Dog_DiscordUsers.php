@@ -11,9 +11,9 @@ final class Dog_DiscordUsers extends GDO
             'du_guid' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 24),
         );
     }
-    
+
     public function getGUID() { return $this->getVar('du_guid'); }
-    
+
     public static function getOrCreateEntry($username, $guid)
     {
         $eusername = GDO::escape($username);
@@ -28,7 +28,7 @@ final class Dog_DiscordUsers extends GDO
         $user->insert();
         return $user;
     }
-    
+
     public static function getGUIDFor($username)
     {
         $eusername = GDO::escape($username);
@@ -37,5 +37,5 @@ final class Dog_DiscordUsers extends GDO
             return $entry['du_guid'];
         }
     }
-    
+
 }

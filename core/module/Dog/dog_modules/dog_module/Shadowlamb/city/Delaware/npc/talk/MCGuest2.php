@@ -13,7 +13,7 @@ final class Delaware_MCGuest2 extends SR_TalkingNPC
 		{
 			return true;
 		}
-		
+
 		switch ($word)
 		{
 			case 'goth': case 'goths':

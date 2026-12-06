@@ -14,7 +14,7 @@ final class Chicago_Shrine extends SR_School
 			array('sharpshooter', 7500),
 		);
 	}
-	
+
 	public function getStoreItems(SR_Player $player)
 	{
 		return array(

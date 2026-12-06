@@ -9,14 +9,14 @@ class WCSite_BQ extends WC_Site
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		list($rank, $score, $maxscore, $usercount, $challcount) = $data;
-		
+
 		if ($rank == 0 || $maxscore == 0 || $usercount == 0 || $challcount == 0)
 		{
 			return htmlDisplayError(WC_HTML::lang('err_response', array(GWF_HTML::display($result), $this->displayName())));
 		}
-		
+
 		return array(round($score), $rank, -1, $maxscore, $usercount, $challcount);
 	}
 }

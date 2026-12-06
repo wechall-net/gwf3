@@ -4,7 +4,7 @@ require_once 'asl.php';
 final class Shadowcmd_aslset extends Shadowcmd_asl
 {
 	public static function getASLSetHelp(SR_Player $player) { return Shadowhelp::getHelp($player, 'aslset'); }
-	
+
 	public static function execute(SR_Player $player, array $args)
 	{
 		if ($player->getBase('age') > 0)
@@ -13,19 +13,19 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 // 			$player->message(sprintf("You already have your asl set to: %s.", Shadowfunc::displayASL($player)));
 			return false; 
 		}
-		
+
 		if (count($args) === 0)
 		{
 			$player->message(self::getASLSetHelp($player));
 			return false; 
 		}
-		
+
 		if ( (count($args) === 1) && ($args[0] === 'RANDOM') )
 		{
 			return self::onASLSetRandom($player);
 		}
-		
-		
+
+
 		$arg = implode(' ', $args);
 		$age = round(self::parseValue($arg, 'y'));
 		$bmi = round(self::parseValue($arg, 'kg') * 1000);
@@ -35,7 +35,7 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 // 			$player->message(sprintf('Auto corrected your height "%.03f" to "%dcm"', $height, round($height*100)));
 			$height = round($height*100);
 		}
-		
+
 		$errors = '';
 		$errors .= self::validateAge($player, $age);
 		$errors .= self::validateHeight($player, $height);
@@ -47,10 +47,10 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 			$player->message(self::getASLSetHelp($player));
 			return false;
 		}
-		
+
 		return self::onASLSetCustom($player, $age, $bmi, $height);
 	}
-	
+
 	public static function onASLSetCustom(SR_Player $player, $age, $bmi, $height)
 	{
 		$age = abs((int)$age);
@@ -68,7 +68,7 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 		return $player->msg('5266', array(Shadowfunc::displayASL($player)));
 // 		return self::reply($player, sprintf('Your asl has been set to %s.', Shadowfunc::displayASL($player)));
 	}
-	
+
 	public static function onASLSetRandom(SR_Player $player)
 	{
 		$data = SR_Player::$RACE_BASE[$player->getRace()];
@@ -80,8 +80,8 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 		$height = round($data['height'] * $rand);
 		return self::onASLSetCustom($player, $age, $bmi, $height);
 	}
-	
-	
+
+
 	private static function parseValue($arg, $key)
 	{
 		if (false === ($back = Common::regex('/(\\d{1,}[\\.,]?\\d{0,3}) *'.$key.'/i', $arg)))
@@ -90,7 +90,7 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 		}
 		return floatval(str_replace(',', '.', $back));
 	}
-	
+
 	private static function validateAge(SR_Player $player, $age)
 	{
 		if ($age <= 0)
@@ -108,7 +108,7 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 		}
 		return '';
 	}
-	
+
 	private static function validateHeight(SR_Player $player, $height)
 	{
 		if ($height <= 0)
@@ -126,7 +126,7 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 		}
 		return '';
 	}
-	
+
 	private static function validateBMI(SR_Player $player, $mass, $height)
 	{
 		if ($mass <= 0)
@@ -150,7 +150,7 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 		}
 		return '';
 	}
-	
+
 	public static function calcBMI($bmi, $height)
 	{
 		return $bmi / 1000 / $height * 2;

@@ -9,24 +9,24 @@ final class Module_Ban extends GWF_Module
 	### GWF_Module ###
 	##################
 	public function getVersion() { return 1.00; }
-	
+
 	public function getDefaultAutoLoad() { return true; }
-	
+
 	public function getClasses() { return array('GWF_Ban'); }
-	
+
 	public function onLoadLanguage() { return $this->loadLanguage('lang/ban'); }
-	
+
 	public function getAdminSectionURL() { return $this->getMethodURL('Admin'); }
-	
+
 	public function onInstall($dropTable)
 	{
 		return GWF_ModuleLoader::installVars($this, array(
 			'ban_ipp' => array('50', 'int', '1', '500'),
 		));
 	}
-	
+
 	public function cfgItemsPerPage() { return $this->getModuleVarInt('ban_ipp', 50); }
-	
+
 	###############
 	### Startup ###
 	###############
@@ -36,7 +36,7 @@ final class Module_Ban extends GWF_Module
 		{
 			$this->onInclude();
 			$userid = $user->getID();
-			
+
 			# Check if we have unread messages.
 			$msgs = GWF_Ban::getUnread($userid);
 			if (count($msgs) > 0)
@@ -47,7 +47,7 @@ final class Module_Ban extends GWF_Module
 			}
 		}
 	}
-	
+
 	private function onStartupMessages(array $msgs)
 	{
 		$output = $this->lang('info').'<br/>';
@@ -56,7 +56,7 @@ final class Module_Ban extends GWF_Module
 		{
 			$ban instanceof GWF_Ban;
 			$msg = $ban->display('ban_msg');
-			
+
 			if ($ban->isWarning()) {
 				$href = GWF_WEB_ROOT.'index.php?mo=Ban&me=MarkRead&bid='.$ban->getID();
 				$this->error('info_warning', array($msg, $href), true, true);
@@ -69,7 +69,7 @@ final class Module_Ban extends GWF_Module
 				$this->error('info_tempban', array($ban->displayEndDate(), $msg), true, true);
 			}
 		}
-		
+
 		if ($disable)
 		{
 			$_GET['mo'] = GWF_DEFAULT_MODULE;

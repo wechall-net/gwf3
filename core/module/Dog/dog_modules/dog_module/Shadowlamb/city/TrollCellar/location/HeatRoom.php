@@ -2,7 +2,7 @@
 final class TrollCellar_HeatRoom extends SR_SearchRoom
 {
 	const KEY = 'troll_heat';
-	
+
 	public function getFoundPercentage() { return 50.00; }
 	public function getAreaSize() { return 14; }
 
@@ -10,12 +10,12 @@ final class TrollCellar_HeatRoom extends SR_SearchRoom
 // 	public function getEnterText(SR_Player $player) { return "You enter the heating room. The air is warm and dry, and it smells old."; }
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
-	
+
 	public function getCommands(SR_Player $player)
 	{
 		return array('heat');
 	}
-	
+
 	public function on_heat(SR_Player $player, array $args)
 	{
 		if ($player->hasConst(self::KEY))
@@ -31,23 +31,23 @@ final class TrollCellar_HeatRoom extends SR_SearchRoom
 // 			return $player->message('You have totally turned on the heating in this building.');
 		}
 	}
-	
+
 	public function onLeaveLocation(SR_Party $party)
 	{
 		foreach ($party->getMembers() as $member)
 		{
 			$member instanceof SR_Player;
-			
+
 			# The heat is on?
 			if (!$member->hasConst(self::KEY))
 			{
 				continue;
 			}
-			
+
 			if (false !== ($milk = $member->getInvItemByName('Milk', false, false)))
 			{
 				$amt = $milk->getAmount();
-				
+
 				if (false !== ($member->deleteFromInventory($milk)))
 				{
 					$member->message($this->lang($member, 'sour'));

@@ -14,7 +14,7 @@ elseif ($tVars['hits'] === 0)
 else
 {
 	echo $tVars['pagemenu'];
-	
+
 	$headers = array(
 		array($tLang->lang('th_userid'), 'user_id'),
 		array($tLang->lang('th_country'), 'user_countryid'),
@@ -25,13 +25,13 @@ else
 		array($tLang->lang('th_regip'), 'user_regip'),
 		array($tLang->lang('th_lastactivity'), 'user_lastactivity')
 	);
-	
+
 	echo GWF_Table::start();
 	echo GWF_Table::displayHeaders1($headers, $tVars['sort_url']);
 	foreach ($tVars['users'] as $user)
 	{
 		$href = Module_Admin::getUserEditURL($user->getID());
-		
+
 		echo GWF_Table::rowStart();
 		echo '<td>'.GWF_HTML::anchor($href, $user->getID()).'</td>';
 		echo sprintf('<td><a href="%s">%s</a></td>', $href, $user->displayCountryFlag());

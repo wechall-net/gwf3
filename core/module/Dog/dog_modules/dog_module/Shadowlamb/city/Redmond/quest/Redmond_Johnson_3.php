@@ -3,16 +3,16 @@ final class Quest_Redmond_Johnson_3 extends SR_Quest
 {
 // 	public function getQuestName() { return 'Delivery'; }
 // 	public function getQuestDescription() { return 'Deliver a package to the Hotelier in Seattle_Hotel.'; }
-	
+
 	public function getRewardXP() { return 6; }
 	public function getRewardNuyen() { return 750; }
-	
+
 	public function accept(SR_Player $player)
 	{
 		$player->giveItems(array(SR_Item::createByName('Package')));
 		return parent::accept($player);
 	}
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if ($npc instanceof Seattle_Hotelier)
@@ -24,22 +24,22 @@ final class Quest_Redmond_Johnson_3 extends SR_Quest
 			return $this->checkQuestJohnson($npc, $player);
 		}
 	}
-	
+
 	private function checkQuestHotelier(SR_NPC $npc, SR_Player $player)
 	{
 		$data = $this->getQuestData();
 		if (isset($data['gave'])) {
 			return false;
 		}
-		
+
 		if (false === ($item = $player->getInvItemByName('Package'))) {
 			return false;
 		}
-		
+
 		if (false === $player->deleteFromInventory($item)) {
 			return false;
 		}
-		
+
 		$data['gave'] = 1;
 		$this->saveQuestData($data);
 		$player->message($this->lang('give1'));

@@ -48,7 +48,7 @@ if (1 !== $plugin->argc())
 {
 	return $plugin->showHelp();
 }
- 
+
 //Minify URL
 if (false === ($reply = jbot_minify($plugin->msg())))
 {

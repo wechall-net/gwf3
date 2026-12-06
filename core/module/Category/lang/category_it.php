@@ -23,7 +23,7 @@ $lang = array(
 	'msg_trans_added' => 'Una nuova traduzione in %s per la chiave %s è stata aggiunta: %s.',
 
 	'th_sel' => 'Seleziona categoria',
-	
+
 	# monnino fixes
 	'ft_add' => 'Aggiungi categoria',
 	'btn_add' => 'Aggiungi categoria',

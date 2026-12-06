@@ -11,22 +11,22 @@ final class PageBuilder_Search extends GWF_Method
 			'RewriteRule ^pages-with-([^\\-]+)-by-([^\\-]*)-([DEASC,]*)-page-(\d+).html/$ index.php?mo=PageBuilder&me=Search&term=$1&by=$2&dir=$3&page=$4'.PHP_EOL.
 			'';
 	}
-	
+
 	public function execute()
 	{
 		$form = $this->formQuicksearch();
-		
+
 		# I like typehinting :S
 		$module = $this->module;
 		$module instanceof Module_PageBuilder;
-		
+
 		$user = GWF_User::getStaticOrGuest();
 		$ulid = GWF_Language::getCurrentID();
-		
+
 		$table = GDO::table('GWF_Page');
 		$joins = NULL;
 		$tablename = $table->getTableName();
-		
+
 		# Build where clause
 		$term = '';
 		$where = '1';
@@ -62,7 +62,7 @@ final class PageBuilder_Search extends GWF_Method
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(Common::getGetInt('page', 1), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		
+
 		# Setup order
 		$by = Common::getGetString('by', 'page_id');
 		$dir = Common::getGetString('dir', 'ASC');
@@ -73,7 +73,7 @@ final class PageBuilder_Search extends GWF_Method
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		# Setup page array		
 		$pages = array();
 		$languages = GWF_Language::getSupported();
@@ -86,7 +86,7 @@ final class PageBuilder_Search extends GWF_Method
 			{
 				$pagelang = $data['page_lang'];
 // 				echo "$pagelang<br/>";
-				
+
 				# English 2nd choice
 				if ( ($pagelang === '1') && ($title === '') )
 				{
@@ -101,7 +101,7 @@ final class PageBuilder_Search extends GWF_Method
 				# Store for next loop
 				$_langs[$pagelang] = array($data['page_url']/*,...*/);
 			}
-			
+
 			# Build output flags
 			$langstring = '';
 			foreach ($languages as $language)
@@ -118,7 +118,7 @@ final class PageBuilder_Search extends GWF_Method
 					$langstring .= sprintf('<a href="%sindex.php?mo=PageBuilder&me=Translate&pageid=%s&to_lang_id=%s">%s</a>', GWF_WEB_ROOT, $otherid, $lid, GWF_Language::displayUnknownFlag($module->lang('translate_to', array($language->displayName()))));
 				}
 			}
-			
+
 			# Add as page row
 			$pages[] = array(
 				'page_id' => $pagedata[0]['page_id'],
@@ -131,7 +131,7 @@ final class PageBuilder_Search extends GWF_Method
 				'page_author_name' => $pagedata[0]['page_author_name'],
 			);
 		}
-		
+
 		# Display
 		$tVars = array(
 			'quicksearch' => $form->templateX($this->module->lang('ft_search'), GWF_WEB_ROOT.'index.php'),
@@ -143,7 +143,7 @@ final class PageBuilder_Search extends GWF_Method
 
 		return $module->template('search.tpl', $tVars);
 	}
-	
+
 	private function formQuicksearch()
 	{
 		$data = array(

@@ -9,14 +9,14 @@ final class WeChall_Donations extends GWF_Method
 		'RewriteRule ^donations/?$ index.php?mo=WeChall&me=Donations&thx=$1'.PHP_EOL.
 		'RewriteRule ^donations/?$ index.php?mo=WeChall&me=Donations'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		GWF_Website::setPageTitle('Donations');
-		
+
 		return $this->templateDonations();
 	}
-	
+
 	public function templateDonations()
 	{
 		$tVars = array(
@@ -24,7 +24,7 @@ final class WeChall_Donations extends GWF_Method
 		);
 		return $this->module->templatePHP('donations.php', $tVars);
 	}
-	
+
 	private function getPayButton()
 	{
 		return <<<EOB

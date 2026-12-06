@@ -3,7 +3,7 @@ final class Quest_Seattle_Temple extends SR_Quest
 {
 // 	public function getQuestName() { return 'TheDarkSide'; }
 // 	public function getQuestDescription() { return 'Gather 1 bad_karma and get it cleaned by the Shamane in the Seattle Temple.'; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		if ($player->getBase('bad_karma') > 0)
@@ -26,7 +26,7 @@ final class Quest_Seattle_Temple extends SR_Quest
 // 			return $npc->reply('You still have not enough bad karma.');
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		switch ($word)

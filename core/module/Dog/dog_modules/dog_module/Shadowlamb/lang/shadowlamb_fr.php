@@ -269,7 +269,7 @@ $lang = array(
 ##########################
 '0000' => 'Vous n\'avez pas #start le jeu pour l\'instant.',
 '0001' => 'Vous devez vous connecter pour jouer.',
-		
+
 '1002' => 'Vous devez avoir au moins le niveau %s pour crier.', # level
 '1003' => 'S\'il vous plaît attendre %s avant de crier encore.', # duration
 '1004' => 'Vous n\'avez de quêtes  %s.', # section

@@ -11,37 +11,37 @@ final class Shadowcmd_goto extends Shadowcmd
 		{
 			return false;
 		}
-		
+
 		if (count($args) !== 1)
 		{
 			$player->message(Shadowhelp::getHelp($player, 'goto'));
 			return false;
 		}
-		
+
 		$party = $player->getParty();
 		$cityname = $party->getCity();
 		$cityclass = $party->getCityClass();
-		
+
 		$bot = Shadowrap::instance($player);
 		if (false === self::checkMove($party))
 		{
 			return false;
 		}
-		
+
 		if (false === ($tlc = self::getTLCByArg($player, $args[0])))
 		{
 			$player->msg('1069');
 // 			$player->message('This location is unknown or ambigious.');
 			return false;
 		}
-		
+
 		if (false === ($target = $cityclass->getLocation($tlc)))
 		{
 			$player->msg('1070', array($cityname));
 // 			$bot->reply(sprintf('The location %s does not exist in %s.', $tlc, $cityname));
 			return false;
 		}
-		
+
 		$tlc = $target->getName();
 		if (!$player->hasKnowledge('places', $tlc))
 		{
@@ -49,14 +49,14 @@ final class Shadowcmd_goto extends Shadowcmd
 // 			$bot->reply(sprintf('You don`t know where the %s is.', $tlc));
 			return false;
 		}
-		
+
 		if ($party->getLocation('inside') === $tlc)
 		{
 			$player->msg('1071', array($tlc));
 // 			$bot->reply(sprintf('You are already in %s.', $tlc));
 			return false;
 		}
-		
+
 		if ($party->getLocation('outside') === $tlc)
 		{
 			if ($party->getLocationClass()->isEnterAllowed($player))
@@ -69,7 +69,7 @@ final class Shadowcmd_goto extends Shadowcmd
 				return false;
 			}
 		}
-		
+
 		if ( ($party->getAction() === SR_Party::ACTION_GOTO) && ($party->getTarget() === $tlc) )
 		{
 			$player->msg('5127', array($tlc, $party->displayETA()));
@@ -79,15 +79,15 @@ final class Shadowcmd_goto extends Shadowcmd
 
 		$cityclass = $party->getCityClass();
 		$eta = $cityclass->getGotoETA($party);
-		
+
 		$party->pushAction(SR_Party::ACTION_GOTO, $tlc, $eta);
 		$party->setContactEta(rand(5,15));
 		$party->ntice('5127', array($tlc, $party->displayETA()));
 // 		$party->notice(sprintf('You are going to %s. ETA: %s.', $tlc, GWF_Time::humanDuration($eta)));
-		
+
 		return true;
 	}
-	
+
 	###########################
 	### Get Location by arg ###
 	###########################
@@ -102,7 +102,7 @@ final class Shadowcmd_goto extends Shadowcmd
 			self::getTLCByID($player, $arg) :
 			self::getTLCByName($player, $arg);
 	}
-	
+
 	public static function getTLCByID(SR_Player $player, $arg)
 	{
 		if (0 >= ($arg = (int)$arg))
@@ -120,7 +120,7 @@ final class Shadowcmd_goto extends Shadowcmd
 		}
 		return $places[$arg-1];
 	}
-	
+
 	public static function getTLCByName(SR_Player $player, $arg)
 	{
 		if (false === ($cityname = $player->getParty()->getCity()))
@@ -130,7 +130,7 @@ final class Shadowcmd_goto extends Shadowcmd
 		$places = self::getPlacesInCity($player, $cityname);
 		return self::getTCLByNameB($player, $arg, $places);
 	}
-	
+
 	/**
 	 * Get a location in current city.
 	 * @param SR_Player $player
@@ -142,7 +142,7 @@ final class Shadowcmd_goto extends Shadowcmd
 		{
 			return self::getTLCByID($player, $arg);
 		}
-		
+
 		if (strpos($arg, '_') === false)
 		{
 			return self::getTLCByName($player, $arg);
@@ -152,13 +152,13 @@ final class Shadowcmd_goto extends Shadowcmd
 			return self::getTLCByNameMulticity($player, $arg);
 		}
 	}
-	
+
 	public static function getTLCByIDMulticity(SR_Player $player, $arg)
 	{
 		# Not possible
 		return false;
 	}
-	
+
 	public static function getTLCByNameMulticity(SR_Player $player, $arg)
 	{
 		if ('' === ($kp = $player->getKnowledge('places')))
@@ -168,12 +168,12 @@ final class Shadowcmd_goto extends Shadowcmd
 		$places = explode(',', $kp);
 		return self::getTCLByNameB($player, $arg, $places);
 	}
-	
+
 	public static function getPlacesInCurrentCity(SR_Player $player)
 	{
 		return self::getPlacesInCity($player, $player->getParty()->getCity());
 	}
-	
+
 	private static function getPlacesInCity(SR_Player $player, $cityname)
 	{
 		$back = array();
@@ -191,7 +191,7 @@ final class Shadowcmd_goto extends Shadowcmd
 		}
 		return $back;
 	}
-	
+
 	private static function getTCLByNameB(SR_Player $player, $arg, array $places)
 	{
 		$back = array();
@@ -201,7 +201,7 @@ final class Shadowcmd_goto extends Shadowcmd
 			{
 				return $place;
 			}
-			
+
 			elseif (stripos($place, $arg) !== false)
 			{
 				$back[] = $place;

@@ -19,7 +19,7 @@ $lang = array(
 		'<br/>'.PHP_EOL.
 		'Plusz segítség: A titkos kulcs 11 hosszú, és az a-zA-Z tartományból lett kiválasztva.<br/>'.PHP_EOL.
 		'%6$s és %7$s segített a tesztelésben, ezért köszönet illeti meg őket.<br/>'.PHP_EOL,
-		
+
 	'message' => 'Hello, úgy néz ki el tudod olvasni ezt a szöveget. Ez hihetetlen! Jó lenne, ha hagynál egy üzenetet a megoldások szekióban, ahol leírnád, hogyan oldottad meg a feladatot. Ja, és majdnem elfelejtettem a jelszót: %1$s. Abban az esetben, ha még mindig próbálkozol, de nem sikerült lefordítani, lehet hogy szükséged van további rejtjelezett szövegre. Itt az üzenet vége.',
 
 	'title_src' => 'Forráskód <b>&quot;%1$s&quot;</b>',

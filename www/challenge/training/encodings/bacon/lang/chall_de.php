@@ -8,7 +8,7 @@ $lang = array(
 		'Wieder einmal ändert sich die Lösung für jede Sitzung und besteht aus 12 Buchstaben.<br/>'.
 		'<br/>'.
 		'Viel Spaß!',
-	
+
 	'msg_title' => 'Die Nachricht',
 	'message' =>
 		'Bacon\'s cipher or the Baconian cipher is a method of steganography (a method of hiding a secret message as opposed to a true cipher) devised by Francis Bacon. A message is concealed in the presentation of text, rather than its content.'.PHP_EOL.

@@ -8,19 +8,19 @@ require 'AES.php';
 class Session
 {
     const DUMMY_COOKIE_CONTENT = 'GDO_like_16_byte';
-    
+
     private static $INSTANCE;
     private static $STARTED = false;
-    
+
     private static $COOKIE_NAME = 'tempering';
     private static $COOKIE_DOMAIN = 'www.wechall.net';
     private static $COOKIE_JS = false;
     private static $COOKIE_HTTPS = false;
     private static $COOKIE_SECONDS = 72600;
-    
+
     private $cookieData = array();
     private $cookieChanged = false;
-    
+
     /**
      * @return self
      */
@@ -48,7 +48,7 @@ class Session
         self::$COOKIE_JS = !$httpOnly;
         self::$COOKIE_HTTPS = $https;
     }
-    
+
     ######################
     ### Get/Set/Remove ###
     ######################
@@ -58,7 +58,7 @@ class Session
         $data = $session ? $session->cookieData : [];
         return isset($data[$key]) ? $data[$key] : $initial;
     }
-    
+
     public static function set($key, $value)
     {
         if ($session = self::instance())
@@ -70,7 +70,7 @@ class Session
             }
         }
     }
-    
+
     public static function remove($key)
     {
         if ($session = self::instance())
@@ -82,7 +82,7 @@ class Session
             }
         }
     }
-    
+
     public static function commit()
     {
         if (self::$INSTANCE)
@@ -90,14 +90,14 @@ class Session
             self::$INSTANCE->setCookie();
         }
     }
-    
+
     public static function getCookieValue()
     {
         return isset($_COOKIE[self::$COOKIE_NAME]) ?
             (string)$_COOKIE[self::$COOKIE_NAME] :
             null;
     }
-    
+
     /**
      * Start and get user session
      * @param string $cookieval
@@ -116,7 +116,7 @@ class Session
             }
             $cookieValue = (string)$_COOKIE[self::$COOKIE_NAME];
         }
-        
+
         # Special first cookie
         if ($cookieValue === self::DUMMY_COOKIE_CONTENT)
         {
@@ -138,10 +138,10 @@ class Session
             self::setDummyCookie();
             return false;
         }
-        
+
         return $session;
     }
-    
+
     public static function reloadCookie($cookieValue)
     {
         if ($decrypted = AES::decryptIV($cookieValue, TEMPER_SALT))
@@ -162,7 +162,7 @@ class Session
         }
         return false;
     }
-    
+
     public function ipCheck()
     {
         if ($ip = @$this->cookieData['lock_ip'])
@@ -171,7 +171,7 @@ class Session
         }
         return true;
     }
-    
+
     public function timeCheck()
     {
         if ($time = self::get('sess_time', time()))
@@ -183,7 +183,7 @@ class Session
         }
         return true;
     }
-    
+
     private function setCookie()
     {
         if ($this->cookieChanged)
@@ -201,7 +201,7 @@ class Session
             $this->cookieChanged = false;
         }
     }
-    
+
     public function cookieContent()
     {
         if (!$this->cookieData)
@@ -216,12 +216,12 @@ class Session
         $encrypted = AES::encryptIV($encoded, TEMPER_SALT);
         return $encrypted;
     }
-    
+
     private static function cookieSecure()
     {
         return false; # TODO: Evaluate protocoll and OR with setting.
     }
-    
+
     private static function setDummyCookie()
     {
         setcookie(
@@ -233,7 +233,7 @@ class Session
             self::cookieSecure(),
             !self::$COOKIE_JS);
     }
-    
+
     private static function createSession()
     {
         $session = new self();
@@ -241,5 +241,5 @@ class Session
         $session->setCookie();
         return $session;
     }
-    
+
 }

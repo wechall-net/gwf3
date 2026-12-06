@@ -32,7 +32,7 @@ final class GWF_User extends GDO
 	const ALERT_IPS = 0x20000;
 	const ALERT_ISPS = 0x40000;
 	const ALERT_UAS = 0x80000;
-	
+
 	### Gender Bits ###
 	const MALE = 'male';
 	const FEMALE = 'female';
@@ -112,7 +112,7 @@ final class GWF_User extends GDO
 	 * @return GWF_User
 	 */
 	public static function getByEmail($email) { return self::table(__CLASS__)->selectFirstObject('*', 'user_email=\''.self::escape($email).'\''); }
-	
+
 	/**
 	 * Get all users inside a group.
 	 * FIXME: This returns not an array of GWF_User!!!!
@@ -186,7 +186,7 @@ final class GWF_User extends GDO
 	public function getAvatarURL() { return sprintf('%sdbimg/avatar/%d?v=%d', GWF_WEB_ROOT, $this->getID(), $this->getVar('user_avatar_v')); }
 	public function getAvatarFilename() { return sprintf('%sdbimg/avatar/%d', GWF_WWW_PATH, $this->getID());
 	}
-	
+
 	public function displayEMail()
 	{
 		return self::displayEMailS($this->getVar('user_email'));

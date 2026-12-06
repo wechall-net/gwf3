@@ -19,7 +19,7 @@ $lang = array(
                 '<br/>'.PHP_EOL.
 		'Dodatkowa podpowiedź: Klucz ma 11 znaków które mogą być następujące a-zA-Z.<br/>'.PHP_EOL.
 		'Podziękowania należą się %6$s, oraz %7$s za ich wsparcie i testowanie zadania.<br/>'.PHP_EOL,
-				
+
         'message' => 'Witam, wyglada na to, ze jestes w stanie odczytac wiadomosc. To niesamowite! Bylbym wdzieczny jesli moglbys napisac na forum jak tego dokonales. Oh, prawie zapomnialem przekazac Ci haslo: %1$s. Jezeli nadal bezskutecznie probujesz, byc moze potrzebujesz wiecej szyfru. Tutaj konczy sie wiadomosc.',
         'title_src' => 'Kod źródłowy <b>&quot;%1$s&quot;</b>',
 );

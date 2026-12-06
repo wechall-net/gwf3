@@ -142,7 +142,7 @@ $lang = array(
 	'term' => 'Término',
 	'by' => 'por',
 	'and' => 'y',
-	
+
 	'alt_flag' => 'Bandera de %s',
 
 	# v2.01 (copyright)

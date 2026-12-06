@@ -4,14 +4,14 @@ final class Seattle_Florist_Lilly extends SR_TalkingNPC
 	public function getName() { return 'Lillien'; }
 
 	public function getNPCQuests(SR_Player $player) { return array('Seattle_Florist1'); }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		if (true === $this->onNPCQuestTalk($player, $word, $args))
 		{
 			return true;
 		}
-		
+
 		switch ($word)
 		{
 			case 'love':

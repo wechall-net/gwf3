@@ -17,7 +17,7 @@ final class Shadowcmd_exx extends Shadowcmd
 			$player->msg('1020', array($args[0])); # don't know item
 			return false;
 		}
-		
+
 		return $player->msg('9001', array($item->displayPacked($player)));
 	}
 }

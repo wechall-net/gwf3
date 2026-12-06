@@ -2,10 +2,10 @@
 function Upgrade_WeChall_5_06(Module_WeChall $module)
 {
 	GWF_Website::addDefaultOutput(GWF_HTML::message('WC5', "Database additions for speedy warboxes."));
-	
+
 	gdo_db()->setDieOnError(false);
 	GWF_Debug::setDieOnError(false);
-	
+
 	$back = '';
 
 	# Copy warchalls to warflags table
@@ -13,10 +13,10 @@ function Upgrade_WeChall_5_06(Module_WeChall $module)
 	$module->includeClass('WC_Warchalls');
 	$module->includeClass('WC_Warflag');
 	$module->includeClass('WC_Warflags');
-	
+
 	$flag = GDO::table('WC_Warflag');
 	$flags = GDO::table('WC_Warflags');
-	
+
 	#
 	if (!$flag->createColumn('wf_solvers'))
 	{
@@ -30,20 +30,20 @@ function Upgrade_WeChall_5_06(Module_WeChall $module)
 	{
 		$back .= GWF_HTML::lang('ERR_DATABASE', array(__FILE__, __LINE__));
 	}
-	
+
 	$flag->update("wf_options=1");
-	
+
 	$now = GWF_Time::getDate();
-	
+
 	$chall = GDO::table('WC_Warchall');
 	$challs = GDO::table('WC_Warchalls');
-	
+
 	foreach ($chall->selectAll('*', '', '', NULL, -1, -1, GDO::ARRAY_O) as $c)
 	{
 		$c instanceof WC_Warchall;
-		
+
 		$boxid = $c->getVar('wc_boxid');
-		
+
 		$newflag = new WC_Warflag(array(
 			'wf_id' => '0',
 			'wf_wbid' => $boxid,
@@ -62,15 +62,15 @@ function Upgrade_WeChall_5_06(Module_WeChall $module)
 			'wf_last_solved_by' => NULL,
 			'wf_options' => WC_Warflag::WARCHALL,
 		));
-		
+
 		$newflag->replace();
-		
+
 		$nfid = $newflag->getID();
-		
+
 		foreach ($challs->selectAll('*', "wc_wcid={$c->getID()}", '', NULL, -1, -1, GDO::ARRAY_O) as $entry)
 		{
 			$entry instanceof WC_Warchalls;
-			
+
 			$flags->insertAssoc(array(
 				'wf_wfid' => $nfid,
 				'wf_uid' => $entry->getVar('wc_uid'),
@@ -80,8 +80,8 @@ function Upgrade_WeChall_5_06(Module_WeChall $module)
 			));
 		}
 	}
-	
-	
+
+
 	$flag->update("wf_solvers = (SELECT COUNT(*) FROM wc4_wc_warflags WHERE wf_wfid=wf_id)");
 	$flag->update("wf_last_solved_at = (SELECT MAX(wf_solved_at) FROM wc4_wc_warflags WHERE wf_wfid=wf_id)");
 	$flag->update("wf_last_solved_by = (SELECT wf_uid FROM wc4_wc_warflags WHERE wf_wfid=wf_id ORDER BY wf_solved_at DESC LIMIT 1)");
@@ -109,13 +109,13 @@ function Upgrade_WeChall_5_06(Module_WeChall $module)
 		$box instanceof WC_Warbox;
 		$box->recalcPlayersAndScore();
 	}
-	
+
 	$box->update("wb_challs=(SELECT COUNT(*) FROM wc4_wc_warflag WHERE wf_wbid=wb_id)");
 	$box->update("wb_levels=(SELECT COUNT(*) FROM wc4_wc_warflag WHERE wf_wbid=wb_id AND wf_options&2)");
 	$box->update("wb_flags=(SELECT COUNT(*) FROM wc4_wc_warflag WHERE wf_wbid=wb_id AND wf_options&1)");
-	
+
 	$chall->dropTable();
 	$challs->dropTable();
-	
+
 	return $back;
 }

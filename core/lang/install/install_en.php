@@ -16,11 +16,11 @@ $lang = array(
 	'err_htaccess' => 'Could not write the root .htaccess file.',
 	'err_copy' => 'Cannot copy to file %s.',
 	'err_clear_smarty' => 'Could not clear smarty cache.',
-		
+
 	'msg_copy' => 'Successfully made a copy of %s.',
 	'msg_copy_untouched' => 'Your copy of %s has not been touched.',
 	'msg_htaccess' => 'I have successfully written the root .htaccess file.',
-	
+
 	'pt_wizard' => 'GWF - Install Wizard',
 	'mt_wizard' => 'GWF,Install,Wizard',
 	'md_wizard' => 'GWFv4 installation wizard. You should not see me ;)',
@@ -42,10 +42,10 @@ $lang = array(
 	'menu_10' => 'Backup',
 	'menu_11' => 'Cache',
 	'menu_12' => 'Protect',
-		
+
 	'title_long' => 'Space &amp; Gizmore Website Framework',
 	'title_step' => 'Installation wizard - Step %d',
-	
+
 	'wizard' => 'Install Wizard',
 	'step' => 'Step %s',
 	'yes' => 'yes',
@@ -109,12 +109,12 @@ $lang = array(
 
 	'step_10' => 'Create Backup Folders',
 	'step_10_0' => 'You should add the following to your crontab:<br/><br/>%s<br/>%s<br/><br/>You will find data here: %s.<br/><br/>Backup strategy is important!',
-		
+
 	'step_11' => 'Clear Caches',
 	'step_11_0' => 'Install has been finished.<br/>All caches have been cleared.<br/>You can login now or enhance the protection of your install folder.',
-		
+
 	'step_12' => 'Protect the install folder',
 	'step_12_0' => 'Your install folder should now be protected by throwing 404 errors.',
-	
+
 	'msg_all_done' => 'Congratulations, your installation is complete!<br/>Thank you for choosing GWF3<br/>We hope you will enjoy it.<br/><br/>gizmore and spaceone',
 );

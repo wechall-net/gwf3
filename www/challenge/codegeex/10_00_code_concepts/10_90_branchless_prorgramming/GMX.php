@@ -11,7 +11,7 @@ namespace gizmore;
  */
 final class GMX
 {
-    
+
     /**
      * This does not work :)
      * @param int $a
@@ -23,8 +23,8 @@ final class GMX
         $result = $a - $b;
         return $result / $result; # only 1 or 0 ?
     }
-    
-    
+
+
 	/**
 	 * PoC
 	 * 
@@ -41,26 +41,26 @@ final class GMX
 		# JMP eax
 		# 11 / 11 == 1
 		# Loop: (here would be the loop)
-		
+
 		$a8 &= 0x0000_00ff; # clear all bits but low 8  # 71 0x47 0b0100_0111 (A)
 		#                                               #         0b0101_1000 (b)
-		
+
 		#                                               # na      0b1011_1000 # 1's complement
 		#                                                         0b1111_1111 # INC++
-		
+
 		#                                               #       1 0b0000_0000 # CARRY
 		#                                               #         0b0000_0001 # shift right 8
 		$b8 &= 0x0000_00ff; # clear all bits but low 8  # 88 0x58 0b0101_1000
-		
+
 		$na = $a8 ^ 0xff; # The one's complement, or "negative"
 		$xb = $b8 ^ $na; # XOR `b` with `a`s negative.
 		# If `a==b`, then all bits are 1.
 		$xb++; # If `a==b`, we now have byte overflow in carry/bit9.
 		$xb >>= 8; # Emulate carry read.
 		$carry = $xb; # Only looking at the carry, we can know if `a==b`.
-		
+
 		return $carry;
-		
+
 		# JMP without conditional branch.
 		$jumptable[$eax]($carry);
 	}

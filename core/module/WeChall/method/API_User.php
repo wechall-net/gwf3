@@ -5,42 +5,42 @@ final class WeChall_API_User extends GWF_Method
 	{
 		$_GET['ajax'] = 1;
 		GWF_Website::plaintext();
-		
+
 		if (false === (Common::getGet('no_session'))) {
 			die('The mandatory parameter \'no_session\' is not set. Try \'&no_session=1\'.');
 		}
-		
+
 		if (false === ($username = Common::getGet('username'))) {
 			die('The mandatory parameter \'username\' is not set. Try \'&username=nickname\'.');
 		}
-		
+
 		if (false === ($user = GWF_User::getByName($username))) {
 			die(GWF_HTML::lang('ERR_UNKNOWN_USER'));			
 		}
-		
+
 		die($this->showUser($user, Common::getGet('apikey')));
 	}
-	
+
 	private function showUser(GWF_User $user, $api_key)
 	{
 		if (false !== ($error = $this->module->isExcludedFromAPI($user, $api_key))) {
 			return $error;
 		}
-		
+
 		$private_mode = $this->module->isAPIKeyCorrect($user, $api_key);
-		
+
 		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
 		if (false === ($regats = WC_RegAt::getRegats($user->getID(), 'regat_solved ASC'))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		require_once GWF_CORE_PATH.'module/Forum/GWF_ForumOptions.php';
 		if (false === ($fopts = GWF_ForumOptions::getUserOptions($user, false))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$unknown = GWF_HTML::lang('unknown');
-		
+
 		if ('0' === ($countryid = $user->getVar('user_countryid'))) {
 			$country = false;
 			$cname = $unknown;
@@ -50,7 +50,7 @@ final class WeChall_API_User extends GWF_Method
 			$cname = $country->displayName();
 			$crank = WC_RegAt::calcExactCountryRank($user);
 		}
-		
+
 		$back = '';
 		$back .= 'Username:'.$user->getVar('user_name').PHP_EOL;
 		$back .= 'Country:'.$cname.PHP_EOL;
@@ -68,7 +68,7 @@ final class WeChall_API_User extends GWF_Method
 		}
 		return $back;
 	}
-	
+
 	private function regatData(GWF_User $user, array $regats)
 	{
 		$back = '';
@@ -79,19 +79,19 @@ final class WeChall_API_User extends GWF_Method
 		}
 		return $back;
 	}
-	
+
 	private function contactData(GWF_User $user)
 	{
 		require_once GWF_CORE_PATH.'module/Profile/GWF_Profile.php';
 		if (false === ($p = GWF_Profile::getProfile($user->getID()))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		if ($p->isGuestHidden() || $p->isHiddenLevel(0)) {
 			return '';
 		}
 		$back = '';
-		
+
 		if ('' !== ($v = $p->getVar('prof_firstname'))) {
 			$back .= 'FirstName:'.$v.PHP_EOL;
 		}
@@ -107,27 +107,27 @@ final class WeChall_API_User extends GWF_Method
 		if ('' !== ($v = $p->getVar('prof_zip'))) {
 			$back .= 'ZIPCode:'.$v.PHP_EOL;
 		}
-		
-		
+
+
 		if ($p->isContactHiddenLevel(0)) {
 			return $back;
 		}
-		
+
 		if ($user->isOptionEnabled(GWF_User::SHOW_EMAIL))
 		{
 			if ('' !== ($v = $user->displayEMail())) {
 				$back .= 'EMail:'.$v.PHP_EOL;
 			}
 		}
-		
-		
+
+
 		if ('' !== ($v = $p->getVar('prof_tel'))) {
 			$back .= 'Tel:'.$v.PHP_EOL;
 		}
 		if ('' !== ($v = $p->getVar('prof_mobile'))) {
 			$back .= 'Mobile:'.$v.PHP_EOL;
 		}
-		
+
 		if ('' !== ($v = $p->getVar('prof_icq'))) {
 			$back .= 'ICQ:'.$v.PHP_EOL;
 		}
@@ -146,10 +146,10 @@ final class WeChall_API_User extends GWF_Method
 		if ('' !== ($v = $p->getVar('prof_aim'))) {
 			$back .= 'AIM:'.$v.PHP_EOL;
 		}
-		
+
 		return $back;
 	}
-	
+
 	private function privateData(GWF_User $user)
 	{
 		$back = '';
@@ -161,6 +161,6 @@ final class WeChall_API_User extends GWF_Method
 		$back .= 'NewPMs:'.$upc.PHP_EOL;
 		return $back;
 	}
-	
+
 }
 ?>

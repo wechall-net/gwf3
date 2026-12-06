@@ -2,7 +2,7 @@
 final class Seattle_SecondHandDwarf extends SR_TalkingNPC
 {
 	public function getName() { return 'Erwin'; }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2); # bold
@@ -27,7 +27,7 @@ final class Seattle_SecondHandDwarf extends SR_TalkingNPC
 			default:
 				return $this->rply('default');
 // 				return $this->reply("Are you crazy?");
-			
+
 		}
 	}
 }

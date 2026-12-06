@@ -17,7 +17,7 @@ echo GWF_Table::displayHeaders1($headers, $tVars['sort_url']);
 foreach ($tVars['groups'] as $g)
 {
 	echo GWF_Table::rowStart();
-	
+
 	$g instanceof GWF_Group;
 	$gid = $g->getID();
 	$href_edit = GWF_WEB_ROOT.'index.php?mo=Admin&me=GroupEdit&gid='.$gid;

@@ -20,7 +20,7 @@ foreach ($hex as $n)
 		$out .= '?';
 		continue;
 	}
-	
+
 	$c = '';
 	$n = GWF_Numeric::baseConvert($n, 16, 10);
 	while ($n != 0)

@@ -40,7 +40,7 @@ $lang = array (
 	'Saygılarımızla'.PHP_EOL.
 	GWF_SITENAME. 'Takım',
 
-	
+
 	# v2.01 (fixes)
 	'err_weak_pass' => 'Your password is too weak. Minimum are %s chars.',
 );

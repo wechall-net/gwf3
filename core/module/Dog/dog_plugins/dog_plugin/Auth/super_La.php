@@ -33,12 +33,12 @@ if ($argc === 1)
 	{
 		$user = Dog::getUser();
 	}
-	
+
 	if (!$user->isRegistered())
 	{
 		return $plugin->rply('not_regged', array($user->displayName(), $server->displayName()));
 	}
-	
+
 	if ($argv[0] === Dog_Conf_Bot::getConf('superword', 'gizmore'))
 	{
 		Dog_PrivServer::grantAll($server, $user);

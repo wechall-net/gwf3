@@ -19,6 +19,6 @@ $lang = array(
 
 	'msg_ok' => 'Welcome back to our secure site, %1$s!',
 
-	
+
 );
 ?>

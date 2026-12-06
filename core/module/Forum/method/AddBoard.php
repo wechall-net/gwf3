@@ -8,25 +8,25 @@ final class Forum_AddBoard extends GWF_Method
 	private $board = false;
 
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^forum/add/board/([0-9]+)/[^/]+ index.php?mo=Forum&me=AddBoard&bid=$1'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if (false !== ($error = $this->sanitize())) {
 			return $error;
 		}
-		
+
 		if (false !== Common::getPost('add_board')) {
 			return $this->onAddBoard();
 		}
-		
+
 		return $this->templateAddBoard();
 	}
-	
+
 	private function sanitize()
 	{
 		$table = GDO::table('GWF_ForumBoard');
@@ -35,11 +35,11 @@ final class Forum_AddBoard extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function getForm()
 	{
 		$parent = $this->module->getCurrentBoard();
-		
+
 		$data = array(
 			'parentid' => array(GWF_Form::HIDDEN, $parent->getID()),
 			'groupid' => array(GWF_Form::SELECT, $this->module->getGroupSelect($this->board->getGroupID()), $this->module->lang('th_groupid')),
@@ -53,7 +53,7 @@ final class Forum_AddBoard extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function templateAddBoard()
 	{
 		$form = $this->getForm();
@@ -62,7 +62,7 @@ final class Forum_AddBoard extends GWF_Method
 		);
 		return $this->module->templatePHP('add_board.php', $tVars);
 	}
-	
+
 	##################
 	### Validators ###
 	##################
@@ -70,7 +70,7 @@ final class Forum_AddBoard extends GWF_Method
 	public function validate_groupid(Module_Forum $module, $arg) { return $this->module->validate_groupid($arg); }
 	public function validate_title(Module_Forum $module, $arg) { return $this->module->validate_title($arg); }
 	public function validate_descr(Module_Forum $module, $arg) { return $this->module->validate_descr($arg); }
-	
+
 	#################
 	### Add Board ###
 	#################
@@ -80,7 +80,7 @@ final class Forum_AddBoard extends GWF_Method
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error.$this->templateAddBoard();
 		}
-		
+
 		$title = $form->getVar('title');
 		$descr = $form->getVar('descr');
 		$parentid = $form->getVar('parentid');
@@ -91,7 +91,7 @@ final class Forum_AddBoard extends GWF_Method
 		$options |= Common::getPost('is_locked') === false ? 0 : GWF_ForumBoard::LOCKED;
 		$options |= Common::getPost('guests') === false ? 0 : GWF_ForumBoard::GUEST_POSTS;
 		$options |= Common::getPost('guest_view') === false ? 0 : GWF_ForumBoard::GUEST_VIEW;
-		
+
 		if (false === ($board = GWF_ForumBoard::createBoard($title, $descr, $parentid, $options, $groupid))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}

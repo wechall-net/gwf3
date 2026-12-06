@@ -9,7 +9,7 @@ $lang = array(
 	'pi_guest' => 'Auf '.GWF_SITENAME.' können Sie auch als Gast eine PN senden. Der Benutzer muss dies explizit erlauben, außerdem kann er Ihnen keine Antwort schreiben. Dennoch kann es benutzt werden um schnell einen Fehler zu melden.',
 
 	'pi_trashcan' => 'Hier ist ihr PN-Papierkorb. Nachrichten können nicht wirklich gelöscht werden. Sie können aber Nachrichten aus dem Papierkorb wiederherstellen.',
-	
+
 	# Buttons
 	'btn_ignore' => '%s ignorieren',
 	'btn_ignore2' => 'Ignorieren',
@@ -81,7 +81,7 @@ $lang = array(
 	# Tooltips
 	'tt_pmo_auto_folder' => 'Wenn dir ein Benutzer diese Anzahl Nachrichten schreibt wird automatisch ein Ordner für diesen Benutzer erzeugt, und PN mit diesem Nutzer wird automatisch dorthin verschoben.',
 
-	
+
 	# Table Headers
 	'th_pmo_options&1' => 'Sende mir EMail für neue PN',
 	'th_pmo_options&2' => 'Gästen erlauben mir PN zu senden',
@@ -111,7 +111,7 @@ $lang = array(
 		'Willkommen auf '.GWF_SITENAME.''.PHP_EOL.
 		PHP_EOL.
 		'Wir hoffen du magst unsere Webseite und hast Spaß damit.'.PHP_EOL,
-		
+
 	# New PM Email
 	'mail_subj' => GWF_SITENAME.': PN von %s',
 	'mail_body' =>
@@ -137,7 +137,7 @@ $lang = array(
 		PHP_EOL.
 		'Hochachtungsvoll,'.PHP_EOL.
 		'Das '.GWF_SITENAME.' Script'.PHP_EOL,
-		
+
 	# Admin Config
 	'cfg_pm_captcha' => 'Gäste-CAPTCHA?',
 	'cfg_pm_causes_mail' => 'EMail on PN erlauben?',
@@ -155,24 +155,24 @@ $lang = array(
 	'cfg_pm_re' => 'Titel voranstellung (RE: )',
 	'cfg_pm_limit_timeout' => 'Maximale PN (Zeitraum)',
 	'cfg_pm_fname_len' => 'Maximale Länge eines Ordnernamens',
-	
+
 	# v2.01
 	'err_ignore_admin' => 'Sie können keine Administratoren ignorieren.',
 	'btn_new_folder' => 'Neuer Ordner',
-		
+
 	# v2.02
 	'msg_mail_sent' => 'Eine EMail mit ihrer Original Nachricht wurde an %s gesendet.',
-		
+
 	# v2.03 SEO
 	'pt_pm' => 'PN',
-		
+
 	# v2.04 fixes
 	'ft_new_folder' => 'Einen neuen Ordner erstellen',
 
 	# v2.05 (prev+next)
 	'btn_prev' => 'Vorherige Nachricht',
 	'btn_next' => 'Nächste Nachricht',
-		
+
 	# v2.06 (icon titles+bots)
 	'gwf_pm_deleted' => 'Der Empfänger hat diese Nachricht gelöscht.',
 	'gwf_pm_read' => 'Der Empfänger hat diese Nachricht gelesen.',

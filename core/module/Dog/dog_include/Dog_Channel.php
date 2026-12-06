@@ -8,13 +8,13 @@ final class Dog_Channel extends GDO
 	const COLORS = 0x200;
 	const ACTIONS = 0x400;
 	const NOTICES = 0x800;
-	
+
 	const DEFAULT_OPTIONS = 0xF11;
 	const LOGBITS = 0x03;
-	
+
 	private $users = array();
 	private $privs = array();
-	
+
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'dog_channels'; }
 	public function getOptionsName() { return 'chan_options'; }
@@ -31,7 +31,7 @@ final class Dog_Channel extends GDO
 			'chan_options' => array(GDO::UMEDIUMINT, self::DEFAULT_OPTIONS),
 		);
 	}
-	
+
 	public function getID() { return $this->getVar('chan_id'); }
 	public function getSID() { return $this->getVar('chan_sid'); }
 	public function getName() { return $this->getVar('chan_name'); }
@@ -55,12 +55,12 @@ final class Dog_Channel extends GDO
 	public function setBoldState() { GWF_IRCUtil::andBoldEnabled($this->isBoldEnabled()); }
 	public function setColorState() { GWF_IRCUtil::andColorsEnabled($this->isColorEnabled()); }
 	public function resetUIStates() { GWF_IRCUtil::setEnabled(); }
-		
+
 	/**
 	 * @return Dog_Server
 	 */
 	public function getServer() { return Dog::getServerByID($this->getSID()); }
-	
+
 	/**
 	 * @param int $id
 	 * @return Dog_Channel
@@ -69,7 +69,7 @@ final class Dog_Channel extends GDO
 	{
 		return self::table(__CLASS__)->getRow($id);
 	}
-	
+
 	/**
 	 * @param int $sid
 	 * @param string $name
@@ -80,7 +80,7 @@ final class Dog_Channel extends GDO
 		$where = sprintf('chan_sid=\'%s\' AND chan_name=\'%s\'', self::escape($sid), self::escape($name));
 		return self::table(__CLASS__)->selectFirstObject('*', $where);
 	}
-	
+
 	/**
 	 * Get the bot itself in this channel.
 	 * @return Dog_User
@@ -106,7 +106,7 @@ final class Dog_Channel extends GDO
 		}
 		return false;
 	}
-	
+
 	public function getUserByID($uid)
 	{
 		foreach ($this->users as $user)
@@ -119,7 +119,7 @@ final class Dog_Channel extends GDO
 		}
 		return false;
 	}
-	
+
 	/**
 	 * @param string $username
 	 * @return Dog_User
@@ -152,23 +152,23 @@ final class Dog_Channel extends GDO
 		}
 		return false;
 	}
-	
+
 	public function addUser(Dog_User $user, $priv_symbols='')
 	{
 		$this->users[$user->getID()] = $user;
 		$this->privs[$user->getID()] = Dog_IRCPriv::symbolsToChar($priv_symbols);
 	}
-	
+
 	public function removeUser(Dog_User $user)
 	{
 		unset($this->users[$user->getID()]);
 	}
-	
+
 	public function getPriv(Dog_User $user)
 	{
 		return $this->privs[$user->getID()];
 	}
-	
+
 	/**
 	 * Add or remove a privilege for a user in a channel.
 	 * @param Dog_User $user
@@ -191,7 +191,7 @@ final class Dog_Channel extends GDO
 			$this->privs[$uid] = str_replace($priv, '', $this->privs[$uid]);
 		}
 	}
-	
+
 	/**
 	 * @param int $sid
 	 * @param string $name
@@ -204,7 +204,7 @@ final class Dog_Channel extends GDO
 		{
 			return $channel;
 		}
-		
+
 		$channel = new self(array(
 			'chan_id' => '0',
 			'chan_sid' => $sid,
@@ -215,13 +215,13 @@ final class Dog_Channel extends GDO
 			'chan_triggers' => NULL,
 			'chan_options' => self::DEFAULT_OPTIONS,
 		));
-		
+
 		return $channel->insert() ? $channel : false;
 	}
 
 	public function setLogging($mode)
 	{
-		
+
 		if ($mode === NULL)
 		{
 			return $this->saveOption(self::LOGBITS, false);
@@ -239,6 +239,6 @@ final class Dog_Channel extends GDO
 			die('OOOPS123log');
 		}
 	}
-	
+
 }
 ?>

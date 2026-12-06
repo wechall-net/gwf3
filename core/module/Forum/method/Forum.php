@@ -18,7 +18,7 @@ final class Forum_Forum extends GWF_Method
 	private $nPages = 1;
 	private $nThreads = 0;
 	private $tpp = 1;
-	
+
 	public function getHTAccess()
 	{
 		$back = '';
@@ -45,7 +45,7 @@ final class Forum_Forum extends GWF_Method
 			'RewriteRule ^forum-b(\d+)/bby/([^/]+)/([DEASC,]+)/[^/\-]+-p(\d+)\.html$ index.php?mo=Forum&me=Forum&bid=$1&bby=$2&bdir=$3&bpage=$4'.PHP_EOL.
 			'RewriteRule ^forum-b(\d+)/bby/([^/]+)/([DEASC,]+)/bp-(\d+)/tby/([^/]+)/([DEASC,]+)/[^/\-]+-p(\d+)\.html$ index.php?mo=Forum&me=Forum&bid=$1&bby=$2&bdir=$3&bpage=$4&tby=$5&tdir=$6&tpage=$7'.PHP_EOL;
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -56,26 +56,26 @@ final class Forum_Forum extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		if (false !== ($error = $this->sanitize()))
 		{
 			return $error;
 		}
-		
+
 		GWF_Website::setPageTitle($this->module->lang('pt_board', array($this->board->getVar('board_title'))));
 		GWF_Website::setMetaDescr($this->module->lang('md_board', array($this->board->getVar('board_descr'))));
 		GWF_Website::setMetaTags($this->module->lang('mt_board'));
-		
+
 		if (false !== (Common::getGet('mark_all_read')))
 		{
 			return $this->markAllRead().$this->templateForum();
 		}
-		
+
 		return $this->templateForum();
 	}
-	
+
 	public function sanitize()
 	{
 		if (false === ($this->board = $this->module->getCurrentBoard()))
@@ -88,11 +88,11 @@ final class Forum_Forum extends GWF_Method
 		$this->nThreads = $threads->countRows("thread_bid=$bid");
 		$this->nPages = GWF_PageMenu::getPagecount($this->tpp, $this->nThreads);
 		$this->page = Common::clamp((int)Common::getGet('tpage', '1'), 1, $this->nPages);
-		
+
 		$this->nBoards = count($this->board->getChilds());
 		$this->nBPages = GWF_PageMenu::getPagecount($this->tpp, $this->nBoards);
 		$this->bPage = Common::clamp(Common::getGet('bpage', 1), 1, $this->nBPages);
-		
+
 		return false;
 	}
 

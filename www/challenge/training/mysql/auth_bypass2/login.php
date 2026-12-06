@@ -36,17 +36,17 @@ function auth2_db()
 function auth2_onLogin(WC_Challenge $chall, $username, $password)
 {
 	$db = auth2_db();
-	
+
 	$password = md5($password);
-	
+
 	$query = "SELECT * FROM users WHERE username='$username'";
-	
+
 	if (false === ($result = $db->queryFirst($query))) {
 		echo GWF_HTML::error('Auth2', $chall->lang('err_unknown'), false);
 		return false;
 	}
-	
-	
+
+
 	#############################
 	### This is the new check ###
 	if ($result['password'] !== $password) {
@@ -54,14 +54,14 @@ function auth2_onLogin(WC_Challenge $chall, $username, $password)
 		return false;
 	} #  End of the new code  ###
 	#############################
-	
-	
+
+
 	echo GWF_HTML::message('Auth2', $chall->lang('msg_welcome_back', array(htmlspecialchars($result['username']))), false);
-	
+
 	if (strtolower($result['username']) === 'admin') {
 		$chall->onChallengeSolved(GWF_Session::getUserID());
 	}
-	
+
 	return true;
 }
 ?>

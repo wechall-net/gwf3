@@ -133,11 +133,11 @@ class GWF_NaviInstall
 		{
 			return true;
 		}
-		
+
 		# Create Instances
 		$navigation = GDO::table('GWF_Navigation');
 		$pagevars = GDO::table('GWF_NaviPage');
-		
+
 		if (false === ($navigations = GWF_Navigations::getByName('PageMenu')))
 		{
 			# There is no PageMenu yet
@@ -213,7 +213,7 @@ class GWF_NaviInstall
 
 					# page_id is AUTO INCREMENT
 					unset($pbvars['page_id']);
-	
+
 					# entries that need to exist
 					$overwritable = array(
 						'page_cat' => $catid,
@@ -235,7 +235,7 @@ class GWF_NaviInstall
 						return GWF_HTML::error('ERR_DATABASE', array(__FILE__, __LINE__));
 					}
 					$pbid = $pb['page_id'];
-	
+
 					$navi = array(
 					//	'navi_id' => $i-1, # AUTO INCREMENT
 						'navi_nid' => $nid, # the GWF_Navigations navis_id (pid of modulenavis)
@@ -263,7 +263,7 @@ class GWF_NaviInstall
 			}
 		}
 		$navigations->set("navis_count = '{$count}'", 'navis_name=\'PageMenu\'');
-		
+
 		return true;
 	}
 }

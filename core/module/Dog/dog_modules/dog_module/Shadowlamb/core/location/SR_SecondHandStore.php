@@ -2,14 +2,14 @@
 abstract class SR_SecondHandStore extends SR_Store
 {
 	public function getAbstractClassName() { return __CLASS__; }
-	
+
 	public function allowShopSellAll(SR_Player $player) { return false; }
 	public function getMaxItems() { return 23; }
 	public function getStoreSettingsName() { return 'SR_SHS_'.$this->getName(); }
 	public function getStoreSettings() { return GWF_Settings::getSetting($this->getStoreSettingsName(), NULL); }
 // 	public function getHelpText(SR_Player $player) { return 'You can sell statted items to higher prices here. The statted items that get sold here will stay in the shop.'; }
 	public function getHelpText(SR_Player $player) { return $player->lang('hlp_second_hand'); }
-	
+
 	private function saveStoreSettings(array $data)
 	{
 		if (count($data) === 0) {
@@ -20,7 +20,7 @@ abstract class SR_SecondHandStore extends SR_Store
 		}
 		return GWF_Settings::setSetting($this->getStoreSettingsName(), $s);
 	}
-	
+
 	public function getStoreItems(SR_Player $player)
 	{
 		if (NULL === ($settings = $this->getStoreSettings())) {
@@ -30,28 +30,28 @@ abstract class SR_SecondHandStore extends SR_Store
 		}
 		return $settings;
 	}
-	
+
 	public function addSecondHandItem(SR_Player $player, SR_Item $item, $price)
 	{
 		$items = $this->getStoreItems($player);
 		$items[] = array($item->getItemName(), 100.0, round($price*11.5, 2));
 //		shuffle($items);
-		
+
 		$max = $this->getMaxItems();
 		$num = count($items);
 		if ($num > $max) {
 			$items = array_slice($items, $num-$max, $max);
 		}
-		
+
 		return $this->saveStoreSettings($items);
 	}
-	
+
 	public function calcSellPrice(SR_Player $player, SR_Item $item, $amt=1)
 	{
 		$price = $item->getItemPriceStatted() * 0.09 * $amt;
 		return Shadowfunc::calcSellPrice($price, $player);
 	}
-	
+
 	public function on_buy(SR_Player $player, array $args, $max_amt=false, $confirm=true)
 	{
 		if (false === parent::on_buy($player, $args, 1, true))
@@ -60,13 +60,13 @@ abstract class SR_SecondHandStore extends SR_Store
 		}
 		return $this->removeSecondHandItem($player, $this->getSecondsHandArgID($player));
 	}
-	
+
 	private function getSecondsHandArgID(SR_Player $player)
 	{
 		$itemname = $this->getLastPurchasedItemName();
 		return $this->_getSecondsHandArgID($player, $itemname);
 	}
-	
+
 	private function _getSecondsHandArgID(SR_Player $player, $itemname)
 	{
 		$items = $this->getStoreItems($player);
@@ -79,14 +79,14 @@ abstract class SR_SecondHandStore extends SR_Store
 		}
 		return false;
 	}
-	
+
 	public function removeSecondHandItem(SR_Player $player, $id)
 	{
 		$items = $this->getStoreItems($player);
 		unset($items[$id-1]);
 		return $this->saveStoreSettings($items);
 	}
-	
+
 	public function on_sell(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
@@ -135,7 +135,7 @@ abstract class SR_SecondHandStore extends SR_Store
 // 		$bot->reply(sprintf('You sold your %s for %s.%s', $item->getItemName(), Shadowfunc::displayNuyen($price), $statmsg));
 // 		return true;
 	}
-	
+
 	protected function onStealSuccess(SR_Player $player, $itemname)
 	{
 		if (parent::onStealSuccess($player, $itemname))

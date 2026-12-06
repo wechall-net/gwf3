@@ -5,7 +5,7 @@ final class Seattle_HireDecker extends SR_HireNPC
 	public function getNPCLevel() { return 8; }
 	public function getNPCPlayerName() { return Shadowfunc::getRandomName($this); }
 	public function canNPCMeet(SR_Party $party) { return false; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -37,7 +37,7 @@ final class Seattle_HireDecker extends SR_HireNPC
 			'computers' => rand(4, 8),
 		);
 	}
-	
+
 	public function getNPCSpells()
 	{
 		return array(
@@ -46,13 +46,13 @@ final class Seattle_HireDecker extends SR_HireNPC
 //			'freeze' => 2,
 		);
 	}
-	
+
 	const MANIFESTO = 'SLHD_MANIFEST';
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$price = 800 - Common::clamp($player->get('negotiation'), 0, 10) * 10;
 		$time = 1000 * $player->get('charisma') * 60;
-		
+
 		$b = chr(2);
 		switch ($word)
 		{
@@ -79,7 +79,7 @@ final class Seattle_HireDecker extends SR_HireNPC
 				break;
 			case 'hire':
 				return $this->reply($this->onHire($player, $price, $time));
-				
+
 			default: return $this->reply("Need a hacker?"); break;
 		}
 	}

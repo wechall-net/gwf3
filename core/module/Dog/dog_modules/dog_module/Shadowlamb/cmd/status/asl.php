@@ -2,7 +2,7 @@
 class Shadowcmd_asl extends Shadowcmd
 {
 	public static function onASLHelp(SR_Player $player) { return Shadowrap::instance($player)->reply(Shadowhelp::getHelp($player, 'asl')); }
-	
+
 	public static function execute(SR_Player $player, array $args)
 	{
 		$c = count($args);
@@ -12,7 +12,7 @@ class Shadowcmd_asl extends Shadowcmd
 		}
 		return self::onASLShow($player, $args);
 	}
-	
+
 	public static function onASLShow(SR_Player $player, array $args)
 	{
 		switch (count($args))
@@ -22,7 +22,7 @@ class Shadowcmd_asl extends Shadowcmd
 			default: return self::onASLHelp($player);
 		}
 	}
-	
+
 	public static function onASLShowPlayer(SR_Player $player, array $args)
 	{
 		$b = chr(2);
@@ -38,7 +38,7 @@ class Shadowcmd_asl extends Shadowcmd
 			return false;
 		}
 	}
-	
+
 	public static function onASLShowParty(SR_Player $player, array $args)
 	{
 		$type = strtolower(array_shift($args));
@@ -50,7 +50,7 @@ class Shadowcmd_asl extends Shadowcmd
 			default: return self::onASLShowPlayer($player, $args);
 		}
 	}
-	
+
 	public static function onASLShowPartyB(SR_Player $player, $field)
 	{
 		$out = '';

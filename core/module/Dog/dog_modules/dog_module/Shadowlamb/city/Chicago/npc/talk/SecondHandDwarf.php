@@ -2,7 +2,7 @@
 final class Chicago_SecondHandDwarf extends SR_TalkingNPC
 {
 	public function getName() { return 'The salesman'; }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2); # bold

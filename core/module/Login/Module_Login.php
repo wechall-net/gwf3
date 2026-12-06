@@ -26,7 +26,7 @@ final class Module_Login extends GWF_Module
 	public function cfgCleanupTime() { return $this->getModuleVar('lf_cleanup_t', 2592000); }
 	public function cfgCleanupAlways() { return $this->getModuleVarBool('lf_cleanup_i', '1'); }
 	public function cfgAlerts() { return $this->getModuleVarBool('send_alerts'); }
-	
+
 	public function onCronjob() { GWF_LoginFailure::cleanupCron($this->cfgCleanupTime()); }
 }
 

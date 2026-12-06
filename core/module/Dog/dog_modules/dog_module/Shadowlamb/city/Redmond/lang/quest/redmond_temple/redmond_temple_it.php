@@ -15,9 +15,9 @@ $lang = array(
 	'm_2' => 'C\'è un tempio a Redmond?',
 	'm_3' => 'La magia non mi interessa, grazie lo stesso.',
 	'm_4' => 'Amico, sei la terza persona che mi importuna a proposito di questo dannato tempo oggi. -.- Lasciatemi in pace!',
-		
+
 	'bye' => 'Devo andare!',
-		
+
 	'one_more' => 'Sei riuscito ad informare %d/%d cittadini a proposito del Tempio di Redmond.',
 );		
 ?>

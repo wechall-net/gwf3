@@ -16,12 +16,12 @@ final class SR_BazarWTB extends GDO
 			'sr4bb_iamt' => array(GDO::UINT, 1),
 		);
 	}
-	
+
 	public static function getItemcountForPlayer(SR_Player $player)
 	{
 		return self::table(__CLASS__)->selectVar('COUNT(*)', "sr4bb_pname='{$player->getName()}'");
 	}
-	
+
 	public static function getItemsForPlayer(SR_Player $player)
 	{
 		$table = self::table(__CLASS__);

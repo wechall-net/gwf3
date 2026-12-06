@@ -16,10 +16,10 @@ final class Chat_Ajax extends GWF_Method
 
 		# Update Nickname
 		GWF_ChatOnline::onRequest($this->module);
-		
+
 		return $back;
 	}
-	
+
 	private function onPost($nickname, $target, $message)
 	{
 		# Validate the crap!
@@ -32,7 +32,7 @@ final class Chat_Ajax extends GWF_Method
 		if (false !== ($error = GWF_ChatValidator::validate_message($this->module, $message))) {
 			return $error;
 		}
-		
+
 		# Post it!
 		$oldnick = $this->module->getNickname();
 		$sender = Common::getPost('yournick', $oldnick);
@@ -45,14 +45,14 @@ final class Chat_Ajax extends GWF_Method
 		} else {
 			$sender = $oldnick;
 		}
-		
+
 		if (false === GWF_ChatMsg::newMessage($sender, $target, $message)) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
-		
+
 		return '1';
 	}
-	
+
 	private function onAjaxUpdate()
 	{
 		GWF_ChatOnline::onRequest($this->module);
@@ -61,12 +61,12 @@ final class Chat_Ajax extends GWF_Method
 		self::saveAjaxTimes($times);
 		return $back;
 	}
-	
+
 	private function getAjaxTimes()
 	{
 		return GWF_Session::getOrDefault(self::$SESS_LAGGY_AJAX, array(time(),time(),time(),time()));
 	}
-	
+
 	private function saveAjaxTimes(array $times)
 	{
 		GWF_Session::set(self::$SESS_LAGGY_AJAX, $times);

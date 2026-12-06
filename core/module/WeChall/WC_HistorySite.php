@@ -21,7 +21,7 @@ final class WC_HistorySite extends GDO
 			'sitehist_comment' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
 		);
 	}
-	
+
 	public static function insertEntry($siteid, $score, $usercount, $challcount, $comment='')
 	{
 		$entry = new self(array(
@@ -32,14 +32,14 @@ final class WC_HistorySite extends GDO
 			'sitehist_challcount' => $challcount,
 			'sitehist_comment' => $comment,
 		));
-		
+
 		if (WECHALL_DEBUG_SCORING)
 		{
 			echo WC_HTML::message('Inserting Site History Item...');
 		}
-				
+
 		return $entry->insert();
 	}
-	
+
 }
 ?>

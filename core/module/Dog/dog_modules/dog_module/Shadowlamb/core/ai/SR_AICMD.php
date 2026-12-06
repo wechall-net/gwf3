@@ -8,10 +8,10 @@
 class SR_AICMD
 {
 	const DEFAULT_COMBAT_AI = 'attackrandom;healself';
-	
+
 	public static function decideGame(SR_Player $player, array $args) { return NULL; }
 	public static function decideCombat(SR_Player $player, array $args) { return NULL; }
-	
+
 	public static function combatTimer(SR_Player $player)
 	{
 		$ai = $player->getVar('sr4pl_combat_ai');

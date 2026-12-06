@@ -6,7 +6,7 @@ final class GWF_ChatValidator
 	{
 		$arg = trim($arg);
 		$_POST['yournick'] = $arg;
-		
+
 		if (false === ($oldnick = $module->getNickname())) { # No Nick yet
 			if (!GWF_Validator::isValidUsername($arg)) { # Valid
 				return $module->lang('err_nick_syntax');
@@ -17,19 +17,19 @@ final class GWF_ChatValidator
 				return false;
 			}
 		}
-		
+
 		if ($oldnick === $arg) {
 			return false;
 		}
-		
+
 		return $module->lang('err_nick_tamper');
 	}
-	
+
 	public static function validate_target(Module_Chat $module, $arg)
 	{
 		$arg = trim($arg);
 		$_POST['target'] = $arg;
-		
+
 		if ($arg === '') {
 			if (!$module->checkGuestPublic()) {
 				return $module->lang('err_guest_public');
@@ -37,17 +37,17 @@ final class GWF_ChatValidator
 				return false;
 			}
 		}
-		
+
 		if (!$module->isPrivateAllowed()) {
 			$_POST['target'] = '';
 			return $module->lang('err_private');
 		}
-		
+
 		if (!$module->checkGuestPrivate()) {
 			$_POST['target'] = '';
 			return $module->lang('err_guest_private');
 		}
-		
+
 		if (!$module->targetExists($arg)) {
 			$_POST['target'] = '';
 			return $module->lang('err_target');
@@ -57,10 +57,10 @@ final class GWF_ChatValidator
 			$_POST['target'] = '';
 			return $module->lang('err_target_invalid');
 		}
-		
+
 		return false;
 	}
-	
+
 	public static function validate_message(Module_Chat $module, $arg)
 	{
 		$arg = trim($arg);

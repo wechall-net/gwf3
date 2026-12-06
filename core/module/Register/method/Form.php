@@ -5,7 +5,7 @@ final class Register_Form extends GWF_Method
 	{
 		return 'RewriteRule ^register/?$ index.php?mo=Register&me=Form&se=1'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		GWF_Website::setPageTitle($this->module->lang('pt_register'));
@@ -21,27 +21,27 @@ final class Register_Form extends GWF_Method
 		}
 		return $this->templateForm();
 	}
-	
+
 	private function getForm()
 	{
 		$data = array(
 			'username' => array(GWF_Form::STRING, '', $this->module->lang('th_username'), $this->module->lang('tt_username', array(GWF_User::USERNAME_LENGTH))),
 			'password' => array(GWF_Form::PASSWORD, '', $this->module->lang('th_password'), $this->module->lang('tt_password')),
 		);
-		
+
 		if ($this->module->wantEmailActivation()) { 
 			$data['email'] = array(GWF_Form::STRING, '', $this->module->lang('th_email'), $this->module->lang('tt_email'));
 		}
-		
+
 		if ($this->module->hasMinAge()) {
 			$data['birthdate'] = array(GWF_Form::DATE, 0, $this->module->lang('th_birthdate'), '', GWF_Date::LEN_DAY);
 		}
-		
+
 		if ($this->module->wantCountrySelect()) {
 			$cid = isset($_POST['countryid']) ? $_POST['countryid'] : GWF_IP2Country::detectCountryID();
 			$data['countryid'] = array(GWF_Form::SELECT, GWF_CountrySelect::single('countryid', $cid), $this->module->lang('th_countryid'));
 		}
-		
+
 		if ($this->module->isTOSForced()) {
 			if ('' !== ($href_tos = $this->module->cfgHrefTos())) {
 				$data['tos'] = array(GWF_Form::CHECKBOX, false, $this->module->lang('th_tos2', array(htmlspecialchars($href_tos))));
@@ -55,12 +55,12 @@ final class Register_Form extends GWF_Method
 			$data['etis'] = array(GWF_Form::STRING, '', $this->module->lang('th_spambot', array(strlen(GWF_SITENAME))), $this->module->lang('tt_spambot'));
 			$data['captcha'] = array(GWF_Form::CAPTCHA);
 		}
-		
+
 		$data['register'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_register'));
-		
+
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function templateForm()
 	{
 		$form = $this->getForm();
@@ -70,16 +70,16 @@ final class Register_Form extends GWF_Method
 		);
 		return $this->module->template('register.tpl', $tVars);
 	}
-	
+
 	private function onRegister()
 	{
 		$form = $this->getForm();
-		
+
 		$errorsA = $errorsB = '';
 		if ( (false !== ($errorsA = $form->validate($this->module))) || (false !== ($errorsB = $this->onRegisterB())) ) {
 			return $errorsA.$errorsB.$this->templateForm();
 		}
-		
+
 		$username = Common::getPost('username');
 		$password = Common::getPost('password');
 		$email = Common::getPost('email');
@@ -98,7 +98,7 @@ final class Register_Form extends GWF_Method
 			'timestamp' => time(),
 			'ip' => GWF_IP6::getIP(GWF_IP_EXACT),
 		));
-		
+
 		if (false === ($ua->insert())) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateForm();
 		}
@@ -120,20 +120,20 @@ final class Register_Form extends GWF_Method
 	private function onRegisterB()
 	{
 		$errors = array();
-		
+
 		if ($this->module->hasIPActivatedRecently()) {
 			$errors[] = $this->module->lang('err_ip_timeout');
 		}
-		
+
 		if ($this->module->isTOSForced()) {
 			if (!isset($_POST['tos'])) {
 				$errors[] = $this->module->lang('err_tos');
 			}
 		}
-		
+
 		return count($errors) === 0 ? false : GWF_HTML::error($this->module->getName(), $errors);
 	}
-	
+
 	private function sendEmail($username, $email, $token, $password)
 	{
 		$mail = new GWF_Mail();
@@ -148,10 +148,10 @@ final class Register_Form extends GWF_Method
 			$pt = '';
 		}
 		$mail->setBody($this->module->lang('regmail_body', array($username, $a, $pt)));
-		
+
 		return $mail->sendAsHTML() ? $this->module->message('msg_mail_sent') : GWF_HTML::err('ERR_MAIL_SENT');
 	}
-	
+
 	##################
 	### Validators ###
 	##################
@@ -165,7 +165,7 @@ final class Register_Form extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	public function validate_password(Module_Register $module, $arg)
 	{
 		if ( ($this->isBadPassword($arg)) || (!GWF_Validator::isValidPassword($arg)) )
@@ -174,7 +174,7 @@ final class Register_Form extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	private function isBadPassword($pass)
 	{
 		# Password contains username is bad!
@@ -184,7 +184,7 @@ final class Register_Form extends GWF_Method
 // 		}
 		return false;
 	}
-	
+
 	public function validate_email(Module_Register $module, $arg)
 	{
 		if (!GWF_Validator::isValidEmail($arg)) {
@@ -201,14 +201,14 @@ final class Register_Form extends GWF_Method
 		}
 		return false;
 	}
-	 
+
 	public function validate_birthdate(Module_Register $module, $arg)
 	{
 		if (!GWF_Time::isValidDate($arg, true, 8))
 		{
 			return $this->module->lang('err_birthdate');
 		}
-		
+
 		if (0 < ($minage = $this->module->getMinAge())) {
 			if ($minage > ($age = GWF_Time::getAge($arg))) {
 				return $this->module->lang('err_minage', array($minage));
@@ -216,7 +216,7 @@ final class Register_Form extends GWF_Method
 		}
 		return false;
 	}
-	 
+
 	public function validate_countryid(Module_Register $module, $arg)
 	{
 		$countryid = (int) $arg;
@@ -229,7 +229,7 @@ final class Register_Form extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	public function validate_eula(Module_Register $module, $arg)
 	{
 		if (!isset($_POST['tos'])) {
@@ -237,7 +237,7 @@ final class Register_Form extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	public function validate_etis(Module_Register $module, $arg)
 	{
 		if ($this->module->wantCaptcha()) {

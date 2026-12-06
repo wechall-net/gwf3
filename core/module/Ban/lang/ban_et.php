@@ -31,7 +31,7 @@ $lang = array(
 	'msg_tempbanned' => 'Kasutaja %s on bännitud kuni %s.',
 	'msg_warned' => 'Kasutaja %s sai hoiatuse.',
 	'msg_marked_read' => 'Sõnum on märgitud loetuks.',
-	
+
 	# Info
 	'info_warning' => 'Said hoiatuse!<br/>%s<br/><a href="%s">Vajuta siia, et märkida see loetuks</a>.',
 	'info_tempban' => 'Sa said bäni kuni %s!<br/>%s',

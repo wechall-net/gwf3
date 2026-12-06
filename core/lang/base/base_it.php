@@ -188,10 +188,10 @@ $lang = array(
 	# 2.05 Bits
 	'yes' => 'Si',
 	'no' => 'No ',
-	
+
 	# 2.06 spoiler
 	'bbspoiler_info' => 'Clicca per visualizzare lo spoiler',
-	
+
 	# 3.00 Filesize
 	'filesize' => array('B ','KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'YB', 'ZB'),
 	'err_bb_level' => 'E\' richiesto un livello utente di %s per visualizzare questi contenuti.',

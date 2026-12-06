@@ -33,7 +33,7 @@ final class Spell_poison_dart extends SR_OffensiveSpell
 
 		return true;
 	}
-	
+
 //	public function cast_spell(Player $player, Player $target, $in_combat)
 //	{
 //		$tname = $target->get_name();

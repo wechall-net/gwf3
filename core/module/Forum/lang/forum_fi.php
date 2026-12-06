@@ -222,7 +222,7 @@ $lang = array(
 		PHP_EOL.
 		'Terveisin'.PHP_EOL.
 		GWF_SITENAME.' Tiimi'.PHP_EOL,
-		
+
 	'submail_body_part' =>  # that`s the %s above
 		'Lähettäjä: %s'.PHP_EOL.
 		'Otsikko: %s'.PHP_EOL.
@@ -231,7 +231,7 @@ $lang = array(
 		PHP_EOL.
 		'<hr/>'.PHP_EOL.
 		PHP_EOL,
-		
+
 	# v2.01 (last seen)
 	'last_seen' => 'Viimeksi nähty: %s',
 
@@ -253,7 +253,7 @@ $lang = array(
 	'th_thread_pollid' => 'Äänestyksesi',
 	'pi_poll_add' => 'Täällä voit liittää aiheesesi äänestyksen, tai luoda uuden.<br/>Luonnin jälkeen sinun täytyy asettaa äänestyksesi aiheeseesi uudestaan täällä.',
 	'sel_poll' => 'Valitse äänestys',
-		
+
 	# v2.05 (refinish)
 	'th_hidden' => 'Piilotettu?',
 	'th_thread_viewcount' => 'Katsottu',
@@ -263,7 +263,7 @@ $lang = array(
 	'th_guest_view' => 'Vieraiden nähtävissä?',
 	'pt_history' => 'Foorumin historia - Sivu %s / %s',
 	'btn_unread' => 'Uusia aiheita',
-		
+
 	# v2.06 (Admin Area)
 	'th_approve' => 'Hyväksy',
 	'th_delete' => 'Poista',
@@ -271,7 +271,7 @@ $lang = array(
 	# v2.07 rerefinish
 	'btn_pm' => 'Lähetä yksityisviesti',
 	'permalink' => 'linkki',
-		
+
 	# v2.08 (attachment)
 	'cfg_postcount' => 'Viestimäärä',
 	'msg_attach_added' => 'Liitteesi on lisätty. <a href="%s">Klikkaa tästä palataksesi viestiisi.</a>',
@@ -289,7 +289,7 @@ $lang = array(
 	'th_file_name' => 'Tiedosto',
 	'th_file_size' => 'Koko',
 	'th_downloads' => 'Osumia',
-		
+
 	# v2.09 Lang Boards
 	'cfg_lang_boards' => 'Luo lautoja kielelle',
 	'lang_board_title' => '%s Lauta',
@@ -311,7 +311,7 @@ $lang = array(
 	# v3.00 fixes 12
 	'info_hidden_attach_guest' => 'You need to login to see an attachment.',
 	'msg_cleanup' => 'I have deleted %s threads and %s posts that have been in moderation.',
-		
+
 	# v1.05 (subscriptions)
 	'submode' => 'Your global subscription mode is set to: &quot;%s&quot;.',
 	'submode_all' => 'The whole board',

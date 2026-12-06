@@ -27,9 +27,9 @@ foreach ($tVars['data'] as $row)
 	$chall->setGDOData($row);
 	$solved = $row['csolve_date'] !== '' && $row['csolve_date'] !== NULL;
 	$href_votes = $chall->hrefVotes();
-	
+
 	echo GWF_Table::rowStart();
-	
+
 	echo '<td class="gwf_num">'.$row['chall_score'].'</td>'.PHP_EOL;
 	echo '<td class="nowrap" colspan="2">'.$chall->displayLink($solved).'</td>'.PHP_EOL;
 	echo '<td class="gwf_num"><a href="'.$chall->getSolverHREF().'">'.$row['chall_solvecount'].'</a></td>'.PHP_EOL;
@@ -55,7 +55,7 @@ foreach ($tVars['data'] as $row)
 			echo '<td></td>'.PHP_EOL;
 		}
 	}
-	
+
 	echo GWF_Table::rowEnd();
 //	var_dump($row);
 }

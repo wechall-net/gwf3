@@ -4,10 +4,10 @@ final class Quest_Delaware_Ares_I extends SR_Quest
 // 	public function getQuestName() { return 'Pistols'; }
 // 	public function getQuestDescription() { return sprintf('Bring an AresViper11 to the Ares salesman in Delaware.'); }
 	public function getNeededAmount() { return 1; }
-	
+
 	public function getRewardXP() { return 3; }
 	public function getRewardNuyen() { return 500; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$need = $this->getNeededAmount();
@@ -24,7 +24,7 @@ final class Quest_Delaware_Ares_I extends SR_Quest
 // 			return $npc->reply('Bring me the gun so I can give it to Mr... Err put it in my collection.');
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();

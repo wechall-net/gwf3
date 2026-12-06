@@ -38,7 +38,7 @@ function dldc_update_profile(DLDC_User $user, $password)
 		$data['password'] = DLDC_User::hashPassword($password);
 		dldc_message('Your password has been changed!');
 	}
-	
+
 	$user->saveVars($data);
 	dldc_message('Information has been saved.');
 }

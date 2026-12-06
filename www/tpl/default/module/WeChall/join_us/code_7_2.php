@@ -34,27 +34,27 @@ foreach ($lines as $line)
 	if ('' === ($line = trim($line))) {
 		continue;
 	}
-	
+
 	# Fetch line
 	list($threadid, $lastdate, $lock, $url, $username, $title) = explode('::', $line);
-	
+
 	# Duplicate output?
 	if ( ($lastdate === $date) && (strpos($known, ','.$threadid.',') !== false) ) {
 		continue;
 	}
-	
+
 	# Is it private?
 	$lock = $lock === '0' ? '' : ' locked';
-	
+
 	# does the date change?
 	if ($latest_date !== $lastdate) {
 		$latest_date = $lastdate;
 		$new_known = ',';
 	}
-	
+
 	# Mark this thread as known for this datestamp
 	$new_known .= $threadid.',';
-	
+
 	# Output message
 	if ($lock === ' locked') {
 		$server->sendPrivmsg($channel, sprintf('[WeChall-Forum] New%s post: %s', $lock, $url));

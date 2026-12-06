@@ -30,12 +30,12 @@ final class GWF_NaviPage extends GDO
 //			'page_menu_pos' => array(GDO::INT|GDO::INDEX, -1),
 		);
 	}
-	
+
 	public static function onDelete($id)
 	{
 		return self::table(__CLASS__)->deleteWhere("page_id = '{$id}'");
 	}
-	
+
 //	/**
 //	 * Get a page by ID.
 //	 * @param int $id
@@ -45,16 +45,16 @@ final class GWF_NaviPage extends GDO
 
 	public function getID() { return $this->getVar('page_id'); }
 	public function getOtherID() { return '0';}//$this->getVar('page_otherid'); }
-	
+
 	public function isRoot() { return $this->getID() === $this->getOtherID(); }
 	public function isEnabled() { return $this->isOptionEnabled(GWF_Page::ENABLED); }
 	public function isLoginRequired() { return $this->isOptionEnabled(GWF_Page::LOGIN_REQUIRED); }
 	public function getMode() { return $this->getOptions() & GWF_Page::MODES; }
 	public function wantComments() { return $this->isOptionEnabled(GWF_Page::COMMENTS); }
-	
+
 	public function hrefEdit() { return GWF_WEB_ROOT.'index.php?mo=PageBuilder&me=Edit&pageid='.$this->getID(); }
 	public function hrefShow() { return GWF_WEB_ROOT.$this->getVar('page_url'); }
-	
+
 	public function displayLang()
 	{
 		# FIXME: page_lang not assigned

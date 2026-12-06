@@ -33,7 +33,7 @@ $lang = array(
 	'solved_by_text' => 'Toutes les personnes ayant résolu %s, triés par date de résolution.',
 	'newsrow_linkt' => 'Comptes liés Aujourd\'hui',
 	'newsrow_link' => '%s a rattaché son compte à %s avec %s%% résolus.',
-	
+
 	# Quick Update
 	'th_quickupdate' => 'Mise à jour rapide',
 
@@ -431,8 +431,8 @@ $lang = array(
 	'chall_help_desc' => 'Aide pour l\'épreuve %s',
 	'chall_solution_desc' => 'Solutions de l\'épreuve %s',
 
-	
-		
+
+
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': Rattacher le compte à %s',
 	'mail_link_body' => 
@@ -447,7 +447,7 @@ $lang = array(
 		PHP_EOL.
 		'Cordialement'.PHP_EOL.
 		'Le Script WeChall',
-		
+
 	# Admin config
 	'cfg_wc_basescore' => 'Score de base de WeChall même',	
 	'cfg_wc_graph_w' => 'Largeur du Graphe Général',
@@ -472,11 +472,11 @@ $lang = array(
 	'ft_favsites' => 'Ajouter un site en favori',
 	'th_sel_favsite' => 'Sélectionner un site',
 	'btn_add_favsite' => 'Ajouter',
-	
+
 	'pt_site_detail' => '%s Détails',
 	'mt_site_detail' => '%s, Challenge, Site, Détails, Aperçu, WeChall',
 	'md_site_detail' => 'Détails du site de challenges %s sur WeChall',
-	
+
 	# Statgraph
 	'err_end_date' => 'La date de fin est invalide.',
 	'percentage' => 'Pourcent',
@@ -487,12 +487,12 @@ $lang = array(
 		'Si vous êtes administrateur d\'un site de challenges, merci de lire <a href="%s">join.php</a>.<br/>'.
 		'Si vous voulez que votre site favori soit ajouté vous pouvez tenter de contacter ses administrateurs.<br/>'.
 		'Merci de ne pas poster à propos de WeChall dans leurs forums publiques, rédigez leur plutôt un email ou un message privé.',
-		
+
 	# V4.01 (more stuff)
 	'menu_groups' => 'Groupes',
 	'btn_site_masters' => 'Site Masters',
 	'cfg_wc_active_time' => 'Active User Time (Sidebar)', 
-	
+
 	# v4.02 (Freeze)
 	'err_frozen' => 'Votre compte est bloqué. Vous n\'êtes pas autorisé à vous dé-linker des sites.',
 	'err_site_ban' => 'Vous êtes officiellement banni de  %s. Vous ne devriez pas le linker.',
@@ -501,21 +501,21 @@ $lang = array(
 	'btn_unfreeze' => 'Supprimer',
 	'msg_frozen' => 'L\'utilisateur %s est maintenant marqué comme étant banni de %s.',
 	'msg_unfrozen' => 'L\'utilisateur %s a été débanni de %s.',
-	
+
 	# v4.03 (finish)
 	'err_bot_challenge' => 'Les Bots ne sont pas autorisés à résoudre les challenges.',
 	'scorefaq_box' => 'Comment <a href="%s">le système des points</a> fonctionne-t-il sur WeChall',
-		
+
 	# v4.04 (fixes+stats)
 	'msg_linkmail_sent' => 'Un email a été envoyé à votre adresse mail. Veullez suivre les instructions afin de linker votre compte.',
-	
+
 	'pt_stats' => 'Stats pur %s',
 	'md_stats' => GWF_SITENAME.' statistiques pour %s.',
 	'mt_stats' => GWF_SITENAME.', Stats, Statistiques, %s, Graphes',
 	'pt_stats2' => 'Stats pour %s vs %s',
 	'md_stats2' => GWF_SITENAME.' statistiques pour %s versus %s.',
 	'mt_stats2' => GWF_SITENAME.', Stats, Statistiques, %s, versus, %s, Graphes',
-	
+
 	'stat_high' => 'Haut classé',
 	'stat_med' => 'Moyennement classé',
 	'stat_low' => 'Bas classé',
@@ -524,14 +524,14 @@ $lang = array(
 	'chk_icons' => 'Icones',
 	'chk_values' => 'Valeurs',
 	'chk_zoom' => 'Zoom',
-		
+
 	# v4.02
 	'btn_all_sites' => 'Tous les sites',
 	'pt_sites_5' => 'Tous les Sites sur '.GWF_SITENAME,
 	'pt_sites_5_tagged' => 'Sites avec %s challenges sur '.GWF_SITENAME,
 	'th_site_country_detail' => 'Pays d\'origine des Sites',
 	'site_detail_uinfo' => '%s a un score de %s/%s sur %s (%s%%). Classé %s au sein de '.GWF_SITENAME.', avec comme score %s points.', 
-		
+
 	# v4.03
 	'ft_signup' => 'S\'enregistrer',
 	'th_password' => 'Mot de passe',
@@ -540,10 +540,10 @@ $lang = array(
 	'btn_login' => 'Connexion',
 	'bd_over' => 'Dernière %s',
 	'bd_soon' => 'Suivant %s',
-		
+
 	'btn_close' => 'Fermer',
 	'btn_guestbook' => 'Livre d\'or',
-		
+
 	# v4.04 
 	'err_site_down' => '%s est actuellement down.',
 
@@ -571,7 +571,7 @@ $lang = array(
 	'msg_no_xss_0' => 'Your account data is now visible to the WeChall API.',
 	'msg_no_xss_1' => 'Your account data is now hidden from the WeChall API.',
 	'menu_join' => 'Join Us',
-		
+
 	# v4.08 (XSS Pass)
 	'th_xss_pass' => 'API Password',
 	'tt_xss_pass' => 'You can set a password for API calls, so some trusted users can always make use of it.',
@@ -579,7 +579,7 @@ $lang = array(
 	'msg_xss_pass_1' => 'Your private API call password has been set.<br/>To protect your account from API calls you have to checkmark the checkbox as well.',
 
 	'err_api_block' => 'Please wait until you do your next request. If you need to do more requests, please contact us for a masterkey.',
-		
+
 	# v4.09 (onsiterank)
 	'th_site_has_osr' => 'Has OnSiteRank',
 	'btn_site_masters_old' => 'Old Masters',
@@ -626,7 +626,7 @@ $lang = array(
 	'err_site_powarg' => 'The powarg is invalid.',
 	'th_site_spc' => 'Basescore per chall',
 	'th_site_powarg' => 'pow() exponent',
-		
+
 	# v4.16 (multilang descr)
 	'th_is_default' => 'Is default?',
 	'btn_add' => 'Add',

@@ -16,7 +16,7 @@ abstract class SR_QuestMultiItem extends SR_Quest
 	public function onQuestMIGiven($npc, SR_Player $player) {}
 	public function onQuestMIMore($npc, SR_Player $player) {}
 	public function onQuestMISolved($npc, SR_Player $player) {}
-	
+
 	/**
 	 * Get quest data from abstract getter.
 	 * @see SR_Quest::getQuestData()
@@ -35,7 +35,7 @@ abstract class SR_QuestMultiItem extends SR_Quest
 		}
 		return $data;
 	}
-	
+
 	/**
 	 * Get a description tring from item stats.
 	 * The args replaced in format are %1$s, %2$d for 1st itenmane, amt, iname, amt, ...
@@ -53,7 +53,7 @@ abstract class SR_QuestMultiItem extends SR_Quest
 		}
 		return vsprintf($format, $va);
 	}
-	
+
 	/**
 	 * Get simple stat string in arg 0.
 	 * @return string
@@ -69,7 +69,7 @@ abstract class SR_QuestMultiItem extends SR_Quest
 		}
 		return GWF_Array::implodeHuman($out);
 	}
-	
+
 	/**
 	 * A more generic implementation of checkQuest.
 	 * @see SR_Quest::checkQuest()
@@ -79,7 +79,7 @@ abstract class SR_QuestMultiItem extends SR_Quest
 	{
 		$have = $this->getQuestData();
 		$need = $this->getQuestDataItems($player);
-		
+
 		# Give the shizzle
 		$given = 0;
 		$need_total = 0;
@@ -94,14 +94,14 @@ abstract class SR_QuestMultiItem extends SR_Quest
 			$need_total += $amt;
 			$have_total += $hav;
 		}
-	
+
 		# Save on change.
 		if ($given > 0)
 		{
 			$this->onQuestMIGiven($npc, $player); # Callback
 			$this->saveQuestData($have);
 		}
-	
+
 		# Solved?
 		if ($have_total >= $need_total)
 		{
@@ -112,7 +112,7 @@ abstract class SR_QuestMultiItem extends SR_Quest
 		{
 			$this->onQuestMIMore($npc, $player); # Callback
 		}
-		
+
 		return true;
 	}
 }

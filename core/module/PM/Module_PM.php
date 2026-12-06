@@ -5,18 +5,18 @@ final class Module_PM extends GWF_Module
 	# Unread PMCount buffered.
 	private $unread = true;
 	public function getUnreadPMCount() { if ($this->unread === true) { $this->unread = $this->countUnreadPM(GWF_Session::getUser()); } return $this->unread; }
-	
+
 	##################
 	### GWF_Module ###
 	##################
 	public function getVersion() { return 1.05; }
 	public function onLoadLanguage() { return $this->loadLanguage('lang/pm'); }
-	
+
 	################
 	### Includes ###
 	################
 	public function getClasses() { return array('GWF_PM', 'GWF_PMFolder', 'GWF_PMIgnore', 'GWF_PMOptions'); }
-	
+
 	###############
 	### Install ###
 	###############
@@ -50,7 +50,7 @@ final class Module_PM extends GWF_Module
 	public function cfgMaxFolderNameLen() { return $this->getModuleVarInt('pm_fname_len', GWF_User::USERNAME_LENGTH+4); }
 	public function cfgAllowDelete() { return $this->getModuleVarBool('pm_delete', '1'); }
 	public function cfgLimitPerLevel() { return $this->getModuleVarInt('pm_limit_per_level', 1000000); }
-	
+
 	###############
 	### Startup ###
 	###############
@@ -60,14 +60,14 @@ final class Module_PM extends GWF_Module
 		GWF_Hook::add(GWF_Hook::ACTIVATE, array(__CLASS__, 'hookActivate'));
 		GWF_Hook::add(GWF_Hook::DELETE_USER, array(__CLASS__, 'hookDeleteUser'));
 	}
-	
+
 	public function onRequest()
 	{
 		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/module/PM/gwf_pm.js');
 		$back = parent::onRequest();
 		return $back;
 	}
-	
+
 	private function countUnreadPM(GWF_User $user)
 	{
 		require_once 'GWF_PM.php';
@@ -76,7 +76,7 @@ final class Module_PM extends GWF_Module
 		$read = GWF_PM::READ;
 		return $pms->countRows("pm_to=$uid AND (pm_options&$read=0)");
 	}
-	
+
 	#############
 	### Hooks ###
 	#############
@@ -85,14 +85,14 @@ final class Module_PM extends GWF_Module
 		require_once 'GWF_PM.php';
 		GWF_PM::hookDeleteUser($user);
 	}
-	
+
 	public function hookActivate(GWF_User $user, array $args)
 	{
 		require_once 'GWF_PM.php';
-		
+
 		return $this->sendWelcomePM($user);
 	}
-	
+
 	private function sendWelcomePM(GWF_User $user)
 	{
 		$this->onLoadLanguage();
@@ -103,11 +103,11 @@ final class Module_PM extends GWF_Module
 		}
 		return true;
 	}
-	
+
 	public function deliver($from, $to, $title, $message, $parent1=0, $parent2=0)
 	{
 		require_once 'GWF_PM.php';
-		
+
 		$pm1 = GWF_PM::fakePM($from, $to, $title, $message, $from, GWF_PM::OUTBOX, $parent1);
 		$pm1->setOption(GWF_PM::READ, true);
 		if (false === ($pm1->insert()))
@@ -135,7 +135,7 @@ final class Module_PM extends GWF_Module
 		$this->includeClass('GWF_EMailOnPM');
 		return GWF_EMailOnPM::deliver($this, $pm2);
 	}
-	
+
 	############
 	### HREF ###
 	############
@@ -143,17 +143,17 @@ final class Module_PM extends GWF_Module
 	{
 		return GWF_WEB_ROOT.'pm/options';
 	}
-	
+
 	public function getSearchHREF()
 	{
 		return $this->getMethodURL('Search');
 	}
-	
+
 	public function getOverviewHREF()
 	{
 		return GWF_WEB_ROOT.'pm';
 	}
-	
+
 	##################
 	### Validators ###
 	##################
@@ -182,7 +182,7 @@ final class Module_PM extends GWF_Module
 			return false;
 		}
 	}
-	
+
 	public function validate_limits(GWF_User $from, GWF_User $to)
 	{
 		$options = GWF_PMOptions::getPMOptions($to);
@@ -202,7 +202,7 @@ final class Module_PM extends GWF_Module
 		{
 			return $this->error('err_user_pmo_level', array($options->getVar('pmo_level')));
 		}
-		
+
 		$user = GWF_Session::getUser();
 		$uid = GWF_Session::getUserID();
 		$within = $this->cfgLimitTimeout();
@@ -215,7 +215,7 @@ final class Module_PM extends GWF_Module
 		}
 		return false;
 	}
-	
+
 	private function calcPMLimit($user)
 	{
 		$limit = $this->cfgPMLimit();
@@ -250,7 +250,7 @@ final class Module_PM extends GWF_Module
 		}
 		return false;
 	}
-	
+
 	public function validate_pmo_signature($arg)
 	{
 		$_POST['pmo_signature'] = $arg = trim($arg);
@@ -261,7 +261,7 @@ final class Module_PM extends GWF_Module
 			return false;
 		}
 	}
-	
+
 	public function validate_foldername($arg)
 	{
 		$_POST['foldername'] = $arg = trim($arg);

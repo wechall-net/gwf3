@@ -55,13 +55,13 @@ function blightVuln(WC_Challenge $chall, $password, $attempt)
 	{
 		return $chall->lang('mawekl_blinds_you', array($attempt));
 	}
-	
+
 	# And please, no timing attempts!
 	if ( (stripos($password, 'benchmark') !== false) || (stripos($password, 'sleep') !== false) )
 	{
 		return $chall->lang('mawekl_blinds_you', array($attempt));
 	}
-		
+
 	$db = blightDB();
 	$sessid = GWF_Session::getSessSID();
 	$query = "SELECT 1 FROM (SELECT password FROM blight WHERE sessid=$sessid) b WHERE password='$password'";
@@ -110,10 +110,10 @@ function blightReset($consec=true)
 		# Reset consecutive success counter.
 		blightFailed();
 	}
-	
+
 	# Take a timestamp.
 	GWF_Session::set('BLIGHT4_TIME_START', time());
-	
+
 	# Generate a new hash.
 	$db = blightDB();
 	$sessid = GWF_Session::getSessSID();
@@ -146,7 +146,7 @@ function blightAttemp()
 function blightGetHash()
 {
 	blightCountUp(); # 1 attemp
-	
+
 	$db = blightDB();
 	$sessid = GWF_Session::getSessSID();
 	$query = "SELECT password FROM blight WHERE sessid=$sessid";
@@ -182,15 +182,15 @@ function blightSolved()
 {
 	$solvecount = GWF_Session::getOrDefault('BLIGHT4_CONSECUTIVE', 0);
 	$solvecount++;
-	
+
 	blightReset(false);
-	
+
 	if ($solvecount >= BLIGHT4_CONSEC)
 	{
 		GWF_Session::remove('BLIGHT4_CONSECUTIVE');
 		return true;
 	}
-	
+
 	GWF_Session::set('BLIGHT4_CONSECUTIVE', $solvecount);
 	return false;
 }

@@ -23,14 +23,14 @@ final class Shadowcmd_join extends Shadowcmd
 // 			$bot->reply('You cannot join NPC parties.');
 			return false;
 		}
-		
+
 		if ($target->getPartyID() === $player->getPartyID())
 		{
 			$player->msg('1086');
 // 			$bot->reply('You cannot join your own party.');
 			return false;
 		}
-		
+
 		$p = $player->getParty();
 		$ep = $target->getParty();
 		if ($ep->hasBanned($player))
@@ -39,28 +39,28 @@ final class Shadowcmd_join extends Shadowcmd
 // 			$bot->reply(sprintf('The party does not want you to join.'));
 			return false;
 		}
-		
+
 		if ($ep->isFull())
 		{
 			$player->msg('1088', array(SR_Party::MAX_MEMBERS));
 // 			$bot->reply('The party has reached the maximum membercount of '.SR_Party::MAX_MEMBERS.'.');
 			return false;
 		}
-		
+
 		$p->kickUser($player, true);
 		$ep->addUser($player, true);
-		
+
 		$p->ntice('5135', array($player->getName()));
 		$ep->ntice('5136', array($player->getName()));
 // 		$p->notice(sprintf('%s left the party.', $player->getName()));
 // 		$ep->notice(sprintf('%s joined the party.', $player->getName()));
-		
+
 		if ($p->isTalking() && $p->getMemberCount() === 0)
 		{
 			$p->popAction(true);
 			$ep->popAction(true);
 		}
-		
+
 		return true;
 	}
 }

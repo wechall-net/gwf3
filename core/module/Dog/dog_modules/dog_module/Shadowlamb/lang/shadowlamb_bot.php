@@ -31,7 +31,7 @@ $lang = array(
 'weight' => '%s',
 'forwards' => 'forwards',
 'backwards' => 'backwards',
-		
+
 'fmt_exx' => '%s,%s,%s,%s,%s,%s,%s,%s,%s,%s',
 'fmt_examine' => '%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s',
 'fmt_list' => ',%s', # item
@@ -112,7 +112,7 @@ $lang = array(
 // 'hlp_talking1' => 'Use %s to talk to %s.',
 // 'hlp_talking2' => 'Use %s to talk to the NPCs.',
 // 'hlp_school' => 'In schools you can use #learn and #courses.',
-		
+
 ############
 ### OOPS ###
 ############

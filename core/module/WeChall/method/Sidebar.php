@@ -38,7 +38,7 @@ final class WeChall_Sidebar extends GWF_Method
 	private function rightPanelStats()
 	{
 		$mod_forum = GWF_Module::getModule('Forum');
-		
+
 		$hideBTN = GWF_Button::delete($this->getMethodHref('&rightpanel=0'), $this->module->lang('btn_sidebar_on'));
 		$back = sprintf('<div>%s%s</div>', $hideBTN, $this->module->lang('rp_stats')).PHP_EOL;
 		$back .= '<ol>'.PHP_EOL;
@@ -49,7 +49,7 @@ final class WeChall_Sidebar extends GWF_Method
 		$back .= '</ol>'.PHP_EOL;
 		return $back;
 	}
-	
+
 	private function rightPanelSites()
 	{
 		$sites = WC_Site::getActiveSites();
@@ -57,7 +57,7 @@ final class WeChall_Sidebar extends GWF_Method
 		if (count($sites) === 0) {
 			return '';
 		}
-		
+
 		$back = sprintf('<div>%s</div>', $this->module->lang('rp_sites', array(count($sites)))).PHP_EOL;
 		$back .= '<ol>'.PHP_EOL;
 		foreach ($sites as $site)
@@ -68,7 +68,7 @@ final class WeChall_Sidebar extends GWF_Method
 		$back .= '</ol>'.PHP_EOL;
 		return $back;
 	}
-	
+
 	/**
 	 * Show the left panel, holding user stuff.
 	 * @return string html
@@ -82,16 +82,16 @@ final class WeChall_Sidebar extends GWF_Method
 			$this->leftPanelOnline().PHP_EOL.
 			'';
 	}
-	
+
 	private function leftPanelTop10()
 	{
 		$hideBTN = GWF_Button::delete($this->getMethodHref('&leftpanel=0'), $this->module->lang('btn_sidebar_on'));
-		
+
 		$users = GDO::table('GWF_User')->selectObjects('*', 'user_options&0x10000000=0', 'user_level DESC', 10);
 		if (count($users) === 0) {
 			return $hideBTN;
 		}
-		
+
 		$back = sprintf('<div>%s%s</div>', $hideBTN, $this->module->lang('rp_topusers', array(10))).PHP_EOL;
 		$back .= '<ol>'.PHP_EOL;
 		foreach ($users as $user)
@@ -101,7 +101,7 @@ final class WeChall_Sidebar extends GWF_Method
 		$back .= '</ol>'.PHP_EOL;
 		return $back;
 	}
-	
+
 	private function leftPanelLastActiveOLD($amount=20)
 	{
 		$db = gdo_db();
@@ -116,9 +116,9 @@ final class WeChall_Sidebar extends GWF_Method
 		$back = sprintf('<div>%s</div>', $this->module->lang('rp_last_active', array($amount))).PHP_EOL;
 
 		$back .= '<ol>';
-		
+
 		$txtts = $this->module->lang('th_totalscore');
-		
+
 		while (false !== ($row = $db->fetchRow($result)))
 		{
 			$href = GWF_WEB_ROOT.'profile/'.urlencode($row[1]);
@@ -128,7 +128,7 @@ final class WeChall_Sidebar extends GWF_Method
 		$back .= '</ol>';
 		return $back;
 	}
-	
+
 	private function leftPanelLastActive($amount=20)
 	{
 		$db = gdo_db();
@@ -144,9 +144,9 @@ final class WeChall_Sidebar extends GWF_Method
 		$back = sprintf('<div>%s</div>', $this->module->lang('rp_last_active', array($amount))).PHP_EOL;
 
 		$back .= '<ol>';
-		
+
 //		$txtts = $this->module->lang('th_totalscore');
-		
+
 		while (false !== ($row = $db->fetchRow($result)))
 		{
 			$href = GWF_WEB_ROOT.'profile/'.urlencode($row[1]);
@@ -157,37 +157,37 @@ final class WeChall_Sidebar extends GWF_Method
 		$back .= '</ol>';
 		return $back;
 	}
-	
+
 	private function leftPanelOnline()
 	{
 		$back = '';
-		
+
 		$cut = $this->module->cfgLastActiveTime();
 		$users = GDO::table('GWF_User');
 		$hidden = GWF_User::HIDE_ONLINE;
 		$cutt = time() - $cut;
 		$count = $users->countRows("user_lastactivity>$cutt AND user_options&$hidden=0");
-		
+
 		$href = GWF_WEB_ROOT.'users/with/All/by/user_lastactivity/DESC/page-1';
 		$back .= sprintf('<div>%s</div>', $this->module->lang('lp_last_online', array(GWF_Time::humanDuration($cut, 1))));
 		$back .= sprintf('<ol><li>%s</li></ol>', $this->module->lang('lp_last_online2', array($href, $count)));
-		
+
 		return $back;
 	}
-	
+
 	private function leftPanelLanguage()
 	{
 		if (false === ($ml = GWF_Module::getModule('Language'))) {
 			return '';
 		}
-		
+
 		$back = '';
-		
+
 		$ml instanceof Module_Language;
 		$back .= $ml->getSwitchLangSelect();
-		
+
 		return $back;
 	}
-	
+
 }
 ?>

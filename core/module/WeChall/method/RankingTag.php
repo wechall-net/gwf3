@@ -3,7 +3,7 @@
 final class WeChall_RankingTag extends GWF_Method
 {
 	const DEFAULT_TAG = 'Exploit';
-	
+
 	public function getHTAccess()
 	{
 		return
@@ -11,7 +11,7 @@ final class WeChall_RankingTag extends GWF_Method
 			'RewriteRule ^category_ranking/([^/]+)$ index.php?mo=WeChall&me=RankingTag&tag=$1'.PHP_EOL.
 			'RewriteRule ^category_ranking/([^/]+)/page-(\d+)$ index.php?mo=WeChall&me=RankingTag&tag=$1&page=$2'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if (false !== Common::getPost('quickjmp')) {
@@ -19,7 +19,7 @@ final class WeChall_RankingTag extends GWF_Method
 		}
 		return $this->templateRanking();
 	}
-	
+
 	private function onQuickjump()
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteCats.php';
@@ -32,36 +32,36 @@ final class WeChall_RankingTag extends GWF_Method
 		header('Location: '.$location);
 		return '';
 	}
-	
+
 	private function templateRanking()
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteCats.php';
-		
+
 		$tag = Common::getGet('tag', self::DEFAULT_TAG);
 		if (0 === ($bit = WC_SiteCats::getBitForCat($tag))) {
 			$bit = 1;
 			$tag = $_GET['tag'] = WC_SiteCats::getCatForBit($bit);
 		}
-		
+
 		$ipp = 50;
 		$nItems = $this->countItems($bit);
-		
+
 		list($page, $hlrank) = $this->getPageNum($ipp, $bit);
-		
+
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp($page, 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		
+
 		$rank = ($page-1) * $ipp + 1;
-		
+
 		$data = $bit === 0 ? array() : $this->selectPage($bit, $from, $ipp);
-		
+
 		$dtag = GWF_HTML::display($tag);
-		
+
 		GWF_Website::setPageTitle($this->module->lang('pt_tagrank', array($dtag)));
 		GWF_Website::setMetaTags($this->module->lang('mt_tagrank', array($dtag, $dtag)));
 		GWF_Website::setMetaDescr($this->module->lang('md_tagrank', array($dtag, $page, $nPages)));
-		
+
 		$tVars = array(
 			'rank' => $rank,
 			'hlrank' => $hlrank,
@@ -74,7 +74,7 @@ final class WeChall_RankingTag extends GWF_Method
 		);
 		return $this->module->templatePHP('ranking_tag.php', $tVars);
 	}
-	
+
 	private function getPageNum($ipp, $bit)
 	{
 		if ( (false !== ($user = GWF_Session::getUser())) && (!$user->isWebspider()) && !$user->isOptionEnabled(0x10000000)) {
@@ -93,7 +93,7 @@ final class WeChall_RankingTag extends GWF_Method
 		}
 		return array($page, $hlrank);
 	}
-	
+
 	private function calcScore(GWF_User $user, $bit)
 	{
 		$db = gdo_db();
@@ -106,7 +106,7 @@ final class WeChall_RankingTag extends GWF_Method
 		}
 		return (int)$result['s'];
 	}
-	
+
 	private function calcRank(GWF_User $user, $bit)
 	{
 		$db = gdo_db();
@@ -126,7 +126,7 @@ final class WeChall_RankingTag extends GWF_Method
 		$db->free($result);
 		return $back + 1;
 	}
-	
+
 	private function selectPage($bit, $from, $ipp)
 	{
 		$db = gdo_db();
@@ -139,12 +139,12 @@ final class WeChall_RankingTag extends GWF_Method
 			"JOIN $users AS U on user_id=A.regat_uid ".
 			"WHERE regat_options&4=0 AND user_options&0x10000000=0 ".
 			"ORDER BY sum DESC, user_id ASC";
-		
+
 		$back = array();
 		if (false === ($result = $db->queryRead($query))) {
 			return $back;
 		}
-		
+
 		while (false !== ($row = $db->fetchAssoc($result)))
 		{
 			$uid = (int) $row['user_id'];
@@ -154,12 +154,12 @@ final class WeChall_RankingTag extends GWF_Method
 			$sid = $row['regat_sid'];
 			$back[$uid]->setVar('ss_'.$sid, $row['regat_solved']);
 		}
-		
+
 		$db->free($result);
-		
+
 		return $back;
 	}
-	
+
 	private function countItems($bit)
 	{
 		$db = gdo_db();
@@ -180,7 +180,7 @@ final class WeChall_RankingTag extends GWF_Method
 		if (false === ($result = $db->queryRead($query))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$sel = Common::getGetString('tag', self::DEFAULT_TAG);
 		$selbit = '0';
 		$back = '';
@@ -189,9 +189,9 @@ final class WeChall_RankingTag extends GWF_Method
 		{
 			$bit = $row[0];
 			$tag = $row[1];
-			
+
 			$data[] = array($bit, $tag);
-			
+
 			if ($tag === $sel)
 			{
 				$selbit = $bit;
@@ -200,7 +200,7 @@ final class WeChall_RankingTag extends GWF_Method
 		$db->free($result);
 		$onchange = "document.location = GWF_WEB_ROOT+'category_ranking/'+this.options[this.selectedIndex].text;";
 		return GWF_Select::display('category', $data, $selbit, $onchange);
-		
+
 	}
 }
 

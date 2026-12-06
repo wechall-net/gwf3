@@ -6,7 +6,7 @@ final class Forest_Mordak extends SR_NPC
 	public function getNPCLevel() { return 35; }
 	public function getNPCPlayerName() { return 'Mordak'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 0.00; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -18,7 +18,7 @@ final class Forest_Mordak extends SR_NPC
 			'shield' => 'DemonShield',
 		);
 	}
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -41,7 +41,7 @@ final class Forest_Mordak extends SR_NPC
 			'base_hp' => 80,
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$leader = $player->getParty()->getLeader();

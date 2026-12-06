@@ -5,12 +5,12 @@ final class Forum_EditAttach extends GWF_Method
 	 * @var GWF_ForumPost
 	 */
 	private $post;
-	
+
 	/**
 	 * @var GWF_ForumAttachment
 	 */
 	private $attach;
-	
+
 	public function isLoginRequired() { return true; }
 
 	public function execute()
@@ -18,23 +18,23 @@ final class Forum_EditAttach extends GWF_Method
 		if (false === ($this->attach = GWF_ForumAttachment::getByID(Common::getGet('aid', 0)))) {
 			return $this->module->error('err_attach');
 		}
-		
+
 		if (false === ($this->post = $this->attach->getPost())) {
 			return $this->module->error('err_post');
 		}
-		
+
 		if (!$this->post->hasEditPermission()) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		if (false !== Common::getPost('edit')) {
 			return $this->onEdit().$this->templateEdit();
 		}
-		
+
 		if (false !== Common::getPost('delete')) {
 			return $this->onDelete();
 		}
-		
+
 		return $this->templateEdit();
 	}
 
@@ -48,7 +48,7 @@ final class Forum_EditAttach extends GWF_Method
 		$data['buttons'] = array(GWF_Form::SUBMITS, $buttons);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function templateEdit()
 	{
 		$form = $this->formEdit();
@@ -57,7 +57,7 @@ final class Forum_EditAttach extends GWF_Method
 		);
 		return $this->module->templatePHP('edit_attach.php', $tVars);
 	}
-	
+
 	private function onDelete()
 	{
 		$form = $this->formEdit();
@@ -65,26 +65,26 @@ final class Forum_EditAttach extends GWF_Method
 		{
 			return $error;
 		}
-		
+
 		if (false === $this->attach->delete())
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		$this->post->increase('post_attachments', -1);
-		
+
 		return $this->module->message('msg_attach_deleted', array($this->post->getShowHREF()));
 	}
-	
+
 	private function onEdit()
 	{
 		$form = $this->formEdit();
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error;
 		}
-		
+
 		$prepend = '';
-		
+
 		# Re-Upload
 		if ( (false !== ($file = $form->getVar('file'))) & ($file['size'] !== 0) )
 		{
@@ -93,11 +93,11 @@ final class Forum_EditAttach extends GWF_Method
 			} 
 			$prepend = $this->module->message('msg_reupload');
 		}
-		
+
 		# Save option
 		$this->attach->saveOption(GWF_ForumAttachment::GUEST_VISIBLE, isset($_POST['guest_view']));
 		$this->attach->saveOption(GWF_ForumAttachment::GUEST_DOWNLOAD, isset($_POST['guest_down']));
-		
+
 		return $prepend.$this->module->message('msg_attach_edited',  array($this->post->getShowHREF()));
 	}
 
@@ -107,7 +107,7 @@ final class Forum_EditAttach extends GWF_Method
 		$target = $attach->dbimgPath();
 		$success = GWF_Upload::moveTo($file, $target);
 		@unlink($temp);
-		
+
 		if (!$success) {
 			return GWF_HTML::err('ERR_WRITE_FILE', $target);
 		}
@@ -121,7 +121,7 @@ final class Forum_EditAttach extends GWF_Method
 		))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return false;
 	}
 }

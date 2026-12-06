@@ -7,7 +7,7 @@ final class Quest_Delaware_DallasJ3 extends SR_Quest
 	public function getRewardXP() { return 4; }
 	public function getRewardNuyen() { return 1700; }
 	public function getNeededAmount() { return 12; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have = $this->getAmount();
@@ -24,7 +24,7 @@ final class Quest_Delaware_DallasJ3 extends SR_Quest
 // 			return $npc->reply(sprintf('Please kill %d more Trolls.', $need-$have));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();
@@ -51,7 +51,7 @@ final class Quest_Delaware_DallasJ3 extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function onKillTroll(SR_Player $player)
 	{
 		$this->increaseAmount(1);

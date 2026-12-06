@@ -6,13 +6,13 @@
 final class Category_Add extends GWF_Method
 {
 	public function getUserGroups() { return array(GWF_Group::STAFF, GWF_Group::ADMIN); }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^category/add/?$ index.php?mo=Category&me=Add'.PHP_EOL;
 //		return $this->getHTAccessMethod();
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -23,7 +23,7 @@ final class Category_Add extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		if (false !== (Common::getPost('add'))) {
@@ -31,7 +31,7 @@ final class Category_Add extends GWF_Method
 		}
 		return $this->templateAdd();
 	}
-	
+
 	private function getForm()
 	{
 		$data = array(
@@ -41,7 +41,7 @@ final class Category_Add extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function templateAdd()
 	{
 		$form = $this->getForm();
@@ -50,7 +50,7 @@ final class Category_Add extends GWF_Method
 		);
 		return $this->module->template('add.tpl', $tVars);
 	}
-	
+
 	public function validate_key(Module_Category $module, $key)
 	{
 		$key = (string) $key;
@@ -67,7 +67,7 @@ final class Category_Add extends GWF_Method
 	{
 		return false;
 	}
-	
+
 	private function onAdd()
 	{
 		$form = $this->getForm();
@@ -85,9 +85,9 @@ final class Category_Add extends GWF_Method
 		if (false === ($cat->insert())) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateAdd();
 		}
-		
+
 		$cat->rebuildFullTree();
-		
+
 		return $this->module->message('msg_added');
 	}
 }

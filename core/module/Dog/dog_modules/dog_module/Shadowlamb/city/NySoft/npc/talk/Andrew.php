@@ -10,14 +10,14 @@ final class NySoft_Andrew extends SR_TalkingNPC
 			'NySoft_Andrew2',
 		);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		if (true === $this->onNPCQuestTalk($player, $word, $args))
 		{
 			return true;
 		}
-		
+
 		$b = chr(2); # bold
 		switch ($word)
 		{

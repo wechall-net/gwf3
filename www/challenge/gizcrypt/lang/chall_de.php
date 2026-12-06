@@ -19,7 +19,7 @@ $lang = array(
 		'<br/>'.PHP_EOL.
 		'Zusätzlicher Hinweis: Der geheime Schlüssel ist 11 Zeichen lang, und besteht nur aus den Zeichen a-z und A-Z.<br/>'.PHP_EOL.
 		'Vielen Dank an %6$s und %7$s für euer Feedback und das Testen der Challenge.<br/>'.PHP_EOL,
-		
+
 	'message' => 'Hallo. Anscheinend kannst du diese Nachricht lesen. Das ist fantastisch! Es wäre nett, wenn du uns deinen Lösungsweg in den Lösungen des Forums mitteilen würdest. Oh, ich habe fast vergessen dir deine Lösung zu verraten: %1$s. Falls du mit deinen Versuchen diesen Text zu entschlüsseln keinen Erfolg hast benötigst du vielleicht einen längeren Text. Dies ist das Ende der Nachricht.',
 
 	'title_src' => 'Quelltext von <b>&quot;%1$s&quot;</b>',

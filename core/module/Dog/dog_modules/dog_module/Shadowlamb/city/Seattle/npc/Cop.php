@@ -16,9 +16,9 @@ final class Seattle_Cop extends SR_TalkingNPC
 			'boots' => 'CopBoots',
 		);
 	}
-	
+
 	public function getNPCInventory() { return array('Stimpatch','Ammo_9mm','Ammo_9mm','Ammo_9mm','Ammo_9mm','Ammo_9mm','Ammo_9mm','Ammo_9mm','Ammo_9mm'); }
-	
+
 	public function getNPCModifiers() {
 		return array(
 			'race' => 'human',
@@ -33,7 +33,7 @@ final class Seattle_Cop extends SR_TalkingNPC
 			'base_hp' => rand(8, 16),
 		);
 	}
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		switch ($word)
@@ -43,6 +43,6 @@ final class Seattle_Cop extends SR_TalkingNPC
 // 				return $this->reply("If you have nothing to report, please move along sir.");
 		}
 	}
-	
+
 }
 ?>

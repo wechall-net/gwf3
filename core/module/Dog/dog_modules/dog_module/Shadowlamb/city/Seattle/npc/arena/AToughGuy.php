@@ -30,7 +30,7 @@ final class Seattle_AToughGuy extends SR_NPC
 			'base_hp' => 20,
 		);
 	}
-	
+
 	public function getNPCLoot(SR_Player $player)
 	{
 		$nuyen = 500;

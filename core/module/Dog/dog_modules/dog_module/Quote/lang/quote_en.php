@@ -8,7 +8,7 @@ $lang = array(
 	'help_quotes' => 'Usage: %CMD%. Show quote statistics.',
 
 	'conf_rand_quote' => 'Show a random quote each N seconds.',
-		
+
 	'random_quote' => 'Random quote: %s.',
 );
 ?>

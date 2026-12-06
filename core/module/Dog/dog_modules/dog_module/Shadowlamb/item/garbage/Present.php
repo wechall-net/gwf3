@@ -8,7 +8,7 @@ final class Item_Present extends SR_Item
 //	public function isItemDropable() { return true; }
 //	public function isItemSellable() { return true; }
 // 	public function isItemTradeable() { return false; }
-	
+
 	public function onItemUse(SR_Player $player, array $args)
 	{
 		$player->message(sprintf('You open your present ... '));
@@ -18,7 +18,7 @@ final class Item_Present extends SR_Item
 		{
 			$items = Shadowfunc::randLoot($player, 99999);
 		}
-		
+
 		$player->giveItems($items, 'present');
 		return true;
 	}

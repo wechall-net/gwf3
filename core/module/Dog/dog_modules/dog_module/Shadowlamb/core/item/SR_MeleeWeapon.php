@@ -8,20 +8,20 @@ abstract class SR_MeleeWeapon extends SR_Weapon
 	public function getItemRange() { return 2.0; }
 	public function getItemEquipTime() { return 35; }
 	public function getItemUnequipTime() { return 25; }
-	
+
 	public function onReload(SR_Player $player) { $player->msg('1169'); } # You can not reload a melee weapon? Oo
-	
+
 	public function onAttack(SR_Player $player, $arg)
 	{
 		return $this->onAttackB($player, $arg, 'marm');
 	}
-	
+
 	public function getItemModifiersW(SR_Player $player)
 	{
 		$st = $player->get('strength');
 		$mel = $player->get('melee');
 		$nin = $player->get('ninja');
-		
+
 		return array(
 			'attack' =>  3.0 + round($st*1.0 + $mel*2.5, 1), # 3.5
 			'min_dmg' => 0.7 + round($st*0.2 + $mel*0.5, 1), # 0.7

@@ -15,7 +15,7 @@ final class GWF_ShoppingCart extends GDO
 			'orderc_sessid' => GWF_Session::gdoDefine(GDO::INDEX),
 		);
 	}
-	
+
 	#####################
 	### Static Getter ###
 	#####################

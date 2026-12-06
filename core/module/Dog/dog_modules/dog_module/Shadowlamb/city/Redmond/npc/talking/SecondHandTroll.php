@@ -9,14 +9,14 @@ final class Redmond_SecondHandTroll extends SR_TalkingNPC
 			case 'blackmarket':
 // 				$this->reply('Jerky '.$player->getRace().'!');
 // 				break;
-			
+
 			case 'yes':
 			case 'no':
 // 				$this->reply('Stop that '.$player->getRace().'!');
 // 				break;
-				
+
 				return $this->rply($word, array($player->getRace()));
-				
+
 			case 'hello':
 			default:
 				return $this->rply('hello');

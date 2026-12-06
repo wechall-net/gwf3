@@ -48,7 +48,7 @@ $lang = array(
 		PHP_EOL.
 		PHP_EOL.
 		'%s',
-		
+
 	# V2.01 (List Admins)
 	'list_admins' => 'Administratoren: %s.',
 	'cfg_captcha_member' => 'Show captcha for members?',

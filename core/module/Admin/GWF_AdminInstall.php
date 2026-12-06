@@ -13,7 +13,7 @@ final class GWF_AdminInstall
 		self::installCoreClasses($module).
 		self::installWebspiders($module, $dropTables);
 	}
-	
+
 	private static function installCoreClasses(Module_Admin $module)
 	{
 		require_once GWF_CORE_PATH.'inc/install/GWF_InstallFunctions.php';
@@ -26,8 +26,8 @@ final class GWF_AdminInstall
 		}
 		return '';
 	}
-	
-	
+
+
 //	const SPIDER_FILE = 'spider.dat';
 	private static function installWebspiders(Module_Admin $module, $dropTables)
 	{
@@ -38,11 +38,11 @@ final class GWF_AdminInstall
 			$back .= GWF_AdminWebSpiders::install($module, $dropTables);
 			GWF_ModuleLoader::saveModuleVar($module, 'install_webspiders', 'NO');
 		}
-		
+
 		$back .= GWF_AdminWebSpiders::installHide($module, $module->cfgHideSpiders());
 
 		return $back;
 	}
-	
+
 }
 ?>

@@ -19,7 +19,7 @@ final class WC_PasswordMap extends GDO
 			'pmap_password' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 32),
 		);
 	}
-	
+
 	########################
 	### Convert Password ###
 	########################
@@ -28,18 +28,18 @@ final class WC_PasswordMap extends GDO
 	{
 		return md5(md5($password).self::OLD_SECRET_SALT);
 	}
-	
+
 	public static function convert(GWF_User $user, $password)
 	{
 		if (false === ($row = self::table(__CLASS__)->getRow($user->getID()))) {
 			return true;
 		}
-		
+
 		$oldHash = self::oldHash($password);
 		if ($oldHash !== $row->getVar('pmap_password')) {
 			return GWF_Module::getModule('WeChall')->error('err_password');
 		}
-		
+
 		$row->delete();
 		$user->saveVar('user_password', GWF_Password::hashPasswordS($password));
 

@@ -10,7 +10,7 @@ final class PT_IP extends GDO
 			'ptip_time' => array(GDO::DATE|GDO::PRIMARY_KEY, GDO::NOT_NULL, GWF_Date::LEN_HOUR),
 		);
 	}
-	
+
 	public static function collect($ip)
 	{
 		$entry = new self(array(

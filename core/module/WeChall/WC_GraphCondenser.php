@@ -11,13 +11,13 @@
 final class WC_GraphCondenser
 {
 	const USER_GRAPH_MIN = 100;
-	
+
 	#################
 	### Statistic ###
 	#################
 	private $entriesBefore = 0;
 	private $entriesAfter = 0;
-	
+
 	public function condenseResultText()
 	{
 		return "Condensed from $this->entriesBefore to $this->entriesAfter entries.";
@@ -31,7 +31,7 @@ final class WC_GraphCondenser
 		$this->condenseAllSiteGraphs();
 		$this->condenseAllUserGraphs();
 	}
-	
+
 	###################
 	### Site graphs ###
 	###################
@@ -42,20 +42,20 @@ final class WC_GraphCondenser
 			$this->condenseSiteGraph($site);
 		}
 	}
-	
+
 	public function condenseSiteGraph(WC_Site $site)
 	{
 		Module_WeChall::instance()->includeClass('WC_HistorySite');
-		
+
 		$sid = $site->getID();
 		$table = GDO::table('WC_HistorySite');
 		$result = $table->select('sitehist_date', "sitehist_sid=$sid", "sitehist_date DESC");
-		
+
 		$lastday = null;
 		while ($row = $table->fetch($result, GDO::ARRAY_N))
 		{
 			$this->entriesBefore++;
-			
+
 			$time = $row[0];
 			$day = GWF_Time::getDate(8, $time);
 			if ($lastday === $day)
@@ -68,7 +68,7 @@ final class WC_GraphCondenser
 				$this->entriesAfter++; # keep
 			}
 		}
-		
+
 		$table->free($result);
 	}
 
@@ -84,7 +84,7 @@ final class WC_GraphCondenser
 			$this->condenseUserGraph($row[0]);
 		}
 	}
-	
+
 	public function condenseUserGraph($uid)
 	{
 		Module_WeChall::instance()->includeClass('WC_HistoryUser2');
@@ -103,14 +103,14 @@ final class WC_GraphCondenser
 		}
 		$table->free($result);
 	}
-	
+
 	private function condenseUserGraphB($uid, GDO $table, $result)
 	{
 		$lastday = null;
 		while ($row = $table->fetch($result, GDO::ARRAY_N))
 		{
 			$this->entriesBefore++;
-			
+
 			$time = $row[0];
 			$day = GWF_Time::getDate(8, $time);
 			if ($lastday === $day)
@@ -124,5 +124,5 @@ final class WC_GraphCondenser
 			}
 		}
 	}
-	
+
 }

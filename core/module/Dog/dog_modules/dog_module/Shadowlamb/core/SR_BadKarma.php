@@ -5,9 +5,9 @@ final class SR_BadKarma
 	{
 		$p = $player->getParty();
 		$l1 = $player->get('level');
-		
+
 		$add = 0.00;
-		
+
 		foreach ($ep->getMembers() as $e)
 		{
 			$e instanceof SR_Player;
@@ -39,11 +39,11 @@ final class SR_BadKarma
 
 // 			$add += round($diff / 10, 2);
 		}
-		
+
 		# And add it!
 		self::addBadKarma($player, $add);
 	}
-	
+
 	public static function onKilled(SR_Player $killer, SR_Player $target)
 	{
 		$add = 0;
@@ -51,7 +51,7 @@ final class SR_BadKarma
 		{
 			$add += 0.25;
 		}
-		
+
 		if ($target->isHuman())
 		{
 			$add += 0.90;
@@ -60,8 +60,8 @@ final class SR_BadKarma
 		# And add it!
 		self::addBadKarma($killer, $add);
 	}
-	
-	
+
+
 	/**
 	 * Distribute bad karma to a player. Announce to him too.
 	 * @param SR_Player $player
@@ -71,20 +71,20 @@ final class SR_BadKarma
 	public static function addBadKarma(SR_Player $player, $add)
 	{
 		$add = round($add, 2);
-		
+
 		# Sane?
 		if ($add <= 0)
 		{
 			return true; # nothing to add
 		}
-		
+
 
 		# Get fraction
 		$fraction = SR_PlayerVar::getVal($player, '__SLBADKARMA', 0.00);
-		
+
 		# Add more
 		$fraction += $add;
-		
+
 		# To ints
 		$abk = (int)$fraction;
 		$fraction -= $abk;
@@ -96,15 +96,15 @@ final class SR_BadKarma
 			$bk = $player->getBase('bad_karma');
 			$player->saveBase('bad_karma', $bk+$abk);
 		}
-		
+
 		# Announce
 		$player->msg('5036', array($add));
 // 		$player->message(sprintf('Your character has been punished with %s bad_karma.', $abk+$fraction));
-		
+
 		# Save fraction
 		return SR_PlayerVar::setVal($player, '__SLBADKARMA', round($fraction, 2));
 	}
-	
+
 	public static function displayBadKarmaParty(SR_Party $party)
 	{
 		$back = '';
@@ -118,7 +118,7 @@ final class SR_BadKarma
 // 				$back .= sprintf(', %s has %d bad_karma', $member->getName(), $bk);
 			}
 		}
-		
+
 		return $back === '' ? '' : sprintf(' %s.', substr($back, 2));
 	}
 }

@@ -37,7 +37,7 @@ final class GWF_Website
 		{
 			header('Content-Type: text/html; charset=UTF-8');
 		}
-		
+
 		GWF_HTML::init();
 
 		self::addLink(GWF_WEB_ROOT.'favicon.ico', 'img/x-icon', 'shortcut icon');

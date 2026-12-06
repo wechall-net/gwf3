@@ -9,7 +9,7 @@ final class GWF_VoteMulti extends GDO
 {
 	# Constant
 	const DATE_LEN = GWF_Date::LEN_SECOND;
-	
+
 	# Options
 	const ENABLED = 0x01;
 	const GUEST_VOTES = 0x02;
@@ -21,7 +21,7 @@ final class GWF_VoteMulti extends GDO
 	const VIEW_FLAGS = 0x70;
 	const INTERNAL_VOTE = 0x80; # (we are not publicy visible, or a thread_poll etc)
 	const IRREVERSIBLE = 0x100;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -33,24 +33,24 @@ final class GWF_VoteMulti extends GDO
 		return array(
 			'vm_id' => array(GDO::AUTO_INCREMENT),
 			'vm_uid' => array(GDO::UINT|GDO::INDEX), 
-		
+
 			'vm_gid' => array(GDO::UINT|GDO::INDEX),
 			'vm_level' => array(GDO::UINT|GDO::INDEX),
-		
+
 			'vm_date' => array(GDO::DATE, GDO::NOT_NULL, self::DATE_LEN),
 //			'vm_expiredate' => array(GDO::DATE, GDO::NOT_NULL, self::DATE_LEN),
 			'vm_name' => array(GDO::TOKEN, GDO::NOT_NULL, 63),
 			'vm_title' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
 			'vm_options' => array(GDO::UINT, 0),
-		
+
 			# The choices as array
 //			'vm_vmo' => array(GDO::GDO_ARRAY, false, array('GWF_VoteMultiOpt', 'vmo_vmoid', 'vm_id', 'vmo_vmid'), array('votemulti')),
 			'vm_votes' => array(GDO::UINT, 0), # total votes
-			
+
 //			'choices' => array(GDO::JOIN, false, array('GWF_VoteMultiOpt', 'vmo_vmid', 'vm_id')),
 		);
 	}
-	
+
 	##################
 	### Convinient ###
 	##################
@@ -66,13 +66,13 @@ final class GWF_VoteMulti extends GDO
 	public function isMultipleChoice() { return $this->isOptionEnabled(self::MULTIPLE_CHOICE); }
 	public function isGuestVoteAllowed() { return $this->isOptionEnabled(self::GUEST_VOTES); }
 	public function isIrreversible() { return $this->isOptionEnabled(self::IRREVERSIBLE); }
-	
+
 	#############
 	### HREFs ###
 	#############
 	public function hrefEdit() { return GWF_WEB_ROOT.'index.php?mo=Votes&me=EditPoll&vmid='.$this->getVar('vm_id'); }
 	public function hrefShow() { return GWF_WEB_ROOT.'show_poll/'.$this->getVar('vm_id').'/'.$this->urlencodeSEO('vm_title'); }
-	
+
 	###############
 	### Display ###
 	###############
@@ -85,7 +85,7 @@ final class GWF_VoteMulti extends GDO
 			case self::SHOW_RESULT_ALWAYS: return true;
 		}
 	}
-	
+
 	public function hasVoted($user)
 	{
 		if ($user === false) {
@@ -93,26 +93,26 @@ final class GWF_VoteMulti extends GDO
 		}
 		return $this->hasVotedUser($user);
 	}
-	
+
 	public function hasVotedUser(GWF_User $user)
 	{
 		return GWF_VoteMultiRow::hasVotedUser($this->getID(), $user->getID());
 	}
-	
+
 	public function hasVotedGuest()
 	{
 		return GWF_VoteMultiRow::hasVotedGuest($this->getID(), GWF_IP6::getIP(GWF_IP_QUICK) );
 	}
-	
+
 	public function displayVotecount($user, $index)
 	{
 		return $this->gdo_data['vm_vmo'][$index]['vmo_votes'];
 	}
-	
+
 	public function displayTopAnswers()
 	{
 		$max = 0;
-		
+
 		foreach ($this->gdo_data['vm_vmo'] as $i => $data)
 		{
 			$votes = (int) $data['vmo_votes'];
@@ -120,7 +120,7 @@ final class GWF_VoteMulti extends GDO
 				$max = $votes;
 			}
 		}
-		
+
 		$top = array();
 		foreach ($this->gdo_data['vm_vmo'] as $i => $data)
 		{
@@ -131,7 +131,7 @@ final class GWF_VoteMulti extends GDO
 
 		return implode(', ', $top);
 	}
-	
+
 	#################
 	### Validator ###
 	#################
@@ -164,7 +164,7 @@ final class GWF_VoteMulti extends GDO
 		if (!$this->isEnabled()) {
 			return false;
 		}
-		
+
 		if ($user instanceof GWF_User)
 		{
 			if ($user->isWebspider()) {
@@ -176,16 +176,16 @@ final class GWF_VoteMulti extends GDO
 			if ($user->getLevel() < $this->getLevel()) {
 				return false;
 			}
-			
+
 			return true;
 		}
-		
+
 		else
 		{
 			return $this->isOptionEnabled(self::GUEST_VOTES);
 		}
 	}
-	
+
 	public function mayEdit($user)
 	{
 		if ($user === false) {
@@ -196,7 +196,7 @@ final class GWF_VoteMulti extends GDO
 		}
 		return $user->getID() === $this->getUserID();
 	}
-	
+
 	##############
 	### Static ###
 	##############
@@ -215,18 +215,18 @@ final class GWF_VoteMulti extends GDO
 		$back->loadVoteOptions();
 		return $back;
 	}
-	
+
 	public function loadVoteOptions()
 	{
 		return $this->setVar('vm_vmo', $this->loadVoteOptionsB());
 	}
-	
+
 	private function loadVoteOptionsB()
 	{
 		$id = $this->getID();
 		return GDO::table('GWF_VoteMultiOpt')->selectArrayMap('vmo_vmoid,vmo_text,vmo_votes', "vmo_vmid={$id}", 'vmo_vmoid ASC');
 	}
-	
+
 	/**
 	 * Get a poll by name.
 	 * @param string $name
@@ -237,7 +237,7 @@ final class GWF_VoteMulti extends GDO
 		$t = self::table(__CLASS__);
 		return $t->selectFirstObject('*', sprintf("vm_name='%s'", $t->escape($name)));
 	}
-	
+
 	/**
 	 * Create a unique identifier for a poll.
 	 * @param unknown_type $user
@@ -256,7 +256,7 @@ final class GWF_VoteMulti extends GDO
 			$uid = $user->getVar('user_id');
 			$uname = '_y_'.$user->getVar('user_name');
 		}
-		
+
 		if (false === ($name = $t->selectVar('vm_name', "vm_uid=$uid", 'vm_date DESC'))) {
 			$count = 1;
 		} else {
@@ -270,7 +270,7 @@ final class GWF_VoteMulti extends GDO
 //		$count = $t->countRows("vm_uid=$uid") + 1;
 		return $uname.'_'.$count;
 	}
-	
+
 	################
 	### Creation ###
 	################
@@ -300,13 +300,13 @@ final class GWF_VoteMulti extends GDO
 			'vm_votes' => 0,
 		));
 	}
-	
+
 	public function insertPoll(array $options)
 	{
 		if (false === ($this->insert())) {
 			return false;
 		}
-		
+
 		$i = 1;
 		$pollid = $this->getID();
 		foreach ($options as $opt)
@@ -321,10 +321,10 @@ final class GWF_VoteMulti extends GDO
 				return false;
 			}
 		}
-		
+
 		return true;
 	}
-	
+
 	/**
 	 * Get a select for result viewmode.
 	 * @param Module_Votes $module
@@ -340,16 +340,16 @@ final class GWF_VoteMulti extends GDO
 		);
 		return GWF_Select::display($name, $data, $selected);
 	}
-	
-	
+
+
 	public function showResults($pixels=100)
 	{
 		if (false === ($module = GWF_Module::getModule('Votes'))) {
 			return GWF_HTML::err('ERR_MODULE_MISSING', array( 'Votes'));
 		}
-		
+
 		$module->onLoadLanguage();
-		
+
 		$tVars = array(
 			'form_action' => $module->getMethodURL('VotePoll'),
 			'poll' => $this,
@@ -358,7 +358,7 @@ final class GWF_VoteMulti extends GDO
 		);
 		return $module->templatePHP('poll.php', $tVars);
 	}
-	
+
 	############
 	### Vote ###
 	############
@@ -379,17 +379,17 @@ final class GWF_VoteMulti extends GDO
 		$pid = $this->getID();
 		$uid = $user->getID();
 		$choices = implode(':', $chosen);
-		
+
 		if (false !== ($row = GWF_VoteMultiRow::getVoteRowUser($pid, $uid)))
 		{
 			if (false === $this->onRevert($row)) {
 				return false;
 			}
-			
+
 			if (false === GDO::table('GWF_VoteMultiRow')->update("vmr_choices='$choices'", "vmr_vmid=$pid AND vmr_uid=$uid")) {
 				return false;
 			}
-			
+
 			if (count($chosen) > 0)
 			{
 				if (false === $this->onApply($chosen)) {
@@ -413,10 +413,10 @@ final class GWF_VoteMulti extends GDO
 				return false;
 			}
 		}
-		
+
 		return true;
 	}
-	
+
 	private function onRevert(GWF_VoteMultiRow $row)
 	{
 		$t = GDO::table('GWF_VoteMultiOpt');
@@ -435,7 +435,7 @@ final class GWF_VoteMulti extends GDO
 		}
 		return $this->update('vm_votes=vm_votes-1', "vm_id=$pid AND vm_votes>0");
 	}
-	
+
 	private function onApply(array $chosen)
 	{
 		$t = GDO::table('GWF_VoteMultiOpt');
@@ -446,26 +446,26 @@ final class GWF_VoteMulti extends GDO
 				return false;
 			}
 		}
-		
+
 		return $this->increase('vm_votes', 1);
 	}
-	
+
 	public function onVoteGuest($ip, array $chosen)
 	{
 		$pid = $this->getID();
 		$eip = self::escape($ip);
 		$choices = implode(':', $chosen);
-		
+
 		if (false !== ($row = GWF_VoteMultiRow::getVoteRowGuest($pid, $ip)))
 		{
 			if (false === $this->onRevert($row)) {
 				return false;
 			}
-			
+
 			if (false === GDO::table('GWF_VoteMultiRow')->update("vmr_choices='$choices'", "vmr_vmid=$pid AND vmr_ip='$eip'")) {
 				return false;
 			}
-			
+
 			if (false === $this->onApply($chosen)) {
 				return false;
 			}
@@ -489,7 +489,7 @@ final class GWF_VoteMulti extends GDO
 
 		return true;
 	}
-	
+
 }
 
 ?>

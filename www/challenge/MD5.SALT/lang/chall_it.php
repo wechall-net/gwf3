@@ -16,7 +16,7 @@ $lang = array(
 	'err_username' => 'Il nome utente è sconosciuto',
 	'err_password' => 'La password è errata!',
 	'err_fool' => 'Non sei autorizzato a registrarti qui con la vera password di WeChall. La prossima volta pensaci due volte prima di riutilizzare le password!',
-	
+
 	'msg_registered' => 'Ti sei registrato con successo a %1$s.',
 	'msg_checking' => 'Ciao %1$s... Controllo le tue credenziali...',
 	'msg_welcome_back' => 'Bentornato %1$s, hai effettuato l\'accesso con successo.',

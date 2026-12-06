@@ -16,7 +16,7 @@ final class PaymentPaypal_InitCheckout extends GWF_Method
 
 		$gdo = $order->getOrderData();
 		$user = $order->getOrderUser();# GWF_User::getStaticOrGuest();
-		
+
 		/* The servername and serverport tells PayPal where the buyer
 		   should be directed back to after authorizing payment.
 		   In this case, its the local webserver that is running this script
@@ -32,7 +32,7 @@ final class PaymentPaypal_InitCheckout extends GWF_Method
 		$successURL = urlencode($this->get2ndStepURL($order, $gdo));
 		$cancelURL = urlencode(Common::getAbsoluteURL($gdo->getOrderCancelURL($user), false));
 		$shipping = $gdo->needsShipping($user) ? '0' : '1';
-		
+
 		 /* Construct the parameter string that describes the PayPal payment
 			the varialbes were set in the web form, and the resulting string
 			is stored in $nvpstr
@@ -48,7 +48,7 @@ final class PaymentPaypal_InitCheckout extends GWF_Method
 		          "&no_shipping=$shipping".
 				  "&LOCALECODE=".strtoupper(GWF_Language::getCurrentISO());
 //		var_dump($nvpstr);
-		
+
 		 /* Make the call to PayPal to set the Express Checkout token
 			If the API call succeeded, then redirect the buyer to PayPal
 			to begin to authorize payment.  If an error occurred, show the
@@ -74,7 +74,7 @@ final class PaymentPaypal_InitCheckout extends GWF_Method
 			return Paypal_Util::paypalError($resArray);
 		}
 	}
-	
+
 	private function get2ndStepURL(GWF_Order $order, GWF_Orderable $gdo)
 	{
 		return Common::getAbsoluteURL('index.php?mo=PaymentPaypal&me=ConfirmCheckout&gwf_token='.$order->getOrderToken());

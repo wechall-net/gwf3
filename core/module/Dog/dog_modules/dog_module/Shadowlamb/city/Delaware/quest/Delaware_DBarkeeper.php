@@ -4,11 +4,11 @@ final class Quest_Delaware_DBarkeeper extends SR_Quest
 // 	public function getQuestName() { return 'Whine'; }
 // 	public function getQuestDescription() { return sprintf('Bring %d/%d bottles of wine to the barkeeper in the Delaware Dallas.', $this->getAmount(), $this->getNeededAmount()); }
 	public function getQuestDescription() { return $this->lang('descr', array($this->getAmount(), $this->getNeededAmount())); }
-	
+
 	public function getNeededAmount() { return 8; }
 	public function getRewardXP() { return 5; }
 	public function getRewardNuyen() { return 600; }
-	
+
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
 	{
 		$have_before = $this->getAmount();
@@ -27,7 +27,7 @@ final class Quest_Delaware_DBarkeeper extends SR_Quest
 // 			return $npc->reply(sprintf("Please bring me %d more bottles of wine. Thank you.", $need-$have_after));
 		}
 	}
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$nw = $this->getNeededAmount();

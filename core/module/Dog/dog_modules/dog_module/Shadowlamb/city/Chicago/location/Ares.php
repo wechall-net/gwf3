@@ -6,7 +6,7 @@ final class Chicago_Ares extends SR_Store
 
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
-	
+
 	public function getStoreItems(SR_Player $player)
 	{
 		return array(
@@ -30,6 +30,6 @@ final class Chicago_Ares extends SR_Store
 			array('CombatHelmet', 100.0, 25000),
 		);
 	}
-	
+
 }
 ?>

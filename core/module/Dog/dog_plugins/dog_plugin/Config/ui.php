@@ -15,7 +15,7 @@ if ($argc > 2)
 }
 elseif ($argc === 0)
 {
-	
+
 }
 elseif ($argc === 1)
 {

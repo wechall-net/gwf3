@@ -8,7 +8,7 @@ final class Shadowcron
 		self::cleanupPlayers();
 		self::cleanupItems();
 	}
-	
+
 	private static function cleanupParties()
 	{
 		echo __METHOD__.PHP_EOL;
@@ -29,9 +29,9 @@ final class Shadowcron
 		$parties->free($result);
 		$after = $parties->countRows();
 		printf("I removed %s parties from the database and %s are left.\n", $before-$after, $after);
-		
+
 	}
-	
+
 	private static function cleanupPlayers()
 	{
 		echo __METHOD__.PHP_EOL;
@@ -63,7 +63,7 @@ final class Shadowcron
 		$after = $players->countRows();
 		printf("I removed %s players from the database and %s are left.\n", $before-$after, $after);
 	}
-	
+
 	private static function cleanupItems()
 	{
 		echo __METHOD__.PHP_EOL;

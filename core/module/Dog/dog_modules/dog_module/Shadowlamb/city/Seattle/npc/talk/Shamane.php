@@ -2,11 +2,11 @@
 final class Seattle_Shamane extends SR_TalkingNPC
 {
 	const TEMP_PISSED = 'Seattle_Shamane_pissed';
-	
+
 	public function getName() { return 'Namir'; }
 	public function getNPCModifiers() { return array('race' => 'human'); }
 	public function getNPCQuests(SR_Player $player) { return array('Seattle_Temple'); }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{ 
 		if (true === $this->onNPCQuestTalk($player, $word, $args))

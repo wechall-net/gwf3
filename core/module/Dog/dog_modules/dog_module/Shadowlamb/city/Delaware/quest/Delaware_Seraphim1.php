@@ -19,7 +19,7 @@ final class Quest_Delaware_Seraphim1 extends SR_Quest
 			$npc->reply($this->lang('more'));
 // 			$npc->reply(sprintf('Sad to hear you could not convince him yet.'));
 		}
-		
+
 		return true;
 	}
 
@@ -55,13 +55,13 @@ final class Quest_Delaware_Seraphim1 extends SR_Quest
 		}
 		return true;
 	}
-	
+
 	public function isConvinced(SR_Player $player)
 	{
 		$data = $this->getQuestData();
 		return isset($data['C']);
 	}
-	
+
 	public function onConvince(Delaware_Doctor $npc, SR_Player $player)
 	{
 		if ($this->isConvinced($player))
@@ -69,7 +69,7 @@ final class Quest_Delaware_Seraphim1 extends SR_Quest
 			return $npc->reply($this->lang('convinced'));
 // 			return $npc->reply('You already convinced me.');
 		}
-		
+
 		$key = 'DLW_DOC_HAND';
 		$nuyen = $player->getNuyen();
 		$price = $this->getRewardNuyen();
@@ -85,14 +85,14 @@ final class Quest_Delaware_Seraphim1 extends SR_Quest
 // 		$player->message(sprintf("You pay %s and the doctor smiles.", $dp));
 		return $this->onConvinced($npc, $player);
 	}
-	
+
 	public function onConvinced(Delaware_Doctor $npc, SR_Player $player)
 	{
 		$data = $this->getQuestData();
 		$data['C'] = 1;
 		return $this->saveQuestData($data);
 	}
-	
+
 	public function onDoctorTalk(Delaware_Doctor $npc, SR_Player $player, $word)
 	{
 		$price = $this->displayRewardNuyen();

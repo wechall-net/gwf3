@@ -8,10 +8,10 @@ final class Shadowrap
 	private static $instance;
 	public static function instance(SR_Player $player) { self::$instance->setPlayer($player); return self::$instance; }
 	public static function init() { self::$instance = new self(); }
-	
+
 	private $player;
 	public function setPlayer(SR_Player $player) { $this->player = $player; }
-	
+
 	public function reply($message)
 	{
 		if ($this->player === null) {
@@ -43,7 +43,7 @@ final class Shadowrap
 
 // 		return true;
 	}
-	
+
 	public function rply($key, $args=NULL)
 	{
 		return self::reply(Shadowrun4::lang($key, $args));
@@ -61,7 +61,7 @@ final class Shadowrap
 	{
 		$maxRowLabelWidth = 0;
 		$maxWidths = array(-1=>0);
-		
+
 		foreach($table as $key => $value)
 		{
 			$maxWidths[-1] = max($maxWidths[-1],strlen($key));
@@ -69,7 +69,7 @@ final class Shadowrap
 			{
 				$charcounts = count_chars($v,0);
 				$vlen = strlen($v)-$charcounts[2];
-				
+
 				if(!array_key_exists($k,$maxWidths))
 				{
 					$maxWidths[$k] = $vlen;
@@ -80,7 +80,7 @@ final class Shadowrap
 				}
 			}
 		}
-	
+
 		foreach($table as $key => $value)
 		{
 			$s = sprintf('%-'.($maxWidths[-1]+1).'s',$key) ;

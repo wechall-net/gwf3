@@ -14,7 +14,7 @@ class DOGMOD_YouTube extends Dog_Module
 			}
 		}
 	}
-	
+
 	private function announceVideo(array $data)
 	{
 		// Pick ISO for channel?
@@ -26,7 +26,7 @@ class DOGMOD_YouTube extends Dog_Module
 		{
 			$iso = Dog::getUser()->getLangISO();
 		}
-		
+
 		$vars = array(
 				$data['title'],
 				GWF_TimeConvert::humanDurationISO($iso, $data['duration']),

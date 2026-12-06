@@ -18,7 +18,7 @@ final class DOGMOD_News extends Dog_Module
 	private $received = '';
 	private $queue = NULL;
 	private $feed = NULL;
-	
+
 	################
 	### Triggers ###
 	################
@@ -30,7 +30,7 @@ final class DOGMOD_News extends Dog_Module
 		echo $this->addFeed('http://www.heise.de/security/news/news.rdf').PHP_EOL;
 		echo $this->addFeed('http://www.wechall.net/news/feed').PHP_EOL;
 	}
-	
+
 	###############
 	### Getters ###
 	###############
@@ -44,7 +44,7 @@ final class DOGMOD_News extends Dog_Module
 			default: return array();
 		}
 	}
-	
+
 	public function getHelp()
 	{
 		return array(
@@ -53,7 +53,7 @@ final class DOGMOD_News extends Dog_Module
 			'news' => 'Usage: %CMD% to display feeds. %CMD% <id> to show the feed. %CMD% drop to drop remaining news.',
 		);
 	}
-	
+
 	public function isRunning()
 	{
 		return $this->runlevel > 0;
@@ -73,31 +73,31 @@ final class DOGMOD_News extends Dog_Module
 		}
 		$server->reply($origin, $out);
 	}
-	
+
 	####################
 	### Add/Rem Feed ###
 	####################
 	private function removeFeed($message)
 	{
 		$id = (int)$message;
-		
+
 		if (false === ($feed = Dog_NewsFeed::getByID($id))) {
 			return sprintf('The feed with ID:%d is unknown.', $id);
 		}
-		
+
 		if (false === $feed->onDelete()) {
 			return 'Database error.';
 		}
-		
+
 		return sprintf('The feed with ID:%d has been deleted.', $id);
 	}
-	
+
 	private function addFeed($message)
 	{
 		if (false === ($content = GWF_HTTP::getFromURL($message))) {
 			return sprintf('URL is invalid or does not exist.');
 		}
-		
+
 		if (false !== ($feed = Dog_NewsFeed::getByURL($message))) {
 			if ($feed->isDeleted())
 			{
@@ -118,11 +118,11 @@ final class DOGMOD_News extends Dog_Module
 				'lnf_lastdate' => '00000000000000',
 			));
 		}
-		
+
 		if (false === $this->setupFeed($feed, $content)) {
 			return 'The feed seems broken :(';
 		}
-		
+
 		if ($feed->getID() == 0) {
 			$feed->insert();
 		} else {
@@ -131,7 +131,7 @@ final class DOGMOD_News extends Dog_Module
 
 		return sprintf('Added Feed as %s (ID:%d).', $feed->getVar('lnf_name'), $feed->getID());
 	}
-	
+
 	private function setupFeed(Dog_NewsFeed $feed, $content)
 	{
 		if (!Common::startsWith($content, '<?xml'))
@@ -139,34 +139,34 @@ final class DOGMOD_News extends Dog_Module
 			Dog_Log::error('Feed does not start with <?xml');
 			return false;
 		}
-		
+
 		if (false === ($xml = simplexml_load_string($content)))
 		{
 			Dog_Log::error('Feed is not valid XML!');
 			return false;
 		}
-		
+
 		$a = $xml->attributes();
 		$version = (string) $a['version'];
-		
+
 		switch ($version)
 		{
 			case '2.0': $rss_version = Dog_NewsFeed::RSS_20; break;
 			default: Dog_Log::error(sprintf('RSS Version %s is not supported!', $version)); return false;
 		}
-		
+
 		if  ( (!isset($xml->channel->title)) || ((string)$xml->channel->title==='') )
 		{
 			Dog_Log::error('Feed channel has no title!');
 			return false;
 		}
-		
+
 		$feed->setVar('lnf_name', (string)$xml->channel->title);
 		$feed->setOption($rss_version, true);
-		
+
 		return true;
 	}
-	
+
 	####################
 	### Request News ###
 	####################
@@ -190,11 +190,11 @@ final class DOGMOD_News extends Dog_Module
 		if (false === ($feeds = Dog_NewsFeed::getWorkingFeeds())) {
 			return 'Database Error.';
 		}
-		
+
 		if (count($feeds) === 0) {
 			return sprintf('There are no working feeds in the database. Try %s+feed <url> to add one.', Dog::getTrigger());
 		}
-		
+
 		$back = '';
 		foreach ($feeds as $feed)
 		{
@@ -202,7 +202,7 @@ final class DOGMOD_News extends Dog_Module
 		}
 		return substr($back, 2);
 	}
-	
+
 	############################
 	### Core News Feed stuff ###
 	############################
@@ -225,7 +225,7 @@ final class DOGMOD_News extends Dog_Module
 			$this->displaycount = 0;
 			$this->runlevel = 4;
 			$this->resetTimer($server);
-			
+
 			$count = count($this->queue);
 			return sprintf('Displaying %d more items out of %d...', min(self::DISPLAYCOUNT_IDLE, $count), $count);
 		}
@@ -233,28 +233,28 @@ final class DOGMOD_News extends Dog_Module
 		elseif ($this->isRunning()) {
 			return sprintf('There is already a newsfeed request running...');
 		}
-		
-		
+
+
 		$id = (int) $message;
 		if (false === ($feed = Dog_NewsFeed::getByID($id))) {
 			return sprintf('The feed-id %d is unknown. Try %snews <feed_id>.', $id, Dog::getTrigger());
 		}
-		
+
 		$this->feed = $feed;
 		$url = $feed->getVar('lnf_url');
 		if (!( $this->socket = @fopen($url, "r") )) {
 			return sprintf('Can not connect to feed ( %s ).', $url);
 		}
 		stream_set_blocking($this->socket, 0);
-		
+
 		$this->runlevel = 2;
 		$this->received = '';
 		$this->origin = $origin;
 		$this->user = $user;
 		$this->displaycount = 0;
-		
+
 		$this->resetTimer($server);
-		
+
 		return sprintf('Sending rss request to %s ( %s ).', $feed->getVar('lnf_name'), $url);
 	}
 
@@ -263,7 +263,7 @@ final class DOGMOD_News extends Dog_Module
 //		Lamb::instance()->addTimer($server, array($this, 'feedTimer'), NULL, 0.5);
 		Lamb::instance()->addTimer(array($this, 'feedTimer'), 0.5, $server);
 	}
-	
+
 	public function feedTimer(Dog_Server $server, $args)
 	{
 		switch ($this->runlevel)
@@ -294,10 +294,10 @@ final class DOGMOD_News extends Dog_Module
 		}
 
 		$this->resetTimer($server);
-		
+
 		return true;
 	}
-	
+
 	private function parse(Dog_Server $server, $received)
 	{
 		if (false === ($xml = simplexml_load_string($received)))
@@ -305,7 +305,7 @@ final class DOGMOD_News extends Dog_Module
 			Dog_Log::error('Mod_News::parse() - simplexml_load_string() failed.');
 			return false;
 		}
-		
+
 		$len = count($xml->channel->item);
 		for ($i = 0; $i < $len; $i++)
 		{
@@ -313,21 +313,21 @@ final class DOGMOD_News extends Dog_Module
 				return false;
 			}
 		}
-		
+
 		if (count($this->queue) === 0) {
 			$this->response($server, sprintf('There are no news on %d) %s ( %s ).', $this->feed->getVar('lnf_id'), $this->feed->getVar('lnf_name'), $this->feed->getVar('lnf_url')));
 			$this->onDone($server);
 			return true;
 		}
-		
+
 		return true;
-		
+
 	}
-	
+
 	private function insertChannelItem(Dog_Server $server, $xml)
 	{
 		$news = GDO::table('Dog_News');
-		
+
 		$fid = $this->feed->getID();
 		$url = (string)$xml->link;
 		$title = (string)$xml->title;
@@ -355,12 +355,12 @@ final class DOGMOD_News extends Dog_Module
 				$this->queue[] = $item;
 			}
 		}
-		
+
 		elseif ( ($this->origin === $server->getBotsNickname()) || (!$item->isDisplayed()) )
 		{
 			$this->queue[] = $item;
 		}
-		
+
 		return true;
 	}
 
@@ -374,12 +374,12 @@ final class DOGMOD_News extends Dog_Module
 			$this->displayItemB($server, array_shift($this->queue));
 			$count --;
 		}
-		
+
 		// Done?
 		if ($count === 0) {
 			return $this->onDone($server);
 		}
-		
+
 		// We displayed one more
 		$this->displaycount++;
 		if ($this->displaycount === self::DISPLAYCOUNT_IDLE) {
@@ -396,14 +396,14 @@ final class DOGMOD_News extends Dog_Module
 		$item->saveOption(Dog_News::DISPLAYED, true);
 		$this->response($server, $this->getMessage($item));
 	}
-	
+
 	private function response(Dog_Server $server, $message)
 	{
 		if ($this->origin === $server->getBotsNickname()) {
 			$server->reply($this->user->getVar('user_name'), $message);
 			return;
 		}
-		
+
 		switch (self::GLOBAL_BEHAVIOUR)
 		{
 			case 0: $server->reply($this->origin, $message); break; 
@@ -412,14 +412,14 @@ final class DOGMOD_News extends Dog_Module
 			default: break;
 		}
 	}
-	
+
 	private function getMessage(Dog_News $item)
 	{
 		$url = $item->getVar('ln_url');
 		$url = str_replace(array(' '), array('%20'), $url);
 		return sprintf('%s ( %s )', $item->getVar('ln_title'), $url);
 	}
-	
+
 	private function onDone(Dog_Server $server)
 	{
 		$this->runlevel = 0;

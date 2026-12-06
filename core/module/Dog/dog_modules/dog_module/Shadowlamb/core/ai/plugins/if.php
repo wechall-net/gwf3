@@ -12,7 +12,7 @@ final class ShadowAI_if extends SR_AICMD
 			Dog_Log::debug(sprintf('Call to AI: if expects 3 args. %s given!', count($args)));
 			return NULL;
 		}
-		
+
 		if (self::evaluateExpression($args[0]))
 		{
 			return self::evaluateExpression($args[1]);

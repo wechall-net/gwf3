@@ -12,7 +12,7 @@ final class GWF_ProfilePOIWhitelist extends GDO
 			'pw_uida' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'pw_uidb' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'pw_date' => array(GDO::DATE, GDO::NOT_NULL, 14),
-				
+
 // 			'usera' => array(GDO::JOIN, GDO::NULL, array('GWF_User', 'pw_uida', 'user_id')),
 			'userb' => array(GDO::JOIN, GDO::NULL, array('GWF_User', 'pw_uidb', 'user_id')),
 			'country' => array(GDO::JOIN, GDO::NULL, array('GWF_Country', 'user_countryid', 'country_id')),

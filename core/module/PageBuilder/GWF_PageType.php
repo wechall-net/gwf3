@@ -21,7 +21,7 @@ final class GWF_PageType
 		$data[] = array(GWF_Page::BBCODE, $module->lang('type_bbcode'));
 		return GWF_Select::display('type', $data, $sel);
 	}
-	
+
 	public static function validateType(Module_PageBuilder $m, $arg, $locked_mode)
 	{
 		switch ($arg)

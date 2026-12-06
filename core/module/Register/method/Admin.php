@@ -5,7 +5,7 @@ final class Register_Admin extends GWF_Method
 	 * @var GWF_UserActivation
 	 */
 	private $table;
-	
+
 	##################
 	### GWF_Method ###
 	##################
@@ -15,7 +15,7 @@ final class Register_Admin extends GWF_Method
 		if (false === ($errors = $this->sanitize())) {
 			return $errors;
 		}
-		
+
 		return $this->templateAdmin();
 	}
 
@@ -40,7 +40,7 @@ final class Register_Admin extends GWF_Method
 		$this->dir = GDO::getWhitelistedDirS(Common::getGetString('dir'), 'DESC');
 		$this->orderby = "$this->by $this->dir";
 	}
-	
+
 	################
 	### Template ###
 	################
@@ -65,7 +65,7 @@ final class Register_Admin extends GWF_Method
 		);
 		return $this->module->template('admin.tpl', $tVars);
 	}
-	
+
 	private function getPageMenu()
 	{
 		$href = sprintf(GWF_WEB_ROOT.'index.php?mo=Register&me=Admin&by=%s&dir=%s;&page=%%PAGE%%', urlencode($this->by), urlencode($this->dir));

@@ -17,7 +17,7 @@ final class WC_Freeze extends GDO
 			'wcf_sid' => array(GDO::OBJECT|GDO::PRIMARY_KEY, GDO::NOT_NULL, array('WC_Site', 'wcf_sid', 'site_id')),
 		);
 	}
-	
+
 	/**
 	 * Check if a user is frozen at least on one site.
 	 * @param int $userid
@@ -28,7 +28,7 @@ final class WC_Freeze extends GDO
 		$userid = (int)$userid;
 		return self::table(__CLASS__)->countRows("wcf_uid=$userid") > 0;
 	}
-	
+
 	/**
 	 * Check if a user is frozen on a particular site.
 	 * @param unknown_type $userid
@@ -41,7 +41,7 @@ final class WC_Freeze extends GDO
 		$siteid = (int)$siteid;
 		return self::table(__CLASS__)->countRows("wcf_uid=$userid AND wcf_sid=$siteid") > 0;
 	}
-	
+
 	/**
 	 * Insert a freeze row.
 	 * @param int $userid
@@ -56,14 +56,14 @@ final class WC_Freeze extends GDO
 		));
 		return $row->replace();
 	}
-	
+
 	public static function unfreezeUser($userid, $siteid)
 	{
 		$userid = (int)$userid;
 		$siteid = (int)$siteid;
 		return self::table(__CLASS__)->deleteWhere("wcf_uid=$userid AND wcf_sid=$siteid");
 	}
-	
+
 	##################
 	### Convinient ###
 	##################
@@ -71,7 +71,7 @@ final class WC_Freeze extends GDO
 	 * @return GWF_User
 	 */
 	public function getUser() { return $this->getVar('wcf_uid'); }
-	
+
 	/**
 	 * @return WC_Site
 	 */

@@ -11,29 +11,29 @@ final class WeChall_SiteRankings extends GWF_Method
 			'RewriteRule ^site/ranking/for/(\d+)/[^/]+$ index.php?mo=WeChall&me=SiteRankings&sid=$1'.PHP_EOL.
 			'RewriteRule ^site/ranking/for/(\d+)/[^/]+/page-(\d+)$ index.php?mo=WeChall&me=SiteRankings&sid=$1&page=$2'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if (false !== (Common::getPost('quickjump'))) {
 			return $this->onQuickjump();
 		}
-		
+
 		return $this->templateRanking();
 	}
-	
+
 	private function getLinkcountUnranked($siteid)
 	{
 		$siteid=(int)$siteid;
 		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
 		return GDO::table('WC_RegAt')->countRows("regat_sid={$siteid} AND regat_options&4=1");
 	}
-	
+
 	public function templateRanking()
 	{
 		if (false === ($site = WC_Site::getByID(Common::getGet('sid')))) {
 			return $this->module->error('err_site');
 		}
-		
+
 		$ipp = $this->module->cfgItemsPerPage();
 		$nItems = $site->getLinkcount() - $this->getLinkcountUnranked($site->getID());
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
@@ -42,11 +42,11 @@ final class WeChall_SiteRankings extends GWF_Method
 
 		$args = array($site->displayName(), $page);
 		$title = $this->module->lang('pt_site_ranking', $args);
-		
+
 		GWF_Website::setPageTitle($title);
 		GWF_Website::setMetaTags($this->module->lang('mt_site_ranking', $args));
 		GWF_Website::setMetaDescr($this->module->lang('md_site_ranking', $args));
-		
+
 		$tVars = array(
 			'userdata' => $this->getRankedUsers($site, $from, $ipp),
 			'site' => $site,
@@ -58,7 +58,7 @@ final class WeChall_SiteRankings extends GWF_Method
 		);
 		return $this->module->templatePHP('site_ranking.php', $tVars);
 	}
-	
+
 //	private function getRankedUsersOLD(WC_Site $site, $from, $ipp)
 //	{
 //		$db = gdo_db();
@@ -128,7 +128,7 @@ final class WeChall_SiteRankings extends GWF_Method
 		if (false === ($result = $db->queryRead($query))) {
 			return array();
 		}
-		
+
 		$back = array();
 		while (false !== ($row = $db->fetchAssoc($result)))
 		{
@@ -137,7 +137,7 @@ final class WeChall_SiteRankings extends GWF_Method
 		$db->free($result);
 		return $back;
 	}
-	
+
 	private function getUserStuff(array $row, GDO_Database $db, $bits)
 	{
 		$back = new GWF_User($row);
@@ -162,13 +162,13 @@ final class WeChall_SiteRankings extends GWF_Method
 		if (!is_array($jumps)) {
 			return $this->module->error('err_site').'1';
 		}
-		
+
 		foreach ($jumps as $key => $value)
 		{
 			if ($value === '0') {
 				continue;
 			}
-			
+
 			if (false === ($site = WC_Site::getByID($value))) {
 				return $this->module->error('err_site').'2';
 			}

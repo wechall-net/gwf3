@@ -12,7 +12,7 @@ $lang = array(
 
 	'pt_request' => 'Richiedi una nuova password',
 	'pt_change' => 'Cambia password',
-	
+
 	'info_request' => 'Qui può richiedere una nuova password per il suo account.<br/>Deve semplicemente inserire il suo nome utente <b>oppure</b> il suo indirizzo E-Mail, e le invieremo delle ulteriori informazioni al suo indirizzo E-Mail.',
 	'info_change' => 'Può inserire una nuov apassword per il suo account, %s.',
 
@@ -43,7 +43,7 @@ $lang = array(
 
 	# v2.01 (fixes)
 	'err_weak_pass' => 'La sua password è troppo debole. Deve essere lunga almeno %s caratteri.',
-		
+
 	#monnino fixes
 	'cfg_captcha' => 'Usa Captcha',
 	'cfg_mail_sender' => 'Mittente E-Mail',

@@ -8,7 +8,7 @@ final class SR_ClanMembers extends GDO
 {
 	const FOUNDER = 0x01;
 	const RECRUITER = 0x02;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -27,7 +27,7 @@ final class SR_ClanMembers extends GDO
 			'players' => array(GDO::JOIN, GDO::NULL, array('SR_Player', 'sr4cm_pid', 'sr4pl_id')),
 		);
 	}
-	
+
 	/**
 	 * Get a clan by playerid.
 	 * @param int $pid
@@ -38,7 +38,7 @@ final class SR_ClanMembers extends GDO
 		$pid = (int)$pid;
 		return self::table(__CLASS__)->selectFirst('clans.*', "sr4cm_pid={$pid}", '', array('clans'), 'SR_Clan');
 	}
-	
+
 	/**
 	 * Get a clan by playerid.
 	 * @param int $pid
@@ -47,7 +47,7 @@ final class SR_ClanMembers extends GDO
 	public static function getClanByPName($pname)
 	{
 		echo "TRY PID $pname\n";
-		
+
 		if (false === ($player = Shadowrun4::getPlayerByShortName($pname)))
 		{
 			return false;
@@ -56,10 +56,10 @@ final class SR_ClanMembers extends GDO
 		{
 			return false;
 		}
-		
+
 		return self::getClanByPID($player->getID());
 	}
-	
+
 	/**
 	 * Calculate membercount for a clan.
 	 * @param int $cid
@@ -70,7 +70,7 @@ final class SR_ClanMembers extends GDO
 		$cid = (int)$cid;
 		return self::table(__CLASS__)->countRows("sr4cm_cid={$cid}");
 	}
-	
+
 	/**
 	 * Get all online members for a clan.
 	 * @param int $cid
@@ -89,7 +89,7 @@ final class SR_ClanMembers extends GDO
 		}
 		return $back;
 	}
-	
+
 	/**
 	 * Compute the leader by time.
 	 * @param int $cid
@@ -99,7 +99,7 @@ final class SR_ClanMembers extends GDO
 		$cid = (int)$cid;
 		return self::table(__CLASS__)->selectVar('sr4cm_pid', "sr4cm_cid={$cid}", 'sr4cm_jointime ASC', NULL);
 	}
-	
+
 	/**
 	 * Remove a row from memberlist.
 	 * @param int $cid
@@ -111,7 +111,7 @@ final class SR_ClanMembers extends GDO
 		$row = new self(array('sr4cm_pid'=>$pid,'sr4cm_cid'=>$cid));
 		return $row->delete();
 	}
-	
+
 	/**
 	 * Toggle clanbit options.
 	 * @param int $cid

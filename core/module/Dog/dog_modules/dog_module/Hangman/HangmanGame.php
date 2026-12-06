@@ -57,7 +57,7 @@ final class HangmanGame {
 			}
 			$this->onStartGame(Dog::getChannel()->getLangISO());
 		}
-		
+
 		elseif ($message === '')
 		{
 			$this->sendOutput('The game has already started');
@@ -79,7 +79,7 @@ final class HangmanGame {
 			     $this->winGame($user);
 			 }
 		}
-		
+
 		return $this->clearOutput();
 	}
 
@@ -107,13 +107,13 @@ final class HangmanGame {
 		$this->lastNick = NULL;
 		$this->lastTime = time();
 		$this->guesses = '';
-		
+
 		$length = GWF_String::strlen($this->solution);
 		$this->grid = '';
 		for ($i = 0; $i < $length; $i++)
 		{
 			$solchar = mb_substr($this->solution, $i, 1, 'utf8');
-			
+
 			if (in_array($solchar, DOGMOD_Hangman::$PUNCTUATION, true))
 			{
 				$this->grid .= $solchar;
@@ -124,9 +124,9 @@ final class HangmanGame {
 			}
 		}
 		$this->sendGrid();
-		
+
 		$this->sendOutput(' ');
-		
+
 		$this->lives = $this->CONFIG['lives'];
 		$this->sendLivesLeft();
 	return true;
@@ -158,9 +158,9 @@ final class HangmanGame {
 		if(false === $this->testUser($nick)) {
 			return;
 		}
-		
+
 		$char = mb_strtolower($char, 'utf8');
-		
+
 		$charset = 'üäößabcdefghijklmnopqrstuvwxyz';
 		if(!mb_stristr($charset, $char, false, 'utf8')) {
 			$this->sendOutput('Charset is a-z.');
@@ -176,7 +176,7 @@ final class HangmanGame {
 		$this->guesses .= $char;
 		$this->lastNick = $nick;
 		$this->lastTime = time();
-		
+
 		$lowersol = mb_strtolower($this->solution, 'utf8');
 
 		if(!mb_stristr($lowersol, $char, false, 'utf8')) {
@@ -186,15 +186,15 @@ final class HangmanGame {
 			$this->sendLivesLeft();
 			return;
 		}
-		
+
 		$newgrid = '';
-		
+
 		$len = GWF_String::strlen($lowersol);
-		
+
 		for ($i = 0; $i < $len; $i++)
 		{
 			$chr = mb_substr($lowersol, $i, 1, 'utf8');
-			
+
 			if (mb_strtolower($chr, 'utf8') === $char) {
 				$newgrid .= mb_substr($this->solution, $i, 1, 'utf8');
 			}
@@ -203,7 +203,7 @@ final class HangmanGame {
 			}
 		}
 		$this->grid = $newgrid;
-		
+
 		$this->sendGrid();
 	}
 
@@ -226,7 +226,7 @@ final class HangmanGame {
 			$this->sendLivesLeft();
 			return false;
 		}
-		
+
 		$this->winGame($nick);
 	return true;
 	}
@@ -241,7 +241,7 @@ final class HangmanGame {
 							$nick,
 							$this->solution);
 		$this->sendOutput($send);
-		
+
 		$this->finish = true;
 	return true;
 	}

@@ -44,7 +44,7 @@ final class GWF_HelpdeskTicket extends GDO
 	public function isInFAQ() { return $this->isOptionEnabled(self::VISIBLE_FAQ); }
 	public function hasStaffRead() { return $this->isOptionEnabled(self::STAFF_READ); }
 	public function hasUserRead() { return $this->isOptionEnabled(self::USER_READ); }
-	
+
 	public function hasPermission(GWF_User $user)
 	{
 		if ($user->getID() === $this->getVar('hdt_uid')) {
@@ -55,26 +55,26 @@ final class GWF_HelpdeskTicket extends GDO
 		}
 		return false; 
 	}
-	
+
 	/**
 	 * Get a ticket by id.
 	 * @param int $ticketid
 	 * @return GWF_HelpdeskTicket
 	 */
 	public static function getByID($ticketid) { return self::table(__CLASS__)->getBy('hdt_id', $ticketid); }
-	
+
 	/**
 	 * Get the staff member that is assigned to work on this ticket.
 	 * @return GWF_User
 	 */
 	public function getWorker() { return GWF_User::getByID($this->getVar('hdt_worker')); }
-	
+
 	/**
 	 * Get the creator of this ticket.
 	 * @return GWF_User
 	 */
 	public function getCreator() { return GWF_User::getByID($this->getVar('hdt_uid')); }
-	
+
 	###############
 	### Display ###
 	###############
@@ -84,7 +84,7 @@ final class GWF_HelpdeskTicket extends GDO
 		if ($t === 'other') {
 			return htmlspecialchars($this->getVar('hdt_other'));
 		}
-		
+
 		$helpdesk = GWF_Module::getModule('Helpdesk');
 		$titles = $helpdesk->langUser($user, 'titles');
 		if (!isset($titles[$t])) {
@@ -92,9 +92,9 @@ final class GWF_HelpdeskTicket extends GDO
 		}
 		return $titles[$t];
 	}
-	
+
 	public function displayStatus() { return GWF_Module::getModule('Helpdesk')->lang('status_'.$this->getStatus()); }
-	
+
 	public function displayShowLink($text)
 	{
 		$id = $this->getID();

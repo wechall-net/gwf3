@@ -9,7 +9,7 @@ final class Item_IlonasRing extends SR_Ring
 	public function isItemTradeable() { return false; }
 	public function isItemSellable() { return false; }
 	public function isItemStattable() { return false; }
-	
+
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

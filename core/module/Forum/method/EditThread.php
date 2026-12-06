@@ -3,41 +3,41 @@
 final class Forum_EditThread extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function getHTAccess()
 	{
 		return
 			'RewriteRule ^forum/edit/thread/([0-9]+)/[^/]+$ index.php?mo=Forum&me=EditThread&tid=$1'.PHP_EOL;
 	}
-	
+
 	/**
 	 * @var GWF_ForumThread
 	 */
 	private $thread;
-	
+
 	public function execute()
 	{
 		if (false === ($this->thread = $this->module->getCurrentThread())) {
 			return $this->module->error('err_thread');
 		}
-		
+
 		if (!$this->thread->hasEditPermission(GWF_Session::getUser())) {
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		require_once GWF_CORE_PATH.'module/Forum/GWF_ForumBoardSelect.php';
-		
+
 		if (false !== Common::getPost('edit')) {
 			return $this->onEdit().$this->templateEditThread();
 		}
-		
+
 		if (false !== Common::getPost('delete')) {
 			return $this->onDelete();
 		}
-		
+
 		return $this->templateEditThread();
 	}
-	
+
 	private function getForm()
 	{
 		$t = $this->thread;
@@ -56,7 +56,7 @@ final class Forum_EditThread extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function templateEditThread()
 	{
 		$form = $this->getForm();
@@ -74,16 +74,16 @@ final class Forum_EditThread extends GWF_Method
 	public function validate_title(Module_Forum $module, $arg) { return $this->module->validate_title($arg); }
 	public function validate_merge(Module_Forum $module, $arg) { return $this->module->validate_thread($arg); }
 	public function validate_move(Module_Forum $module, $arg) { return $this->module->validate_parentid($arg); }
-	
+
 	private function onEdit()
 	{
 		$t = $this->thread;
 		$form = $this->getForm();
-		
+
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error;
 		}
-		
+
 		$t->saveOption(GWF_ForumThread::HIDDEN, isset($_POST['hidden']));
 		$t->saveOption(GWF_ForumThread::STICKY, isset($_POST['sticky']));
 		$t->saveOption(GWF_ForumThread::CLOSED, isset($_POST['closed']));
@@ -92,7 +92,7 @@ final class Forum_EditThread extends GWF_Method
 		$t->saveVars(array(
 			'thread_title' => $form->getVar('title'),
 		));
-		
+
 		if ($t->getBoardID() !== ($bid = $form->getVar('move'))) {
 //			var_dump($bid);
 			return $this->onMove($t, GWF_ForumBoard::getBoard($bid));
@@ -100,49 +100,49 @@ final class Forum_EditThread extends GWF_Method
 		else if ($t->getID() !== ($tid = $form->getVar('merge'))) {
 			return $this->onMerge($t, GWF_ForumThread::getThread($tid));
 		}
-		
+
 		return $this->module->message('msg_edited_thread');
 	}
-	
+
 	private function onDelete()
 	{
 		$t = $this->thread;
 		$form = $this->getForm();
-		
+
 		if (false !== ($error = $form->validate($this->module))) {
 			return $error.$this->templateEditThread();
 		}
-		
+
 		if (false === $t->deleteThread()) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateEditThread();
 		}
-		
+
 		GWF_Hook::call('deleteforumthread', GWF_User::getStaticOrGuest(), array($t->getID()));
-		
+
 		$this->module->cachePostcount();
-		
+
 		return $this->module->message('msg_thread_deleted');
 	}
-	
+
 	private function onMove(GWF_ForumThread $t, GWF_ForumBoard $b)
 	{
 //		if (false === ($b->isThreadAllowed())) {
 //			$_POST['move'] = $t->getBoardID();
 //			return $this->module->error('err_no_thread_allowed');
 //		}
-		
+
 		$pc = $t->getPostCount();
-		
+
 		if (false === $t->getBoard()->adjustCounters(-1, -$pc))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		if (false === $b->adjustCounters(1, $pc))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		if (false === $t->saveVars(array(
 			'thread_bid' => $b->getID(),
 			'thread_gid' => $b->getGroupID(),
@@ -150,12 +150,12 @@ final class Forum_EditThread extends GWF_Method
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		if (false === $t->saveVar('thread_bid', $b->getID()))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_thread_moved', array($t->display('thread_title'), $b->display('board_title')));
 	}
 
@@ -183,19 +183,19 @@ final class Forum_EditThread extends GWF_Method
 		if (false === ($first->saveVar('thread_votes_down', $first->getVar('thread_votes_down')+$last->getVar('thread_votes_down')))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		// -1 thread
 		if (false === $first->getBoard()->adjustCounters(-1, 0))  {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		// change threadid's
 		$t1id = $first->getID();
 		$t2id = $last->getID();
 		if (false === (GDO::table('GWF_ForumPost')->update("post_tid=$t1id", "post_tid=$t2id"))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		// Done
 		return $this->module->message('msg_merged');
 	}

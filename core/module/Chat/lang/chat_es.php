@@ -12,7 +12,7 @@ $lang = array(
 	'pi_history' => 'Historial de charla ' . GWF_SITENAME,
 	'mt_history' => GWF_SITENAME.', Chat, Javascript, Realtime, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
 	'md_history' => 'Historial de charla',
-	
+
 	# Buttons
 	'btn_history' => 'Mostrar el historial',
 
@@ -27,7 +27,7 @@ $lang = array(
 	'err_nick_syntax' => 'Su apodo escogido no es válido.', # we could be more verbose
 	'err_nick_taken' => 'Su apodo escogido ya está en uso.',
 	'err_nick_tamper' => 'Por favor, no trate de cambiar su apodo de invitado, estúpido!',
-	
+
 	# Messages
 	'msg_posted' => 'Su mensaje ha sido enviado.',
 

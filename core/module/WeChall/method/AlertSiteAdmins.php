@@ -6,12 +6,12 @@
 final class WeChall_AlertSiteAdmins extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^alert_site_admins/? index.php?mo=WeChall&me=AlertSiteAdmins'.PHP_EOL;
 	}
-	
+
 	public function getForm()
 	{
 		$data = array();
@@ -20,7 +20,7 @@ final class WeChall_AlertSiteAdmins extends GWF_Method
 		{
 			$siteData[] = array($site->getID(), $site->getSiteName());
 		}
-			
+
 		$select = GWF_Select::multi('sites', $siteData, Common::getRequestArray('sites', array()));
 		$data['sites'] = array(GWF_Form::SELECT_A, $select, $this->module->lang('th_site'));
 		$data['title'] = array(GWF_Form::STRING, Common::getRequestString('title'), $this->module->lang('th_title'));
@@ -28,11 +28,11 @@ final class WeChall_AlertSiteAdmins extends GWF_Method
 		$data['alert'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_alert_site_admins'));
 		return new GWF_Form($this, $data);
 	}
-	
+
 	public function validate_sites(Module_WeChall $m, $arg) { if (!$arg) return $m->lang('err_site'); return false; }
 	public function validate_title(Module_WeChall $m, $arg) { return GWF_Validator::validateString($m, 'title', $arg, 3, 32); }
 	public function validate_message(Module_WeChall $m, $arg) { return GWF_Validator::validateString($m, 'message', $arg, 3, 32768); }
-	
+
 	public function templateAlert()
 	{
 		$form = $this->getForm();
@@ -41,7 +41,7 @@ final class WeChall_AlertSiteAdmins extends GWF_Method
 		);
 		return $this->module->templatePHP('alert_site_admins.php', $tVars);
 	}
-	
+
 	public function execute()
 	{
 		$this->module->includeClass('WC_SiteAdmin');
@@ -49,14 +49,14 @@ final class WeChall_AlertSiteAdmins extends GWF_Method
 		{
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		if (false !== (Common::getPost('alert')))
 		{
 			return $this->onAlert().$this->templateAlert();
 		}
 		return $this->templateAlert();
 	}
-	
+
 	public function onAlert()
 	{
 		$form = $this->getForm();
@@ -64,16 +64,16 @@ final class WeChall_AlertSiteAdmins extends GWF_Method
 		{
 			return $errors;
 		}
-		
+
 		$this->module->includeClass('WC_SiteAdmin');
-		
+
 		$sites = array_keys(Common::getRequestArray('sites'));
 		$all = in_array("all", $sites);
 		$title = Common::getRequestString('title');
 		$message = Common::getRequestString('message');
-		
+
 		$users = array();
-		
+
 		foreach (WC_Site::getSites() as $site)
 		{
 			if ($all || in_array($site->getID(), $sites))
@@ -95,7 +95,7 @@ final class WeChall_AlertSiteAdmins extends GWF_Method
 			$user = new GWF_User($user);
 			$users[$user->getID()] = $user;
 		}
-		
+
 		$count = 0;
 		foreach ($users as $user)
 		{
@@ -105,14 +105,14 @@ final class WeChall_AlertSiteAdmins extends GWF_Method
 				$this->onAlertMail($user, $title, $message);
 			}
 		}
-		
+
 		return $this->module->message('msg_alert_mails_sent', array($count));
 	}
-	
+
 	public function onAlertMail(GWF_User $user, $title, $message)
 	{
 		$sender = GWF_User::getStaticOrGuest();
-		
+
 		$mail = new GWF_Mail();
 		$mail->setSender(GWF_BOT_EMAIL);
 		$mail->setSubject($this->module->langUser($user, 'mail_subj_alert_sitemins'));
@@ -125,5 +125,5 @@ final class WeChall_AlertSiteAdmins extends GWF_Method
 		$mail->setBody($this->module->langUser($user, 'mail_body_alert_sitemins', $args));
 		$mail->sendToUser($user);
 	}
-	
+
 }

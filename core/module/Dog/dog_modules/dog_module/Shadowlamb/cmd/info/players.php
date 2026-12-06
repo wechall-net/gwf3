@@ -2,7 +2,7 @@
 final class Shadowcmd_players extends Shadowcmd
 {
 	const PPP = 10; # Players Per Page
-	
+
 	public static function execute(SR_Player $player, array $args)
 	{
 		if (count($args) === 0)

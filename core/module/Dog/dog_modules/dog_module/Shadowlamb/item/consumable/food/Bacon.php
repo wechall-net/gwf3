@@ -8,7 +8,7 @@ final class Item_Bacon extends SR_Food
 	public function getCalories() { return 800; }
 	public function getItemUseTime(){ return 40; }
 	public function getItemPrice() { return 2.95; }
-	
+
 	public function onConsume(SR_Player $player)
 	{
 		$oldhp = $player->getHP();

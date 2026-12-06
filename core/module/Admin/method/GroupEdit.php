@@ -8,18 +8,18 @@ final class Admin_GroupEdit extends GWF_Method
 	 * @var GWF_Group
 	 */
 	private $group;
-	
+
 	##################
 	### GWF_Method ###
 	##################
 	public function getUserGroups() { return GWF_Group::ADMIN; }
-	
+
 	public function execute()
 	{
 		if (false !== ($error = $this->sanitize())) {
 			return $error;
 		}
-		
+
 		if (false !== ($uid = Common::getGet('rem'))) {
 			return $this->module->templateNav().$this->onRemFromGroup($uid).$this->templateEdit();
 		}
@@ -29,10 +29,10 @@ final class Admin_GroupEdit extends GWF_Method
 		if (false !== (Common::getPost('add_to_group'))) {
 			return $this->module->templateNav().$this->onAddToGroup().$this->templateEdit();
 		}
-		
+
 		return $this->module->templateNav().$this->templateEdit();
 	}
-	
+
 	################
 	### Sanitize ###
 	################
@@ -43,7 +43,7 @@ final class Admin_GroupEdit extends GWF_Method
 		}
 		return false;
 	}
-	
+
 	###############
 	### Selects ###
 	###############
@@ -57,7 +57,7 @@ final class Admin_GroupEdit extends GWF_Method
 		);
 		return GWF_Select::display($name, $data, $selected);
 	}
-	
+
 	public function getGroupInviteSelect($selected, $name)
 	{
 		$data = array(
@@ -86,7 +86,7 @@ final class Admin_GroupEdit extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function getFormAdd()
 	{
 		$data = array(
@@ -95,7 +95,7 @@ final class Admin_GroupEdit extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function templateEdit()
 	{
 		$groups = GDO::table('GWF_UserGroup');
@@ -106,7 +106,7 @@ final class Admin_GroupEdit extends GWF_Method
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(Common::getGet('page', 1), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		
+
 		$tVars = array(
 			'group' => $this->group,
 			'form' => $this->getForm()->templateY($this->module->lang('ft_edit_group', array($this->group->display('group_name')))),
@@ -119,7 +119,7 @@ final class Admin_GroupEdit extends GWF_Method
 		);
 		return $this->module->template('groupedit.tpl', $tVars);
 	}
-	
+
 	###############
 	### On Edit ###
 	###############
@@ -137,10 +137,10 @@ final class Admin_GroupEdit extends GWF_Method
 		if (false === $this->group->saveOption($form->getVar('view')+$form->getVar('join'), true)) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return $this->module->message('msg_edit_group');
 	}
-	
+
 	#######################+
 	### On Add To Group ###
 	#######################
@@ -150,16 +150,16 @@ final class Admin_GroupEdit extends GWF_Method
 		if (false !== ($errors = $form->validate($this->module))) {
 			return $errors;
 		}
-		
+
 		$user = GWF_User::getByName($form->getVar('username'));
 		$userid = $user->getID();
 		if (false === (GWF_UserGroup::addToGroup($userid, $this->group->getID()))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__,  __LINE__));
 		}
-		
+
 		return $this->module->message('msg_added_to_grp', array($user->displayUsername(), $this->group->display('group_name')));
 	}
-	
+
 	public function onRemFromGroup($uid)
 	{
 		$uid = (int)$uid;
@@ -172,10 +172,10 @@ final class Admin_GroupEdit extends GWF_Method
 		{
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__,  __LINE__));
 		}
-		
+
 		return $this->module->message('msg_removed_from_grp', array(GWF_User::getByID($uid)->displayUsername(), $this->group->display('group_name')));
 	}
-	
+
 	##################
 	### Validators ###
 	##################

@@ -62,7 +62,7 @@ final class GWF_ModuleLoader
 		}
 // 		GWF_File::filewalker($module->getDir(), array(__CLASS__, 'includeFile'), false, false);
 	}
-	
+
 // 	public static function includeFile($entry, $fullpath, $args=NULL)
 // 	{
 // 		if (Common::endsWith($entry, '.php'))
@@ -187,7 +187,7 @@ final class GWF_ModuleLoader
 		}
 		return $back;
 	}
-	
+
 	private static function installModuleB(GWF_Module $module, $dropTables=false)
 	{
 
@@ -347,24 +347,24 @@ final class GWF_ModuleLoader
 				if ( ($min !== NULL) && ($value < $min) ) { $exceed = 1; return false; }
 				if ( ($max !== NULL) && ($value > $max) ) { $exceed = 1; return false; }
 				return (string)intval($value);
-	
+
 			case 'float':
 				if (!is_numeric($value)) { return false; }
 				if ( ($min !== NULL) && ($value < $min) ) { $exceed = 1; return false; }
 				if ( ($max !== NULL) && ($value > $max) ) { $exceed = 1; return false; }
 				return (string)floatval($value);
-	
+
 			case 'text':
 				if ( ($min !== NULL) && (strlen($value) < $min) ) { $exceed = 1; return false; }
 				if ( ($max !== NULL) && (strlen($value) > $max) ) { $exceed = 1; return false; }
 				return $value;
-	
+
 			case 'bool':
 				return self::getBoolValue($value);
-	
+
 			case 'script':
 				return $value;
-	
+
 			default:
 				return false;
 		}

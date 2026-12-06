@@ -2,9 +2,9 @@
 final class Seattle_LibGnome extends SR_TalkingNPC
 {
 	const TEMP_WORD = 'Seattle_LibGnome_TW';
-	
+
 	public function getName() { return 'Federico'; }
-	
+
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
 		$b = chr(2);
@@ -26,7 +26,7 @@ final class Seattle_LibGnome extends SR_TalkingNPC
 		}
 		$has = $q === false ? false : $q->isInQuest($player);
 		$t = $player->hasTemp(self::TEMP_WORD);
-		
+
 		switch ($word)
 		{
 			case 'invite':
@@ -34,28 +34,28 @@ final class Seattle_LibGnome extends SR_TalkingNPC
 // 				$this->reply('I have no time for parties, I have to study the powers of magic.');
 				$player->giveKnowledge('words', 'Magic');
 				return true;
-				
+
 			case 'magic':
 				return $this->rply($word);
 // 				$this->reply('I am studying the powers of magic for a long time. If you help me out with some stuff I will teach you my most powerful spell.');
 // 				break;
-				
+
 			case 'cyberware':
 				return $this->rply($word);
 // 				$this->reply('Cyberware will make you a bad magician. I would not recommend to use that kinda equipment. Please stop to interrupt my research now.');
 // 				break;
-				
+
 			case 'redmond':
 				return $this->rply($word);
 // 				$this->reply('Redmond is a slum city. No magic people there. Not of interest to me.');
 // 				break;
-				
+
 			case 'seattle':
 			case 'blackmarket':
 				return $this->rply('blackmarket');
 // 				$this->reply('Could you please stop asking useless questions? Can\'t you see I am busy?');
 // 				break;
-			
+
 			case 'yes':
 				if ($t === true)
 				{
@@ -70,7 +70,7 @@ final class Seattle_LibGnome extends SR_TalkingNPC
 // 					$player->message('The gnome doesn\'t react.');
 				}
 				return true;
-				
+
 			case 'no':
 				if ($t === true)
 				{
@@ -84,7 +84,7 @@ final class Seattle_LibGnome extends SR_TalkingNPC
 // 					$player->message('The gnome doesn\'t react.');
 				}
 				return true;
-				
+
 			case 'shadowrun':
 				if ($q === false)
 				{
@@ -121,10 +121,10 @@ final class Seattle_LibGnome extends SR_TalkingNPC
 					$player->setTemp(self::TEMP_WORD, true);
 				}
 				return true;
-				
+
 			case 'auris':
 				return $this->onTalkAuris($player);
-				
+
 			default:
 			case 'hello':
 				if ($q === false)
@@ -144,7 +144,7 @@ final class Seattle_LibGnome extends SR_TalkingNPC
 				return true;
 		}
 	}
-	
+
 	private function onTalkAuris(SR_Player $player)
 	{
 		$quest = SR_Quest::getQuest($player, 'Delaware_Exams5');
@@ -153,9 +153,9 @@ final class Seattle_LibGnome extends SR_TalkingNPC
 // 		{
 // 			return $this->reply('You came for a pot of fluid Auris? ... I am too busy now. Come back tomorrow.');
 // 		}
-		
+
 		$auris = $player->getInvItemByName('Auris');
-		
+
 		if ($auris === false)
 		{
 			$auris = SR_Item::createByName('Auris');

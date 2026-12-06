@@ -6,13 +6,13 @@ final class Redmond_Hideout extends SR_Entrance
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 
 	public function getExitLocation() { return 'Hideout_Exit'; }
-	
+
 	public function onEnter(SR_Player $player)
 	{
 		$party = $player->getParty();
 		$dice = rand(0, 6);
 		if ($dice < 2) {
-			
+
 			$this->partyMessage($player, 'lucky');
 // 			$party->notice('You silently search the door and windows for an entrance. You were lucky and sneak in...');
 			$this->teleportInside($player, 'Hideout_Exit');

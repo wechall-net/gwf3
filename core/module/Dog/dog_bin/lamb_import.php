@@ -10,7 +10,7 @@ $drop_tables = array(
 'lamb3_country',
 'lamb3_langmap',
 'lamb3_language',
-		
+
 'lamb3_acc_rm',
 'lamb3_accchange',
 'lamb3_addr',
@@ -111,7 +111,7 @@ $drop_tables = array(
 $rename_tables = array(
 'lamb3_counter' => 'dog_counter',
 'lamb3_settings' => 'dog_settings',
-		
+
 'lamb3_lamb_greetings' => 'dog_dog_greetings',
 'lamb3_lamb_greetmsg' => 'dog_dog_greetmsg',
 'lamb3_lamb_hangman' => 'dog_dog_hangman',
@@ -120,17 +120,17 @@ $rename_tables = array(
 'lamb3_lamb_quotes' => 'dog_dog_quotes',
 'lamb3_lamb_scum_history' => 'dog_dog_scum_history',
 'lamb3_lamb_scum_stats' => 'dog_dog_scum_stats',
-		
+
 'lamb3_lamb_server' => 'dog_dog_servers',
-		
+
 'lamb3_lamb_slap_history' => 'dog_dog_slap_history',
 'lamb3_lamb_slap_item' => 'dog_dog_slap_item',
 'lamb3_lamb_slap_stats' => 'dog_dog_slap_stats',
 'lamb3_lamb_slap_user' => 'dog_dog_slap_user',
-		
+
 'lamb3_lamb_user' => 'dog_dog_users',
 'lamb3_lamb_channel' => 'dog_dog_channels',
-		
+
 'lamb3_sr4_bazar' => 'dog_sr4_bazar',
 'lamb3_sr4_bazar_hist' => 'dog_sr4_bazar_hist',
 'lamb3_sr4_bazar_shop' => 'dog_sr4_bazar_shop',
@@ -270,12 +270,12 @@ foreach ($LAMB_CFG['servers'] as $srv)
 		'nick_name' => $nickname,
 		'nick_pass' => $password,
 	));
-	
+
 	if (isset($srv['options']))
 	{
 		$server->saveOption(Dog_Server::BNC);
 	}
-	
+
 	$co = Dog_Channel::DEFAULT_OPTIONS;
 	foreach (explode(',', $srv['channels']) as $chan_name)
 	{

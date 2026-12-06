@@ -53,12 +53,12 @@ final class GWF_Time
 	{
 		return self::getDateMM($microtime === NULL ? microtime(true) : $microtime, 3);
 	}
-	
+
 	public static function getDateMicros($microtime=NULL)
 	{
 		return self::getDateMM($microtime === NULL ? microtime(true) : $microtime, 6);
 	}
-	
+
 	private static function getDateMM($microtime, $digits)
 	{
 		$time = (int)$microtime;
@@ -282,7 +282,7 @@ final class GWF_Time
 		}
 
 		$convert = array('y'=>0,'m'=>0,'d'=>0,'h'=>0,'i'=>0,'s'=>0,'ms'=>0, 'us'=>0, 'ns'=>0);
-		
+
 		if ($length === NULL)
 		{
 			$length = strlen($date);
@@ -389,7 +389,7 @@ final class GWF_Time
 	{
 		return self::humanDuration(time()-round($timestamp));
 	}
-	
+
 	public static function displayAgeISO($gwf_date, $iso)
 	{
 		return self::displayAgeTSISO(self::getTimestamp($gwf_date), $iso);
@@ -399,7 +399,7 @@ final class GWF_Time
 	{
 		return self::humanDurationISO($iso, time()-round($timestamp));
 	}
-	
+
 	################
 	### Duration ###
 	################

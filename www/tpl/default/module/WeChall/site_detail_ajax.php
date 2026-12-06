@@ -59,7 +59,7 @@ if ($user !== false) {
 			$warboxes = $tVars['boxcount'].GWF_Button::forward($site->hrefWarboxes(), 'Show Wargames');
 			echo WC_HTML::tableRowForm($tLang->lang('btn_warboxes'), $warboxes);
 		}
-		
+
 // 		echo WC_HTML::tableRowForm($tLang->lang('th_site_score'), $site->getScore());
 // 		echo WC_HTML::tableRowForm($tLang->lang('th_site_basescore'), $site->getBasescore());
 // 		echo WC_HTML::tableRowForm($tLang->lang('th_site_usercount'), $site->getUsercount());
@@ -97,14 +97,14 @@ if ($user !== false) {
 // 	{
 // 		echo WC_HTML::tableRowForm($tLang->lang('th_site_vote_dif'), $site->getVotesDif()->displayButtons());
 // 	}
-	
+
 // 	# Fun Votes
 // 	$vfun = $site->getVotesFun();
 // 	echo GWF_Table::rowStart().
 // 		'<th>'.$tLang->lang('th_site_fun').'</th>'.PHP_EOL.
 // 		'<td><span id="gwf_vsba_'.$vfun->getID().'">'.$vfun->displayPercent().'</span></td>'.PHP_EOL.
 // 		GWF_Table::rowEnd();
-		
+
 // 	if ($tVars['can_vote'])
 // 	{
 // 		echo WC_HTML::tableRowForm($tLang->lang('th_site_vote_fun'), $site->getVotesFun()->displayButtons());
@@ -123,9 +123,9 @@ if ($count > 0)
 {
 	echo '<table>';
 	echo sprintf('<tr><th colspan="%d">%s</th></tr>', $cols, $tLang->lang('th_latest_players', array($count, $tVars['latest_players_time'])));
-	
+
 	echo '<tr>';
-	
+
 	$i = 0;
 	foreach ($tVars['latest_players'] as $username)
 	{

@@ -6,12 +6,12 @@
 final class Forum_Options extends GWF_Method
 {
 	public function isLoginRequired() { return true; }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^forum/options/?$ index.php?mo=Forum&me=Options'.PHP_EOL;
 	}
-	
+
 	public function getPageMenuLinks()
 	{
 		return array(
@@ -22,7 +22,7 @@ final class Forum_Options extends GWF_Method
 				),
 		);
 	}
-	
+
 	public function execute()
 	{
 		if (false !== Common::getPost('change')) {
@@ -30,7 +30,7 @@ final class Forum_Options extends GWF_Method
 		}
 		return $this->templateOptions();
 	}
-	
+
 	private function getForm()
 	{
 		$user = GWF_Session::getUser();
@@ -43,7 +43,7 @@ final class Forum_Options extends GWF_Method
 		);
 		return new GWF_Form($this, $data);
 	}
-	
+
 	private function templateOptions()
 	{
 		$form = $this->getForm();
@@ -53,7 +53,7 @@ final class Forum_Options extends GWF_Method
 		);
 		return $this->module->template('options.tpl', $tVars);
 	}
-	
+
 	private function onChange()
 	{
 		$form = $this->getForm();
@@ -72,7 +72,7 @@ final class Forum_Options extends GWF_Method
 		}
 		return $this->module->message('msg_options_changed');
 	}
-	
+
 	##################
 	### Validators ###
 	##################

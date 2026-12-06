@@ -7,22 +7,22 @@ final class WeChall_SiteHistory extends GWF_Method
 			'RewriteRule ^site/history/([^/]+)$ index.php?mo=WeChall&me=SiteHistory&site=$1'.PHP_EOL.
 			'RewriteRule ^site/history/([^/]+)/page/(\\d+)$ index.php?mo=WeChall&me=SiteHistory&site=$1&page=$2'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		if (false !== (Common::getPost('quickjump'))) {
 			return $this->onQuickjump();
 		}
-		
+
 		if (false === ($site = WC_Site::getByName(Common::getGetString('site', NULL)))) {
 			return $this->module->error('err_unknown_site');
 		}
-		
+
 		$_GET['sid'] = $site->getID();
-		
+
 		return $this->templateHistory($site);
 	}
-	
+
 	private function templateHistory(WC_Site $site)
 	{
 		require_once GWF_CORE_PATH.'module/WeChall/WC_HistoryUser2.php';
@@ -44,20 +44,20 @@ final class WeChall_SiteHistory extends GWF_Method
 		);
 		return $this->module->templatePHP('site_history.php', $tVars);
 	}
-	
+
 	private function onQuickjump()
 	{
 		$jumps = Common::getPost('quickjumps');
 		if (!is_array($jumps)) {
 			return $this->module->error('err_site').'1';
 		}
-		
+
 		foreach ($jumps as $key => $value)
 		{
 			if ($value === '0') {
 				continue;
 			}
-			
+
 			if (false === ($site = WC_Site::getByID($value))) {
 				return $this->module->error('err_site').'2';
 			}
@@ -69,6 +69,6 @@ final class WeChall_SiteHistory extends GWF_Method
 
 		return $this->module->error('err_site').'3';
 	}
-	
+
 }
 ?>

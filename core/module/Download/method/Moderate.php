@@ -11,22 +11,22 @@ final class Download_Moderate extends GWF_Method
 		{
 			return $this->module->error('err_dlid');
 		}
-		
+
 		if ($dl->getHashcode() !== Common::getGetString('token'))
 		{
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		
+
 		switch (Common::getGetString('action'))
 		{
 			case 'allow': return $this->onAllow($dl);
 			case 'delete': return $this->onDelete($dl);
 			case 'download': return $this->onDownload($dl);
 		}
-		
+
 		return GWF_HTML::err('ERR_PARAMETER', array(__FILE__, __LINE__, 'action'));
 	}
-	
+
 	private function onAllow(GWF_Download $dl)
 	{
 		if (false === $dl->saveOption(GWF_Download::ENABLED, true))

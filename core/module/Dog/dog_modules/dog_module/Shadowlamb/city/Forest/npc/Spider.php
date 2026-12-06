@@ -4,14 +4,14 @@ final class Forest_Spider extends SR_NPC
 	public function getNPCLevel() { return 14; }
 	public function getNPCPlayerName() { return 'GiantSpider'; }
 	public function getNPCMeetPercent(SR_Party $party) { return 50.00; }
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
 			'weapon' => 'Jaw',
 		);
 	}
-	
+
 	public function getNPCModifiers()
 	{
 		return array(

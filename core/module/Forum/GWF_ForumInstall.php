@@ -11,12 +11,12 @@ final class GWF_ForumInstall
 			'threads_per_page' => array('20', 'int', '1', '255'),
 			'num_latest_threads' => array('8', 'int', '0', '255'),
 //			'num_latest_threads_pp' => array('20', 'int', '1', '255'),
-		
+
 			'max_title_len' => array('128', 'int', '16', '255'),
 			'max_descr_len' => array('255', 'int', '16', '512'),
 			'max_message_len' => array('16384', 'int', '16', '65535'),
 			'max_sig_len' => array('512', 'int', '16', '1024'),
-		
+
 			'guest_posts' => array(false, 'bool'),
 			'guest_captcha' => array(true, 'bool'),
 			'mod_guest_time' => array('1 day', 'time', '0', GWF_Time::ONE_MONTH),
@@ -35,24 +35,24 @@ final class GWF_ForumInstall
 			'postcount' => array('0', 'script'),
 			'doublepost' => array(true, 'bool'),
 			'lang_boards' => array(false, 'bool'),
-		
+
 			'post_timeout' => array('0', 'time', 0, '172800'),
 			'post_min_level' => array('0', 'int', 0, '1000000'),
-				
+
 			'gwf2_rewrites' => array(false, 'bool'), # wc4/oldurl sheme
 		)).
 		self::installForumDefaults($module);
 	}
-	
+
 	private static function installForumDefaults(Module_Forum $module)
 	{
 		$back = '';
-		
+
 		$module->cachePostcount();
-		
+
 		# Install Root Board
 		$back .= self::installRoot($module);
-		
+
 		# Install Moderator group
 		if (false === GWF_Group::getByName('moderator'))
 		{
@@ -64,12 +64,12 @@ final class GWF_ForumInstall
 				return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
 			}
 		}
-		
+
 		$back = '';
 		if ($module->cfgLangBoards()) {
 			$back = self::installLangBoards($module);
 		}
-		
+
 		# Make Admins and Staff become Moderator
 		return $back.self::installAdminToMod($module).self::installAttachments($module);
 	}
@@ -82,7 +82,7 @@ final class GWF_ForumInstall
 	public static function installRoot(Module_Forum $forum)
 	{
 		$table = GDO::table('GWF_ForumBoard');
-		
+
 		# Do we have a root?
 		if (false !== ($board = GWF_ForumBoard::getByID(1))) {
 			return '';
@@ -99,21 +99,21 @@ final class GWF_ForumInstall
 			'board_postcount' => 0,
 			'board_threadcount' => 0,
 		));
-		
+
 		if (false === $root->insert()) {
 			return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
 		}
-		
+
 		return '';
 	}
-	
+
 	private static function installLangBoards(Module_Forum $module)
 	{
 		if (false === ($lang_root = self::installLangBoardsRoot($module))) {
 			return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
 		}
 		$pid = $lang_root->getID();
-		
+
 		$back = '';
 		$langs = GWF_Language::getSupportedLanguages();
 		foreach ($langs as $lang)
@@ -122,25 +122,25 @@ final class GWF_ForumInstall
 		}
 		return $back;
 	}
-	
+
 	private static function installLangBoardsRoot(Module_Forum $module)
 	{
 		$iso = 'en';
 		$title = $module->langISO($iso, 'lang_root_title');
-		
+
 		if (false !== ($lang_root = GWF_ForumBoard::getByTitle($title))) {
 			return $lang_root;
 		}
-		
+
 		$descr = $module->langISO($iso, 'lang_root_descr');
 		$options = GWF_ForumBoard::GUEST_VIEW;
 		if (false === ($lang_root = GWF_ForumBoard::createBoard($title, $descr, 1, $options, 0))) {
 			return false;
 		}
-		
+
 		return $lang_root;
 	}
-	
+
 	private static function createLangBoard(Module_Forum $module, GWF_Language $lang, $parent)
 	{
 		$iso = $lang->getISO();
@@ -149,17 +149,17 @@ final class GWF_ForumInstall
 		if (false !== ($board = GWF_ForumBoard::getByTitle($title))) {
 			return '';
 		}
-		
+
 		$descr = $module->langISO($iso, 'lang_board_descr', array($lang->getVar('lang_nativename')));
 		$options = GWF_ForumBoard::GUEST_VIEW|GWF_ForumBoard::ALLOW_THREADS;
-		
+
 		if (false === ($board = GWF_ForumBoard::createBoard($title, $descr, $parent, $options, 0))) {
 			return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
 		}
-		
+
 		return '';
 	}
-	
+
 	private static function installAttachments(Module_Forum $module)
 	{
 		# Create dir
@@ -169,15 +169,15 @@ final class GWF_ForumInstall
 		elseif (false === @mkdir($dirname, GWF_CHMOD)) {
 			return GWF_HTML::err('ERR_WRITE_FILE', $dirname);
 		}
-		
+
 		# Protect it.
 		if (false === GWF_HTAccess::protect($dirname)) {
 			return GWF_HTML::err('ERR_WRITE_FILE', $dirname);
 		}
-		
+
 		return '';
 	}
-	
+
 	/**
 	 * Make Admin and Staff moderators. return error message or empty string.
 	 * @param Module_Forum $module
@@ -186,11 +186,11 @@ final class GWF_ForumInstall
 	private static function installAdminToMod(Module_Forum $module)
 	{
 		$table = GDO::table('GWF_UserGroup');
-		
+
 		if (false === ($userids = $table->selectColumn('DISTINCT(ug_userid)', "group_name='staff' OR group_name='admin'", '', array('group')))) {
 			return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
 		}
-		
+
 		foreach ($userids as $userid)
 		{
 			$modid = GWF_Group::getByName('moderator')->getID();
@@ -198,9 +198,9 @@ final class GWF_ForumInstall
 				return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
 			}
 		}
-		
+
 		return '';
 	}
-	
+
 }
 ?>

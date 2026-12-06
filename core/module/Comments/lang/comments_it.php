@@ -55,7 +55,7 @@ $lang = array(
 		PHP_EOL.
 		'Cordiali saluti,'.PHP_EOL.
 		'Gli script di '.GWF_SITENAME,
-		
+
 	'subj_cmt' => GWF_SITENAME.': Nuovo commento',
 	'body_cmt' =>
 		'Salve %s, '.PHP_EOL.

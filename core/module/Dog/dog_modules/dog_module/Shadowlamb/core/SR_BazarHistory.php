@@ -18,7 +18,7 @@ final class SR_BazarHistory extends GDO
 			'sr4bh_iamt' => array(GDO::UINT, GDO::NOT_NULL),
 		);
 	}
-	
+
 	public static function insertPurchase($buyer, $seller, $iname, $price, $amt=1)
 	{
 		return self::table(__CLASS__)->insertAssoc(array(
@@ -31,6 +31,6 @@ final class SR_BazarHistory extends GDO
 			'sr4bh_iamt' => $amt
 		));
 	}
-	
+
 }
 ?>

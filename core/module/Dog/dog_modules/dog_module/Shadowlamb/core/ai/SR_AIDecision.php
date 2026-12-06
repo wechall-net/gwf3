@@ -7,28 +7,28 @@ final class SR_AIDecision
 {
 	private $command;
 	private $preference;
-	
+
 	public function __construct($command, $preference=1.0)
 	{
 		$this->command = $command;
 		$this->setPreference($preference);
 	}
-	
+
 	public function getCommand()
 	{
 		return $this->command;
 	}
-	
+
 	public function getPreference()
 	{
 		return $this->preference;
 	}
-	
+
 	public function setPreference($preference)
 	{
 		$this->preference = Common::clamp($preference, 0);
 	}
-	
+
 	################
 	### Sort ASC ###
 	################
@@ -42,7 +42,7 @@ final class SR_AIDecision
 		usort($decisions, array(__CLASS__, 'sort'));
 		return $decisions;
 	}
-	
+
 	/**
 	 * Remove all items from array that are not a decision.
 	 * @param array $args
@@ -61,8 +61,8 @@ final class SR_AIDecision
 		}
 		return $args;
 	}
-	
-	
+
+
 	public static function sort($a, $b)
 	{
 		return $a->getPreference() - $b->getPreference();

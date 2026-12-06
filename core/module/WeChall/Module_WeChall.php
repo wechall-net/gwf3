@@ -22,7 +22,7 @@ final class Module_WeChall extends GWF_Module
 	const BOARD_SOLUTIONS_DESCR = 'Discuss solution to our challenges here';
 	const BOARD_SITES = 'Sites';
 	const BOARD_SITES_DESCR = 'Discuss the Challenge Sites here';
-	
+
 	################
 	### Instance ###
 	################
@@ -31,7 +31,7 @@ final class Module_WeChall extends GWF_Module
 	 * @return Module_WeChall
 	 */
 	public static function instance() { return self::$instance; }
-	
+
 	##############
 	### Config ###
 	##############
@@ -50,7 +50,7 @@ final class Module_WeChall extends GWF_Module
 	public function cfgWarboxHost() { return Common::getHostname($this->cfgWarboxURL()); }
 	public function cfgWarboxProtocol() { return Common::substrUntil($this->cfgWarboxURL(), '://', 'http'); }
 	public function cfgLogoURL() { return $this->getModuleVarString('wc_logo_url', '/'); }
-	
+
 //	public function cfgSiteBoardID() { return intval($this->getModuleVar('wc_site_board', 0)); }
 //	public function cfgSolutionBoardID() { return intval($this->getModuleVar('wc_sol_board', 0)); }
 //	public function cfgChallengeBoardID() { return intval($this->getModuleVar('wc_chall_board', 0)); }
@@ -78,11 +78,11 @@ final class Module_WeChall extends GWF_Module
 		require_once 'WC_Merge.php';
 		return WC_Merge::onMerge($db_from, $db_to, $db_offsets, $prefix, $prevar);
 	}
-	
+
 	public function onStartup()
 	{
 		self::$instance = $this;
-		
+
 		// Register login hook
 		GWF_Hook::add(GWF_HOOK::LOGIN_PRE, array(__CLASS__, 'hookLoginPre'));
 		GWF_Hook::add(GWF_HOOK::LOGIN_AFTER, array(__CLASS__, 'hookLoginAfter'));
@@ -91,21 +91,21 @@ final class Module_WeChall extends GWF_Module
 		GWF_Hook::add(GWF_HOOK::CHANGE_PASSWD, array(__CLASS__, 'hookChangePass'));
 		GWF_Hook::add(GWF_HOOK::DELETE_USER, array(__CLASS__, 'hookDeleteUser'));
 		GWF_Hook::add(GWF_HOOK::CHANGE_UNAME, array(__CLASS__, 'hookRenameUser'));
-		
+
 		$this->onLoadLanguage();
-		
+
 		if (Common::getGet('mo')!=='WeChall') {
 			$this->onInclude();
 		}
-		
+
 		GWF_Website::addJavascriptOnload('wcjsInit();');
-		
+
 		GWF_Website::setPageTitlePre('[' . GWF_SITENAME . '] ');
 		GWF_Website::setMetaTags(WC_HTML::lang('mt_wechall'));
 		GWF_Website::setMetaDescr(WC_HTML::lang('md_wechall'));
 		GWF_Website::addJavascript(GWF_WEB_ROOT_NO_LANG . 'js/module/WeChall/wc.js?v=5.1');
 	}
-	
+
 	public static function includeVotes()
 	{
 		GWF_Module::loadModuleDB('Votes', true);
@@ -117,7 +117,7 @@ final class Module_WeChall extends GWF_Module
 			GWF_ForumBoard::init(true);
 		}
 	}
-	
+
  	#############
 	### Hooks ###
 	#############
@@ -132,7 +132,7 @@ final class Module_WeChall extends GWF_Module
 		require_once 'WC_PasswordMap.php';
 		return WC_PasswordMap::convert($user, $args[0]);
 	}
-	
+
 	/**
 	 * We successfully logged in and add your last location as link.
 	 * @param $user
@@ -146,7 +146,7 @@ final class Module_WeChall extends GWF_Module
 		GWF_Website::addDefaultOutput(GWF_Box::box($this->lang('pi_login_link', array($url, $url))));
 		return '';
 	}
-	
+
 	/**
 	 * On Register we link you to wechall.
 	 * @param GWF_User $user
@@ -175,19 +175,19 @@ final class Module_WeChall extends GWF_Module
 		if (false === ($regat->insert())) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		if (false === $site->increase('site_linkcount', 1)) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		require_once 'WC_FirstLink.php';
 		if (false === WC_FirstLink::insertFirstLink($user, $site, $user->getVar('user_name'), 0)) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return true;
 	}
-	
+
 	public function hookVoteScore(GWF_User $user, array $args)
 	{
 		$vsid = (int)$args[0];
@@ -205,14 +205,14 @@ final class Module_WeChall extends GWF_Module
 			return true;
 		}
 	}
-	
+
 	public function hookChangePass(GWF_User $user, array $args)
 	{
 		require_once 'WC_PasswordMap.php';
 		$uid = $user->getID();
 		return GDO::table('WC_PasswordMap')->deleteWhere("pmap_uid=$uid");
 	}
-	
+
 	public function hookRenameUser(GWF_User $user, array $args)
 	{
 		require_once 'WC_RegAt.php';
@@ -222,11 +222,11 @@ final class Module_WeChall extends GWF_Module
 		$sid = WC_Site::getWeChall()->getID();
 		return GDO::table('WC_RegAt')->update("regat_onsitename='$newname'", "regat_uid={$uid} AND regat_sid={$sid}");
 	}
-	
+
 	public function hookDeleteUser(GWF_User $user, array $args)
 	{
 		# TODO: delete a lot of stuff.
-		
+
 		# Let's start with unlinking all sites.
 		$this->includeClass('WC_RegAt');
 		$userid = $user->getID();
@@ -234,10 +234,10 @@ final class Module_WeChall extends GWF_Module
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		return true;
 	}
-	
+
 	#######################
 	### Chall Tag Cache ###
 	#######################
@@ -285,7 +285,7 @@ final class Module_WeChall extends GWF_Module
 
 //		return $this->saveModuleVar('wc_ctags', substr($save, 1));
 	}
-	
+
 	#######################
 	### Site Quickjumps ###
 	#######################
@@ -318,7 +318,7 @@ final class Module_WeChall extends GWF_Module
 	{
 		return $this->templateSiteQuickjump('history');
 	}
-	
+
 	##################
 	### Guestbooks ###
 	##################
@@ -326,7 +326,7 @@ final class Module_WeChall extends GWF_Module
 	{
 		return GWF_WEB_ROOT.'index.php?mo=WeChall&me=CreateGB';
 	}
-	
+
 	############
 	### News ###
 	############
@@ -338,13 +338,13 @@ final class Module_WeChall extends GWF_Module
 //			echo '<div>Not logged in!</div>';
 			return '';
 		}
-		
+
 		# Don't want birthdays?
 		if (!$user->isOptionEnabled(GWF_User::SHOW_OTHER_BIRTHDAYS)) {
 //			echo '<div>DO NOT WANT BD!</div>';
 			return '';
 		}
-		
+
 		# Marked Read?
 		$userdata = $user->getUserData();
 		$bdm = isset($userdata['birthdaymark']) ? $userdata['birthdaymark'] : '00';
@@ -353,10 +353,10 @@ final class Module_WeChall extends GWF_Module
 //			echo '<div>THIS WEEK IS MARKED READ!</div>';
 			return '';
 		}
-		
+
 		return $this->showBirthdays($user);
 	}
-	
+
 	private function showBirthdays(GWF_User $user)
 	{
 		# Prepare dates (starts at monday)
@@ -372,7 +372,7 @@ final class Module_WeChall extends GWF_Module
 		}
 		$monday = $dates[0];
 		$sunday = $dates[6];
-		
+
 
 		$deleted = GWF_User::DELETED;
 		$showbd = GWF_User::SHOW_BIRTHDAY;
@@ -383,12 +383,12 @@ final class Module_WeChall extends GWF_Module
 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			return '';
 		}
-		
+
 		# No Birthdays
 		if (0 === $db->numRows($result)) {
 			return '';
 		}
-		
+
 		# Group
 		while (false !== ($row = $db->fetchRow($result)))
 		{
@@ -398,17 +398,17 @@ final class Module_WeChall extends GWF_Module
 			$userdate[$date][] = $name;
 		}
 		$db->free($result); # DB done
-		
+
 		return $this->displayBirthdays($userdate);
 	}
-	
+
 	private function displayBirthdays(array $userdate)
 	{
 		# more vars
 		$today = date('md');
 		$tomorrow = date('md', time() + GWF_Time::ONE_DAY);
 		$yesterday = date('md', time() - GWF_Time::ONE_DAY);
-		
+
 		# Output
 		$href = '/index.php?mo=WeChall&me=BirthdayRead';
 		$title = $this->lang('bdnews_title');
@@ -449,14 +449,14 @@ final class Module_WeChall extends GWF_Module
 			$text .= substr($app, 2).PHP_EOL;
 //			$text .= $day.': '.implode(', ', $data).PHP_EOL;
 		}
-		
+
 		$wechalluser = Module_WeChall::instance()->cfgWeChallUser();
 		$english = GWF_Language::getEnglish();
 		$news = GWF_News::newNews(GWF_Time::getDate(GWF_Date::LEN_SECOND), 0 , $wechalluser->getID(), $english->getID(), $title, $text, true);
-		
+
 		return Module_News::displayItem($news);
 	}
-	
+
 	public function showChallengeNews()
 	{
 		# Logged in?
@@ -471,12 +471,12 @@ final class Module_WeChall extends GWF_Module
 		if (false === ($result = $db->queryRead($query))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		
+
 		if ($db->numRows($result) === 0) {
 			$db->free($result);
 			return '';
 		}
-		
+
 		$href = '/index.php?mo=WeChall&me=ChallNewsRead';
 		$title = $this->lang('cnews_title');
 		$text = $this->lang('cnews_body', array($href)).PHP_EOL.PHP_EOL;
@@ -489,25 +489,25 @@ final class Module_WeChall extends GWF_Module
 		}
 
 		$db->free($result);
-		
+
 		if (false === ($thm = Module_WeChall::instance()->cfgWeChallUser())) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 		$english = GWF_Language::getEnglish();
-		
+
 		$news = GWF_News::newNews(GWF_Time::getDate(GWF_Date::LEN_SECOND), 0 , $thm->getID(), $english->getID(), $title, $text, true);
-		
+
 		return Module_News::displayItem($news);
 	}
-	
+
 	public function showSiteMasterNews()
 	{
 		$masters = WC_SiteMaster::getMasters($this->cfgSiteMasterTime());
-		
+
 		if (count($masters) === 0) {
 			return '';
 		}
-		
+
 		$title = $this->lang('mnews_title');
 		$text = $this->lang('mnews_body', array(GWF_WEB_ROOT.'site_masters')).PHP_EOL.PHP_EOL;
 		foreach ($masters as $row)
@@ -517,23 +517,23 @@ final class Module_WeChall extends GWF_Module
 			$uname = $row->getUser()->displayUsername();
 			$text .= $this->lang('mnews_item', array($uname, $uname, $site->getURL(), $site->getVar('site_name'), $row->displayTrackTime(), $row->displayStartPerc())).PHP_EOL;
 		}
-		
+
 		if (false === ($wcu = $this->cfgWeChallUser())) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 		$english = GWF_Language::getEnglish();
-		
+
 		$news = GWF_News::newNews(GWF_Time::getDate(GWF_Date::LEN_SECOND), 0 , $wcu->getID(), $english->getID(), $title, $text, true);
-		
+
 		return Module_News::displayItem($news);
 	}
-	
+
 //	public function countMasterNews()
 //	{
 //		return WC_SiteMaster::countMasters($this->cfgSiteMasterTime()) > 0 ? 1 : 0;
 //	}
-	
-	
+
+
 	public function getNewsCount()
 	{
 		$count = 0;
@@ -544,10 +544,10 @@ final class Module_WeChall extends GWF_Module
 		if ($mastercount > 0) {
 //			$count++;
 		}
-		
+
 		# Account Links()
 		$count += $this->getNewsCountLinking();
-		
+
 		# Logged in?
 		if (false === ($user = GWF_Session::getUser())) {
 			return 0;
@@ -556,7 +556,7 @@ final class Module_WeChall extends GWF_Module
 		$userid = $user->getID();
 		$sites = GWF_TABLE_PREFIX.'wc_site';
 		$regat = GWF_TABLE_PREFIX.'wc_regat';
-		
+
 		# Count Chall News
 		$query = "SELECT 1 FROM $regat JOIN $sites ON site_id=regat_sid WHERE regat_challcount != site_challcount AND regat_uid=$userid";
 		if (false === ($result = $db->queryFirst($query, false))) {
@@ -564,7 +564,7 @@ final class Module_WeChall extends GWF_Module
 		} else {
 			$count += 1;
 		}
-		
+
 		# Count BDay News
 		if ($user->isOptionEnabled(GWF_User::SHOW_OTHER_BIRTHDAYS))
 		{
@@ -574,26 +574,26 @@ final class Module_WeChall extends GWF_Module
 			{
 				$count += $this->getNewsCountBDay();
 			}
-			
+
 		}
-		
+
 		# Regular News
 		$count += $this->getRegularNewsCount();
-		
+
 		return $count;
 	}
-	
+
 	private function getRegularNewsCount()
 	{
 		return 0;
 	}
-	
+
 	private function getNewsCountBDay()
 	{
 		$db = gdo_db();
 		$users = GWF_TABLE_PREFIX.'user';
 		$showbd = GWF_User::SHOW_BIRTHDAY;
-		
+
 		$time = $timet = GWF_Time::getTimeWeekStart();
 		$dates = array();
 		for ($i = 0; $i < 7; $i++)
@@ -603,20 +603,20 @@ final class Module_WeChall extends GWF_Module
 		}
 		$monday = $dates[0];
 		$sunday = $dates[6];
-		
+
 		$query = "SELECT 1 FROM $users WHERE user_options&$showbd AND SUBSTR(user_birthdate, 5) BETWEEN $monday AND $sunday";
 		if (false === ($result = $db->queryFirst($query, false))) {
 			return 0;
 		}
 		return 1;
 	}
-	
+
 	private function getNewsLinkingCondition()
 	{
 		$today = GWF_Time::getDate(GWF_Date::LEN_DAY);
 		return "fili_date='$today' AND fili_percent>0";
 	}
-	
+
 	private function getNewsCountLinking()
 	{
 		return 0;
@@ -628,7 +628,7 @@ final class Module_WeChall extends GWF_Module
 //		}
 //		return (int)$result[0];
 	}
-	
+
 	private function getFirstLinkNews()
 	{
 		$db = gdo_db();
@@ -637,7 +637,7 @@ final class Module_WeChall extends GWF_Module
 		$query = "SELECT * FROM $first_link WHERE $condition";
 		return $db->queryAll($query);
 	}
-	
+
 	public function showAccountLinkNews()
 	{
 //		$db = gdo_db();
@@ -656,12 +656,12 @@ final class Module_WeChall extends GWF_Module
 //		if (false === ($result = $db->queryAll($query))) {
 //			return '';
 //		}
-		
+
 		$result = $this->getFirstLinkNews();
 		if (count($result) === 0) {
 			return '';
 		}
-		
+
 		$msg = '';
 		foreach ($result as $row)
 		{
@@ -674,18 +674,18 @@ final class Module_WeChall extends GWF_Module
 			$msg .= $this->lang('newsrow_link', array($profile_link, $site_link, $perc)).PHP_EOL;
 //			$msg .= sprintf('%s', $this->lang('newsrow_link', sprintf('<a href="%sprofile/%s">%s</a>', GWF_WEB_ROOT, urlencode($un), GWF_HTML::display($row['fili_username'])), , )).PHP_EOL;
 		}
-		
+
 		$title = $this->lang('newsrow_linkt');
-		
+
 		$wechalluser = $this->cfgWeChallUser();
 		$english = GWF_Language::getEnglish();
-		
+
 		$news = GWF_News::newNews(GWF_Time::getDate(GWF_Date::LEN_SECOND), 0 , $wechalluser->getID(), $english->getID(), $title, $msg, true);
-		
+
 		return Module_News::displayItem($news);
-		
+
 	}
-	
+
 	#############
 	### HREFs ###
 	#############
@@ -693,7 +693,7 @@ final class Module_WeChall extends GWF_Module
 	{
 		return $this->getMethodURL('SiteDDOS', "&siteid=$siteid");
 	}
-	
+
 	#########################
 	### For Zipping Stuff ###
 	#########################
@@ -701,12 +701,12 @@ final class Module_WeChall extends GWF_Module
 	{
 		return array('form');
 	}
-	
+
 	public function getExtraFiles()
 	{
 		return array('chall_check_solution.php', 'html_head.php', 'html_foot.php', 'remoteupdate.php');
 	}
-	
+
 	###########################
 	### User Icons in Forum ###
 	###########################
@@ -735,26 +735,26 @@ final class Module_WeChall extends GWF_Module
 			$back .= $site->displayLogoUN($user->getVar('user_name'), $solved, 6, 28, true).PHP_EOL;
 			$items_on_line++;
 		}
-		
+
 		$db->free($result);
-		
+
 		return $back;
 	}
-	
+
 	public function isExcludedFromAPI(GWF_User $user, $override_pass=false)
 	{
 		$data = $user->getUserData();
 		if (!isset($data['WC_NO_XSS'])) {
 			return false;
 		}
-		
+
 		if ( (isset($data['WC_NO_XSS_PASS'])) && ($override_pass === $data['WC_NO_XSS_PASS']) ) {
 			return false;
 		}
-		
+
 		return sprintf('The user %s does not want to be included in API calls.', $user->displayUsername());
 	}
-	
+
 	public function isAPIKeyCorrect(GWF_User $user, $api_key)
 	{
 		$data = $user->getUserData();
@@ -763,7 +763,7 @@ final class Module_WeChall extends GWF_Module
 		}
 		return $data['WC_NO_XSS_PASS'] === $api_key;
 	}
-	
+
 	public function flushWarboxConfig()
 	{
 		$url = sprintf('http://%s/cgi-bin/warscore.pullconfig.cgi', $this->cfgWarboxURL());

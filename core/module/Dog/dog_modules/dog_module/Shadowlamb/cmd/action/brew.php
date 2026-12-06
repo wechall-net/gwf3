@@ -2,7 +2,7 @@
 final class Shadowcmd_brew extends Shadowcmd
 {
 	public static function isCombatCommand() { return true; }
-	
+
 	public static function execute(SR_Player $player, array $args)
 	{
 		if (0 > ($alchemy = $player->get('alchemy')))
@@ -11,7 +11,7 @@ final class Shadowcmd_brew extends Shadowcmd
 			return false;
 // 			return $player->message('You need to learn alchemy first.');
 		}
-		
+
 		$wantlevel = true;
 		switch (count($args))
 		{
@@ -21,7 +21,7 @@ final class Shadowcmd_brew extends Shadowcmd
 			default:
 				return $player->message(Shadowhelp::getHelp($player, 'brew'));
 		}
-		
+
 		$party = $player->getParty();
 		if ($party->isFighting())
 		{
@@ -46,12 +46,12 @@ final class Shadowcmd_brew extends Shadowcmd
 		$spell->setMode(SR_Spell::MODE_BREW);
 		$spell->setCaster($player);
 		$level = $player->getSpellLevel($spellname);
-		
+
 		if ($wantlevel === true)
 		{
 			$wantlevel = $level;
 		}
-		
+
 		if ($wantlevel > $level)
 		{
 			$player->msg('1049', array($spellname));
@@ -59,7 +59,7 @@ final class Shadowcmd_brew extends Shadowcmd
 // 			return $player->message(sprintf('You don\'t have the %s spell on that high level.', $spellname));
 		}
 		$level = $wantlevel;
-		
+
 		if (false === ($bottle = $player->getInvItem('WaterBottle')))
 		{
 			$player->msg('1050', array('WaterBottle'));
@@ -79,7 +79,7 @@ final class Shadowcmd_brew extends Shadowcmd
 			$player->msg('1050', array("{$need_mandrake}xMandrake"));
 			return false;
 		}
-		
+
 		# Consume utilities
 		if (false === $bottle->useAmount($player, 1))
 		{
@@ -89,7 +89,7 @@ final class Shadowcmd_brew extends Shadowcmd
 		{
 			return $bot->reply('Database error.');
 		}
-		
+
 		# Brew it
 		if (false === $spell->onCast($player, array(), $level))
 		{
@@ -97,7 +97,7 @@ final class Shadowcmd_brew extends Shadowcmd
 // 			return $bot->reply('Brewing the potion failed and the bottle is lost.');
 			return false;
 		}
-		
+
 		if (false === ($potion = Item_AlchemicPotion::alchemicFactory($player, $spellname, $level)))
 		{
 			$player->message('Database error 5!');

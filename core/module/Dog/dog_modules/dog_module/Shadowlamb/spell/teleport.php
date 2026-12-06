@@ -2,10 +2,10 @@
 class Spell_teleport extends SR_Spell
 {
 	public function getSpellLevel() { return 2; }
-	
+
 	const MANA_MIN = 10;
 	const MANA_PER_M = 5;
-	
+
 	public function isOffensive() { return false; }
 	public function getHelp() { return 'Teleport your party outside a known place in the same city.'; }
 	public function getCastTime($level) { return 60; }
@@ -16,27 +16,27 @@ class Spell_teleport extends SR_Spell
 		return self::MANA_MIN + self::MANA_PER_M * $p->getMemberCount();
 	}
 	public function cast(SR_Player $player, SR_Player $target, $level, $hits, SR_Player $potion_player) {}
-	
+
 	public function onCast(SR_Player $player, array $args, $wanted_level=true)
 	{
 		echo "Casting teleport with ... ".implode(',', $args)." L$wanted_level\ņ";
-		
+
 		if (true === $this->isBrewMode())
 		{
 			return $this->onBrew($player, 30, 2, 5);
 		}
-		
+
 		echo "Casting teleport with ... ".implode(',', $args)." L$wanted_level\ņ";
-		
+
 		$p = $player->getParty();
-		
+
 		if (false === $p->isIdle())
 		{
 			$player->msg('1033');
 // 			$player->message('This spell only works when your party is idle.');
 			return false;
 		}
-		
+
 		if (count($args) === 0)
 		{
 			$player->msg('1072');
@@ -45,7 +45,7 @@ class Spell_teleport extends SR_Spell
 		}
 
 		$bot = Shadowrap::instance($player);
-		
+
 		if (false === ($tlc = Shadowcmd_goto::getTLCByArg($player, $args[0])))
 		{
 			$player->msg('1069');
@@ -54,7 +54,7 @@ class Spell_teleport extends SR_Spell
 		}
 
 		$cityclass = $p->getCityClass();
-		
+
 		if (false === ($target = $cityclass->getLocation($tlc)))
 		{
 			$player->msg('1070', array($p->getCity()));
@@ -68,7 +68,7 @@ class Spell_teleport extends SR_Spell
 // 			$bot->reply(sprintf('You don`t know where the %s is.', $tlc));
 			return false;
 		}
-		
+
 		if ($p->getLocation() === $tlc)
 		{
 			$player->msg('1071', array($tlc));
@@ -86,7 +86,7 @@ class Spell_teleport extends SR_Spell
 				return false;
 			}
 		}
-		
+
 		# Minlevels (thx sabretooth)
 		if (false === $this->checkCityTargetLimits($player, $target))
 		{
@@ -94,7 +94,7 @@ class Spell_teleport extends SR_Spell
 		}
 
 		$level = $this->getLevel($this->getCaster());
-		
+
 		$mc = $p->getMemberCount();
 		$need_level = $mc / 2;
 		if ($level < $need_level)
@@ -104,7 +104,7 @@ class Spell_teleport extends SR_Spell
 // 			$bot->reply(sprintf('You need at least teleport level %s to teleport %s party members.', $need_level, $mc));
 // 			return false;
 		}
-		
+
 		$need = $this->getManaCost($player, $need_level);
 		$have = $player->getMP();
 		if ($need > $have)
@@ -124,24 +124,24 @@ class Spell_teleport extends SR_Spell
 		$p->pushAction('outside', $tlc);
 		return true;
 	}
-	
+
 	public function checkCityTargetLimits(SR_Player $player, SR_Location $target)
 	{
 		$p = $player->getParty();
-		
+
 		if (false === ($city = $target->getCityClass()))
 		{
 			return false;
 		}
-		
+
 		$minlvl = $city->getMinLevel();
-		
+
 		if ($minlvl < 0)
 		{
 			$player->message('You cannot teleport there, because the cities minlevel is invalid(BUG)!');
 			return false;
 		}
-		
+
 		$errors = '';
 		foreach ($p->getMembers() as $member)
 		{
@@ -160,10 +160,10 @@ class Spell_teleport extends SR_Spell
 // 			return sprintf('You cannot teleport to %s because %s do(es) not have the min level of %s.', $city->getName(), $errors, $minlvl);
 			return false;
 		}
-		
+
 		return true;
 	}
-	
+
 	public function onBrew(SR_Player $player, $mp, $diff, $hits)
 	{
 		if ($player->getMP() < $mp)
@@ -179,7 +179,7 @@ class Spell_teleport extends SR_Spell
 		$wi = $player->get('wisdom');
 		$dices = $es*3 + $al*2 + $wi;
 		$hit = Shadowfunc::dicePool($dices, $diff, $diff);
-		
+
 		return $hit >= $hits;
 	}
 }

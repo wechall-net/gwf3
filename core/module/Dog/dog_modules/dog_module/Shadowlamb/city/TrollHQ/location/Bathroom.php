@@ -2,12 +2,12 @@
 final class TrollHQ_Bathroom extends SR_SearchRoom
 {
 	public function getAreaSize() { return 14; }
-	
+
 	public function getSearchLevel() { return 4; }
 
 	public function getFoundText(SR_Player $player) { return $this->lang($player, 'found'); }
 // 	public function getFoundText(SR_Player $player) { return "You locate a bathroom."; }
-	
+
 	public function getEnterText(SR_Player $player)
 	{
 		$val = SR_PlayerVar::getVal($player, 'THQFEORK', 0);

@@ -55,7 +55,7 @@ $lang = array(
 'opt_noautolook' => 'Auto-Look',
 'enabled' => 'Ieslēgts',
 'disabled' => 'Izslēgts',
- 
+
 # Core Locations
 'sr_arena' => 'Arena',
 'sr_bank' => 'Bank',
@@ -164,7 +164,7 @@ $lang = array(
 'pa_goto' => "{$b}iet{$b} uz %s. %s palicis.", # location, duration
 'pa_hunt' => "{$b}medības{$b} %s. %s palicis.", # location, duration
 'pa_hijack' => "{$b}nolaupīšana{$b} %s pie %s. %s palicis.", # playername, location, duration
- 
+
 # Quest states
 'qu_open' => 'Atvērts',
 'qu_deny' => 'Noliegt',
@@ -173,12 +173,12 @@ $lang = array(
 'qu_abort' => 'Atcelts',
 'qu_All' => 'Visi',
 'qu_Browse' => 'Pārlūkot',
- 
+
 # Sums
 'sum_age' => 'gadi',
 'sum_bmi' => 'ķermeņa masa',
 'sum_height' => 'garums',
- 
+
 # Stubs
 'stub_found' => 'Tu atradi %s. Šeit vēl nav nekāds apraksts.', # location
 'stub_enter' => 'Tu ienāc %s. Šeit vēl nav teksta.', # location
@@ -199,7 +199,7 @@ $lang = array(
 'stub_enter_store' => 'Tu ieej %s Veikalā. Šeit nav neviena darbinieka vai cilvēka.',
 'stub_found_subway' => 'Tu atrodi %s metro. Tu vari doties uz citām pilsētām no šejienes.',
 'stub_enter_subway' => 'Tu ienāc metro un pastaigājies pa sliedēm.',
- 
+
 # Clan history
 'ch_0' => '%s klans uztaisīts %s.', # player, clanname
 'ch_1' => '%s pieteikums pievienoties tavam klanam kā biedrs #%s.', # player, membernum
@@ -213,17 +213,17 @@ $lang = array(
 'ch_9' => '%s Ir nopirkuši vairāk biedru vietas un tagad klanā var būt %s.', # player, memberslots
 'ch_10' => '%s Ir nopirkuši lielāku nuyen jaudu un clans tagad var turēt %s.', # player, maxnuyen
 'ch_11' => '%s Ir nopirkuši lielāku glabātuvi un tagad var turēt %s.', # player, maxstorage
- 
+
 # Bounty
 'meet_bounty' => " Šeit ir{$b}pabalsts{$b} on %s.", # sumlist
 'no_bounty' => 'Šim spēlētājam nav pabalsts.',
 'total_bounty' => "Šeit kopā ir{$b}pabalsti %s{$b} priekš %s: %s.", # total, player, details
 'no_bounties' => 'Šeit nav nekādu pabalstu.',
 'bounty_page' => 'Pabalstu lapa %s/%s: %s.',
- 
+
 # Bad karma
 'info_bk' => ', %s ir %s slikta_karma', # player, badkarma
- 
+
 # Ingame help
 'hlp_in_outside' => 'Kad tu atrodi jaunas ēkas tu neesi iekša. Uzraksti #ietuz vai #ieiet lai ieietu iekšā. Tu vari rakstīt #(izp)ētīt lai atrastu jaunas vietas.',
 'hlp_clan_enter' => "Pievienojies/pamet klanus rakstot #atteikties, #pieprasīt and #apsiprināt. Uztaisi klanu rakstot #uztaisīt. Pērc lielākus izmērus vai moto rakstot #pārvaldīt. Regulē iestatījumus rakstot #iestatījumi. Saņem piekļuvi klana bankai rakstot #stumt, #pop un #skatīties, klana naudaiar #pushy un #popy.",
@@ -250,7 +250,7 @@ $lang = array(
 'start_2' => "Kas notika... Tu neatceries neko.... Akk, tu pat esi aizmirsis savu vārdu.",
 'start_3' => "Tu pārbaudi savas lietas {$b}#lietas{$b} un atrodi pildspalvu no 'Renraku Inc.'. Tu pamet savu istabu un ej pie skaitītāja. Lieto {$b}#runāt{$b} lai runātu ar viesnīcas administratoru.",
 'start_4' => "Lieto {$b}#c{$b} lai redzētu pavēles kuras tu vari lietot. Pārbaudi {$b}#palīdzēt{$b} lai pārlūkotu Shadowlamb palīdzības failus. Lieto #palīdzēt <cmd> lai redzētu visas iespējamās komandas.",
- 
+
 # Knowledge
 'ks_words' => 'Vārds',
 'ks_spells' => 'Burvestība',
@@ -258,16 +258,16 @@ $lang = array(
 'kp_words' => 'vārds',
 'kp_spells' => 'Burvestības',
 'kp_places' => 'Vietas',
- 
+
 # Party loot
 'pl_unknown' => 'Nezināms',
 'pl_cycle' => 'Braukt',
 'pl_random' => 'Nejauši',
 'pl_killer' => 'Slepkava',
- 
+
 # Clan toggles
 'ct_moderation' => 'Moderācija',
- 
+
 ##########################
 #0000-4999= Errors #
 ##########################

@@ -20,12 +20,12 @@ final class SR_Stats extends GDO
 			'sr4st_buy' => array(GDO::UINT, 0),
 		);
 	}
-	
+
 	public static function deletePlayer(SR_Player $player)
 	{
 		return self::table(__CLASS__)->deleteWhere('sr4st_pid='.$player->getID());
 	}
-	
-	
+
+
 }
 ?>

@@ -1,7 +1,7 @@
 <?php
 
 $lang = array(
-	
+
 	# Messages
 	'msg_news_added' => 'The news item has been added successfully.',
 	'msg_translated' => 'You translated the news item \'%s\' to %s. Well done.',
@@ -80,7 +80,7 @@ $lang = array(
 	'type_none' => 'Choose Format',
 	'type_text' => 'Plain Text',
 	'type_html' => 'Simple HTML',
-		
+
 	# Sign
 	'sign_title' => 'Subscribe to the newsletter',
 	'sign_info_login' => 'You are not logged in, so we can not detect if you subscribed to the newsletter yet.',
@@ -90,7 +90,7 @@ $lang = array(
 	'ft_sign' => 'Subscribe to the Newsletter',
 	'btn_sign' => 'Subscribe Newsletter',
 	'btn_unsign' => 'UnSubscribe Newsletter',
-		
+
 	# Edit
 	'ft_edit' => 'Edit News Item (in %s)',
 	'btn_edit' => 'Edit',
@@ -103,7 +103,7 @@ $lang = array(
 	'ft_add' => 'Add News Item',
 	'btn_add' => 'Add News',
 	'btn_preview' => 'Preview (First!)',
-		
+
 	# Admin Config
 	'cfg_newsletter_guests' => 'Allow newsletter signup for guests',
 	'cfg_news_per_adminpage' => 'News per admin page',
@@ -112,10 +112,10 @@ $lang = array(
 	'cfg_newsletter_mail' => 'Newsletter mail sender',
 	'cfg_newsletter_sleep' => 'Sleep N millis after each mail',
 	'cfg_news_per_feed' => 'News per feed page',
-	
+
 	# RSS2 Feed
 	'rss_title' => GWF_SITENAME.' News Feed',
-		
+
 	# V2.03 (News + Forum)
 	'cfg_news_in_forum' => 'Post news in forum',
 	'board_lang_descr' => 'News in %s',
@@ -123,11 +123,11 @@ $lang = array(
 	'th_hidden' => 'Hidden',
 	'th_visible' => 'Visible',
 	'btn_forum' => 'Discuss in forum',
-		
+
 	# V3.00 (fixes)
 	'rss_img_title' => GWF_SITENAME.' Logo',
 	'cfg_news_comments' => 'Enable comments',
-		
+
 	# monnino fixes
 	'btn_news' => 'News',
 	'btn_build_forum' => 'Create News Boards',

@@ -10,7 +10,7 @@ $lang = array(
 	'orks' => 'We have not much trouble with orks here. The bikers protect us.',
 	'beer' => 'One beer. Ok!',
 	'hello' => "Hello chummer. Better don`t annoy the bikers. They are pissed because of the {$b}punks{$b}",
-	
+
 	'def1' => 'anything new?',
 	'def2' => 'the usual stuff?',
 	'def3' => 'how can I serve you?',

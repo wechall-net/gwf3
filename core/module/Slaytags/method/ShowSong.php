@@ -7,10 +7,10 @@ final class Slaytags_ShowSong extends GWF_Method
 		{
 			return $this->module->error('err_song');
 		}
-		
+
 		return $this->templateSong();
 	}
-	
+
 	private function templateSong()
 	{
 		$tVars = array(

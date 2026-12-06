@@ -8,7 +8,7 @@
 final class DOGMOD_Link extends Dog_Module
 {
 	const MAX_COUNT = 25;
-	
+
 	public function getOptions()
 	{
 		return array(
@@ -22,7 +22,7 @@ final class DOGMOD_Link extends Dog_Module
 			'images_glob' => 'g,x,i,2',
 		);
 	}
-	
+
 	/**
 	 * Return only 0=off, 1=on, 2=dontcare
 	 */
@@ -31,7 +31,7 @@ final class DOGMOD_Link extends Dog_Module
 		$value = (int)$this->getConfig($varname, $scope);
 		return ($value === 0) || ($value === 1) ? $value : 2;
 	}
-	
+
 	public function collectorEnabled($collector='collect')
 	{
 		if (Dog::getUser()===false) return false;
@@ -39,7 +39,7 @@ final class DOGMOD_Link extends Dog_Module
 		$chan = $this->getCollectConf($collector.'_chan', 'c');
 		$serv = $this->getCollectConf($collector.'_serv', 's');
 		$glob = $this->getCollectConf($collector.'_glob', 'g');
-		
+
 		if (false !== Dog::getChannel())
 		{
 			return $this->collectorEnabledArray(array($user, $chan, $serv, $glob));
@@ -49,7 +49,7 @@ final class DOGMOD_Link extends Dog_Module
 			return $this->collectorEnabledArray(array($user, $serv, $glob));
 		}
 	}
-	
+
 	public function collectorEnabledArray(array $array)
 	{
 		foreach ($array as $value)
@@ -61,7 +61,7 @@ final class DOGMOD_Link extends Dog_Module
 		}
 		return true;
 	}
-	
+
 	public function event_privmsg()
 	{
 		if (!Dog::isTriggered() && $this->collectorEnabled())
@@ -77,23 +77,23 @@ final class DOGMOD_Link extends Dog_Module
 			}
 		}
 	}
-	
+
 	private function onAdd(Dog_User $user, $url)
 	{
 		if (false !== ($link = Dog_Link::getByURL($url)))
 		{
 			return true;
 		}
-		
+
 		if (false === ($description = $this->getDescription($url)))
 		{
 			Dog_Log::error('Mod_Link::onAdd() failed. URL: '.$url);
 			return false;
 		}
-		
+
 		$type = $description[0];
 		$description = $description[1];
-		
+
 		switch ($type)
 		{
 			case 'image':
@@ -103,7 +103,7 @@ final class DOGMOD_Link extends Dog_Module
 					return;
 				}
 				break;
-				
+
 			case 'html':
 				if (false === ($link = Dog_Link::insertLink($user->getID(), $url, $description)))
 				{
@@ -115,10 +115,10 @@ final class DOGMOD_Link extends Dog_Module
 				echo "UNKNOWN TYPE: $type\n";
 				return;
 		}
-		
+
 		Dog_Log::user($user, sprintf('Inserted Link %s (ID:%d)', $url, $link->getID()));
 	}
-	
+
 	private function getDescription($url)
 	{
 		# Get page content
@@ -128,18 +128,18 @@ final class DOGMOD_Link extends Dog_Module
 		$content = GWF_HTTP::getFromURL($url, true);
 		GWF_HTTP::setTimeout();
 		GWF_HTTP::setConnectTimeout();
-		
+
 		if ($content === false)
 		{
 			Dog_Log::error('Mod_Link::getDescription(): getFromURL() failed. URL: '.$url);
 			return false;
 		}
-		
+
 		list ($head, $content) = preg_split("/[\r\n]{4}/", $content, 2);
 		$type = Common::regex('/Content-Type: *(.*)/Di', $head);
 
 		echo $type.PHP_EOL;
-		
+
 		if (Common::startsWith($type, 'image'))
 		{
 			return array('image', $content);
@@ -154,7 +154,7 @@ final class DOGMOD_Link extends Dog_Module
 		{
 			return false;
 		}
-		
+
 		$title = $this->decode($matches[1], $in_charset);
 
 		$descr = '';
@@ -164,10 +164,10 @@ final class DOGMOD_Link extends Dog_Module
 				$descr = ' - '.$this->decode($matchesB[1], $in_charset);
 			}
 		}
-		
+
 		return array('html', $title.' - '.$descr);
 	}
-	
+
 	private function decode($s, $in_charset)
 	{
 		$s = iconv($in_charset, "UTF-8//IGNORE", $s);
@@ -175,7 +175,7 @@ final class DOGMOD_Link extends Dog_Module
 		$s = htmlspecialchars_decode($s, ENT_QUOTES);
 		return strlen($s) > 1024 ? substr($s, 0, 1024) : $s;
 	}
-	
+
 	/**
 	 * @return Dog_Link
 	 */
@@ -191,7 +191,7 @@ final class DOGMOD_Link extends Dog_Module
 		}
 		return $links[0];
 	}
-	
+
 	################
 	### Triggers ###
 	################
@@ -208,27 +208,27 @@ final class DOGMOD_Link extends Dog_Module
 				return $this->displayLinkObject($link);
 			}
 		}
-		
+
 		if (is_numeric($message))
 		{
 			return $this->displayLink($message);
 		}
-		
-		
+
+
 		$ids = Dog_Link::searchLinks($message);
 
 		$count = count($ids);
-		
+
 		if ($count === 0)
 		{
 			return $this->rply('err_no_match');
 		}
-		
+
 		if ($count === 1)
 		{
 			return $this->displayLink($ids[0]);
 		}
-		
+
 		if ($count > self::MAX_COUNT)
 		{
 			$more = $count-self::MAX_COUNT;
@@ -237,11 +237,11 @@ final class DOGMOD_Link extends Dog_Module
 		else {
 			$more = 0;
 		}
-		
+
 		$key = $more === 0 ? 'matches' : 'match_more';
 		$this->rply($key, array($count, implode(', ', $ids), $more));
 	}
-	
+
 	private function displayLink($link_id)
 	{
 		if (false === ($link = Dog_Link::getByID($link_id)))
@@ -253,12 +253,12 @@ final class DOGMOD_Link extends Dog_Module
 			$this->displayLinkObject($link);
 		}
 	}
-	
+
 	private function displayLinkObject(Dog_Link $link)
 	{
 		$this->rply('show_link', array($link->getID(), $link->getURL(), $link->displayText(), $link->getRating()));
 	}
-	
+
 	public function on_links_Pb()
 	{
 		$votes = GWF_Counter::getCount('dog_linkvotes');
@@ -266,7 +266,7 @@ final class DOGMOD_Link extends Dog_Module
 		$count = $links->countRows();
 		$this->rply('stats', array($count, $votes, $links->selectVar('MAX(link_id)')));
 	}
-	
+
 	public function on_linkUP_Lc() { $this->onVote(1); }
 	public function on_linkDOWN_Lc() { $this->onVote(-1); }
 	private function onVote($by)
@@ -293,7 +293,7 @@ final class DOGMOD_Link extends Dog_Module
 			$this->rply('voted');
 		}
 	}
-	
+
 	public function on_REMOVElink_Ob()
 	{
 		if ('' === ($message = $this->msgarg()))

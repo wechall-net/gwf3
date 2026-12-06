@@ -2,12 +2,12 @@
 final class Dog_IRCRFC
 {
 	CONST NICK_LENGTH = 24;
-	
+
 	const LETTERS = 'a-z';
 	const SPECIAL = '';
 	const DIGITS = '0-9';
 	const HYPHEN = '-';
-	
+
 	/**
 	 * Valid IRC Nickname like a12345678
 	 * nickname   =  ( letter / special ) *8( letter / digit / special / "-" )

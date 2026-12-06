@@ -18,13 +18,13 @@ final class Dog_Link extends GDO
 			'link_type' => array(GDO::ENUM, 'html', array('html', 'text', 'image')),
 		);
 	}
-	
+
 	public function getID() { return $this->getVar('link_id'); }
 	public function getURL() { return $this->getVar('link_url'); }
 	public function getText() { return $this->getVar('link_text'); }
 	public function getRating() { return $this->getVar('link_rating'); }
 	public function displayText() { return Common::stripMessage($this->getText(), 320); }
-		
+
 	##############
 	### Static ###
 	##############
@@ -37,7 +37,7 @@ final class Dog_Link extends GDO
 	{
 		return self::table(__CLASS__)->getRow($link_id);
 	}
-	
+
 	public static function getRandomID()
 	{
 		if (false === ($row = self::table(__CLASS__)->selectRandom('link_id', '', '1', NULL, GDO::ARRAY_N)))
@@ -46,7 +46,7 @@ final class Dog_Link extends GDO
 		}
 		return $row[0];
 	}
-	
+
 	/**
 	 * Get a link by URL.
 	 * @param int $link_id
@@ -57,7 +57,7 @@ final class Dog_Link extends GDO
 		$link_url = GDO::escape($link_url);
 		return self::table(__CLASS__)->selectFirstObject('*', "link_url='$link_url'");
 	}
-	
+
 	/**
 	 * Insert a new link.
 	 * @param int $uid
@@ -78,7 +78,7 @@ final class Dog_Link extends GDO
 		));
 		return false === $link->insert() ? false : $link;
 	}
-	
+
 	/**
 	 * Insert a new image.
 	 * @param int $uid
@@ -102,7 +102,7 @@ final class Dog_Link extends GDO
 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			return false;
 		}
-		
+
 		$path = GWF_WWW_PATH.'dbimg/dogimg/'.$link->getID();
 		if (false === GWF_File::writeFile($path, $content))
 		{
@@ -110,10 +110,10 @@ final class Dog_Link extends GDO
 			$link->delete();
 			return false;
 		}
-		
+
 		return $link;
 	}
-	
+
 	/**
 	 * Search the links database and return an array of IDs.
 	 * @param $term

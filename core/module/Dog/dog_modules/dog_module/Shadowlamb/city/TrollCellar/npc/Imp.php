@@ -5,7 +5,7 @@ final class TrollCellar_Imp extends SR_NPC
 	public function getNPCPlayerName() { return 'Imp'; }
 	public function canNPCMeet(SR_Party $party) { return true; }
 	public function getNPCMeetPercent(SR_Party $party) { return 100.00; }
-	
+
 	public function getNPCModifiers()
 	{
 		return array(
@@ -19,7 +19,7 @@ final class TrollCellar_Imp extends SR_NPC
 			'nuyen' => rand(15, 50),
 		);
 	}
-	
+
 	public function getNPCEquipment()
 	{
 		return array(
@@ -28,6 +28,6 @@ final class TrollCellar_Imp extends SR_NPC
 			'legs' => 'Trousers',
 		);
 	}
-	
+
 }
 ?>

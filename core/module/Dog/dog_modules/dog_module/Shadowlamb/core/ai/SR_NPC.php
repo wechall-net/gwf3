@@ -9,9 +9,9 @@ abstract class SR_NPC extends SR_NPCBase
 {
 	const NEED_HEAL_MULTI = 0.60;
 	const NEED_ETHER_MULTI = 0.20;
-	
+
 	public function onInitNPC(SR_Party $ep) {}
-	
+
 	/**
 	 * Override the default combat timer.
 	 * @see SR_Player::combatTimer()
@@ -56,7 +56,7 @@ abstract class SR_NPC extends SR_NPCBase
 			return;
 		}
 //		echo __METHOD__.PHP_EOL;
-		
+
 		if ($this->getWeapon() instanceof Item_Fists)
 		{
 			if ($this->combatAIEquipWeapon())
@@ -64,28 +64,28 @@ abstract class SR_NPC extends SR_NPCBase
 				return;
 			}
 		}
-		
+
 		if ($this->combatAIHeal())
 		{
 			return;
 		}
-		
+
 		if ($this->combatAIConsume())
 		{
 			return;
 		}
-		
+
 		if ($this->combatAISpell())
 		{
 			return;
 		}
-		
+
 		if ($this->combatAIGrenade())
 		{
 			return;
 		}
 	}
-	
+
 
 	###############
 	### AI Heal ###
@@ -108,7 +108,7 @@ abstract class SR_NPC extends SR_NPCBase
 				return $this->combatAIPushUse($item);
 			}
 		}
-		
+
 		# We need to heal a friend!
 		if (false !== ($target = $this->combatAIGetHealTarget()))
 		{
@@ -119,10 +119,10 @@ abstract class SR_NPC extends SR_NPCBase
 				return $this->combatAIPushUse($item, $target->getName());
 			}
 		}
-		
+
 		return false;
 	}
-	
+
 	###################
 	### Heal Target ###
 	###################
@@ -138,7 +138,7 @@ abstract class SR_NPC extends SR_NPCBase
 		}
 		return count($possible) === 0 ? false : $possible[array_rand($possible, 1)];
 	}
-	
+
 	##################
 	### Heal Spell ###
 	##################
@@ -147,7 +147,7 @@ abstract class SR_NPC extends SR_NPCBase
 		$spells = $this->getHealSpells();
 		return count($spells) > 0;
 	}
-	
+
 	private function getHealSpell()
 	{
 		$spells = $this->getHealSpells();
@@ -156,7 +156,7 @@ abstract class SR_NPC extends SR_NPCBase
 		}
 		return $spells[0];
 	}
-	
+
 	private function getHealSpells()
 	{
 		$back = array();
@@ -174,7 +174,7 @@ abstract class SR_NPC extends SR_NPCBase
 		}
 		return $back;
 	}
-	
+
 	#################
 	### Heal Item ###
 	#################
@@ -183,12 +183,12 @@ abstract class SR_NPC extends SR_NPCBase
 		$items = $this->getHealItems();
 		return count($items) ? $items[array_rand($items, 1)] : false;
 	}
-	
+
 	private function getHealItems()
 	{
 		return $this->getInventory()->getItemsByClass('SR_HealItem');
 	}
-	
+
 	############
 	### Food ###
 	############
@@ -197,16 +197,16 @@ abstract class SR_NPC extends SR_NPCBase
 		$items = $this->getFoodItems();
 		return count($items) ? $items[array_rand($items, 1)] : false;
 	}
-	
+
 	private function getFoodItems()
 	{
 		return $this->getInventory()->getItemsByClass('SR_Food');
 	}
-	
+
 	##################
 	### AI Consume ###
 	##################
-	
+
 	/**
 	 * The AI wants to consume it's consumeables and potions.
 	 */
@@ -225,13 +225,13 @@ abstract class SR_NPC extends SR_NPCBase
 	{
 		return $this->getInventory()->getItemsByClass('SR_Potion');
 	}
-	
+
 	private function getPotion()
 	{
 		$potions = $this->getPotions();
 		return count($potions) ? $potions[array_rand($potions, 1)] : false;
 	}
-	
+
 	################
 	### AI Magic ###
 	################
@@ -250,7 +250,7 @@ abstract class SR_NPC extends SR_NPCBase
 				return false;
 		}
 	}
-	
+
 	####################
 	### SupportSpell ###
 	####################
@@ -261,13 +261,13 @@ abstract class SR_NPC extends SR_NPCBase
 		}
 		return false;
 	}
-	
+
 	private function getSupportSpell()
 	{
 		$spells = $this->getSupportSpells();
 		return count($spells) ? $spells[array_rand($spells, 1)] : false;
 	}
-	
+
 	private function getSupportSpells()
 	{
 		$back = array();
@@ -284,7 +284,7 @@ abstract class SR_NPC extends SR_NPCBase
 		}
 		return $back;
 	}
-	
+
 	####################
 	### Combat Spell ###
 	####################
@@ -295,7 +295,7 @@ abstract class SR_NPC extends SR_NPCBase
 		}
 		return false;
 	}
-	
+
 	private function combatAIGetTarget()
 	{
 		$p = $this->getParty();
@@ -305,13 +305,13 @@ abstract class SR_NPC extends SR_NPCBase
 		return $em[array_rand($em)];
 //		return $ep->getMemberByEnum(rand(1, $emc));
 	}
-	
+
 	private function getCombatSpell()
 	{
 		$spells = $this->getCombatSpells();
 		return count($spells) > 0 ? $spells[array_rand($spells, 1)] : false;
 	}
-	
+
 	private function getCombatSpells()
 	{
 		$back = array();
@@ -328,7 +328,7 @@ abstract class SR_NPC extends SR_NPCBase
 		}
 		return $back;
 	}
-	
+
 	###############
 	### Grenade ###
 	###############
@@ -342,13 +342,13 @@ abstract class SR_NPC extends SR_NPCBase
 		}
 		return false;
 	}
-	
+
 	public function getGrenade()
 	{
 		$items = $this->getGrenades();
 		return count($items) ? $items[array_rand($items, 1)] : false;
 	}
-	
+
 	public function getGrenades()
 	{
 		return $this->getInventory()->getItemsByClass('SR_Grenade');
@@ -363,7 +363,7 @@ abstract class SR_NPC extends SR_NPCBase
 		}
 		return false;
 	}
-	
+
 	private function getBestWeapon()
 	{
 		$best = false;
@@ -383,12 +383,12 @@ abstract class SR_NPC extends SR_NPCBase
 			{
 				continue;
 			}
-			
+
 			if (!$this->canEquip($item))
 			{
 				continue;
 			}
-			
+
 			if ($this->isWeaponBetterThan($item, $best))
 			{
 				$best = $item;
@@ -396,17 +396,17 @@ abstract class SR_NPC extends SR_NPCBase
 		}
 		return $best;
 	}
-	
+
 	public function canEquip(SR_Equipment $item)
 	{
 		return false === Shadowfunc::checkRequirements($this, $item->getItemRequirements());
 	}
-	
+
 	public function hasAmmoFor(SR_FireWeapon $weapon)
 	{
 		return $this->getInvItemByName($weapon->getAmmoName(), false) !== false;
 	}
-	
+
 	public function isWeaponBetterThan(SR_Weapon $a, $b)
 	{
 		if (is_bool($b))

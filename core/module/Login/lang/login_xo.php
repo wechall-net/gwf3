@@ -5,7 +5,7 @@ $lang = array(
 
 	'pt_login' => 'ログオン'.GWF_JP_SITENAME,
 	'title_login' => '',
-	
+
 	'th_username' => 'ログイン',
 	'th_password' => 'パスワード',
 	'th_login' => 'ログオン',
@@ -32,7 +32,7 @@ $lang = array(
 	'cfg_captcha' => 'Captcha benutzen?',	
 	'cfg_max_tries' => 'Max Versuche in',	
 	'cfg_try_exceed' => 'dieser Zeitspanne',
-	
+
 	'info_no_cookie' => 'Ihr Browser unterstützt keine cookies, oder erlaubt diese nicht. Zum einloggen werden diese aber benötigt.',
 
 	'th_bind_ip' => 'Sitzung auf diese IP begrenzen',

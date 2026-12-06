@@ -12,7 +12,7 @@ final class Quest_Seattle_Library1 extends SR_Quest
 		$have = $this->getAmount();
 		$need = $this->getNeededAmount();
 		$have = $this->giveQuesties($player, $npc, 'Pringles', $have, $need);
-		
+
 		if ($have >= $need)
 		{
 			$npc->reply($this->lang('thx1'));

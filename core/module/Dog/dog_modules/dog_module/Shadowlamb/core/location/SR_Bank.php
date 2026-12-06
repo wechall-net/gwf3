@@ -2,13 +2,13 @@
 abstract class SR_Bank extends SR_Location
 {
 	public function getAbstractClassName() { return __CLASS__; }
-	
+
 	public function getAreaSize() { return 48; }
-	
+
 	public function getTransactionPrice() { return 0; }
-	
+
 	public function getCommands(SR_Player $player) { return array('view', 'viewi', 'push', 'pop', 'pushy', 'popy', 'pushall', 'popall'); }
-	
+
 	public function getFoundText(SR_Player $player)
 	{
 		return $player->lang('stub_found_bank', array($this->getCity()));
@@ -31,7 +31,7 @@ abstract class SR_Bank extends SR_Location
 // 		$p = Shadowfunc::displayNuyen($this->calcPrice($player));
 // 		return "In a bank you can use {$c}push and {$c}pop to bank items, and {$c}pushy and {$c}popy to store nuyen. Use {$c}view to list or search your banked items. Every transaction costs $p for you.";
 	}
-	
+
 	public function calcPrice(SR_Player $player)
 	{
 		if (0 >= ($base = $this->getTransactionPrice())) {
@@ -39,16 +39,16 @@ abstract class SR_Bank extends SR_Location
 		}
 		return Shadowfunc::calcBuyPrice($base, $player);
 	}
-	
+
 	public function checkAfford(SR_Player $player, $sendmoney=0)
 	{
 		# Free?
 		if (0 >= ($price = $this->calcPrice($player)))
 		{
-			
+
 			return true;
 		}
-		
+
 		$nuyen = $player->getNuyen();
 		if ($nuyen < ($price+$sendmoney))
 		{
@@ -56,10 +56,10 @@ abstract class SR_Bank extends SR_Location
 // 			return sprintf('You can not afford to use the bank. This cost %s and you only have %s to spare.', Shadowfunc::displayNuyen($price), Shadowfunc::displayNuyen($nuyen-$sendmoney));
 			return false;
 		}
-		
+
 		return true;
 	}
-	
+
 	private function pay(SR_Player $player)
 	{
 		# Free?
@@ -78,7 +78,7 @@ abstract class SR_Bank extends SR_Location
 		return $player->msg('5143', array($price));
 // 		return sprintf('You pay %s nuyen.', $price);
 	}
-	
+
 	#############
 	### Items ###
 	#############
@@ -110,7 +110,7 @@ abstract class SR_Bank extends SR_Location
 
 		return $bot->rply('5189', array($item->getItemInfo($player)));
 	}
-	
+
 	public function on_push(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
@@ -260,7 +260,7 @@ abstract class SR_Bank extends SR_Location
 // 		$bot->reply($paymsg);
 // 		return true;
 	}
-	
+
 	public function on_pushall(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
@@ -270,10 +270,10 @@ abstract class SR_Bank extends SR_Location
 			$bot->reply(Shadowhelp::getHelp($player, 'pushall'));
 			return false;
 		}
-		
+
 		$min = 1;
 		$max = $player->getInventory()->getNumGrouped();
-		
+
 		if (preg_match('/^\\d*-?\\d*$/', $args[0]))
 		{
 			$lims = explode('-',$args[0]);
@@ -293,7 +293,7 @@ abstract class SR_Bank extends SR_Location
 			$bot->reply(Shadowhelp::getHelp($player, 'pushall'));
 			return false;
 		}
-		
+
 		if ( ($from > $to) || ($from < 1) || ($to > $max) )
 		{
 			$bot->rply('1194');
@@ -308,7 +308,7 @@ abstract class SR_Bank extends SR_Location
 			$player->msg('1100', array(Shadowfunc::displayNuyen($max_price), Shadowfunc::displayNuyen($has_nuyen)));
 			return false;
 		}
-		
+
 		$inv = $player->getInventory()->getItemsByGroupedIndex($from-1, $to);
 
 		# Room in bank?
@@ -384,7 +384,7 @@ abstract class SR_Bank extends SR_Location
 		$msg_args[] = Shadowfunc::displayWeight($player->get('max_weight'));
 		return $bot->rply($msg_code, $msg_args);
 	}
-	
+
 	/**
 	 * Pop items from your bank.
 	 * @param SR_Player $player
@@ -533,7 +533,7 @@ abstract class SR_Bank extends SR_Location
 // 		$bot->reply($paymsg);
 // 		return true;
 	}
-	
+
 	public function on_popall(SR_Player $player, array $args)
 	{
 		$bot = Shadowrap::instance($player);
@@ -543,10 +543,10 @@ abstract class SR_Bank extends SR_Location
 			$bot->reply(Shadowhelp::getHelp($player, 'popall'));
 			return false;
 		}
-		
+
 		$min = 1;
 		$max = $player->getBank()->getNumGrouped();
-		
+
 		if (preg_match('/^\\d*-?\\d*$/', $args[0]))
 		{
 			$lims = explode('-',$args[0]);
@@ -566,7 +566,7 @@ abstract class SR_Bank extends SR_Location
 			$bot->reply(Shadowhelp::getHelp($player, 'popall'));
 			return false;
 		}
-		
+
 		if ( ($from > $to) || ($from < 1) || ($to > $max) )
 		{
 			$bot->rply('1194');
@@ -581,7 +581,7 @@ abstract class SR_Bank extends SR_Location
 			$player->msg('1100', array(Shadowfunc::displayNuyen($max_price), Shadowfunc::displayNuyen($has_nuyen)));
 			return false;
 		}
-		
+
 		$inv = $player->getBank()->getItemsByGroupedIndex($from-1, $to);
 		$popped = 0;
 		$skipped = 0;
@@ -631,7 +631,7 @@ abstract class SR_Bank extends SR_Location
 		$msg_args[] = Shadowfunc::displayWeight($player->get('max_weight'));
 		return $bot->rply($msg_code, $msg_args);
 	}
-	
+
 	##################
 	### Show Nuyen ###
 	##################
@@ -644,7 +644,7 @@ abstract class SR_Bank extends SR_Location
 		));
 // 		$bot->reply(sprintf('You carry %s. In your bank are %s. Every transaction costs %s', $player->displayNuyen(), $player->displayBankNuyen(), Shadowfunc::displayNuyen($this->calcPrice($player))));
 	}
-	
+
 	##################
 	### Push Nuyen ###
 	##################
@@ -693,7 +693,7 @@ abstract class SR_Bank extends SR_Location
 // 		$paymsg .= sprintf('push %s into your bank account(now %s) and keep %s in your inventory.', Shadowfunc::displayNuyen($want), Shadowfunc::displayNuyen($have), $player->displayNuyen());
 // 		$bot->reply($paymsg);
 // 		return true;
-		
+
 	}
 
 	#################

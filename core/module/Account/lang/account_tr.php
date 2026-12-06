@@ -147,7 +147,7 @@ $lang = array(
 	PHP_EOL.
 	'Kullanıcı %s sadece onun silmiş olabilir.',
 
-	
+
 	# v2.03 Email Options
 	'th_email_fmt' => 'Preferred EMail Format',
 	'email_fmt_text' => 'Plain Text',
@@ -182,10 +182,10 @@ $lang = array(
 		PHP_EOL.
 		'Kind Regards,'.PHP_EOL.
 		'The '.GWF_SITENAME.' staff',
-		
+
 	# v2.04 Change Password
 	'th_change_pw' => '<a href="%s">Change your password</a>',
-		
+
 	'err_gpg_raw' => GWF_SITENAME.' does only support ascii armor format for your public GPG key.',
 	# v2.05 (fixes)
 	'btn_delete' => 'Delete Account',

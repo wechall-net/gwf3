@@ -76,7 +76,7 @@ function the_preg_match(WC_Challenge $chall, $text)
 		echo GWF_HTML::message($chall->lang('title'), $chall->lang('lovely'));
 		return true;
 	}
-	
+
 }
 
 /**

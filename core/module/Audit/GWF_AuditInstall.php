@@ -9,7 +9,7 @@ final class GWF_AuditInstall
 		self::createGroups($module, $dropTable).
 		self::createDirs($module, $dropTable);
 	}
-	
+
 	private static function createGroups(Module_Audit $module, $dropTable)
 	{
 		$table = GDO::table('GWF_Group');

@@ -6,12 +6,12 @@ final class Login_Form extends GWF_Method
 {
 	protected $_tpl = 'login.tpl';
 //	public function isCSRFProtected() { return false; }
-	
+
 	public function getHTAccess()
 	{
 		return 'RewriteRule ^login/?$ index.php?mo=Login&me=Form'.PHP_EOL;
 	}
-	
+
 	public function execute()
 	{
 		$isAjax = isset($_GET['ajax']);
@@ -19,7 +19,7 @@ final class Login_Form extends GWF_Method
 		$result = $this->executeMethod();
 		return $result;
 	}
-	
+
 	public function executeMethod()
 	{
 		if (false !== GWF_Session::getUser())
@@ -36,7 +36,7 @@ final class Login_Form extends GWF_Method
 		}
 		return $this->form();
 	}
-	
+
 	public function form()
 	{
 		$form = $this->getForm();
@@ -67,7 +67,7 @@ final class Login_Form extends GWF_Method
 		$data['login'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_login'));
 		return new GWF_Form($this, $data, GWF_Form::METHOD_POST, GWF_Form::CSRF_OFF);
 	}
-	
+
 	public function onLogin($doValidate=true)
 	{
 		require_once GWF_CORE_PATH.'module/Login/GWF_LoginFailure.php';
@@ -83,11 +83,11 @@ final class Login_Form extends GWF_Method
 				}
 			}
 		}
-		
+
 		$username = Common::getPostString('username');
 		$password = Common::getPostString('password');
 		$users = GDO::table('GWF_User');
-		
+
 		if (false === ($user = $users->selectFirstObject('*', sprintf('user_name=\'%s\' AND user_options&%d=0', $users->escape($username), GWF_User::DELETED))))
 		{
 			if ($isAjax) {
@@ -114,61 +114,61 @@ final class Login_Form extends GWF_Method
 				return $this->onLoginFailed($user, $isAjax).$this->form();
 			}
 		}
-		
+
 		GWF_Password::clearMemory('password');
-		
+
 		return $this->onLoggedIn($user, $isAjax);
 	}
-	
+
 	private function onLoginFailed(GWF_User $user, $isAjax)
 	{
 		GWF_LoginFailure::loginFailed($user);
 		$time = $this->module->cfgTryExceed();
 		$maxtries = $this->module->cfgMaxTries();
 		list($tries, $mintime) = GWF_LoginFailure::getFailedData($user, $time);
-		
+
 		// Send alert mail?
 		if ( ($tries === 1) && ($this->module->cfgAlerts()) )
 		{
 			$this->onSendAlertMail($user);
 		}
-		
+
 		return $this->module->error('err_login2', array($maxtries-$tries, GWF_Time::humanDuration($time)));
 	}
-	
+
 	private function checkBruteforce(GWF_User $user, $isAjax)
 	{
 		$time = $this->module->cfgTryExceed();
 		$maxtries = $this->module->cfgMaxTries();
 		$data = GWF_LoginFailure::getFailedData($user, $time);
-		
+
 		$tries = $data[0];
 		$mintime = $data[1];
-		
+
 		if ($tries >= $maxtries) {
 			return $this->module->error('err_blocked', array(GWF_Time::humanDuration($mintime - time() + $time)));
 		}
 		return true;
 	}
-	
+
 	private function onLoggedIn(GWF_User $user, $isAjax)
 	{
 		$last_url = GWF_Session::getLastURL();
-		
+
 		if (false === GWF_Session::onLogin($user, isset($_POST['bind_ip']))) {
 			return GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 		}
-		
+
 		require_once GWF_CORE_PATH.'module/Login/GWF_LoginHistory.php';
 		GWF_LoginHistory::insertEvent($user->getID());
-		
+
 		# save last login time
 		$user->saveVar('user_lastlogin', time());
-		
+
 		if ($this->module->cfgCleanupAlways()) {
 			GWF_LoginFailure::cleanupUser($user->getID());
 		}
-		
+
 		if ($isAjax)
 		{
 			return sprintf('1:%s', GWF_Session::getSessID());
@@ -176,35 +176,35 @@ final class Login_Form extends GWF_Method
 		else
 		{
 			GWF_Session::set('GWF_LOGIN_BACK', $last_url);
-			
+
 			if (false !== ($lang = $user->getLanguage())) {
 				GWF_Language::setCurrentLanguage($lang);
 			}
-			
+
 			if (0 < ($fails = GWF_LoginFailure::getFailCount($user, $this->module->cfgTryExceed()))) {
 				GWF_Session::set('GWF_LOGIN_FAILS', $fails);
 			}
-			
+
 			GWF_Website::redirect(GWF_WEB_ROOT.'welcome');
 		}
 	}
-	
+
 	private function onSendAlertMail(GWF_User $user)
 	{
 		if ('' === ($to = $user->getValidMail()))
 		{
 			return;
 		}
-		
+
 		$mail = new GWF_Mail();
 		$mail->setSender(GWF_BOT_EMAIL);
 		$mail->setReceiver($to);
 		$mail->setSubject($this->module->langUser($user, 'alert_subj'));
 		$mail->setBody($this->module->langUser($user, 'alert_body', array($user->displayUsername(), $_SERVER['REMOTE_ADDR'])));
-		
+
 		return $mail->sendToUser($user);
 	}
-	
+
 	#################
 	### Validator ###
 	#################

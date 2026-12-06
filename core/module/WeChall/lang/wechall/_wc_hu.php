@@ -30,7 +30,7 @@ $lang = array(
 	'solved_by_text' => 'Mindenki, aki megoldotta a %s, megoldási dátum szerint rendezve.',
 	'newsrow_linkt' => 'Mai profil kapcsolatok',
 	'newsrow_link' => '%s hozzákapcsolta a profilját a %s oldalhoz, ahol %s%%-ot oldott meg eddig.',
-	
+
 	# Quick Update
 	'th_quickupdate' => 'Gyors frissítés',
 	# Cat Ranking
@@ -427,7 +427,7 @@ $lang = array(
 	'chall_help_desc' => 'Segítség aa(z) %s rejtvényhez',
 	'chall_solution_desc' => 'Megoldások a(z) %s rejtvényhez',
 
-	
+
 	# EMail on Link Site
 	'mail_link_subj' => GWF_SITENAME.': profil kapcsolása %s',
 	'mail_link_body' => 
@@ -442,7 +442,7 @@ $lang = array(
 		PHP_EOL.
 		'Üdvözlettel'.PHP_EOL.
 		'WeChall Script',
-		
+
 	# Admin config
 	'cfg_wc_basescore' => 'WeChall`s own basescore',	
 	'cfg_wc_graph_w' => 'Global Graph Width',
@@ -459,8 +459,8 @@ $lang = array(
 	'cfg_wc_lpt' => 'Latest Players Time',
 	'cfg_wc_sitemas_dur' => 'Sitemaster News Duration',	
 
-	
-	
+
+
 	'pt_sitefav' => 'Kedvenc oldalaid',
 	'pi_sitefav' => 'Itt tudod a kedvenc oldalaidat kiválasztani, amire gyorsugrás gomb is létrtejön.',
 	'btn_fav_sites' => 'Kedvenc oldalak',
@@ -469,27 +469,27 @@ $lang = array(
 	'ft_favsites' => 'Kedvenc oldal hozzáadása',
 	'th_sel_favsite' => 'Oldal kiválasztása',
 	'btn_add_favsite' => 'Hozzáadás',
-	
+
 	'pt_site_detail' => '%s Részletek',
 	'mt_site_detail' => '%s, Rejtvény, Oldal, Részletek, Áttekintés, WeChall',
 	'md_site_detail' => 'Részletek %s WeChall',
-	
+
 	# Statgraph
 	'err_end_date' => 'Érvénítelen dátum.',
 	'percentage' => 'Százalék',
-	
+
 	# Join Box
 	'sites_join_t' => 'Hogyan lehet oldalt a WeChall-hoz adni?',
 	'sites_join_b' => 
 		'If you are a challenge site administrator, please read <a href="%s">join.php</a>.<br/>'.
 		'If you want your favorite site to get added you can try to contact their admins.<br/>'.
 		'Please do not post about WeChall in their public forums, instead write them an email or pm.',
-		
+
 	# V4.01 (more stuff)
 	'menu_groups' => 'Csoportok',
 	'btn_site_masters' => 'Oldal adminok',
 	'cfg_wc_active_time' => 'Aktív felhasználói idő (Oldalsáv)', 
-	
+
 	# v4.02 (Freeze)
 	'err_frozen' => 'A profilod be lett fagyasztva. Nem lehet oldalakat lecsatolni a profilodról',
 	'err_site_ban' => 'Hivatalosan ki lettél tiltva %s. Nem tudod hozzákapcsolni.',
@@ -498,21 +498,21 @@ $lang = array(
 	'btn_unfreeze' => 'Eltávolít',
 	'msg_frozen' => 'A(z) %s felhasználó ki lett tiltva %s.',
 	'msg_unfrozen' => 'A(z) %s felhasználó kitiltása meg lett szüntetve %s.',
-	
+
 	# v4.03 (finish)
 	'scorefaq_box' => '<a href="%s">Hogyan működik a pontozás?</a>',
 	'err_bot_challenge' => 'Robotok nem oldhatnak meg rejtvényeket.',
-		
+
 	# v4.04 (fixes+stats)
 	'msg_linkmail_sent' => 'E-mailt küldtünk a címedre. Kérlek kövesd a benne található utasításokat.',
-	
+
 	'pt_stats' => 'Statisztikák %s',
 	'md_stats' => GWF_SITENAME.' Statisztikák  %s.',
 	'mt_stats' => GWF_SITENAME.', Statisztikák, %s, Grafikonok',
 	'pt_stats2' => 'Statisztikák %s és %s között',
 	'md_stats2' => GWF_SITENAME.' Statisztikák %s és %s között.',
 	'mt_stats2' => GWF_SITENAME.', Statisztikák, %s, versus, %s, Grafikonok',
-	
+
 	'stat_high' => 'Magas rang',
 	'stat_med' => 'Közepes rang',
 	'stat_low' => 'Alacsony rang',
@@ -521,14 +521,14 @@ $lang = array(
 	'chk_icons' => 'Ikonok',
 	'chk_values' => 'Értékek',
 	'chk_zoom' => 'Zoom',
-	
+
 	# v4.02
 	'btn_all_sites' => 'Minden oldal',
 	'pt_sites_5' => 'Minden oldal itt: '.GWF_SITENAME,
 	'pt_sites_5_tagged' => 'Oldalak %s típusú rejtvényekkel '.GWF_SITENAME,
 	'th_site_country_detail' => 'Oldal eredeti országa',
 	'site_detail_uinfo' => '%s -nak %s/%s pontja van a %s (%s%%). Ranglistán %s '.GWF_SITENAME.', összesen %s pont.',
-		
+
 	# v4.03
 	'ft_signup' => 'Bejelentkezés',
 	'th_password' => 'Jelszó',
@@ -537,13 +537,13 @@ $lang = array(
 	'btn_login' => 'Belépés',
 	'bd_over' => 'Utolsó %s',
 	'bd_soon' => 'Következő %s',
-		
+
 	'btn_close' => 'Bezár',
 	'btn_guestbook' => 'Vendégkönyv',
-		
+
 	# v4.04 
 	'err_site_down' => '%s jelenleg nem működik.',
-		
+
 	# v4.05 (Private History)
 	'ft_settings' => GWF_SITENAME.' Settings',
 	'btn_set_settings' => 'Save Settings',
@@ -561,21 +561,21 @@ $lang = array(
 	'userhist_ban' => 'Got banned on %s (%s points)',
 	'userhist_unban' => 'Got unbanned from %s',
 	'userhist_unknown' => 'Updated his account on %s',
-	
+
 	# v4.07 (More settings and join us)
 	'tt_no_xss' => 'You can exclude yourself from certain cross-site-requests, done via the WeChall API.',
 	'th_no_xss' => 'Hide from API',
 	'msg_no_xss_0' => 'Your account data is now visible to the WeChall API.',
 	'msg_no_xss_1' => 'Your account data is now hidden from the WeChall API.',
 	'menu_join' => 'Join Us',
-		
+
 	# v4.08 (XSS Pass)
 	'th_xss_pass' => 'API Password',
 	'tt_xss_pass' => 'You can set a password for API calls, so some trusted users can always make use of it.',
 	'msg_xss_pass_0' => 'You removed your private API call password.',
 	'msg_xss_pass_1' => 'Your private API call password has been set.<br/>To protect your account from API calls you have to checkmark the checkbox as well.',
 	'err_api_block' => 'Please wait until you do your next request. If you need to do more requests, please contact us for a masterkey.',
-		
+
 	# v4.09 (onsiterank)
 	'th_site_has_osr' => 'Has OnSiteRank',
 	'btn_site_masters_old' => 'Old Masters',
@@ -583,10 +583,10 @@ $lang = array(
 	# v4.10 (hardlink)
 	'msg_hardlinked' => 'The user %s has been linked to %s with onsitename %s.',
 	'err_onsitename_taken' => 'The username %s on %s is already taken by %s.',
-	
+
 	# v4.11
 	'err_solution_block' => 'You have entered too much answers within a short amount of time. Please wait %s until you enter your next answer.',
-		
+
 	'err_link_account_hts' => 'The Username/EMail combination does not seem to exist on %1$s.<br/>On %1$s you need to enable wechall for your account explicitly.<br/><a href="http://www.hackthissite.org/pages/user/affiliate.php">http://www.hackthissite.org/pages/user/affiliate.php</a>',
 
 	'th_spc' => 'PPL',
@@ -619,7 +619,7 @@ $lang = array(
 	'err_site_powarg' => 'The powarg is invalid.',
 	'th_site_spc' => 'Basescore per chall',
 	'th_site_powarg' => 'pow() exponent',
-		
+
 	# v4.16 (multilang descr)
 	'th_is_default' => 'Is default?',
 	'btn_add' => 'Add',
@@ -648,12 +648,12 @@ $lang = array(
 	'msg_hide_score_1' => 'Your scores and percentages are now hidden in your profile.',
 	'msg_hide_score_0' => 'Your scores and percentages are now visible in your profile.',
 	'hidden' => 'Hidden',
-		
+
 	# v5.00 (fixes)
 	'msg_rem_favcat' => 'The category \'%s\' got removed from your favorite categories.',
 	'err_site_status' => 'The sites status is invalid.',
 	'menu_download' => 'Downloads',
-		
+
 	# WC5 (monnino fixes)
 	'th_site_color' => 'Site color',
 	'th_onsitename' => 'User OnSiteName',

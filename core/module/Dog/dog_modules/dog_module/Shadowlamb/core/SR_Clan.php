@@ -7,14 +7,14 @@ final class SR_Clan extends GDO
 	const MAX_STORAGE = 500000; # 500kg
 	const MIN_MONEY = 10000;
 	const MAX_MONEY = 1000000;
-	
+
 	const MAX_SLOGAN_LEN = 196;
-	
+
 	const MODERATED = 0x01;
-	
+
 	const MAX_NAME_LEN = 63;
 	const MIN_NAME_LEN = 4;
-	
+
 	###########
 	### GDO ###
 	###########
@@ -36,7 +36,7 @@ final class SR_Clan extends GDO
 			'sr4cl_money' => array(GDO::UINT, 0),
 			'sr4cl_max_money' => array(GDO::UINT, 0),
 			'sr4cl_options' => array(GDO::UINT, 0),
-		
+
 			'members' => array(GDO::JOIN, GDO::NULL, array('SR_ClanMembers', 'sr4cl_id', 'sr4cm_cid')),
 		);
 	}
@@ -80,7 +80,7 @@ final class SR_Clan extends GDO
 		}
 		return $leader;
 	}
-	
+
 	/**
 	 * Get all online members.
 	 * @return array
@@ -89,35 +89,35 @@ final class SR_Clan extends GDO
 	{
 		return SR_ClanMembers::getOnlineMembers($this->getID()); 
 	}
-	
+
 	/**
 	 * Get a clan by name.
 	 * @param string $name
 	 * @return SR_Clan
 	 */
 	public static function getByName($name) { return self::table(__CLASS__)->getBy('sr4cl_name', $name); }
-	
+
 	/**
 	 * Get a clan by player name.
 	 * @param string $name
 	 * @return SR_Clan
 	 */
 	public static function getByPName($pname) { return SR_ClanMembers::getClanByPName($pname); }
-	
+
 	/**
 	 * Get a clan by ID.
 	 * @param string $name
 	 * @return SR_Clan
 	 */
 	public static function getByID($id) { return self::table(__CLASS__)->getBy('sr4cl_id', $id); }
-	
+
 	/**
 	 * Get a clan by player.
 	 * @param SR_Player $player
 	 * @return SR_Clan
 	 */
 	public static function getByPlayer(SR_Player $player) { return SR_ClanMembers::getClanByPID($player->getID()); }
-	
+
 	/**
 	 * Send a join request to the leader.
 	 * @param SR_Player $player
@@ -133,13 +133,13 @@ final class SR_Clan extends GDO
 		{
 			return false;
 		}
-		
+
 		$player->msg('5023');
 // 		$player->message(sprintf('Your join request has been sent to the clan leaders.'));
-		
+
 		return SR_ClanHistory::onRequest($this, $player);
 	}
-	
+
 	/**
 	 * Make a player join this clan.
 	 * @param SR_Player $player
@@ -156,20 +156,20 @@ final class SR_Clan extends GDO
 		{
 			return false;
 		}
-		
+
 		if (false === ($this->fixMembercount()))
 		{
 			return false;
 		}
-		
+
 		return SR_ClanHistory::onJoin($this, $player);
 	}
-	
+
 	public function kick(SR_Player $player)
 	{
 		$cid = $this->getID();
 		$pid = $player->getID();
-		
+
 		if (false === SR_ClanMembers::removeMember($cid, $pid))
 		{
 			return false;
@@ -197,33 +197,33 @@ final class SR_Clan extends GDO
 
 		return SR_ClanHistory::onPart($this, $player);
 	}
-	
+
 	private function fixMembercount()
 	{
 		return $this->saveVar('sr4cl_members', SR_ClanMembers::countMembers($this->getID()));
 	}
-	
+
 	public function addWealth($amt)
 	{
 		$old = $this->getMaxNuyen();
 		$new = Common::clamp($old+$amt, self::MIN_MONEY, self::MAX_MONEY);
 		return $this->saveVar('sr4cl_max_money', $new);
 	}
-	
+
 	public function addStorage($amt)
 	{
 		$old = $this->getMaxStorage();
 		$new = Common::clamp($old+$amt, self::MIN_STORAGE, self::MAX_STORAGE);
 		return $this->saveVar('sr4cl_max_storage', $new);
 	}
-	
+
 	public function addMembercount($amt)
 	{
 		$old = $this->getMaxMembercount();
 		$new = Common::clamp($old+$amt, self::MIN_MEMBERCOUNT, self::MAX_MEMBERCOUNT);
 		return $this->saveVar('sr4cl_max_members', $new);
 	}
-	
+
 	public static function create(SR_Player $player, $name)
 	{
 		$clan = new self(array(

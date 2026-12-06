@@ -16,13 +16,13 @@ final class Quest_NySoft_Priorities extends SR_QuestMultiItem
 	public function onQuestMIGiven($npc, SR_Player $player) { $npc->reply("Thanks chummer!"); }
 	public function onQuestMIMore($npc, SR_Player $player) { $npc->reply('Where are our supplies?'); }
 	public function onQuestMISolved($npc, SR_Player $player) { $npc->reply("Finally i can get back to work!"); }
-	
+
 	public function onNPCQuestTalkB(SR_TalkingNPC $npc, SR_Player $player, $word, array $args=NULL)
 	{
 		$need = $this->getNeededAmount();
 		$ny = $this->getRewardNuyen();
 		$dny = Shadowfunc::displayNuyen($ny);
-		
+
 		switch ($word)
 		{
 			case 'shadowrun':

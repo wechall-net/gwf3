@@ -86,18 +86,18 @@ function ttr_request(WC_Challenge $chall, GWF_Form $form)
 	$sid = GWF_Session::getSessSID();
 	$email = $form->getVar('email');
 	$token = ttr_random(16);
-	
+
 	if (!TTR_Tokens::insertToken($sid, $email, $token))
 	{
 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 	}
-	
+
 	# If it's your own real mail, even send it for the lulz :)
 	if ($email === GWF_User::getStaticOrGuest()->getValidMail())
 	{
 		ttr_mail_me($chall, $email, $token);
 	}
-	
+
 	return GWF_HTML::message($chall->lang('title'), $chall->lang('msg_mail_sent'));
 }
 
@@ -107,7 +107,7 @@ function ttr_submit(WC_Challenge $chall)
 	{
 		return;
 	}
-	
+
 	$sessid = GWF_Session::getSessSID();
 
 	# First check all "custom" solutions
@@ -120,7 +120,7 @@ function ttr_submit(WC_Challenge $chall)
 			return;
 		}
 	}
-	
+
 	# Now lets check "THE" solution
 	$solution = TTR_Tokens::getSolution($sessid);
 	$chall->setSolution($solution['ttr_token']);

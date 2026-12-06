@@ -2,7 +2,7 @@
 abstract class SR_Hospital extends SR_Store
 {
 	public function getAbstractClassName() { return __CLASS__; }
-	
+
 	# Surgery prices
 	public function getGenderPrice($gender=NULL) { return 5000; }
 	public function getSkillPrice($skill=NULL) { return 6000; }
@@ -10,9 +10,9 @@ abstract class SR_Hospital extends SR_Store
 	public function getKnowledgePrice($knowledge=NULL) { return 2000; }
 	public function getSpellPrice($spellname=NULL) { return 3000; }
 	public function getRacePrice($race) { return $this->calcRacePrice($race); }
-	
+
 	public static $SECTIONS = array('race','skill','gender','attribute','spell','knowledge');
-	
+
 	public function getRacePrices()
 	{
 		return array(
@@ -32,18 +32,18 @@ abstract class SR_Hospital extends SR_Store
 			'gremlin' => 10000,
 		);
 	}
-	
+
 	public function calcRacePrice($race)
 	{
 		return false;
 		$prices = $this->getRacePrices();
 		return isset($prices[$race]) ? $prices[$race] : false;
 	}
-	
+
 	# Heal prices
 	public abstract function getHealPrice();
 	public function calcHealPrice(SR_Player $player) { return Shadowfunc::calcBuyPrice($this->getHealPrice(), $player); }
-	
+
 	# Location
 	public function getFoundPercentage() { return 85.00; }
 	public function getCommands(SR_Player $player) { return array('heal','view','viewi','implant','unplant','surgery'); }
@@ -60,14 +60,14 @@ abstract class SR_Hospital extends SR_Store
 		$bot = Shadowrap::instance($player);
 		$price = $this->calcHealPrice($player);
 		$p1 = Shadowfunc::displayNuyen($price);
-		
+
 		if ($player->hasFullHP())
 		{
 			return $bot->rply('1138');
 // 			$bot->reply(sprintf('The doctor says: "You don`t need my help, chummer."'));
 // 			return true;
 		}
-		
+
 		if (!$player->pay($price))
 		{
 			$p2 = Shadowfunc::displayNuyen($player->getBase('nuyen'));
@@ -99,26 +99,26 @@ abstract class SR_Hospital extends SR_Store
 			return false;
 		}
 		$item instanceof SR_Cyberware;
-		
+
 		if ($player->hasCyberware($item->getItemName()))
 		{
 			$bot->rply('1141', array($item->getItemName()));
 // 			$bot->reply(sprintf('You already have %s implanted.', $item->getItemName()));
 			return false;
 		}
-		
+
 		if (false !== ($error = $item->conflictsWith($player)))
 		{
 			$bot->rply('1142', array($item->getItemName(), $error));
 // 			$bot->reply(sprintf('You can not implant %s. It conflicts with %s.', $item->getItemName(), $error));
 			return false;
 		}
-		
+
 		if (false === $item->checkEssence($player))
 		{
 			return false;
 		}
-		
+
 		$price = $item->getStorePrice();
 		if (false === ($player->pay($price)))
 		{
@@ -126,15 +126,15 @@ abstract class SR_Hospital extends SR_Store
 // 			$bot->reply(sprintf('You can not afford %s. You need %s but only have %s.', $item->getItemName(), Shadowfunc::displayNuyen($price), Shadowfunc::displayNuyen($player->getBase('nuyen'))));
 			return false;
 		}
-		
+
 		if (false === $item->insert()) {
 			$bot->reply('Database error 5.');
 			return false;
 		}
-		
+
 		$player->addCyberware($item);
 		$player->modify();
-		
+
 		$bot->rply('5180', array(Shadowfunc::displayNuyen($price), $item->getItemName()));
 // 		$bot->reply(sprintf('You paid %s and got %s implanted.', Shadowfunc::displayNuyen($price), $item->getItemName()));
 		return true;
@@ -151,14 +151,14 @@ abstract class SR_Hospital extends SR_Store
 			return false;
 		}
 		$item = $player->getCyberwareItem($args[0]);
-		
+
 		if ($item === false)
 		{
 			$bot->rply('1029');
 // 			$bot->reply('You don`t have this cyberware implanted.');
 			return false;
 		}
-		
+
 		$price = Shadowfunc::calcBuyPrice($item->getItemPrice() * 0.10, $player);
 		$p1 = Shadowfunc::displayNuyen($price);
 		if (false === $player->pay($price))
@@ -169,12 +169,12 @@ abstract class SR_Hospital extends SR_Store
 		}
 		$player->removeCyberware($item);
 		$player->modify();
-		
+
 		$bot->rply('5181', array($p1, $item->getItemName()));
 // 		$bot->reply(sprintf('You pay %s and got your %s removed.', $p1, $item->getItemName()));
 		return true;
 	}
-	
+
 	###############
 	### Surgery ###
 	###############
@@ -184,12 +184,12 @@ abstract class SR_Hospital extends SR_Store
 		{
 			return $this->displaySurgeryPrices($player);
 		}
-		
+
 		if (count($args) !== 1)
 		{
 			return $this->displaySurgeryHelp($player);
 		}
-		
+
 		# Section overview
 		$section = $args[0];
 		if (true === Common::isNumeric($section))
@@ -203,11 +203,11 @@ abstract class SR_Hospital extends SR_Store
 		{
 			return $this->displaySurgeryPrices($player, $section);
 		}
-		
+
 		# Suregery downgrade
 		return $this->onSurgeryB($player, $section);
 	}
-	
+
 	private function onSurgeryB(SR_Player $player, $field)
 	{
 		echo "Got $field\n";
@@ -408,7 +408,7 @@ abstract class SR_Hospital extends SR_Store
 
 		return $player->msg('5263', array($dprice, $field, $current, $essence_lost, $karma_back)); # You paid %s and got your %s changed to %s. You lost %s essence while getting %s karma back.
 	}
-	
+
 	private function getSectionFromNumber($index)
 	{
 		$index = (int)$index;
@@ -418,12 +418,12 @@ abstract class SR_Hospital extends SR_Store
 		}
 		return self::$SECTIONS[$index-1];
 	}
-	
+
 	private function displaySurgeryHelp(SR_Player $player)
 	{
 		return Shadowrap::instance($player)->reply(Shadowhelp::getHelp($player, 'surgery'));
 	}
-	
+
 	private function displayAllSurgeryPrices(SR_Player $player)
 	{
 		$out = '';
@@ -435,16 +435,16 @@ abstract class SR_Hospital extends SR_Store
 		}
 		return $player->msg('5262', array(substr($out, 2)));
 	}
-	
+
 	private function displaySurgeryPrices(SR_Player $player, $section=NULL)
 	{
 		if ($section === NULL)
 		{
 			return $this->displayAllSurgeryPrices($player);
 		}
-		
+
 		$prices = array();
-		
+
 		switch ($section)
 		{
 			case 'race':
@@ -456,7 +456,7 @@ abstract class SR_Hospital extends SR_Store
 					}
 				}
 				break;
-				
+
 			case 'skill':
 				foreach (SR_Player::$SKILL as $skill)
 				{
@@ -466,7 +466,7 @@ abstract class SR_Hospital extends SR_Store
 					}
 				}
 				break;
-				
+
 			case 'gender':
 				foreach (array('male', 'female') as $gender)
 				{
@@ -476,7 +476,7 @@ abstract class SR_Hospital extends SR_Store
 					}
 				}
 				break;
-				
+
 			case 'attribute':
 				foreach (SR_Player::$ATTRIBUTE as $attribute)
 				{
@@ -486,7 +486,7 @@ abstract class SR_Hospital extends SR_Store
 					}
 				}
 				break;
-				
+
 			case 'spell':
 				foreach (SR_Spell::getSpells() as $spell)
 				{
@@ -498,7 +498,7 @@ abstract class SR_Hospital extends SR_Store
 					}
 				}
 				break;
-				
+
 			case 'knowledge':
 				foreach (SR_Player::$KNOWLEDGE as $knowledge)
 				{
@@ -508,14 +508,14 @@ abstract class SR_Hospital extends SR_Store
 					}
 				}
 				break;
-				
+
 			default:
 				return $this->displayAllSurgeryPrices($player);
 		}
-		
+
 		return $this->displaySurgeryPricesB($player, $section, $prices);
 	}
-	
+
 	private function displaySurgeryPricesB(SR_Player $player, $section, array $prices)
 	{
 		$out = '';
@@ -525,12 +525,12 @@ abstract class SR_Hospital extends SR_Store
 		{
 			$out .= sprintf($format, $field, Shadowfunc::displayNuyen($price));
 		}
-		
+
 		if ($out === '')
 		{
 			$out = ', '.$player->lang('none');
 		}
-		
+
 		return $player->msg('5262', array(substr($out, 2)));
 	}
 }

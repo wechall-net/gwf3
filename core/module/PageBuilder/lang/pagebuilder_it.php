@@ -84,7 +84,7 @@ $lang = array(
 	'btn_show_revisions' => 'Mostra revisioni',
 	'btn_show_disableds' => 'Mostra disabilitate',
 	'btn_show_locked' => 'Mostra non moderati',
-		
+
 	#v1.05 Searching, Locked pages and Overview
 	'overview_title' => 'Panoramica della pagina su '.GWF_SITENAME,
 	'mt_overview' => 'Pagine,Saggi,Tutorial,'.GWF_SITENAME,

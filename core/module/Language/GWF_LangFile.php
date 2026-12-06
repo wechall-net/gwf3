@@ -3,7 +3,7 @@ final class GWF_LangFile extends GDO
 {
 	public function getClassName() { return __CLASS__; }
 	public function getTableName() { return GWF_TABLE_PREFIX.'langfile'; }
-	
+
 	public function getColumnDefines()
 	{
 		return array(
@@ -15,7 +15,7 @@ final class GWF_LangFile extends GDO
 			'lf_data' => array(self::MESSAGE|self::UTF8|self::CASE_S, self::NOT_NULL),
 		);
 	}
-	
+
 	public static function getByPath($fullpath, $force=true)
 	{
 		$ename = self::escape($fullpath);
@@ -25,14 +25,14 @@ final class GWF_LangFile extends GDO
 		}
 		return $file;
 	}
-	
+
 	private static function createByPath($fullpath)
 	{
 		if (!is_file($fullpath) || !is_readable($fullpath))
 		{
 			return $fullpath;
 		}
-		
+
 		$file = new self(array(
 			'lf_name' => $fullpath,
 			'lf_rev' => 0,

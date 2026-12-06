@@ -2,14 +2,14 @@
 final class Shadowshout
 {
 	const TEMP_KEY = 'SL_SHOUT';
-	
+
 	### Permissions for shout command.
 	const MAX_LEVEL = 100;
 	const MIN_LEVEL = 5;
 	const MAX_DELAY = 600;
 	const MIN_DELAY = 5;
-	
-	
+
+
 	/**
 	 * Send a message to all shadowlamb main channels.
 	 * @param unknown_type $message
@@ -22,7 +22,7 @@ final class Shadowshout
 			self::sendServerMessage($server, $message);
 		}
 	}
-	
+
 	public static function sendServerMessage(Dog_Server $server, $message)
 	{
 		foreach ($server->getChannels() as $chan)
@@ -34,7 +34,7 @@ final class Shadowshout
 			}
 		}
 	}
-	
+
 	/**
 	 * Check if we may shout and do so.
 	 * @param unknown_type $player
@@ -49,7 +49,7 @@ final class Shadowshout
 			$player->msg('1002', array(self::MIN_LEVEL));
 			return false;
 		}
-		
+
 		# check delay
 		$delay = self::getShoutWait($player);
 		if ($delay > 0)
@@ -58,15 +58,15 @@ final class Shadowshout
 			$player->msg('1044', array(GWF_Time::humanDuration($delay)));
 			return false;
 		}
-		
+
 		# store time
 		$player->setTemp(self::TEMP_KEY, time());
-		
+
 		# send message (cannot get translated easily)
 		$b = chr(2);
 		self::sendGlobalMessage(sprintf('%s shouts: "%s"', $b.$player->getName().$b, $message));
 	}
-	
+
 	private static function getShoutWait(SR_Player $player)
 	{
 		$range = self::MAX_DELAY - self::MIN_DELAY;
@@ -77,7 +77,7 @@ final class Shadowshout
 		$next = $last + $delay;
 		return $next - time();
 	}
-	
+
 	public static function onLocationGlobalMessage(SR_Player $player, $key, $args=NULL)
 	{
 		$server = Dog::getServer();

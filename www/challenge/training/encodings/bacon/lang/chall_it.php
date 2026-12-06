@@ -8,7 +8,7 @@ $lang = array(
 		'Come al solito, la soluzione cambia ad ogni sessione e consiste in 12 caratteri casuali.<br/>'.
 		'<br/>'.
 		'Enjoy!',
-	
+
 	'msg_title' => 'Il messaggio',
 	'message' =>
 		'Il cifrario di Bacon è un metodo steganografico (un metodo di nascondere un messaggio a differenza di crittarlo) ideato da Francis Bacon. Un messaggio è nascosto nella presentazione del testo, invece che nel suo contenuto.'.PHP_EOL.
