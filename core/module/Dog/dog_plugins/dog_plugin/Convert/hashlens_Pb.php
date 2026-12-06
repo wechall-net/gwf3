@@ -23,7 +23,7 @@ foreach ($algos as $algo)
 	if ($len === $wlen)
 	{
 		$matches++;
-		$out .= ', '.$algo;
+		$out .= ', ' . $algo;
 	}
 }
 

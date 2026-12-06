@@ -56,10 +56,10 @@ final class Helpdesk_Ticket extends GWF_Method
 		}
 
 		if (isset($_GET['reply'])) {
-			return $back.$this->templateTicketReply($ticket);
+			return $back . $this->templateTicketReply($ticket);
 		}
 
-		return $back.$this->templateTicket($ticket);
+		return $back . $this->templateTicket($ticket);
 	}
 
 	public function validate_message(Module_Helpdesk $m, $arg) { return $m->validate_message($arg); }
@@ -74,7 +74,7 @@ final class Helpdesk_Ticket extends GWF_Method
 		}
 
 		$form = $this->formReply($ticket);
-		return $back.$this->templateTicket($ticket, $form->templateY($this->module->lang('ft_reply')));
+		return $back . $this->templateTicket($ticket, $form->templateY($this->module->lang('ft_reply')));
 	}
 
 	private function templateTicket(GWF_HelpdeskTicket $ticket, $form='')
@@ -200,7 +200,7 @@ final class Helpdesk_Ticket extends GWF_Method
 		if (false === $ticket->saveVar('hdt_status', $status)) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		return $this->module->message('msg_solve_'.$status);
+		return $this->module->message('msg_solve_' . $status);
 	}
 
 	private function onRaisePrio(GWF_HelpdeskTicket $ticket, $add=1)

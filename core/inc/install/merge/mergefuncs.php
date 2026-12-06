@@ -39,7 +39,7 @@ function merge_calc_offset(GDO_Database $db_from, GDO_Database $db_to, array &$d
 function merge_add_offset(GDO_Database $db_from, GDO_Database $db_to, $classname, $colname, $add)
 {
 	GDO::setCurrentDB($db_from);
-	$add = ''.($add > 0 ? '+' : '-').$add;
+	$add = '' . ($add > 0 ? '+' : '-') . $add;
 	return GDO::table($classname)->update("`$colname` = `$colname` $add", "`$colname` > 0");
 }
 
@@ -134,7 +134,7 @@ function merge_fix_uid_blob(GDO_Database $db_from, GDO_Database $db_to, array &$
 			foreach ($uids as $uid)
 			{
 				$uid += $offset;
-				$newcol .= $uid.$splitter;
+				$newcol .= $uid . $splitter;
 			}
 			$row->saveVar($colname, $newcol);
 		}
@@ -239,7 +239,7 @@ function merge_users(GDO_Database $db_from, GDO_Database $db_to, array &$db_offs
 		}
 		$user['user_id'] += $off;
 		$to_users->insertAssoc($user);
-		GWF_Cronjob::log('Added user '.$user['user_name'].' with id '.$user['user_id']);
+		GWF_Cronjob::log('Added user ' . $user['user_name'] . ' with id ' . $user['user_id']);
 	}
 
 	$users->free($result);
@@ -250,7 +250,7 @@ function merge_users(GDO_Database $db_from, GDO_Database $db_to, array &$db_offs
 function merge_user_name($oldname, GDO $to_users, $prefix, $prevar)
 {
 	// Try with prefix
-	$oldname = $prefix.$oldname;
+	$oldname = $prefix . $oldname;
 	$eoldname = GDO::escape($oldname);
 	if (false === $to_users->selectVar('1', "user_name='$eoldname'"))
 	{
@@ -258,7 +258,7 @@ function merge_user_name($oldname, GDO $to_users, $prefix, $prevar)
 	}
 
 	// Try with prevar
-	$oldname = $prevar.$oldname;
+	$oldname = $prevar . $oldname;
 	$eoldname = GDO::escape($oldname);
 	if (false === $to_users->selectVar('1', "user_name='$eoldname'"))
 	{
@@ -269,7 +269,7 @@ function merge_user_name($oldname, GDO $to_users, $prefix, $prevar)
 	$n = 2;
 	while (true)
 	{
-		$name = $oldname.$n;
+		$name = $oldname . $n;
 		$eoldname = GDO::escape($name);
 		if (false === $to_users->selectVar('1', "user_name='$eoldname'"))
 		{

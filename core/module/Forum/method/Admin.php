@@ -14,7 +14,7 @@ final class Forum_Admin extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^forum/admin$ index.php?mo=Forum&me=Admin'.PHP_EOL;
+		return 'RewriteRule ^forum/admin$ index.php?mo=Forum&me=Admin' . PHP_EOL;
 	}
 
 	public function getPageMenuLinks()
@@ -32,11 +32,11 @@ final class Forum_Admin extends GWF_Method
 	{
 		if (false !== Common::getGet('fixcounters'))
 		{
-			return $this->onFixCounters().$this->templateAdmin();
+			return $this->onFixCounters() . $this->templateAdmin();
 		}
 		if (false !== Common::getGet('cleanup'))
 		{
-			return $this->onCleanup().$this->templateAdmin();
+			return $this->onCleanup() . $this->templateAdmin();
 		}
 		return $this->templateAdmin();
 	}
@@ -47,7 +47,7 @@ final class Forum_Admin extends GWF_Method
 		$ipp = $this->module->getPostsPerThread();
 
 		# In Moderation
-		$mconditions = 'post_options&'.GWF_ForumPost::IN_MODERATION;
+		$mconditions = 'post_options&' . GWF_ForumPost::IN_MODERATION;
 		$mnItems = $posts->countRows($mconditions);
 		$mnPages = GWF_PageMenu::getPagecount($ipp, $mnItems);
 		$mpage = Common::clamp(intval(Common::getGet('mpage')), 1, $mnPages);
@@ -58,8 +58,8 @@ final class Forum_Admin extends GWF_Method
 		$tVars = array(
 			# In Moderation
 			'posts_mod' => $posts->selectObjects('*', $mconditions, $morderby, $ipp, GWF_PageMenu::getFrom($mpage, $ipp)),
-			'sort_url_mod' => GWF_WEB_ROOT.'index.php?mo=Forum&me=Admin&mby=%BY%&mdir=%DIR%',
-			'page_menu_mod' => GWF_PageMenu::display($mpage, $mnPages, sprintf(GWF_WEB_ROOT.'index.php?mo=Forum&me=Admin&mby=%s&mdir=%s&mpage=%%PAGE%%', $mby, $mdir)),
+			'sort_url_mod' => GWF_WEB_ROOT . 'index.php?mo=Forum&me=Admin&mby=%BY%&mdir=%DIR%',
+			'page_menu_mod' => GWF_PageMenu::display($mpage, $mnPages, sprintf(GWF_WEB_ROOT . 'index.php?mo=Forum&me=Admin&mby=%s&mdir=%s&mpage=%%PAGE%%', $mby, $mdir)),
 			# Buttons
 			'href_fix_counters' => $this->getMethodHref('&fixcounters=now'),
 			'href_cleanup' => $this->getMethodHref('&cleanup=now'),

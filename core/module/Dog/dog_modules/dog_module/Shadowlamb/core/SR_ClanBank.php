@@ -9,7 +9,7 @@ final class SR_ClanBank extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_clan_bank'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_clan_bank'; }
 	public function getColumnDefines()
 	{
 		return array(

@@ -10,7 +10,7 @@ final class Dog_News extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_news'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_news'; }
 	public function getOptionsName() { return 'ln_options'; }
 	public function getColumnDefines()
 	{

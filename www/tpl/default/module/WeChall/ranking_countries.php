@@ -25,7 +25,7 @@ foreach ($tVars['data'] as $row)
 	$cid = $row['country_id'];
 	$topuser = $row['topuser'];
 	$style = $hlc == $cid ? $sl : '';
-	$href = GWF_WEB_ROOT.'country_ranking/for/'.$cid.'/'.Common::urlencodeSEO($row['countryname']);
+	$href = GWF_WEB_ROOT . 'country_ranking/for/' . $cid . '/' . Common::urlencodeSEO($row['countryname']);
 	$country = GWF_Country::getByID($cid);
 	echo GWF_Table::rowStart(true, '', '', $style);
 	echo sprintf('<td class="gwf_num">%d</td>', $rank++);
@@ -36,9 +36,9 @@ foreach ($tVars['data'] as $row)
 	echo sprintf('<td class="gwf_num">%s</td>', $row['spc']);
 	echo sprintf('<td class="gwf_num">%d</td>', $row['avg']);
 	echo sprintf('<td class="gwf_num">%d</td>', $row['top3']);
-	echo sprintf('<td><a href="%s" title="%s">%s</a></td>', GWF_WEB_ROOT.'profile/'.urlencode($topuser), $tLang->lang('a_title', array($row['topscore'])), GWF_HTML::display($topuser));
+	echo sprintf('<td><a href="%s" title="%s">%s</a></td>', GWF_WEB_ROOT . 'profile/' . urlencode($topuser), $tLang->lang('a_title', array($row['topscore'])), GWF_HTML::display($topuser));
 	echo GWF_Table::rowEnd();
 }
 echo GWF_Table::end();
 
-echo GWF_Box::box($tLang->lang('scorefaq_box', GWF_WEB_ROOT.'scoring_faq'));
+echo GWF_Box::box($tLang->lang('scorefaq_box', GWF_WEB_ROOT . 'scoring_faq'));

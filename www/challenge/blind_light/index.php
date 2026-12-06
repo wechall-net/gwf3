@@ -62,11 +62,11 @@ $url1 = 'index.php?show=source';
 $url2 = 'index.php?highlight=christmas';
 $url3 = 'index.php?reset=me';
 $egg = '4970342d42344c5657636c3d763f68637461772f6d6f632e65627574756f792e7777772f2f3a70747468';
-$egg = '<span style="color: #eee;">'.$egg.'</span>';
+$egg = '<span style="color: #eee;">' . $egg . '</span>';
 htmlTitleBox($chall->lang('title'), $chall->lang('info', array(BLIGHT_ATTEMPS, $url1, $url2, $url3, $egg)));
 if (Common::getGetString('highlight') === 'christmas')
 {
-	echo GWF_Message::display('[php title=vuln.php]'.file_get_contents('challenge/blind_light/vuln.php').'[/php]');
+	echo GWF_Message::display('[php title=vuln.php]' . file_get_contents('challenge/blind_light/vuln.php') . '[/php]');
 }
 ?>
 <div class="box box_c">

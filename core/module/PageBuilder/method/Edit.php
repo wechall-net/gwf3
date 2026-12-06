@@ -47,21 +47,21 @@ final class PageBuilder_Edit extends GWF_Method
 			$back .= $this->onEdit();
 		} elseif (isset($_POST['unlock']))
 		{
-			return $this->onUnlock().$this->templateEdit();
+			return $this->onUnlock() . $this->templateEdit();
 		} elseif (isset($_POST['delete']))
 		{
-			return $this->onDelete().$this->templateEdit();
+			return $this->onDelete() . $this->templateEdit();
 		} elseif (isset($_POST['translate']))
 		{
-			GWF_Website::redirect($this->module->getMethodURL('Translate', '&pageid='.$page->getID()));
+			GWF_Website::redirect($this->module->getMethodURL('Translate', '&pageid=' . $page->getID()));
 			die();
 		} elseif (isset($_POST['upload']))
 		{
-			require_once GWF_CORE_PATH.'module/PageBuilder/PB_Uploader.php';
-			$back .= PB_Uploader::onUpload($this->module).$this->templateEdit();
+			require_once GWF_CORE_PATH . 'module/PageBuilder/PB_Uploader.php';
+			$back .= PB_Uploader::onUpload($this->module) . $this->templateEdit();
 		}
 
-		return $back.$this->templateEdit();
+		return $back . $this->templateEdit();
 	}
 
 	private function templateEdit()
@@ -153,7 +153,7 @@ final class PageBuilder_Edit extends GWF_Method
 		$page = $this->page;
 
 		$gstring = $this->buildGroupString();
-		$tags = ','.trim(trim($form->getVar('tags')), ',').',';
+		$tags = ',' . trim(trim($form->getVar('tags')), ',') . ',';
 
 		$data = array();
 		if ($page->getVar('page_url') !== ($url = $form->getVar('url')))
@@ -246,7 +246,7 @@ final class PageBuilder_Edit extends GWF_Method
 		# No content change
 		if (!$content_changed)
 		{
-			return $this->module->message('msg_edited', array(GWF_WEB_ROOT.$page->display('page_url'), $page->display('page_title')));
+			return $this->module->message('msg_edited', array(GWF_WEB_ROOT . $page->display('page_url'), $page->display('page_title')));
 		}
 
 		# Content changed!
@@ -259,7 +259,7 @@ final class PageBuilder_Edit extends GWF_Method
 			{
 				return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
 			}
-			return $this->module->message('msg_edited', array(GWF_WEB_ROOT.$page->getVar('page_url'), $page->getVar('page_title')));
+			return $this->module->message('msg_edited', array(GWF_WEB_ROOT . $page->getVar('page_url'), $page->getVar('page_title')));
 		}
 
 		# Else we gonna send moderation mails
@@ -316,7 +316,7 @@ final class PageBuilder_Edit extends GWF_Method
 		{
 			if ($gid > 0)
 			{
-				$back .= ','.$gid;
+				$back .= ',' . $gid;
 			}
 		}
 		return $back === '' ? $back : substr($back, 1);
@@ -423,7 +423,7 @@ final class PageBuilder_Edit extends GWF_Method
 		{
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		$href_delete = GWF_WEB_ROOT.sprintf('index.php?mo=PageBuilder&me=Moderate&token=%s&pageid=%s&action=delete', $this->page->getHashcode(), $this->page->getID());
+		$href_delete = GWF_WEB_ROOT . sprintf('index.php?mo=PageBuilder&me=Moderate&token=%s&pageid=%s&action=delete', $this->page->getHashcode(), $this->page->getID());
 		return $this->module->message('msg_del_confirm', array($href_delete));
 	}
 
@@ -433,7 +433,7 @@ final class PageBuilder_Edit extends GWF_Method
 		{
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
-		$href_unlock = GWF_WEB_ROOT.sprintf('index.php?mo=PageBuilder&me=Moderate&token=%s&pageid=%s&action=unlock', $this->page->getHashcode(), $this->page->getID());
+		$href_unlock = GWF_WEB_ROOT . sprintf('index.php?mo=PageBuilder&me=Moderate&token=%s&pageid=%s&action=unlock', $this->page->getHashcode(), $this->page->getID());
 		return $this->module->message('msg_unlock_confirm', array($href_unlock));
 	}
 }

@@ -5,7 +5,7 @@ final class SR_BountyHistory extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_bounty_hist'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_bounty_hist'; }
 	public function getColumnDefines()
 	{
 		return array(

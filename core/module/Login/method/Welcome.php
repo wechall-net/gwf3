@@ -8,7 +8,7 @@ final class Login_Welcome extends GWF_Method
 	{
 		return
 //			'RewriteRule ^welcome_back$ index.php?mo=Login&me=Welcome'.PHP_EOL.
-			'RewriteRule ^welcome$ index.php?mo=Login&me=Welcome&activated=true'.PHP_EOL;
+			'RewriteRule ^welcome$ index.php?mo=Login&me=Welcome&activated=true' . PHP_EOL;
 //			'RewriteRule ^willkommen$ index.php?mo=Login&me=Welcome'.PHP_EOL.
 //			'RewriteRule ^willkommen_zurück$ index.php?mo=Login&me=Welcome&activated=true'.PHP_EOL;
 	}
@@ -23,7 +23,7 @@ final class Login_Welcome extends GWF_Method
 		if (false === ($user = GWF_Session::getUser())) {
 			return GWF_HTML::err('ERR_LOGIN_REQUIRED');
 		}
-		require_once GWF_CORE_PATH.'module/Login/GWF_LoginHistory.php';
+		require_once GWF_CORE_PATH . 'module/Login/GWF_LoginHistory.php';
 
 		GWF_Hook::call(GWF_Hook::LOGIN_AFTER, $user, array(GWF_Session::getOrDefault('GWF_LOGIN_BACK', GWF_WEB_ROOT)));
 

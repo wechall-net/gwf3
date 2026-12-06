@@ -28,8 +28,8 @@ final class Module_Navigation extends GWF_Module
 	public function getVersion() { return 0.07; }
 	public function getClasses()
 	{
-		require_once GWF_CORE_PATH.'module/PageBuilder/GWF_Page.php';
-		require_once GWF_CORE_PATH.'module/Category/GWF_Category.php';
+		require_once GWF_CORE_PATH . 'module/PageBuilder/GWF_Page.php';
+		require_once GWF_CORE_PATH . 'module/Category/GWF_Category.php';
 		return array('GWF_Navigation', 'GWF_Navigations', 'GWF_NaviPage');
 	}
 	public function onLoadLanguage() { return $this->loadLanguage('lang/navigation'); }
@@ -37,7 +37,7 @@ final class Module_Navigation extends GWF_Module
 //	public function getDependencies() { return array(); }	//PageBuilder here?, Category, GWF_Tree?
 	public function onInstall($dropTable)
 	{
-		require_once GWF_CORE_PATH.'module/Navigation/GWF_NaviInstall.php';
+		require_once GWF_CORE_PATH . 'module/Navigation/GWF_NaviInstall.php';
 		$ret = GWF_NaviInstall::onInstall($this, $dropTable);
 
 		if ($this->cfgInstallPageMenu())

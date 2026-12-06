@@ -203,7 +203,7 @@ final class Shadowlang
 
 	public static function displayItemdescr(SR_Player $player, SR_Item $item)
 	{
-		return self::$LANG_ITEM->langISO($player->getLangISO(), $item->getName().'__desc__');
+		return self::$LANG_ITEM->langISO($player->getLangISO(), $item->getName() . '__desc__');
 	}
 
 	public static function displayItemnameFull(SR_Player $player, SR_Item $item, $short_mods=false, $colors=true)
@@ -222,7 +222,7 @@ final class Shadowlang
 
 				$mod .= sprintf($format, $key, $value);
 			}
-			$back = $back.$player->lang('of').ltrim($mod, ',; ');
+			$back = $back . $player->lang('of') . ltrim($mod, ',; ');
 		}
 
 		if ($colors)
@@ -253,7 +253,7 @@ final class Shadowlang
 				$mod .= sprintf($format, $key, $value);
 			}
 				$of = DOGMOD_Shadowlamb::instance()->langISO($iso, 'of');
-			$back = $back.$of.ltrim($mod, ',; ');
+			$back = $back . $of . ltrim($mod, ',; ');
 		}
 
 		return $back;

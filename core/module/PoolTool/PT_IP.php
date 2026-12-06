@@ -2,7 +2,7 @@
 final class PT_IP extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'pt_ip'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'pt_ip'; }
 	public function getColumnDefines()
 	{
 		return array(

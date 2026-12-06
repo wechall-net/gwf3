@@ -1,5 +1,5 @@
 <?php
-define('DOG_PATH', __DIR__.'/');
+define('DOG_PATH', __DIR__ . '/');
 define('DOG_VERSION', '0.94a');
 require_once 'dog_include/Dog_Includes.php';
 
@@ -202,7 +202,7 @@ final class Dog
 
 	public static function scopeError($abc)
 	{
-		Dog::rply('err_scope_'.$abc);
+		Dog::rply('err_scope_' . $abc);
 	}
 
 	public static function hasPermission(Dog_Server $serv, $chan, Dog_User $user, $priv, $abc=NULL, $needlogin=true)
@@ -223,7 +223,7 @@ final class Dog
 
 	public static function permissionError($privchar)
 	{
-		Dog::rply('err_no_perm', array($privchar, self::lang('priv_'.$privchar)));
+		Dog::rply('err_no_perm', array($privchar, self::lang('priv_' . $privchar)));
 	}
 
 	public static function lang($key, $args=NULL) { return Dog_Lang::langISO(self::getLangISO(), $key, $args); }
@@ -503,7 +503,7 @@ final class Dog
 
 		# Include event code
 		$event = self::$LAST_MSG->getCommand();
-		$path = DOG_PATH.'dog_event/'.$event.'.php';
+		$path = DOG_PATH . 'dog_event/' . $event . '.php';
 		if (Common::isFile($path))
 		{
 			include $path;
@@ -523,7 +523,7 @@ final class Dog
 // 			}
 
 			# Execute module hooks
-			Dog_Module::map('event_'.$event);
+			Dog_Module::map('event_' . $event);
 		}
 
 		# Clear vars that might not get set in events.

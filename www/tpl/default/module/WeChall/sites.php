@@ -55,11 +55,11 @@ foreach ($tVars['sites'] as $site)
 }
 echo GWF_Table::end();
 
-echo GWF_Box::box($tLang->lang('sites_join_b', array(GWF_WEB_ROOT.'join_us')), $tLang->lang('sites_join_t'));
+echo GWF_Box::box($tLang->lang('sites_join_b', array(GWF_WEB_ROOT . 'join_us')), $tLang->lang('sites_join_t'));
 
 if (GWF_User::isAdminS())
 {
 	echo GWF_Button::wrapStart();
-	echo GWF_Button::add($tLang->lang('btn_add_site'), GWF_WEB_ROOT.'site/add');
+	echo GWF_Button::add($tLang->lang('btn_add_site'), GWF_WEB_ROOT . 'site/add');
 	echo GWF_Button::wrapEnd();
 }

@@ -9,16 +9,16 @@ final class WeChall_Freeze extends GWF_Method
 
 	public function execute()
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
-		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteDescr.php';
-		require_once GWF_CORE_PATH.'module/WeChall/WC_Freeze.php';
-		require_once GWF_CORE_PATH.'module/WeChall/WC_HistoryUser2.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_RegAt.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteDescr.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_Freeze.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_HistoryUser2.php';
 		if (false !== Common::getPost('freeze')) {
-			return $this->onFreeze().$this->templateFreeze();
+			return $this->onFreeze() . $this->templateFreeze();
 		}
 
 		if (false !== ($data = Common::getPost('unfreeze'))) {
-			return $this->onUnFreeze($data).$this->templateFreeze();
+			return $this->onUnFreeze($data) . $this->templateFreeze();
 		}
 
 		return $this->templateFreeze();
@@ -86,8 +86,8 @@ final class WeChall_Freeze extends GWF_Method
 			'frozen' => $freezes->selectObjects('*', '', $orderby, $ipp, $from),
 			'form' => $form->templateY($this->module->lang('ft_freeze')),
 			'form_action' => $this->getMethodHref(),
-			'page_menu' => GWF_PageMenu::display($page, $nPages, sprintf(GWF_WEB_ROOT.'index.php?mo=WeChall&me=Freeze&by=%s&dir=%s&page=%%PAGE%%', urlencode($by), urlencode($dir))),
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=WeChall&me=Freeze&by=%BY%&dir=%DIR%',
+			'page_menu' => GWF_PageMenu::display($page, $nPages, sprintf(GWF_WEB_ROOT . 'index.php?mo=WeChall&me=Freeze&by=%s&dir=%s&page=%%PAGE%%', urlencode($by), urlencode($dir))),
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=WeChall&me=Freeze&by=%BY%&dir=%DIR%',
 			'href_ddos' => $this->module->getMethodURL('UpdateAll'),
 			'href_convert' => $this->module->getMethodURL('Convert'),
 			'href_update' => $this->module->getMethodURL('Admin', '&remote_update=yes'),

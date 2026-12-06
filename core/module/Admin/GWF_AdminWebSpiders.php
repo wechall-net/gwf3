@@ -35,7 +35,7 @@ final class GWF_AdminWebSpiders
 
 		GDO::table('GWF_Webspider')->createTable(true);
 
-		$filename = GWF_CORE_PATH.'module/Admin/'.self::SPIDER_FILE;
+		$filename = GWF_CORE_PATH . 'module/Admin/' . self::SPIDER_FILE;
 		if (false === ($fh = fopen($filename, 'r'))) {
 			return GWF_HTML::err('ERR_FILE_NOT_FOUND', $filename);
 		}
@@ -116,7 +116,7 @@ final class GWF_AdminWebSpiders
 		GWF_Numeric::setInputCharset('0123456789abcdef');
 		GWF_Numeric::setOutputCharset('0123456789');
 
-		$botname = '['.$botname.']';
+		$botname = '[' . $botname . ']';
 		if (false === ($user = GWF_User::getByName($botname))) {
 			if (false === ($user = self::insert_bot($botname))) {
 				return false;
@@ -154,7 +154,7 @@ final class GWF_AdminWebSpiders
 
 		$ranged = self::merge_ranges($ranged);
 
-		echo "Total Ranges: ".count($ranged).".<br/>";
+		echo "Total Ranges: " . count($ranged) . ".<br/>";
 
 		GWF_Numeric::setInputCharset('0123456789');
 		GWF_Numeric::setOutputCharset('0123456789abcdef');
@@ -172,7 +172,7 @@ final class GWF_AdminWebSpiders
 	private static function convertToHex($ip)
 	{
 		$ip = GWF_Numeric::baseConvert($ip, 10, 16);
-		return str_repeat('0', 32-strlen($ip)).$ip;
+		return str_repeat('0', 32-strlen($ip)) . $ip;
 	}
 
 	private static function merge_ranges(array $ranged)
@@ -286,8 +286,8 @@ final class GWF_AdminWebSpiders
 	private static function get_ip_range($ip)
 	{
 		$count = 3 - substr_count($ip, '.');
-		$ipmin = $ip.str_repeat('.0', $count);
-		$ipmax = $ip.str_repeat('.255', $count);
+		$ipmin = $ip . str_repeat('.0', $count);
+		$ipmax = $ip . str_repeat('.255', $count);
 //		echo "Crating range from shortcut. $ipmin-$ipmax<br/>";
 		return array(
 			GWF_Numeric::baseConvert(GWF_IP6::getIP(GWF_IP6::HEX_128, $ipmin), 16, 10),

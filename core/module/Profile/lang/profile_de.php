@@ -6,20 +6,20 @@ $lang = array(
 	'pt_settings' => 'Profil Einstellungen',
 
 	# Meta Tags
-	'mt_profile' => '%s`s Profil, '.GWF_SITENAME.', %s, Profil',
-	'mt_settings' => GWF_SITENAME.', Profil, Einstellungen, Bearbeiten, Kontakt, Daten',
+	'mt_profile' => '%s`s Profil, ' . GWF_SITENAME . ', %s, Profil',
+	'mt_settings' => GWF_SITENAME . ', Profil, Einstellungen, Bearbeiten, Kontakt, Daten',
 
 	# Meta Description
-	'md_profile' => '%s`s Profil auf '.GWF_SITENAME.'.',
-	'md_settings' => 'Ihre Profil Einstellungen auf '.GWF_SITENAME.'.',
+	'md_profile' => '%s`s Profil auf ' . GWF_SITENAME . '.',
+	'md_settings' => 'Ihre Profil Einstellungen auf ' . GWF_SITENAME . '.',
 
 	# Info
 	'pi_help' =>
-		'Um Ihren Avatar hochzuladen, nutzen Sie bitte die Haupt-Konto-Einstellungen.<br/>'.
-		'Um eine Signatur in Ihren Foren Beiträgen hinzuzufügen, nutzen Sie die Forum-Einstellungen.<br/>'.
-		'PM und andere Module bieten auch eine separate Seite für deren Einstelllungen.<br/>'.
-		'<b>Alle Ihre Profileinstellungen sind öffentlich einsehbar, geben Sie daher nicht zu viel von ihnen preis</b>.<br/>'.
-		'Wenn Sie Ihre EMail verstecken, achten Sie auf Ihre Konto-Einstellungen, da es dort zusätzlich eine globale EMail-Einstellung gibt.<br/>'.
+		'Um Ihren Avatar hochzuladen, nutzen Sie bitte die Haupt-Konto-Einstellungen.<br/>' .
+		'Um eine Signatur in Ihren Foren Beiträgen hinzuzufügen, nutzen Sie die Forum-Einstellungen.<br/>' .
+		'PM und andere Module bieten auch eine separate Seite für deren Einstelllungen.<br/>' .
+		'<b>Alle Ihre Profileinstellungen sind öffentlich einsehbar, geben Sie daher nicht zu viel von ihnen preis</b>.<br/>' .
+		'Wenn Sie Ihre EMail verstecken, achten Sie auf Ihre Konto-Einstellungen, da es dort zusätzlich eine globale EMail-Einstellung gibt.<br/>' .
 		'Es ist möglich Ihr Profil vor Gästen oder Suchmaschinen zu verstecken.',
 
 	# Errors

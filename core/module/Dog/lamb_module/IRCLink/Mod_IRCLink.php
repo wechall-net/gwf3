@@ -34,7 +34,7 @@ final class DOGMOD_IRCLink extends Dog_Module
 	private function onReload(Dog_Server $server)
 	{
 		$this->onInitB($server);
-		Lamb::instance()->reply('Reloaded the Links. Number of active irc links: '.count($this->links).'.');
+		Lamb::instance()->reply('Reloaded the Links. Number of active irc links: ' . count($this->links) . '.');
 	}
 
 	public function saveLinks()
@@ -117,7 +117,7 @@ final class DOGMOD_IRCLink extends Dog_Module
 			list($s, $chan) = explode(':', $link);
 			$chan = strtolower($chan);
 			if (false === ($serv = Dog_Server::getByMsg($s))) {
-				return 'Unknown Server: '.$s;
+				return 'Unknown Server: ' . $s;
 			}
 			$sid = $serv->getID();
 			$l = "$sid:$chan";
@@ -211,7 +211,7 @@ final class DOGMOD_IRCLink extends Dog_Module
 
 	private function onPrivmsgB(Dog_Server $server, Dog_User $user, $link, $origin, $message)
 	{
-		echo __METHOD__."($link)";
+		echo __METHOD__ . "($link)";
 		$targets = explode(',', $link);
 		$spam = false;
 		foreach ($targets as $i => $target)

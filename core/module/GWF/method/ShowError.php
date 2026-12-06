@@ -10,7 +10,7 @@ final class GWF_ShowError extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^error/(.*?)$ index.php?mo=GWF&me=ShowError&code=$1'.PHP_EOL;
+		return 'RewriteRule ^error/(.*?)$ index.php?mo=GWF&me=ShowError&code=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -35,7 +35,7 @@ final class GWF_ShowError extends GWF_Method
 			return GWF_HTML::err('ERR_NO_PERMISSION');
 		}
 
-		@header($_SERVER['SERVER_PROTOCOL'].' '.$code.' '.$codes[$code]);
+		@header($_SERVER['SERVER_PROTOCOL'] . ' ' . $code . ' ' . $codes[$code]);
 
 		# Generate template
 		$tVars = array(
@@ -73,7 +73,7 @@ final class GWF_ShowError extends GWF_Method
 
 	public static function errorMail($subject, $body)
 	{
-		return GWF_Mail::sendDebugMail(': HTTP Error '.$subject, $body);
+		return GWF_Mail::sendDebugMail(': HTTP Error ' . $subject, $body);
 	}
 
 	private static function getMessage($code)

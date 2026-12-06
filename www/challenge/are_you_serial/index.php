@@ -27,7 +27,7 @@ echo GWF_Box::box($chall->lang('info', array($a1, $a2, $a3, $a4, $a5, $a6, 'code
 $file = Common::getGetString('ShowSource', '');
 if (in_array($file, $files, true))
 {
-	$path = 'challenge/are_you_serial/'.$file;
+	$path = 'challenge/are_you_serial/' . $file;
 	$message = sprintf('[PHP title=%s]%s[/PHP]', $file, file_get_contents($path));
 	echo GWF_Message::display($message);
 }

@@ -21,16 +21,16 @@ final class Admin_GroupEdit extends GWF_Method
 		}
 
 		if (false !== ($uid = Common::getGet('rem'))) {
-			return $this->module->templateNav().$this->onRemFromGroup($uid).$this->templateEdit();
+			return $this->module->templateNav() . $this->onRemFromGroup($uid) . $this->templateEdit();
 		}
 		if (false !== (Common::getPost('edit'))) {
-			return $this->module->templateNav().$this->onEditGroup().$this->templateEdit();
+			return $this->module->templateNav() . $this->onEditGroup() . $this->templateEdit();
 		}
 		if (false !== (Common::getPost('add_to_group'))) {
-			return $this->module->templateNav().$this->onAddToGroup().$this->templateEdit();
+			return $this->module->templateNav() . $this->onAddToGroup() . $this->templateEdit();
 		}
 
-		return $this->module->templateNav().$this->templateEdit();
+		return $this->module->templateNav() . $this->templateEdit();
 	}
 
 	################
@@ -50,10 +50,10 @@ final class Admin_GroupEdit extends GWF_Method
 	public function getGroupViewSelect($selected, $name)
 	{
 		$data = array(
-			array((string)0x100, $this->module->lang('th_group_options&'.((string)0x100))),
-			array((string)0x200, $this->module->lang('th_group_options&'.((string)0x200))),
-			array((string)0x400, $this->module->lang('th_group_options&'.((string)0x400))),
-			array((string)0x800, $this->module->lang('th_group_options&'.((string)0x800))),
+			array((string)0x100, $this->module->lang('th_group_options&' . ((string)0x100))),
+			array((string)0x200, $this->module->lang('th_group_options&' . ((string)0x200))),
+			array((string)0x400, $this->module->lang('th_group_options&' . ((string)0x400))),
+			array((string)0x800, $this->module->lang('th_group_options&' . ((string)0x800))),
 		);
 		return GWF_Select::display($name, $data, $selected);
 	}
@@ -61,11 +61,11 @@ final class Admin_GroupEdit extends GWF_Method
 	public function getGroupInviteSelect($selected, $name)
 	{
 		$data = array(
-			array((string)0x01, $this->module->lang('th_group_options&'.((string)0x01))),
-			array((string)0x02, $this->module->lang('th_group_options&'.((string)0x02))),
-			array((string)0x04, $this->module->lang('th_group_options&'.((string)0x04))),
-			array((string)0x08, $this->module->lang('th_group_options&'.((string)0x08))),
-			array((string)0x10, $this->module->lang('th_group_options&'.((string)0x10))),
+			array((string)0x01, $this->module->lang('th_group_options&' . ((string)0x01))),
+			array((string)0x02, $this->module->lang('th_group_options&' . ((string)0x02))),
+			array((string)0x04, $this->module->lang('th_group_options&' . ((string)0x04))),
+			array((string)0x08, $this->module->lang('th_group_options&' . ((string)0x08))),
+			array((string)0x10, $this->module->lang('th_group_options&' . ((string)0x10))),
 		);
 		return GWF_Select::display($name, $data, $selected);
 	}
@@ -110,7 +110,7 @@ final class Admin_GroupEdit extends GWF_Method
 		$tVars = array(
 			'group' => $this->group,
 			'form' => $this->getForm()->templateY($this->module->lang('ft_edit_group', array($this->group->display('group_name')))),
-			'form_add' => $this->getFormAdd()->templateX($this->module->lang('ft_add_to_group'),$this->getMethodHREF('&gid='.$gid)),
+			'form_add' => $this->getFormAdd()->templateX($this->module->lang('ft_add_to_group'),$this->getMethodHREF('&gid=' . $gid)),
 //			'users' => $groups->selectColumn('ug_userid', $conditions),
 			'userids' => $groups->selectColumn('ug_userid', $conditions, '', NULL, $ipp, $from),
 			'pagemenu' => GWF_PageMenu::display($page, $nPages, $this->getMethodHref(sprintf('&gid=%d&page=%%PAGE%%', $gid))),

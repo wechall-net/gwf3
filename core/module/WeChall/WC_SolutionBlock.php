@@ -8,7 +8,7 @@ final class WC_SolutionBlock extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_solution_block'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_solution_block'; }
 	public function getColumnDefines()
 	{
 		return array(

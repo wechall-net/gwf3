@@ -37,7 +37,7 @@ final class TGC_Server implements MessageComponentInterface
 			TGC_Commands::execute($player, $msg);
 		} else {
 			echo $player;
-			$from->send('ERR:'.$player);
+			$from->send('ERR:' . $player);
 		}
 	}
 

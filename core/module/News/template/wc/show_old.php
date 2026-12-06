@@ -32,10 +32,10 @@ if ($tVars['page'] === 1) {
 
 <?php echo $tVars['page_menu']; ?>
 
-<?php if ($tVars['may_add']) { echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">'.GWF_Button::add($tLang->lang('btn_add'), $tVars['href_add']).'</div></div>'; } ?>
+<?php if ($tVars['may_add']) { echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">' . GWF_Button::add($tLang->lang('btn_add'), $tVars['href_add']) . '</div></div>'; } ?>
 
 <?php
 if ($tVars['can_sign']) {
-	echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">'.GWF_Button::generic($tLang->lang('btn_sign'), $tVars['href_sign_news']).'</div></div>';
+	echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">' . GWF_Button::generic($tLang->lang('btn_sign'), $tVars['href_sign_news']) . '</div></div>';
 }
 ?>

@@ -16,7 +16,7 @@ final class GWF_RegisterCronjob extends GWF_Cronjob
 	{
 		$cut = time() - $module->getActivationThreshold();
 
-		self::log('Deleting user activations older than '.GWF_Time::displayTimestamp($cut));
+		self::log('Deleting user activations older than ' . GWF_Time::displayTimestamp($cut));
 
 		$table = new GWF_UserActivation(false);
 		$result = $table->deleteWhere("timestamp<$cut");

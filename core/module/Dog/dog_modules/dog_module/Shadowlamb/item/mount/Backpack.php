@@ -3,7 +3,7 @@ require_once 'Pockets.php';
 class Item_Backpack extends Item_Pockets
 {
 	const BACKPACK_WEIGHT = 2000;
-	public function getItemDescription() { 'A backpack allows you to walk a bit faster and carry '.Shadowfunc::displayWeight(self::BACKPACK_WEIGHT); }
+	public function getItemDescription() { 'A backpack allows you to walk a bit faster and carry ' . Shadowfunc::displayWeight(self::BACKPACK_WEIGHT); }
 	public function getItemPrice() { return 125.00; }
 
 // 	public function getMountWeight() { return 0; }

@@ -14,9 +14,9 @@ final class Shadowcmd_debug extends Shadowcmd
 		{
 			$item instanceof SR_Item;
 			$total_amt += $item->getAmount();
-			printf("%99s: %20s %10s\n", $item->getItemName(), $item->getAmount().'x'.$item->getItemWeight(), $item->getItemWeightStacked());
+			printf("%99s: %20s %10s\n", $item->getItemName(), $item->getAmount() . 'x' . $item->getItemWeight(), $item->getItemWeightStacked());
 		}
-		printf("%99s: %20s %10s\n", 'Total weight according to stats', $total_amt.' items', $player->get('weight'));
+		printf("%99s: %20s %10s\n", 'Total weight according to stats', $total_amt . ' items', $player->get('weight'));
 	}
 }
 ?>

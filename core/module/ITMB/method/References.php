@@ -9,7 +9,7 @@ final class ITMB_References extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^itmb/references/?$ index.php?mo=ITMB&me=References'.PHP_EOL;
+		return 'RewriteRule ^itmb/references/?$ index.php?mo=ITMB&me=References' . PHP_EOL;
 	}
 
 	public function execute()

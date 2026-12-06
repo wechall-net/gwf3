@@ -58,13 +58,13 @@ $lang = array(
 	'msg_marked_read' => 'Teema %s märgiti õnnestunult loetuks.',
 
 	# Titles
-	'forum_title' => GWF_SITENAME.' Foorumid',
+	'forum_title' => GWF_SITENAME . ' Foorumid',
 	'ft_add_board' => 'Lisa tahvel',
 	'ft_add_thread' => 'Lisa teema',
 	'ft_edit_board' => 'Muuda olemasolevat tahvlit',
 	'ft_edit_thread' => 'Muuda teemat',
 	'ft_options' => 'Seadista oma foorumisätted',
-	'pt_thread' => '%2$s ['.GWF_SITENAME.']->%1$s',
+	'pt_thread' => '%2$s [' . GWF_SITENAME . ']->%1$s',
 	'ft_reply' => 'Vasta teemale',
 	'pt_board' => '%s',
 //	'pt_board' => '%s ['.GWF_SITENAME.']',
@@ -171,66 +171,66 @@ $lang = array(
 	'latest_threads' => 'Viimased tegevused',
 
 	# Moderation EMail
-	'modmail_subj' => GWF_SITENAME.': Modereeri postitust',
+	'modmail_subj' => GWF_SITENAME . ': Modereeri postitust',
 	'modmail_body' =>
-		'Dear Staff'.PHP_EOL.
-		PHP_EOL.
-		'Uus postitus või teema leheküljel '.GWF_SITENAME.' Foorumid, mis vajavad modereerimist.'.PHP_EOL.
-		PHP_EOL.
-		'Tahvel: %s'.PHP_EOL.
-		'Teema: %s'.PHP_EOL.
-		'Kellelt: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Teema kustutamiseks kasuta seda linki:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Postituse lubamiseks kasuta seda linki:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Postitust näidatakse automaatselt peale %s'.PHP_EOL.
-		PHP_EOL.
-		'Siirad tervitused'.PHP_EOL.
-		'The '.GWF_SITENAME.' Meeskond'.PHP_EOL,
+		'Dear Staff' . PHP_EOL .
+		PHP_EOL .
+		'Uus postitus või teema leheküljel ' . GWF_SITENAME . ' Foorumid, mis vajavad modereerimist.' . PHP_EOL .
+		PHP_EOL .
+		'Tahvel: %s' . PHP_EOL .
+		'Teema: %s' . PHP_EOL .
+		'Kellelt: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Teema kustutamiseks kasuta seda linki:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Postituse lubamiseks kasuta seda linki:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Postitust näidatakse automaatselt peale %s' . PHP_EOL .
+		PHP_EOL .
+		'Siirad tervitused' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' Meeskond' . PHP_EOL,
 
 	# New Post EMail
-	'submail_subj' => GWF_SITENAME.': Uus postitus: "%s" by %s in %s',
+	'submail_subj' => GWF_SITENAME . ': Uus postitus: "%s" by %s in %s',
 	'submail_body' =>
-		'Lugupeetud %s'.PHP_EOL.
-		PHP_EOL.
-		'On %s uut postitust '.GWF_SITENAME.' foorumis'.PHP_EOL.
-		PHP_EOL.
-		'Tahvel: %s'.PHP_EOL.
-		'Teema: %s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL. # Multiple msgs possible
-		PHP_EOL.
-		PHP_EOL.
-		'To view the thread please visit this page:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Et lahkuda sellest teemast, vajuta sellele lingile:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Et lahkuda kogu tahvlist, vajuta sellele lingile:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Siirad tervitused'.PHP_EOL.
-		'The '.GWF_SITENAME.' Meeskond'.PHP_EOL,
+		'Lugupeetud %s' . PHP_EOL .
+		PHP_EOL .
+		'On %s uut postitust ' . GWF_SITENAME . ' foorumis' . PHP_EOL .
+		PHP_EOL .
+		'Tahvel: %s' . PHP_EOL .
+		'Teema: %s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL . # Multiple msgs possible
+		PHP_EOL .
+		PHP_EOL .
+		'To view the thread please visit this page:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Et lahkuda sellest teemast, vajuta sellele lingile:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Et lahkuda kogu tahvlist, vajuta sellele lingile:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Siirad tervitused' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' Meeskond' . PHP_EOL,
 
 	'submail_body_part' =>  # that`s the %s above
-		'Kellelt: %s'.PHP_EOL.
-		'Pealkiri: %s'.PHP_EOL.
-		'Sõnum:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
+		'Kellelt: %s' . PHP_EOL .
+		'Pealkiri: %s' . PHP_EOL .
+		'Sõnum:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
 		PHP_EOL,
 
 	# v2.01 (last seen)
@@ -297,8 +297,8 @@ $lang = array(
 	'lang_board_descr' => 'For %s language',
 	'lang_root_title' => 'Foreign language',
 	'lang_root_descr' => 'Non english boards',
-	'md_board' => GWF_SITENAME.' Forums. %s',
-	'mt_board' => GWF_SITENAME.', Forum, Guest Posts, Alternate, Forum, Software',
+	'md_board' => GWF_SITENAME . ' Forums. %s',
+	'mt_board' => GWF_SITENAME . ', Forum, Guest Posts, Alternate, Forum, Software',
 
 	# v2.10 subscribers
 	'subscribers' => '%s have subscribed to this thread and receive emails on new posts.',

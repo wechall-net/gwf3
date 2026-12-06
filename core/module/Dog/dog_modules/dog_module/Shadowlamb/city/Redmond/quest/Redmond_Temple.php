@@ -52,7 +52,7 @@ final class Quest_Redmond_Temple extends SR_Quest
 
 	public function onMerchandize(SR_TalkingNPC $npc, SR_Player $player)
 	{
-		$npc->reply($this->lang('m_'.rand(0,4)));
+		$npc->reply($this->lang('m_' . rand(0,4)));
 		if ($this->isInQuest($player))
 		{
 			$this->increaseAmount(1);

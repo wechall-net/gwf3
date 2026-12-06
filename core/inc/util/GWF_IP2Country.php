@@ -12,7 +12,7 @@ final class GWF_IP2Country extends GDO
 	###########
 	### GDO ###
 	###########
-	public function getTableName() { return GWF_TABLE_PREFIX.'ip2country'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'ip2country'; }
 	public function getClassName() { return __CLASS__; }
 	public function getColumnDefines()
 	{

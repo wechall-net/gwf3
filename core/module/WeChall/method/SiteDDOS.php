@@ -22,8 +22,8 @@ final class WeChall_SiteDDOS extends GWF_Method
 //		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
 
 		$siteid = $site->getVar('site_id');
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
-		$users = GWF_TABLE_PREFIX.'user';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
+		$users = GWF_TABLE_PREFIX . 'user';
 		$query = "SELECT u.* FROM $regat JOIN $users u ON regat_uid=user_id WHERE regat_sid=$siteid";
 
 		$db = gdo_db();

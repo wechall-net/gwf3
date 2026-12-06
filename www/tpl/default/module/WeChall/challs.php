@@ -27,8 +27,8 @@ $dir = $tVars['dir'];
 if ($show_tags_and_filters)
 {
 	$cloud = '';
-	$cloud .= '<div class="gwf_tags_outer">'.PHP_EOL;
-	$cloud .= '<div class="gwf_tags">'.PHP_EOL;
+	$cloud .= '<div class="gwf_tags_outer">' . PHP_EOL;
+	$cloud .= '<div class="gwf_tags">' . PHP_EOL;
 	$cloud_tags = '';
 	foreach ($tVars['tags'] as $tag => $count)
 	{
@@ -42,17 +42,17 @@ if ($show_tags_and_filters)
 			}
 		}
 		if ($count || $tag === $tVars['tag']) {
-			$href = GWF_WEB_ROOT.$tVars['filter_prefix'].'challs/'.$tag.'/by/'.urlencode($by).'/'.urlencode($dir).'/page-1';
-			$text = $tag.'('.$count.')';
-			$cloud_tags .= ', '.GWF_HTML::anchor($href, $text);
+			$href = GWF_WEB_ROOT . $tVars['filter_prefix'] . 'challs/' . $tag . '/by/' . urlencode($by) . '/' . urlencode($dir) . '/page-1';
+			$text = $tag . '(' . $count . ')';
+			$cloud_tags .= ', ' . GWF_HTML::anchor($href, $text);
 		}
 	}
-	$href = GWF_WEB_ROOT.$tVars['filter_prefix'].'challs/by/'.urlencode($by).'/'.urlencode($dir).'/page-1';
-	$text = 'All('.count($challs).')';
-	$cloud .= GWF_HTML::anchor($href, $text).$cloud_tags;
-	$cloud .= '</div>'.PHP_EOL;
-	$cloud .= '</div>'.PHP_EOL;
-	echo $cloud.PHP_EOL;
+	$href = GWF_WEB_ROOT . $tVars['filter_prefix'] . 'challs/by/' . urlencode($by) . '/' . urlencode($dir) . '/page-1';
+	$text = 'All(' . count($challs) . ')';
+	$cloud .= GWF_HTML::anchor($href, $text) . $cloud_tags;
+	$cloud .= '</div>' . PHP_EOL;
+	$cloud .= '</div>' . PHP_EOL;
+	echo $cloud . PHP_EOL;
 }
 
 if ($show_tags_and_filters)
@@ -89,13 +89,13 @@ if (!$show_tags_and_filters)
   }
 }
 echo '<table class="wc_chall_table">';
-$raw = '<tr><th colspan="10">'.$tVars['table_title'].'</th></tr>';
+$raw = '<tr><th colspan="10">' . $tVars['table_title'] . '</th></tr>';
 echo GWF_Table::displayHeaders1($headers, $tVars['sort_url'], 'chall_date', 'DESC', 'by', 'dir', $raw);
 $is_admin = GWF_User::isAdminS();
 
-$icon_vote = GWF_WEB_ROOT.'tpl/wc4/ico/vote.gif';
-$icon_voted = GWF_WEB_ROOT.'tpl/wc4/ico/voted.gif';
-$icon_novote = GWF_WEB_ROOT.'tpl/wc4/ico/show_votes.gif';
+$icon_vote = GWF_WEB_ROOT . 'tpl/wc4/ico/vote.gif';
+$icon_voted = GWF_WEB_ROOT . 'tpl/wc4/ico/voted.gif';
+$icon_novote = GWF_WEB_ROOT . 'tpl/wc4/ico/show_votes.gif';
 
 $alt = $tLang->lang('alt_challvotes');
 $txt_edit = WC_HTML::lang('btn_edit_chall');
@@ -123,15 +123,15 @@ foreach ($challs as $chall)
 	$href_votes = $chall->hrefVotes();
 
 	echo GWF_Table::rowStart();
-	echo '<td class="gwf_num">'.$chall->getVar('chall_score').'</td>'.PHP_EOL;
-	echo '<td class="nowrap" colspan="2">'.$edit.$chall->displayLink($tVars['show_colors'] ? $solved : NULL).'</td>'.PHP_EOL;
-	echo '<td class="gwf_num"><a href="'.$chall->getSolverHREF().'">'.$chall->getVar('chall_solvecount').'</a></td>'.PHP_EOL;
-	echo '<td class="gwf_date">'.$chall->displayAge().'</td>'.PHP_EOL;
-	echo sprintf('<td class="gwf_num"><a href="%s">%s<img src="%s" title="%s" alt="%s" /></a></td>', $href_votes, $chall->getVar('chall_votecount'), $icon, $alt, $alt).PHP_EOL;
-	echo '<td class="gwf_num">'.sprintf('<a href="%s">%s</a>', $href_votes, $chall->displayDif()).'</td>'.PHP_EOL;
-	echo '<td class="gwf_num">'.sprintf('<a href="%s">%s</a>', $href_votes, $chall->displayEdu()).'</td>'.PHP_EOL;
-	echo '<td class="gwf_num">'.sprintf('<a href="%s">%s</a>', $href_votes, $chall->displayFun()).'</td>'.PHP_EOL;
-	echo '<td>'.$chall->displayBoardLinks(true, $solved).'</td>'.PHP_EOL;
+	echo '<td class="gwf_num">' . $chall->getVar('chall_score') . '</td>' . PHP_EOL;
+	echo '<td class="nowrap" colspan="2">' . $edit . $chall->displayLink($tVars['show_colors'] ? $solved : NULL) . '</td>' . PHP_EOL;
+	echo '<td class="gwf_num"><a href="' . $chall->getSolverHREF() . '">' . $chall->getVar('chall_solvecount') . '</a></td>' . PHP_EOL;
+	echo '<td class="gwf_date">' . $chall->displayAge() . '</td>' . PHP_EOL;
+	echo sprintf('<td class="gwf_num"><a href="%s">%s<img src="%s" title="%s" alt="%s" /></a></td>', $href_votes, $chall->getVar('chall_votecount'), $icon, $alt, $alt) . PHP_EOL;
+	echo '<td class="gwf_num">' . sprintf('<a href="%s">%s</a>', $href_votes, $chall->displayDif()) . '</td>' . PHP_EOL;
+	echo '<td class="gwf_num">' . sprintf('<a href="%s">%s</a>', $href_votes, $chall->displayEdu()) . '</td>' . PHP_EOL;
+	echo '<td class="gwf_num">' . sprintf('<a href="%s">%s</a>', $href_votes, $chall->displayFun()) . '</td>' . PHP_EOL;
+	echo '<td>' . $chall->displayBoardLinks(true, $solved) . '</td>' . PHP_EOL;
 	echo GWF_Table::rowEnd();
 }
 echo '</table>';

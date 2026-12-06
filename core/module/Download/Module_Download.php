@@ -90,7 +90,7 @@ final class Module_Download extends GWF_Module
 	##################
 	public function hrefAdd()
 	{
-		return GWF_WEB_ROOT.'index.php?mo=Download&me=Add';
+		return GWF_WEB_ROOT . 'index.php?mo=Download&me=Add';
 	}
 
 	public function mayDownload($user, GWF_Download $download)

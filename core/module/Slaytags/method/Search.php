@@ -7,7 +7,7 @@ final class Slaytags_Search extends GWF_Method
 
 	public function execute()
 	{
-		require_once GWF_CORE_PATH.'module/Slaytags/Slay_TagSelect.php';
+		require_once GWF_CORE_PATH . 'module/Slaytags/Slay_TagSelect.php';
 
 		if (isset($_GET['searchterm']))
 		{
@@ -21,7 +21,7 @@ final class Slaytags_Search extends GWF_Method
 	{
 		$form = $this->formSearch();
 		$tVars = array(
-			'form' => $form->templateX($this->module->lang('ft_search'), GWF_WEB_ROOT.'index.php'),
+			'form' => $form->templateX($this->module->lang('ft_search'), GWF_WEB_ROOT . 'index.php'),
 			'pagemenu' => '',
 			'matches' => array(),
 			'sort_url' => '',
@@ -58,7 +58,7 @@ final class Slaytags_Search extends GWF_Method
 		$form = $this->formSearch();
 		if (false !== ($error = $form->validate($this->module)))
 		{
-			return $error.$this->templateSearch();
+			return $error . $this->templateSearch();
 		}
 
 		$ipp = self::IPP;
@@ -69,7 +69,7 @@ final class Slaytags_Search extends GWF_Method
 		$joins = array('lyrics');
 		if (false === ($where = GWF_QuickSearch::getQuickSearchConditions($table, array('ss_artist', 'ss_title', 'ss_composer'), $term)))
 		{
-			return GWF_HTML::err('ERR_SEARCH_TERM').$this->templateSearch();
+			return GWF_HTML::err('ERR_SEARCH_TERM') . $this->templateSearch();
 		}
 		$term2 = GDO::escape($term);
 //		$term2 = str_replace(array('%', '_'), array('\\%', '\\_'), $term);
@@ -112,10 +112,10 @@ final class Slaytags_Search extends GWF_Method
 		$headers[] = array($this->module->lang('th_tags'));
 
 		$tVars = array(
-			'form' => $form->templateX($this->module->lang('ft_search'), GWF_WEB_ROOT.'index.php'),
-			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.sprintf('index.php?mo=Slaytags&me=Search&searchterm=%s&searchtag=%s&by=%s&dir=%s&page=%%PAGE%%', urlencode($term), $tag, urlencode($by), urlencode($dir))),
+			'form' => $form->templateX($this->module->lang('ft_search'), GWF_WEB_ROOT . 'index.php'),
+			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . sprintf('index.php?mo=Slaytags&me=Search&searchterm=%s&searchtag=%s&by=%s&dir=%s&page=%%PAGE%%', urlencode($term), $tag, urlencode($by), urlencode($dir))),
 			'matches' => $matches,
-			'sort_url' => GWF_WEB_ROOT.sprintf('index.php?mo=Slaytags&me=Search&searchterm=%s&searchtag=%s&by=%%BY%%&dir=%%DIR%%&page=1', urlencode($term), $tag),
+			'sort_url' => GWF_WEB_ROOT . sprintf('index.php?mo=Slaytags&me=Search&searchterm=%s&searchtag=%s&by=%%BY%%&dir=%%DIR%%&page=1', urlencode($term), $tag),
 			'is_admin' => GWF_User::isStaffS(),
 			'headers' => $headers,
 			'singletag' => $tagname,

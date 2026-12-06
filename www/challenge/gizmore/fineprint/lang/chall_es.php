@@ -9,5 +9,5 @@ Sin embargo, al final del día... lamentablemente tenemos que castigar a la comp
 Tu misión es leer "secret.php" en %s.<br/>
 <br/>
 ¡Buena suerte!<br/>
-  - gizmore'.PHP_EOL,
+  - gizmore' . PHP_EOL,
 );

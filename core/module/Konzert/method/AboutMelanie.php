@@ -3,16 +3,16 @@ final class Konzert_AboutMelanie extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^melanie_gobbo.html$ index.php?mo=Konzert&me=AboutMelanie'.PHP_EOL;
+		return 'RewriteRule ^melanie_gobbo.html$ index.php?mo=Konzert&me=AboutMelanie' . PHP_EOL;
 	}
 
 	public function execute()
 	{
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/jq/color.js');
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/jq/ghostwriter.js');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/jq/color.js');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/jq/ghostwriter.js');
 		GWF_Website::addJavascriptOnload('initGhostwriter(); initAboutSlideshow();');
 
-		$this->module->setNextHREF(GWF_WEB_ROOT.'biography.html');
+		$this->module->setNextHREF(GWF_WEB_ROOT . 'biography.html');
 
 		return $this->templateAbout();
 	}

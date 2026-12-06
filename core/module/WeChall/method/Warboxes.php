@@ -49,7 +49,7 @@ final class WeChall_Warboxes extends GWF_Method
 		}
 		if (isset($_POST['flags']))
 		{
-			GWF_Website::redirect($this->module->getMethodURL('Warflags', '&wbid='.$boxid));
+			GWF_Website::redirect($this->module->getMethodURL('Warflags', '&wbid=' . $boxid));
 		}
 		if (isset($_POST['edit']))
 		{
@@ -101,8 +101,8 @@ final class WeChall_Warboxes extends GWF_Method
 			'site' => $this->site,
 			'boxes' => WC_Warbox::getBoxes($this->site),
 			'href_add' => $this->getMethodHREF(sprintf('&siteid=%s&add=1', $this->site->getID())),
-			'href_site' => $this->module->getMethodURL('SiteEdit', '&siteid='.$this->site->getID()),
-			'href_descr' => $this->module->getMethodURL('SiteDescr', '&siteid='.$this->site->getID()),
+			'href_site' => $this->module->getMethodURL('SiteEdit', '&siteid=' . $this->site->getID()),
+			'href_descr' => $this->module->getMethodURL('SiteDescr', '&siteid=' . $this->site->getID()),
 		);
 		return $this->module->templatePHP('site_edit_warboxes.php', $tVars);
 	}
@@ -136,7 +136,7 @@ final class WeChall_Warboxes extends GWF_Method
 		$data = array();
 		foreach (WC_Warbox::$STATUS as $status)
 		{
-			$data[] = array($status, $this->module->lang('wb_'.$status));
+			$data[] = array($status, $this->module->lang('wb_' . $status));
 		}
 		return $data;
 	}
@@ -145,9 +145,9 @@ final class WeChall_Warboxes extends GWF_Method
 	{
 		$form = $this->formAdd();
 		$tVars = array(
-			'href_site' => $this->module->getMethodURL('SiteEdit', '&siteid='.$this->site->getID()),
-			'href_descr' => $this->module->getMethodURL('SiteEdit', '&siteid='.$this->site->getID()),
-			'href_boxes' => $this->module->getMethodURL('Warboxes', '&siteid='.$this->site->getID()),
+			'href_site' => $this->module->getMethodURL('SiteEdit', '&siteid=' . $this->site->getID()),
+			'href_descr' => $this->module->getMethodURL('SiteEdit', '&siteid=' . $this->site->getID()),
+			'href_boxes' => $this->module->getMethodURL('Warboxes', '&siteid=' . $this->site->getID()),
 			'form' => $form->templateY($this->l('ft_add_warbox')),
 		);
 		return $this->module->templatePHP('site_add_warbox.php', $tVars);
@@ -158,7 +158,7 @@ final class WeChall_Warboxes extends GWF_Method
 		$form = $this->formAdd();
 		if (false !== ($error = $form->validate($this->module)))
 		{
-			return $error.$this->templateAdd();
+			return $error . $this->templateAdd();
 		}
 
 		$now = GWF_Time::getDate(14);
@@ -190,12 +190,12 @@ final class WeChall_Warboxes extends GWF_Method
 
 		if (false === ($box->insert()))
 		{
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateAdd();
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)) . $this->templateAdd();
 		}
 
 		Module_WeChall::instance()->flushWarboxConfig();
 
-		return $this->module->message('msg_warbox_added').$this->templateOverview();
+		return $this->module->message('msg_warbox_added') . $this->templateOverview();
 	}
 
 	############
@@ -228,9 +228,9 @@ final class WeChall_Warboxes extends GWF_Method
 	{
 		$form = $this->formEdit($box);
 		$tVars = array(
-			'href_site' => $this->module->getMethodURL('SiteEdit', '&siteid='.$this->site->getID()),
-			'href_descr' => $this->module->getMethodURL('SiteEdit', '&siteid='.$this->site->getID()),
-			'href_boxes' => $this->module->getMethodURL('Warboxes', '&siteid='.$this->site->getID()),
+			'href_site' => $this->module->getMethodURL('SiteEdit', '&siteid=' . $this->site->getID()),
+			'href_descr' => $this->module->getMethodURL('SiteEdit', '&siteid=' . $this->site->getID()),
+			'href_boxes' => $this->module->getMethodURL('Warboxes', '&siteid=' . $this->site->getID()),
 			'form' => $form->templateY($this->l('ft_edit_warbox')),
 		);
 		return $this->module->templatePHP('site_add_warbox.php', $tVars);
@@ -250,7 +250,7 @@ final class WeChall_Warboxes extends GWF_Method
 		$form = $this->formEdit($box);
 		if (false !== ($error = $form->validate($this->module)))
 		{
-			return $error.$this->templateEdit($box);
+			return $error . $this->templateEdit($box);
 		}
 
 		$options = 0;
@@ -273,12 +273,12 @@ final class WeChall_Warboxes extends GWF_Method
 			'wb_options' => $options,
 		)))
 		{
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateEdit($box);
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)) . $this->templateEdit($box);
 		}
 
 		Module_WeChall::instance()->flushWarboxConfig();
 
-		return $this->module->message('msg_warbox_edited').$this->templateOverview();
+		return $this->module->message('msg_warbox_edited') . $this->templateOverview();
 	}
 }
 ?>

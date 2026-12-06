@@ -25,7 +25,7 @@ final class GWF_LangSwitch
 			return '';
 		}
 		$current_url = htmlspecialchars(GWF_Session::getCurrentURL(), ENT_QUOTES);
-		$url = Common::getProtocol().'://'.$_SERVER['HTTP_HOST'].'/';
-		return 'window.location = \''.$url.'\'+this.value+\''.$current_url.'\'; return true;';
+		$url = Common::getProtocol() . '://' . $_SERVER['HTTP_HOST'] . '/';
+		return 'window.location = \'' . $url . '\'+this.value+\'' . $current_url . '\'; return true;';
 	}
 }

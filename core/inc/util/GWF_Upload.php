@@ -145,7 +145,7 @@ final class GWF_Upload
 	public static function moveToPublicTemp($file, $pubtemp='extra/temp/upload')
 	{
 		$newtmp = self::getFileName($file['tmp_name']);
-		$newtmp = $pubtemp.'/'.$newtmp;
+		$newtmp = $pubtemp . '/' . $newtmp;
 		return self::moveTo($file, $newtmp);
 	}
 

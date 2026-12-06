@@ -63,7 +63,7 @@ final class Shadowshout
 
 		# send message (cannot get translated easily)
 		$b = chr(2);
-		self::sendGlobalMessage(sprintf('%s shouts: "%s"', $b.$player->getName().$b, $message));
+		self::sendGlobalMessage(sprintf('%s shouts: "%s"', $b . $player->getName() . $b, $message));
 	}
 
 	private static function getShoutWait(SR_Player $player)

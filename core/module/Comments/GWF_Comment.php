@@ -11,7 +11,7 @@ final class GWF_Comment extends GDO
 	const DELETED = 0x08;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'comment'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'comment'; }
 	public function getOptionsName() { return 'cmt_options'; }
 	public function getColumnDefines()
 	{
@@ -43,10 +43,10 @@ final class GWF_Comment extends GDO
 	 */
 	public function getComments() { return GWF_Comments::getByID($this->getVar('cmt_cid')); }
 
-	public function hrefEdit() { return GWF_WEB_ROOT.'index.php?mo=Comments&me=Edit&cmt_id='.$this->getID(); }
-	public function hrefDelete() { return GWF_WEB_ROOT.'index.php?mo=Comments&me=Delete&cmt_id='.$this->getID(); }
-	public function hrefHide() { return GWF_WEB_ROOT.'index.php?mo=Comments&me=Hide&cmt_id='.$this->getID(); }
-	public function hrefShow() { return GWF_WEB_ROOT.'index.php?mo=Comments&me=Visible&cmt_id='.$this->getID(); }
+	public function hrefEdit() { return GWF_WEB_ROOT . 'index.php?mo=Comments&me=Edit&cmt_id=' . $this->getID(); }
+	public function hrefDelete() { return GWF_WEB_ROOT . 'index.php?mo=Comments&me=Delete&cmt_id=' . $this->getID(); }
+	public function hrefHide() { return GWF_WEB_ROOT . 'index.php?mo=Comments&me=Hide&cmt_id=' . $this->getID(); }
+	public function hrefShow() { return GWF_WEB_ROOT . 'index.php?mo=Comments&me=Visible&cmt_id=' . $this->getID(); }
 
 	public function displayDate() { return GWF_Time::displayDate($this->getVar('cmt_date')); }
 	public function displayMessage() { return GWF_Message::display($this->getVar('cmt_message')); }

@@ -29,8 +29,8 @@ $lang = array(
 	# Main
 	'title' => 'Novità',
 	'pt_news' => 'Novità da %s',
-	'mt_news' => 'Novità, '.GWF_SITENAME.', %s',
-	'md_news' => GWF_SITENAME.' Novità, pagina %s di %s.',
+	'mt_news' => 'Novità, ' . GWF_SITENAME . ', %s',
+	'md_news' => GWF_SITENAME . ' Novità, pagina %s di %s.',
 
 	# Table Headers
 	'th_email' => 'E-mail',
@@ -55,24 +55,24 @@ $lang = array(
 	'msg_no_news' => 'Non ci sono ancora novità in questa categoria.',
 
 	# Newsletter
-	'newsletter_title' => GWF_SITENAME.': Novità',
+	'newsletter_title' => GWF_SITENAME . ': Novità',
 	'anrede' => 'Caro %s',
 	'newsletter_wrap' =>
-		'%s, '.PHP_EOL.
-		PHP_EOL.
-		'Si è iscritto alla newsletter di '.GWF_SITENAME.' e ci sono delle novità per lei.'.PHP_EOL.
-		'Per rimuovere la sottoscrizione alla newsletter visiti il seguente link:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'L\'articolo sulla novità è riportato di seguito:'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL,
+		'%s, ' . PHP_EOL .
+		PHP_EOL .
+		'Si è iscritto alla newsletter di ' . GWF_SITENAME . ' e ci sono delle novità per lei.' . PHP_EOL .
+		'Per rimuovere la sottoscrizione alla newsletter visiti il seguente link:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'L\'articolo sulla novità è riportato di seguito:' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# Types
 	'type_none' => 'Scegli formato',
@@ -112,7 +112,7 @@ $lang = array(
 	'cfg_news_per_feed' => 'Novità per Pagina Feed',
 
 	# RSS2 Feed
-	'rss_title' => 'News Feed di'.GWF_SITENAME,
+	'rss_title' => 'News Feed di' . GWF_SITENAME,
 
 	# V2.03 (News + Forum)
 	'cfg_news_in_forum' => 'Pubblica novità nel forum',
@@ -123,7 +123,7 @@ $lang = array(
 	'btn_forum' => 'Discuti nel forum',
 
 	# V3.00 (fixes)
-	'rss_img_title' => 'Logo di '.GWF_SITENAME,
+	'rss_img_title' => 'Logo di ' . GWF_SITENAME,
 	'cfg_news_comments' => 'Permetti commenti',
 
 	# monnino fixes

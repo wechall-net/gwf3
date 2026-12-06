@@ -9,5 +9,5 @@ Wie auch immer, letzten Endes,... müssen wir leider die Konkurrenz bestrafen um
 Deine Mission ist "secret.php" auf %s auszulesen.<br/>
 <br/>
 Viel Erfolg!<br/>
- - gizmore'.PHP_EOL,
+ - gizmore' . PHP_EOL,
 );

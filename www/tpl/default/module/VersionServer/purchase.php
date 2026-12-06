@@ -5,7 +5,7 @@ if ($tVars['client'] !== false)
 	$client = $tVars['client'];
 	$client instanceof GWF_Client;
 	$token = $client->getVar('vsc_token');
-	echo '<p>'.$tLang->lang('info_purchased', array( htmlspecialchars($client->hrefZipper()), $token)).'</p>'.PHP_EOL;
+	echo '<p>' . $tLang->lang('info_purchased', array( htmlspecialchars($client->hrefZipper()), $token)) . '</p>' . PHP_EOL;
 
 	$server_url = trim(Common::getAbsoluteURL('', true), ' /');
 
@@ -43,7 +43,7 @@ foreach ($tVars['modules'] as $module)
 	foreach ($methods as $method)
 	{
 		$method instanceof GWF_Method;
-		$strMethods .= ', '.$method->getMethodName();
+		$strMethods .= ', ' . $method->getMethodName();
 	}
 	$strMethods = substr($strMethods, 2);
 	// methods enumerated
@@ -95,11 +95,11 @@ foreach ($tVars['designs'] as $design => $price)
 
 echo GWF_Table::end();
 
-echo '<div class="gwf_buttons_outer">'.PHP_EOL;
-echo '<div class="gwf_buttons">'.PHP_EOL;
-echo GWF_Form::submit('purchase', $tLang->lang('btn_purchase')).PHP_EOL;
-echo '</div>'.PHP_EOL;
-echo '</div>'.PHP_EOL;
+echo '<div class="gwf_buttons_outer">' . PHP_EOL;
+echo '<div class="gwf_buttons">' . PHP_EOL;
+echo GWF_Form::submit('purchase', $tLang->lang('btn_purchase')) . PHP_EOL;
+echo '</div>' . PHP_EOL;
+echo '</div>' . PHP_EOL;
 
 echo GWF_Form::end();
 

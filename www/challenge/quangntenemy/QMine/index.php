@@ -2,8 +2,8 @@
 chdir('../../../');
 define('GWF_PAGE_TITLE', 'QMine');
 require_once('challenge/html_head.php');
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
-$solution = require __DIR__.'/solution.php';
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
+$solution = require __DIR__ . '/solution.php';
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/quangntenemy/QMine/index.php', $solution);
@@ -26,9 +26,9 @@ echo GWF_Box::box($chall->lang('info'), $chall->lang('title'));
 
 if (isset($_GET['applet']))
 {
-	echo '<applet code="qmine/MainApplet.class" archive="qmine-o.jar" width="665" height="570">'.PHP_EOL;
-	echo '<param name="permissions" value="sandbox">'.PHP_EOL;
-	echo '</applet>'.PHP_EOL;
+	echo '<applet code="qmine/MainApplet.class" archive="qmine-o.jar" width="665" height="570">' . PHP_EOL;
+	echo '<param name="permissions" value="sandbox">' . PHP_EOL;
+	echo '</applet>' . PHP_EOL;
 } else
 {
 	echo '<div>';

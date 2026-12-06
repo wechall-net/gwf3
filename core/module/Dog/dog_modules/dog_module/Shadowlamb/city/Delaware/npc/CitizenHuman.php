@@ -32,8 +32,8 @@ final class Delaware_CitizenHuman extends SR_HireNPC
 
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
-		$key = 'Seattle_Citizen_Hire_'.$player->getID();
-		$key2 = 'Seattle_Citizen_Invite_'.$player->getID();
+		$key = 'Seattle_Citizen_Hire_' . $player->getID();
+		$key2 = 'Seattle_Citizen_Invite_' . $player->getID();
 
 		$b = chr(2);
 		switch ($word)

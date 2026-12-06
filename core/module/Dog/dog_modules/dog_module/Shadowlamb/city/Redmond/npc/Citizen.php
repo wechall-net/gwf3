@@ -29,7 +29,7 @@ final class Redmond_Citizen extends SR_HireNPC
 
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
-		$key = 'ASKED_'.$player->getID();
+		$key = 'ASKED_' . $player->getID();
 		$b = chr(2);
 		switch ($word)
 		{

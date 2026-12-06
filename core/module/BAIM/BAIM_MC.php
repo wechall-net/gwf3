@@ -12,7 +12,7 @@ final class BAIM_MC extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'baim_mc'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'baim_mc'; }
 	public function getOptionsName() { return 'bmc_options'; }
 	public function getColumnDefines()
 	{

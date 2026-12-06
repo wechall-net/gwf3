@@ -21,7 +21,7 @@ final class PM_FolderAction extends GWF_Method
 			$back .= $this->onDeleteFolders();
 		}
 
-		return $back.$this->module->requestMethodB('Overview');
+		return $back . $this->module->requestMethodB('Overview');
 	}
 
 	public function onDeleteFolder($folderid)

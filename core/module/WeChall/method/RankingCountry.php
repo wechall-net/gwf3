@@ -5,11 +5,11 @@ final class WeChall_RankingCountry extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^country_ranking$ index.php?mo=WeChall&me=RankingCountry'.PHP_EOL.
-			'RewriteRule ^country_ranking/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=RankingCountry&by=$1&dir=$2&page=$3'.PHP_EOL.
-			'RewriteRule ^country_ranking/for/(\d+)/[^/]+$ index.php?mo=WeChall&me=RankingCountry&cid=$1'.PHP_EOL.
-			'RewriteRule ^country_ranking/for/(\d+)/[^/]+/page-(\d+)$ index.php?mo=WeChall&me=RankingCountry&cid=$1&page=$2'.PHP_EOL.
-			'RewriteRule ^country_ranking/player/([^/]+)$ index.php?mo=WeChall&me=RankingCountry&username=$1'.PHP_EOL.
+			'RewriteRule ^country_ranking$ index.php?mo=WeChall&me=RankingCountry' . PHP_EOL .
+			'RewriteRule ^country_ranking/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=WeChall&me=RankingCountry&by=$1&dir=$2&page=$3' . PHP_EOL .
+			'RewriteRule ^country_ranking/for/(\d+)/[^/]+$ index.php?mo=WeChall&me=RankingCountry&cid=$1' . PHP_EOL .
+			'RewriteRule ^country_ranking/for/(\d+)/[^/]+/page-(\d+)$ index.php?mo=WeChall&me=RankingCountry&cid=$1&page=$2' . PHP_EOL .
+			'RewriteRule ^country_ranking/player/([^/]+)$ index.php?mo=WeChall&me=RankingCountry&username=$1' . PHP_EOL .
 			'';
 	}
 	public function execute()
@@ -33,8 +33,8 @@ final class WeChall_RankingCountry extends GWF_Method
 		$by = GDO::getWhitelistedByS(Common::getGet('by', 'avg'), $whitelist, 'avg');
 		$dir = GDO::getWhitelistedDirS(Common::getGet('dir', 'DESC'), 'DESC');
 
-		$users = GWF_TABLE_PREFIX.'user';
-		$countries = GWF_TABLE_PREFIX.'country';
+		$users = GWF_TABLE_PREFIX . 'user';
+		$countries = GWF_TABLE_PREFIX . 'country';
 		$hide_ranking = 'user_options&0x10000000=0';
 // 		$deleted = GWF_User::DELETED;
 		$desc = "ORDER BY `user_level` DESC";
@@ -42,23 +42,23 @@ final class WeChall_RankingCountry extends GWF_Method
 		$country_condition = "$not_deleted AND `user_countryid` = `country_id` AND $hide_ranking";
 		$ranked_condition = "$country_condition $desc";
 		$query =
-			"SELECT ".
-			"`c`.`country_id`, ".
-			"`c`.`country_name` AS `countryname`, ".
-			"COUNT(`u`.`user_id`) AS `users`, ".
-			"SUM(`user_level`) AS `totalscore`, ".
-			"MAX(`u`.`user_level`) AS `topscore`, ".
-			"(SELECT `u`.`user_name` $desc LIMIT 1,1) as `topuser`, ".
-			"AVG(`u`.`user_level`) AS `avg`, ".
-			"SUM(`u`.`user_level`) AS `totalscore`, ".
-			 "(SELECT SUM(`u`.`user_level`) $desc LIMIT 3) as `top3`, ".
-			'ROUND(SUM(`u`.`user_level`) / `c`.`country_pop` * 1000, 2) AS `spc` '.
-			"FROM `$countries` AS `c` ".
-			"LEFT JOIN `$users` AS `u` ON $country_condition ".
-			"WHERE `c`.`country_id` > 0 ".
+			"SELECT " .
+			"`c`.`country_id`, " .
+			"`c`.`country_name` AS `countryname`, " .
+			"COUNT(`u`.`user_id`) AS `users`, " .
+			"SUM(`user_level`) AS `totalscore`, " .
+			"MAX(`u`.`user_level`) AS `topscore`, " .
+			"(SELECT `u`.`user_name` $desc LIMIT 1,1) as `topuser`, " .
+			"AVG(`u`.`user_level`) AS `avg`, " .
+			"SUM(`u`.`user_level`) AS `totalscore`, " .
+			 "(SELECT SUM(`u`.`user_level`) $desc LIMIT 3) as `top3`, " .
+			'ROUND(SUM(`u`.`user_level`) / `c`.`country_pop` * 1000, 2) AS `spc` ' .
+			"FROM `$countries` AS `c` " .
+			"LEFT JOIN `$users` AS `u` ON $country_condition " .
+			"WHERE `c`.`country_id` > 0 " .
 //  			"AND `users` >= 10 ".
-			"AND `user_level` > 0 ".
-			"GROUP BY  `c`.`country_id` ".
+			"AND `user_level` > 0 " .
+			"GROUP BY  `c`.`country_id` " .
 //   			"HAVING users >= 3 ".
 			"ORDER BY $by $dir";
 
@@ -71,7 +71,7 @@ final class WeChall_RankingCountry extends GWF_Method
 		$tVars = array(
 			'highlight_country' => $this->getHighlightCountry(),
 			'data' => $result,
-			'sort_url' => GWF_WEB_ROOT.'country_ranking/by/%BY%/%DIR%/page-1',
+			'sort_url' => GWF_WEB_ROOT . 'country_ranking/by/%BY%/%DIR%/page-1',
 		);
 		return $this->module->templatePHP('ranking_countries.php', $tVars);
 	}
@@ -106,7 +106,7 @@ final class WeChall_RankingCountry extends GWF_Method
 		if (false === ($country = GWF_Country::getByID($cid))) {
 			return GWF_HTML::err('ERR_UNKNOWN_COUNTRY');
 		}
-		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_RegAt.php';
 
 		$cid = $country->getID();
 		$ipp = 50;
@@ -132,7 +132,7 @@ final class WeChall_RankingCountry extends GWF_Method
 			'rank' => $rank,
 			'hl_rank' => $hlrank,
 			'page' => $page,
-			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'country_ranking/for/'.$cid.'/'.$country->urlencodeSEO('country_name').'/page-%PAGE%'),
+			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'country_ranking/for/' . $cid . '/' . $country->urlencodeSEO('country_name') . '/page-%PAGE%'),
 			'data' => $this->getDataForCountry($country, $ipp, $from),
 		);
 		return $this->module->templatePHP('ranking_country.php', $tVars);

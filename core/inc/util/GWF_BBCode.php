@@ -32,7 +32,7 @@ final class GWF_BBCode
 			{
 				list($path, $alt) = $data;
 				$alt = htmlspecialchars($alt, ENT_QUOTES);
-				$src = GWF_WEB_ROOT.self::$smileyPath.$path;
+				$src = GWF_WEB_ROOT . self::$smileyPath . $path;
 
 				self::$smileysReplace[$txt] = sprintf('<img src="%s" title="%s" alt="%s" />', $src, $alt, $alt);
 			}
@@ -149,7 +149,7 @@ final class GWF_BBCode
 		$pos = $pos_equal < $pos_space ? $pos_equal : $pos_space;
 		$tag = substr($full_tag, 0, $pos);
 
-		if (!method_exists($item, 'render_'.$tag)) {
+		if (!method_exists($item, 'render_' . $tag)) {
 			return array(NULL, NULL, false);
 		}
 

@@ -13,7 +13,7 @@ final class Module_News extends GWF_Module
 	### Overrides ###
 	#################
 	public function getVersion() { return 1.03; }
-	public function getAdminSectionURL() { return GWF_WEB_ROOT.'news/admin'; }
+	public function getAdminSectionURL() { return GWF_WEB_ROOT . 'news/admin'; }
 	public function onLoadLanguage() { return $this->loadLanguage('lang/news'); }
 	public function onCronjob() { require_once 'GWF_NewsCronjob.php'; GWF_NewsCronjob::onCronjob($this); }
 	public function getDependencies() { return array('Category' => 1.0, ); }
@@ -33,8 +33,8 @@ final class Module_News extends GWF_Module
 	public function getClasses() { return array('GWF_News', 'GWF_Newsletter', 'GWF_NewsTranslation'); }
 	public function onInclude()
 	{
-		require_once GWF_CORE_PATH.'module/Category/GWF_Category.php';
-		require_once GWF_CORE_PATH.'module/Category/GWF_CategoryTranslation.php';
+		require_once GWF_CORE_PATH . 'module/Category/GWF_Category.php';
+		require_once GWF_CORE_PATH . 'module/Category/GWF_CategoryTranslation.php';
 		parent::onInclude();
 	}
 
@@ -72,7 +72,7 @@ final class Module_News extends GWF_Module
 
 	public function execute($methodname)
 	{
-		GWF_Website::addFeed(GWF_WEB_ROOT.'news/feed', $this->lang('rss_title'));
+		GWF_Website::addFeed(GWF_WEB_ROOT . 'news/feed', $this->lang('rss_title'));
 		return parent::execute($methodname);
 	}
 
@@ -231,8 +231,8 @@ final class Module_News extends GWF_Module
 	############
 	### URLS ###
 	############
-	public function hrefAddNews() { return GWF_WEB_ROOT.'news/add'; }
-	public function hrefSignNewsletter() { return GWF_WEB_ROOT.'newsletter/subscribe'; }
+	public function hrefAddNews() { return GWF_WEB_ROOT . 'news/add'; }
+	public function hrefSignNewsletter() { return GWF_WEB_ROOT . 'newsletter/subscribe'; }
 
 	##################
 	### Permission ###

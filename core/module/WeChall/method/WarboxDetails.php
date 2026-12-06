@@ -10,7 +10,7 @@ final class WeChall_WarboxDetails extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^(\d+)-levels-on- /index.php?mo=WeChall&me=WarboxDetails&boxid=$1'.PHP_EOL;
+		return 'RewriteRule ^(\d+)-levels-on- /index.php?mo=WeChall&me=WarboxDetails&boxid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -68,7 +68,7 @@ final class WeChall_WarboxDetails extends GWF_Method
 			'box' => $this->box,
 			'site' => $this->box->getSite(),
 			'method' => $this,
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=WeChall&me=WarboxDetails&boxid='.$bid.'&by=%BY%&dir=%DIR%',
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=WeChall&me=WarboxDetails&boxid=' . $bid . '&by=%BY%&dir=%DIR%',
 		);
 		return $this->module->templatePHP('warbox_details.php', $tVars);
 	}

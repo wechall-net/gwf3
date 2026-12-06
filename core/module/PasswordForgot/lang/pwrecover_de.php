@@ -26,18 +26,18 @@ $lang = array(
 	'th_password2' => 'Passwort wiederholen',
 
 	# The email (beware %s is twice. It`s an email. thats correct!)
-	'mail_subj' => GWF_SITENAME.': Passwort ändern',
+	'mail_subj' => GWF_SITENAME . ': Passwort ändern',
 	'mail_body' =>
-		'Hallo %1$s,<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'Sie haben die Änderung Ihres Passwortes auf '.GWF_SITENAME.' angefordert.<br/>'.PHP_EOL.
-		'Um dies zu tun, rufen Sie den folgenden Link auf.<br/>'.PHP_EOL.
-		'Falls Sie dies nicht angefordert haben, ignorieren Sie diese E-Mail oder nehmen Kontakt mit uns auf; <a href="mailto:%2$s">%2$s</a>.<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'%3$s<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'Viele Grüße<br/>'.PHP_EOL.
-		'Das '.GWF_SITENAME.' Team'.PHP_EOL,
+		'Hallo %1$s,<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'Sie haben die Änderung Ihres Passwortes auf ' . GWF_SITENAME . ' angefordert.<br/>' . PHP_EOL .
+		'Um dies zu tun, rufen Sie den folgenden Link auf.<br/>' . PHP_EOL .
+		'Falls Sie dies nicht angefordert haben, ignorieren Sie diese E-Mail oder nehmen Kontakt mit uns auf; <a href="mailto:%2$s">%2$s</a>.<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'%3$s<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'Viele Grüße<br/>' . PHP_EOL .
+		'Das ' . GWF_SITENAME . ' Team' . PHP_EOL,
 
 	# v2.01 (fixes)
 	'err_weak_pass' => 'Ihr Passwort ist zu kurz. Es muss mindestens %s Zeichen lang sein.',

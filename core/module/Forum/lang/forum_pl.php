@@ -57,13 +57,13 @@ $lang = array(
 	'msg_marked_read' => '%s wątków zostało oznaczonych jako przeczytane.',
 
 	# Titles
-	'forum_title' => GWF_SITENAME.' Forum',
+	'forum_title' => GWF_SITENAME . ' Forum',
 	'ft_add_board' => 'Dodaj nowe forum',
 	'ft_add_thread' => 'Dodaj nowy wątek',
 	'ft_edit_board' => 'Edytuj forum',
 	'ft_edit_thread' => 'Edytuj wątek',
 	'ft_options' => 'Ustaw opcje forum',
-	'pt_thread' => '%2$s ['.GWF_SITENAME.']->%1$s',
+	'pt_thread' => '%2$s [' . GWF_SITENAME . ']->%1$s',
 	'ft_reply' => 'Odpowiedz w tym temacie',
 	'pt_board' => '%s',
 //	'pt_board' => '%s ['.GWF_SITENAME.']',
@@ -170,66 +170,66 @@ $lang = array(
 	'latest_threads' => 'Ostatnio aktywni',
 
 	# Moderation EMail //imo no sense to translate config - PHmaster // translated - drummachina
-	'modmail_subj' => GWF_SITENAME.': Moderuj wiadomość',
+	'modmail_subj' => GWF_SITENAME . ': Moderuj wiadomość',
 	'modmail_body' =>
-		'Drodzy moderatorzy'.PHP_EOL.
-		PHP_EOL.
-		'Jest nowa wiadomość lub wątek na Forum '.GWF_SITENAME.', która wymaga moderacji.'.PHP_EOL.
-		PHP_EOL.
-		'Dział: %s'.PHP_EOL.
-		'Wątek: %s'.PHP_EOL.
-		'Od: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Aby skasować post, kliknij w link:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Aby zaakceptować post, kliknij w link:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Post zostanie automatycznie pokazany po upływie %s'.PHP_EOL.
-		PHP_EOL.
-		'Pozdrawiamy'.PHP_EOL.
-		'Zespół '.GWF_SITENAME.PHP_EOL,
+		'Drodzy moderatorzy' . PHP_EOL .
+		PHP_EOL .
+		'Jest nowa wiadomość lub wątek na Forum ' . GWF_SITENAME . ', która wymaga moderacji.' . PHP_EOL .
+		PHP_EOL .
+		'Dział: %s' . PHP_EOL .
+		'Wątek: %s' . PHP_EOL .
+		'Od: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Aby skasować post, kliknij w link:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Aby zaakceptować post, kliknij w link:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Post zostanie automatycznie pokazany po upływie %s' . PHP_EOL .
+		PHP_EOL .
+		'Pozdrawiamy' . PHP_EOL .
+		'Zespół ' . GWF_SITENAME . PHP_EOL,
 
 	# New Post EMail
-	'submail_subj' => GWF_SITENAME.': Nowa wiadomość: "%s" by %s in %s',
+	'submail_subj' => GWF_SITENAME . ': Nowa wiadomość: "%s" by %s in %s',
 	'submail_body' =>
-		'Szanowny użytkowniku %s'.PHP_EOL.
-		PHP_EOL.
-		'Mamy %s nowych wiadomości na '.GWF_SITENAME.' forach'.PHP_EOL.
-		PHP_EOL.
-		'Forum: %s'.PHP_EOL.
-		'Wątek: %s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL. # Multiple msgs possible
-		PHP_EOL.
-		PHP_EOL.
-		'To view the thread please visit this page:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Jeśli chcesz zrezygnować z subskrypcji tego tematu kliknij w link:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Jeśli chcesz zrezygnować z subskrupcji, kliknij w link:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Pozdrawiamy'.PHP_EOL.
-		'Nasz '.GWF_SITENAME.' zespół WeChall'.PHP_EOL,
+		'Szanowny użytkowniku %s' . PHP_EOL .
+		PHP_EOL .
+		'Mamy %s nowych wiadomości na ' . GWF_SITENAME . ' forach' . PHP_EOL .
+		PHP_EOL .
+		'Forum: %s' . PHP_EOL .
+		'Wątek: %s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL . # Multiple msgs possible
+		PHP_EOL .
+		PHP_EOL .
+		'To view the thread please visit this page:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Jeśli chcesz zrezygnować z subskrypcji tego tematu kliknij w link:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Jeśli chcesz zrezygnować z subskrupcji, kliknij w link:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Pozdrawiamy' . PHP_EOL .
+		'Nasz ' . GWF_SITENAME . ' zespół WeChall' . PHP_EOL,
 
 	'submail_body_part' =>  # that`s the %s above
-		'Od: %s'.PHP_EOL.
-		'Tytuł: %s'.PHP_EOL.
-		'Wiadomość:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
+		'Od: %s' . PHP_EOL .
+		'Tytuł: %s' . PHP_EOL .
+		'Wiadomość:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
 		PHP_EOL,
 
 	# v2.01 (last seen)
@@ -296,8 +296,8 @@ $lang = array(
 	'lang_board_descr' => 'For %s language',
 	'lang_root_title' => 'Foreign language',
 	'lang_root_descr' => 'Non english boards',
-	'md_board' => GWF_SITENAME.' Forums. %s',
-	'mt_board' => GWF_SITENAME.', Forum, Guest Posts, Alternate, Forum, Software',
+	'md_board' => GWF_SITENAME . ' Forums. %s',
+	'mt_board' => GWF_SITENAME . ', Forum, Guest Posts, Alternate, Forum, Software',
 
 	# v2.10 subscribers
 	'subscribers' => '%s have subscribed to this thread and receive emails on new posts.',

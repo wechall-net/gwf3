@@ -8,10 +8,10 @@ final class Usergroups_Users extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^users$ index.php?mo=Usergroups&me=Users'.PHP_EOL.
-			'RewriteRule ^users/with/([A-Za-z]+)/page-(\d+)$ index.php?mo=Usergroups&me=Users&with=$1&page=$2'.PHP_EOL.
-			'RewriteRule ^users/with/([A-Za-z]+)/by/page-(\d+)$ index.php?mo=Usergroups&me=Users&with=$1&page=$2'.PHP_EOL.
-			'RewriteRule ^users/with/([A-Za-z]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Usergroups&me=Users&with=$1&by=$2&dir=$3&page=$4'.PHP_EOL;
+			'RewriteRule ^users$ index.php?mo=Usergroups&me=Users' . PHP_EOL .
+			'RewriteRule ^users/with/([A-Za-z]+)/page-(\d+)$ index.php?mo=Usergroups&me=Users&with=$1&page=$2' . PHP_EOL .
+			'RewriteRule ^users/with/([A-Za-z]+)/by/page-(\d+)$ index.php?mo=Usergroups&me=Users&with=$1&page=$2' . PHP_EOL .
+			'RewriteRule ^users/with/([A-Za-z]+)/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Usergroups&me=Users&with=$1&by=$2&dir=$3&page=$4' . PHP_EOL;
 //			'RewriteRule ^users/by/page-(\d+)$ index.php?mo=Usergroups&me=Users&page=$1'.PHP_EOL.
 //			'RewriteRule ^users/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Usergroups&me=Users&by=$1&dir=$2&page=$3'.PHP_EOL;
 	}
@@ -36,9 +36,9 @@ final class Usergroups_Users extends GWF_Method
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 		$tVars = array(
 			'users' => $users->selectObjects('*', $conditions, $orderby, $ipp, $from),
-			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'users/with/'.urlencode($letter).'/by/'.urlencode($by).'/'.urlencode($dir).'/page-%PAGE%'),
-			'lettermenu' => GWF_PageMenu::displayLetterMenu($letter, GWF_WEB_ROOT.'users/with/%LETTER%/page-1'),
-			'sort_url' => GWF_WEB_ROOT.'users/with/'.urlencode($letter).'/by/%BY%/%DIR%/page-1',
+			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'users/with/' . urlencode($letter) . '/by/' . urlencode($by) . '/' . urlencode($dir) . '/page-%PAGE%'),
+			'lettermenu' => GWF_PageMenu::displayLetterMenu($letter, GWF_WEB_ROOT . 'users/with/%LETTER%/page-1'),
+			'sort_url' => GWF_WEB_ROOT . 'users/with/' . urlencode($letter) . '/by/%BY%/%DIR%/page-1',
 		);
 		return $this->module->templatePHP('users.php', $tVars);
 	}

@@ -1,8 +1,8 @@
 <?php
 echo $tVars['module']->getUserGroupButtons();
 
-echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">'.
-GWF_Button::generic($tLang->lang('btn_adv_search'), $tVars['href_adv']).
+echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">' .
+GWF_Button::generic($tLang->lang('btn_adv_search'), $tVars['href_adv']) .
 '</div></div>';
 
 echo sprintf('<div>%s</div>', $tVars['form']);
@@ -25,7 +25,7 @@ echo GWF_Table::start();
 <?php foreach ($tVars['users'] as $user) { $user instanceof GWF_User; ?>
 <?php echo GWF_Table::rowStart(); ?>
 		<td><?php echo $user->displayCountryFlag(); ?></td>
-		<td><a href="<?php echo GWF_WEB_ROOT.'profile/'.$user->urlencode('user_name'); ?>"><?php echo $user->displayUsername(); ?></a></td>
+		<td><a href="<?php echo GWF_WEB_ROOT . 'profile/' . $user->urlencode('user_name'); ?>"><?php echo $user->displayUsername(); ?></a></td>
 		<td class="gwf_num"><?php echo $user->getVar('user_level'); ?></td>
 		<td><?php echo $user->isOptionEnabled(GWF_User::SHOW_EMAIL) ? $user->displayEMail() : ''; ?></td>
 		<td class="gwf_date"><?php echo GWF_Time::displayDate($user->getVar('user_regdate')); ?></td>

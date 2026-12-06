@@ -3,8 +3,8 @@ $lang = array(
 	'page_title' => 'The Ensemble',
 	'title' => 'Ensemble',
 	'text' =>
-		'Melanie Gobbo regularly works with a variety of professional musicians, so that the individual arrangements are aligned differently.<br/>'.PHP_EOL.
-		'Her regular ensemble includes Melissa Pawlik (piano), Baptiste Pawlik (violin) and her orchestra.'.PHP_EOL,
+		'Melanie Gobbo regularly works with a variety of professional musicians, so that the individual arrangements are aligned differently.<br/>' . PHP_EOL .
+		'Her regular ensemble includes Melissa Pawlik (piano), Baptiste Pawlik (violin) and her orchestra.' . PHP_EOL,
 
 	'text2' => 'Melanie Gobbo is available as a soloist or in the following occupations:',
 

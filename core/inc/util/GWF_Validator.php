@@ -58,7 +58,7 @@ final class GWF_Validator
 			return false; # check limits
 		}
 		# return a-z then a-z_0-9
-		return preg_match('/^[a-z][-a-z0-9_'.$allowChars.']+$/iD', $name) === 1;
+		return preg_match('/^[a-z][-a-z0-9_' . $allowChars . ']+$/iD', $name) === 1;
 	}
 
 	/**
@@ -149,14 +149,14 @@ final class GWF_Validator
 			} elseif ($unset !== false) {
 				$_POST[$key] = $unset;
 			}
-			return $m->lang('err_'.$key, array($min, $max)); // FIXME: {gizmore} if lang is not loaded it will ends up in FATAL
+			return $m->lang('err_' . $key, array($min, $max)); // FIXME: {gizmore} if lang is not loaded it will ends up in FATAL
 		}
 
 		if ($reduced_ascii_only)
 		{
 			if (!preg_match('/^[-a-z0-9_]*$/iD', $arg))
 			{
-				return $m->lang('err_'.$key, array($min, $max));
+				return $m->lang('err_' . $key, array($min, $max));
 			}
 		}
 
@@ -174,7 +174,7 @@ final class GWF_Validator
 				case true: $unset = '';
 				default: $_POST[$key] = $unset;
 			}
-			return $m->lang('err_'.$key, array($max));
+			return $m->lang('err_' . $key, array($max));
 		}
 		return false;
 	}
@@ -189,7 +189,7 @@ final class GWF_Validator
 			{
 				$_POST[$key] = '';
 			}
-			return $m->lang('err_'.$key, array($min, $max));
+			return $m->lang('err_' . $key, array($min, $max));
 		}
 		return false;
 	}
@@ -216,7 +216,7 @@ final class GWF_Validator
 				$_POST[$key] = $unset;
 			}
 		}
-		return $m->lang('err_'.$key, array(3, GWF_User::USERNAME_LENGTH));
+		return $m->lang('err_' . $key, array(3, GWF_User::USERNAME_LENGTH));
 	}
 
 	/**
@@ -242,7 +242,7 @@ final class GWF_Validator
 		if ($unset) {
 			unset($_POST[$key]);
 		}
-		return $m->lang('err_'.$key, array(3, GWF_Group::NAME_LEN));
+		return $m->lang('err_' . $key, array(3, GWF_Group::NAME_LEN));
 	}
 
 	public static function validateUserID($arg, $allow_zero=false, $key='userid', $unset=false)
@@ -271,7 +271,7 @@ final class GWF_Validator
 				} elseif ($unset) {
 					$_POST[$key] = '';
 				}
-				return $m->lang('err_'.$key, array($min, $max));
+				return $m->lang('err_' . $key, array($min, $max));
 			}
 		}
 //		intval($arg, 10);
@@ -280,7 +280,7 @@ final class GWF_Validator
 			if ($unset) {
 				$_POST[$key] = '';
 			}
-			return $m->lang('err_'.$key, array($min, $max));
+			return $m->lang('err_' . $key, array($min, $max));
 		}
 		return false;
 	}
@@ -288,14 +288,14 @@ final class GWF_Validator
 	public static function validateDecimal($m, $key, $arg, $min=0, $max=PHP_INT_MAX, $unset=true)
 	{
 		if (!is_numeric($arg)) {
-			return $m->lang('err_'.$key, array($min, $max));
+			return $m->lang('err_' . $key, array($min, $max));
 		}
 		$_POST[$key] = $arg = floatval($arg);
 		if ($arg < $min || $arg > $max) {
 			if ($unset !== false) {
 				$_POST[$key] = $unset;
 			}
-			return $m->lang('err_'.$key, array($min, $max));
+			return $m->lang('err_' . $key, array($min, $max));
 		}
 		return false;
 	}
@@ -312,7 +312,7 @@ final class GWF_Validator
 			if ($unset) {
 				$_POST[$key] = '';
 			}
-			return $m->lang('err_'.$key);
+			return $m->lang('err_' . $key);
 		}
 		return false;
 	}
@@ -335,7 +335,7 @@ final class GWF_Validator
 		if ($unset === true) { $_POST[$key] = ''; } elseif ($unset !== false) { $_POST[$key] = $unset; }
 
 		# return error msg
-		return $m->lang('err_'.$key);
+		return $m->lang('err_' . $key);
 	}
 
 	public static function validateDate($m, $key, $arg, $datelen, $allow_zero=true, $unset=true)
@@ -345,7 +345,7 @@ final class GWF_Validator
 			if($unset) {
 				$_POST[$key] = '';
 			}
-			return $m->lang('err_'.$key);
+			return $m->lang('err_' . $key);
 		}
 		return false;
 	}
@@ -356,10 +356,10 @@ final class GWF_Validator
 		{
 			if ($unset)
 			{
-				unset($_POST[$key.'h']);
-				unset($_POST[$key.'i']);
+				unset($_POST[$key . 'h']);
+				unset($_POST[$key . 'i']);
 			}
-			return $m->lang('err_'.$key);
+			return $m->lang('err_' . $key);
 		}
 		return false;
 	}
@@ -376,9 +376,9 @@ final class GWF_Validator
 				continue;
 			}
 
-			if (preg_match('/^[a-zA-Z]{1}[a-zA-Z0-9]{'.$min.','.$max.'}$/D', $tag) !== 1)
+			if (preg_match('/^[a-zA-Z]{1}[a-zA-Z0-9]{' . $min . ',' . $max . '}$/D', $tag) !== 1)
 			{
-				return $m->lang('err_'.$key);
+				return $m->lang('err_' . $key);
 			}
 			$taken[] = $tag;
 		}

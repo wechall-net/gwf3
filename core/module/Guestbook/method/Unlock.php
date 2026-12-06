@@ -36,7 +36,7 @@ final class Guestbook_Unlock extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 
-		return $this->module->message('msg_gbm_mod_'.($state ? '1' : '0'));
+		return $this->module->message('msg_gbm_mod_' . ($state ? '1' : '0'));
 	}
 }
 ?>

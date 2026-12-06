@@ -26,8 +26,8 @@ final class GWF_AutoConfig
 		define('GWF_DEFAULT_DESIGN', 'default');
 		define('GWF_ICON_SET', 'default');
 
-		define('GWF_SMARTY_PATH', GWF_CORE_PATH.'inc/3p/smarty4/libs/Smarty.class.php');
-		define('GWF_SMARTY_DIRS', GWF_PATH.'extra/temp/smarty/');
+		define('GWF_SMARTY_PATH', GWF_CORE_PATH . 'inc/3p/smarty4/libs/Smarty.class.php');
+		define('GWF_SMARTY_DIRS', GWF_PATH . 'extra/temp/smarty/');
 
 		define('GWF_LANG_ADMIN', 'en');
 		define('GWF_SUPPORTED_LANGS', 'en;de;fr;it;pl;hu;es;bs;et;fi;ur;tr;sq;nl;ru;cs;sr;lv');
@@ -60,10 +60,10 @@ final class GWF_AutoConfig
 		### EMail ###
 		#############
 		define('GWF_DEBUG_EMAIL', 31);
-		define('GWF_BOT_EMAIL', 'robot@'.$_SERVER['HTTP_HOST']);
-		define('GWF_ERROR_EMAIL', 'errors@'.$_SERVER['HTTP_HOST']);
-		define('GWF_ADMIN_EMAIL', 'admin@'.$_SERVER['HTTP_HOST']);
-		define('GWF_SUPPORT_EMAIL', 'support@'.$_SERVER['HTTP_HOST']);
+		define('GWF_BOT_EMAIL', 'robot@' . $_SERVER['HTTP_HOST']);
+		define('GWF_ERROR_EMAIL', 'errors@' . $_SERVER['HTTP_HOST']);
+		define('GWF_ADMIN_EMAIL', 'admin@' . $_SERVER['HTTP_HOST']);
+		define('GWF_SUPPORT_EMAIL', 'support@' . $_SERVER['HTTP_HOST']);
 		define('GWF_STAFF_EMAILS', '');
 	}
 

@@ -46,7 +46,7 @@ final class Admin_GroupAdd extends GWF_Method
 	{
 		$form = $this->getForm();
 		if (false !== ($err = $form->validate($this->module))) {
-			return $err.$this->templateAdd();
+			return $err . $this->templateAdd();
 		}
 
 		$group = new GWF_Group(array(
@@ -63,7 +63,7 @@ final class Admin_GroupAdd extends GWF_Method
 
 		if (false === ($group->insert()))
 		{
-			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateAdd();
+			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)) . $this->templateAdd();
 		}
 
 		return $this->module->message('msg_group_added');

@@ -24,7 +24,7 @@ htmlTitleBox($chall->lang('title'), $chall->lang('info', array('code.include', '
 if (Common::getGetString('highlight') === 'christmas')
 {
 	$msg = file_get_contents('challenge/no_escape/code.include');
-	$msg = '[code=php title=code.include]'.$msg.'[/code]';
+	$msg = '[code=php title=code.include]' . $msg . '[/code]';
 	echo GWF_Box::box(GWF_Message::display($msg, true, false, false));
 }
 

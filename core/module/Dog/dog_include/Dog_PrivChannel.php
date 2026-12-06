@@ -2,7 +2,7 @@
 final class Dog_PrivChannel extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_priv_chan'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_priv_chan'; }
 	public function getColumnDefines()
 	{
 		return array(

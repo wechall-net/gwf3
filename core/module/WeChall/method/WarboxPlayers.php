@@ -8,7 +8,7 @@ final class WeChall_WarboxPlayers extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^(\d+)-players-on- /index.php?mo=WeChall&me=WarboxPlayers&boxid=$1'.PHP_EOL;
+		return 'RewriteRule ^(\d+)-players-on- /index.php?mo=WeChall&me=WarboxPlayers&boxid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -54,7 +54,7 @@ final class WeChall_WarboxPlayers extends GWF_Method
 			'box' => $this->box,
 			'playercount' => $nItems,
 			'rank' => $from+1,
-			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'index.php?mo=WeChall&me=WarboxPlayers&boxid='.$bid.'&page=%PAGE%'),
+			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'index.php?mo=WeChall&me=WarboxPlayers&boxid=' . $bid . '&page=%PAGE%'),
 		);
 		return $this->module->templatePHP('warbox_players.php', $tVars);
 	}

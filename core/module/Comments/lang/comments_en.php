@@ -38,40 +38,40 @@ $lang = array(
 	'th_showmail' => 'Show email to public',
 
 	# Moderation #
-	'subj_mod' => GWF_SITENAME.': New comment',
+	'subj_mod' => GWF_SITENAME . ': New comment',
 	'body_mod' =>
-		'Hello %s, '.PHP_EOL.
-		PHP_EOL.
-		'There has been posted a new comment on '.GWF_SITENAME.'.'.PHP_EOL.
-		'From: %s'.PHP_EOL.
-		'Mail: %s'.PHP_EOL.
-		'WWW: %s'.PHP_EOL.
-		'Msg:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'You can quickly approve the comment: <a href="%6$s">%6$s</a>'.PHP_EOL.
-		PHP_EOL.
-		'Or you can quickly delete it: <a href="%7$s">%7$s</a>'.PHP_EOL.
-		PHP_EOL.
-		'Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' script',
+		'Hello %s, ' . PHP_EOL .
+		PHP_EOL .
+		'There has been posted a new comment on ' . GWF_SITENAME . '.' . PHP_EOL .
+		'From: %s' . PHP_EOL .
+		'Mail: %s' . PHP_EOL .
+		'WWW: %s' . PHP_EOL .
+		'Msg:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'You can quickly approve the comment: <a href="%6$s">%6$s</a>' . PHP_EOL .
+		PHP_EOL .
+		'Or you can quickly delete it: <a href="%7$s">%7$s</a>' . PHP_EOL .
+		PHP_EOL .
+		'Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' script',
 
 	# Notice #
-	'subj_cmt' => GWF_SITENAME.': New comment',
+	'subj_cmt' => GWF_SITENAME . ': New comment',
 	'body_cmt' =>
-		'Hello %s, '.PHP_EOL.
-		PHP_EOL.
-		'There has been posted a new comment on '.GWF_SITENAME.'.'.PHP_EOL.
-		'From: %s'.PHP_EOL.
-		'Mail: %s'.PHP_EOL.
-		'WWW: %s'.PHP_EOL.
-		'Msg:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'You can quickly delete it, if desired: <a href="%6$s">%6$s</a>'.PHP_EOL.
-		PHP_EOL.
-		'Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' script',
+		'Hello %s, ' . PHP_EOL .
+		PHP_EOL .
+		'There has been posted a new comment on ' . GWF_SITENAME . '.' . PHP_EOL .
+		'From: %s' . PHP_EOL .
+		'Mail: %s' . PHP_EOL .
+		'WWW: %s' . PHP_EOL .
+		'Msg:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'You can quickly delete it, if desired: <a href="%6$s">%6$s</a>' . PHP_EOL .
+		PHP_EOL .
+		'Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' script',
 
 	#monnino fixes
 	'cfg_guest_captcha' => 'Captcha for Guests?',

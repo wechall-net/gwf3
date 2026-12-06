@@ -34,10 +34,10 @@ $lang = array(
 	'pt_links' => 'Tutti i link',
 	'pt_linksec' => '%s link',
 	'pt_new_links' => 'Nuovo link',
-	'mt_links' => GWF_SITENAME.', Link, Lista, Tutti i link',
-	'md_links' => 'Tutti i link su '.GWF_SITENAME.'.',
-	'mt_linksec' => GWF_SITENAME.', Link, Lista, Link riguardanti %s',
-	'md_linksec' => '%s link su '.GWF_SITENAME.'.',
+	'mt_links' => GWF_SITENAME . ', Link, Lista, Tutti i link',
+	'md_links' => 'Tutti i link su ' . GWF_SITENAME . '.',
+	'mt_linksec' => GWF_SITENAME . ', Link, Lista, Link riguardanti %s',
+	'md_linksec' => '%s link su ' . GWF_SITENAME . '.',
 
 	# Errors
 	'err_gid' => 'Il gruppo utente è invalido.',
@@ -116,28 +116,28 @@ $lang = array(
 	'btn_search_adv' => 'Ricerca avanzata',
 
 	# Staff EMail
-	'mail_subj' => GWF_SITENAME.': Nuovo Link',
+	'mail_subj' => GWF_SITENAME . ': Nuovo Link',
 	'mail_body' =>
-		'Caro Staff,'.PHP_EOL.
-		PHP_EOL.
-		'E\' stato pubblicato un nuovo link da un utente non registrato, ed è richiesta la vostra validazione:'.PHP_EOL.
-		PHP_EOL.
-		'Descrizione: %s'.PHP_EOL.
-		'Descrizione dettagliata.: %s'.PHP_EOL.
-		'HREF / URL : %s'.PHP_EOL.
-		PHP_EOL.
-		'Potete anche: '.PHP_EOL.
-		'1) Approvare il link visitando %s'.PHP_EOL.
-		'Or:'.PHP_EOL.
-		'2) Cancellare il link visitando %s'.PHP_EOL.
-		PHP_EOL.
-		'Cordiali saluti,'.PHP_EOL.
-		'Gli script di '.GWF_SITENAME.PHP_EOL,
+		'Caro Staff,' . PHP_EOL .
+		PHP_EOL .
+		'E\' stato pubblicato un nuovo link da un utente non registrato, ed è richiesta la vostra validazione:' . PHP_EOL .
+		PHP_EOL .
+		'Descrizione: %s' . PHP_EOL .
+		'Descrizione dettagliata.: %s' . PHP_EOL .
+		'HREF / URL : %s' . PHP_EOL .
+		PHP_EOL .
+		'Potete anche: ' . PHP_EOL .
+		'1) Approvare il link visitando %s' . PHP_EOL .
+		'Or:' . PHP_EOL .
+		'2) Cancellare il link visitando %s' . PHP_EOL .
+		PHP_EOL .
+		'Cordiali saluti,' . PHP_EOL .
+		'Gli script di ' . GWF_SITENAME . PHP_EOL,
 
 	# v2.01 (SEO)
 	'pt_search' => 'Cerca tra i link',
-	'md_search' => 'Cerca i link sul sito '.GWF_SITENAME,
-	'mt_search' => 'Cerca,'.GWF_SITENAME.',Link',
+	'md_search' => 'Cerca i link sul sito ' . GWF_SITENAME,
+	'mt_search' => 'Cerca,' . GWF_SITENAME . ',Link',
 
 	# v2.02 (permitted)
 	'permtext_in_mod' => 'Il link è in moderazione',

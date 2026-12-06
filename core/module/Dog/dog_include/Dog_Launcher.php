@@ -5,7 +5,7 @@ if (function_exists('pcntl_signal'))
 {
 	if (false === pcntl_signal(SIGINT, array('Dog_Launcher',  'SIGINT')))
 	{
-		die('Cannot install SIGINT handler in '.__FILE__.PHP_EOL);
+		die('Cannot install SIGINT handler in ' . __FILE__ . PHP_EOL);
 	}
 }
 

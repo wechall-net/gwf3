@@ -4,7 +4,7 @@ $text = require 'secret.php';
 chdir('../../../');
 define('GWF_PAGE_TITLE', "Errection");
 require_once('challenge/html_head.php');
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/mira/errection/index.php', calculator($sol));
@@ -21,7 +21,7 @@ $title = $chall->lang('title');
 
 echo GWF_Box::box($info, $title);
 
-echo "<!-- DEDICATED TO https://www.you"."tube.com/watch?v=yYMQpDCVYBo -->\n";
+echo "<!-- DEDICATED TO https://www.you" . "tube.com/watch?v=yYMQpDCVYBo -->\n";
 
 formSolutionbox($chall);
 

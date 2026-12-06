@@ -4,13 +4,13 @@ $is_ranked = $site->isScored();
 $siteid = $site->getID();
 $boxes = WC_Warbox::getBoxes($site);
 
-echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">'.PHP_EOL;
+echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">' . PHP_EOL;
 $onclick = "wcjsHideJQuery('#wc_profile_slide'); wcjs_last_site = undefined; return false;";
 echo GWF_Button::delete('#', $tLang->lang('btn_close'), '', $onclick);
 echo GWF_Button::forward($site->getURL(), $site->getSitename());
-echo '</div></div>'.PHP_EOL;
+echo '</div></div>' . PHP_EOL;
 
-echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">'.PHP_EOL;
+echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">' . PHP_EOL;
 echo WC_HTML::button('btn_site_details', $site->hrefDetail());
 if (count($boxes) > 0)
 {
@@ -18,7 +18,7 @@ if (count($boxes) > 0)
 }
 echo WC_HTML::button('btn_ranking', $site->hrefRanking(true));
 echo WC_HTML::button('btn_site_history', $site->hrefHistory());
-echo '</div></div>'.PHP_EOL;
+echo '</div></div>' . PHP_EOL;
 ?>
 
 <?php
@@ -38,7 +38,7 @@ if ($user !== false) {
 <table>
 	<thead>
 		<tr>
-			<th colspan="2" id="wc_site_detail_head"><?php echo $site->displayLogo(32, $tLang->lang('hover_logo', array($site->displayName()))).$site->displayLink(); ?></th>
+			<th colspan="2" id="wc_site_detail_head"><?php echo $site->displayLogo(32, $tLang->lang('hover_logo', array($site->displayName()))) . $site->displayLink(); ?></th>
 		</tr>
 	</thead>
 	<?php
@@ -46,7 +46,7 @@ if ($user !== false) {
 		echo WC_HTML::tableRowForm($tLang->lang('ft_edit_site', array($site->displayName())), $site->getEditButton($tVars['module'], GWF_Session::getUser()));
 	}
 	echo WC_HTML::tableRowForm($tLang->lang('th_site_country_detail'), $site->displayCountry());
-	$href = GWF_WEB_ROOT.'all_sites/'.$site->getLangISO();
+	$href = GWF_WEB_ROOT . 'all_sites/' . $site->getLangISO();
 	echo WC_HTML::tableRowForm($tLang->lang('th_site_language'), GWF_HTML::anchor($href, $site->displayLanguage()));
 	echo WC_HTML::tableRowForm($tLang->lang('th_site_tags'), $site->displayTags(true));
 	if ($is_ranked)
@@ -56,7 +56,7 @@ if ($user !== false) {
 // 		echo WC_HTML::tableRowForm($tLang->lang('th_site_has_osr'), $site->displayOnSiteRank());
 		if (count($boxes) > 0)
 		{
-			$warboxes = $tVars['boxcount'].GWF_Button::forward($site->hrefWarboxes(), 'Show Wargames');
+			$warboxes = $tVars['boxcount'] . GWF_Button::forward($site->hrefWarboxes(), 'Show Wargames');
 			echo WC_HTML::tableRowForm($tLang->lang('btn_warboxes'), $warboxes);
 		}
 
@@ -129,7 +129,7 @@ if ($count > 0)
 	$i = 0;
 	foreach ($tVars['latest_players'] as $username)
 	{
-		echo sprintf('<td class="gwf_td_%d">%s</td>', $i%2, GWF_HTML::anchor(GWF_WEB_ROOT.'profile/'.urlencode($username), $username));
+		echo sprintf('<td class="gwf_td_%d">%s</td>', $i%2, GWF_HTML::anchor(GWF_WEB_ROOT . 'profile/' . urlencode($username), $username));
 		if (($i % $cols) === ($cols-1)) {
 			echo '</tr><tr>';
 		}

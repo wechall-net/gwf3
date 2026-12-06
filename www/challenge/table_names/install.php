@@ -8,7 +8,7 @@ if (!GWF_User::isAdminS()) {
 }
 
 $title = "Table Names";
-$solution = require __DIR__.'/solution.php';
+$solution = require __DIR__ . '/solution.php';
 $score = 6;
 $url = "challenge/table_names/index.php";
 $creators = "Gizmore";

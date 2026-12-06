@@ -54,7 +54,7 @@ final class Black_Friday_Form
 
 		if (false === ($received = curl_exec($ch)))
 		{
-			echo GWF_HTML::error('GWF_HTTP', curl_errno($ch).' - '.curl_error($ch));
+			echo GWF_HTML::error('GWF_HTTP', curl_errno($ch) . ' - ' . curl_error($ch));
 		}
 		curl_close($ch);
 		return $received;

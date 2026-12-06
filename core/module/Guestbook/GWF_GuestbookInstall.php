@@ -18,7 +18,7 @@ final class GWF_GuestbookInstall
 			'gb_menu' => array(true, 'bool'),
 			'gb_submenu' => array(true, 'bool'),
 			'gb_nesting' => array(true, 'bool'),
-		)).
+		)) .
 		self::onInstallDefaultGB($module, $dropTable);
 	}
 	private static function onInstallDefaultGB(Module_Guestbook $module, $dropTable)

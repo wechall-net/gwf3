@@ -2,8 +2,8 @@
 function gwfProfileRow($head, $value='')
 {
 	return
-		GWF_Table::rowStart().
-		($value === '' ? sprintf('<td colspan="2">%s</td>', $head) : sprintf('<th>%s</th><td>%s</td>', $head, $value)).PHP_EOL.
+		GWF_Table::rowStart() .
+		($value === '' ? sprintf('<td colspan="2">%s</td>', $head) : sprintf('<th>%s</th><td>%s</td>', $head, $value)) . PHP_EOL .
 		GWF_Table::rowEnd();
 }
 
@@ -14,7 +14,7 @@ function wcProfileFavSites($userid)
 		return '';
 	}
 	$back =
-		gwfProfileRow('<hr/>').
+		gwfProfileRow('<hr/>') .
 		sprintf('<tr><th colspan="2">%s</th></tr>', WC_HTML::lang('th_favsites'));
 
 	foreach ($sites as $site)
@@ -28,12 +28,12 @@ function wcProfileFavSites($userid)
 
 function wcProfileFavCats($userid)
 {
-	require_once GWF_CORE_PATH.'module/WeChall/WC_FavCats.php';
+	require_once GWF_CORE_PATH . 'module/WeChall/WC_FavCats.php';
 	$cats = WC_FavCats::getFavCats($userid);
 	if (count($cats) === 0) {
 		return '';
 	}
-	$back = gwfProfileRow('<hr/>').sprintf('<tr><th colspan="2">%s</th></tr>', WC_HTML::lang('th_favcats'));
+	$back = gwfProfileRow('<hr/>') . sprintf('<tr><th colspan="2">%s</th></tr>', WC_HTML::lang('th_favcats'));
 	foreach ($cats as $cat)
 	{
 		$back .= gwfProfileRow(htmlspecialchars($cat));
@@ -66,7 +66,7 @@ function wcProfileRegats(array $regats, $sort_url, $priv=false, $hide_score=fals
 			$score = $regat->getVar('regat_score');
 			$percent = $regat->displayPercent($site->getOnsiteScore());
 		}
-		echo GWF_Table::rowStart(true, '', '', 'color:#'.$color.';');
+		echo GWF_Table::rowStart(true, '', '', 'color:#' . $color . ';');
 		echo sprintf('<td>%s</td>', $site->displayLink());
 		echo sprintf('<td class="gwf_num">%s</td>', $score);
 		echo sprintf('<td>%s</td>', $regat->displayOnsiteProfileLink($site));
@@ -85,7 +85,7 @@ function wcProfileLastActivity(GWF_User $user, $ipp, $priv=false)
 //	$entries = array_reverse($entries);
 	$back = '';
 	$back .= '<table class="cl">';
-	$href_txt_history = GWF_WEB_ROOT.'history/for/'.$user->urlencode2('user_name');
+	$href_txt_history = GWF_WEB_ROOT . 'history/for/' . $user->urlencode2('user_name');
 	$anchor = GWF_HTML::anchor($href_txt_history, WC_HTML::lang('th_last_activites', array($user->displayUsername())));
 	$back .= sprintf('<thead><tr><th colspan="2">%s</th></tr></thead>', $anchor);
 	$unknown = GWF_HTML::lang('unknown');
@@ -115,13 +115,13 @@ function wcProfileGraph(GWF_User $user, $type)
 {
 	if ((false === ($tu = GWF_Session::getUser())) || ($tu->getLevel() === 0 || ($tu->getID()===$user->getID())))
 	{
-		$href = GWF_WEB_ROOT.'graph/wc_'.$type.'.'.$user->urlencode('user_name').'.png';
-		$alt = WC_HTML::lang('alt_graph_'.$type, array($user->displayUsername()));
+		$href = GWF_WEB_ROOT . 'graph/wc_' . $type . '.' . $user->urlencode('user_name') . '.png';
+		$alt = WC_HTML::lang('alt_graph_' . $type, array($user->displayUsername()));
 		return sprintf('<img src="%s" alt="%s" title="%s" />', $href, $alt, $alt);
 	} else
 	{
-		$href = GWF_WEB_ROOT.'graph/wc_'.$type.'.'.$user->urlencode('user_name').'.vs.'.$tu->urlencode('user_name').'.png';
-		$alt = WC_HTML::lang('alt_graph_'.$type.'_vs', array($user->displayUsername(), $tu->displayUsername()));
+		$href = GWF_WEB_ROOT . 'graph/wc_' . $type . '.' . $user->urlencode('user_name') . '.vs.' . $tu->urlencode('user_name') . '.png';
+		$alt = WC_HTML::lang('alt_graph_' . $type . '_vs', array($user->displayUsername(), $tu->displayUsername()));
 		return sprintf('<img src="%s" alt="%s" title="%s" />', $href, $alt, $alt);
 	}
 }
@@ -155,7 +155,7 @@ function wcProfileFavLinks(GWF_User $user, Module_Links $mod_links)
 		return '';
 	}
 
-	return '<h2>'.WC_HTML::lang('fav_links', array($user->displayUsername(), $count)).'</h2>'.$mod_links->templateLinks($links, '', '', '', false, false, false, false);
+	return '<h2>' . WC_HTML::lang('fav_links', array($user->displayUsername(), $count)) . '</h2>' . $mod_links->templateLinks($links, '', '', '', false, false, false, false);
 }
 
 function wcProfileOwnLinks(GWF_User $user, Module_Links $mod_links)
@@ -190,12 +190,12 @@ function wcProfileOwnLinks(GWF_User $user, Module_Links $mod_links)
 		return '';
 	}
 
-	return '<h2>'.WC_HTML::lang('own_links', array($user->displayUsername(), $count)).'</h2>'.$mod_links->templateLinks($links, '', '', '', false, false, false, false);
+	return '<h2>' . WC_HTML::lang('own_links', array($user->displayUsername(), $count)) . '</h2>' . $mod_links->templateLinks($links, '', '', '', false, false, false, false);
 }
 
 function wcProfileGuestbook(GWF_User $user)
 {
-	$gb = GWF_TABLE_PREFIX.'guestbook';
+	$gb = GWF_TABLE_PREFIX . 'guestbook';
 	$userid = $user->getID();
 	if ((false === gdo_db()->queryFirst("SELECT 1 FROM $gb WHERE gb_uid=$userid AND gb_options&1=0"))) {
 		return '';
@@ -214,7 +214,7 @@ function wcProfileGuestbook(GWF_User $user)
 
 function wcProfileUsergroup(GWF_User $user, $is_logged_in)
 {
-	$ug = GWF_TABLE_PREFIX.'usergroup';
+	$ug = GWF_TABLE_PREFIX . 'usergroup';
 	$userid = $user->getVar('user_id');
 	if ((false === gdo_db()->queryFirst("SELECT 1 FROM $ug WHERE ug_userid=$userid"))) {
 		return '';
@@ -231,9 +231,9 @@ function wcProfileUsergroup(GWF_User $user, $is_logged_in)
 		{
 			echo sprintf('<h2>%s</h2>', WC_HTML::lang('pi_ug_info', array($user->displayUsername(), $group->display('group_name'), $group->getVar('group_memberc'))));
 			if ($is_logged_in) {
-				echo sprintf('<h3>%s</h3>', WC_HTML::lang('pi_ug_join', array(GWF_WEB_ROOT.'index.php?mo=Usergroups&amp;me=Join&amp;gid='.$group->getID())));
+				echo sprintf('<h3>%s</h3>', WC_HTML::lang('pi_ug_join', array(GWF_WEB_ROOT . 'index.php?mo=Usergroups&amp;me=Join&amp;gid=' . $group->getID())));
 			} else {
-				echo sprintf('<h3>%s</h3>', WC_HTML::lang('pi_ug_register', array(GWF_WEB_ROOT.'register')));
+				echo sprintf('<h3>%s</h3>', WC_HTML::lang('pi_ug_register', array(GWF_WEB_ROOT . 'register')));
 			}
 		} else {
 		}

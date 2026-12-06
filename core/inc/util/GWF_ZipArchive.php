@@ -112,15 +112,15 @@ final class GWF_ZipArchive extends ZipArchive
 	{
 		if ($this->_newAddedFilesCounter >= $this->_newAddedFilesSize) {
 			if (true !== ($ret = $this->reopen())) {
-				echo 'Can not re-open zip, when adding file: '.$filename.PHP_EOL;
-				echo 'Total zipfile counter: '.$this->_totalFilesCounter.PHP_EOL;
-				echo 'Errorcode: '.$ret.PHP_EOL;
+				echo 'Can not re-open zip, when adding file: ' . $filename . PHP_EOL;
+				echo 'Total zipfile counter: ' . $this->_totalFilesCounter . PHP_EOL;
+				echo 'Errorcode: ' . $ret . PHP_EOL;
 				return false;
 			}
 		}
 
 		if (!file_exists($filename)) {
-			die('File not found:'.$filename);
+			die('File not found:' . $filename);
 		}
 
 		if (func_num_args() > 1)

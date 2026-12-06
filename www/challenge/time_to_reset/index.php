@@ -10,7 +10,7 @@ if (isset($_GET['show']))
 
 define('GWF_PAGE_TITLE', 'Time to Reset');
 require_once('challenge/html_head.php'); # output start of website
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 
 # Get the challenge
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
@@ -44,11 +44,11 @@ echo GWF_Box::box($chall->lang('info', array('index.php?show=source', 'index.php
 
 if (Common::getGetString('highlight') === 'christmas')
 {
-	$source = '[PHP title=TimeToReset]'.trim(file_get_contents('challenge/time_to_reset/index.php')).'[/PHP]';
+	$source = '[PHP title=TimeToReset]' . trim(file_get_contents('challenge/time_to_reset/index.php')) . '[/PHP]';
 	echo GWF_Box::box(GWF_BBCode::decode($source));
 }
 
-echo $form->templateY($chall->lang('ft_reset'), GWF_WEB_ROOT.'challenge/time_to_reset/index.php');
+echo $form->templateY($chall->lang('ft_reset'), GWF_WEB_ROOT . 'challenge/time_to_reset/index.php');
 
 formSolutionbox($chall);
 

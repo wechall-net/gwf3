@@ -1,5 +1,5 @@
 <?php
-$dirname = $home.'/level/5';
+$dirname = $home . '/level/5';
 if (!Common::isDir($dirname))
 {
 	GWF_File::removeDir($dirname);
@@ -11,7 +11,7 @@ if (!Common::isDir($dirname))
 	@rename($dirname2, $dirname);
 }
 
-$filename = $home.'/level/5/README.txt';
+$filename = $home . '/level/5/README.txt';
 if (!Common::isFile($filename))
 {
 	$filename2 = tempnam("/tmp", "L5F");

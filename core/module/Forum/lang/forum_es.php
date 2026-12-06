@@ -58,13 +58,13 @@ $lang = array(
 	'msg_marked_read' => '%s temas marcados como leídos satisfactoriamente.',
 
 	# Titles
-	'forum_title' => 'Foro de '.GWF_SITENAME,
+	'forum_title' => 'Foro de ' . GWF_SITENAME,
 	'ft_add_board' => 'Añadir nuevo foro',
 	'ft_add_thread' => 'Añadir nuevo tema',
 	'ft_edit_board' => 'Editar foro existente',
 	'ft_edit_thread' => 'Editar tema',
 	'ft_options' => 'Configurar opciones del foro',
-	'pt_thread' => '%2$s ['.GWF_SITENAME.']->%1$s',
+	'pt_thread' => '%2$s [' . GWF_SITENAME . ']->%1$s',
 	'ft_reply' => 'Responder al tema',
 	'pt_board' => '%s',
 	//'pt_board' => '%s ['.GWF_SITENAME.']',
@@ -171,66 +171,66 @@ $lang = array(
 	'latest_threads' => 'Últimas actividades',
 
 	# Moderation EMail
-	'modmail_subj' => GWF_SITENAME.': Moderación de mensajes',
+	'modmail_subj' => GWF_SITENAME . ': Moderación de mensajes',
 	'modmail_body' =>
-		'Estimado Staff'.PHP_EOL.
-		PHP_EOL.
-		'Hay un nuevo mensaje o tema en los foros de '.GWF_SITENAME.' que necesita moderación.'.PHP_EOL.
-		PHP_EOL.
-		'Foro: %s'.PHP_EOL.
-		'Tema: %s'.PHP_EOL.
-		'De: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Para eliminar el mensaje use este enlace:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Para permitirlo use este enlace:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'El mensaje será automaticamente mostrado en %s'.PHP_EOL.
-		PHP_EOL.
-		'Atentamente'.PHP_EOL.
-		'El equipo de '.GWF_SITENAME.''.PHP_EOL,
+		'Estimado Staff' . PHP_EOL .
+		PHP_EOL .
+		'Hay un nuevo mensaje o tema en los foros de ' . GWF_SITENAME . ' que necesita moderación.' . PHP_EOL .
+		PHP_EOL .
+		'Foro: %s' . PHP_EOL .
+		'Tema: %s' . PHP_EOL .
+		'De: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Para eliminar el mensaje use este enlace:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Para permitirlo use este enlace:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'El mensaje será automaticamente mostrado en %s' . PHP_EOL .
+		PHP_EOL .
+		'Atentamente' . PHP_EOL .
+		'El equipo de ' . GWF_SITENAME . '' . PHP_EOL,
 
 	# New Post EMail
-	'submail_subj' => GWF_SITENAME.': Nuevo mensaje: "%s" by %s in %s',
+	'submail_subj' => GWF_SITENAME . ': Nuevo mensaje: "%s" by %s in %s',
 	'submail_body' =>
-		'Estimado/a %s'.PHP_EOL.
-		PHP_EOL.
-		'Hay %s nuevo(s) mensaje(s) en el foro de '.GWF_SITENAME.''.PHP_EOL.
-		PHP_EOL.
-		'Tablón: %s'.PHP_EOL.
-		'Tema: %s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL. # Multiple msgs possible
-		PHP_EOL.
-		PHP_EOL.
-		'To view the thread please visit this page:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Para anular la suscripción de este tema, siga el enlace siguiente:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Para anular la suscripción del tablón entero, siga el enlace siguiente:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Atentamente'.PHP_EOL.
-		'El equipo de '.GWF_SITENAME.''.PHP_EOL,
+		'Estimado/a %s' . PHP_EOL .
+		PHP_EOL .
+		'Hay %s nuevo(s) mensaje(s) en el foro de ' . GWF_SITENAME . '' . PHP_EOL .
+		PHP_EOL .
+		'Tablón: %s' . PHP_EOL .
+		'Tema: %s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL . # Multiple msgs possible
+		PHP_EOL .
+		PHP_EOL .
+		'To view the thread please visit this page:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Para anular la suscripción de este tema, siga el enlace siguiente:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Para anular la suscripción del tablón entero, siga el enlace siguiente:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Atentamente' . PHP_EOL .
+		'El equipo de ' . GWF_SITENAME . '' . PHP_EOL,
 
 	'submail_body_part' =>  # that`s the %s above
-		'De: %s'.PHP_EOL.
-		'Título: %s'.PHP_EOL.
-		'Mensaje:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
+		'De: %s' . PHP_EOL .
+		'Título: %s' . PHP_EOL .
+		'Mensaje:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
 		PHP_EOL,
 
 	# v2.01
@@ -298,7 +298,7 @@ $lang = array(
 	'lang_root_title' => 'Lenguaje extranjero',
 	'lang_root_descr' => 'Foros no ingleses',
 	'md_board' => 'Foros ' . GWF_SITENAME . '. %s',
-	'mt_board' => GWF_SITENAME.', Foros, Publicaciones de invitados, Alternar, Foro, Software',
+	'mt_board' => GWF_SITENAME . ', Foros, Publicaciones de invitados, Alternar, Foro, Software',
 
 	# v2.10 subscribers
 	'subscribers' => '%s se suscribieron a este tema y reciben emails en nuevas publicaciones.',

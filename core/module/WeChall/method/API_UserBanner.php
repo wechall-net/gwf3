@@ -33,8 +33,8 @@ final class WeChall_API_UserBanner extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteCond %{QUERY_STRING} (.*)'.PHP_EOL.
-			'RewriteRule ^wechallbanner/([^.]+)\.jpg index.php?mo=WeChall&me=API_UserBanner&username=$1&%1'.PHP_EOL;
+			'RewriteCond %{QUERY_STRING} (.*)' . PHP_EOL .
+			'RewriteRule ^wechallbanner/([^.]+)\.jpg index.php?mo=WeChall&me=API_UserBanner&username=$1&%1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -63,9 +63,9 @@ final class WeChall_API_UserBanner extends GWF_Method
 		$font = Common::getGetString('font', self::FONT);
 		$_GET['font'] = $font;
 
-		if ((!preg_match('/^[a-z_0-9]+$/iD', $font)) || (!Common::isFile(GWF_EXTRA_PATH.'font/'.$font.'.ttf')))
+		if ((!preg_match('/^[a-z_0-9]+$/iD', $font)) || (!Common::isFile(GWF_EXTRA_PATH . 'font/' . $font . '.ttf')))
 		{
-			return "Font not found. Available fonts: ".$this->listFonts();
+			return "Font not found. Available fonts: " . $this->listFonts();
 		}
 
 		die($this->displayBanner($user, $format, $bg, $fg, $size, $spacingx, $spacingy, $marginx, $marginy, $divider));
@@ -73,12 +73,12 @@ final class WeChall_API_UserBanner extends GWF_Method
 
 	private function getFontPath()
 	{
-		return GWF_EXTRA_PATH.'font/'.$_GET['font'].'.ttf';
+		return GWF_EXTRA_PATH . 'font/' . $_GET['font'] . '.ttf';
 	}
 
 	private function listFonts()
 	{
-		$files = scandir(GWF_EXTRA_PATH.'font/');
+		$files = scandir(GWF_EXTRA_PATH . 'font/');
 		foreach ($files as $i => $file)
 		{
 			if ($file[0] === '.')
@@ -94,7 +94,7 @@ final class WeChall_API_UserBanner extends GWF_Method
 
 	private function getLogoPath()
 	{
-		return GWF_WWW_PATH.'tpl/wc4/img/'.self::LOGOPATH;
+		return GWF_WWW_PATH . 'tpl/wc4/img/' . self::LOGOPATH;
 	}
 
 	private function copyLogo($image, $pos=1)
@@ -259,12 +259,12 @@ final class WeChall_API_UserBanner extends GWF_Method
 			$c = $format2[$i];
 			switch($c)
 			{
-				case 'U': $text .= $divider.$user->getVar('user_name'); break;
-				case 'R': $text .= $divider.'Registered: '.GWF_Time::displayAge($user->getVar('user_regdate')); break;
-				case 'T': $text .= $divider.$this->module->langUser($user, 'th_totalscore').': '.$user->getVar('user_level'); break;
-				case 'G': $text .= $divider.$this->module->langUser($user, 'th_rank2').': '.WC_RegAt::calcExactRank($user); break;
-				case 'C': $text .= $divider.$this->module->langUser($user, 'th_crank').': '.WC_RegAt::calcExactCountryRank($user); break;
-				case 'X': $text .= $divider.$this->getSignature($user); break;
+				case 'U': $text .= $divider . $user->getVar('user_name'); break;
+				case 'R': $text .= $divider . 'Registered: ' . GWF_Time::displayAge($user->getVar('user_regdate')); break;
+				case 'T': $text .= $divider . $this->module->langUser($user, 'th_totalscore') . ': ' . $user->getVar('user_level'); break;
+				case 'G': $text .= $divider . $this->module->langUser($user, 'th_rank2') . ': ' . WC_RegAt::calcExactRank($user); break;
+				case 'C': $text .= $divider . $this->module->langUser($user, 'th_crank') . ': ' . WC_RegAt::calcExactCountryRank($user); break;
+				case 'X': $text .= $divider . $this->getSignature($user); break;
 			}
 		}
 

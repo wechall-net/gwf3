@@ -30,7 +30,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'pm'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'pm'; }
 	public function getOptionsName() { return 'pm_options'; }
 	public function getColumnDefines()
 	{
@@ -124,7 +124,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 
 	public static function getUnreadPMs(Module_PM $module, $userid)
 	{
-		$conditions = '(pm_options&1=0) AND (pm_to='.intval($userid).')';
+		$conditions = '(pm_options&1=0) AND (pm_to=' . intval($userid) . ')';
 		return GDO::table('GWF_PM')->selectObjects('*', $conditions, 'pm_date DESC', $module->cfgPMPerPage());
 	}
 
@@ -158,7 +158,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 
 //		$highlight = GDO::getQuickSearchHighlights(Common::getRequest('term'));
 		$highlight = array();
-		return '<div class="gwf_signature">'.GWF_Message::display($signature, true, true, true, $highlight).'</div>';
+		return '<div class="gwf_signature">' . GWF_Message::display($signature, true, true, true, $highlight) . '</div>';
 	}
 
 	/**
@@ -168,7 +168,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 	public function getReplyToPrev()
 	{
 		$uid = GWF_Session::getUserID();
-		return self::table(__CLASS__)->selectObjects('*', "pm_owner=$uid AND pm_id=".$this->getVar('pm_parent'), 'pm_date DESC');
+		return self::table(__CLASS__)->selectObjects('*', "pm_owner=$uid AND pm_id=" . $this->getVar('pm_parent'), 'pm_date DESC');
 	}
 
 	/**
@@ -178,23 +178,23 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 	public function getReplyToNext()
 	{
 		$uid = GWF_Session::getUserID();
-		return self::table(__CLASS__)->selectObjects('*', "pm_owner=$uid AND pm_parent=".$this->getVar('pm_id'), 'pm_date ASC');
+		return self::table(__CLASS__)->selectObjects('*', "pm_owner=$uid AND pm_parent=" . $this->getVar('pm_id'), 'pm_date ASC');
 	}
 
 	#############
 	### HREFs ###
 	#############
-	public static function getNewPMHREF() { return GWF_WEB_ROOT.'pm/create'; }
-	public static function getNewPMHREF2($username) { return GWF_WEB_ROOT.'pm/send/to/'.urlencode($username); }
-	public function getQuoteHREF() { return GWF_WEB_ROOT.'pm/quote/reply/to/'.$this->getID().'/'.$this->urlencodeSEO('pm_title'); }
-	public function getReplyHREF() { return GWF_WEB_ROOT.'pm/reply/to/'.$this->getID().'/'.$this->urlencodeSEO('pm_title'); }
-	public function getEditHREF() { return GWF_WEB_ROOT.'pm/edit/'.$this->getID().'/'.$this->urlencodeSEO('pm_title'); }
-	public function getDisplayHREF($term='') { if ($term !== '') { $term = '/'.urlencode($term); } return GWF_WEB_ROOT.'pm/show/'.$this->getVar('pm_id').'/'.$this->urlencodeSEO('pm_title').$term; }
-	public function getDeleteHREF($userid) { return GWF_WEB_ROOT.'index.php?mo=PM&me=Delete&pmid='.$this->getID().'&uid='.$userid.'&token='.$this->getHashcode(); }
-	public function getRestoreHREF() { return GWF_WEB_ROOT.'index.php?mo=PM&me=Trashcan&undelete='.$this->getID(); }
-	public function getAutoFolderHREF() { return GWF_WEB_ROOT.'index.php?mo=PM&me=AutoFolder&pmid='.$this->getID(); }
-	public function getIgnoreHREF(GWF_User $user) { return GWF_WEB_ROOT.sprintf('pm/do/ignore/%d/%s', $user->getID(), $user->display('user_name'));  }
-	public function getTranslateHREF() { return GWF_WEB_ROOT.'pm/show_translated/'.$this->getVar('pm_id').'/'.$this->urlencodeSEO('pm_title'); }
+	public static function getNewPMHREF() { return GWF_WEB_ROOT . 'pm/create'; }
+	public static function getNewPMHREF2($username) { return GWF_WEB_ROOT . 'pm/send/to/' . urlencode($username); }
+	public function getQuoteHREF() { return GWF_WEB_ROOT . 'pm/quote/reply/to/' . $this->getID() . '/' . $this->urlencodeSEO('pm_title'); }
+	public function getReplyHREF() { return GWF_WEB_ROOT . 'pm/reply/to/' . $this->getID() . '/' . $this->urlencodeSEO('pm_title'); }
+	public function getEditHREF() { return GWF_WEB_ROOT . 'pm/edit/' . $this->getID() . '/' . $this->urlencodeSEO('pm_title'); }
+	public function getDisplayHREF($term='') { if ($term !== '') { $term = '/' . urlencode($term); } return GWF_WEB_ROOT . 'pm/show/' . $this->getVar('pm_id') . '/' . $this->urlencodeSEO('pm_title') . $term; }
+	public function getDeleteHREF($userid) { return GWF_WEB_ROOT . 'index.php?mo=PM&me=Delete&pmid=' . $this->getID() . '&uid=' . $userid . '&token=' . $this->getHashcode(); }
+	public function getRestoreHREF() { return GWF_WEB_ROOT . 'index.php?mo=PM&me=Trashcan&undelete=' . $this->getID(); }
+	public function getAutoFolderHREF() { return GWF_WEB_ROOT . 'index.php?mo=PM&me=AutoFolder&pmid=' . $this->getID(); }
+	public function getIgnoreHREF(GWF_User $user) { return GWF_WEB_ROOT . sprintf('pm/do/ignore/%d/%s', $user->getID(), $user->display('user_name'));  }
+	public function getTranslateHREF() { return GWF_WEB_ROOT . 'pm/show_translated/' . $this->getVar('pm_id') . '/' . $this->urlencodeSEO('pm_title'); }
 	###################
 	### Permissions ###
 	###################
@@ -394,7 +394,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 		$cd = array('pm_date', 'pm_to', 'pm_from', 'pm_id');
 		foreach ($cd as $c)
 		{
-			$hash .= ':::'.$this->getVar($c);
+			$hash .= ':::' . $this->getVar($c);
 		}
 		return substr(md5($hash), 0, 16);
 	}

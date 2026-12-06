@@ -6,9 +6,9 @@ final class InstallLanguages
 		return GWF_ModuleLoader::installVars($module, array(
 // 			'edit_time' => array('300', 'time', '0', GWF_Time::ONE_HOUR),
 //			'lang_by_domain' => array(true, 'bool'),
-		)).
-		self::installDataFile($module, $dropTables).
-		self::installSupported($module, $dropTables).
+		)) .
+		self::installDataFile($module, $dropTables) .
+		self::installSupported($module, $dropTables) .
 		self::installGoogleHasIt($module, $dropTables);
 	}
 

@@ -3,9 +3,9 @@ echo $tVars['formc'];
 
 if ($tVars['class'] !== NULL)
 {
-	echo '<pre>'.PHP_EOL;
+	echo '<pre>' . PHP_EOL;
 	showTree($tVars['class']);
-	echo '</pre>'.PHP_EOL;
+	echo '</pre>' . PHP_EOL;
 }
 
 function showTree(GWF_Tree $gdo)

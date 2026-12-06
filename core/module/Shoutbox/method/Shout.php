@@ -54,7 +54,7 @@ final class Shoutbox_Shout extends GWF_Method
 
 		# Check captcha
 		if ($this->module->cfgCaptcha()) {
-			require_once GWF_CORE_PATH.'inc/3p/Class_Captcha.php';
+			require_once GWF_CORE_PATH . 'inc/3p/Class_Captcha.php';
 			if (!PhpCaptcha::Validate(Common::getPostString('captcha'), true)) {
 				return GWF_HTML::err('ERR_WRONG_CAPTCHA');
 			}

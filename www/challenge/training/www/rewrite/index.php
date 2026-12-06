@@ -30,10 +30,10 @@ require_once("challenge/html_foot.php");
 
 function www_rewrite_go(WC_Challenge $chall, $url)
 {
-	$n1 = rand(1000000, 1000000000).rand(1000000, 1000000000);
-	$n2 = rand(1000000, 1000000000).rand(1000000, 1000000000);
+	$n1 = rand(1000000, 1000000000) . rand(1000000, 1000000000);
+	$n2 = rand(1000000, 1000000000) . rand(1000000, 1000000000);
 	$solution = bcmul($n1, $n2);
-	$url .= $n1.'_mul_'.$n2.'.html';
+	$url .= $n1 . '_mul_' . $n2 . '.html';
 	if (false === ($response = GWF_HTTP::getFromURL($url))) {
 		echo GWF_HTML::error('WWW Rewrite', $chall->lang('err_file_not_found'));
 	} elseif ($response !== $solution) {

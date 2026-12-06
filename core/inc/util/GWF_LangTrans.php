@@ -61,7 +61,7 @@ final class GWF_LangTrans
 		return (is_array($back) && array_key_exists($key, $back))
 			? $this->replaceArgs($back[$key], $args)
 			# FIXME: htmlspecialchars could break something
-			: $back.'['.$key.']' . (is_array($args) ? '('.htmlspecialchars(implode(',', $args)).')' : '');
+			: $back . '[' . $key . ']' . (is_array($args) ? '(' . htmlspecialchars(implode(',', $args)) . ')' : '');
 	}
 
 	/**
@@ -135,7 +135,7 @@ final class GWF_LangTrans
 	{
 		if (false === isset($this->trans[$iso][$key]))
 		{
-			return htmlspecialchars($key).(is_array($args) ? ': '.GWF_Array::implode(',', $args) : '');
+			return htmlspecialchars($key) . (is_array($args) ? ': ' . GWF_Array::implode(',', $args) : '');
 		}
 		return $this->replaceArgs($this->trans[$iso][$key], $args);
 	}
@@ -152,7 +152,7 @@ final class GWF_LangTrans
 			return !is_array($args) ? $back : vsprintf($back, $args);
 		} catch (Exception $e)
 		{
-			return htmlspecialchars($key).(is_array($args) ? ': '.GWF_Array::implode(',', $args) : '');
+			return htmlspecialchars($key) . (is_array($args) ? ': ' . GWF_Array::implode(',', $args) : '');
 		}
 	}
 
@@ -168,7 +168,7 @@ final class GWF_LangTrans
 			return true; # ISO Cache hit
 		}
 
-		$path1 = $this->base_path.'_'.$iso.'.php';
+		$path1 = $this->base_path . '_' . $iso . '.php';
 		if (true === Common::isFile($path1))
 		{
 			$path = $path1; # Load ISO
@@ -179,7 +179,7 @@ final class GWF_LangTrans
 		} else
 		{
 			# Load default
-			$path = $this->base_path.'_'.GWF_DEFAULT_LANG.'.php';
+			$path = $this->base_path . '_' . GWF_DEFAULT_LANG . '.php';
 			if (false === Common::isFile($path))
 			{
 				die(GWF_Debug::backtrace(sprintf("A language file is completely missing: %s\n", htmlspecialchars($path)), false));

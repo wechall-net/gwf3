@@ -25,7 +25,7 @@ final class Comments_Staff extends GWF_Method
 		$dir = Common::getGetString('dir', self::DEFAULT_DIR);
 		$orderby = $table->getMultiOrderby($by, $dir);
 
-		$hrefp = GWF_WEB_ROOT.sprintf('index.php?mo=Comments&me=Staff&by=%s&dir=%s&mode=%s&page=%%PAGE%%', urlencode($by), urlencode($dir), urlencode(Common::getGetString('mode')));
+		$hrefp = GWF_WEB_ROOT . sprintf('index.php?mo=Comments&me=Staff&by=%s&dir=%s&mode=%s&page=%%PAGE%%', urlencode($by), urlencode($dir), urlencode(Common::getGetString('mode')));
 
 		$tVars = array(
 			'pagemenu' => GWF_PageMenu::display($page, $nPages, $hrefp),

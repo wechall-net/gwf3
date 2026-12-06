@@ -2,8 +2,8 @@
 chdir("../../../../");
 define('GWF_PAGE_TITLE', 'Training: GPG');
 require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH.'module/WeChall/WC_CryptoChall.php';
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/WC_CryptoChall.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/training/crypto/gpg/index.php', false);
 }
@@ -16,12 +16,12 @@ if (false !== Common::getPost('send'))
 	wccgpg_doit($chall, GWF_Session::getUser());
 }
 
-$url = GWF_WEB_ROOT.'account';
+$url = GWF_WEB_ROOT . 'account';
 echo GWF_Box::box($chall->lang('info', array($url)), $chall->lang('title'));
 
-$form = '<form action="index.php" method="post">'.PHP_EOL;
-$form .= '<input type="submit" name="send" value="'.$chall->lang('btn_send').'" />'.PHP_EOL;
-$form .= '</form>'.PHP_EOL;
+$form = '<form action="index.php" method="post">' . PHP_EOL;
+$form .= '<input type="submit" name="send" value="' . $chall->lang('btn_send') . '" />' . PHP_EOL;
+$form .= '</form>' . PHP_EOL;
 
 echo GWF_Box::box($form);
 
@@ -50,7 +50,7 @@ function wccgpg_doit(WC_Challenge $chall, $user)
 	}
 
 	if (false === ($fingerprint = GWF_PublicKey::getFingerprintForUser($user))) {
-		$url = GWF_WEB_ROOT.'account';
+		$url = GWF_WEB_ROOT . 'account';
 		echo GWF_HTML::error('GPG', $chall->lang('err_no_gpg', $url), false);
 		return;
 	}

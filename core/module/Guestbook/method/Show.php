@@ -8,10 +8,10 @@ final class Guestbook_Show extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^guestbook$ index.php?mo=Guestbook&me=Show&gbid=1'.PHP_EOL.
-			'RewriteRule ^guestbook/show/page-(\d+)$ index.php?mo=Guestbook&me=Show&gbid=1&page=$1'.PHP_EOL.
-			'RewriteRule ^guestbook/show/(\d+)$ index.php?mo=Guestbook&me=Show&gbid=$1'.PHP_EOL.
-			'RewriteRule ^guestbook/show/(\d+)/page-(\d+)$ index.php?mo=Guestbook&me=Show&gbid=$1&page=$2'.PHP_EOL;
+			'RewriteRule ^guestbook$ index.php?mo=Guestbook&me=Show&gbid=1' . PHP_EOL .
+			'RewriteRule ^guestbook/show/page-(\d+)$ index.php?mo=Guestbook&me=Show&gbid=1&page=$1' . PHP_EOL .
+			'RewriteRule ^guestbook/show/(\d+)$ index.php?mo=Guestbook&me=Show&gbid=$1' . PHP_EOL .
+			'RewriteRule ^guestbook/show/(\d+)/page-(\d+)$ index.php?mo=Guestbook&me=Show&gbid=$1&page=$2' . PHP_EOL;
 	}
 
 	public function execute()
@@ -58,20 +58,20 @@ final class Guestbook_Show extends GWF_Method
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(intval(Common::getGet('page', $nPages)), 1, $nPages);
 
-		$gbid_app = $gbid === 1 ? '' : '/'.$gbid; # append
+		$gbid_app = $gbid === 1 ? '' : '/' . $gbid; # append
 
 		// TODO tVAR cleanup ?
 		$tVars = array(
 			'gb' => $gb,
 			'entries' => $msgs->selectObjects('*', $conditions, $orderby, $ipp, GWF_PageMenu::getFrom($page, $ipp)),
-			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'guestbook/show'.$gbid_app.'/page-%PAGE%'),
-			'href_sign' => GWF_WEB_ROOT.'guestbook/sign/'.$gbid,
-			'href_moderate' => GWF_WEB_ROOT.'guestbook/edit/'.$gbid,
+			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'guestbook/show' . $gbid_app . '/page-%PAGE%'),
+			'href_sign' => GWF_WEB_ROOT . 'guestbook/sign/' . $gbid,
+			'href_moderate' => GWF_WEB_ROOT . 'guestbook/edit/' . $gbid,
 			'can_moderate' => $can_moderate,
 			'can_sign' => $gb->canSign(GWF_Session::getUser(), $this->module->cfgAllowGuest()),
 			'allow_url' => $this->module->cfgAllowURL(),
 			'allow_email' => $this->module->cfgAllowEMail(),
-			'btn_edit' => $can_moderate ? GWF_Button::options(GWF_WEB_ROOT.'guestbook/edit/'.$gbid, $this->module->lang('btn_edit_gb')) : '',
+			'btn_edit' => $can_moderate ? GWF_Button::options(GWF_WEB_ROOT . 'guestbook/edit/' . $gbid, $this->module->lang('btn_edit_gb')) : '',
 		);
 
 		$filename = 'show.tpl';
@@ -93,16 +93,16 @@ final class Guestbook_Show extends GWF_Method
 		$nItems = $msgs->countRows($conditions);
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(intval(Common::getGet('page', $nPages)), 1, $nPages);
-		$gbid_app = $gbid === 1 ? '' : '/'.$gbid; # append
+		$gbid_app = $gbid === 1 ? '' : '/' . $gbid; # append
 		$orderby = 'gbm_date ASC';
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 
 		$tVars = array(
 			'gb' => $gb,
 			'entries' => $this->getNestedEntries($gb, $msgs, $conditions, $ipp, $from),
-			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'guestbook/show'.$gbid_app.'/page-%PAGE%'),
-			'href_sign' => GWF_WEB_ROOT.'guestbook/sign/'.$gbid,
-			'href_moderate' => GWF_WEB_ROOT.'guestbook/edit/'.$gbid,
+			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'guestbook/show' . $gbid_app . '/page-%PAGE%'),
+			'href_sign' => GWF_WEB_ROOT . 'guestbook/sign/' . $gbid,
+			'href_moderate' => GWF_WEB_ROOT . 'guestbook/edit/' . $gbid,
 			'can_moderate' => $can_moderate,
 		);
 

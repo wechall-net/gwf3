@@ -2,7 +2,7 @@
 final class noothtable extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wcc_stop_us'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wcc_stop_us'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -64,7 +64,7 @@ final class noothtable extends GDO
 	public static function checkTimeout($sid, $time)
 	{
 		$elapsed = time() - self::getTimestamp($sid);
-		self::table(__CLASS__)->update("timestamp=".time(), "sid={$sid}");
+		self::table(__CLASS__)->update("timestamp=" . time(), "sid={$sid}");
 		return 45 - $elapsed;
 	}
 

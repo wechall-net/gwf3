@@ -3,7 +3,7 @@ $solution = require('railsbin.solution.php');
 chdir('../../');
 define('GWF_PAGE_TITLE', 'Railsbin');
 require_once('challenge/html_head.php'); # output start of website
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 # get the challenge
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {

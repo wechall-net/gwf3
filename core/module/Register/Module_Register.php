@@ -27,7 +27,7 @@ final class Module_Register extends GWF_Module
 			'plaintextpass' => array(false, 'bool'),
 			'activation_pp' => array('50', 'int', '1', '250'),
 			'ua_threshold' => array('24 hours', 'time', 60*15, 60*60*24*7),
-			'reg_toslink' => array(GWF_WEB_ROOT.'tos', 'text', 0 , 512),
+			'reg_toslink' => array(GWF_WEB_ROOT . 'tos', 'text', 0 , 512),
 			'reg_detect_country' => array(true, 'bool'),
 //			'signup_moderation' => array(false, 'bool'),
 		));
@@ -44,7 +44,7 @@ final class Module_Register extends GWF_Module
 	public function getIPTimeout() { return $this->getModuleVar('ip_usetime', 1); }
 	public function getActivationsPerPage() { return $this->getModuleVarInt('activation_pp', 50); }
 	public function getActivationThreshold() { return $this->getModuleVar('ua_threshold', 86400); }
-	public function cfgHrefTos() { return $this->getModuleVar('reg_toslink', GWF_WEB_ROOT.'tos'); }
+	public function cfgHrefTos() { return $this->getModuleVar('reg_toslink', GWF_WEB_ROOT . 'tos'); }
 	public function cfgDetectCountry() { return $this->getModuleVarBool('reg_detect_country', '1'); }
 //	public function cfgModerated() { return $this->getModuleVarBool('signup_moderation', '0'); }
 

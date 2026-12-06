@@ -19,8 +19,8 @@ abstract class Dog_Module
 	public function setName($name) { $this->name = $name; }
 	public function getPath() { return $this->path; }
 	public function setPath($path) { $this->path = $path; }
-	public function getLangPath() { return $this->getPath().'lang'.'/'.strtolower($this->getName()); }
-	public function getTablePath() { return $this->getPath().'tables'.'/'; }
+	public function getLangPath() { return $this->getPath() . 'lang' . '/' . strtolower($this->getName()); }
+	public function getTablePath() { return $this->getPath() . 'tables' . '/'; }
 	public function argc() { return count($this->argv()); }
 	public function argv($n=NULL, $def=NULL) { $m = self::msgarg(); $argv = $m === '' ? array() : explode(' ', $m); return $n === NULL ? $argv : (isset($argv[$n]) ? $argv[$n] : NULL) ; }
 	public function msg() { return Dog::getIRCMsg()->getArg(1); } # The full .cmd thing
@@ -68,7 +68,7 @@ abstract class Dog_Module
 
 	public static function createModule($path, $modname)
 	{
-		$classname = 'DOGMOD_'.$modname;
+		$classname = 'DOGMOD_' . $modname;
 		$module = new $classname();
 		$module->setName($modname);
 		$module->setPath($path);
@@ -88,7 +88,7 @@ abstract class Dog_Module
 			{
 				if (Common::endsWith($entry, '.php'))
 				{
-					require_once $path.$entry;
+					require_once $path . $entry;
 				}
 			}
 		}
@@ -128,7 +128,7 @@ abstract class Dog_Module
 
 	public function getHelp($trigger, $args=NULL)
 	{
-		$key = 'help_'.$trigger;
+		$key = 'help_' . $trigger;
 		if ($key === ($help = $this->lang_->lang($key)))
 		{
 			return Dog::lang('err_no_help');
@@ -139,7 +139,7 @@ abstract class Dog_Module
 	private function replaceLang($text, $args, $trigger='')
 	{
 		$t = Dog::getTrigger();
-		$text = str_replace(array('%T%', '%CMD%', '%BOT%'), array($t, $t.$trigger, Dog::getNickname()), $text);
+		$text = str_replace(array('%T%', '%CMD%', '%BOT%'), array($t, $t . $trigger, Dog::getNickname()), $text);
 		return $args === NULL ? $text : vsprintf($text, $args);
 	}
 

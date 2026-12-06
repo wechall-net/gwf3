@@ -115,48 +115,48 @@ $lang = array(
 	'status_unsolved' => 'Unsolveable',
 
 	### EMails ###
-	'subj_nt' => 'New '.GWF_SITENAME.' Ticket #%s',
+	'subj_nt' => 'New ' . GWF_SITENAME . ' Ticket #%s',
 	'body_nt' =>
-		'Dear %s, '.PHP_EOL.
-		PHP_EOL.
-		'A new helpdesk ticket has been created on '.GWF_SITENAME.'.'.PHP_EOL.
-		'From: %s'.PHP_EOL.
-		'Title: %s'.PHP_EOL.
-		'Message:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'You can immediately claim to work on this ticket by visiting this page:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Dear %s, ' . PHP_EOL .
+		PHP_EOL .
+		'A new helpdesk ticket has been created on ' . GWF_SITENAME . '.' . PHP_EOL .
+		'From: %s' . PHP_EOL .
+		'Title: %s' . PHP_EOL .
+		'Message:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'You can immediately claim to work on this ticket by visiting this page:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
-	'subj_nmu' => GWF_SITENAME.' Ticket #%s',
+	'subj_nmu' => GWF_SITENAME . ' Ticket #%s',
 	'body_nmu' =>
-		'Dear %s, '.PHP_EOL.
-		PHP_EOL.
-		'There has been a reply to your helpdesk ticket.'.PHP_EOL.
-		PHP_EOL.
-		'From: %s'.PHP_EOL.
-		'Message:'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'If your are happy with the answer and the problem is solved, please close the ticket by visiting:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Else, please mark the message as read by visiting this page:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Dear %s, ' . PHP_EOL .
+		PHP_EOL .
+		'There has been a reply to your helpdesk ticket.' . PHP_EOL .
+		PHP_EOL .
+		'From: %s' . PHP_EOL .
+		'Message:' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'If your are happy with the answer and the problem is solved, please close the ticket by visiting:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Else, please mark the message as read by visiting this page:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
-	'subj_nms' => GWF_SITENAME.' Ticket #%s',
+	'subj_nms' => GWF_SITENAME . ' Ticket #%s',
 	'body_nms' =>
-		'Hello %s, '.PHP_EOL.
-		PHP_EOL.
-		'There is a new reply to a Helpdesk ticket.'.PHP_EOL.
-		'From: %s'.PHP_EOL.
-		'Message:'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Please mark the message as read by visiting this page:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Hello %s, ' . PHP_EOL .
+		PHP_EOL .
+		'There is a new reply to a Helpdesk ticket.' . PHP_EOL .
+		'From: %s' . PHP_EOL .
+		'Message:' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Please mark the message as read by visiting this page:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# monnino fixes
 	'cfg_maxlen_message' => 'Message max length',

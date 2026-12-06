@@ -38,39 +38,39 @@ $lang = array(
 	'th_showmail' => 'Mostra E-mail al pubblico',
 
 	# Moderation #
-	'subj_mod' => GWF_SITENAME.': Nuovo commento',
+	'subj_mod' => GWF_SITENAME . ': Nuovo commento',
 	'body_mod' =>
-		'Salve %s, '.PHP_EOL.
-		PHP_EOL.
-		'E\' stato pubblicato un commento su '.GWF_SITENAME.'.'.PHP_EOL.
-		'Da: %s'.PHP_EOL.
-		'E-Mail: %s'.PHP_EOL.
-		'WWW: %s'.PHP_EOL.
-		'Messaggio:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Può approvare velocemente il commento visitando: <a href="%6$s">%6$s</a>'.PHP_EOL.
-		PHP_EOL.
-		'Oppure può eliminarlo visitando: <a href="%7$s">%7$s</a>'.PHP_EOL.
-		PHP_EOL.
-		'Cordiali saluti,'.PHP_EOL.
-		'Gli script di '.GWF_SITENAME,
+		'Salve %s, ' . PHP_EOL .
+		PHP_EOL .
+		'E\' stato pubblicato un commento su ' . GWF_SITENAME . '.' . PHP_EOL .
+		'Da: %s' . PHP_EOL .
+		'E-Mail: %s' . PHP_EOL .
+		'WWW: %s' . PHP_EOL .
+		'Messaggio:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Può approvare velocemente il commento visitando: <a href="%6$s">%6$s</a>' . PHP_EOL .
+		PHP_EOL .
+		'Oppure può eliminarlo visitando: <a href="%7$s">%7$s</a>' . PHP_EOL .
+		PHP_EOL .
+		'Cordiali saluti,' . PHP_EOL .
+		'Gli script di ' . GWF_SITENAME,
 
-	'subj_cmt' => GWF_SITENAME.': Nuovo commento',
+	'subj_cmt' => GWF_SITENAME . ': Nuovo commento',
 	'body_cmt' =>
-		'Salve %s, '.PHP_EOL.
-		PHP_EOL.
-		'E\' stato pubblicato un commento su '.GWF_SITENAME.'.'.PHP_EOL.
-		'Da: %s'.PHP_EOL.
-		'E-Mail: %s'.PHP_EOL.
-		'WWW: %s'.PHP_EOL.
-		'Messaggio:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Oppure può eliminarlo visitando: <a href="%7$s">%7$s</a>'.PHP_EOL.
-		PHP_EOL.
-		'Cordiali saluti,'.PHP_EOL.
-		'Gli script di '.GWF_SITENAME,
+		'Salve %s, ' . PHP_EOL .
+		PHP_EOL .
+		'E\' stato pubblicato un commento su ' . GWF_SITENAME . '.' . PHP_EOL .
+		'Da: %s' . PHP_EOL .
+		'E-Mail: %s' . PHP_EOL .
+		'WWW: %s' . PHP_EOL .
+		'Messaggio:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Oppure può eliminarlo visitando: <a href="%7$s">%7$s</a>' . PHP_EOL .
+		PHP_EOL .
+		'Cordiali saluti,' . PHP_EOL .
+		'Gli script di ' . GWF_SITENAME,
 
 	#monnino fixes
 	'cfg_guest_captcha' => 'Captcha per utenti non registrati?',

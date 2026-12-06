@@ -21,7 +21,7 @@ session_start();
 if(isset($_SESSION['whoami']))
 {
 	if($_SESSION['whoami'] === 'Mawekl') {
-		echo 'Welcome Mawekl! Password is '.$SOLUTION_FLAG; } else {
+		echo 'Welcome Mawekl! Password is ' . $SOLUTION_FLAG; } else {
 		echo 'STRANGER! GO AWAY!'; }
 	unset($_SESSION['whoami']);
 } elseif(isset($_GET['who']))
@@ -38,7 +38,7 @@ if(isset($_SESSION['whoami']))
 		$_SESSION['whoami'] = 'STRANGER';
 	} else
 	{
-		echo htmlspecialchars('Welcome '.$who.'! ');
+		echo htmlspecialchars('Welcome ' . $who . '! ');
 		$_SESSION['whoami'] = $who;
 	}
 } else

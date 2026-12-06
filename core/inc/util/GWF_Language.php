@@ -7,7 +7,7 @@ final class GWF_Language extends GDO
 	###########
 	### GDO ###
 	###########
-	public function getTableName() { return GWF_TABLE_PREFIX.'language'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'language'; }
 	public function getClassName() { return __CLASS__; }
 	public function getOptionsName() { return 'lang_options'; }
 	public function getColumnDefines()
@@ -24,7 +24,7 @@ final class GWF_Language extends GDO
 	public function getID() { return $this->getVar('lang_id'); }
 	public function getISO() { return $this->getVar('lang_iso'); }
 
-	public static function getByID($id) { return self::table(__CLASS__)->selectFirstObject('*', 'lang_id='.((int)$id)); }
+	public static function getByID($id) { return self::table(__CLASS__)->selectFirstObject('*', 'lang_id=' . ((int)$id)); }
 
 	/**
 	 * Get a language by ISO.
@@ -57,7 +57,7 @@ final class GWF_Language extends GDO
 		return false === ($lang = self::getByISO($iso)) ? false : $lang->getID();
 	}
 
-	public static function isSupported($id) { return self::table(__CLASS__)->selectVar('1', 'lang_id='.((int)$id).' AND lang_options&1') === '1'; }
+	public static function isSupported($id) { return self::table(__CLASS__)->selectVar('1', 'lang_id=' . ((int)$id) . ' AND lang_options&1') === '1'; }
 	public static function getByIDOrUnknown($id)
 	{
 		$id = (int)$id;
@@ -65,7 +65,7 @@ final class GWF_Language extends GDO
 		{
 			return self::getUnknown();
 		}
-		if (false !== ($c = self::table(__CLASS__)->selectFirstObject('*', 'lang_id='.$id)))
+		if (false !== ($c = self::table(__CLASS__)->selectFirstObject('*', 'lang_id=' . $id)))
 		{
 			return $c;
 		}
@@ -74,7 +74,7 @@ final class GWF_Language extends GDO
 
 	public static function getISOByID($id)
 	{
-		return self::table(__CLASS__)->selectVar('lang_iso', 'lang_id='.((int)$id));
+		return self::table(__CLASS__)->selectVar('lang_iso', 'lang_id=' . ((int)$id));
 	}
 
 	###############
@@ -125,7 +125,7 @@ final class GWF_Language extends GDO
 		# IN URL
 		if (isset($_SERVER['REQUEST_URI']))
 		{
-			$pattern = '#^'.GWF_WEB_ROOT_NO_LANG.'([a-z]{2})(/.*)?$#D';
+			$pattern = '#^' . GWF_WEB_ROOT_NO_LANG . '([a-z]{2})(/.*)?$#D';
 			if (preg_match($pattern, $_SERVER['REQUEST_URI'], $matches))
 			{
 				$iso = $matches[1];
@@ -182,7 +182,7 @@ final class GWF_Language extends GDO
 	### DisplayName ###
 	###################
 	private static $LANG_NAMES = true;
-	private static function initLangNames() { if (self::$LANG_NAMES === true) { self::$LANG_NAMES = new GWF_LangTrans(GWF_CORE_PATH.'lang/language/languages'); } }
+	private static function initLangNames() { if (self::$LANG_NAMES === true) { self::$LANG_NAMES = new GWF_LangTrans(GWF_CORE_PATH . 'lang/language/languages'); } }
 	public function displayName() { return $this->displayNameISO(GWF_Language::getCurrentISO()); }
 	public function displayNativeName() { return $this->display('lang_nativename'); }
 	public function displayNameISO($iso)
@@ -197,7 +197,7 @@ final class GWF_Language extends GDO
 	 */
 	public static function getSupported($type=GDO::ARRAY_O, $options=self::SUPPORTED)
 	{
-		return GDO::table(__CLASS__)->selectAll('*', 'lang_options&'.$options, 'lang_id', NULL, -1, -1, $type);
+		return GDO::table(__CLASS__)->selectAll('*', 'lang_options&' . $options, 'lang_id', NULL, -1, -1, $type);
 	}
 
 	public static function getAvailable()

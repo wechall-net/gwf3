@@ -10,7 +10,7 @@ final class GWF_BlackMail extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'email_blacklist'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'email_blacklist'; }
 	public function getColumnDefines()
 	{
 		return array(

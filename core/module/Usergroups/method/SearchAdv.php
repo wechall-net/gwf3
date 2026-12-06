@@ -57,7 +57,7 @@ final class Usergroups_SearchAdv extends GWF_Method
 	{
 		$form = $this->formSearch();
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->templateForm();
+			return $errors . $this->templateForm();
 		}
 
 		# Copy to get
@@ -95,8 +95,8 @@ final class Usergroups_SearchAdv extends GWF_Method
 		$deleted = GWF_User::DELETED;
 		$where .= " AND user_options&$deleted=0";
 
-		$users = GWF_TABLE_PREFIX.'user';
-		$profiles = GWF_TABLE_PREFIX.'profile';
+		$users = GWF_TABLE_PREFIX . 'user';
+		$profiles = GWF_TABLE_PREFIX . 'profile';
 		$query = "SELECT COUNT(*) AS c FROM $users LEFT JOIN $profiles ON prof_uid=user_id WHERE $where";
 		if (false === ($result = $db->queryFirst($query, false))) {
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
@@ -133,7 +133,7 @@ final class Usergroups_SearchAdv extends GWF_Method
 		{
 			$back .= sprintf('&%s=%s', urlencode($k), urlencode($v));
 		}
-		return GWF_WEB_ROOT.'index.php?'.substr($back, 1).'&page=%PAGE%';
+		return GWF_WEB_ROOT . 'index.php?' . substr($back, 1) . '&page=%PAGE%';
 	}
 
 	private function getSortHREF()
@@ -146,7 +146,7 @@ final class Usergroups_SearchAdv extends GWF_Method
 		{
 			$back .= sprintf('&%s=%s', urlencode($k), urlencode($v));
 		}
-		$back = GWF_WEB_ROOT.'index.php?'.substr($back, 1).'&by=%BY%&dir=%DIR%';
+		$back = GWF_WEB_ROOT . 'index.php?' . substr($back, 1) . '&by=%BY%&dir=%DIR%';
 		$_GET['by'] = $by; $_GET['dir'] = $dir;
 		return $back;
 	}
@@ -195,7 +195,7 @@ final class Usergroups_SearchAdv extends GWF_Method
 		if (isset($_GET['aim'])) { $messi .= " OR prof_aim!=''"; }
 		if (isset($_GET['haswww'])) { $messi .= " OR prof_website!=''"; }
 		if (isset($_GET['hasmail'])) { $messi .= " OR user_options&0x40"; }
-		if ($messi !== '') { $where .= ' AND ('.substr($messi, 4).')'; }
+		if ($messi !== '') { $where .= ' AND (' . substr($messi, 4) . ')'; }
 
 		# Bail out
 		if ($where === '') {

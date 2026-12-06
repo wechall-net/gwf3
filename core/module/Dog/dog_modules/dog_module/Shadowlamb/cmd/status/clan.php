@@ -120,7 +120,7 @@ final class Shadowcmd_clan extends Shadowcmd
 			return false;
 		}
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		$where = 'sr4cm_cid='.$clan->getID();
+		$where = 'sr4cm_cid=' . $clan->getID();
 		$orderby = 'sr4cm_jointime ASC';
 		if (false === ($members = GDO::table('SR_ClanMembers')->selectAll('sr4pl_name, sr4pl_sid, sr4pl_level', $where, $orderby, array('players'), $ipp, $from, GDO::ARRAY_N)))
 		{
@@ -165,7 +165,7 @@ final class Shadowcmd_clan extends Shadowcmd
 
 		$ipp = 5;
 		$table = GDO::table('SR_ClanHistory');
-		$where = 'sr4ch_cid='.$clan->getID();
+		$where = 'sr4ch_cid=' . $clan->getID();
 		$nItems = $table->countRows($where);
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		if ($page > $nPages)
@@ -188,7 +188,7 @@ final class Shadowcmd_clan extends Shadowcmd
 		{
 			$b = 1 - $b;
 			$b2 = $b === 0 ? '' : "\X02";
-			$out[] = $b2.SR_ClanHistory::getHistMessage($player, $row[0], $row[1], $row[2], $row[3], $row[4]).$b2;
+			$out[] = $b2 . SR_ClanHistory::getHistMessage($player, $row[0], $row[1], $row[2], $row[3], $row[4]) . $b2;
 		}
 
 		return $player->msg('5041', array($page, $nPages, implode('  ', $out)));

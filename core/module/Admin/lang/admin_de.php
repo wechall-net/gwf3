@@ -122,10 +122,10 @@ $lang = array(
 	'th_group_options&4' => 'Moderierte Liste',
 	'th_group_options&8' => 'Klick&Join',
 	'th_group_options&16' => '[script] Voll',
-	'th_group_options&'.(0x100) => 'Öffentlich Sichtbar',
-	'th_group_options&'.(0x200) => 'Angemeldet Sichtbar',
-	'th_group_options&'.(0x400) => 'Nur für Gruppe Sichtbar',
-	'th_group_options&'.(0x800) => '[script] Nur Gruppe',
+	'th_group_options&' . (0x100) => 'Öffentlich Sichtbar',
+	'th_group_options&' . (0x200) => 'Angemeldet Sichtbar',
+	'th_group_options&' . (0x400) => 'Nur für Gruppe Sichtbar',
+	'th_group_options&' . (0x800) => '[script] Nur Gruppe',
 	'th_group_id' => 'ID ',
 	'th_group_memberc' => '# ',
 	'th_group_join' => 'Beitritt durch',
@@ -203,15 +203,15 @@ $lang = array(
 	'btn_add' => 'Add group',
 
 	#v2.09 (impersonation_alert)
-	'mailt_impersonation' => GWF_SITENAME.': %s hat sich als %s authentifiziert',
+	'mailt_impersonation' => GWF_SITENAME . ': %s hat sich als %s authentifiziert',
 	'mailb_impersonation' =>
-		"Hallo %s,\n".
-		"\n".
-		"Admin %s hat sich gerade mit Admin Rechten als Nutzer %s authentifiziert.\n".
-		"\n".
-		"Wenn du dieser Benutzer bist, brauchst du dir wahrscheinlich keine Sorgen zu machen,\n".
-		"vor allem, wenn du kürzlich ein Problem bei ".GWF_SITENAME." gemeldet hast.\n".
-		"Sollte dies nicht der Fall sein und du dir Sorgen machst, wende dich bitte an uns!\n".
+		"Hallo %s,\n" .
+		"\n" .
+		"Admin %s hat sich gerade mit Admin Rechten als Nutzer %s authentifiziert.\n" .
+		"\n" .
+		"Wenn du dieser Benutzer bist, brauchst du dir wahrscheinlich keine Sorgen zu machen,\n" .
+		"vor allem, wenn du kürzlich ein Problem bei " . GWF_SITENAME . " gemeldet hast.\n" .
+		"Sollte dies nicht der Fall sein und du dir Sorgen machst, wende dich bitte an uns!\n" .
 		"\n" .
 		'Freundliche Grüße,\n' .
 		'Das ' . GWF_SITENAME . ' Team',

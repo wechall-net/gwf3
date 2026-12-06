@@ -28,7 +28,7 @@ final class Forum_EditAttach extends GWF_Method
 		}
 
 		if (false !== Common::getPost('edit')) {
-			return $this->onEdit().$this->templateEdit();
+			return $this->onEdit() . $this->templateEdit();
 		}
 
 		if (false !== Common::getPost('delete')) {
@@ -98,7 +98,7 @@ final class Forum_EditAttach extends GWF_Method
 		$this->attach->saveOption(GWF_ForumAttachment::GUEST_VISIBLE, isset($_POST['guest_view']));
 		$this->attach->saveOption(GWF_ForumAttachment::GUEST_DOWNLOAD, isset($_POST['guest_down']));
 
-		return $prepend.$this->module->message('msg_attach_edited',  array($this->post->getShowHREF()));
+		return $prepend . $this->module->message('msg_attach_edited',  array($this->post->getShowHREF()));
 	}
 
 	private function unReUpload(array $file, GWF_ForumAttachment $attach)

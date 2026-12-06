@@ -4,7 +4,7 @@ final class PM_Delete extends GWF_Method
 	public function execute()
 	{
 		return $this->onDelete(Common::getGet('pmid'), Common::getGet('token'), Common::getGet('uid'))
-			.$this->module->requestMethodB('Overview');
+			. $this->module->requestMethodB('Overview');
 	}
 
 	private function onDelete($id, $token, $uid)

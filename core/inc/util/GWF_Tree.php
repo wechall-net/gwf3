@@ -14,28 +14,28 @@ abstract class GWF_Tree extends GDO
 	{
 		$pre = $this->getColumnPrefix();
 		return array(
-			$pre.'tree_id' => array(GDO::AUTO_INCREMENT),
-			$pre.'tree_key' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, GDO::NOT_NULL, 255),
-			$pre.'tree_pid' => array(GDO::UINT|GDO::INDEX),
-			$pre.'tree_left' => array(GDO::UINT|GDO::INDEX),
-			$pre.'tree_right' => array(GDO::UINT|GDO::INDEX),
+			$pre . 'tree_id' => array(GDO::AUTO_INCREMENT),
+			$pre . 'tree_key' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, GDO::NOT_NULL, 255),
+			$pre . 'tree_pid' => array(GDO::UINT|GDO::INDEX),
+			$pre . 'tree_left' => array(GDO::UINT|GDO::INDEX),
+			$pre . 'tree_right' => array(GDO::UINT|GDO::INDEX),
 		);
 	}
-	public function getIDColumn() { return $this->getColumnPrefix().'tree_id'; }
+	public function getIDColumn() { return $this->getColumnPrefix() . 'tree_id'; }
 	public function getID() { return $this->getVar($this->getIDColumn()); }
-	public function getKeyColumn() { return $this->getColumnPrefix().'tree_key'; }
+	public function getKeyColumn() { return $this->getColumnPrefix() . 'tree_key'; }
 	public function getKey() { return $this->getVar($this->getKeyColumn()); }
-	public function getLeftColumn() { return $this->getColumnPrefix().'tree_left'; }
+	public function getLeftColumn() { return $this->getColumnPrefix() . 'tree_left'; }
 	public function getLeft() { return $this->getVar($this->getLeftColumn()); }
-	public function getRightColumn() { return $this->getColumnPrefix().'tree_right'; }
+	public function getRightColumn() { return $this->getColumnPrefix() . 'tree_right'; }
 	public function getRight() { return $this->getVar($this->getRightColumn()); }
-	public function getParentColumn() { return $this->getColumnPrefix().'tree_pid'; }
+	public function getParentColumn() { return $this->getColumnPrefix() . 'tree_pid'; }
 	public function getParentID() { return $this->getVar($this->getParentColumn()); }
 
 	public function getTree()
 	{
 		$pre = $this->getColumnPrefix();
-		$left = $pre.'tree_left';
+		$left = $pre . 'tree_left';
 		$l = $this->getLeft();
 		$r = $this->getRight();
 		return $this->selectAll("{$pre}tree_id, {$pre}tree_name", "$left BETWEEN $l AND $r", "$left ASC");

@@ -19,7 +19,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'forumpost'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'forumpost'; }
 	public function getOptionsName() { return 'post_options'; }
 	public function getColumnDefines()
 	{
@@ -64,7 +64,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 	public function isSmileyEnabled() { return !$this->isOptionEnabled(self::DISABLE_SMILE); }
 	public function isInModeration() { return $this->isOptionEnabled(self::IN_MODERATION); }
 	public function isDeleted() { return $this->isOptionEnabled(self::DELETED); }
-	public function getToken() { return GWF_Password::getToken($this->getVar('post_date').$this->getVar('post_title')); }
+	public function getToken() { return GWF_Password::getToken($this->getVar('post_date') . $this->getVar('post_title')); }
 	public function getPosterID() { return (false === ($user = $this->getVar('post_uid', false))) ? 0 : $user->getID(); }
 	public function getPosterName() { return $this->getUser()->getVar('user_name'); }
 	public function getDate() { return $this->getVar('post_date'); }
@@ -176,10 +176,10 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 	{
 		if ('0' === ($uid = GWF_Session::getUserID()))
 		{
-			return 'post_gid=0 AND post_options&8=0 AND post_options&'.self::GUEST_VIEW;
+			return 'post_gid=0 AND post_options&8=0 AND post_options&' . self::GUEST_VIEW;
 		} else
 		{
-			$grp = GWF_TABLE_PREFIX.'usergroup';
+			$grp = GWF_TABLE_PREFIX . 'usergroup';
 			return "post_options&8=0 AND ((post_gid=0) OR (SELECT 1 FROM $grp WHERE ug_userid=$uid AND ug_groupid=post_gid))";
 		}
 	}
@@ -337,24 +337,24 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 	public function getThanksHREF()
 	{
 //		return '#';
-		return GWF_WEB_ROOT.sprintf('forum/thanks/for/post/%s/%s', $this->getVar('post_pid'), $this->urlencodeSEO('post_title'));
+		return GWF_WEB_ROOT . sprintf('forum/thanks/for/post/%s/%s', $this->getVar('post_pid'), $this->urlencodeSEO('post_title'));
 	}
 
 	public function getVoteUpHREF()
 	{
 //		return '#';
-		return GWF_WEB_ROOT.sprintf('forum/vote/up/post/%s/%s', $this->getVar('post_pid'), $this->urlencodeSEO('post_title'));
+		return GWF_WEB_ROOT . sprintf('forum/vote/up/post/%s/%s', $this->getVar('post_pid'), $this->urlencodeSEO('post_title'));
 	}
 
 	public function getVoteDownHREF()
 	{
 //		return '#';
-		return GWF_WEB_ROOT.sprintf('forum/vote/down/post/%s/%s', $this->getVar('post_pid'), $this->urlencodeSEO('post_title'));
+		return GWF_WEB_ROOT . sprintf('forum/vote/down/post/%s/%s', $this->getVar('post_pid'), $this->urlencodeSEO('post_title'));
 	}
 
 	public function hrefAddAttach()
 	{
-		return GWF_WEB_ROOT.sprintf('forum/add/attachment/to/post/%s/%s', $this->getVar('post_pid'), $this->urlencodeSEO('post_title'));
+		return GWF_WEB_ROOT . sprintf('forum/add/attachment/to/post/%s/%s', $this->getVar('post_pid'), $this->urlencodeSEO('post_title'));
 	}
 
 	###################
@@ -532,8 +532,8 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 	public function onThanks(Module_Forum $module, GWF_User $user)
 	{
 		$data = array(
-			'post_thanks_by' => $this->getVar('post_thanks_by').$user->getVar('user_id').':',
-			'post_thanks_txt' => $this->getVar('post_thanks_txt').$user->getVar('user_name').':',
+			'post_thanks_by' => $this->getVar('post_thanks_by') . $user->getVar('user_id') . ':',
+			'post_thanks_txt' => $this->getVar('post_thanks_txt') . $user->getVar('user_name') . ':',
 			'post_thanks' => $this->getThanksCount() + 1,
 		);
 		if (false === $this->saveVars($data))
@@ -560,7 +560,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 
 	public function getThanksOnClick()
 	{
-		return "gwfForumThanks(".$this->getVar('post_pid')."); return false;";
+		return "gwfForumThanks(" . $this->getVar('post_pid') . "); return false;";
 	}
 
 	#############
@@ -568,12 +568,12 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 	#############
 	public function hasVotedUp($userid)
 	{
-		return strpos($this->getVar('post_voted_up'), ':'.intval($userid).':') !== false;
+		return strpos($this->getVar('post_voted_up'), ':' . intval($userid) . ':') !== false;
 	}
 
 	public function hasVotedDown($userid)
 	{
-		return strpos($this->getVar('post_voted_down'), ':'.intval($userid).':') !== false;
+		return strpos($this->getVar('post_voted_down'), ':' . intval($userid) . ':') !== false;
 	}
 
 	public function onVoteUp($userid)
@@ -644,7 +644,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 
 	private function setVoted($field, $userid)
 	{
-		return $this->saveVar($field, $this->getVar($field).$userid.':');
+		return $this->saveVar($field, $this->getVar($field) . $userid . ':');
 	}
 
 	private function unsetVoted($field, $userid)
@@ -654,12 +654,12 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 
 	public function getVoteUpOnClick()
 	{
-		return "gwfForumVote(".$this->getVar('post_pid').", 1); return false;";
+		return "gwfForumVote(" . $this->getVar('post_pid') . ", 1); return false;";
 	}
 
 	public function getVoteDownOnClick()
 	{
-		return "gwfForumVote(".$this->getVar('post_pid').", 0); return false;";
+		return "gwfForumVote(" . $this->getVar('post_pid') . ", 0); return false;";
 	}
 
 	######################

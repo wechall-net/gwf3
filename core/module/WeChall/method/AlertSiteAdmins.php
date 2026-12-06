@@ -9,7 +9,7 @@ final class WeChall_AlertSiteAdmins extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^alert_site_admins/? index.php?mo=WeChall&me=AlertSiteAdmins'.PHP_EOL;
+		return 'RewriteRule ^alert_site_admins/? index.php?mo=WeChall&me=AlertSiteAdmins' . PHP_EOL;
 	}
 
 	public function getForm()
@@ -52,7 +52,7 @@ final class WeChall_AlertSiteAdmins extends GWF_Method
 
 		if (false !== (Common::getPost('alert')))
 		{
-			return $this->onAlert().$this->templateAlert();
+			return $this->onAlert() . $this->templateAlert();
 		}
 		return $this->templateAlert();
 	}

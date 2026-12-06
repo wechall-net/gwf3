@@ -60,17 +60,17 @@ function crackcha_next(WC_Challenge $chall)
 			echo GWF_HTML::lang('ERR_DATABASE', array(__FILE__, __LINE__));
 			return;
 		} else {
-			echo $chall->lang('msg_insert_high').PHP_EOL;
+			echo $chall->lang('msg_insert_high') . PHP_EOL;
 			echo crackcha_reset($chall);
 			return;
 		}
 	}
 
-	require_once GWF_CORE_PATH.'inc/3p/Class_Captcha.php';
+	require_once GWF_CORE_PATH . 'inc/3p/Class_Captcha.php';
 	$chars = GWF_Random::randomKey(5, GWF_Random::ALPHAUP);
 	crackcha_increase_count();
 	GWF_Session::set('WCC_CRACKCHA_CHARS', $chars);
-	$aFonts = array(GWF_PATH.'extra/font/teen.ttf');
+	$aFonts = array(GWF_PATH . 'extra/font/teen.ttf');
 	$rgbcolor = GWF_CAPTCHA_COLOR_BG;
 	$oVisualCaptcha = new PhpCaptcha($aFonts, 210, 42, $rgbcolor);
 	$oVisualCaptcha->Create('', $chars);

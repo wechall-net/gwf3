@@ -8,10 +8,10 @@ final class WeChall_API_Bot extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteCond %{QUERY_STRING} username=([^&]+)'.PHP_EOL.
-			'RewriteRule ^wechall.php$ index.php?mo=WeChall&me=API_Bot&username=%1&no_session=true&ajax=true'.PHP_EOL.
-			'RewriteCond %{QUERY_STRING} username=([^&]+)'.PHP_EOL.
-			'RewriteRule ^wechallchalls.php$ index.php?mo=WeChall&me=API_Bot&username=%1&wechall=yes&no_session=true&ajax=true'.PHP_EOL;
+			'RewriteCond %{QUERY_STRING} username=([^&]+)' . PHP_EOL .
+			'RewriteRule ^wechall.php$ index.php?mo=WeChall&me=API_Bot&username=%1&no_session=true&ajax=true' . PHP_EOL .
+			'RewriteCond %{QUERY_STRING} username=([^&]+)' . PHP_EOL .
+			'RewriteRule ^wechallchalls.php$ index.php?mo=WeChall&me=API_Bot&username=%1&wechall=yes&no_session=true&ajax=true' . PHP_EOL;
 //			'RewriteCond %{QUERY_STRING} sitename=([^&]+)'.PHP_EOL.
 //			'RewriteRule ^wechallonsite.php$ index.php?mo=WeChall&me=Bot&onsite=%1&no_session=true'.PHP_EOL	;
 	}
@@ -26,7 +26,7 @@ final class WeChall_API_Bot extends GWF_Method
 			die($this->rawOnSiteStats($sitename, $onsitename));
 		}
 
-		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_RegAt.php';
 
 		if (Common::getGet('wechall') === 'yes') {
 			die($this->wechallChalls($input));
@@ -70,15 +70,15 @@ final class WeChall_API_Bot extends GWF_Method
 		$username = $user->displayUsername();
 		$score = $user->getVar('user_level');
 		$usercount = GDO::table('GWF_User')->countRows();
-		$average = GDO::table('WC_Regat')->selectVar('AVG(regat_solved)', 'regat_uid='.$userid);
+		$average = GDO::table('WC_Regat')->selectVar('AVG(regat_solved)', 'regat_uid=' . $userid);
 //		$average = GDO::table('WC_Regat')->selectAverage('regat_solved', "regat_uid=$userid");
-		$nSites = GDO::table('WC_Regat')->countRows('regat_uid='.$userid);
+		$nSites = GDO::table('WC_Regat')->countRows('regat_uid=' . $userid);
 
 		# Build rankup text.
 		if ($rank > 1) {
 			$user2 = WC_RegAt::getUserByGlobalRank($rank-1);
 			$pointsNeeded = $user2->getVar('user_level') - $score + 1;
-			$rankuptxt = $username.' needs '.$pointsNeeded.' points to rankup.';
+			$rankuptxt = $username . ' needs ' . $pointsNeeded . ' points to rankup.';
 		} else {
 			$rankuptxt = 'Praise the Grand-Master.';
 		}
@@ -90,7 +90,7 @@ final class WeChall_API_Bot extends GWF_Method
 	private function showUsageSites()
 	{
 		$sites = GDO::table('WC_Site')->selectColumn('site_classname', "site_status='up'", 'site_classname ASC');
-		return 'Sites: '.implode(', ', $sites).'.';
+		return 'Sites: ' . implode(', ', $sites) . '.';
 	}
 
 	private function showSites($input)
@@ -147,7 +147,7 @@ final class WeChall_API_Bot extends GWF_Method
 		}
 
 		if ($sites[$sid] === false) {
-			return 'Unknown SiteID: '.$sid;
+			return 'Unknown SiteID: ' . $sid;
 		}
 		return $sites[$sid]->getVar('site_classname');
 	}
@@ -199,8 +199,8 @@ final class WeChall_API_Bot extends GWF_Method
 		if ($onsiterank < 1)
 		{
 			$out = sprintf(
-				'%s completed %%%.02f on %s (%d of %d points). '.
-				'On %s , %s\'s rank is unknown. '.
+				'%s completed %%%.02f on %s (%d of %d points). ' .
+				'On %s , %s\'s rank is unknown. ' .
 				'Linked to WeChall he claims rank %s, scoring %d points.',
 	//			'Within WeChall, %s is at rank %d on %s scoring %d points',
 				$username, $percent, $sitename, $onsitescore, $maxonsitescore,
@@ -210,8 +210,8 @@ final class WeChall_API_Bot extends GWF_Method
 		} else
 		{
 			$out = sprintf(
-				'%s completed %%%.02f on %s (%d of %d points). '.
-				'On %s %s is at rank %s. '.
+				'%s completed %%%.02f on %s (%d of %d points). ' .
+				'On %s %s is at rank %s. ' .
 				'Linked to WeChall he claims rank %s, scoring %d points.',
 	//			'Within WeChall, %s is at rank %d on %s scoring %d points',
 				$username, $percent, $sitename, $onsitescore, $maxonsitescore,
@@ -235,7 +235,7 @@ final class WeChall_API_Bot extends GWF_Method
 			return sprintf('Try wechallchalls.php?userame=blub');
 		}
 
-		require_once GWF_CORE_PATH.'module/WeChall/WC_ChallSolved.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_ChallSolved.php';
 
 		$wechall = WC_Site::getWeChall();
 		$siteid = $wechall->getID();
@@ -301,7 +301,7 @@ final class WeChall_API_Bot extends GWF_Method
 		$maxscore = $site->getOnsiteScore();
 		$percent = $score/$maxscore*100;
 
-		$msg_rank = $rank > 0 ? ' and claims rank '.$rank : '';
+		$msg_rank = $rank > 0 ? ' and claims rank ' . $rank : '';
 
 		$msg = sprintf('On %s , the user %s scores %d of %d points(%.02f%%)%s.', $site->getURL(), $onsitename, $score, $maxscore, $percent, $msg_rank);
 
@@ -312,10 +312,10 @@ final class WeChall_API_Bot extends GWF_Method
 	{
 		$classname = trim(Common::substrFrom($input, ' ', ''));
 		if (false === ($site = WC_Site::getByClassName($classname))) {
-			die('Unknown Site '.$classname);
+			die('Unknown Site ' . $classname);
 		}
 
-		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteDescr.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteDescr.php';
 		$descr = WC_SiteDescr::getDescription($site->getID());
 //		$descr = $site->getVar('site_description');
 //		$message = $descr;

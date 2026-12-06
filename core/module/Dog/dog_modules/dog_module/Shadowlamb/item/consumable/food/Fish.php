@@ -11,7 +11,7 @@ final class Item_Fish extends SR_Food
 	{
 		$oldhp = $player->getHP();
 		$gain = $player->healHP(2);
-		$player->getParty()->message($player, 'ate a trout and healed two cent. '.Shadowfunc::displayHPGain($oldhp, $gain, $player->getMaxHP()).' ... Lamer!');
+		$player->getParty()->message($player, 'ate a trout and healed two cent. ' . Shadowfunc::displayHPGain($oldhp, $gain, $player->getMaxHP()) . ' ... Lamer!');
 	}
 }
 ?>

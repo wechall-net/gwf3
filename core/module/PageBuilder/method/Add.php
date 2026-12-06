@@ -39,14 +39,14 @@ final class PageBuilder_Add extends GWF_Method
 
 		if (isset($_POST['preview']))
 		{
-			return $this->onPreview().$this->templateAdd();
+			return $this->onPreview() . $this->templateAdd();
 		} elseif (isset($_POST['add']))
 		{
 			return $this->onAdd();
 		} elseif (isset($_POST['upload']))
 		{
-			require_once GWF_CORE_PATH.'module/PageBuilder/PB_Uploader.php';
-			return PB_Uploader::onUpload($this->module).$this->templateAdd();
+			require_once GWF_CORE_PATH . 'module/PageBuilder/PB_Uploader.php';
+			return PB_Uploader::onUpload($this->module) . $this->templateAdd();
 		}
 
 		return $this->templateAdd();
@@ -157,7 +157,7 @@ final class PageBuilder_Add extends GWF_Method
 		$options |= $form->getVar('type');
 
 		$gstring = $this->buildGroupString();
-		$tags = ','.trim($form->getVar('tags'), ' ,').',';
+		$tags = ',' . trim($form->getVar('tags'), ' ,') . ',';
 
 		$page = new GWF_Page(array(
 			'page_id' => '0',
@@ -188,7 +188,7 @@ final class PageBuilder_Add extends GWF_Method
 		$form = $this->formAdd();
 		if (false !== ($error = $form->validate($this->module)))
 		{
-			return $error.$this->templateAdd();
+			return $error . $this->templateAdd();
 		}
 
 		$page = $this->getPageObject($form);
@@ -236,7 +236,7 @@ final class PageBuilder_Add extends GWF_Method
 
 		return $this->locked_mode
 			? $this->module->message('msg_added_locked')
-			: $this->module->message('msg_added', array(GWF_WEB_ROOT.$page->getVar('page_url'), $page->getVar('page_title')));
+			: $this->module->message('msg_added', array(GWF_WEB_ROOT . $page->getVar('page_url'), $page->getVar('page_title')));
 	}
 
 	private function buildGroupString()
@@ -250,7 +250,7 @@ final class PageBuilder_Add extends GWF_Method
 		{
 			if ($gid > 0)
 			{
-				$back .= ','.$gid;
+				$back .= ',' . $gid;
 			}
 		}
 		return $back === '' ? $back : substr($back, 1);

@@ -12,7 +12,7 @@ $data = array();
 
 foreach ($tVars['ignores'] as $uname)
 {
-	$del_href = GWF_WEB_ROOT.'index.php?mo=PM&me=Options&unignore='.urlencode($uname);
+	$del_href = GWF_WEB_ROOT . 'index.php?mo=PM&me=Options&unignore=' . urlencode($uname);
 	$data[] = array(
 		GWF_HTML::display($uname),
 		GWF_Button::delete($del_href),

@@ -4,7 +4,7 @@ final class Dog_Nick extends GDO
 	private $cycle = 0;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_nicks'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_nicks'; }
 	public function getOptionsName() { return 'nick_options'; }
 	public function getColumnDefines()
 	{
@@ -26,7 +26,7 @@ final class Dog_Nick extends GDO
 	public function getPass() { return $this->getVar('nick_pass'); }
 	public function getCycle() { return $this->cycle; }
 	public function setCycle($cycle) { $this->cycle = $cycle; }
-	public function getName() { return $this->getNick().$this->displayCycle(); }
+	public function getName() { return $this->getNick() . $this->displayCycle(); }
 	public function displayCycle() { return $this->cycle > 0 ? "_{$this->cycle}" : ''; }
 	public function getUsername() { return $this->getVar('nick_username'); }
 	public function getHostname() { return $this->getVar('nick_hostname'); }
@@ -43,7 +43,7 @@ final class Dog_Nick extends GDO
 	{
 		if (NULL !== ($pass = $this->getPass()))
 		{
-			$this->getServer()->sendPRIVMSG('NickServ', 'IDENTIFY '.$pass);
+			$this->getServer()->sendPRIVMSG('NickServ', 'IDENTIFY ' . $pass);
 		}
 	}
 

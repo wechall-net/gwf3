@@ -48,7 +48,7 @@ final class GWF_GTranslate
 		$keyString = '';
 		if (self::API_KEY !== '')
 		{
-			$keyString = '&key='.urlencode(self::API_KEY);
+			$keyString = '&key=' . urlencode(self::API_KEY);
 		}
 		$postString = sprintf('v=%s%s&q=%s&langpair=%s|%s&userip=%s', self::VERSION, $keyString, urlencode($text), $from, $to, $_SERVER['REMOTE_ADDR']);
 		return self::parseResponse(self::curlRequest($postString, self::URL_TRANSLATE));
@@ -86,7 +86,7 @@ final class GWF_GTranslate
 		$keyString = '';
 		if (self::API_KEY !== '')
 		{
-			$keyString = '&key='.urlencode(self::API_KEY);
+			$keyString = '&key=' . urlencode(self::API_KEY);
 		}
 		$url = sprintf('%s?v=%s%s&q=%s&userip=%s', self::URL_DETECT, self::VERSION, $keyString, urlencode($text), $_SERVER['REMOTE_ADDR']);
 		return self::parseResponseDetect(self::curlRequestDetect($url));

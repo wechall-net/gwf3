@@ -46,7 +46,7 @@ final class Konzert_AddTermin extends GWF_Method
 		$form = $this->formAdd();
 		if (false !== ($error = $form->validate($this->module)))
 		{
-			return $error.$this->templateAdd();
+			return $error . $this->templateAdd();
 		}
 
 		$termin = new Konzert_Termin(array(
@@ -62,7 +62,7 @@ final class Konzert_AddTermin extends GWF_Method
 
 		if (false === $termin->insert())
 		{
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateAdd();
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)) . $this->templateAdd();
 		}
 
 		return $this->module->message('msg_t_added');

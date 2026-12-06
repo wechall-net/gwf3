@@ -42,8 +42,8 @@ final class Slaytags_Songs extends GWF_Method
 
 		$tVars = array(
 			'is_dj' => GWF_User::isInGroupS('dj'),
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=Slaytags&me=Songs&by=%BY%&dir=%DIR%&page=1',
-			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.sprintf('index.php?mo=Slaytags&me=Songs&by=%s&dir=%s&page=%%PAGE%%', urlencode($by), urlencode($dir))),
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=Slaytags&me=Songs&by=%BY%&dir=%DIR%&page=1',
+			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . sprintf('index.php?mo=Slaytags&me=Songs&by=%s&dir=%s&page=%%PAGE%%', urlencode($by), urlencode($dir))),
 			'songs' => $songs,
 			'headers' => $headers,
 		);

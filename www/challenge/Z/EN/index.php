@@ -3,8 +3,8 @@ require 'generator/zen.php';
 chdir('../../../');
 define('GWF_PAGE_TITLE', 'Zen');
 require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
-require_once GWF_CORE_PATH.'module/WeChall/WC_CryptoChall.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/WC_CryptoChall.php';
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 5, 'challenge/Z/EN/index.php', '');
@@ -14,7 +14,7 @@ $chall->showHeader();
 WC_CryptoChall::checkSolution($chall, require_once 'challenge/Z/EN/secret.php', true, true);
 
 $numbers = generate_zen_numbers();
-echo GWF_Box::box($chall->lang('info', array($numbers)), $chall->lang('title').' – '.$chall->lang('subtitle'));
+echo GWF_Box::box($chall->lang('info', array($numbers)), $chall->lang('title') . ' – ' . $chall->lang('subtitle'));
 
 echo '<!-- youtube.com/watch?v=gjUYE21-uI0 -->';
 

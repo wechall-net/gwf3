@@ -1,5 +1,5 @@
 <div>
-<?php echo SSYHTML::getBoxTitled($tLang->lang('soft_4_title'), $tLang->lang('soft_4_info1').'<br/>'.$tLang->lang('soft_4_info2')); ?>
+<?php echo SSYHTML::getBoxTitled($tLang->lang('soft_4_title'), $tLang->lang('soft_4_info1') . '<br/>' . $tLang->lang('soft_4_info2')); ?>
 <?php #echo SSYHTML::softwareBoxFromID($tLang, 4) ?>
 
 

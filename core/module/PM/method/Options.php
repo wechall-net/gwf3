@@ -5,7 +5,7 @@ final class PM_Options extends GWF_Method
 	public function isLoginRequired() { return true; }
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^pm/options/?$ index.php?mo=PM&me=Options'.PHP_EOL;
+		return 'RewriteRule ^pm/options/?$ index.php?mo=PM&me=Options' . PHP_EOL;
 	}
 
 	public function getPageMenuLinks()
@@ -31,18 +31,18 @@ final class PM_Options extends GWF_Method
 		}
 
 		if ('all' === Common::getGet('auto_folder')) {
-			return $this->onAutoFolder().$this->templateOptions();
+			return $this->onAutoFolder() . $this->templateOptions();
 		}
 
 		if (false !== (Common::getPost('ignore'))) {
-			return $this->onIgnore().$this->templateOptions();
+			return $this->onIgnore() . $this->templateOptions();
 		}
 		if (false !== ($username = Common::getGet('unignore'))) {
-			return $this->onUnIgnore($username).$this->templateOptions();
+			return $this->onUnIgnore($username) . $this->templateOptions();
 		}
 
 		if (false !== Common::getPost('change')) {
-			return $this->onChange().$this->templateOptions();
+			return $this->onChange() . $this->templateOptions();
 		}
 
 		return $this->templateOptions();
@@ -59,8 +59,8 @@ final class PM_Options extends GWF_Method
 	public function getForm()
 	{
 		$data = GWF_FormGDO::dataFromGDOExclusive($this->module, $this->options, array('pmo_uid', 'pmo_options'));
-		$data['email'] = array(GWF_Form::CHECKBOX, $this->options->isOptionEnabled(GWF_PMOptions::EMAIL_ON_PM), $this->module->lang('th_pmo_options&'.GWF_PMOptions::EMAIL_ON_PM));
-		$data['guestpm'] = array(GWF_Form::CHECKBOX, $this->options->isOptionEnabled(GWF_PMOptions::ALLOW_GUEST_PM), $this->module->lang('th_pmo_options&'.GWF_PMOptions::ALLOW_GUEST_PM));
+		$data['email'] = array(GWF_Form::CHECKBOX, $this->options->isOptionEnabled(GWF_PMOptions::EMAIL_ON_PM), $this->module->lang('th_pmo_options&' . GWF_PMOptions::EMAIL_ON_PM));
+		$data['guestpm'] = array(GWF_Form::CHECKBOX, $this->options->isOptionEnabled(GWF_PMOptions::ALLOW_GUEST_PM), $this->module->lang('th_pmo_options&' . GWF_PMOptions::ALLOW_GUEST_PM));
 		#$data['level'] = array(GWF_Form::INT, $this->options->getVar('pmo_level'), $this->l('th_pmo_level'), $this->l('tt_pmo_level'));
 		$data['change'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_save'));
 		return new GWF_Form($this, $data);
@@ -81,7 +81,7 @@ final class PM_Options extends GWF_Method
 		$uid = GWF_Session::getUserID();
 		$form = $this->getForm();
 		$form2 = $this->getFormIgnore();
-		$action = GWF_WEB_ROOT.'pm/options';
+		$action = GWF_WEB_ROOT . 'pm/options';
 		$tVars = array(
 			'form' => $form->templateY($this->module->lang('ft_options'), $action),
 			'form_ignore' => $form2->templateX($this->module->lang('ft_ignore'), $action),
@@ -228,6 +228,6 @@ final class PM_Options extends GWF_Method
 			}
 		}
 
-		return $back.$this->module->message('msg_auto_folder_done');
+		return $back . $this->module->message('msg_auto_folder_done');
 	}
 }

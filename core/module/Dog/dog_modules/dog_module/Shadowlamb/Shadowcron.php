@@ -3,7 +3,7 @@ final class Shadowcron
 {
 	public static function onCronjob()
 	{
-		echo __METHOD__.PHP_EOL;
+		echo __METHOD__ . PHP_EOL;
 		self::cleanupParties();
 		self::cleanupPlayers();
 		self::cleanupItems();
@@ -11,7 +11,7 @@ final class Shadowcron
 
 	private static function cleanupParties()
 	{
-		echo __METHOD__.PHP_EOL;
+		echo __METHOD__ . PHP_EOL;
 		$parties = GDO::table('SR_Party');
 		$before = $parties->countRows();
 		if (false === ($result = $parties->select('sr4pa_id'))) {
@@ -33,7 +33,7 @@ final class Shadowcron
 
 	private static function cleanupPlayers()
 	{
-		echo __METHOD__.PHP_EOL;
+		echo __METHOD__ . PHP_EOL;
 		$players = GDO::table('SR_Player');
 		$before = $players->countRows();
 		if (false === ($result = $players->select('sr4pl_id, sr4pl_partyid'))) {
@@ -64,7 +64,7 @@ final class Shadowcron
 
 	private static function cleanupItems()
 	{
-		echo __METHOD__.PHP_EOL;
+		echo __METHOD__ . PHP_EOL;
 		$players = GDO::table('SR_Player');
 		$pids = $players->selectColumn('sr4pl_id');
 		$items = GDO::table('SR_Item');

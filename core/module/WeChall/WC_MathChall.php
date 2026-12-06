@@ -2,7 +2,7 @@
 final class WC_MathChall extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_math_chall'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_math_chall'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -39,7 +39,7 @@ final class WC_MathChall extends GDO
 	{
 		$rand = $chall->getVar('chall_token');
 		$challid = $chall->getVar('chall_title');
-		return md5($rand.$challid.$rand.$length.$rand.$challid.$rand);
+		return md5($rand . $challid . $rand . $length . $rand . $challid . $rand);
 	}
 
 	public static function checkToken(WC_Challenge $chall, $length, $token)
@@ -51,7 +51,7 @@ final class WC_MathChall extends GDO
 	{
 		$challid = $chall->getVar('chall_id');
 		$token = self::calcToken($chall, $length);
-		return GWF_WEB_ROOT.'index.php?mo=WeChall&me=MathSolutions&cid='.$challid.'&length='.$length.'&token='.$token;
+		return GWF_WEB_ROOT . 'index.php?mo=WeChall&me=MathSolutions&cid=' . $challid . '&length=' . $length . '&token=' . $token;
 	}
 }
 ?>

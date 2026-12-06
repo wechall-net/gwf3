@@ -30,8 +30,8 @@ $lang = array(
 	'title' => 'Uudised',
 //	'info' => 'Teie õnneks meie sissekanne ainult produktidele mõeldud.<br/>Üks osa meie teadmistest on teie käsutuses.<br/>Mõned artiklid on ainult registreerunutele mõeldud.',
 	'pt_news' => 'Uudised %s',
-	'mt_news' => 'Uudised, '.GWF_SITENAME.', %s',
-	'md_news' => GWF_SITENAME.' Uudised, leht %s of %s.',
+	'mt_news' => 'Uudised, ' . GWF_SITENAME . ', %s',
+	'md_news' => GWF_SITENAME . ' Uudised, leht %s of %s.',
 
 	# Table Headers
 	'th_email' => 'Sinu email',
@@ -56,24 +56,24 @@ $lang = array(
 	'msg_no_news' => 'Selles kategoorias pole veel uudiseid.',
 
 	# Newsletter
-	'newsletter_title' => GWF_SITENAME.': Uudised',
+	'newsletter_title' => GWF_SITENAME . ': Uudised',
 	'anrede' => 'Dear %s',
 	'newsletter_wrap' =>
-		'%s, '.PHP_EOL.
-		PHP_EOL.
-		'Sa registreerisid '.GWF_SITENAME.' uudistelehele ja neil on sulle uudiseid.'.PHP_EOL.
-		'Et eemaldada ennast uudistelehest külasta järgnevat linki:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'Uudiste artikkel on all:'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL,
+		'%s, ' . PHP_EOL .
+		PHP_EOL .
+		'Sa registreerisid ' . GWF_SITENAME . ' uudistelehele ja neil on sulle uudiseid.' . PHP_EOL .
+		'Et eemaldada ennast uudistelehest külasta järgnevat linki:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'Uudiste artikkel on all:' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# Types
 	'type_none' => 'Vali formaat',
@@ -113,7 +113,7 @@ $lang = array(
 	'cfg_news_per_feed' => 'Uudiseid ette antud lehe kohta',
 
 	# RSS2 Feed
-	'rss_title' => GWF_SITENAME.' Ette antud uudised',
+	'rss_title' => GWF_SITENAME . ' Ette antud uudised',
 
 	# V2.03 (News + Forum)
 	'cfg_news_in_forum' => 'Post news in forum',
@@ -124,7 +124,7 @@ $lang = array(
 	'btn_forum' => 'Discuss in forum',
 
 	# V3.00 (fixes)
-	'rss_img_title' => GWF_SITENAME.' Logo',
+	'rss_img_title' => GWF_SITENAME . ' Logo',
 	'cfg_news_comments' => 'Enable comments',
 );
 

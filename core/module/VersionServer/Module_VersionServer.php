@@ -11,7 +11,7 @@ final class Module_VersionServer extends GWF_Module
 	public function onInstall($dropTable)
 	{
 		return
-			GWF_VersionFiles::populateAll().
+			GWF_VersionFiles::populateAll() .
 			GWF_ModuleLoader::installVars($this, array(
 			));
 	}

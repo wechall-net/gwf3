@@ -1,9 +1,9 @@
 <?php
 $command = 'echo "`whoami`@`hostname`';
-$whoami = $command.' # %s';
+$whoami = $command . ' # %s';
 $lang = array(
 	'en' => array(
-		'help' => 'Usage: %CMD%. Shows the output of the following linux command: '.$command,
+		'help' => 'Usage: %CMD%. Shows the output of the following linux command: ' . $command,
 		'whomi' => $whoami,
 	),
 	'en' => array(

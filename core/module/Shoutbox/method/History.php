@@ -4,9 +4,9 @@ final class Shoutbox_History extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^shoutbox/history$ index.php?mo=Shoutbox&me=History'.PHP_EOL.
-			'RewriteRule ^shoutbox/history/by/page-(\d+)$ index.php?mo=Shoutbox&me=History&page=$1'.PHP_EOL.
-			'RewriteRule ^shoutbox/history/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Shoutbox&me=History&by=$1&dir=$2&page=$3'.PHP_EOL.
+			'RewriteRule ^shoutbox/history$ index.php?mo=Shoutbox&me=History' . PHP_EOL .
+			'RewriteRule ^shoutbox/history/by/page-(\d+)$ index.php?mo=Shoutbox&me=History&page=$1' . PHP_EOL .
+			'RewriteRule ^shoutbox/history/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Shoutbox&me=History&by=$1&dir=$2&page=$3' . PHP_EOL .
 			'';
 	}
 
@@ -37,8 +37,8 @@ final class Shoutbox_History extends GWF_Method
 
 		$tVars = array(
 			'data' => $shouts->selectAll('*', '', $orderby, array('shout_uid'), $ipp, $from, GDO::ARRAY_O),
-			'sort_url' => GWF_WEB_ROOT.'shoutbox/history/by/%BY%/%DIR%/page-1',
-			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'shoutbox/history/by/'.urlencode($by).'/'.urlencode($dir).'/page-%PAGE%'),
+			'sort_url' => GWF_WEB_ROOT . 'shoutbox/history/by/%BY%/%DIR%/page-1',
+			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'shoutbox/history/by/' . urlencode($by) . '/' . urlencode($dir) . '/page-%PAGE%'),
 			'form_action' => $this->module->hrefShout(),
 		);
 

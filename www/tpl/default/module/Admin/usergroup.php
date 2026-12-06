@@ -17,7 +17,7 @@ foreach ($tVars['groups'] as $name => $group)
 	} else {
 		echo sprintf('<input type="submit" name="remgroup[%s]" value="%s"/>', $group->getVar('group_id'), $group->display('group_name'));
 	}
-	echo '</div>'.PHP_EOL;
+	echo '</div>' . PHP_EOL;
 }
 ?>
 </form>

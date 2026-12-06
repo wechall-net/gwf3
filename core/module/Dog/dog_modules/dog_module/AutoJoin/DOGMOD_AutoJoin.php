@@ -19,7 +19,7 @@ final class DOGMOD_AutoJoin extends Dog_Module
 		$sid = $server->getID();
 
 		$table = GDO::table('Dog_Channel');
-		if (false === ($result = $table->select('*', "chan_sid={$sid} AND chan_options&".Dog_Channel::AUTO_JOIN)))
+		if (false === ($result = $table->select('*', "chan_sid={$sid} AND chan_options&" . Dog_Channel::AUTO_JOIN)))
 		{
 			return;
 		}

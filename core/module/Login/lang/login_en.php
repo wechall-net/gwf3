@@ -1,7 +1,7 @@
 <?php
 
 $lang = array(
-	'pt_login' => 'Login to '.GWF_SITENAME,
+	'pt_login' => 'Login to ' . GWF_SITENAME,
 	'title_login' => 'Login',
 
 	'th_username' => 'Username',
@@ -16,12 +16,12 @@ $lang = array(
 	'err_blocked' => 'Please wait %s until you try again.',
 
 	'welcome' =>
-		'Welcome to '.GWF_SITENAME.', %s.<br/><br/>'.
-		'We hope you like our site and have fun while browsing.<br/>'.
+		'Welcome to ' . GWF_SITENAME . ', %s.<br/><br/>' .
+		'We hope you like our site and have fun while browsing.<br/>' .
 		'In case you have questions, do not hesitate to contact us!',
 
 	'welcome_back' =>
-		'Welcome back to '.GWF_SITENAME.', %s.<br/><br/>'.
+		'Welcome back to ' . GWF_SITENAME . ', %s.<br/><br/>' .
 		'Your last activity was %s from this IP: %s.',
 
 	'logout_info' => 'You are now logged out.',
@@ -31,7 +31,7 @@ $lang = array(
 	'cfg_max_tries' => 'Maximum Login Tries',
 	'cfg_try_exceed' => 'within this Duration',
 
-	'info_no_cookie' => 'Your Browser does not support cookies or does not allow them for '.GWF_SITENAME.', but cookies are required for login.',
+	'info_no_cookie' => 'Your Browser does not support cookies or does not allow them for ' . GWF_SITENAME . ', but cookies are required for login.',
 
 	'th_bind_ip' => 'Restrict Session to this IP',
 	'tt_bind_ip' => 'A security measurement to prevent cookie theft.',
@@ -55,17 +55,17 @@ $lang = array(
 	'info_cleared' => 'Your login history was last cleared at %s from this IP: %s / %s',
 
 	# v2.02 (email alerts)
-	'alert_subj' => GWF_SITENAME.': Login failures',
+	'alert_subj' => GWF_SITENAME . ': Login failures',
 	'alert_body' =>
-		'Dear %s,'.PHP_EOL.
-		PHP_EOL.
-		'There was a failed login attempt from this IP: %s.'.PHP_EOL.
-		PHP_EOL.
-		'We just wanted to let you know.'.PHP_EOL.
-		PHP_EOL.
-		'Sincerely,'.
-		PHP_EOL.
-		'The '.GWF_SITENAME.' script',
+		'Dear %s,' . PHP_EOL .
+		PHP_EOL .
+		'There was a failed login attempt from this IP: %s.' . PHP_EOL .
+		PHP_EOL .
+		'We just wanted to let you know.' . PHP_EOL .
+		PHP_EOL .
+		'Sincerely,' .
+		PHP_EOL .
+		'The ' . GWF_SITENAME . ' script',
 
 	# monnino fixes
 	'cfg_send_alerts' => 'Send alerts',

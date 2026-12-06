@@ -10,15 +10,15 @@ final class Payment_StaffOrder extends GWF_Method
 		}
 
 		if (false !== (Common::getGet('mark_paid'))) {
-			return $this->onMarkPaid($order).$this->templateOrder($order); #FIXME: {gizmore} method does not exists
+			return $this->onMarkPaid($order) . $this->templateOrder($order); #FIXME: {gizmore} method does not exists
 		}
 
 		if (false !== Common::getPost('exec')) {
-			return $this->onExecute($order).$this->templateOrder($order);
+			return $this->onExecute($order) . $this->templateOrder($order);
 		}
 
 		if (false !== Common::getPost('edit')) {
-			return $this->onEdit($order).$this->templateOrder($order);
+			return $this->onEdit($order) . $this->templateOrder($order);
 		}
 
 		return $this->templateOrder($order);
@@ -39,7 +39,7 @@ final class Payment_StaffOrder extends GWF_Method
 		$tVars = array(
 			'order' => $order,
 			'display' => $gdo->displayOrder($module2),
-			'href_paid' => GWF_WEB_ROOT.'index.php?mo=Payment&me=StaffOrder&oid='.$oid.'&mark_paid=true',
+			'href_paid' => GWF_WEB_ROOT . 'index.php?mo=Payment&me=StaffOrder&oid=' . $oid . '&mark_paid=true',
 			'form_exec' => $form_exec->templateX(false, false),
 			'form_edit' => $form_edit->templateY($this->module->lang('ft_edit_order')),
 		);

@@ -240,9 +240,9 @@ final class GWF_IP6
 	public static function forwarder()
 	{
 		if (isset($_SERVER['HTTP_VIA'])) {
-			return 'VIA '.$_SERVER['HTTP_VIA'];
+			return 'VIA ' . $_SERVER['HTTP_VIA'];
 		} elseif (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-			return 'X_FF '.$_SERVER['HTTP_X_FORWARDED_FOR'];
+			return 'X_FF ' . $_SERVER['HTTP_X_FORWARDED_FOR'];
 		} else {
 			return false;
 		}
@@ -342,7 +342,7 @@ final class GWF_IP6
 
 	public static function ip6ToInt32($ip)
 	{
-		return chr(127).substr(hash('md5', $ip, true), 1, 3);
+		return chr(127) . substr(hash('md5', $ip, true), 1, 3);
 //		$hash = mhash(MHASH_MD5, $ip);
 //		return chr(127).substr($hash, 1, 3);
 	}
@@ -359,18 +359,18 @@ final class GWF_IP6
 		{
 			$first = substr($hash, 0, 1);
 			$first |= 0x80;
-			return chr($first).substr($hash, 1, 3);
+			return chr($first) . substr($hash, 1, 3);
 		} else
 		{
 			$last = substr($hash, 3, 1);
 			$last |= 0x01;
-			return substr($hash, 0, 3).chr($last);
+			return substr($hash, 0, 3) . chr($last);
 		}
 	}
 
 	public static function ip4ToInt64Hash($ip)
 	{
-		return self::binFF().inet_pton($ip);
+		return self::binFF() . inet_pton($ip);
 	}
 
 	public static function ip6ToInt64Hash($ip)
@@ -380,7 +380,7 @@ final class GWF_IP6
 
 	public static function ip4ToHex128($ip)
 	{
-		$ip = '::FFFF:'.$ip;
+		$ip = '::FFFF:' . $ip;
 		return bin2hex(inet_pton($ip));
 	}
 
@@ -418,7 +418,7 @@ final class GWF_IP6
 		for ($i = 0; $i < 4; $i++) {
 			$current = bcmod($int, 256);
 			$int /= 256;
-			$ip = ".$current".$ip;
+			$ip = ".$current" . $ip;
 		}
 		return substr($ip, 1);
 	}
@@ -484,7 +484,7 @@ if (!function_exists('inet_pton'))
 			foreach ($ip as $seg) {
 				$res .= str_pad($seg, 4, '0', STR_PAD_LEFT);
 			}
-			return pack('H'.strlen($res), $res);
+			return pack('H' . strlen($res), $res);
 		}
 		return false;
 	}

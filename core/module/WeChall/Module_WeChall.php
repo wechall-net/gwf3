@@ -268,7 +268,7 @@ final class Module_WeChall extends GWF_Module
 				$temp[] = $st;
 			}
 
-			$chall->saveVar('chall_tags', ','.implode(',', $temp).',');
+			$chall->saveVar('chall_tags', ',' . implode(',', $temp) . ',');
 		}
 
 		ksort($tags);
@@ -276,7 +276,7 @@ final class Module_WeChall extends GWF_Module
 		$save = '';
 		foreach ($tags as $tag => $count)
 		{
-			$save .= ':'.$tag.'-'.$count;
+			$save .= ':' . $tag . '-' . $count;
 		}
 
 		return GWF_Settings::setSetting('WC_CHALL_CLOUD', substr($save, 1));
@@ -290,12 +290,12 @@ final class Module_WeChall extends GWF_Module
 	public function templateSiteQuickjump($mode)
 	{
 		$actions = array(
-			'boxdetail' => GWF_WEB_ROOT.'index.php?mo=WeChall&me=WarboxDetails',
-			'boxdetails' => GWF_WEB_ROOT.'index.php?mo=WeChall&me=WarboxesDetails',
-			'boxranking' => GWF_WEB_ROOT.'index.php?mo=WeChall&me=WarboxPlayers',
-			'detail' => GWF_WEB_ROOT.'index.php?mo=WeChall&me=SiteDetails',
-			'ranking' => GWF_WEB_ROOT.'index.php?mo=WeChall&me=SiteRankings',
-			'history' => GWF_WEB_ROOT.'index.php?mo=WeChall&me=SiteHistory',
+			'boxdetail' => GWF_WEB_ROOT . 'index.php?mo=WeChall&me=WarboxDetails',
+			'boxdetails' => GWF_WEB_ROOT . 'index.php?mo=WeChall&me=WarboxesDetails',
+			'boxranking' => GWF_WEB_ROOT . 'index.php?mo=WeChall&me=WarboxPlayers',
+			'detail' => GWF_WEB_ROOT . 'index.php?mo=WeChall&me=SiteDetails',
+			'ranking' => GWF_WEB_ROOT . 'index.php?mo=WeChall&me=SiteRankings',
+			'history' => GWF_WEB_ROOT . 'index.php?mo=WeChall&me=SiteHistory',
 		);
 		$tVars = array(
 			'sites' => WC_Site::getSites(),
@@ -322,7 +322,7 @@ final class Module_WeChall extends GWF_Module
 	##################
 	public static function hrefCreateGB()
 	{
-		return GWF_WEB_ROOT.'index.php?mo=WeChall&me=CreateGB';
+		return GWF_WEB_ROOT . 'index.php?mo=WeChall&me=CreateGB';
 	}
 
 	############
@@ -373,7 +373,7 @@ final class Module_WeChall extends GWF_Module
 
 		$deleted = GWF_User::DELETED;
 		$showbd = GWF_User::SHOW_BIRTHDAY;
-		$users = GWF_TABLE_PREFIX.'user';
+		$users = GWF_TABLE_PREFIX . 'user';
 		$query = "SELECT user_name, user_birthdate, SUBSTR(user_birthdate, 5) AS bd FROM $users WHERE user_options&$deleted=0 AND user_options&$showbd AND SUBSTR(user_birthdate, 5) BETWEEN $monday AND $sunday";
 		$db = gdo_db();
 		if (false === ($result = $db->queryRead($query))) {
@@ -423,7 +423,7 @@ final class Module_WeChall extends GWF_Module
 			if ($date === $yesterday) {
 				$day = WC_HTML::lang('Yesterday');
 			} elseif ($date === $today) {
-				$day = '[b]'.WC_HTML::lang('Today').'[/b]';
+				$day = '[b]' . WC_HTML::lang('Today') . '[/b]';
 			} elseif ($date === $tomorrow) {
 				$day = WC_HTML::lang('Tomorrow');
 			} elseif ($date < $today) {
@@ -432,14 +432,14 @@ final class Module_WeChall extends GWF_Module
 				$day = WC_HTML::lang('bd_soon', array($day));
 			}
 
-			$text .= $day.': ';
+			$text .= $day . ': ';
 			$app = '';
 			foreach ($data as $username)
 			{
 				$app .= sprintf(', [url=/profile/%s]%s[/url]', urlencode($username), htmlspecialchars($username));
 //				$text .= $day.': '.implode(', ', $data).PHP_EOL;
 			}
-			$text .= substr($app, 2).PHP_EOL;
+			$text .= substr($app, 2) . PHP_EOL;
 //			$text .= $day.': '.implode(', ', $data).PHP_EOL;
 		}
 
@@ -457,8 +457,8 @@ final class Module_WeChall extends GWF_Module
 			return '';
 		}
 		$userid = $user->getID();
-		$sites = GWF_TABLE_PREFIX.'wc_site';
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
+		$sites = GWF_TABLE_PREFIX . 'wc_site';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
 		$query = "SELECT site_name, regat_challcount, site_challcount, site_url FROM $regat JOIN $sites ON site_id=regat_sid WHERE regat_challcount != site_challcount AND regat_uid=$userid";
 		$db = gdo_db();
 		if (false === ($result = $db->queryRead($query))) {
@@ -472,13 +472,13 @@ final class Module_WeChall extends GWF_Module
 
 		$href = '/index.php?mo=WeChall&me=ChallNewsRead';
 		$title = $this->lang('cnews_title');
-		$text = $this->lang('cnews_body', array($href)).PHP_EOL.PHP_EOL;
+		$text = $this->lang('cnews_body', array($href)) . PHP_EOL . PHP_EOL;
 		while (false !== ($row = $db->fetchRow($result)))
 		{
 			$mark = intval($row[1]);
 			$total = intval($row[2]);
 			$anchor = sprintf('[url=%s]%s[/url]', htmlspecialchars($row[3]), htmlspecialchars($row[0]));
-			$text .= $this->lang('cnews_item', array($total-$mark, $anchor, $total)).PHP_EOL;
+			$text .= $this->lang('cnews_item', array($total-$mark, $anchor, $total)) . PHP_EOL;
 		}
 
 		$db->free($result);
@@ -502,13 +502,13 @@ final class Module_WeChall extends GWF_Module
 		}
 
 		$title = $this->lang('mnews_title');
-		$text = $this->lang('mnews_body', array(GWF_WEB_ROOT.'site_masters')).PHP_EOL.PHP_EOL;
+		$text = $this->lang('mnews_body', array(GWF_WEB_ROOT . 'site_masters')) . PHP_EOL . PHP_EOL;
 		foreach ($masters as $row)
 		{
 			$row instanceof WC_SiteMaster;
 			$site = $row->getSite();
 			$uname = $row->getUser()->displayUsername();
-			$text .= $this->lang('mnews_item', array($uname, $uname, $site->getURL(), $site->getVar('site_name'), $row->displayTrackTime(), $row->displayStartPerc())).PHP_EOL;
+			$text .= $this->lang('mnews_item', array($uname, $uname, $site->getURL(), $site->getVar('site_name'), $row->displayTrackTime(), $row->displayStartPerc())) . PHP_EOL;
 		}
 
 		if (false === ($wcu = $this->cfgWeChallUser())) {
@@ -546,8 +546,8 @@ final class Module_WeChall extends GWF_Module
 		}
 		$db = gdo_db();
 		$userid = $user->getID();
-		$sites = GWF_TABLE_PREFIX.'wc_site';
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
+		$sites = GWF_TABLE_PREFIX . 'wc_site';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
 
 		# Count Chall News
 		$query = "SELECT 1 FROM $regat JOIN $sites ON site_id=regat_sid WHERE regat_challcount != site_challcount AND regat_uid=$userid";
@@ -582,7 +582,7 @@ final class Module_WeChall extends GWF_Module
 	private function getNewsCountBDay()
 	{
 		$db = gdo_db();
-		$users = GWF_TABLE_PREFIX.'user';
+		$users = GWF_TABLE_PREFIX . 'user';
 		$showbd = GWF_User::SHOW_BIRTHDAY;
 
 		$time = $timet = GWF_Time::getTimeWeekStart();
@@ -623,7 +623,7 @@ final class Module_WeChall extends GWF_Module
 	private function getFirstLinkNews()
 	{
 		$db = gdo_db();
-		$first_link = GWF_TABLE_PREFIX.'wc_first_link';
+		$first_link = GWF_TABLE_PREFIX . 'wc_first_link';
 		$condition = $this->getNewsLinkingCondition();
 		$query = "SELECT * FROM $first_link WHERE $condition";
 		return $db->queryAll($query);
@@ -662,7 +662,7 @@ final class Module_WeChall extends GWF_Module
 			$site_link = sprintf('[b]%s[/b]', ($sn));
 			$perc = sprintf('%.02f', $row['fili_percent']);
 			$profile_link = sprintf('[url=/profile/%s]%s[/url]', $un, $un);
-			$msg .= $this->lang('newsrow_link', array($profile_link, $site_link, $perc)).PHP_EOL;
+			$msg .= $this->lang('newsrow_link', array($profile_link, $site_link, $perc)) . PHP_EOL;
 //			$msg .= sprintf('%s', $this->lang('newsrow_link', sprintf('<a href="%sprofile/%s">%s</a>', GWF_WEB_ROOT, urlencode($un), GWF_HTML::display($row['fili_username'])), , )).PHP_EOL;
 		}
 
@@ -705,7 +705,7 @@ final class Module_WeChall extends GWF_Module
 		$back = '';
 		$db = gdo_db();
 		$uid = $user->getInt('user_id');
-		$regats = GWF_TABLE_PREFIX.'wc_regat';
+		$regats = GWF_TABLE_PREFIX . 'wc_regat';
 		$query = "SELECT regat_sid, regat_solved FROM $regats WHERE regat_uid=$uid";
 		if (false === ($result = $db->queryRead($query))) {
 			return '';
@@ -717,12 +717,12 @@ final class Module_WeChall extends GWF_Module
 				continue;
 			}
 			if ($items_on_line === 5) {
-				$back .= '<br/>'.PHP_EOL;
+				$back .= '<br/>' . PHP_EOL;
 				$items_on_line = 0;
 			}
 			$siteid = (int)$row[0];
 			$site = WC_Site::getByID($siteid);
-			$back .= $site->displayLogoUN($user->getVar('user_name'), $solved, 6, 28, true).PHP_EOL;
+			$back .= $site->displayLogoUN($user->getVar('user_name'), $solved, 6, 28, true) . PHP_EOL;
 			$items_on_line++;
 		}
 

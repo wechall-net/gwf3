@@ -25,7 +25,7 @@ foreach ($dec as $n)
 	while ($n > 0)
 	{
 		$mod = bcmod($n, '256');
-		$c = chr($mod).$c;
+		$c = chr($mod) . $c;
 		$n = bcdiv($n, '256');
 	}
 	$out .= ($c);

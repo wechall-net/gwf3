@@ -112,7 +112,7 @@ final class GWF_File
 				continue;
 			}
 
-			$fullpath = $path.'/'.$entry;
+			$fullpath = $path . '/' . $entry;
 			if (is_dir($fullpath))
 			{ // dir
 				if (!self::removeDir($fullpath, $verbose, false))
@@ -184,7 +184,7 @@ final class GWF_File
 		$dirstack = array();
 		while (false !== ($entry = $dir->read()))
 		{
-			$fullpath = $path.'/'.$entry;
+			$fullpath = $path . '/' . $entry;
 			if ((strpos($entry, '.') === 0) || (!is_readable($fullpath)))
 			{
 				continue;

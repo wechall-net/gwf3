@@ -2,8 +2,8 @@
 $lang = array(
 	# Page Titles
 	'pt_list' => 'Latausosio',
-	'mt_list' => 'Latausosio, Ladattavat, Yksinoikeudelliset ladattavat, '.GWF_SITENAME,
-	'md_list' => 'Yksinoikeudelliset ladattavat sivulla '.GWF_SITENAME.'.',
+	'mt_list' => 'Latausosio, Ladattavat, Yksinoikeudelliset ladattavat, ' . GWF_SITENAME,
+	'md_list' => 'Yksinoikeudelliset ladattavat sivulla ' . GWF_SITENAME . '.',
 
 	# Page Info
 	'pi_add' => 'Saadaksesi parhaan käyttökokemuksen lähetä tiedostosi ensin, se varastoidaan istuntoosi. Muuta asetuksia jälkeenpäin.<br/>Lähetyksen maksimikoko on %s.',
@@ -70,7 +70,7 @@ $lang = array(
 	# Order
 	'order_title' => 'Latauskoodi kohteelle %s (Koodi: %s)',
 	'order_descr' => 'Latauskoodi ostettu kohteelle %s. Voimassaoloaika %s. Koodi: %s',
-	'msg_purchased' => 'Maksusuorituksesi on vastaanotettu ja latauskoodi lisätty.<br/>Koodisi on \'%s\' ja voimassaoloaika %s.<br/><b>Kirjoita koodi muistiin, jos sinulla ei ole tunnusta palvelussa '.GWF_SITENAME.'!</b><br/>Muutoin <a href="%s">paina tästä</a>.',
+	'msg_purchased' => 'Maksusuorituksesi on vastaanotettu ja latauskoodi lisätty.<br/>Koodisi on \'%s\' ja voimassaoloaika %s.<br/><b>Kirjoita koodi muistiin, jos sinulla ei ole tunnusta palvelussa ' . GWF_SITENAME . '!</b><br/>Muutoin <a href="%s">paina tästä</a>.',
 
 	# v2.01 (+col)
 	'th_purchases' => 'Ostot',
@@ -85,7 +85,7 @@ $lang = array(
 	'tt_dl_guest_down' => 'Saavatko viearaat ladata tämän tiedoston??',
 	'ft_reup' => 'Uudelleenlähetä tiedosto',
 	'order_descr2' => 'Latauskoodi ostettu kohteelle %s. Koodi: %s.',
-	'msg_purchased2' => 'Maksusuorituksesi on vastaanotettu ja latauskoodi asetettu.<br/>Koodisi on \'%s\'.<br/><b>Kirjoita koodi muistiin, jos sinulla ei ole tunnusta palvelussa '.GWF_SITENAME.'!</b><br/>Muutoin <a href="%s">paina tästä</a>.',
+	'msg_purchased2' => 'Maksusuorituksesi on vastaanotettu ja latauskoodi asetettu.<br/>Koodisi on \'%s\'.<br/><b>Kirjoita koodi muistiin, jos sinulla ei ole tunnusta palvelussa ' . GWF_SITENAME . '!</b><br/>Muutoin <a href="%s">paina tästä</a>.',
 	'err_group' => 'Sinun täytyy kuulua käyttäjäryhmään %s ladataksesi tämän tiedoston.',
 	'err_level' => 'Käyttäjätasosi tulee olla %s ladataksesi tämän tiedoston.',
 	'err_guest' => 'Vieraat eivät saa ladata tätä tiedostoa.',
@@ -102,29 +102,29 @@ $lang = array(
 	'msg_enabled' => 'The download has been enabled.',
 	'msg_uploaded_mod' => 'Your file has been uploaded successfully, but has to be reviewed before it is released.',
 
-	'mod_mail_subj' => GWF_SITENAME.': Upload Moderation',
+	'mod_mail_subj' => GWF_SITENAME . ': Upload Moderation',
 	'mod_mail_body' =>
-		'Dear %s'.PHP_EOL.
-		PHP_EOL.
-		'There has been a new file uploaded to '.GWF_SITENAME.' which requires moderation.'.PHP_EOL.
-		PHP_EOL.
-		'From: %s'.PHP_EOL.
-		'File: %s (%s)'.PHP_EOL.
-		'Mime: %s'.PHP_EOL.
-		'Size: %s'.PHP_EOL.
-		'Desc: %s'.PHP_EOL.
-		PHP_EOL.
-		'You can download the file here:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'You can allow the download here:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'You can delete the download here:'.PHP_EOL.
-		'%10$s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' script!',
+		'Dear %s' . PHP_EOL .
+		PHP_EOL .
+		'There has been a new file uploaded to ' . GWF_SITENAME . ' which requires moderation.' . PHP_EOL .
+		PHP_EOL .
+		'From: %s' . PHP_EOL .
+		'File: %s (%s)' . PHP_EOL .
+		'Mime: %s' . PHP_EOL .
+		'Size: %s' . PHP_EOL .
+		'Desc: %s' . PHP_EOL .
+		PHP_EOL .
+		'You can download the file here:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'You can allow the download here:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'You can delete the download here:' . PHP_EOL .
+		'%10$s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' script!',
 );
 ?>

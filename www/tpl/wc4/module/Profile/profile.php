@@ -3,7 +3,7 @@ $wechall = Module_WeChall::instance();
 $wechall->includeClass('WC_RegAt');
 $wechall->includeClass('WC_SiteFavorites');
 $wechall->includeClass('WC_SiteDescr');
-require_once GWF_WWW_PATH.'tpl/wc4/module/Profile/_profile_funcs.php';
+require_once GWF_WWW_PATH . 'tpl/wc4/module/Profile/_profile_funcs.php';
 
 $u = $tVars['user']; $u instanceof GWF_User;
 $p = $tVars['profile']; $p instanceof GWF_Profile;
@@ -24,12 +24,12 @@ if ($tVars['jquery']) {
 	$buttons .= GWF_Button::link($u->getProfileHREF(), WC_HTML::lang('btn_view_profile'));
 }
 
-echo '<h1>'.$buttons.$tLang->lang('pt_profile', array( $u->displayUsername())).'</h1>';
+echo '<h1>' . $buttons . $tLang->lang('pt_profile', array( $u->displayUsername())) . '</h1>';
 
 # Permission
 if ($p->isHidden($user))
 {
-	echo '<h2>'.$tLang->lang('err_hidden').'</h2>';
+	echo '<h2>' . $tLang->lang('err_hidden') . '</h2>';
 	return;
 }
 
@@ -39,8 +39,8 @@ if ('' !== ($v = $p->displayAboutMe())) {
 }
 
 # Default Profile
-echo '<div class="fl">'.PHP_EOL;
-echo '<table>'.PHP_EOL;
+echo '<div class="fl">' . PHP_EOL;
+echo '<table>' . PHP_EOL;
 if ($u->hasAvatar()) {
 	echo gwfProfileRow($tLang->lang('th_user_avatar'), $u->displayAvatar());
 }
@@ -52,21 +52,21 @@ echo gwfProfileRow($tLang->lang('th_user_name'), $u->displayUsername());
 if (isset($data['WC_HIDE_SCORE'])) {
 	echo gwfProfileRow(WC_HTML::lang('th_score'), $wechall->lang('hidden'));
 } else {
-	echo gwfProfileRow(WC_HTML::lang('th_score'), GWF_HTML::anchor(GWF_WEB_ROOT.'stats/'.$u->urlencode('user_name'), $u->getVar('user_level')));
+	echo gwfProfileRow(WC_HTML::lang('th_score'), GWF_HTML::anchor(GWF_WEB_ROOT . 'stats/' . $u->urlencode('user_name'), $u->getVar('user_level')));
 }
 
 if (isset($data['WC_HIDE_RANK'])) {
 	echo gwfProfileRow(WC_HTML::lang('th_rank2'), $wechall->lang('hidden'));
 } else {
 	$rank = WC_RegAt::calcRank($u);
-	echo gwfProfileRow(WC_HTML::lang('th_rank2'), GWF_HTML::anchor(GWF_WEB_ROOT.'ranking/player/'.$u->urlencode2('user_name').'#rank_'.$rank, $rank));
+	echo gwfProfileRow(WC_HTML::lang('th_rank2'), GWF_HTML::anchor(GWF_WEB_ROOT . 'ranking/player/' . $u->urlencode2('user_name') . '#rank_' . $rank, $rank));
 }
 if ($u->getVar('user_countryid') !== '0') {
 	if (isset($data['WC_HIDE_RANK'])) {
 		echo gwfProfileRow(WC_HTML::lang('th_crank'), $wechall->lang('hidden'));
 	} else {
 		$cRank = WC_Regat::calcCountryRank($u);
-		$href_crank = GWF_WEB_ROOT.'country_ranking/player/'.$u->urlencode2('user_name').'#rank_'.$cRank;
+		$href_crank = GWF_WEB_ROOT . 'country_ranking/player/' . $u->urlencode2('user_name') . '#rank_' . $cRank;
 		echo gwfProfileRow(WC_HTML::lang('th_crank'), GWF_HTML::anchor($href_crank, $cRank));
 	}
 }
@@ -91,7 +91,7 @@ if (($u->isOptionEnabled(GWF_User::SHOW_BIRTHDAY)) && ('00000000' !== ($v = $u->
 if ('' !== ($v = $p->display('prof_street'))) {
 	echo gwfProfileRow($tLang->lang('th_street'), $v);
 }
-if (' ' !== ($v = ($p->display('prof_zip').' '.$p->display('prof_city')))) {
+if (' ' !== ($v = ($p->display('prof_zip') . ' ' . $p->display('prof_city')))) {
 	echo gwfProfileRow($tLang->lang('th_city'), $v);
 }
 if ('' !== ($v = $p->getVar('prof_website', ''))) {
@@ -138,7 +138,7 @@ if (!$p->isContactHidden($user) || $is_admin)
 	if ('' !== ($email = $u->getValidMail())) {
 		$txt = $tLang->lang('at_mailto', array( $u->displayUsername()));
 		if ($u->isOptionEnabled(GWF_User::ALLOW_EMAIL)) {
-			$buttons .= GWF_Button::mail(GWF_WEB_ROOT.'send/email/to/'.$u->urlencode('user_name'), $txt);
+			$buttons .= GWF_Button::mail(GWF_WEB_ROOT . 'send/email/to/' . $u->urlencode('user_name'), $txt);
 		}
 	}
 	if (GWF_Session::isLoggedIn()) {
@@ -147,29 +147,29 @@ if (!$p->isContactHidden($user) || $is_admin)
 
 	if ($buttons !== '') {
 		echo GWF_Table::rowStart();
-		echo "<td colspan=\"2\" class=\"ce\">$buttons</td>".PHP_EOL;
+		echo "<td colspan=\"2\" class=\"ce\">$buttons</td>" . PHP_EOL;
 		echo GWF_Table::rowEnd();
 	}
 }
 # Fav Sites
 echo wcProfileFavSites($u->getID());
 echo wcProfileFavCats($u->getID());
-echo '</table>'.PHP_EOL;
-echo '</div>'.PHP_EOL;
+echo '</table>' . PHP_EOL;
+echo '</div>' . PHP_EOL;
 
 # Regats
 $regats = WC_RegAt::getRegats($u->getID(), $orderby);
 if (count($regats) > 0)
 {
-	echo '<div class="oa fl">'.PHP_EOL;
-	wcProfileRegats($regats, GWF_WEB_ROOT.'index.php?mo=Profile&me=Profile&username='.$u->urlencode('user_name').'&by=%BY%&dir=%DIR%', $priv, isset($data['WC_HIDE_SCORE']));
-	echo '</div>'.PHP_EOL;
+	echo '<div class="oa fl">' . PHP_EOL;
+	wcProfileRegats($regats, GWF_WEB_ROOT . 'index.php?mo=Profile&me=Profile&username=' . $u->urlencode('user_name') . '&by=%BY%&dir=%DIR%', $priv, isset($data['WC_HIDE_SCORE']));
+	echo '</div>' . PHP_EOL;
 }
 
 # Break on jquery
-if ($tVars['jquery']) { echo '<div class="cb"></div>'.PHP_EOL; return; }
+if ($tVars['jquery']) { echo '<div class="cb"></div>' . PHP_EOL; return; }
 
-require_once GWF_CORE_PATH.'module/WeChall/WC_HistoryUser2.php';
+require_once GWF_CORE_PATH . 'module/WeChall/WC_HistoryUser2.php';
 
 # Graphs and Activity
 if ($u->getLevel() > 0)
@@ -181,7 +181,7 @@ if ($u->getLevel() > 0)
 	echo wcProfileGraphScore($u);
 	echo '</section>';
 } else {
-	echo '<div class="cb"></div>'.PHP_EOL;
+	echo '<div class="cb"></div>' . PHP_EOL;
 }
 
 # Links

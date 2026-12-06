@@ -7,7 +7,7 @@ final class SR_BazarShop extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_bazar_shop'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_bazar_shop'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -19,7 +19,7 @@ final class SR_BazarShop extends GDO
 
 	public static function fixAllItemCounts()
 	{
-		$items = GWF_TABLE_PREFIX.'sr4_bazar';
+		$items = GWF_TABLE_PREFIX . 'sr4_bazar';
 		return self::table(__CLASS__)->update("sr4bs_itemcount = IFNULL( (SELECT SUM(sr4ba_iamt) FROM $items WHERE sr4ba_pname=sr4bs_pname), 0 )");
 	}
 

@@ -2,15 +2,15 @@
 $lang = array(
 	'title' => 'Sorridi!',
 	'info' =>
-		'Stiamo lavorando alacremente per fornire un WeChall migliore e chiediamo il tuo aiuto.<br/>'.
-		'In particolare, vogliamo aggiungere nuovi smile al bb_decoder.<br/>'.
-		'Per aggiungere degli smiley abbiamo scritto un <a href="%5$s">piccolo form</a> per inviarli.<br/>'.
-		'<br/>'.
-		'Sarebbe bello se potessi aggiungere qualche smiley e regole di sostituzione per noi!<br/>'.
-		'<br/>'.
-		'Oh ... ti è ancora dato il codice sorgente.<br/>'.
-		'Ci sono due files: <a href="%1$s">smile.php</a> (<a href="%2$s">evidenziato</a>)<br/>'.
-		'And: <a href="%3$s">Livin_Smile.php</a> (<a href="%4$s">evidenziato</a>)'.
+		'Stiamo lavorando alacremente per fornire un WeChall migliore e chiediamo il tuo aiuto.<br/>' .
+		'In particolare, vogliamo aggiungere nuovi smile al bb_decoder.<br/>' .
+		'Per aggiungere degli smiley abbiamo scritto un <a href="%5$s">piccolo form</a> per inviarli.<br/>' .
+		'<br/>' .
+		'Sarebbe bello se potessi aggiungere qualche smiley e regole di sostituzione per noi!<br/>' .
+		'<br/>' .
+		'Oh ... ti è ancora dato il codice sorgente.<br/>' .
+		'Ci sono due files: <a href="%1$s">smile.php</a> (<a href="%2$s">evidenziato</a>)<br/>' .
+		'And: <a href="%3$s">Livin_Smile.php</a> (<a href="%4$s">evidenziato</a>)' .
 		'<br/>',
 //		'Shouts go out to haxx.se ',
 

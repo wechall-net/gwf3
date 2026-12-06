@@ -144,7 +144,7 @@ function noother_timeout($sid)
 
 function nooth_message($message, $sleep=2)
 {
-	echo sprintf('<div>%s</div>', $message).PHP_EOL;
+	echo sprintf('<div>%s</div>', $message) . PHP_EOL;
 	flush();
 	sleep($sleep);
 }

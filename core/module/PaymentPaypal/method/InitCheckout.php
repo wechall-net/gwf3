@@ -40,13 +40,13 @@ final class PaymentPaypal_InitCheckout extends GWF_Method
 		$paymentAmount = $order->getOrderPriceTotal(2);
 		$paymentType = "Sale";
 		$currencyCodeType = $order->getOrderCurrency();
-		$nvpstr = "&Amt=$paymentAmount".
-				  "&PAYMENTACTION=$paymentType".
-				  "&ReturnUrl=$successURL".
-				  "&CANCELURL=$cancelURL".
-				  "&CURRENCYCODE=$currencyCodeType".
-				  "&no_shipping=$shipping".
-				  "&LOCALECODE=".strtoupper(GWF_Language::getCurrentISO());
+		$nvpstr = "&Amt=$paymentAmount" .
+				  "&PAYMENTACTION=$paymentType" .
+				  "&ReturnUrl=$successURL" .
+				  "&CANCELURL=$cancelURL" .
+				  "&CURRENCYCODE=$currencyCodeType" .
+				  "&no_shipping=$shipping" .
+				  "&LOCALECODE=" . strtoupper(GWF_Language::getCurrentISO());
 //		var_dump($nvpstr);
 
 		 /* Make the call to PayPal to set the Express Checkout token
@@ -65,9 +65,9 @@ final class PaymentPaypal_InitCheckout extends GWF_Method
 			if (false === ($order->saveVar('order_xtoken', $token))) {
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			}
-			$payPalURL = PAYPAL_URL.$token;
-			header("Location: ".$payPalURL);
-			echo 'The browser should redirect you to: '.$payPalURL.PHP_EOL;
+			$payPalURL = PAYPAL_URL . $token;
+			header("Location: " . $payPalURL);
+			echo 'The browser should redirect you to: ' . $payPalURL . PHP_EOL;
 			die();
 		} else {
 			return Paypal_Util::paypalError($resArray);
@@ -76,7 +76,7 @@ final class PaymentPaypal_InitCheckout extends GWF_Method
 
 	private function get2ndStepURL(GWF_Order $order, GWF_Orderable $gdo)
 	{
-		return Common::getAbsoluteURL('index.php?mo=PaymentPaypal&me=ConfirmCheckout&gwf_token='.$order->getOrderToken());
+		return Common::getAbsoluteURL('index.php?mo=PaymentPaypal&me=ConfirmCheckout&gwf_token=' . $order->getOrderToken());
 //		return 'i_paid_with_paypal_for/'.$order->escape('order_title').'/'.$order->getOrderToken();
 	}
 }

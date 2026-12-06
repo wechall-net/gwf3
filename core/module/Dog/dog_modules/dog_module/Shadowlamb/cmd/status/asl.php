@@ -76,7 +76,7 @@ class Shadowcmd_asl extends Shadowcmd
 			case 'height': $sumtxt = Shadowfunc::displayDistance($sum, 2); break;
 			default: $player->message('Error unknown field2 in onASLShowPartyB()'); return false;
 		}
-		$player->msg('', array(Shadowrun4::lang('sum_'.$field), $sumtxt, ltrim($out, ',; ')));
+		$player->msg('', array(Shadowrun4::lang('sum_' . $field), $sumtxt, ltrim($out, ',; ')));
 		return true;
 	}
 }

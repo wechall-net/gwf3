@@ -6,7 +6,7 @@ html_head("Install: $title");
 if (!GWF_User::isAdminS()) {
 	return htmlSendToLogin("Better be admin !");
 }
-$solution = require __DIR__.'/solution.php';
+$solution = require __DIR__ . '/solution.php';
 $score = 4;
 $url = "challenge/pimitive_encryption/index.php";
 $creators = "gizmore";

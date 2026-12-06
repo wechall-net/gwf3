@@ -8,7 +8,7 @@ final class PageBuilder_Search extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^pages-with-([^\\-]+)-by-([^\\-]*)-([DEASC,]*)-page-(\d+).html/$ index.php?mo=PageBuilder&me=Search&term=$1&by=$2&dir=$3&page=$4'.PHP_EOL.
+			'RewriteRule ^pages-with-([^\\-]+)-by-([^\\-]*)-([DEASC,]*)-page-(\d+).html/$ index.php?mo=PageBuilder&me=Search&term=$1&by=$2&dir=$3&page=$4' . PHP_EOL .
 			'';
 	}
 
@@ -52,7 +52,7 @@ final class PageBuilder_Search extends GWF_Method
 				}
 			}
 		}
-		$published = 'page_options&'.(GWF_Page::ENABLED|GWF_Page::LOCKED).'='.GWF_Page::ENABLED;
+		$published = 'page_options&' . (GWF_Page::ENABLED|GWF_Page::LOCKED) . '=' . GWF_Page::ENABLED;
 		$permquery = '1'; # TODO: Check group permissions!
 		$where = "({$permquery}) AND ({$where}) AND ({$published}) AND ({$languaged})";
 
@@ -133,11 +133,11 @@ final class PageBuilder_Search extends GWF_Method
 
 		# Display
 		$tVars = array(
-			'quicksearch' => $form->templateX($this->module->lang('ft_search'), GWF_WEB_ROOT.'index.php'),
+			'quicksearch' => $form->templateX($this->module->lang('ft_search'), GWF_WEB_ROOT . 'index.php'),
 			'pages' => $pages,
 			'languages' => $languages,
-			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'index.php?mo=Lamb&me=Links&term='.urlencode($term).'&by='.urlencode($by).'&dir='.urlencode($dir).'&page=%PAGE%'),
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=Lamb&me=Links&language='.$language.'&term='.urlencode($term).'&by=%BY%&dir=%DIR%&page='.$page,
+			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'index.php?mo=Lamb&me=Links&term=' . urlencode($term) . '&by=' . urlencode($by) . '&dir=' . urlencode($dir) . '&page=%PAGE%'),
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=Lamb&me=Links&language=' . $language . '&term=' . urlencode($term) . '&by=%BY%&dir=%DIR%&page=' . $page,
 		);
 
 		return $module->template('search.tpl', $tVars);

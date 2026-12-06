@@ -28,7 +28,7 @@ for ($i = 0; $i < $len; $i++)
 		$dec = bcmul($dec, '256');
 		$dec = bcadd($dec, ord($utf[$j]));
 	}
-	$out .= ' '.$dec;
+	$out .= ' ' . $dec;
 }
 Dog::reply(substr($out, 1));
 ?>

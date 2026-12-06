@@ -2,7 +2,7 @@
 chdir('../../');
 define('GWF_PAGE_TITLE', 'Order By Query');
 require_once('challenge/html_head.php');
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 if (false === ($chall = WC_Challenge::getByTitle('Order By Query'))) {
 	$chall = WC_Challenge::dummyChallenge('Order By Query', 7);
 }
@@ -25,7 +25,7 @@ GWF_Debug::setMailOnError(false);
 
 htmlTitleBox($chall->lang('title'), $chall->lang('info', array('orderbyquery.include', 'index.php?highlight=christmas', 'index.php?by=3')));
 
-require_once __DIR__.'/secrets.php';
+require_once __DIR__ . '/secrets.php';
 require_once 'orderbyquery.include';
 
 if (false !== ($by = Common::getGet('by')))
@@ -33,7 +33,7 @@ if (false !== ($by = Common::getGet('by')))
 	addslash2_sort($by, Common::getGet('dir', 'DESC'));
 } elseif (false !== Common::getGet('highlight')) {
 	$msg = file_get_contents('challenge/order_by_query/orderbyquery.include');
-	$msg = '[code=php title=orderbyquery.include]'.$msg.'[/code]';
+	$msg = '[code=php title=orderbyquery.include]' . $msg . '[/code]';
 	echo GWF_Box::box(GWF_Message::display($msg, true, true, true));
 }
 

@@ -9,7 +9,7 @@ final class Login_Form extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^login/?$ index.php?mo=Login&me=Form'.PHP_EOL;
+		return 'RewriteRule ^login/?$ index.php?mo=Login&me=Form' . PHP_EOL;
 	}
 
 	public function execute()
@@ -70,7 +70,7 @@ final class Login_Form extends GWF_Method
 
 	public function onLogin($doValidate=true)
 	{
-		require_once GWF_CORE_PATH.'module/Login/GWF_LoginFailure.php';
+		require_once GWF_CORE_PATH . 'module/Login/GWF_LoginFailure.php';
 		$isAjax = isset($_GET['ajax']);
 		$form = $this->getForm();
 		if ($doValidate)
@@ -79,7 +79,7 @@ final class Login_Form extends GWF_Method
 				if ($isAjax) {
 					return $errors;
 				} else {
-					return $errors.$this->form();
+					return $errors . $this->form();
 				}
 			}
 		}
@@ -93,13 +93,13 @@ final class Login_Form extends GWF_Method
 			if ($isAjax) {
 				return $this->module->error('err_login');
 			} else {
-				return $this->module->error('err_login').$this->form();
+				return $this->module->error('err_login') . $this->form();
 			}
 		} elseif (true !== ($error = $this->checkBruteforce($user, $isAjax))) {
 			if ($isAjax) {
 				return $error;
 			} else {
-				return $error.$this->form();
+				return $error . $this->form();
 			}
 		} elseif (false === GWF_Hook::call(GWF_HOOK::LOGIN_PRE, $user, array($password, ''))) {
 			return ''; #GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__));
@@ -107,7 +107,7 @@ final class Login_Form extends GWF_Method
 			if ($isAjax) {
 				return $this->onLoginFailed($user, $isAjax);
 			} else {
-				return $this->onLoginFailed($user, $isAjax).$this->form();
+				return $this->onLoginFailed($user, $isAjax) . $this->form();
 			}
 		}
 
@@ -155,7 +155,7 @@ final class Login_Form extends GWF_Method
 			return GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 		}
 
-		require_once GWF_CORE_PATH.'module/Login/GWF_LoginHistory.php';
+		require_once GWF_CORE_PATH . 'module/Login/GWF_LoginHistory.php';
 		GWF_LoginHistory::insertEvent($user->getID());
 
 		# save last login time
@@ -180,7 +180,7 @@ final class Login_Form extends GWF_Method
 				GWF_Session::set('GWF_LOGIN_FAILS', $fails);
 			}
 
-			GWF_Website::redirect(GWF_WEB_ROOT.'welcome');
+			GWF_Website::redirect(GWF_WEB_ROOT . 'welcome');
 		}
 	}
 

@@ -6,14 +6,14 @@
  */
 header('Content-Type: text/html; charset=UTF-8');
 # Load Install-Core
-require_once GWF_CORE_PATH.'inc/install/GWF_InstallWizard.php';
-require_once GWF_CORE_PATH.'inc/install/GWF_InstallConfig.php';
-require_once GWF_CORE_PATH.'inc/install/GWF_InstallFunctions.php';
-require_once GWF_CORE_PATH.'inc/install/GWF_InstallWizardLanguage.php';
+require_once GWF_CORE_PATH . 'inc/install/GWF_InstallWizard.php';
+require_once GWF_CORE_PATH . 'inc/install/GWF_InstallConfig.php';
+require_once GWF_CORE_PATH . 'inc/install/GWF_InstallFunctions.php';
+require_once GWF_CORE_PATH . 'inc/install/GWF_InstallWizardLanguage.php';
 
 // define('GWF_INSTALLATION', true);
 define('GWF_STEP', Common::getGetString('step', '0'));
-define('GWF_LOGGING_PATH', getcwd().'/protected/installog');
+define('GWF_LOGGING_PATH', getcwd() . '/protected/installog');
 
 $gwf = new GWF3(getcwd(), array(
 	'website_init' => false,
@@ -37,13 +37,13 @@ GWF_InstallWizardLanguage::init();
 GWF_HTML::init();
 
 # Set install language
-$il = new GWF_LangTrans(GWF_CORE_PATH.'lang/install/install');
+$il = new GWF_LangTrans(GWF_CORE_PATH . 'lang/install/install');
 GWF_InstallWizard::setGWFIL($il);
 
 # Design init
 GWF3::setDesign('install');
-GWF_Website::addCSS(GWF_WEB_ROOT.'tpl/install/css/install.css');
-GWF_Website::addCSS(GWF_WEB_ROOT.'tpl/install/css/design.css');
+GWF_Website::addCSS(GWF_WEB_ROOT . 'tpl/install/css/install.css');
+GWF_Website::addCSS(GWF_WEB_ROOT . 'tpl/install/css/design.css');
 GWF_Website::setPageTitle('GWF Install Wizard');
 $tVars = array(
 	'gwfpath'=> GWF_PATH,

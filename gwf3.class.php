@@ -63,11 +63,11 @@ class GWF3
 //		}
 
 		# Important definements...
-		$basepath = $basepath === NULL ? GWF_PATH.'www' : $basepath;
-		Common::defineConst('GWF_WWW_PATH', $basepath.'/');
-		Common::defineConst('GWF_PROTECTED_PATH', GWF_WWW_PATH.'protected/');
-		Common::defineConst('GWF_CONFIG_PATH', GWF_PROTECTED_PATH.'config.php');
-		Common::defineConst('GWF_LOGGING_PATH', GWF_PROTECTED_PATH.'logs');
+		$basepath = $basepath === NULL ? GWF_PATH . 'www' : $basepath;
+		Common::defineConst('GWF_WWW_PATH', $basepath . '/');
+		Common::defineConst('GWF_PROTECTED_PATH', GWF_WWW_PATH . 'protected/');
+		Common::defineConst('GWF_CONFIG_PATH', GWF_PROTECTED_PATH . 'config.php');
+		Common::defineConst('GWF_LOGGING_PATH', GWF_PROTECTED_PATH . 'logs');
 
 		# Load config
 		if (true === $config['load_config'])
@@ -80,7 +80,7 @@ class GWF3
 		{
 			if (GWF_WORKER_IP !== (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : ''))
 			{
-				die(GWF_SITENAME.' is down for maintainance.<br/>'.GWF_DOWN_REASON);
+				die(GWF_SITENAME . ' is down for maintainance.<br/>' . GWF_DOWN_REASON);
 			} else
 			{
 				GWF_Website::addDefaultOutput('<p style="color: #ff0000">Welcome back Admin! GWF_WORKER_IP is activated</p>');
@@ -236,12 +236,12 @@ class GWF3
 //		}
 
 		# Default defines
-		define('GWF_PATH', __DIR__.'/');
-		define('GWF_EXTRA_PATH', GWF_PATH.'extra/');
-		define('GWF_CORE_PATH', GWF_PATH.'core/');
+		define('GWF_PATH', __DIR__ . '/');
+		define('GWF_EXTRA_PATH', GWF_PATH . 'extra/');
+		define('GWF_CORE_PATH', GWF_PATH . 'core/');
 
 		# Require the database
-		require_once GWF_CORE_PATH.'inc/GDO/GDO.php';
+		require_once GWF_CORE_PATH . 'inc/GDO/GDO.php';
 	}
 
 	/**
@@ -266,7 +266,7 @@ class GWF3
 	{
 		if (strpos($classname, 'GWF_') === 0)
 		{
-			require_once GWF_CORE_PATH.'inc/util/'.$classname.'.php';
+			require_once GWF_CORE_PATH . 'inc/util/' . $classname . '.php';
 		}
 	}
 
@@ -300,7 +300,7 @@ class GWF3
 		{
 			return true;
 		}
-		$path = GWF_PROTECTED_PATH.'temp_ban.lst.txt';
+		$path = GWF_PROTECTED_PATH . 'temp_ban.lst.txt';
 		if (false === Common::isFile($path))
 		{
 			return false;
@@ -337,11 +337,11 @@ class GWF3
 		$root = GWF_WEB_ROOT_NO_LANG;
 		if (true === isset($_SERVER['REQUEST_URI'])) # Non CLI?
 		{
-			if (preg_match('#^'.GWF_WEB_ROOT_NO_LANG.'([a-z]{2})/#', $_SERVER['REQUEST_URI'], $matches)) # Match lang from url.
+			if (preg_match('#^' . GWF_WEB_ROOT_NO_LANG . '([a-z]{2})/#', $_SERVER['REQUEST_URI'], $matches)) # Match lang from url.
 			{
-				if (strpos(';'.GWF_SUPPORTED_LANGS.';', $matches[1]) !== false)
+				if (strpos(';' . GWF_SUPPORTED_LANGS . ';', $matches[1]) !== false)
 				{
-					$root .= $matches[1].'/'; # web_root is lang extended
+					$root .= $matches[1] . '/'; # web_root is lang extended
 				}
 			}
 		}
@@ -433,7 +433,7 @@ class GWF3
 			self::$page = self::$MODULE->execute($_GET['me']);
 			if (true === isset($_GET['ajax']))
 			{
-				self::$page = GWF_Website::getDefaultOutput().self::$page;
+				self::$page = GWF_Website::getDefaultOutput() . self::$page;
 			}
 		} else
 		{
@@ -511,9 +511,9 @@ class GWF3
 		$module = Common::displayGet('mo', GWF_DEFAULT_MODULE);
 		$method = Common::displayGet('me', GWF_DEFAULT_METHOD);
 		$class = sprintf('<a href="%s" title="%s">%s</a>', GWF_WEB_ROOT, GWF_HTML::lang(__CLASS__), GWF_HTML::lang(__CLASS__));
-		$method = sprintf('<a href="%s" title="%s">%s</a>', GWF_WEB_ROOT.'index.php?mo='.$module.'&amp;me='.$method, $method, $method);
-		$module = sprintf('<a href="%s" title="%s">%s</a>', GWF_WEB_ROOT.'index.php?mo='.$module, $module, $module);
-		return $class.' &gt;&gt; '.$module.' &gt; '.$method;
+		$method = sprintf('<a href="%s" title="%s">%s</a>', GWF_WEB_ROOT . 'index.php?mo=' . $module . '&amp;me=' . $method, $method, $method);
+		$module = sprintf('<a href="%s" title="%s">%s</a>', GWF_WEB_ROOT . 'index.php?mo=' . $module, $module, $module);
+		return $class . ' &gt;&gt; ' . $module . ' &gt; ' . $method;
 	}
 }
 

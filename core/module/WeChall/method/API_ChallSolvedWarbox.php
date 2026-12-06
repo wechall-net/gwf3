@@ -55,7 +55,7 @@ final class WeChall_API_ChallSolvedWarbox extends GWF_Method
 		foreach ($result as $row)
 		{
 			$row = array_map(array(__CLASS__, 'escapeCSV'), $row);
-			$back .= implode('::', $row).PHP_EOL;
+			$back .= implode('::', $row) . PHP_EOL;
 		}
 		return $back;
 	}

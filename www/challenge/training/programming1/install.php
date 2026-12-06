@@ -7,7 +7,7 @@ if (!GWF_User::isAdminS()) {
 }
 
 $title = "Training: Programming 1";
-$solution = require __DIR__.'/solution.php';
+$solution = require __DIR__ . '/solution.php';
 $score = 2;
 $url = "challenge/training/programming1/index.php";
 $creators = "Gizmore";

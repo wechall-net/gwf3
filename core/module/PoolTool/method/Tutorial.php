@@ -3,7 +3,7 @@ final class PoolTool_Tutorial extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^pooltool_tutorial$ index.php?mo=PoolTool&me=Tutorial'.PHP_EOL;
+		return 'RewriteRule ^pooltool_tutorial$ index.php?mo=PoolTool&me=Tutorial' . PHP_EOL;
 	}
 
 	public function execute()

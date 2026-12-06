@@ -87,7 +87,7 @@ class GWF_SvnInfo {
 			$port = 80; }
 
 		if ($schema == 'https') {
-			$host = "ssl://".$host; }
+			$host = "ssl://" . $host; }
 
 		$fp = fsockopen($host, $port, $errorno, $errorstr, 10);
 

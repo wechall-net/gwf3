@@ -30,8 +30,8 @@ final class WeChall_Sidebar extends GWF_Method
 	public function displayRight()
 	{
 		return
-			$this->rightPanelStats().PHP_EOL.
-			$this->rightPanelSites().PHP_EOL;
+			$this->rightPanelStats() . PHP_EOL .
+			$this->rightPanelSites() . PHP_EOL;
 	}
 
 	private function rightPanelStats()
@@ -39,13 +39,13 @@ final class WeChall_Sidebar extends GWF_Method
 		$mod_forum = GWF_Module::getModule('Forum');
 
 		$hideBTN = GWF_Button::delete($this->getMethodHref('&rightpanel=0'), $this->module->lang('btn_sidebar_on'));
-		$back = sprintf('<div>%s%s</div>', $hideBTN, $this->module->lang('rp_stats')).PHP_EOL;
-		$back .= '<ol>'.PHP_EOL;
-		$back .= '<li><a href="'.GWF_WEB_ROOT.'active_sites">'.$this->module->lang('rp_sitecount', array(count(WC_Site::getActiveSites()))).'</a></li>'.PHP_EOL;
-		$back .= '<li><a href="'.GWF_WEB_ROOT.'challs">'.$this->module->lang('rp_challcount', array(GDO::table('WC_Challenge')->countRows())).'</a></li>'.PHP_EOL;
-		$back .= '<li><a href="'.GWF_WEB_ROOT.'forum">'.$this->module->lang('rp_postcount', array($mod_forum->cfgPostCount())).'</a></li>'.PHP_EOL;
-		$back .= '<li><a href="'.GWF_WEB_ROOT.'users">'.$this->module->lang('rp_usercount', array(GDO::table('GWF_User')->countRows())).'</a></li>'.PHP_EOL;
-		$back .= '</ol>'.PHP_EOL;
+		$back = sprintf('<div>%s%s</div>', $hideBTN, $this->module->lang('rp_stats')) . PHP_EOL;
+		$back .= '<ol>' . PHP_EOL;
+		$back .= '<li><a href="' . GWF_WEB_ROOT . 'active_sites">' . $this->module->lang('rp_sitecount', array(count(WC_Site::getActiveSites()))) . '</a></li>' . PHP_EOL;
+		$back .= '<li><a href="' . GWF_WEB_ROOT . 'challs">' . $this->module->lang('rp_challcount', array(GDO::table('WC_Challenge')->countRows())) . '</a></li>' . PHP_EOL;
+		$back .= '<li><a href="' . GWF_WEB_ROOT . 'forum">' . $this->module->lang('rp_postcount', array($mod_forum->cfgPostCount())) . '</a></li>' . PHP_EOL;
+		$back .= '<li><a href="' . GWF_WEB_ROOT . 'users">' . $this->module->lang('rp_usercount', array(GDO::table('GWF_User')->countRows())) . '</a></li>' . PHP_EOL;
+		$back .= '</ol>' . PHP_EOL;
 		return $back;
 	}
 
@@ -57,14 +57,14 @@ final class WeChall_Sidebar extends GWF_Method
 			return '';
 		}
 
-		$back = sprintf('<div>%s</div>', $this->module->lang('rp_sites', array(count($sites)))).PHP_EOL;
-		$back .= '<ol>'.PHP_EOL;
+		$back = sprintf('<div>%s</div>', $this->module->lang('rp_sites', array(count($sites)))) . PHP_EOL;
+		$back .= '<ol>' . PHP_EOL;
 		foreach ($sites as $site)
 		{
 			$site instanceof WC_Site;
-			$back .= sprintf('<li>%s</li>', $site->getLink()).PHP_EOL;
+			$back .= sprintf('<li>%s</li>', $site->getLink()) . PHP_EOL;
 		}
-		$back .= '</ol>'.PHP_EOL;
+		$back .= '</ol>' . PHP_EOL;
 		return $back;
 	}
 
@@ -75,10 +75,10 @@ final class WeChall_Sidebar extends GWF_Method
 	public function displayLeft()
 	{
 		return
-			$this->leftPanelLanguage().PHP_EOL.
-			$this->leftPanelTop10().PHP_EOL.
-			$this->leftPanelLastActive().PHP_EOL.
-			$this->leftPanelOnline().PHP_EOL.
+			$this->leftPanelLanguage() . PHP_EOL .
+			$this->leftPanelTop10() . PHP_EOL .
+			$this->leftPanelLastActive() . PHP_EOL .
+			$this->leftPanelOnline() . PHP_EOL .
 			'';
 	}
 
@@ -91,13 +91,13 @@ final class WeChall_Sidebar extends GWF_Method
 			return $hideBTN;
 		}
 
-		$back = sprintf('<div>%s%s</div>', $hideBTN, $this->module->lang('rp_topusers', array(10))).PHP_EOL;
-		$back .= '<ol>'.PHP_EOL;
+		$back = sprintf('<div>%s%s</div>', $hideBTN, $this->module->lang('rp_topusers', array(10))) . PHP_EOL;
+		$back .= '<ol>' . PHP_EOL;
 		foreach ($users as $user)
 		{
-			$back .= sprintf('<li><a href="%s" title="%s">%s</a></li>', $user->getProfileHREF(), $this->module->lang('a_title', array($user->getVar('user_level'))), $user->displayUsername()).PHP_EOL;
+			$back .= sprintf('<li><a href="%s" title="%s">%s</a></li>', $user->getProfileHREF(), $this->module->lang('a_title', array($user->getVar('user_level'))), $user->displayUsername()) . PHP_EOL;
 		}
-		$back .= '</ol>'.PHP_EOL;
+		$back .= '</ol>' . PHP_EOL;
 		return $back;
 	}
 
@@ -105,14 +105,14 @@ final class WeChall_Sidebar extends GWF_Method
 	{
 		$db = gdo_db();
 		$amount = (int)$amount;
-		$u = GWF_TABLE_PREFIX.'user';
-		$h = GWF_TABLE_PREFIX.'wc_user_history';
+		$u = GWF_TABLE_PREFIX . 'user';
+		$h = GWF_TABLE_PREFIX . 'wc_user_history';
 		$query = "SELECT user_id,user_name,user_level,userhist_comment FROM $h JOIN $u ON user_id=userhist_uid GROUP BY user_id ORDER BY userhist_date DESC LIMIT $amount";
 		if (false === ($result = $db->queryRead($query))) {
 			return '';
 		}
 #		$users = GDO::table('WC_UserHistory')->selectColumn('user_name', '', 'userhist_date DESC');
-		$back = sprintf('<div>%s</div>', $this->module->lang('rp_last_active', array($amount))).PHP_EOL;
+		$back = sprintf('<div>%s</div>', $this->module->lang('rp_last_active', array($amount))) . PHP_EOL;
 
 		$back .= '<ol>';
 
@@ -120,7 +120,7 @@ final class WeChall_Sidebar extends GWF_Method
 
 		while (false !== ($row = $db->fetchRow($result)))
 		{
-			$href = GWF_WEB_ROOT.'profile/'.urlencode($row[1]);
+			$href = GWF_WEB_ROOT . 'profile/' . urlencode($row[1]);
 			$title = sprintf('%s: %s; %s', $txtts, $row[2], GWF_HTML::display($row[3]));
 			$back .= sprintf('<li><a href="%s" title="%s">%s</a></li>', $href, $title, GWF_HTML::display($row[1]));
 		}
@@ -132,15 +132,15 @@ final class WeChall_Sidebar extends GWF_Method
 	{
 		$db = gdo_db();
 		$amount = (int)$amount;
-		$u = GWF_TABLE_PREFIX.'user';
-		$r = GWF_TABLE_PREFIX.'wc_regat';
-		$s = GWF_TABLE_PREFIX.'wc_site';
+		$u = GWF_TABLE_PREFIX . 'user';
+		$r = GWF_TABLE_PREFIX . 'wc_regat';
+		$s = GWF_TABLE_PREFIX . 'wc_site';
 		$query = "SELECT DISTINCT user_id, user_name, user_level, regat_solved, site_name FROM $r JOIN $u ON user_id=regat_uid JOIN $s ON site_id=regat_sid ORDER BY regat_lastdate DESC LIMIT $amount";
 		if (false === ($result = $db->queryRead($query))) {
 			return '';
 		}
 #		$users = GDO::table('WC_UserHistory')->selectColumn('user_name', '', 'userhist_date DESC');
-		$back = sprintf('<div>%s</div>', $this->module->lang('rp_last_active', array($amount))).PHP_EOL;
+		$back = sprintf('<div>%s</div>', $this->module->lang('rp_last_active', array($amount))) . PHP_EOL;
 
 		$back .= '<ol>';
 
@@ -148,7 +148,7 @@ final class WeChall_Sidebar extends GWF_Method
 
 		while (false !== ($row = $db->fetchRow($result)))
 		{
-			$href = GWF_WEB_ROOT.'profile/'.urlencode($row[1]);
+			$href = GWF_WEB_ROOT . 'profile/' . urlencode($row[1]);
 //			$title = sprintf('%s: %s; %s', $txtts, $row[2], GWF_HTML::display($row[3]));
 			$title = $this->module->lang('li_last_active', array(GWF_HTML::display($row[1]), round($row[3]*100, 2)), GWF_HTML::display($row[4]));
 			$back .= sprintf('<li><a href="%s" title="%s">%s</a></li>', $href, $title, GWF_HTML::display($row[1]));
@@ -167,7 +167,7 @@ final class WeChall_Sidebar extends GWF_Method
 		$cutt = time() - $cut;
 		$count = $users->countRows("user_lastactivity>$cutt AND user_options&$hidden=0");
 
-		$href = GWF_WEB_ROOT.'users/with/All/by/user_lastactivity/DESC/page-1';
+		$href = GWF_WEB_ROOT . 'users/with/All/by/user_lastactivity/DESC/page-1';
 		$back .= sprintf('<div>%s</div>', $this->module->lang('lp_last_online', array(GWF_Time::humanDuration($cut, 1))));
 		$back .= sprintf('<ol><li>%s</li></ol>', $this->module->lang('lp_last_online2', array($href, $count)));
 

@@ -6,7 +6,7 @@ final class GWF_ForumPostHistory extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'forumposthistory'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'forumposthistory'; }
 	public function getColumnDefines()
 	{
 		return array(

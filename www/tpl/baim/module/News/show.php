@@ -7,15 +7,15 @@ $is_staff = $tVars['may_add'];
 <?php
 if ($tVars['can_sign'])
 {
-	echo '<div class="gwf_buttons_outer fr">'.PHP_EOL;
+	echo '<div class="gwf_buttons_outer fr">' . PHP_EOL;
 	echo GWF_Button::wrap(GWF_Button::generic($tLang->lang('btn_sign'), $tVars['href_sign_news']));
-	echo '</div>'.PHP_EOL;
-	echo '<div class="cb"></div>'.PHP_EOL;
+	echo '</div>' . PHP_EOL;
+	echo '<div class="cb"></div>' . PHP_EOL;
 }
 
 echo $tVars['page_menu'];
 
-echo '<div class="gwf_news_titles oa">'.PHP_EOL;
+echo '<div class="gwf_news_titles oa">' . PHP_EOL;
 $headers = array(
 	array($tLang->lang('th_title')),
 );
@@ -33,14 +33,14 @@ foreach ($tVars['titles'] as $d)
 //	$catid = (int) $d[1];
 //	$cat = $catid === 0 ? GWF_HTML::lang('no_category') : $d[2];
 //	$cat = Common::urlencodeSEO($cat);
-	$url = sprintf(GWF_WEB_ROOT.'news/%s/%d/%s/%s/%s#newsid%s', $iso, $catid, urlencode($cat), $newsid, Common::urlencodeSEO($title), $newsid);
+	$url = sprintf(GWF_WEB_ROOT . 'news/%s/%d/%s/%s/%s#newsid%s', $iso, $catid, urlencode($cat), $newsid, Common::urlencodeSEO($title), $newsid);
 	echo GWF_Table::column(sprintf('<a href="%s">%s</a>', htmlspecialchars($url), htmlspecialchars($title)));
 	echo GWF_Table::rowEnd();
 }
 echo GWF_Table::end();
-echo '</div>'.PHP_EOL;
+echo '</div>' . PHP_EOL;
 
-echo '<div class="gwf_news_items fr oa">'.PHP_EOL;
+echo '<div class="gwf_news_items fr oa">' . PHP_EOL;
 foreach ($tVars['news'] as $news)
 {
 ?>
@@ -64,15 +64,15 @@ foreach ($tVars['news'] as $news)
 	{
 		$comments instanceof Module_Comments;
 		$gid = GWF_Group::getByName(GWF_Group::MODERATOR)->getID();
-		if (false !== ($c = GWF_Comments::getOrCreateComments('_NEWS_ID_'.$news['news_id'], 0, $gid)));
+		if (false !== ($c = GWF_Comments::getOrCreateComments('_NEWS_ID_' . $news['news_id'], 0, $gid)));
 		{
 			$c instanceof GWF_Comments;
 //			$more .= '<br/>'.$c->displayMore($tVars['href_comments_more']);
 //			$more .= '<br/>'.$c->displayTopComments();
 //			$more .= '<br/>'.$c->displayReplyForm($tVars['href_comments_reply']);
-			$more .= '<br/>'.$c->displayMore();
-			$more .= '<br/>'.$c->displayTopComments();
-			$more .= '<br/>'.$c->displayReplyForm();
+			$more .= '<br/>' . $c->displayMore();
+			$more .= '<br/>' . $c->displayTopComments();
+			$more .= '<br/>' . $c->displayReplyForm();
 		}
 	}
 	?>
@@ -94,8 +94,8 @@ foreach ($tVars['news'] as $news)
 </div>
 <?php
 }
-echo '</div>'.PHP_EOL;
-echo '<div class="cb"></div>'.PHP_EOL;
+echo '</div>' . PHP_EOL;
+echo '<div class="cb"></div>' . PHP_EOL;
 echo $tVars['page_menu'];
 ?>
 </div>

@@ -19,14 +19,14 @@ class Spell_teleport extends SR_Spell
 
 	public function onCast(SR_Player $player, array $args, $wanted_level=true)
 	{
-		echo "Casting teleport with ... ".implode(',', $args)." L$wanted_level\ņ";
+		echo "Casting teleport with ... " . implode(',', $args) . " L$wanted_level\ņ";
 
 		if (true === $this->isBrewMode())
 		{
 			return $this->onBrew($player, 30, 2, 5);
 		}
 
-		echo "Casting teleport with ... ".implode(',', $args)." L$wanted_level\ņ";
+		echo "Casting teleport with ... " . implode(',', $args) . " L$wanted_level\ņ";
 
 		$p = $player->getParty();
 

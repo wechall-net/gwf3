@@ -522,7 +522,7 @@ abstract class SR_Hospital extends SR_Store
 
 		if ($out === '')
 		{
-			$out = ', '.$player->lang('none');
+			$out = ', ' . $player->lang('none');
 		}
 
 		return $player->msg('5262', array(substr($out, 2)));

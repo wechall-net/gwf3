@@ -2,7 +2,7 @@
 final class Dog_SlapUser extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_slap_user'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_slap_user'; }
 	public function getColumnDefines()
 	{
 		return array(

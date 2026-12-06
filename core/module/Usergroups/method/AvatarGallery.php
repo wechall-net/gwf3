@@ -9,9 +9,9 @@ final class Usergroups_AvatarGallery extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^avatar/gallery$ index.php?mo=Usergroups&me=AvatarGallery'.PHP_EOL.
-			'RewriteRule ^avatar/gallery/show/(\d+)$ index.php?mo=Usergroups&me=AvatarGallery&show=$1'.PHP_EOL.
-			'RewriteRule ^avatar/gallery/page-(\d+)$ index.php?mo=Usergroups&me=AvatarGallery&page=$1'.PHP_EOL;
+			'RewriteRule ^avatar/gallery$ index.php?mo=Usergroups&me=AvatarGallery' . PHP_EOL .
+			'RewriteRule ^avatar/gallery/show/(\d+)$ index.php?mo=Usergroups&me=AvatarGallery&show=$1' . PHP_EOL .
+			'RewriteRule ^avatar/gallery/page-(\d+)$ index.php?mo=Usergroups&me=AvatarGallery&page=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -33,7 +33,7 @@ final class Usergroups_AvatarGallery extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 
-		GWF_Website::redirect(GWF_WEB_ROOT.'profile/'.$user->urlencode('user_name'));
+		GWF_Website::redirect(GWF_WEB_ROOT . 'profile/' . $user->urlencode('user_name'));
 
 		return "Redirecting...";
 	}
@@ -41,8 +41,8 @@ final class Usergroups_AvatarGallery extends GWF_Method
 	private function page()
 	{
 		$db = gdo_db();
-		$users = GWF_TABLE_PREFIX.'user';
-		$ag = GWF_TABLE_PREFIX.'user_avatar_g';
+		$users = GWF_TABLE_PREFIX . 'user';
+		$ag = GWF_TABLE_PREFIX . 'user_avatar_g';
 		$del = GWF_User::DELETED;
 		$has_av = GWF_User::HAS_AVATAR;
 		$usert = GDO::table('GWF_User');
@@ -63,7 +63,7 @@ final class Usergroups_AvatarGallery extends GWF_Method
 		GWF_Website::setMetaTags($this->module->lang('mt_avatars'));
 
 		$tVars = array(
-			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'avatar/gallery/page-%PAGE%'),
+			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'avatar/gallery/page-%PAGE%'),
 			'avatars' => $db->queryAll($query),
 			'num_x' => $num_x,
 			'num_y' => $num_y,

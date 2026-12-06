@@ -7,11 +7,11 @@ $is_staff = $tVars['may_add'];
 
 <?php
 if ($tVars['can_sign']) {
-	echo '<div class="gwf_buttons_outer fr"><div class="gwf_buttons">'.GWF_Button::generic($tLang->lang('btn_sign'), $tVars['href_sign_news']).'</div></div>';
+	echo '<div class="gwf_buttons_outer fr"><div class="gwf_buttons">' . GWF_Button::generic($tLang->lang('btn_sign'), $tVars['href_sign_news']) . '</div></div>';
 }
 echo $tVars['page_menu'];
 
-echo '<div class="cb"></div>'.PHP_EOL;
+echo '<div class="cb"></div>' . PHP_EOL;
 
 if ($tVars['page'] === 1) {
 	$wc = GWF_Module::getModule('WeChall');

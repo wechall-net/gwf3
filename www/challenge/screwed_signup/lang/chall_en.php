@@ -2,8 +2,8 @@
 $lang = array(
 	'title' => 'Your mission',
 	'info' =>
-		'... is to login as Admin.<br/>'.
-		'You are given <a href="%1$s">the source of login and register</a> scripts, also as <a href="%2$s">highlighted version</a>.<br/>'.
+		'... is to login as Admin.<br/>' .
+		'You are given <a href="%1$s">the source of login and register</a> scripts, also as <a href="%2$s">highlighted version</a>.<br/>' .
 		'Not needed are the <a href="%3$s">login.php</a> and <a href="%4$s">register.php</a> scripts.',
 
 	# Login

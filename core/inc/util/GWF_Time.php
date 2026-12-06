@@ -62,7 +62,7 @@ final class GWF_Time
 	private static function getDateMM($microtime, $digits)
 	{
 		$time = (int)$microtime;
-		return self::getDate(14, $time).substr(sprintf('%.0'.$digits.'f', $microtime-$time), 2);
+		return self::getDate(14, $time) . substr(sprintf('%.0' . $digits . 'f', $microtime-$time), 2);
 	}
 
 	/**
@@ -285,7 +285,7 @@ final class GWF_Time
 			$length = strlen($date);
 		} else
 		{
-			if (!preg_match('/^\d{'.$length.'}$/D', $date))
+			if (!preg_match('/^\d{' . $length . '}$/D', $date))
 			{
 				return false;
 			}
@@ -432,7 +432,7 @@ final class GWF_Time
 		foreach ($units as $text => $mod)
 		{
 			if (0 < ($remainder = $duration % $mod)) {
-				$calced[] = $remainder.$text;
+				$calced[] = $remainder . $text;
 			}
 			$duration = intval($duration / $mod);
 			if ($duration === 0) {
@@ -441,7 +441,7 @@ final class GWF_Time
 		}
 
 		if (count($calced) === 0) {
-			return '0'.key($units);
+			return '0' . key($units);
 		}
 
 		$calced = array_reverse($calced, true);

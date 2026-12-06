@@ -2,15 +2,15 @@
 $lang = array(
 	'title' => 'Fixus',
 	'info' =>
-		'Sinun tehtäväsi on nyt säilyttää pääsy solution boardeille Z haasteisiin. <br/>'.
-		'Sinun on tarkoitus kerätä tietoa haasteen ratkaisuista ja saada enemmän pisteitä "WeChall.net":issä. <br/>'.
-		'Koska Z on naiivi, "klickaa-ennenkuin-ajattelet" tyyppi, hän napsauttaa jokaisen linkin, joka hänelle lähetetään. <br/>'.
-		'Sinun tehtäväsi on lähettää Z:lle ilkeitä, mutta viattoman näköisiä linkkejä, ja kun hän kirjautuu sisään WeChall:iin, pystyt kirjautumaan Z:n valtakirjoihin - ja lue solution boardit samalla. <br/>'.
-		'Gizmore teki hyvää työtä XSS:ää ja CSRF:ää vastaan, joten sinun täytyy löytää toinen puute kirjautuaksesi. <br/>'.
-		'Tutkittuasi WeChall:in lähdekoodia, löysit piilotetun kirjautumissivun Z:n solution boardeille. <br/>'.
-		'<br/>'.
-		'<a Href="%1$s"> Mene kirjautumissivulle </ a> <br/>'.
-		'<br/>'.
+		'Sinun tehtäväsi on nyt säilyttää pääsy solution boardeille Z haasteisiin. <br/>' .
+		'Sinun on tarkoitus kerätä tietoa haasteen ratkaisuista ja saada enemmän pisteitä "WeChall.net":issä. <br/>' .
+		'Koska Z on naiivi, "klickaa-ennenkuin-ajattelet" tyyppi, hän napsauttaa jokaisen linkin, joka hänelle lähetetään. <br/>' .
+		'Sinun tehtäväsi on lähettää Z:lle ilkeitä, mutta viattoman näköisiä linkkejä, ja kun hän kirjautuu sisään WeChall:iin, pystyt kirjautumaan Z:n valtakirjoihin - ja lue solution boardit samalla. <br/>' .
+		'Gizmore teki hyvää työtä XSS:ää ja CSRF:ää vastaan, joten sinun täytyy löytää toinen puute kirjautuaksesi. <br/>' .
+		'Tutkittuasi WeChall:in lähdekoodia, löysit piilotetun kirjautumissivun Z:n solution boardeille. <br/>' .
+		'<br/>' .
+		'<a Href="%1$s"> Mene kirjautumissivulle </ a> <br/>' .
+		'<br/>' .
 		'<a Href="%2$s"> Mene salaiselle foorumille </ a> <br/>',
 	'Send_to_z' => 'Lähetä linkki Z:lle',
 	'Err_bad' => 'Tämä ei toimi!',

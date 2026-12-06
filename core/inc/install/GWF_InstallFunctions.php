@@ -15,17 +15,17 @@ final class GWF_InstallFunctions
 	{
 	//	Common::defineConst('GWF_CORE_PATH', dirname(__FILE__).'/../../core/');
 		$classnames = array();
-		foreach (scandir(GWF_CORE_PATH.'inc/util') as $file)
+		foreach (scandir(GWF_CORE_PATH . 'inc/util') as $file)
 		{
 			if (preg_match('/^GWF_([a-z0-9_]+)\\.php$/iD', $file, $matches))
 			{
 				$classname = $matches[1];
-				if (false === ($content = file_get_contents(GWF_CORE_PATH."inc/util/{$file}"))) {
+				if (false === ($content = file_get_contents(GWF_CORE_PATH . "inc/util/{$file}"))) {
 					continue;
 				}
 				if ((strpos($content, ' extends GDO') !== false) && (strpos($content, 'abstract class') === false))
 				{
-					$classnames[] = 'GWF_'.$classname;
+					$classnames[] = 'GWF_' . $classname;
 				}
 			}
 		}
@@ -44,11 +44,11 @@ final class GWF_InstallFunctions
 			$ret .= sprintf("Installing %s table ... ", $classname);
 			if (false === ($result = GDO::table($classname)->createTable($drop))) {
 				#error
-				$ret .= '<b class="gwfinstallno">FAILED!<br/>'.PHP_EOL;
+				$ret .= '<b class="gwfinstallno">FAILED!<br/>' . PHP_EOL;
 				$success = false;
 			} else {
 				#success
-				$ret .= '<b class="gwfinstallyes">OK</b><br/>'.PHP_EOL;
+				$ret .= '<b class="gwfinstallyes">OK</b><br/>' . PHP_EOL;
 			}
 		}
 		$ret .= '<br/>';
@@ -59,7 +59,7 @@ final class GWF_InstallFunctions
 			$ret .= sprintf("Setting up a birthdate ... %s.", date('Ymd'));
 			if (false === GWF_Settings::setSetting('gwf_site_birthday', date('Ymd')))
 			{
-				$ret .= '<b class="gwfinstallno">Cannot set site birthdate.<br/>'.PHP_EOL;
+				$ret .= '<b class="gwfinstallno">Cannot set site birthdate.<br/>' . PHP_EOL;
 				$success = false;
 			}
 		}
@@ -187,7 +187,7 @@ final class GWF_InstallFunctions
 	public static function createLanguage($__langs=true, $__cunts=true, $__ipmap=false, $__output=true)
 	{
 		$success = true;
-		require_once GWF_CORE_PATH.'inc/install/data/GWF_LanguageData.php';
+		require_once GWF_CORE_PATH . 'inc/install/data/GWF_LanguageData.php';
 
 		if ($__ipmap) { # This function takes ages!
 			set_time_limit(0);
@@ -200,7 +200,7 @@ final class GWF_InstallFunctions
 		$linguas = GWF_LanguageData::getLanguages();
 		$ret = '';
 		if ($__output) {
-			$ret = 'Installing '.count($linguas).' Languages';
+			$ret = 'Installing ' . count($linguas) . ' Languages';
 		}//	flush();
 
 		$lang_t = new GWF_Language();
@@ -243,7 +243,7 @@ final class GWF_InstallFunctions
 		$country_t = new GWF_Country();
 		if ($__output) {
 			$ret .= PHP_EOL;
-			$ret .= 'Installing '.count($countries).' Countries';
+			$ret .= 'Installing ' . count($countries) . ' Countries';
 			//	flush();
 		}
 
@@ -280,7 +280,7 @@ final class GWF_InstallFunctions
 				foreach ($langs as $langshort)
 				{
 					if (!isset($cache[$langshort])) {
-						$ret .= GWF_HTML::error('', 'Unknown iso-3: '.$langshort.' in country '.$name, true, true);
+						$ret .= GWF_HTML::error('', 'Unknown iso-3: ' . $langshort . ' in country ' . $name, true, true);
 						$success = false;
 						$ret .= GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__), true, true);
 						continue;
@@ -304,13 +304,13 @@ final class GWF_InstallFunctions
 
 		if ($__output) {
 			$ret .= PHP_EOL;
-			$ret .= 'Installing ip2country'.PHP_EOL;
+			$ret .= 'Installing ip2country' . PHP_EOL;
 		}
 
 		# IP2Country
 		$max = 89323;
 		$now = 0;
-		$filename = GWF_CORE_PATH."inc/install/data/ip-to-country.csv";
+		$filename = GWF_CORE_PATH . "inc/install/data/ip-to-country.csv";
 
 		if (false === ($fp = fopen($filename, "r"))) {
 			$ret .= GWF_HTML::err('ERR_FILE_NOT_FOUND', array($filename), true, true);
@@ -322,7 +322,7 @@ final class GWF_InstallFunctions
 		while (false !== ($line = fgetcsv($fp, 2048)))
 		{
 			if (count($line) !== 5) {
-				$ret .= GWF_HTML::error('', $filename.' is corrupt!', true, true);
+				$ret .= GWF_HTML::error('', $filename . ' is corrupt!', true, true);
 				$success = false;
 				break;
 			}
@@ -331,7 +331,7 @@ final class GWF_InstallFunctions
 			$tld = strtolower($tld);
 
 			if (!(isset($cache2[$tld]))) {
-				$ret .= GWF_HTML::error('', 'Unknown TLD: '.$tld, true, true);
+				$ret .= GWF_HTML::error('', 'Unknown TLD: ' . $tld, true, true);
 				$ret .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__), true, true);
 				$success = false;
 				continue;
@@ -370,16 +370,16 @@ final class GWF_InstallFunctions
 				}
 
 				$flag = ''; // TODO: get Country by Language ISO
-				$alt = '['.strtoupper($iso).']';
+				$alt = '[' . strtoupper($iso) . ']';
 				$title = $lang->displayName();
-				$id = 'gwf_langbar_'.$iso;
+				$id = 'gwf_langbar_' . $iso;
 
-				$back .= sprintf('	<a href="{$root}%s/" id="%s" title="%s"><img src="{$root}img/{$iconset}/%s" alt="%s"/></a>'.PHP_EOL, $iso, $id, $title, $flag, $alt);
+				$back .= sprintf('	<a href="{$root}%s/" id="%s" title="%s"><img src="{$root}img/{$iconset}/%s" alt="%s"/></a>' . PHP_EOL, $iso, $id, $title, $flag, $alt);
 			}
 		}
 		$back .= '</div>';
 
-		return file_put_contents(GWF_WWW_PATH.'tpl/default/langbar.tpl', $back);
+		return file_put_contents(GWF_WWW_PATH . 'tpl/default/langbar.tpl', $back);
 	}
 
 	public static function createUserAgents()
@@ -418,7 +418,7 @@ final class GWF_InstallFunctions
 	 */
 	public static function CopyExampleFile($file, $path, $ext, &$output)
 	{
-		$copied = $path.$file.$ext;
+		$copied = $path . $file . $ext;
 		if (false === Common::isFile($copied))
 		{
 			if (false === GWF_File::isWriteable($copied))
@@ -428,7 +428,7 @@ final class GWF_InstallFunctions
 			}
 
 			# Load skeleton.
-			$example = GWF_CORE_PATH.'inc/install/data/'.$file.'.example'.$ext;
+			$example = GWF_CORE_PATH . 'inc/install/data/' . $file . '.example' . $ext;
 			if (false === ($content = file_get_contents($example)))
 			{
 				$output .= GWF_HTML::err('ERR_FILE_NOT_FOUND', array($example));

@@ -59,7 +59,7 @@ abstract class SR_Tower extends SR_Location
 		if (false === ($location = Shadowrun4::getLocationByTarget($target)))
 		{
 			$player->message('Unknown location to beam to, report to gizmore!');
-			Dog_Log::error('Unknown $target "'.$target.'" for '.__METHOD__.' in '.__FILE__.' line '.__LINE__.'.');
+			Dog_Log::error('Unknown $target "' . $target . '" for ' . __METHOD__ . ' in ' . __FILE__ . ' line ' . __LINE__ . '.');
 			return false;
 		}
 

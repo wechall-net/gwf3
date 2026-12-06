@@ -1,9 +1,9 @@
 <?php
 chdir("../../");
 define('GWF_PAGE_TITLE', 'Sidology');
-require_once __DIR__.'/secrets.php';
+require_once __DIR__ . '/secrets.php';
 require_once("challenge/html_head.php");
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 
 if (false === ($chall = WC_Challenge::getByTitle("Sidology"))) {
 	$chall = WC_Challenge::dummyChallenge("Sidology");

@@ -20,7 +20,7 @@ foreach ($dec as $n)
 		$out .= ' ??';
 	} else
 	{
-		$out .= ' '.GWF_Numeric::baseConvert($n, 10, 16);
+		$out .= ' ' . GWF_Numeric::baseConvert($n, 10, 16);
 	}
 }
 

@@ -5,8 +5,8 @@ $lang = array(
 	'sel_folder' => 'Choose Folder',
 
 	# Info
-	'pt_guest' => GWF_SITENAME.' Guest PM',
-	'pi_guest' => 'On '.GWF_SITENAME.' it is also possible to PM someone without being logged in, but it is not possible to contact you back. However, it can be used to report a bug quickly.',
+	'pt_guest' => GWF_SITENAME . ' Guest PM',
+	'pi_guest' => 'On ' . GWF_SITENAME . ' it is also possible to PM someone without being logged in, but it is not possible to contact you back. However, it can be used to report a bug quickly.',
 	'pi_trashcan' => 'This is your Trashcan, you can not really delete messages, but you can restore them.',
 
 	# Buttons
@@ -100,39 +100,39 @@ $lang = array(
 //	'th_pm_options' => 'Options',
 
 	# Welcome PM
-	'wpm_title' => 'Welcome to '.GWF_SITENAME,
+	'wpm_title' => 'Welcome to ' . GWF_SITENAME,
 	'wpm_message' =>
-		'Dear %s'.PHP_EOL.
-		PHP_EOL.
-		'Welcome to '.GWF_SITENAME.''.PHP_EOL.
-		PHP_EOL.
-		'We hope you like our site and have fun with it.'.PHP_EOL,
+		'Dear %s' . PHP_EOL .
+		PHP_EOL .
+		'Welcome to ' . GWF_SITENAME . '' . PHP_EOL .
+		PHP_EOL .
+		'We hope you like our site and have fun with it.' . PHP_EOL,
 
 	# New PM Email
-	'mail_subj' => GWF_SITENAME.': New PM from %s',
+	'mail_subj' => GWF_SITENAME . ': New PM from %s',
 	'mail_body' =>
-		'Hello %s'.PHP_EOL.
-		PHP_EOL.
-		'There is a new PM for you on '.GWF_SITENAME.'.'.PHP_EOL.
-		PHP_EOL.
-		'From: %s'.PHP_EOL.
-		'Title: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'--------------------------------------------------------------------------'.
-		PHP_EOL.
-		PHP_EOL.
-		'You can quickly:'.PHP_EOL.
-		'Auto-Folder The Message:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Delete the message:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' Robot'.PHP_EOL,
+		'Hello %s' . PHP_EOL .
+		PHP_EOL .
+		'There is a new PM for you on ' . GWF_SITENAME . '.' . PHP_EOL .
+		PHP_EOL .
+		'From: %s' . PHP_EOL .
+		'Title: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'--------------------------------------------------------------------------' .
+		PHP_EOL .
+		PHP_EOL .
+		'You can quickly:' . PHP_EOL .
+		'Auto-Folder The Message:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Delete the message:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' Robot' . PHP_EOL,
 
 	# Admin Config
 	'cfg_pm_captcha' => 'Use Captcha for Guests?',

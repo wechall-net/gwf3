@@ -7,7 +7,7 @@ final class SR_Tell extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_tell'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_tell'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -20,7 +20,7 @@ final class SR_Tell extends GDO
 	public static function onTell(SR_Player $player)
 	{
 		$pid = $player->getID();
-		$where = 'sr4tl_pid='.$pid;
+		$where = 'sr4tl_pid=' . $pid;
 		$table = self::table(__CLASS__);
 		if (false === ($result = $table->selectAll('sr4tl_time, sr4tl_msg', $where, 'sr4tl_time DESC', NULL, 10, 0, GDO::ARRAY_N)))
 		{

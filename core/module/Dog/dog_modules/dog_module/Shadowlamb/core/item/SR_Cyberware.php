@@ -15,7 +15,7 @@ abstract class SR_Cyberware extends SR_Item
 			{
 				if ($item->getName() === $c)
 				{
-					$back .= ', '.$c;
+					$back .= ', ' . $c;
 				}
 			}
 		}

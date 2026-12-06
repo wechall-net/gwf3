@@ -6,20 +6,20 @@ $lang = array(
 	'pt_settings' => 'Ustawienia profilu',
 
 	# Meta Tags
-	'mt_profile' => 'Profil %s, '.GWF_SITENAME.', %s, Profil',
-	'mt_settings' => GWF_SITENAME.', Profil, Ustawienia, Edycja, Kontakt, Dane',
+	'mt_profile' => 'Profil %s, ' . GWF_SITENAME . ', %s, Profil',
+	'mt_settings' => GWF_SITENAME . ', Profil, Ustawienia, Edycja, Kontakt, Dane',
 
 	# Meta Description
-	'md_profile' => 'Profil %s na stronie '.GWF_SITENAME.'.',
-	'md_settings' => 'Ustawienia profilu na stronie '.GWF_SITENAME.'.',
+	'md_profile' => 'Profil %s na stronie ' . GWF_SITENAME . '.',
+	'md_settings' => 'Ustawienia profilu na stronie ' . GWF_SITENAME . '.',
 
 	# Info
 	'pi_help' =>
-		'Aby wgrać avatar użyj zakładki głównych ustawień konta.<br/>'.
-		'Aby dodać podpis pojawiający się w Twoich wiadomościach na forum użyj zakładki ustawień forum.<br/>'.
-		'Również PW i inne moduły posiadają swoje oddzielne zakładki ustawień.<br/>'.
-		'<b>Wszystkie ustawione tutaj opcje będą widoczne dla kazdego... także nie podawaj za dużo informacji o sobie</b>.<br/>'.
-		'Jeśli ukryłeś e-mail sprawdź też ustawienia konta, czy flaga EMail również jest zaznaczona.<br/>'.
+		'Aby wgrać avatar użyj zakładki głównych ustawień konta.<br/>' .
+		'Aby dodać podpis pojawiający się w Twoich wiadomościach na forum użyj zakładki ustawień forum.<br/>' .
+		'Również PW i inne moduły posiadają swoje oddzielne zakładki ustawień.<br/>' .
+		'<b>Wszystkie ustawione tutaj opcje będą widoczne dla kazdego... także nie podawaj za dużo informacji o sobie</b>.<br/>' .
+		'Jeśli ukryłeś e-mail sprawdź też ustawienia konta, czy flaga EMail również jest zaznaczona.<br/>' .
 		'Istnieje możliwość ukrycia profilu przed gośćmi i robotami wyszukiwarek.',
 
 	# Errors

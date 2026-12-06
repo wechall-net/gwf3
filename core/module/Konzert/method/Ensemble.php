@@ -3,16 +3,16 @@ final class Konzert_Ensemble extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^ensemble.html$ index.php?mo=Konzert&me=Ensemble'.PHP_EOL;
+		return 'RewriteRule ^ensemble.html$ index.php?mo=Konzert&me=Ensemble' . PHP_EOL;
 	}
 
 	public function execute()
 	{
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/jq/color.js');
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/jq/ghostwriter.js');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/jq/color.js');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/jq/ghostwriter.js');
 		GWF_Website::addJavascriptOnload('initGhostwriter();');
 
-		$this->module->setNextHREF(GWF_WEB_ROOT.'presseberichte.html');
+		$this->module->setNextHREF(GWF_WEB_ROOT . 'presseberichte.html');
 
 		return $this->templateEnsemble();
 	}

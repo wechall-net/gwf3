@@ -32,7 +32,7 @@ final class DOGMOD_Greetings extends Dog_Module
 		switch ($greeting->getGreetMode())
 		{
 			case Dog_GreetMsg::MODE_CHAN:
-				$server->sendPRIVMSG($channel->getName(), $user->getName().': '.$message);
+				$server->sendPRIVMSG($channel->getName(), $user->getName() . ': ' . $message);
 				break;
 			case Dog_GreetMsg::MODE_NOTICE:
 				$server->sendNOTICE($user->getName(), $message);
@@ -41,7 +41,7 @@ final class DOGMOD_Greetings extends Dog_Module
 				$server->sendPRIVMSG($user->getName(), $message);
 				break;
 			default:
-				Dog_Log::error('Invalid type of greeting in '.__FILE__.' line '.__LINE__.'!');
+				Dog_Log::error('Invalid type of greeting in ' . __FILE__ . ' line ' . __LINE__ . '!');
 				return;
 		}
 
@@ -145,7 +145,7 @@ final class DOGMOD_Greetings extends Dog_Module
 	{
 		$msg->saveOption(Dog_GreetMsg::MODES, false);
 		$msg->saveOption($bit);
-		$this->rply('change_to_'.$char, array($channel->displayLongName()));
+		$this->rply('change_to_' . $char, array($channel->displayLongName()));
 	}
 
 	public function on_greet_again_Fc()

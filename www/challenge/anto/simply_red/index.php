@@ -3,7 +3,7 @@ $solution = require 'solution.php';
 chdir("../../../");
 define('GWF_PAGE_TITLE', 'Simply Red');
 require_once("challenge/html_head.php");
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 if (false === ($chall = WC_Challenge::getByTitle("Simply Red"))) {
 	$chall = WC_Challenge::dummyChallenge("[Simply Red]", 3, "/challenge/simply_red/index.php", $solution);
 }

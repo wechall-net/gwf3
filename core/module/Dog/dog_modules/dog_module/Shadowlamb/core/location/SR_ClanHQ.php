@@ -212,7 +212,7 @@ abstract class SR_ClanHQ extends SR_Location
 
 		foreach ($result as $row)
 		{
-			$message .= ', '.$row[0];
+			$message .= ', ' . $row[0];
 		}
 
 		$player->msg('5167', array($page, $nPages, substr($message, 2)));
@@ -917,7 +917,7 @@ abstract class SR_ClanHQ extends SR_Location
 		}
 
 		$bot = Shadowrap::instance($player);
-		return $bot->rply('5175', array($player->lang('ct_'.$text), $player->lang($switch)));
+		return $bot->rply('5175', array($player->lang('ct_' . $text), $player->lang($switch)));
 // 		return $bot->reply(sprintf('Your clan\'s %s option has been %s.', $text, $switch));
 	}
 

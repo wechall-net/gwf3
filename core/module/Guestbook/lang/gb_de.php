@@ -2,8 +2,8 @@
 
 $lang = array(
 	# Default GB Name
-	'default_title' => GWF_SITENAME.' Gästebuch',
-	'default_descr' => 'Das '.GWF_SITENAME.' Gästebuch',
+	'default_title' => GWF_SITENAME . ' Gästebuch',
+	'default_descr' => 'Das ' . GWF_SITENAME . ' Gästebuch',
 
 	# Errors
 	'err_gb' => 'Das Gästebuch existiert nicht.',
@@ -76,27 +76,27 @@ $lang = array(
 
 	# v2.01 fixes and mail
 	'cfg_gb_level' => 'Mindest Level um ein Gästebuch zu erzeugen',
-	'mails_signed' => GWF_SITENAME.': Gästebuch gezeichnet',
+	'mails_signed' => GWF_SITENAME . ': Gästebuch gezeichnet',
 	'mailb_signed' =>
-		'Liebes Team'.PHP_EOL.
-		PHP_EOL.
-		'Das %s Gästebuch wurde von %s gezeichnet (%3)'.PHP_EOL.
-		'Nachricht:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Sie können diesen Eintrag durch aufrufen des folgenden Links anzeigen lassen:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Liebes Team' . PHP_EOL .
+		PHP_EOL .
+		'Das %s Gästebuch wurde von %s gezeichnet (%3)' . PHP_EOL .
+		'Nachricht:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Sie können diesen Eintrag durch aufrufen des folgenden Links anzeigen lassen:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'E-Mail bei neuem Eintrag?',
-	'mails2_signed' => GWF_SITENAME.': Gästebucheintrag',
+	'mails2_signed' => GWF_SITENAME . ': Gästebucheintrag',
 	'mailb2_signed' =>
-		'Lieber %s'.PHP_EOL.
-		PHP_EOL.
-		'Ein neuer Eintrag in das %s Gästebuch wurde verfasst.'.
-		'Von: %s (%s)'.PHP_EOL.
-		'Nachricht:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Lieber %s' . PHP_EOL .
+		PHP_EOL .
+		'Ein neuer Eintrag in das %s Gästebuch wurde verfasst.' .
+		'Von: %s (%s)' . PHP_EOL .
+		'Nachricht:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# v2.03 (Delete entry)
 	'btn_del_entry' => 'Eintrag Löschen',

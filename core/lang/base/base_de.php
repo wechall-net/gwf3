@@ -158,8 +158,8 @@ $lang = array(
 	'alt_flag' => '%s Flagge',
 
 	# v2.01 (copyright)
-	'copy' => '&copy; %s '.GWF_SITENAME.'. Alle Rechte reserviert.',
-	'copygwf' => GWF_SITENAME.' verwendet <a href="http://gwf.gizmore.org">GWF</a>, das Freie-Webseiten-Gerüst.',
+	'copy' => '&copy; %s ' . GWF_SITENAME . '. Alle Rechte reserviert.',
+	'copygwf' => GWF_SITENAME . ' verwendet <a href="http://gwf.gizmore.org">GWF</a>, das Freie-Webseiten-Gerüst.',
 
 	# v2.02 (recaptcha+required_fields)
 	'form_required' => '%s benötigtes Feld.',

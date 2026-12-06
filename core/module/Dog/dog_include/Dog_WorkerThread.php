@@ -74,7 +74,7 @@ final class Dog_WorkerThread
 	{
 		if (!GWF_Callback::isCallback($callback))
 		{
-			echo "ERROR: Dog_WorkerThread::setReplyHandler() - Invalid callback\nCALLBACK:".GWF_Callback::printCallback($callback)."\n";
+			echo "ERROR: Dog_WorkerThread::setReplyHandler() - Invalid callback\nCALLBACK:" . GWF_Callback::printCallback($callback) . "\n";
 			return false;
 		} else
 		{
@@ -172,7 +172,7 @@ final class Dog_WorkerThread
 			call_user_func_array($callback, $result[self::RES_CALLARGS]);
 		} else
 		{
-			echo "Dog_WorkerThread::executeResult() - Invalid callback: ".GWF_Callback::printCallback($callback)."\n";
+			echo "Dog_WorkerThread::executeResult() - Invalid callback: " . GWF_Callback::printCallback($callback) . "\n";
 		}
 	}
 
@@ -281,11 +281,11 @@ final class Dog_WorkerThread
 		declare(ticks = 1);
 		if (false === pcntl_signal(SIGINT, array(__CLASS__, 'SIGINT')))
 		{
-			die('Cannot install SIGINT handler in '.__FILE__.PHP_EOL);
+			die('Cannot install SIGINT handler in ' . __FILE__ . PHP_EOL);
 		}
 // 		chdir('../../../');
 
-		GWF_Log::init(false, GWF_Log::_DEFAULT-GWF_Log::BUFFERED, GWF_PATH.'www/protected/logs/dog/worker');
+		GWF_Log::init(false, GWF_Log::_DEFAULT-GWF_Log::BUFFERED, GWF_PATH . 'www/protected/logs/dog/worker');
 		GWF_Log::logCron('--================--');
 		GWF_Log::logCron('-= Worker started =-');
 		GWF_Log::logCron('--================--');
@@ -295,7 +295,7 @@ final class Dog_WorkerThread
 	{
 		if ($this->forked)
 		{
-			GWF_Log::logMessage('Worker: '.$message);
+			GWF_Log::logMessage('Worker: ' . $message);
 			msg_send($this->queue_out, self::REPLY, array($this->currcallb, $message));
 		} else
 		{
@@ -341,7 +341,7 @@ final class Dog_WorkerThread
 	private function executeQueueMessage($type, $message)
 	{
 // 		printf("executeQueueMessage: %s\n", print_r($message, true));
-		return call_user_func(array(__CLASS__, 'msg_type_'.$type), $message);
+		return call_user_func(array(__CLASS__, 'msg_type_' . $type), $message);
 	}
 
 	private function msg_type_call($message)

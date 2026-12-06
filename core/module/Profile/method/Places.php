@@ -3,7 +3,7 @@ final class Profile_Places extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^places$ index.php?mo=Profile&me=Places'.PHP_EOL;
+		return 'RewriteRule ^places$ index.php?mo=Profile&me=Places' . PHP_EOL;
 	}
 
 	public function execute()
@@ -14,7 +14,7 @@ final class Profile_Places extends GWF_Method
 		}
 		if (isset($_POST['delete']))
 		{
-			return $this->onDelete().$this->templatePlaces();
+			return $this->onDelete() . $this->templatePlaces();
 		}
 		return $this->templatePlaces();
 	}
@@ -22,18 +22,18 @@ final class Profile_Places extends GWF_Method
 	private function googleAPIKey()
 	{
 		$api_key = $this->module->cfgMapsApiKey();
-		return $api_key === '' ? '' : '&key='.$api_key;
+		return $api_key === '' ? '' : '&key=' . $api_key;
 	}
 
 	private function googleMapsPath()
 	{
-		return Common::getProtocol().'://maps.googleapis.com/maps/api/js?sensor=false'.$this->googleAPIKey();
+		return Common::getProtocol() . '://maps.googleapis.com/maps/api/js?sensor=false' . $this->googleAPIKey();
 	}
 
 	private function templatePlaces()
 	{
 		GWF_Website::addJavascript($this->googleMapsPath());
-		GWF_Website::addJavascript(GWF_WEB_ROOT_NO_LANG.'js/module/Profile/profile.js?v=57');
+		GWF_Website::addJavascript(GWF_WEB_ROOT_NO_LANG . 'js/module/Profile/profile.js?v=57');
 // 		GWF_Website::addJavascript(GWF_WEB_ROOT_NO_LANG.'js/3p/fancybox/jquery.fancybox.pack.js');
 // 		GWF_Website::addCSS(GWF_WEB_ROOT_NO_LANG.'js/3p/fancybox/jquery.fancybox.css');
 // 		GWF_Website::addCSS(GWF_WEB_ROOT_NO_LANG.'css/profile_poi.css');

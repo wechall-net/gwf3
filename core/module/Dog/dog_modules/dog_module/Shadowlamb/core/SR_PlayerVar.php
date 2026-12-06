@@ -5,7 +5,7 @@ final class SR_PlayerVar extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_player_vars'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_player_vars'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -42,7 +42,7 @@ final class SR_PlayerVar extends GDO
 
 	public static function deletePlayer(SR_Player $player)
 	{
-		return self::table(__CLASS__)->deleteWhere('sr4pv_uid='.$player->getID());
+		return self::table(__CLASS__)->deleteWhere('sr4pv_uid=' . $player->getID());
 	}
 }
 ?>

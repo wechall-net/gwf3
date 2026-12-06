@@ -68,7 +68,7 @@ final class BAIM_ValidateMC extends GWF_Method
 	private function hash(BAIM_MC $row)
 	{
 		$s = self::SHARED_SECRET;
-		return strtolower(hash('SHA512', $s.$row->getToken().$s.$row->getMC().$s));
+		return strtolower(hash('SHA512', $s . $row->getToken() . $s . $row->getMC() . $s));
 	}
 }
 ?>

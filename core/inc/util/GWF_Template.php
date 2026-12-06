@@ -20,8 +20,8 @@ final class GWF_Template
 	public static function getDesign() { return GWF3::getDesign(); }
 	private static function pathError($path) { return GWF_HTML::err('ERR_FILE_NOT_FOUND', array( htmlspecialchars(str_replace('%DESIGN%', 'default', $path)) )); }
 
-	public static function templatePHPMain($file, $tVars=NULL) { return self::templatePHP(GWF_WWW_PATH.'tpl/%DESIGN%/'.$file, $tVars); }
-	public static function templateMain($file, $tVars=NULL) { return self::template(GWF_WWW_PATH.'tpl/%DESIGN%/'.$file, $tVars); }
+	public static function templatePHPMain($file, $tVars=NULL) { return self::templatePHP(GWF_WWW_PATH . 'tpl/%DESIGN%/' . $file, $tVars); }
+	public static function templateMain($file, $tVars=NULL) { return self::template(GWF_WWW_PATH . 'tpl/%DESIGN%/' . $file, $tVars); }
 	public static function templatePHPRaw($file, $tVars=NULL) { return self::templatePHP($file, $tVars); }
 
 	/**
@@ -35,12 +35,12 @@ final class GWF_Template
 			require_once GWF_SMARTY_PATH;
 
 			$smarty = new Smarty();
-			$smarty->setTemplateDir(GWF_WWW_PATH.'tpl/');
-			$dir = rtrim(GWF_SMARTY_DIRS, '/').'/';
-			$smarty->setCompileDir($dir.'tplc');
-			$smarty->setCacheDir($dir.'cache');
-			$smarty->setConfigDir($dir.'cfg');
-			$smarty->addPluginsDir(GWF_CORE_PATH.'inc/smartyplugins');
+			$smarty->setTemplateDir(GWF_WWW_PATH . 'tpl/');
+			$dir = rtrim(GWF_SMARTY_DIRS, '/') . '/';
+			$smarty->setCompileDir($dir . 'tplc');
+			$smarty->setCacheDir($dir . 'cache');
+			$smarty->setConfigDir($dir . 'cfg');
+			$smarty->addPluginsDir(GWF_CORE_PATH . 'inc/smartyplugins');
 			$smarty->assign('gwff', GWF_SmartyFile::instance());
 			$smarty->assign('gwmm', GWF_SmartyModuleMethod::instance());
 			$smarty->assign('root', GWF_WEB_ROOT);
@@ -88,7 +88,7 @@ final class GWF_Template
 
 	private static function sendErrorMail($path, $msg)
 	{
-		return GWF_Mail::sendDebugMail(': Smarty Error: '.$path, GWF_Debug::backtrace($msg, false));
+		return GWF_Mail::sendDebugMail(': Smarty Error: ' . $path, GWF_Debug::backtrace($msg, false));
 	}
 
 	/**

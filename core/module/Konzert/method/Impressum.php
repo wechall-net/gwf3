@@ -3,12 +3,12 @@ final class Konzert_Impressum extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^impressum.html$ index.php?mo=Konzert&me=Impressum'.PHP_EOL;
+		return 'RewriteRule ^impressum.html$ index.php?mo=Konzert&me=Impressum' . PHP_EOL;
 	}
 
 	public function execute()
 	{
-		$this->module->setNextHREF(GWF_WEB_ROOT.'sponsoren.html');
+		$this->module->setNextHREF(GWF_WEB_ROOT . 'sponsoren.html');
 		return $this->templateImpressum();
 	}
 

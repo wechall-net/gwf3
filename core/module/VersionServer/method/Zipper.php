@@ -5,7 +5,7 @@ final class VersionServer_Zipper extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^zipper/?$ index.php?mo=VersionServer&me=Zipper'.PHP_EOL;
+			'RewriteRule ^zipper/?$ index.php?mo=VersionServer&me=Zipper' . PHP_EOL;
 	}
 
 	private $style = array('');
@@ -105,7 +105,7 @@ final class VersionServer_Zipper extends GWF_Method
 		$_POST = array();
 		foreach ($modules as $modulename)
 		{
-			$_POST['mod_'.$modulename] = 'yes';
+			$_POST['mod_' . $modulename] = 'yes';
 		}
 		$_POST['style'] = $design;
 		return $this->onZipB();
@@ -159,7 +159,7 @@ final class VersionServer_Zipper extends GWF_Method
 				continue;
 			}
 			# zip dir recursive, do not ignore style
-			if (false === ($this->zipDir($archive, 'core/module/'.substr($group, 4), true, false))) {
+			if (false === ($this->zipDir($archive, 'core/module/' . substr($group, 4), true, false))) {
 				return $this->module->error('err_zip', array(__FILE__, __LINE__));
 			}
 		}
@@ -289,12 +289,12 @@ final class VersionServer_Zipper extends GWF_Method
 			}
 
 			# Add htaccess and index.php if they exist for empty/temp dir
-			$hta = $dir.'/'.'.htaccess';
+			$hta = $dir . '/' . '.htaccess';
 			if (Common::isFile($hta)) {
 				$archive->addFile($hta);
 			}
 
-			$index = $dir.'/'.'index.php';
+			$index = $dir . '/' . 'index.php';
 			if (Common::isFile($index)) {
 				$archive->addFile($index);
 			}
@@ -339,12 +339,12 @@ final class VersionServer_Zipper extends GWF_Method
 	private function zipDir(GWF_ZipArchive $archive, $path, $recursive=true, $ignoreTemplates=true)
 	{
 		if (!is_dir($path)) {
-			GWF_Log::logCritical('Is not Dir: '.$path);
+			GWF_Log::logCritical('Is not Dir: ' . $path);
 			return false;
 		}
 
 		if (false === ($dir = @dir($path))) {
-			GWF_Log::logCritical('Can not read Dir: '.$path);
+			GWF_Log::logCritical('Can not read Dir: ' . $path);
 			return false;
 		}
 
@@ -379,7 +379,7 @@ final class VersionServer_Zipper extends GWF_Method
 				continue;
 			} elseif ($this->isFileWanted($entry)) { # Add a file.
 				if (false === $archive->addFile($fullpath)) {
-					GWF_Log::logCritical('Can not add file: '.$fullpath);
+					GWF_Log::logCritical('Can not add file: ' . $fullpath);
 					$dir->close();
 					return false;
 				}

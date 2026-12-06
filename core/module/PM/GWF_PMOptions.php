@@ -11,7 +11,7 @@ final class GWF_PMOptions extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'pm_options'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'pm_options'; }
 	public function getOptionsName() { return 'pmo_options'; }
 	public function getColumnDefines()
 	{

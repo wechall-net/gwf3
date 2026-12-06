@@ -33,10 +33,10 @@ $lang = array(
 	'pt_links' => 'Todos los enlaces',
 	'pt_linksec' => '%s enlaces',
 	'pt_new_links' => 'Nuevos enlaces',
-	'mt_links' => GWF_SITENAME.', Enlace, Listar, Todos los enlaces',
-	'md_links' => 'Todos los enlaces en '.GWF_SITENAME.'.',
-	'mt_linksec' => GWF_SITENAME.', Enlace, Listar, Enlaces acerca de %s',
-	'md_linksec' => '%s enlaces en '.GWF_SITENAME.'.',
+	'mt_links' => GWF_SITENAME . ', Enlace, Listar, Todos los enlaces',
+	'md_links' => 'Todos los enlaces en ' . GWF_SITENAME . '.',
+	'mt_linksec' => GWF_SITENAME . ', Enlace, Listar, Enlaces acerca de %s',
+	'md_linksec' => '%s enlaces en ' . GWF_SITENAME . '.',
 
 	# Errors
 	'err_gid' => 'El grupo de usuario es inválido.',
@@ -115,28 +115,28 @@ $lang = array(
 	'btn_search_adv' => 'Búsqueda avanzada',
 
 	# Staff EMail
-	'mail_subj' => GWF_SITENAME.': Nuevo enlace',
+	'mail_subj' => GWF_SITENAME . ': Nuevo enlace',
 	'mail_body' =>
-		'Querido Staff,'.PHP_EOL.
-		PHP_EOL.
-		'Un nuevo enlace que necesita moderación ha sido publicado por un invitado:'.PHP_EOL.
-		PHP_EOL.
-		'Descripción: %s'.PHP_EOL.
-		'Descripción detallada.: %s'.PHP_EOL.
-		'HREF / URL : %s'.PHP_EOL.
-		PHP_EOL.
-		'Usted puede: '.PHP_EOL.
-		'1) Aprobar este enlace visitando %s'.PHP_EOL.
-		'Or:'.PHP_EOL.
-		'2) Eliminar este enlace visitando %s'.PHP_EOL.
-		PHP_EOL.
-		'Saludos,'.PHP_EOL.
-		'El Script '.GWF_SITENAME.PHP_EOL,
+		'Querido Staff,' . PHP_EOL .
+		PHP_EOL .
+		'Un nuevo enlace que necesita moderación ha sido publicado por un invitado:' . PHP_EOL .
+		PHP_EOL .
+		'Descripción: %s' . PHP_EOL .
+		'Descripción detallada.: %s' . PHP_EOL .
+		'HREF / URL : %s' . PHP_EOL .
+		PHP_EOL .
+		'Usted puede: ' . PHP_EOL .
+		'1) Aprobar este enlace visitando %s' . PHP_EOL .
+		'Or:' . PHP_EOL .
+		'2) Eliminar este enlace visitando %s' . PHP_EOL .
+		PHP_EOL .
+		'Saludos,' . PHP_EOL .
+		'El Script ' . GWF_SITENAME . PHP_EOL,
 
 	# v2.01 (SEO)
 	'pt_search' => 'Buscar enlaces',
-	'md_search' => 'Buscar enlaces en el sitio '.GWF_SITENAME,
-	'mt_search' => 'Búsqueda,'.GWF_SITENAME.',Enlaces',
+	'md_search' => 'Buscar enlaces en el sitio ' . GWF_SITENAME,
+	'mt_search' => 'Búsqueda,' . GWF_SITENAME . ',Enlaces',
 
 	# v2.02 (permitted)
 	'permtext_in_mod' => 'Este enlace se encuentra en moderación',

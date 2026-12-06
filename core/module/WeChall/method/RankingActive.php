@@ -9,9 +9,9 @@ final class WeChall_RankingActive extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^ranking_active$ index.php?mo=WeChall&me=RankingActive'.PHP_EOL.
-			'RewriteRule ^ranking_active/player/([^/]+)$ index.php?mo=WeChall&me=RankingActive&username=$1'.PHP_EOL.
-			'RewriteRule ^ranking_active/page-(\d+)/?$ index.php?mo=WeChall&me=RankingActive&page=$1'.PHP_EOL;
+			'RewriteRule ^ranking_active$ index.php?mo=WeChall&me=RankingActive' . PHP_EOL .
+			'RewriteRule ^ranking_active/player/([^/]+)$ index.php?mo=WeChall&me=RankingActive&username=$1' . PHP_EOL .
+			'RewriteRule ^ranking_active/page-(\d+)/?$ index.php?mo=WeChall&me=RankingActive&page=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -33,7 +33,7 @@ final class WeChall_RankingActive extends GWF_Method
 
 	private function templateRanking($user)
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_RegAt.php';
 		$users = GDO::table('GWF_User');
 		$ipp = $this->module->cfgItemsPerPage();
 		$nItems = $users->countRows("user_level>0");
@@ -50,7 +50,7 @@ final class WeChall_RankingActive extends GWF_Method
 //		var_dump($rank);
 
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		$href = GWF_WEB_ROOT.'ranking_active/page-%PAGE%';
+		$href = GWF_WEB_ROOT . 'ranking_active/page-%PAGE%';
 
 		GWF_Website::setPageTitle($this->module->lang('pt_ranking', array($page)));
 		GWF_Website::setMetaTags($this->module->lang('mt_ranking'));
@@ -130,17 +130,17 @@ final class WeChall_RankingActive extends GWF_Method
 		$regat = GDO::table('WC_RegAt')->getTableName();
 		$users = GDO::table('GWF_User')->getTableName();
 		$sites = GDO::table('WC_Site')->getTableName();
-		$query = "SELECT regat_uid as user_id, user_name, SUM(regat_score) AS user_level,".
-		" GROUP_CONCAT(regat_sid) AS site_ids,".
-		" GROUP_CONCAT(regat_solved) AS site_solveds, ".
-		" COUNT(regat_score) AS nlinks, user_countryid".
-		" FROM $regat AS B".
-		" JOIN $sites AS S ON B.regat_sid = S.site_id".
-		" JOIN $users AS U ON B.regat_uid = U.user_id".
-		" WHERE site_status = 'up' AND U.user_level > 0".
-		" GROUP by user_id".
+		$query = "SELECT regat_uid as user_id, user_name, SUM(regat_score) AS user_level," .
+		" GROUP_CONCAT(regat_sid) AS site_ids," .
+		" GROUP_CONCAT(regat_solved) AS site_solveds, " .
+		" COUNT(regat_score) AS nlinks, user_countryid" .
+		" FROM $regat AS B" .
+		" JOIN $sites AS S ON B.regat_sid = S.site_id" .
+		" JOIN $users AS U ON B.regat_uid = U.user_id" .
+		" WHERE site_status = 'up' AND U.user_level > 0" .
+		" GROUP by user_id" .
 // 		" HAVING user_level > 0".
-		" ORDER BY user_level DESC, user_id ASC".
+		" ORDER BY user_level DESC, user_id ASC" .
 		" LIMIT $from, $count";
 		$back = array();
 		if (false === ($result = $db->queryRead($query))) {
@@ -155,7 +155,7 @@ final class WeChall_RankingActive extends GWF_Method
 			$sols = explode(',', $current->getVar('site_solveds'));
 			foreach ($sids as $i => $sid)
 			{
-				$current->setVar('ss_'.$sid, $sols[$i]);
+				$current->setVar('ss_' . $sid, $sols[$i]);
 			}
 			$back[] = $current;
 		}

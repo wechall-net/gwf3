@@ -11,7 +11,7 @@ final class Forum_EditBoard extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^forum/edit/board/([0-9]+)/[^/]+$ index.php?mo=Forum&me=EditBoard&bid=$1'.PHP_EOL;
+		return 'RewriteRule ^forum/edit/board/([0-9]+)/[^/]+$ index.php?mo=Forum&me=EditBoard&bid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -24,7 +24,7 @@ final class Forum_EditBoard extends GWF_Method
 			return $this->onDeleteBoard();
 		}
 		if (false !== (Common::getPost('edit_board'))) {
-			return $this->onEditBoard().$this->templateEditBoard();
+			return $this->onEditBoard() . $this->templateEditBoard();
 		}
 
 		return $this->templateEditBoard();

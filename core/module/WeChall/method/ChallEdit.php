@@ -9,7 +9,7 @@ final class WeChall_ChallEdit extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^chall/edit/(\d+)/? index.php?mo=WeChall&me=ChallEdit&cid=$1'.PHP_EOL;
+		return 'RewriteRule ^chall/edit/(\d+)/? index.php?mo=WeChall&me=ChallEdit&cid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -19,10 +19,10 @@ final class WeChall_ChallEdit extends GWF_Method
 		}
 
 		if (false !== (Common::getPost('edit'))) {
-			return $this->onEdit($chall).$this->templateEdit($chall);
+			return $this->onEdit($chall) . $this->templateEdit($chall);
 		}
 		if (false !== Common::getPost('reset')) {
-			return $this->onReset($chall).$this->templateEdit($chall);
+			return $this->onReset($chall) . $this->templateEdit($chall);
 		}
 		if (false !== (Common::getPost('delete'))) {
 			return $this->onDelete($chall);
@@ -142,7 +142,7 @@ final class WeChall_ChallEdit extends GWF_Method
 		Module_WeChall::instance()->cacheChallTags();
 
 		# Done
-		return $msgs.$this->module->message('msg_chall_edited');
+		return $msgs . $this->module->message('msg_chall_edited');
 	}
 
 	private function onDelete(WC_Challenge $chall)
@@ -189,7 +189,7 @@ final class WeChall_ChallEdit extends GWF_Method
 				continue;
 			}
 			if (1 !== preg_match('/^[a-zA-Z_0-9]+$/D', $tag)) {
-				$back .= ', '.GWF_HTML::display($tag);
+				$back .= ', ' . GWF_HTML::display($tag);
 			}
 		}
 		return $back === '' ? false : $m->lang('err_chall_tags', array(substr($back, 2)));
@@ -205,7 +205,7 @@ final class WeChall_ChallEdit extends GWF_Method
 				continue;
 			}
 			if (false === GWF_User::getByName($c)) {
-				$back .= ', '.GWF_HTML::display($c);
+				$back .= ', ' . GWF_HTML::display($c);
 			}
 		}
 		return $back === '' ? false : $m->lang('err_chall_creator', array(substr($back, 2)));
@@ -213,7 +213,7 @@ final class WeChall_ChallEdit extends GWF_Method
 
 	private function onReset(WC_Challenge $chall)
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_ChallSolved.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_ChallSolved.php';
 
 		# Remove solved
 		$cid = $chall->getID();

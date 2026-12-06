@@ -8,7 +8,7 @@ final class GWF_Currency extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'currency'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'currency'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -30,7 +30,7 @@ final class GWF_Currency extends GDO
 	 */
 	public static function getByISO($iso)
 	{
-		return self::table(__CLASS__)->selectFirstObject('*', 'curr_iso=\''.self::escape($iso).'\'');
+		return self::table(__CLASS__)->selectFirstObject('*', 'curr_iso=\'' . self::escape($iso) . '\'');
 	}
 
 	public function getSymbol()
@@ -40,7 +40,7 @@ final class GWF_Currency extends GDO
 
 	public function displayValue($value, $with_symbol=true)
 	{
-		return sprintf('%s%.0'.$this->getVar('curr_digits').'f', $with_symbol ? $this->getSymbol().'' : '', $value);
+		return sprintf('%s%.0' . $this->getVar('curr_digits') . 'f', $with_symbol ? $this->getSymbol() . '' : '', $value);
 	}
 }
 

@@ -27,18 +27,18 @@ $lang = array(
 	'th_password2' => 'Повторите пароль',
 
 	# The email (beware %s is twice. It`s an email. thats correct!)
-	'mail_subj' => GWF_SITENAME.': Смена пароля',
+	'mail_subj' => GWF_SITENAME . ': Смена пароля',
 	'mail_body' =>
-		'Уважаемый(ая) %1$s,<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'Вы запросили изменение пароля на сайте '.GWF_SITENAME.'.<br/>'.PHP_EOL.
-		'Чтобы это сделать, перейдите по ссылке ниже.<br/>'.PHP_EOL.
-		'Если вы не запрашивали изменение, проигнорируйте это письмо или свяжитесь с нами по адресу <a href="mailto:%2$s">%2$s</a>.<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'%3$s<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'С уважением,<br/>'.PHP_EOL.
-		'Команда '.GWF_SITENAME.PHP_EOL,
+		'Уважаемый(ая) %1$s,<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'Вы запросили изменение пароля на сайте ' . GWF_SITENAME . '.<br/>' . PHP_EOL .
+		'Чтобы это сделать, перейдите по ссылке ниже.<br/>' . PHP_EOL .
+		'Если вы не запрашивали изменение, проигнорируйте это письмо или свяжитесь с нами по адресу <a href="mailto:%2$s">%2$s</a>.<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'%3$s<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'С уважением,<br/>' . PHP_EOL .
+		'Команда ' . GWF_SITENAME . PHP_EOL,
 
 	# v2.01 (fixes)
 	'err_weak_pass' => 'Ваш пароль слишком слабый. Минимум — %s символов.',

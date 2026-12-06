@@ -6,7 +6,7 @@ if ($tVars['may_upload']) {
 
 $wanda = GWF_ModuleLoader::loadModuleFS('Wanda');
 $wanda->onLoadLanguage();
-$hrefBook1 = GWF_WEB_ROOT.'index.php?mo=Wanda&amp;me=GetBookHTML&amp;book=1';
+$hrefBook1 = GWF_WEB_ROOT . 'index.php?mo=Wanda&amp;me=GetBookHTML&amp;book=1';
 
 echo GWF_Box::box($wanda->lang('download_info', array($hrefBook1)));
 

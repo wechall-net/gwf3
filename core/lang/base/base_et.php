@@ -159,8 +159,8 @@ $lang = array(
 	'alt_flag' => '%s lipp',
 
 	# v2.01 (autoriõigus)
-	'copy' => '&copy; %s '.GWF_SITENAME.'. Kõik õigused reserveeritud.',
-	'copygwf' => GWF_SITENAME.' kasutab <a href="http://gwf.gizmore.org">GWF</a>, the BSD-Like veebilehekülje raamistikku.',
+	'copy' => '&copy; %s ' . GWF_SITENAME . '. Kõik õigused reserveeritud.',
+	'copygwf' => GWF_SITENAME . ' kasutab <a href="http://gwf.gizmore.org">GWF</a>, the BSD-Like veebilehekülje raamistikku.',
 
 	# v2.02 (recaptcha+required_fields)
 	'form_required' => '%s vahendid vajalikud.',

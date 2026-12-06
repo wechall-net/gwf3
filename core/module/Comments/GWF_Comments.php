@@ -12,7 +12,7 @@ final class GWF_Comments extends GDO
 	const DEFAULT_OPTIONS = 5;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'comments'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'comments'; }
 	public function getOptionsName() { return 'cmts_options'; }
 	public function getColumnDefines()
 	{
@@ -37,7 +37,7 @@ final class GWF_Comments extends GDO
 	public function hrefMore($page=1)
 	{
 		$cid = $this->getID();
-		return GWF_WEB_ROOT."comments-{$cid}_page-{$page}.html";
+		return GWF_WEB_ROOT . "comments-{$cid}_page-{$page}.html";
 	}
 
 	##############

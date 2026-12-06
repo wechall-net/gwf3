@@ -50,35 +50,35 @@ The reason that Playray got chosen was a pure accident. I did not know the site 
 ####
 	'key.dat' => '%s-%s',
 	'readme.txt' =>
-		"Hello %s\r\n\r\n".
-		"Thank you very much for your purchase of B.AiM\r\n\r\n".
-		"Introduction:\r\n".
-		"Start B.AiM.exe. Move the window above the table, so the dotted line matches the edges of the pool table (Experiment a bit for your best experience). Alternatively you can click View->Auto_Adjust to snap the windows autmatically. As soon as you placed the white ball, move your mouse away from the table to locate the position of the balls on table. Afterwards you can start to aim and hit balls. It is recommended to disable shadows for a better rate of scanning the balls!\r\n\r\n".
-		"Known bugs:\r\n".
-		"On some systems it might happened that the game slows down and balls move slowly. This is a known problem of some Java versions and not a bug caused by B.AiM! It should help to install the latest Java Runtime Environment.\r\n\r\n".
-		"The program is free from any malware! In case your antivirus solution triggers an alert, it is wrong!".
-		"In case you got B.AiM from a different source, you should be careful though.\r\n\r\n".
-		"Have fun with B.AiM\r\n".
-		"- the Author -\r\n\r\n\r\n".
-		"If you got any trouble, please send us mail to support@baim.gizmore.org, we will try to help you quickly.\r\n".
-		"If you switch your computer, you can unlock your copy on the website under Account->Unlock.\r\n\r\n".
-		"Kind Regards\r\n".
+		"Hello %s\r\n\r\n" .
+		"Thank you very much for your purchase of B.AiM\r\n\r\n" .
+		"Introduction:\r\n" .
+		"Start B.AiM.exe. Move the window above the table, so the dotted line matches the edges of the pool table (Experiment a bit for your best experience). Alternatively you can click View->Auto_Adjust to snap the windows autmatically. As soon as you placed the white ball, move your mouse away from the table to locate the position of the balls on table. Afterwards you can start to aim and hit balls. It is recommended to disable shadows for a better rate of scanning the balls!\r\n\r\n" .
+		"Known bugs:\r\n" .
+		"On some systems it might happened that the game slows down and balls move slowly. This is a known problem of some Java versions and not a bug caused by B.AiM! It should help to install the latest Java Runtime Environment.\r\n\r\n" .
+		"The program is free from any malware! In case your antivirus solution triggers an alert, it is wrong!" .
+		"In case you got B.AiM from a different source, you should be careful though.\r\n\r\n" .
+		"Have fun with B.AiM\r\n" .
+		"- the Author -\r\n\r\n\r\n" .
+		"If you got any trouble, please send us mail to support@baim.gizmore.org, we will try to help you quickly.\r\n" .
+		"If you switch your computer, you can unlock your copy on the website under Account->Unlock.\r\n\r\n" .
+		"Kind Regards\r\n" .
 		"The B.AiM Staff",
 ####
 	'dl_info_t' => 'B.AiM Download Info',
 	'dl_info_b' =>
-		'Here are a few release notes for B.AiM<br/>'.
-		'<br/>'.
-		'The official support will end on <b>%s</b>.<br/>'.
-		'Every version of B.AiM is unique. You may not redistribute or share your copy.<br/>'.
-		'Each copy is designed to run on a single computer only. When you change your computer, you can unlock your copy again, but may only do so every %s.<br/>'.
-		'<br/>'.
-		'Currently, you can only purchase via <a href="https://www.paypal.com/en">PayPal</a> ExpressCheckout and <a href="http://www.paysafecard.com">PaySafeCard</a>.<br/>'.
-		'To purchase via PayPal, click the paypal button three times here. 1) Choose PayPal, 2) GoTo Paypal, 3) Come back, confirm and do the transaction.<br/>'.
-		'To purchase via PaySafe, you have to give us your PIN/ID via PM and we will unlock you by hand.<br/>'.
-		'<br/>'.
-		'It is possible that the server that is responsible for the copy protection has downtimes.<br/>'.
-		'We will try out best to resolve any downtime as soon as possible.<br/>'.
+		'Here are a few release notes for B.AiM<br/>' .
+		'<br/>' .
+		'The official support will end on <b>%s</b>.<br/>' .
+		'Every version of B.AiM is unique. You may not redistribute or share your copy.<br/>' .
+		'Each copy is designed to run on a single computer only. When you change your computer, you can unlock your copy again, but may only do so every %s.<br/>' .
+		'<br/>' .
+		'Currently, you can only purchase via <a href="https://www.paypal.com/en">PayPal</a> ExpressCheckout and <a href="http://www.paysafecard.com">PaySafeCard</a>.<br/>' .
+		'To purchase via PayPal, click the paypal button three times here. 1) Choose PayPal, 2) GoTo Paypal, 3) Come back, confirm and do the transaction.<br/>' .
+		'To purchase via PaySafe, you have to give us your PIN/ID via PM and we will unlock you by hand.<br/>' .
+		'<br/>' .
+		'It is possible that the server that is responsible for the copy protection has downtimes.<br/>' .
+		'We will try out best to resolve any downtime as soon as possible.<br/>' .
 		'What we can <b>not</b> guarantee is that B.AiM will work forever, but we will try our best to fix any issue.',
 
 	'err_no_mc' => 'This user does not have an MC set.',

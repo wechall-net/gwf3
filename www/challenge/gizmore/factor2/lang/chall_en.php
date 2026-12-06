@@ -8,5 +8,5 @@ One of our coworkers could completely <a href="%s">circumvent the two-factor aut
 Can you do this as well?<br/><br/>
 To prove your success you have to order a special article.<br/><br/>
 Good luck!<br/>
-gizmore'.PHP_EOL,
+gizmore' . PHP_EOL,
 );

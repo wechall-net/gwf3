@@ -63,7 +63,7 @@ final class Seattle_Blacksmith extends SR_Blacksmith
 			return false;
 		}
 
-		$itemname = 'Rune_of_'.$f.':'.Shadowfunc::diceFloat($min, $max, 1);
+		$itemname = 'Rune_of_' . $f . ':' . Shadowfunc::diceFloat($min, $max, 1);
 		if (false === ($item = SR_Item::createByName($itemname)))
 		{
 			$bot->reply($this->lang($player, 'broken'));

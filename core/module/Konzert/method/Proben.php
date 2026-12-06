@@ -3,12 +3,12 @@ final class Konzert_Proben extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^hoehrproben.html$ index.php?mo=Konzert&me=Proben'.PHP_EOL;
+		return 'RewriteRule ^hoehrproben.html$ index.php?mo=Konzert&me=Proben' . PHP_EOL;
 	}
 
 	public function execute()
 	{
-		$this->module->setNextHREF(GWF_WEB_ROOT.'exklusiv.html');
+		$this->module->setNextHREF(GWF_WEB_ROOT . 'exklusiv.html');
 		return $this->templateProben();
 	}
 

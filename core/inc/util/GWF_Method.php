@@ -105,7 +105,7 @@ abstract class GWF_Method
 	public function getMethodHREF($app='')
 	{
 		list($mo, $me) = $this->getMoMe();
-		return GWF_WEB_ROOT.'index.php?mo='.$mo.'&me='.$me.$app;
+		return GWF_WEB_ROOT . 'index.php?mo=' . $mo . '&me=' . $me . $app;
 	}
 
 	public function getName()
@@ -125,7 +125,7 @@ abstract class GWF_Method
 	public final function getHTAccessMethod()
 	{
 		list($mo, $me) = $this->getMoMe();
-		return sprintf('RewriteRule ^%s/%s/?$ index.php?mo=%s&me=%s', strtolower($mo), strtolower($me), $mo, $me).PHP_EOL;
+		return sprintf('RewriteRule ^%s/%s/?$ index.php?mo=%s&me=%s', strtolower($mo), strtolower($me), $mo, $me) . PHP_EOL;
 	}
 
 	public function showEmbededHTML()

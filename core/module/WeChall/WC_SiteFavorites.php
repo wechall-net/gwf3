@@ -10,7 +10,7 @@ final class WC_SiteFavorites extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_site_favs'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_site_favs'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -44,7 +44,7 @@ final class WC_SiteFavorites extends GDO
 	public static function getFavoriteSites($userid)
 	{
 		$userid = (int)$userid;
-		$favs = GWF_TABLE_PREFIX.'wc_site_favs';
+		$favs = GWF_TABLE_PREFIX . 'wc_site_favs';
 //		return self::table('WC_Site')->select("(IF((SELECT 1 FROM $favs WHERE sitefav_sid=site_id AND sitefav_uid=$userid), 1, 0))", 'site_name ASC');
 		return self::table('WC_Site')->selectObjects('*', "(IF((SELECT 1 FROM {$favs} WHERE sitefav_sid=site_id AND sitefav_uid={$userid}), 1, 0))", 'site_name ASC');
 	}
@@ -52,7 +52,7 @@ final class WC_SiteFavorites extends GDO
 	public static function getNonFavoriteSites($userid)
 	{
 		$userid = (int)$userid;
-		$favs = GWF_TABLE_PREFIX.'wc_site_favs';
+		$favs = GWF_TABLE_PREFIX . 'wc_site_favs';
 //		return self::table('WC_Site')->select("(IF((SELECT 1 FROM $favs WHERE sitefav_sid=site_id AND sitefav_uid=$userid), 0, 1))", 'site_name ASC');
 		return self::table('WC_Site')->selectObjects('*', "(IF((SELECT 1 FROM {$favs} WHERE sitefav_sid=site_id AND sitefav_uid={$userid}), 0, 1))", 'site_name ASC');
 	}

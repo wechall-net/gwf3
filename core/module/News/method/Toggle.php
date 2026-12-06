@@ -18,7 +18,7 @@ final class News_Toggle extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-		return $this->module->message('msg_hidden_'.($newhidden?1:0));
+		return $this->module->message('msg_hidden_' . ($newhidden?1:0));
 	}
 }
 ?>

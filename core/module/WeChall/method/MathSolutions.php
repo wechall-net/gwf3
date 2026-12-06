@@ -13,8 +13,8 @@ final class WeChall_MathSolutions extends GWF_Method
 		$token = Common::getGetString('token');
 		$length = Common::clamp(Common::getGetInt('length'), 1);
 
-		require_once GWF_CORE_PATH.'module/WeChall/WC_ChallSolved.php';
-		require_once GWF_CORE_PATH.'module/WeChall/WC_MathChall.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_ChallSolved.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_MathChall.php';
 		if (!WC_ChallSolved::hasSolved($user->getID(), $chall->getID())) {
 			if (!WC_MathChall::checkToken($chall, $length, $token)) {
 				return $this->module->error('err_token');
@@ -34,8 +34,8 @@ final class WeChall_MathSolutions extends GWF_Method
 		$whitelist = array('user_name', 'wmc_date', 'wmc_length', 'wmc_solution');
 		$by = GDO::getWhitelistedByS(Common::getGetString('by'), $whitelist, self::DEFAULT_BY);
 		$dir = GDO::getWhitelistedDirS(Common::getGetString('dir'), self::DEFAULT_DIR);
-		$wmc = GWF_TABLE_PREFIX.'wc_math_chall';
-		$users = GWF_TABLE_PREFIX.'user';
+		$wmc = GWF_TABLE_PREFIX . 'wc_math_chall';
+		$users = GWF_TABLE_PREFIX . 'user';
 		$where = "wmc_cid=$cid AND wmc_length>=$length";
 		$db = gdo_db();
 		$result = $db->queryFirst("SELECT COUNT(*) c FROM $wmc WHERE $where");
@@ -46,9 +46,9 @@ final class WeChall_MathSolutions extends GWF_Method
 		$limit = GDO::getLimit($ipp, $from);
 		$query = "SELECT user_name, wmc_date, wmc_length, wmc_solution FROM $wmc LEFT JOIN $users ON user_id=wmc_uid WHERE $where ORDER BY $by $dir $limit";
 		$tVars = array(
-			'sort_url' => GWF_WEB_ROOT."index.php?mo=WeChall&me=MathSolutions&cid=$cid&length=$length&token=$token&by=%BY%&dir=%DIR%",
+			'sort_url' => GWF_WEB_ROOT . "index.php?mo=WeChall&me=MathSolutions&cid=$cid&length=$length&token=$token&by=%BY%&dir=%DIR%",
 			'data' => $db->queryAll($query),
-			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.sprintf('index.php?mo=WeChall&me=MathSolutions&cid=%d&length=%d&token=%s&by=%s&dir=%s&page=%%PAGE%%', $cid, $length, $token, urlencode($by), urlencode($dir))),
+			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . sprintf('index.php?mo=WeChall&me=MathSolutions&cid=%d&length=%d&token=%s&by=%s&dir=%s&page=%%PAGE%%', $cid, $length, $token, urlencode($by), urlencode($dir))),
 			'table_title' => $tt,
 			'chall' => $chall,
 		);

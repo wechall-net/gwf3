@@ -16,7 +16,7 @@ final class Module_Konzert extends GWF_Module
 	public function onStartup()
 	{
 		$this->onLoadLanguage();
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'tpl/konz/js/konzert.js?v=5');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'tpl/konz/js/konzert.js?v=5');
 		GWF_Website::addJavascriptOnload('initKonzert();');
 		GWF_Website::setMetaTags($this->lang('meta_tags'));
 		GWF_Website::setMetaDescr($this->lang('meta_descr'));

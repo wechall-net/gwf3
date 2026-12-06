@@ -14,10 +14,10 @@ foreach ($tVars['bans'] as $ban)
 {
 	$ban instanceof GWF_Ban;
 	$user = $ban->getUser();
-	$href = GWF_WEB_ROOT.'profile/'.$user->urlencode('user_name');
+	$href = GWF_WEB_ROOT . 'profile/' . $user->urlencode('user_name');
 	echo GWF_Table::rowStart();
 	echo sprintf('<td><a href="%s">%s</a></td>', $href, $user->displayUsername());
-	echo sprintf('<td>%s</td>', $tLang->lang('type_'.$ban->getType()));
+	echo sprintf('<td>%s</td>', $tLang->lang('type_' . $ban->getType()));
 	echo sprintf('<td>%s</td>', $ban->displayDate());
 	echo sprintf('<td>%s</td>', $ban->displayEndDate());
 	echo sprintf('<td>%s</td>', $ban->display('ban_msg'));

@@ -10,7 +10,7 @@ final class SR_Install
 
 		foreach (self::$TABLES as $classname)
 		{
-			require_once $dir.'core/'.$classname.'.php';
+			require_once $dir . 'core/' . $classname . '.php';
 			if (false !== ($table = GDO::table($classname)))
 			{
 // 				Dog_Log::debug('SR_Install::onInstall('.$classname.')');
@@ -27,7 +27,7 @@ final class SR_Install
 	##############################
 	### Language file creation ###
 	##############################
-	private static function getEmptyLangFile() { return '<?php'.PHP_EOL.'$lang = array('.PHP_EOL.');'.PHP_EOL.'?>'.PHP_EOL; }
+	private static function getEmptyLangFile() { return '<?php' . PHP_EOL . '$lang = array(' . PHP_EOL . ');' . PHP_EOL . '?>' . PHP_EOL; }
 
 	public static function onCreateLangFiles()
 	{
@@ -278,8 +278,8 @@ final class SR_Install
 				continue;
 			}
 
-			$out = '<?php'.PHP_EOL;
-			$out .= '$lang = array('.PHP_EOL;
+			$out = '<?php' . PHP_EOL;
+			$out .= '$lang = array(' . PHP_EOL;
 
 			foreach ($items as $item)
 			{
@@ -291,7 +291,7 @@ final class SR_Install
 // 					printf("%s: New subsection %s\n", __METHOD__, $type);
 					$old_type = $type;
 					$out .= PHP_EOL;
-					$out .= '# '.$type.PHP_EOL;
+					$out .= '# ' . $type . PHP_EOL;
 				}
 
 				$key = $item->getName();
@@ -316,8 +316,8 @@ final class SR_Install
 				}
 				$out .= PHP_EOL;
 			}
-			$out .= ');'.PHP_EOL;
-			$out .= '?>'.PHP_EOL;
+			$out .= ');' . PHP_EOL;
+			$out .= '?>' . PHP_EOL;
 
 			GWF_File::writeFile($path, $out);
 		}
@@ -334,7 +334,7 @@ final class SR_Install
 		# Update existing.
 		foreach (Dog_Lang::getISOCodes() as $iso)
 		{
-			$path = Shadowrun4::getShadowDir()."lang/help/shadowhelp_{$iso}.php";
+			$path = Shadowrun4::getShadowDir() . "lang/help/shadowhelp_{$iso}.php";
 			if (false === ($lang = GWF_Language::getByISO($iso)))
 			{
 				$lang = GWF_Language::getEnglish();
@@ -373,7 +373,7 @@ final class SR_Install
 
 	private static function createItemTypeFile()
 	{
-		$out = '<?php'."\n\$lang = array(\n";
+		$out = '<?php' . "\n\$lang = array(\n";
 
 		$player = Shadowrun4::getDummyPlayer();
 
@@ -391,7 +391,7 @@ final class SR_Install
 			$out .= sprintf("'%d'=>'%s',\n", $uuid, $type);
 		}
 		$out .= ");\n?>\n";
-		$outfile = Shadowrun4::getShadowDir().'data/itemtype/itemtype_en.php';
+		$outfile = Shadowrun4::getShadowDir() . 'data/itemtype/itemtype_en.php';
 		@mkdir(dirname($outfile), 0700, true);
 		file_put_contents($outfile, $out);
 		return true;
@@ -404,7 +404,7 @@ final class SR_Install
 
 	private static function createItemDataFile()
 	{
-		$out = '<?php'."\n\$lang = array(\n";
+		$out = '<?php' . "\n\$lang = array(\n";
 		$player = Shadowrun4::getDummyPlayer();
 		$data = array();
 		foreach (SR_Item::getAllItems() as $item)
@@ -420,7 +420,7 @@ final class SR_Install
 			$out .= sprintf("'%d'=>'%s',\n", $uuid, $type);
 		}
 		$out .= ");\n?>\n";
-		$outfile = Shadowrun4::getShadowDir().'data/itemdata/itemdata_en.php';
+		$outfile = Shadowrun4::getShadowDir() . 'data/itemdata/itemdata_en.php';
 		@mkdir(dirname($outfile), 0700, true);
 		file_put_contents($outfile, $out);
 		return true;

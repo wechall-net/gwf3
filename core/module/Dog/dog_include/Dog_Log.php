@@ -74,7 +74,7 @@ final class Dog_Log
 
 	public static function warn($message)
 	{
-		echo $message.PHP_EOL;
+		echo $message . PHP_EOL;
 		GWF_Log::rawLog('dog/warning', $message);
 		GWF_Log::flush();
 		return false;
@@ -85,7 +85,7 @@ final class Dog_Log
 	#############
 	public static function debug($message)
 	{
-		echo $message.PHP_EOL;
+		echo $message . PHP_EOL;
 		GWF_Log::rawLog('dog/debug', $message);
 		GWF_Log::flush();
 		return true;
@@ -97,13 +97,13 @@ final class Dog_Log
 	public static function debugMessage()
 	{
 		$msg = DOG::getIRCMsg();
-		echo '============================================='.PHP_EOL;
+		echo '=============================================' . PHP_EOL;
 		self::warn("Unknown command: {$msg->getCommand()}");
-		echo $msg->getRaw().PHP_EOL;
-		echo 'CMND: '.$msg->getCommand().PHP_EOL;
-		echo 'PRFX: '.$msg->getPrefix().PHP_EOL;
-		echo 'ARGS: '.implode(',', $msg->getArgs()).PHP_EOL;
-		echo '============================================='.PHP_EOL;
+		echo $msg->getRaw() . PHP_EOL;
+		echo 'CMND: ' . $msg->getCommand() . PHP_EOL;
+		echo 'PRFX: ' . $msg->getPrefix() . PHP_EOL;
+		echo 'ARGS: ' . implode(',', $msg->getArgs()) . PHP_EOL;
+		echo '=============================================' . PHP_EOL;
 	}
 }
 ?>

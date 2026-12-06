@@ -14,12 +14,12 @@ final class Slaytags_EditSong extends GWF_Method
 
 		if (isset($_POST['edit']))
 		{
-			return $this->onEdit($song).$this->templateEdit($song);
+			return $this->onEdit($song) . $this->templateEdit($song);
 		}
 
 		if (isset($_POST['flush_tags']))
 		{
-			return $this->onFlushTagsA($song).$this->templateEdit($song);
+			return $this->onFlushTagsA($song) . $this->templateEdit($song);
 		}
 
 		return $this->templateEdit($song);

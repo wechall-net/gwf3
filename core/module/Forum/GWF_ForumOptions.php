@@ -21,7 +21,7 @@ final class GWF_ForumOptions extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'forumopt'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'forumopt'; }
 	public function getOptionsName() { return 'fopt_options'; }
 	public function getColumnDefines()
 	{
@@ -49,7 +49,7 @@ final class GWF_ForumOptions extends GDO
 	public function getPostCount() { return $this->getVar('fopt_posts'); }
 	public function getToken() { return $this->getVar('fopt_token'); }
 	public function increasePosts($by=1) { return $this->increase('fopt_posts', $by); }
-	public function displaySignature() { return '<div class="gwf_signature">'.GWF_Message::display($this->getVar('fopt_signature'), true, true).'</div>'; }
+	public function displaySignature() { return '<div class="gwf_signature">' . GWF_Message::display($this->getVar('fopt_signature'), true, true) . '</div>'; }
 	public function hasSignature() { $o = $this->getVar('fopt_signature'); return  $o !== '' && $o !== NULL; }
 	############################
 	### Get Options for User ###
@@ -142,7 +142,7 @@ final class GWF_ForumOptions extends GDO
 		foreach (self::$SUBSCR_MODES as $opt)
 		{
 			$sel = GWF_HTML::selected($opt === $val);
-			$back .= sprintf('<option value="%s"%s>%s</option>', $opt, $sel, $module->lang('subscr_'.$opt));
+			$back .= sprintf('<option value="%s"%s>%s</option>', $opt, $sel, $module->lang('subscr_' . $opt));
 		}
 		$back .= '</select>';
 		return $back;

@@ -9,7 +9,7 @@ final class News_Add extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^news/add$ index.php?mo=News&me=Add'.PHP_EOL;
+		return 'RewriteRule ^news/add$ index.php?mo=News&me=Add' . PHP_EOL;
 	}
 
 	public function execute()
@@ -29,7 +29,7 @@ final class News_Add extends GWF_Method
 	{
 		$langid = Common::getPostString('langid', GWF_Language::getEnglish()->getID());
 
-		require_once GWF_CORE_PATH.'module/Category/GWF_CategorySelect.php';
+		require_once GWF_CORE_PATH . 'module/Category/GWF_CategorySelect.php';
 
 		//key => array(TYPE, default, text, classname)
 //		GWF_Language::setShowSupported(true);
@@ -99,7 +99,7 @@ final class News_Add extends GWF_Method
 		$form = $this->getForm();
 
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->templateAdd();
+			return $errors . $this->templateAdd();
 		}
 
 		$langid = $form->getVar('langid');
@@ -132,7 +132,7 @@ final class News_Add extends GWF_Method
 		$form = $this->getForm();
 
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->templateAdd();
+			return $errors . $this->templateAdd();
 		}
 
 		$news = GWF_News::preview(
@@ -147,10 +147,10 @@ final class News_Add extends GWF_Method
 		$preview = Module_News::displayPreview($news);
 
 //		if ($form->getVar('newsletter') !== false) {
-			$preview = $this->previewNewsletter($news).$preview;
+			$preview = $this->previewNewsletter($news) . $preview;
 //		}
 
-		return $preview.$this->templateAdd();
+		return $preview . $this->templateAdd();
 	}
 
 //	private function getNewsletterMessage($message, $email)
@@ -172,8 +172,8 @@ final class News_Add extends GWF_Method
 	{
 		Module_News::savePreview($news);
 //		var_dump($news);
-		$aTEXT = sprintf('<a href="%s">%s</a>', GWF_WEB_ROOT.'newsletter/preview/text', $this->module->lang('btn_preview_text'));
-		$aHTML = sprintf('<a href="%s">%s</a>', GWF_WEB_ROOT.'newsletter/preview/html', $this->module->lang('btn_preview_html'));
+		$aTEXT = sprintf('<a href="%s">%s</a>', GWF_WEB_ROOT . 'newsletter/preview/text', $this->module->lang('btn_preview_text'));
+		$aHTML = sprintf('<a href="%s">%s</a>', GWF_WEB_ROOT . 'newsletter/preview/html', $this->module->lang('btn_preview_html'));
 		return $this->module->lang('preview_info', array( $aTEXT, $aHTML));
 	}
 }

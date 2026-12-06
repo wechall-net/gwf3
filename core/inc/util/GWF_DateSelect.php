@@ -11,7 +11,7 @@ final class GWF_DateSelect
 		switch ($size)
 		{
 			case GWF_Date::LEN_SECOND:
-				$aKey = $key.'s';
+				$aKey = $key . 's';
 				$def = Common::getPost($aKey, substr($default, 12, 2));
 				if ($less_selects === true) {
 					$selects['s'] = self::getFormInput($aKey, self::STRING, $def, 2);
@@ -19,7 +19,7 @@ final class GWF_DateSelect
 					$selects['s'] = self::getSecondInput($aKey, $def);
 				}
 			case GWF_Date::LEN_MINUTE:
-				$aKey = $key.'i';
+				$aKey = $key . 'i';
 				$def = Common::getPost($aKey, substr($default, 10, 2));
 				if ($less_selects === true) {
 					$selects['i'] = self::getFormInput($aKey, self::STRING, $def, 2);
@@ -27,7 +27,7 @@ final class GWF_DateSelect
 					$selects['i'] = self::getMinuteInput($aKey, $def);
 				}
 			case GWF_Date::LEN_HOUR;
-				$aKey = $key.'h';
+				$aKey = $key . 'h';
 				$def = Common::getPost($aKey, substr($default, 8, 2));
 				if ($less_selects === true) {
 					$selects['h'] = self::getFormInput($aKey, self::STRING, $def, 2);
@@ -35,7 +35,7 @@ final class GWF_DateSelect
 					$selects['h'] = self::getHourInput($aKey, $def);
 				}
 			case GWF_Date::LEN_DAY:
-				$aKey = $key.'d';
+				$aKey = $key . 'd';
 				$def = Common::getPost($aKey, substr($default, 6, 2));
 				if ($less_selects === true) {
 					$selects['d'] = self::getFormInput($aKey, self::STRING, $def, 2);
@@ -43,11 +43,11 @@ final class GWF_DateSelect
 					$selects['d'] = self::getDayInput($aKey, $def);
 				}
 			case GWF_Date::LEN_MONTH:
-				$aKey = $key.'m';
+				$aKey = $key . 'm';
 				$def = Common::getPost($aKey, substr($default, 4, 2));
 				$selects['m'] = self::getMonthInput($aKey, $def);
 			case GWF_Date::LEN_YEAR:
-				$aKey = $key.'y';
+				$aKey = $key . 'y';
 				$def = Common::getPost($aKey, substr($default, 0, 4));
 				if ($less_selects === true) {
 					$selects['y'] = self::getFormInput($aKey, self::STRING, $def, 4);
@@ -56,13 +56,13 @@ final class GWF_DateSelect
 				}
 		}
 
-		$format = strtolower(GWF_HTML::lang('df'.$size));
+		$format = strtolower(GWF_HTML::lang('df' . $size));
 		$format = str_replace(array('n','j','l'), array('m','d','d'), $format);
 
 		$back = '';
 		if ($with_compare)
 		{
-			$aKey = $key.'c';
+			$aKey = $key . 'c';
 			$back = self::getDateCmpInput($aKey, Common::getPost($aKey, 'younger'));
 		}
 
@@ -147,7 +147,7 @@ final class GWF_DateSelect
 		for ($i = 1; $i <= 12; $i++)
 		{
 			$sel = $selected === $i ? ' selected="selected"' : '';
-			$back .= sprintf('<option value="%02d"%s>%s</option>', $i, $sel, GWF_HTML::lang('M'.$i));
+			$back .= sprintf('<option value="%02d"%s>%s</option>', $i, $sel, GWF_HTML::lang('M' . $i));
 		}
 		$back .= '</select>';
 		return $back;

@@ -33,17 +33,17 @@ final class GWF_PB_Rewrites
 			return false;
 		}
 
-		return 1 === preg_match('#RewriteRule \^'.$url.'(?:/|\$)#', $htaccess); #TODO
+		return 1 === preg_match('#RewriteRule \^' . $url . '(?:/|\$)#', $htaccess); #TODO
 	}
 
 	public static function getHTAccess()
 	{
-		if(false === Common::isFile(GWF_WWW_PATH.'.htaccess'))
+		if(false === Common::isFile(GWF_WWW_PATH . '.htaccess'))
 		{
-			GWF_HTML::error('ERR_FILE_NOT_FOUND', array(GWF_WWW_PATH.'.htaccess')); # TODO
+			GWF_HTML::error('ERR_FILE_NOT_FOUND', array(GWF_WWW_PATH . '.htaccess')); # TODO
 			return false;
 		}
-		return file_get_contents(GWF_WWW_PATH.'.htaccess');
+		return file_get_contents(GWF_WWW_PATH . '.htaccess');
 	}
 
 	/**

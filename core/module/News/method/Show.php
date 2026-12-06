@@ -15,13 +15,13 @@ final class News_Show extends GWF_Method
 		return
 			# Show news by ID
 			# http://giz.org/news/de/5/News_Presse/2/In_THe_PRESS#newsid_2
-			'RewriteRule ^news/[a-z]{2}/([0-9]+)/[^/]+/([0-9]+)/[^/]+$ index.php?mo=News&me=Show&catid=$1&newsid=$2'.PHP_EOL.
-			'RewriteRule ^news/[a-z]{2}/([0-9]+)/[^/]+$ index.php?mo=News&me=Show&catid=0&newsid=$1'.PHP_EOL.
+			'RewriteRule ^news/[a-z]{2}/([0-9]+)/[^/]+/([0-9]+)/[^/]+$ index.php?mo=News&me=Show&catid=$1&newsid=$2' . PHP_EOL .
+			'RewriteRule ^news/[a-z]{2}/([0-9]+)/[^/]+$ index.php?mo=News&me=Show&catid=0&newsid=$1' . PHP_EOL .
 			# Show all news
-			'RewriteRule ^news$ index.php?mo=News&me=Show&catid=0&page=1'.PHP_EOL.
-			'RewriteRule ^news/[a-z]{2}$ index.php?mo=News&me=Show&catid=0&page=1'.PHP_EOL.
+			'RewriteRule ^news$ index.php?mo=News&me=Show&catid=0&page=1' . PHP_EOL .
+			'RewriteRule ^news/[a-z]{2}$ index.php?mo=News&me=Show&catid=0&page=1' . PHP_EOL .
 			# Show by cat and page
-			'RewriteRule ^news/[a-z]{2}/([0-9]+)/[^/]+/page-([0-9]+)/?$ index.php?mo=News&me=Show&catid=$1&page=$2'.PHP_EOL.
+			'RewriteRule ^news/[a-z]{2}/([0-9]+)/[^/]+/page-([0-9]+)/?$ index.php?mo=News&me=Show&catid=$1&page=$2' . PHP_EOL .
 
 			# Comments
 //			'RewriteRule ^news/comment/(\\d+) index.php?mo='.PHP_EOL.
@@ -95,7 +95,7 @@ final class News_Show extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 
-		$date = count($news) > 0 ? $news[0]['news_date'] : GWF_Settings::getSetting('gwf_site_birthday').'090000';
+		$date = count($news) > 0 ? $news[0]['news_date'] : GWF_Settings::getSetting('gwf_site_birthday') . '090000';
 		$date = GWF_Time::displayDate($date);
 		GWF_Website::setPageTitle($this->module->lang('pt_news', array( $date)));
 		GWF_Website::setMetaTags($this->module->lang('mt_news', array( $date)));
@@ -125,7 +125,7 @@ final class News_Show extends GWF_Method
 	private function getPageMenu()
 	{
 		$iso = GWF_Language::getCurrentISO();
-		$href = sprintf(GWF_WEB_ROOT.'news/%s/%d/%s/page-%%PAGE%%', $iso, $this->catid, urlencode($this->catTitle));
+		$href = sprintf(GWF_WEB_ROOT . 'news/%s/%d/%s/page-%%PAGE%%', $iso, $this->catid, urlencode($this->catTitle));
 		return GWF_PageMenu::display($this->page, $this->nPages, $href);
 	}
 }

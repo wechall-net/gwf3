@@ -18,8 +18,8 @@ function wcChallVotes(WC_Challenge $chall, $section)
 
 	$total = 0;
 	$count = 0;
-	$vsr = GWF_TABLE_PREFIX.'vote_score_row';
-	$vsid = $chall->getVar('chall_vote_'.$section);
+	$vsr = GWF_TABLE_PREFIX . 'vote_score_row';
+	$vsid = $chall->getVar('chall_vote_' . $section);
 
 	$query = "SELECT vsr_score, COUNT(vsr_uid) FROM $vsr WHERE vsr_vsid=$vsid GROUP BY(vsr_score) ORDER BY vsr_score ASC";
 //	var_dump($query);

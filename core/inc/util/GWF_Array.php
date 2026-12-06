@@ -18,10 +18,10 @@ final class GWF_Array
 	{
 		foreach ($input as $key => $value)
 		{
-			$value = str_replace($escape, $escape.$escape, $value);
-			$input[$key] = str_replace($enclosure, $escape.$enclosure, $value);
+			$value = str_replace($escape, $escape . $escape, $value);
+			$input[$key] = str_replace($enclosure, $escape . $enclosure, $value);
 		}
-		return $enclosure.implode($enclosure.$delimiter.$enclosure, $input).$enclosure;
+		return $enclosure . implode($enclosure . $delimiter . $enclosure, $input) . $enclosure;
 	}
 
 	/**
@@ -34,7 +34,7 @@ final class GWF_Array
 	{
 		foreach($pieces as $r_pieces)
 		{
-			$retVal[] = (true === is_array($r_pieces)) ? '['.self::implode($glue, $r_pieces).']' : $r_pieces;
+			$retVal[] = (true === is_array($r_pieces)) ? '[' . self::implode($glue, $r_pieces) . ']' : $r_pieces;
 		}
 		return implode($glue, $retVal);
 	}
@@ -83,7 +83,7 @@ final class GWF_Array
 		}
 		if ($and === NULL) { $and = GWF_HTML::lang('and'); }
 		$last = array_pop($array);
-		return implode(', ', $array)." {$and} {$last}";
+		return implode(', ', $array) . " {$and} {$last}";
 	}
 
 	/**

@@ -10,19 +10,19 @@ final class WeChall_SiteDescr extends GWF_Method
 			return GWF_HTML::error('WC4', $errors, true);
 		}
 
-		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteDescr.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteDescr.php';
 
 		if (false !== Common::getPost('add'))  {
-			return $this->onAdd().$this->templateDescr();
+			return $this->onAdd() . $this->templateDescr();
 		}
 		if (false !== Common::getPost('edit')) {
-			return $this->onEdit().$this->templateDescr();
+			return $this->onEdit() . $this->templateDescr();
 		}
 		if (false !== Common::getPost('delete')) {
-			return $this->onDelete().$this->templateDescr();
+			return $this->onDelete() . $this->templateDescr();
 		}
 		if (false !== Common::getPost('default')) {
-			return $this->onDefault().$this->templateDescr();
+			return $this->onDefault() . $this->templateDescr();
 		}
 
 		return $this->templateDescr();
@@ -34,7 +34,7 @@ final class WeChall_SiteDescr extends GWF_Method
 			return array($this->module->lang('err_site'));
 		}
 
-		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteAdmin.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteAdmin.php';
 		if ((!WC_SiteAdmin::isSiteAdmin(GWF_Session::getUserID(), $this->site->getID())) && (!GWF_User::isAdminS())) {
 			return array(GWF_HTML::lang('ERR_NO_PERMISSION'));
 		}
@@ -79,9 +79,9 @@ final class WeChall_SiteDescr extends GWF_Method
 	private function getFormEdit($langid, $desc)
 	{
 		$buttons = array(
-			'edit['.$langid.']' => $this->module->lang('btn_edit'),
-			'default['.$langid.']' => $this->module->lang('btn_set_default'),
-			'delete['.$langid.']' => $this->module->lang('btn_delete'),
+			'edit[' . $langid . ']' => $this->module->lang('btn_edit'),
+			'default[' . $langid . ']' => $this->module->lang('btn_set_default'),
+			'delete[' . $langid . ']' => $this->module->lang('btn_delete'),
 		);
 
 		$default = $this->site->getVar('site_descr_lid');

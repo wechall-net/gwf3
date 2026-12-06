@@ -34,10 +34,10 @@ $lang = array(
 	'pt_links' => 'All Links',
 	'pt_linksec' => '%s Links',
 	'pt_new_links' => 'New Links',
-	'mt_links' => GWF_SITENAME.', Link, List, All Links',
-	'md_links' => 'All links on '.GWF_SITENAME.'.',
-	'mt_linksec' => GWF_SITENAME.', Link, List, Links about %s',
-	'md_linksec' => '%s links on '.GWF_SITENAME.'.',
+	'mt_links' => GWF_SITENAME . ', Link, List, All Links',
+	'md_links' => 'All links on ' . GWF_SITENAME . '.',
+	'mt_linksec' => GWF_SITENAME . ', Link, List, Links about %s',
+	'md_linksec' => '%s links on ' . GWF_SITENAME . '.',
 
 	# Errors
 	'err_gid' => 'The UserGroup is invalid.',
@@ -116,28 +116,28 @@ $lang = array(
 	'btn_search_adv' => 'Advanced Search',
 
 	# Staff EMail
-	'mail_subj' => GWF_SITENAME.': New Link',
+	'mail_subj' => GWF_SITENAME . ': New Link',
 	'mail_body' =>
-		'Dear Staff,'.PHP_EOL.
-		PHP_EOL.
-		'There has been posted a new Link from a guest that needs moderation:'.PHP_EOL.
-		PHP_EOL.
-		'Description: %s'.PHP_EOL.
-		'Detailed D.: %s'.PHP_EOL.
-		'HREF / URL : %s'.PHP_EOL.
-		PHP_EOL.
-		'You can either: '.PHP_EOL.
-		'1) Approve this link by visiting %s'.PHP_EOL.
-		'Or:'.PHP_EOL.
-		'2) Delete this link by visiting %s'.PHP_EOL.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' Script'.PHP_EOL,
+		'Dear Staff,' . PHP_EOL .
+		PHP_EOL .
+		'There has been posted a new Link from a guest that needs moderation:' . PHP_EOL .
+		PHP_EOL .
+		'Description: %s' . PHP_EOL .
+		'Detailed D.: %s' . PHP_EOL .
+		'HREF / URL : %s' . PHP_EOL .
+		PHP_EOL .
+		'You can either: ' . PHP_EOL .
+		'1) Approve this link by visiting %s' . PHP_EOL .
+		'Or:' . PHP_EOL .
+		'2) Delete this link by visiting %s' . PHP_EOL .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' Script' . PHP_EOL,
 
 	# v2.01 (SEO)
 	'pt_search' => 'Search links',
-	'md_search' => 'Search links on the '.GWF_SITENAME.' website.',
-	'mt_search' => 'Search,'.GWF_SITENAME.',Links',
+	'md_search' => 'Search links on the ' . GWF_SITENAME . ' website.',
+	'mt_search' => 'Search,' . GWF_SITENAME . ',Links',
 
 	# v2.02 (permitted)
 	'permtext_in_mod' => 'This link is in moderation',

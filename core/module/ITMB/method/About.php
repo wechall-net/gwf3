@@ -9,7 +9,7 @@ final class ITMB_About extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^itmb/about/?$ index.php?mo=ITMB&me=About'.PHP_EOL;
+		return 'RewriteRule ^itmb/about/?$ index.php?mo=ITMB&me=About' . PHP_EOL;
 	}
 
 	public function execute()

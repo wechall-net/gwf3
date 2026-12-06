@@ -2,7 +2,7 @@
 final class Dog_Seen extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_seen'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_seen'; }
 
 	public function getColumnDefines()
 	{

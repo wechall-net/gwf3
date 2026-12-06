@@ -19,7 +19,7 @@ final class Links_Edit extends GWF_Method
 		}
 
 		if (false !== Common::getPost('edit')) {
-			return $this->onEdit().$this->templateEdit();
+			return $this->onEdit() . $this->templateEdit();
 		}
 
 		if (false !== Common::getPost('delete')) {
@@ -60,13 +60,13 @@ final class Links_Edit extends GWF_Method
 		if ($this->module->cfgLongDescription()) {
 			$data['link_descr2'] = array(GWF_Form::MESSAGE, $l->display('link_descr2'), $this->module->lang('th_link_descr2'));
 		}
-		$data['link_options&'.GWF_Links::UNAFILIATE] = array(GWF_Form::CHECKBOX, $l->isUnafiliated(), $this->module->lang('th_link_options&'.GWF_Links::UNAFILIATE));
-		$data['link_options&'.GWF_Links::MEMBER_LINK] = array(GWF_Form::CHECKBOX, $l->isMemberLink(), $this->module->lang('th_link_options&'.GWF_Links::MEMBER_LINK));
-		$data['link_options&'.GWF_Links::ONLY_PRIVATE] = array(GWF_Form::CHECKBOX, $l->isPrivate(), $this->module->lang('th_link_options&'.GWF_Links::ONLY_PRIVATE));
+		$data['link_options&' . GWF_Links::UNAFILIATE] = array(GWF_Form::CHECKBOX, $l->isUnafiliated(), $this->module->lang('th_link_options&' . GWF_Links::UNAFILIATE));
+		$data['link_options&' . GWF_Links::MEMBER_LINK] = array(GWF_Form::CHECKBOX, $l->isMemberLink(), $this->module->lang('th_link_options&' . GWF_Links::MEMBER_LINK));
+		$data['link_options&' . GWF_Links::ONLY_PRIVATE] = array(GWF_Form::CHECKBOX, $l->isPrivate(), $this->module->lang('th_link_options&' . GWF_Links::ONLY_PRIVATE));
 		if (GWF_User::isStaffS())
 		{
-			$data['link_options&'.GWF_Links::STICKY] = array(GWF_Form::CHECKBOX, $l->isSticky(), $this->module->lang('th_link_options&'.GWF_Links::STICKY));
-			$data['link_options&'.GWF_Links::IN_MODERATION] = array(GWF_Form::CHECKBOX, $l->isInModeration(), $this->module->lang('th_link_options&'.GWF_Links::IN_MODERATION));
+			$data['link_options&' . GWF_Links::STICKY] = array(GWF_Form::CHECKBOX, $l->isSticky(), $this->module->lang('th_link_options&' . GWF_Links::STICKY));
+			$data['link_options&' . GWF_Links::IN_MODERATION] = array(GWF_Form::CHECKBOX, $l->isInModeration(), $this->module->lang('th_link_options&' . GWF_Links::IN_MODERATION));
 		}
 		$data['edit'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_edit'), '');
 		$data['delete'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_delete'), '');
@@ -132,15 +132,15 @@ final class Links_Edit extends GWF_Method
 
 		$this->link->insertTags($this->module);
 
-		$this->link->saveOption(GWF_Links::UNAFILIATE, isset($_POST['link_options&'.GWF_Links::UNAFILIATE]));
-		$this->link->saveOption(GWF_Links::MEMBER_LINK, isset($_POST['link_options&'.GWF_Links::MEMBER_LINK]));
-		$this->link->saveOption(GWF_Links::ONLY_PRIVATE, isset($_POST['link_options&'.GWF_Links::ONLY_PRIVATE]));
+		$this->link->saveOption(GWF_Links::UNAFILIATE, isset($_POST['link_options&' . GWF_Links::UNAFILIATE]));
+		$this->link->saveOption(GWF_Links::MEMBER_LINK, isset($_POST['link_options&' . GWF_Links::MEMBER_LINK]));
+		$this->link->saveOption(GWF_Links::ONLY_PRIVATE, isset($_POST['link_options&' . GWF_Links::ONLY_PRIVATE]));
 		$this->link->saveOption(GWF_Links::DOWN|GWF_Links::DEAD, false);
 		if (GWF_User::isStaffS())
 		{
-			$this->link->saveOption(GWF_Links::STICKY, isset($_POST['link_options&'.GWF_Links::STICKY]));
+			$this->link->saveOption(GWF_Links::STICKY, isset($_POST['link_options&' . GWF_Links::STICKY]));
 
-			if (false === $this->link->toggleModeration($this->module, isset($_POST['link_options&'.GWF_Links::IN_MODERATION]))) {
+			if (false === $this->link->toggleModeration($this->module, isset($_POST['link_options&' . GWF_Links::IN_MODERATION]))) {
 				return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 			}
 		}

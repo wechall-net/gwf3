@@ -13,8 +13,8 @@ class Navigation_Edit extends GWF_Method
 
 	public function getHTAccess()
 	{
-		$back  = 'RewriteRule ^navigation/edit/([0-9]+)(?:/([A-Za-z\s]*))?$ index.php?mo=Navigation&me=Edit&nid=$1'.PHP_EOL;
-		$back .= 'RewriteRule ^navigation/edit/([0-9]+)/(new|delete|hide|show|up|down)/([0-9]+)$ index.php?mo=Navigation&me=Edit&nid=$1&action=$2&id=$3'.PHP_EOL;
+		$back  = 'RewriteRule ^navigation/edit/([0-9]+)(?:/([A-Za-z\s]*))?$ index.php?mo=Navigation&me=Edit&nid=$1' . PHP_EOL;
+		$back .= 'RewriteRule ^navigation/edit/([0-9]+)/(new|delete|hide|show|up|down)/([0-9]+)$ index.php?mo=Navigation&me=Edit&nid=$1&action=$2&id=$3' . PHP_EOL;
 
 		return $back;
 	}
@@ -126,7 +126,7 @@ class Navigation_Edit extends GWF_Method
 		$tVars = array(
 			'navigation' => $this->navigation,
 			'navigations' => $this->navigations,
-			'pages' => $pages->selectAll('page_id, page_url, page_title, page_cat, page_meta_desc, page_views, page_groups, page_options', 'page_options&'.GWF_Page::ENABLED, 'page_title', NULL, '-1', '-1', GDO::ARRAY_O),
+			'pages' => $pages->selectAll('page_id, page_url, page_title, page_cat, page_meta_desc, page_views, page_groups, page_options', 'page_options&' . GWF_Page::ENABLED, 'page_title', NULL, '-1', '-1', GDO::ARRAY_O),
 			'sort_url' => NULL,
 		);
 

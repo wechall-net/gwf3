@@ -20,7 +20,7 @@ foreach ($hex as $h)
 		$out .= ' ??';
 	} else
 	{
-		$out .= ' '.GWF_Numeric::baseConvert($h, 16, 10);
+		$out .= ' ' . GWF_Numeric::baseConvert($h, 16, 10);
 	}
 }
 Dog::reply(substr($out, 1));

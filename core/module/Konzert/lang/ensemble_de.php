@@ -3,8 +3,8 @@ $lang = array(
 	'page_title' => 'Das Ensemble',
 	'title' => 'Ensemble',
 	'text' =>
-		'Melanie Gobbo arbeitet regelmäßig mit einer Vielzahl professioneller Musiker zusammen, so dass die einzelnen Arrangements unterschiedlich ausgerichtet werden können.<br/>'.PHP_EOL.
-		'Zu ihrem beständigen Ensemble gehören Melissa Pawlik (Piano), Baptiste Pawlik (Violine) und ihr Orchester.'.PHP_EOL,
+		'Melanie Gobbo arbeitet regelmäßig mit einer Vielzahl professioneller Musiker zusammen, so dass die einzelnen Arrangements unterschiedlich ausgerichtet werden können.<br/>' . PHP_EOL .
+		'Zu ihrem beständigen Ensemble gehören Melissa Pawlik (Piano), Baptiste Pawlik (Violine) und ihr Orchester.' . PHP_EOL,
 	'text2' => 'Melanie Gobbo ist als Solistin buchbar oder in folgenden Besetzungen:',
 	'types' =>
 		array(

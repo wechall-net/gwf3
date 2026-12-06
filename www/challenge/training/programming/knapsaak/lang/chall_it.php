@@ -2,26 +2,26 @@
 $lang = array(
 	'title' => 'The Travelling Customer ',
 	'info' =>
-		'In questa sfida di programmazione devi risolvere il seguente problema:<br/>'.
-		'Ti viene presentata un menù, un NumOggetti e una Somma, insieme ad un parametro di Stock.<br/>'.
-		'Il tuo compito consiste nel selezionare <i>NumOggetti</i> oggetti spendendo la somma data.<br/>'.
-		'Non potrai scegliere più di <i>Stock</i> oggetti di ogni tipo.<br/>'.
-		'<br/>'.
-		'Esempio:<br/>'.
-		'Patatine=4<br/>'.
-		'Uova=2<br/>'.
-		'<br/>'.
-		'NumOggetti=5<br/>'.
-		'Somma=14<br/>'.
-		'Stock=3<br/>'.
-		'Livello=1<br/>'.
-		'<br/>'.
-		'Una risposta accettabili sarebbe: 2Patatine3Uova<br/>'.
-		'<br/>'.
-		'Visita <a href="%1$s">%1$s</a> per richiedere un nuovo problema.<br/>'.
-		'Invia le tue risposte a <a href="%2$s">%2$s?answer=[risposta]</a> con il formato NNomeoggettoNNomeoggetto.<br/>'.
-		'Devi risolvere %3$s problemi ed il tempo limite per ogni problema è %4$s secondi.<br/>'.
-		'<br/>'.
+		'In questa sfida di programmazione devi risolvere il seguente problema:<br/>' .
+		'Ti viene presentata un menù, un NumOggetti e una Somma, insieme ad un parametro di Stock.<br/>' .
+		'Il tuo compito consiste nel selezionare <i>NumOggetti</i> oggetti spendendo la somma data.<br/>' .
+		'Non potrai scegliere più di <i>Stock</i> oggetti di ogni tipo.<br/>' .
+		'<br/>' .
+		'Esempio:<br/>' .
+		'Patatine=4<br/>' .
+		'Uova=2<br/>' .
+		'<br/>' .
+		'NumOggetti=5<br/>' .
+		'Somma=14<br/>' .
+		'Stock=3<br/>' .
+		'Livello=1<br/>' .
+		'<br/>' .
+		'Una risposta accettabili sarebbe: 2Patatine3Uova<br/>' .
+		'<br/>' .
+		'Visita <a href="%1$s">%1$s</a> per richiedere un nuovo problema.<br/>' .
+		'Invia le tue risposte a <a href="%2$s">%2$s?answer=[risposta]</a> con il formato NNomeoggettoNNomeoggetto.<br/>' .
+		'Devi risolvere %3$s problemi ed il tempo limite per ogni problema è %4$s secondi.<br/>' .
+		'<br/>' .
 		'Buona fortuna!',
 
 	'err_item' => 'Oggetto sconosciuto: %s',

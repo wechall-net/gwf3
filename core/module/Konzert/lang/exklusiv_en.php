@@ -5,8 +5,8 @@ $lang = array(
 	'subtitle' => ' ',
 
 	'text' =>
-		'„The exclusive venue for special events!“<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'More information will follow shortly.'.PHP_EOL,
+		'„The exclusive venue for special events!“<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'More information will follow shortly.' . PHP_EOL,
 );
 ?>

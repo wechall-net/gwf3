@@ -19,7 +19,7 @@ final class GWF_Order extends GDO implements GWF_Sortable, GWF_Searchable
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'order'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'order'; }
 	public function getColumnDefines()
 	{
 		return array
@@ -212,7 +212,7 @@ final class GWF_Order extends GDO implements GWF_Sortable, GWF_Searchable
 
 			case 'order_status':
 				$status = $this->getVar('order_status');
-				$text = $module->lang('status_'.$status);
+				$text = $module->lang('status_' . $status);
 				switch($status)
 				{
 					case self::CREATED:
@@ -228,7 +228,7 @@ final class GWF_Order extends GDO implements GWF_Sortable, GWF_Searchable
 
 			case 'order_descr_admin':
 				$text = $this->display($col_name);
-				$href = GWF_WEB_ROOT.'index.php?mo=Payment&me=StaffOrder&oid='.$this->getID();
+				$href = GWF_WEB_ROOT . 'index.php?mo=Payment&me=StaffOrder&oid=' . $this->getID();
 				return GWF_HTML::anchor($href, $text);
 
 			default:

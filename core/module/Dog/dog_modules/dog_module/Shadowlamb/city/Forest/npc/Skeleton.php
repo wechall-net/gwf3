@@ -1,5 +1,5 @@
 <?php
-require_once Shadowrun4::getShadowDir().'city/Forest/location/Clearing.php';
+require_once Shadowrun4::getShadowDir() . 'city/Forest/location/Clearing.php';
 
 final class Forest_Skeleton extends SR_NPC
 {

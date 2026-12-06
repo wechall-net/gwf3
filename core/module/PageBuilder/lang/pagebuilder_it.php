@@ -86,11 +86,11 @@ $lang = array(
 	'btn_show_locked' => 'Mostra non moderati',
 
 	#v1.05 Searching, Locked pages and Overview
-	'overview_title' => 'Panoramica della pagina su '.GWF_SITENAME,
-	'mt_overview' => 'Pagine,Saggi,Tutorial,'.GWF_SITENAME,
-	'md_overview' => 'Una panoramica delle pagine, dei saggi e dei tutorial su '.GWF_SITENAME,
+	'overview_title' => 'Panoramica della pagina su ' . GWF_SITENAME,
+	'mt_overview' => 'Pagine,Saggi,Tutorial,' . GWF_SITENAME,
+	'md_overview' => 'Una panoramica delle pagine, dei saggi e dei tutorial su ' . GWF_SITENAME,
 	'overview_info' =>
-	'BLA SEARCH.'.PHP_EOL.
+	'BLA SEARCH.' . PHP_EOL .
 	'BLA ADD',
 	'translate_to' => 'Traduci in %s',
 	'ft_search' => 'Ricerca Rapida',
@@ -113,31 +113,31 @@ $lang = array(
 	'msg_enabled' => 'La pagine è ora <a href="%s">visibile qui</a>.',
 	'msg_edit_locked' => 'La tua pagina è stata modificata ma sarà controllata prima di essere pubblicata.',
 	'err_token' => 'Il token è invalido perchè la pagina è già stata inserita nella coda di moderazione.',
-	'subj_mod' => GWF_SITENAME.': Moderazione Pagina',
+	'subj_mod' => GWF_SITENAME . ': Moderazione Pagina',
 	'body_mod' =>
-	'Ciao %s'.PHP_EOL.
-	PHP_EOL.
-	'L\'utente %s ha appena creato o modificato una pagina o una traduzione su '.GWF_SITENAME.'.'.PHP_EOL.
-	PHP_EOL.
-	'URL: %s'.PHP_EOL.
-	'Titolo: %s'.PHP_EOL.
-	'Meta-Tag: %s'.PHP_EOL.
-	'Descrizione: %s'.PHP_EOL.
-	'Inline-CSS:'.PHP_EOL.
-	'%s'.PHP_EOL.
-	PHP_EOL.
-	'Contenuto:'.PHP_EOL.
-	'%s'.PHP_EOL.
-	PHP_EOL.
-	PHP_EOL.
-	'Puoi usare questi URL per la moderazione veloce:'.PHP_EOL.
-	'AUTORIZZA: %s'.PHP_EOL.
-	PHP_EOL.
-	'o'.PHP_EOL.
-	PHP_EOL.
-	'CANCELLA: %s'.PHP_EOL.
-	PHP_EOL.
-	'Cordiali saluti,'.PHP_EOL.
-	'Gli script di '.GWF_SITENAME.PHP_EOL,
+	'Ciao %s' . PHP_EOL .
+	PHP_EOL .
+	'L\'utente %s ha appena creato o modificato una pagina o una traduzione su ' . GWF_SITENAME . '.' . PHP_EOL .
+	PHP_EOL .
+	'URL: %s' . PHP_EOL .
+	'Titolo: %s' . PHP_EOL .
+	'Meta-Tag: %s' . PHP_EOL .
+	'Descrizione: %s' . PHP_EOL .
+	'Inline-CSS:' . PHP_EOL .
+	'%s' . PHP_EOL .
+	PHP_EOL .
+	'Contenuto:' . PHP_EOL .
+	'%s' . PHP_EOL .
+	PHP_EOL .
+	PHP_EOL .
+	'Puoi usare questi URL per la moderazione veloce:' . PHP_EOL .
+	'AUTORIZZA: %s' . PHP_EOL .
+	PHP_EOL .
+	'o' . PHP_EOL .
+	PHP_EOL .
+	'CANCELLA: %s' . PHP_EOL .
+	PHP_EOL .
+	'Cordiali saluti,' . PHP_EOL .
+	'Gli script di ' . GWF_SITENAME . PHP_EOL,
 );
 ?>

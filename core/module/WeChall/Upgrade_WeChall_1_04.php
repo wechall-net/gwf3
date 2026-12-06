@@ -2,7 +2,7 @@
 function Upgrade_WeChall_1_04(Module_WeChall $module)
 {
 	$db = gdo_db();
-	$sites = GWF_TABLE_PREFIX.'wc_site';
+	$sites = GWF_TABLE_PREFIX . 'wc_site';
 	$query = "ALTER TABLE $sites ADD COLUMN site_descr_lid INT(11) UNSIGNED NOT NULL DEFAULT 1";
 	if (false === ($db->queryWrite($query))) {
 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));

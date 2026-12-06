@@ -7,7 +7,7 @@ final class GWF_UserActivation extends GDO
 {
 	const TOKEN_LENGTH = 12;
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'useractivation'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'useractivation'; }
 	public function getColumnDefines()
 	{
 		return array(

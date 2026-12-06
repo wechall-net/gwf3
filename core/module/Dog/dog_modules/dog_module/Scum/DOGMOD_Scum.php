@@ -59,13 +59,13 @@ final class DOGMOD_Scum extends Dog_Module
 	##############
 	private function errorSlot() { return 'There is no game found in this channel.'; }
 	private function errorPrivate() { return 'This command does not work in private.'; }
-	private function errorInited() { return 'The game is already inited. You can join the game with '.Dog::getTrigger().'scum join.'; }
-	private function errorRunning() { return 'The game is already running. Try '.Dog::getTrigger().'scum abort to abort the current game.'; }
-	private function errorAlreadyInGame() { return 'You are already in the game. Try '.Dog::getTrigger().'scum start to start the game.'; }
+	private function errorInited() { return 'The game is already inited. You can join the game with ' . Dog::getTrigger() . 'scum join.'; }
+	private function errorRunning() { return 'The game is already running. Try ' . Dog::getTrigger() . 'scum abort to abort the current game.'; }
+	private function errorAlreadyInGame() { return 'You are already in the game. Try ' . Dog::getTrigger() . 'scum start to start the game.'; }
 	private function errorLowPlayers() { return 'There have to be at least 2 players.'; }
-	private function errorNotInited() { return 'There is no game initiated. Try '.Dog::getTrigger().'scum init to start a new game.'; }
-	private function errorNotRunning() { return 'There is no game running. Try '.Dog::getTrigger().'scum init to start a new game.'; }
-	private function errorNotInGame() { return 'You are not in the game. You have to wait for the next round and type '.Dog::getTrigger().'scum join then.'; }
+	private function errorNotInited() { return 'There is no game initiated. Try ' . Dog::getTrigger() . 'scum init to start a new game.'; }
+	private function errorNotRunning() { return 'There is no game running. Try ' . Dog::getTrigger() . 'scum init to start a new game.'; }
+	private function errorNotInGame() { return 'You are not in the game. You have to wait for the next round and type ' . Dog::getTrigger() . 'scum join then.'; }
 	private function errorNotYourTurn($name, $cards) { return sprintf('It`s not your turn. It`s %s`s turn. Cards on table: %s.', $name, $cards); }
 	private function errorAbortTimeout($wait) { return sprintf('Please wait %d seconds until you can abort the game.', $wait); }
 	private function errorUser() { return 'This user is unknown.'; }
@@ -98,7 +98,7 @@ final class DOGMOD_Scum extends Dog_Module
 	############
 	private function scumHelp($topic='')
 	{
-		$topic = $this->hasTrans('help_'.$topic) ? $topic : 'about';
+		$topic = $this->hasTrans('help_' . $topic) ? $topic : 'about';
 		return $this->getHelp($topic);
 	}
 
@@ -166,7 +166,7 @@ final class DOGMOD_Scum extends Dog_Module
 		$message = sprintf('%s joined the scum.', $user->getVar('user_name'));
 		if ($game->getPlayerCountStart() === $this->getMaxPlayers())
 		{
-			return $message.$this->scumStart($server, $chan_name, $user);
+			return $message . $this->scumStart($server, $chan_name, $user);
 		}
 		return $message;
 	}
@@ -242,7 +242,7 @@ final class DOGMOD_Scum extends Dog_Module
 			$turn = sprintf(' %s may come out.', $name);
 		} else
 		{
-			$cot = ' Cards on Table: '.$cards.'.';
+			$cot = ' Cards on Table: ' . $cards . '.';
 			$turn = sprintf(' It`s %s`s turn.', $name);
 		}
 
@@ -358,7 +358,7 @@ final class DOGMOD_Scum extends Dog_Module
 
 	private function scumTop5Section(Dog_User $user, $section)
 	{
-		$section = 'scums_'.$section;
+		$section = 'scums_' . $section;
 
 		$back = '';
 		$table = GDO::table('Dog_ScumStats');
@@ -374,7 +374,7 @@ final class DOGMOD_Scum extends Dog_Module
 			return 'NO DATA YET!';
 		}
 
-		$back = 'Scum Top5 '.$section.': '.substr($back, 2);
+		$back = 'Scum Top5 ' . $section . ': ' . substr($back, 2);
 
 		return $back;
 	}

@@ -20,7 +20,7 @@ final class Dog_Shadowclient extends GWF_Method
 	private function getWorlds(GWF_User $user)
 	{
 		return array(
-			array('url' => 'ws://'.Common::getHost().':31337', 'name' => '#shadowlamb', 'descr' => ' - This is the Test server which is running since ages.'),
+			array('url' => 'ws://' . Common::getHost() . ':31337', 'name' => '#shadowlamb', 'descr' => ' - This is the Test server which is running since ages.'),
 		);
 	}
 

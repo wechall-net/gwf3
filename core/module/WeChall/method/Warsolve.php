@@ -92,7 +92,7 @@ final class WeChall_Warsolve extends GWF_Method
 			$back .= 'ONE AT A TIME!';
 		}
 
-		return $back.$this->templateOverview();
+		return $back . $this->templateOverview();
 	}
 
 	private function onSolveB($flagid, $password)

@@ -2,14 +2,14 @@
 $lang = array(
 	'title' => 'Warchall - Глава I (Начало Warchall)',
 	'info' =>
-		'Теперь ты становишься линукс-суперхакером.<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'Создай SSH-аккаунт через форму ниже.<br/>'.PHP_EOL.
-		'Затем введи 6 решений для уровней 0–5, разделённых запятой.<br/>'.PHP_EOL.
-		'Пример: bitwarrior,Solution1,Solution2,Solution3,Solution4,Solution5<br/>'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'Гордо представлено командой The Warchall™<br/>'.PHP_EOL.
-		'<b>Спасибо и респект xd-- за идею, мотивацию и вдохновение!</b><br/>'.PHP_EOL.
+		'Теперь ты становишься линукс-суперхакером.<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'Создай SSH-аккаунт через форму ниже.<br/>' . PHP_EOL .
+		'Затем введи 6 решений для уровней 0–5, разделённых запятой.<br/>' . PHP_EOL .
+		'Пример: bitwarrior,Solution1,Solution2,Solution3,Solution4,Solution5<br/>' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'Гордо представлено командой The Warchall™<br/>' . PHP_EOL .
+		'<b>Спасибо и респект xd-- за идею, мотивацию и вдохновение!</b><br/>' . PHP_EOL .
 		'',
 
 	'err_login' => 'Ты должен войти в систему, чтобы создать SSH-аккаунт для этого челленджа.',

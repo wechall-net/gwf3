@@ -2,13 +2,13 @@
 $lang = array(
 	'title' => 'Shadowlamb - Chapter I',
 	'info' =>
-		'Ugah made game. You play game. You #use ScrollOfWisdom. You <a href="%1$s">play in IRC</a>. The game in english<br/>.'.PHP_EOL.
-		'<br/>'.PHP_EOL.
-		'If you cannot base64, you can connect to rpg network darkmyst: ircs://nebula.uk.eu.darkmyst.org:6697#shadowlamb'.PHP_EOL,
+		'Ugah made game. You play game. You #use ScrollOfWisdom. You <a href="%1$s">play in IRC</a>. The game in english<br/>.' . PHP_EOL .
+		'<br/>' . PHP_EOL .
+		'If you cannot base64, you can connect to rpg network darkmyst: ircs://nebula.uk.eu.darkmyst.org:6697#shadowlamb' . PHP_EOL,
 
 	'client_it' => 'How to play',
 	'client_info' =>
-		'To play you will need an IRC client and connect to irc.wechall.net on port 6668 or port 6697 for SSL.'.PHP_EOL.
+		'To play you will need an IRC client and connect to irc.wechall.net on port 6668 or port 6697 for SSL.' . PHP_EOL .
 		'The channel is #shadowlamb',
 
 	'msg_right' => 'Ugah says right. You passed challenge.',

@@ -3,7 +3,7 @@ final class Profile_Profile extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^profile/([^/]+)/?$ index.php?mo=Profile&me=Profile&username=$1'.PHP_EOL;
+		return 'RewriteRule ^profile/([^/]+)/?$ index.php?mo=Profile&me=Profile&username=$1' . PHP_EOL;
 	}
 
 	public function execute()

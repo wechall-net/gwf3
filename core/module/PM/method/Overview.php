@@ -11,10 +11,10 @@ final class PM_Overview extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^pm$ index.php?mo=PM&me=Overview&by=pm_date&dir=DESC&page=1'.PHP_EOL.
-			'RewriteRule ^pm/folder/(\d+)/[^/]+/by/page-([0-9]+)$ index.php?mo=PM&me=Overview&folder=$1&page=$2'.PHP_EOL.
-			'RewriteRule ^pm/folder/(\d+)/[^/]+/by/([^/]+)/([ADESC,]{0,})/page-([0-9]+)$ index.php?mo=PM&me=Overview&folder=$1&by=$2&dir=$3&page=$4'.PHP_EOL.
-			'RewriteRule ^pm/folders/(\d+)/[^/]+/by/([^/]+)/([ADESC,]{0,})/page-([0-9]+)$ index.php?mo=PM&me=Overview&folder=$1&fby=$2&fdir=$3&fpage=$4'.PHP_EOL;
+			'RewriteRule ^pm$ index.php?mo=PM&me=Overview&by=pm_date&dir=DESC&page=1' . PHP_EOL .
+			'RewriteRule ^pm/folder/(\d+)/[^/]+/by/page-([0-9]+)$ index.php?mo=PM&me=Overview&folder=$1&page=$2' . PHP_EOL .
+			'RewriteRule ^pm/folder/(\d+)/[^/]+/by/([^/]+)/([ADESC,]{0,})/page-([0-9]+)$ index.php?mo=PM&me=Overview&folder=$1&by=$2&dir=$3&page=$4' . PHP_EOL .
+			'RewriteRule ^pm/folders/(\d+)/[^/]+/by/([^/]+)/([ADESC,]{0,})/page-([0-9]+)$ index.php?mo=PM&me=Overview&folder=$1&fby=$2&fdir=$3&fpage=$4' . PHP_EOL;
 	}
 
 	public function getPageMenuLinks()
@@ -30,7 +30,7 @@ final class PM_Overview extends GWF_Method
 
 	public function execute()
 	{
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/module/PM/gwf_pm.js');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/module/PM/gwf_pm.js');
 
 		if (false === ($user = GWF_Session::getUser()))
 		{
@@ -54,7 +54,7 @@ final class PM_Overview extends GWF_Method
 			$back = $this->onMove();
 		}
 
-		return $back.$this->templateOverview();
+		return $back . $this->templateOverview();
 	}
 
 	/**
@@ -107,8 +107,8 @@ final class PM_Overview extends GWF_Method
 		GWF_Website::setPageTitle($this->module->lang('pt_pm'));
 
 		$fname = $this->folder->urlencodeSEO('pmf_name');
-		$hrefPage = GWF_WEB_ROOT.sprintf('pm/folder/%s/%s/by/%s/%s/page-%%PAGE%%', $this->fid, $fname, urlencode(Common::getGet('by')), urlencode(Common::getGet('dir')));
-		$hrefSort = GWF_WEB_ROOT.'pm/folder/'.$this->fid.'/'.$fname.'/by/%BY%/%DIR%/page-1';
+		$hrefPage = GWF_WEB_ROOT . sprintf('pm/folder/%s/%s/by/%s/%s/page-%%PAGE%%', $this->fid, $fname, urlencode(Common::getGet('by')), urlencode(Common::getGet('dir')));
+		$hrefSort = GWF_WEB_ROOT . 'pm/folder/' . $this->fid . '/' . $fname . '/by/%BY%/%DIR%/page-1';
 
 		$tVars = array(
 			'folder' => $this->folder,
@@ -121,7 +121,7 @@ final class PM_Overview extends GWF_Method
 			'href_options' => $this->module->getOptionsHREF(),
 			'href_search' => $this->module->getSearchHREF(),
 			'folder_select' => GWF_PMFolder::getSelectS($this->module, Common::getRequest('folders', '0')),
-			'form_action' => isset($_SERVER['REQUEST_URI']) ? GWF_HTML::display($_SERVER['REQUEST_URI']) : GWF_WEB_ROOT.'pm',
+			'form_action' => isset($_SERVER['REQUEST_URI']) ? GWF_HTML::display($_SERVER['REQUEST_URI']) : GWF_WEB_ROOT . 'pm',
 			'href_trashcan' => $this->module->getMethodURL('Trashcan&by=pm_date&dir=DESC'),
 		);
 		return $this->module->templatePHP('overview.php', $tVars);
@@ -162,7 +162,7 @@ final class PM_Overview extends GWF_Method
 		$uid = GWF_Session::getUserID();
 		$fid = $this->folder->getID();
 		$conditions = "(pm_from=$uid AND pm_from_folder=$fid) OR (pm_to=$uid AND pm_to_folder=$fid)";
-		$sortURL = GWF_WEB_ROOT.'pm/folder/'.$fid.'/'.$this->folder->urlencodeSEO('pmf_name').'/by/%BY%/%DIR%/page-1';
+		$sortURL = GWF_WEB_ROOT . 'pm/folder/' . $fid . '/' . $this->folder->urlencodeSEO('pmf_name') . '/by/%BY%/%DIR%/page-1';
 		return GWF_Table::displayGDO2($this->module, GDO::table('GWF_PM'), GWF_Session::getUser(), $sortURL, $conditions, $this->module->cfgPMPerPage());
 	}
 

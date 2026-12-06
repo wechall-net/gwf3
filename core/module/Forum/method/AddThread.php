@@ -9,7 +9,7 @@ final class Forum_AddThread extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^forum/add/thread/([0-9]+)/[^/]+$ index.php?mo=Forum&me=AddThread&bid=$1'.PHP_EOL;
+		return 'RewriteRule ^forum/add/thread/([0-9]+)/[^/]+$ index.php?mo=Forum&me=AddThread&bid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -108,7 +108,7 @@ final class Forum_AddThread extends GWF_Method
 			'term' => '',
 		);
 
-		return $errors.$this->module->templatePHP('show_thread.php', $tVars).$this->templateAddThread(false);
+		return $errors . $this->module->templatePHP('show_thread.php', $tVars) . $this->templateAddThread(false);
 	}
 
 	private function onAddThread()
@@ -116,7 +116,7 @@ final class Forum_AddThread extends GWF_Method
 		$form = $this->getForm();
 
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateAddThread();
+			return $error . $this->templateAddThread();
 		}
 
 		$user = GWF_Session::getUser();

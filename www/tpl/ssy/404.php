@@ -8,7 +8,7 @@
 <div style="margin-top: 40px;"></div>
 
 <?php
-echo GWF_HTML::err(ERR_FILE_NOT_FOUND, GWF_HTML::display($_SERVER['SERVER_NAME'].$_SERVER['REQUEST_URI']));
+echo GWF_HTML::err(ERR_FILE_NOT_FOUND, GWF_HTML::display($_SERVER['SERVER_NAME'] . $_SERVER['REQUEST_URI']));
 ?>
 
 <?php #SSYHTML::$menuID = SSY_MENU_MAIN; ?>

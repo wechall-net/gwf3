@@ -22,25 +22,25 @@ final class WeChall_API_Upstream extends GWF_Method
 		$limit = Common::clamp(Common::getGetInt('limit', 10), 1, 100);
 
 		$conditions = "userhist_date>=$time AND regat_options&4=0";
-		$users = GWF_TABLE_PREFIX.'user';
-		$sites = GWF_TABLE_PREFIX.'wc_site';
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
-		$histo = GWF_TABLE_PREFIX.'wc_user_history2';
+		$users = GWF_TABLE_PREFIX . 'user';
+		$sites = GWF_TABLE_PREFIX . 'wc_site';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
+		$histo = GWF_TABLE_PREFIX . 'wc_user_history2';
 		$query =
-		"SELECT userhist_date, userhist_uid, userhist_sid, userhist_type, user_name, site_name, site_classname,".
-		" userhist_onsiterank, userhist_onsitescore, site_maxscore, userhist_rank, ".
-		" userhist_totalscore, userhist_gain_score, regat_options, regat_onsitescore, ".
-		" (SELECT userhist_onsitescore FROM $histo h2 WHERE h2.userhist_uid=h1.userhist_uid AND h2.userhist_sid=h1.userhist_sid AND h2.userhist_date < h1.userhist_date ORDER BY h2.userhist_date DESC LIMIT 1) AS onsite_score_before, ".
-		" (SELECT userhist_onsiterank FROM $histo h2 WHERE h2.userhist_uid=h1.userhist_uid AND h2.userhist_sid=h1.userhist_sid AND h2.userhist_date < h1.userhist_date ORDER BY h2.userhist_date DESC LIMIT 1) AS onsite_rank_before, ".
-		" (SELECT userhist_rank FROM $histo h2 WHERE h2.userhist_uid=h1.userhist_uid AND h2.userhist_sid=h1.userhist_sid AND h2.userhist_date < h1.userhist_date ORDER BY h2.userhist_date DESC LIMIT 1) AS global_rank_before, ".
-		" ((SELECT COUNT(*) FROM $users u2 WHERE u2.user_level>u.user_level AND u2.user_options&0x10000000=0) + 1) as global_rank ".
-		"FROM $histo AS h1 ".
+		"SELECT userhist_date, userhist_uid, userhist_sid, userhist_type, user_name, site_name, site_classname," .
+		" userhist_onsiterank, userhist_onsitescore, site_maxscore, userhist_rank, " .
+		" userhist_totalscore, userhist_gain_score, regat_options, regat_onsitescore, " .
+		" (SELECT userhist_onsitescore FROM $histo h2 WHERE h2.userhist_uid=h1.userhist_uid AND h2.userhist_sid=h1.userhist_sid AND h2.userhist_date < h1.userhist_date ORDER BY h2.userhist_date DESC LIMIT 1) AS onsite_score_before, " .
+		" (SELECT userhist_onsiterank FROM $histo h2 WHERE h2.userhist_uid=h1.userhist_uid AND h2.userhist_sid=h1.userhist_sid AND h2.userhist_date < h1.userhist_date ORDER BY h2.userhist_date DESC LIMIT 1) AS onsite_rank_before, " .
+		" (SELECT userhist_rank FROM $histo h2 WHERE h2.userhist_uid=h1.userhist_uid AND h2.userhist_sid=h1.userhist_sid AND h2.userhist_date < h1.userhist_date ORDER BY h2.userhist_date DESC LIMIT 1) AS global_rank_before, " .
+		" ((SELECT COUNT(*) FROM $users u2 WHERE u2.user_level>u.user_level AND u2.user_options&0x10000000=0) + 1) as global_rank " .
+		"FROM $histo AS h1 " .
 // 		"INNER JOIN $histo h2 ON h2.userhist_uid=h1.userhist_uid AND h2.userhist_sid=h1.userhist_sid AND h2.userhist_date < h1.userhist_date ".
-		"INNER JOIN $users u ON u.user_id=userhist_uid ".
-		"INNER JOIN $sites ON site_id=userhist_sid ".
-		"INNER JOIN $regat ON regat_uid=userhist_uid AND regat_sid=userhist_sid ".
-		"WHERE $conditions ".
-		"ORDER BY userhist_date DESC ".
+		"INNER JOIN $users u ON u.user_id=userhist_uid " .
+		"INNER JOIN $sites ON site_id=userhist_sid " .
+		"INNER JOIN $regat ON regat_uid=userhist_uid AND regat_sid=userhist_sid " .
+		"WHERE $conditions " .
+		"ORDER BY userhist_date DESC " .
 		"LIMIT $limit";
 		if (false === ($result = gdo_db()->queryRead($query)))
 		{
@@ -49,7 +49,7 @@ final class WeChall_API_Upstream extends GWF_Method
 		}
 // 		die($query);
 
-		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_RegAt.php';
 		$regats = GDO::table('WC_RegAt');
 		$json = array(
 			'result' => array(),

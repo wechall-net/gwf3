@@ -79,13 +79,13 @@ final class Shadowhelp
 
 				'attributes' => "Player Command. Usage: #(a)ttributes. Attributes",
 				array(
-					'body' => "The body attribute raises your max_hp by ".SR_Player::HP_PER_BODY.'.',
-					'magic' => "The magic attribute raises your max_mp by ".SR_Player::MP_PER_MAGIC.'. It also increases your MP refresh rate slightly.',
+					'body' => "The body attribute raises your max_hp by " . SR_Player::HP_PER_BODY . '.',
+					'magic' => "The magic attribute raises your max_mp by " . SR_Player::MP_PER_MAGIC . '. It also increases your MP refresh rate slightly.',
 					'strength' => "The strength attribute raises attack for melee weapons. It also raises the max weight you can carry.",
 					'quickness' => "Quickness raises your defense by increasing your chance to evade attacks. Also your busytime will decrease.",
 					'wisdom' => "Wisdom increases duration of magic spells and increases your chance for successful spell casting.",
 					'intelligence' => "Intelligence increases the power of your magic spells. It also increases your magic defense.",
-					'charisma' => "Charisma raises the time that hirelings follow you. It also betters the sell(+".Shadowfunc::SELL_PERCENT_CHARISMA."%) and buy(-".Shadowfunc::BUY_PERCENT_CHARISMA."%) prices for your character. You currently sell to {$sell_rate}% and buy to {$buy_rate}%.",
+					'charisma' => "Charisma raises the time that hirelings follow you. It also betters the sell(+" . Shadowfunc::SELL_PERCENT_CHARISMA . "%) and buy(-" . Shadowfunc::BUY_PERCENT_CHARISMA . "%) prices for your character. You currently sell to {$sell_rate}% and buy to {$buy_rate}%.",
 					'luck' => "Luck increases the chance of better drops.",
 					'reputation' => "Reputation determines how famous you are amongst the world of Shadowlamb. Some quests require a minimum reputation.",
 					'essence' => "Essence describes how wasted your body and mind is. Every player starts with an essence of 6. You cannot lvlup your essence. Although it is known that some rare runes can increase your essence. Essence is essential for magic, similar to intelligence.",
@@ -106,7 +106,7 @@ final class Shadowhelp
 					'computers' => 'The computers skill will increase your chance to hack computers.',
 					'electronics' => 'The electronics skill will increase your chance to disable traps. It also increases the chance of a successful #hijack.',
 					'biotech' => 'The biotech skill will increase your healing when using items.',
-					'negotiation' => "The negotiation skill will lower prices when buying items(-".Shadowfunc::BUY_PERCENT_NEGOTIATION."%), and raise prices when selling items(+".Shadowfunc::SELL_PERCENT_NEGOTIATION."%). This is also effected by charisma. You currently sell to {$sell_rate}% and buy to {$buy_rate}%.",
+					'negotiation' => "The negotiation skill will lower prices when buying items(-" . Shadowfunc::BUY_PERCENT_NEGOTIATION . "%), and raise prices when selling items(+" . Shadowfunc::SELL_PERCENT_NEGOTIATION . "%). This is also effected by charisma. You currently sell to {$sell_rate}% and buy to {$buy_rate}%.",
 					'sharpshooter' => 'The sharpshooter skill will raise your chance for a critical hit. This also applies to melee and ninja weapons.',
 					'searching' => 'The searching skill will increase the dropchance on searches.',
 					'lockpicking' => 'The lockpicking skill will increase your chance on picking locks. It also increases the chance of a successful #hijack.',
@@ -149,20 +149,20 @@ final class Shadowhelp
 					array(
 						'player_races' => 'Available player_races',
 						array(
-							'fairy' => 'The fairy is small, weak and very hard to play. It is meant to be a party character.'.self::helpRace('fairy'),
-							'elve' => 'The elve is weak and difficult to play. He enjoys the arcane powers. As every elve he has a bonus on the bows skill.'.self::helpRace('elve'),
-							'halfelve' => 'The halfelve are often merchants or teachers that stopped to learn magic.'.self::helpRace('halfelve'),
-							'vampire' => 'Vampires are undead creatures. They have a low body and HP and trust in equipment they have collected over their years.'.self::helpRace('vampire'),
-							'darkelve' => 'The darkelve combines melee, bows and magic into a playable character.'.self::helpRace('darkelve'),
-							'woodelve' => 'The woodelve combines melee, bows and magic into a playable character.'.self::helpRace('woodelve'),
-							'human' => 'The human is the intermediate character of the player_races.'.self::helpRace('human'),
-							'gnome' => 'The gnome is a bit smaller than a halfork.'.self::helpRace('gnome'),
-							'dwarf' => 'The dwarf is a bit smaller than a gnome.'.self::helpRace('dwarf'),
-							'halfork' => 'The halfork is a bit dumb, but easy to play for beginners.'.self::helpRace('halfork'),
-							'halftroll'=> 'The halftroll is a bit dumb, but very easy to play for beginners.'.self::helpRace('halftroll'),
-							'ork' => 'The ork is dumb and easy to play for beginners.'.self::helpRace('ork'),
-							'troll' => 'The population of trolls has increased by 140% in the last year.'.self::helpRace('troll'),
-							'gremlin' => 'The gremlin is not meant to be played because it cannot swim.'.self::helpRace('gremlin')
+							'fairy' => 'The fairy is small, weak and very hard to play. It is meant to be a party character.' . self::helpRace('fairy'),
+							'elve' => 'The elve is weak and difficult to play. He enjoys the arcane powers. As every elve he has a bonus on the bows skill.' . self::helpRace('elve'),
+							'halfelve' => 'The halfelve are often merchants or teachers that stopped to learn magic.' . self::helpRace('halfelve'),
+							'vampire' => 'Vampires are undead creatures. They have a low body and HP and trust in equipment they have collected over their years.' . self::helpRace('vampire'),
+							'darkelve' => 'The darkelve combines melee, bows and magic into a playable character.' . self::helpRace('darkelve'),
+							'woodelve' => 'The woodelve combines melee, bows and magic into a playable character.' . self::helpRace('woodelve'),
+							'human' => 'The human is the intermediate character of the player_races.' . self::helpRace('human'),
+							'gnome' => 'The gnome is a bit smaller than a halfork.' . self::helpRace('gnome'),
+							'dwarf' => 'The dwarf is a bit smaller than a gnome.' . self::helpRace('dwarf'),
+							'halfork' => 'The halfork is a bit dumb, but easy to play for beginners.' . self::helpRace('halfork'),
+							'halftroll'=> 'The halftroll is a bit dumb, but very easy to play for beginners.' . self::helpRace('halftroll'),
+							'ork' => 'The ork is dumb and easy to play for beginners.' . self::helpRace('ork'),
+							'troll' => 'The population of trolls has increased by 140% in the last year.' . self::helpRace('troll'),
+							'gremlin' => 'The gremlin is not meant to be played because it cannot swim.' . self::helpRace('gremlin')
 						),
 
 						'npc_races' => 'NPC only races',
@@ -179,7 +179,7 @@ final class Shadowhelp
 						'height' => 'Your character\'s height in centimeters.',
 					),
 
-					'level' => 'Player command. Show the party- and memberlevels. Your level determines what mobs you can encounter. Collect '.$xppl.' XP to levelup.',
+					'level' => 'Player command. Show the party- and memberlevels. Your level determines what mobs you can encounter. Collect ' . $xppl . ' XP to levelup.',
 					'hp' => "HP are your hitpoints. Use #hp to see all party HP. You can refresh hitpoints in Hotel, or by healing items and spells.",
 					'max_hp' => 'The maximum amount of HP your character can have. You can increase this with the body attribute or rune modifiers.',
 					'mp' => "MP are your manapoints. Use #mp to see all party MP. To cast magic #spells you need MP. You can refresh manapoints in Hotel, or by using certain potions or items.",
@@ -221,7 +221,7 @@ final class Shadowhelp
 //				'items' => "There are ".SR_Item::getTotalItemCount()." items",
 //				self::getItemTree($player),
 
-				'all_spells' => 'There are '.SR_Spell::getTotalSpellCount().' spells',
+				'all_spells' => 'There are ' . SR_Spell::getTotalSpellCount() . ' spells',
 				self::getSpellTree($player),
 
 				'all_cmds' => 'There are a lot of commands',
@@ -317,8 +317,8 @@ final class Shadowhelp
 						),
 						'cyberware' => 'Player command. Usage: #(cy)berware [<cy_id>]. View your cyberware.',
 						'effects' => 'Player command. Usage: #(ef)fects. View your current effects. For example after being the target of a spell or drinking a potion.',
-						'examine' => 'Player command. Usage: #(ex)amine <inv_id|'.$eqs.'|item_name>. Examine your items.',
-						'show' => 'Player command. Usage: #show [<player>] <inv_id|'.$eqs.'|item_name>. Show another player the examine string of your items, or behave like #examine.',
+						'examine' => 'Player command. Usage: #(ex)amine <inv_id|' . $eqs . '|item_name>. Examine your items.',
+						'show' => 'Player command. Usage: #show [<player>] <inv_id|' . $eqs . '|item_name>. Show another player the examine string of your items, or behave like #examine.',
 						'known_knowledge' => "Player command. Usage: #known_knowledge|#kk. List your known knowledge. Knowledge can help you on some quests but it is not required.",
 						'known_places' => "Player command. Usage: #known_places|#kp <[city]>. List your known places in your current or specified city. You can go to them with #(g)oto. Use #(exp)lore to find new places.",
 						'swapkp' => 'Player command. Usage: #swapkp <kp1> <kp2>. Swap the position of two known places in the current city.',
@@ -354,7 +354,7 @@ final class Shadowhelp
 						'backward' => "Combat command. Usage: #backward|#bw. Move backwards in distance.",
 						'flee' => "Combat command. Usage: #(fl)ee. Try to flee from the enemy. If successful you will #part the current #(p)arty. You will also loose some XP.",
 						'attack' => "Combat command. Usage: #attack|## [<enemy_name|enemy_enum>]. Select your target to attack with your weapon. Attack will lock your target, so you don't need to type attack all the time. See #help busytime and #help combat. See atk to see what the atk stat does.",
-						'set_distance' => 'Player command. Usage: #(s)et_(d)istance/#sd <meters>. Set your default combat distance. The max distance is '.SR_Player::MAX_SD.'.',
+						'set_distance' => 'Player command. Usage: #(s)et_(d)istance/#sd <meters>. Set your default combat distance. The max distance is ' . SR_Player::MAX_SD . '.',
 					),
 
 					'action_cmds' => 'Action commands',
@@ -366,7 +366,7 @@ final class Shadowhelp
 						'cast' => 'Player command. Usage: #(ca)st [<ks_id|spell_name>][:level] [<target_name|target_enum>]. Cast a spell. If spell is friendly the enum is member_enum. If spell is offensive the enum is enemy enum. See #ks|#known_spells for your spells.',
 						'drop' => 'Player command. Usage: #(dr)op <inv_id|item_name> [<amount>]. Drop one or multiple items. Used to save weight.',
 						'equip' => 'Player command. Usage: #(eq)uip <item_name|inv_id>. Equip yourself with an item. Will cost time in combat.',
-						'unequip' => 'Player command. Usage: #unequip|#uq <'.$eqs.'>. Unequip a wearing item. Will cost time in combat.',
+						'unequip' => 'Player command. Usage: #unequip|#uq <' . $eqs . '>. Unequip a wearing item. Will cost time in combat.',
 						'reload' => "Player command. Usage: #(r)eload. Reload your weapon. This is only needed for fireweapons and costs time in combat.",
 						'hijack' => "Leader command. Usage: #hijack [<target>]. Try to break into a player's mount and steal an item. Only works when the player is inside a location and you are outside of it. This will always add {$hjbk} bad karma to your character for trying such bad things.",
 						'give' => 'Player command. Usage: #give <player_name> <inv_id|item> [<amount>]. Give a player in the same location some items. In combat this costs time. See also #givekp, #givekw and #giveny.',
@@ -774,7 +774,7 @@ final class Shadowhelp
 		usort($keywords, array(__CLASS__, 'sort_strlen'));
 		foreach ($results as $result)
 		{
-			$back .= ' '.self::displayResult($bot, $result, $keywords);
+			$back .= ' ' . self::displayResult($bot, $result, $keywords);
 		}
 		return substr($back, 1);
 	}
@@ -798,7 +798,7 @@ final class Shadowhelp
 					$keys[] = $key;
 				}
 			}
-			$text .= ': '.implode(', ', $keys).'.';
+			$text .= ': ' . implode(', ', $keys) . '.';
 		}
 
 		# Highlight
@@ -853,7 +853,7 @@ final class Shadowhelp
 	{
 		if (false === $city = Shadowrun4::getCity($cityname))
 		{
-			echo 'Unknown City in get location tree: '.$cityname.PHP_EOL;
+			echo 'Unknown City in get location tree: ' . $cityname . PHP_EOL;
 			return array();
 		}
 

@@ -35,7 +35,7 @@ final class Dog_Var
 	}
 
 	public function getName() { return $this->name; }
-	public function displayName() { return $this->module.$this->plugin; }
+	public function displayName() { return $this->module . $this->plugin; }
 	public function getScope() { return $this->scope; }
 	public function getPriv() { return $this->priv; }
 	public function getType() { return $this->type; }
@@ -130,7 +130,7 @@ final class Dog_Var
 	public static function parseConfigVars($string, $module=NULL, $plugin=NULL)
 	{
 		$back = array();
-		$csv = str_getcsv($string.',,');
+		$csv = str_getcsv($string . ',,');
 		$len = count($csv);
 		for ($i = 0; $i < $len;)
 		{

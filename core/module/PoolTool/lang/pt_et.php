@@ -25,12 +25,12 @@ $lang = array(
 	'md_about' => 'Pooltool on abivahend Playray piljardi jaoks; Open-Source ja tehtud Java, see on usaldatud abivahend uudishimulike jaoks.',
 
 	'about' =>
-		'Pooltool on abivahend/petmisprogramm piljardi jaoks, kodeeritud <em>theAnswer</em> ja <em>Gizmore</em> poolt, et aidata teid <a href="http://playray.com">PlayRay</a>. See on kirjutatud <a href="http://www.java.com/en/download/manual.jsp">Java</a> ja töötab alates Java 5. versioonist. Me koostasime selle programmi ainult teaduslikel põhjustel ja <b> me ei kasuta seda teiste inimeste vastu</b>.<br/>'.
-		'<br/>'.
-		'<a href="http://en.wikipedia.org/wiki/Cheating_in_online_games">Sohitegemine</a> rikub kogu mängimise lõbu mõlemi mängija jaoks. Palun kasutage seda vaid demonstratiivsetel või teaduslikel eesmärkidel.<br/>'.
-		'<br/>'.
-		'Kusjuures: <b>PoolToolist ei ole kasu professionaalsetele mängijatele.</b><br/>'.
-		'Hetkel on PoolTool ainuke abivahend PlayRay-s. Teised sarnased piljardimängud vajaksid vaid veidi kodeerimist.<br/>'.
+		'Pooltool on abivahend/petmisprogramm piljardi jaoks, kodeeritud <em>theAnswer</em> ja <em>Gizmore</em> poolt, et aidata teid <a href="http://playray.com">PlayRay</a>. See on kirjutatud <a href="http://www.java.com/en/download/manual.jsp">Java</a> ja töötab alates Java 5. versioonist. Me koostasime selle programmi ainult teaduslikel põhjustel ja <b> me ei kasuta seda teiste inimeste vastu</b>.<br/>' .
+		'<br/>' .
+		'<a href="http://en.wikipedia.org/wiki/Cheating_in_online_games">Sohitegemine</a> rikub kogu mängimise lõbu mõlemi mängija jaoks. Palun kasutage seda vaid demonstratiivsetel või teaduslikel eesmärkidel.<br/>' .
+		'<br/>' .
+		'Kusjuures: <b>PoolToolist ei ole kasu professionaalsetele mängijatele.</b><br/>' .
+		'Hetkel on PoolTool ainuke abivahend PlayRay-s. Teised sarnased piljardimängud vajaksid vaid veidi kodeerimist.<br/>' .
 		'Kui te tahaksite PoolTooli proovida, heitke pilt õpetuste lehele.<br/>',
 	'faq_info' => 'Siin on mõned vastused korduma kippuvatele küsimustele:',
 	'faqq_1' => 'Kui teile ei meeldi sohitegemine, miks te selle üles riputasite?',
@@ -63,22 +63,22 @@ $lang = array(
 	'tut_1' => 'Sa pead tegema mõned seadistused, et pooltool töötaks õigesti:<br/><b>Keela varjud Playrays.</b>',
 	'tut_2' => 'Esiteks pead sa avama piljardimängu Playras´ys.',
 	'tut_3' =>
-		'Loomulikult pead sa avama ka PoolTooli. On mitmeid viise, kuidas see Windowsis töötab, kuid need sõltuvad su seadistustest..<br/><br/>'.
-		'1. Proovi avada PoolTool*.jar topeltklikiga. <b>or</b><br/>'.
-		'2. Paremkliki PoolToolil ja vali &quot;open with->Java&quot;. <b>or</b><br/>'.
-		'3. Ava cmd aken. (Selle jaoks mine Start->Run ja kirjuta cmd<br/>'.
-		'&nbsp;&nbsp;&nbsp;Muuda praegune kaust PoolTooli asukohta.<br/>'.
+		'Loomulikult pead sa avama ka PoolTooli. On mitmeid viise, kuidas see Windowsis töötab, kuid need sõltuvad su seadistustest..<br/><br/>' .
+		'1. Proovi avada PoolTool*.jar topeltklikiga. <b>or</b><br/>' .
+		'2. Paremkliki PoolToolil ja vali &quot;open with->Java&quot;. <b>or</b><br/>' .
+		'3. Ava cmd aken. (Selle jaoks mine Start->Run ja kirjuta cmd<br/>' .
+		'&nbsp;&nbsp;&nbsp;Muuda praegune kaust PoolTooli asukohta.<br/>' .
 		'&nbsp;&nbsp;&nbsp;Kasuta seda käsklust: <b>java -jar PoolTool*</b><br/>',
 	'tut_4' =>
-		'Nüüd keskendume kasutamisele:<br/><br/>'.
+		'Nüüd keskendume kasutamisele:<br/><br/>' .
 		'PoolTool töötab tehes <b>screenshotte</b>. See leiab pallide asukohad, ja suudab arvutada löögisuunda selle infoga. Et teha screenshot, sa pead vajutama b>Load Table</b>. Mõned asjad peavad olema nähtaval, et PoolTool leiaks laua ja pallid. <b>Ülemine vasak nurk peab olema nähtav ning samuti ka kuulid</b>.',
 	'tut_5' =>
-		'Peale kuulide leidmist saad sa valida kuuli ja augu. Valimise järjekord ei ole oluline. Programm on küllaltki hea vaistuga ja sihib läbi piiride ja teiste kuulide, et suunata valitud kuul valitud auku. Kusjuures saab ka algoritmvalemit arendada.<br/><br/>'.
-		'<b>Et valida auk ja kuul, lihtsalt kliki neil PoolToolis.</b><br/>'.
+		'Peale kuulide leidmist saad sa valida kuuli ja augu. Valimise järjekord ei ole oluline. Programm on küllaltki hea vaistuga ja sihib läbi piiride ja teiste kuulide, et suunata valitud kuul valitud auku. Kusjuures saab ka algoritmvalemit arendada.<br/><br/>' .
+		'<b>Et valida auk ja kuul, lihtsalt kliki neil PoolToolis.</b><br/>' .
 		'Ma vajutan üleni rohelisel pallil PoolToolis ning see muutub sinakaks.<br/>',
 	'tut_6' => 'Nüüd ma valin augu. Lihtsalt vajuta sellel, samamoodi nagu pallil. Ka auk muutub sinakaks.',
 	'tut_7' =>
-		'Nagu sa võid märganud olla, PoolTool arvutab koheselt kuuli teekonna ning näitab seda ka graafiliselt. Kui kuul muutub punaseks, on kuuli valitud auku lüüa võimatu. Võimatud löögid on märgitud ka programmis võimatuks. Valged jooned näitavad palli teekonda peale kokkupõrget. (Hetkel on see arvutatud täiesti valesti.)<br/><br/>'.
+		'Nagu sa võid märganud olla, PoolTool arvutab koheselt kuuli teekonna ning näitab seda ka graafiliselt. Kui kuul muutub punaseks, on kuuli valitud auku lüüa võimatu. Võimatud löögid on märgitud ka programmis võimatuks. Valged jooned näitavad palli teekonda peale kokkupõrget. (Hetkel on see arvutatud täiesti valesti.)<br/><br/>' .
 		'Nüüd sa saad vajutada <b>Aim</b> või <b>Shoot</b>. Aim paneb hiirekursori sinna, kust on parim valitud kuuli valitud auku lüüa. Siis sa saad ise vajutada hiirele ning valida löögijõu. Mida suurema kiirusega kuuli lööd, seda täpsemalt ka kuul auku läheb, kuid siis on võimalus, et valge pall satub samamoodi mõnda auku.',
 
 	# Matcher

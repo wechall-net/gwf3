@@ -69,15 +69,15 @@ final class PM_Search extends GWF_Method
 		$page = Common::clamp(intval(Common::getGet('page')), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 		$result = $pms->selectObjects('*', $conditions, $orderby, $ipp, $from);# search(self::$fields, $term, $orderby, $ipp, $from);
-		$href = GWF_WEB_ROOT.'index.php?mo=PM&amp;me=Search&amp;term='.urlencode($term).'&amp;page=%PAGE%&amp;by='.urlencode($by).'&amp;dir='.urlencode($dir);
+		$href = GWF_WEB_ROOT . 'index.php?mo=PM&amp;me=Search&amp;term=' . urlencode($term) . '&amp;page=%PAGE%&amp;by=' . urlencode($by) . '&amp;dir=' . urlencode($dir);
 		$tVars = array(
-			'form_q' => $this->getFormQuick()->templateX($this->module->lang('ft_quicksearch'), false, GWF_WEB_ROOT.'index.php?mo=PM&me=Search'),
+			'form_q' => $this->getFormQuick()->templateX($this->module->lang('ft_quicksearch'), false, GWF_WEB_ROOT . 'index.php?mo=PM&me=Search'),
 //			'form_a' => $this->getFormAdv()->templateY($this->module->lang('ft_advsearch')),
 			'term' => $term,
 			'pagemenu' => GWF_PageMenu::display($page, $nPages, $href),
 			'pms' => $result,
-			'form_action' => htmlspecialchars(GWF_WEB_ROOT.'index.php?mo=PM&me=Search'),
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=PM&amp;me=Search&amp;term='.urlencode($term).'&amp;by=%BY%&amp;dir=%DIR%',
+			'form_action' => htmlspecialchars(GWF_WEB_ROOT . 'index.php?mo=PM&me=Search'),
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=PM&amp;me=Search&amp;term=' . urlencode($term) . '&amp;by=%BY%&amp;dir=%DIR%',
 		);
 		return $this->module->templatePHP('search.php', $tVars);
 	}
@@ -140,12 +140,12 @@ final class PM_Search extends GWF_Method
 			$result = array();
 		}
 		$tVars = array(
-			'form_q' => $this->getFormQuick()->templateX($this->module->lang('ft_quicksearch'), GWF_WEB_ROOT.'index.php?mo=PM&me=Search'),
+			'form_q' => $this->getFormQuick()->templateX($this->module->lang('ft_quicksearch'), GWF_WEB_ROOT . 'index.php?mo=PM&me=Search'),
 			'form_a' => $this->getFormAdv()->templateY($this->module->lang('ft_advsearch')),
 			'term' => '',
 			'pagemenu' => '',
 			'pms' => $result,
-			'form_action' => GWF_WEB_ROOT.'index.php?mo=PM&me=Search',
+			'form_action' => GWF_WEB_ROOT . 'index.php?mo=PM&me=Search',
 			'sort_url' => '',
 		);
 		return $this->module->templatePHP('search.php', $tVars);

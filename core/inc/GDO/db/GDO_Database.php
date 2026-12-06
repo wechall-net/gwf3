@@ -145,8 +145,8 @@ abstract class GDO_Database
 	{
 		if (GWF_DEBUG_EMAIL & 1)
 		{
-			$message = GWF_HTML::br2nl($message).PHP_EOL.PHP_EOL;
-			GWF_Mail::sendDebugMail(GWF_SITENAME.': Database Error!', GWF_Debug::backtrace($message, false));
+			$message = GWF_HTML::br2nl($message) . PHP_EOL . PHP_EOL;
+			GWF_Mail::sendDebugMail(GWF_SITENAME . ': Database Error!', GWF_Debug::backtrace($message, false));
 		}
 	}
 

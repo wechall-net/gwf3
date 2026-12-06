@@ -69,7 +69,7 @@ final class Module_Forum extends GWF_Module
 	##############
 	public function getVersion() { return 1.07; }
 	public function onLoadLanguage() { return $this->loadLanguage('lang/forum'); }
-	public function getAdminSectionURL() { return GWF_WEB_ROOT.'forum/admin'; }
+	public function getAdminSectionURL() { return GWF_WEB_ROOT . 'forum/admin'; }
 	public function onCronjob() { require_once 'GWF_ForumCronjob.php'; return GWF_ForumCronjob::onCronjob($this); }
 	public function onInstall($dropTable) { require_once 'GWF_ForumInstall.php'; return GWF_ForumInstall::onInstall($this, $dropTable); }
 	public function onMerge(GDO_Database $db_from, GDO_Database $db_to, array &$db_offsets, $prefix, $prevar) { require_once 'Merge_Forum.php'; return Merge_Forum::onMerge($db_from, $db_to, $db_offsets, $prefix, $prevar); }
@@ -424,7 +424,7 @@ final class Module_Forum extends GWF_Module
 		foreach ($tree as $b)
 		{
 			list($reserved, $bid, $title) = $b;
-			$back[] = GWF_HTML::anchor(GWF_WEB_ROOT."forum-b$bid/".Common::urlencodeSEO($title).'.html', $title);
+			$back[] = GWF_HTML::anchor(GWF_WEB_ROOT . "forum-b$bid/" . Common::urlencodeSEO($title) . '.html', $title);
 		}
 		return implode($imploder, $back);
 	}
@@ -439,7 +439,7 @@ final class Module_Forum extends GWF_Module
 	{
 		$mod = GWF_ForumPost::IN_MODERATION;
 		$this->saveModuleVar('postcount', GDO::table('GWF_ForumPost')->countRows("post_options&$mod=0"));
-		$posts = GWF_TABLE_PREFIX.'forumpost';
+		$posts = GWF_TABLE_PREFIX . 'forumpost';
 		return GDO::table('GWF_ForumOptions')->update("fopt_posts=(SELECT COUNT(*) FROM $posts WHERE post_uid=fopt_uid AND post_options&$mod=0)");
 	}
 }

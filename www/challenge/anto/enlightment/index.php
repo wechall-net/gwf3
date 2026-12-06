@@ -3,7 +3,7 @@ $solution = require 'solution.php';
 chdir('../../../');
 define('GWF_PAGE_TITLE', 'Enlightment');
 require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 # TODO: GWF_Website::addCSSInline();
 ?>
 <style type="text/css">

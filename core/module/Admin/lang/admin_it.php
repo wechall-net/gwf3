@@ -122,10 +122,10 @@ $lang = array(
 	'th_group_options&4' => 'Tramite lista di moderazione',
 	'th_group_options&8' => 'Clicca ed unisciti',
 	'th_group_options&16' => 'Pieno (invito tramite script)',
-	'th_group_options&'.(0x100) => 'Visibilità pubblica',
-	'th_group_options&'.(0x200) => 'Visibilità agli utenti registrati',
-	'th_group_options&'.(0x400) => 'Visibilità agli utenti del gruppo',
-	'th_group_options&'.(0x800) => 'Visibilità al gruppo, tramite script',
+	'th_group_options&' . (0x100) => 'Visibilità pubblica',
+	'th_group_options&' . (0x200) => 'Visibilità agli utenti registrati',
+	'th_group_options&' . (0x400) => 'Visibilità agli utenti del gruppo',
+	'th_group_options&' . (0x800) => 'Visibilità al gruppo, tramite script',
 	'th_group_id' => 'ID ',
 	'th_group_memberc' => '# ',
 	'th_group_join' => 'Opzioni di iscrizione',
@@ -203,16 +203,16 @@ $lang = array(
 	'btn_add' => 'Aggiungi gruppo',
 
 	#v2.09 (impersonation_alert)
-	'mailt_impersonation' => GWF_SITENAME.': %s ha effettuato l\'accesso con il nome utente %s',
+	'mailt_impersonation' => GWF_SITENAME . ': %s ha effettuato l\'accesso con il nome utente %s',
 	'mailb_impersonation' =>
-		"Caro %s,\n".
-		"\n".
-		"L'utente amministratore %s ha appena utilizzato la funzione 'LoginAs' per autenticarsi come %s.\n".
-		"\n".
-		"Se sei tu questo utente, probabilmente non devi preoccuparti,\n".
-		"soprattutto se hai segnalato di recente un problema su ".GWF_SITENAME.".\n".
-		"Se invece non è così e sei preoccupato, ti preghiamo di contattarci!\n".
-		"\n".
-		'Cordiali saluti,\n'.
-		'Il team di '.GWF_SITENAME,
+		"Caro %s,\n" .
+		"\n" .
+		"L'utente amministratore %s ha appena utilizzato la funzione 'LoginAs' per autenticarsi come %s.\n" .
+		"\n" .
+		"Se sei tu questo utente, probabilmente non devi preoccuparti,\n" .
+		"soprattutto se hai segnalato di recente un problema su " . GWF_SITENAME . ".\n" .
+		"Se invece non è così e sei preoccupato, ti preghiamo di contattarci!\n" .
+		"\n" .
+		'Cordiali saluti,\n' .
+		'Il team di ' . GWF_SITENAME,
 );

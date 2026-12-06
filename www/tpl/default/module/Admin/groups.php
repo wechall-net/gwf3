@@ -20,7 +20,7 @@ foreach ($tVars['groups'] as $g)
 
 	$g instanceof GWF_Group;
 	$gid = $g->getID();
-	$href_edit = GWF_WEB_ROOT.'index.php?mo=Admin&me=GroupEdit&gid='.$gid;
+	$href_edit = GWF_WEB_ROOT . 'index.php?mo=Admin&me=GroupEdit&gid=' . $gid;
 	echo GWF_Table::column(GWF_HTML::anchor($href_edit, $gid));
 	echo GWF_Table::column($g->getVar('group_memberc'));
 	echo GWF_Table::column(GWF_HTML::anchor($href_edit, $g->getVar('group_name')));

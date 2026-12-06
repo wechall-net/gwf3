@@ -102,20 +102,20 @@ final class GWF_FormValidator
 					break;
 
 				case GWF_Form::TIME:
-					$check_need[] = $key.'h';
-					$check_need[] = $key.'i';
+					$check_need[] = $key . 'h';
+					$check_need[] = $key . 'i';
 					break;
 
 				case GWF_Form::DATE:
 				case GWF_Form::DATE_FUTURE:
 					switch ($data[4])
 					{
-						case 14: $check_need[] = $key.'s';
-						case 12: $check_need[] = $key.'i';
-						case 10: $check_need[] = $key.'h';
-						case 8: $check_need[] = $key.'d';
-						case 6: $check_need[] = $key.'m';
-						case 4: $check_need[] = $key.'y';
+						case 14: $check_need[] = $key . 's';
+						case 12: $check_need[] = $key . 'i';
+						case 10: $check_need[] = $key . 'h';
+						case 8: $check_need[] = $key . 'd';
+						case 6: $check_need[] = $key . 'm';
+						case 4: $check_need[] = $key . 'y';
 							break;
 						default: die('Date field is invalid in form!');
 					}
@@ -212,7 +212,7 @@ final class GWF_FormValidator
 			}
 
 			# Validators
-			$func_name = 'validate_'.Common::substrUntil($key, '[', $key);
+			$func_name = 'validate_' . Common::substrUntil($key, '[', $key);
 			$function = array($validator, $func_name);
 			if (!method_exists($validator, $func_name))
 			{

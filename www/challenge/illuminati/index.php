@@ -19,7 +19,7 @@ echo '<div class="chall">';
 echo GWF_Box::box($chall->lang('challenge'), $chall->lang('ct'));
 echo '</div>';
 
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 formSolutionbox($chall);
 
 echo $chall->copyrightFooter();

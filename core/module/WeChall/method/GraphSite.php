@@ -5,9 +5,9 @@ final class WeChall_GraphSite extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^usercount_graph/for/([^/]+)$ index.php?mo=WeChall&me=GraphSite&site=$1&type=sitehist_usercount&no_session=true'.PHP_EOL.
-			'RewriteRule ^challcount_graph/for/([^/]+)$ index.php?mo=WeChall&me=GraphSite&site=$1&type=sitehist_challcount&no_session=true'.PHP_EOL.
-			'RewriteRule ^score_graph/for/([^/]+)$ index.php?mo=WeChall&me=GraphSite&site=$1&type=sitehist_score&no_session=true'.PHP_EOL;
+			'RewriteRule ^usercount_graph/for/([^/]+)$ index.php?mo=WeChall&me=GraphSite&site=$1&type=sitehist_usercount&no_session=true' . PHP_EOL .
+			'RewriteRule ^challcount_graph/for/([^/]+)$ index.php?mo=WeChall&me=GraphSite&site=$1&type=sitehist_challcount&no_session=true' . PHP_EOL .
+			'RewriteRule ^score_graph/for/([^/]+)$ index.php?mo=WeChall&me=GraphSite&site=$1&type=sitehist_score&no_session=true' . PHP_EOL;
 	}
 
 	public function execute()
@@ -22,26 +22,26 @@ final class WeChall_GraphSite extends GWF_Method
 		if (false === ($site = WC_Site::getByName($sitename))) {
 			return $this->module->error('err_site');
 		}
-		require_once GWF_CORE_PATH.'module/WeChall/WC_HistorySite.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_HistorySite.php';
 		if (false === GDO::table('WC_HistorySite')->getWhitelistedBy($type, false)) {
 			return GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 		}
 
-		$dir = dirname(GWF_JPGRAPH_PATH).'/';
-		require_once $dir.'jpgraph.php';
-		require_once $dir.'jpgraph_date.php';
-		require_once $dir.'jpgraph_line.php';
-		require_once $dir.'jpgraph_plotline.php';
+		$dir = dirname(GWF_JPGRAPH_PATH) . '/';
+		require_once $dir . 'jpgraph.php';
+		require_once $dir . 'jpgraph_date.php';
+		require_once $dir . 'jpgraph_line.php';
+		require_once $dir . 'jpgraph_plotline.php';
 
 		return $this->graphB($site, $type);
 	}
 
 	private function graphB(WC_Site $site, $field)
 	{
-		$graphtitle = $this->module->lang('gt_site_'.$field, array($site->getVar('site_name')));
+		$graphtitle = $this->module->lang('gt_site_' . $field, array($site->getVar('site_name')));
 		$siteid = $site->getID();
 		$history = GDO::table('WC_HistorySite');
-		if (false === ($result = $history->select("sitehist_date, {$field}", 'sitehist_sid='.$siteid, 'sitehist_date ASC')))
+		if (false === ($result = $history->select("sitehist_date, {$field}", 'sitehist_sid=' . $siteid, 'sitehist_date ASC')))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}

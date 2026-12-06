@@ -3,10 +3,10 @@ require_once 'warconfig.php';
 chdir('../../../');
 define('GWF_PAGE_TITLE', 'Training: Warchall - The Beginning');
 require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {
-	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 1, 'challenge/warchall/begins/index.php', require_once __DIR__.'/solution.php');
+	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 1, 'challenge/warchall/begins/index.php', require_once __DIR__ . '/solution.php');
 }
 $chall->showHeader();
 
@@ -140,7 +140,7 @@ function warchall1createAccount(WC_Challenge $chall)
 	}
 
 	return
-		$back.
+		$back .
 // 		$form2->templateY($chall->lang('ft_setup_email')).
 		$form->templateY($chall->lang('ft_create_ssh_account'));
 }

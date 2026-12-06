@@ -1,7 +1,7 @@
 <?php
 $may_del = GWF_User::isInGroupS('moderator');
 $btn_del = $tLang->lang('btn_delete');
-$action = GWF_WEB_ROOT.'index.php?mo=Shoutbox&me=History';
+$action = GWF_WEB_ROOT . 'index.php?mo=Shoutbox&me=History';
 $csrf = GWF_CSRF::hiddenForm('shout');
 
 $headers = array(

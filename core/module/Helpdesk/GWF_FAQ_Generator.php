@@ -4,7 +4,7 @@ final class GWF_FAQ_Generator
 	public static function generate(Module_Helpdesk $module)
 	{
 		return
-		self::addNewFAQ($module).
+		self::addNewFAQ($module) .
 		self::remOldFAQ($module);
 	}
 

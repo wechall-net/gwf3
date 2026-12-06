@@ -2,15 +2,15 @@
 $lang = array(
 	'title' => 'Fix us',
 	'info' =>
-		'Deine Aufgabe ist es Zugriffsrechte auf die geheimen Lösungs-Foren zu den Z Challenges zu erhalten.<br/>'.
-		'Dein Plan ist Informationen über die Challenge Lösungen zu ergaunern, um deine Punktzahl auf wechall.net zu erhöhen.<br/>'.
-		'Z ist naiv, "Erst Klicken, dann Denken", und klickt sofort auf jeden Link den du ihm schickst.<br/>'.
-		'Dein weiterer Plan ist es, Z einen bösen aber unauffälligen Link zu schicken, und sobald er sich einloggt erhälst du ebenfalls Zugriff auf die Lösung-Boards.<br/>'.
-		'Gizmore hat gute Arbeit geleistet um XSS und CSRF unschädlich zu machen, also musst du einen anderen Weg finden, um dich als Z auszugeben.<br/>'.
-		'Während du den WeChall Quelltext durchsuchst, findest du ein geheimes Login Panel für die Z Lösung-Boards...<br/>'.
-		'<br/>'.
-		'<a href="%1$s">Einloggen</a><br/>'.
-		'<br/>'.
+		'Deine Aufgabe ist es Zugriffsrechte auf die geheimen Lösungs-Foren zu den Z Challenges zu erhalten.<br/>' .
+		'Dein Plan ist Informationen über die Challenge Lösungen zu ergaunern, um deine Punktzahl auf wechall.net zu erhöhen.<br/>' .
+		'Z ist naiv, "Erst Klicken, dann Denken", und klickt sofort auf jeden Link den du ihm schickst.<br/>' .
+		'Dein weiterer Plan ist es, Z einen bösen aber unauffälligen Link zu schicken, und sobald er sich einloggt erhälst du ebenfalls Zugriff auf die Lösung-Boards.<br/>' .
+		'Gizmore hat gute Arbeit geleistet um XSS und CSRF unschädlich zu machen, also musst du einen anderen Weg finden, um dich als Z auszugeben.<br/>' .
+		'Während du den WeChall Quelltext durchsuchst, findest du ein geheimes Login Panel für die Z Lösung-Boards...<br/>' .
+		'<br/>' .
+		'<a href="%1$s">Einloggen</a><br/>' .
+		'<br/>' .
 		'<a href="%2$s">Zum Geheimen Forum</a><br/>',
 	'send_to_z' => 'Einen Link an Z senden',
 	'err_bad' => 'So funktioniert das nicht!',

@@ -61,47 +61,47 @@ $lang = array(
 	'cfg_show_avatar' => 'Mostrar cargador de ávatar',
 	############################ # --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
-	'chmaila_subj' => GWF_SITENAME.': Cambio de email',
+	'chmaila_subj' => GWF_SITENAME . ': Cambio de email',
 	'chmaila_body' =>
-		'Estimado/a %s,'.PHP_EOL.
-		PHP_EOL.
-		'Usted pidió cambiar su email en '.GWF_SITENAME.'.'.PHP_EOL.
-		'Para hacerlo, debe visitar el enlace que aparece a continuación.'.PHP_EOL.
-		'En caso de no haber solicitado el cambio de su dirección de email, puede ignorar este email o avisarnos sobre ello.'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Atentamente'.PHP_EOL.
-		'El personal de '.GWF_SITENAME.
+		'Estimado/a %s,' . PHP_EOL .
+		PHP_EOL .
+		'Usted pidió cambiar su email en ' . GWF_SITENAME . '.' . PHP_EOL .
+		'Para hacerlo, debe visitar el enlace que aparece a continuación.' . PHP_EOL .
+		'En caso de no haber solicitado el cambio de su dirección de email, puede ignorar este email o avisarnos sobre ello.' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Atentamente' . PHP_EOL .
+		'El personal de ' . GWF_SITENAME .
 		'',
 	# CHANGE MAIL B
-	'chmailb_subj' => GWF_SITENAME.': Confirmación de email',
+	'chmailb_subj' => GWF_SITENAME . ': Confirmación de email',
 	'chmailb_body' =>
-		'Estimado/a %s,'.PHP_EOL.
-		PHP_EOL.
-	'Para usar esta dirección de email como su principal dirección de contacto, deberá confirmarlo visitando el enlace de abajo:'.PHP_EOL.
-	'%s'.PHP_EOL.
-	PHP_EOL.
-	'Atentamente'.PHP_EOL.
-	'El personal de '.GWF_SITENAME.'',
+		'Estimado/a %s,' . PHP_EOL .
+		PHP_EOL .
+	'Para usar esta dirección de email como su principal dirección de contacto, deberá confirmarlo visitando el enlace de abajo:' . PHP_EOL .
+	'%s' . PHP_EOL .
+	PHP_EOL .
+	'Atentamente' . PHP_EOL .
+	'El personal de ' . GWF_SITENAME . '',
 
 	# CHANGE DEMO
-	'chdemo_subj' => GWF_SITENAME.': Cambio de configuración demográfica',
+	'chdemo_subj' => GWF_SITENAME . ': Cambio de configuración demográfica',
 	'chdemo_body' =>
-		'Estimado/a %s'.PHP_EOL.
-		PHP_EOL.'Ha pedido actualizar o cambiar su configuración demográfica.'.PHP_EOL.
-		'Puede hacerlo sólo una vez en %s, por lo tanto, por favor, asegúrese de que su configuración es correcta antes de continuar.'.PHP_EOL.
-		PHP_EOL.
-		'Sexo: %s'.PHP_EOL.
-		'País: %s'.PHP_EOL.
-		'Idioma principal: %s'.PHP_EOL.
-		'Idioma secundario: %s'.PHP_EOL.
-		'Fecha de nacimiento: %s'.PHP_EOL.
-		PHP_EOL.
-		'Si quiere mantener esta configuración, visite el siguiente enlace:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		'Atentamente'.PHP_EOL.
-		'El personal de '.GWF_SITENAME.'',
+		'Estimado/a %s' . PHP_EOL .
+		PHP_EOL . 'Ha pedido actualizar o cambiar su configuración demográfica.' . PHP_EOL .
+		'Puede hacerlo sólo una vez en %s, por lo tanto, por favor, asegúrese de que su configuración es correcta antes de continuar.' . PHP_EOL .
+		PHP_EOL .
+		'Sexo: %s' . PHP_EOL .
+		'País: %s' . PHP_EOL .
+		'Idioma principal: %s' . PHP_EOL .
+		'Idioma secundario: %s' . PHP_EOL .
+		'Fecha de nacimiento: %s' . PHP_EOL .
+		PHP_EOL .
+		'Si quiere mantener esta configuración, visite el siguiente enlace:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		'Atentamente' . PHP_EOL .
+		'El personal de ' . GWF_SITENAME . '',
 
 	# New Flags
 	'th_allow_email' => 'Permitir que usuarios le envien emails',
@@ -116,24 +116,24 @@ $lang = array(
 
 	# v2.02 Account Deletion
 	'pt_accrm' => 'Borrar su cuenta',
-	'mt_accrm' => 'Borrar su cuenta en '.GWF_SITENAME,
+	'mt_accrm' => 'Borrar su cuenta en ' . GWF_SITENAME,
 	'pi_accrm' =>
-		'Parece que quiere borrar su cuenta en '.GWF_SITENAME.'.<br/>'.
-		'Estamos tristes por escuchar eso, su cuenta no será borrada, sólo será desactivada.<br/>'.
-		'Todos los enlaces a su nombre de usuario, perfiles, etcétera, pasarán a ser inusables o renombrados a invitado. Esto es irreversible.<br/>'.
+		'Parece que quiere borrar su cuenta en ' . GWF_SITENAME . '.<br/>' .
+		'Estamos tristes por escuchar eso, su cuenta no será borrada, sólo será desactivada.<br/>' .
+		'Todos los enlaces a su nombre de usuario, perfiles, etcétera, pasarán a ser inusables o renombrados a invitado. Esto es irreversible.<br/>' .
 		'Antes de continuar la deshabilitación de su cuenta, puede dejarnos un mensaje con la(s) razón(es) que le han llevado a ello.<br/>',
 	'th_accrm_note' => 'Mensaje',
 	'btn_accrm' => 'Borrar cuenta',
 	'msg_accrm' => 'Su cuenta se marcó para la eliminación y todas las referencias serán borradas.<br/>Ha sido deslogeado.',
-	'ms_accrm' => GWF_SITENAME.': Borrado de cuenta de %s ',
+	'ms_accrm' => GWF_SITENAME . ': Borrado de cuenta de %s ',
 	'mb_accrm' =>
-		'Estimado Staff'.PHP_EOL.
-		''.PHP_EOL.
-		'El usuario %s acaba de borrar su cuenta y dejó esta nota:'.PHP_EOL.PHP_EOL.
+		'Estimado Staff' . PHP_EOL .
+		'' . PHP_EOL .
+		'El usuario %s acaba de borrar su cuenta y dejó esta nota:' . PHP_EOL . PHP_EOL .
 		'%s',
 	'mb_accrm_empty' =>
-		'Estimado Staff'.PHP_EOL.
-		''.PHP_EOL.
+		'Estimado Staff' . PHP_EOL .
+		'' . PHP_EOL .
 		'El usuario %s acaba de borrar su cuenta.',
 
 	# v2.03 Email Options
@@ -159,13 +159,13 @@ $lang = array(
 	'err_gpg_fine' => 'Ya tienes una clave GPG. Por favor borrala primero.',
 	'msg_gpg_del' => 'Tu clave GPG ha sido borrada satisfactoriamente.',
 	'msg_setup_gpg' => 'Tu GPG has sido guardado y esta en uso ahora.',
-	'mails_gpg' => GWF_SITENAME.': Instalación Encriptación GPG',
+	'mails_gpg' => GWF_SITENAME . ': Instalación Encriptación GPG',
 	'mailb_gpg' => 'Querido/a %s,
 Has decidido activar la encriptación GPG para los emails enviados por este robot
 Para ello, sigue el siguiente enlace:
 %s
 Saludos 
-El personal de '.GWF_SITENAME,
+El personal de ' . GWF_SITENAME,
 
 	# 204
 	'th_change_pw' => '<a href="%s">Cambia tu contraseña</a>',
@@ -177,27 +177,27 @@ El personal de '.GWF_SITENAME,
 	'err_email_taken' => 'This email address is already in use.',
 	# v3.01 (record IPs)
 	'btn_record_enable' => 'IP Recording',
-	'mail_signature' => GWF_SITENAME.' Security Robot',
-	'mails_record_disabled' => GWF_SITENAME.': IP Recording',
+	'mail_signature' => GWF_SITENAME . ' Security Robot',
+	'mails_record_disabled' => GWF_SITENAME . ': IP Recording',
 	'mailv_record_disabled' => 'IP recording has been disabled for your account.',
-	'mails_record_alert' => GWF_SITENAME.': Security Alert',
+	'mails_record_alert' => GWF_SITENAME . ': Security Alert',
 	'mailv_record_alert' => 'There has been access to your account via an unknown UserAgent or an unknown/suspicious IP.',
 	'mailb_record_alert' =>
-		'Hello %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'UserAgent: %s'.PHP_EOL.
-		'IP address: %s'.PHP_EOL.
-		'Hostname: %s'.PHP_EOL.
-		PHP_EOL.
-		'You can ignore this Email safely or maybe you like to review all IPs:'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Kind Regards'.PHP_EOL.
-		'The %s'.PHP_EOL,
+		'Hello %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'UserAgent: %s' . PHP_EOL .
+		'IP address: %s' . PHP_EOL .
+		'Hostname: %s' . PHP_EOL .
+		PHP_EOL .
+		'You can ignore this Email safely or maybe you like to review all IPs:' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Kind Regards' . PHP_EOL .
+		'The %s' . PHP_EOL,
 	# 4 Checkboxes
 	'th_record_ips' => 'Monitor <a href="%s">IP access</a>',
 	'tt_record_ips' => 'Record access to your account by IP so you can review it. Entries cannot be deleted!',

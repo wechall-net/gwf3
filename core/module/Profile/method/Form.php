@@ -5,7 +5,7 @@ final class Profile_Form extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^profile_settings$ index.php?mo=Profile&me=Form'.PHP_EOL;
+		return 'RewriteRule ^profile_settings$ index.php?mo=Profile&me=Form' . PHP_EOL;
 	}
 
 	public function getPageMenuLinks()
@@ -23,7 +23,7 @@ final class Profile_Form extends GWF_Method
 	{
 		if (false !== Common::getPost('edit'))
 		{
-			return $this->onEditSettings().$this->templateSettings();
+			return $this->onEditSettings() . $this->templateSettings();
 		}
 
 		GWF_Website::setPageTitle($this->module->lang('pt_settings'));
@@ -40,7 +40,7 @@ final class Profile_Form extends GWF_Method
 
 	private function getForm(GWF_Profile $profile)
 	{
-		$href_poi_white = GWF_WEB_ROOT.'index.php?mo=Profile&amp;me=POISWhitelist';
+		$href_poi_white = GWF_WEB_ROOT . 'index.php?mo=Profile&amp;me=POISWhitelist';
 		$data = array(
 			'firstname' => array(GWF_Form::STRING, $profile->getVar('prof_firstname'), $this->module->lang('th_firstname'), '', 32, false),
 			'lastname' => array(GWF_Form::STRING, $profile->getVar('prof_lastname'), $this->module->lang('th_lastname'), '', 32, false),

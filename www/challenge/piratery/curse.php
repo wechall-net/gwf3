@@ -54,10 +54,10 @@ final class PirateryCurse
 		}
 		foreach (self::$FILES[$curse] as $file)
 		{
-			$href = GWF_WEB_ROOT.'challenge/piratery/curse/'.$file;
+			$href = GWF_WEB_ROOT . 'challenge/piratery/curse/' . $file;
 			echo substr($file, -4) === '.css'
-				? sprintf('<link rel="stylesheet" type="text/css" href="%s" />', $href).PHP_EOL
-				: sprintf('<script src="%s"></script>', $href).PHP_EOL;
+				? sprintf('<link rel="stylesheet" type="text/css" href="%s" />', $href) . PHP_EOL
+				: sprintf('<script src="%s"></script>', $href) . PHP_EOL;
 		}
 	}
 }

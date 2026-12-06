@@ -2,10 +2,10 @@
 $u = $tVars['user']; $u instanceof GWF_User;
 $p = $tVars['profile']; $p instanceof GWF_Profile;
 $user = GWF_User::getStaticOrGuest();
-echo '<h1>'.$tLang->lang('pt_profile', array( $u->displayUsername())).'</h1>';
+echo '<h1>' . $tLang->lang('pt_profile', array( $u->displayUsername())) . '</h1>';
 if ($p->isHidden($user))
 {
-	echo '<h2>'.$tLang->lang('err_hidden').'</h2>';
+	echo '<h2>' . $tLang->lang('err_hidden') . '</h2>';
 	return;
 }
 
@@ -43,7 +43,7 @@ if (!$p->isContactHidden($user))
 	if ('' !== ($v = $p->display('prof_street'))) {
 		echo gwfProfileRow($tLang->lang('th_street'), $v);
 	}
-	if (' ' !== ($v = ($p->display('prof_zip').' '.$p->display('prof_city')))) {
+	if (' ' !== ($v = ($p->display('prof_zip') . ' ' . $p->display('prof_city')))) {
 		echo gwfProfileRow($tLang->lang('th_city'), $v);
 	}
 	$v = $p->display('prof_tel');
@@ -80,8 +80,8 @@ echo GWF_Table::end();
 function gwfProfileRow($head, $value)
 {
 	return
-		GWF_Table::rowStart().
-		sprintf('<th>%s</th><td>%s</td>', $head, $value).
+		GWF_Table::rowStart() .
+		sprintf('<th>%s</th><td>%s</td>', $head, $value) .
 		GWF_Table::rowEnd();
 }
 ?>

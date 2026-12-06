@@ -33,7 +33,7 @@ final class Admin_Groups extends GWF_Method
 //			return $error;
 //		}
 //
-		return $this->module->templateNav().$this->templateGroups();
+		return $this->module->templateNav() . $this->templateGroups();
 	}
 
 	################
@@ -58,12 +58,12 @@ final class Admin_Groups extends GWF_Method
 		$nItems = $grps->countRows();
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp($page, 1, $nPages);
-		$pmhref= GWF_WEB_ROOT.sprintf('index.php?mo=Admin&me=Groups&by=%s&dir=%s&page=%%PAGE%%', urlencode($by), urlencode($dir));
+		$pmhref= GWF_WEB_ROOT . sprintf('index.php?mo=Admin&me=Groups&by=%s&dir=%s&page=%%PAGE%%', urlencode($by), urlencode($dir));
 		$tVars = array(
 			'pagemenu' => GWF_PageMenu::display($page, $nPages, $pmhref),
 			'groups' => $grps->selectObjects('*', '', $orderby, $ipp, GWF_PageMenu::getFrom($page, $ipp)),
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=Admin&me=Groups&by=%BY%&dir=%DIR%&page=1',
-			'href_add' => GWF_WEB_ROOT.'index.php?mo=Admin&me=GroupAdd',
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=Admin&me=Groups&by=%BY%&dir=%DIR%&page=1',
+			'href_add' => GWF_WEB_ROOT . 'index.php?mo=Admin&me=GroupAdd',
 //			'table' => GWF_Table::displayGDO($this->module, GDO::table('GWF_Group'), GWF_Session::getUser(), $this->getMethodHref()),
 		);
 		return $this->module->templatePHP('groups.php', $tVars);

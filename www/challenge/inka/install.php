@@ -3,7 +3,7 @@ chdir('../../');
 require_once('challenge/html_head.php');
 define('GWF_PAGE_TITLE', 'Inka');
 $title = GWF_PAGE_TITLE;
-html_head('Install: '.$title);
+html_head('Install: ' . $title);
 if (!GWF_User::isAdminS())
 {
 	return htmlSendToLogin('Better be admin !');

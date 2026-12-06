@@ -3,7 +3,7 @@
 chdir('../../../../');
 define('GWF_PAGE_TITLE', 'Training: Math Pyramid');
 require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH.'inc/3p/EvalMath.php';
+require_once GWF_CORE_PATH . 'inc/3p/EvalMath.php';
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/training/math/pyramid/index.php', false);
 }
@@ -34,7 +34,7 @@ $c4 = '<b>Miles Kaufmann</b>';
 echo GWF_Box::box($chall->lang('info', array($maxlen, $img, $c1, $c2, $c3, $c4)), $chall->lang('title'));
 
 if (WC_ChallSolved::hasSolved(GWF_Session::getUserID(), $chall->getID())) {
-	require_once GWF_CORE_PATH.'module/WeChall/WC_MathChall.php';
+	require_once GWF_CORE_PATH . 'module/WeChall/WC_MathChall.php';
 	echo GWF_Box::box(WC_HTML::lang('msg_wmc_solved', array($chall->display('chall_title'), WC_MathChall::getLimitedHREF($chall, 0))));
 }
 
@@ -84,8 +84,8 @@ function math_pyramid_check(WC_Challenge $chall, $formula, $maxlen, $precision=4
 	foreach ($tests as $a => $result)
 	{
 		$result2 = $eval->evaluate("f($a)");
-		$result = sprintf('%.0'.$precision.'f', $result);
-		$result2 = sprintf('%.0'.$precision.'f', $result2);
+		$result = sprintf('%.0' . $precision . 'f', $result);
+		$result2 = sprintf('%.0' . $precision . 'f', $result2);
 		if ($result === $result2) {
 			$back .= GWF_HTML::message('Math Pyramid', $chall->lang('msg_correct', array($a, $result2, $result)), false);
 			$correct++;
@@ -94,7 +94,7 @@ function math_pyramid_check(WC_Challenge $chall, $formula, $maxlen, $precision=4
 		}
 	}
 
-	require_once GWF_CORE_PATH.'module/WeChall/WC_MathChall.php';
+	require_once GWF_CORE_PATH . 'module/WeChall/WC_MathChall.php';
 	if (($chall->getID() > 0) && ($correct === count($tests))) {
 		if (false === WC_MathChall::insertSolution($chall->getID(), GWF_Session::getUserID(), $formula)) {
 			$back .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));

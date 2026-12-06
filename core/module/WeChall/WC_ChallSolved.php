@@ -13,7 +13,7 @@ final class WC_ChallSolved extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_chall_solved'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_chall_solved'; }
 	public function getOptionsName() { return 'csolve_options'; }
 	public function getColumnDefines()
 	{

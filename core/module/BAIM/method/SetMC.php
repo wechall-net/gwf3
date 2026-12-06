@@ -22,7 +22,7 @@ final class BAIM_SetMC extends GWF_Method
 			$back = $this->onSetMC($this->row);
 		}
 
-		return $back.$this->templateMC($this->row);
+		return $back . $this->templateMC($this->row);
 	}
 
 	private function formMC(BAIM_MC $row)

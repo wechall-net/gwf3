@@ -9,8 +9,8 @@
 
 	for ($i = 1; $i <= 5; $i++)
 	{
-		$href = GWF_WEB_ROOT.$tLang->lang('menu_U221').'/'.$i;
-		echo sprintf('<a href="%s">%s</a>', $href, $tLang->lang('when'.$i.'_title'));
+		$href = GWF_WEB_ROOT . $tLang->lang('menu_U221') . '/' . $i;
+		echo sprintf('<a href="%s">%s</a>', $href, $tLang->lang('when' . $i . '_title'));
 	}
 //	foreach ($tLang->lang('soft_1_3') as $txt)
 //	{

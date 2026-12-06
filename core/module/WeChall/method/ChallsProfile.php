@@ -13,13 +13,13 @@ final class WeChall_ChallsProfile extends GWF_Method
 	{
 		$whitelist = array('chall_score','chall_title','chall_creator_name','chall_solvecount','chall_date','chall_dif','chall_edu','chall_fun','csolve_date', 'csolve_time_taken');
 
-		require_once GWF_CORE_PATH.'module/WeChall/WC_ChallSolved.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_ChallSolved.php';
 		$challs = GDO::table('WC_Challenge');
 
 		$db = gdo_db();
 		$uid = $user->getVar('user_id');
-		$challs = GWF_TABLE_PREFIX.'wc_chall';
-		$solved = GWF_TABLE_PREFIX.'wc_chall_solved';
+		$challs = GWF_TABLE_PREFIX . 'wc_chall';
+		$solved = GWF_TABLE_PREFIX . 'wc_chall_solved';
 
 		$by = GDO::getWhitelistedByS(Common::getGet('pcby'), $whitelist, self::DEFAULT_BY);
 		$dir = GDO::getWhitelistedDirS(Common::getGet('pcdir'), self::DEFAULT_DIR);
@@ -29,7 +29,7 @@ final class WeChall_ChallsProfile extends GWF_Method
 
 		$tVars = array(
 			'data' => $db->queryAll($query),
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=Profile&me=Profile&username='.$user->urlencode('user_name').'&pcby=%BY%&pcdir=%DIR%#wc_profile_challenges',
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=Profile&me=Profile&username=' . $user->urlencode('user_name') . '&pcby=%BY%&pcdir=%DIR%#wc_profile_challenges',
 			'table_title' => $this->module->lang('tt_challs_for', array('', $user->display('user_name'))),
 		);
 		return $this->module->templatePHP('challs_profile.php', $tVars);

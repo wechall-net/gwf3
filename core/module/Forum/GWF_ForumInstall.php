@@ -40,7 +40,7 @@ final class GWF_ForumInstall
 			'post_min_level' => array('0', 'int', 0, '1000000'),
 
 			'gwf2_rewrites' => array(false, 'bool'), # wc4/oldurl sheme
-		)).
+		)) .
 		self::installForumDefaults($module);
 	}
 
@@ -71,7 +71,7 @@ final class GWF_ForumInstall
 		}
 
 		# Make Admins and Staff become Moderator
-		return $back.self::installAdminToMod($module).self::installAttachments($module);
+		return $back . self::installAdminToMod($module) . self::installAttachments($module);
 	}
 
 	/**

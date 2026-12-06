@@ -21,9 +21,9 @@ final class Forum_Reply extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^forum/quote/post/([0-9]+)/[^/]+$ index.php?mo=Forum&me=Reply&pid=$1&quote=yes'.PHP_EOL.
-			'RewriteRule ^forum/reply/to/post/([0-9]+)/[^/]+$ index.php?mo=Forum&me=Reply&pid=$1'.PHP_EOL.
-			'RewriteRule ^forum/reply/to/thread/([0-9]+)/[^/]+$ index.php?mo=Forum&me=Reply&tid=$1'.PHP_EOL;
+			'RewriteRule ^forum/quote/post/([0-9]+)/[^/]+$ index.php?mo=Forum&me=Reply&pid=$1&quote=yes' . PHP_EOL .
+			'RewriteRule ^forum/reply/to/post/([0-9]+)/[^/]+$ index.php?mo=Forum&me=Reply&pid=$1' . PHP_EOL .
+			'RewriteRule ^forum/reply/to/thread/([0-9]+)/[^/]+$ index.php?mo=Forum&me=Reply&tid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -40,7 +40,7 @@ final class Forum_Reply extends GWF_Method
 			return $this->onReply();
 		}
 
-		return $this->templateLastPosts().$this->templateReply();
+		return $this->templateLastPosts() . $this->templateReply();
 	}
 
 	################
@@ -129,7 +129,7 @@ final class Forum_Reply extends GWF_Method
 		$msg = $this->post->getVar('post_message');
 		$uname = $this->post->getUser()->displayUsername();
 		$date = $this->post->getVar('post_date'); # displayPostDate();
-		return sprintf('[quote=%s date=%s]%s[/quote]', $uname, $date, PHP_EOL.$msg.PHP_EOL).PHP_EOL;
+		return sprintf('[quote=%s date=%s]%s[/quote]', $uname, $date, PHP_EOL . $msg . PHP_EOL) . PHP_EOL;
 	}
 
 	################
@@ -139,7 +139,7 @@ final class Forum_Reply extends GWF_Method
 	{
 		$form = $this->getForm();
 
-		$url = $_SERVER['REQUEST_URI'].'#form';
+		$url = $_SERVER['REQUEST_URI'] . '#form';
 
 		$tVars = array(
 			'form' => $form->templateY($this->module->lang('ft_reply'), $url),
@@ -194,10 +194,10 @@ final class Forum_Reply extends GWF_Method
 			'term' => '',
 		);
 
-		return $error.
-			$this->templateLastPosts().
-			'<a name="form"></a>'.
-			$this->module->templatePHP('show_thread.php', $tVars).
+		return $error .
+			$this->templateLastPosts() .
+			'<a name="form"></a>' .
+			$this->module->templatePHP('show_thread.php', $tVars) .
 			$this->templateReply(true);
 	}
 
@@ -208,7 +208,7 @@ final class Forum_Reply extends GWF_Method
 	{
 		$form = $this->getForm();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateReply();
+			return $error . $this->templateReply();
 		}
 
 		# Gather vars

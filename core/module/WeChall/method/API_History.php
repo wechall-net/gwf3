@@ -95,15 +95,15 @@ final class WeChall_API_History extends GWF_Method
 
 	private function history()
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_HistoryUser2.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_HistoryUser2.php';
 		$conditions = array();
 		if ($this->user !== false) {
-			$conditions[] = 'userhist_uid='.$this->user->getVar('user_id');
+			$conditions[] = 'userhist_uid=' . $this->user->getVar('user_id');
 		} else {
-			$conditions[] = 'userhist_options&'.WC_HistoryUser2::NO_XSS.'=0';
+			$conditions[] = 'userhist_options&' . WC_HistoryUser2::NO_XSS . '=0';
 		}
 		if ($this->site !== false) {
-			$conditions[] = 'userhist_sid='.$this->site->getVar('site_id');
+			$conditions[] = 'userhist_sid=' . $this->site->getVar('site_id');
 		}
 		if ($this->time !== false) {
 			$conditions[] = "userhist_date>=$this->time";
@@ -112,20 +112,20 @@ final class WeChall_API_History extends GWF_Method
 //		var_dump($conditions);
 
 		$conditions = implode(' AND ', $conditions);
-		$users = GWF_TABLE_PREFIX.'user';
-		$sites = GWF_TABLE_PREFIX.'wc_site';
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
+		$users = GWF_TABLE_PREFIX . 'user';
+		$sites = GWF_TABLE_PREFIX . 'wc_site';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
 		$query =
-			"SELECT userhist_date, userhist_type, user_name, site_name, ".
-			"regat_onsitename, userhist_onsiterank, userhist_onsitescore, site_maxscore, userhist_percent, userhist_gain_perc, ".
-			"userhist_totalscore, userhist_gain_score, userhist_options, regat_options ".
-			"FROM ".GWF_TABLE_PREFIX.'wc_user_history2 '.
-			"INNER JOIN $users ON user_id=userhist_uid ".
-			"INNER JOIN $sites ON site_id=userhist_sid ".
-			"INNER JOIN $regat ON regat_uid=userhist_uid AND regat_sid=userhist_sid ".
-			"WHERE $conditions ".
-			"ORDER BY userhist_date DESC ".
-			"LIMIT ".$this->limit;
+			"SELECT userhist_date, userhist_type, user_name, site_name, " .
+			"regat_onsitename, userhist_onsiterank, userhist_onsitescore, site_maxscore, userhist_percent, userhist_gain_perc, " .
+			"userhist_totalscore, userhist_gain_score, userhist_options, regat_options " .
+			"FROM " . GWF_TABLE_PREFIX . 'wc_user_history2 ' .
+			"INNER JOIN $users ON user_id=userhist_uid " .
+			"INNER JOIN $sites ON site_id=userhist_sid " .
+			"INNER JOIN $regat ON regat_uid=userhist_uid AND regat_sid=userhist_sid " .
+			"WHERE $conditions " .
+			"ORDER BY userhist_date DESC " .
+			"LIMIT " . $this->limit;
 		$db = gdo_db();
 
 		if (false === ($result = $db->queryRead($query))) {
@@ -157,18 +157,18 @@ final class WeChall_API_History extends GWF_Method
 //		'OnSiteName::OnSiteRank::OnSiteScore::MaxOnSiteScore::OnSitePercent::GainOnsitePercent::<br/>'.
 //		'Totalscore::GainTotalscore<br/>'.
 		return
-			($priv_hist ? $unknown : GWF_Time::getDate(GWF_Date::LEN_SECOND, $entry[0])) .'::'.
-			$entry[1].'::'.
-			$this->escapeCSV($entry[2]).'::'.
-			$this->escapeCSV($entry[3]).'::'.
-			($hide_uname ? $unknown : $this->escapeCSV($entry[4])).'::'.
-			$entry[5].'::'.
-			$entry[6].'::'.
-			$entry[7].'::'.
-			sprintf('%.02f%%', $entry[8]/100).'::'.
-			sprintf('%.02f%%', $entry[9]/100).'::'.
-			$entry[10].'::'.
-			$entry[11]."\n";
+			($priv_hist ? $unknown : GWF_Time::getDate(GWF_Date::LEN_SECOND, $entry[0])) . '::' .
+			$entry[1] . '::' .
+			$this->escapeCSV($entry[2]) . '::' .
+			$this->escapeCSV($entry[3]) . '::' .
+			($hide_uname ? $unknown : $this->escapeCSV($entry[4])) . '::' .
+			$entry[5] . '::' .
+			$entry[6] . '::' .
+			$entry[7] . '::' .
+			sprintf('%.02f%%', $entry[8]/100) . '::' .
+			sprintf('%.02f%%', $entry[9]/100) . '::' .
+			$entry[10] . '::' .
+			$entry[11] . "\n";
 	}
 }
 ?>

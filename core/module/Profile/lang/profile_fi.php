@@ -6,20 +6,20 @@ $lang = array(
 	'pt_settings' => 'Profiilin asetukset',
 
 	# Meta Tags
-	'mt_profile' => '%sn profiili, '.GWF_SITENAME.', %s, Profiili',
-	'mt_settings' => GWF_SITENAME.', Profiili, Asetukset, Muokkaa, Ota yhteyttä, Data',
+	'mt_profile' => '%sn profiili, ' . GWF_SITENAME . ', %s, Profiili',
+	'mt_settings' => GWF_SITENAME . ', Profiili, Asetukset, Muokkaa, Ota yhteyttä, Data',
 
 	# Meta Description
-	'md_profile' => '%sn profiili on '.GWF_SITENAME.'.',
-	'md_settings' => 'Profiilisi asetukset '.GWF_SITENAME.'.',
+	'md_profile' => '%sn profiili on ' . GWF_SITENAME . '.',
+	'md_settings' => 'Profiilisi asetukset ' . GWF_SITENAME . '.',
 
 	# Info
 	'pi_help' =>
-		'Ladataksesti avatarin, käytä päätunnusta.<br/>'.
-		'Lisätäksesi allekirjoitukset foorumiin, käytä foorumin asetuksia.<br/>'.
-		'Yksityisviesteillä ja muilla moduuleilla on oma, erillinen sivu asetuksille.<br/>'.
-		'<b>Kaikki profiilin asetukset ovat näkyvillä julkisesti, joten älä kerro liikaa itsestäsi</b>.<br/>'.
-		'Jos piilotat sähköpostisi, tarkista myös tunnuksesi asetukset, sillä siellä on myös globaalin sähköpostin astukset.<br/>'.
+		'Ladataksesti avatarin, käytä päätunnusta.<br/>' .
+		'Lisätäksesi allekirjoitukset foorumiin, käytä foorumin asetuksia.<br/>' .
+		'Yksityisviesteillä ja muilla moduuleilla on oma, erillinen sivu asetuksille.<br/>' .
+		'<b>Kaikki profiilin asetukset ovat näkyvillä julkisesti, joten älä kerro liikaa itsestäsi</b>.<br/>' .
+		'Jos piilotat sähköpostisi, tarkista myös tunnuksesi asetukset, sillä siellä on myös globaalin sähköpostin astukset.<br/>' .
 		'Voit piilottaa profiilisi vierailta ja hakukoneilta.',
 
 	# Errors

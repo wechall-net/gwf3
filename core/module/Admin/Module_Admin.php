@@ -21,7 +21,7 @@ final class Module_Admin extends GWF_Module
 	########################
 	### Config / Install ###
 	########################
-	public function onInstall($dropTable) { require_once GWF_CORE_PATH.'module/Admin/GWF_AdminInstall.php'; return GWF_AdminInstall::onInstall($this, $dropTable); }
+	public function onInstall($dropTable) { require_once GWF_CORE_PATH . 'module/Admin/GWF_AdminInstall.php'; return GWF_AdminInstall::onInstall($this, $dropTable); }
 	public function cfgUsersPerPage() { return $this->getModuleVarInt('users_per_page', 50); }
 	public function cfgSuperHash() { return $this->getModuleVar('super_hash', ''); }
 	public function cfgHasPassword() { return $this->cfgSuperHash() !== ''; }
@@ -123,13 +123,13 @@ final class Module_Admin extends GWF_Module
 	public static function getInstallAllURL() { return sprintf('%s%s/install_all', GWF_WEB_ROOT, self::ADMIN_URL_NAME); }
 	public static function getSortURL($orderby, $orderdir) { return sprintf('%s%s/modules/by/%s/%s', GWF_WEB_ROOT, self::ADMIN_URL_NAME, $orderby, $orderdir); }
 	public static function getModulesURL() { return sprintf('%s%s', GWF_WEB_ROOT, self::ADMIN_URL_NAME); }
-	public static function getSuperuserBlockURL() { return GWF_WEB_ROOT.'index.php?mo=Admin&me=Superuser&prompt=now'; }
-	public static function getSuperuserSetupURL() { return GWF_WEB_ROOT.'index.php?mo=Admin&me=SetPass'; }
-	public static function getUsersURL() { return GWF_WEB_ROOT.'index.php?mo=Admin&me=Users'; }
-	public static function getUserEditURL($userid) { return GWF_WEB_ROOT.'index.php?mo=Admin&me=UserEdit&uid='.$userid; }
-	public static function getGroupsURL() { return GWF_WEB_ROOT.'index.php?mo=Admin&me=Groups'; }
-	public static function getGroupEditURL($groupid) { return GWF_WEB_ROOT.'index.php?mo=Admin&me=GroupEdit&uid='.$groupid; }
-	public static function getLoginAsURL($username='') { return GWF_WEB_ROOT.'index.php?mo=Admin&me=LoginAs&username='.urlencode($username); }
+	public static function getSuperuserBlockURL() { return GWF_WEB_ROOT . 'index.php?mo=Admin&me=Superuser&prompt=now'; }
+	public static function getSuperuserSetupURL() { return GWF_WEB_ROOT . 'index.php?mo=Admin&me=SetPass'; }
+	public static function getUsersURL() { return GWF_WEB_ROOT . 'index.php?mo=Admin&me=Users'; }
+	public static function getUserEditURL($userid) { return GWF_WEB_ROOT . 'index.php?mo=Admin&me=UserEdit&uid=' . $userid; }
+	public static function getGroupsURL() { return GWF_WEB_ROOT . 'index.php?mo=Admin&me=Groups'; }
+	public static function getGroupEditURL($groupid) { return GWF_WEB_ROOT . 'index.php?mo=Admin&me=GroupEdit&uid=' . $groupid; }
+	public static function getLoginAsURL($username='') { return GWF_WEB_ROOT . 'index.php?mo=Admin&me=LoginAs&username=' . urlencode($username); }
 	public function getMoveUpURL($modulename) { return $this->getMoveURL('up', $modulename); }
 	public function getMoveDownURL($modulename) { return $this->getMoveURL('down', $modulename); }
 	public function getMoveFirstURL($modulename) { return $this->getMoveURL('first', $modulename); }

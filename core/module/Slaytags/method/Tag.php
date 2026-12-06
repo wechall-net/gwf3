@@ -12,7 +12,7 @@ final class Slaytags_Tag extends GWF_Method
 
 		if (isset($_POST['doit']))
 		{
-			return $this->onTag($song).$this->templateTag($song);
+			return $this->onTag($song) . $this->templateTag($song);
 		}
 
 		return $this->templateTag($song);
@@ -29,7 +29,7 @@ final class Slaytags_Tag extends GWF_Method
 			'has_tagged' => $has_tagged,
 			'form' => $form->templateY($this->module->lang('ft_tag')),
 // 			'form' => $this->getTinyFormTag($song),
-			'href_add_tag' => $this->module->getMethodURL('AddTag', '&stid='.$song->getID()),
+			'href_add_tag' => $this->module->getMethodURL('AddTag', '&stid=' . $song->getID()),
 		);
 		return $this->module->template('tag.tpl', $tVars);
 	}
@@ -76,7 +76,7 @@ final class Slaytags_Tag extends GWF_Method
 			$text = $this->module->lang($key, array($tag, $song->getVotePercent($tag)));
 			$html .= sprintf('<input type="checkbox" name="tag_%s"%s /><span>%s</span>', $tag, $checked, $text);
 		}
-		$html .= '</div>'.PHP_EOL;
+		$html .= '</div>' . PHP_EOL;
 
 		$data['html'] = array(GWF_Form::HTML, $html);
 		$data['doit'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_tag'));

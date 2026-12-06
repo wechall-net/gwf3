@@ -2,7 +2,7 @@
 chdir('../../../');
 define('GWF_PAGE_TITLE', 'Zebra');
 require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/Hirsch/Zebra/index.php', 'saFFari');
 }
@@ -16,9 +16,9 @@ $title = $chall->lang('title');
 echo GWF_Box::box($chall->lang('info'), $title);
 
 $path = 'zebra.png';
-$image = sprintf('<img src="%s" width="120" height="60" alt="%s" title="%s" style="padding-left:100px;" />', $path, $title, $title).PHP_EOL;
-echo '<div class="fl">'.GWF_Box::box(str_repeat(str_repeat('&nbsp;', 42).'<br/>',4)).'</div>';
-echo '<div><br/>'.$image.'</div>';
+$image = sprintf('<img src="%s" width="120" height="60" alt="%s" title="%s" style="padding-left:100px;" />', $path, $title, $title) . PHP_EOL;
+echo '<div class="fl">' . GWF_Box::box(str_repeat(str_repeat('&nbsp;', 42) . '<br/>',4)) . '</div>';
+echo '<div><br/>' . $image . '</div>';
 echo '<div class="cb"></div>';
 //echo GWF_Box::box($image);#, $chall->lang('img_title'));
 

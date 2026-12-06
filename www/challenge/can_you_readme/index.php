@@ -51,7 +51,7 @@ function checkSolution(WC_Challenge $chall)
 	$maxtime = 2.5;
 	if ($timediff >= $maxtime)
 	{
-		return htmlDisplayError($chall->lang('err_slow', array($maxtime.'s', $taken)));
+		return htmlDisplayError($chall->lang('err_slow', array($maxtime . 's', $taken)));
 	}
 
 	return htmlDisplayMessage($chall->lang('msg_correct', array($taken)));

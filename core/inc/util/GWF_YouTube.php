@@ -16,7 +16,7 @@ final class GWF_YouTube
 		if(empty($youtube_id)) { return false; }
 		if(!defined('GWF_GOOGLE_API_KEY')) { return false; }
 
-		$json = GWF_HTTP::getFromURL('https://www.googleapis.com/youtube/v3/videos?id='.$youtube_id.'&part=snippet,contentDetails,statistics&key='.constant('GWF_GOOGLE_API_KEY'));
+		$json = GWF_HTTP::getFromURL('https://www.googleapis.com/youtube/v3/videos?id=' . $youtube_id . '&part=snippet,contentDetails,statistics&key=' . constant('GWF_GOOGLE_API_KEY'));
 		$ytdata = json_decode($json,true);
 		if($ytdata === NULL) { return false; }
 

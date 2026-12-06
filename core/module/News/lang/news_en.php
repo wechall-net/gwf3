@@ -29,8 +29,8 @@ $lang = array(
 	# Main
 	'title' => 'News',
 	'pt_news' => 'News from %s',
-	'mt_news' => 'News, '.GWF_SITENAME.', %s',
-	'md_news' => GWF_SITENAME.' News, page %s of %s.',
+	'mt_news' => 'News, ' . GWF_SITENAME . ', %s',
+	'md_news' => GWF_SITENAME . ' News, page %s of %s.',
 
 	# Table Headers
 	'th_email' => 'Your email',
@@ -55,24 +55,24 @@ $lang = array(
 	'msg_no_news' => 'There are no news in this category yet.',
 
 	# Newsletter
-	'newsletter_title' => GWF_SITENAME.': News',
+	'newsletter_title' => GWF_SITENAME . ': News',
 	'anrede' => 'Dear %s',
 	'newsletter_wrap' =>
-		'%s, '.PHP_EOL.
-		PHP_EOL.
-		'You signed up for the '.GWF_SITENAME.' newsletter and there are some news for you.'.PHP_EOL.
-		'To unsubscribe from the newsletter visit the link below:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'The news article is listed below:'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL,
+		'%s, ' . PHP_EOL .
+		PHP_EOL .
+		'You signed up for the ' . GWF_SITENAME . ' newsletter and there are some news for you.' . PHP_EOL .
+		'To unsubscribe from the newsletter visit the link below:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'The news article is listed below:' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# Types
 	'type_none' => 'Choose Format',
@@ -112,7 +112,7 @@ $lang = array(
 	'cfg_news_per_feed' => 'News per feed page',
 
 	# RSS2 Feed
-	'rss_title' => GWF_SITENAME.' News Feed',
+	'rss_title' => GWF_SITENAME . ' News Feed',
 
 	# V2.03 (News + Forum)
 	'cfg_news_in_forum' => 'Post news in forum',
@@ -123,7 +123,7 @@ $lang = array(
 	'btn_forum' => 'Discuss in forum',
 
 	# V3.00 (fixes)
-	'rss_img_title' => GWF_SITENAME.' Logo',
+	'rss_img_title' => GWF_SITENAME . ' Logo',
 	'cfg_news_comments' => 'Enable comments',
 
 	# monnino fixes

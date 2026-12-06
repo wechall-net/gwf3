@@ -6,7 +6,7 @@ $id = 1;
 <div class="fl"><?php echo $tVars['page_menu']; ?></div>
 <?php
 if ($tVars['can_sign']) {
-	echo '<div class="gwf_buttons_outer fr"><div class="gwf_buttons">'.GWF_Button::generic($tLang->lang('btn_sign'), $tVars['href_sign_news']).'</div></div>';
+	echo '<div class="gwf_buttons_outer fr"><div class="gwf_buttons">' . GWF_Button::generic($tLang->lang('btn_sign'), $tVars['href_sign_news']) . '</div></div>';
 }
 ?>
 <div class="cb"></div>
@@ -27,7 +27,7 @@ foreach ($tVars['titles'] as $d)
 //	$catid = (int) $d[1];
 //	$cat = $catid === 0 ? GWF_HTML::lang('no_category') : $d[2];
 //	$cat = Common::urlencodeSEO($cat);
-	$url = sprintf(GWF_WEB_ROOT.'news/%s/%d/%s/%s/%s#newsid%s', $iso, $catid, urlencode($cat), $newsid, Common::urlencodeSEO($title), $newsid);
+	$url = sprintf(GWF_WEB_ROOT . 'news/%s/%d/%s/%s/%s#newsid%s', $iso, $catid, urlencode($cat), $newsid, Common::urlencodeSEO($title), $newsid);
 	$data[] = array(
 		sprintf('<a href="%s">%s</a>', $url, $title),
 	);

@@ -6,15 +6,15 @@ $lang = array(
 
 	'task' => 'Tehtävä',
 	'info' =>
-		'Tehtäväsi on yksinkertainen. Laske vain yhtälö, ja lisää vastauksesi numeroina "vastaus kanta" kohtaan.<br/>'.
-		'Käytä vain annettua merkistöä laskuissa.<br/>'.
-		'Esimerkiksi, kapitaalinen hex merkistö on 0123456789ABCDEF. Tämä merkistö on merkkikokoriippuvainen.<br/>'.
+		'Tehtäväsi on yksinkertainen. Laske vain yhtälö, ja lisää vastauksesi numeroina "vastaus kanta" kohtaan.<br/>' .
+		'Käytä vain annettua merkistöä laskuissa.<br/>' .
+		'Esimerkiksi, kapitaalinen hex merkistö on 0123456789ABCDEF. Tämä merkistö on merkkikokoriippuvainen.<br/>' .
 		'Kanta N tarkoittaa, että kanta käyttää ensimmäistä N merkkiä merkistöstä.<br/>',
 
 	'problem' =>
-		'Merkistö: %1$s<br/>'.
-		'Syöttö kanta: %2$s<br/>'.
-		'Vastaus kanta: %3$s<br/>'.
+		'Merkistö: %1$s<br/>' .
+		'Syöttö kanta: %2$s<br/>' .
+		'Vastaus kanta: %3$s<br/>' .
 		'Aikaraja: %4$s sekunttia<br/>',
 
 	'params' => 'Parameters',

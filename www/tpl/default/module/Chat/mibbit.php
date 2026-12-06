@@ -1,11 +1,11 @@
 <?php
 #https://embed.mibbit.com/?server=storm.psych0tik.net%3A%2B6697&channel=%23hbh&forcePrompt=true
 
-GWF_Website::addJavascript(GWF_WEB_ROOT.'js/module/Chat/gwf_mibbit.js?v=1');
+GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/module/Chat/gwf_mibbit.js?v=1');
 GWF_Website::addJavascriptInline("window.onload=gwfMibbitInit; window.onresize=gwfMibbitInit;");
 ?>
 
-<h1><?php echo $tLang->lang('pt_irc_chat'). ' ( '.GWF_HTML::display($tVars['module']->cfgIRCURL()).' )'; ?></h1>
+<h1><?php echo $tLang->lang('pt_irc_chat') . ' ( ' . GWF_HTML::display($tVars['module']->cfgIRCURL()) . ' )'; ?></h1>
 
 <?php
 $buttons = '';
@@ -21,7 +21,7 @@ if ($tVars['mibbit'])
 	$buttons .= GWF_Button::generic($tLang->lang('btn_ircchat_full'), '#', 'generic', '', false, $onclick);
 }
 if ($buttons !== '') {
-	echo '<div class="gwf_buttons_outer">'.GWF_HTML::div($buttons, 'gwf_buttons').'</div>'.PHP_EOL;
+	echo '<div class="gwf_buttons_outer">' . GWF_HTML::div($buttons, 'gwf_buttons') . '</div>' . PHP_EOL;
 }
 ?>
 

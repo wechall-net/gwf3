@@ -22,26 +22,26 @@ final class GWF_InstallWizard
 	public static function wizard_banner()
 	{
 		return
-		'<div id="gwfinstallbanner">'.PHP_EOL.
-		'<h1><a href="wizard.php">'.self::$gwfil->lang('pt_wizard').'</a></h1>'.PHP_EOL.
-		'</div>'.PHP_EOL;
+		'<div id="gwfinstallbanner">' . PHP_EOL .
+		'<h1><a href="wizard.php">' . self::$gwfil->lang('pt_wizard') . '</a></h1>' . PHP_EOL .
+		'</div>' . PHP_EOL;
 	}
 
 	public static function wizard_0()
 	{
 		$back = '';
 
-		$back .= sprintf('<p>%s</p>', self::$gwfil->lang('step_0_0')).PHP_EOL;
+		$back .= sprintf('<p>%s</p>', self::$gwfil->lang('step_0_0')) . PHP_EOL;
 
-		$back .= '<pre>'.PHP_EOL;
+		$back .= '<pre>' . PHP_EOL;
 		$back .= "CREATE USER 'username'@'localhost' IDENTIFIED BY 'password';\n";
 		$back .= "CREATE DATABASE `databasename`;\n";
 		$back .= "GRANT ALL ON databasename.* TO 'username'@'localhost' IDENTIFIED BY 'password';\n";
-		$back .= '</pre>'.PHP_EOL;
+		$back .= '</pre>' . PHP_EOL;
 
-		$back .= sprintf('<p>%s</p>', self::$gwfil->lang('step_0_0a')).PHP_EOL;
+		$back .= sprintf('<p>%s</p>', self::$gwfil->lang('step_0_0a')) . PHP_EOL;
 
-		$back .= '<table>'.PHP_EOL;
+		$back .= '<table>' . PHP_EOL;
 		$back .= self::wizard_0_row('4', self::wizard_test_cfg_r());
 		$back .= self::wizard_0_row('1', self::wizard_test_hta_sec());
 		$back .= self::wizard_0_row('2', self::wizard_test_hta_w());
@@ -57,9 +57,9 @@ final class GWF_InstallWizard
 		$back .= self::wizard_0_row('13', self::wizard_test_mime());
 		$back .= self::wizard_0_row('15', self::wizard_test_gpg());
 		$back .= self::wizard_0_row('14', self::wizard_test_security1());
-		$back .= '</table>'.PHP_EOL;
+		$back .= '</table>' . PHP_EOL;
 
-		$back .= '<div class="gwfinstallbtns">'.PHP_EOL;
+		$back .= '<div class="gwfinstallbtns">' . PHP_EOL;
 		if (defined('GWF_WIZARD_COULD_WRITE_CFG_FILE'))
 		{
 			$back .= self::wizard_btn('1');
@@ -83,15 +83,15 @@ final class GWF_InstallWizard
 	{
 		static $cycle = 1;
 		$cycle = 1 - $cycle;
-		return sprintf('<tr class="tr%d"><td>%s</td><td>%s</td></tr>', $cycle, self::$gwfil->lang('step_0_'.$step), $value).PHP_EOL;
+		return sprintf('<tr class="tr%d"><td>%s</td><td>%s</td></tr>', $cycle, self::$gwfil->lang('step_0_' . $step), $value) . PHP_EOL;
 	}
 	public static function wizard_btn($step)
 	{
-		return sprintf('<p class="gwfinstallbtn"><a href="wizard.php?step=%s">Step %s: %s</a></p>', $step, $step, self::$gwfil->lang('step_'.$step)).PHP_EOL;
+		return sprintf('<p class="gwfinstallbtn"><a href="wizard.php?step=%s">Step %s: %s</a></p>', $step, $step, self::$gwfil->lang('step_' . $step)) . PHP_EOL;
 	}
 	public static function wizard_bool($bool)
 	{
-		return $bool ? '<b class="gwfinstallyes">'.self::$gwfil->lang('yes').'</b>' : '<b class="gwfinstallno">'.self::$gwfil->lang('no').'</b>';
+		return $bool ? '<b class="gwfinstallyes">' . self::$gwfil->lang('yes') . '</b>' : '<b class="gwfinstallno">' . self::$gwfil->lang('no') . '</b>';
 	}
 
 	public static function wizard_test_func($func, $required=true)
@@ -227,7 +227,7 @@ final class GWF_InstallWizard
 	#########################
 	public static function wizard_h2($step, $param=array())
 	{
-		return sprintf('<h2>%s) - %s</h2>', self::$gwfil->lang('step', array($step)), self::$gwfil->lang('step_'.$step, $param));
+		return sprintf('<h2>%s) - %s</h2>', self::$gwfil->lang('step', array($step)), self::$gwfil->lang('step_' . $step, $param));
 	}
 
 	public static function wizard_1()
@@ -245,14 +245,14 @@ final class GWF_InstallWizard
 			$back .= self::wizard_error('err_no_smarty');
 		}
 
-		return $back.self::wizard_1().self::wizard_btn('2');
+		return $back . self::wizard_1() . self::wizard_btn('2');
 	}
 
 	public static function wizard_1b()
 	{
 		$back = self::wizard_h2('1b');
 		$back .= sprintf('<p>%s</p>', self::$gwfil->lang('step_1b_0', array(self::wizard_bool(GWF_InstallConfig::writeConfig(self::$gwfil)))));
-		return $back.self::wizard_1a();
+		return $back . self::wizard_1a();
 	}
 
 	#######################
@@ -261,12 +261,12 @@ final class GWF_InstallWizard
 	###########################
 	public static function wizard_error($key, $param=NULL)
 	{
-		return GWF_Error::error(self::$gwfil->lang('wizard'), self::$gwfil->lang($key, $param), false, true).PHP_EOL;
+		return GWF_Error::error(self::$gwfil->lang('wizard'), self::$gwfil->lang($key, $param), false, true) . PHP_EOL;
 	}
 
 	public static function wizard_message($key, $param=NULL)
 	{
-		return GWF_Error::message(self::$gwfil->lang('wizard'), self::$gwfil->lang($key, $param), false, true).PHP_EOL;
+		return GWF_Error::message(self::$gwfil->lang('wizard'), self::$gwfil->lang($key, $param), false, true) . PHP_EOL;
 	}
 
 	public static function wizard_2()
@@ -275,17 +275,17 @@ final class GWF_InstallWizard
 
 		$back .= sprintf('<p>%s</p>', self::$gwfil->lang('step_1a_0', array(self::wizard_test_cfg_r())));
 		if (!defined('GWF_WIZARD_HAS_CFG_FILE')) {
-			return $back.self::wizard_error('err_no_config').self::wizard_1();
+			return $back . self::wizard_error('err_no_config') . self::wizard_1();
 		}
 
 		$back .= sprintf('<p>%s</p>', self::$gwfil->lang('step_1a_1', array(self::wizard_test_db())));
 		if (!defined('GWF_WIZARD_HAS_DB')) {
-			return $back.self::wizard_error('err_no_db').self::wizard_1();
+			return $back . self::wizard_error('err_no_db') . self::wizard_1();
 		}
 
 		return
-			$back.PHP_EOL.
-			sprintf('<p>%s</p>', self::$gwfil->lang('step_2_0')).PHP_EOL.
+			$back . PHP_EOL .
+			sprintf('<p>%s</p>', self::$gwfil->lang('step_2_0')) . PHP_EOL .
 			self::wizard_btn('3');
 	}
 
@@ -320,12 +320,12 @@ final class GWF_InstallWizard
 			return $error;
 		}
 
-		$back .= self::$gwfil->lang('step_3_0').PHP_EOL;
+		$back .= self::$gwfil->lang('step_3_0') . PHP_EOL;
 
 		$success = true;
 		if (false === ($core = GWF_InstallFunctions::core(false, $success)))
 		{
-			return $core.GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__), true);
+			return $core . GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__), true);
 		} else
 		{
 			$back .= $core;
@@ -449,9 +449,9 @@ final class GWF_InstallWizard
 		$back = '<div><table>';
 
 		$js = 'var c = $(\'input:checkbox\');  this.checked ? c.attr(\'checked\', \'checked\') : c.removeAttr(\'checked\');';
-		$back .= sprintf('<tr><td><input name="toggle_all" type="checkbox" checked="checked" onclick="%s" /></td><td></td></tr>', $js).PHP_EOL;
+		$back .= sprintf('<tr><td><input name="toggle_all" type="checkbox" checked="checked" onclick="%s" /></td><td></td></tr>', $js) . PHP_EOL;
 
-		$back .= '<form action="wizard.php?step=6" method="post" id="form_install_modules" >'.PHP_EOL;
+		$back .= '<form action="wizard.php?step=6" method="post" id="form_install_modules" >' . PHP_EOL;
 
 		GWF_ModuleLoader::sortModules($modules, 'module_name', 'ASC');
 
@@ -463,12 +463,12 @@ final class GWF_InstallWizard
 			$name = $module->getName();
 			$style = $disabled === '' ? '' : 'font-style:italic;';
 			$style.= $checked === '' ? 'font-weight:bold;' : '';
-			$back .= sprintf('<tr><td><input name="mod[%s]" type="checkbox"%s%s /></td><td style="%s">%s</td></tr>', $name, $checked, $disabled, $style, $name).PHP_EOL;
+			$back .= sprintf('<tr><td><input name="mod[%s]" type="checkbox"%s%s /></td><td style="%s">%s</td></tr>', $name, $checked, $disabled, $style, $name) . PHP_EOL;
 		}
 		$back .= '<tr><td colspan="2">Take care, because some Modules have Dependencies!</td></tr>';
-		$back .= '<tr><td colspan="2"><input type="submit" name="install_modules" value="Install Modules" /></td></tr>'.PHP_EOL;
-		$back .= '</form>'.PHP_EOL;
-		$back .= '</table></div>'.PHP_EOL;
+		$back .= '<tr><td colspan="2"><input type="submit" name="install_modules" value="Install Modules" /></td></tr>' . PHP_EOL;
+		$back .= '</form>' . PHP_EOL;
+		$back .= '</table></div>' . PHP_EOL;
 
 		return $back;
 	}
@@ -484,7 +484,7 @@ final class GWF_InstallWizard
 		// Nothing to install Oo
 		if (count($names) === 0)
 		{
-			return self::wizard_error('err_no_mods_selected').self::wizard_6();
+			return self::wizard_error('err_no_mods_selected') . self::wizard_6();
 		}
 
 		$back = self::wizard_h2('6_1');
@@ -526,7 +526,7 @@ final class GWF_InstallWizard
 			echo GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__), true);
 			return $back;
 		}
-		return $back.self::wizard_btn('8');
+		return $back . self::wizard_btn('8');
 	}
 
 	/**
@@ -543,7 +543,7 @@ final class GWF_InstallWizard
 
 		if ((false !== GWF_ModuleLoader::reinstallHTAccess()) && (false !== GWF_HTAccess::installCountryRewrites()))
 		{
-			return self::wizard_message('msg_htaccess').self::wizard_btn('9');
+			return self::wizard_message('msg_htaccess') . self::wizard_btn('9');
 		}
 
 		return self::wizard_error('err_htaccess');
@@ -590,19 +590,19 @@ final class GWF_InstallWizard
 		$username = Common::getPostString('username', '');
 		if (!GWF_Validator::isValidUsername($username))
 		{
-			return GWF_HTML::error('Install Wizard', 'Invalid username.', false).self::wizard_8();
+			return GWF_HTML::error('Install Wizard', 'Invalid username.', false) . self::wizard_8();
 		}
 
 		$password = Common::getPostString('password', '');
 		if (!GWF_Validator::isValidPassword($password))
 		{
-			return GWF_HTML::error('Install Wizard', 'Invalid password (minlength: 6).', false).self::wizard_8();
+			return GWF_HTML::error('Install Wizard', 'Invalid password (minlength: 6).', false) . self::wizard_8();
 		}
 
 		$email = Common::getPostString('email', '');
 		if (!GWF_Validator::isValidEmail($email))
 		{
-			return GWF_HTML::error('Install Wizard', 'Invalid email.', false).self::wizard_8();
+			return GWF_HTML::error('Install Wizard', 'Invalid email.', false) . self::wizard_8();
 		}
 
 		if (false === GWF_InstallFunctions::default_groups())
@@ -617,8 +617,8 @@ final class GWF_InstallWizard
 		}
 
 		return
-			$back.
-			self::wizard_btn('9').
+			$back .
+			self::wizard_btn('9') .
 			self::wizard_btn('10');
 	}
 
@@ -632,15 +632,15 @@ final class GWF_InstallWizard
 			return $error;
 		}
 
-		GWF_File::createDir(GWF_WWW_PATH.'protected/db_backups');
-		GWF_File::createDir(GWF_WWW_PATH.'protected/db_backups_old');
-		GWF_File::createDir(GWF_WWW_PATH.'protected/zipped');
+		GWF_File::createDir(GWF_WWW_PATH . 'protected/db_backups');
+		GWF_File::createDir(GWF_WWW_PATH . 'protected/db_backups_old');
+		GWF_File::createDir(GWF_WWW_PATH . 'protected/zipped');
 
 		$back = self::wizard_h2('10');
 
-		$backupScript = '20  4   *   *   *       '.GWF_PATH.'www/protected/db_backup.sh';
-		$cronjobScript = '*  *   *   *   *       '.GWF_PATH.'www/gwf_cronjob.sh';
-		$backupFolder = GWF_PATH.'www/protected';
+		$backupScript = '20  4   *   *   *       ' . GWF_PATH . 'www/protected/db_backup.sh';
+		$cronjobScript = '*  *   *   *   *       ' . GWF_PATH . 'www/gwf_cronjob.sh';
+		$backupFolder = GWF_PATH . 'www/protected';
 
 		$back .= sprintf('<p>%s</p>', self::$gwfil->lang('step_10_0', array($backupScript, $cronjobScript, $backupFolder)));
 
@@ -661,7 +661,7 @@ final class GWF_InstallWizard
 
 		$back = self::wizard_h2('11');
 
-		$template_cache = GWF_SMARTY_DIRS.'/tplc';
+		$template_cache = GWF_SMARTY_DIRS . '/tplc';
 		if (false === GWF_File::removeDir($template_cache, true, true, false)) # FIXME: remove only .php or don't remove .git and .svn
 		{
 			$back .= self::wizard_error('err_clear_smarty');
@@ -684,7 +684,7 @@ final class GWF_InstallWizard
 
 		$back = self::wizard_h2('12');
 
-		if (false === GWF_HTAccess::protect404(GWF_WWW_PATH.'install'))
+		if (false === GWF_HTAccess::protect404(GWF_WWW_PATH . 'install'))
 		{
 			return $back . GWF_HTML::err('ERR_WRITE_FILE', array('install/.htaccess'));
 		}

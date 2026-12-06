@@ -7,7 +7,7 @@
 final class GWF_PageTags extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'page_tags'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'page_tags'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -117,7 +117,7 @@ final class GWF_PageTags extends GDO
 	public static function getTagMapData($langid)
 	{
 		$langid = (int)$langid;
-		return self::table(__CLASS__)->selectArrayMap('ptag_tag, ptag_count', 'ptag_lang='.$langid, 'ptag_tag ASC');
+		return self::table(__CLASS__)->selectArrayMap('ptag_tag, ptag_count', 'ptag_lang=' . $langid, 'ptag_tag ASC');
 	}
 }
 ?>

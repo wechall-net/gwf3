@@ -4,10 +4,10 @@ $lang = array(
 	'err_login' => 'Für dieses Challenge müssen Sie angemeldet sein.',
 	'title' => 'Beschreibung',
 	'info' =>
-		'Ihre Aufgabe ist es, 10 Items <a href="%1$s">zu erwerben</a>, aber Ihr Kontostand lässt dies nicht zu.<br/>'.
-		'Wenn Sie <a href="%2$s">hier klicken</a> erhalten sie einen Cent für den Klick, aber sie dürfen nur 50 mal klicken.<br/>'.
-		'Wenn Sie <a href="%3$s">hier klicken</a> wird Ihr Konto zurückgesetzt.<br/>'.
-		'Sie können sich <a href="%4$s">Ihr Konto hier ansehen</a>.<br/><br/>'.
+		'Ihre Aufgabe ist es, 10 Items <a href="%1$s">zu erwerben</a>, aber Ihr Kontostand lässt dies nicht zu.<br/>' .
+		'Wenn Sie <a href="%2$s">hier klicken</a> erhalten sie einen Cent für den Klick, aber sie dürfen nur 50 mal klicken.<br/>' .
+		'Wenn Sie <a href="%3$s">hier klicken</a> wird Ihr Konto zurückgesetzt.<br/>' .
+		'Sie können sich <a href="%4$s">Ihr Konto hier ansehen</a>.<br/><br/>' .
 		'Viel Erfolg!', #<br/><br/>'.
 		#'<i>Notiz: Ändern sie bitte nicht Ihre userid. Die userid wird benötigt, da ich session_start() nicht aufrufe.<br/>Die userid entspricht ihrer WeChall userid. Sie können daher auch andere Konten ausspähen und mit ihnen spielen. Dies ist für das Challenge allerdings nicht erforderlich (Wird repariert!).</i>',
 
@@ -17,8 +17,8 @@ $lang = array(
 	# Stats
 	'stats_title' => 'Ihr Konto',
 	'stats_info' =>
-		'Guthaben: %1$s<br/>'.
-		'Anzahl Klicks: %2$s<br/>'.
+		'Guthaben: %1$s<br/>' .
+		'Anzahl Klicks: %2$s<br/>' .
 		'Items gekauft: %3$s',
 
 	# Buy

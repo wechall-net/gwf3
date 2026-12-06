@@ -21,7 +21,7 @@ final class GWF_Download extends GDO implements GWF_Orderable #implements GDO_Se
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'download'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'download'; }
 	public function getOptionsName() { return 'dl_options'; }
 	public function getColumnDefines()
 	{
@@ -60,7 +60,7 @@ final class GWF_Download extends GDO implements GWF_Orderable #implements GDO_Se
 	public function getVotes() { return $this->getVar('dl_voteid'); }
 
 	public function getFileSize() { $path = $this->getDownloadPath(); return Common::isFile($path) ? filesize($path) : false; }
-	public function getDownloadPath() { return GWF_WWW_PATH.'dbimg/dl/'.$this->getVar('dl_id'); }
+	public function getDownloadPath() { return GWF_WWW_PATH . 'dbimg/dl/' . $this->getVar('dl_id'); }
 	public function getCustomDownloadPath() { return $this->custom_path === '' ? $this->getDownloadPath() : $this->custom_path; }
 	public function setCustomDownloadPath($path) { $this->custom_path = $path; }
 	public function getCustomDownloadName() { return $this->custom_name === '' ? $this->getVar('dl_filename') : $this->custom_name; }
@@ -118,7 +118,7 @@ final class GWF_Download extends GDO implements GWF_Orderable #implements GDO_Se
 		}
 		$uid = $user->getID();
 		$level = $user->getLevel();
-		$ug = GWF_TABLE_PREFIX.'usergroup';
+		$ug = GWF_TABLE_PREFIX . 'usergroup';
 		return "( dl_level<=$level AND ((dl_gid=0) OR (SELECT 1 FROM $ug WHERE ug_userid=$uid AND ug_groupid=dl_gid)) )";
 	}
 
@@ -139,7 +139,7 @@ final class GWF_Download extends GDO implements GWF_Orderable #implements GDO_Se
 		}
 		$uid = $user->getID();
 		$level = $user->getLevel();
-		$ug = GWF_TABLE_PREFIX.'usergroup';
+		$ug = GWF_TABLE_PREFIX . 'usergroup';
 		return "( dl_level<=$level AND dl_options&$enabled AND ((dl_gid=0) OR (SELECT 1 FROM $ug WHERE ug_userid=$uid AND ug_groupid=dl_gid)) )";
 	}
 
@@ -153,7 +153,7 @@ final class GWF_Download extends GDO implements GWF_Orderable #implements GDO_Se
 	 */
 	public function createVotes(Module_Download $module)
 	{
-		if (false === ($votes = Module_Votes::installVoteScoreTable('dl_'.$this->getVar('dl_id'), $module->cfgMinVote(), $module->cfgMaxVote(), $module->cfgGuestVote())))
+		if (false === ($votes = Module_Votes::installVoteScoreTable('dl_' . $this->getVar('dl_id'), $module->cfgMinVote(), $module->cfgMaxVote(), $module->cfgGuestVote())))
 		{
 			return false;
 		}
@@ -173,7 +173,7 @@ final class GWF_Download extends GDO implements GWF_Orderable #implements GDO_Se
 	############
 	public function hrefEdit()
 	{
-		return GWF_WEB_ROOT.'index.php?mo=Download&me=Edit&id='.$this->getVar('dl_id');
+		return GWF_WEB_ROOT . 'index.php?mo=Download&me=Edit&id=' . $this->getVar('dl_id');
 	}
 
 	public function mayEdit($user)
@@ -192,12 +192,12 @@ final class GWF_Download extends GDO implements GWF_Orderable #implements GDO_Se
 	################
 	public function hrefDownload()
 	{
-		return GWF_WEB_ROOT.'download/'.$this->getVar('dl_id').'/'.$this->urlencodeSEO('dl_filename');
+		return GWF_WEB_ROOT . 'download/' . $this->getVar('dl_id') . '/' . $this->urlencodeSEO('dl_filename');
 	}
 
 	public function hrefDownloadToken($token)
 	{
-		return GWF_WEB_ROOT.'download/'.$this->getVar('dl_id').'/'.$this->urlencodeSEO('dl_filename').'/'.$token;
+		return GWF_WEB_ROOT . 'download/' . $this->getVar('dl_id') . '/' . $this->urlencodeSEO('dl_filename') . '/' . $token;
 	}
 
 	#################
@@ -226,7 +226,7 @@ final class GWF_Download extends GDO implements GWF_Orderable #implements GDO_Se
 		}
 	}
 	public function getOrderStock(GWF_User $user) { return 1; }
-	public function getOrderCancelURL(GWF_User $user) { return GWF_WEB_ROOT.'downloads'; }
+	public function getOrderCancelURL(GWF_User $user) { return GWF_WEB_ROOT . 'downloads'; }
 	public function getOrderSuccessURL(GWF_User $user) { return $this->hrefDownload(); }
 
 	public function displayOrder(GWF_Module $module)

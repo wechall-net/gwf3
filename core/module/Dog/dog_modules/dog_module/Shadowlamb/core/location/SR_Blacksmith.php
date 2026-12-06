@@ -247,7 +247,7 @@ abstract class SR_Blacksmith extends SR_Store
 				continue;
 			}
 			$runes[] = $rune;
-			$runestr .= ', '.$rune->displayFullName($player);
+			$runestr .= ', ' . $rune->displayFullName($player);
 		}
 		if (count($runes) > 0)
 		{
@@ -274,8 +274,8 @@ abstract class SR_Blacksmith extends SR_Store
 	{
 		$pid = $player->getID();
 		$safebit = $safe ? 'X' : 'Y';
-		$old_msg = isset(self::$UPGRADE_CONFIRM[$pid.$safebit]) ? self::$UPGRADE_CONFIRM[$pid.$safebit] : '';
-		unset(self::$UPGRADE_CONFIRM[$pid.$safebit]);
+		$old_msg = isset(self::$UPGRADE_CONFIRM[$pid . $safebit]) ? self::$UPGRADE_CONFIRM[$pid . $safebit] : '';
+		unset(self::$UPGRADE_CONFIRM[$pid . $safebit]);
 
 		$bot = Shadowrap::instance($player);
 		if (count($args) !== 2)
@@ -369,7 +369,7 @@ abstract class SR_Blacksmith extends SR_Store
 		$msg = implode(' ', $args);
 		if ($msg !== $old_msg)
 		{
-			self::$UPGRADE_CONFIRM[$pid.$safebit] = $msg;
+			self::$UPGRADE_CONFIRM[$pid . $safebit] = $msg;
 			return $player->msg('5211', array(
 				Shadowfunc::displayNuyen($price_u), $item->displayFullName($player), $rune->displayFullName($player), $fail, $break
 			));
@@ -594,8 +594,8 @@ abstract class SR_Blacksmith extends SR_Store
 		foreach ($party->getMembers() as $player)
 		{
 			$pid = $player->getID();
-			unset(self::$UPGRADE_CONFIRM[$pid.'X']);
-			unset(self::$UPGRADE_CONFIRM[$pid.'Y']);
+			unset(self::$UPGRADE_CONFIRM[$pid . 'X']);
+			unset(self::$UPGRADE_CONFIRM[$pid . 'Y']);
 			unset(self::$SPLIT_CONFIRM[$pid]);
 			unset(self::$BREAK_CONFIRM[$pid]);
 		}

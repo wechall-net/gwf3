@@ -79,8 +79,8 @@ final class Module_Links extends GWF_Module
 	#############
 	### HREFs ###
 	#############
-	public function hrefSearch() { return GWF_WEB_ROOT.'link/search'; }
-	public function hrefOverview() { return GWF_WEB_ROOT.'links/overview'; }
+	public function hrefSearch() { return GWF_WEB_ROOT . 'link/search'; }
+	public function hrefOverview() { return GWF_WEB_ROOT . 'links/overview'; }
 
 	###############
 	### Startup ###
@@ -195,7 +195,7 @@ final class Module_Links extends GWF_Module
 		} elseif ($user->isStaff()) {
 			return "1";
 		} else { # Member
-			$ug = GWF_TABLE_PREFIX.'usergroup';
+			$ug = GWF_TABLE_PREFIX . 'usergroup';
 			$level = $user->getVar('user_level');
 			$uid = $user->getID();
 			return "((link_score<=$level) AND ((link_gid=0) OR (link_gid=(SELECT ug_groupid FROM $ug WHERE ug_userid=$uid AND ug_groupid=link_gid))) AND (link_options&$private=0 OR link_user=$uid))";

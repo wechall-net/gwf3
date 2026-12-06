@@ -21,7 +21,7 @@ Minute 2: 3 messages sent<br/>
 Minute 3: 4 messages sent<br/>
 Adding these up means for 3 minutes are 9 messages sent.<br/>
 <br/>
-Conversion Notes: 0xfffbadc0ded is hexadecimal which converts to 17.591.026.060.781 (Thats around 20 trillion minutes).'.
+Conversion Notes: 0xfffbadc0ded is hexadecimal which converts to 17.591.026.060.781 (Thats around 20 trillion minutes).' .
 'Please submit your solution in the decimal system.',
 );
 

@@ -6,15 +6,15 @@ final class BAIM
 		$module = Module_BAIM::getInstance();
 
 		return
-			'<div id="baimmenu">'.
-			self::menuNews($module).
-			self::menuDownload($module).
-			self::menuLinks($module).
-			self::menuGuestbook($module).
-			self::menuForum($module).
-			self::menuChat($module).
-			self::menuPM($module).
-			self::menuSignup($module).
+			'<div id="baimmenu">' .
+			self::menuNews($module) .
+			self::menuDownload($module) .
+			self::menuLinks($module) .
+			self::menuGuestbook($module) .
+			self::menuForum($module) .
+			self::menuChat($module) .
+			self::menuPM($module) .
+			self::menuSignup($module) .
 			'</div>';
 	}
 
@@ -22,7 +22,7 @@ final class BAIM
 	{
 		$sel = Common::getGet('mo') === 'News';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'news';
+		$href = GWF_WEB_ROOT . 'news';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_news'));
 	}
 
@@ -30,7 +30,7 @@ final class BAIM
 	{
 		$sel = Common::getGet('mo') === 'Download';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'downloads';
+		$href = GWF_WEB_ROOT . 'downloads';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_dl'));
 	}
 
@@ -38,7 +38,7 @@ final class BAIM
 	{
 		$sel = Common::getGet('mo') === 'Links';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'links';
+		$href = GWF_WEB_ROOT . 'links';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_links'));
 	}
 
@@ -46,7 +46,7 @@ final class BAIM
 	{
 		$sel = Common::getGet('mo') === 'Guestbook';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'guestbook';
+		$href = GWF_WEB_ROOT . 'guestbook';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_gb'));
 	}
 
@@ -55,7 +55,7 @@ final class BAIM
 		$back = '';
 		if (false === ($user = GWF_Session::getUser()))
 		{
-			$back .= self::menuRegister($module).self::menuLogin($module);
+			$back .= self::menuRegister($module) . self::menuLogin($module);
 		} else
 		{
 			$back .= self::menuAccount($module);
@@ -71,7 +71,7 @@ final class BAIM
 	{
 		$sel = Common::getGet('mo') === 'Register';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'register';
+		$href = GWF_WEB_ROOT . 'register';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_register'));
 	}
 
@@ -79,7 +79,7 @@ final class BAIM
 	{
 		$sel = Common::getGet('mo') === 'Login';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'login';
+		$href = GWF_WEB_ROOT . 'login';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_login'));
 	}
 
@@ -87,7 +87,7 @@ final class BAIM
 	{
 		$sel = Common::getGet('mo') === 'Logout';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'logout';
+		$href = GWF_WEB_ROOT . 'logout';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_logout'));
 	}
 
@@ -95,7 +95,7 @@ final class BAIM
 	{
 		$sel = Common::getGet('mo') === 'Download';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'nanny';
+		$href = GWF_WEB_ROOT . 'nanny';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_admin'));
 	}
 
@@ -103,8 +103,8 @@ final class BAIM
 	{
 		$sel = Common::getGet('mo') === 'Forum';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'forum';
-		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_forum').self::menuForumAppend($module));
+		$href = GWF_WEB_ROOT . 'forum';
+		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_forum') . self::menuForumAppend($module));
 	}
 
 	private static function menuForumAppend(Module_BAIM $module)
@@ -113,8 +113,8 @@ final class BAIM
 			return '';
 		}
 		$uid = $user->getVar('user_id');
-		$threads = GWF_TABLE_PREFIX.'forumthread';
-		$grp = GWF_TABLE_PREFIX.'usergroup';
+		$threads = GWF_TABLE_PREFIX . 'forumthread';
+		$grp = GWF_TABLE_PREFIX . 'usergroup';
 		$permquery = "(thread_gid=0 OR (SELECT 1 FROM $grp WHERE ug_userid=$uid AND ug_groupid=thread_gid))";
 		$data = $user->getUserData();
 		$stamp = isset($data['GWF_FORUM_STAMP']) ? $data['GWF_FORUM_STAMP'] : $user->getVar('user_regdate');
@@ -124,14 +124,14 @@ final class BAIM
 		if ($result['c'] === '0') {
 			return '';
 		}
-		return '['.$result['c'].']';
+		return '[' . $result['c'] . ']';
 	}
 
 	private static function menuChat(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Chat';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'irc_chat';
+		$href = GWF_WEB_ROOT . 'irc_chat';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_chat'));
 	}
 
@@ -143,8 +143,8 @@ final class BAIM
 		}
 		$sel = Common::getGet('mo') === 'PM';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'pm';
-		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_pm').self::menuPMAppend($module));
+		$href = GWF_WEB_ROOT . 'pm';
+		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_pm') . self::menuPMAppend($module));
 	}
 
 	private static function menuPMAppend(Module_BAIM $module)
@@ -153,20 +153,20 @@ final class BAIM
 			return '';
 		}
 		$db = gdo_db();
-		$pms = GWF_TABLE_PREFIX.'pm';
+		$pms = GWF_TABLE_PREFIX . 'pm';
 		$query = "SELECT COUNT(*) c FROM $pms WHERE pm_owner=$uid AND pm_to=$uid AND (pm_options&1=0)";
 		$result = $db->queryFirst($query);
 		if ($result['c'] === '0') {
 			return '';
 		}
-		return '['.$result['c'].']';
+		return '[' . $result['c'] . ']';
 	}
 
 	private static function menuAccount(Module_BAIM $module)
 	{
 		$sel = Common::getGet('mo') === 'Account';
 		$sel = $sel ? ' class="menu_sel"' : '';
-		$href = GWF_WEB_ROOT.'account';
+		$href = GWF_WEB_ROOT . 'account';
 		return sprintf('<a %shref="%s">%s</a>', $sel, $href, $module->lang('menu_account'));
 	}
 
@@ -174,11 +174,11 @@ final class BAIM
 	{
 		$module = Module_BAIM::getInstance();
 		return
-			'<div class="gwf_buttons_outer gwf_buttons">'.PHP_EOL.
-			GWF_Button::generic($module->lang('menu_account'), GWF_WEB_ROOT.'account', 'generic', '', Common::getGet('mo') === 'Account').
-			GWF_Button::generic($module->lang('menu_profile'), GWF_WEB_ROOT.'profile_settings', 'generic', '', Common::getGet('mo') === 'Profile').
-			GWF_Button::generic($module->lang('menu_mc'), GWF_WEB_ROOT.'index.php?mo=BAIM&me=SetMC', 'generic', '', Common::getGet('mo') === 'BAIM').
-			'</div>'.PHP_EOL;
+			'<div class="gwf_buttons_outer gwf_buttons">' . PHP_EOL .
+			GWF_Button::generic($module->lang('menu_account'), GWF_WEB_ROOT . 'account', 'generic', '', Common::getGet('mo') === 'Account') .
+			GWF_Button::generic($module->lang('menu_profile'), GWF_WEB_ROOT . 'profile_settings', 'generic', '', Common::getGet('mo') === 'Profile') .
+			GWF_Button::generic($module->lang('menu_mc'), GWF_WEB_ROOT . 'index.php?mo=BAIM&me=SetMC', 'generic', '', Common::getGet('mo') === 'BAIM') .
+			'</div>' . PHP_EOL;
 	}
 }
 ?>

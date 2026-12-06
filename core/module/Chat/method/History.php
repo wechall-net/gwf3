@@ -5,10 +5,10 @@ final class Chat_History extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^chat/history/for/([^/]+)/page-([0-9]+)$ index.php?mo=Chat&me=History&channel=$1&page=$2'.PHP_EOL.
-			'RewriteRule ^chat/history/for/([^/]+)$ index.php?mo=Chat&me=History&channel=$1'.PHP_EOL.
-			'RewriteRule ^chat/history/page-([0-9]+)$ index.php?mo=Chat&me=History&channel=&page=$1'.PHP_EOL.
-			'RewriteRule ^chat/history$ index.php?mo=Chat&me=History'.PHP_EOL;
+			'RewriteRule ^chat/history/for/([^/]+)/page-([0-9]+)$ index.php?mo=Chat&me=History&channel=$1&page=$2' . PHP_EOL .
+			'RewriteRule ^chat/history/for/([^/]+)$ index.php?mo=Chat&me=History&channel=$1' . PHP_EOL .
+			'RewriteRule ^chat/history/page-([0-9]+)$ index.php?mo=Chat&me=History&channel=&page=$1' . PHP_EOL .
+			'RewriteRule ^chat/history$ index.php?mo=Chat&me=History' . PHP_EOL;
 	}
 
 	public function getPageMenuLinks()
@@ -17,7 +17,7 @@ final class Chat_History extends GWF_Method
 				array(
 						'page_url' => 'chat/history',
 						'page_title' => 'Chat history',
-						'page_meta_desc' => 'Chat history of '.GWF_SITENAME,
+						'page_meta_desc' => 'Chat history of ' . GWF_SITENAME,
 				),
 		);
 	}
@@ -40,7 +40,7 @@ final class Chat_History extends GWF_Method
 
 		$channel = Common::getGet('channel', '');
 		if (Common::startsWith($channel, 'G-')) {
-			$channel = 'G#'.substr($channel, 2);
+			$channel = 'G#' . substr($channel, 2);
 		}
 
 		$this->channel = $this->module->getWhitelistedChannel($channel);
@@ -51,8 +51,8 @@ final class Chat_History extends GWF_Method
 
 	private function templateHistory()
 	{
-		$pagemenuHREF = $this->channel === '' ? 'chat/history/page-%PAGE%' : 'chat/history/for/'.$this->channel.'/page-%PAGE%';
-		$pagemenuHREF = GWF_WEB_ROOT.$pagemenuHREF;
+		$pagemenuHREF = $this->channel === '' ? 'chat/history/page-%PAGE%' : 'chat/history/for/' . $this->channel . '/page-%PAGE%';
+		$pagemenuHREF = GWF_WEB_ROOT . $pagemenuHREF;
 		$tVars = array(
 			'friends' => $this->module->getFriends(),
 			'history' => $this->module->getHistoryMessages($this->channel, $this->page),

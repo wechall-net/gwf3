@@ -11,7 +11,7 @@ final class Item_Easteregg extends SR_Food
 	{
 		$oldhp = $player->getHP();
 		$gain = $player->healHP(rand(1, 5));
-		$player->getParty()->message($player, 'giggles. '.Shadowfunc::displayHPGain($oldhp, $gain, $player->getMaxHP()));
+		$player->getParty()->message($player, 'giggles. ' . Shadowfunc::displayHPGain($oldhp, $gain, $player->getMaxHP()));
 	}
 }
 ?>

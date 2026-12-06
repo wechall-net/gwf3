@@ -3,12 +3,12 @@ echo GWF_Box::box($tLang->lang('pi_tagrank', array($tVars['tag'], $tVars['tag'])
 
 WC_HTML::rankingPageButtons();
 
-echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">'.PHP_EOL;
-echo '<form action="'.$tVars['form_action'].'" method="post" >'.PHP_EOL;
+echo '<div class="gwf_buttons_outer"><div class="gwf_buttons">' . PHP_EOL;
+echo '<form action="' . $tVars['form_action'] . '" method="post" >' . PHP_EOL;
 echo $tVars['select'];
-echo '<noscript><input type="submit" name="quickjmp" value="'.$tLang->lang('btn_quickjump').'" /></noscript>'.PHP_EOL;
-echo '</form>'.PHP_EOL;
-echo '</div></div>'.PHP_EOL;
+echo '<noscript><input type="submit" name="quickjmp" value="' . $tLang->lang('btn_quickjump') . '" /></noscript>' . PHP_EOL;
+echo '</form>' . PHP_EOL;
+echo '</div></div>' . PHP_EOL;
 
 $headers = array(
 	array($tLang->lang('th_rank')),
@@ -41,10 +41,10 @@ foreach ($tVars['data'] as $user)
 
 	$style = $hlrank == $rank ? WC_HTML::styleSelected() : '';
 	echo GWF_Table::rowStart(true, '', '', $style);
-	echo sprintf('<td>%d</td>', $rank).PHP_EOL;
-	echo sprintf('<td>%s</td>', $user->displayCountryFlag()).PHP_EOL;
-	echo sprintf('<td>%s</td>', $user->displayProfileLink()).PHP_EOL;
-	echo sprintf('<td class="gwf_num">%s</td>', $user->getVar('sum')).PHP_EOL;
+	echo sprintf('<td>%d</td>', $rank) . PHP_EOL;
+	echo sprintf('<td>%s</td>', $user->displayCountryFlag()) . PHP_EOL;
+	echo sprintf('<td>%s</td>', $user->displayProfileLink()) . PHP_EOL;
+	echo sprintf('<td class="gwf_num">%s</td>', $user->getVar('sum')) . PHP_EOL;
 
 	$username = $user->displayUsername();
 	echo '<td>';
@@ -52,12 +52,12 @@ foreach ($tVars['data'] as $user)
 	{
 		$site instanceof WC_Site;
 		$sid = $site->getVar('site_id');
-		$var = 'ss_'.$sid;
+		$var = 'ss_' . $sid;
 		if ($user->hasVar($var))
 		{
 			$solved = $user->getVar($var);
 			$percent = round($solved*100, 2);
-			$txt = $username.$solvetext.$percent.'%'.$ontxt.$site->display('site_name');
+			$txt = $username . $solvetext . $percent . '%' . $ontxt . $site->display('site_name');
 			echo $site->displayLogo(round(30*$solved+2), $txt, $solved>1, 32, $username);
 		} else
 		{
@@ -65,14 +65,14 @@ foreach ($tVars['data'] as $user)
 		}
 //		echo $site->displayLogoU($user, $solved, 2, 32, true);
 	}
-	echo '</td>'.PHP_EOL;
+	echo '</td>' . PHP_EOL;
 	echo GWF_Table::rowEnd();
 	$rank++;
 }
 echo GWF_Table::end();
 
 echo $tVars['page_menu'];
-echo GWF_Box::box($tLang->lang('scorefaq_box', array(GWF_WEB_ROOT.'scoring_faq')));
+echo GWF_Box::box($tLang->lang('scorefaq_box', array(GWF_WEB_ROOT . 'scoring_faq')));
 ?>
 
 <div id="wcrl_slide"></div>

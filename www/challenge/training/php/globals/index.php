@@ -16,7 +16,7 @@ $chall->showHeader();
 echo GWF_Box::box($chall->lang('info', array('index.php?show=source', 'index.php?highlight=christmas', 'globals.php')), $chall->lang('title'));
 
 if (Common::getGetString('highlight') === 'christmas') {
-	$code = ' [PHP title=globals.php]'.file_get_contents('challenge/training/php/globals/globals.php').'[/code]';
+	$code = ' [PHP title=globals.php]' . file_get_contents('challenge/training/php/globals/globals.php') . '[/code]';
 	echo GWF_Box::box(GWF_Message::display($code, true, false, false, array()));
 }
 

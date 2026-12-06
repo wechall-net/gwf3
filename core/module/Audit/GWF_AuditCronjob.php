@@ -15,7 +15,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 	private static function parseSudosh(Module_Audit $module)
 	{
 		$filename = $module->cfgLogfile();
-		$filename2 = GWF_WWW_PATH.'protected/logs/local2';
+		$filename2 = GWF_WWW_PATH . 'protected/logs/local2';
 		if (false === ($fh = @fopen($filename, 'r+')))
 		{
 			echo GWF_HTML::err('ERR_FILE_NOT_FOUND', array($filename));
@@ -24,7 +24,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 			echo GWF_HTML::err('ERR_FILE_NOT_FOUND', array($filename));
 		} elseif (false === flock($fh, LOCK_EX))
 		{
-			self::error('Cannot flock '.$filename);
+			self::error('Cannot flock ' . $filename);
 		} else
 		{
 			self::parseSudoshB($module, $fh, $fh);
@@ -56,7 +56,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 // 		echo $row;
 		if (false === ($row2 = Common::substrFrom($row, '-sudosh: ', false)))
 		{
-			return self::error('Invalid line: '.$row);
+			return self::error('Invalid line: ' . $row);
 		}
 // 		elseif (false === ($row2 = Common::substrFrom($row2, ']: ', false)))
 // 		{
@@ -73,10 +73,10 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 			return true; # skip
 		} elseif (false === ($id = Common::substrUntil($row2, ':', false)))
 		{
-			return self::error('Invalid line: '.$row);
+			return self::error('Invalid line: ' . $row);
 		} elseif (false === ($row2 = Common::substrFrom($row2, ':', false)))
 		{
-			return self::error('Invalid line: '.$row);
+			return self::error('Invalid line: ' . $row);
 		}
 // 		elseif (false === ($log = GWF_AuditLog::getByID($id)))
 // 		{
@@ -94,7 +94,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		$data = explode(':', trim($row));
 		if (count($data) !== 3)
 		{
-			return self::error('Invalid row: '.$row);
+			return self::error('Invalid row: ' . $row);
 		}
 
 		$id = $data[1];
@@ -104,7 +104,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 
 		if (count($data) !== 5)
 		{
-			return self::error('Invalid row: '.$row);
+			return self::error('Invalid row: ' . $row);
 		}
 
 		$log = new GWF_AuditLog(array(
@@ -138,7 +138,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		$data = explode(':', trim($row));
 		if (count($data) !== 3)
 		{
-			return self::error('Invalid row: '.$row);
+			return self::error('Invalid row: ' . $row);
 		}
 		if (false === ($log = GWF_AuditLog::getByID($data[1])))
 		{
@@ -146,7 +146,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 			return false;
 		}
 
-		self::notice('Destroy session'.$log->getID());
+		self::notice('Destroy session' . $log->getID());
 
 		if (false === self::copySudoDestroyed($module, $log))
 		{
@@ -165,7 +165,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		$filename = $log->getFileName();
 		if (false === ($file = @file_get_contents($filename)))
 		{
-			return self::error('Cannot read file: '.$filename);
+			return self::error('Cannot read file: ' . $filename);
 		}
 
 		if (false === $log->saveVar('al_data', ''))
@@ -186,7 +186,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 
 		if (false === @unlink($filename))
 		{
-			return self::error('Cannot delete file: '.$filename);
+			return self::error('Cannot delete file: ' . $filename);
 		}
 
 		return true;
@@ -210,17 +210,17 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		$filename = GWF_AuditLog::getFilenameS($id);
 		if (false === ($fh = @fopen($filename, 'a')))
 		{
-			return self::error('Cannot open '.$filename);
+			return self::error('Cannot open ' . $filename);
 		}
 
 		if (false === @fprintf($fh, '%s', $row))
 		{
-			return self::error('Cannot append to '.$filename);
+			return self::error('Cannot append to ' . $filename);
 		}
 
 		if (false === @fclose($fh))
 		{
-			return self::error('Cannot close '.$filename);
+			return self::error('Cannot close ' . $filename);
 		}
 
 		return true;

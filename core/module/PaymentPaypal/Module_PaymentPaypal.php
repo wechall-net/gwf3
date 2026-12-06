@@ -1,5 +1,5 @@
 <?php
-require_once GWF_CORE_PATH.'module/Payment/GWF_PaymentModule.php';
+require_once GWF_CORE_PATH . 'module/Payment/GWF_PaymentModule.php';
 require_once 'Paypal_Util.php';
 
 final class Module_PaymentPaypal extends GWF_PaymentModule
@@ -16,7 +16,7 @@ final class Module_PaymentPaypal extends GWF_PaymentModule
 
 	public function onInstall($dropTable)
 	{
-		return parent::onInstall($dropTable).
+		return parent::onInstall($dropTable) .
 			GWF_ModuleLoader::installVars($this, array(
 				'PAYPAL_VERSION' => array('2.3', 'script'),
 				'PAYPAL_API_USERNAME'  => array('CBusch1980_api1.gmx.de', 'text', 8, 128),
@@ -67,8 +67,8 @@ final class Module_PaymentPaypal extends GWF_PaymentModule
 	public function displayPaysiteButton(GWF_Module $module, GWF_Order $order, GWF_Orderable $gdo, GWF_User $user)
 	{
 		$tVars = array(
-			'form_action' => GWF_WEB_ROOT.'index.php?mo=PaymentPaypal&me=InitCheckout',
-			'img_path' => GWF_WEB_ROOT.'img/'.GWF_ICON_SET.'/buy_pp.png',
+			'form_action' => GWF_WEB_ROOT . 'index.php?mo=PaymentPaypal&me=InitCheckout',
+			'img_path' => GWF_WEB_ROOT . 'img/' . GWF_ICON_SET . '/buy_pp.png',
 			'form_hidden' => $this->getHiddenData($module, $order, $gdo, $user),
 		);
 		return $this->templatePHP('paybutton.php', $tVars);
@@ -82,8 +82,8 @@ final class Module_PaymentPaypal extends GWF_PaymentModule
 	public function displayPaysiteButton3(GWF_Module $module, GWF_Order $order, GWF_Orderable $gdo, GWF_User $user)
 	{
 		$tVars = array(
-			'form_action' => GWF_WEB_ROOT.'index.php?mo=PaymentPaypal&me=ConfirmCheckout2',
-			'img_path' => GWF_WEB_ROOT.'img/'.GWF_ICON_SET.'/buy_pp.png',
+			'form_action' => GWF_WEB_ROOT . 'index.php?mo=PaymentPaypal&me=ConfirmCheckout2',
+			'img_path' => GWF_WEB_ROOT . 'img/' . GWF_ICON_SET . '/buy_pp.png',
 			'form_hidden' => $this->getHiddenData($module, $order, $gdo, $user),
 		);
 		return $this->templatePHP('paybutton.php', $tVars);

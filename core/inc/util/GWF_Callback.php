@@ -54,6 +54,6 @@ final class GWF_Callback
 				return "{$exists}method {$callback[0]}::{$callback[1]}";
 			}
 		}
-		return 'Not a valid callback: '.print_r($callback, true);
+		return 'Not a valid callback: ' . print_r($callback, true);
 	}
 }

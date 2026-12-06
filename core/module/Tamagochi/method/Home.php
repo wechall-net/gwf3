@@ -3,7 +3,7 @@ final class Tamagochi_Home extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^tgc-game/?$ index.php?mo=Tamagochi&me=Home'.PHP_EOL;
+		return 'RewriteRule ^tgc-game/?$ index.php?mo=Tamagochi&me=Home' . PHP_EOL;
 	}
 
 	public function execute()
@@ -33,11 +33,11 @@ final class Tamagochi_Home extends GWF_Method
 	private function googleAPIKey()
 	{
 		$api_key = $this->module->cfgMapsApiKey();
-		return $api_key === '' ? '' : '&key='.$api_key;
+		return $api_key === '' ? '' : '&key=' . $api_key;
 	}
 
 	private function googleMapsPath()
 	{
-		return Common::getProtocol().'s://maps.googleapis.com/maps/api/js?sensor=true'.$this->googleAPIKey();
+		return Common::getProtocol() . 's://maps.googleapis.com/maps/api/js?sensor=true' . $this->googleAPIKey();
 	}
 }

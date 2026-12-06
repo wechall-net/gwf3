@@ -6,7 +6,7 @@ final class Ban_Admin extends GWF_Method
 	public function execute()
 	{
 		if (false !== (Common::getPost('addban'))) {
-			return $this->onAddBan().$this->templateAdmin();
+			return $this->onAddBan() . $this->templateAdmin();
 		}
 		return $this->templateAdmin();
 	}
@@ -28,9 +28,9 @@ final class Ban_Admin extends GWF_Method
 
 		$tVars = array(
 			'form_ban' => $form->templateY($this->module->lang('ft_add_ban')),
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=Ban&me=Admin&by=%BY%&dir=%DIR%',
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=Ban&me=Admin&by=%BY%&dir=%DIR%',
 			'bans' => $bans->selectObjects('*', '', $orderby, $ipp, GWF_PageMenu::getFrom($page, $ipp)),
-			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'index.php?mo=Ban&me=Admin&by='.urlencode($by).'&dir='.urlencode($dir).'&page=%PAGE%'),
+			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'index.php?mo=Ban&me=Admin&by=' . urlencode($by) . '&dir=' . urlencode($dir) . '&page=%PAGE%'),
 		);
 		return $this->module->templatePHP('admin.php', $tVars);
 	}

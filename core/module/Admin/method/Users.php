@@ -27,7 +27,7 @@ final class Admin_Users extends GWF_Method
 			return $error;
 		}
 
-		return $this->module->templateNav().$this->templateUserTable();
+		return $this->module->templateNav() . $this->templateUserTable();
 	}
 
 	private function sanitize()
@@ -47,7 +47,7 @@ final class Admin_Users extends GWF_Method
 	private function templateUserTable()
 	{
 //		$href = sprintf('%s/users/by/%s/%s/page-%%PAGE%%', Module_Admin::ADMIN_URL_NAME, $this->by, $this->dir);
-		$href = GWF_WEB_ROOT.sprintf('index.php?mo=Admin&me=Users&by=%s&dir=%s&page=%%PAGE%%', urlencode(Common::getGet('by')), urlencode(Common::getGet('dir')));
+		$href = GWF_WEB_ROOT . sprintf('index.php?mo=Admin&me=Users&by=%s&dir=%s&page=%%PAGE%%', urlencode(Common::getGet('by')), urlencode(Common::getGet('dir')));
 //		$href = '';
 		$tVars = array(
 			'users' => $this->getUsers(),
@@ -55,7 +55,7 @@ final class Admin_Users extends GWF_Method
 //			'by' => $this->by,
 //			'dir' => $this->dir,
 			'sort_url' => $this->getTableSortURL(),
-			'search_form' => $this->getSearchForm()->templateX($this->module->lang('ft_search'), GWF_WEB_ROOT.'index.php?mo=Admin&me=UserSearch'),
+			'search_form' => $this->getSearchForm()->templateX($this->module->lang('ft_search'), GWF_WEB_ROOT . 'index.php?mo=Admin&me=UserSearch'),
 		);
 		return $this->module->templatePHP('users.php', $tVars);
 	}
@@ -69,7 +69,7 @@ final class Admin_Users extends GWF_Method
 
 	private function getTableSortURL()
 	{
-		return GWF_WEB_ROOT.'index.php?mo=Admin&me=Users&by=%BY%&dir=%DIR%&page=1';
+		return GWF_WEB_ROOT . 'index.php?mo=Admin&me=Users&by=%BY%&dir=%DIR%&page=1';
 	}
 
 	private function getSearchForm()

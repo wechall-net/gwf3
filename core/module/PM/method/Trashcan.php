@@ -22,14 +22,14 @@ final class PM_Trashcan extends GWF_Method
 		}
 
 		if (false !== Common::getPost('empty')) {
-			return $this->onEmpty().$this->trashcan();
+			return $this->onEmpty() . $this->trashcan();
 		}
 
 		if (false !== (Common::getPost('restore'))) {
-			return $this->onRestore(Common::getPost('pm')).$this->trashcan();
+			return $this->onRestore(Common::getPost('pm')) . $this->trashcan();
 		}
 		if (false !== ($pmid = Common::getGet('undelete'))) {
-			return $this->onRestore(array($pmid=>'on')).$this->trashcan();
+			return $this->onRestore(array($pmid=>'on')) . $this->trashcan();
 		}
 
 		return $this->trashcan();

@@ -103,9 +103,9 @@ final class GWF_Debug
 			if ($error && ($error['type'] != 0))
 			{
 				$dirname = __DIR__;
-				require_once $dirname.'/GWF_Log.php';
-				require_once $dirname.'/GWF_IP6.php';
-				require_once $dirname.'/GWF_Mail.php';
+				require_once $dirname . '/GWF_Log.php';
+				require_once $dirname . '/GWF_IP6.php';
+				require_once $dirname . '/GWF_Mail.php';
 				self::error_handler(1, $error['message'], self::shortpath($error['file']), $error['line'], NULL);
 			}
 		}
@@ -164,19 +164,19 @@ final class GWF_Debug
 		$message = $message_plain = sprintf('%s(%s) %s in %s line %s.', $errnostr, $errno, $errstr, $errfile, $errline);
 		if ($is_html)
 		{
-			$message = sprintf('<p>%s(%s):&nbsp;%s&nbsp;in&nbsp;<b style=\"font-size:16px;\">%s</b>&nbsp;line&nbsp;<b style=\"font-size:16px;\">%s</b></p>', $errnostr, $errno, $errstr, $errfile, $errline).PHP_EOL;
+			$message = sprintf('<p>%s(%s):&nbsp;%s&nbsp;in&nbsp;<b style=\"font-size:16px;\">%s</b>&nbsp;line&nbsp;<b style=\"font-size:16px;\">%s</b></p>', $errnostr, $errno, $errstr, $errfile, $errline) . PHP_EOL;
 		}
 
 		# Output error
 		if (PHP_SAPI === 'cli')
 		{
-			file_put_contents('php://stderr', self::backtrace($message, false).PHP_EOL);
+			file_put_contents('php://stderr', self::backtrace($message, false) . PHP_EOL);
 		} elseif (GWF_USER_STACKTRACE)
 		{
-			echo self::backtrace($message, $is_html).PHP_EOL;
+			echo self::backtrace($message, $is_html) . PHP_EOL;
 		} else
 		{
-			echo $message.PHP_EOL;
+			echo $message . PHP_EOL;
 		}
 
 		# Send error to admin
@@ -211,7 +211,7 @@ final class GWF_Debug
 			# Send error to admin?
 			if ($mail)
 			{
-				self::sendDebugMail($e->getMessage().PHP_EOL.$e->getTrace(), false);
+				self::sendDebugMail($e->getMessage() . PHP_EOL . $e->getTrace(), false);
 			}
 
 			# Log it?
@@ -280,7 +280,7 @@ final class GWF_Debug
 
 	private static function getMoMe()
 	{
-		return Common::getGetString('mo').'/'.Common::getGetString('me');
+		return Common::getGetString('mo') . '/' . Common::getGetString('me');
 	}
 
 	/**
@@ -297,12 +297,12 @@ final class GWF_Debug
 		$cleanMessage = self::shortpath($message);
 
 		# Append PRE header.
-		$back = $html ? ('<pre class="gwf_backtrace">'.PHP_EOL) : '';
+		$back = $html ? ('<pre class="gwf_backtrace">' . PHP_EOL) : '';
 
 		# Append general title message.
 		if ($cleanMessage !== '')
 		{
-			$back .= $html ? '<em>'.$cleanMessage.'</em>' : $cleanMessage;
+			$back .= $html ? '<em>' . $cleanMessage . '</em>' : $cleanMessage;
 		}
 
 		$implode = array();
@@ -314,7 +314,7 @@ final class GWF_Debug
 		{
 			if ($i++ > 0)
 			{
-				$function = sprintf('%s%s()', isset($row['class']) ? $row['class'].$row['type'] : '', $row['function']);
+				$function = sprintf('%s%s()', isset($row['class']) ? $row['class'] . $row['type'] : '', $row['function']);
 				$implode[] = array(
 					$function,
 					$prefile,
@@ -337,7 +337,7 @@ final class GWF_Debug
 		}
 
 		$back .= $html === true ? '<hr/>' : PHP_EOL;
-		$back .= sprintf('Backtrace starts in %s line %s.', self::shortpath($prefile), $preline).PHP_EOL;
+		$back .= sprintf('Backtrace starts in %s line %s.', self::shortpath($prefile), $preline) . PHP_EOL;
 		$back .= implode(PHP_EOL, array_reverse($copy));
 		$back .= $html ? "\n</pre>\n" : "\n";
 		return $back;

@@ -2,7 +2,7 @@
 chdir('../../../');
 define('GWF_PAGE_TITLE', 'Shadowlamb - Chapter II');
 require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/lamb/shadowlamb2/index.php');
 }
@@ -35,7 +35,7 @@ function shadowlamb2solver(WC_Challenge $chall, $answer)
 			$chall->onChallengeSolved(GWF_Session::getUserID());
 			break;
 		default:
-			echo GWF_HTML::error('Shadowlamb', $chall->lang('err_wrong_'.$code));
+			echo GWF_HTML::error('Shadowlamb', $chall->lang('err_wrong_' . $code));
 			break;
 	}
 }

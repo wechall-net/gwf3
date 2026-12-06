@@ -46,7 +46,7 @@ final class AES
 		$iv_size = openssl_cipher_iv_length(self::CIPHER);
 		$iv = openssl_random_pseudo_bytes($iv_size);
 		$key = hash('SHA256', $password, true);
-		$encrypted = base64_encode($iv).openssl_encrypt($data, self::CIPHER, $key, null, $iv);
+		$encrypted = base64_encode($iv) . openssl_encrypt($data, self::CIPHER, $key, null, $iv);
 		return $encrypted;
 	}
 

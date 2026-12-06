@@ -8,11 +8,11 @@ final class GWF_Navigation extends GDO
 {
 	const ENABLED = 0x01; // VISIBLE ?
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'navigation'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'navigation'; }
 	public function getOptionsName() { return 'navi_options'; }
 	public function getColumnDefines()
 	{
-		require_once GWF_CORE_PATH.'module/PageBuilder/GWF_Page.php';
+		require_once GWF_CORE_PATH . 'module/PageBuilder/GWF_Page.php';
 		return array(
 			'navi_id' => array(GDO::AUTO_INCREMENT),
 			'navi_nid' => array(GDO::UINT, GDO::NOT_NULL), # => navis_id
@@ -31,11 +31,11 @@ final class GWF_Navigation extends GDO
 
 	public function isVisible() { return $this->isOptionEnabled(self::ENABLED); }
 
-	public function hrefDelete() { return GWF_WEB_ROOT.'navigation/edit/delete/'.$this->getID(); }
-	public function hrefHide($nid) { return sprintf(GWF_WEB_ROOT.'navigation/edit/%s/hide/%s', $nid, $this->getID()); }
-	public function hrefShow($nid) { return sprintf(GWF_WEB_ROOT.'navigation/edit/%s/show/%s', $nid, $this->getID()); }
-	public function hrefUp($nid) { return sprintf(GWF_WEB_ROOT.'navigation/edit/%s/up/%s', $nid, $this->getID()); }
-	public function hrefDown($nid) { return sprintf(GWF_WEB_ROOT.'navigation/edit/%s/down/%s', $nid, $this->getID()); }
+	public function hrefDelete() { return GWF_WEB_ROOT . 'navigation/edit/delete/' . $this->getID(); }
+	public function hrefHide($nid) { return sprintf(GWF_WEB_ROOT . 'navigation/edit/%s/hide/%s', $nid, $this->getID()); }
+	public function hrefShow($nid) { return sprintf(GWF_WEB_ROOT . 'navigation/edit/%s/show/%s', $nid, $this->getID()); }
+	public function hrefUp($nid) { return sprintf(GWF_WEB_ROOT . 'navigation/edit/%s/up/%s', $nid, $this->getID()); }
+	public function hrefDown($nid) { return sprintf(GWF_WEB_ROOT . 'navigation/edit/%s/down/%s', $nid, $this->getID()); }
 	public function hrefPageEdit() { return ''; }
 
 	public function displayTitle() { return $this->display('page_title'); }

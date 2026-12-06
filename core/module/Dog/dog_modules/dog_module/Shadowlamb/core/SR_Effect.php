@@ -69,7 +69,7 @@ final class SR_Effect
 				return Shadowrun4::lang('unknown');
 			case self::MODE_ONCE:
 			case self::MODE_ONCE_EXTEND:
-				return Shadowfunc::getModifiers($this->modifiers).$e;
+				return Shadowfunc::getModifiers($this->modifiers) . $e;
 			case self::MODE_TRIGGER:
 				return Shadowrun4::lang('unknown');
 		}

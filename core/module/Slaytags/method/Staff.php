@@ -13,12 +13,12 @@ final class Slaytags_Staff extends GWF_Method
 	{
 		if (isset($_POST['rename_tag']))
 		{
-			return $this->onRenameTag().$this->templateStaff();
+			return $this->onRenameTag() . $this->templateStaff();
 		}
 
 		if (isset($_POST['accept_tag']))
 		{
-			return $this->onAcceptTag().$this->templateStaff();
+			return $this->onAcceptTag() . $this->templateStaff();
 		}
 
 		return $this->templateStaff();

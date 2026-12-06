@@ -67,49 +67,49 @@ $lang = array(
 ############################
 # --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A
-	'chmaila_subj' => GWF_SITENAME.': Változtass e-mail címet',
+	'chmaila_subj' => GWF_SITENAME . ': Változtass e-mail címet',
 	'chmaila_body' =>
-		'Kedves %s,'.PHP_EOL.
-		PHP_EOL.
-		'Kezdeményezted az e-mail címed változtatását a(z) '.GWF_SITENAME.' oldalon.'.PHP_EOL.
-		'Ehhez látogasd meg az alábbi URL-t: '.PHP_EOL.
-		'Amennyiben nem te kérted a változtatást, hagyd figyelmen kívül ezt az e-mail vagy értesítsd az oldal adminisztrátorait az eseményről.'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Üdvözlettel'.PHP_EOL.
-		GWF_SITENAME.' csapata',
+		'Kedves %s,' . PHP_EOL .
+		PHP_EOL .
+		'Kezdeményezted az e-mail címed változtatását a(z) ' . GWF_SITENAME . ' oldalon.' . PHP_EOL .
+		'Ehhez látogasd meg az alábbi URL-t: ' . PHP_EOL .
+		'Amennyiben nem te kérted a változtatást, hagyd figyelmen kívül ezt az e-mail vagy értesítsd az oldal adminisztrátorait az eseményről.' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Üdvözlettel' . PHP_EOL .
+		GWF_SITENAME . ' csapata',
 
 	# CHANGE MAIL B
-	'chmailb_subj' => GWF_SITENAME.': E-mail cím megerősítése',
+	'chmailb_subj' => GWF_SITENAME . ': E-mail cím megerősítése',
 	'chmailb_body' =>
-		'Kedves %s,'.PHP_EOL.
-		PHP_EOL.
-		'Ahhoz, hogy et az e-mail címet használhasd elsődleges címként, vissza kell igazolnod úgy, hogy meglátogatod az alábbi URl-t:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Üdvözlettel'.PHP_EOL.
-		GWF_SITENAME.' csapata',
+		'Kedves %s,' . PHP_EOL .
+		PHP_EOL .
+		'Ahhoz, hogy et az e-mail címet használhasd elsődleges címként, vissza kell igazolnod úgy, hogy meglátogatod az alábbi URl-t:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Üdvözlettel' . PHP_EOL .
+		GWF_SITENAME . ' csapata',
 
 	# CHANGE DEMO
-	'chdemo_subj' => GWF_SITENAME.': Földrajzi beállítások megváltoztatása',
+	'chdemo_subj' => GWF_SITENAME . ': Földrajzi beállítások megváltoztatása',
 	'chdemo_body' =>
-		'Kedves %s'.PHP_EOL.
-		PHP_EOL.
-		'Kérted a földrajzi beállításod megváltoztatását.'.PHP_EOL.
-		'Ezt csak egyszer teheted meg %s, így kérlek győzödj meg arról, hogy valóban ezt szeretnéd tenni.'.PHP_EOL.
-		PHP_EOL.
-		'Nem: %s'.PHP_EOL.
-		'Ország: %s'.PHP_EOL.
-		'Elsődleges nyelv: %s'.PHP_EOL.
-		'Másodlagos nyelv: %s'.PHP_EOL.
-		'Születésnap: %s'.PHP_EOL.
-		PHP_EOL.
-		'Ha szeretnéd megtartani ezeket a beállításokat, kérlek látogasd meg az alábbi URL-t:'.PHP_EOL.
-		'%s'.
-		PHP_EOL.
-		'Üdvözlettel'.PHP_EOL.
-		GWF_SITENAME.' csapata',
+		'Kedves %s' . PHP_EOL .
+		PHP_EOL .
+		'Kérted a földrajzi beállításod megváltoztatását.' . PHP_EOL .
+		'Ezt csak egyszer teheted meg %s, így kérlek győzödj meg arról, hogy valóban ezt szeretnéd tenni.' . PHP_EOL .
+		PHP_EOL .
+		'Nem: %s' . PHP_EOL .
+		'Ország: %s' . PHP_EOL .
+		'Elsődleges nyelv: %s' . PHP_EOL .
+		'Másodlagos nyelv: %s' . PHP_EOL .
+		'Születésnap: %s' . PHP_EOL .
+		PHP_EOL .
+		'Ha szeretnéd megtartani ezeket a beállításokat, kérlek látogasd meg az alábbi URL-t:' . PHP_EOL .
+		'%s' .
+		PHP_EOL .
+		'Üdvözlettel' . PHP_EOL .
+		GWF_SITENAME . ' csapata',
 
 	# New Flags
 	'th_allow_email' => 'Mások is küldhetnek neked e-mailt',
@@ -133,13 +133,13 @@ $lang = array(
 	'msg_accrm' => 'A fiókod töröltként lett megjelölve, és minden hivatkozás törölve lett.<br/>Automatikusan ki lettél léptetve.',
 	'ms_accrm' => 'WeChall: %s felhasználói fiók törlése',
 	'mb_accrm' =>
-		'Kedves Admin'.PHP_EOL.
-		''.PHP_EOL.
-		'A(z) %s felhasználó törölte a felhasználói fiókját és az alábbi üzenetet hagyta:'.PHP_EOL.PHP_EOL.
+		'Kedves Admin' . PHP_EOL .
+		'' . PHP_EOL .
+		'A(z) %s felhasználó törölte a felhasználói fiókját és az alábbi üzenetet hagyta:' . PHP_EOL . PHP_EOL .
 		'%s',
 	'mb_accrm_empty' =>
-		'Kedves Admin'.PHP_EOL.
-		''.PHP_EOL.
+		'Kedves Admin' . PHP_EOL .
+		'' . PHP_EOL .
 		'A(z) %s felhasználó törölte a felhasználói fiókját',
 
 	# v2.03 Email Options
@@ -178,7 +178,7 @@ WeChall csapata',
 
 	# v2.04 Change Password
 	'th_change_pw' => '<a href="%s">Change your password</a>',
-	'err_gpg_raw' => GWF_SITENAME.' does only support ascii armor format for your public GPG key.',
+	'err_gpg_raw' => GWF_SITENAME . ' does only support ascii armor format for your public GPG key.',
 	# v2.05 (fixes)
 	'btn_delete' => 'Delete Account',
 	'err_email_invalid' => 'Your email looks invalid.',
@@ -187,27 +187,27 @@ WeChall csapata',
 	'err_email_taken' => 'This email address is already in use.',
 	# v3.01 (record IPs)
 	'btn_record_enable' => 'IP Recording',
-	'mail_signature' => GWF_SITENAME.' Security Robot',
-	'mails_record_disabled' => GWF_SITENAME.': IP Recording',
+	'mail_signature' => GWF_SITENAME . ' Security Robot',
+	'mails_record_disabled' => GWF_SITENAME . ': IP Recording',
 	'mailv_record_disabled' => 'IP recording has been disabled for your account.',
-	'mails_record_alert' => GWF_SITENAME.': Security Alert',
+	'mails_record_alert' => GWF_SITENAME . ': Security Alert',
 	'mailv_record_alert' => 'There has been access to your account via an unknown UserAgent or an unknown/suspicious IP.',
 	'mailb_record_alert' =>
-		'Hello %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'UserAgent: %s'.PHP_EOL.
-		'IP address: %s'.PHP_EOL.
-		'Hostname: %s'.PHP_EOL.
-		PHP_EOL.
-		'You can ignore this Email safely or maybe you like to review all IPs:'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Kind Regards'.PHP_EOL.
-		'The %s'.PHP_EOL,
+		'Hello %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'UserAgent: %s' . PHP_EOL .
+		'IP address: %s' . PHP_EOL .
+		'Hostname: %s' . PHP_EOL .
+		PHP_EOL .
+		'You can ignore this Email safely or maybe you like to review all IPs:' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Kind Regards' . PHP_EOL .
+		'The %s' . PHP_EOL,
 	# 4 Checkboxes
 	'th_record_ips' => 'Monitor <a href="%s">IP access</a>',
 	'tt_record_ips' => 'Record access to your account by IP so you can review it. Entries cannot be deleted!',

@@ -33,7 +33,7 @@ final class GWF_Page extends GDO
 	const LOCKED = 0x8000; # Not published and in review
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'page'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'page'; }
 	public function getOptionsName() { return 'page_options'; }
 	public function getColumnDefines()
 	{
@@ -109,11 +109,11 @@ final class GWF_Page extends GDO
 		{
 			return false;
 		}
-		return GWF_Comments::getOrCreateComments('_GWF_PBC_'.$this->getID(), $this->getVar('page_author'));
+		return GWF_Comments::getOrCreateComments('_GWF_PBC_' . $this->getID(), $this->getVar('page_author'));
 	}
 
-	public function hrefEdit() { return GWF_WEB_ROOT.'index.php?mo=PageBuilder&me=Edit&pageid='.$this->getID(); }
-	public function hrefShow() { return GWF_WEB_ROOT.$this->getVar('page_url'); }
+	public function hrefEdit() { return GWF_WEB_ROOT . 'index.php?mo=PageBuilder&me=Edit&pageid=' . $this->getID(); }
+	public function hrefShow() { return GWF_WEB_ROOT . $this->getVar('page_url'); }
 
 	public function displayLang()
 	{
@@ -139,7 +139,7 @@ final class GWF_Page extends GDO
 	#############
 	public static function hookDeleteUser(GWF_User $user)
 	{
-		return GDO::table(__CLASS__)->update('page_author=0, page_author_name=""', 'page_author='.$user->getID());
+		return GDO::table(__CLASS__)->update('page_author=0, page_author_name=""', 'page_author=' . $user->getID());
 	}
 
 	public static function hookRenameUser(GWF_User $user, $newname)

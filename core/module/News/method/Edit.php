@@ -7,8 +7,8 @@ final class News_Edit extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^news/edit$ index.php?mo=News&me=Edit'.PHP_EOL.
-			'RewriteRule ^news/edit/([0-9]+)-[^/]+/langid-([0-9]+) index.php?mo=News&me=Edit&newsid=$1&langid=$2'.PHP_EOL;
+			'RewriteRule ^news/edit$ index.php?mo=News&me=Edit' . PHP_EOL .
+			'RewriteRule ^news/edit/([0-9]+)-[^/]+/langid-([0-9]+) index.php?mo=News&me=Edit&newsid=$1&langid=$2' . PHP_EOL;
 	}
 
 	/**
@@ -51,7 +51,7 @@ final class News_Edit extends GWF_Method
 		$this->lang = $lang;
 
 		if (false !== (Common::getPost('edit'))) {
-			return $this->onEdit().$this->templateEdit();
+			return $this->onEdit() . $this->templateEdit();
 		}
 		if (false !== (Common::getPost('translate'))) {
 			return $this->onTranslate();
@@ -130,7 +130,7 @@ final class News_Edit extends GWF_Method
 		$form = $this->getForm();
 
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->templateEdit();
+			return $errors . $this->templateEdit();
 		}
 
 		$news = GWF_News::preview(
@@ -142,16 +142,16 @@ final class News_Edit extends GWF_Method
 			$form->getVar('message')
 		);
 
-		$preview = $this->previewNewsletter($news).Module_News::displayPreview($news);
+		$preview = $this->previewNewsletter($news) . Module_News::displayPreview($news);
 
-		return $preview.$this->templateEdit();
+		return $preview . $this->templateEdit();
 	}
 
 	private function previewNewsletter(GWF_News $news)
 	{
 		Module_News::savePreview($news);
-		$aTEXT = sprintf('<a href="%s">%s</a>', GWF_WEB_ROOT.'newsletter/preview/text', $this->module->lang('btn_preview_text'));
-		$aHTML = sprintf('<a href="%s">%s</a>', GWF_WEB_ROOT.'newsletter/preview/html', $this->module->lang('btn_preview_html'));
+		$aTEXT = sprintf('<a href="%s">%s</a>', GWF_WEB_ROOT . 'newsletter/preview/text', $this->module->lang('btn_preview_text'));
+		$aHTML = sprintf('<a href="%s">%s</a>', GWF_WEB_ROOT . 'newsletter/preview/html', $this->module->lang('btn_preview_html'));
 		return $this->module->lang('preview_info', array( $aTEXT, $aHTML));
 	}
 
@@ -178,14 +178,14 @@ final class News_Edit extends GWF_Method
 		$newhidden = isset($_POST['hidden']);
 		$options |= $newhidden ? GWF_News::HIDDEN : 0;
 		if ($newhidden !== $oldhidden) {
-			$back .= $this->module->message('msg_hidden_'.($newhidden?1:0));
+			$back .= $this->module->message('msg_hidden_' . ($newhidden?1:0));
 		}
 
 		$oldmail = $this->news->isToBeMailed();
 		$newmail = isset($_POST['mailme']);
 		$options |= $newmail ? GWF_News::MAIL_ME : 0;
 		if ($newmail !== $oldmail) {
-			$back .= $this->module->message('msg_mailme_'.($newmail?1:0));
+			$back .= $this->module->message('msg_mailme_' . ($newmail?1:0));
 		}
 
 		if (false === $this->news->saveVar('news_options', $options)) {
@@ -197,7 +197,7 @@ final class News_Edit extends GWF_Method
 //			$back .= $this->newsToForum($this->news, !$newhidden);
 //		}
 
-		return $back.$this->module->message('msg_edited', array($this->news->displayTitle(), $this->lang->displayName()));
+		return $back . $this->module->message('msg_edited', array($this->news->displayTitle(), $this->lang->displayName()));
 	}
 
 	#################
@@ -217,8 +217,8 @@ final class News_Edit extends GWF_Method
 
 		$trans = $news->getFirstTranslation();
 		$title = Common::urlencodeSEO($trans['newst_title']);
-		$location = GWF_WEB_ROOT.'news/edit/'.$newsid.'-'.$title.'/langid-1'; #.$translateID;
-		header('Location: '.$location);
+		$location = GWF_WEB_ROOT . 'news/edit/' . $newsid . '-' . $title . '/langid-1'; #.$translateID;
+		header('Location: ' . $location);
 		die();
 	}
 
@@ -226,20 +226,20 @@ final class News_Edit extends GWF_Method
 	{
 		$form = $this->getForm();
 		if (false !== ($error = $form->validate($this->module))) { #, array('transid', 'langid', 'title', 'message')))) {
-			return $error.$this->templateEdit();
+			return $error . $this->templateEdit();
 		}
 
 		$transid = $form->getVar('transid');
 		if (false === ($lang = GWF_Language::getByID($transid))) {
-			return $this->module->error('err_lang_dest').$this->templateEdit();
+			return $this->module->error('err_lang_dest') . $this->templateEdit();
 		}
 
 		if ($form->getVar('langid') === $transid) {
-			return $this->module->error('err_equal_translang', array($this->lang->displayName())).$this->templateEdit();
+			return $this->module->error('err_equal_translang', array($this->lang->displayName())) . $this->templateEdit();
 		}
 
 		if (false === ($this->news->saveTranslation($transid, $form->getVar('title'), $form->getVar('message')))) {
-			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)).$this->templateEdit();
+			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__)) . $this->templateEdit();
 		}
 
 		$this->lang = $lang;
@@ -250,7 +250,7 @@ final class News_Edit extends GWF_Method
 //			$back = $this->newsToForum($this->news);
 //		}
 
-		return $back.$this->module->message('msg_translated', array($this->news->displayTitle(), $lang->displayName())).$this->templateEdit();
+		return $back . $this->module->message('msg_translated', array($this->news->displayTitle(), $lang->displayName())) . $this->templateEdit();
 	}
 
 	##################
@@ -368,7 +368,7 @@ final class News_Edit extends GWF_Method
 		}
 
 		$options = GWF_ForumBoard::GUEST_VIEW|GWF_ForumBoard::SCRIPT_LOCK;
-		return GWF_ForumBoard::createBoard($title, 'on '.GWF_SITENAME, 1, $options, 0);
+		return GWF_ForumBoard::createBoard($title, 'on ' . GWF_SITENAME, 1, $options, 0);
 	}
 
 	/**

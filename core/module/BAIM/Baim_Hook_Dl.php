@@ -17,7 +17,7 @@ final class Baim_Hook_Dl
 
 		$mime = $dl->getVar('dl_mime');
 		$path = $dl->getDownloadPath();
-		$temp_path = GWF_PATH.'extra/temp/baim/'.$user->getVar('user_id').'_'.$row->getToken();
+		$temp_path = GWF_PATH . 'extra/temp/baim/' . $user->getVar('user_id') . '_' . $row->getToken();
 
 		if (!Common::isFile($path))
 		{
@@ -52,7 +52,7 @@ final class Baim_Hook_Dl
 		{
 			$filename = $dl->getVar('dl_filename');
 			$zip->addFile($path, $filename);
-			$dl->setCustomDownloadName($filename.'.zip');
+			$dl->setCustomDownloadName($filename . '.zip');
 		}
 
 		if (false === ($zip->addFromString('B.AiM/key.dat', self::getIniContent($row)))) {

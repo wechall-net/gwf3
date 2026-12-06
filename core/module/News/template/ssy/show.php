@@ -24,7 +24,7 @@ foreach ($tVars['titles'] as $id => $d)
 //	$cat = $d[2];#($catid === 0) ? GWF_HTML::lang('no_category') : $d[2];
 //	$cat = Common::urlencodeSEO($cat);
 //	$newsid = (int)$d[3];
-	$url = sprintf(GWF_WEB_ROOT.'news/%s/%s/%s/%s/%s#newsid_%d', $iso, $catid, $cat, $newsid, $etitle, $newsid);
+	$url = sprintf(GWF_WEB_ROOT . 'news/%s/%s/%s/%s/%s#newsid_%d', $iso, $catid, $cat, $newsid, $etitle, $newsid);
 	echo sprintf('<a href="%s">%s</a>', $url, GWF_HTML::display($title));
 }
 ?>

@@ -2,7 +2,7 @@
 final class WC_SiteDescr extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_site_descr'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_site_descr'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -16,8 +16,8 @@ final class WC_SiteDescr extends GDO
 	public static function getAllDescr()
 	{
 		$browser_lid = GWF_Language::getCurrentID();
-		$sites = GWF_TABLE_PREFIX.'wc_site';
-		$descr = GWF_TABLE_PREFIX.'wc_site_descr';
+		$sites = GWF_TABLE_PREFIX . 'wc_site';
+		$descr = GWF_TABLE_PREFIX . 'wc_site_descr';
 		$db = gdo_db();
 		$back = array();
 
@@ -50,7 +50,7 @@ final class WC_SiteDescr extends GDO
 	public static function getDescriptions($siteid)
 	{
 		$siteid = (int)$siteid;
-		return GDO::table(__CLASS__)->selectMatrix2D('site_desc_lid', 'site_desc_txt', 'site_desc_sid='.$siteid);
+		return GDO::table(__CLASS__)->selectMatrix2D('site_desc_lid', 'site_desc_txt', 'site_desc_sid=' . $siteid);
 	}
 
 	public static function getDescription($siteid)

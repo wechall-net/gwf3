@@ -63,7 +63,7 @@ final class Module_PM extends GWF_Module
 
 	public function onRequest()
 	{
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/module/PM/gwf_pm.js');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/module/PM/gwf_pm.js');
 		$back = parent::onRequest();
 		return $back;
 	}
@@ -141,7 +141,7 @@ final class Module_PM extends GWF_Module
 	############
 	public function getOptionsHREF()
 	{
-		return GWF_WEB_ROOT.'pm/options';
+		return GWF_WEB_ROOT . 'pm/options';
 	}
 
 	public function getSearchHREF()
@@ -151,7 +151,7 @@ final class Module_PM extends GWF_Module
 
 	public function getOverviewHREF()
 	{
-		return GWF_WEB_ROOT.'pm';
+		return GWF_WEB_ROOT . 'pm';
 	}
 
 	##################

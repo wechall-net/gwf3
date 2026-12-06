@@ -1,5 +1,5 @@
 <?php
-require_once GWF_CORE_PATH.'module/PageBuilder/GWF_PB_Rewrites.php';
+require_once GWF_CORE_PATH . 'module/PageBuilder/GWF_PB_Rewrites.php';
 
 /**
  * 
@@ -14,15 +14,15 @@ final class PageBuilder_Links extends GWF_Method
 	{
 		$this->module->includeClass('GWF_PageLinks');
 		$links = GDO::table('GWF_PageLinks')->selectAll('link_url, link_href', '', '', NULL, -1, -1, GDO::ARRAY_N);
-		$back = '## Links ##'.PHP_EOL;
-		$back .= 'RewriteRule ^PageBuilder/Links/delete/(.*?)$ index.php?mo=PageBuilder&me=Links&delete=$1'.PHP_EOL;
-		$back .= 'RewriteRule ^PageBuilder/Links/?$ index.php?mo=PageBuilder&me=Links'.PHP_EOL;
+		$back = '## Links ##' . PHP_EOL;
+		$back .= 'RewriteRule ^PageBuilder/Links/delete/(.*?)$ index.php?mo=PageBuilder&me=Links&delete=$1' . PHP_EOL;
+		$back .= 'RewriteRule ^PageBuilder/Links/?$ index.php?mo=PageBuilder&me=Links' . PHP_EOL;
 
 		foreach ($links as $link)
 		{
 			$url = GWF_PB_Rewrites::replaceRewriteURL($link[0]);
 			$href = GWF_PB_Rewrites::replaceRewriteURL($link[1]);
-			$back .= "RewriteRule ^{$url}/?$ {$href}".PHP_EOL;
+			$back .= "RewriteRule ^{$url}/?$ {$href}" . PHP_EOL;
 		}
 		return $back;
 	}
@@ -83,7 +83,7 @@ final class PageBuilder_Links extends GWF_Method
 				$back .= $this->module->error('err_htaccess_writing');
 		}
 
-		return $back.$this->templateLinks();
+		return $back . $this->templateLinks();
 	}
 
 	public function formLinks()

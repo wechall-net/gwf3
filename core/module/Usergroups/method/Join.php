@@ -114,7 +114,7 @@ final class Usergroups_Join extends GWF_Method
 		$userid = $user->getID();
 		$groupid = $group->getID();
 		$token = $request->getHashcode();
-		$link = Common::getAbsoluteURL('index.php?mo=Usergroups&me=Accept&uid='.$userid.'&gid='.$groupid.'&token='.$token);
+		$link = Common::getAbsoluteURL('index.php?mo=Usergroups&me=Accept&uid=' . $userid . '&gid=' . $groupid . '&token=' . $token);
 		$link = GWF_HTML::anchor($link, $link);
 
 		$mail = new GWF_Mail();

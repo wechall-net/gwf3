@@ -3,12 +3,12 @@ final class Konzert_Arrangements extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^arrangements.html$ index.php?mo=Konzert&me=Arrangements'.PHP_EOL;
+		return 'RewriteRule ^arrangements.html$ index.php?mo=Konzert&me=Arrangements' . PHP_EOL;
 	}
 
 	public function execute()
 	{
-		$this->module->setNextHREF(GWF_WEB_ROOT.'konzerttermine.html');
+		$this->module->setNextHREF(GWF_WEB_ROOT . 'konzerttermine.html');
 		return $this->templateArrangements();
 	}
 

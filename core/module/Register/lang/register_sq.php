@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	'pt_register' => 'Regjistrohu në '.GWF_SITENAME,
+	'pt_register' => 'Regjistrohu në ' . GWF_SITENAME,
 
 	'title_register' => 'Regjistër',
 
@@ -28,30 +28,30 @@ $lang = array(
 	'msg_activated' => 'Llogaria juaj është aktivizuar tani, dhe ata mund të identifikohem me të dhënat e tyre të përdoruesit.',
 	'msg_registered' => 'Ju faleminderit per regjistrimin tuaj.',
 
-	'regmail_subject' => GWF_SITENAME.': Aplikim',
+	'regmail_subject' => GWF_SITENAME . ': Aplikim',
 	'regmail_body' =>
-		'Përshëndetje %s<br/>'.
-		'<br/>'.
-		'Ju faleminderit per regjistrimin tuaj ne '.GWF_SITENAME.'.<br/>'.
-		'Për të mbaruar regjistrimin, llogaria juaj duhet të aktivizohet duke vizituar linkun e mëposhtëm.<br/>'.
-		'Nëse ata nuk janë edhe më '.GWF_SITENAME.' janë regjistruar, ju lutem injoroni kete email, ose të regjistroheni në këtë përmes një e-mail '.GWF_SUPPORT_EMAIL.'.<br/>'.
-		'<br/>'.
-		'%s<br/>'.
-		'<br/>'.
-		'%s'.
-		'Te Mire,<br/>'.
-		''.GWF_SITENAME.' Teami.',
+		'Përshëndetje %s<br/>' .
+		'<br/>' .
+		'Ju faleminderit per regjistrimin tuaj ne ' . GWF_SITENAME . '.<br/>' .
+		'Për të mbaruar regjistrimin, llogaria juaj duhet të aktivizohet duke vizituar linkun e mëposhtëm.<br/>' .
+		'Nëse ata nuk janë edhe më ' . GWF_SITENAME . ' janë regjistruar, ju lutem injoroni kete email, ose të regjistroheni në këtë përmes një e-mail ' . GWF_SUPPORT_EMAIL . '.<br/>' .
+		'<br/>' .
+		'%s<br/>' .
+		'<br/>' .
+		'%s' .
+		'Te Mire,<br/>' .
+		'' . GWF_SITENAME . ' Teami.',
 
 	'err_tos' => 'Ju duhet të bien dakord me termat e përdorimit.',
 
 	'regmail_ptbody' =>
-		'Këtu përsëri fjalëkalimin tuaj:<br/><b>'.
-		'Emri i përdoruesit: %s<br/>'.
-		'Fjalëkalim: %s<br/>'.
-		'</b><br/>'.
-		'Kjo është një ide e mirë për të fshini kete e-mail dhe fjalëkalimin mbajtur të sigurt.<br/>'.
-		'Ne dyqan fjalëkalimin tuaj në tekst i qartë edhe nga, por ato mund të aplikohen në çdo kohë nëpërmjet këtij e-mail një të ri.<br/>'.
-		'<b>Sigurinë e llogarisë tuaj varet shumë nga sigurinë e kjo llogari e-mailit.</b>.'.
+		'Këtu përsëri fjalëkalimin tuaj:<br/><b>' .
+		'Emri i përdoruesit: %s<br/>' .
+		'Fjalëkalim: %s<br/>' .
+		'</b><br/>' .
+		'Kjo është një ide e mirë për të fshini kete e-mail dhe fjalëkalimin mbajtur të sigurt.<br/>' .
+		'Ne dyqan fjalëkalimin tuaj në tekst i qartë edhe nga, por ato mund të aplikohen në çdo kohë nëpërmjet këtij e-mail një të ri.<br/>' .
+		'<b>Sigurinë e llogarisë tuaj varet shumë nga sigurinë e kjo llogari e-mailit.</b>.' .
 		'<br/>',
 
 	### Admin Config ###
@@ -68,12 +68,12 @@ $lang = array(
 	'cfg_ua_threshold' => 'Afati i fundit për të kompletuar regjistrimin',
 
 	'err_birthdate' => 'ditëlindjen e juaj nuk është e vlefshme.',
-	'err_minage' => 'Ju nuk jeni të vjetër të mjaftueshme për të përshtatur për të '.GWF_SITENAME.' të regjistroheni. Ju duhet të jetë së paku %s Vjeçare.',
+	'err_minage' => 'Ju nuk jeni të vjetër të mjaftueshme për të përshtatur për të ' . GWF_SITENAME . ' të regjistroheni. Ju duhet të jetë së paku %s Vjeçare.',
 	'err_ip_timeout' => 'Kjo IP ka krijuar kohët e fundit një llogari.',
 	'th_token' => 'Kod',
 	'th_timestamp' => 'Data e regjistrimit',
 	'th_ip' => 'IP e identifikimit',
-	'tt_username' => 'Emri i përdoruesit duhet të fillojë me një letër.'.PHP_EOL.'Ai duhet të përmbajë vetëm numrat, dhe _ Letra. Gjatësia e lejuara: 3 - %s Shenjë.',
+	'tt_username' => 'Emri i përdoruesit duhet të fillojë me një letër.' . PHP_EOL . 'Ai duhet të përmbajë vetëm numrat, dhe _ Letra. Gjatësia e lejuara: 3 - %s Shenjë.',
 	'tt_email' => 'Një email vlefshme është e nevojshme për aplikimin.',
 
 	'info_no_cookie' => 'Shfletuesi juaj nuk e përkrah cookie-t, ose nuk është i lejuar ato. Për të kyçeni këto janë të nevojshme, megjithatë.',

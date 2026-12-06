@@ -13,7 +13,7 @@
 	$body = $tLang->lang('soft_nachk3_b');
 	foreach ($keys as $i => $txt)
 	{
-		$href = GWF_WEB_ROOT.'nachkalkulation/gastronomie/'.$i;
+		$href = GWF_WEB_ROOT . 'nachkalkulation/gastronomie/' . $i;
 		echo sprintf('<a href="%s">%s</a>', $href, $txt);
 	}
 	?>

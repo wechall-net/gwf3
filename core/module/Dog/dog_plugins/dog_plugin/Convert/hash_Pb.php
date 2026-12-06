@@ -19,7 +19,7 @@ $algo = Common::substrUntil($message, ' ');
 $data = Common::substrFrom($message, ' ');
 if ($algo === '' || !in_array($algo, $algos))
 {
-	$plugin->rply('algos', array(implode(', ', $algos).'.'));
+	$plugin->rply('algos', array(implode(', ', $algos) . '.'));
 } elseif ($data !== '')
 {
 	$plugin->rply('result', array(hash($algo, $data, false)));

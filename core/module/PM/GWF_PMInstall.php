@@ -24,9 +24,9 @@ final class GWF_PMInstall
 			'pm_delete' => array(true, 'bool'),
 			'pm_own_bot' => array(false, 'bool'),
 			'pm_limit_per_level' => array('0', 'int', 0, 1000000),
-		)).
-		self::installFolders($module).
-		self::installPMBotID($module).
+		)) .
+		self::installFolders($module) .
+		self::installPMBotID($module) .
 		self::fixDatabase($module);
 	}
 

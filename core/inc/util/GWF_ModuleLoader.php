@@ -16,7 +16,7 @@ final class GWF_ModuleLoader
 	 */
 	public static function sortModules(array &$modules, $by, $dir)
 	{
-		uasort($modules, array(__CLASS__, 'sort_'.$by.'_'.$dir));
+		uasort($modules, array(__CLASS__, 'sort_' . $by . '_' . $dir));
 		return $modules;
 	}
 	public static function sort_module_priority_ASC($a, $b) { return $a->getPriority() - $b->getPriority(); }
@@ -29,7 +29,7 @@ final class GWF_ModuleLoader
 	############
 	public static function getModuleVars($module_id)
 	{
-		return GDO::table('GWF_ModuleVar')->selectAll('mv_key, mv_val, mv_value, mv_type, mv_min, mv_max', 'mv_mid='.intval($module_id));
+		return GDO::table('GWF_ModuleVar')->selectAll('mv_key, mv_val, mv_value, mv_type, mv_min, mv_max', 'mv_mid=' . intval($module_id));
 	}
 
 	public static function saveModuleVar(GWF_Module $module, $key, $value)
@@ -58,7 +58,7 @@ final class GWF_ModuleLoader
 	{
 		foreach ($module->getClasses() as $classname)
 		{
-			require_once $module->getModuleFilePath($classname.'.php');
+			require_once $module->getModuleFilePath($classname . '.php');
 		}
 // 		GWF_File::filewalker($module->getDir(), array(__CLASS__, 'includeFile'), false, false);
 	}
@@ -76,7 +76,7 @@ final class GWF_ModuleLoader
 	###############
 	public static function loadModulesFS()
 	{
-		if (false == ($files = @scandir(GWF_CORE_PATH.'module')))
+		if (false == ($files = @scandir(GWF_CORE_PATH . 'module')))
 		{
 			echo GWF_HTML::err('ERR_FILE_NOT_FOUND', array('core/module'));
 			return false;
@@ -111,7 +111,7 @@ final class GWF_ModuleLoader
 		}
 
 		$modulename = "Module_$name";
-		$filename = GWF_CORE_PATH."module/$name/$modulename.php";
+		$filename = GWF_CORE_PATH . "module/$name/$modulename.php";
 		if (false === Common::isFile($filename)) {
 			return false;
 		}
@@ -159,8 +159,8 @@ final class GWF_ModuleLoader
 //		$module->onStartup();
 		$module->onLoadLanguage();
 		return
-			self::installModuleClasses($module, $dropTables).
-			self::installModuleB($module, $dropTables).
+			self::installModuleClasses($module, $dropTables) .
+			self::installModuleB($module, $dropTables) .
 			$module->onInstall($dropTables);
 	}
 
@@ -175,7 +175,7 @@ final class GWF_ModuleLoader
 		$back = '';
 		foreach ($classnames as $classname)
 		{
-			require_once GWF_CORE_PATH."module/{$name}/{$classname}.php";
+			require_once GWF_CORE_PATH . "module/{$name}/{$classname}.php";
 			$table = GDO::table($classname);
 			if ($table instanceof GDO)
 			{
@@ -301,7 +301,7 @@ final class GWF_ModuleLoader
 			$max = isset($d[3]) ? $d[3] : NULL;
 
 			if (false === ($val = self::getVarValue($value, $type, $min, $max))) {
-				$back .= GWF_HTML::err('ERR_PARAMETER', array(__FILE__, __LINE__, '$key='.$key.', $value='.htmlspecialchars($value).', $type='.$type));
+				$back .= GWF_HTML::err('ERR_PARAMETER', array(__FILE__, __LINE__, '$key=' . $key . ', $value=' . htmlspecialchars($value) . ', $type=' . $type));
 				continue;
 			}
 
@@ -430,7 +430,7 @@ final class GWF_ModuleLoader
 				continue;
 			}
 
-			$hta .= '# '.$module->getName().PHP_EOL;
+			$hta .= '# ' . $module->getName() . PHP_EOL;
 			$methods = self::getAllMethods($module);
 			foreach ($methods as $method)
 			{
@@ -439,14 +439,14 @@ final class GWF_ModuleLoader
 			$hta .= PHP_EOL;
 		}
 		$hta .= GWF_HTAccess::getPostHTAccess();
-		return file_put_contents(GWF_WWW_PATH.'.htaccess', $hta);
+		return file_put_contents(GWF_WWW_PATH . '.htaccess', $hta);
 	}
 
 	public static function getAllMethods(GWF_Module $module)
 	{
 		$back = array();
 		$name = $module->getName();
-		$path = GWF_CORE_PATH."module/{$name}/method";
+		$path = GWF_CORE_PATH . "module/{$name}/method";
 
 		if (!Common::isDir($path))
 		{
@@ -455,7 +455,7 @@ final class GWF_ModuleLoader
 
 		if (false === ($dir = scandir($path)))
 		{
-			GWF3::logDie('Cannot access '.$path.' in '.__METHOD__.' line '.__LINE__);
+			GWF3::logDie('Cannot access ' . $path . ' in ' . __METHOD__ . ' line ' . __LINE__);
 		}
 
 		foreach ($dir as $file)
@@ -466,12 +466,12 @@ final class GWF_ModuleLoader
 				continue;
 			}
 
-			$path2 = $path.'/'.$file;
+			$path2 = $path . '/' . $file;
 			if (Common::isFile($path2))
 			{
 				if (false === ($method = $module->getMethod(substr($file, 0, -4))))
 				{
-					GWF3::logDie('NO METHOD for '.$file);
+					GWF3::logDie('NO METHOD for ' . $file);
 				}
 				$back[] = $method;
 			}

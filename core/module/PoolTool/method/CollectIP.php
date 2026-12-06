@@ -3,7 +3,7 @@ final class PoolTool_CollectIP extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^playray\.php$ index.php?mo=PoolTool&me=CollectIP&no_session=true'.PHP_EOL;
+		return 'RewriteRule ^playray\.php$ index.php?mo=PoolTool&me=CollectIP&no_session=true' . PHP_EOL;
 	}
 	public function execute()
 	{

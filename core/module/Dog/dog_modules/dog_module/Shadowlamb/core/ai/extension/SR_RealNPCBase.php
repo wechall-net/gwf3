@@ -25,7 +25,7 @@ abstract class SR_RealNPCBase extends SR_TalkingNPC
 		{
 			$message = $key;
 		}
-		return $this->ai_act($chatcmd.' '.$message);
+		return $this->ai_act($chatcmd . ' ' . $message);
 	}
 
 	public function ai_say($key, $args=null)
@@ -37,17 +37,17 @@ abstract class SR_RealNPCBase extends SR_TalkingNPC
 	public function ai_reply($message)
 	{
 		$player = $this->getChatPartner();
-		return $this->ai_act('w '.$player->getName().' '.$message);
+		return $this->ai_act('w ' . $player->getName() . ' ' . $message);
 	}
 
 	public function ai_say_message($message)
 	{
-		return $this->ai_act('say '.$message);
+		return $this->ai_act('say ' . $message);
 	}
 
 	public function ai_use(SR_Item $item)
 	{
-		$this->ai_act('use '.$item->getItemName());
+		$this->ai_act('use ' . $item->getItemName());
 	}
 
 	private function ai_idle($delay=15)

@@ -11,7 +11,7 @@ final class Forum_AddBoard extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^forum/add/board/([0-9]+)/[^/]+ index.php?mo=Forum&me=AddBoard&bid=$1'.PHP_EOL;
+		return 'RewriteRule ^forum/add/board/([0-9]+)/[^/]+ index.php?mo=Forum&me=AddBoard&bid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -78,7 +78,7 @@ final class Forum_AddBoard extends GWF_Method
 	{
 		$form = $this->getForm();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateAddBoard();
+			return $error . $this->templateAddBoard();
 		}
 
 		$title = $form->getVar('title');

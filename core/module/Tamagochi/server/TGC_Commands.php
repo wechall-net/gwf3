@@ -8,7 +8,7 @@ final class TGC_Commands
 	{
 		GWF_Log::logCron(sprintf("%s executes %s", $player->getName(), $message));
 		$parts = explode(':', $message, 5);
-		$methodName = 'cmd_'.$parts[3];
+		$methodName = 'cmd_' . $parts[3];
 		$payload = $parts[4];
 		$mid = self::DEFAULT_MID;
 		if (substr($payload, 0, 4) === 'MID:') {
@@ -20,7 +20,7 @@ final class TGC_Commands
 
 	public static function validCommand($commandName)
 	{
-		$methodName = 'cmd_'.$commandName;
+		$methodName = 'cmd_' . $commandName;
 		return method_exists(__CLASS__, $methodName);
 	}
 
@@ -59,7 +59,7 @@ final class TGC_Commands
 
 	public static function cmd_chat(TGC_Player $player, $payload, $mid)
 	{
-		$payload = $player->getName().':'.$payload;
+		$payload = $player->getName() . ':' . $payload;
 		$player->forNearMe(function($p, $payload){
 			$p->sendCommand('CHAT', $payload);
 		}, $payload);

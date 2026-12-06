@@ -159,8 +159,8 @@ $lang = array (
 	'alt_flag' => '%s Bayrağı',
 
 	# V2.01 (copyright)
-	'copy' => '©%s '.GWF_SITENAME.'. Tüm hakları saklıdır.',
-	'copygwf' => GWF_SITENAME. ' <a href="http://gwf.gizmore.org"> GWF </ a> kullanıyorsa, BSD-Web Framework gibi.',
+	'copy' => '©%s ' . GWF_SITENAME . '. Tüm hakları saklıdır.',
+	'copygwf' => GWF_SITENAME . ' <a href="http://gwf.gizmore.org"> GWF </ a> kullanıyorsa, BSD-Web Framework gibi.',
 
 	# V2.02 (Tuttum + required_fields)
 	'form_required' => '%s gereklidir anlamına gelir.',

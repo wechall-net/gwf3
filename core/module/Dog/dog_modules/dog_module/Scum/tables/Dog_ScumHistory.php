@@ -5,7 +5,7 @@ final class Dog_ScumHistory extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_scum_history'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_scum_history'; }
 	public function getColumnDefines()
 	{
 		return array(

@@ -74,15 +74,15 @@ final class Shadowcmd_compare extends Shadowcmd
 		$item2Lvl = $item2->getItemLevel();
 		if($item1Lvl == $item2Lvl)
 		{
-			$item1Stuff[] = $b.$item1Lvl.$b;
-			$item2Stuff[] = $b.$item2Lvl.$b;
+			$item1Stuff[] = $b . $item1Lvl . $b;
+			$item2Stuff[] = $b . $item2Lvl . $b;
 		} elseif($item2Lvl > $item1Lvl)
 		{
 			$item1Stuff[] = $item1Lvl;
-			$item2Stuff[] = $b.$item2Lvl.$b;
+			$item2Stuff[] = $b . $item2Lvl . $b;
 		} else
 		{
-			$item1Stuff[] = $b.$item1Lvl.$b;
+			$item1Stuff[] = $b . $item1Lvl . $b;
 			$item2Stuff[] = $item2Lvl;
 		}
 
@@ -129,39 +129,39 @@ final class Shadowcmd_compare extends Shadowcmd
 				{
 				} elseif($item1min == $item2min)
 				{
-					$item1min = $b.$item1min.$b;
-					$item2min = $b.$item2min.$b;
+					$item1min = $b . $item1min . $b;
+					$item2min = $b . $item2min . $b;
 				} elseif($item1min > $item2min)
 				{
-					$item1min = $b.$item1min.$b;
+					$item1min = $b . $item1min . $b;
 				} else
 				{
-					$item2min = $b.$item2min.$b;
+					$item2min = $b . $item2min . $b;
 				}
 				if($item1max === '' && $item2max === '')
 				{
 				} elseif($item1max == $item2max)
 				{
-					$item1min = $b.$item1min.$b;
-					$item2min = $b.$item2min.$b;
+					$item1min = $b . $item1min . $b;
+					$item2min = $b . $item2min . $b;
 				} elseif($item1max > $item2max)
 				{
-					$item1max = $b.$item1max.$b;
+					$item1max = $b . $item1max . $b;
 				} else
 				{
-					$item2max = $b.$item2max.$b;
+					$item2max = $b . $item2max . $b;
 				}
 
 				if($item1min !== '' || $item1max !== '')
 				{
-					$item1Stuff[] = $item1min.'-'.$item1max;
+					$item1Stuff[] = $item1min . '-' . $item1max;
 				} else
 				{
 					$item1Stuff[] = "";
 				}
 				if($item2min !== '' || $item2max !== '')
 				{
-					$item2Stuff[] = $item2min.'-'.$item2max;
+					$item2Stuff[] = $item2min . '-' . $item2max;
 				} else
 				{
 					$item2Stuff[] = "";
@@ -179,14 +179,14 @@ final class Shadowcmd_compare extends Shadowcmd
 
 				if($item1V && $item2V && ($item1V == $item2V))
 				{
-					$item1V = $b.$item1V.$b;
-					$item2V = $b.$item2V.$b;
+					$item1V = $b . $item1V . $b;
+					$item2V = $b . $item2V . $b;
 				} elseif(!$item1V || $item2V > $item1V)
 				{
-					$item2V = $b.$item2V.$b;
+					$item2V = $b . $item2V . $b;
 				} elseif(!$item2V || $item1V > $item2V)
 				{
-					$item1V = $b.$item1V.$b;
+					$item1V = $b . $item1V . $b;
 				}
 
 				$item1Stuff[] = $item1V;
@@ -244,16 +244,16 @@ final class Shadowcmd_compare extends Shadowcmd
 
 				if($item1R == $item2R)
 				{
-					$item1V[] = $req.":".$b.$item1R.$b;
-					$item2V[] = $req.":".$b.$item2R.$b;
+					$item1V[] = $req . ":" . $b . $item1R . $b;
+					$item2V[] = $req . ":" . $b . $item2R . $b;
 				} elseif($item1R > $item2R)
 				{
-					$item1V[] = $req.":".$b.$item1R.$b;
-					$item2V[] = $req.":".$item2R;
+					$item1V[] = $req . ":" . $b . $item1R . $b;
+					$item2V[] = $req . ":" . $item2R;
 				} else
 				{
-					$item1V[] = $req.":".$item1R;
-					$item2V[] = $req.":".$b.$item2R.$b;
+					$item1V[] = $req . ":" . $item1R;
+					$item2V[] = $req . ":" . $b . $item2R . $b;
 				}
 			}
 
@@ -274,12 +274,12 @@ final class Shadowcmd_compare extends Shadowcmd
 
 				if($item1R)
 				{
-					$item1V[] = $req.":".$b.$item1R.$b;
-					$item2V[] = $req.":".'0';
+					$item1V[] = $req . ":" . $b . $item1R . $b;
+					$item2V[] = $req . ":" . '0';
 				} else
 				{
-					$item1V[] = $req.":".'0';
-					$item2V[] = $req.":".$b.$item2R.$b;
+					$item1V[] = $req . ":" . '0';
+					$item2V[] = $req . ":" . $b . $item2R . $b;
 				}
 			}
 
@@ -297,15 +297,15 @@ final class Shadowcmd_compare extends Shadowcmd
 
 			if($item1Rng == $item2Rng)
 			{
-				$item1Stuff[] = $b.$item1Rng.$b;
-				$item2Stuff[] = $b.$item2Rng.$b;
+				$item1Stuff[] = $b . $item1Rng . $b;
+				$item2Stuff[] = $b . $item2Rng . $b;
 			} elseif($item2Rng > $item1Rng)
 			{
 				$item1Stuff[] = $item1Rng;
-				$item2Stuff[] = $b.$item2Rng.$b;
+				$item2Stuff[] = $b . $item2Rng . $b;
 			} else
 			{
-				$item1Stuff[] = $b.$item1Rng.$b;
+				$item1Stuff[] = $b . $item1Rng . $b;
 				$item2Stuff[] = $item2Rng;
 			}
 		}
@@ -316,16 +316,16 @@ final class Shadowcmd_compare extends Shadowcmd
 		$item2Wgt = $item2->getItemWeight();
 		if($item1Wgt == $item2Wgt)
 		{
-			$item1Stuff[] = $b.$item1Wgt.'g'.$b;
-			$item2Stuff[] = $b.$item2Wgt.'g'.$b;
+			$item1Stuff[] = $b . $item1Wgt . 'g' . $b;
+			$item2Stuff[] = $b . $item2Wgt . 'g' . $b;
 		} elseif($item2Wgt < $item1Wgt) //NOTE:: This test is opposite from other tests
 		{                              // because lower item weight is better!
-			$item1Stuff[] = $item1Wgt.'g';
-			$item2Stuff[] = $b.$item2Wgt.'g'.$b;
+			$item1Stuff[] = $item1Wgt . 'g';
+			$item2Stuff[] = $b . $item2Wgt . 'g' . $b;
 		} else
 		{
-			$item1Stuff[] = $b.$item1Wgt.'g'.$b;
-			$item2Stuff[] = $item2Wgt.'g';
+			$item1Stuff[] = $b . $item1Wgt . 'g' . $b;
+			$item2Stuff[] = $item2Wgt . 'g';
 		}
 
 		$titles[] = 'Worth';
@@ -333,19 +333,19 @@ final class Shadowcmd_compare extends Shadowcmd
 		$item2Prc = $item2->getItemPrice();
 		if($item1Prc == $item2Prc)
 		{
-			$item1Stuff[] = $b.Shadowfunc::displayNuyen($item1Prc).$b;
-			$item2Stuff[] = $b.Shadowfunc::displayNuyen($item2Prc).$b;
+			$item1Stuff[] = $b . Shadowfunc::displayNuyen($item1Prc) . $b;
+			$item2Stuff[] = $b . Shadowfunc::displayNuyen($item2Prc) . $b;
 		} elseif($item2Prc > $item1Prc)
 		{
 			$item1Stuff[] = Shadowfunc::displayNuyen($item1Prc);
-			$item2Stuff[] = $b.Shadowfunc::displayNuyen($item2Prc).$b;
+			$item2Stuff[] = $b . Shadowfunc::displayNuyen($item2Prc) . $b;
 		} else
 		{
-			$item1Stuff[] = $b.Shadowfunc::displayNuyen($item1Prc).$b;
+			$item1Stuff[] = $b . Shadowfunc::displayNuyen($item1Prc) . $b;
 			$item2Stuff[] = Shadowfunc::displayNuyen($item2Prc);
 		}
 
-		return array(Shadowrun4::lang('name') => $titles, '1.'.$item1->displayName($player, false) => $item1Stuff, '2.'.$item2->displayName($player, false) => $item2Stuff);
+		return array(Shadowrun4::lang('name') => $titles, '1.' . $item1->displayName($player, false) => $item1Stuff, '2.' . $item2->displayName($player, false) => $item2Stuff);
 	}
 
 	private static function getItem($bot, SR_Player $player, $itemid)

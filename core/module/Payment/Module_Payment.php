@@ -138,16 +138,16 @@ final class Module_Payment extends GWF_Module
 	public static function displayOrderActionBtns()
 	{
 		return
-			self::tinyForm('on_order_1', 'img/'.GWF_ICON_SET.'/coins.png').
-			self::tinyForm('on_put_cart', 'img/'.GWF_ICON_SET.'/add.png').
-			self::tinyForm('on_show_cart', 'img/'.GWF_ICON_SET.'/cart.png');
+			self::tinyForm('on_order_1', 'img/' . GWF_ICON_SET . '/coins.png') .
+			self::tinyForm('on_put_cart', 'img/' . GWF_ICON_SET . '/add.png') .
+			self::tinyForm('on_show_cart', 'img/' . GWF_ICON_SET . '/cart.png');
 	}
 
 	public static function tinyform($name, $src, $action=true, $hidden='')
 	{
 		$action = $action===true?GWF_HTML::display($_SERVER['REQUEST_URI']):$action;
 		$inline = ' style="display:inline;" ';
-		return sprintf('<div'.$inline.'><form'.$inline.'action="%s" method="post"><div'.$inline.'>%s<input'.$inline.'type="image" name="%s" src="%s" /></div></form></div>', $action, $hidden, $name, GWF_WEB_ROOT.$src);
+		return sprintf('<div' . $inline . '><form' . $inline . 'action="%s" method="post"><div' . $inline . '>%s<input' . $inline . 'type="image" name="%s" src="%s" /></div></form></div>', $action, $hidden, $name, GWF_WEB_ROOT . $src);
 	}
 
 	####################################

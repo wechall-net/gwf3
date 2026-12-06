@@ -9,7 +9,7 @@ final class GWF_VoteScoreRow extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'vote_score_row'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'vote_score_row'; }
 	public function getColumnDefines()
 	{
 		return array(

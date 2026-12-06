@@ -4,9 +4,9 @@ final class Download_List extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^downloads$ index.php?mo=Download&me=List'.PHP_EOL.
-			'RewriteRule ^downloads/by/page-(\d+)$ index.php?mo=Download&me=List&page=$1'.PHP_EOL.
-			'RewriteRule ^downloads/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Download&me=List&by=$1&dir=$2&page=$3'.PHP_EOL.
+			'RewriteRule ^downloads$ index.php?mo=Download&me=List' . PHP_EOL .
+			'RewriteRule ^downloads/by/page-(\d+)$ index.php?mo=Download&me=List&page=$1' . PHP_EOL .
+			'RewriteRule ^downloads/by/([^/]+)/([DEASC,]+)/page-(\d+)$ index.php?mo=Download&me=List&by=$1&dir=$2&page=$3' . PHP_EOL .
 			'';
 	}
 
@@ -47,9 +47,9 @@ final class Download_List extends GWF_Method
 		$tVars = array(
 			'href_add' => $this->module->hrefAdd(),
 			'may_upload' => $this->module->mayUpload($user),
-			'sort_url' => GWF_WEB_ROOT.'downloads/by/%BY%/%DIR%/page-1',
+			'sort_url' => GWF_WEB_ROOT . 'downloads/by/%BY%/%DIR%/page-1',
 			'downloads' => $dl->selectObjects('*', $permquery, $orderby, $ipp, $from),
-			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.sprintf('downloads/by/%s/%s/page-%%PAGE%%', urlencode($by), urlencode($dir))),
+			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . sprintf('downloads/by/%s/%s/page-%%PAGE%%', urlencode($by), urlencode($dir))),
 		);
 		return $this->module->templatePHP('list.php', $tVars);
 	}

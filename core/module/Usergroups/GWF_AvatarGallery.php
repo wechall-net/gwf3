@@ -6,7 +6,7 @@ final class GWF_AvatarGallery extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'user_avatar_g'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'user_avatar_g'; }
 	public function getColumnDefines()
 	{
 		return array(

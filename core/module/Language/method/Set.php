@@ -4,7 +4,7 @@ final class Language_Set extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^lang-to-([a-z]{2})/?$ index.php?mo=Language&me=Set&iso=$1'.PHP_EOL;
+		return 'RewriteRule ^lang-to-([a-z]{2})/?$ index.php?mo=Language&me=Set&iso=$1' . PHP_EOL;
 	}
 
 	public function execute()

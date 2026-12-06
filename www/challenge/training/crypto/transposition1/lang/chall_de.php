@@ -2,8 +2,8 @@
 $lang = array(
 	'title' => 'Crypto - Transposition I',
 	'info' =>
-		'Es scheint als ob du die einfache Substitution bereits beherrscht.<br/>'.
-		'Aus eigener Erfahrung kann ich sagen das <a href="http://de.wikipedia.org/wiki/Transposition_%28Kryptographie%29">Transpositionen</a> schwieriger zu knacken sind.<br/>'.
+		'Es scheint als ob du die einfache Substitution bereits beherrscht.<br/>' .
+		'Aus eigener Erfahrung kann ich sagen das <a href="http://de.wikipedia.org/wiki/Transposition_%28Kryptographie%29">Transpositionen</a> schwieriger zu knacken sind.<br/>' .
 		'Bei dieser Übung solltest Du aber keine Probleme haben an den Klartext zu kommen.',
 
 	# Only a-zA-Z!

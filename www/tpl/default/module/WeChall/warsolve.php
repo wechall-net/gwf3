@@ -17,7 +17,7 @@ foreach ($tVars['flags'] as $flag)
 	$solved = $flag->getVar('wf_solved_at') !== NULL;
 	echo GWF_Table::rowStart();
 	echo GWF_Table::column($flag->getID());
-	$class = 'wc_chall_solved_'. ($solved ? '1' : '0');
+	$class = 'wc_chall_solved_' . ($solved ? '1' : '0');
 	echo GWF_Table::column(GWF_HTML::anchor($flag->getURL(), $flag->getTitle()), $class);
 	echo GWF_Table::column($flag->displayCat());
 	if ($flag->isWarchall())

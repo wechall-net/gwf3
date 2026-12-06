@@ -25,7 +25,7 @@ switch ($argc)
 		return $plugin->showHelp();
 }
 
-$url = 'http://www.wechall.net/wechall.php?username='.urlencode(implode(' ', $argv));
+$url = 'http://www.wechall.net/wechall.php?username=' . urlencode(implode(' ', $argv));
 
 if (false === ($result = GWF_HTTP::getFromURL($url, false)))
 {

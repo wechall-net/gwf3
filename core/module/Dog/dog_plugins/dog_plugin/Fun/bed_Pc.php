@@ -8,4 +8,4 @@ $lang = array(
 );
 $plugin = Dog::getPlugin();
 $channel = Dog::getChannel();
-$plugin->reply($plugin->lang('m'.rand(1,2), array(Dog::getUser()->displayName())));
+$plugin->reply($plugin->lang('m' . rand(1,2), array(Dog::getUser()->displayName())));

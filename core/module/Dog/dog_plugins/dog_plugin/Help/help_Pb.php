@@ -48,9 +48,9 @@ if (!function_exists('dogplug_scopetxt'))
 {
 	function dogplug_scopetxt(Dog_Plugin $plugin, $priv, $scope)
 	{
-		$priv = Dog::lang('priv_'.$priv);
-		$scope = Dog::lang('scop_'.$scope);
-		return ' '.$plugin->lang('scope', array($scope, $priv));
+		$priv = Dog::lang('priv_' . $priv);
+		$scope = Dog::lang('scop_' . $scope);
+		return ' ' . $plugin->lang('scope', array($scope, $priv));
 	}
 }
 
@@ -67,7 +67,7 @@ if ($argc === 0)
 		if (count($triggers) > 0)
 		{
 			sort($triggers);
-			$out .= ' '.chr(2).$module->getName().chr(2).': ';
+			$out .= ' ' . chr(2) . $module->getName() . chr(2) . ': ';
 			$out .= implode(', ', $triggers);
 			$out .= '.';
 		}
@@ -83,7 +83,7 @@ if ($argc === 0)
 	foreach ($DPH_ALL as $folder => $commands)
 	{
 		sort($commands);
-		$out .= ' '.chr(2).$folder.chr(2).': ';
+		$out .= ' ' . chr(2) . $folder . chr(2) . ': ';
 		$out .= implode(', ', $commands);
 		$out .= '.';
 	}
@@ -94,12 +94,12 @@ if ($argc === 0)
 // 	if (false !== ($plug = Dog_Plugin::getPlugWithPerms(Dog::getServer(), Dog::getChannel(), Dog::getUser(), $argv[0])))
 	{
 		$scopetxt = dogplug_scopetxt($plugin, $plug->getPriv(), $plug->getScope());
-		$plugin->reply($plug->getHelp().$scopetxt);
+		$plugin->reply($plug->getHelp() . $scopetxt);
 	} elseif (false !== ($mod = Dog_Module::getByTrigger($argv[0])))
 // 	elseif (false !== ($mod = Dog_Module::getModuleWithPermsByTrigger(Dog::getServer(), Dog::getChannel(), Dog::getUser(), $argv[0])))
 	{
 		$scopetxt = dogplug_scopetxt($plugin, $mod->getPriv($argv[0]), $mod->getScope($argv[0]));
-		$plugin->reply($mod->getHelp($argv[0]).$scopetxt);
+		$plugin->reply($mod->getHelp($argv[0]) . $scopetxt);
 	} else
 	{
 		Dog::rply('err_command');

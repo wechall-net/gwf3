@@ -243,7 +243,7 @@ final class Shadowfunc
 		$b = chr(2);
 		foreach ($quests as $quest)
 		{
-			$back .= sprintf(', %s-%s', $b.$i.$b, $quest->getQuestName());
+			$back .= sprintf(', %s-%s', $b . $i . $b, $quest->getQuestName());
 			$i++;
 		}
 		# You have no %s quests.
@@ -296,7 +296,7 @@ final class Shadowfunc
 				$hits++;
 			}
 		}
-		printf('Shadowfunc::dicePool(dices=%s, sides=%s, min=%s) === %s hits', $dices, $n, $min, $hits).PHP_EOL;
+		printf('Shadowfunc::dicePool(dices=%s, sides=%s, min=%s) === %s hits', $dices, $n, $min, $hits) . PHP_EOL;
 		return $hits;
 	}
 
@@ -464,7 +464,7 @@ final class Shadowfunc
 			$i = 0;
 		}
 
-		$cn = $cityname.'_';
+		$cn = $cityname . '_';
 		$len = strlen($cn);
 		foreach (explode(',', $kp) as $p)
 		{
@@ -771,7 +771,7 @@ final class Shadowfunc
 			'gremlin_male' => array('gizmo'),
 			'gremlin_female' => array('gizma'),
 		);
-		$r = $rand[$player->getVar('sr4pl_race').'_'.$player->getVar('sr4pl_gender')];
+		$r = $rand[$player->getVar('sr4pl_race') . '_' . $player->getVar('sr4pl_gender')];
 		return GWF_Random::arrayItem($r);
 	}
 
@@ -1310,7 +1310,7 @@ final class Shadowfunc
 				$msg .= $member->lang($key, array($target->getName(), $dmg));
 			}
 
-			$member->message($msg.$loot_out.'.');
+			$member->message($msg . $loot_out . '.');
 		}
 
 		# ENEMY PARTY
@@ -1329,7 +1329,7 @@ final class Shadowfunc
 				$msg .= $member->lang($key, array($target->getName(), $dmg, $target->getHP(), $target->getMaxHP()));
 			}
 
-			$member->message($msg.$loot_out.'.');
+			$member->message($msg . $loot_out . '.');
 
 			if ($member->isDead())
 			{

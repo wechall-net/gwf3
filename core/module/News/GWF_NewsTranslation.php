@@ -8,7 +8,7 @@ final class GWF_NewsTranslation extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'newstrans'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'newstrans'; }
 	public function getOptionsName() { return 'newst_options'; }
 	public function getColumnDefines()
 	{

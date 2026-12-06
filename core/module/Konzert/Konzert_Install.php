@@ -4,7 +4,7 @@ final class Konzert_Install
 	public static function onInstall(Module_Konzert $module, $dropTables)
 	{
 		return GWF_ModuleLoader::installVars($module, array(
-		)).
+		)) .
 		self::installDefaultTermine($module);
 	}
 

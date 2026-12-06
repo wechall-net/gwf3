@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	'pt_login' => 'Login su '.GWF_SITENAME,
+	'pt_login' => 'Login su ' . GWF_SITENAME,
 	'title_login' => 'Login ',
 
 	'th_username' => 'Nome utente',
@@ -15,12 +15,12 @@ $lang = array(
 	'err_blocked' => 'Attenda %s prima di riprovare nuovamente.',
 
 	'welcome' =>
-	'Benvenuto su '.GWF_SITENAME.', %s.<br/><br/>'.
-	'Ci auguriamo che gradisca il nostro sito e buon divertimento.<br/>'.
+	'Benvenuto su ' . GWF_SITENAME . ', %s.<br/><br/>' .
+	'Ci auguriamo che gradisca il nostro sito e buon divertimento.<br/>' .
 	'Nel caso avesse delle domande, non esiti a contattarci.',
 
 	'welcome_back' =>
-	'Bentornato su '.GWF_SITENAME.', %s.<br/><br/>'.
+	'Bentornato su ' . GWF_SITENAME . ', %s.<br/><br/>' .
 	'La sua ultima attività risale al %s da questo indirizzo IP: %s.',
 
 	'logout_info' => 'E\' stato disconnesso dal sito.',
@@ -30,7 +30,7 @@ $lang = array(
 	'cfg_max_tries' => 'Numero massimo di login',
 	'cfg_try_exceed' => 'in questo lasso di tempo',
 
-	'info_no_cookie' => 'Il suo Browser non supporta i cookies o non permette a '.GWF_SITENAME.' di utilizzarli, ma questi sono necessari per effettuare il login.',
+	'info_no_cookie' => 'Il suo Browser non supporta i cookies o non permette a ' . GWF_SITENAME . ' di utilizzarli, ma questi sono necessari per effettuare il login.',
 
 	'th_bind_ip' => 'Limita la sessione a questo IP',
 	'tt_bind_ip' => 'Una misura di sicurezza per evitare il furto dei cookies.',
@@ -54,17 +54,17 @@ $lang = array(
 	'info_cleared' => 'La cronologia degli accessi è stata ripulita il %s da questo IP: %s / %s',
 
 	# v2.02 (email alerts)
-	'alert_subj' => GWF_SITENAME.': Tentativi di accesso errati',
+	'alert_subj' => GWF_SITENAME . ': Tentativi di accesso errati',
 	'alert_body' =>
-		'Dear %s,'.PHP_EOL.
-		PHP_EOL.
-		'Il seguente IP ha tentato, fallendo, di accedere al suo account: %s.'.PHP_EOL.
-		PHP_EOL.
-		'Verrà avvisato ad ogni tentativo di accesso fallito.'.PHP_EOL.
-		PHP_EOL.
-		'Cordiali saluti,<br/>'.PHP_EOL.
-		PHP_EOL.
-		'Il team di '.GWF_SITENAME,
+		'Dear %s,' . PHP_EOL .
+		PHP_EOL .
+		'Il seguente IP ha tentato, fallendo, di accedere al suo account: %s.' . PHP_EOL .
+		PHP_EOL .
+		'Verrà avvisato ad ogni tentativo di accesso fallito.' . PHP_EOL .
+		PHP_EOL .
+		'Cordiali saluti,<br/>' . PHP_EOL .
+		PHP_EOL .
+		'Il team di ' . GWF_SITENAME,
 
 	#monnino fixes
 	'cfg_send_alerts' => 'Invia avvertimenti',

@@ -5,7 +5,7 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'vs_client_order'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'vs_client_order'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -111,8 +111,8 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 	public function getOrderItemName(GWF_Module $module, $lang_iso) { return $module->lang('order_title'); }
 	public function getOrderDescr(GWF_Module $module, $lang_iso) { return $module->lang('order_descr'); }
 	public function getOrderStock(GWF_User $user) { return 1; }
-	public function getOrderCancelURL(GWF_User $user) { return GWF_WEB_ROOT.'index.php?mo=VersionServer&me=Purchase'; }
-	public function getOrderSuccessURL(GWF_User $user) { return GWF_WEB_ROOT.'index.php?mo=VersionServer&me=Purchase'; }
+	public function getOrderCancelURL(GWF_User $user) { return GWF_WEB_ROOT . 'index.php?mo=VersionServer&me=Purchase'; }
+	public function getOrderSuccessURL(GWF_User $user) { return GWF_WEB_ROOT . 'index.php?mo=VersionServer&me=Purchase'; }
 
 	public function displayOrder(GWF_Module $module)
 	{

@@ -22,8 +22,8 @@ if (count($tVars['linked']) > 0)
 		array(),
 //		array(),
 	);
-	echo sprintf('<form method="post" action="%s">', $tVars['action']).PHP_EOL;
-	echo sprintf('<div>%s</div>', GWF_CSRF::hiddenForm('0')).PHP_EOL;
+	echo sprintf('<form method="post" action="%s">', $tVars['action']) . PHP_EOL;
+	echo sprintf('<div>%s</div>', GWF_CSRF::hiddenForm('0')) . PHP_EOL;
 	echo GWF_Table::start();
 	echo GWF_Table::displayHeaders1($headers, $tVars['sort_url']);
 	$userid = GWF_Session::getUserID();
@@ -43,7 +43,7 @@ if (count($tVars['linked']) > 0)
 		$btn_update = sprintf('<input type="submit" name="update[%s]" value="%s" />', $siteid, $tLang->lang('btn_update'));
 		echo GWF_Table::rowStart();
 		echo GWF_Table::column($site->displayStatus());
-		echo GWF_Table::column($site->displayIcon(1.0).'&nbsp;'.$site->displayLink(true, true));
+		echo GWF_Table::column($site->displayIcon(1.0) . '&nbsp;' . $site->displayLink(true, true));
 		echo GWF_Table::column($regat->getVar('regat_challsolved'), 'gwf_num');
 		echo GWF_Table::column($site->getVar('site_challcount'), 'gwf_num');
 		echo GWF_Table::column($site->displayAutoUpdate());
@@ -71,7 +71,7 @@ if (count($tVars['linked']) > 0)
 		echo GWF_Table::rowEnd();
 	}
 	echo GWF_Table::end();
-	echo '</form>'.PHP_EOL;
+	echo '</form>' . PHP_EOL;
 }
 
 echo $tVars['form_update_all'];

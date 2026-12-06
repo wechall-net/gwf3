@@ -6,16 +6,16 @@ final class Votes_AddPoll extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^poll/add$ index.php?mo=Votes&me=AddPoll'.PHP_EOL;
+		return 'RewriteRule ^poll/add$ index.php?mo=Votes&me=AddPoll' . PHP_EOL;
 	}
 
 	public function execute()
 	{
 		if (false !== Common::getPost('add_opt')) {
-			return $this->onAddOption().$this->templateAddPoll();
+			return $this->onAddOption() . $this->templateAddPoll();
 		}
 		if (false !== Common::getPost('rem_opts')) {
-			return $this->onRemOptions().$this->templateAddPoll();
+			return $this->onRemOptions() . $this->templateAddPoll();
 		}
 		if (false !== Common::getPost('create')) {
 			return $this->onAddPoll();
@@ -49,7 +49,7 @@ final class Votes_AddPoll extends GWF_Method
 		$i = 1;
 		foreach (GWF_Session::getOrDefault(self::SESS_OPTIONS, array()) as $item)
 		{
-			$data['opt['.$i.']'] = array(GWF_Form::STRING, $item, $this->module->lang('th_option', array( $i)));
+			$data['opt[' . $i . ']'] = array(GWF_Form::STRING, $item, $this->module->lang('th_option', array( $i)));
 			$i++;
 		}
 
@@ -153,7 +153,7 @@ final class Votes_AddPoll extends GWF_Method
 			$len = GWF_String::strlen($op);
 			if ($len < $min || $len > $max)
 			{
-				$err .= ', '.$i;
+				$err .= ', ' . $i;
 			}
 
 			$post[$i] = $op;
@@ -179,13 +179,13 @@ final class Votes_AddPoll extends GWF_Method
 		$form = $this->getForm();
 		if (false !== ($errors = $form->validate($this->module)))
 		{
-			return $errors.$this->templateAddPoll();
+			return $errors . $this->templateAddPoll();
 		}
 
 		$opts = Common::getPostArray('opt', array());
 		if (count($opts) === 0)
 		{
-			return $this->module->error('err_no_options').$this->templateAddPoll();
+			return $this->module->error('err_no_options') . $this->templateAddPoll();
 		}
 
 		$user = GWF_Session::getUser();
@@ -200,7 +200,7 @@ final class Votes_AddPoll extends GWF_Method
 		$result = (int)$form->getVar('view');
 		if ($is_public && !$this->module->mayAddGlobalPoll($user))
 		{
-			return $this->module->error('err_global_poll').$this->templateAddPoll();
+			return $this->module->error('err_global_poll') . $this->templateAddPoll();
 		}
 
 		GWF_Session::remove(self::SESS_OPTIONS);

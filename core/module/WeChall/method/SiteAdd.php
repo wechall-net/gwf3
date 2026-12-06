@@ -9,7 +9,7 @@ final class WeChall_SiteAdd extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^site/add$ index.php?mo=WeChall&me=SiteAdd'.PHP_EOL;
+		return 'RewriteRule ^site/add$ index.php?mo=WeChall&me=SiteAdd' . PHP_EOL;
 	}
 
 	public function execute()
@@ -43,7 +43,7 @@ final class WeChall_SiteAdd extends GWF_Method
 	{
 		$form = $this->getForm();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateSiteAdd();
+			return $error . $this->templateSiteAdd();
 		}
 
 		$site = new WC_Site(array(
@@ -91,7 +91,7 @@ final class WeChall_SiteAdd extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteDescr.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteDescr.php';
 		if (false === WC_SiteDescr::insertDescr($site->getID(), 1, 'Please edit me :)')) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}

@@ -23,10 +23,10 @@ final class Admin_LoginAs extends GWF_Method
 		$nav = $this->module->templateNav();
 
 		if (false !== Common::getPost('login')) {
-			return $nav.$this->onLoginAs();
+			return $nav . $this->onLoginAs();
 		}
 
-		return $nav.$this->templateLoginAs();
+		return $nav . $this->templateLoginAs();
 	}
 
 	################
@@ -56,7 +56,7 @@ final class Admin_LoginAs extends GWF_Method
 	{
 		$form = $this->getForm();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateLoginAs();
+			return $error . $this->templateLoginAs();
 		}
 
 		if (false === ($user = GWF_User::getByName($form->getVar('username')))) {

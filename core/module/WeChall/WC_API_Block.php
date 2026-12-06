@@ -6,7 +6,7 @@ final class WC_API_Block extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_api_block'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_api_block'; }
 	public function getColumnDefines()
 	{
 		return array(

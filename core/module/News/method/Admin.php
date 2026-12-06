@@ -13,8 +13,8 @@ final class News_Admin extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^news/admin$ index.php?mo=News&me=Admin&page=1&by=date&dir=DESC'.PHP_EOL.
-			'RewriteRule ^news/admin/page/([0-9]+)/by/([a-zA-Z_,]+)/([DEASC,]+)$ index.php?mo=News&me=Admin&page=$1&by=$2&dir=$3'.PHP_EOL;
+			'RewriteRule ^news/admin$ index.php?mo=News&me=Admin&page=1&by=date&dir=DESC' . PHP_EOL .
+			'RewriteRule ^news/admin/page/([0-9]+)/by/([a-zA-Z_,]+)/([DEASC,]+)$ index.php?mo=News&me=Admin&page=$1&by=$2&dir=$3' . PHP_EOL;
 	}
 
 	public function getPageMenuLinks()
@@ -53,7 +53,7 @@ final class News_Admin extends GWF_Method
 			'news' => GWF_News::getNews($this->module->getNewsPerAdminPage(), 0, $this->page, $this->orderby, true),
 			'orderby' => $this->by,
 			'orderdir' => $this->dir,
-			'orderurl' => GWF_WEB_ROOT.'news/admin/page/1/by/%BY%/%DIR%',
+			'orderurl' => GWF_WEB_ROOT . 'news/admin/page/1/by/%BY%/%DIR%',
 			'page_menu' => $this->getPageMenu(),
 		);
 		return $this->module->templatePHP('admin.php', $tVars);
@@ -61,7 +61,7 @@ final class News_Admin extends GWF_Method
 
 	private function getPageMenu()
 	{
-		$href = sprintf(GWF_WEB_ROOT.'news/admin/page/%%PAGE%%/by/%s/%s', $this->by, $this->dir);
+		$href = sprintf(GWF_WEB_ROOT . 'news/admin/page/%%PAGE%%/by/%s/%s', $this->by, $this->dir);
 		return GWF_PageMenu::display($this->page, $this->nPages, $href);
 	}
 }

@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-	'pt_register' => 'Register at '.GWF_SITENAME,
+	'pt_register' => 'Register at ' . GWF_SITENAME,
 
 	'title_register' => 'Register',
 
@@ -28,28 +28,28 @@ $lang = array(
 	'msg_activated' => 'Yoru account is now activated. Please try to login now.',
 	'msg_registered' => 'Thank you for registering.',
 
-	'regmail_subject' => 'Register at '.GWF_SITENAME,
+	'regmail_subject' => 'Register at ' . GWF_SITENAME,
 	'regmail_body' =>
-		'Hello %s<br/>'.
-		'<br/>'.
-		'Thank you for registering at '.GWF_SITENAME.'.<br/>'.
-		'To complete the registration, you have to activate your account first, by visiting the link below.<br/>'.
-		'If you did not register at '.GWF_SITENAME.', please ignore this mail, or contact us at '.GWF_SUPPORT_EMAIL.'.<br/>'.
-		'<br/>'.
-		'%s<br/>'.
-		'<br/>'.
-		'%s'.
-		'Kind Regards,<br/>'.
-		'The '.GWF_SITENAME.' Team.',
+		'Hello %s<br/>' .
+		'<br/>' .
+		'Thank you for registering at ' . GWF_SITENAME . '.<br/>' .
+		'To complete the registration, you have to activate your account first, by visiting the link below.<br/>' .
+		'If you did not register at ' . GWF_SITENAME . ', please ignore this mail, or contact us at ' . GWF_SUPPORT_EMAIL . '.<br/>' .
+		'<br/>' .
+		'%s<br/>' .
+		'<br/>' .
+		'%s' .
+		'Kind Regards,<br/>' .
+		'The ' . GWF_SITENAME . ' Team.',
 	'err_tos' => 'You have to agree to the EULA.',
 
 	'regmail_ptbody' =>
-		'Your Login Credentials are:<br/><b>'.
-		'Username: %s<br/>'.
-		'Password: %s<br/>'.
-		'</b><br/>'.
-		'It is a good idea to delete this email and store the password somewhere else.<br/>'.
-		'We do not store your password in plaintext, you should not do that either.<br/>'.
+		'Your Login Credentials are:<br/><b>' .
+		'Username: %s<br/>' .
+		'Password: %s<br/>' .
+		'</b><br/>' .
+		'It is a good idea to delete this email and store the password somewhere else.<br/>' .
+		'We do not store your password in plaintext, you should not do that either.<br/>' .
 		'<br/>',
 
 	### Admin Config ###
@@ -72,10 +72,10 @@ $lang = array(
 	'th_token' => 'Token',
 	'th_timestamp' => 'Register Time',
 	'th_ip' => 'Reg IP',
-	'tt_username' => 'The username has to start with a letter.'.PHP_EOL.'It may only contain letters, digits and the underscore. Length has to be 3 - %s chars.',
+	'tt_username' => 'The username has to start with a letter.' . PHP_EOL . 'It may only contain letters, digits and the underscore. Length has to be 3 - %s chars.',
 	'tt_email' => 'A valid EMail is required to register.',
 
-	'info_no_cookie' => 'Your Browser does not support cookies or does not allow them for '.GWF_SITENAME.', but cookies are required for login.',
+	'info_no_cookie' => 'Your Browser does not support cookies or does not allow them for ' . GWF_SITENAME . ', but cookies are required for login.',
 
 	# v2.01 (fixes)
 	'msg_mail_sent' => 'An EMail with instructions to activate your account has been sent to you.',

@@ -34,8 +34,8 @@ final class Vegas_Citizen extends SR_HireNPC
 
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
-		$key = 'Seattle_Citizen_Hire_'.$player->getID();
-		$key2 = 'Seattle_Citizen_Invite_'.$player->getID();
+		$key = 'Seattle_Citizen_Hire_' . $player->getID();
+		$key2 = 'Seattle_Citizen_Invite_' . $player->getID();
 
 		$b = chr(2);
 		switch ($word)
@@ -54,7 +54,7 @@ final class Vegas_Citizen extends SR_HireNPC
 
 			case 'no':
 
-				return $this->rply('no_'.$this->getGender());
+				return $this->rply('no_' . $this->getGender());
 
 			case 'hire':
 
@@ -93,7 +93,7 @@ final class Vegas_Citizen extends SR_HireNPC
 
 			default:
 			case 'hello':
-				$this->rply('hello'.$this->getGender());
+				$this->rply('hello' . $this->getGender());
 				$player->giveKnowledge('words', 'Yes');
 				$player->giveKnowledge('words', 'No');
 				$player->giveKnowledge('words', 'Shadowrun');

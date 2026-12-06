@@ -3,16 +3,16 @@ final class Konzert_Repertoire extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^repertoire.html$ index.php?mo=Konzert&me=Repertoire'.PHP_EOL;
+		return 'RewriteRule ^repertoire.html$ index.php?mo=Konzert&me=Repertoire' . PHP_EOL;
 	}
 
 	public function execute()
 	{
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/jq/color.js');
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/jq/ghostwriter.js');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/jq/color.js');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/jq/ghostwriter.js');
 		GWF_Website::addJavascriptOnload('initRepertoireSlideshow(); initGhostwriter();');
 
-		$this->module->setNextHREF(GWF_WEB_ROOT.'arrangements.html');
+		$this->module->setNextHREF(GWF_WEB_ROOT . 'arrangements.html');
 
 		return $this->templateRepertoire();
 	}

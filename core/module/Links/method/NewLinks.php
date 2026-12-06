@@ -24,10 +24,10 @@ final class Links_NewLinks extends GWF_Method
 		GWF_Website::setPageTitle($this->module->lang('pt_new_links'));
 		GWF_Website::setMetaTags($this->module->lang('mt_new_links'));
 
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/module/Links/gwf_links.js');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/module/Links/gwf_links.js');
 
 		if (Common::getGet('markread') !== false) {
-			return $this->onMarkAllRead().$this->templateNewLinks();
+			return $this->onMarkAllRead() . $this->templateNewLinks();
 		}
 
 		return $this->templateNewLinks();
@@ -45,10 +45,10 @@ final class Links_NewLinks extends GWF_Method
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(intval(Common::getGet('page')), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		$pmhref = GWF_WEB_ROOT.'';
+		$pmhref = GWF_WEB_ROOT . '';
 		$conditions = $this->module->getUnreadConditions($user);
 		$new_links = $links->selectObjects('*', $conditions, $orderby, $ipp, $from);
-		$sortURL = GWF_WEB_ROOT.'index.php?mo=Links&amp;me=NewLinks&amp;by=%BY%&amp;dir=%DIR%&amp;page=1';
+		$sortURL = GWF_WEB_ROOT . 'index.php?mo=Links&amp;me=NewLinks&amp;by=%BY%&amp;dir=%DIR%&amp;page=1';
 		$with_votes = GWF_Session::isLoggedIn() ? true : $this->module->cfgGuestVotes();
 		$tVars = array(
 			'cloud' => $this->module->templateCloud(),

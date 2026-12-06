@@ -159,8 +159,8 @@ $lang = array(
 	'alt_flag' => '%s zászló',
 
 	# v2.01 (copyright)
-	'copy' => '&copy; %s '.GWF_SITENAME.'. Minden jog fenntartva.',
-	'copygwf' => 'A '.GWF_SITENAME.' <a href="http://gwf.gizmore.org">GWF</a>, BSD licenszhez hasonló Weboldal Keretrendszert használ.',
+	'copy' => '&copy; %s ' . GWF_SITENAME . '. Minden jog fenntartva.',
+	'copygwf' => 'A ' . GWF_SITENAME . ' <a href="http://gwf.gizmore.org">GWF</a>, BSD licenszhez hasonló Weboldal Keretrendszert használ.',
 
 	# v2.02 (recaptcha+required_fields)
 	'form_required' => '%s jel azt jelent, kötelező mező.',

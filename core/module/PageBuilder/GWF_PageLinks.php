@@ -8,7 +8,7 @@
 final class GWF_PageLinks extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'page_links'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'page_links'; }
 	public function getColumnDefines()
 	{
 		return array(

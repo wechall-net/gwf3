@@ -9,5 +9,5 @@ However, we have to punish competitors to raise our revenue.<br/>
 Your mission is to read "secret.php" on %s.<br/>
 <br/>
 Good luck!<br/>
- - gizmore'.PHP_EOL,
+ - gizmore' . PHP_EOL,
 );

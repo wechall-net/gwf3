@@ -137,7 +137,7 @@ final class Dog_ScumGame
 			$this->icards[$i] = $this->cards[$i];
 
 			$this->getServer()->sendNOTICE($name, sprintf('Your cards: %s', implode(', ', $this->cards[$i])));
-			$history_csv .= ';'.implode(',', $this->cards[$i]);
+			$history_csv .= ';' . implode(',', $this->cards[$i]);
 		}
 		$this->history->setVar('scumh_cards', substr($history_csv, 1));
 	}
@@ -156,7 +156,7 @@ final class Dog_ScumGame
 			$name = $this->players[$this->current];
 			$msg .= " $name wins this round. $name's turn.";
 			$this->current_cards = array();
-		} else { $msg .= " ".$this->players[$this->current]."'s turn."; }
+		} else { $msg .= " " . $this->players[$this->current] . "'s turn."; }
 
 		$this->output($msg);
 
@@ -264,7 +264,7 @@ final class Dog_ScumGame
 		$this->players = array_values($this->players);
 		$this->cards = array_values($this->cards);
 		$this->icards = array_values($this->icards);
-		$this->output("$name got ".self::$ranks[$rank]." ($cards).");
+		$this->output("$name got " . self::$ranks[$rank] . " ($cards).");
 		if (count($this->players) == 1) {
 			$rank++;
 			$name = $this->players[0];

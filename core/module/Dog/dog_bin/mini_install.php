@@ -15,7 +15,7 @@ $drop_tables = isset($argv[3]) && $argv[3] === 'flush';
 #############################
 ### Needed GWF/inc tables ###
 #############################
-require_once GWF_CORE_PATH.'inc/install/GWF_InstallFunctions.php';
+require_once GWF_CORE_PATH . 'inc/install/GWF_InstallFunctions.php';
 GDO::table('GWF_Language')->createTable($drop_tables);
 GDO::table('GWF_Country')->createTable($drop_tables);
 GDO::table('GWF_LangMap')->createTable($drop_tables);

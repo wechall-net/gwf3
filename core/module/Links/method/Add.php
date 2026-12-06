@@ -62,10 +62,10 @@ final class Links_Add extends GWF_Method
 		if ($this->module->cfgLongDescription()) {
 			$data['link_descr2'] = array(GWF_Form::MESSAGE, '', $this->module->lang('th_link_descr2'));
 		}
-		$data['link_options&'.GWF_Links::MEMBER_LINK] = array(GWF_Form::CHECKBOX, isset($_POST['link_options&'.GWF_Links::MEMBER_LINK]), $this->module->lang('th_link_options&'.GWF_Links::MEMBER_LINK));
+		$data['link_options&' . GWF_Links::MEMBER_LINK] = array(GWF_Form::CHECKBOX, isset($_POST['link_options&' . GWF_Links::MEMBER_LINK]), $this->module->lang('th_link_options&' . GWF_Links::MEMBER_LINK));
 		if (GWF_User::isLoggedIn()) {
-			$data['link_options&'.GWF_Links::UNAFILIATE] = array(GWF_Form::CHECKBOX, isset($_POST['link_options&'.GWF_Links::UNAFILIATE]), $this->module->lang('th_link_options&'.GWF_Links::UNAFILIATE));
-			$data['link_options&'.GWF_Links::ONLY_PRIVATE] = array(GWF_Form::CHECKBOX, isset($_POST['link_options&'.GWF_Links::ONLY_PRIVATE]), $this->module->lang('th_link_options&'.GWF_Links::ONLY_PRIVATE));
+			$data['link_options&' . GWF_Links::UNAFILIATE] = array(GWF_Form::CHECKBOX, isset($_POST['link_options&' . GWF_Links::UNAFILIATE]), $this->module->lang('th_link_options&' . GWF_Links::UNAFILIATE));
+			$data['link_options&' . GWF_Links::ONLY_PRIVATE] = array(GWF_Form::CHECKBOX, isset($_POST['link_options&' . GWF_Links::ONLY_PRIVATE]), $this->module->lang('th_link_options&' . GWF_Links::ONLY_PRIVATE));
 		}
 
 		if (!GWF_Session::isLoggedIn() && $this->module->cfgGuestCaptcha()) {
@@ -113,15 +113,15 @@ final class Links_Add extends GWF_Method
 		$gid = $form->getVar('link_gid');
 		$sticky = false;
 		$in_moderation = $user === false && $this->module->cfgGuestModerated();
-		$unafiliate = isset($_POST['link_options&'.GWF_Links::UNAFILIATE]);
-		$memberlink = isset($_POST['link_options&'.GWF_Links::MEMBER_LINK]);
-		$private = isset($_POST['link_options&'.GWF_Links::ONLY_PRIVATE]);
+		$unafiliate = isset($_POST['link_options&' . GWF_Links::UNAFILIATE]);
+		$memberlink = isset($_POST['link_options&' . GWF_Links::MEMBER_LINK]);
+		$private = isset($_POST['link_options&' . GWF_Links::ONLY_PRIVATE]);
 		$link = GWF_Links::fakeLink($user, $href, $descr1, $descr2, $tags, $score, $gid, $sticky, $in_moderation, $unafiliate, $memberlink, $private);
 		$tVars = array(
 			'preview' => $this->module->templateLinks(array($link), '', '', '', true, false, false, false),
 			'form' => $form->templateY($this->module->lang('ft_add')),
 		);
-		return $errors.$this->module->templatePHP('add.php', $tVars);
+		return $errors . $this->module->templatePHP('add.php', $tVars);
 	}
 
 	public function validate_link_gid(Module_Links $m, $arg) { return GWF_LinksValidator::validate_gid($this->module, $arg); }
@@ -136,7 +136,7 @@ final class Links_Add extends GWF_Method
 	{
 		$form = $this->getForm();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateAdd();
+			return $error . $this->templateAdd();
 		}
 
 		$user = GWF_Session::getUser();
@@ -148,15 +148,15 @@ final class Links_Add extends GWF_Method
 		$gid = $form->getVar('link_gid');
 		$sticky = false;
 		$in_moderation = $user === false && $this->module->cfgGuestModerated();
-		$unafiliate = isset($_POST['link_options&'.GWF_Links::UNAFILIATE]);
-		$memberlink = isset($_POST['link_options&'.GWF_Links::MEMBER_LINK]);
+		$unafiliate = isset($_POST['link_options&' . GWF_Links::UNAFILIATE]);
+		$memberlink = isset($_POST['link_options&' . GWF_Links::MEMBER_LINK]);
 		$private = false;
 		$langid = $form->getvar('link_lang');
 
 		$link = GWF_Links::fakeLink($user, $href, $descr1, $descr2, $tags, $score, $gid, $sticky, $in_moderation, $unafiliate, $memberlink, $private, $langid);
 
 		if (false !== ($error = $link->insertLink($this->module, $in_moderation))) {
-			return $error.$this->templateAdd();
+			return $error . $this->templateAdd();
 		}
 
 		if ($in_moderation) {
@@ -164,7 +164,7 @@ final class Links_Add extends GWF_Method
 			$this->sendModMail($link);
 		}
 
-		return $this->module->message('msg_added'.($in_moderation?'_mod':'')).$this->module->requestMethodB('Overview');
+		return $this->module->message('msg_added' . ($in_moderation?'_mod':'')) . $this->module->requestMethodB('Overview');
 	}
 
 	private function sendModMail(GWF_Links $link)

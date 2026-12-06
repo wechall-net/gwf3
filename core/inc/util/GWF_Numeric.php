@@ -63,7 +63,7 @@ final class GWF_Numeric
 		while ($value != '0')
 		{
 			$outNumber = bcmod($value, "$outBase");
-			$back = self::decToDigit($outNumber, self::$outCharset).$back;
+			$back = self::decToDigit($outNumber, self::$outCharset) . $back;
 			$value = bcdiv($value, "$outBase");
 		}
 

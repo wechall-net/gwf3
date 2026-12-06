@@ -6,7 +6,7 @@ define('DOG_WS_QUEUE', true);
 
 # Require config
 $config_file = $argv[1];
-require_once '../../../www/protected/'.$config_file;
+require_once '../../../www/protected/' . $config_file;
 
 # and gwf
 require_once '../../../gwf3.class.php';
@@ -42,7 +42,7 @@ $worker = new Dog_WorkerThread();
 $worker->start();
 
 # Parent resources
-GWF_Log::init(false, GWF_Log::_DEFAULT-GWF_Log::BUFFERED, GWF_PATH.'www/protected/logs/dog');
+GWF_Log::init(false, GWF_Log::_DEFAULT-GWF_Log::BUFFERED, GWF_PATH . 'www/protected/logs/dog');
 gdo_db();
 
 # Dog please

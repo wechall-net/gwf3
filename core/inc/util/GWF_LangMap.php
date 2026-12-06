@@ -2,7 +2,7 @@
 final class GWF_LangMap extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'langmap'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'langmap'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -17,7 +17,7 @@ final class GWF_LangMap extends GDO
 		{
 			return 0;
 		}
-		if (false === ($result = self::table(__CLASS__)->selectVar('langmap_lid', 'langmap_cid='.$countryid, 'langmap_lid ASC')))
+		if (false === ($result = self::table(__CLASS__)->selectVar('langmap_lid', 'langmap_cid=' . $countryid, 'langmap_lid ASC')))
 		{
 			return 0;
 		}
@@ -30,7 +30,7 @@ final class GWF_LangMap extends GDO
 		{
 			return 0;
 		}
-		if (false === ($result = self::table(__CLASS__)->selectVar('langmap_cid', 'langmap_lid='.$langid, 'langmap_cid ASC')))
+		if (false === ($result = self::table(__CLASS__)->selectVar('langmap_cid', 'langmap_lid=' . $langid, 'langmap_cid ASC')))
 		{
 			return 0;
 		}

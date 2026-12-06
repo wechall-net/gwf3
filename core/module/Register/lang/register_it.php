@@ -1,6 +1,6 @@
 <?php
 $lang = array(
-		'pt_register' => 'Registrazione su '.GWF_SITENAME,
+		'pt_register' => 'Registrazione su ' . GWF_SITENAME,
 
 		'title_register' => 'Registrazione',
 
@@ -28,30 +28,30 @@ $lang = array(
 		'msg_activated' => 'L\'account è stato attivato con successo. E\' ora possibile effettuale l\'accesso.',
 		'msg_registered' => 'Grazie per essersi registrato.',
 
-		'regmail_subject' => 'Registrazione su '.GWF_SITENAME,
+		'regmail_subject' => 'Registrazione su ' . GWF_SITENAME,
 		'regmail_body' =>
-		'Salve %s<br/>'.
-		'<br/>'.
-		'La ringraziamo per essersi registrata a '.GWF_SITENAME.'.<br/>'.
-		'Per completare la registrazione, deve prima attivare il suo account, visitando il link sottostante.<br/>'.
-		'Nel caso in cui non si fosse registrato a '.GWF_SITENAME.' la preghiamo di ignorare questa E-Mail e/o segnalarci il tutto con una E-Mail a '.GWF_SUPPORT_EMAIL.'.<br/>'.
-		'<br/>'.
-		'%s<br/>'.
-		'<br/>'.
-		'%s'.
-		'Cordiali saluti,<br/>'.
-		'Il team di '.GWF_SITENAME,
+		'Salve %s<br/>' .
+		'<br/>' .
+		'La ringraziamo per essersi registrata a ' . GWF_SITENAME . '.<br/>' .
+		'Per completare la registrazione, deve prima attivare il suo account, visitando il link sottostante.<br/>' .
+		'Nel caso in cui non si fosse registrato a ' . GWF_SITENAME . ' la preghiamo di ignorare questa E-Mail e/o segnalarci il tutto con una E-Mail a ' . GWF_SUPPORT_EMAIL . '.<br/>' .
+		'<br/>' .
+		'%s<br/>' .
+		'<br/>' .
+		'%s' .
+		'Cordiali saluti,<br/>' .
+		'Il team di ' . GWF_SITENAME,
 
 		'err_tos' => 'Devi accettare i Termini di Servizio.',
 
 		'regmail_ptbody' =>
-		'Le tue credenziali di accesso sono:<br/><b>'.
-		'Nome utente: %s<br/>'.
-		'Password: %s<br/>'.
-		'</b><br/>'.
-		'Le consigliamo di salvare la sua password e cancellare questa E-Mail.<br/>'.
-		'Per ragioni di sicurezza, non dovrebbe mai lasciare la sua password in chiaro.<br/>'.
-		'Per quanto detto, su questo sito le password vengono criptate.<br/>'.
+		'Le tue credenziali di accesso sono:<br/><b>' .
+		'Nome utente: %s<br/>' .
+		'Password: %s<br/>' .
+		'</b><br/>' .
+		'Le consigliamo di salvare la sua password e cancellare questa E-Mail.<br/>' .
+		'Per ragioni di sicurezza, non dovrebbe mai lasciare la sua password in chiaro.<br/>' .
+		'Per quanto detto, su questo sito le password vengono criptate.<br/>' .
 		'<br/>',
 
 		### Admin Config ###
@@ -74,10 +74,10 @@ $lang = array(
 		'th_token' => 'Token ',
 		'th_timestamp' => 'Ora di registrazione',
 		'th_ip' => 'Reg IP ',
-		'tt_username' => 'Il nome utente deve iniziare con una lettera.'.PHP_EOL.'Può contenere solo lettere, numeri e l\'underscore e deve può avere una lunghezza compresa tra 3 e %s caratteri.',
+		'tt_username' => 'Il nome utente deve iniziare con una lettera.' . PHP_EOL . 'Può contenere solo lettere, numeri e l\'underscore e deve può avere una lunghezza compresa tra 3 e %s caratteri.',
 		'tt_email' => 'Per registrarsi è necessario un indirizzo E-Mail valido.',
 
-		'info_no_cookie' => 'Il suo Browser non supporta i cookies o non permette a '.GWF_SITENAME.' di utilizzarli, ma questi sono necessari per effettuare il login.',
+		'info_no_cookie' => 'Il suo Browser non supporta i cookies o non permette a ' . GWF_SITENAME . ' di utilizzarli, ma questi sono necessari per effettuare il login.',
 
 		# v2.01 (fixes)
 		'msg_mail_sent' => 'Un\'E-Mail con le istruzioni per l\'attivazione è stata inviata al suo indirizzo.',

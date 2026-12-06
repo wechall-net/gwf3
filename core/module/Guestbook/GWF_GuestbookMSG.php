@@ -18,7 +18,7 @@ final class GWF_GuestbookMSG extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'guestbook_entry'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'guestbook_entry'; }
 	public function getOptionsName() { return 'gbm_options'; }
 	public function getColumnDefines()
 	{
@@ -39,7 +39,7 @@ final class GWF_GuestbookMSG extends GDO
 	##################
 	### Convinient ###
 	##################
-	public function getEMailHREF() { return 'mailto:'.$this->getVar('gbm_email'); }
+	public function getEMailHREF() { return 'mailto:' . $this->getVar('gbm_email'); }
 	public function isPublicShown() { return $this->isOptionEnabled(self::SHOW_PUBLIC); }
 	public function isInModeration() { return $this->isOptionEnabled(self::IN_MODERATION); }
 	public function isToggleAllowed() { return $this->isOptionEnabled(self::ALLOW_PUBLIC_TOGGLE); }
@@ -101,7 +101,7 @@ final class GWF_GuestbookMSG extends GDO
 	public function displayURL() { $url = $this->getVar('gbm_url'); return GWF_HTML::anchor($url, $url); }
 	public function displayMessage() { return GWF_Message::display($this->getVar('gbm_message')); }
 	public function isGuestMessage() { return $this->getVar('gbm_uid') === '0'; }
-	public function displayUsernameLink() { $uname = $this->displayUsername(); return $this->isGuestMessage() ? $uname : GWF_HTML::anchor(GWF_WEB_ROOT.'profile/'.$uname, $uname); }
+	public function displayUsernameLink() { $uname = $this->displayUsername(); return $this->isGuestMessage() ? $uname : GWF_HTML::anchor(GWF_WEB_ROOT . 'profile/' . $uname, $uname); }
 
 	###################
 	### Mod Buttons ###
@@ -122,7 +122,7 @@ final class GWF_GuestbookMSG extends GDO
 
 	private function getModHref($on)
 	{
-		return GWF_WEB_ROOT.'index.php?mo=Guestbook&me=Moderate&gbid='.$this->getVar('gbm_gbid').'&gbmid='.$this->getVar('gbm_id').'&set_moderation='.($on?'1':'0');
+		return GWF_WEB_ROOT . 'index.php?mo=Guestbook&me=Moderate&gbid=' . $this->getVar('gbm_gbid') . '&gbmid=' . $this->getVar('gbm_id') . '&set_moderation=' . ($on?'1':'0');
 	}
 
 	public function getTogglePublicButton(Module_Guestbook $module)
@@ -138,7 +138,7 @@ final class GWF_GuestbookMSG extends GDO
 	}
 	private function getToggleHref($on)
 	{
-		return GWF_WEB_ROOT.'index.php?mo=Guestbook&me=Moderate&gbid='.$this->getVar('gbm_gbid').'&gbmid='.$this->getVar('gbm_id').'&set_public='.($on?'1':'0');
+		return GWF_WEB_ROOT . 'index.php?mo=Guestbook&me=Moderate&gbid=' . $this->getVar('gbm_gbid') . '&gbmid=' . $this->getVar('gbm_id') . '&set_public=' . ($on?'1':'0');
 	}
 
 	public function getEditButton(Module_Guestbook $module)
@@ -147,7 +147,7 @@ final class GWF_GuestbookMSG extends GDO
 	}
 	private function getEditHref()
 	{
-		return GWF_WEB_ROOT.'index.php?mo=Guestbook&me=Moderate&gbid='.$this->getVar('gbm_gbid').'&gbmid='.$this->getVar('gbm_id').'&edit_entry=yes';
+		return GWF_WEB_ROOT . 'index.php?mo=Guestbook&me=Moderate&gbid=' . $this->getVar('gbm_gbid') . '&gbmid=' . $this->getVar('gbm_id') . '&edit_entry=yes';
 	}
 }
 

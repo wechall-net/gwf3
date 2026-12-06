@@ -1,13 +1,13 @@
 <?php
 $lang = array(
 	# Box
-	'box_title' => 'Shoutbox di '.GWF_SITENAME,
+	'box_title' => 'Shoutbox di ' . GWF_SITENAME,
 
 	# History
-	'pt_history' => 'Cronologia della Shoutbox di '.GWF_SITENAME.' (Pagina %s / %s)',
-	'pi_history' => 'La Shoutbox di '.GWF_SITENAME,
-	'mt_history' => GWF_SITENAME.', Shoutbox, Cronologia',
-	'md_history' => 'La Shoutbox di '.GWF_SITENAME.' è per brevi messaggi che non meritano un thread nel forum.',
+	'pt_history' => 'Cronologia della Shoutbox di ' . GWF_SITENAME . ' (Pagina %s / %s)',
+	'pi_history' => 'La Shoutbox di ' . GWF_SITENAME,
+	'mt_history' => GWF_SITENAME . ', Shoutbox, Cronologia',
+	'md_history' => 'La Shoutbox di ' . GWF_SITENAME . ' è per brevi messaggi che non meritano un thread nel forum.',
 
 	# Errors
 	'err_flood_time' => 'La preghiamo di aspettare %s prima di inviare un nuovo messaggio.',
@@ -38,19 +38,19 @@ $lang = array(
 
 	# v1.01 (EMail moderation)
 	'cfg_sb_email_moderation' => 'Moderazione E-Mail',
-	'emod_subj' => GWF_SITENAME.': Nuova voce nello Shoutbox',
+	'emod_subj' => GWF_SITENAME . ': Nuova voce nello Shoutbox',
 	'emod_body' =>
-		'Cari membri dello staff,'.PHP_EOL.
-		''.PHP_EOL.
-		'E\' stato pubblicato un nuovo messaggio nella Shoutbox.'.PHP_EOL.
-		''.PHP_EOL.
-		'Da: %s'.PHP_EOL.
-		'%s'.PHP_EOL.
-		''.PHP_EOL.
-		'Puoi cancellarlo tramite %s'.PHP_EOL.
-		''.PHP_EOL.
-		'Cordiali saluti'.PHP_EOL.
-		'Gli script di '.GWF_SITENAME,
+		'Cari membri dello staff,' . PHP_EOL .
+		'' . PHP_EOL .
+		'E\' stato pubblicato un nuovo messaggio nella Shoutbox.' . PHP_EOL .
+		'' . PHP_EOL .
+		'Da: %s' . PHP_EOL .
+		'%s' . PHP_EOL .
+		'' . PHP_EOL .
+		'Puoi cancellarlo tramite %s' . PHP_EOL .
+		'' . PHP_EOL .
+		'Cordiali saluti' . PHP_EOL .
+		'Gli script di ' . GWF_SITENAME,
 
 	#monnino fixes
 	'cfg_sb_guest_captcha' => 'Captcha per Guest',

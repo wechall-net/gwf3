@@ -19,7 +19,7 @@ final class Forum_EditPost extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^forum/edit/post/([0-9]+)/ index.php?mo=Forum&me=EditPost&pid=$1'.PHP_EOL;
+		return 'RewriteRule ^forum/edit/post/([0-9]+)/ index.php?mo=Forum&me=EditPost&pid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -127,7 +127,7 @@ final class Forum_EditPost extends GWF_Method
 		);
 		$preview = $this->module->templatePHP('show_thread.php', $tVars);
 
-		return $errors.$preview.$this->templateEdit();
+		return $errors . $preview . $this->templateEdit();
 	}
 
 	############
@@ -138,7 +138,7 @@ final class Forum_EditPost extends GWF_Method
 		$p = $this->post;
 		$form = $this->getForm();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateEdit();
+			return $error . $this->templateEdit();
 		}
 
 		if (false === GWF_ForumPostHistory::pushPost($p)) {
@@ -176,11 +176,11 @@ final class Forum_EditPost extends GWF_Method
 		$p = $this->post;
 		$form = $this->getForm();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateEdit();
+			return $error . $this->templateEdit();
 		}
 
 		if (false === $p->deletePost()) {
-			return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__).$this->templateEdit();
+			return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__) . $this->templateEdit();
 		}
 
 		$this->module->cachePostcount();

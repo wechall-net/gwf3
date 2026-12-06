@@ -17,7 +17,7 @@ final class GWF_Session extends GDO
 	###########
 	### GDO ###
 	###########
-	public function getTableName() { return GWF_TABLE_PREFIX.'session'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'session'; }
 	public function getClassName() { return __CLASS__; }
 	public function getColumnDefines()
 	{
@@ -94,7 +94,7 @@ final class GWF_Session extends GDO
 		$id = (int)$split[0];
 
 		# Load session from DB
-		if (false === ($session = GDO::table(__CLASS__)->selectFirstObject('*', 'sess_id='.$id)))
+		if (false === ($session = GDO::table(__CLASS__)->selectFirstObject('*', 'sess_id=' . $id)))
 		{
 			return false;
 		}
@@ -121,7 +121,7 @@ final class GWF_Session extends GDO
 		}
 
 		# Lock the session if blocking.
-		if (($blocking) && (!$session->lock('GWF_SESS_'.$session->getVar('sess_id'))))
+		if (($blocking) && (!$session->lock('GWF_SESS_' . $session->getVar('sess_id'))))
 		{
 			self::initFakeSession();
 			die('Your session is still executing another page. You may delete your cookie to create a new session.');
@@ -265,7 +265,7 @@ final class GWF_Session extends GDO
 		$id = self::getSessSID();
 		$uid = self::$USER ? self::$USER->getID() : 0;
 		$sid = self::getSessID();
-		return $id."-".$uid.'-'.$sid;
+		return $id . "-" . $uid . '-' . $sid;
 	}
 
 	##############

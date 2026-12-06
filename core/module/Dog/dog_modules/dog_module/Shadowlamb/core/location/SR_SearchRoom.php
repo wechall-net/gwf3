@@ -44,7 +44,7 @@ abstract class SR_SearchRoom extends SR_Tower
 	##############
 	private function getTempKey()
 	{
-		return $this->getName().'_search__';
+		return $this->getName() . '_search__';
 	}
 
 	public function on_search(SR_Player $player, array $args)
@@ -68,7 +68,7 @@ abstract class SR_SearchRoom extends SR_Tower
 		{
 			$player->msg('5185', array($this->getName()));
 // 			$player->message(sprintf('You search the %s...', $this->getName()));
-			$player->giveItems($loot, 'searching '.$this->getName());
+			$player->giveItems($loot, 'searching ' . $this->getName());
 		} else
 		{
 			$player->msg('5186', array($this->getName()));
@@ -206,7 +206,7 @@ abstract class SR_SearchRoom extends SR_Tower
 		$atk = Shadowfunc::diceFloat($loc, $loc * 2.0 + 1.0, 2);
 		$def = Shadowfunc::diceFloat($lvl, $lvl * 1.5 + 2.0, 2);
 
-		printf('%s tries to crack lock lvl %s with lockpicking %s. DEF:%s ... ATK: %s', $member->getName(), $lvl, $loc, $def, $atk).PHP_EOL;
+		printf('%s tries to crack lock lvl %s with lockpicking %s. DEF:%s ... ATK: %s', $member->getName(), $lvl, $loc, $def, $atk) . PHP_EOL;
 
 		if ($atk >= $def)
 		{

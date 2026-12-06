@@ -11,7 +11,7 @@ final class Category_Edit extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^category/edit/([0-9]+)/? index.php?mo=Category&me=Edit&catid=$1'.PHP_EOL;
+		return 'RewriteRule ^category/edit/([0-9]+)/? index.php?mo=Category&me=Edit&catid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -26,7 +26,7 @@ final class Category_Edit extends GWF_Method
 		self::$cat = $cat;
 
 		if (false !== (Common::getPost('edit'))) {
-			return $this->onEdit($cat).$this->templateEdit($cat);
+			return $this->onEdit($cat) . $this->templateEdit($cat);
 		}
 
 		return $this->templateEdit($cat);

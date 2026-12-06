@@ -27,11 +27,11 @@ final class Paypal_Util
 		//if USE_PROXY constant set to TRUE in Constants.php, then only proxy will be enabled.
 	   //Set proxy name to PROXY_HOST and port number to PROXY_PORT in constants.php
 		if(PAYPAL_USE_PROXY) {
-			curl_setopt ($ch, CURLOPT_PROXY, PAYPAL_PROXY_HOST.":".PAYPAL_PROXY_PORT);
+			curl_setopt ($ch, CURLOPT_PROXY, PAYPAL_PROXY_HOST . ":" . PAYPAL_PROXY_PORT);
 		}
 
 		//NVPRequest for submitting to server
-		$nvpreq = "METHOD=".urlencode($methodName)."&VERSION=".urlencode(PAYPAL_VERSION)."&PWD=".urlencode(PAYPAL_API_PASSWORD)."&USER=".urlencode(PAYPAL_API_USERNAME)."&SIGNATURE=".urlencode(PAYPAL_API_SIGNATURE).$nvpStr;
+		$nvpreq = "METHOD=" . urlencode($methodName) . "&VERSION=" . urlencode(PAYPAL_VERSION) . "&PWD=" . urlencode(PAYPAL_API_PASSWORD) . "&USER=" . urlencode(PAYPAL_API_USERNAME) . "&SIGNATURE=" . urlencode(PAYPAL_API_SIGNATURE) . $nvpStr;
 
 //		var_dump($nvpreq);
 
@@ -86,14 +86,14 @@ final class Paypal_Util
 	{
 		$back = "PayPal Error: <br><br>";
 		$count=0;
-		while (isset($resArray["L_SHORTMESSAGE".$count]))
+		while (isset($resArray["L_SHORTMESSAGE" . $count]))
 		{
-			$errorCode    = $resArray["L_ERRORCODE".$count];
-			$shortMessage = $resArray["L_SHORTMESSAGE".$count];
-			$longMessage  = $resArray["L_LONGMESSAGE".$count];
+			$errorCode    = $resArray["L_ERRORCODE" . $count];
+			$shortMessage = $resArray["L_SHORTMESSAGE" . $count];
+			$longMessage  = $resArray["L_LONGMESSAGE" . $count];
 			$count++;
 
-			$back .= "$errorCode: $shortMessage<br>".
+			$back .= "$errorCode: $shortMessage<br>" .
 				" - $longMessage<br><br>";
 		}
 		return GWF_HTML::error('PayPal', $back, true);
@@ -102,9 +102,9 @@ final class Paypal_Util
 	public static function checkPaypalErrorCode($code)
 	{
 		$count=0;
-		while (isset($resArray["L_SHORTMESSAGE".$count]))
+		while (isset($resArray["L_SHORTMESSAGE" . $count]))
 		{
-			if ($resArray["L_ERRORCODE".$count] == $code) {
+			if ($resArray["L_ERRORCODE" . $count] == $code) {
 				return true;
 			}
 		}
@@ -113,7 +113,7 @@ final class Paypal_Util
 
 	public static function logResArray(array $resArray)
 	{
-		$msg = 'PaypalResponse:'.PHP_EOL;
+		$msg = 'PaypalResponse:' . PHP_EOL;
 		foreach ($resArray as $k => $v)
 		{
 			$msg .= "$k => $v\n";

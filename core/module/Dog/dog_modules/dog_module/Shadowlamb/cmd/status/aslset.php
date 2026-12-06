@@ -82,7 +82,7 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 
 	private static function parseValue($arg, $key)
 	{
-		if (false === ($back = Common::regex('/(\\d{1,}[\\.,]?\\d{0,3}) *'.$key.'/i', $arg)))
+		if (false === ($back = Common::regex('/(\\d{1,}[\\.,]?\\d{0,3}) *' . $key . '/i', $arg)))
 		{
 			return -1;
 		}

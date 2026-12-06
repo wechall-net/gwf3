@@ -8,7 +8,7 @@ $key1 = file_get_contents('key1.key');
 chdir('../../../');
 define('GWF_PAGE_TITLE', '2013 New Years Special');
 require_once('challenge/html_head.php');
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/quangntenemy/2013NYS/index.php', false);
@@ -48,7 +48,7 @@ if (Common::getGetString('letterbox') === 'santa.php')
 echo GWF_Website::getDefaultOutput();
 
 $self = GWF_User::getStaticOrGuest()->displayUsername();
-$quan = '<a href="'.GWF_WEB_ROOT.'profile/quangntenemy">quangntenemy</a>';
+$quan = '<a href="' . GWF_WEB_ROOT . 'profile/quangntenemy">quangntenemy</a>';
 $href = "?letterbox=santa.php";
 
 echo GWF_Box::box($chall->lang('info1', array($self, $quan, $href)), $chall->lang('title1'));

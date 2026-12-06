@@ -77,7 +77,7 @@ $url1 = 'index.php?show=source';
 $url2 = 'index.php?highlight=christmas';
 $url3 = 'index.php?reset=me';
 $egg = 'On the run to the great gig.';
-$egg = '<span style="color: #eee;">'.$egg.'</span>';
+$egg = '<span style="color: #eee;">' . $egg . '</span>';
 if (false !== ($dloser = GWF_User::getByName('dloser')))
 {
 	$dloser = $dloser->displayProfileLink();
@@ -90,7 +90,7 @@ $text = $chall->lang('info', array(BLIGHT2_ATTEMPS, BLIGHT2_CONSEC, $url1, $url2
 htmlTitleBox($chall->lang('title'), $text);
 if (Common::getGetString('highlight') === 'christmas')
 {
-	echo GWF_Message::display('[php title=vuln.php]'.file_get_contents('challenge/blind_lighter/vuln.php').'[/php]');
+	echo GWF_Message::display('[php title=vuln.php]' . file_get_contents('challenge/blind_lighter/vuln.php') . '[/php]');
 }
 ?>
 <div class="box box_c">

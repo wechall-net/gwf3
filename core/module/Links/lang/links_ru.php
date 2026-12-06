@@ -34,10 +34,10 @@ $lang = array(
 	'pt_links' => 'Все ссылки',
 	'pt_linksec' => 'Ссылки: %s',
 	'pt_new_links' => 'Новые ссылки',
-	'mt_links' => GWF_SITENAME.', Ссылка, Список, Все ссылки',
-	'md_links' => 'Все ссылки на сайте '.GWF_SITENAME.'.',
-	'mt_linksec' => GWF_SITENAME.', Ссылка, Список, Ссылки по теме %s',
-	'md_linksec' => '%s ссылок на сайте '.GWF_SITENAME.'.',
+	'mt_links' => GWF_SITENAME . ', Ссылка, Список, Все ссылки',
+	'md_links' => 'Все ссылки на сайте ' . GWF_SITENAME . '.',
+	'mt_linksec' => GWF_SITENAME . ', Ссылка, Список, Ссылки по теме %s',
+	'md_linksec' => '%s ссылок на сайте ' . GWF_SITENAME . '.',
 	# Errors
 	'err_gid' => 'Неверная группа пользователей.',
 	'err_score' => 'Недопустимое значение рейтинга.',
@@ -114,28 +114,28 @@ $lang = array(
 	'btn_search_adv' => 'Расширенный поиск',
 
 	# Staff EMail
-	'mail_subj' => GWF_SITENAME.': Новая ссылка',
+	'mail_subj' => GWF_SITENAME . ': Новая ссылка',
 	'mail_body' =>
-		'Здравствуйте, команда,'.PHP_EOL.
-		PHP_EOL.
-		'На сайте '.GWF_SITENAME.' добавлена новая ссылка от гостя, требующая модерации:'.PHP_EOL.
-		PHP_EOL.
-		'Описание: %s'.PHP_EOL.
-		'Подробное описание: %s'.PHP_EOL.
-		'URL: %s'.PHP_EOL.
-		PHP_EOL.
-		'Вы можете: '.PHP_EOL.
-		'1) Одобрить ссылку, перейдя по адресу %s'.PHP_EOL.
-		'или'.PHP_EOL.
-		'2) Удалить ссылку, перейдя по адресу %s'.PHP_EOL.
-		PHP_EOL.
-		'С уважением,'.PHP_EOL.
-		'Скрипт '.GWF_SITENAME.PHP_EOL,
+		'Здравствуйте, команда,' . PHP_EOL .
+		PHP_EOL .
+		'На сайте ' . GWF_SITENAME . ' добавлена новая ссылка от гостя, требующая модерации:' . PHP_EOL .
+		PHP_EOL .
+		'Описание: %s' . PHP_EOL .
+		'Подробное описание: %s' . PHP_EOL .
+		'URL: %s' . PHP_EOL .
+		PHP_EOL .
+		'Вы можете: ' . PHP_EOL .
+		'1) Одобрить ссылку, перейдя по адресу %s' . PHP_EOL .
+		'или' . PHP_EOL .
+		'2) Удалить ссылку, перейдя по адресу %s' . PHP_EOL .
+		PHP_EOL .
+		'С уважением,' . PHP_EOL .
+		'Скрипт ' . GWF_SITENAME . PHP_EOL,
 
 	# v2.01 (SEO)
 	'pt_search' => 'Поиск ссылок',
-	'md_search' => 'Поиск ссылок на сайте '.GWF_SITENAME.'.',
-	'mt_search' => 'Поиск, '.GWF_SITENAME.', Ссылки',
+	'md_search' => 'Поиск ссылок на сайте ' . GWF_SITENAME . '.',
+	'mt_search' => 'Поиск, ' . GWF_SITENAME . ', Ссылки',
 
 	# v2.02 (permitted)
 	'permtext_in_mod' => 'Эта ссылка находится на модерации',

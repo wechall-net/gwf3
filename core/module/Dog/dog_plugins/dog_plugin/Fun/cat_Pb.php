@@ -8,5 +8,5 @@ $lang = array(
 	),
 );
 $plugin = Dog::getPlugin();
-$plugin->replyAction($plugin->lang('r'.rand(0,2)));
+$plugin->replyAction($plugin->lang('r' . rand(0,2)));
 ?>

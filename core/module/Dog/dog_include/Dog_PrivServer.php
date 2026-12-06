@@ -7,7 +7,7 @@
 final class Dog_PrivServer extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_priv_serv'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_priv_serv'; }
 	public function getColumnDefines()
 	{
 		return array(

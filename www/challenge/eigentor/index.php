@@ -2,7 +2,7 @@
 chdir('../../');
 define('GWF_PAGE_TITLE', "Eigentor");
 require_once('challenge/html_head.php');
-require(GWF_CORE_PATH.'module/WeChall/solutionbox.php');
+require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 1, 'challenge/eigentor/index.php', false);
@@ -13,7 +13,7 @@ $chall->showHeader();
 if (isset($_POST['answer']))
 {
 	$answer = (string)$_POST['answer'];
-	$url = "https://es-land.net/torchallenge;trytoken.json?token=".$answer;
+	$url = "https://es-land.net/torchallenge;trytoken.json?token=" . $answer;
 	$result = GWF_HTTP::getFromURL($url);
 	$response = json_decode($result, true);
 	if (!isset($response['status']))

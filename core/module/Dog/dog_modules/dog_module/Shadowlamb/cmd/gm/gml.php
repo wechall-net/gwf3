@@ -46,7 +46,7 @@ final class Shadowcmd_gml extends Shadowcmd
 		$a = $p->getAction();
 		if ($a !== SR_Party::ACTION_INSIDE && $a !== SR_Party::ACTION_OUTSIDE)
 		{
-			$bot->reply('The party with '.$args[0].' is moving.');
+			$bot->reply('The party with ' . $args[0] . ' is moving.');
 			return false;
 		}
 
@@ -83,7 +83,7 @@ final class Shadowcmd_gml extends Shadowcmd
 
 		if (false === ($city = Shadowrun4::getCityByAbbrev($cityname)))
 		{
-			$player->message('Unknown city: '.$cityname);
+			$player->message('Unknown city: ' . $cityname);
 			return false;
 		}
 

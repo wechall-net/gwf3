@@ -9,9 +9,9 @@ final class WeChall_Ranking extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^ranking$ index.php?mo=WeChall&me=Ranking'.PHP_EOL.
-			'RewriteRule ^ranking/player/([^/]+)$ index.php?mo=WeChall&me=Ranking&username=$1'.PHP_EOL.
-			'RewriteRule ^ranking/page-(\d+)/?$ index.php?mo=WeChall&me=Ranking&page=$1'.PHP_EOL;
+			'RewriteRule ^ranking$ index.php?mo=WeChall&me=Ranking' . PHP_EOL .
+			'RewriteRule ^ranking/player/([^/]+)$ index.php?mo=WeChall&me=Ranking&username=$1' . PHP_EOL .
+			'RewriteRule ^ranking/page-(\d+)/?$ index.php?mo=WeChall&me=Ranking&page=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -33,7 +33,7 @@ final class WeChall_Ranking extends GWF_Method
 
 	private function templateRanking($user)
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_RegAt.php';
 		$users = GDO::table('GWF_User');
 		$ipp = $this->module->cfgItemsPerPage();
 		$nItems = $users->countRows("user_level>0");
@@ -50,7 +50,7 @@ final class WeChall_Ranking extends GWF_Method
 //		var_dump($rank);
 
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		$href = GWF_WEB_ROOT.'ranking/page-%PAGE%';
+		$href = GWF_WEB_ROOT . 'ranking/page-%PAGE%';
 
 		GWF_Website::setPageTitle($this->module->lang('pt_ranking', array($page)));
 		GWF_Website::setMetaTags($this->module->lang('mt_ranking'));
@@ -112,7 +112,7 @@ final class WeChall_Ranking extends GWF_Method
 				$current->setVar('nlinks', 0);
 				$back[] = $current;
 			}
-			$current->setVar('grank_'.$row['regat_langid'], $row['lts']);
+			$current->setVar('grank_' . $row['regat_langid'], $row['lts']);
 			$current->setVar('nlinks', $current->getVar('nlinks') + $row['nlinks']);
 //			var_dump($current->getGDOData());
 		}

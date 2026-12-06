@@ -1,7 +1,7 @@
 <?php
 $table = GDO::table('GWF_PM');
 $db = gdo_db();
-$tmp_name = 'gwf23_tmp_pm'.$table->getTableName();
+$tmp_name = 'gwf23_tmp_pm' . $table->getTableName();
 if (false === $db->renameTable($table->getTableName(), $tmp_name)) {
 	return;
 }

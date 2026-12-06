@@ -28,8 +28,8 @@ $lang = array(
 	# Main
 	'title' => 'Uutiset',
 	'pt_news' => 'Uutiset %s',
-	'mt_news' => 'Uutiset, '.GWF_SITENAME.', %s',
-	'md_news' => GWF_SITENAME.' Uutiset, sivu %s / %s.',
+	'mt_news' => 'Uutiset, ' . GWF_SITENAME . ', %s',
+	'md_news' => GWF_SITENAME . ' Uutiset, sivu %s / %s.',
 
 	# Table Headers
 	'th_email' => 'Sähköpostiosoitteesi',
@@ -53,24 +53,24 @@ $lang = array(
 	'msg_no_news' => 'Ei uutisia tässä kategoriassa.',
 
 	# Uutiskirje
-	'newsletter_title' => GWF_SITENAME.': Uutiset',
+	'newsletter_title' => GWF_SITENAME . ': Uutiset',
 	'anrede' => 'Arvoisa %s',
 	'newsletter_wrap' =>
-		'%s, '.PHP_EOL.
-		PHP_EOL.
-		'Kirjauidut sisään sivulle '.GWF_SITENAME.' uutiskirjeeseen ja tässä muutama tuore uutinen.'.PHP_EOL.
-		'Jos haluat erota uutiskirjeesta klikkaa:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'Uutiset on arkistoitu näin:'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL,
+		'%s, ' . PHP_EOL .
+		PHP_EOL .
+		'Kirjauidut sisään sivulle ' . GWF_SITENAME . ' uutiskirjeeseen ja tässä muutama tuore uutinen.' . PHP_EOL .
+		'Jos haluat erota uutiskirjeesta klikkaa:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'Uutiset on arkistoitu näin:' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# Types
 	'type_none' => 'Valitse formaatti',
@@ -110,7 +110,7 @@ $lang = array(
 	'cfg_news_per_feed' => 'Uutisia per tilaussivu',
 
 	# RSS2 Feed
-	'rss_title' => GWF_SITENAME.' Tilaa uutiset',
+	'rss_title' => GWF_SITENAME . ' Tilaa uutiset',
 
 	# V2.03 (Uutiset + Foorumi)
 	'cfg_news_in_forum' => 'Lähetä uutisia foorumille',
@@ -121,7 +121,7 @@ $lang = array(
 	'btn_forum' => 'Juttele foorumilla',
 
 	# V3.00 (fixes)
-	'rss_img_title' => GWF_SITENAME.' Logo',
+	'rss_img_title' => GWF_SITENAME . ' Logo',
 	'cfg_news_comments' => 'Enable comments',
 );
 ?>

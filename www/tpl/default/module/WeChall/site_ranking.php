@@ -36,7 +36,7 @@ foreach ($tVars['userdata'] as $user)
 {
 	$user instanceof GWF_User;
 //	var_dump($user);
-	$var = 'site_'.$sid;
+	$var = 'site_' . $sid;
 	if ($user->hasVar($var)) {
 		$solved = $user->getVar($var);
 //		$solved = $user->getVar('regat_solved');
@@ -78,11 +78,11 @@ foreach ($tVars['userdata'] as $user)
 	{
 		$site instanceof WC_Site;
 		$sid2 = $site->getVar('site_id');
-		$var = 'site_'.$sid2;
+		$var = 'site_' . $sid2;
 		if ($user->hasVar($var)) {
 			$solved = $user->getVar($var);
 			$percent = round($solved*100,2);
-			$txt = $username.$solvetext.$percent.'%'.$ontxt.$site->display('site_name');
+			$txt = $username . $solvetext . $percent . '%' . $ontxt . $site->display('site_name');
 			echo $site->displayLogo(round(30*$solved+2), $txt, $solved>=1, 32, $username);
 		} else {
 			echo '<span class="stublogo"></span>';

@@ -8,8 +8,8 @@ final class WeChall_SiteRankings extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^site/ranking/for/(\d+)/[^/]+$ index.php?mo=WeChall&me=SiteRankings&sid=$1'.PHP_EOL.
-			'RewriteRule ^site/ranking/for/(\d+)/[^/]+/page-(\d+)$ index.php?mo=WeChall&me=SiteRankings&sid=$1&page=$2'.PHP_EOL;
+			'RewriteRule ^site/ranking/for/(\d+)/[^/]+$ index.php?mo=WeChall&me=SiteRankings&sid=$1' . PHP_EOL .
+			'RewriteRule ^site/ranking/for/(\d+)/[^/]+/page-(\d+)$ index.php?mo=WeChall&me=SiteRankings&sid=$1&page=$2' . PHP_EOL;
 	}
 
 	public function execute()
@@ -24,7 +24,7 @@ final class WeChall_SiteRankings extends GWF_Method
 	private function getLinkcountUnranked($siteid)
 	{
 		$siteid=(int)$siteid;
-		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_RegAt.php';
 		return GDO::table('WC_RegAt')->countRows("regat_sid={$siteid} AND regat_options&4=1");
 	}
 
@@ -53,7 +53,7 @@ final class WeChall_SiteRankings extends GWF_Method
 			'sites' => $site->getSimilarSites(),
 			'site_quickjump' => $this->module->templateSiteQuickjumpRanking(),
 			'rank' => $from+1,
-			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'site/ranking/for/'.$site->getID().'/'.$site->urlencodeSEO('site_name').'/page-%PAGE%'),
+			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'site/ranking/for/' . $site->getID() . '/' . $site->urlencodeSEO('site_name') . '/page-%PAGE%'),
 			'page_title' => $title,
 		);
 		return $this->module->templatePHP('site_ranking.php', $tVars);
@@ -116,14 +116,14 @@ final class WeChall_SiteRankings extends GWF_Method
 		$db = gdo_db();
 		$sid = $site->getVar('site_id');
 		$bits = $site->getTagBits();
-		$users = GWF_TABLE_PREFIX.'user';
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
+		$users = GWF_TABLE_PREFIX . 'user';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
 		$query =
-			"SELECT user_id, user_name, user_countryid, user_level, regat_solved, regat_onsiterank, regat_score ".
-			"FROM $regat ".
-			"JOIN $users ON user_id=regat_uid ".
-			"WHERE regat_sid=$sid AND regat_options&4=0 ".
-			"ORDER BY regat_solved DESC, user_level DESC ".
+			"SELECT user_id, user_name, user_countryid, user_level, regat_solved, regat_onsiterank, regat_score " .
+			"FROM $regat " .
+			"JOIN $users ON user_id=regat_uid " .
+			"WHERE regat_sid=$sid AND regat_options&4=0 " .
+			"ORDER BY regat_solved DESC, user_level DESC " .
 			"LIMIT $from, $ipp";
 		if (false === ($result = $db->queryRead($query))) {
 			return array();
@@ -141,7 +141,7 @@ final class WeChall_SiteRankings extends GWF_Method
 	private function getUserStuff(array $row, GDO_Database $db, $bits)
 	{
 		$back = new GWF_User($row);
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
 		$uid = $row['user_id'];
 		$query = "SELECT regat_sid, regat_solved FROM $regat WHERE regat_uid=$uid AND regat_tagbits&$bits AND regat_options&4=0";
 		if (false === ($result = $db->queryRead($query))) {
@@ -149,7 +149,7 @@ final class WeChall_SiteRankings extends GWF_Method
 		}
 		while (false !== ($row = $db->fetchRow($result)))
 		{
-			$back->setVar('site_'.$row[0], $row[1]);
+			$back->setVar('site_' . $row[0], $row[1]);
 		}
 		$db->free($result);
 		return $back;
@@ -160,7 +160,7 @@ final class WeChall_SiteRankings extends GWF_Method
 	{
 		$jumps = Common::getPost('quickjumps');
 		if (!is_array($jumps)) {
-			return $this->module->error('err_site').'1';
+			return $this->module->error('err_site') . '1';
 		}
 
 		foreach ($jumps as $key => $value)
@@ -170,15 +170,15 @@ final class WeChall_SiteRankings extends GWF_Method
 			}
 
 			if (false === ($site = WC_Site::getByID($value))) {
-				return $this->module->error('err_site').'2';
+				return $this->module->error('err_site') . '2';
 			}
 
 			$sid = $site->getVar('site_id');
-			GWF_Website::redirect(GWF_WEB_ROOT.'site/ranking/for/'.$site->urlencode2('site_name'));
+			GWF_Website::redirect(GWF_WEB_ROOT . 'site/ranking/for/' . $site->urlencode2('site_name'));
 			return '';
 		}
 
-		return $this->module->error('err_site').'3';
+		return $this->module->error('err_site') . '3';
 	}
 }
 

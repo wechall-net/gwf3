@@ -5,7 +5,7 @@ final class Dog_Link extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_links'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_links'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -103,7 +103,7 @@ final class Dog_Link extends GDO
 			return false;
 		}
 
-		$path = GWF_WWW_PATH.'dbimg/dogimg/'.$link->getID();
+		$path = GWF_WWW_PATH . 'dbimg/dogimg/' . $link->getID();
 		if (false === GWF_File::writeFile($path, $content))
 		{
 			echo GWF_HTML::err('ERR_WRITE_FILE', array($path));

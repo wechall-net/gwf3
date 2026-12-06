@@ -3,15 +3,15 @@
 $lang = array(
 	# page.php
 	'pt_chat' => 'Chat ',
-	'pi_chat' => 'Benvenuto alla chat di '.GWF_SITENAME,
+	'pi_chat' => 'Benvenuto alla chat di ' . GWF_SITENAME,
 	'ft_chat' => 'Invia messaggio',
-	'mt_chat' => GWF_SITENAME.', Tempo Reale, Web, Chat, Firefox, Ajax, BSD',
-	'md_chat' => GWF_SITENAME.'. WebChat in Realtime basata su Ajax, simil-BDS. Necessita di Javascript ed è ottimizzata per Netscape.',
+	'mt_chat' => GWF_SITENAME . ', Tempo Reale, Web, Chat, Firefox, Ajax, BSD',
+	'md_chat' => GWF_SITENAME . '. WebChat in Realtime basata su Ajax, simil-BDS. Necessita di Javascript ed è ottimizzata per Netscape.',
 
 	# history.php
 	'pt_history' => 'Cronologia Chat',
-	'pi_history' => GWF_SITENAME.' Cronologia Chat',
-	'mt_history' => GWF_SITENAME.', Chat, Javascript, Tempo Reale, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
+	'pi_history' => GWF_SITENAME . ' Cronologia Chat',
+	'mt_history' => GWF_SITENAME . ', Chat, Javascript, Tempo Reale, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
 	'md_history' => 'Cronologia Chat',
 
 	# Buttons
@@ -65,8 +65,8 @@ $lang = array(
 	'btn_ircchat_full' => 'IRC a tutto schermo',
 	'pt_irc_chat' => 'Chat IRC',
 	'pi_irc_chat' => 'IRC WebChat fornita da <a>Mibbit</a>.',
-	'mt_irc_chat' => GWF_SITENAME.', IRC, Chat, WebChat',
-	'md_irc_chat' => 'Chatta con i visitatori e gli utenti di '.GWF_SITENAME,
+	'mt_irc_chat' => GWF_SITENAME . ', IRC, Chat, WebChat',
+	'md_irc_chat' => 'Chatta con i visitatori e gli utenti di ' . GWF_SITENAME,
 	'err_iframe' => 'Il suo browser non supporta gli IFrame.',
 
 	# v2.02 (fixes)

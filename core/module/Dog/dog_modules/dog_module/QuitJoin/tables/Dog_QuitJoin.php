@@ -9,7 +9,7 @@ class Dog_QuitJoin extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_quit_join'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_quit_join'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -69,7 +69,7 @@ class Dog_QuitJoin extends GDO
 	{
 		if (false === ($start = self::stopTheWatch($user, $channel)))
 		{
-			echo "No join set in ".__METHOD__.PHP_EOL;
+			echo "No join set in " . __METHOD__ . PHP_EOL;
 			return;
 		}
 

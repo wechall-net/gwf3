@@ -3,7 +3,7 @@ include 'stalking_solution.php';
 chdir('../../../');
 define('GWF_PAGE_TITLE', 'Stalking');
 require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 10, 'challenge/identity/stalking/index.php', false);
@@ -52,7 +52,7 @@ elseif (!WC_ChallSolved::hasSolved($user->getID(), $identity->getID()))
 	# Always show InfoBox
 	echo GWF_Box::box($chall->lang('info'), $chall->lang('title'));
 
-	require_once GWF_CORE_PATH.'module/WeChall/solutionbox.php';
+	require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 	echo formSolutionbox($chall);
 }
 

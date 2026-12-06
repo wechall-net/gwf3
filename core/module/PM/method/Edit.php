@@ -6,7 +6,7 @@ final class PM_Edit extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^pm/edit/(\d+)/? index.php?mo=PM&me=Edit&pmid=$1'.PHP_EOL;
+		return 'RewriteRule ^pm/edit/(\d+)/? index.php?mo=PM&me=Edit&pmid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -74,7 +74,7 @@ final class PM_Edit extends GWF_Method
 		$form = $this->getForm();
 		$errors = $form->validate($this->module);
 		$preview = $this->templatePreview($form);
-		return $errors.$this->templateEdit($preview);
+		return $errors . $this->templateEdit($preview);
 	}
 
 	private function templatePreview(GWF_Form $form)
@@ -92,7 +92,7 @@ final class PM_Edit extends GWF_Method
 	{
 		$form = $this->getForm();
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->templateEdit();
+			return $errors . $this->templateEdit();
 		}
 
 		$data = array(
@@ -110,7 +110,7 @@ final class PM_Edit extends GWF_Method
 			}
 		}
 
-		return $this->module->message('msg_edited').$this->module->requestMethodB('Overview');
+		return $this->module->message('msg_edited') . $this->module->requestMethodB('Overview');
 	}
 
 	public function validate_title(Module_PM $module, $arg) { return $this->module->validate_title($arg); }

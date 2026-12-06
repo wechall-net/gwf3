@@ -9,7 +9,7 @@ final class Dog_Repo extends GDO
 	const NAME_MAXLEN = 15;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_repos'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_repos'; }
 	public function getOptionsName() { return 'repo_options'; }
 	public function getColumnDefines()
 	{

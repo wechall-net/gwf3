@@ -8,9 +8,9 @@ final class Renraku_Employee extends SR_TalkingNPC
 
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{
-		$hire = __CLASS__.'_HIRE';
-		$help = __CLASS__.'_HELP';
-		$helpyes = __CLASS__.'_HELPYES';
+		$hire = __CLASS__ . '_HIRE';
+		$help = __CLASS__ . '_HELP';
+		$helpyes = __CLASS__ . '_HELPYES';
 
 		switch ($word)
 		{

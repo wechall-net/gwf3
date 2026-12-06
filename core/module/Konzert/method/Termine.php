@@ -7,14 +7,14 @@ final class Konzert_Termine extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^konzerttermine.html$ index.php?mo=Konzert&me=Termine'.PHP_EOL;
+		return 'RewriteRule ^konzerttermine.html$ index.php?mo=Konzert&me=Termine' . PHP_EOL;
 	}
 
 	public function execute()
 	{
 		GWF_Website::addJavascriptOnload('konzertInitTermine();');
 
-		$this->module->setNextHREF(GWF_WEB_ROOT.'ensemble.html');
+		$this->module->setNextHREF(GWF_WEB_ROOT . 'ensemble.html');
 
 		return $this->templateTermine();
 	}
@@ -42,8 +42,8 @@ final class Konzert_Termine extends GWF_Method
 			'href_admin' => $this->module->getMethodURL('AdminTermine'),
 			'user' => GWF_User::getStaticOrGuest(),
 			'termine' => $termine->selectObjects('*', $where, $orderby, self::IPP, $from),
-			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'index.php?mo=Konzert&me=Termine&by='.urlencode($by).'&dir='.urlencode($dir).'&page=%PAGE%'),
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=Konzert&me=Termine&by=%BY%&dir=%DIR%&page=1',
+			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'index.php?mo=Konzert&me=Termine&by=' . urlencode($by) . '&dir=' . urlencode($dir) . '&page=%PAGE%'),
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=Konzert&me=Termine&by=%BY%&dir=%DIR%&page=1',
 		);
 		return $this->module->template('termine.tpl', $tVars);
 	}

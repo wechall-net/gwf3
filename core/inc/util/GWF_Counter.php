@@ -8,7 +8,7 @@ final class GWF_Counter extends GDO
 	###########
 	### GDO ###
 	###########
-	public function getTableName() { return GWF_TABLE_PREFIX.'counter'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'counter'; }
 	public function getClassName() { return __CLASS__; }
 	public function getColumnDefines()
 	{

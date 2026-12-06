@@ -44,15 +44,15 @@ final class GWF_ServerInfo
 		$server['REMOTE_ADDR'] = '127.0.0.1';
 		$server['DOCUMENT_ROOT'] = GWF_PATH;
 		$server['SERVER_ADMIN'] = GWF_ADMIN_EMAIL;
-		$server['SCRIPT_FILENAME'] = GWF_WWW_PATH.'index.php';
+		$server['SCRIPT_FILENAME'] = GWF_WWW_PATH . 'index.php';
 //		$server['REMOTE_PORT'] = '63411';
 		$server['GATEWAY_INTERFACE'] = 'CGI/1.1';
 		$server['SERVER_PROTOCOL'] = 'HTTP/1.1';
 		$server['REQUEST_METHOD'] = 'GET';
 //		$server['QUERY_STRING'] = '';
-		$server['REQUEST_URI'] = sprintf(GWF_WEB_ROOT.'index.php?mo=%s&me=%s', GWF_DEFAULT_MODULE, GWF_DEFAULT_METHOD);
-		$server['SCRIPT_NAME'] = GWF_WEB_ROOT.'index.php';
-		$server['PHP_SELF'] = GWF_WEB_ROOT.'index.php';
+		$server['REQUEST_URI'] = sprintf(GWF_WEB_ROOT . 'index.php?mo=%s&me=%s', GWF_DEFAULT_MODULE, GWF_DEFAULT_METHOD);
+		$server['SCRIPT_NAME'] = GWF_WEB_ROOT . 'index.php';
+		$server['PHP_SELF'] = GWF_WEB_ROOT . 'index.php';
 //		$server['REQUEST_TIME'] = '1323296068';
 
 		foreach($server as $key => $val)

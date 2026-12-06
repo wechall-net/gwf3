@@ -102,7 +102,7 @@ final class PM_AutoFolder extends GWF_Method
 			}
 		}
 
-		return $back.$this->module->message('msg_auto_folder_moved', array($moved, $other_user->displayUsername()));
+		return $back . $this->module->message('msg_auto_folder_moved', array($moved, $other_user->displayUsername()));
 	}
 }
 

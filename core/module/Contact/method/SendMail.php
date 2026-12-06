@@ -7,7 +7,7 @@ final class Contact_SendMail extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^send/email/to/([^/]+)$ index.php?mo=Contact&me=SendMail&username=$1'.PHP_EOL;
+		return 'RewriteRule ^send/email/to/([^/]+)$ index.php?mo=Contact&me=SendMail&username=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -42,7 +42,7 @@ final class Contact_SendMail extends GWF_Method
 	{
 		$form = $this->form($user);
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->template($user);
+			return $errors . $this->template($user);
 		}
 
 		$u = GWF_User::getStaticOrGuest();

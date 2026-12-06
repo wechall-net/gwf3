@@ -5,7 +5,7 @@ final class WeChall_Shop extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-		'RewriteRule ^shop/?$ index.php?mo=WeChall&me=Shop'.PHP_EOL;
+		'RewriteRule ^shop/?$ index.php?mo=WeChall&me=Shop' . PHP_EOL;
 	}
 
 	public function execute()

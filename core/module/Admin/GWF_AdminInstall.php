@@ -9,14 +9,14 @@ final class GWF_AdminInstall
 			'super_time' => array('10 minutes', 'time', 30, 7200),
 			'install_webspiders' => array(false, 'bool'),
 			'hide_web_spiders' => array(false, 'bool'),
-		)).
-		self::installCoreClasses($module).
+		)) .
+		self::installCoreClasses($module) .
 		self::installWebspiders($module, $dropTables);
 	}
 
 	private static function installCoreClasses(Module_Admin $module)
 	{
-		require_once GWF_CORE_PATH.'inc/install/GWF_InstallFunctions.php';
+		require_once GWF_CORE_PATH . 'inc/install/GWF_InstallFunctions.php';
 		foreach(GWF_InstallFunctions::get_core_tables() as $classname)
 		{
 			if (false === GDO::table($classname)->createTable(false))
@@ -31,7 +31,7 @@ final class GWF_AdminInstall
 	private static function installWebspiders(Module_Admin $module, $dropTables)
 	{
 		$back = '';
-		require_once GWF_CORE_PATH.'module/Admin/GWF_AdminWebSpiders.php';
+		require_once GWF_CORE_PATH . 'module/Admin/GWF_AdminWebSpiders.php';
 		if ($module->cfgInstallSpiders())
 		{
 			$back .= GWF_AdminWebSpiders::install($module, $dropTables);

@@ -2,8 +2,8 @@
 
 $lang = array(
 	# Default GB Name
-	'default_title' => 'Гостевая книга '.GWF_SITENAME,
-	'default_descr' => 'Гостевая книга сайта '.GWF_SITENAME,
+	'default_title' => 'Гостевая книга ' . GWF_SITENAME,
+	'default_descr' => 'Гостевая книга сайта ' . GWF_SITENAME,
 
 	# Errors
 	'err_gb' => 'Гостевая книга не существует.',
@@ -76,26 +76,26 @@ $lang = array(
 
 	# v2.01 fixes and mail
 	'cfg_gb_level' => 'Мин. уровень для создания гостевой',
-	'mails_signed' => GWF_SITENAME.': Гостевая книга подписана',
+	'mails_signed' => GWF_SITENAME . ': Гостевая книга подписана',
 	'mailb_signed' =>
-		'Здравствуйте, %s'.PHP_EOL.
-		PHP_EOL.
-		'Гостевая книга %s была подписана пользователем %s (%s)'.PHP_EOL.
-		'Сообщение:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Вы можете автоматически показать запись, перейдя по ссылке:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Здравствуйте, %s' . PHP_EOL .
+		PHP_EOL .
+		'Гостевая книга %s была подписана пользователем %s (%s)' . PHP_EOL .
+		'Сообщение:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Вы можете автоматически показать запись, перейдя по ссылке:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'Уведомлять по email о новой записи?',
-	'mails2_signed' => GWF_SITENAME.': Гостевая книга подписана',
+	'mails2_signed' => GWF_SITENAME . ': Гостевая книга подписана',
 	'mailb2_signed' =>
-		'Здравствуйте, %s'.PHP_EOL.
-		PHP_EOL.
-		'Гостевая книга %s была подписана пользователем %s (%s)'.PHP_EOL.
-		'Сообщение:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Здравствуйте, %s' . PHP_EOL .
+		PHP_EOL .
+		'Гостевая книга %s была подписана пользователем %s (%s)' . PHP_EOL .
+		'Сообщение:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# v2.03 (Delete entry)
 	'btn_del_entry' => 'Удалить запись',

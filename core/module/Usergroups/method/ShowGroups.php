@@ -5,7 +5,7 @@ final class Usergroups_ShowGroups extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^my_groups$ index.php?mo=Usergroups&me=ShowGroups'.PHP_EOL;
+		return 'RewriteRule ^my_groups$ index.php?mo=Usergroups&me=ShowGroups' . PHP_EOL;
 	}
 
 	public function execute()
@@ -14,12 +14,12 @@ final class Usergroups_ShowGroups extends GWF_Method
 
 		if (false !== ($array = Common::getPostArray('part')))
 		{
-			return $this->onPart($array).$this->templateGroups();
+			return $this->onPart($array) . $this->templateGroups();
 		}
 
 		if (false !== ($array = Common::getPostArray('join')))
 		{
-			return $this->onJoin($array).$this->templateGroups();
+			return $this->onJoin($array) . $this->templateGroups();
 		}
 		return $this->templateGroups();
 	}
@@ -30,7 +30,7 @@ final class Usergroups_ShowGroups extends GWF_Method
 		$table = GDO::table('GWF_Group');
 		$by = Common::getGet('by', '');
 		$dir = Common::getGet('dir', '');
-		$ug = GWF_TABLE_PREFIX.'usergroup';
+		$ug = GWF_TABLE_PREFIX . 'usergroup';
 		$userid = GWF_Session::getUserID();
 		$visible = GWF_Group::VISIBLE_GROUP;
 		$conditions = "group_founder > 0 AND ( (group_options&$visible) OR (SELECT 1 FROM $ug WHERE ug_userid=$userid AND ug_groupid=group_id) )";
@@ -39,12 +39,12 @@ final class Usergroups_ShowGroups extends GWF_Method
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(intval(Common::getGet('page', 1)), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		$href_pagemenu = GWF_WEB_ROOT.'index.php?mo=Usergroups&me=ShowGroups&by='.urlencode($by).'&dir='.urlencode($dir).'&page=%PAGE%';
+		$href_pagemenu = GWF_WEB_ROOT . 'index.php?mo=Usergroups&me=ShowGroups&by=' . urlencode($by) . '&dir=' . urlencode($dir) . '&page=%PAGE%';
 		$tVars = array(
 			'groups' => $table->selectObjects('*', $conditions, $orderby, $ipp, $from),
 			'page_menu' => GWF_PageMenu::display($page, $nPages, $href_pagemenu),
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=Usergroups&me=ShowGroups&amp;by=%BY%&dir=%DIR%&page=1',
-			'form_action' => GWF_WEB_ROOT.'index.php?mo=Usergroups&me=ShowGroups&by='.urlencode($by).'&dir='.urlencode($dir).'&page='.$page,
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=Usergroups&me=ShowGroups&amp;by=%BY%&dir=%DIR%&page=1',
+			'form_action' => GWF_WEB_ROOT . 'index.php?mo=Usergroups&me=ShowGroups&by=' . urlencode($by) . '&dir=' . urlencode($dir) . '&page=' . $page,
 			'href_add_group' => $this->module->getMethodURL('Create'),
 			'href_edit_group' => $this->module->getMethodURL('Edit'),
 		);

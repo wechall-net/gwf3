@@ -47,17 +47,17 @@ final class PageBuilder_Admin extends GWF_Method
 		$page = Common::clamp(Common::getGetInt('page', 1), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 
-		$href_base = GWF_WEB_ROOT.'index.php?mo=PageBuilder&me=Admin&mode=';
+		$href_base = GWF_WEB_ROOT . 'index.php?mo=PageBuilder&me=Admin&mode=';
 
 		$tVars = array(
-			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT.'index.php?mo=PageBuilder&me=Admin&mode='.$mode.'&by='.urlencode($by).'&dir='.urlencode($dir).'&page=%PAGE%'),
+			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'index.php?mo=PageBuilder&me=Admin&mode=' . $mode . '&by=' . urlencode($by) . '&dir=' . urlencode($dir) . '&page=%PAGE%'),
 			'pages' => $pages->selectAll('*', $where, $orderby, NULL, $ipp, $from, GDO::ARRAY_O),
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=PageBuilder&me=Admin&mode='.$mode.'&by=%BY%&dir=%DIR%',
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=PageBuilder&me=Admin&mode=' . $mode . '&by=%BY%&dir=%DIR%',
 			'href_add' => $this->module->getMethodURL('Add'),
-			'href_published' => $href_base.self::SHOW_PUBLISHED,
-			'href_revisions' => $href_base.self::SHOW_REVS,
-			'href_disableds' => $href_base.self::SHOW_DISABLED,
-			'href_locked' => $href_base.self::SHOW_LOCKED,
+			'href_published' => $href_base . self::SHOW_PUBLISHED,
+			'href_revisions' => $href_base . self::SHOW_REVS,
+			'href_disableds' => $href_base . self::SHOW_DISABLED,
+			'href_locked' => $href_base . self::SHOW_LOCKED,
 		);
 
 		return $this->module->template('admin.tpl', $tVars);
@@ -73,11 +73,11 @@ final class PageBuilder_Admin extends GWF_Method
 		switch ($mode)
 		{
 			case self::SHOW_PUBLISHED:
-				return 'page_options&'.(GWF_Page::ENABLED|GWF_Page::LOCKED).'='.GWF_Page::ENABLED;
+				return 'page_options&' . (GWF_Page::ENABLED|GWF_Page::LOCKED) . '=' . GWF_Page::ENABLED;
 			case self::SHOW_DISABLED:
-				return 'page_options&'.(GWF_Page::ENABLED|GWF_Page::LOCKED).'=0';
+				return 'page_options&' . (GWF_Page::ENABLED|GWF_Page::LOCKED) . '=0';
 			case self::SHOW_LOCKED:
-				return 'page_options&'.(GWF_Page::LOCKED);
+				return 'page_options&' . (GWF_Page::LOCKED);
 			case self::SHOW_REVS:
 				return '';
 		}

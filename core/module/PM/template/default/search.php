@@ -27,16 +27,16 @@ foreach ($tVars['pms'] as $pm)
 {
 	$pm instanceof GWF_PM;
 	echo GWF_Table::rowStart();
-	echo sprintf('<td><span class="%s" /></td>', $pm->getHTMLClass()).PHP_EOL;
-	echo sprintf('<td>%s</td>', GWF_Time::displayDate($pm->getVar('pm_date'))).PHP_EOL;
-	echo sprintf('<td>%s</td>', $pm->getSender()->display('user_name')).PHP_EOL;
-	echo sprintf('<td>%s</td>', $pm->getReceiver()->display('user_name')).PHP_EOL;
-	echo sprintf('<td>%s</td>', GWF_HTML::anchor($pm->getDisplayHREF($tVars['term']), $pm->getVar('pm_title'))).PHP_EOL;
-	echo sprintf('<td><input type="checkbox" name="pm[%s]" /></td>', $pm->getID()).PHP_EOL;
+	echo sprintf('<td><span class="%s" /></td>', $pm->getHTMLClass()) . PHP_EOL;
+	echo sprintf('<td>%s</td>', GWF_Time::displayDate($pm->getVar('pm_date'))) . PHP_EOL;
+	echo sprintf('<td>%s</td>', $pm->getSender()->display('user_name')) . PHP_EOL;
+	echo sprintf('<td>%s</td>', $pm->getReceiver()->display('user_name')) . PHP_EOL;
+	echo sprintf('<td>%s</td>', GWF_HTML::anchor($pm->getDisplayHREF($tVars['term']), $pm->getVar('pm_title'))) . PHP_EOL;
+	echo sprintf('<td><input type="checkbox" name="pm[%s]" /></td>', $pm->getID()) . PHP_EOL;
 	echo GWF_Table::rowEnd();
 }
 echo GWF_Table::end();
-echo '</form>'.PHP_EOL;
+echo '</form>' . PHP_EOL;
 
 echo $tVars['pagemenu'];
 }

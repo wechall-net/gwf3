@@ -2,7 +2,7 @@
 final class SR_ClanRequests extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_clan_requests'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_clan_requests'; }
 	public function getColumnDefines()
 	{
 		return array(

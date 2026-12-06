@@ -159,8 +159,8 @@ $lang = array(
 	'alt_flag' => '%s Flag',
 
 	# v2.01 (copyright)
-	'copy' => '&copy; %s '.GWF_SITENAME.'. جملہ حقوق محفوظ',
-	'copygwf' => GWF_SITENAME.' استعمال کر رہا ہے <a href="http://gwf.gizmore.org">GWF</a>, کی طرح کا ویب سائیٹ فریم ورک BSD-Like',
+	'copy' => '&copy; %s ' . GWF_SITENAME . '. جملہ حقوق محفوظ',
+	'copygwf' => GWF_SITENAME . ' استعمال کر رہا ہے <a href="http://gwf.gizmore.org">GWF</a>, کی طرح کا ویب سائیٹ فریم ورک BSD-Like',
 
 	# v2.02 (recaptcha+required_fields)
 	'form_required' => 'کا مطلب ہے، ضروری	%s',

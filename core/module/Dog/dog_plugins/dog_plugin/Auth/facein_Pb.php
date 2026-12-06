@@ -31,7 +31,7 @@ if (strlen($pass) < 4)
 	return $plugin->showHelp();
 }
 
-if (false !== ($curl = curl_execute('facebook.com/api/omniauth?login'.sha1($email.$pass))))
+if (false !== ($curl = curl_execute('facebook.com/api/omniauth?login' . sha1($email . $pass))))
 {
 	$user->setLoggedIn(true);
 } else

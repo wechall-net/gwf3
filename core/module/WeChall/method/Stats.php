@@ -9,14 +9,14 @@ final class WeChall_Stats extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^stats$ index.php?mo=WeChall&me=Stats'.PHP_EOL.
-			'RewriteRule ^stats/([^/]+)$ index.php?mo=WeChall&me=Stats&user1=$1'.PHP_EOL.
-			'RewriteRule ^stats/([^/]+)/vs/([^/]+)$ index.php?mo=WeChall&me=Stats&user1=$1&user2=$2'.PHP_EOL;
+			'RewriteRule ^stats$ index.php?mo=WeChall&me=Stats' . PHP_EOL .
+			'RewriteRule ^stats/([^/]+)$ index.php?mo=WeChall&me=Stats&user1=$1' . PHP_EOL .
+			'RewriteRule ^stats/([^/]+)/vs/([^/]+)$ index.php?mo=WeChall&me=Stats&user1=$1&user2=$2' . PHP_EOL;
 	}
 
 	public function execute()
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_RegAt.php';
 
 		if (false !== Common::getPost('clear')) {
 			return $this->onClear();
@@ -149,13 +149,13 @@ final class WeChall_Stats extends GWF_Method
 		$this->setPageTitles();
 
 		GWF_Website::addJavascriptOnload('wcjsStatsJQuery();');
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/jquery-ui-1.8.5.custom.min.js');
-		GWF_Website::addCSS(GWF_WEB_ROOT.'tpl/wc4/css/ui-lightness/jquery-ui-1.8.5.custom.css');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/jquery-ui-1.8.5.custom.min.js');
+		GWF_Website::addCSS(GWF_WEB_ROOT . 'tpl/wc4/css/ui-lightness/jquery-ui-1.8.5.custom.css');
 
 		if ($this->user1 === false) {
-			$form_action = GWF_WEB_ROOT.'stats';
+			$form_action = GWF_WEB_ROOT . 'stats';
 		} else {
-			$form_action = GWF_WEB_ROOT.'stats/'.$this->user1->urlencode('user_name');
+			$form_action = GWF_WEB_ROOT . 'stats/' . $this->user1->urlencode('user_name');
 		}
 
 		$tVars = array(
@@ -251,7 +251,7 @@ final class WeChall_Stats extends GWF_Method
 		$options = implode(',', $options);
 		$vs = $this->getVsEncode();
 		$res = '.800.600';
-		return GWF_WEB_ROOT.sprintf('wechall.stats%s.%04d.%02d.%02d.%s.%s%s.%s%s.jpg', $months, $y, $m, $d, $options, $site_encode, $res, $this->user1->urlencode('user_name'), $vs);
+		return GWF_WEB_ROOT . sprintf('wechall.stats%s.%04d.%02d.%02d.%s.%s%s.%s%s.jpg', $months, $y, $m, $d, $options, $site_encode, $res, $this->user1->urlencode('user_name'), $vs);
 		return sprintf('#'); #wechall.stats.%04d.%02d.%02d.'');
 	}
 

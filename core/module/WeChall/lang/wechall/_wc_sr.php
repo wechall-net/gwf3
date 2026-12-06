@@ -36,8 +36,8 @@ $lang = array(
 	# Cat Ranking
 	'pi_tagrank' => 'Најбољи играчи у категорији %s.<br/>Note that here all sites sum up that have some %s challenges, so it is not very representative.',
 	'pt_tagrank' => '%s ранг',
-	'mt_tagrank' => GWF_SITENAME.', %s, Ранг, %s Ранг',
-	'md_tagrank' => '%s рангирање на '.GWF_SITENAME.'. Страна %s од %s.',
+	'mt_tagrank' => GWF_SITENAME . ', %s, Ранг, %s Ранг',
+	'md_tagrank' => '%s рангирање на ' . GWF_SITENAME . '. Страна %s од %s.',
 
 	# Lang Ranking
 	'logo2_hover' => '%s решио/решила %s%% на %s',
@@ -45,8 +45,8 @@ $lang = array(
 	'pit_langrank' => '%s ранг',
 	'pi_langrank' => 'Најбољи играчи на %s сајтовима.',
 	'pt_rankingc' => 'Државно рангирање',
-	'mt_ranking_lang' => GWF_SITENAME.', Ranking, %s, Challenge, Sites, List, Cross, Challenge, Site, Sites',
-	'md_ranking_lang' => 'Најбољи хакери на %s сајтовима, регистровани на '.GWF_SITENAME.'. Страна %s од %s.',
+	'mt_ranking_lang' => GWF_SITENAME . ', Ranking, %s, Challenge, Sites, List, Cross, Challenge, Site, Sites',
+	'md_ranking_lang' => 'Најбољи хакери на %s сајтовима, регистровани на ' . GWF_SITENAME . '. Страна %s од %s.',
 
 	# User Graphs
 	'alt_challvotes' => 'Challenge Votes',
@@ -62,17 +62,17 @@ $lang = array(
 
 	# Sitemaster News
 	'mnews_title' => 'Sitemaster News',
-	'mnews_body' => 'Неки играчи су постигли 100%% на challenge сајту. Одлично урађено :)'.PHP_EOL.'Овде[url=%s] можете видети све сајт Експерте [/url].',
+	'mnews_body' => 'Неки играчи су постигли 100%% на challenge сајту. Одлично урађено :)' . PHP_EOL . 'Овде[url=%s] можете видети све сајт Експерте [/url].',
 	'mnews_item' => '[url=/profile/%s]%s[/url] је достигао 100%% на [url=%s]%s[/url] за време %s од повезивања,почевши од %s.',
 
 	# Challenge News
 	'cnews_title' => 'There are new Challenges',
-	'cnews_body' => 'There are new challenges available on some of your linked sites:'.PHP_EOL.'[url=%s]Click here to mark these read[/url]'.PHP_EOL.PHP_EOL,
+	'cnews_body' => 'There are new challenges available on some of your linked sites:' . PHP_EOL . '[url=%s]Click here to mark these read[/url]' . PHP_EOL . PHP_EOL,
 	'cnews_item' => 'There are %s new challs on %s (%s total now)',
 
 	# Birthday News!
 	'bdnews_title' => 'Срећан Рођендан!',
-	'bdnews_body_init' => 'Следећи корисници имају рођендан ове недеље:'.PHP_EOL.'[url=%s]Кликните овде да означите као прочитано[/url]'.PHP_EOL.PHP_EOL,
+	'bdnews_body_init' => 'Следећи корисници имају рођендан ове недеље:' . PHP_EOL . '[url=%s]Кликните овде да означите као прочитано[/url]' . PHP_EOL . PHP_EOL,
 	'Yesterday' => 'Јуче',
 	'Today' => 'Данас',
 	'Tomorrow' => 'Tomorrow',
@@ -201,7 +201,7 @@ $lang = array(
 	'lp_language' => 'Језик',
 
 	# Footer
-	'footer_1' => '©2008-%s by wechall.net; <a href="%s">All code</a> runs under the terms of the <a href="'.GWF_WEB_ROOT.'wechall_license">WeChall Public License</a>; You can <a href="'.GWF_WEB_ROOT.'contact">contact us here</a>.',
+	'footer_1' => '©2008-%s by wechall.net; <a href="%s">All code</a> runs under the terms of the <a href="' . GWF_WEB_ROOT . 'wechall_license">WeChall Public License</a>; You can <a href="' . GWF_WEB_ROOT . 'contact">contact us here</a>.',
 	'footer_2' => '%s корисника је било на вези %s - %s страница је посећено до сада',
 
 	# Register
@@ -427,18 +427,18 @@ $lang = array(
 	'chall_solution_desc' => 'Решење за %s Изазов',
 
 	# EMail on Link Site
-	'mail_link_subj' => GWF_SITENAME.': Повежи Налог са %s',
+	'mail_link_subj' => GWF_SITENAME . ': Повежи Налог са %s',
 	'mail_link_body' =>
-		'Поздрав %s'.PHP_EOL.
-		PHP_EOL.
-		'Хоћете да повежете ваш %s налог са '.GWF_SITENAME.'.'.PHP_EOL.
-		'Да потврдите да сте власник налога, посетите линк испод.'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Ако нисте затражили да повежете налоге, можете нас обавестити преко мејла '.GWF_ADMIN_EMAIL.', или једноставно игнорисати.'.PHP_EOL.
-		PHP_EOL.
-		'Поштовање'.PHP_EOL.
+		'Поздрав %s' . PHP_EOL .
+		PHP_EOL .
+		'Хоћете да повежете ваш %s налог са ' . GWF_SITENAME . '.' . PHP_EOL .
+		'Да потврдите да сте власник налога, посетите линк испод.' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Ако нисте затражили да повежете налоге, можете нас обавестити преко мејла ' . GWF_ADMIN_EMAIL . ', или једноставно игнорисати.' . PHP_EOL .
+		PHP_EOL .
+		'Поштовање' . PHP_EOL .
 		'The WeChall Script',
 
 	# Admin config
@@ -477,8 +477,8 @@ $lang = array(
 	# Join Box
 	'sites_join_t' => 'Како додати друге сајтове на WeChall',
 	'sites_join_b' =>
-		'Ако сте администратор неког challenge сајта, молимо вас да прочитате <a href="%s">join.php</a>.<br/>'.
-		'Ако желите да ваш омиљени сајт буде додат, можете покушати контактирати његовог администратора.<br/>'.
+		'Ако сте администратор неког challenge сајта, молимо вас да прочитате <a href="%s">join.php</a>.<br/>' .
+		'Ако желите да ваш омиљени сајт буде додат, можете покушати контактирати његовог администратора.<br/>' .
 		'Молимо вас да не остављате поруке о WeChall-у на јавним форумима, уместо тога им пишите на мејл или пошаљите приватну поруку(pm).',
 
 	# V4.01 (more stuff)
@@ -503,11 +503,11 @@ $lang = array(
 	'msg_linkmail_sent' => 'Мејл је послат на вашу адресу са сајта. Молимо вас да пратите инструкције како би сте повезали ваш налог.',
 
 	'pt_stats' => 'Статистика за %s',
-	'md_stats' => GWF_SITENAME.' statistics for %s.',
-	'mt_stats' => GWF_SITENAME.', Stats, Statistics, %s, Graphs',
+	'md_stats' => GWF_SITENAME . ' statistics for %s.',
+	'mt_stats' => GWF_SITENAME . ', Stats, Statistics, %s, Graphs',
 	'pt_stats2' => 'Stats for %s vs %s',
-	'md_stats2' => GWF_SITENAME.' статистика за %s против %s.',
-	'mt_stats2' => GWF_SITENAME.', Stats, Statistics, %s, versus, %s, Graphs',
+	'md_stats2' => GWF_SITENAME . ' статистика за %s против %s.',
+	'mt_stats2' => GWF_SITENAME . ', Stats, Statistics, %s, versus, %s, Graphs',
 
 	'stat_high' => 'Високо Рангиран',
 	'stat_med' => 'Средње Рангиран',
@@ -520,10 +520,10 @@ $lang = array(
 
 	# v4.02
 	'btn_all_sites' => 'Сви Сајтови',
-	'pt_sites_5' => 'All sites listed on '.GWF_SITENAME,
-	'pt_sites_5_tagged' => 'Sites with %s challenges on '.GWF_SITENAME,
+	'pt_sites_5' => 'All sites listed on ' . GWF_SITENAME,
+	'pt_sites_5_tagged' => 'Sites with %s challenges on ' . GWF_SITENAME,
 	'th_site_country_detail' => 'Држава из које сајт потиче',
-	'site_detail_uinfo' => '%s has a score of %s/%s on %s (%s%%). Rank %s within '.GWF_SITENAME.', scoring %s points.',
+	'site_detail_uinfo' => '%s has a score of %s/%s on %s (%s%%). Rank %s within ' . GWF_SITENAME . ', scoring %s points.',
 
 	# v4.03
 	'ft_signup' => 'Креирај Налог',
@@ -541,9 +541,9 @@ $lang = array(
 	'err_site_down' => '%s тренутно не ради.',
 
 	# v4.05 (Private History)
-	'ft_settings' => GWF_SITENAME.' Подешавања',
+	'ft_settings' => GWF_SITENAME . ' Подешавања',
 	'btn_set_settings' => 'Ѕапамти Подешавања',
-	'btn_wc_settings' => GWF_SITENAME.' Подешавања',
+	'btn_wc_settings' => GWF_SITENAME . ' Подешавања',
 	'th_priv_history' => 'Лична Историја',
 	'tt_priv_history' => 'Можете подесити ваш профил приватнијим, тако да не покаѕује датум последње активности.',
 	'msg_priv_hist_0' => 'Ваша историја сада показује датум последње активности.',

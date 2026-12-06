@@ -73,7 +73,7 @@ final class Forum_Search extends GWF_Method
 		}
 
 		$permQuery = GWF_ForumPost::getPermQuery();
-		$conditions .= ' AND ('.$permQuery.')';
+		$conditions .= ' AND (' . $permQuery . ')';
 		$by = Common::getGet('by', 'post_date');
 		$dir = Common::getGet('dir', 'DESC');
 		$orderby = $posts->getMultiOrderby($by, $dir);

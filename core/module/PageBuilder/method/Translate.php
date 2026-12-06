@@ -47,11 +47,11 @@ final class PageBuilder_Translate extends GWF_Method
 			$back .= $this->onTranslate($this->page);
 		} elseif (isset($_POST['upload']))
 		{
-			require_once GWF_CORE_PATH.'module/PageBuilder/PB_Uploader.php';
+			require_once GWF_CORE_PATH . 'module/PageBuilder/PB_Uploader.php';
 			$back .= PB_Uploader::onUpload($this->module);
 		}
 
-		return $back.$this->templateTranslate($this->page);
+		return $back . $this->templateTranslate($this->page);
 	}
 
 	private function templateTranslate(GWF_Page $page)
@@ -134,7 +134,7 @@ final class PageBuilder_Translate extends GWF_Method
 		$options |= $page->getShowFlags();
 
 		$gstring = $page->getVar('page_groups');
-		$tags = ','.trim(trim($form->getVar('tags')), ',').',';
+		$tags = ',' . trim(trim($form->getVar('tags')), ',') . ',';
 
 		$author = GWF_User::getStaticOrGuest();
 		$time = time();

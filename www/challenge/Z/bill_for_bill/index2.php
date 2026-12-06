@@ -7,7 +7,7 @@ if (false === ($mod_wc = GWF_Module::loadModuleDB('WeChall', true, true)))
 	die('OOOPS0815!');
 }
 if (false === ($chall = WC_Challenge::getByTitle("bill for Bill"))) {
-	$chall = WC_Challenge::dummyChallenge('bill for Bill', 4, 'challenge/bill_for_bill/index.php', require_once __DIR__.'/solution.php');
+	$chall = WC_Challenge::dummyChallenge('bill for Bill', 4, 'challenge/bill_for_bill/index.php', require_once __DIR__ . '/solution.php');
 }
 ?>
 <html>
@@ -16,9 +16,9 @@ if (false === ($chall = WC_Challenge::getByTitle("bill for Bill"))) {
 </head>
 <body style="background-color: black; color: #00ff00;">
 <?php
-echo '<div>'.PHP_EOL;
-echo $chall->lang('story_1', array('files.zip')).PHP_EOL;
-echo '</div>'.PHP_EOL;
+echo '<div>' . PHP_EOL;
+echo $chall->lang('story_1', array('files.zip')) . PHP_EOL;
+echo '</div>' . PHP_EOL;
 ?>
 
 <form name="input" action="check_card.php" method="post">

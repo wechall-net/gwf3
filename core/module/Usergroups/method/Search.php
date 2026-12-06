@@ -44,11 +44,11 @@ final class Usergroups_Search extends GWF_Method
 			$users = $usertable->selectObjects('*', $conditions, $orderby, $ipp, $from);
 		}
 
-		$href_pagemenu = GWF_WEB_ROOT.'index.php?mo=Usergroups&me=Search&term='.urlencode($term).'&by='.urlencode($by).'&dir='.urlencode($dir).'&page=%PAGE%';
+		$href_pagemenu = GWF_WEB_ROOT . 'index.php?mo=Usergroups&me=Search&term=' . urlencode($term) . '&by=' . urlencode($by) . '&dir=' . urlencode($dir) . '&page=%PAGE%';
 		$tVars = array(
 			'form' => $form->templateX(false, false),#$this->module->lang('ft_search_quick')),
 			'users' => $users,
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=Usergroups&me=Search&term='.urlencode($term).'&by=%BY%&dir=%DIR%&page=1',
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=Usergroups&me=Search&term=' . urlencode($term) . '&by=%BY%&dir=%DIR%&page=1',
 			'page_menu' => GWF_PageMenu::display($page, $nPages, $href_pagemenu),
 			'href_adv' => $this->module->getMethodURL('SearchAdv'),
 		);

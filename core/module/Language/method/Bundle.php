@@ -12,9 +12,9 @@ final class Language_Bundle extends GWF_Method
 	{
 		error_reporting(0);
 		if (false !== Common::getPost('bundle')) {
-			return $this->onBundle().$this->templateBundle();
+			return $this->onBundle() . $this->templateBundle();
 		} elseif (false !== Common::getPost('missing')) {
-			return $this->onCreateMissing().$this->templateBundle();
+			return $this->onCreateMissing() . $this->templateBundle();
 		}
 
 		return $this->templateBundle();
@@ -57,7 +57,7 @@ final class Language_Bundle extends GWF_Method
 
 		while (false !== ($entry = $dir->read()))
 		{
-			$fullpath = $path.'/'.$entry;
+			$fullpath = $path . '/' . $entry;
 			if (Common::startsWith($entry, '.')) {
 			} elseif (is_dir($fullpath)) {
 				$this->getLanguageFilesR($iso, $fullpath, $files);
@@ -166,7 +166,7 @@ final class Language_Bundle extends GWF_Method
 
 	private function getLangFilename($filename, $iso)
 	{
-		return preg_replace('/^(.*_)([a-z]{2})\.php$/', '$1'.$iso.'.php', $filename);
+		return preg_replace('/^(.*_)([a-z]{2})\.php$/', '$1' . $iso . '.php', $filename);
 	}
 
 	####################
@@ -214,7 +214,7 @@ final class Language_Bundle extends GWF_Method
 	private function exportMissingBits(GWF_ZipArchive $archive, $target)
 	{
 		$contents = '';
-		$filename = 'missing_bits_'.$target.'.php';
+		$filename = 'missing_bits_' . $target . '.php';
 
 		foreach ($this->missing_bits as $filename2 => $data)
 		{
@@ -231,25 +231,25 @@ final class Language_Bundle extends GWF_Method
 	private function exportMissingBitsB($filename, array $data)
 	{
 		$t = "\t";
-		$back = '########'.PHP_EOL;
-		$back .= '### '.$filename.PHP_EOL;
-		$back .= '########'.PHP_EOL.PHP_EOL;
+		$back = '########' . PHP_EOL;
+		$back .= '### ' . $filename . PHP_EOL;
+		$back .= '########' . PHP_EOL . PHP_EOL;
 
 		foreach ($data as $key => $value)
 		{
 			if (is_array($value))
 			{
-				$back .= $t."'$key' => array( ".PHP_EOL;
+				$back .= $t . "'$key' => array( " . PHP_EOL;
 				foreach ($value as $k => $v)
 				{
 					$v = addcslashes($v, "'");
-					$back .= $t.$t."'$k' => '$v'".PHP_EOL;
+					$back .= $t . $t . "'$k' => '$v'" . PHP_EOL;
 				}
-				$back .= $t.'),'.PHP_EOL;
+				$back .= $t . '),' . PHP_EOL;
 			} else
 			{
 				$value = addcslashes($value, "'");
-				$back .= $t.sprintf('\'%s\' => \'%s\',', $key, $value).PHP_EOL;
+				$back .= $t . sprintf('\'%s\' => \'%s\',', $key, $value) . PHP_EOL;
 			}
 		}
 

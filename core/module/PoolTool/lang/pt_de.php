@@ -25,12 +25,12 @@ $lang = array(
 	'md_about' => 'PoolTool ist ein Billard Stoss Berechnungs Werkzeug, für Playray; Open-Source und in java ist es ein vertrauenswürdiges Programm für den neugierigen Anwender.',
 
 	'about' =>
-		'PoolTool ist ein Billiard Hilfe,- Schummelprogramm, programmiert von <em>theAnswer</em> und <em>Gizmore</em>, um euch beim <a href="http://www.playray.de">PlayRay</a> Billard zur Seite zu stehen. Es benutzt reines <a href="http://www.java.com/de/download/manual.jsp">Java</a> und sollte ab der Version 5 laufen. Wir haben dieses Programm ausschliesslich zu Lernzwecken geschrieben und <b>wir spielen damit nicht gegen andere Menschen</b>.<br/>'.
-		'<br/>'.
-		'Schummeln, oder <a href="http://de.wikipedia.org/wiki/Cheat">cheaten</a>, verdirbt den Spaß am Spiel, und das auf lange Sicht für <b>beide</b> Spieler. Nutze es also nur zu Demonstrations und Lernzwecken.<br/>'.
-		'<br/>'.
-		'Anbei bemerkt: <b>PoolTool ist für den geübten Spieler keine Hilfe</b>.<br/>'.
-		'PoolTool funktioniert zur zeit nur mit <a href="http://www.playray.de">PlayRay</a> Billard.<br/>'.
+		'PoolTool ist ein Billiard Hilfe,- Schummelprogramm, programmiert von <em>theAnswer</em> und <em>Gizmore</em>, um euch beim <a href="http://www.playray.de">PlayRay</a> Billard zur Seite zu stehen. Es benutzt reines <a href="http://www.java.com/de/download/manual.jsp">Java</a> und sollte ab der Version 5 laufen. Wir haben dieses Programm ausschliesslich zu Lernzwecken geschrieben und <b>wir spielen damit nicht gegen andere Menschen</b>.<br/>' .
+		'<br/>' .
+		'Schummeln, oder <a href="http://de.wikipedia.org/wiki/Cheat">cheaten</a>, verdirbt den Spaß am Spiel, und das auf lange Sicht für <b>beide</b> Spieler. Nutze es also nur zu Demonstrations und Lernzwecken.<br/>' .
+		'<br/>' .
+		'Anbei bemerkt: <b>PoolTool ist für den geübten Spieler keine Hilfe</b>.<br/>' .
+		'PoolTool funktioniert zur zeit nur mit <a href="http://www.playray.de">PlayRay</a> Billard.<br/>' .
 		'Wenn du PoolTool ausprobieren möchtest, schau dir am besten die <a href="pooltool_tutorial">Anleitung</a> an.<br/>',
 
 	'faq_info' => 'Hier finden sich Antworten zu häufiger gestellten Fragen:',
@@ -64,22 +64,22 @@ $lang = array(
 	'tut_1' => 'Du musst einige Sachen einstellen, damit PoolTool richtig arbeiten kann:<br/><b>Deaktiviere die Schatten auf Playray.</b><br/>',
 	'tut_2' => 'Als erstes musst du eine Partie Billard auf <a href="http://playray.de">PlayRay</a> starten.',
 	'tut_3' =>
-		'Natürlich musst du auch PoolTool starten :)<br/>Dafür gibt es mehrere Möglichkeiten:<br/><br/>'.
-		'1. Probiere PoolTool durch einen Doppelklick zu starten. <b>oder</b><br/>'.
-		'2. Rechtsklicke PoolTool und öffne es mit Java. <b>oder</b><br/>'.
-		'3. Öffne eine Kommandoeingabe/cmd/shell (mittels Ausführen->"cmd").<br/>'.
-		'&nbsp;&nbsp;&nbsp;Wechsel in das Verzeichnis wo sich PoolTool*.jar befindet.<br/>'.
+		'Natürlich musst du auch PoolTool starten :)<br/>Dafür gibt es mehrere Möglichkeiten:<br/><br/>' .
+		'1. Probiere PoolTool durch einen Doppelklick zu starten. <b>oder</b><br/>' .
+		'2. Rechtsklicke PoolTool und öffne es mit Java. <b>oder</b><br/>' .
+		'3. Öffne eine Kommandoeingabe/cmd/shell (mittels Ausführen->"cmd").<br/>' .
+		'&nbsp;&nbsp;&nbsp;Wechsel in das Verzeichnis wo sich PoolTool*.jar befindet.<br/>' .
 		'&nbsp;&nbsp;&nbsp;führe folgenden Java-Befehl aus: <b>java -jar PoolTool*</b><br/>',
 	'tut_4' =>
-		'Und nun zur Bedienung:<br/><br/>'.
+		'Und nun zur Bedienung:<br/><br/>' .
 		'PoolTool arbeitet durch das erstellen von <b>screenshots</b>. Es liest die Position der Bälle ein, und kann dadurch Stösse berechnen. Um einen Screenshot zu machen musst du auf <b>Load Table</b> clicken. Einige Dinge müssen auf deinem Bildschirm sichtbar sein, damit PoolTool das Spielfeld und die Kugeln erkennt; <b>Die obere linke des Applets muss sichtbar sein, und die Kugeln die es erfassen soll.</b>',
 	'tut_5' =>
-		'Nachdem die Kugeln eingescannt wurden, kannst du einen <b>Ball</b> und die <b>Tasche</b> auswählen, wo der Ball reingestossen werden soll. Es spielt keine Rolle, was du zuerst auswählst. Das Programm ist intuitiv, und spielt über Bande oder N Kugeln, um den Zielball in die Tasche zu stossen. Der Algorithmus ist jedoch verbesserungsbedürftig.<br/><br/>'.
-		'<b>Um Tasche und Ziel-Ball auszuwählen klicke sie in PoolTool an.</b><br/>'.
+		'Nachdem die Kugeln eingescannt wurden, kannst du einen <b>Ball</b> und die <b>Tasche</b> auswählen, wo der Ball reingestossen werden soll. Es spielt keine Rolle, was du zuerst auswählst. Das Programm ist intuitiv, und spielt über Bande oder N Kugeln, um den Zielball in die Tasche zu stossen. Der Algorithmus ist jedoch verbesserungsbedürftig.<br/><br/>' .
+		'<b>Um Tasche und Ziel-Ball auszuwählen klicke sie in PoolTool an.</b><br/>' .
 		'Ich klicke nun auf die grüne, volle Kugel in PoolTool, sie verfärbt sich dadurch Türkis.<br/>',
 	'tut_6' => 'Nun wähle ich die Ziel-Tasche aus. Klicke einfach auf die Tasche in PoolTool. Auch die Tasche verfärbt sich Türkis, wenn sie gewählt ist.',
 	'tut_7' =>
-		'Wie du vielleicht bemerkt hast, berechnet PoolTool sofort einen möglichen Stoss, und zeigt diesen grafisch an. Wenn sich eine Kugel rot verfärbt liegt sie zwischen Tasche und Zielkugel und versperrt den weg. Unmögliche Stösse werden in der Regel als Impossible angezeigt. Die weissen Linien geben die richtung nach einer Kollision an (dies wird zur Zeit aber völlig falsch berechnet).<br/><br/>'.
+		'Wie du vielleicht bemerkt hast, berechnet PoolTool sofort einen möglichen Stoss, und zeigt diesen grafisch an. Wenn sich eine Kugel rot verfärbt liegt sie zwischen Tasche und Zielkugel und versperrt den weg. Unmögliche Stösse werden in der Regel als Impossible angezeigt. Die weissen Linien geben die richtung nach einer Kollision an (dies wird zur Zeit aber völlig falsch berechnet).<br/><br/>' .
 		'Nun kannst du <b>Aim(Zielen)</b> oder <b>Shoot(Stossen)</b> anklicken. <b>Aim</b> setzt deinen Mauszeiger auf den bestmöglichen Punkt um den berechneten stoss auszuführen, so dass du selbst klicken, und dadurch die Stoss-Stärke selber angeben kannst. <b>Shoot</b> führt einen Rechtsklick auf den berechneten Punkt aus, einen Stoss mit voller Stärke.',
 
 	# Matcher

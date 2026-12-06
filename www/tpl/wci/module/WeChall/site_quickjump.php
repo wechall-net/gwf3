@@ -53,7 +53,7 @@ ksort($cats);
 
 ### Now output all the selects in one single form
 ###
-echo '<div id="wc_site_qj" class="gwf_buttons_outer">'.PHP_EOL;
+echo '<div id="wc_site_qj" class="gwf_buttons_outer">' . PHP_EOL;
 
 $nqj=1;
 
@@ -97,17 +97,17 @@ if (count($boxes) > 0)
 }
 
 # - Button
-echo '<noscript><div class="i"><input type="submit" name="quickjump" value="'.$tLang->lang('btn_quickjump').'" /></div></noscript>';
+echo '<noscript><div class="i"><input type="submit" name="quickjump" value="' . $tLang->lang('btn_quickjump') . '" /></div></noscript>';
 echo '</div>';
 
 echo '</form>';
-echo '</div>'.PHP_EOL;
+echo '</div>' . PHP_EOL;
 
 return;
 
 # - Tabs
 $which = Common::getGet('which', '0');
-echo '<div class="gwf_buttons_outer gwf_buttons">'.PHP_EOL;
+echo '<div class="gwf_buttons_outer gwf_buttons">' . PHP_EOL;
 
 $btn_boxes = count($boxes) === 0 ? '' : WC_HTML::button('btn_warboxes', $SITE->hrefWarboxes());
 
@@ -150,14 +150,14 @@ switch(Common::getGetString('me'))
 #echo WC_HTML::button('btn_graveyard', GWF_WEB_ROOT.'graveyard', $which==='2');
 #echo WC_HTML::button('btn_not_ranked', GWF_WEB_ROOT.'not_ranked', $which==='4');
 #echo WC_HTML::button('btn_coming_soon', GWF_WEB_ROOT.'coming_soon', $which==='3');
-echo '</div>'.PHP_EOL;
+echo '</div>' . PHP_EOL;
 
 ### Helper
 # Output 1 select
 function wcSiteQJSel($text, $sites, $mode, $nqj)
 {
-	echo '<select name="quickjumps['.$nqj.']" onchange="wcSiteQuickqump(this, \''.$mode.'\', 1);">'.PHP_EOL;
-	echo '<option value="0">'.$text.'</option>';
+	echo '<select name="quickjumps[' . $nqj . ']" onchange="wcSiteQuickqump(this, \'' . $mode . '\', 1);">' . PHP_EOL;
+	echo '<option value="0">' . $text . '</option>';
 
 	foreach ($sites as $site)
 	{
@@ -176,9 +176,9 @@ function wcSiteQJSel($text, $sites, $mode, $nqj)
 // 				break;
 // 		}
 
-		echo sprintf('<option value="%s">%s</option>', $site->getVar('site_id'), $site->displayName()).PHP_EOL;
+		echo sprintf('<option value="%s">%s</option>', $site->getVar('site_id'), $site->displayName()) . PHP_EOL;
 	}
-	echo '</select>'.PHP_EOL;
+	echo '</select>' . PHP_EOL;
 }
 
 ?>

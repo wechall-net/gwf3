@@ -291,20 +291,20 @@ abstract class SR_Location
 		# Single
 		if (count($npcs) === 1)
 		{
-			$cmd = '#'.key($npcs);
+			$cmd = '#' . key($npcs);
 			$classname = array_pop($npcs);
 			$npc = Shadowrun4::getNPC($classname);
 			$npc->setChatPartner($player);
-			return ' '.$player->lang('hlp_talking1', array($cmd, $npc->getName()));
+			return ' ' . $player->lang('hlp_talking1', array($cmd, $npc->getName()));
 		}
 
 		# Multiple
 		$cmds = array();
 		foreach ($npcs as $cmd => $classname)
 		{
-			$cmds[] = '#'.$cmd;
+			$cmds[] = '#' . $cmd;
 		}
-		return ' '.$player->lang('hlp_talking2', array(GWF_Array::implodeHuman($cmds)));
+		return ' ' . $player->lang('hlp_talking2', array(GWF_Array::implodeHuman($cmds)));
 	}
 }
 ?>

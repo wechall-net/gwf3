@@ -58,25 +58,25 @@ final class Language_Checker extends GWF_Method
 		$form = $this->getForm();
 		if (false !== ($errors = $form->validate($this->module)))
 		{
-			return $errors.$this->templateChecker();
+			return $errors . $this->templateChecker();
 		}
 
 		if (false === ($this->lang = GWF_Language::getByID(Common::getPost('langs'))))
 		{
-			return GWF_HTML::err('ERR_UNKNOWN_LANGUAGE').$this->templateChecker();
+			return GWF_HTML::err('ERR_UNKNOWN_LANGUAGE') . $this->templateChecker();
 		}
 
 		$this->show_warns = isset($_POST['warns']);
 
-		return $this->templateChecker().$this->onCheckB();
+		return $this->templateChecker() . $this->onCheckB();
 	}
 
 	private function onCheckB()
 	{
 		# check language files, also challenges' ones
-		$this->onCheckRecursive(GWF_CORE_PATH.'lang');
-		$this->onCheckRecursive(GWF_CORE_PATH.'module');
-		$this->onCheckRecursive(GWF_WWW_PATH.'challenge');
+		$this->onCheckRecursive(GWF_CORE_PATH . 'lang');
+		$this->onCheckRecursive(GWF_CORE_PATH . 'module');
+		$this->onCheckRecursive(GWF_WWW_PATH . 'challenge');
 		# TODO: Add an option to hide english errors and show only errors in the translation files?
 		$message = '';
 		# statistics for english files
@@ -98,32 +98,32 @@ final class Language_Checker extends GWF_Method
 		# missing english files
 		if (count($this->MissingFile['en']) > 0)
 		{
-			$message .= $this->error('err_missing_en_files', array(count($this->MissingFile['en'])), "err_body", array(implode('<br>'.PHP_EOL, $this->MissingFile['en'])), false);
+			$message .= $this->error('err_missing_en_files', array(count($this->MissingFile['en'])), "err_body", array(implode('<br>' . PHP_EOL, $this->MissingFile['en'])), false);
 		}
 		# missing translation files
 		if (count($this->MissingFile['tr']) > 0)
 		{
-			$message .= $this->error('err_missing_files', array(count($this->MissingFile['tr'])), "err_body", array(implode('<br>'.PHP_EOL, $this->MissingFile['tr'])), false);
+			$message .= $this->error('err_missing_files', array(count($this->MissingFile['tr'])), "err_body", array(implode('<br>' . PHP_EOL, $this->MissingFile['tr'])), false);
 		}
 		# empty and uncorrect english files
 		if (count($this->EmptyFile['en']) > 0)
 		{
-			$message .= $this->error('err_empty_files', array(count($this->EmptyFile['en'])), "err_body", array(implode('<br>'.PHP_EOL, $this->EmptyFile['en'])), false);
+			$message .= $this->error('err_empty_files', array(count($this->EmptyFile['en'])), "err_body", array(implode('<br>' . PHP_EOL, $this->EmptyFile['en'])), false);
 		}
 		# empty and uncorrect translation files
 		if (count($this->EmptyFile['tr']) > 0)
 		{
-			$message .= $this->error('err_empty_files', array(count($this->EmptyFile['tr'])), "err_body", array(implode('<br>'.PHP_EOL, $this->EmptyFile['tr'])), false);
+			$message .= $this->error('err_empty_files', array(count($this->EmptyFile['tr'])), "err_body", array(implode('<br>' . PHP_EOL, $this->EmptyFile['tr'])), false);
 		}
 		foreach($this->errErrorMessages as $path => $err)
 		{
-			$message .= $this->error('err_file_errors', array($path), "err_body", array(implode('<br>'.PHP_EOL, $err)), false);
+			$message .= $this->error('err_file_errors', array($path), "err_body", array(implode('<br>' . PHP_EOL, $err)), false);
 		}
 		if (true === $this->show_warns)
 		{
 			foreach($this->errWarnMessages as $path => $warn)
 			{
-				$message .= $this->error('err_file_warnings', array($path), "err_body", array(implode('<br>'.PHP_EOL, $warn)), false);
+				$message .= $this->error('err_file_warnings', array($path), "err_body", array(implode('<br>' . PHP_EOL, $warn)), false);
 			}
 		}
 
@@ -144,8 +144,8 @@ final class Language_Checker extends GWF_Method
 				continue;
 			}
 
-			$fullpath = $path.'/'.$entry;
-			$fullisopath = $path.'/'.substr($entry, 0, -7).sprintf('_%s.php', $this->lang->getISO());
+			$fullpath = $path . '/' . $entry;
+			$fullisopath = $path . '/' . substr($entry, 0, -7) . sprintf('_%s.php', $this->lang->getISO());
 
 			if (is_dir($fullpath))
 			{
@@ -184,7 +184,7 @@ final class Language_Checker extends GWF_Method
 
 	private function getOtherPath($path)
 	{
-		return substr($path, 0, -7).'_en.php';
+		return substr($path, 0, -7) . '_en.php';
 	}
 
 	/**
@@ -279,7 +279,7 @@ final class Language_Checker extends GWF_Method
 				# Key is translated?
 				elseif ($lang2[$key] === $lang1[$key])
 				{
-					$out = is_array($lang2[$key]) ? 'A('.GWF_Array::implodeHuman($lang2[$key]).')' : $lang2[$key];
+					$out = is_array($lang2[$key]) ? 'A(' . GWF_Array::implodeHuman($lang2[$key]) . ')' : $lang2[$key];
 					$warn['tr'][] = $this->module->lang('err_key_not_translated', array($key, htmlspecialchars($out)));
 				}
 			}

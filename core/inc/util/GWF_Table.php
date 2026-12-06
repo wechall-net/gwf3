@@ -5,8 +5,8 @@
  */
 final class GWF_Table
 {
-	public static function start($class='', $id='') { $cl = $class === '' ? '' : " class=\"$class\""; $id = $id === '' ? '' : " id=\"$id\""; return '<div class="gwf_table"><table'.$cl.$id.'>'.PHP_EOL; }
-	public static function end() { return '</table></div>'.PHP_EOL; }
+	public static function start($class='', $id='') { $cl = $class === '' ? '' : " class=\"$class\""; $id = $id === '' ? '' : " id=\"$id\""; return '<div class="gwf_table"><table' . $cl . $id . '>' . PHP_EOL; }
+	public static function end() { return '</table></div>' . PHP_EOL; }
 
 	public static function rowStart($flip=true, $class='', $id='', $style='')
 	{
@@ -16,17 +16,17 @@ final class GWF_Table
 			$odd = 1 - $odd;
 			$class .= $odd === 0 ? ' gwf_even' : ' gwf_odd';
 		}
-		$id = $id === '' ? '' : ' id="'.$id.'"';
-		$class = $class === '' ? '' : ' class="'.$class.'"';
-		$style = $style === '' ? '' : ' style="'.$style.'"';
-		return sprintf('<tr%s%s%s>', $id, $class, $style).PHP_EOL;
+		$id = $id === '' ? '' : ' id="' . $id . '"';
+		$class = $class === '' ? '' : ' class="' . $class . '"';
+		$style = $style === '' ? '' : ' style="' . $style . '"';
+		return sprintf('<tr%s%s%s>', $id, $class, $style) . PHP_EOL;
 	}
-	public static function rowEnd() { return '</tr>'.PHP_EOL; }
+	public static function rowEnd() { return '</tr>' . PHP_EOL; }
 
 	public static function column($text='', $class='', $colspan=1)
 	{
 		$colspan = $colspan === 1 ? '' : " colspan=\"{$colspan}\"";
-		$class = $class === '' ? '' : ' class="'.$class.'"';
+		$class = $class === '' ? '' : ' class="' . $class . '"';
 		return sprintf('<td%s%s>%s</td>', $class, $colspan, $text);
 	}
 
@@ -45,22 +45,22 @@ final class GWF_Table
 	{
 		$sel = Common::getGetString($by, $default);
 
-		$back = '<thead>'.PHP_EOL;
+		$back = '<thead>' . PHP_EOL;
 		$back .= $raw;
 
-		$back .= '<tr>'.PHP_EOL;
+		$back .= '<tr>' . PHP_EOL;
 		foreach ($headers as $h)
 		{
-			$back .= '<th>'.PHP_EOL;
+			$back .= '<th>' . PHP_EOL;
 			if (!is_array($h) || !isset($h[0]) || $h[0]==='') {
-				$back .= '</th>'.PHP_EOL;
+				$back .= '</th>' . PHP_EOL;
 				continue;
 			}
 
 			$sort = isset($h[1]) ? $h[1] : '';
 			if ($sort === '') {
 				$back .= $h[0];
-				$back .= '</th>'.PHP_EOL;
+				$back .= '</th>' . PHP_EOL;
 				continue; # can not sort field;
 			} else
 			{
@@ -73,12 +73,12 @@ final class GWF_Table
 				}
 				$href = str_replace(array('%BY%','%DIR%'), array($h[1], $ddir), $sortURL);
 				$back .= sprintf('<a rel="nofollow" href="%s"%s>%s</a>', htmlspecialchars($href), $selhtml, htmlspecialchars($h[0]));
-				$back .= '</th>'.PHP_EOL;
+				$back .= '</th>' . PHP_EOL;
 				continue;
 			}
 		}
-		$back .= '</tr>'.PHP_EOL;
-		$back .= '</thead>'.PHP_EOL;
+		$back .= '</tr>' . PHP_EOL;
+		$back .= '</thead>' . PHP_EOL;
 		return $back;
 	}
 

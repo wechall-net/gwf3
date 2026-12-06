@@ -59,13 +59,13 @@ $lang = array(
 	'msg_marked_read' => 'Es wurden %s Themen als gelesen markiert.',
 
 	# Titles
-	'forum_title' => GWF_SITENAME.' Forum',
+	'forum_title' => GWF_SITENAME . ' Forum',
 	'ft_add_board' => 'Neues Board',
 	'ft_add_thread' => 'Neues Thema Hinzufügen',
 	'ft_edit_board' => 'Board Editieren',
 	'ft_edit_thread' => 'Thema Editieren',
 	'ft_options' => 'Forum Optionen Einstellen',
-	'pt_thread' => '%2$s  ['.GWF_SITENAME.']->%1$s',
+	'pt_thread' => '%2$s  [' . GWF_SITENAME . ']->%1$s',
 	'ft_reply' => 'Auf das Thema antworten',
 	'pt_board' => '%s ',
 //	'pt_board' => '%s ['.GWF_SITENAME.']',
@@ -172,66 +172,66 @@ $lang = array(
 	'latest_threads' => 'Die neuesten Themen',
 
 	# Moderation EMail
-	'modmail_subj' => GWF_SITENAME.': Nachricht Moderieren',
+	'modmail_subj' => GWF_SITENAME . ': Nachricht Moderieren',
 	'modmail_body' =>
-		'Liebe Moderatoren'.PHP_EOL.
-		PHP_EOL.
-		'Es gibt eine neue Nachricht im '.GWF_SITENAME.' Forum das Moderation benötigt.'.PHP_EOL.
-		PHP_EOL.
-		'Board: %s'.PHP_EOL.
-		'Thema: %s'.PHP_EOL.
-		'Von: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Um die Nachricht zu löschen rufen Sie diese Seite auf:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Um die Nachricht anzuzeigen rufen Sie diese Seite auf:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Die Nachricht wird automatisch nach %s angezeigt.'.PHP_EOL.
-		PHP_EOL.
-		'Viele Grüße'.PHP_EOL.
-		'Das '.GWF_SITENAME.' Team'.PHP_EOL,
+		'Liebe Moderatoren' . PHP_EOL .
+		PHP_EOL .
+		'Es gibt eine neue Nachricht im ' . GWF_SITENAME . ' Forum das Moderation benötigt.' . PHP_EOL .
+		PHP_EOL .
+		'Board: %s' . PHP_EOL .
+		'Thema: %s' . PHP_EOL .
+		'Von: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Um die Nachricht zu löschen rufen Sie diese Seite auf:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Um die Nachricht anzuzeigen rufen Sie diese Seite auf:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Die Nachricht wird automatisch nach %s angezeigt.' . PHP_EOL .
+		PHP_EOL .
+		'Viele Grüße' . PHP_EOL .
+		'Das ' . GWF_SITENAME . ' Team' . PHP_EOL,
 
 	# New Post EMail
-	'submail_subj' => GWF_SITENAME.': Neuer Forum-Post: "%s" von %s in %s',
+	'submail_subj' => GWF_SITENAME . ': Neuer Forum-Post: "%s" von %s in %s',
 	'submail_body' =>
-		'Hallo %s'.PHP_EOL.
-		PHP_EOL.
-		'Es gibt %s neue Nachricht(en) im '.GWF_SITENAME.' Forum'.PHP_EOL.
-		PHP_EOL.
-		'Board: %s'.PHP_EOL.
-		'Thema: %s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL. # Multiple msgs possible
-		PHP_EOL.
-		PHP_EOL.
-		'Um den Thread anzusehen rufen sie diese Seite auf:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Um das Abonnement zu diesem Thema zu kündigen rufen Sie diese Seite auf:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Um alle Abonnements zu kündigen, können Sie diese Seite aufrufen:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Hochachtungsvoll,'.PHP_EOL.
-		'Das '.GWF_SITENAME.' Team'.PHP_EOL,
+		'Hallo %s' . PHP_EOL .
+		PHP_EOL .
+		'Es gibt %s neue Nachricht(en) im ' . GWF_SITENAME . ' Forum' . PHP_EOL .
+		PHP_EOL .
+		'Board: %s' . PHP_EOL .
+		'Thema: %s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL . # Multiple msgs possible
+		PHP_EOL .
+		PHP_EOL .
+		'Um den Thread anzusehen rufen sie diese Seite auf:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Um das Abonnement zu diesem Thema zu kündigen rufen Sie diese Seite auf:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Um alle Abonnements zu kündigen, können Sie diese Seite aufrufen:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Hochachtungsvoll,' . PHP_EOL .
+		'Das ' . GWF_SITENAME . ' Team' . PHP_EOL,
 
 	'submail_body_part' =>  # that`s the %s above
-		'Von: %s'.PHP_EOL.
-		'Titel: %s'.PHP_EOL.
-		'Nachricht:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
+		'Von: %s' . PHP_EOL .
+		'Titel: %s' . PHP_EOL .
+		'Nachricht:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
 		PHP_EOL,
 
 	# v2.01 (last seen)
@@ -298,8 +298,8 @@ $lang = array(
 	'lang_board_descr' => 'Für %s Sprache',
 	'lang_root_title' => 'Andere Sprachen',
 	'lang_root_descr' => 'Nicht englische Boards',
-	'md_board' => GWF_SITENAME.' Forum. %s',
-	'mt_board' => GWF_SITENAME.', Forum, Gäste Nachrichten, Alternative, Forum, Software',
+	'md_board' => GWF_SITENAME . ' Forum. %s',
+	'mt_board' => GWF_SITENAME . ', Forum, Gäste Nachrichten, Alternative, Forum, Software',
 
 	# v2.10 subscribers
 	'subscribers' => '%s haben dieses Thema abonniert und erhalten EMails bei einer neuen Nachricht.',

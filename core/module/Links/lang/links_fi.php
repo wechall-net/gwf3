@@ -34,10 +34,10 @@ $lang = array(
 	'pt_links' => 'Kaikki linkit',
 	'pt_linksec' => '%s Linkit',
 	'pt_new_links' => 'uude linkit',
-	'mt_links' => GWF_SITENAME.', Linkki, Lista, kaikki Linkti',
-	'md_links' => 'Kaikki linkiit sivulla '.GWF_SITENAME.'.',
-	'mt_linksec' => GWF_SITENAME.', Linkki, Lista, Linkit %s',
-	'md_linksec' => '%s linkkiä sivulla '.GWF_SITENAME.'.',
+	'mt_links' => GWF_SITENAME . ', Linkki, Lista, kaikki Linkti',
+	'md_links' => 'Kaikki linkiit sivulla ' . GWF_SITENAME . '.',
+	'mt_linksec' => GWF_SITENAME . ', Linkki, Lista, Linkit %s',
+	'md_linksec' => '%s linkkiä sivulla ' . GWF_SITENAME . '.',
 
 	# Errors
 	'err_gid' => 'Käyttäjä ryhmä ei kelpaa.',
@@ -115,28 +115,28 @@ $lang = array(
 	'btn_search_adv' => 'Laajennettu haku',
 
 	# Staff EMail
-	'mail_subj' => GWF_SITENAME.': uusi Linkki',
+	'mail_subj' => GWF_SITENAME . ': uusi Linkki',
 	'mail_body' =>
-		'Hyvä henkilöstö,'.PHP_EOL.
-		PHP_EOL.
-		'There has been posted a new Link from a guest that needs moderation:'.PHP_EOL.
-		PHP_EOL.
-		'Description: %s'.PHP_EOL.
-		'Detailed D.: %s'.PHP_EOL.
-		'HREF / URL : %s'.PHP_EOL.
-		PHP_EOL.
-		'You can either: '.PHP_EOL.
-		'1) Approve this link by visiting %s'.PHP_EOL.
-		'Or:'.PHP_EOL.
-		'2) Delete this link by visiting %s'.PHP_EOL.
-		PHP_EOL.
-		'Kind Regards,'.PHP_EOL.
-		'The '.GWF_SITENAME.' Script'.PHP_EOL,
+		'Hyvä henkilöstö,' . PHP_EOL .
+		PHP_EOL .
+		'There has been posted a new Link from a guest that needs moderation:' . PHP_EOL .
+		PHP_EOL .
+		'Description: %s' . PHP_EOL .
+		'Detailed D.: %s' . PHP_EOL .
+		'HREF / URL : %s' . PHP_EOL .
+		PHP_EOL .
+		'You can either: ' . PHP_EOL .
+		'1) Approve this link by visiting %s' . PHP_EOL .
+		'Or:' . PHP_EOL .
+		'2) Delete this link by visiting %s' . PHP_EOL .
+		PHP_EOL .
+		'Kind Regards,' . PHP_EOL .
+		'The ' . GWF_SITENAME . ' Script' . PHP_EOL,
 
 	# v2.01 (SEO)
 	'pt_search' => 'Haku linkit',
-	'md_search' => 'haku linkit sivulla '.GWF_SITENAME.' website.',
-	'mt_search' => 'Hae,'.GWF_SITENAME.',Links',
+	'md_search' => 'haku linkit sivulla ' . GWF_SITENAME . ' website.',
+	'mt_search' => 'Hae,' . GWF_SITENAME . ',Links',
 
 	# v2.02 (permitted)
 	'permtext_in_mod' => 'Tämä linkki on moderatiossa',

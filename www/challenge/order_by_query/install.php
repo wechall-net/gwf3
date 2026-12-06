@@ -7,7 +7,7 @@ if (!GWF_User::isAdminS()) {
 }
 
 $title = "Order By Query";
-$solution = require_once __DIR__.'/solution.php';
+$solution = require_once __DIR__ . '/solution.php';
 $score = 7;
 $url = "challenge/order_by_query/index.php";
 $creators = "Gizmore";

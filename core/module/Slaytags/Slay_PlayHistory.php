@@ -4,7 +4,7 @@ final class Slay_PlayHistory extends GDO
 	const IPP = 50;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'slay_play_hist'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'slay_play_hist'; }
 	public function getColumnDefines()
 	{
 		return array(

@@ -49,16 +49,16 @@ final class PB_Uploader
 		}
 
 		# Copy the file
-		$path = 'dbimg/content/'.$name;
+		$path = 'dbimg/content/' . $name;
 		$epath = htmlspecialchars($path);
 		if (Common::isFile($path))
 		{
-			return $back.$module->error('err_upload_exists');
+			return $back . $module->error('err_upload_exists');
 		}
 
 		if (false === GWF_Upload::moveTo($file, $path))
 		{
-			return $back.GWF_HTML::err('ERR_WRITE_FILE', array($epath));
+			return $back . GWF_HTML::err('ERR_WRITE_FILE', array($epath));
 		}
 
 		# Is bbcode mode?

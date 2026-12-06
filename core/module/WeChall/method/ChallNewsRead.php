@@ -16,8 +16,8 @@ final class WeChall_ChallNewsRead extends GWF_Method
 	{
 		$user = GWF_Session::getUser();
 		$userid = $user->getID();
-		$sites = GWF_TABLE_PREFIX.'wc_site';
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
+		$sites = GWF_TABLE_PREFIX . 'wc_site';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
 		$query = "UPDATE $regat JOIN $sites ON regat_sid=site_id SET regat_challcount=site_challcount WHERE regat_uid=$userid";
 		$db = gdo_db();
 		if (false === $db->queryWrite($query)) {

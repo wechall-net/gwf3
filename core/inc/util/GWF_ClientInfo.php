@@ -10,7 +10,7 @@ final class GWF_ClientInfo
 	### Lang File ###
 	#################
 	private static $trans;
-	public static function init() { self::$trans = new GWF_LangTrans(GWF_CORE_PATH.'lang/client/client'); }
+	public static function init() { self::$trans = new GWF_LangTrans(GWF_CORE_PATH . 'lang/client/client'); }
 	public static function &getLang() { return self::$trans; }
 	public static function lang($key, $args=NULL)
 	{
@@ -235,7 +235,7 @@ final class GWF_ClientInfo
 	public static function image($name, $path='client/', $check=true)
 	{
 		$path = sprintf('img/%s/%s.png', GWF_ICON_SET, $path . self::validateImgPath($name));
-		return (!$check || is_file(GWF_WWW_PATH.$path)) ? sprintf('<img src="%s" title="%s" alt="%s" class="gwf_icon">', GWF_WEB_ROOT.$path, self::lang($name), self::lang($name)) : '';
+		return (!$check || is_file(GWF_WWW_PATH . $path)) ? sprintf('<img src="%s" title="%s" alt="%s" class="gwf_icon">', GWF_WEB_ROOT . $path, self::lang($name), self::lang($name)) : '';
 	}
 	public static function imgBrowser($path='client/') { return self::image(self::getBrowser(), $path); }
 	public static function imgOperatingSystem($path='client/') { return self::image(self::getOperatingSystem(), $path); }

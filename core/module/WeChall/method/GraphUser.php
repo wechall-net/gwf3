@@ -37,10 +37,10 @@ final class WeChall_GraphUser extends GWF_Method
 	public function getHTAccess()
 	{
 		return
-			'RewriteRule ^graph/wc_totalscore\.([^/\.]+)\.'.self::IMAGE_TYPE.'$ index.php?mo=WeChall&me=GraphUser&username=$1&type=totalscore&no_session=true'.PHP_EOL.
-			'RewriteRule ^graph/wc_totalscore\.([^/\.]+)\.vs\.([^/\.]+)\.'.self::IMAGE_TYPE.'$ index.php?mo=WeChall&me=GraphUser&username=$1&vs=$2&type=totalscore&no_session=true'.PHP_EOL.
-			'RewriteRule ^graph/wc_rank\.([^/\.]+)\.'.self::IMAGE_TYPE.'$ index.php?mo=WeChall&me=GraphUser&username=$1&type=rank&no_session=true'.PHP_EOL.
-			'RewriteRule ^graph/wc_rank\.([^/\.]+)\.vs\.([^/\.]+)\.'.self::IMAGE_TYPE.'$ index.php?mo=WeChall&me=GraphUser&username=$1&vs=$2&type=rank&no_session=true'.PHP_EOL.
+			'RewriteRule ^graph/wc_totalscore\.([^/\.]+)\.' . self::IMAGE_TYPE . '$ index.php?mo=WeChall&me=GraphUser&username=$1&type=totalscore&no_session=true' . PHP_EOL .
+			'RewriteRule ^graph/wc_totalscore\.([^/\.]+)\.vs\.([^/\.]+)\.' . self::IMAGE_TYPE . '$ index.php?mo=WeChall&me=GraphUser&username=$1&vs=$2&type=totalscore&no_session=true' . PHP_EOL .
+			'RewriteRule ^graph/wc_rank\.([^/\.]+)\.' . self::IMAGE_TYPE . '$ index.php?mo=WeChall&me=GraphUser&username=$1&type=rank&no_session=true' . PHP_EOL .
+			'RewriteRule ^graph/wc_rank\.([^/\.]+)\.vs\.([^/\.]+)\.' . self::IMAGE_TYPE . '$ index.php?mo=WeChall&me=GraphUser&username=$1&vs=$2&type=rank&no_session=true' . PHP_EOL .
 			'';
 	}
 
@@ -68,11 +68,11 @@ final class WeChall_GraphUser extends GWF_Method
 
 	private function graphUserLevel($type)
 	{
-		$dir = dirname(GWF_JPGRAPH_PATH).'/';
-		require_once $dir.'jpgraph.php';
-		require_once $dir.'jpgraph_date.php';
-		require_once $dir.'jpgraph_line.php';
-		require_once $dir.'jpgraph_plotline.php';
+		$dir = dirname(GWF_JPGRAPH_PATH) . '/';
+		require_once $dir . 'jpgraph.php';
+		require_once $dir . 'jpgraph_date.php';
+		require_once $dir . 'jpgraph_line.php';
+		require_once $dir . 'jpgraph_plotline.php';
 
 		if (false === ($user = GWF_User::getByName(Common::getGet('username', '')))) {
 			return $this->graphError(GWF_HTML::lang('ERR_UNKNOWN_USER'));
@@ -82,7 +82,7 @@ final class WeChall_GraphUser extends GWF_Method
 			$vs = GWF_User::getByName($vs);
 		}
 
-		$uh = GWF_TABLE_PREFIX.'wc_user_history2';
+		$uh = GWF_TABLE_PREFIX . 'wc_user_history2';
 
 		switch ($type)
 		{
@@ -92,9 +92,9 @@ final class WeChall_GraphUser extends GWF_Method
 		}
 
 		if ($vs === false) {
-			$graphtitle = $this->module->lang('alt_graph_'.$type2, array($user->displayUsername()));
+			$graphtitle = $this->module->lang('alt_graph_' . $type2, array($user->displayUsername()));
 		} else {
-			$graphtitle = $this->module->lang('alt_graph_'.$type2.'_vs', array($user->displayUsername(), $vs->displayUsername()));
+			$graphtitle = $this->module->lang('alt_graph_' . $type2 . '_vs', array($user->displayUsername(), $vs->displayUsername()));
 		}
 
 		$db = gdo_db();

@@ -19,7 +19,7 @@ GWF_Debug::setDieOnError(false);
 GWF_Debug::setMailOnError(false);
 require_once 'challenge/space/php0819/php0819.php';
 
-echo GWF_Box::box($chall->lang('info', array(GWF_WEB_ROOT.'profile/space')), $chall->lang('title'));
+echo GWF_Box::box($chall->lang('info', array(GWF_WEB_ROOT . 'profile/space')), $chall->lang('title'));
 
 if (isset($_GET['eval']))
 {
@@ -32,7 +32,7 @@ GWF_Debug::setDieOnError(true);
 GWF_Debug::setMailOnError(true);
 
 $filename = 'challenge/space/php0819/php0819.php';
-$message = '[PHP]'.file_get_contents($filename).'[/PHP]';
+$message = '[PHP]' . file_get_contents($filename) . '[/PHP]';
 echo GWF_Message::display($message);
 
 # TODO: GET form input box? (gizmore)

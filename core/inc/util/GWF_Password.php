@@ -23,7 +23,7 @@ final class GWF_Password
 	public static function hashPasswordS($password)
 	{
 		$salt = GWF_Random::randomKey(self::SALTLEN); // Generate random salt.
-		return self::hashSHA1(self::SECRET_SALT.$password.$salt.self::SECRET_SALT).$salt;
+		return self::hashSHA1(self::SECRET_SALT . $password . $salt . self::SECRET_SALT) . $salt;
 	}
 
 	/**
@@ -35,7 +35,7 @@ final class GWF_Password
 	public static function checkPasswordS($password, $hash)
 	{
 		$salt = substr($hash, -self::SALTLEN);
-		return self::hashSHA1(self::SECRET_SALT.$password.$salt.self::SECRET_SALT) === substr($hash, 0, self::SHA1LEN);
+		return self::hashSHA1(self::SECRET_SALT . $password . $salt . self::SECRET_SALT) === substr($hash, 0, self::SHA1LEN);
 	}
 
 	public static function hashSHA1($string)
@@ -58,12 +58,12 @@ final class GWF_Password
 
 	public static function getToken($data)
 	{
-		return substr(md5($data.self::SECRET_SALT.$data.self::SECRET_SALT), 1, self::TOKEN_LEN);
+		return substr(md5($data . self::SECRET_SALT . $data . self::SECRET_SALT), 1, self::TOKEN_LEN);
 	}
 
 	public static function md5($data)
 	{
-		return md5(self::SECRET_SALT.$data.self::SECRET_SALT);
+		return md5(self::SECRET_SALT . $data . self::SECRET_SALT);
 	}
 
 	###################

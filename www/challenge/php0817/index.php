@@ -8,7 +8,7 @@ if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 $chall->showHeader();
 
 $filename = 'challenge/php0817/php0817.include';
-$code = '[php]'.file_get_contents($filename).'[/php]';
+$code = '[php]' . file_get_contents($filename) . '[/php]';
 $code = GWF_Message::display($code, true, false, false);
 
 $a2 = 'solution.php';
@@ -26,9 +26,9 @@ if ((strpos($which, '/') !== false))
 } else
 {
 	GWF_Debug::setMailOnError(false);
-	echo '<div class="box box_c">'.PHP_EOL;
+	echo '<div class="box box_c">' . PHP_EOL;
 	require_once $filename;
-	echo '</div>'.PHP_EOL;
+	echo '</div>' . PHP_EOL;
 	GWF_Debug::setMailOnError(true);
 }
 

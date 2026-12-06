@@ -31,10 +31,10 @@ function blightInstall()
 {
 	$db = blightDB();
 	$query =
-		"CREATE TABLE IF NOT EXISTS blight (".
-		"sessid INT(11) UNSIGNED PRIMARY KEY NOT NULL, ".
-		"password CHAR(32) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL, ".
-		"attemp INT(11) UNSIGNED NOT NULL DEFAULT 0 ".
+		"CREATE TABLE IF NOT EXISTS blight (" .
+		"sessid INT(11) UNSIGNED PRIMARY KEY NOT NULL, " .
+		"password CHAR(32) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL, " .
+		"attemp INT(11) UNSIGNED NOT NULL DEFAULT 0 " .
 		") ENGINE=myISAM";
 	return $db->queryWrite($query);
 }

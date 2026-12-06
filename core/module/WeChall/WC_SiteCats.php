@@ -7,7 +7,7 @@ final class WC_SiteCats extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_sitecat'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_sitecat'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -113,7 +113,7 @@ final class WC_SiteCats extends GDO
 	{
 		$db = gdo_db();
 		$bit = (int)$bit;
-		$cats = GWF_TABLE_PREFIX.'wc_sitecat';
+		$cats = GWF_TABLE_PREFIX . 'wc_sitecat';
 		$query = "SELECT sitecat_name n FROM $cats WHERE sitecat_bit='$bit'";
 		if (false === ($result = $db->queryFirst($query))) {
 			return false;
@@ -128,7 +128,7 @@ final class WC_SiteCats extends GDO
 		}
 		$db = gdo_db();
 		$tag = $db->escape($tag);
-		$cats = GWF_TABLE_PREFIX.'wc_sitecat';
+		$cats = GWF_TABLE_PREFIX . 'wc_sitecat';
 		$query = "SELECT sitecat_bit b FROM $cats WHERE sitecat_name='$tag'";
 		if (false === ($result = $db->queryFirst($query))) {
 			return 0;

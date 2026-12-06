@@ -2,7 +2,7 @@
 final class GWF_AuditLogin extends GDO
 {
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'audit_login'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'audit_login'; }
 	public function getColumnDefines()
 	{
 		return array(

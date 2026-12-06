@@ -4,7 +4,7 @@ final class Dog_Forum extends GDO
 	const DELETED = 0x01;
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_forum'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_forum'; }
 	public function getOptionsName() { return 'df_options'; }
 	public function getColumnDefines()
 	{
@@ -103,7 +103,7 @@ final class Dog_Forum extends GDO
 			$thedata = explode('::', $line);
 			if (count($thedata) !== 6)
 			{
-				echo 'Invalid line in dog_wc_forum: '.$line.PHP_EOL;
+				echo 'Invalid line in dog_wc_forum: ' . $line . PHP_EOL;
 				return false;
 			}
 
@@ -119,18 +119,18 @@ final class Dog_Forum extends GDO
 
 			if (!Common::isNumeric($threadid))
 			{
-				echo 'Invalid threadid in dog_wc_forum: '.$line.PHP_EOL;
+				echo 'Invalid threadid in dog_wc_forum: ' . $line . PHP_EOL;
 				return false;
 			}
 			if (!GWF_Time::isValidDate($lastdate, false, 14))
 			{
-				echo 'Invalid date in dog_wc_forum: '.$line.PHP_EOL;
+				echo 'Invalid date in dog_wc_forum: ' . $line . PHP_EOL;
 				return false;
 			}
 
 			if (!Common::isNumeric($boardid))
 			{
-				echo 'Invalid boardid in dog_wc_forum: '.$line.PHP_EOL;
+				echo 'Invalid boardid in dog_wc_forum: ' . $line . PHP_EOL;
 				return false;
 			}
 

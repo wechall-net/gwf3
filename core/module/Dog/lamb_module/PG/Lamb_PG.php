@@ -5,7 +5,7 @@ final class Dog_PG extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_pg'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_pg'; }
 	public function getColumnDefines()
 	{
 		return array(

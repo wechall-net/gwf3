@@ -7,7 +7,7 @@ final class Votes_Button extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^votes/button/([0-9]+)/([0-9]+)/of/([0-9]+)\.(gif|jpg|png)$ index.php?mo=Votes&me=Button&size=$1&num=$2&of=$3&ext=$4&no_session=true'.PHP_EOL;
+		return 'RewriteRule ^votes/button/([0-9]+)/([0-9]+)/of/([0-9]+)\.(gif|jpg|png)$ index.php?mo=Votes&me=Button&size=$1&num=$2&of=$3&ext=$4&no_session=true' . PHP_EOL;
 	}
 
 	public function execute()
@@ -50,7 +50,7 @@ final class Votes_Button extends GWF_Method
 		imagefilledellipse($image, $cx, $cy, $cs, $cs, $white);
 		imagefilledellipse($image, $cx, $cy, $cs-1, $cs-1, $color);
 
-		header('Content-Type: image/'.$this->ext);
+		header('Content-Type: image/' . $this->ext);
 		switch ($this->ext)
 		{
 			case 'png': imagepng($image); break;

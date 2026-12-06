@@ -2,8 +2,8 @@
 
 $lang = array(
 	# Default GB Name
-	'default_title' => GWF_SITENAME.' Vieraskirja',
-	'default_descr' => 'The '.GWF_SITENAME.' Vieraskirja',
+	'default_title' => GWF_SITENAME . ' Vieraskirja',
+	'default_descr' => 'The ' . GWF_SITENAME . ' Vieraskirja',
 
 	# Errors
 	'err_gb' => 'Vieraskirjaa ei ole.',
@@ -76,26 +76,26 @@ $lang = array(
 
 	# v2.01 fixes and mail
 	'cfg_gb_level' => 'Vieraskirjan luomiseen vaadittava vähimmäistaso',
-	'mails_signed' => GWF_SITENAME.': Vieraskirjaan kirjoitettu',
+	'mails_signed' => GWF_SITENAME . ': Vieraskirjaan kirjoitettu',
 	'mailb_signed' =>
-		'Hyvö %s'.PHP_EOL.
-		PHP_EOL.
-		'%s vieraskirjaan tehtiin merkintä käyttäjän toimesta: %s (%s)'.PHP_EOL.
-		'Viesti:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Voit automaattisesti näyttää tämän merkinnän vierailemalla osoitteessa:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Hyvö %s' . PHP_EOL .
+		PHP_EOL .
+		'%s vieraskirjaan tehtiin merkintä käyttäjän toimesta: %s (%s)' . PHP_EOL .
+		'Viesti:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Voit automaattisesti näyttää tämän merkinnän vierailemalla osoitteessa:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# v2.02 Mail on Sign
 	'th_mailonsign' => 'Sähköposti-ilmoitus uudesta merkinnästä?',
-	'mails2_signed' => GWF_SITENAME.': Vieraskirjaan kirjoitettu',
+	'mails2_signed' => GWF_SITENAME . ': Vieraskirjaan kirjoitettu',
 	'mailb2_signed' =>
-		'Hyvä %s'.PHP_EOL.
-		PHP_EOL.
-		'%s vieraskirjaan tehtiin merkintä käyttäjän toimesta: %s (%s)'.PHP_EOL.
-		'Viesti:'.PHP_EOL.
-		'%s'.PHP_EOL,
+		'Hyvä %s' . PHP_EOL .
+		PHP_EOL .
+		'%s vieraskirjaan tehtiin merkintä käyttäjän toimesta: %s (%s)' . PHP_EOL .
+		'Viesti:' . PHP_EOL .
+		'%s' . PHP_EOL,
 
 	# v2.03 (Delete entry)
 	'btn_del_entry' => 'Poista merkintä',

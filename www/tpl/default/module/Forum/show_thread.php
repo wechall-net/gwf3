@@ -56,14 +56,14 @@ if ($actions)
 
 echo $tVars['pagemenu'];
 
-echo '<div class="gwf_posts">'.PHP_EOL;
+echo '<div class="gwf_posts">' . PHP_EOL;
 $tVars['thread'] = $t;
 foreach ($tVars['posts'] as $post)
 {
 	$tVars['post'] = $post;
 	include 'show_post.php';
 }
-echo '</div>'.PHP_EOL;
+echo '</div>' . PHP_EOL;
 
 if ($actions)
 {
@@ -98,13 +98,13 @@ if ($tVars['actions'])
 	$back = '';
 	if (count($subs) > 0) {
 		foreach ($subs as $sub) {
-			$back .= ', '.$sub->displayProfileLink();
+			$back .= ', ' . $sub->displayProfileLink();
 		}
-		echo $tLang->lang('subscribers', array(substr($back, 2))).'<br/>'.PHP_EOL;
+		echo $tLang->lang('subscribers', array(substr($back, 2))) . '<br/>' . PHP_EOL;
 	}
-	echo $tLang->lang('watchers', array($t->getVar('thread_watchers'))).PHP_EOL;
-	echo '<br/>'.PHP_EOL;
-	echo $tLang->lang('views', array($t->getVar('thread_viewcount'))).PHP_EOL;
+	echo $tLang->lang('watchers', array($t->getVar('thread_watchers'))) . PHP_EOL;
+	echo '<br/>' . PHP_EOL;
+	echo $tLang->lang('views', array($t->getVar('thread_viewcount'))) . PHP_EOL;
 }
 ?>
 </div>

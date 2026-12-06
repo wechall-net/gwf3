@@ -1,7 +1,7 @@
 <?php
 $lang = array(
 	'title' => "Rubik's Cube",
-	'info' => 'space wonders if alucardo can solve the famous rubik cube!<br/>'.PHP_EOL,
+	'info' => 'space wonders if alucardo can solve the famous rubik cube!<br/>' . PHP_EOL,
 	'moves' => 'This was your %d move.',
 	'level1' => 'Can you solve the famous rubik cube?',
 	'level2_moves' => 'It seems you dlosed in solving it in %d moves. I will reset your cube, please try again!',

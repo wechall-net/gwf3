@@ -13,7 +13,7 @@ final class Spell_magicarp extends SR_Spell
 	}
 	public function cast(SR_Player $player, SR_Player $target, $level, $hits, SR_Player $potion_player)
 	{
-		echo "Casting ".$this->getName()." with level $level and $hits hits.\n";
+		echo "Casting " . $this->getName() . " with level $level and $hits hits.\n";
 
 		$min = 0.0;
 		$max = $hits*1.5;

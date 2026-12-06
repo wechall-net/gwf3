@@ -36,7 +36,7 @@ if (false !== ($file = Common::getGetString('highlight', false)))
 	{
 		$file = 'nootherdomain.php';
 	}
-	$message = '[PHP title='.$file.']'.file_get_contents('challenge/noother/stop_us/'.$file).'[/PHP]';
+	$message = '[PHP title=' . $file . ']' . file_get_contents('challenge/noother/stop_us/' . $file) . '[/PHP]';
 	echo GWF_Box::box(GWF_Message::display($message));
 }
 # -------------------------- #

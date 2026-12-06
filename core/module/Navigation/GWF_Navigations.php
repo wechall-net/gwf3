@@ -11,7 +11,7 @@ final class GWF_Navigations extends GDO
 //	const SUBNAVI = 0x08; // needet / maybe useful for select?
 
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'navigations'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'navigations'; }
 	public function getOptionsName() { return 'navis_options'; }
 	public function getColumnDefines()
 	{
@@ -74,9 +74,9 @@ final class GWF_Navigations extends GDO
 //		return $groups;
 //	}
 
-	public function hrefEdit() { return sprintf(GWF_WEB_ROOT.'navigation/edit/%s/%s',$this->getID(), $this->displayName()); }
-	public function hrefDelete() { return GWF_WEB_ROOT.'navigation/admin/delete/'.$this->getID(); }
-	public function hrefNew() { return GWF_WEB_ROOT.'navigation/admin/new'; }
+	public function hrefEdit() { return sprintf(GWF_WEB_ROOT . 'navigation/edit/%s/%s',$this->getID(), $this->displayName()); }
+	public function hrefDelete() { return GWF_WEB_ROOT . 'navigation/admin/delete/' . $this->getID(); }
+	public function hrefNew() { return GWF_WEB_ROOT . 'navigation/admin/new'; }
 
 	/**
 	 * get All Navigations as an GWF_Navigations Object

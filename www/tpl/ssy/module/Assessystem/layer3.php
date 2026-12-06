@@ -22,7 +22,7 @@ $tVars['module'] instanceof GWF_Module;
 foreach ($tVars['users'] as $user)
 {
 	$uid = $user->getID();
-	$hrefForms = $tVars['module']->getMethodURL('Staff', '&forms='.$uid);
+	$hrefForms = $tVars['module']->getMethodURL('Staff', '&forms=' . $uid);
 
 	echo GWF_Table::rowStart();
 	echo GWF_Table::column(GWF_HTML::anchor($hrefForms, $uid));

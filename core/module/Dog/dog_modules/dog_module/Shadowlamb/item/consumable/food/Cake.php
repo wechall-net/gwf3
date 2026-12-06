@@ -10,7 +10,7 @@ final class Item_Cake extends SR_Food
 	{
 		$oldhp = $player->getHP();
 		$gain = $player->healHP(25);
-		$player->getParty()->message($player, 'ate a cake. '.Shadowfunc::displayHPGain($oldhp, $gain, $player->getMaxHP()));
+		$player->getParty()->message($player, 'ate a cake. ' . Shadowfunc::displayHPGain($oldhp, $gain, $player->getMaxHP()));
 	}
 }
 ?>

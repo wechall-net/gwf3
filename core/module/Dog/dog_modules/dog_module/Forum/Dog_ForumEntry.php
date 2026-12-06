@@ -20,7 +20,7 @@ final class Dog_ForumEntry
 		$this->boardid = 0;
 		if (strpos($this->url, 'http') !== 0)
 		{
-			$this->url = 'http://'.$this->url;
+			$this->url = 'http://' . $this->url;
 		}
 	}
 

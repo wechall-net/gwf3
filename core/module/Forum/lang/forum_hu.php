@@ -57,13 +57,13 @@ $lang = array(
 	'msg_marked_read' => 'Olvasottként jelölted a %s beszélgetést.',
 
 	# Titles
-	'forum_title' => GWF_SITENAME.' Fórumok',
+	'forum_title' => GWF_SITENAME . ' Fórumok',
 	'ft_add_board' => 'Új fórum csoport létrehozása',
 	'ft_add_thread' => 'Új beszélgetés létrehozása',
 	'ft_edit_board' => 'Meglévő fórum csoport szerkesztése',
 	'ft_edit_thread' => 'Beszélgetés szerkesztése',
 	'ft_options' => 'Fórum beállítások',
-	'pt_thread' => '%2$s ['.GWF_SITENAME.']->%1$s',
+	'pt_thread' => '%2$s [' . GWF_SITENAME . ']->%1$s',
 	'ft_reply' => 'Válasz a beszélgetésre',
 	'pt_board' => '%s',
 //	'pt_board' => '%s ['.GWF_SITENAME.']',
@@ -170,66 +170,66 @@ $lang = array(
 	'latest_threads' => 'Utolsó történések',
 
 	# Moderation EMail
-	'modmail_subj' => GWF_SITENAME.': Moderáló üzenet',
+	'modmail_subj' => GWF_SITENAME . ': Moderáló üzenet',
 	'modmail_body' =>
-		'Kedves Tag'.PHP_EOL.
-		PHP_EOL.
-		'Van egy új üzenet vagy beszélgetés, a '.GWF_SITENAME.' oldal fórumában, amit moderálni kellene.'.PHP_EOL.
-		PHP_EOL.
-		'Fórum csoport: %s'.PHP_EOL.
-		'Beszélgetés: %s'.PHP_EOL.
-		'Küldő: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Az üzenet törléséhez kattints ide:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Az üzenet engedélyezéséhez kattints ide:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'Ezt az üzenetet automatikusan megmutatjuk %s idő után'.PHP_EOL.
-		PHP_EOL.
-		'Üdvözlettel'.PHP_EOL.
-		'A '.GWF_SITENAME.' csapata'.PHP_EOL,
+		'Kedves Tag' . PHP_EOL .
+		PHP_EOL .
+		'Van egy új üzenet vagy beszélgetés, a ' . GWF_SITENAME . ' oldal fórumában, amit moderálni kellene.' . PHP_EOL .
+		PHP_EOL .
+		'Fórum csoport: %s' . PHP_EOL .
+		'Beszélgetés: %s' . PHP_EOL .
+		'Küldő: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Az üzenet törléséhez kattints ide:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Az üzenet engedélyezéséhez kattints ide:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'Ezt az üzenetet automatikusan megmutatjuk %s idő után' . PHP_EOL .
+		PHP_EOL .
+		'Üdvözlettel' . PHP_EOL .
+		'A ' . GWF_SITENAME . ' csapata' . PHP_EOL,
 
 	# New Post EMail
-	'submail_subj' => GWF_SITENAME.': Új üzenet: "%s" by %s in %s',
+	'submail_subj' => GWF_SITENAME . ': Új üzenet: "%s" by %s in %s',
 	'submail_body' =>
-		'Kedves %s'.PHP_EOL.
-		PHP_EOL.
-		'%s darab új üzenet van a '.GWF_SITENAME.' fórumában'.PHP_EOL.
-		PHP_EOL.
-		'Fórum csoport: %s'.PHP_EOL.
-		'Beszélgetés: %s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL. # Multiple msgs possible
-		PHP_EOL.
-		PHP_EOL.
-		'To view the thread please visit this page:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Ha le szeretnél iratkozni erről a beszélgetésről, kattints ide:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Ha a teljes fórum csoportról szeretnél leiratkozni, kattints ide:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Üdvözlettel'.PHP_EOL.
-		'A '.GWF_SITENAME.' csapata'.PHP_EOL,
+		'Kedves %s' . PHP_EOL .
+		PHP_EOL .
+		'%s darab új üzenet van a ' . GWF_SITENAME . ' fórumában' . PHP_EOL .
+		PHP_EOL .
+		'Fórum csoport: %s' . PHP_EOL .
+		'Beszélgetés: %s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL . # Multiple msgs possible
+		PHP_EOL .
+		PHP_EOL .
+		'To view the thread please visit this page:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Ha le szeretnél iratkozni erről a beszélgetésről, kattints ide:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Ha a teljes fórum csoportról szeretnél leiratkozni, kattints ide:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Üdvözlettel' . PHP_EOL .
+		'A ' . GWF_SITENAME . ' csapata' . PHP_EOL,
 
 	'submail_body_part' =>  # that`s the %s above
-		'Küldő: %s'.PHP_EOL.
-		'Cím: %s'.PHP_EOL.
-		'Üzenet:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'<hr/>'.PHP_EOL.
+		'Küldő: %s' . PHP_EOL .
+		'Cím: %s' . PHP_EOL .
+		'Üzenet:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'<hr/>' . PHP_EOL .
 		PHP_EOL,
 
 	# v2.01
@@ -296,8 +296,8 @@ $lang = array(
 	'lang_board_descr' => '%s nyelvű',
 	'lang_root_title' => 'Idegen nyelv',
 	'lang_root_descr' => 'Nem angol üzenőfalak',
-	'md_board' => GWF_SITENAME.' Fórumok. %s',
-	'mt_board' => GWF_SITENAME.', Fórum, Vendég üzenetek, Alternate, Fórum, Szoftver',
+	'md_board' => GWF_SITENAME . ' Fórumok. %s',
+	'mt_board' => GWF_SITENAME . ', Fórum, Vendég üzenetek, Alternate, Fórum, Szoftver',
 
 	# v2.10 subscribers
 	'subscribers' => '%s feliratkozott erre a beszélgetésre és automatikusan e-mailt kap új üzenet esetén.',

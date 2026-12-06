@@ -3,15 +3,15 @@
 $lang = array(
 	# page.php
 	'pt_chat' => 'Jututuba',
-	'pi_chat' => 'Teretulemast '.GWF_SITENAME.' jututuppa.',
+	'pi_chat' => 'Teretulemast ' . GWF_SITENAME . ' jututuppa.',
 	'ft_chat' => 'Saada sõnum',
-	'mt_chat' => GWF_SITENAME.', Realtime, Web, Chat, Firefox, Ajax, BSD',
-	'md_chat' => GWF_SITENAME.'. Ajax on baseeritud Realtime Webchatil, BDS-Like. Vajab Javascripti ja toimib kõige paremini Netscape\'ga.',
+	'mt_chat' => GWF_SITENAME . ', Realtime, Web, Chat, Firefox, Ajax, BSD',
+	'md_chat' => GWF_SITENAME . '. Ajax on baseeritud Realtime Webchatil, BDS-Like. Vajab Javascripti ja toimib kõige paremini Netscape\'ga.',
 
 	# history.php
 	'pt_history' => 'Jututoa ajalugu',
-	'pi_history' => GWF_SITENAME.' jututoa ajalugu',
-	'mt_history' => GWF_SITENAME.', Jututuba, Javascript, Realtime, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
+	'pi_history' => GWF_SITENAME . ' jututoa ajalugu',
+	'mt_history' => GWF_SITENAME . ', Jututuba, Javascript, Realtime, HTTP push, Firefox, Netscape, HTTP, Ajax, Chat',
 	'md_history' => 'Jututoa ajalugu',
 
 	# Buttons
@@ -65,8 +65,8 @@ $lang = array(
 	'btn_ircchat_full' => 'IRC Fullscreen',
 	'pt_irc_chat' => 'IRC Chat ',
 	'pi_irc_chat' => 'IRC WebChat featured by <a>Mibbit</a>.',
-	'mt_irc_chat' => GWF_SITENAME.',IRC,Chat,WebChat',
-	'md_irc_chat' => 'Chat with '.GWF_SITENAME.' visitors and members.',
+	'mt_irc_chat' => GWF_SITENAME . ',IRC,Chat,WebChat',
+	'md_irc_chat' => 'Chat with ' . GWF_SITENAME . ' visitors and members.',
 	'err_iframe' => 'Your browser does not support iframes.',
 
 	# v2.02 (fixes)

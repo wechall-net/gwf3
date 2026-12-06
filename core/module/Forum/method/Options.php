@@ -9,7 +9,7 @@ final class Forum_Options extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^forum/options/?$ index.php?mo=Forum&me=Options'.PHP_EOL;
+		return 'RewriteRule ^forum/options/?$ index.php?mo=Forum&me=Options' . PHP_EOL;
 	}
 
 	public function getPageMenuLinks()
@@ -26,7 +26,7 @@ final class Forum_Options extends GWF_Method
 	public function execute()
 	{
 		if (false !== Common::getPost('change')) {
-			return $this->onChange().$this->templateOptions();
+			return $this->onChange() . $this->templateOptions();
 		}
 		return $this->templateOptions();
 	}

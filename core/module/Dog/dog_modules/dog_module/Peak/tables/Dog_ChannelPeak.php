@@ -9,7 +9,7 @@ final class Dog_ChannelPeak extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'dog_channel_peak'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'dog_channel_peak'; }
 	public function getColumnDefines()
 	{
 		return array(

@@ -5,7 +5,7 @@ final class SR_NoShout extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_noshout'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_noshout'; }
 	public function getColumnDefines()
 	{
 		return array(

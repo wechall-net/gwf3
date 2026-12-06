@@ -5,7 +5,7 @@ final class Slay_Install
 	{
 		return GWF_ModuleLoader::installVars($module, array(
 			'slay_time_off' => array('0', 'int', '-172800', '172800'),
-		)).
+		)) .
 		self::defaultTags($module, $dropTables);
 	}
 

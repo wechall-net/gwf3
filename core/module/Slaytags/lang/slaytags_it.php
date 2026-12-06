@@ -67,18 +67,18 @@ $lang = array(
 	###################
 	### Lyrics Mail ###
 	###################
-	'mail_subj_lyri' => GWF_SITENAME.': Testo aggiunto',
+	'mail_subj_lyri' => GWF_SITENAME . ': Testo aggiunto',
 	'mail_body_lyri' =>
-		'Ciao %1$s'.PHP_EOL.
-		PHP_EOL.
-		'L\'utente %2$s ha appena aggiunti il resto della canzone %3$s - %4$s'.PHP_EOL.
-		PHP_EOL.
-		'%5$s'.PHP_EOL.
-		PHP_EOL.
-		'Puoi cancellarlo qui:'.PHP_EOL.
-		'%6$s'.PHP_EOL.
-		PHP_EOL.
-		'Cordiali saluti,'.PHP_EOL.
+		'Ciao %1$s' . PHP_EOL .
+		PHP_EOL .
+		'L\'utente %2$s ha appena aggiunti il resto della canzone %3$s - %4$s' . PHP_EOL .
+		PHP_EOL .
+		'%5$s' . PHP_EOL .
+		PHP_EOL .
+		'Puoi cancellarlo qui:' . PHP_EOL .
+		'%6$s' . PHP_EOL .
+		PHP_EOL .
+		'Cordiali saluti,' . PHP_EOL .
 		'The Slaytagginsite',
 
 	# config

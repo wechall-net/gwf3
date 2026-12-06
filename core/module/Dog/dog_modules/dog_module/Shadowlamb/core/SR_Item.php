@@ -48,7 +48,7 @@ class SR_Item extends GDO
 // 		Dog_Log::debug("SR_Item::initItem($filename)");
 		require_once $fullpath;
 		$itemname = substr($filename, 0, -4);
-		$classname = 'Item_'.$itemname;
+		$classname = 'Item_' . $itemname;
 		if (!class_exists($classname))
 		{
 			Dog_Log::error("SR_Item::initItem($fullpath) failed: no such class: $classname");
@@ -79,7 +79,7 @@ class SR_Item extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'sr4_item'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'sr4_item'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -96,7 +96,7 @@ class SR_Item extends GDO
 		);
 	}
 
-	public function __toString() { return $this->getName().'{'.$this->getID().'}'; }
+	public function __toString() { return $this->getName() . '{' . $this->getID() . '}'; }
 
 	public function getID() { return $this->getInt('sr4it_id'); }
 	public function getName() { return $this->getVar('sr4it_name'); }
@@ -149,7 +149,7 @@ class SR_Item extends GDO
 			return false;
 		}
 
-		$classname = 'Item_'.$itemname;
+		$classname = 'Item_' . $itemname;
 
 		if ($data === NULL)
 		{
@@ -192,7 +192,7 @@ class SR_Item extends GDO
 		}
 
 		$db = gdo_db();
-		$table = GWF_TABLE_PREFIX.'sr4_item';
+		$table = GWF_TABLE_PREFIX . 'sr4_item';
 		if (false === ($result = $db->queryFirst("SELECT * FROM $table WHERE sr4it_id=$itemid"))) {
 			return false;
 		}
@@ -379,7 +379,7 @@ class SR_Item extends GDO
 		{
 			$mod .= sprintf(',%s:%s', $key, $value);
 		}
-		return $back.'_of_'.substr($mod, 1);
+		return $back . '_of_' . substr($mod, 1);
 	}
 
 	public function deleteItem(SR_Player $owner, $modify=true)
@@ -464,12 +464,12 @@ class SR_Item extends GDO
 		$back = '';
 		if (1 < ($amt = $this->getAmount()))
 		{
-			$back .= $amt.'x';
+			$back .= $amt . 'x';
 		}
 		$back .= $this->getName();
 		if ($this->isItemStatted())
 		{
-			$back .= '_of_'.Shadowfunc::displayModifiersPacked($player, $this->getItemModifiersB($player));
+			$back .= '_of_' . Shadowfunc::displayModifiersPacked($player, $this->getItemModifiersB($player));
 		}
 		return $back;
 	}
@@ -618,7 +618,7 @@ class SR_Item extends GDO
 			$b2 = $i2 = "\X03\X02";
 // 			$b = $b2 = $i = $i2 = ''; # italic
 		}
-		return ' '.Shadowrun4::lang('set_modifiers', array($b, $set, $b2, $i, Shadowfunc::displayModifiers($player, SR_SetItems::getModifiersForSet($set)), $i2));
+		return ' ' . Shadowrun4::lang('set_modifiers', array($b, $set, $b2, $i, Shadowfunc::displayModifiers($player, SR_SetItems::getModifiersForSet($set)), $i2));
 	}
 
 	private function displayWeightB()
@@ -640,7 +640,7 @@ class SR_Item extends GDO
 		$w = Shadowfunc::displayWeight($weight);
 		if ($amount > 1)
 		{
-			return $amount.'x'.$w;
+			return $amount . 'x' . $w;
 		}
 		return $w;
 	}
@@ -879,7 +879,7 @@ class SR_Item extends GDO
 	public static function canMergeModifiersLength(SR_item $item, SR_Rune $rune)
 	{
 		$string = $item->getItemName();
-		$string .= '_ofxxxxxxx_'.$rune->displayModifiersB($item->getOwner());
+		$string .= '_ofxxxxxxx_' . $rune->displayModifiersB($item->getOwner());
 		return strlen($string) <= 255;
 	}
 

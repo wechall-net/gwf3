@@ -50,7 +50,7 @@ final class Quest_Seattle_Barkeeper extends SR_Quest
 // 			break;
 		}
 
-		$key2 = 'Seattle_Citizen_Invite_'.$player->getID();
+		$key2 = 'Seattle_Citizen_Invite_' . $player->getID();
 
 		if (!$npc->hasTemp($key2))
 		{
@@ -59,7 +59,7 @@ final class Quest_Seattle_Barkeeper extends SR_Quest
 
 		$key = $npc->getTemp($key2);
 
-		$npc->reply($this->lang('i_'.$key));
+		$npc->reply($this->lang('i_' . $key));
 
 		if ($key == 4)
 		{

@@ -36,7 +36,7 @@ class WC_Site extends WC_SiteBase
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_site'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_site'; }
 	public function getOptionsName() { return 'site_options'; }
 	public function getColumnDefines()
 	{
@@ -166,7 +166,7 @@ class WC_Site extends WC_SiteBase
 	public function getLinkcount() { return $this->getVar('site_linkcount'); }
 	public function getOnsiteScore() { return $this->getVar('site_maxscore'); }
 	public function getAuthKey() { return $this->getVar('site_authkey'); }
-	public function getLinkToken($userid, $onsitename) { return GWF_Password::md5(GWF_SECRET_SALT.$this->getAuthKey().$userid.$this->getID().$onsitename.GWF_SECRET_SALT); }
+	public function getLinkToken($userid, $onsitename) { return GWF_Password::md5(GWF_SECRET_SALT . $this->getAuthKey() . $userid . $this->getID() . $onsitename . GWF_SECRET_SALT); }
 	public function getTags() { return $this->getVar('site_tags'); }
 	public function getTagArray() { return explode(',', $this->getVar('site_tags')); }
 	public function getTagBits() { return $this->getVar('site_tagbits'); }
@@ -192,11 +192,11 @@ class WC_Site extends WC_SiteBase
 		$back = '';
 		foreach ($tags as $tag)
 		{
-			$href = GWF_WEB_ROOT.'all_sites/1234-'.urlencode($tag).'/by/page-1';
+			$href = GWF_WEB_ROOT . 'all_sites/1234-' . urlencode($tag) . '/by/page-1';
 			if ($htmlspecial) {
-				$back .= ', '.GWF_HTML::anchor($href, $tag);
+				$back .= ', ' . GWF_HTML::anchor($href, $tag);
 			} else {
-				$back .= ', '.sprintf('<a href="%s">%s</a>', GWF_HTML::display($href), $tag);
+				$back .= ', ' . sprintf('<a href="%s">%s</a>', GWF_HTML::display($href), $tag);
 			}
 		}
 		return substr($back, 2);
@@ -208,7 +208,7 @@ class WC_Site extends WC_SiteBase
 		$rel .= $nofollow ? 'nofollow' : '';
 		$rel .= $noopener ? ' noopener' : '';
 		$rel .= $noreferrer ? ' noreferrer' : '';
-		return GWF_HTML::anchor($this->getURL(), $this->getSitename(), WC_HTML::lang('site_'.$this->getStatus()), 'siteanchor', trim($rel));
+		return GWF_HTML::anchor($this->getURL(), $this->getSitename(), WC_HTML::lang('site_' . $this->getStatus()), 'siteanchor', trim($rel));
 	}
 
 	/**
@@ -375,7 +375,7 @@ class WC_Site extends WC_SiteBase
 	public static function getQuickUpdateSites($userid)
 	{
 		$userid = (int)$userid;
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
 		$au = self::AUTO_UPDATE;
 		return GDO::table(__CLASS__)->selectObjects('*', "site_options&$au=0 AND (IF((SELECT 1 FROM $regat WHERE regat_sid=site_id AND regat_uid=$userid), 1, 0))");
 	}
@@ -506,7 +506,7 @@ class WC_Site extends WC_SiteBase
 		foreach ($admins as $admin)
 		{
 			$admin = $admin->getUser();
-			$back .= ', '.GWF_HTML::anchor($admin->getProfileHREF(), $admin->displayUsername());
+			$back .= ', ' . GWF_HTML::anchor($admin->getProfileHREF(), $admin->displayUsername());
 		}
 		return $back === '' ? $back : substr($back, 2);
 	}
@@ -534,7 +534,7 @@ class WC_Site extends WC_SiteBase
 			if ($glow !== '') {
 				$padsize -= 3;
 			}
-			$pad = ' padding: '.$padsize.'px;';
+			$pad = ' padding: ' . $padsize . 'px;';
 		}
 
 		$hovertext = $hovertext === false ? $this->displayName() : $hovertext;
@@ -544,7 +544,7 @@ class WC_Site extends WC_SiteBase
 
 	public function getLogoHREF()
 	{
-		return GWF_WEB_ROOT.'dbimg/logo/'.$this->getVar('site_id').'?'.$this->getVar('site_logo_v');
+		return GWF_WEB_ROOT . 'dbimg/logo/' . $this->getVar('site_id') . '?' . $this->getVar('site_logo_v');
 	}
 
 	/**
@@ -597,7 +597,7 @@ class WC_Site extends WC_SiteBase
 	public function displayStatus()
 	{
 		$color = $this->isUp() ? 'green' : 'red';
-		$text = WC_HTML::lang('site_dot_'.$color);
+		$text = WC_HTML::lang('site_dot_' . $color);
 		return sprintf('<img src="%stpl/wc4/img/dot_%s.png" alt="%s" title="%s" />', GWF_WEB_ROOT, $color, $text, $text);
 	}
 
@@ -608,7 +608,7 @@ class WC_Site extends WC_SiteBase
 	public function displayIcon($solved=1.0, $min=6, $max=24, $glow=false)
 	{
 		$size = $min + round(($max-$min)*$solved);
-		return $this->displayLogo($size, $this->displayName().'&nbsp;Logo', $glow);
+		return $this->displayLogo($size, $this->displayName() . '&nbsp;Logo', $glow);
 	}
 
 	public function isUp()
@@ -640,15 +640,15 @@ class WC_Site extends WC_SiteBase
 	#############
 	### HREFs ###
 	#############
-	public function hrefGraphScore() { return GWF_WEB_ROOT.'score_graph/for/'.$this->urlencode2('site_name'); }
-	public function hrefGraphUsers() { return GWF_WEB_ROOT.'usercount_graph/for/'.$this->urlencode2('site_name'); }
-	public function hrefGraphChalls() { return GWF_WEB_ROOT.'challcount_graph/for/'.$this->urlencode2('site_name'); }
-	public function hrefDetail() { return GWF_WEB_ROOT.'site/details/'.$this->getVar('site_id').'/'.$this->urlencodeSEO('site_name'); }
-	public function hrefRanking() { return GWF_WEB_ROOT.'site/ranking/for/'.$this->getVar('site_id').'/'.$this->urlencodeSEO('site_name'); }
-	public function hrefEdit() { return GWF_WEB_ROOT.sprintf('site/edit/%s/%s', $this->getVar('site_id'), $this->urlencodeSEO('site_name')); }
-	public function hrefLogo() { return GWF_WEB_ROOT.'dbimg/logo/'.$this->getVar('site_id'); }
-	public function hrefHistory() { return GWF_WEB_ROOT.'site/history/'.$this->urlencode2('site_name'); }
-	public function hrefWarboxes() { return GWF_WEB_ROOT.sprintf('%s-wargames-on-%s.html', $this->getID(), $this->urlencodeSEO('site_name')); }
+	public function hrefGraphScore() { return GWF_WEB_ROOT . 'score_graph/for/' . $this->urlencode2('site_name'); }
+	public function hrefGraphUsers() { return GWF_WEB_ROOT . 'usercount_graph/for/' . $this->urlencode2('site_name'); }
+	public function hrefGraphChalls() { return GWF_WEB_ROOT . 'challcount_graph/for/' . $this->urlencode2('site_name'); }
+	public function hrefDetail() { return GWF_WEB_ROOT . 'site/details/' . $this->getVar('site_id') . '/' . $this->urlencodeSEO('site_name'); }
+	public function hrefRanking() { return GWF_WEB_ROOT . 'site/ranking/for/' . $this->getVar('site_id') . '/' . $this->urlencodeSEO('site_name'); }
+	public function hrefEdit() { return GWF_WEB_ROOT . sprintf('site/edit/%s/%s', $this->getVar('site_id'), $this->urlencodeSEO('site_name')); }
+	public function hrefLogo() { return GWF_WEB_ROOT . 'dbimg/logo/' . $this->getVar('site_id'); }
+	public function hrefHistory() { return GWF_WEB_ROOT . 'site/history/' . $this->urlencode2('site_name'); }
+	public function hrefWarboxes() { return GWF_WEB_ROOT . sprintf('%s-wargames-on-%s.html', $this->getID(), $this->urlencodeSEO('site_name')); }
 
 	####################################
 	### Creation of Votes And Thread ###
@@ -673,14 +673,14 @@ class WC_Site extends WC_SiteBase
 	{
 		$sid = $this->getID();
 
-		if (false === ($votes = Module_Votes::installVoteScoreTable('site_dif_'.$sid, 1, 5, false, false, GWF_VoteScore::SHOW_RESULT_ALWAYS))) {
+		if (false === ($votes = Module_Votes::installVoteScoreTable('site_dif_' . $sid, 1, 5, false, false, GWF_VoteScore::SHOW_RESULT_ALWAYS))) {
 			return false;
 		} else {
 			$this->saveVar('site_vote_dif', $votes->getID());
 			$this->setVar('site_vote_dif', $votes);
 		}
 
-		if (false === ($votes = Module_Votes::installVoteScoreTable('site_fun_'.$sid, 1, 5, false, false, GWF_VoteScore::SHOW_RESULT_ALWAYS))) {
+		if (false === ($votes = Module_Votes::installVoteScoreTable('site_fun_' . $sid, 1, 5, false, false, GWF_VoteScore::SHOW_RESULT_ALWAYS))) {
 			return false;
 		} else {
 			$this->saveVar('site_vote_fun', $votes->getID());
@@ -701,7 +701,7 @@ class WC_Site extends WC_SiteBase
 			return true;
 		}
 
-		$title = 'Comments on '.$this->getSitename();
+		$title = 'Comments on ' . $this->getSitename();
 		$options = GWF_ForumThread::GUEST_VIEW;
 		$thread = GWF_ForumThread::fakeThread($module->cfgWeChallUser(), $title, $this->getBoardID(), 0, 0, $options);
 		if (false === ($thread->insert())) {
@@ -752,7 +752,7 @@ class WC_Site extends WC_SiteBase
 		$min_score = self::MIN_VOTE_SCORE;
 
 		$sid = $this->getID();
-		$regat = GWF_TABLE_PREFIX.'wc_regat';
+		$regat = GWF_TABLE_PREFIX . 'wc_regat';
 
 		$votes = $this->getVotesDif();
 		$vsid = $this->getVar('site_vote_dif');
@@ -960,13 +960,13 @@ class WC_Site extends WC_SiteBase
 	 */
 	public function getSiteClass()
 	{
-		$classname = 'WCSite_'.$this->getVar('site_classname');
+		$classname = 'WCSite_' . $this->getVar('site_classname');
 
 		$paths = array('sites', 'sites/english', 'sites/french', 'sites/german', 'sites/korean', 'sites/polish', 'sites/spanish');
 
 		foreach ($paths as $path)
 		{
-			$path = sprintf(GWF_CORE_PATH.'module/WeChall/%s/%s.php', $path, $classname);
+			$path = sprintf(GWF_CORE_PATH . 'module/WeChall/%s/%s.php', $path, $classname);
 			if (file_exists($path))
 			{
 				require_once $path;
@@ -984,7 +984,7 @@ class WC_Site extends WC_SiteBase
 	// 		if ($this->isWarBox())
 // 		{
 		# New default site, handles warbox, warflags, and the reference implementation of old scorescript.
-		require_once GWF_CORE_PATH.'module/WeChall/sites/warbox/WCSite_WARBOX.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/sites/warbox/WCSite_WARBOX.php';
 		return new WCSite_WARBOX($this->getGDOData());
 // 		}
 
@@ -994,7 +994,7 @@ class WC_Site extends WC_SiteBase
 
 	public function recalcAvg()
 	{
-		$avg = GDO::table('WC_RegAt')->selectVar('AVG(regat_onsitescore)', 'regat_sid='.$this->getID());
+		$avg = GDO::table('WC_RegAt')->selectVar('AVG(regat_onsitescore)', 'regat_sid=' . $this->getID());
 		return $this->saveVar('site_avg', $avg);
 	}
 
@@ -1212,7 +1212,7 @@ class WC_Site extends WC_SiteBase
 			);
 		WC_PushNotification::pushUserSiteUpdate($user, $this, $before, $after);
 
-		return new GWF_Result(GWF_HTML::lang('You').' '.GWF_HTML::display($comment), false);
+		return new GWF_Result(GWF_HTML::lang('You') . ' ' . GWF_HTML::display($comment), false);
 	}
 
 	private function getUserHistType($old_score, $new_score, $onlink)
@@ -1446,8 +1446,8 @@ class WC_Site extends WC_SiteBase
 	{
 		$db = gdo_db();
 		$back = array();
-		$sites = GWF_TABLE_PREFIX.'wc_site';
-		$langs = GWF_TABLE_PREFIX.'language';
+		$sites = GWF_TABLE_PREFIX . 'wc_site';
+		$langs = GWF_TABLE_PREFIX . 'language';
 		$query = "SELECT DISTINCT $langs.* FROM $sites JOIN $langs ON lang_id=site_language";
 		if (false === ($result = $db->queryRead($query))) {
 			return $back;

@@ -11,7 +11,7 @@
 
 	foreach ($keys as $i => $txt)
 	{
-		$href = GWF_WEB_ROOT.'zeitreihenvergleich/eisdiele/'.$i;
+		$href = GWF_WEB_ROOT . 'zeitreihenvergleich/eisdiele/' . $i;
 		echo sprintf('<a href="%s">%s</a>', $href, $txt);
 	}
 		?>

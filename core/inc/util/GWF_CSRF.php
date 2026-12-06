@@ -20,7 +20,7 @@ final class GWF_CSRF
 	public static function hiddenForm($userdata)
 	{
 		$token = self::generateToken($userdata);
-		return '<input type="hidden" name="'.self::TOKEN_NAME.'" value="'.$token.'"/>';
+		return '<input type="hidden" name="' . self::TOKEN_NAME . '" value="' . $token . '"/>';
 	}
 
 	/**

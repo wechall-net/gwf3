@@ -211,7 +211,7 @@ abstract class SR_Alchemist extends SR_Store
 			return false;
 		}
 
-		return $bot->rply('5291', array($dp, $product->getAmount().'x'.$product->displayFullName($player), $recipe[self::NAME], $this->getMissingIncredientsMessage($player, $recipe[self::INCREDIENTS])));
+		return $bot->rply('5291', array($dp, $product->getAmount() . 'x' . $product->displayFullName($player), $recipe[self::NAME], $this->getMissingIncredientsMessage($player, $recipe[self::INCREDIENTS])));
 	}
 
 	private function getMissingIncredientsMessage(SR_Player $player, array $need)
@@ -220,7 +220,7 @@ abstract class SR_Alchemist extends SR_Store
 		foreach ($need as $item)
 		{
 			$item instanceof SR_Item;
-			$back[] = $item->getAmount().'x'.$item->displayFullName($player);
+			$back[] = $item->getAmount() . 'x' . $item->displayFullName($player);
 		}
 		return GWF_Array::implodeHuman($back);
 	}

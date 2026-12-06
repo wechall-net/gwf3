@@ -7,7 +7,7 @@ final class GWF_Client extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'vs_client'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'vs_client'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -86,7 +86,7 @@ final class GWF_Client extends GDO
 	#############
 	### HREFs ###
 	#############
-	public function hrefZipper() { return GWF_WEB_ROOT.'index.php?mo=VersionServer&me=Purchase&zipper=true'; }
+	public function hrefZipper() { return GWF_WEB_ROOT . 'index.php?mo=VersionServer&me=Purchase&zipper=true'; }
 
 	###########################
 	### Modules and Designs ###

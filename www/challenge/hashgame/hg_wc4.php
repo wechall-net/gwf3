@@ -16,7 +16,7 @@ function hashgame_wc4_salt($len = 4)
 function hashgame_wc4($password)
 {
 	$salt = hashgame_wc4_salt(4); // Generate random salt.
-	return hash('sha1', HASHGAME_SALT_WC4.$password.$salt.HASHGAME_SALT_WC4, false).$salt;
+	return hash('sha1', HASHGAME_SALT_WC4 . $password . $salt . HASHGAME_SALT_WC4, false) . $salt;
 }
 
 # PS: If you like the algo, you can grab the whole src from /inc/util/Common.php

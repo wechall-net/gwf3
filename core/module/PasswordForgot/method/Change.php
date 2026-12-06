@@ -3,7 +3,7 @@ final class PasswordForgot_Change extends GWF_Method
 {
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^change_password/([0-9]+)/([0-9A-Za-z]+)$ index.php?mo=PasswordForgot&me=Change&token=$2&userid=$1'.PHP_EOL;
+		return 'RewriteRule ^change_password/([0-9]+)/([0-9A-Za-z]+)$ index.php?mo=PasswordForgot&me=Change&token=$2&userid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -16,7 +16,7 @@ final class PasswordForgot_Change extends GWF_Method
 			return $this->module->error('err_no_token');
 		}
 
-		require_once GWF_CORE_PATH.'module/Account/GWF_AccountChange.php';
+		require_once GWF_CORE_PATH . 'module/Account/GWF_AccountChange.php';
 		if (false === ($ac = GWF_AccountChange::checkToken($userid, $token, 'pass'))) {
 			return $this->module->error('err_no_token');
 		}
@@ -64,7 +64,7 @@ final class PasswordForgot_Change extends GWF_Method
 	{
 		$form = $this->getForm();
 		if (false !== ($errors = $form->validate($this->module))) {
-			return $errors.$this->templateChange($ac);
+			return $errors . $this->templateChange($ac);
 		}
 
 		$user = $ac->getUser();

@@ -10,10 +10,10 @@ final class Dog_Plugin
 	 */
 	public static function getPlugin() { return self::$PLUGIN[0]; }
 	private static $PLUGIN = array();
-	public static function getPlugDir() { return DOG_PATH.'dog_plugins/dog_plugin'; }
-	public static function getPlugDirDev() { return DOG_PATH.'dog_plugins/dog_plugin_dev'; }
-	public static function getPlugDirSecret() { return DOG_PATH.'dog_plugins/dog_plugin_secret'; }
-	public static function getPlugDirUser() { return DOG_PATH.'dog_plugins/dog_plugin_user_'.Dog::getUnixUsername(); }
+	public static function getPlugDir() { return DOG_PATH . 'dog_plugins/dog_plugin'; }
+	public static function getPlugDirDev() { return DOG_PATH . 'dog_plugins/dog_plugin_dev'; }
+	public static function getPlugDirSecret() { return DOG_PATH . 'dog_plugins/dog_plugin_secret'; }
+	public static function getPlugDirUser() { return DOG_PATH . 'dog_plugins/dog_plugin_user_' . Dog::getUnixUsername(); }
 	public static function sort_power_descending(Dog_Plugin $a, Dog_Plugin $b) { return $a->getPower() - $b->getPower(); }
 
 	/**
@@ -107,7 +107,7 @@ final class Dog_Plugin
 	public function argc() { return count($this->argv()); }
 	public function argvMsgFrom($from=1) { return implode(' ', array_slice($this->argv(), $from)); }
 	public function execute() { include $this->path; }
-	public function showHelp() { Dog::processFakeMessage('help '.$this->name); }
+	public function showHelp() { Dog::processFakeMessage('help ' . $this->name); }
 	public function getConfGlob($key, $def) { return Dog_Conf_Plug::getConf($this->name, $key, $def); }
 	public function getConfServ($key, $def) { return Dog_Conf_Plug_Serv::getConf($this->name, Dog::getServer()->getID(), $key, $def); }
 	public function getConfChan($key, $def) { return Dog_Conf_Plug_Chan::getConf($this->name, Dog::getChannel()->getID(), $key, $def); }
@@ -190,13 +190,13 @@ final class Dog_Plugin
 	private function replaceArgs($back, $args=NULL)
 	{
 		$t = Dog::getTrigger();
-		$back = str_replace(array('%BOT%', '%CMD%', '%T%'), array(Dog::getNickname(), $t.$this->name, $t), $back);
+		$back = str_replace(array('%BOT%', '%CMD%', '%T%'), array(Dog::getNickname(), $t . $this->name, $t), $back);
 		return $args === NULL ? $back : vsprintf($back, $args);
 	}
 
 	private function langNotFound($key, $args=NULL)
 	{
-		return $key.print_r($args, true);
+		return $key . print_r($args, true);
 	}
 
 	##############

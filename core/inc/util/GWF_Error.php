@@ -34,7 +34,7 @@ final class GWF_Error
 	 * shortpath and language
 	 **/
 	public static function err($key, $args=NULL) { return self::error('GWF', GWF_Debug::shortpath(GWF_HTML::lang($key, $args))); }
-	public static function err404($filename) { @header(Common::getProtocol().' 404 File not found'); return self::err('ERR_FILE_NOT_FOUND', array(htmlspecialchars($filename))); } # DEPRECATED
+	public static function err404($filename) { @header(Common::getProtocol() . ' 404 File not found'); return self::err('ERR_FILE_NOT_FOUND', array(htmlspecialchars($filename))); } # DEPRECATED
 	public static function error($title, $messages) { self::$static->addError($title, $messages); }
 	public static function message($title, $messages) { self::$static->addMessage($title, $messages); }
 	public static function warn($title, $messages) { self::$static->addCritical($title, $messages); }
@@ -135,7 +135,7 @@ final class GWF_Error
 			foreach ($messages as $msg)
 			{
 				$m = GWF_Debug::shortpath(self::decode($msg));
-				$back .= sprintf('0:%d:%s', strlen($m), $m).PHP_EOL;
+				$back .= sprintf('0:%d:%s', strlen($m), $m) . PHP_EOL;
 			}
 		}
 		GWF_Website::addDefaultOutput($back);

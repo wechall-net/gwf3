@@ -6,7 +6,7 @@ final class GWF_VoteMultiOpt extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'vote_multi_opt'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'vote_multi_opt'; }
 	public function getColumnDefines()
 	{
 		return array(

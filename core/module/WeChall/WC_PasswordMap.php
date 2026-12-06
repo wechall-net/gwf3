@@ -11,7 +11,7 @@ final class WC_PasswordMap extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_passmap'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_passmap'; }
 	public function getColumnDefines()
 	{
 		return array(
@@ -26,7 +26,7 @@ final class WC_PasswordMap extends GDO
 	const OLD_SECRET_SALT = '7qza+.!';
 	public static function oldHash($password)
 	{
-		return md5(md5($password).self::OLD_SECRET_SALT);
+		return md5(md5($password) . self::OLD_SECRET_SALT);
 	}
 
 	public static function convert(GWF_User $user, $password)

@@ -9,7 +9,7 @@ final class WC_Freeze extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'wc_freeze'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_freeze'; }
 	public function getColumnDefines()
 	{
 		return array(

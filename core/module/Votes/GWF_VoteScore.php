@@ -17,7 +17,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'vote_score'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'vote_score'; }
 	public function getOptionsName() { return 'vs_options'; }
 	public function getColumnDefines()
 	{
@@ -125,8 +125,8 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 //		}
 //	}
 
-	public function getEditHREF() { return GWF_WEB_ROOT.sprintf('index.php?mo=Votes&me=Staff&editvs=%s', $this->getID()); }
-	public function getShowHREF() { return GWF_WEB_ROOT.sprintf('index.php?mo=Votes&me=Staff&showvs=%s', $this->getID()); }
+	public function getEditHREF() { return GWF_WEB_ROOT . sprintf('index.php?mo=Votes&me=Staff&editvs=%s', $this->getID()); }
+	public function getShowHREF() { return GWF_WEB_ROOT . sprintf('index.php?mo=Votes&me=Staff&showvs=%s', $this->getID()); }
 
 	##################
 	### Convinient ###
@@ -180,7 +180,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 	 */
 	public static function getByName($name)
 	{
-		return self::table(__CLASS__)->selectFirstObject('*', "vs_name='".self::escape($name)."'");
+		return self::table(__CLASS__)->selectFirstObject('*', "vs_name='" . self::escape($name) . "'");
 	}
 
 	################
@@ -209,7 +209,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 
 		if ($max === $min)
 		{
-			GWF_Log::logCritical('NOTHING TO VOTE! (MIN==MAX=='.$min.')');
+			GWF_Log::logCritical('NOTHING TO VOTE! (MIN==MAX==' . $min . ')');
 			return false;
 		}
 
@@ -410,7 +410,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 	#############
 	public function hrefVote($score)
 	{
-		return GWF_WEB_ROOT.'vote/'.$this->getVar('vs_id').'/with/'.$score;
+		return GWF_WEB_ROOT . 'vote/' . $this->getVar('vs_id') . '/with/' . $score;
 	}
 
 	public function hrefButton($score, $size='16')
@@ -437,7 +437,7 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 	 */
 	public function onDelete()
 	{
-		if (false === GDO::table('GWF_VoteScoreRow')->deleteWhere('vsr_vsid='.$this->getID())) {
+		if (false === GDO::table('GWF_VoteScoreRow')->deleteWhere('vsr_vsid=' . $this->getID())) {
 			return false;
 		}
 

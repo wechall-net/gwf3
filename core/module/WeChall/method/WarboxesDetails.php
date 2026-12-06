@@ -10,7 +10,7 @@ final class WeChall_WarboxesDetails extends GWF_Method
 
 	public function getHTAccess()
 	{
-		return 'RewriteRule ^(\d+)-wargames-on- /index.php?mo=WeChall&me=WarboxesDetails&siteid=$1'.PHP_EOL;
+		return 'RewriteRule ^(\d+)-wargames-on- /index.php?mo=WeChall&me=WarboxesDetails&siteid=$1' . PHP_EOL;
 	}
 
 	public function execute()
@@ -45,7 +45,7 @@ final class WeChall_WarboxesDetails extends GWF_Method
 			'site_quickjump' => $this->module->templateSiteQuickjump('boxdetails'),
 			'boxes' => WC_Warbox::getBoxes($this->site, $orderby),
 			'site' => $this->site,
-			'sort_url' => GWF_WEB_ROOT.'index.php?mo=WeChall&me=WarboxesDetails&by=%BY%&dir=%DIR%&siteid='.$sid,
+			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=WeChall&me=WarboxesDetails&by=%BY%&dir=%DIR%&siteid=' . $sid,
 		);
 		return $this->module->templatePHP('warboxes_details.php', $tVars);
 	}

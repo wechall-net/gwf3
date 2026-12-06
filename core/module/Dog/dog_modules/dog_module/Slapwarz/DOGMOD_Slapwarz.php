@@ -56,7 +56,7 @@ final class DOGMOD_Slapwarz extends Dog_Module
 		$channel = Dog::getChannel();
 		$origin = $channel->getName();
 
-		require $this->getPath().'slaps.php';
+		require $this->getPath() . 'slaps.php';
 
 		$server = Dog::getServer();
 		$user = Dog::getUser();
@@ -117,7 +117,7 @@ final class DOGMOD_Slapwarz extends Dog_Module
 			if (false === Dog_SlapHistory::slap($user, $target, $adverb, $dmg_adv, $verb, $dmg_verb, $adjective, $dmg_adj, $item, $dmg_item, $damage)) {
 				return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
 			}
-			$message .= ' ('.$damage.' damage).';
+			$message .= ' (' . $damage . ' damage).';
 		}
 
 		$server->reply($message);
@@ -173,8 +173,8 @@ final class DOGMOD_Slapwarz extends Dog_Module
 
 		$db = gdo_db();
 		$userid = $user2->getVar('user_id');
-		$lsh = GWF_TABLE_PREFIX.'dog_slap_history';
-		$lsu = GWF_TABLE_PREFIX.'dog_slap_user';
+		$lsh = GWF_TABLE_PREFIX . 'dog_slap_history';
+		$lsu = GWF_TABLE_PREFIX . 'dog_slap_user';
 
 		$query = "SELECT COUNT(*) c , SUM(lsh_damage) sum, slapu_malus malus, slapu_malus_c malus_c FROM $lsh LEFT JOIN $lsu ON slapu_uid=$userid WHERE lsh_slapper=$userid";
 		if (false === ($result = $db->queryFirst($query))) {
@@ -250,16 +250,16 @@ final class DOGMOD_Slapwarz extends Dog_Module
 	private function onTop5DamageBest($rank)
 	{
 		$db = gdo_db();
-		$user = GWF_TABLE_PREFIX.'dog_users';
-		$user2 = GWF_TABLE_PREFIX.'dog_users';
-		$lsh = GWF_TABLE_PREFIX.'dog_slap_history';
+		$user = GWF_TABLE_PREFIX . 'dog_users';
+		$user2 = GWF_TABLE_PREFIX . 'dog_users';
+		$lsh = GWF_TABLE_PREFIX . 'dog_slap_history';
 		$limit = GDO::getLimit(1, Common::clamp(((int)$rank)-1, 0));
 		$query = "SELECT u.user_name slapper, u2.user_name target, s.* FROM $lsh s JOIN $user u ON u.user_id=lsh_slapper JOIN $user2 u2 ON u2.user_id=lsh_target ORDER BY lsh_damage DESC $limit";
 
-		echo $query.PHP_EOL;
+		echo $query . PHP_EOL;
 		if (false === ($row = $db->queryFirst($query)))
 		{
-			return 'No database record found.'.PHP_EOL;
+			return 'No database record found.' . PHP_EOL;
 		}
 
 		$adverb = Dog_SlapItem::getByID($row['lsh_adverb']);
@@ -278,13 +278,13 @@ final class DOGMOD_Slapwarz extends Dog_Module
 	private function onTop5Dealt($column, $text)
 	{
 		$db = gdo_db();
-		$user = GWF_TABLE_PREFIX.'dog_users';
-		$lsh = GWF_TABLE_PREFIX.'dog_slap_history';
+		$user = GWF_TABLE_PREFIX . 'dog_users';
+		$lsh = GWF_TABLE_PREFIX . 'dog_slap_history';
 		$limit = self::TOP5_COUNT;
 		$query = "SELECT u.user_name, SUM(lsh_damage) sum FROM $lsh s JOIN $user u ON u.user_id=$column GROUP BY $column ORDER BY sum DESC LIMIT $limit";
 
 		if (false === ($result = $db->queryRead($query))) {
-			return 'Database error in: '.__METHOD__.PHP_EOL;
+			return 'Database error in: ' . __METHOD__ . PHP_EOL;
 		}
 
 		$back = '';
@@ -302,13 +302,13 @@ final class DOGMOD_Slapwarz extends Dog_Module
 	private function onTop5Count($column, $text)
 	{
 		$db = gdo_db();
-		$user = GWF_TABLE_PREFIX.'dog_users';
-		$lsh = GWF_TABLE_PREFIX.'dog_slap_history';
+		$user = GWF_TABLE_PREFIX . 'dog_users';
+		$lsh = GWF_TABLE_PREFIX . 'dog_slap_history';
 		$limit = self::TOP5_COUNT;
 		$query = "SELECT u.user_name, COUNT(*) cnt FROM $lsh s JOIN $user u ON u.user_id=$column GROUP BY $column ORDER BY cnt DESC LIMIT $limit";
 
 		if (false === ($result = $db->queryRead($query))) {
-			return 'Database error in: '.__METHOD__.PHP_EOL;
+			return 'Database error in: ' . __METHOD__ . PHP_EOL;
 		}
 
 		$back = '';

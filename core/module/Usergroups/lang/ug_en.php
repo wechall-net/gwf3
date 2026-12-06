@@ -7,9 +7,9 @@ $lang = array(
 
 	# Avatar Gallery
 	'pt_avatars' => 'Avatar Gallery.',
-	'pi_avatars' => 'The '.GWF_SITENAME.' avatar gallery.',
-	'mt_avatars' => GWF_SITENAME.', Avatar, Gallery',
-	'md_avatars' => 'The user avatar gallery on '.GWF_SITENAME,
+	'pi_avatars' => 'The ' . GWF_SITENAME . ' avatar gallery.',
+	'mt_avatars' => GWF_SITENAME . ', Avatar, Gallery',
+	'md_avatars' => 'The user avatar gallery on ' . GWF_SITENAME,
 
 	# Table Headers
 	'th_name' => 'Groupname',
@@ -75,10 +75,10 @@ $lang = array(
 	'sel_join_8' => 'Click and Join',
 	'sel_join_16' => 'By Script',
 	'sel_view_type' => 'Select the visibility for your group',
-	'sel_view_'.(0x100) => 'Public Forums',
-	'sel_view_'.(0x200) => 'Only '.GWF_SITENAME.' Members',
-	'sel_view_'.(0x400) => 'Only members of this Group',
-	'sel_view_'.(0x800) => 'By Script',
+	'sel_view_' . (0x100) => 'Public Forums',
+	'sel_view_' . (0x200) => 'Only ' . GWF_SITENAME . ' Members',
+	'sel_view_' . (0x400) => 'Only members of this Group',
+	'sel_view_' . (0x800) => 'By Script',
 
 	# Admin
 	'cfg_ug_level' => 'User Level needed to create a group',
@@ -87,13 +87,13 @@ $lang = array(
 //	'cfg_ug_bid' => 'Parent Board for Usergroup',
 
 	# EMails
-	'mail_subj_req' => GWF_SITENAME.': %s wants to join the group %s',
+	'mail_subj_req' => GWF_SITENAME . ': %s wants to join the group %s',
 	'mail_body_req' =>
-		'Dear %s,'.PHP_EOL.
-		PHP_EOL.
-		'%s likes to join the usergroup &quot;%s&quot;.'.PHP_EOL.
-		'To accept this request you can visit the link below:'.PHP_EOL.
-		PHP_EOL.
+		'Dear %s,' . PHP_EOL .
+		PHP_EOL .
+		'%s likes to join the usergroup &quot;%s&quot;.' . PHP_EOL .
+		'To accept this request you can visit the link below:' . PHP_EOL .
+		PHP_EOL .
 		'%s',
 
 	# V2.01 finish + your groups
@@ -115,11 +115,11 @@ $lang = array(
 	# v2.04
 	'invite_title' => 'Invitation to %s',
 	'invite_message' =>
-		'Hello %s,'.PHP_EOL.
-		PHP_EOL.
-		'%s just invited you to join his usergroup \'%s\'.'.PHP_EOL.
-		'To join his group, you can visit this page: %s'.PHP_EOL.
-		PHP_EOL.
+		'Hello %s,' . PHP_EOL .
+		PHP_EOL .
+		'%s just invited you to join his usergroup \'%s\'.' . PHP_EOL .
+		'To join his group, you can visit this page: %s' . PHP_EOL .
+		PHP_EOL .
 		'If you don`t want to join the group, you can ignore this PM, or deny the request by visiting this page: %s',
 
 	# v2.05 (Jinx Edition)

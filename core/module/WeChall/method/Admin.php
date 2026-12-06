@@ -33,11 +33,11 @@ final class WeChall_Admin extends GWF_Method
 		}
 
 		if (false !== Common::getPost('hardlink')) {
-			return $this->onHardlink().$this->templateAdmin();
+			return $this->onHardlink() . $this->templateAdmin();
 		}
 
 		if (false !== Common::getGet('condense_graphs')) {
-			return $this->onCondenseGraphs().$this->templateAdmin();
+			return $this->onCondenseGraphs() . $this->templateAdmin();
 		}
 
 		return $this->templateAdmin();
@@ -66,13 +66,13 @@ final class WeChall_Admin extends GWF_Method
 	private function onCacheChallTags()
 	{
 		$this->module->cacheChallTags();
-		return $this->module->message('msg_cached_ctags').
+		return $this->module->message('msg_cached_ctags') .
 		$this->templateAdmin();
 	}
 
 	private function onCacheSiteTags()
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_SiteCats.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteCats.php';
 		WC_SiteCats::fixCatBits();
 		$this->fixFavCats();
 		return $this->templateAdmin();
@@ -80,8 +80,8 @@ final class WeChall_Admin extends GWF_Method
 
 	private function fixFavCats()
 	{
-		require_once GWF_CORE_PATH.'module/WeChall/WC_FavCats.php';
-		$cats = GWF_TABLE_PREFIX.'wc_sitecat';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_FavCats.php';
+		$cats = GWF_TABLE_PREFIX . 'wc_sitecat';
 		$table = GDO::table('WC_FavCats');
 		if (false === $table->deleteWhere("IF((SELECT 1 FROM $cats WHERE sitecat_name=wcfc_cat LIMIT 1), 0, 1)")) {
 			echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
@@ -94,7 +94,7 @@ final class WeChall_Admin extends GWF_Method
 	private function onRecalcEverything()
 	{
 		set_time_limit(600); # 10 minutes should be enough
-		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_RegAt.php';
 
 		$wc = Module_WeChall::instance();
 		$wc->includeClass('WC_Warflag');
@@ -116,12 +116,12 @@ final class WeChall_Admin extends GWF_Method
 	private function onFixChalls()
 	{
 		$table = GDO::table('WC_Challenge');
-		$solved = GWF_TABLE_PREFIX.'wc_chall_solved';
+		$solved = GWF_TABLE_PREFIX . 'wc_chall_solved';
 
 		if (false === ($challs = $table->selectObjects('*')))
 //		if (false === ($challs = $table->selectAll()))
 		{
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateAdmin();
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)) . $this->templateAdmin();
 		}
 
 		foreach ($challs as $chall)
@@ -132,12 +132,12 @@ final class WeChall_Admin extends GWF_Method
 				'chall_creator_name' => $this->fixComma($chall->getVar('chall_creator_name')),
 				'chall_tags' => $this->fixComma($chall->getVar('chall_tags')),
 			))) {
-				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateAdmin();
+				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)) . $this->templateAdmin();
 			}
 		}
 
 		if (false === $table->update("chall_solvecount=(SELECT COUNT(*) FROM $solved WHERE csolve_cid=chall_id AND csolve_date!='')")) {
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateAdmin();
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)) . $this->templateAdmin();
 		}
 
 		return $this->templateAdmin();
@@ -154,7 +154,7 @@ final class WeChall_Admin extends GWF_Method
 	private function onFixIRC()
 	{
 		if (false === ($sites = GDO::table('WC_Site')->selectObjects())) {
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateAdmin();
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)) . $this->templateAdmin();
 		}
 		foreach ($sites as $site)
 		{
@@ -172,7 +172,7 @@ final class WeChall_Admin extends GWF_Method
 		if (1 === preg_match('#^ircs?://#', $url)) {
 			return $url;
 		}
-		return 'irc://'.$url;
+		return 'irc://' . $url;
 	}
 
 	################
@@ -246,8 +246,8 @@ final class WeChall_Admin extends GWF_Method
 		$site = $this->site;
 		$user = $this->user;
 
-		require_once GWF_CORE_PATH.'module/WeChall/WC_RegAt.php';
-		require_once GWF_CORE_PATH.'module/WeChall/WC_Freeze.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_RegAt.php';
+		require_once GWF_CORE_PATH . 'module/WeChall/WC_Freeze.php';
 
 		if (false !== WC_RegAt::getRegatRow($user->getID(), $site->getID())) {
 			return $this->module->error('err_already_linked', array($site->displayName()));

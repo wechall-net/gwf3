@@ -50,7 +50,7 @@ final class Helpdesk_FAQAdd extends GWF_Method
 	{
 		$form = $this->formAdd();
 		if (false !== ($error = $form->validate($this->module))) {
-			return $error.$this->templateAdd();
+			return $error . $this->templateAdd();
 		}
 
 		$faq = new GWF_HelpdeskFAQ(array(
@@ -62,7 +62,7 @@ final class Helpdesk_FAQAdd extends GWF_Method
 		));
 
 		if (false === ($faq->insert())) {
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)).$this->templateAdd();
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__)) . $this->templateAdd();
 		}
 
 		return $this->module->message('msg_faq_add');

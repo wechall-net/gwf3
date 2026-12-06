@@ -25,7 +25,7 @@ final class GWF_Guestbook extends GDO
 	### GDO ###
 	###########
 	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX.'guestbook'; }
+	public function getTableName() { return GWF_TABLE_PREFIX . 'guestbook'; }
 	public function getOptionsName() { return 'gb_options'; }
 	public function getColumnDefines()
 	{
@@ -69,7 +69,7 @@ final class GWF_Guestbook extends GDO
 	#############
 	public function hrefEdit()
 	{
-		return GWF_WEB_ROOT.'guestbook/edit/'.$this->getID();
+		return GWF_WEB_ROOT . 'guestbook/edit/' . $this->getID();
 	}
 
 	#####################

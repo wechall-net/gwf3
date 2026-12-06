@@ -5,8 +5,8 @@ $lang = array(
 	'sel_folder' => 'Scegli Cartella',
 
 	# Info
-	'pt_guest' => 'PM da utenti non registrati su '.GWF_SITENAME,
-	'pi_guest' => 'Su '.GWF_SITENAME.' è possibile inviare un PM ad un altro utente senza essere connessi, ma quell\'utente non potrà rispondere. Tuttavia, può essere utilizzato per notificare un bug velocemente.',
+	'pt_guest' => 'PM da utenti non registrati su ' . GWF_SITENAME,
+	'pi_guest' => 'Su ' . GWF_SITENAME . ' è possibile inviare un PM ad un altro utente senza essere connessi, ma quell\'utente non potrà rispondere. Tuttavia, può essere utilizzato per notificare un bug velocemente.',
 	'pi_trashcan' => 'Questo è il tuo Cestino, i messaggi non sono realmente cancellati, ma possono essere ripristinati.',
 
 	# Buttons
@@ -100,39 +100,39 @@ $lang = array(
 //	'th_pm_options' => 'Options',
 
 	# Welcome PM
-	'wpm_title' => 'Benvenuto su '.GWF_SITENAME,
+	'wpm_title' => 'Benvenuto su ' . GWF_SITENAME,
 	'wpm_message' =>
-		'Caro %s'.PHP_EOL.
-		PHP_EOL.
-		'Benvenuto su'.GWF_SITENAME.''.PHP_EOL.
-		PHP_EOL.
-		'Speriamo che le piacca il nostro sito e si possa divertire.'.PHP_EOL,
+		'Caro %s' . PHP_EOL .
+		PHP_EOL .
+		'Benvenuto su' . GWF_SITENAME . '' . PHP_EOL .
+		PHP_EOL .
+		'Speriamo che le piacca il nostro sito e si possa divertire.' . PHP_EOL,
 
 	# New PM Email
-	'mail_subj' => GWF_SITENAME.': Nuovo PM da %s',
+	'mail_subj' => GWF_SITENAME . ': Nuovo PM da %s',
 	'mail_body' =>
-		'Salve %s'.PHP_EOL.
-		PHP_EOL.
-		'Le è stato inviato un PM su '.GWF_SITENAME.'.'.PHP_EOL.
-		PHP_EOL.
-		'Da: %s'.PHP_EOL.
-		'Titolo: %s'.PHP_EOL.
-		PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		PHP_EOL.
-		'--------------------------------------------------------------------------'.
-		PHP_EOL.
-		PHP_EOL.
-		'Può velocemente:'.PHP_EOL.
-		'Spostare automaticamente il messaggio in una cartella (Auto-Folder):'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Cancella il messaggio:'.PHP_EOL.
-		'%s'.PHP_EOL.
-		PHP_EOL.
-		'Cordiali saluti,'.PHP_EOL.
-		'Il Bot di '.GWF_SITENAME.PHP_EOL,
+		'Salve %s' . PHP_EOL .
+		PHP_EOL .
+		'Le è stato inviato un PM su ' . GWF_SITENAME . '.' . PHP_EOL .
+		PHP_EOL .
+		'Da: %s' . PHP_EOL .
+		'Titolo: %s' . PHP_EOL .
+		PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		PHP_EOL .
+		'--------------------------------------------------------------------------' .
+		PHP_EOL .
+		PHP_EOL .
+		'Può velocemente:' . PHP_EOL .
+		'Spostare automaticamente il messaggio in una cartella (Auto-Folder):' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Cancella il messaggio:' . PHP_EOL .
+		'%s' . PHP_EOL .
+		PHP_EOL .
+		'Cordiali saluti,' . PHP_EOL .
+		'Il Bot di ' . GWF_SITENAME . PHP_EOL,
 
 	# Admin Config
 	'cfg_pm_captcha' => 'Usa Captcha per gli utenti non registrati?',

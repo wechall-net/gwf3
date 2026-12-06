@@ -12,11 +12,11 @@ final class Chat_Page extends GWF_Method
 		GWF_Website::setPageTitle($this->module->lang('pt_chat'));
 		GWF_Website::setMetaTags($this->module->lang('mt_chat'));
 
-		GWF_Website::addJavascript(GWF_WEB_ROOT.'js/module/Chat/gwf_chat.js?v=4');
+		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/module/Chat/gwf_chat.js?v=4');
 
 		if (false !== (Common::getPost('post')))
 		{
-			return $this->onPost().$this->templatePage();
+			return $this->onPost() . $this->templatePage();
 		}
 
 		return $this->templatePage();
@@ -59,9 +59,9 @@ final class Chat_Page extends GWF_Method
 			'onlinetime' => $this->module->getOnlineTime(),
 			'peaktime' => $this->module->getMessagePeak(),
 			'lagtime' => $this->module->cfgLagPing(),
-			'href_history' => GWF_WEB_ROOT.'chat/history',
-			'href_webchat' => GWF_WEB_ROOT.'chat',
-			'href_ircchat' => GWF_WEB_ROOT.'irc_chat',
+			'href_history' => GWF_WEB_ROOT . 'chat/history',
+			'href_webchat' => GWF_WEB_ROOT . 'chat',
+			'href_ircchat' => GWF_WEB_ROOT . 'irc_chat',
 			'mibbit_url' => $this->module->cfgMibbitURL(),
 			'mibbit' => $this->module->cfgMibbit(),
 			'gwf_chat' => $this->module->cfgGWFChat(),

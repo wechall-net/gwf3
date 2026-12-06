@@ -32,11 +32,11 @@ class GWF_HTTPSock {
 
 		$post_string = '';
 		foreach($post as $name => $value) {
-			$post_string.= ($urlencoded?$name:urlencode($name)).'='.($urlencoded?$value:urlencode($value)).'&';
+			$post_string.= ($urlencoded?$name:urlencode($name)) . '=' . ($urlencoded?$value:urlencode($value)) . '&';
 		}
 		$post_string = substr($post_string, 0, -1);
 
-		$header.= "Content-Length: ".strlen($post_string)."\r\n\r\n";
+		$header.= "Content-Length: " . strlen($post_string) . "\r\n\r\n";
 		$header.= $post_string;
 
 		return $this->_getResponse('POST', $path, $header);
@@ -78,7 +78,7 @@ class GWF_HTTPSock {
 				usleep(500000);
 				return $this->_connect();
 			} else {
-				trigger_error('Could not connect to '.$this->host.' ('.$this->ip.') on port '.$this->port);
+				trigger_error('Could not connect to ' . $this->host . ' (' . $this->ip . ') on port ' . $this->port);
 				return false;
 			}
 		}
@@ -93,19 +93,19 @@ class GWF_HTTPSock {
 			}
 		}
 
-		$header = $method.' '.$path." HTTP/1.1\r\n";
-		$header.= "Host: ".$this->host."\r\n";
+		$header = $method . ' ' . $path . " HTTP/1.1\r\n";
+		$header.= "Host: " . $this->host . "\r\n";
 
 		if(!empty($this->cookies)) {
 			$cookie_string = 'Cookie: ';
 			foreach($this->cookies as $name => $value) {
-				$cookie_string.= $name.'='.$value.';';
+				$cookie_string.= $name . '=' . $value . ';';
 			}
 			$cookie_string = substr($cookie_string, 0, -1);
-			$header.= $cookie_string."\r\n";
+			$header.= $cookie_string . "\r\n";
 		}
 
-		if($this->userAgent) { $header.= "User-Agent: ".$this->userAgent."\r\n"; }
+		if($this->userAgent) { $header.= "User-Agent: " . $this->userAgent . "\r\n"; }
 
 		$header.= "Connection: Keep-Alive\r\n";
 
@@ -210,7 +210,7 @@ class GWF_HTTPSock {
 
 			$next_length = hexdec(trim(fgets($this->socket)));
 			if($next_length) {
-				return $body.$this->_getBody($next_length, true);
+				return $body . $this->_getBody($next_length, true);
 			} else {
 				do {
 					$line = fgets($this->socket);
