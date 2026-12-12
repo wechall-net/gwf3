@@ -68,7 +68,7 @@ final class PM_Search extends GWF_Method
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);
 		$page = Common::clamp(intval(Common::getGet('page')), 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
-		$result = $pms->selectObjects('*', $conditions, $orderby, $ipp, $from);# search(self::$fields, $term, $orderby, $ipp, $from);
+		$result = $pms->selectObjects('*', $conditions, $orderby, $ipp, $from); # search(self::$fields, $term, $orderby, $ipp, $from);
 		$href = GWF_WEB_ROOT . 'index.php?mo=PM&amp;me=Search&amp;term=' . urlencode($term) . '&amp;page=%PAGE%&amp;by=' . urlencode($by) . '&amp;dir=' . urlencode($dir);
 		$tVars = array(
 			'form_q' => $this->getFormQuick()->templateX($this->module->lang('ft_quicksearch'), false, GWF_WEB_ROOT . 'index.php?mo=PM&me=Search'),

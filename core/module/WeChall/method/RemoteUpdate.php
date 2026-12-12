@@ -16,7 +16,7 @@ final class WeChall_RemoteUpdate extends GWF_Method
 	{
 		$syntax = 'syntax: ' . Common::getAbsoluteURL('remoteupdate.php') . '?sitename=FOO&username=BAR';
 		$server = htmlspecialchars($_SERVER['SERVER_NAME'], ENT_QUOTES);
-		$unknownsite = 'Join us: ' . Common::getAbsoluteURL('join_us');# "Join us: http://$server/join.php";
+		$unknownsite = 'Join us: ' . Common::getAbsoluteURL('join_us'); # "Join us: http://$server/join.php";
 		$unknownuser = 'Register at ' . Common::getAbsoluteURL('register') . ' for global ranking. Please note that the username is case sensitive for remoteupdates.';
 
 		// flag for images. 0=normal text, 1=default image, we can assign different image styles to higher numbers

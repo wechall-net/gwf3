@@ -210,7 +210,7 @@ abstract class SR_Mount extends SR_Equipment
 		// 		$attempt = $player->getConst('_SL4_HIJACK') + 1;
 
 		# Dice!
-		$atkmin = 0;     $atkmax = $locpic + $elec + $thief;
+		$atkmin = 0; $atkmax = $locpic + $elec + $thief;
 		$defmin = $lock; $defmax = $lock * 1.5 + 1.0;
 		$atk = Shadowfunc::diceFloat($atkmin, $atkmax);
 		$def = Shadowfunc::diceFloat($defmin, $defmax);

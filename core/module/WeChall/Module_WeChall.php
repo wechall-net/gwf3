@@ -54,7 +54,7 @@ final class Module_WeChall extends GWF_Module
 	//	public function cfgSiteBoardID() { return intval($this->getModuleVar('wc_site_board', 0)); }
 	//	public function cfgSolutionBoardID() { return intval($this->getModuleVar('wc_sol_board', 0)); }
 	//	public function cfgChallengeBoardID() { return intval($this->getModuleVar('wc_chall_board', 0)); }
-	public function cfgSiteMasterTime() { return $this->getModuleVar('wc_sitemas_dur', GWF_Time::ONE_WEEK);}
+	public function cfgSiteMasterTime() { return $this->getModuleVar('wc_sitemas_dur', GWF_Time::ONE_WEEK); }
 	public function cfgLastActiveTime() { return $this->getModuleVar('wc_active_time', GWF_Time::ONE_DAY); }
 
 	public function cfgSiteBoardID() { return GWF_ForumBoard::getByTitle(self::BOARD_SITES)->getID(); }

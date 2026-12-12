@@ -56,6 +56,6 @@ $mb = (WC_HTML::wantFooter()) ? ' style="margin-bottom: -48px;"' : '';
 if (!defined('NO_HEADER_PLEASE'))
 {
 	#echo GWF_Doctype::getDoctype(GWF_DEFAULT_DOCTYPE);
-	echo $gwf->onDisplayHead();# . '<div id="page_wrap">';
+	echo $gwf->onDisplayHead(); # . '<div id="page_wrap">';
 }
 ?>

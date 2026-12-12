@@ -1448,7 +1448,7 @@ final class SR_Party extends GDO
 
 	public function displayLastETA()
 	{
-		$duration = $this->getVar('sr4pa_last_eta') - $this->getETA();# + Shadowrun4::getTime();
+		$duration = $this->getVar('sr4pa_last_eta') - $this->getETA(); # + Shadowrun4::getTime();
 		//		$duration = $this->getVar('sr4pa_last_eta') - Shadowrun4::getTime();
 		return $duration <= 0 ? '0s' : GWF_Time::humanDuration($duration);
 	}

@@ -1,5 +1,5 @@
 <?php $t = $tVars['thread']; $t instanceof GWF_ForumThread; $actions = $tVars['actions']; $title = $tVars['title']; ?>
-<?php $pc = $tLang->lang('posts');  ?>
+<?php $pc = $tLang->lang('posts'); ?>
 
 <?php if ($tVars['nav']) { ?>
 	<div class="gwf_board_quicktree"><?php echo Module_Forum::getNavTree(); ?></div>

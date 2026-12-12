@@ -30,7 +30,7 @@ function wcstatsSitegroup(array &$sites, $text)
 		$site instanceof WC_Site;
 		$siteid = $site->getVar('site_id');
 		$sitename = $site->display('site_name');
-		$sel = GWF_HTML::checked($site->hasVar('sel'));# === true);
+		$sel = GWF_HTML::checked($site->hasVar('sel')); # === true);
 		echo sprintf('<input type="checkbox" %s name="site[%s]" onclick="wcStatsCheckSite(this)" value="%s" />%s', $sel, $siteid, $siteid, $sitename) . PHP_EOL;
 	}
 	echo '</div>';

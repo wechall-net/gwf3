@@ -59,7 +59,7 @@ final class GWF_Profile extends GDO
 	public function isHidden(GWF_User $user) { return $this->isHiddenLevel($user->getLevel()); }
 	public function isContactHidden(GWF_User $user) { return $this->isContactHiddenLevel($user->getLevel()); }
 	public function isEMailHidden() { return $this->isOptionEnabled(self::HIDE_EMAIL); }
-	public function isCountryHidden() { return $this->isOptionEnabled(self::HIDE_COUNTRY);}
+	public function isCountryHidden() { return $this->isOptionEnabled(self::HIDE_COUNTRY); }
 	//	public function isBirthdayHidden() { return !$this->isOptionEnabled(self::SHOW_BIRTHDAY); }
 	public function displayAboutMe() { return GWF_Message::display($this->getVar('prof_about_me')); }
 	public function isGuestHidden() { return $this->isOptionEnabled(self::HIDE_GUESTS); }

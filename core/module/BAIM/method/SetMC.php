@@ -68,7 +68,7 @@ final class BAIM_SetMC extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}
 
-		return $this->module->message('msg_set_mc');#, GWF_HTML::display($mc));
+		return $this->module->message('msg_set_mc'); #, GWF_HTML::display($mc));
 	}
 }
 ?>

@@ -396,7 +396,7 @@ final class WeChall_LinkedSites extends GWF_Method
 
 		$site->increase('site_linkcount', -1);
 
-		WC_RegAt::calcTotalscores();# (GWF_Session::getUser());
+		WC_RegAt::calcTotalscores(); # (GWF_Session::getUser());
 
 		$user = GWF_User::getByID($userid);
 		$new_totalscore = $user->getVar('user_level');

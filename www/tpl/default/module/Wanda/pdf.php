@@ -54,6 +54,6 @@ padding: 16px 32px;
 </head>
 <body>
 <h1><?php echo $tVars['title']; ?></h1>
-<?php echo $tVars['pages'];?>
+<?php echo $tVars['pages']; ?>
 </body>
 </html>

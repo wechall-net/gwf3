@@ -46,7 +46,7 @@ final class WeChall_Tools extends GWF_Method
 		$box = GWF_Box::box($this->module->lang('pi_viewcount', array($count)));
 
 		# Translations
-		$langpath = $this->module->getDir() . '/lang/' . $file;#.'/'.$file;
+		$langpath = $this->module->getDir() . '/lang/' . $file; #.'/'.$file;
 		$trans = new GWF_LangTrans($langpath);
 		GWF_Website::setPageTitle($trans->lang('page_title'));
 		GWF_Website::setMetaTags($trans->lang('meta_tags'));

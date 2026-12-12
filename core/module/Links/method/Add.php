@@ -130,7 +130,7 @@ final class Links_Add extends GWF_Method
 	public function validate_link_href(Module_Links $m, $arg) { return GWF_LinksValidator::validate_href($this->module, $arg, true); }
 	public function validate_link_descr(Module_Links $m, $arg) { return GWF_LinksValidator::validate_descr1($this->module, $arg); }
 	public function validate_link_descr2(Module_Links $m, $arg) { return GWF_LinksValidator::validate_descr2($this->module, $arg); }
-	public function validate_link_lang(Module_Links $m, $arg) { return GWF_LinksValidator::vaildate_language($this->module, $arg);}
+	public function validate_link_lang(Module_Links $m, $arg) { return GWF_LinksValidator::vaildate_language($this->module, $arg); }
 
 	private function onAdd()
 	{

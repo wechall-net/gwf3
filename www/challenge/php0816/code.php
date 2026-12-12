@@ -109,7 +109,7 @@ function php0816Highlighter()
 	global $highlights; # <-- global highlights :D
 
 	# SOMEONE SAID THIS WILL FIX IT, BUT PEOPLE CAN STILL SEE solution.php :(  #
-	$filename = str_replace(array('/', '\\', '..'), '', Common::getGet('src'));#
+	$filename = str_replace(array('/', '\\', '..'), '', Common::getGet('src')); #
 
 	if (false === ($text = @file_get_contents($filename)))
 	{

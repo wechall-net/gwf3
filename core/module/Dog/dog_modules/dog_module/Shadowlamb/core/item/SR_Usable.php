@@ -29,7 +29,7 @@ abstract class SR_Usable extends SR_Item
 		if ($player->isFighting())
 		{
 			$busy = $player->busy($this->getItemUsetime());
-			$busymsg = $player->lang('busy', array($busy));#sprintf(' %ds busy.', $busy);
+			$busymsg = $player->lang('busy', array($busy)); #sprintf(' %ds busy.', $busy);
 		} else
 		{
 			$busymsg = '';

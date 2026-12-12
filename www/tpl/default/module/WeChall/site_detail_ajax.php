@@ -114,7 +114,7 @@ if ($telegram = $site->getVar('site_whatsapp'))
 ?>
 </table>
 
-<?php if ($tVars['jquery']) { return;} ?>
+<?php if ($tVars['jquery']) { return; } ?>
 
 <?php
 $count = count($tVars['latest_players']);

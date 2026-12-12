@@ -181,7 +181,7 @@ abstract class SR_Location
 
 	public function hasTalkCommand(SR_Player $player, $command)
 	{
-		return array_key_exists($command, $this->getNPCS($player));#  TalkCommands($player));
+		return array_key_exists($command, $this->getNPCS($player)); #  TalkCommands($player));
 	}
 
 	/**

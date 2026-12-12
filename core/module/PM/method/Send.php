@@ -272,7 +272,7 @@ final class PM_Send extends GWF_Method
 
 	public function getReceiver()
 	{
-		return $this->rec;# === false ? $this->pm->getSender() : $this->rec->getID();
+		return $this->rec; # === false ? $this->pm->getSender() : $this->rec->getID();
 	}
 
 	private function createNewPM(GWF_Form $form)

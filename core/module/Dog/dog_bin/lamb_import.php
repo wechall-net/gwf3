@@ -1,5 +1,5 @@
 <?php
-class Lamb_Server{const BNC_MODE=1;}
+class Lamb_Server{const BNC_MODE=1; }
 
 $lamb_conf = GWF_PATH . 'core/module/Lamb/lamb_bin/Lamb_Config.php';
 require_once $lamb_conf;

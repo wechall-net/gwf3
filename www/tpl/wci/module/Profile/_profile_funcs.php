@@ -148,7 +148,7 @@ function wcProfileFavLinks(GWF_User $user, Module_Links $mod_links)
 	$links = array();
 	while (false !== ($row = $db->fetchAssoc($result)))
 	{
-		$links[] = new GWF_Links($row);#$linksT->createClass($row);
+		$links[] = new GWF_Links($row); #$linksT->createClass($row);
 	}
 
 	if (0 === ($count = count($links))) {
@@ -183,7 +183,7 @@ function wcProfileOwnLinks(GWF_User $user, Module_Links $mod_links)
 	$links = array();
 	while (false !==($row = $db->fetchAssoc($result)))
 	{
-		$links[] = new GWF_Links($row);# $linksT->createClass($row);
+		$links[] = new GWF_Links($row); # $linksT->createClass($row);
 	}
 
 	if (0 === ($count = count($links))) {

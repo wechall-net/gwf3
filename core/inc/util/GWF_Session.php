@@ -321,7 +321,7 @@ final class GWF_Session extends GDO
 		# Keep only N sessions for one user
 		if (false === ($result = self::$SESSION->selectFirst('sess_id min', "sess_user=$userid", 'sess_id DESC', NULL, self::ARRAY_N, GWF_SESS_PER_USER-1)))
 		{
-			$cut_id = '1';#return false;
+			$cut_id = '1'; #return false;
 		} else
 		{
 			$cut_id = $result[0];

@@ -35,7 +35,7 @@ function bacon2_prepare_hidden(WC_Challenge $chall)
 	$solution = WC_CryptoChall::generateSolution($SOLUTION, true, false);
 	$hidden = $chall->lang('hidden', array($solution));
 	$hidden = str_replace(' ', 'X', $hidden);
-	$hidden = strtoupper($hidden);#.'XX';
+	$hidden = strtoupper($hidden); #.'XX';
 	return $hidden;
 }
 
