@@ -10,7 +10,7 @@ final class OrkHQ_HalfTroll extends SR_NPC
 			'weapon' => array('BaseballBat', 'IronPipe', 'Club', 'Knife'),
 			'armor' => 'LeatherVest',
 			'legs' => 'Trousers',
-			'boots' => array('Sneakers','Sandals'),
+			'boots' => array('Sneakers', 'Sandals'),
 		);
 	}
 	public function getNPCModifiers() {

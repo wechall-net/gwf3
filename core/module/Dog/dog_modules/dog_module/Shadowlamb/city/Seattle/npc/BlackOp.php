@@ -21,7 +21,7 @@ final class Seattle_BlackOp extends SR_NPC
 			'shield' => 'KevlarShield',
 		);
 	}
-	public function getNPCInventory() { return array('Stimpatch','Ammo_9mm','Ammo_9mm','Ammo_9mm','Ammo_9mm'); }
+	public function getNPCInventory() { return array('Stimpatch', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm'); }
 	public function getNPCModifiers() {
 		return array(
 			'race' => 'human',

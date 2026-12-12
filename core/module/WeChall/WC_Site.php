@@ -27,7 +27,7 @@ class WC_Site extends WC_SiteBase
 	const CONTACTED = 'contacted'; # Site got contacted, no response yet.
 	const COMING_SOON = 'coming_soon'; # Site is coming soon
 
-	public static $STATES = array('up','down','dead','wanted','refused','contacted','coming_soon');
+	public static $STATES = array('up', 'down', 'dead', 'wanted', 'refused', 'contacted', 'coming_soon');
 
 	# Min score for site votes. (thx awe)
 	const MIN_VOTE_SCORE = 700;
@@ -72,14 +72,14 @@ class WC_Site extends WC_SiteBase
 
 			'site_score' => array(GDO::UINT, 0), # calced score
 			'site_basescore' => array(GDO::UINT, 10000),
-			'site_avg' => array(GDO::DECIMAL, 0.0, array(5,4)), # calculated average
+			'site_avg' => array(GDO::DECIMAL, 0.0, array(5, 4)), # calculated average
 			# Votes
-			'site_dif' => array(GDO::DECIMAL, 3.0, array(5,4)),
-			'site_fun' => array(GDO::DECIMAL, 3.0, array(5,4)),
+			'site_dif' => array(GDO::DECIMAL, 3.0, array(5, 4)),
+			'site_fun' => array(GDO::DECIMAL, 3.0, array(5, 4)),
 			//			'site_vote_dif' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'site_vote_dif')), # votes
 			//			'site_vote_fun' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'site_vote_fun')), # votes
-			'site_vote_dif' => array(GDO::UINT, 0),#GDO::NOT_NULL, array('GWF_VoteScore', 'site_vote_dif')), # votes
-			'site_vote_fun' => array(GDO::UINT, 0),#OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'site_vote_fun')), # votes
+			'site_vote_dif' => array(GDO::UINT, 0), #GDO::NOT_NULL, array('GWF_VoteScore', 'site_vote_dif')), # votes
+			'site_vote_fun' => array(GDO::UINT, 0), #OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'site_vote_fun')), # votes
 
 			'site_maxscore' => array(GDO::UINT, 0), # OnSiteScore/MaxScore
 			'site_challcount' => array(GDO::INT, 0),

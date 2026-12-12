@@ -15,7 +15,7 @@ final class Seattle_AMagician extends SR_NPC
 		);
 	}
 	public function getNPCInventory() { return array('FirstAid'); }
-	public function getNPCSpells() { return array('freeze'=>2,'firebolt'=>2); }
+	public function getNPCSpells() { return array('freeze'=>2, 'firebolt'=>2); }
 	public function getNPCModifiers() {
 		return array(
 			'race' => 'human',

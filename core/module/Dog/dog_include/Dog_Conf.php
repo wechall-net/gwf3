@@ -50,10 +50,10 @@ abstract class Dog_Conf extends GDO
 		return $value;
 	}
 
-	private static $CACHE = array('Dog_Conf_Bot' => array(),'Dog_Conf_Chan' => array(),'Dog_Conf_Mod' => array(),'Dog_Conf_Mod_Chan' => array(),'Dog_Conf_Mod_Serv' => array(),'Dog_Conf_Mod_User' => array(),'Dog_Conf_Plug' => array(),'Dog_Conf_Plug_Chan' => array(),'Dog_Conf_Plug_Serv' => array(),'Dog_Conf_Plug_User' => array(),'Dog_Conf_User' => array(), /* Dog_Conf_Serv' => array()*/);
+	private static $CACHE = array('Dog_Conf_Bot' => array(), 'Dog_Conf_Chan' => array(), 'Dog_Conf_Mod' => array(), 'Dog_Conf_Mod_Chan' => array(), 'Dog_Conf_Mod_Serv' => array(), 'Dog_Conf_Mod_User' => array(), 'Dog_Conf_Plug' => array(), 'Dog_Conf_Plug_Chan' => array(), 'Dog_Conf_Plug_Serv' => array(), 'Dog_Conf_Plug_User' => array(), 'Dog_Conf_User' => array(), /* Dog_Conf_Serv' => array()*/);
 	public static function flushCache()
 	{
-		self::$CACHE = array('Dog_Conf_Bot' => array(),'Dog_Conf_Chan' => array(),'Dog_Conf_Mod' => array(),'Dog_Conf_Mod_Chan' => array(),'Dog_Conf_Mod_Serv' => array(),'Dog_Conf_Mod_User' => array(),'Dog_Conf_Plug' => array(),'Dog_Conf_Plug_Chan' => array(),'Dog_Conf_Plug_Serv' => array(),'Dog_Conf_Plug_User' => array(),'Dog_Conf_User' => array(), /* Dog_Conf_Serv' => array()*/);
+		self::$CACHE = array('Dog_Conf_Bot' => array(), 'Dog_Conf_Chan' => array(), 'Dog_Conf_Mod' => array(), 'Dog_Conf_Mod_Chan' => array(), 'Dog_Conf_Mod_Serv' => array(), 'Dog_Conf_Mod_User' => array(), 'Dog_Conf_Plug' => array(), 'Dog_Conf_Plug_Chan' => array(), 'Dog_Conf_Plug_Serv' => array(), 'Dog_Conf_Plug_User' => array(), 'Dog_Conf_User' => array(), /* Dog_Conf_Serv' => array()*/);
 	}
 
 	private function getCached($id, $key)

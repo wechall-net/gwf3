@@ -32,7 +32,7 @@ final class WC_SiteAdmin extends GDO
 
 	public static function makeSiteAdmin($userid, $siteid)
 	{
-		$entry = new self(array('siteadmin_uid' => $userid,'siteadmin_sid' => $siteid));
+		$entry = new self(array('siteadmin_uid' => $userid, 'siteadmin_sid' => $siteid));
 		return $entry->replace();
 	}
 

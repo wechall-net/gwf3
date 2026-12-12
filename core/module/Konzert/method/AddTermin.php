@@ -1,7 +1,7 @@
 <?php
 final class Konzert_AddTermin extends GWF_Method
 {
-	public function getUserGroups() { return array('admin','staff'); }
+	public function getUserGroups() { return array('admin', 'staff'); }
 
 	public function execute()
 	{

@@ -26,10 +26,10 @@ final class Delaware_Hipster extends SR_NPC
 		return array(
 			'earring' => array('LO_Earring_of_strength:1'),
 			'weapon' => array('SteelNunchaku'),
-			'armor' => array('LeatherVest','StuddedVest'),
-			'boots' => array('Boots','ArmyBoots'),
+			'armor' => array('LeatherVest', 'StuddedVest'),
+			'boots' => array('Boots', 'ArmyBoots'),
 			'helmet' => array('Cap', 'LeatherCap'),
-			'legs' => array('Trousers','Shorts'),
+			'legs' => array('Trousers', 'Shorts'),
 		);
 	}
 

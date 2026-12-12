@@ -102,7 +102,7 @@ final class GWF_Language extends GDO
 	############
 	private static $LANG = NULL;
 	private static $ISO = GWF_DEFAULT_LANG;
-	public static function getEnglish() { return new self(array('lang_id'=>'1','lang_name'=>'English','lang_nativename'=>'English','lang_short'=>'eng','lang_iso'=>'en','lang_options'=>'3')); }
+	public static function getEnglish() { return new self(array('lang_id'=>'1', 'lang_name'=>'English', 'lang_nativename'=>'English', 'lang_short'=>'eng', 'lang_iso'=>'en', 'lang_options'=>'3')); }
 	public static function getCurrentID() { return self::$LANG->getID(); }
 	public static function getCurrentISO() { return self::$ISO; }
 	public static function getCurrentLanguage() { return self::$LANG; }

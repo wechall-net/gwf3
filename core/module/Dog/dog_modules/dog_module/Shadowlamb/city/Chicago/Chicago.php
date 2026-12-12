@@ -7,14 +7,14 @@ final class Chicago extends SR_City
 	{
 		return
 			array(
-				'Redmond_OrkLeader','Redmond_Ueberpunk',
+				'Redmond_OrkLeader', 'Redmond_Ueberpunk',
 				'Redmond_Snowman',
 
-				'Seattle_Cop','Seattle_BlackOp',
-				'Seattle_Ninja','Seattle_TrollDecker','Seattle_Samurai','Seattle_Shaolin','Seattle_Headhunter',
+				'Seattle_Cop', 'Seattle_BlackOp',
+				'Seattle_Ninja', 'Seattle_TrollDecker', 'Seattle_Samurai', 'Seattle_Shaolin', 'Seattle_Headhunter',
 
-				'Delaware_Goblin','Delaware_Ork','Delaware_Troll',
-				'Delaware_Hipster','Delaware_Goth','Delaware_Emo',
+				'Delaware_Goblin', 'Delaware_Ork', 'Delaware_Troll',
+				'Delaware_Hipster', 'Delaware_Goth', 'Delaware_Emo',
 				'Delaware_Assassin', 'Delaware_Commando', 'Delaware_Headhunter', 'Delaware_Killer',
 
 				'Prison_GrayOp',

@@ -12,7 +12,7 @@ final class Quest_Seattle_BD3 extends SR_Quest
 	public function getQuestDescription()
 	{
 		$data = $this->getQuestData();
-		if (!isset($data['LEG'])) { $data = array('LEG'=>0,'ARMOR'=>0,'HELMET'=>0); }
+		if (!isset($data['LEG'])) { $data = array('LEG'=>0, 'ARMOR'=>0, 'HELMET'=>0); }
 		return $this->lang('descr', array($data['LEG'], self::NEED_LEG, $data['ARMOR'], self::NEED_ARMOR, $data['HELMET'], self::NEED_HELMET));
 		// 		return sprintf(
 		// 			'Bring %s/%s ChainLegs, %s/%s ChainBody and %s/%s ChainHelmet to the Seattle Blacksmith.',
@@ -28,7 +28,7 @@ final class Quest_Seattle_BD3 extends SR_Quest
 		}
 
 		$data = $this->getQuestData();
-		if (!isset($data['LEG'])) { $data = array('LEG'=>0,'ARMOR'=>0,'HELMET'=>0); }
+		if (!isset($data['LEG'])) { $data = array('LEG'=>0, 'ARMOR'=>0, 'HELMET'=>0); }
 
 		$data['LEG'] = $this->giveQuesties($player, $npc, 'ChainLegs', $data['LEG'], self::NEED_LEG);
 		$data['ARMOR'] = $this->giveQuesties($player, $npc, 'ChainBody', $data['ARMOR'], self::NEED_ARMOR);

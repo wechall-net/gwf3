@@ -5,7 +5,7 @@ final class Konzert_AdminTermine extends GWF_Method
 	const DEFAULT_DIR = 'ASC';
 	const IPP = 20;
 
-	public function getUserGroups() { return array('admin','staff'); }
+	public function getUserGroups() { return array('admin', 'staff'); }
 
 	public function execute()
 	{

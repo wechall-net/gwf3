@@ -15,7 +15,7 @@ final class Seattle_BMGuy extends SR_TalkingNPC
 			'boots' => 'LeatherBoots',
 		);
 	}
-	public function getNPCInventory() { return array('SmallFirstAid','Ammo_5mm','Ammo_5mm','Ammo_5mm','Ammo_5mm','Ammo_5mm'); }
+	public function getNPCInventory() { return array('SmallFirstAid', 'Ammo_5mm', 'Ammo_5mm', 'Ammo_5mm', 'Ammo_5mm', 'Ammo_5mm'); }
 	public function getNPCModifiers() {
 		return array(
 			'race' => 'human',

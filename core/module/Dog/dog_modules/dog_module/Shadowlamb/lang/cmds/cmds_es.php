@@ -13,7 +13,7 @@ $lang = array(
 	'he' => 'cast',				//hechizo
 	'cc' => 'ccommands',	//comandos ocultos
 	'cl' => 'clan',				//clan
-	'cm' => 'clan_message',//clan mensaje
+	'cm' => 'clan_message', //clan mensaje
 	'c' => 'commands',		//comandos
 	'cmp' => 'compare',		//comparar
 	'cy' => 'cyberware',	//cyberware
@@ -52,7 +52,7 @@ $lang = array(
 	'pa' => 'part',				//partir
 	'g' => 'party',				//grupo
 	'pg' => 'party_loot',		//premio grupo
-	'mg' => 'party_message',//mensaje grupo
+	'mg' => 'party_message', //mensaje grupo
 	'og' => 'party_order',	//orden grupo
 	'pr' => 'quests',			//pruebas
 	'r' => 'reload',			//recargar
@@ -70,6 +70,6 @@ $lang = array(
 	'v' => 'view',				//ver
 	'pe' => 'weight',			//peso
 	's' => 'whisper',			//susurrar
-	'sr' => 'whisper_back',//susurrar respuesta
+	'sr' => 'whisper_back', //susurrar respuesta
 );
 ?>

@@ -1,7 +1,7 @@
 <?php
 final class Delaware_MacLarens extends SR_Location
 {
-	public function getNPCS(SR_Player $player) { return array('ttb'=>'Delaware_MCBarkeeper','ttj'=>'Delaware_MCJohnson','ttg1'=>'Delaware_MCGuest1','ttg2'=>'Delaware_MCGuest2','ttg3'=>'Delaware_MCGuest3'); }
+	public function getNPCS(SR_Player $player) { return array('ttb'=>'Delaware_MCBarkeeper', 'ttj'=>'Delaware_MCJohnson', 'ttg1'=>'Delaware_MCGuest1', 'ttg2'=>'Delaware_MCGuest2', 'ttg3'=>'Delaware_MCGuest3'); }
 	public function getFoundPercentage() { return 50.00; }
 
 	// 	public function getFoundText(SR_Player $player) { return "You found a pub, the 'MacLarens'. It looks clean and peaceful."; }

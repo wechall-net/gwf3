@@ -11,8 +11,8 @@ final class GWF_ProfilePOI extends GDO
 		return array(
 			'pp_id' => array(GDO::AUTO_INCREMENT),
 			'pp_uid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'pp_lat' => array(GDO::DECIMAL, GDO::NOT_NULL, array(3,8)),
-			'pp_lon' => array(GDO::DECIMAL, GDO::NOT_NULL, array(3,8)),
+			'pp_lat' => array(GDO::DECIMAL, GDO::NOT_NULL, array(3, 8)),
+			'pp_lon' => array(GDO::DECIMAL, GDO::NOT_NULL, array(3, 8)),
 			'pp_descr' => array(GDO::VARCHAR|GDO::CASE_I|GDO::UTF8, GDO::NULL, 128),
 
 			'users' => array(GDO::JOIN, GDO::NULL, array('GWF_User', 'pp_uid', 'user_id')),

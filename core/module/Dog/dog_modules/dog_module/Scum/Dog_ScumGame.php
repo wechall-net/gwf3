@@ -1,8 +1,8 @@
 <?php
 final class Dog_ScumGame
 {
-	private static $ranks = array('1st','2nd','3rd','4th','5th','6th','7th','8th');
-	private static $card_numbers = array('7','8','9','10','J','Q','K','A');
+	private static $ranks = array('1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th');
+	private static $card_numbers = array('7', '8', '9', '10', 'J', 'Q', 'K', 'A');
 
 	private $history = NULL;
 	private $stats = NULL;

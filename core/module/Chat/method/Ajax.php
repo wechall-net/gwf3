@@ -64,7 +64,7 @@ final class Chat_Ajax extends GWF_Method
 
 	private function getAjaxTimes()
 	{
-		return GWF_Session::getOrDefault(self::$SESS_LAGGY_AJAX, array(time(),time(),time(),time()));
+		return GWF_Session::getOrDefault(self::$SESS_LAGGY_AJAX, array(time(), time(), time(), time()));
 	}
 
 	private function saveAjaxTimes(array $times)

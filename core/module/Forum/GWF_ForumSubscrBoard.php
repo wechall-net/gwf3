@@ -25,7 +25,7 @@ final class GWF_ForumSubscrBoard extends GDO
 	{
 		if (!self::hasSubscribed($userid, $boardid))
 		{
-			return self::table(__CLASS__)->insertAssoc(array('subscr_uid' => $userid,'subscr_bid' => $boardid));
+			return self::table(__CLASS__)->insertAssoc(array('subscr_uid' => $userid, 'subscr_bid' => $boardid));
 		}
 		return true;
 	}

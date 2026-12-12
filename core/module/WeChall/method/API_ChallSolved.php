@@ -60,7 +60,7 @@ final class WeChall_API_ChallSolved extends GWF_Method
 
 	public static function escapeCSV($s)
 	{
-		return str_replace(array(':',"\n"), array('\\:', "\\\n"), $s);
+		return str_replace(array(':', "\n"), array('\\:', "\\\n"), $s);
 	}
 }
 ?>

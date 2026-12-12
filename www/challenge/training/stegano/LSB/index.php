@@ -81,7 +81,7 @@ function lsb_write_string($image, $n, $solution)
 
 function lsb_random_bit()
 {
-	$rand = array(1,2,3, 9,10,11, 17,18,19);
+	$rand = array(1, 2, 3, 9, 10, 11, 17, 18, 19);
 	return GWF_Random::arrayItem($rand);
 }
 

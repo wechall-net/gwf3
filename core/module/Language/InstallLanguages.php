@@ -44,12 +44,12 @@ final class InstallLanguages
 	private static function installGoogleHasIt(Module_Language $module, $dropTables)
 	{
 		$data = array(
-			'af','sq','ar','hy','az','eu','be','bg','ca','zh-CN',
-			'hr','cs','da','nl','en','et','tl','fi','fr','gl',
-			'ka','de','el','ht','iw','hi','hu','is','id','ga',
-			'it','ja','ko','lv','lt','mk','ms','mt','no','fa',
-			'pl','pt','ro','ru','sr','sk','sl','es','sw','sv',
-			'th','tr','uk','ur','vi','cy','yi',
+			'af', 'sq', 'ar', 'hy', 'az', 'eu', 'be', 'bg', 'ca', 'zh-CN',
+			'hr', 'cs', 'da', 'nl', 'en', 'et', 'tl', 'fi', 'fr', 'gl',
+			'ka', 'de', 'el', 'ht', 'iw', 'hi', 'hu', 'is', 'id', 'ga',
+			'it', 'ja', 'ko', 'lv', 'lt', 'mk', 'ms', 'mt', 'no', 'fa',
+			'pl', 'pt', 'ro', 'ru', 'sr', 'sk', 'sl', 'es', 'sw', 'sv',
+			'th', 'tr', 'uk', 'ur', 'vi', 'cy', 'yi',
 		);
 		$s = GWF_Language::GOOGLE_HAS_IT;
 		if (false === GDO::table('GWF_Language')->update("lang_options=lang_options-$s", "lang_options&$s")) {

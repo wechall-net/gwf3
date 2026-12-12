@@ -27,7 +27,7 @@ final class Chat_AjaxStream extends GWF_Method
 	{
 		set_time_limit(0);
 		$t = time();
-		$times = array($t,$t,$t,$t);
+		$times = array($t, $t, $t, $t);
 		//		$msgtable = new GWF_ChatMsg(false);
 		$channel = '';
 

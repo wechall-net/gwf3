@@ -17,7 +17,7 @@ final class GWF_Guest
 		{
 			$GUEST = new GWF_User(array(
 				'user_id' => '0',
-				'user_options' => 0,#GWF_User::IS_GUEST|$bot,
+				'user_options' => 0, #GWF_User::IS_GUEST|$bot,
 				'user_name' => GWF_HTML::lang('guest'),
 				'user_password' => '',
 				'user_regdate' => '',

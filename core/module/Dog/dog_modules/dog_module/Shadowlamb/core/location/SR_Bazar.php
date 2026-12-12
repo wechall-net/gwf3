@@ -40,7 +40,7 @@ abstract class SR_Bazar extends SR_Location
 
 	public function getCommands(SR_Player $player)
 	{
-		return array('push', 'pop', 'view', 'search', 'buy', 'bestbuy', 'buyslot', 'slogan', 'price',/* 'wtb', 'nowtb', 'wts'*/);
+		return array('push', 'pop', 'view', 'search', 'buy', 'bestbuy', 'buyslot', 'slogan', 'price', /* 'wtb', 'nowtb', 'wts'*/);
 	}
 
 	public function getBazarSlots(SR_Player $player)

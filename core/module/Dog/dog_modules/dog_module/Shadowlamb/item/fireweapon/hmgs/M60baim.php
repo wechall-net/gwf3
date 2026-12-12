@@ -12,7 +12,7 @@ final class Item_M60baim extends SR_HMG
 	public function getItemPrice() { return 9000; }
 	public function getItemDropChance() { return 2.0; }
 	public function getItemDescription() { return 'Compund improved version of the M60 HMG. The modifcations also half the mag.'; }
-	public function getItemRequirements() { return array('firearms'=>4,'hmgs'=>2,'strength'=>4); }
+	public function getItemRequirements() { return array('firearms'=>4, 'hmgs'=>2, 'strength'=>4); }
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

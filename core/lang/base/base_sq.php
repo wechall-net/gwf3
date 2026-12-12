@@ -97,13 +97,13 @@ $lang = array(
 	'df8' => 'D, j.N Y', # Di, 3.Jan 2009
 	'df10' => 'j. N Y H:00', # 03.Jan2009-14:00
 	'df12' => 'j. N Y H:i',  # 03.Jan2009-14:59
-	'df14' => 'j. N Y H:i:s',# 03.Jan2009-14:59:00
+	'df14' => 'j. N Y H:i:s', # 03.Jan2009-14:59:00
 
 	'datecache' => array(
-		array('jan','shk','mar','pri','mai','qer','kor','gus','tet','sht','nen','dhj'),
-		array('Janar','Shkurt','Mars','Prill','Maj','Qershor','Korrik','Gusht','Shtator','Tetor','Nëntor','Dhjetor'),
-		array('die','hen','mar','mer','enj','pre','sht'),
-		array('E diel','E hënë','E martë','E mërkurë','E enjte','E premte','E shtunë'),
+		array('jan', 'shk', 'mar', 'pri', 'mai', 'qer', 'kor', 'gus', 'tet', 'sht', 'nen', 'dhj'),
+		array('Janar', 'Shkurt', 'Mars', 'Prill', 'Maj', 'Qershor', 'Korrik', 'Gusht', 'Shtator', 'Tetor', 'Nëntor', 'Dhjetor'),
+		array('die', 'hen', 'mar', 'mer', 'enj', 'pre', 'sht'),
+		array('E diel', 'E hënë', 'E martë', 'E mërkurë', 'E enjte', 'E premte', 'E shtunë'),
 		array(4=>'Y', 6=>'M Y', 8=>'D, j.N Y', 10=>'j. N Y H:00', 12=>'j. N Y H:i', 14=>'j. N Y H:i:s'),
 	),
 
@@ -187,7 +187,7 @@ $lang = array(
 	'bbspoiler_info' => 'Click for spoiler',
 
 	# 3.00 Filesize
-	'filesize' => array('B','KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'YB', 'ZB'),
+	'filesize' => array('B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'YB', 'ZB'),
 	'err_bb_level' => 'You need a userlevel of %s to see this content.',
 );
 

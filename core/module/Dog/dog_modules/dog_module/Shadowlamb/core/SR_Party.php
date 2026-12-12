@@ -15,7 +15,7 @@ final class SR_Party extends GDO
 	const LOOT_USER = 0x80;
 	const LOOT_BITS = 0xF0;
 
-	public static $ACTIONS = array('delete','talk','fight','inside','outside','sleep','travel','explore','goto','hunt','hijack');
+	public static $ACTIONS = array('delete', 'talk', 'fight', 'inside', 'outside', 'sleep', 'travel', 'explore', 'goto', 'hunt', 'hijack');
 	private static $ACTIONS_LEAVE = array('delete', 'fight', 'outside', 'travel', 'explore', 'goto', 'hunt');
 	const ACTION_DELETE = 'delete';
 	const ACTION_TALK = 'talk';
@@ -97,8 +97,8 @@ final class SR_Party extends GDO
 	public function isInsideLocation() { return $this->getAction() === self::ACTION_INSIDE; }
 	public function isAtLocation() { return $this->isInsideLocation() || $this->isOutsideLocation(); }
 	public function getDistance(SR_Player $player) { return $this->distance[$player->getID()]; }
-	public function isMoving() { return in_array($this->getAction(), array('explore','goto','hunt'), true); }
-	public function isIdle() { return in_array($this->getAction(), array('inside','outside'), true); }
+	public function isMoving() { return in_array($this->getAction(), array('explore', 'goto', 'hunt'), true); }
+	public function isIdle() { return in_array($this->getAction(), array('inside', 'outside'), true); }
 	public function isTalking() { return $this->getAction() === self::ACTION_TALK; }
 	public function isFighting() { return $this->getAction() === self::ACTION_FIGHT; }
 	public function isHijacking() { return $this->getAction() === self::ACTION_HIJACK; }

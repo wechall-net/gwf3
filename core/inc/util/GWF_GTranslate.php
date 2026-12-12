@@ -7,12 +7,12 @@ final class GWF_GTranslate
 	const URL_TRANSLATE = 'http://ajax.googleapis.com/ajax/services/language/translate';
 
 	public static $LANGUAGES = array(
-		'af','sq','ar','hy','az','eu','be','bg','ca','zh-CN',
-		'hr','cs','da','nl','en','et','tl','fi','fr','gl',
-		'ka','de','el','ht','iw','hi','hu','is','id','ga',
-		'it','ja','ko','lv','lt','mk','ms','mt','no','fa',
-		'pl','pt','ro','ru','sr','sk','sl','es','sw','sv',
-		'th','tr','uk','ur','vi','cy','yi',
+		'af', 'sq', 'ar', 'hy', 'az', 'eu', 'be', 'bg', 'ca', 'zh-CN',
+		'hr', 'cs', 'da', 'nl', 'en', 'et', 'tl', 'fi', 'fr', 'gl',
+		'ka', 'de', 'el', 'ht', 'iw', 'hi', 'hu', 'is', 'id', 'ga',
+		'it', 'ja', 'ko', 'lv', 'lt', 'mk', 'ms', 'mt', 'no', 'fa',
+		'pl', 'pt', 'ro', 'ru', 'sr', 'sk', 'sl', 'es', 'sw', 'sv',
+		'th', 'tr', 'uk', 'ur', 'vi', 'cy', 'yi',
 	);
 
 	#################

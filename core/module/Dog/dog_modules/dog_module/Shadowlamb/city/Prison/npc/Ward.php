@@ -19,7 +19,7 @@ final class Prison_Ward extends SR_NPC
 		);
 	}
 
-	public function getNPCInventory() { return array('Stimpatch','Ammo_9mm','Ammo_9mm','Ammo_9mm','Ammo_9mm'); }
+	public function getNPCInventory() { return array('Stimpatch', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm'); }
 	public function getNPCModifiers() {
 		return array(
 			'race' => 'human',

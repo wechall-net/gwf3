@@ -11,7 +11,7 @@ final class Item_M16 extends SR_HMG
 	public function getItemWeight() { return 3260; }
 	public function getItemPrice() { return 1400; }
 	public function getItemDescription() { return 'The Momoshima16 is a remake from a MachineGun used in old wars, and reproduced by Momoshima Inc. since the fifties.'; }
-	public function getItemRequirements() { return array('firearms'=>4,'hmgs'=>1); }
+	public function getItemRequirements() { return array('firearms'=>4, 'hmgs'=>1); }
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

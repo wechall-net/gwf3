@@ -70,69 +70,69 @@ class SR_Player extends GDO
 
 	public static $ALL = NULL; # see init
 	public static $REV_ALL = NULL; # see init
-	public static $CONDITIONS = array('frozen','sick','cold','alc','poisoned','caf','happy','weight');
-	public static $FEELINGS = array('food','water','sleepy','stomach');
-	public static $COMBAT_STATS = array('mxhp'=>'max_hp','mxmp'=>'max_mp','mxwe'=>'max_weight','atk'=>'attack','def'=>'defense','mndmg'=>'min_dmg','mxdmg'=>'max_dmg','marm'=>'marm','farm'=>'farm', 'att'=>'attack_time');
+	public static $CONDITIONS = array('frozen', 'sick', 'cold', 'alc', 'poisoned', 'caf', 'happy', 'weight');
+	public static $FEELINGS = array('food', 'water', 'sleepy', 'stomach');
+	public static $COMBAT_STATS = array('mxhp'=>'max_hp', 'mxmp'=>'max_mp', 'mxwe'=>'max_weight', 'atk'=>'attack', 'def'=>'defense', 'mndmg'=>'min_dmg', 'mxdmg'=>'max_dmg', 'marm'=>'marm', 'farm'=>'farm', 'att'=>'attack_time');
 	public static $MAGIC_STATS = array();
-	public static $MOUNT_STATS = array('lock'=>'lock','tran'=>'transport','tune'=>'tuneup');
-	public static $ATTRIBUTE = array('bo'=>'body','ma'=>'magic','st'=>'strength','qu'=>'quickness','wi'=>'wisdom','in'=>'intelligence','ch'=>'charisma','lu'=>'luck','re'=>'reputation','es'=>'essence');
-	public static $SKILL = array('mel'=>'melee','nin'=>'ninja','swo'=>'swordsman','vik'=>'viking','fir'=>'firearms','bow'=>'bows','pis'=>'pistols','sho'=>'shotguns','smg'=>'smgs','hmg'=>'hmgs','com'=>'computers','ele'=>'electronics','bio'=>'biotech','neg'=>'negotiation','sha'=>'sharpshooter','sea'=>'searching','loc'=>'lockpicking','thi'=>'thief','orca'=>'orcas','elep'=>'elephants','sat'=>'spellatk','sde'=>'spelldef','cas'=>'casting','alc'=>'alchemy');
-	public static $KNOWLEDGE = array('inc'=>'indian_culture','inl'=>'indian_language','mat'=>'math','cry'=>'crypto','ste'=>'stegano');
-	public static $EQUIPMENT = array('am'=>'amulet','ar'=>'armor','bo'=>'boots','ea'=>'earring','he'=>'helmet','le'=>'legs','ri'=>'ring','sh'=>'shield','we'=>'weapon','mo'=>'mount','gl'=>'gloves','be'=>'belt','pi'=>'piercing');
-	public static $WORDS = array('Renraku','Hello','Yes','No','Shadowrun','Hire','Blackmarket','Cyberware','Magic','Redmond','Seattle','Delaware');
-	public static $NPC_RACES = array('droid','dragon','animal');
+	public static $MOUNT_STATS = array('lock'=>'lock', 'tran'=>'transport', 'tune'=>'tuneup');
+	public static $ATTRIBUTE = array('bo'=>'body', 'ma'=>'magic', 'st'=>'strength', 'qu'=>'quickness', 'wi'=>'wisdom', 'in'=>'intelligence', 'ch'=>'charisma', 'lu'=>'luck', 're'=>'reputation', 'es'=>'essence');
+	public static $SKILL = array('mel'=>'melee', 'nin'=>'ninja', 'swo'=>'swordsman', 'vik'=>'viking', 'fir'=>'firearms', 'bow'=>'bows', 'pis'=>'pistols', 'sho'=>'shotguns', 'smg'=>'smgs', 'hmg'=>'hmgs', 'com'=>'computers', 'ele'=>'electronics', 'bio'=>'biotech', 'neg'=>'negotiation', 'sha'=>'sharpshooter', 'sea'=>'searching', 'loc'=>'lockpicking', 'thi'=>'thief', 'orca'=>'orcas', 'elep'=>'elephants', 'sat'=>'spellatk', 'sde'=>'spelldef', 'cas'=>'casting', 'alc'=>'alchemy');
+	public static $KNOWLEDGE = array('inc'=>'indian_culture', 'inl'=>'indian_language', 'mat'=>'math', 'cry'=>'crypto', 'ste'=>'stegano');
+	public static $EQUIPMENT = array('am'=>'amulet', 'ar'=>'armor', 'bo'=>'boots', 'ea'=>'earring', 'he'=>'helmet', 'le'=>'legs', 'ri'=>'ring', 'sh'=>'shield', 'we'=>'weapon', 'mo'=>'mount', 'gl'=>'gloves', 'be'=>'belt', 'pi'=>'piercing');
+	public static $WORDS = array('Renraku', 'Hello', 'Yes', 'No', 'Shadowrun', 'Hire', 'Blackmarket', 'Cyberware', 'Magic', 'Redmond', 'Seattle', 'Delaware');
+	public static $NPC_RACES = array('droid', 'dragon', 'animal');
 
 	/**
 	 * Bonus values for races.
 	 */
 	public static $RACE = array(
-		'fairy' =>     array('body'=>0,'magic'=> 5,'strength'=>-2,'quickness'=>3,'wisdom'=>4,'intelligence'=>4,'charisma'=> 4,'attack'=>1,'luck'=>3),
-		'elve' =>      array('body'=>1,'magic'=> 4,'strength'=>-1,'quickness'=>3,'wisdom'=>2,'intelligence'=>3,'charisma'=> 2,'attack'=>2,'bows'=>1),
-		'halfelve' =>  array('body'=>1,'magic'=> 3,'strength'=> 0,'quickness'=>3,'wisdom'=>2,'intelligence'=>2,'charisma'=> 2,'attack'=>3,'bows'=>2),
-		'vampire' =>   array('body'=>0,'magic'=> 3,'strength'=> 0,'quickness'=>4,'wisdom'=>2,'intelligence'=>3,'charisma'=> 1,'attack'=>4),
-		'darkelve' =>  array('body'=>1,'magic'=> 2,'strength'=> 0,'quickness'=>3,'wisdom'=>2,'intelligence'=>2,'charisma'=> 2,'attack'=>5,'bows'=>2),
-		'woodelve' =>  array('body'=>1,'magic'=> 1,'strength'=> 0,'quickness'=>3,'wisdom'=>1,'intelligence'=>2,'charisma'=> 2,'attack'=>6,'bows'=>2),
-		'human' =>     array('body'=>2,'magic'=> 0,'strength'=> 0,'quickness'=>3,'wisdom'=>1,'intelligence'=>2,'charisma'=> 2,'attack'=>7),
-		'gnome' =>     array('body'=>2,'magic'=> 0,'strength'=> 0,'quickness'=>3,'wisdom'=>1,'intelligence'=>2,'charisma'=> 1,'attack'=>8,'luck'=>1),
-		'dwarf' =>     array('body'=>3,'magic'=> 0,'strength'=> 1,'quickness'=>2,'wisdom'=>1,'intelligence'=>2,'charisma'=> 1,'attack'=>9,'luck'=>1),
-		'halfork' =>   array('body'=>3,'magic'=>-1,'strength'=> 1,'quickness'=>2,'wisdom'=>1,'intelligence'=>2,'charisma'=> 1,'attack'=>10),
-		'halftroll' => array('body'=>3,'magic'=>-2,'strength'=> 2,'quickness'=>2,'wisdom'=>0,'intelligence'=>1,'charisma'=> 0,'attack'=>11),
-		'ork' =>       array('body'=>4,'magic'=>-3,'strength'=> 3,'quickness'=>1,'wisdom'=>1,'intelligence'=>1,'charisma'=> 0,'attack'=>12),
-		'troll' =>     array('body'=>4,'magic'=>-4,'strength'=> 4,'quickness'=>0,'wisdom'=>0,'intelligence'=>0,'charisma'=> 0,'attack'=>13,'essence'=>-0.2),
-		'gremlin' =>   array('body'=>4,'magic'=>-5,'strength'=> 3,'quickness'=>1,'wisdom'=>0,'intelligence'=>0,'charisma'=>-1,'attack'=>14,'reputation'=>2,'essence'=>-0.5),
+		'fairy' =>     array('body'=>0, 'magic'=> 5, 'strength'=>-2, 'quickness'=>3, 'wisdom'=>4, 'intelligence'=>4, 'charisma'=> 4, 'attack'=>1, 'luck'=>3),
+		'elve' =>      array('body'=>1, 'magic'=> 4, 'strength'=>-1, 'quickness'=>3, 'wisdom'=>2, 'intelligence'=>3, 'charisma'=> 2, 'attack'=>2, 'bows'=>1),
+		'halfelve' =>  array('body'=>1, 'magic'=> 3, 'strength'=> 0, 'quickness'=>3, 'wisdom'=>2, 'intelligence'=>2, 'charisma'=> 2, 'attack'=>3, 'bows'=>2),
+		'vampire' =>   array('body'=>0, 'magic'=> 3, 'strength'=> 0, 'quickness'=>4, 'wisdom'=>2, 'intelligence'=>3, 'charisma'=> 1, 'attack'=>4),
+		'darkelve' =>  array('body'=>1, 'magic'=> 2, 'strength'=> 0, 'quickness'=>3, 'wisdom'=>2, 'intelligence'=>2, 'charisma'=> 2, 'attack'=>5, 'bows'=>2),
+		'woodelve' =>  array('body'=>1, 'magic'=> 1, 'strength'=> 0, 'quickness'=>3, 'wisdom'=>1, 'intelligence'=>2, 'charisma'=> 2, 'attack'=>6, 'bows'=>2),
+		'human' =>     array('body'=>2, 'magic'=> 0, 'strength'=> 0, 'quickness'=>3, 'wisdom'=>1, 'intelligence'=>2, 'charisma'=> 2, 'attack'=>7),
+		'gnome' =>     array('body'=>2, 'magic'=> 0, 'strength'=> 0, 'quickness'=>3, 'wisdom'=>1, 'intelligence'=>2, 'charisma'=> 1, 'attack'=>8, 'luck'=>1),
+		'dwarf' =>     array('body'=>3, 'magic'=> 0, 'strength'=> 1, 'quickness'=>2, 'wisdom'=>1, 'intelligence'=>2, 'charisma'=> 1, 'attack'=>9, 'luck'=>1),
+		'halfork' =>   array('body'=>3, 'magic'=>-1, 'strength'=> 1, 'quickness'=>2, 'wisdom'=>1, 'intelligence'=>2, 'charisma'=> 1, 'attack'=>10),
+		'halftroll' => array('body'=>3, 'magic'=>-2, 'strength'=> 2, 'quickness'=>2, 'wisdom'=>0, 'intelligence'=>1, 'charisma'=> 0, 'attack'=>11),
+		'ork' =>       array('body'=>4, 'magic'=>-3, 'strength'=> 3, 'quickness'=>1, 'wisdom'=>1, 'intelligence'=>1, 'charisma'=> 0, 'attack'=>12),
+		'troll' =>     array('body'=>4, 'magic'=>-4, 'strength'=> 4, 'quickness'=>0, 'wisdom'=>0, 'intelligence'=>0, 'charisma'=> 0, 'attack'=>13, 'essence'=>-0.2),
+		'gremlin' =>   array('body'=>4, 'magic'=>-5, 'strength'=> 3, 'quickness'=>1, 'wisdom'=>0, 'intelligence'=>0, 'charisma'=>-1, 'attack'=>14, 'reputation'=>2, 'essence'=>-0.5),
 		#NPC
-		'animal' =>    array('body'=>0,'magic'=>0, 'strength'=> 0,'quickness'=>0,'wisdom'=>0,'intelligence'=>0,'charisma'=> 0,'attack'=>5),
-		'droid' =>     array('body'=>0,'magic'=>0, 'strength'=> 0,'quickness'=>0,'wisdom'=>0,'intelligence'=>0,'charisma'=>-3,'attack'=>10,'reputation'=>0, 'essence'=>0),
-		'dragon' =>    array('body'=>8,'magic'=>8, 'strength'=> 8,'quickness'=>0,'wisdom'=>8,'intelligence'=>8,'charisma'=> 0,'attack'=>15,'reputation'=>12,'essence'=>2),
+		'animal' =>    array('body'=>0, 'magic'=>0, 'strength'=> 0, 'quickness'=>0, 'wisdom'=>0, 'intelligence'=>0, 'charisma'=> 0, 'attack'=>5),
+		'droid' =>     array('body'=>0, 'magic'=>0, 'strength'=> 0, 'quickness'=>0, 'wisdom'=>0, 'intelligence'=>0, 'charisma'=>-3, 'attack'=>10, 'reputation'=>0, 'essence'=>0),
+		'dragon' =>    array('body'=>8, 'magic'=>8, 'strength'=> 8, 'quickness'=>0, 'wisdom'=>8, 'intelligence'=>8, 'charisma'=> 0, 'attack'=>15, 'reputation'=>12, 'essence'=>2),
 	);
 
 	/**
 	 * Base values for races.
 	 */
 	public static $RACE_BASE = array(
-		'fairy' =>     array('base_hp'=>3, 'base_mp'=>6, 'body'=>1,'magic'=> 1,'strength'=> 0,'quickness'=>3,'wisdom'=> 1,'intelligence'=> 4,'charisma'=> 3,'luck'=>1,'height'=>120,'age'=>  20,'bmi'=> 40), # fairy
-		'elve' =>      array('base_hp'=>4, 'base_mp'=>4, 'body'=>1,'magic'=> 1,'strength'=> 0,'quickness'=>3,'wisdom'=> 0,'intelligence'=> 2,'charisma'=> 1,'luck'=>0,'height'=>140,'age'=>  32,'bmi'=> 50), # elve
-		'halfelve' =>  array('base_hp'=>5, 'base_mp'=>2, 'body'=>1,'magic'=>-1,'strength'=> 1,'quickness'=>2,'wisdom'=> 0,'intelligence'=> 1,'charisma'=> 1,'luck'=>0,'height'=>160,'age'=>  28,'bmi'=> 60), # halfelve
-		'vampire' =>   array('base_hp'=>5, 'base_mp'=>3, 'body'=>0,'magic'=> 1,'strength'=> 2,'quickness'=>2,'wisdom'=> 0,'intelligence'=> 2,'charisma'=> 0,'luck'=>0,'height'=>185,'age'=> 140,'bmi'=> 70), # vampire
-		'darkelve' =>  array('base_hp'=>5, 'base_mp'=>1, 'body'=>1,'magic'=>-1,'strength'=> 2,'quickness'=>2,'wisdom'=> 0,'intelligence'=> 1,'charisma'=> 1,'luck'=>0,'height'=>170,'age'=>  26,'bmi'=> 70), # darkelve
-		'woodelve' =>  array('base_hp'=>5, 'base_mp'=>2, 'body'=>1,'magic'=>-1,'strength'=> 1,'quickness'=>2,'wisdom'=> 0,'intelligence'=> 1,'charisma'=> 1,'luck'=>0,'height'=>180,'age'=>  24,'bmi'=> 75), # woodelve
-		'human' =>     array('base_hp'=>6, 'base_mp'=>0, 'body'=>2,'magic'=>-1,'strength'=> 1,'quickness'=>1,'wisdom'=> 0,'intelligence'=> 0,'charisma'=> 0,'luck'=>0,'height'=>185,'age'=>  30,'bmi'=> 80), # human
-		'gnome' =>     array('base_hp'=>6, 'base_mp'=>0, 'body'=>2,'magic'=>-1,'strength'=> 1,'quickness'=>1,'wisdom'=> 0,'intelligence'=> 0,'charisma'=> 0,'luck'=>0,'height'=>130,'age'=>  32,'bmi'=> 55), # gnome
-		'dwarf' =>     array('base_hp'=>6, 'base_mp'=>0, 'body'=>2,'magic'=>-1,'strength'=> 1,'quickness'=>1,'wisdom'=> 0,'intelligence'=> 0,'charisma'=> 0,'luck'=>0,'height'=>145,'age'=>  34,'bmi'=> 65), # dwarf
-		'halfork' =>   array('base_hp'=>7, 'base_mp'=>-1,'body'=>2,'magic'=>-1,'strength'=> 2,'quickness'=>1,'wisdom'=> 0,'intelligence'=> 0,'charisma'=> 0,'luck'=>0,'height'=>195,'age'=>  24,'bmi'=> 80), # halfork
-		'halftroll' => array('base_hp'=>8, 'base_mp'=>-2,'body'=>3,'magic'=>-1,'strength'=> 2,'quickness'=>0,'wisdom'=> 0,'intelligence'=> 0,'charisma'=> 0,'luck'=>0,'height'=>200,'age'=>  24,'bmi'=> 90), # halftroll
-		'ork' =>       array('base_hp'=>9, 'base_mp'=>-3,'body'=>3,'magic'=>-2,'strength'=> 3,'quickness'=>0,'wisdom'=> 0,'intelligence'=> 0,'charisma'=> 0,'luck'=>0,'height'=>205,'age'=>  22,'bmi'=>100), # ork
-		'troll' =>     array('base_hp'=>10,'base_mp'=>-4,'body'=>3,'magic'=>-2,'strength'=> 3,'quickness'=>0,'wisdom'=> 0,'intelligence'=> 0,'charisma'=> 0,'luck'=>0,'height'=>215,'age'=>  18,'bmi'=>110), # troll
-		'gremlin' =>   array('base_hp'=>11,'base_mp'=>-6,'body'=>1,'magic'=>-3,'strength'=> 0,'quickness'=>2,'wisdom'=> 0,'intelligence'=> 0,'charisma'=> 0,'luck'=>0,'height'=> 50,'age'=>   1,'bmi'=> 10), # gremlin
+		'fairy' =>     array('base_hp'=>3, 'base_mp'=>6, 'body'=>1, 'magic'=> 1, 'strength'=> 0, 'quickness'=>3, 'wisdom'=> 1, 'intelligence'=> 4, 'charisma'=> 3, 'luck'=>1, 'height'=>120, 'age'=>  20, 'bmi'=> 40), # fairy
+		'elve' =>      array('base_hp'=>4, 'base_mp'=>4, 'body'=>1, 'magic'=> 1, 'strength'=> 0, 'quickness'=>3, 'wisdom'=> 0, 'intelligence'=> 2, 'charisma'=> 1, 'luck'=>0, 'height'=>140, 'age'=>  32, 'bmi'=> 50), # elve
+		'halfelve' =>  array('base_hp'=>5, 'base_mp'=>2, 'body'=>1, 'magic'=>-1, 'strength'=> 1, 'quickness'=>2, 'wisdom'=> 0, 'intelligence'=> 1, 'charisma'=> 1, 'luck'=>0, 'height'=>160, 'age'=>  28, 'bmi'=> 60), # halfelve
+		'vampire' =>   array('base_hp'=>5, 'base_mp'=>3, 'body'=>0, 'magic'=> 1, 'strength'=> 2, 'quickness'=>2, 'wisdom'=> 0, 'intelligence'=> 2, 'charisma'=> 0, 'luck'=>0, 'height'=>185, 'age'=> 140, 'bmi'=> 70), # vampire
+		'darkelve' =>  array('base_hp'=>5, 'base_mp'=>1, 'body'=>1, 'magic'=>-1, 'strength'=> 2, 'quickness'=>2, 'wisdom'=> 0, 'intelligence'=> 1, 'charisma'=> 1, 'luck'=>0, 'height'=>170, 'age'=>  26, 'bmi'=> 70), # darkelve
+		'woodelve' =>  array('base_hp'=>5, 'base_mp'=>2, 'body'=>1, 'magic'=>-1, 'strength'=> 1, 'quickness'=>2, 'wisdom'=> 0, 'intelligence'=> 1, 'charisma'=> 1, 'luck'=>0, 'height'=>180, 'age'=>  24, 'bmi'=> 75), # woodelve
+		'human' =>     array('base_hp'=>6, 'base_mp'=>0, 'body'=>2, 'magic'=>-1, 'strength'=> 1, 'quickness'=>1, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>185, 'age'=>  30, 'bmi'=> 80), # human
+		'gnome' =>     array('base_hp'=>6, 'base_mp'=>0, 'body'=>2, 'magic'=>-1, 'strength'=> 1, 'quickness'=>1, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>130, 'age'=>  32, 'bmi'=> 55), # gnome
+		'dwarf' =>     array('base_hp'=>6, 'base_mp'=>0, 'body'=>2, 'magic'=>-1, 'strength'=> 1, 'quickness'=>1, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>145, 'age'=>  34, 'bmi'=> 65), # dwarf
+		'halfork' =>   array('base_hp'=>7, 'base_mp'=>-1, 'body'=>2, 'magic'=>-1, 'strength'=> 2, 'quickness'=>1, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>195, 'age'=>  24, 'bmi'=> 80), # halfork
+		'halftroll' => array('base_hp'=>8, 'base_mp'=>-2, 'body'=>3, 'magic'=>-1, 'strength'=> 2, 'quickness'=>0, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>200, 'age'=>  24, 'bmi'=> 90), # halftroll
+		'ork' =>       array('base_hp'=>9, 'base_mp'=>-3, 'body'=>3, 'magic'=>-2, 'strength'=> 3, 'quickness'=>0, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>205, 'age'=>  22, 'bmi'=>100), # ork
+		'troll' =>     array('base_hp'=>10, 'base_mp'=>-4, 'body'=>3, 'magic'=>-2, 'strength'=> 3, 'quickness'=>0, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>215, 'age'=>  18, 'bmi'=>110), # troll
+		'gremlin' =>   array('base_hp'=>11, 'base_mp'=>-6, 'body'=>1, 'magic'=>-3, 'strength'=> 0, 'quickness'=>2, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=> 50, 'age'=>   1, 'bmi'=> 10), # gremlin
 		#NPC
-		'animal' =>    array('base_hp'=>0, 'base_mp'=>0, 'body'=>0,'magic'=> 0,'strength'=> 0,'quickness'=>0,'wisdom'=> 0,'intelligence'=> 0,'charisma'=> 0,'luck'=>0,'height'=>160,'age'=>   2,'bmi'=> 70), # droid
-		'droid' =>     array('base_hp'=>0, 'base_mp'=>0, 'body'=>0,'magic'=> 0,'strength'=> 0,'quickness'=>0,'wisdom'=> 0,'intelligence'=> 0,'charisma'=> 0,'luck'=>0,'height'=>160,'age'=>   2,'bmi'=> 70), # droid
-		'dragon' =>    array('base_hp'=>0, 'base_mp'=>0, 'body'=>8,'magic'=> 8,'strength'=>12,'quickness'=>3,'wisdom'=>12,'intelligence'=>12,'charisma'=> 0,'luck'=>0,'height'=>500,'age'=>6000,'bmi'=>400), # dragon
+		'animal' =>    array('base_hp'=>0, 'base_mp'=>0, 'body'=>0, 'magic'=> 0, 'strength'=> 0, 'quickness'=>0, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>160, 'age'=>   2, 'bmi'=> 70), # droid
+		'droid' =>     array('base_hp'=>0, 'base_mp'=>0, 'body'=>0, 'magic'=> 0, 'strength'=> 0, 'quickness'=>0, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>160, 'age'=>   2, 'bmi'=> 70), # droid
+		'dragon' =>    array('base_hp'=>0, 'base_mp'=>0, 'body'=>8, 'magic'=> 8, 'strength'=>12, 'quickness'=>3, 'wisdom'=>12, 'intelligence'=>12, 'charisma'=> 0, 'luck'=>0, 'height'=>500, 'age'=>6000, 'bmi'=>400), # dragon
 	);
 
 	public static $GENDER = array(
-		'male' => array('strength'=>1,'wisdom'=>1),
-		'female' => array('charisma'=>2,'intelligence'=>1),
+		'male' => array('strength'=>1, 'wisdom'=>1),
+		'female' => array('charisma'=>2, 'intelligence'=>1),
 	);
 
 	###########
@@ -160,27 +160,27 @@ class SR_Player extends GDO
 			'sr4pl_height' => array(GDO::UINT, GDO::NULL), # height in cm
 			'sr4pl_options' => array(GDO::UINT, self::HELP),
 			# Stats
-			'sr4pl_hp' => array(GDO::DECIMAL, 0.0, array(7,2)),
+			'sr4pl_hp' => array(GDO::DECIMAL, 0.0, array(7, 2)),
 			'sr4pl_base_hp' => array(GDO::INT, 1),
-			'sr4pl_mp' => array(GDO::DECIMAL, 0.0, array(7,2)),
+			'sr4pl_mp' => array(GDO::DECIMAL, 0.0, array(7, 2)),
 			'sr4pl_base_mp' => array(GDO::INT, 0),
-			'sr4pl_distance' => array(GDO::DECIMAL, 0.0, array(2,1)),
+			'sr4pl_distance' => array(GDO::DECIMAL, 0.0, array(2, 1)),
 			# Karma
-			'sr4pl_xp' => array(GDO::DECIMAL, 0.0, array(7,2)),
-			'sr4pl_xp_total' => array(GDO::DECIMAL, 0.0, array(7,2)),
+			'sr4pl_xp' => array(GDO::DECIMAL, 0.0, array(7, 2)),
+			'sr4pl_xp_total' => array(GDO::DECIMAL, 0.0, array(7, 2)),
 			'sr4pl_karma' => array(GDO::UINT, 0),
 			'sr4pl_karma_total' => array(GDO::UINT, 0),
 			'sr4pl_bad_karma' => array(GDO::UINT, 0),
 			'sr4pl_bad_karma_total' => array(GDO::UINT, 0),
-			'sr4pl_xp_level' => array(GDO::DECIMAL, 0.0, array(7,2)),
+			'sr4pl_xp_level' => array(GDO::DECIMAL, 0.0, array(7, 2)),
 			'sr4pl_level' => array(GDO::UINT, 0),
 			'sr4pl_bounty' => array(GDO::UINT, 0),
 			'sr4pl_bounty_done' => array(GDO::UINT, 0),
 			'sr4pl_quests_done' => array(GDO::UINT, 0),
 
 			# Nuyen
-			'sr4pl_nuyen' => array(GDO::DECIMAL, 0.0, array(16,2)),
-			'sr4pl_bank_nuyen' => array(GDO::DECIMAL, 0.0, array(16,2)),
+			'sr4pl_nuyen' => array(GDO::DECIMAL, 0.0, array(16, 2)),
+			'sr4pl_bank_nuyen' => array(GDO::DECIMAL, 0.0, array(16, 2)),
 			# Known
 			'sr4pl_known_words' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 			'sr4pl_known_spells' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
@@ -579,7 +579,7 @@ class SR_Player extends GDO
 	protected static function initInventories($player, $bank_limit=false)
 	{
 		$player->sr4_inventory = new SR_Inventory('inventory', $player);
-		$player->sr4_inventory->addChangeHandler(array($player,'inventoryChanged'));
+		$player->sr4_inventory->addChangeHandler(array($player, 'inventoryChanged'));
 		$player->sr4_cyberware = new SR_Inventory('cyberware', $player);
 		$player->sr4_mount_inv = new SR_Inventory('mount_inv', $player);
 		$player->sr4_bank = new SR_Inventory('bank', $player, 10000);
@@ -2814,11 +2814,11 @@ class SR_Player extends GDO
 	public function iExecAnyway()
 	{
 		$anyway = array(
-			'eq','equip',
-			'g','give',
-			'uq','unequip',
-			'ca','cast',
-			'u','use'
+			'eq', 'equip',
+			'g', 'give',
+			'uq', 'unequip',
+			'ca', 'cast',
+			'u', 'use'
 		);
 		$cmd = $this->combat_stack;
 		$cmd = Common::substrUntil($cmd, ' ', $cmd);

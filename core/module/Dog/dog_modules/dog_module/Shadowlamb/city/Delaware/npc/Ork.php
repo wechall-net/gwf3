@@ -23,7 +23,7 @@ final class Delaware_Ork extends SR_NPC
 	public function getNPCEquipment()
 	{
 		return array(
-			'weapon' => array('LongSword','BroadSword'),
+			'weapon' => array('LongSword', 'BroadSword'),
 			'armor' => 'LeatherVest',
 			'boots' => 'ArmyBoots',
 			'helmet' => 'Cap',

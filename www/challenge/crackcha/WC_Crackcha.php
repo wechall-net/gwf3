@@ -10,7 +10,7 @@ final class WC_Crackcha extends GDO
 			'wccc_uid' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_User', 'wccc_uid', 'user_id')),
 			'wccc_start' => array(GDO::DATE, GDO::NOT_NULL, GWF_DATE::LEN_SECOND),
 			'wccc_time' => array(GDO::UINT, GDO::NOT_NULL),
-			'wccc_rate' => array(GDO::DECIMAL, GDO::NOT_NULL, array(3,2)),
+			'wccc_rate' => array(GDO::DECIMAL, GDO::NOT_NULL, array(3, 2)),
 			'wccc_count' => array(GDO::UINT, GDO::NOT_NULL),
 			'wccc_solved' => array(GDO::UINT, GDO::NOT_NULL),
 			'wccc_failed' => array(GDO::UINT, GDO::NOT_NULL),

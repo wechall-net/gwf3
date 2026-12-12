@@ -11,7 +11,7 @@ final class WeChall_ChallsProfile extends GWF_Method
 
 	public function templateChalls(GWF_User $user)
 	{
-		$whitelist = array('chall_score','chall_title','chall_creator_name','chall_solvecount','chall_date','chall_dif','chall_edu','chall_fun','csolve_date', 'csolve_time_taken');
+		$whitelist = array('chall_score', 'chall_title', 'chall_creator_name', 'chall_solvecount', 'chall_date', 'chall_dif', 'chall_edu', 'chall_fun', 'csolve_date', 'csolve_time_taken');
 
 		require_once GWF_CORE_PATH . 'module/WeChall/WC_ChallSolved.php';
 		$challs = GDO::table('WC_Challenge');

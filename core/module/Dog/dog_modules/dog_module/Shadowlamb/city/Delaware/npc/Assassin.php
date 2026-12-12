@@ -24,7 +24,7 @@ final class Delaware_Assassin extends SR_NPC
 	public function getNPCEquipment()
 	{
 		return array(
-			'weapon' => array('NinjaSword','Katana'),
+			'weapon' => array('NinjaSword', 'Katana'),
 			'armor' => 'StuddedVest',
 			'boots' => 'ArmyBoots',
 			'helmet' => 'LeatherCap',

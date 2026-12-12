@@ -2,7 +2,7 @@
 final class Delaware_SecondHandDwarf extends SR_TalkingNPC
 {
 	public function getName() { return 'Seraphim'; }
-	public function getNPCQuests(SR_Player $player) { return array('Delaware_Seraphim1','Delaware_Seraphim2'); }
+	public function getNPCQuests(SR_Player $player) { return array('Delaware_Seraphim1', 'Delaware_Seraphim2'); }
 
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{

@@ -73,6 +73,6 @@ $lang = array(
 
 	# v2.03 (Mibbit SSL)
 	'cfg_mibbit_ssl' => 'Use SSL for Mibbit IRC Chat',
-	'cfg_mibbit_port' => 'Port for Mibbit IRC Chat',);
+	'cfg_mibbit_port' => 'Port for Mibbit IRC Chat', );
 
 ?>

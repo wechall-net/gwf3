@@ -15,7 +15,7 @@ final class Dog_IRCPriv
 	public static function allBitsButOwner() { return 0x1ff; } # XXX: THIS FUNCTION SUXX!
 	public static function allChars() { return implode('', self::$CHARMAP); }
 	public static function allSymbols() { return implode('', self::$SYMBOLMAP); }
-	public static function allChangeableChars() { return str_replace(array('p','r','l','y'), '', self::allChars()); }
+	public static function allChangeableChars() { return str_replace(array('p', 'r', 'l', 'y'), '', self::allChars()); }
 
 	public static function filterPrivsToEdit($chars)
 	{

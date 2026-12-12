@@ -11,7 +11,7 @@ final class Item_Microgun extends SR_HMG
 	public function getItemWeight() { return 2790; }
 	public function getItemPrice() { return 1900; }
 	public function getItemDescription() { return 'The Microgun shoots special 4mm ammonition with a high fire rate.'; }
-	public function getItemRequirements() { return array('firearms'=>4,'hmgs'=>2); }
+	public function getItemRequirements() { return array('firearms'=>4, 'hmgs'=>2); }
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

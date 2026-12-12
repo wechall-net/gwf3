@@ -50,7 +50,7 @@ abstract class SR_Location
 	public function isExitAllowed(SR_Player $player) { return true; }
 	public function isEnterAllowedParty(SR_Party $party) { foreach ($party->getMembers() as $m) { if (!($this->isEnterAllowed($m))) { return false; } } return true; }
 	public function isExitAllowedParty(SR_Party $party) { foreach ($party->getMembers() as $m) { if (!($this->isExitAllowed($m))) { return false; } } return true; }
-	public function getLeaderCommands(SR_Player $player) { return $this->isExitAllowedParty($player->getParty()) ? array('hunt','exit','goto','explore') : array(); }
+	public function getLeaderCommands(SR_Player $player) { return $this->isExitAllowedParty($player->getParty()) ? array('hunt', 'exit', 'goto', 'explore') : array(); }
 	public function getOpenHour() { return 0; }
 	public function getOpenMin() { return 0; }
 	public function getOpenHours() { return 24; }
@@ -155,7 +155,7 @@ abstract class SR_Location
 
 			if (false !== ($text = $this->getEnterText($member)))
 			{
-				$member->msg('5275', array($text,$this->getName()));
+				$member->msg('5275', array($text, $this->getName()));
 			}
 			if (false !== ($text = $this->getHelpText($member)))
 			{

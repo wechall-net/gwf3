@@ -25,7 +25,7 @@ final class GWF_TimeConvert
 		if (Common::isNumeric($duration)) { return (int)$duration; }
 		$duration = trim(strtolower($duration));
 
-		$multis = array('s' => 1,'i' => 60,'h' => 3600,'d' => 86400,'w' => 604800,'m' => 2592000,'y' => 31536000);
+		$multis = array('s' => 1, 'i' => 60, 'h' => 3600, 'd' => 86400, 'w' => 604800, 'm' => 2592000, 'y' => 31536000);
 		$replace = array(
 			'seconds' => 's', 'second' => 's', 'sec' => 's',
 			'minutes' => 'i', 'minute' => 'i', 'min' => 'i',
@@ -70,7 +70,7 @@ final class GWF_TimeConvert
 	{
 		static $units = true;
 		if ($units === true) {
-			$units = array('s' => 60,'m' => 60,'h' => 24,'d' => 365,'y' => 1000000);
+			$units = array('s' => 60, 'm' => 60, 'h' => 24, 'd' => 365, 'y' => 1000000);
 		}
 		return self::humanDurationRaw($duration, $units, $nUnits);
 	}

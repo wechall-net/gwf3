@@ -3,7 +3,7 @@ final class Spell_fireball extends SR_OffensiveSpell
 {
 	public function getSpellLevel() { return 2; }
 	public function getHelp() { return 'Cast a fireball into the enemies. Does moderate area damage.'; }
-	public function getRequirements() { return array('firebolt'=>2,'goliath'=>1); }
+	public function getRequirements() { return array('firebolt'=>2, 'goliath'=>1); }
 	public function getCastTime($level) { return Common::clamp(40-$level, 30, 42); }
 	public function getManaCost(SR_Player $player, $level)
 	{

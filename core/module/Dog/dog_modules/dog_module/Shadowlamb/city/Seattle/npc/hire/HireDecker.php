@@ -18,7 +18,7 @@ final class Seattle_HireDecker extends SR_HireNPC
 			'shield' => 'ElvenShield',
 		);
 	}
-	public function getNPCInventory() { return array('AT1024','Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm'); }
+	public function getNPCInventory() { return array('AT1024', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm'); }
 	public function getNPCCyberware() { return array('Headcomputer'); }
 	public function getNPCModifiers() {
 		return array(

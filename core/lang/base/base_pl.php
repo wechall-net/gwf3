@@ -99,13 +99,13 @@ $lang = array(
 	'df8' => 'D, M j, Y', # Tue, January 9, 2009
 	'df10' => 'M d, Y - H:00', # January 09, 2009 - 23:00
 	'df12' => 'M d, Y - H:i',  # January 09, 2009 - 23:59
-	'df14' => 'M d, Y - H:i:s',# January 09, 2009 - 23:59:59
+	'df14' => 'M d, Y - H:i:s', # January 09, 2009 - 23:59:59
 
 	'datecache' => array(
-		array('Sty','Lut','Mar','Kwi','Maj','Cze','Lip','Sie','Wrz','Paź','Lis','Gru'),
-		array('Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'),
-		array('N','Pn','Wt','Śr','Cz','Pn','So'),
-		array('Niedziela','Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota'),
+		array('Sty', 'Lut', 'Mar', 'Kwi', 'Maj', 'Cze', 'Lip', 'Sie', 'Wrz', 'Paź', 'Lis', 'Gru'),
+		array('Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'),
+		array('N', 'Pn', 'Wt', 'Śr', 'Cz', 'Pn', 'So'),
+		array('Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota'),
 		array(4=>'Y', 6=>'M Y', 8=>'D, M j, Y', 10=>'M d, Y - H:00', 12=>'M d, Y - H:i', 14=>'M d, Y - H:i:s'),
 	),
 
@@ -190,7 +190,7 @@ $lang = array(
 	'bbspoiler_info' => 'Click for spoiler',
 
 	# 3.00 Filesize
-	'filesize' => array('B','KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'YB', 'ZB'),
+	'filesize' => array('B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'YB', 'ZB'),
 	'err_bb_level' => 'You need a userlevel of %s to see this content.',
 );
 

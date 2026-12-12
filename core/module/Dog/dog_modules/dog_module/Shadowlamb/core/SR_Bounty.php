@@ -18,7 +18,7 @@ final class SR_Bounty extends GDO
 			'sr4bo_victim' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
 			'sr4bo_bounty' => array(GDO::UINT, GDO::NOT_NULL),
 			'sr4bo_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
-			'victim' => array(GDO::JOIN,0, array('SR_Player', 'sr4bo_victim', 'sr4pl_id')),
+			'victim' => array(GDO::JOIN, 0, array('SR_Player', 'sr4bo_victim', 'sr4pl_id')),
 		);
 	}
 

@@ -220,7 +220,7 @@ final class PageBuilder_Edit extends GWF_Method
 			{
 				if (false === GWF_PageGID::updateGIDs($page, $gstring))
 				{
-					return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
+					return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 				}
 			}
 		}
@@ -235,12 +235,12 @@ final class PageBuilder_Edit extends GWF_Method
 
 		if (false === GWF_PageTags::updateTags($page, $tags, $page->getVar('page_lang')))
 		{
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
 		if (false === $this->module->writeHTA())
 		{
-			return GWF_HTML::err('ERR_GENERAL', array(__FILE__,__LINE__));
+			return GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 		}
 
 		# No content change
@@ -257,7 +257,7 @@ final class PageBuilder_Edit extends GWF_Method
 		{
 			if (false === GWF_PageHistory::push($page))
 			{
-				return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
+				return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 			return $this->module->message('msg_edited', array(GWF_WEB_ROOT . $page->getVar('page_url'), $page->getVar('page_title')));
 		}
@@ -265,7 +265,7 @@ final class PageBuilder_Edit extends GWF_Method
 		# Else we gonna send moderation mails
 		if (false === $page->saveOption(GWF_Page::LOCKED, true))
 		{
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 		$this->module->sendModMails($page);
 		return $this->module->message('msg_edit_locked');

@@ -22,7 +22,7 @@ final class Renraku04_Security extends SR_NPC
 
 	public function getNPCCyberware()
 	{
-		return array('DermalPlates','WiredReflexes');
+		return array('DermalPlates', 'WiredReflexes');
 	}
 
 	public function getNPCModifiers()

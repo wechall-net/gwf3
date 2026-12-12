@@ -16,7 +16,7 @@ final class Quest_Seattle_BD1 extends SR_Quest
 	public function getBDQuestData()
 	{
 		$data = $this->getQuestData();
-		return count($data) ? $data : array(0,self::NEED_LONG, 0,self::NEED_BROAD, 0,self::NEED_SHORT);
+		return count($data) ? $data : array(0, self::NEED_LONG, 0, self::NEED_BROAD, 0, self::NEED_SHORT);
 	}
 
 	public function checkQuest(SR_NPC $npc, SR_Player $player)
@@ -27,7 +27,7 @@ final class Quest_Seattle_BD1 extends SR_Quest
 		$hb = $this->giveQuesties($player, $npc, 'BroadSword', $hb, $nb);
 		$hs = $this->giveQuesties($player, $npc, 'ShortSword', $hs, $ns);
 
-		$this->saveQuestData(array($hl,$nl,$hb,$nb,$hs,$ns));
+		$this->saveQuestData(array($hl, $nl, $hb, $nb, $hs, $ns));
 
 		if (($hl >= $nl) && ($hb >= $nb) && ($hs >= $ns))
 		{

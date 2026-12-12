@@ -198,22 +198,22 @@ final class PageBuilder_Add extends GWF_Method
 
 		if (false === $page->insert())
 		{
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
 		if (false === $page->saveVars(array('page_otherid'=>$page->getID())))
 		{
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
 		if (false === GWF_PageGID::updateGIDs($page, Common::getPostArray('groups', array())))
 		{
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
 		if (false === GWF_PageTags::updateTags($page, $tags, $form->getVar('lang')))
 		{
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
 		if (isset($_POST['home_page']) && $this->is_author)
@@ -223,7 +223,7 @@ final class PageBuilder_Add extends GWF_Method
 
 		if (false === $this->module->writeHTA())
 		{
-			return GWF_HTML::err('ERR_GENERAL', array(__FILE__,__LINE__));
+			return GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 		}
 
 		if ($this->locked_mode)

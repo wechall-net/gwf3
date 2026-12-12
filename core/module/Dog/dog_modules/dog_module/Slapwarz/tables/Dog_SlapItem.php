@@ -18,7 +18,7 @@ final class Dog_SlapItem extends GDO
 
 			# Stats
 			'lsi_count_a' => array(GDO::UINT, 0), // attack
-			'lsi_count_as' => array(GDO::UINT, 0),// attack with score
+			'lsi_count_as' => array(GDO::UINT, 0), // attack with score
 		);
 	}
 	public function getID() { return $this->getVar('lsi_id'); }

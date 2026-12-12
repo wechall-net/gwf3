@@ -71,7 +71,7 @@ final class WC5Lamb_Solution extends GDO
 	public static function getSolution2($playername)
 	{
 		$hash = substr(md5(md5(md5($playername) . LAMB_PASSWORD2)), 3, 16);
-		return $playername . ':' . str_replace(array('0','1','2','3','4','5','6','7','8','9'),  array('g','h','i','j','k','l','m','n','o','p'), $hash);
+		return $playername . ':' . str_replace(array('0', '1', '2', '3', '4', '5', '6', '7', '8', '9'),  array('g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p'), $hash);
 	}
 	public static function validateSolution2($code)
 	{

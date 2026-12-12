@@ -8,8 +8,8 @@ final class Delaware extends SR_City
 	{
 		return
 			array(
-				'Redmond_Ork','Redmond_Ueberpunk',
-				'Seattle_Cop','Seattle_Ninja','Seattle_BlackOp','Seattle_TrollDecker',
+				'Redmond_Ork', 'Redmond_Ueberpunk',
+				'Seattle_Cop', 'Seattle_Ninja', 'Seattle_BlackOp', 'Seattle_TrollDecker',
 				'Prison_GrayOp',
 				'Redmond_Snowman',
 			);
