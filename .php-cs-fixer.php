@@ -55,6 +55,17 @@ $rules = [
     'no_trailing_whitespace' => true,
     'no_whitespace_in_blank_line' => true,
     'single_blank_line_at_eof' => true,
+    'whitespace_after_comma_in_array' => true,
+    'binary_operator_spaces' => [
+        'default' => 'single_space',
+        # it can't let function parameters untouched...
+        'operators' => [
+            '=' => null,
+        ],
+    ],
+    'space_after_semicolon' => [
+        'remove_in_empty_for_expressions' => true,
+    ],
 ];
 
 $formatRules = getenv('FORMAT_RULE');
