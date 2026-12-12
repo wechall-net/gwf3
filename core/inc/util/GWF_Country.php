@@ -9,9 +9,9 @@ final class GWF_Country extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'country_id' => array(GDO::UINT|GDO::PRIMARY_KEY),
-			'country_name' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, false, 63),
-			'country_tld' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S|GDO::INDEX, false, 2),
+			'country_id' => array(GDO::UINT | GDO::PRIMARY_KEY),
+			'country_name' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, false, 63),
+			'country_tld' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S | GDO::INDEX, false, 2),
 			'country_pop' => array(GDO::UINT, 0),
 		);
 	}

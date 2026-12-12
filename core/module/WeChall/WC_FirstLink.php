@@ -6,13 +6,13 @@ final class WC_FirstLink extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'fili_onsitename' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S|GDO::PRIMARY_KEY, GDO::NOT_NULL, 63),
-			'fili_sid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'fili_date' => array(GDO::DATE|GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_DAY),
-			'fili_uid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'fili_username' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 63),
-			'fili_sitename' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 63),
-			'fili_percent' => array(GDO::DECIMAL|GDO::INDEX, GDO::NOT_NULL, array(3, 2)),
+			'fili_onsitename' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S | GDO::PRIMARY_KEY, GDO::NOT_NULL, 63),
+			'fili_sid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'fili_date' => array(GDO::DATE | GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_DAY),
+			'fili_uid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'fili_username' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 63),
+			'fili_sitename' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 63),
+			'fili_percent' => array(GDO::DECIMAL | GDO::INDEX, GDO::NOT_NULL, array(3, 2)),
 		);
 	}
 

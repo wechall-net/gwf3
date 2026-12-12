@@ -198,7 +198,7 @@ final class GWF_InstallConfig
 		} else
 		{
 			$domain = $_SERVER['HTTP_HOST'];
-			$self = substr($_SERVER['REQUEST_URI'], 0, strrpos($_SERVER['REQUEST_URI'], '/install/')+1);
+			$self = substr($_SERVER['REQUEST_URI'], 0, strrpos($_SERVER['REQUEST_URI'], '/install/') + 1);
 		}
 
 		$path = GWF_PATH;
@@ -252,7 +252,7 @@ final class GWF_InstallConfig
 
 			# Session
 			array('text',  'Session', 'GWF_SESS_NAME', 'GWF', 'Cookie Prefix. Example: \'GWF\'.'),
-			array('int10', 'Session', 'GWF_SESS_LIFETIME', 8*60*60, 'Session lifetime in seconds.'),
+			array('int10', 'Session', 'GWF_SESS_LIFETIME', 8 * 60 * 60, 'Session lifetime in seconds.'),
 			array('int10',  'Session', 'GWF_SESS_PER_USER', '2', 'Number of allowed simultaneous sessions per user. Example: 1'),
 
 			# IP

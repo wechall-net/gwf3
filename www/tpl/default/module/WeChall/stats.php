@@ -21,7 +21,7 @@ wcstatsSitegroup($tVars['sites']['vs'], $tLang->lang('stat_vs'));
 
 function wcstatsSitegroup(array &$sites, $text)
 {
-	if (count($sites)===0) {
+	if (count($sites) === 0) {
 		return '';
 	}
 	echo sprintf('<div><b>%s</b>:&nbsp;', $text) . PHP_EOL;

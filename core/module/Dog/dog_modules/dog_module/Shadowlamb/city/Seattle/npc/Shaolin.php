@@ -14,7 +14,7 @@ final class Seattle_Shaolin extends SR_NPC
 		);
 	}
 	public function getNPCInventory() { return array('SmallFirstAid'); }
-	public function getNPCSpells() { return array('heal'=>0); }
+	public function getNPCSpells() { return array('heal' => 0); }
 	public function getNPCModifiers() {
 		return array(
 			'race' => 'halfelve',

@@ -25,7 +25,7 @@ final class Quest_Chicago_TempleG extends SR_Quest
 			return $this->onSolve($player);
 		} else
 		{
-			return $npc->reply(sprintf('We could still need %d more Quartz(s).', $need-$have));
+			return $npc->reply(sprintf('We could still need %d more Quartz(s).', $need - $have));
 		}
 	}
 

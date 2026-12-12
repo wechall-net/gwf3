@@ -8,7 +8,7 @@ final class Item_ElvenBow extends SR_Bow
 	public function getItemWeight() { return 850; }
 	public function getItemPrice() { return 450; }
 	public function getItemDescription() { return 'A nice bow mode from elves. The elves really enjoy archery.'; }
-	public function getItemRequirements() { return array('bows'=>0); }
+	public function getItemRequirements() { return array('bows' => 0); }
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

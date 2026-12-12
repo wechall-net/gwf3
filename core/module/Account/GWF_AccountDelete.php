@@ -13,7 +13,7 @@ final class GWF_AccountDelete extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'accrm_uid' => array(GDO::OBJECT|GDO::PRIMARY_KEY, GDO::NOT_NULL, array('GWF_User', 'accrm_uid')),
+			'accrm_uid' => array(GDO::OBJECT | GDO::PRIMARY_KEY, GDO::NOT_NULL, array('GWF_User', 'accrm_uid')),
 			'accrm_note' => array(GDO::MESSAGE),
 		);
 	}

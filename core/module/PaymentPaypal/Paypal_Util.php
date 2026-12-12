@@ -73,10 +73,10 @@ final class Paypal_Util
 
 			/*getting the Key and Value values and storing in a Associative Array*/
 			$keyval = substr($nvpstr,$initial,$keypos);
-			$valval = substr($nvpstr,$keypos+1,$valuepos-$keypos-1);
+			$valval = substr($nvpstr,$keypos + 1,$valuepos - $keypos - 1);
 			//decoding the respose
 			$nvpArray[urldecode($keyval)] = urldecode($valval);
-			$nvpstr = substr($nvpstr,$valuepos+1,strlen($nvpstr));
+			$nvpstr = substr($nvpstr,$valuepos + 1,strlen($nvpstr));
 		}
 
 		return $nvpArray;

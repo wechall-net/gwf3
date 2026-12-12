@@ -11,7 +11,7 @@ final class Delaware_Hotel extends SR_Hotel
 	public function getSleepPrice(SR_Player $player)
 	{
 		$nego = $player->get('negotiation');
-		return Common::clamp(80-$nego, 40, 80);
+		return Common::clamp(80 - $nego, 40, 80);
 	}
 }
 ?>

@@ -18,8 +18,8 @@ final class GWF_PublicKey extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'gpg_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'gpg_pubkey' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
+			'gpg_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'gpg_pubkey' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S),
 			'gpg_options' => array(GDO::UINT, 0),
 		);
 	}
@@ -28,7 +28,7 @@ final class GWF_PublicKey extends GDO
 	### Static ###
 	##############
 	public static function removeKey($userid) { return self::table(__CLASS__)->deleteWhere('gpg_uid=' . (int)$userid); }
-	public static function updateKey($userid, $file_content) { return self::table(__CLASS__)->insertAssoc(array('gpg_uid'=>$userid, 'gpg_pubkey'=>$file_content), true); }
+	public static function updateKey($userid, $file_content) { return self::table(__CLASS__)->insertAssoc(array('gpg_uid' => $userid, 'gpg_pubkey' => $file_content), true); }
 	public static function getKeyForUser(GWF_User $user) { return self::getKeyForUID($user->getID()); }
 	public static function getKeyForUID($userid) { return self::table(__CLASS__)->selectVar('gpg_pubkey', 'gpg_uid=' . (int)$userid); }
 	public static function getFingerprintForUser(GWF_User $user) { return self::getFingerprintForUID($user->getID()); }
@@ -52,7 +52,7 @@ final class GWF_PublicKey extends GDO
 			GWF_Log::logCritical(GWF_HTML::lang('ERR_GENERAL', array(__FILE__, __LINE__)));
 			return false;
 		}
-		if (($result['imported']+$result['unchanged']) === 0) {
+		if (($result['imported'] + $result['unchanged']) === 0) {
 			return false;
 		}
 		return $result['fingerprint'];

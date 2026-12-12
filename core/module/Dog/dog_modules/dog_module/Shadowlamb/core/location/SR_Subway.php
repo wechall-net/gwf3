@@ -80,7 +80,7 @@ abstract class SR_Subway extends SR_Location
 		{
 			list($target, $price, $time, $level) = $data;
 			$dprice = Shadowfunc::displayNuyen($price);
-			$out .= sprintf($format, $i+1, $target, $dprice);
+			$out .= sprintf($format, $i + 1, $target, $dprice);
 			// 			$out .= sprintf(', %s:%s(%s)', $i+1, $target, $price);
 		}
 

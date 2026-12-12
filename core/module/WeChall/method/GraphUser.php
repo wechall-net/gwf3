@@ -111,11 +111,11 @@ final class WeChall_GraphUser extends GWF_Method
 		$xdata = array();
 		$ydata = array();
 
-		if ($type2==='totalscore') {
+		if ($type2 === 'totalscore') {
 			$xdata[] = GWF_Time::getTimestamp($user->getVar('user_regdate'));
 			$ydata[] = 0;
 			//			$highestValue = 20;
-		} elseif ($type2==='rank') {
+		} elseif ($type2 === 'rank') {
 			$xdata[] = GWF_Time::getTimestamp($user->getVar('user_regdate'));
 			$ydata[] = 0;
 			//			$del = GWF_User::DELETED;
@@ -146,10 +146,10 @@ final class WeChall_GraphUser extends GWF_Method
 
 			$xdata2 = array();
 			$ydata2 = array();
-			if ($type2==='totalscore') {
+			if ($type2 === 'totalscore') {
 				$xdata2[] = GWF_Time::getTimestamp($vs->getVar('user_regdate'));
 				$ydata2[] = 0;
-			} elseif ($type2==='rank') {
+			} elseif ($type2 === 'rank') {
 				$xdata2[] = GWF_Time::getTimestamp($vs->getVar('user_regdate'));
 				$ydata2[] = 0;
 				//				$del = GWF_User::DELETED;
@@ -171,7 +171,7 @@ final class WeChall_GraphUser extends GWF_Method
 			$db->free($result);
 		}
 
-		if ($type2==='rank')
+		if ($type2 === 'rank')
 		{
 			$ydata[0] = -$highestValue;
 			$ydata2[0] = -$highestValue;

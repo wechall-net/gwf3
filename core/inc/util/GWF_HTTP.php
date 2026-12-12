@@ -37,7 +37,7 @@ final class GWF_HTTP
 	 */
 	public static function pageExists($url)
 	{
-		if (substr($url, 0, 1)==='/')
+		if (substr($url, 0, 1) === '/')
 		{
 			$url = 'http://' . GWF_DOMAIN . GWF_WEB_ROOT . substr($url, 1);
 		}
@@ -61,7 +61,7 @@ final class GWF_HTTP
 		}
 
 		#curl_setopt($ch, CURLOPT_VERBOSE, true);
-		curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTP|CURLPROTO_HTTPS);
+		curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
 
 		# Set the user agent - might help, doesn't hurt
 		curl_setopt($ch, CURLOPT_USERAGENT, self::USERAGENT);
@@ -84,7 +84,7 @@ final class GWF_HTTP
 		curl_setopt($ch, CURLOPT_HEADER, true);
 
 		# Handle HTTPS links
-		if(isset($parts['scheme']) && $parts['scheme']=='https')
+		if(isset($parts['scheme']) && $parts['scheme'] == 'https')
 		{
 			curl_setopt($ch, CURLOPT_SSL_VERIFYHOST,  0);
 			curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0); # Should be 1!
@@ -98,7 +98,7 @@ final class GWF_HTTP
 		curl_close($ch);
 
 		# See if code indicates success
-		return (($code>=200) && ($code<400)) || $code === 403 || $code === 401;
+		return (($code >= 200) && ($code < 400)) || $code === 403 || $code === 401;
 	}
 
 	/**
@@ -119,7 +119,7 @@ final class GWF_HTTP
 
 		$ch = curl_init();
 
-		curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTP|CURLPROTO_HTTPS);
+		curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
 
 		# Try to follow redirects
 		curl_setopt($ch, CURLOPT_AUTOREFERER, true);
@@ -197,7 +197,7 @@ final class GWF_HTTP
 			curl_setopt($ch, CURLOPT_HTTPHEADER, $httpHeaders);
 		}
 
-		curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTP|CURLPROTO_HTTPS);
+		curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
 
 		# Cookie stuff
 		if ($cookie !== false) {
@@ -208,7 +208,7 @@ final class GWF_HTTP
 
 		curl_setopt($ch, CURLOPT_URL, $url);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER,1);
-		if($parts['scheme']=='https')
+		if($parts['scheme'] == 'https')
 		{
 			curl_setopt($ch, CURLOPT_SSL_VERIFYHOST,  0);
 			curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);

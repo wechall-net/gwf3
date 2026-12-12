@@ -35,7 +35,7 @@ final class Admin_BaseCFG extends GWF_Method
 	private function formGPGSig()
 	{
 		$data = array(
-			'gpg_paste' =>  array(GWF_Form::MESSAGE_NOBB, '', $this->module->lang('th_gpg_key')),
+			'gpg_paste' => array(GWF_Form::MESSAGE_NOBB, '', $this->module->lang('th_gpg_key')),
 			'gpg_create' => array(GWF_Form::SUBMIT, $this->module->lang('btn_gpg_key')),
 		);
 		return new GWF_Form($this, $data);

@@ -5,7 +5,7 @@ abstract class SR_Equipment extends SR_Usable
 {
 	public function isItemStackable() { return false; }
 	public function isItemStattable() { return true; }
-	public function getItemDuration() { return 3600*24*60; } # 60 days
+	public function getItemDuration() { return 3600 * 24 * 60; } # 60 days
 
 	public function getItemEquipTime() { return 60; }
 	public function getItemUnequipTime() { return 60; }
@@ -136,7 +136,7 @@ abstract class SR_Equipment extends SR_Usable
  */
 abstract class SR_StattedEquipment extends SR_Equipment
 {
-	public function getItemDuration() { return 3600*24*120; } # 60 days
+	public function getItemDuration() { return 3600 * 24 * 120; } # 60 days
 }
 
 ?>

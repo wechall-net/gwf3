@@ -9,8 +9,8 @@ final class Dog_Greeting extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'dogreet_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'dogreet_cid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'dogreet_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'dogreet_cid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 		);
 	}
 
@@ -24,7 +24,7 @@ final class Dog_Greeting extends GDO
 
 	public static function markGreeted($user_id, $channel_id)
 	{
-		return self::table(__CLASS__)->insertAssoc(array('dogreet_uid'=>$user_id, 'dogreet_cid'=>$channel_id), true);
+		return self::table(__CLASS__)->insertAssoc(array('dogreet_uid' => $user_id, 'dogreet_cid' => $channel_id), true);
 	}
 
 	public static function dropChannel($channel_id)

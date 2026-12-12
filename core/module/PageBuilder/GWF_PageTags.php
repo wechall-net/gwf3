@@ -11,10 +11,10 @@ final class GWF_PageTags extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'ptag_tid' => array(GDO::UINT|GDO::AUTO_INCREMENT),
+			'ptag_tid' => array(GDO::UINT | GDO::AUTO_INCREMENT),
 			'ptag_lang' => array(GDO::UINT, GDO::NOT_NULL),
-			'ptag_tag' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I|GDO::INDEX, GDO::NOT_NULL, 63),
-			'ptag_count' => array(GDO::UINT|GDO::INDEX, 0),
+			'ptag_tag' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I | GDO::INDEX, GDO::NOT_NULL, 63),
+			'ptag_count' => array(GDO::UINT | GDO::INDEX, 0),
 		);
 	}
 

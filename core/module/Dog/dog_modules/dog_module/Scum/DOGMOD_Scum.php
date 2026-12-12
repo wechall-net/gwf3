@@ -86,7 +86,7 @@ final class DOGMOD_Scum extends Dog_Module
 	private function getGame()
 	{
 		if ((false === ($slot = $this->getGameSlot()))
-			||(!isset($this->games[$slot])))
+			|| (!isset($this->games[$slot])))
 		{
 			return false;
 		}
@@ -133,7 +133,7 @@ final class DOGMOD_Scum extends Dog_Module
 
 		$game->join($user);
 
-		return $this->lang('msg_inited', array($this->getMaxPlayers()-1, Dog::getTrigger()));
+		return $this->lang('msg_inited', array($this->getMaxPlayers() - 1, Dog::getTrigger()));
 	}
 
 	############

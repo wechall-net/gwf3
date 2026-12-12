@@ -135,7 +135,7 @@ final class Account_Form extends GWF_Method
 		$data['divpw'] = array(GWF_Form::HEADLINE, $this->module->lang('th_change_pw', array( 'recovery')));
 
 		// BTN
-		$buttons = array('change'=>$this->module->lang('btn_submit'), 'delete'=>$this->module->lang('btn_delete'));
+		$buttons = array('change' => $this->module->lang('btn_submit'), 'delete' => $this->module->lang('btn_delete'));
 		//		$data['change'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_submit'), '');
 		$data['buttons'] = array(GWF_Form::SUBMITS, $buttons);
 		return new GWF_Form($this, $data);
@@ -400,7 +400,7 @@ final class Account_Form extends GWF_Method
 			$old_key = '';
 		}
 
-		$buttons = array('setup_gpg'=>$this->module->lang('btn_setup_gpg'), 'remove_gpg'=>$this->module->lang('btn_remove_gpg'));
+		$buttons = array('setup_gpg' => $this->module->lang('btn_setup_gpg'), 'remove_gpg' => $this->module->lang('btn_remove_gpg'));
 		$data = array(
 			'gpg_file' => array(GWF_Form::FILE_OPT, '', $this->module->lang('th_gpg_key'), $this->module->lang('tt_gpg_key')),
 			'gpg_paste' => array(GWF_Form::MESSAGE_NOBB, $old_key, $this->module->lang('th_gpg_key2'), $this->module->lang('tt_gpg_key2')),

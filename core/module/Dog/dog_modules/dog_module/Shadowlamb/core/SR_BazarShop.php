@@ -11,8 +11,8 @@ final class SR_BazarShop extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'sr4bs_pname' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I|GDO::PRIMARY_KEY, GDO::NOT_NULL, 63),
-			'sr4bs_message' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'sr4bs_pname' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I | GDO::PRIMARY_KEY, GDO::NOT_NULL, 63),
+			'sr4bs_message' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'sr4bs_itemcount' => array(GDO::UINT, 0),
 		);
 	}

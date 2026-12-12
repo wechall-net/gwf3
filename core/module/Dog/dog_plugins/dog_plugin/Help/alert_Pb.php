@@ -25,7 +25,7 @@ if (0 >= ($seconds = GWF_TimeConvert::humanToSeconds($seconds)))
 {
 	return $plug->rply('err_seconds');
 }
-if ((GWF_Time::ONE_DAY*8) < $seconds)
+if ((GWF_Time::ONE_DAY * 8) < $seconds)
 {
 	return $plug->rply('err_too_long');
 }

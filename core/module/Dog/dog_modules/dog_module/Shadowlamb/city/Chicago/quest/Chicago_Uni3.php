@@ -24,7 +24,7 @@ final class Quest_Chicago_Uni3 extends SR_Quest
 			return $this->onSolve($player);
 		} else
 		{
-			return $npc->reply(sprintf('I still need %d emerald for my experiments.', $need-$have));
+			return $npc->reply(sprintf('I still need %d emerald for my experiments.', $need - $have));
 		}
 	}
 

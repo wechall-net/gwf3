@@ -17,7 +17,7 @@ if (false !== ($answer = Common::getPostString('answer', false)))
 	{
 		$solution = GWF_Numeric::baseConvert($key, 2, 16);
 		$slen = strlen($solution);
-		$wlen = 128/4;
+		$wlen = 128 / 4;
 		$nlen = $wlen - $slen;
 		$solution = str_repeat('0', $nlen) . $solution;
 

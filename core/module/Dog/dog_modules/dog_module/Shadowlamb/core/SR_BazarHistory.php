@@ -11,9 +11,9 @@ final class SR_BazarHistory extends GDO
 		return array(
 			'sr4bh_id' => array(GDO::AUTO_INCREMENT),
 			'sr4bh_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
-			'sr4bh_seller' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I|GDO::INDEX, GDO::NOT_NULL, 63),
-			'sr4bh_buyer' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I|GDO::INDEX, GDO::NOT_NULL, 63),
-			'sr4bh_iname' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
+			'sr4bh_seller' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I | GDO::INDEX, GDO::NOT_NULL, 63),
+			'sr4bh_buyer' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I | GDO::INDEX, GDO::NOT_NULL, 63),
+			'sr4bh_iname' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_S),
 			'sr4bh_price' => array(GDO::UINT, GDO::NOT_NULL),
 			'sr4bh_iamt' => array(GDO::UINT, GDO::NOT_NULL),
 		);

@@ -120,7 +120,7 @@ final class Shadowcmd_quests extends Shadowcmd
 		foreach ($by_city as $cityname => $data)
 		{
 			list($done, $total) = $data;
-			$out .= sprintf($format, $cityname, round($done/$total*100,1));
+			$out .= sprintf($format, $cityname, round($done / $total * 100,1));
 		}
 
 		if ($out === '')
@@ -204,7 +204,7 @@ final class Shadowcmd_quests extends Shadowcmd
 			{
 				return $player->message(Shadowrun4::lang($errcode));
 			}
-			$quests = array_slice($quests, ($page-1)*10, 10, true);
+			$quests = array_slice($quests, ($page - 1) * 10, 10, true);
 			$message = '';
 			$format = Shadowrun4::lang('fmt_quests');
 			foreach ($quests as $id => $quest)
@@ -237,7 +237,7 @@ final class Shadowcmd_quests extends Shadowcmd
 			// 			$player->message(sprintf('Unknown quest ID'));
 			return false;
 		}
-		return self::onDisplayQuest($player, $quests[$id-1], $id);
+		return self::onDisplayQuest($player, $quests[$id - 1], $id);
 	}
 
 	public static function onSearchQuests(SR_Player $player, array $quests, array $args)

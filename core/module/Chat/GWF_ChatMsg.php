@@ -11,10 +11,10 @@ final class GWF_ChatMsg extends GDO
 			'chatmsg_id' => array(GDO::AUTO_INCREMENT),
 			'chatmsg_time' => array(GDO::UINT, true),
 
-			'chatmsg_from' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, '', 63),
-			'chatmsg_to' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, '', 63),
+			'chatmsg_from' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, '', 63),
+			'chatmsg_to' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, '', 63),
 
-			'chatmsg_msg' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'chatmsg_msg' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			#			'chatmsg_options' => array(GDO::UINT, 0),
 		);
 	}

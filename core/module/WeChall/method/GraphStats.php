@@ -236,7 +236,7 @@ final class WeChall_GraphStats extends GWF_Method
 			}
 
 			$userid = $row[0];
-			$percent = $row[2] /100;
+			$percent = $row[2] / 100;
 			$time = $row[3];
 
 			if ($percent > $maxperc) {

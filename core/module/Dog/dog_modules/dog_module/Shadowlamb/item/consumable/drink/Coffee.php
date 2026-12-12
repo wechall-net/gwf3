@@ -9,8 +9,8 @@ final class Item_Coffee extends SR_Potion
 	public function isItemSellable() { return false; }
 	public function onConsume(SR_Player $player)
 	{
-		$m = array('caf'=>0.1);
-		$player->addEffects(new SR_Effect(GWF_Time::ONE_HOUR*1, $m));
+		$m = array('caf' => 0.1);
+		$player->addEffects(new SR_Effect(GWF_Time::ONE_HOUR * 1, $m));
 	}
 }
 ?>

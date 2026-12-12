@@ -174,7 +174,7 @@ final class PM_Send extends GWF_Method
 		if (!GWF_User::isLoggedIn() && $this->module->cfgGuestCaptcha()) {
 			$data['captcha'] = array(GWF_Form::CAPTCHA);
 		}
-		$data['cmds'] = array(GWF_Form::SUBMITS, array('preview'=>$this->module->lang('btn_preview'), 'send'=>$this->module->lang('btn_send')));
+		$data['cmds'] = array(GWF_Form::SUBMITS, array('preview' => $this->module->lang('btn_preview'), 'send' => $this->module->lang('btn_send')));
 		return new GWF_Form($this, $data);
 	}
 

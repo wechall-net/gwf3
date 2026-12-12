@@ -6,7 +6,7 @@ final class GWF_AuditLogin extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'ali_username' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, GDO::NOT_NULL, 63),
+			'ali_username' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S, GDO::NOT_NULL, 63),
 			'ali_time' => array(GDO::UINT, GDO::NOT_NULL),
 		);
 	}

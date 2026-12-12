@@ -10,12 +10,12 @@ final class Dog_Nick extends GDO
 	{
 		return array(
 			'nick_id' => array(GDO::AUTO_INCREMENT),
-			'nick_sid' => array(GDO::UMEDIUMINT|GDO::INDEX, GDO::NOT_NULL),
-			'nick_name' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, GDO::NOT_NULL, 127),
-			'nick_pass' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NULL, 127),
-			'nick_username' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, 'Dawg', 127),
-			'nick_hostname' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, 'dog.gizmore.org', 127),
-			'nick_realname' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, 'Doggy', 127),
+			'nick_sid' => array(GDO::UMEDIUMINT | GDO::INDEX, GDO::NOT_NULL),
+			'nick_name' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_I, GDO::NOT_NULL, 127),
+			'nick_pass' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NULL, 127),
+			'nick_username' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, 'Dawg', 127),
+			'nick_hostname' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, 'dog.gizmore.org', 127),
+			'nick_realname' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, 'Doggy', 127),
 			'nick_options' => array(GDO::UINT, 0),
 		);
 	}
@@ -62,14 +62,14 @@ final class Dog_Nick extends GDO
 			return false;
 		}
 
-		if (false === ($back = $table->selectFirst('*', $where, 'nick_id ASC', NULL, self::ARRAY_O, $cycle%$nicks)))
+		if (false === ($back = $table->selectFirst('*', $where, 'nick_id ASC', NULL, self::ARRAY_O, $cycle % $nicks)))
 		{
 			return false;
 		}
 
 		$back instanceof Dog_Nick;
 
-		$back->setCycle($cycle/$nicks);
+		$back->setCycle($cycle / $nicks);
 
 		// 		$server->setNick($back);
 

@@ -40,14 +40,14 @@ final class Quest_Redmond_Barkeeper extends SR_Quest
 		$have_s = $this->giveQuesties($player, $npc, 'SmallBeer', $have_s, self::NEED_SMALL_BEER);
 		$have_l = $this->giveQuesties($player, $npc, 'LargeBeer', $have_l, self::NEED_LARGE_BEER);
 		$have_b = $this->giveQuesties($player, $npc, 'Booze', $have_b, self::NEED_BOOZE);
-		$data = array('S'=>$have_s, 'L'=>$have_l, 'B'=>$have_b);
+		$data = array('S' => $have_s, 'L' => $have_l, 'B' => $have_b);
 		$this->saveQuestData($data);
 		if (($have_s >= self::NEED_SMALL_BEER) && ($have_l >= self::NEED_LARGE_BEER) && ($have_b >= self::NEED_BOOZE))
 		{
 			$this->onSolve($player);
 		} else
 		{
-			$npc->reply($this->lang('listen', array(self::NEED_SMALL_BEER-$have_s, self::NEED_LARGE_BEER-$have_l, self::NEED_BOOZE-$have_b)));
+			$npc->reply($this->lang('listen', array(self::NEED_SMALL_BEER - $have_s, self::NEED_LARGE_BEER - $have_l, self::NEED_BOOZE - $have_b)));
 			// 			$npc->reply(sprintf('Listen chummer, I still need %d SmallBeer, %d LargeBeer and %d Booze.', self::NEED_SMALL_BEER-$have_s, self::NEED_LARGE_BEER-$have_l, self::NEED_BOOZE-$have_b));
 			$this->sendStatusUpdate($player);
 		}

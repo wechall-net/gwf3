@@ -33,7 +33,7 @@ final class Chicago_Store extends SR_Store
 	{
 		if ($player->hasConst('RESCUED_MALOIS'))
 		{
-			return array('talk'=>'Chicago_StoreMalois');
+			return array('talk' => 'Chicago_StoreMalois');
 		}
 		return array();
 	}

@@ -24,19 +24,19 @@ final class GWF_Session extends GDO
 		return array(
 			'sess_id' => array(GDO::AUTO_INCREMENT),
 			'sess_sid' => self::gdoDefine(GDO::INDEX),
-			'sess_user' => array(GDO::OBJECT|GDO::INDEX, GDO::NULL, array('GWF_User', 'sess_user', 'user_id')),
+			'sess_user' => array(GDO::OBJECT | GDO::INDEX, GDO::NULL, array('GWF_User', 'sess_user', 'user_id')),
 			//			'sess_user' => array(GDO::UINT|GDO::INDEX, 0),
 			'sess_data' => array(GDO::BLOB),
-			'sess_time' => array(GDO::UINT|GDO::INDEX),
+			'sess_time' => array(GDO::UINT | GDO::INDEX),
 			'sess_ip' => GWF_IP6::gdoDefine(GWF_IP_EXACT, GDO::NULL),
-			'sess_lasturl' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, GDO::NULL, 255),
+			'sess_lasturl' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S, GDO::NULL, 255),
 			'user' => array(GDO::JOIN, 0, array('GWF_User', 'sess_user', 'user_id')),
 		);
 	}
 
 	public function isOnline() { return $this->getVar('sess_time') > (time() - GWF_ONLINE_TIMEOUT); }
 
-	public static function gdoDefine($flags=0) { return array(GDO::TOKEN|$flags, GDO::NOT_NULL, self::SESS_ENTROPY); }
+	public static function gdoDefine($flags=0) { return array(GDO::TOKEN | $flags, GDO::NOT_NULL, self::SESS_ENTROPY); }
 
 	/**
 	 * @return GWF_User
@@ -127,7 +127,7 @@ final class GWF_Session extends GDO
 			die('Your session is still executing another page. You may delete your cookie to create a new session.');
 		}
 
-		$session->setVar('sess_time', time()-1);
+		$session->setVar('sess_time', time() - 1);
 
 		self::$SESSION = $session;
 
@@ -256,7 +256,7 @@ final class GWF_Session extends GDO
 			# cookie is valid one year, but it's checked against config later.
 			//			$secure = Common::getProtocol() === 'https';
 			$secure = false;
-			setcookie(GWF_SESS_NAME, "$id-$uid-$sessid", time()+GWF_SESS_LIFETIME, GWF_WEB_ROOT_NO_LANG, self::getDomain(), $secure, true);
+			setcookie(GWF_SESS_NAME, "$id-$uid-$sessid", time() + GWF_SESS_LIFETIME, GWF_WEB_ROOT_NO_LANG, self::getDomain(), $secure, true);
 		}
 	}
 
@@ -319,7 +319,7 @@ final class GWF_Session extends GDO
 		$userid = $user->getID();
 
 		# Keep only N sessions for one user
-		if (false === ($result = self::$SESSION->selectFirst('sess_id min', "sess_user=$userid", 'sess_id DESC', NULL, self::ARRAY_N, GWF_SESS_PER_USER-1)))
+		if (false === ($result = self::$SESSION->selectFirst('sess_id min', "sess_user=$userid", 'sess_id DESC', NULL, self::ARRAY_N, GWF_SESS_PER_USER - 1)))
 		{
 			$cut_id = '1'; #return false;
 		} else

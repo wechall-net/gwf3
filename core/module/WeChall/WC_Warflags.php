@@ -6,12 +6,12 @@ final class WC_Warflags extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'wf_wfid' => array(GDO::UINT|GDO::PRIMARY_KEY),
-			'wf_uid' => array(GDO::UINT|GDO::PRIMARY_KEY),
+			'wf_wfid' => array(GDO::UINT | GDO::PRIMARY_KEY),
+			'wf_uid' => array(GDO::UINT | GDO::PRIMARY_KEY),
 
 			'wf_solved_at' => array(GDO::DATE, GDO::NULL, 14),
 			'wf_attempts' => array(GDO::UMEDIUMINT, 1),
-			'wf_last_attempt' => array(GDO::UINT|GDO::INDEX, GDO::NULL),
+			'wf_last_attempt' => array(GDO::UINT | GDO::INDEX, GDO::NULL),
 
 			# Join
 			'flag' => array(GDO::JOIN, GDO::NULL, array('WC_Warflag', 'wf_wfid', 'wf_id')),

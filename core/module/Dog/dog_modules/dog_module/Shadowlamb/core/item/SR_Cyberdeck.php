@@ -80,7 +80,7 @@ abstract class SR_Cyberdeck extends SR_Usable
 			$arg = (int)$arg;
 			if (($arg > 0) && ($arg <= count($computers)))
 			{
-				$back = array_slice($computers, $arg-1, 1, false);
+				$back = array_slice($computers, $arg - 1, 1, false);
 				return $back[0];
 			}
 			return false;

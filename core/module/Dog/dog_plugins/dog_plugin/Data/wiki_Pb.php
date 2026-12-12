@@ -39,7 +39,7 @@ if (!function_exists('getWikiText'))
 			$row = trim(strip_tags($row));
 			if (!empty($row))
 			{
-				$content.= $row . " ";
+				$content .= $row . " ";
 			}
 		}
 

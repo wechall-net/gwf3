@@ -26,7 +26,7 @@ final class Quest_NySoft_Andrew2 extends SR_Quest
 			$this->onSolve($player);
 		} else
 		{
-			$npc->reply(sprintf('Yes, we still need at least %d ID4Cards.', $need-$have_after));
+			$npc->reply(sprintf('Yes, we still need at least %d ID4Cards.', $need - $have_after));
 		}
 		return true;
 	}

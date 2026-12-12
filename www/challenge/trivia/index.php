@@ -117,7 +117,7 @@ class Trivia {
 			return self::getNextQuestion($chall);
 		}
 
-		$question = $data[count($data)-1];
+		$question = $data[count($data) - 1];
 		$questionHash = md5($question);
 
 		$hashes = GWF_Session::getOrDefault('trivia_question_hashes', array());

@@ -136,7 +136,7 @@ final class Module_Download extends GWF_Module
 			}
 
 			# Level
-			if ($download->getVar('dl_level')>$user->getVar('user_level')) {
+			if ($download->getVar('dl_level') > $user->getVar('user_level')) {
 				return $this->error('err_level', $download->getVar('dl_level'));
 			}
 

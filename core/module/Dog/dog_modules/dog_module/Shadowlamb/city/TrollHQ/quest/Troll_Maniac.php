@@ -51,10 +51,10 @@ final class Quest_Troll_Maniac extends SR_Quest
 		$this->saveQuestData($data);
 
 		if (
-			($have_small>=self::NEED_SMALL) &&
-			($have_large>=self::NEED_LARGE) &&
-			($have_elven>=self::NEED_ELVEN) &&
-			($have_kevlar>=self::NEED_KEVLAR))
+			($have_small >= self::NEED_SMALL) &&
+			($have_large >= self::NEED_LARGE) &&
+			($have_elven >= self::NEED_ELVEN) &&
+			($have_kevlar >= self::NEED_KEVLAR))
 		{
 			$npc->reply($this->lang('thx'));
 			// 			$npc->reply('We thank you very much. Please come with me.');

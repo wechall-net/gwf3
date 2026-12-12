@@ -131,10 +131,10 @@ final class Admin_GroupEdit extends GWF_Method
 		}
 
 		# View+Join
-		if (false === $this->group->saveOption(GWF_Group::VIEW_FLAGS|GWF_Group::JOIN_FLAGS, false)) {
+		if (false === $this->group->saveOption(GWF_Group::VIEW_FLAGS | GWF_Group::JOIN_FLAGS, false)) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		if (false === $this->group->saveOption($form->getVar('view')+$form->getVar('join'), true)) {
+		if (false === $this->group->saveOption($form->getVar('view') + $form->getVar('join'), true)) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 

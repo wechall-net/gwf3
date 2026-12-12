@@ -130,7 +130,7 @@ final class PageBuilder_Edit extends GWF_Method
 
 		$buttons = array(
 			'edit' => $this->module->lang('btn_edit'),
-			'translate'=> $this->module->lang('btn_translate'),
+			'translate' => $this->module->lang('btn_translate'),
 		);
 		if ($this->is_author && $page->isLocked())
 		{
@@ -334,7 +334,7 @@ final class PageBuilder_Edit extends GWF_Method
 	private function setAuthorOptions(GWF_Page $page)
 	{
 		$pages = GDO::table('GWF_Page');
-		$bits = GWF_Page::INDEXED|GWF_Page::FOLLOW|GWF_Page::IN_SITEMAP;
+		$bits = GWF_Page::INDEXED | GWF_Page::FOLLOW | GWF_Page::IN_SITEMAP;
 		$page->setOption($bits, false);
 		$otherid = $page->getOtherID();
 		# Kill all bits.
@@ -365,7 +365,7 @@ final class PageBuilder_Edit extends GWF_Method
 	private function setRootOptions(GWF_Page $page, $gstring)
 	{
 		$pages = GDO::table('GWF_Page');
-		$bits = GWF_Page::LOGIN_REQUIRED|GWF_Page::SHOW_TRANS|GWF_Page::SHOW_SIMILAR|GWF_Page::SHOW_MODIFIED;
+		$bits = GWF_Page::LOGIN_REQUIRED | GWF_Page::SHOW_TRANS | GWF_Page::SHOW_SIMILAR | GWF_Page::SHOW_MODIFIED;
 		$page->setOption($bits, false);
 		$otherid = $page->getOtherID();
 		# Kill all bits.
@@ -398,7 +398,7 @@ final class PageBuilder_Edit extends GWF_Method
 	private function setOwnerOptions(GWF_Page $page)
 	{
 		$pages = GDO::table('GWF_Page');
-		$bits = GWF_Page::SHOW_AUTHOR|GWF_Page::MODES|GWF_Page::COMMENTS|GWF_Page::ENABLED;
+		$bits = GWF_Page::SHOW_AUTHOR | GWF_Page::MODES | GWF_Page::COMMENTS | GWF_Page::ENABLED;
 		$page->setOption($bits, false);
 		$otherid = $page->getOtherID();
 		# Kill all bits.

@@ -6,7 +6,7 @@ final class noothtable extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'sid' => array(GDO::UINT|GDO::PRIMARY_KEY),
+			'sid' => array(GDO::UINT | GDO::PRIMARY_KEY),
 			'money' => array(GDO::INT, 0),
 			'fundings' => array(GDO::INT, 0),
 			'domains' => array(GDO::UINT, 0),

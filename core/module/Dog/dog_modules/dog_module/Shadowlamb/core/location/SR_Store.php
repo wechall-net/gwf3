@@ -147,7 +147,7 @@ abstract class SR_Store extends SR_Location
 		if (is_numeric($itemname))
 		{
 			$id = (int)$itemname;
-			return ($id < 1) || ($id > count($items)) ? false : $items[$id-1];
+			return ($id < 1) || ($id > count($items)) ? false : $items[$id - 1];
 		} else
 		{
 			return $player->getItemByNameB($itemname, $items);
@@ -351,7 +351,7 @@ abstract class SR_Store extends SR_Location
 			return false;
 		}
 
-		$inv = $player->getInventory()->getItemsByGroupedIndex($from-1, $to);
+		$inv = $player->getInventory()->getItemsByGroupedIndex($from - 1, $to);
 
 		$sold = 0;
 		$unsold = 0;
@@ -543,7 +543,7 @@ abstract class SR_Store extends SR_Location
 		# Your skill
 		$qu = $player->get('quickness');
 		$th = $player->get('thief');
-		$skill = $qu + $th*2;
+		$skill = $qu + $th * 2;
 
 		# DEBUG
 		printf("Dicing DIFF %.02f against SKILL %.02f ...\n", $difficulty, $skill);
@@ -572,7 +572,7 @@ abstract class SR_Store extends SR_Location
 		{
 			# Nuts!
 			return $this->onStealNothing($player, $itemname);
-		} elseif ($difference > $difficulty*2)
+		} elseif ($difference > $difficulty * 2)
 		{
 			# Prison!
 			return $this->onStealPrisoned($player, $itemname);

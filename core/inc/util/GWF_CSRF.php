@@ -57,7 +57,7 @@ final class GWF_CSRF
 		$tokens = GWF_Session::get(self::TOKEN_NAME);
 		if (self::MAX_TOKENS < ($count = count($tokens)))
 		{
-			GWF_Session::set(self::TOKEN_NAME, array_slice($tokens, $count-self::MAX_TOKENS, self::MAX_TOKENS, true));
+			GWF_Session::set(self::TOKEN_NAME, array_slice($tokens, $count - self::MAX_TOKENS, self::MAX_TOKENS, true));
 		}
 	}
 

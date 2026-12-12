@@ -75,7 +75,7 @@ final class WeChall_API_User extends GWF_Method
 		foreach ($regats as $regat)
 		{
 			$regat instanceof WC_RegAt;
-			$back .= sprintf('site[%s]:%.02f%%', $regat->getSite()->getVar('site_name'), $regat->getVar('regat_solved')*100) . PHP_EOL;
+			$back .= sprintf('site[%s]:%.02f%%', $regat->getSite()->getVar('site_name'), $regat->getVar('regat_solved') * 100) . PHP_EOL;
 		}
 		return $back;
 	}

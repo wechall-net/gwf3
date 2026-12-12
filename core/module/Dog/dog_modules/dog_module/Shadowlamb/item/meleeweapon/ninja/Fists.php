@@ -17,7 +17,7 @@ final class Item_Fists extends SR_NinjaWeapon
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack'  => 3.5,
+			'attack' => 3.5,
 			'min_dmg' => 0.0,
 			'max_dmg' => 3.0,
 		);

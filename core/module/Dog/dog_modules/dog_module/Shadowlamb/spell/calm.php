@@ -5,9 +5,9 @@ final class Spell_calm extends SR_HealSpell
 
 	public function getHelp() { return 'Slowly heal a friendly target.'; }
 
-	public function getRequirements() { return array('magic'=>1); }
+	public function getRequirements() { return array('magic' => 1); }
 
-	public function getCastTime($level) { return Common::clamp(30-$level, 20, 40); }
+	public function getCastTime($level) { return Common::clamp(30 - $level, 20, 40); }
 
 	public function getManaCost(SR_Player $player, $level)
 	{
@@ -32,12 +32,12 @@ final class Spell_calm extends SR_HealSpell
 
 		$maxhits = 1400;
 		$hits = Common::clamp($hits, 1, $maxhits);
-		$per_sec = round($hits/$maxhits, 2);
-		$per_sec = Common::clamp($per_sec, 0.01, round($level*0.015+0.02, 2));
+		$per_sec = round($hits / $maxhits, 2);
+		$per_sec = Common::clamp($per_sec, 0.01, round($level * 0.015 + 0.02, 2));
 		$per_sec = $this->lowerSpellIncrement($target, $per_sec, 'hp');
 
-		$minsec = round($wis*10 + $hits);
-		$seconds = rand($minsec, $minsec*2);
+		$minsec = round($wis * 10 + $hits);
+		$seconds = rand($minsec, $minsec * 2);
 
 		$target->addEffects(new SR_Effect($seconds, array('hp' => $per_sec), SR_Effect::MODE_REPEAT));
 		$this->announceADV($player, $target, $level, '10120', $per_sec, $seconds);

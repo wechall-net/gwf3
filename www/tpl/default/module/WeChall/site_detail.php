@@ -124,8 +124,8 @@ if ($count > 0)
 	$i = 0;
 	foreach ($tVars['latest_players'] as $username)
 	{
-		echo sprintf('<td class="gwf_td_%d">%s</td>', $i%2, GWF_HTML::anchor(GWF_WEB_ROOT . 'profile/' . urlencode($username), $username));
-		if (($i % $cols) === ($cols-1)) {
+		echo sprintf('<td class="gwf_td_%d">%s</td>', $i % 2, GWF_HTML::anchor(GWF_WEB_ROOT . 'profile/' . urlencode($username), $username));
+		if (($i % $cols) === ($cols - 1)) {
 			echo '</tr><tr>';
 		}
 		$i++;

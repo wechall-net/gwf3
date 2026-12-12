@@ -153,7 +153,7 @@ final class DOGMOD_News extends Dog_Module
 			default: Dog_Log::error(sprintf('RSS Version %s is not supported!', $version)); return false;
 		}
 
-		if  ((!isset($xml->channel->title)) || ((string)$xml->channel->title===''))
+		if  ((!isset($xml->channel->title)) || ((string)$xml->channel->title === ''))
 		{
 			Dog_Log::error('Feed channel has no title!');
 			return false;

@@ -9,9 +9,9 @@ final class Dog_SlapStats extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'lss_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'lss_iid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'lss_scored' => array(GDO::TINYINT|GDO::UNSIGNED|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'lss_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'lss_iid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'lss_scored' => array(GDO::TINYINT | GDO::UNSIGNED | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'lss_count' => array(GDO::UINT, 0),
 		);
 	}

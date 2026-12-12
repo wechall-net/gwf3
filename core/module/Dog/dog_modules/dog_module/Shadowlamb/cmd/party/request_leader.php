@@ -24,7 +24,7 @@ final class Shadowcmd_request_leader extends Shadowcmd
 		$party = $player->getParty();
 		$leader = $party->getLeader();
 		$last = $leader->getTimestamp();
-		$wait = ($last+self::RL_TIME) - time();
+		$wait = ($last + self::RL_TIME) - time();
 
 		if ($leader->isOptionEnabled(SR_Player::NO_RL))
 		{

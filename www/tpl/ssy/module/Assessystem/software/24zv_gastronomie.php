@@ -6,7 +6,7 @@
 	<?php
 	$keys = $tLang->lang('neuzrv_key');
 $index = (int)Common::getGet('index', 0);
-$index = Common::clamp($index, 0, count($keys)-1);
+$index = Common::clamp($index, 0, count($keys) - 1);
 $body = $tLang->lang('neuzrv_body');
 
 foreach ($keys as $i => $txt)

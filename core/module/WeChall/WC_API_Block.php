@@ -44,7 +44,7 @@ final class WC_API_Block extends GDO
 		}
 
 		$time = $row->getVar('wcab_time');
-		if ($time+self::BLOCK_TIMEOUT > time()) {
+		if ($time + self::BLOCK_TIMEOUT > time()) {
 			return true;
 		}
 
@@ -54,7 +54,7 @@ final class WC_API_Block extends GDO
 
 	public static function cleanup()
 	{
-		$cut = time() - self::BLOCK_TIMEOUT*15;
+		$cut = time() - self::BLOCK_TIMEOUT * 15;
 		return self::table(__CLASS__)->deleteWhere("wcab_time < $cut");
 	}
 }

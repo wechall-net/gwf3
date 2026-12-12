@@ -42,7 +42,7 @@ final class Admin_Move extends GWF_Method
 		$order = array(
 			'first' => false,
 			'prev' => false,
-			'curr'=>  $current,
+			'curr' => $current,
 			'next' => false,
 			'last' => false,
 		);

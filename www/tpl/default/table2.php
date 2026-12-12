@@ -5,8 +5,8 @@
 	<?php foreach ($tVars['headers'] as $head) {
 		echo '<th class="nowrap">';
 		if ($head[1] !== false) {
-			echo sprintf('<a class="gwf_th_asc%s" href="%s"></a>', $head[3]===true?'_sel':'', $head[1]);
-			echo sprintf('<a class="gwf_th_desc%s" href="%s"></a>', $head[4]===true?'_sel':'', $head[2]);
+			echo sprintf('<a class="gwf_th_asc%s" href="%s"></a>', $head[3] === true?'_sel':'', $head[1]);
+			echo sprintf('<a class="gwf_th_desc%s" href="%s"></a>', $head[4] === true?'_sel':'', $head[2]);
 		}
 		echo '</th>';
 	} ?>

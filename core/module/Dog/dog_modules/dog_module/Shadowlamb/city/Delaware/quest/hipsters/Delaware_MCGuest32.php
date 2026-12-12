@@ -24,7 +24,7 @@ final class Quest_Delaware_MCGuest32 extends SR_Quest
 			return $this->onSolve($player);
 		} else
 		{
-			return $npc->reply($this->lang('more', array($need-$have)));
+			return $npc->reply($this->lang('more', array($need - $have)));
 			// 			return $npc->reply(sprintf("Please kill %d more %s.", $need-$have, self::EMO_TYPE));
 		}
 	}

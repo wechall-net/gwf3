@@ -83,7 +83,7 @@ final class Redmond_AresDwarf_I extends SR_TalkingNPC
 			$quest1->onSolve($player);
 		} else
 		{
-			$this->rply('pls', array($need-$have));
+			$this->rply('pls', array($need - $have));
 			// 			$this->reply(sprintf('Could you please bring me %d more knives?', $need));
 		}
 

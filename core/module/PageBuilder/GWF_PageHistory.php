@@ -10,11 +10,11 @@ final class GWF_PageHistory extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'ph_pid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
+			'ph_pid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
 			'ph_editor' => array(GDO::UINT, GDO::NOT_NULL),
 			'ph_edit_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
-			'ph_content' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NULL),
-			'ph_inline_css' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NULL),
+			'ph_content' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NULL),
+			'ph_inline_css' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NULL),
 			# Joins
 			// 			'users' => array(),
 			// 			'pages' => array(),

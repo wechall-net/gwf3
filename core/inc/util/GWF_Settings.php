@@ -17,8 +17,8 @@ final class GWF_Settings extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'set_key' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::PRIMARY_KEY, GDO::NOT_NULL, 64),
-			'set_val' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
+			'set_key' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S | GDO::PRIMARY_KEY, GDO::NOT_NULL, 64),
+			'set_val' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_S),
 		);
 	}
 

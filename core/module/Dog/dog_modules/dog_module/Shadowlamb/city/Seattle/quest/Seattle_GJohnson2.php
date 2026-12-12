@@ -36,7 +36,7 @@ final class Quest_Seattle_GJohnson2 extends SR_Quest
 			return true;
 		} else
 		{
-			$npc->reply($this->lang('more', array($have, $need, $need-$have)));
+			$npc->reply($this->lang('more', array($have, $need, $need - $have)));
 			// 			$npc->reply(sprintf('You brought me %s of %s IDCards. Please bring %s more.', $have, $need, $need-$have));
 			return true;
 		}

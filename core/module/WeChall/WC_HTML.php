@@ -409,7 +409,7 @@ final class WC_HTML
 		$db = gdo_db();
 		$queries = $db->getQueryCount();
 		$writes = $db->getQueryWriteCount();
-		$t_total = microtime(true)-GWF_DEBUG_TIME_START;
+		$t_total = microtime(true) - GWF_DEBUG_TIME_START;
 		$t_mysql = $db->getQueryTime();
 		$t_php = $t_total - $t_mysql;
 		$f = sprintf('%%0.%dfs', (int)$precision);
@@ -541,7 +541,7 @@ final class WC_HTML
 			return "(link_date>'$mark') AND (link_readby NOT LIKE '%:$uid:%')"; # AND (link_date>'$regdate')";
 		} else
 		{
-			$time = 60*60*24;
+			$time = 60 * 60 * 24;
 			$cut = GWF_Time::getDate(GWF_Date::LEN_SECOND, time() - $time);
 			return "link_date>'$cut'";
 		}
@@ -723,28 +723,28 @@ final class WC_HTML
 
 	public static function displayMenuChat(Module_WeChall $module)
 	{
-		$sel = Common::getGet('mo')==='Chat' ? ' class="wc_menu_sel"' : '';
+		$sel = Common::getGet('mo') === 'Chat' ? ' class="wc_menu_sel"' : '';
 		return '<li><a' . $sel . ' href="' . GWF_WEB_ROOT . 'irc_chat">' . $module->lang('menu_chat') . '</a></li>';
 	}
 
 	public static function displayMenuGroups(Module_WeChall $module)
 	{
 		if (GWF_User::isLoggedIn()) {
-			$sel = Common::getGet('mo')==='Usergroups' ? ' class="wc_menu_sel"' : '';
+			$sel = Common::getGet('mo') === 'Usergroups' ? ' class="wc_menu_sel"' : '';
 			return '<li><a' . $sel . ' href="' . GWF_WEB_ROOT . 'my_groups">' . $module->lang('menu_groups') . '</a></li>';
 		}
 	}
 
 	public static function displayMenuUserPages(Module_WeChall $module)
 	{
-		$sel = Common::getGet('mo')==='Pagebuilder' ? ' class="wc_menu_sel"' : '';
+		$sel = Common::getGet('mo') === 'Pagebuilder' ? ' class="wc_menu_sel"' : '';
 		return '<li><a' . $sel . ' href="' . GWF_WEB_ROOT . 'pages">' . $module->lang('menu_userpages') . '</a></li>';
 	}
 
 	public static function displayMenuAdmin(Module_WeChall $module)
 	{
 		$sel = '';
-		if (Common::getGet('mo')==='Admin')
+		if (Common::getGet('mo') === 'Admin')
 		{
 			$sel = ' class="wc_menu_sel"';
 			self::$LEFT_PANEL = false;
@@ -810,13 +810,13 @@ final class WC_HTML
 		echo '<nav>' . PHP_EOL;
 		echo '<div class="gwf_buttons_outer">' . PHP_EOL;
 		echo '<div class="gwf_buttons">' . PHP_EOL;
-		echo GWF_Button::generic(self::lang('btn_global_rank'), GWF_WEB_ROOT . 'ranking', 'generic', '', Common::getGet('me')==='Ranking');
-		echo GWF_Button::generic(self::lang('btn_active_rank'), GWF_WEB_ROOT . 'ranking_active', 'generic', '', Common::getGet('me')==='RankingActive');
-		echo GWF_Button::generic(self::lang('btn_site_rank'), GWF_WEB_ROOT . 'site/ranking/for/1/WeChall', 'generic', '', Common::getGet('me')==='SiteRankings');
-		echo GWF_Button::generic(self::lang('btn_lang_rank'), GWF_WEB_ROOT . 'lang_ranking/en', 'generic', '', Common::getGet('me')==='RankingLang');
-		echo GWF_Button::generic(self::lang('btn_country_rank'), GWF_WEB_ROOT . 'country_ranking', 'generic', '', Common::getGet('me')==='RankingCountry');
-		echo GWF_Button::generic(self::lang('btn_tag_rank'), GWF_WEB_ROOT . 'category_ranking', 'generic', '', Common::getGet('me')==='RankingTag');
-		echo GWF_Button::generic(self::lang('btn_site_masters'), GWF_WEB_ROOT . 'site_masters', 'generic', '', Common::getGet('me')==='SiteMasters');
+		echo GWF_Button::generic(self::lang('btn_global_rank'), GWF_WEB_ROOT . 'ranking', 'generic', '', Common::getGet('me') === 'Ranking');
+		echo GWF_Button::generic(self::lang('btn_active_rank'), GWF_WEB_ROOT . 'ranking_active', 'generic', '', Common::getGet('me') === 'RankingActive');
+		echo GWF_Button::generic(self::lang('btn_site_rank'), GWF_WEB_ROOT . 'site/ranking/for/1/WeChall', 'generic', '', Common::getGet('me') === 'SiteRankings');
+		echo GWF_Button::generic(self::lang('btn_lang_rank'), GWF_WEB_ROOT . 'lang_ranking/en', 'generic', '', Common::getGet('me') === 'RankingLang');
+		echo GWF_Button::generic(self::lang('btn_country_rank'), GWF_WEB_ROOT . 'country_ranking', 'generic', '', Common::getGet('me') === 'RankingCountry');
+		echo GWF_Button::generic(self::lang('btn_tag_rank'), GWF_WEB_ROOT . 'category_ranking', 'generic', '', Common::getGet('me') === 'RankingTag');
+		echo GWF_Button::generic(self::lang('btn_site_masters'), GWF_WEB_ROOT . 'site_masters', 'generic', '', Common::getGet('me') === 'SiteMasters');
 		#		echo GWF_Button::generic(self::lang('btn_grp_rank'), GWF_WEB_ROOT.'usergroup_ranking');
 		echo GWF_Button::generic(self::lang('btn_stats'), GWF_WEB_ROOT . 'stats');
 		echo '</div>' . PHP_EOL;
@@ -838,7 +838,7 @@ final class WC_HTML
 			'478f00', '30a300', '18b800',
 			'00cc00' // 10
 		);
-		return $colors[Common::clamp(intval(round($percent/10)), 0, 10)];
+		return $colors[Common::clamp(intval(round($percent / 10)), 0, 10)];
 	}
 
 	public static function displayMobileHeader()

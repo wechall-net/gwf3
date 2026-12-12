@@ -2,7 +2,7 @@
 
 <?php echo $tVars['site_quickjump']; ?>
 
-<?php if ($tVars['which']===2) { echo GWF_Box::box($tLang->lang('pi_graveyard')); } ?>
+<?php if ($tVars['which'] === 2) { echo GWF_Box::box($tLang->lang('pi_graveyard')); } ?>
 
 <?php
 $user = GWF_Session::getUser();

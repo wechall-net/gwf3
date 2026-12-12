@@ -201,7 +201,7 @@ abstract class SR_Spell
 
 		$mp_faktor = $this->mode === self::MODE_BREW ? 1.5 : 1.0;
 
-		$need = round($this->getManaCost($player, $level)*$mp_faktor, 1);
+		$need = round($this->getManaCost($player, $level) * $mp_faktor, 1);
 		$need = Common::clamp($need, 1, 1000000);
 		$have = $player->getMP();
 
@@ -257,7 +257,7 @@ abstract class SR_Spell
 		$dices += round($int * 5);
 		$dices += round($player->get('spellatk') * 6);
 		$dices += round($player->get('essence') * 18);
-		$dices -= round(Shadowfunc::calcDistance($this->caster, $target)/4); # XXX Cannot apply distance malus because of alchemy.
+		$dices -= round(Shadowfunc::calcDistance($this->caster, $target) / 4); # XXX Cannot apply distance malus because of alchemy.
 
 		$defense = round($target->get('essence') * 0.3);
 		$defense += round($target->get('intelligence') * 0.2);
@@ -296,7 +296,7 @@ abstract class SR_Spell
 	{
 		# Pick right keys. Each spell has own 4 keys for all 4 possibilities.
 		$key_friend = $key;
-		$key_foe = $key+2;
+		$key_foe = $key + 2;
 		if ($this->isCastMode())
 		{
 			$key_friend++;
@@ -385,8 +385,8 @@ abstract class SR_Spell
 
 			foreach ($p->getMembers() as $member)
 			{
-				$lxp = $xp/$mc;
-				$leveldiff = ($target->getBase('level')+1) / ($member->getBase('level')+1);
+				$lxp = $xp / $mc;
+				$leveldiff = ($target->getBase('level') + 1) / ($member->getBase('level') + 1);
 				$lxp *= $leveldiff;
 				$lxp = round(Common::clamp($lxp, 0.01), 2);
 				$pxp += $lxp;
@@ -440,7 +440,7 @@ abstract class SR_Spell
 				}
 			}
 		}
-		return round($by * 1/$count, 2);
+		return round($by * 1 / $count, 2);
 	}
 }
 
@@ -471,7 +471,7 @@ abstract class SR_SupportSpell extends SR_Spell
 
 	public function getSpellIncrement(SR_Player $player, SR_Player $target, $level, $hits)
 	{
-		return round(sqrt($hits)/8, 2);
+		return round(sqrt($hits) / 8, 2);
 	}
 }
 

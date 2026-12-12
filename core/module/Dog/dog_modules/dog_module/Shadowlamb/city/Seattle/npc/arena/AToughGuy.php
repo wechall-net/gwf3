@@ -23,7 +23,7 @@ final class Seattle_AToughGuy extends SR_NPC
 			'pistols' => 2,
 			'strength' => 2,
 			'quickness' => 3,
-			'firearms'  => 3,
+			'firearms' => 3,
 			'distance' => 10,
 			'sharpshooter' => 1,
 			'nuyen' => 70,
@@ -35,7 +35,7 @@ final class Seattle_AToughGuy extends SR_NPC
 	{
 		$nuyen = 500;
 		$key = 'SEATTLE_ARENA_N';
-		$player->setConst($key, $player->getConst($key)+1);
+		$player->setConst($key, $player->getConst($key) + 1);
 		$player->msg('5125', array(Shadowfunc::displayNuyen($nuyen)));
 		// 		$player->message("The fight is over. The director hands you $nuyen Nuyen.");
 		$player->giveNuyen($nuyen);

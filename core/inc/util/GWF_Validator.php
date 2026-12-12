@@ -265,7 +265,7 @@ final class GWF_Validator
 		$len = strlen($arg);
 		for($i = 0; $i < $len; $i++)
 		{
-			if ($arg[$i]<'0' || $arg[$i]>'9') {
+			if ($arg[$i] < '0' || $arg[$i] > '9') {
 				if (is_string($unset)) {
 					$_POST[$key] = $unset;
 				} elseif ($unset) {
@@ -276,7 +276,7 @@ final class GWF_Validator
 		}
 		//		intval($arg, 10);
 		//		if ($arg < $min || $arg > $max) {
-		if ((bccomp("$arg", "$min")<0) || (bccomp("$arg", "$max")>0)) {
+		if ((bccomp("$arg", "$min") < 0) || (bccomp("$arg", "$max") > 0)) {
 			if ($unset) {
 				$_POST[$key] = '';
 			}
@@ -367,8 +367,8 @@ final class GWF_Validator
 	public static function validateTags($m, $key, $arg, $minlen=3, $maxlen=32)
 	{
 		$tags = explode(',', $arg);
-		$min = $minlen-1;
-		$max = $maxlen-1;
+		$min = $minlen - 1;
+		$max = $maxlen - 1;
 		$taken = array();
 		foreach ($tags as $tag)
 		{

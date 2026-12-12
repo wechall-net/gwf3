@@ -24,7 +24,7 @@ final class Quest_Chicago_Uni4 extends SR_Quest
 			return $this->onSolve($player);
 		} else
 		{
-			return $npc->reply(sprintf('I can still need %d scrolls for my prank.', $need-$have));
+			return $npc->reply(sprintf('I can still need %d scrolls for my prank.', $need - $have));
 		}
 	}
 

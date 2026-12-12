@@ -120,7 +120,7 @@ if ($use_ssl)
 }
 
 warscore_debug("CREATING SOCKET FOR $stream_url");
-if (false === ($server_socket = @stream_socket_server($stream_url, $errno, $errstr, STREAM_SERVER_BIND|STREAM_SERVER_LISTEN, $stream_context)))
+if (false === ($server_socket = @stream_socket_server($stream_url, $errno, $errstr, STREAM_SERVER_BIND | STREAM_SERVER_LISTEN, $stream_context)))
 {
 	warscore_die('cannot create socket: ' . $errstr);
 }

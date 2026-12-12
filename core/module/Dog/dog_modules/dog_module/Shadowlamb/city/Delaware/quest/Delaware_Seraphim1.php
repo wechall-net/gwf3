@@ -124,7 +124,7 @@ final class Quest_Delaware_Seraphim1 extends SR_Quest
 				{
 					case 1: break;
 					case 2:
-						$player->setTemp($key, $temp+1);
+						$player->setTemp($key, $temp + 1);
 						return $npc->reply($this->lang('doc_ok', array($price)));
 						// 						return $npc->reply("Okok ... I will do it for {$price}.");
 					case 3:
@@ -137,7 +137,7 @@ final class Quest_Delaware_Seraphim1 extends SR_Quest
 				switch ($temp)
 				{
 					case 1:
-						$player->setTemp($key, $temp+1);
+						$player->setTemp($key, $temp + 1);
 					default:
 						return $npc->reply($this->lang('doc_oh'));
 						// 						return $npc->reply("Haha, the old dwarf sent you? That's funny.");

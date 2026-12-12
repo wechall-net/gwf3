@@ -28,23 +28,23 @@ final class Slay_Song extends GDO
 	{
 		return array(
 			'ss_id' => array(GDO::AUTO_INCREMENT),
-			'ss_rko_id' => array(GDO::UINT|GDO::INDEX, 0),
-			'ss_c64_id' => array(GDO::UINT|GDO::INDEX, 0),
-			'ss_slay_id' => array(GDO::UINT|GDO::INDEX, 0),
+			'ss_rko_id' => array(GDO::UINT | GDO::INDEX, 0),
+			'ss_c64_id' => array(GDO::UINT | GDO::INDEX, 0),
+			'ss_slay_id' => array(GDO::UINT | GDO::INDEX, 0),
 
-			'ss_title' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'ss_artist' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'ss_composer' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I), # SID composer
+			'ss_title' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'ss_artist' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'ss_composer' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I), # SID composer
 
-			'ss_lyrics' => array(GDO::INT|GDO::TINY|GDO::UNSIGNED|GDO::INDEX, 0),
-			'ss_taggers' => array(GDO::INT|GDO::MEDIUM|GDO::UNSIGNED|GDO::INDEX, 0),
-			'ss_duration' => array(GDO::INT|GDO::MEDIUM|GDO::UNSIGNED|GDO::INDEX, 0),
+			'ss_lyrics' => array(GDO::INT | GDO::TINY | GDO::UNSIGNED | GDO::INDEX, 0),
+			'ss_taggers' => array(GDO::INT | GDO::MEDIUM | GDO::UNSIGNED | GDO::INDEX, 0),
+			'ss_duration' => array(GDO::INT | GDO::MEDIUM | GDO::UNSIGNED | GDO::INDEX, 0),
 			'ss_played' => array(GDO::UINT, 0),
-			'ss_options' => array(GDO::UINT|GDO::INDEX, 0),
+			'ss_options' => array(GDO::UINT | GDO::INDEX, 0),
 			'ss_last_played' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
-			'ss_tag_cache' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_I),
-			'ss_r64_vote' => array(GDO::INT|GDO::TINY|GDO::INDEX, 0),
-			'ss_sid_path' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'ss_tag_cache' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_I),
+			'ss_r64_vote' => array(GDO::INT | GDO::TINY | GDO::INDEX, 0),
+			'ss_sid_path' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 
 			'ss_bpm' => array(GDO::UTINYINT, 0),
 			'ss_key' => array(GDO::ENUM, GDO::NULL, self::$KEYS),
@@ -140,7 +140,7 @@ final class Slay_Song extends GDO
 		{
 			return '0.' . str_repeat('0', $precision);
 		}
-		return sprintf('%.0' . $precision . 'f', $this->getVote($tag)/$this->getVar('ss_taggers')*100);
+		return sprintf('%.0' . $precision . 'f', $this->getVote($tag) / $this->getVar('ss_taggers') * 100);
 	}
 
 	private function loadVotes()

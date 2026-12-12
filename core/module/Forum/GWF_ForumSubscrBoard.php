@@ -15,8 +15,8 @@ final class GWF_ForumSubscrBoard extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'subscr_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, true),
-			'subscr_bid' => array(GDO::UINT|GDO::PRIMARY_KEY, true),
+			'subscr_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, true),
+			'subscr_bid' => array(GDO::UINT | GDO::PRIMARY_KEY, true),
 			'boards' => array(GDO::JOIN, GDO::NULL, array('GWF_ForumBoard', 'subscr_bid', 'board_bid')),
 		);
 	}

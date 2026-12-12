@@ -129,7 +129,7 @@ final class Login_Form extends GWF_Method
 			$this->onSendAlertMail($user);
 		}
 
-		return $this->module->error('err_login2', array($maxtries-$tries, GWF_Time::humanDuration($time)));
+		return $this->module->error('err_login2', array($maxtries - $tries, GWF_Time::humanDuration($time)));
 	}
 
 	private function checkBruteforce(GWF_User $user, $isAjax)

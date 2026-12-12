@@ -1,7 +1,7 @@
 <?php
 final class Seattle_Deckers extends SR_Location
 {
-	public function getNPCS(SR_Player $player) { return array('ttb'=>'Seattle_DBarkeeper', 'ttj'=>'Seattle_DJohnson', 'ttm'=>'Seattle_HireMagician', 'tte'=>'Seattle_DElve'); }
+	public function getNPCS(SR_Player $player) { return array('ttb' => 'Seattle_DBarkeeper', 'ttj' => 'Seattle_DJohnson', 'ttm' => 'Seattle_HireMagician', 'tte' => 'Seattle_DElve'); }
 	public function getFoundPercentage() { return 50.0; }
 
 	// 	public function getFoundText(SR_Player $player) { return 'You found a pub called "Deckers". It seems like a nice place to rest and drink.'; }

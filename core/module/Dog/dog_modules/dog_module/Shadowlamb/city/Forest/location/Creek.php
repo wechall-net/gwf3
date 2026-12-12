@@ -23,7 +23,7 @@ final class Forest_Creek extends SR_Location
 
 		$p->setTemp(self::WERE_KEY, '1');
 
-		return $this-onWereAttack($player);
+		return $this - onWereAttack($player);
 	}
 
 	public function onCityEnter(SR_Party $party)
@@ -40,7 +40,7 @@ final class Forest_Creek extends SR_Location
 	{
 		$p = $player->getParty();
 		$mc = $p->getMemberCount();
-		$numEnemies = rand(2, 2+$mc+2);
+		$numEnemies = rand(2, 2 + $mc + 2);
 		$numEnemies = Common::clamp($numEnemies, 2, SR_Party::MAX_MEMBERS);
 
 		$enemies = array();

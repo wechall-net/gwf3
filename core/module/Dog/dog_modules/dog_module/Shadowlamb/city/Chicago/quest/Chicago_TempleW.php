@@ -25,7 +25,7 @@ final class Quest_Chicago_TempleW extends SR_Quest
 			return $this->onSolve($player);
 		} else
 		{
-			return $npc->reply(sprintf('We could still need %d more Diamond(s).', $need-$have));
+			return $npc->reply(sprintf('We could still need %d more Diamond(s).', $need - $have));
 		}
 	}
 

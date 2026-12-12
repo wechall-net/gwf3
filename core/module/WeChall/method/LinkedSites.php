@@ -402,7 +402,7 @@ final class WeChall_LinkedSites extends GWF_Method
 		$new_totalscore = $user->getVar('user_level');
 
 		require_once GWF_CORE_PATH . 'module/WeChall/WC_HistoryUser2.php';
-		WC_HistoryUser2::insertEntry($user, $site, 'unlink', 0, $regat->getOnsiteScore(), $new_totalscore-$old_totalscore);
+		WC_HistoryUser2::insertEntry($user, $site, 'unlink', 0, $regat->getOnsiteScore(), $new_totalscore - $old_totalscore);
 
 		return $this->module->message('msg_site_unlinked', array($site->displayName()));
 	}

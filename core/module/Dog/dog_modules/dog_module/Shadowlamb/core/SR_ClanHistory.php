@@ -24,11 +24,11 @@ final class SR_ClanHistory extends GDO
 	{
 		return array(
 			'sr4ch_id' => array(GDO::AUTO_INCREMENT),
-			'sr4ch_cid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'sr4ch_time' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'sr4ch_pname' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, GDO::NOT_NULL, 63),
-			'sr4ch_action' => array(GDO::TINYINT|GDO::UNSIGNED, GDO::NOT_NULL),
-			'sr4ch_iname' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NULL),
+			'sr4ch_cid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'sr4ch_time' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'sr4ch_pname' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_I, GDO::NOT_NULL, 63),
+			'sr4ch_action' => array(GDO::TINYINT | GDO::UNSIGNED, GDO::NOT_NULL),
+			'sr4ch_iname' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NULL),
 			'sr4ch_amt' => array(GDO::UINT, GDO::NOT_NULL),
 		);
 	}
@@ -136,7 +136,7 @@ final class SR_ClanHistory extends GDO
 			'sr4ch_pname' => $player->getName(),
 			'sr4ch_action' => self::REQUEST,
 			'sr4ch_iname' => NULL,
-			'sr4ch_amt' => $clan->getMembercount()+1,
+			'sr4ch_amt' => $clan->getMembercount() + 1,
 		));
 		return self::insertAndSend($clan, $event);
 	}

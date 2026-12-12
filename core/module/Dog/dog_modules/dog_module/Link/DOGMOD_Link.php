@@ -34,7 +34,7 @@ final class DOGMOD_Link extends Dog_Module
 
 	public function collectorEnabled($collector='collect')
 	{
-		if (Dog::getUser()===false) { return false; }
+		if (Dog::getUser() === false) { return false; }
 		$user = $this->getCollectConf($collector . '_user', 'u');
 		$chan = $this->getCollectConf($collector . '_chan', 'c');
 		$serv = $this->getCollectConf($collector . '_serv', 's');
@@ -228,7 +228,7 @@ final class DOGMOD_Link extends Dog_Module
 
 		if ($count > self::MAX_COUNT)
 		{
-			$more = $count-self::MAX_COUNT;
+			$more = $count - self::MAX_COUNT;
 			$ids = array_slice($ids, 0, self::MAX_COUNT);
 		} else {
 			$more = 0;

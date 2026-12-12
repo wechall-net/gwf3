@@ -58,7 +58,7 @@ final class WeChall_Ranking extends GWF_Method
 		$userdata = $this->selectUsers($ipp, $from);
 
 		$tVars = array(
-			'rank' => $from+1,
+			'rank' => $from + 1,
 			'highlight_rank' => $rank,
 			'langs' => WC_Site::getLangs(),
 			//			'isos' => WC_Site::getLangISOs(),

@@ -9,9 +9,9 @@ final class GWF_ClientOrder extends GDO implements GWF_Orderable
 	public function getColumnDefines()
 	{
 		return array(
-			'vsco_uid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL), # userid for quick access
-			'vsco_modules' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S), # purchased modules (Account,Register,..)
-			'vsco_designs' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S), # purchased designs (default, gwf, wc, wc4...)
+			'vsco_uid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL), # userid for quick access
+			'vsco_modules' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S), # purchased modules (Account,Register,..)
+			'vsco_designs' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S), # purchased designs (default, gwf, wc, wc4...)
 		);
 	}
 

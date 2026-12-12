@@ -108,7 +108,7 @@ abstract class TGC_Spell
 		{
 			if (TGC_Const::$RUNES[$row][$i] === $rune)
 			{
-				return $i+1;
+				return $i + 1;
 			}
 		}
 		return false;

@@ -25,7 +25,7 @@ require_once 'challenge/time_to_reset/TTR_Tokens.include';
 $chall->showHeader();
 
 # Generate csrf token
-srand(time()+rand(0, 100));
+srand(time() + rand(0, 100));
 $csrf = ttr_random(32);
 $ttr = new TTR_Form();
 $form = $ttr->getForm($chall, $csrf);

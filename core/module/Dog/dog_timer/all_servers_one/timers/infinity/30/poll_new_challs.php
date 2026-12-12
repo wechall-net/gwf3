@@ -13,7 +13,7 @@ $map = array(
 foreach ($lines as $line)
 {
 	$data = explode('::', $line);
-	if (count($data)===1) {
+	if (count($data) === 1) {
 		continue;
 	}
 	foreach ($data as $i => $d) { $data[$i] = str_replace('\\:', ':', $d); }

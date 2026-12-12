@@ -36,17 +36,17 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 	{
 		return array(
 			'pm_id' => array(GDO::AUTO_INCREMENT),
-			'pm_date' => array(GDO::DATE|GDO::INDEX, true, GWF_Date::LEN_SECOND),
-			'pm_owner' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'pm_folder' => array(GDO::UINT|GDO::INDEX, self::INBOX),
-			'pm_parent' => array(GDO::UINT|GDO::INDEX, 0),
+			'pm_date' => array(GDO::DATE | GDO::INDEX, true, GWF_Date::LEN_SECOND),
+			'pm_owner' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'pm_folder' => array(GDO::UINT | GDO::INDEX, self::INBOX),
+			'pm_parent' => array(GDO::UINT | GDO::INDEX, 0),
 
 			'pm_to' => array(GDO::UINT, GDO::NOT_NULL),
 			'pm_from' => array(GDO::UINT, GDO::NOT_NULL),
 			'pm_otherid' => array(GDO::UINT, self::INBOX),
 
-			'pm_title' => array(GDO::TEXT|GDO::CASE_I|GDO::UTF8),
-			'pm_message' => array(GDO::TEXT|GDO::CASE_I|GDO::UTF8),
+			'pm_title' => array(GDO::TEXT | GDO::CASE_I | GDO::UTF8),
+			'pm_message' => array(GDO::TEXT | GDO::CASE_I | GDO::UTF8),
 
 			'pm_options' => array(GDO::UINT, 0),
 		);

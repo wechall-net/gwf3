@@ -6,8 +6,8 @@ final class GWF_LangMap extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'langmap_cid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'langmap_lid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'langmap_cid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'langmap_lid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 		);
 	}
 

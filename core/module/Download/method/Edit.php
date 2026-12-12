@@ -73,7 +73,7 @@ final class Download_Edit extends GWF_Method
 
 		$data['descr'] = array(GWF_Form::MESSAGE, $dl->getVar('dl_descr'), $this->module->lang('th_dl_descr'));
 
-		$data['buttons'] = array(GWF_Form::SUBMITS, array('edit'=>$this->module->lang('btn_edit'), 'delete'=>$this->module->lang('btn_delete')));
+		$data['buttons'] = array(GWF_Form::SUBMITS, array('edit' => $this->module->lang('btn_edit'), 'delete' => $this->module->lang('btn_delete')));
 
 		return new GWF_Form($this, $data);
 	}
@@ -86,7 +86,7 @@ final class Download_Edit extends GWF_Method
 	public function validate_group(Module_Download $m, $arg) { return GWF_Validator::validateGroupID($m, 'group', $arg, true, true); }
 	public function validate_level(Module_Download $m, $arg) { return GWF_Validator::validateInt($m, 'level', $arg, 0, 3999999999, '0'); }
 	public function validate_descr(Module_Download $m, $arg) { return GWF_Validator::validateString($m, 'descr', $arg, 0, $m->cfgMaxDescrLen(), false); }
-	public function validate_expire(Module_Download $m, $arg) { return GWF_Time::isValidDuration($arg, 0, GWF_Time::ONE_YEAR*10) ? false : $m->lang('err_dl_expire'); }
+	public function validate_expire(Module_Download $m, $arg) { return GWF_Time::isValidDuration($arg, 0, GWF_Time::ONE_YEAR * 10) ? false : $m->lang('err_dl_expire'); }
 	public function validate_file(Module_Download $m, $arg) { return false; }
 
 	private function onEdit(GWF_Download $dl)

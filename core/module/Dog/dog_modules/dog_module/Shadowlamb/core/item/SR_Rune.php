@@ -4,7 +4,7 @@ class SR_Rune extends SR_Item
 	public function displayType() { return 'Rune'; }
 
 	public function isItemStackable() { return false; }
-	public function getItemDuration() { return 3600*24*120; } # 120 days
+	public function getItemDuration() { return 3600 * 24 * 120; } # 120 days
 
 	const RUNE_MODIFIER = 0;
 	const RUNE_MIN_LEVEL = 1;
@@ -120,9 +120,9 @@ class SR_Rune extends SR_Item
 		$l = $l / $range;
 		$min = $data[self::RUNE_MIN_MODIFIER];
 		$max = $data[self::RUNE_MAX_MODIFIER];
-		$r = $max-$min;
-		$max = $r*$l;
-		$power = Shadowfunc::diceFloat($min, $min+$max, 2) * SR_Player::RUNE_MULTIPLIER;
+		$r = $max - $min;
+		$max = $r * $l;
+		$power = Shadowfunc::diceFloat($min, $min + $max, 2) * SR_Player::RUNE_MULTIPLIER;
 		if ($power < 0.10)
 		{
 			return false;

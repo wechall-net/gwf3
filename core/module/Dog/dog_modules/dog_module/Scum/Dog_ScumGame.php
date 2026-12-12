@@ -119,7 +119,7 @@ final class Dog_ScumGame
 		# Create Card-Deck
 		$pc = $this->getPlayerCountStart();
 		$one_deck = array_merge(self::$card_numbers, self::$card_numbers, self::$card_numbers, self::$card_numbers);
-		$this->decksize = intval(($pc-1)/4)+1;
+		$this->decksize = intval(($pc - 1) / 4) + 1;
 		$all_cards = array();
 		for ($i = 0; $i < $this->decksize; $i++) {
 			$all_cards = array_merge($all_cards, $one_deck);
@@ -132,7 +132,7 @@ final class Dog_ScumGame
 		$history_csv = '';
 		foreach ($this->players as $i => $name)
 		{
-			$this->cards[$i] = array_slice($all_cards, $i*8, 8);
+			$this->cards[$i] = array_slice($all_cards, $i * 8, 8);
 			usort($this->cards[$i], array($this, 'cardsort'));
 			$this->icards[$i] = $this->cards[$i];
 

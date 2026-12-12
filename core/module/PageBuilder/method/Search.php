@@ -52,7 +52,7 @@ final class PageBuilder_Search extends GWF_Method
 				}
 			}
 		}
-		$published = 'page_options&' . (GWF_Page::ENABLED|GWF_Page::LOCKED) . '=' . GWF_Page::ENABLED;
+		$published = 'page_options&' . (GWF_Page::ENABLED | GWF_Page::LOCKED) . '=' . GWF_Page::ENABLED;
 		$permquery = '1'; # TODO: Check group permissions!
 		$where = "({$permquery}) AND ({$where}) AND ({$published}) AND ({$languaged})";
 

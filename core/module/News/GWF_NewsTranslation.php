@@ -13,10 +13,10 @@ final class GWF_NewsTranslation extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'newst_langid' => array(GDO::UINT|GDO::PRIMARY_KEY, true),
-			'newst_newsid' => array(GDO::UINT|GDO::PRIMARY_KEY, true),
-			'newst_title' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, true),
-			'newst_message' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, true),
+			'newst_langid' => array(GDO::UINT | GDO::PRIMARY_KEY, true),
+			'newst_newsid' => array(GDO::UINT | GDO::PRIMARY_KEY, true),
+			'newst_title' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, true),
+			'newst_message' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, true),
 			'newst_options' => array(GDO::UINT, 0),
 			'newst_threadid' => array(GDO::UINT, 0),
 			'news' => array(GDO::JOIN, 0, array('GWF_News', 'newst_newsid', 'news_id')),

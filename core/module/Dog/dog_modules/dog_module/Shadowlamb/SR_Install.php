@@ -347,7 +347,7 @@ final class SR_Install
 		}
 
 		# Build english from source.
-		$path = Shadowrun4::getShadowDir()-'lang/item/shadowitems_en.php';
+		$path = Shadowrun4::getShadowDir() - 'lang/item/shadowitems_en.php';
 		return self::createHelpLangFileB(GWF_Language::getEnglish(), $path, $help, true);
 	}
 

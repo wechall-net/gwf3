@@ -69,7 +69,7 @@ final class GWF_File
 		{
 			return false;
 		}
-		if (false === @chmod($filename, GWF_CHMOD&0666))
+		if (false === @chmod($filename, GWF_CHMOD & 0666))
 		{
 			return false;
 		}
@@ -107,7 +107,7 @@ final class GWF_File
 				continue;
 			}
 
-			if ((!$remove_dotfiles)  && ($entry[0] === '.'))
+			if ((!$remove_dotfiles) && ($entry[0] === '.'))
 			{
 				continue;
 			}

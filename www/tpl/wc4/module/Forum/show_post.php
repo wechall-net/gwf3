@@ -11,7 +11,7 @@ $pid = $post->getID();
 $wc = Module_WeChall::instance();
 $wc->includeClass('WC_RegAt');
 
-$trd = isset($trd) ? 1-$trd : 1;
+$trd = isset($trd) ? 1 - $trd : 1;
 $term = '';
 
 if (!is_array($tVars['term'])) {

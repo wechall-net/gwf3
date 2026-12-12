@@ -32,7 +32,7 @@ final class Module_PM extends GWF_Module
 	public function cfgRE() { return $this->getModuleVar('pm_re', 'RE: '); }
 	public function cfgIsPMLimited() { return $this->cfgPMLimit() >= 0; }
 	public function cfgPMLimit() { return $this->getModuleVarInt('pm_limit', 6); }
-	public function cfgLimitTimeout() { return $this->getModuleVarInt('pm_limit_timeout', 18*GWF_Time::ONE_HOUR); }
+	public function cfgLimitTimeout() { return $this->getModuleVarInt('pm_limit_timeout', 18 * GWF_Time::ONE_HOUR); }
 	public function cfgMaxFolders() { return $this->getModuleVarInt('pm_maxfolders', 50); }
 	public function cfgAllowOwnFolders() { return $this->cfgMaxFolders() > 0; }
 	public function cfgGuestPMs() { return $this->getModuleVarBool('pm_for_guests', '1'); }
@@ -47,7 +47,7 @@ final class Module_PM extends GWF_Module
 	public function cfgMaxSigLen() { return $this->getModuleVarInt('pm_sig_len', 255); }
 	public function cfgMaxMsgLen() { return $this->getModuleVarInt('pm_msg_len', 2048); }
 	public function cfgMaxTitleLen() { return $this->getModuleVarInt('pm_title_len', 64); }
-	public function cfgMaxFolderNameLen() { return $this->getModuleVarInt('pm_fname_len', GWF_User::USERNAME_LENGTH+4); }
+	public function cfgMaxFolderNameLen() { return $this->getModuleVarInt('pm_fname_len', GWF_User::USERNAME_LENGTH + 4); }
 	public function cfgAllowDelete() { return $this->getModuleVarBool('pm_delete', '1'); }
 	public function cfgLimitPerLevel() { return $this->getModuleVarInt('pm_limit_per_level', 1000000); }
 
@@ -206,7 +206,7 @@ final class Module_PM extends GWF_Module
 		$user = GWF_Session::getUser();
 		$uid = GWF_Session::getUserID();
 		$within = $this->cfgLimitTimeout();
-		$cut = GWF_Time::getDate(GWF_Date::LEN_SECOND, time()-$within);
+		$cut = GWF_Time::getDate(GWF_Date::LEN_SECOND, time() - $within);
 		$count = GDO::table('GWF_PM')->countRows("pm_from=$uid AND pm_date>'$cut'");
 		$max = $this->calcPMLimit($user);
 		if ($count >= $max)
@@ -223,7 +223,7 @@ final class Module_PM extends GWF_Module
 		{
 			$lpl = $this->cfgLimitPerLevel();
 			if ($lpl > 0) {
-				$limit += intval($user->getVar('user_level')/$lpl);
+				$limit += intval($user->getVar('user_level') / $lpl);
 			}
 		}
 		return $limit;

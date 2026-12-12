@@ -12,7 +12,7 @@ final class TGC_Player extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'p_uid' => array(GDO::PRIMARY_KEY|GDO::UINT),
+			'p_uid' => array(GDO::PRIMARY_KEY | GDO::UINT),
 
 			'p_last_slap' => array(GDO::DATE, GDO::NULL, 14),
 
@@ -235,7 +235,7 @@ final class TGC_Player extends GDO
 
 	public function forNearMe($callback, $payload)
 	{
-		foreach (TGC_Global::$PLAYERS as $name=> $player) {
+		foreach (TGC_Global::$PLAYERS as $name => $player) {
 			if ($this->isNearMe($player)) {
 				call_user_func($callback, $player, $payload);
 			}

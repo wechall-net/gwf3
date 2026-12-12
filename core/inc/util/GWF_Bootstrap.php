@@ -78,7 +78,7 @@ if (!function_exists('inet_pton'))
 		# ipv6
 		elseif (strpos($ip, ':') !== FALSE) {
 			$ip = explode(':', $ip);
-			$res = str_pad('', (4*(8-count($ip))), '0000', STR_PAD_LEFT);
+			$res = str_pad('', (4 * (8 - count($ip))), '0000', STR_PAD_LEFT);
 			foreach ($ip as $seg) {
 				$res .= str_pad($seg, 4, '0', STR_PAD_LEFT);
 			}

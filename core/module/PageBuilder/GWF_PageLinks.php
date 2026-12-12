@@ -12,7 +12,7 @@ final class GWF_PageLinks extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'link_url' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::PRIMARY_KEY, GDO::NOT_NULL, 255),
+			'link_url' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S | GDO::PRIMARY_KEY, GDO::NOT_NULL, 255),
 			'link_href' => self::getURLDefine(GDO::NOT_NULL),
 		);
 	}

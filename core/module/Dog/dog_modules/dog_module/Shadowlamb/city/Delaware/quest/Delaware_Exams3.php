@@ -28,7 +28,7 @@ final class Quest_Delaware_Exams3 extends SR_Quest
 			$this->onSolve($player);
 		} else
 		{
-			$npc->reply($this->lang('more', array($need-$have)));
+			$npc->reply($this->lang('more', array($need - $have)));
 			// 			$npc->reply(sprintf('I still need %d ElvenStaff for my experiments.', $need-$have));
 		}
 

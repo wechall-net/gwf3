@@ -6,9 +6,9 @@ final class SR_ClanRequests extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'sr4cr_pid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'sr4cr_cid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'sr4cr_pname' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, GDO::NOT_NULL, 63),
+			'sr4cr_pid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'sr4cr_cid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'sr4cr_pname' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_I, GDO::NOT_NULL, 63),
 		);
 	}
 

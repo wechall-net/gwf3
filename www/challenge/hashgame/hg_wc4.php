@@ -4,7 +4,7 @@ define('HASHGAME_SALT_WC4', 'zomgsalt4');
 function hashgame_wc4_salt($len = 4)
 {
 	$alpha = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-	$max = strlen($alpha)-1;
+	$max = strlen($alpha) - 1;
 	$back = '';
 	for ($i = 0; $i < $len; $i++)
 	{

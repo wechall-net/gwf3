@@ -31,8 +31,8 @@ abstract class SR_NPC extends SR_NPCBase
 			parent::combatTimer();
 		}
 	}
-	private function combatAIPushUse(SR_Item $item, $argstr='') { $this->combatPush('use ' . $item->getItemName() . ($argstr===''?'':' ' . $argstr)); return true; }
-	private function combatAIPushSpell(SR_Spell $spell, $argstr='') { $this->combatPush('spell ' . $spell->getName() . ($argstr===''?'':' ' . $argstr)); return true; }
+	private function combatAIPushUse(SR_Item $item, $argstr='') { $this->combatPush('use ' . $item->getItemName() . ($argstr === ''?'':' ' . $argstr)); return true; }
+	private function combatAIPushSpell(SR_Spell $spell, $argstr='') { $this->combatPush('spell ' . $spell->getName() . ($argstr === ''?'':' ' . $argstr)); return true; }
 	private function combatAIPushEquip(SR_Item $item) { $this->combatPush('equip ' . $item->getItemName()); }
 	private function cmd($cmd='say ERROR :D', $args=NULL)
 	{
@@ -332,7 +332,7 @@ abstract class SR_NPC extends SR_NPCBase
 	###############
 	private function combatAIGrenade()
 	{
-		if (rand(0, 4)===0)
+		if (rand(0, 4) === 0)
 		{
 			if (false !== ($item = $this->getGrenade())) {
 				return $this->combatAIPushUse($item);

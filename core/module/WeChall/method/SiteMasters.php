@@ -19,14 +19,14 @@ final class WeChall_SiteMasters extends GWF_Method
 	public function execute()
 	{
 		require_once GWF_CORE_PATH . 'module/WeChall/WC_SiteDescr.php';
-		return $this->masterTable(Common::getGet('old')==='1');
+		return $this->masterTable(Common::getGet('old') === '1');
 	}
 
 	public function masterTable($old)
 	{
 		$masters = GDO::table('WC_SiteMaster');
-		$conditions = $old===true ? 'sitemas_options&1=0' : 'sitemas_options&1=1';
-		$pre = $old===true?'old_':'';
+		$conditions = $old === true ? 'sitemas_options&1=0' : 'sitemas_options&1=1';
+		$pre = $old === true?'old_':'';
 		$nItems = $masters->countRows($conditions);
 		$ipp = $this->module->cfgItemsPerPage();
 		$nPages = GWF_PageMenu::getPagecount($ipp, $nItems);

@@ -22,7 +22,7 @@ function showTree(GWF_Tree $gdo)
 
 	while (false !== ($node = $gdo->fetch($result, GDO::ARRAY_A)))
 	{
-		while ((count($stack) > 0) && ($stack[count($stack)-1] < $node['right']))
+		while ((count($stack) > 0) && ($stack[count($stack) - 1] < $node['right']))
 		{
 			array_pop($stack);
 		}

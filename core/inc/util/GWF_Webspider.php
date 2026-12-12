@@ -13,9 +13,9 @@ final class GWF_Webspider extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'wesp_uid' => array(GDO::OBJECT|GDO::INDEX, GDO::NOT_NULL, array('GWF_User', 'wesp_uid')),
-			'wesp_ip_min' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S|GDO::INDEX, GDO::NOT_NULL, 32),
-			'wesp_ip_max' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S|GDO::INDEX, GDO::NOT_NULL, 32),
+			'wesp_uid' => array(GDO::OBJECT | GDO::INDEX, GDO::NOT_NULL, array('GWF_User', 'wesp_uid')),
+			'wesp_ip_min' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S | GDO::INDEX, GDO::NOT_NULL, 32),
+			'wesp_ip_max' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S | GDO::INDEX, GDO::NOT_NULL, 32),
 		);
 	}
 
@@ -52,7 +52,7 @@ final class GWF_Webspider extends GDO
 	 */
 	public static function getSpiderByIPHex128($ip)
 	{
-		$ip = str_repeat('0', 32-strlen($ip)) . $ip;
+		$ip = str_repeat('0', 32 - strlen($ip)) . $ip;
 		return self::table(__CLASS__)->selectVar('wesp_uid', "wesp_ip_min<='$ip' AND wesp_ip_max>='$ip'");
 		//		if (false === ($row = self::table(__CLASS__)->selectVar('') FirstObject('*', "wesp_ip_min<='$ip' AND wesp_ip_max>='$ip'"))) {
 		//			return false;

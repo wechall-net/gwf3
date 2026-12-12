@@ -44,7 +44,7 @@ function module_PageBuilder_monthly()
 		foreach ($y2 as $m1 => $m2)
 		{
 			$c = count($m2);
-			$month = GWF_HTML::lang('M' . ($m1+0));
+			$month = GWF_HTML::lang('M' . ($m1 + 0));
 			$back .= "<li>{$year} {$month} ({$c})<ol>\n";
 			foreach ($m2 as $page)
 			{

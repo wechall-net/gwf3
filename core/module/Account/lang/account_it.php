@@ -63,7 +63,7 @@ $lang = array(
 	'cfg_show_gender' => 'Mostra menù per selezionare il sesso?',
 	'cfg_use_email' => 'Richiedi un E-Mail per fare cambiamenti all\'account?',
 	'cfg_show_avatar' => 'Mostra form per caricare un Avatar?',
-	'cfg_show_checkboxes' =>'Mostra le checkbox',
+	'cfg_show_checkboxes' => 'Mostra le checkbox',
 	############################
 	# --- EMAIL BELOW HERE --- #
 	# CHANGE MAIL A

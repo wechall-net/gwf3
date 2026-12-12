@@ -7,13 +7,13 @@ class DLDC_User extends GDO
 	{
 		return array(
 			'id' => array(GDO::AUTO_INCREMENT),
-			'wechall_userid' => array(GDO::INT|GDO::UNIQUE, GDO::NOT_NULL), # One registration per player only, please
-			'username' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I|GDO::UNIQUE, GDO::NOT_NULL, 24),
-			'password' => array(GDO::CHAR|GDO::BINARY, GDO::NOT_NULL, 16),
+			'wechall_userid' => array(GDO::INT | GDO::UNIQUE, GDO::NOT_NULL), # One registration per player only, please
+			'username' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_I | GDO::UNIQUE, GDO::NOT_NULL, 24),
+			'password' => array(GDO::CHAR | GDO::BINARY, GDO::NOT_NULL, 16),
 			'level' => array(GDO::INT, 0),
-			'email' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I|GDO::UNIQUE, GDO::NOT_NULL, 64),
-			'firstname' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 64),
-			'lastname' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 64),
+			'email' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I | GDO::UNIQUE, GDO::NOT_NULL, 64),
+			'firstname' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 64),
+			'lastname' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 64),
 			'regdate' => array(GDO::TIME, GDO::NOT_NULL),
 		);
 	}

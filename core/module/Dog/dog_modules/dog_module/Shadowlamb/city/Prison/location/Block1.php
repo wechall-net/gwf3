@@ -18,7 +18,7 @@ final class Prison_Block1 extends SR_Location
 	{
 		# Check idle time.
 		$last = $player->getTimestamp();
-		if (($last+self::BAN_TIME) > time())
+		if (($last + self::BAN_TIME) > time())
 		{
 			return false;
 		}

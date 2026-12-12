@@ -11,8 +11,8 @@ final class Dog_Link extends GDO
 		return array(
 			'link_id' => array(GDO::AUTO_INCREMENT),
 			'link_uid' => array(GDO::OBJECT, 0, array('DOG_User', 'user_id', 'link_uid')),
-			'link_url' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'link_text' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'link_url' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'link_text' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'link_rating' => array(GDO::INT, 0),
 			'link_date' => array(GDO::DATE, GDO::NOT_NULL, 14),
 			'link_type' => array(GDO::ENUM, 'html', array('html', 'text', 'image')),

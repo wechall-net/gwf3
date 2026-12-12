@@ -10,7 +10,7 @@ final class Item_BarrettM82LF extends SR_SMG
 	public function getItemWeight() { return 7600; }
 	public function getItemPrice() { return 1900; }
 	public function getItemDescription() { return 'Lighter version of Barett M28 and still excellent for sharpshooters.'; }
-	public function getItemRequirements() { return array('firearms'=>3, 'smgs'=>3, 'sharpshooter'=>1); }
+	public function getItemRequirements() { return array('firearms' => 3, 'smgs' => 3, 'sharpshooter' => 1); }
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

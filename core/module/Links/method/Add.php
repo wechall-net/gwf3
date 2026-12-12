@@ -72,7 +72,7 @@ final class Links_Add extends GWF_Method
 			$data['captcha'] = array(GWF_Form::CAPTCHA);
 		}
 
-		$data['buttons'] = array(GWF_Form::SUBMITS, array('preview'=>$this->module->lang('btn_preview'), 'add'=>$this->module->lang('btn_add')));
+		$data['buttons'] = array(GWF_Form::SUBMITS, array('preview' => $this->module->lang('btn_preview'), 'add' => $this->module->lang('btn_add')));
 
 		return new GWF_Form($this, $data);
 	}

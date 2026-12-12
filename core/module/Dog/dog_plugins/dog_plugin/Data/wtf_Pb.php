@@ -31,7 +31,7 @@ if (!function_exists('fetchDefinitionE'))
 			return $plugin->lang('none_yet', array($term, urlencode($term)));
 		}
 
-		$definition = trim(html_entity_decode(strip_tags(preg_replace('#<\s*?br\s*?/?\s*?>#', "\n", $arr[1][0])), ENT_QUOTES|ENT_HTML5));
+		$definition = trim(html_entity_decode(strip_tags(preg_replace('#<\s*?br\s*?/?\s*?>#', "\n", $arr[1][0])), ENT_QUOTES | ENT_HTML5));
 		$definition = strtr($definition, array("\r" => ' ', "\n" => ' '));
 		while(false !== strstr($definition, '  ')) {
 			$definition = str_replace('  ', ' ', $definition); }
@@ -43,7 +43,7 @@ if (!function_exists('fetchDefinitionE'))
 
 		if (!empty($arr[2]))
 		{
-			$example = trim(html_entity_decode(strip_tags(preg_replace('#<\s*?br\s*?/?\s*?>#', "\n", $arr[2][0])), ENT_QUOTES|ENT_HTML5));
+			$example = trim(html_entity_decode(strip_tags(preg_replace('#<\s*?br\s*?/?\s*?>#', "\n", $arr[2][0])), ENT_QUOTES | ENT_HTML5));
 			$example = strtr($example, array("\r" => ' | ', "\n" => ' | '));
 
 			while(false !== strstr($example, ' |  | ')) {

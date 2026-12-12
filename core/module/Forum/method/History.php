@@ -49,7 +49,7 @@ final class Forum_History extends GWF_Method
 	private function sanitize()
 	{
 		$this->threads = GDO::table('GWF_ForumThread');
-		$this->conditions = sprintf('thread_postcount>0 AND (%s) AND thread_options&%d=0', GWF_ForumThread::getPermQuery(), GWF_ForumThread::IN_MODERATION|GWF_ForumThread::INVISIBLE);
+		$this->conditions = sprintf('thread_postcount>0 AND (%s) AND thread_options&%d=0', GWF_ForumThread::getPermQuery(), GWF_ForumThread::IN_MODERATION | GWF_ForumThread::INVISIBLE);
 		$this->nThreads = $this->threads->countRows($this->conditions);
 		$this->tpp = $this->module->getThreadsPerPage();
 		$this->nPages = GWF_PageMenu::getPagecount($this->tpp, $this->nThreads);

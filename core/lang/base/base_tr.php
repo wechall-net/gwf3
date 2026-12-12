@@ -78,7 +78,7 @@ $lang = array (
 	'd5' => 'Cum',
 	'd6' => 'Sat',
 
-	'ago_s'=> '%s saniye önce',
+	'ago_s' => '%s saniye önce',
 	'ago_m' => '%s dakika önce',
 	'ago_h' => '%s saat önce',
 	'ago_d' => '%s gün önce',
@@ -106,7 +106,7 @@ $lang = array (
 		array('Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'),
 		array('Sun', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Sat'),
 		array('Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'),
-		array(4=>'Y', 6=>'M Y', 8=>'D, M j, Y', 10=>'M d, Y - H:00', 12=>'M d, Y - H:i', 14=>'M d, Y - H:i:s'),
+		array(4 => 'Y', 6 => 'M Y', 8 => 'D, M j, Y', 10 => 'M d, Y - H:00', 12 => 'M d, Y - H:i', 14 => 'M d, Y - H:i:s'),
 	),
 
 	# GWF_Form

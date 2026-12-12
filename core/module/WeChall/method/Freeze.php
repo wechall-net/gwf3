@@ -133,7 +133,7 @@ final class WeChall_Freeze extends GWF_Method
 		$this->user = GWF_User::getByID($userid);
 		$totalscore = $this->user->getVar('user_level');
 
-		WC_HistoryUser2::insertEntry($this->user, $this->site, 'ban', 0, $row->getOnsiteScore(), $totalscore-$old_totalscore);
+		WC_HistoryUser2::insertEntry($this->user, $this->site, 'ban', 0, $row->getOnsiteScore(), $totalscore - $old_totalscore);
 
 		# Insert Freeze
 		if (false === WC_Freeze::freezeUser($userid, $siteid)) {

@@ -18,11 +18,11 @@ final class Dog_Note extends GDO
 	{
 		return array(
 			'lnote_id' => array(GDO::AUTO_INCREMENT),
-			'lnote_from' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'lnote_to' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'lnote_time' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'lnote_msg' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'lnote_options' => array(GDO::UINT|GDO::INDEX, 0),
+			'lnote_from' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'lnote_to' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'lnote_time' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'lnote_msg' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'lnote_options' => array(GDO::UINT | GDO::INDEX, 0),
 		);
 	}
 
@@ -31,7 +31,7 @@ final class Dog_Note extends GDO
 	public static function isWithinLimits($from)
 	{
 		$from = (int)$from;
-		$cut = time()-self::LIMIT_TIME;
+		$cut = time() - self::LIMIT_TIME;
 		$count = self::table(__CLASS__)->countRows("lnote_from=$from AND lnote_time>$cut");
 		return $count < self::LIMIT_AMT;
 	}
@@ -75,7 +75,7 @@ final class Dog_Note extends GDO
 	public function displayNote(Dog_Server $server, $viewerid)
 	{
 		$time = $this->getVar('lnote_time');
-		$ago = GWF_Time::humanDuration(time()-$time);
+		$ago = GWF_Time::humanDuration(time() - $time);
 		$date = GWF_Time::displayTimestamp($time);
 		$from = $this->getVar('lnote_from');
 		$to = $this->getVar('lnote_from');

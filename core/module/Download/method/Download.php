@@ -45,7 +45,7 @@ final class Download_Download extends GWF_Method
 		# submit this file pls
 		$path = $dl->getDownloadPath();
 
-		if (!is_file($path)||!is_readable($path)) {
+		if (!is_file($path) || !is_readable($path)) {
 			return GWF_HTML::err('ERR_FILE_NOT_FOUND', array( $path));
 		}
 
@@ -103,7 +103,7 @@ final class Download_Download extends GWF_Method
 	private function getTokenForm(GWF_Download $dl)
 	{
 		$data = array(
-			'name'=> array(GWF_Form::SSTRING, $dl->getVar('dl_filename', ''), $this->module->lang('th_dl_filename')),
+			'name' => array(GWF_Form::SSTRING, $dl->getVar('dl_filename', ''), $this->module->lang('th_dl_filename')),
 			'token' => array(GWF_Form::STRING, '', $this->module->lang('th_token')),
 			'dl_token' => array(GWF_Form::SUBMIT, $this->module->lang('btn_download')),
 		);

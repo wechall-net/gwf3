@@ -251,13 +251,13 @@ final class Dog_IRCC implements Dog_IRC
 
 			if ($to_read > $split_len)
 			{
-				$j = GWF_String::strrchr($message, ' ', $i+$split_len);
+				$j = GWF_String::strrchr($message, ' ', $i + $split_len);
 
 				if ($j <= $i) {
 					$j = $i + $split_len;
 				}
-				$m = substr($message, $i, $j-$i/*-1*/);
-				$i = $j+1;
+				$m = substr($message, $i, $j - $i/*-1*/);
+				$i = $j + 1;
 				$this->send($prefix . $m);
 			} else
 			{

@@ -22,7 +22,7 @@ final class Quest_Delaware_BS1 extends SR_Quest
 			return $this->onSolve($player);
 		} else
 		{
-			return $npc->reply($this->lang('more', array($need-$have_after)));
+			return $npc->reply($this->lang('more', array($need - $have_after)));
 			// 			return $npc->reply(sprintf("Please bring me %d more Maces. Thank you.", $need-$have_after));
 		}
 	}

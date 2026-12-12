@@ -99,7 +99,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 
 		$id = $data[1];
 		$filename = $data[2];
-		$filename = substr($filename, strrpos($filename, '/')+1);
+		$filename = substr($filename, strrpos($filename, '/') + 1);
 		$data = explode('-', $filename);
 
 		if (count($data) !== 5)
@@ -175,7 +175,7 @@ final class GWF_AuditCronjob extends GWF_Cronjob
 		}
 
 		$len = strlen($file);
-		$chunksize = 1024*1024; # 1MB
+		$chunksize = 1024 * 1024; # 1MB
 		for ($i = 0; $i < $len; $i += $chunksize)
 		{
 			if (false === self::appendToDB($module, $log, mb_substr($file, $i, $chunksize)))

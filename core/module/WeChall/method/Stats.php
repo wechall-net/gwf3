@@ -92,7 +92,7 @@ final class WeChall_Stats extends GWF_Method
 		//		}
 
 		$sel = Common::getRequest('site', false);
-		if (is_array($sel) && count($sel)===0) {
+		if (is_array($sel) && count($sel) === 0) {
 			$sel = false;
 		}
 		//		var_dump($sel);
@@ -105,7 +105,7 @@ final class WeChall_Stats extends GWF_Method
 		if (!is_array($sel)) {
 			$sel = trim($sel);
 			if ($sel !== '') {
-				$sel = array(intval($sel)=>'yes');
+				$sel = array(intval($sel) => 'yes');
 			} else {
 				$sel = array();
 			}
@@ -168,7 +168,7 @@ final class WeChall_Stats extends GWF_Method
 			'icons' => isset($_POST['icons']),
 			'values' => isset($_POST['values']),
 			'zoom' => isset($_POST['zoom']),
-			'months' => $this->months===0?'':$this->months,
+			'months' => $this->months === 0?'':$this->months,
 		);
 
 		return $this->module->templatePHP('stats.php', $tVars);

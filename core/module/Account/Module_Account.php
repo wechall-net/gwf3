@@ -30,7 +30,7 @@ final class Module_Account extends GWF_Module
 			'avatar_max_x' => array('96', 'int', '1', '2048'),
 			'avatar_min_y' => array('1', 'int', '1', '4096'),
 			'avatar_max_y' => array('96', 'int', '1', '4096'),
-			'demo_changetime' => array(GWF_Time::ONE_MONTH*3, 'time', 0, GWF_TIME::ONE_YEAR*2),
+			'demo_changetime' => array(GWF_Time::ONE_MONTH * 3, 'time', 0, GWF_TIME::ONE_YEAR * 2),
 			'show_checkboxes' => array(true, 'bool'),
 		));
 	}
@@ -40,7 +40,7 @@ final class Module_Account extends GWF_Module
 	public function cfgUseEmail() { return $this->getModuleVarBool('use_email', '1'); }
 	public function cfgShowAdult() { return $this->getModuleVarBool('show_adult', '1'); }
 	public function cfgShowGender() { return $this->getModuleVarBool('show_gender', '1'); }
-	public function cfgChangeTime() { return $this->getModuleVarInt('demo_changetime', 2592000*3); }
+	public function cfgChangeTime() { return $this->getModuleVarInt('demo_changetime', 2592000 * 3); }
 	public function cfgMailSender() { return $this->getModuleVar('mail_sender', GWF_BOT_EMAIL); }
 	public function cfgAdultAge() { return $this->getModuleVarInt('adult_age', 21); }
 	public function cfgAvatarMinWidth() { return $this->getModuleVarInt('avatar_min_x', 1); }

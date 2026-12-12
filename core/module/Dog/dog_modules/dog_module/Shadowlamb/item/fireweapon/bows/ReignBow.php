@@ -10,7 +10,7 @@ final class Item_ReignBow extends SR_Bow
 	public function getItemPrice() { return 950; }
 	public function getItemDescription() { return 'A special dark bow, made from the dark elves in the race wars.'; }
 
-	public function getItemRequirements() { return array('bows' => 1, 'strength'=>3); }
+	public function getItemRequirements() { return array('bows' => 1, 'strength' => 3); }
 
 	public function getItemModifiersA(SR_Player $player)
 	{

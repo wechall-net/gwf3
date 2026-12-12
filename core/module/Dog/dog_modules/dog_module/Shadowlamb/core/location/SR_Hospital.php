@@ -26,7 +26,7 @@ abstract class SR_Hospital extends SR_Store
 			'gnome' => 90000,
 			'dwarf' => 80000,
 			'halfork' => 70000,
-			'halftroll'=> 60000,
+			'halftroll' => 60000,
 			'ork' => 50000,
 			'troll' => 40000,
 			'gremlin' => 10000,
@@ -410,7 +410,7 @@ abstract class SR_Hospital extends SR_Store
 		{
 			return false;
 		}
-		return self::$SECTIONS[$index-1];
+		return self::$SECTIONS[$index - 1];
 	}
 
 	private function displaySurgeryHelp(SR_Player $player)

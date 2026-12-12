@@ -1,7 +1,7 @@
 <?php
 final class Delaware_Library extends SR_Location
 {
-	public function getNPCS(SR_Player $player) { return array('ttg'=>'Delaware_LibGnome'); }
+	public function getNPCS(SR_Player $player) { return array('ttg' => 'Delaware_LibGnome'); }
 	public function getFoundPercentage() { return 20.0; }
 
 	// 	public function getFoundText(SR_Player $player) { return 'You found the small local library... "Not Pringles again", you think by yourself.'; }

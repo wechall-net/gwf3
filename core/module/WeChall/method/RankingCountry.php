@@ -116,7 +116,7 @@ final class WeChall_RankingCountry extends GWF_Method
 		list($page, $hlrank) = $this->getSinglePageRank($cid, $ipp, $user);
 
 		$page = Common::clamp($page, 1, $nPages);
-		$rank = ($page-1) * $ipp + 1;
+		$rank = ($page - 1) * $ipp + 1;
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 
 		$cname = $country->display('country_name');

@@ -73,7 +73,7 @@ final class WeChall_API_Upstream extends GWF_Method
 
 			$afterTotal = (int)$regat->getVar('userhist_totalscore');
 			$gainTotal = (int)$regat->getVar('userhist_gain_score');
-			$beforeTotal = $afterTotal- $gainTotal;
+			$beforeTotal = $afterTotal - $gainTotal;
 
 			$maxscore = (int)$regat->getVar('site_maxscore');
 
@@ -102,7 +102,7 @@ final class WeChall_API_Upstream extends GWF_Method
 					'scoreTotal' => $beforeTotal,
 					'scoreOnsite' => $beforeSite,
 					'percentTotal' => round($beforePercent, 6),
-					'percentOnsite' => round($beforeSite/$maxscore, 6),
+					'percentOnsite' => round($beforeSite / $maxscore, 6),
 					'onsiteRank' => $beforeSiteRank,
 					'globalRank' => $beforeGlobalRank,
 				),
@@ -110,15 +110,15 @@ final class WeChall_API_Upstream extends GWF_Method
 					'scoreTotal' => $afterTotal,
 					'scoreOnsite' => $afterSite,
 					'percentTotal' => round($afterPercent, 6),
-					'percentOnsite' => round($afterSite/$maxscore, 6),
+					'percentOnsite' => round($afterSite / $maxscore, 6),
 					'onsiteRank' => $afterSiteRank,
 					'globalRank' => $afterGlobalRank,
 				),
 				'gain' => array(
 					'scoreTotal' => $gainTotal,
 					'scoreOnsite' => $afterSite - $beforeSite,
-					'percentTotal' => $beforeTotal != 0 ? round(($afterTotal/$beforeTotal-1.00)*100, 6) : 0,
-					'percentOnsite' => round(($afterSite - $beforeSite)/$maxscore, 6),
+					'percentTotal' => $beforeTotal != 0 ? round(($afterTotal / $beforeTotal - 1.00) * 100, 6) : 0,
+					'percentOnsite' => round(($afterSite - $beforeSite) / $maxscore, 6),
 					'onsiteRank' => -($afterSiteRank - $beforeSiteRank),
 					'globalRank' => -($afterGlobalRank - $beforeGlobalRank),
 				),

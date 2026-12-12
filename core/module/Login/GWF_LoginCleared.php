@@ -6,7 +6,7 @@ final class GWF_LoginCleared extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'lc_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'lc_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'lc_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'lc_ip' => GWF_IP6::gdoDefine(GWF_IP_EXACT, GDO::NOT_NULL),
 		);

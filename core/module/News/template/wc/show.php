@@ -24,7 +24,7 @@ if ($tVars['page'] === 1) {
 ?>
 
 <?php foreach ($tVars['news'] as $news) { /*$news instanceof GWF_News; $t = $news->getTranslation();*/ ?>
-<div class="gwf_newsbox_item gwf_tr_<?php $id=1-$id; echo $id; ?>">
+<div class="gwf_newsbox_item gwf_tr_<?php $id=1 - $id; echo $id; ?>">
 	<div><a name="newsid<?php echo $news['news_id']; ?>"></a></div>
 	
 	<div class="gwf_newsbox_title">

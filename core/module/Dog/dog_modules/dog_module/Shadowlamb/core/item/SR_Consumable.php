@@ -59,14 +59,14 @@ abstract class SR_Consumable extends SR_Usable
 
 abstract class SR_Food extends SR_Consumable
 {
-	public function getItemDuration() { return 3600*24*7; } # 1 week.
+	public function getItemDuration() { return 3600 * 24 * 7; } # 1 week.
 	public function displayType() { return 'Food'; }
 	public function getLitres() { return round($this->getItemWeight() * 2.40); }
 }
 
 abstract class SR_Drink extends SR_Consumable
 {
-	public function getItemDuration() { return 3600*24*64; } # 64 days.
+	public function getItemDuration() { return 3600 * 24 * 64; } # 64 days.
 	public function displayType() { return 'Drink'; }
 	public function getWater() { return $this->getLitres(); }
 	public function getCalories() { return $this->getLitres() / 20; }

@@ -13,8 +13,8 @@ final class GWF_UsergroupsInvite extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'ugi_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'ugi_gid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'ugi_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'ugi_gid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'ugi_type' => array(GDO::ENUM, GDO::NOT_NULL, array('invite', 'request', 'denied')),
 			'ugi_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 		);

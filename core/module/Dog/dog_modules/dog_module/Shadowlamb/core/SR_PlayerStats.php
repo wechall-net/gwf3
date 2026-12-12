@@ -9,7 +9,7 @@ final class SR_PlayerStats extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'sr4ps_pid' => array(GDO::UINT|GDO::PRIMARY_KEY),
+			'sr4ps_pid' => array(GDO::UINT | GDO::PRIMARY_KEY),
 			# Items
 			'sr4ps_i_looted' => array(GDO::UINT, 0),
 			'sr4ps_i_sold' => array(GDO::UINT, 0),

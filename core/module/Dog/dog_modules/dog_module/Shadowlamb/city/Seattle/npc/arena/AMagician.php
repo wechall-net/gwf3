@@ -15,14 +15,14 @@ final class Seattle_AMagician extends SR_NPC
 		);
 	}
 	public function getNPCInventory() { return array('FirstAid'); }
-	public function getNPCSpells() { return array('freeze'=>2, 'firebolt'=>2); }
+	public function getNPCSpells() { return array('freeze' => 2, 'firebolt' => 2); }
 	public function getNPCModifiers() {
 		return array(
 			'race' => 'human',
 			'gender' => 'male',
 			'strength' => 2,
 			'quickness' => 5,
-			'magic'  => 8,
+			'magic' => 8,
 			'intelligence' => 8,
 			'wisdom' => 4,
 			'distance' => 12,
@@ -36,7 +36,7 @@ final class Seattle_AMagician extends SR_NPC
 	{
 		$nuyen = 900;
 		$key = 'SEATTLE_ARENA_N';
-		$player->setConst($key, $player->getConst($key)+1);
+		$player->setConst($key, $player->getConst($key) + 1);
 		$player->msg('5125', array(Shadowfunc::displayNuyen($nuyen)));
 		// 		$player->message("The fight is over. The director hands you $nuyen Nuyen.");
 		$player->giveNuyen($nuyen);

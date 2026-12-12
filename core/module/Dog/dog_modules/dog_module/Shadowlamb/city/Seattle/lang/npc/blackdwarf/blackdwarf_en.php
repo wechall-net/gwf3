@@ -8,6 +8,6 @@ $lang = array(
 	'hire' => 'I have a broken leg.',
 	'all' => 'We know all of it.',
 	'runes' => 'I used to have the finest runes in my shop.',
-	'default' =>  "Hello. I know my shop looks wasted, but I am still in business! All my {$b}Runes{$b} are gone!",
+	'default' => "Hello. I know my shop looks wasted, but I am still in business! All my {$b}Runes{$b} are gone!",
 );
 ?>

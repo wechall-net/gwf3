@@ -201,7 +201,7 @@ final class PageBuilder_Add extends GWF_Method
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
-		if (false === $page->saveVars(array('page_otherid'=>$page->getID())))
+		if (false === $page->saveVars(array('page_otherid' => $page->getID())))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}

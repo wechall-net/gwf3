@@ -25,20 +25,20 @@ final class GWF_ForumThread extends GDO
 	{
 		return array(
 			'thread_tid' => array(GDO::AUTO_INCREMENT),
-			'thread_bid' => array(GDO::UINT|GDO::INDEX, 0),
-			'thread_gid' => array(GDO::UINT|GDO::INDEX, 0),
-			'thread_uid' => array(GDO::UINT|GDO::INDEX, 0),
+			'thread_bid' => array(GDO::UINT | GDO::INDEX, 0),
+			'thread_gid' => array(GDO::UINT | GDO::INDEX, 0),
+			'thread_uid' => array(GDO::UINT | GDO::INDEX, 0),
 
-			'thread_firstposter' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, true, GWF_User::USERNAME_LENGTH),
-			'thread_firstdate' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, '19701231235959', GWF_Date::LEN_SECOND),
+			'thread_firstposter' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, true, GWF_User::USERNAME_LENGTH),
+			'thread_firstdate' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S, '19701231235959', GWF_Date::LEN_SECOND),
 
 			'thread_lastpost' => array(GDO::UINT, 0),
-			'thread_lastposter' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, true, GWF_User::USERNAME_LENGTH),
-			'thread_lastdate' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, '19701231235959', GWF_Date::LEN_SECOND),
+			'thread_lastposter' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, true, GWF_User::USERNAME_LENGTH),
+			'thread_lastdate' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S, '19701231235959', GWF_Date::LEN_SECOND),
 
-			'thread_title' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, true),
-			'thread_options' => array(GDO::UINT|GDO::INDEX, 0),
-			'thread_postcount' => array(GDO::UINT|GDO::INDEX, 0),
+			'thread_title' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, true),
+			'thread_options' => array(GDO::UINT | GDO::INDEX, 0),
+			'thread_postcount' => array(GDO::UINT | GDO::INDEX, 0),
 			'thread_viewcount' => array(GDO::UINT, 0),
 			'thread_watchers' => array(GDO::UINT, 0),
 
@@ -46,11 +46,11 @@ final class GWF_ForumThread extends GDO
 			'thread_votes_up' => array(GDO::UINT, 0),
 			'thread_votes_down' => array(GDO::UINT, 0),
 
-			'thread_unread' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
+			'thread_unread' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S),
 
 			'thread_pollid' => array(GDO::UINT, 0), # GWF_VoteMulti
 
-			'thread_force_unread' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
+			'thread_force_unread' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S),
 		);
 	}
 
@@ -124,7 +124,7 @@ final class GWF_ForumThread extends GDO
 		$tid = $this->getID();
 		$cut = $post->getVar('post_date');
 		$nItems = $post->countRows("post_tid=$tid AND post_date<'$cut'");
-		$page = GWF_PageMenu::getPagecount($ipp, $nItems+1);
+		$page = GWF_PageMenu::getPagecount($ipp, $nItems + 1);
 		return $this->getPageHREF($page, $term) . '#post' . $post->getID();
 	}
 
@@ -295,7 +295,7 @@ final class GWF_ForumThread extends GDO
 		}
 
 		$ugo = $user->getUserGroupOptions($gid);
-		if (($ugo &(GWF_UserGroup::MODERATOR|GWF_UserGroup::CO_LEADER|GWF_UserGroup::LEADER)) > 0) {
+		if (($ugo & (GWF_UserGroup::MODERATOR | GWF_UserGroup::CO_LEADER | GWF_UserGroup::LEADER)) > 0) {
 			return true;
 		}
 
@@ -771,7 +771,7 @@ final class GWF_ForumThread extends GDO
 		foreach ($threads as $t)
 		{
 			$id = $t->getID();
-			$back .= sprintf('<option value="%d"%s>%s</option>', $id, GWF_HTML::selected($this->getID()===$id), $t->display('thread_title'));
+			$back .= sprintf('<option value="%d"%s>%s</option>', $id, GWF_HTML::selected($this->getID() === $id), $t->display('thread_title'));
 		}
 		$back .= '</select>';
 		return $back;

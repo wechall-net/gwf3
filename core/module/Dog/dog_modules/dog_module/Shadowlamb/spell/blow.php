@@ -4,7 +4,7 @@ final class Spell_blow extends SR_OffensiveSpell
 	public function getSpellLevel() { return 1; }
 	public function getHelp() { return 'Blow an enemy away to increase his distance.'; }
 	public function getCastTime($level) { return 45; }
-	public function getRequirements() { return array('magic'=>2); }
+	public function getRequirements() { return array('magic' => 2); }
 	public function getRange() { return 4.0; }
 	public function getManaCost(SR_Player $player, $level)
 	{

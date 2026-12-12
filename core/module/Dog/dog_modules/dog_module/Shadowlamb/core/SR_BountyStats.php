@@ -9,7 +9,7 @@ final class SR_BountyStats extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'sr4bs_pid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'sr4bs_pid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'sr4bs_kills' => array(GDO::UINT, 0),
 			'sr4bs_income' => array(GDO::UINT, 0),
 		);

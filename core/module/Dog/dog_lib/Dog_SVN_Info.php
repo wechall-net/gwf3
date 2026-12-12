@@ -20,7 +20,7 @@ function dog_svn_info($key, $repo, $user='', $pass='', $displayurl='', $channels
 		return;
 	}
 
-	$svnlog = $svninfo->getLog($lastRevision+1, $currentRevision);
+	$svnlog = $svninfo->getLog($lastRevision + 1, $currentRevision);
 
 	foreach ($svnlog as $entry)
 	{

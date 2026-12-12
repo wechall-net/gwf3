@@ -32,13 +32,13 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		return array(
 			'link_id' => array(GDO::AUTO_INCREMENT),
 			# Access
-			'link_user' => array(GDO::OBJECT|GDO::INDEX, GDO::NULL, array('GWF_User', 'link_user', 'user_id')),
-			'link_gid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
+			'link_user' => array(GDO::OBJECT | GDO::INDEX, GDO::NULL, array('GWF_User', 'link_user', 'user_id')),
+			'link_gid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
 			'link_score' => array(GDO::INT, 0),
 			# Link Data
 			'link_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'link_href' => self::getURLDefine(GDO::NOT_NULL),
-			'link_descr' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL),
+			'link_descr' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL),
 			'link_descr2' => array(GDO::MESSAGE, GDO::NOT_NULL),
 			'link_clicks' => array(GDO::UINT, 0),
 			'link_favcount' => array(GDO::UINT, 0),
@@ -54,7 +54,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 			'link_lastcheck' => array(GDO::UINT, 0),
 			'link_downcount' => array(GDO::UINT, 0),
 			# Lanuguage
-			'link_lang' => array(GDO::UINT|GDO::INDEX, 1),
+			'link_lang' => array(GDO::UINT | GDO::INDEX, 1),
 		);
 	}
 
@@ -300,7 +300,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 
 	public function getModQuery($user)
 	{
-		if ($user!==false && $user->isStaff()) {
+		if ($user !== false && $user->isStaff()) {
 			return '1';
 		}
 		$mod = self::IN_MODERATION;

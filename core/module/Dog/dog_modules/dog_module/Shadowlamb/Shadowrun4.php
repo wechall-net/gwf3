@@ -139,7 +139,7 @@ final class Shadowrun4
 	public static function getCityByID($id)
 	{
 		$id = (int)$id;
-		$back = array_slice(self::$cities, $id-1, 1);
+		$back = array_slice(self::$cities, $id - 1, 1);
 		$back = array_pop($back);
 		return $back === NULL ? false : $back;
 	}
@@ -432,7 +432,7 @@ final class Shadowrun4
 				{
 					return $npc;
 				} elseif ((stripos($classname, $name) !== false)
-				   ||(stripos($npc->getName(), $name) !== false))
+				   || (stripos($npc->getName(), $name) !== false))
 				{
 					// 					echo "Testing ".$npc->getNPCClassName()."\n";
 					// 					echo "Testing ".$npc->getName()."\n";
@@ -638,7 +638,7 @@ final class Shadowrun4
 					self::addPlayer($npc);
 					self::addParty($party);
 
-					$party->setTimestamp(time()+GWF_Time::ONE_MONTH);
+					$party->setTimestamp(time() + GWF_Time::ONE_MONTH);
 				}
 			}
 		}
@@ -747,7 +747,7 @@ final class Shadowrun4
 			# still there?
 			if (isset(self::$parties[$id]))
 			{
-				if (self::$parties[$id]->getTimestamp() < (time()-self::KICK_IDLE_TIMEOUT))
+				if (self::$parties[$id]->getTimestamp() < (time() - self::KICK_IDLE_TIMEOUT))
 				{
 					self::removeParty(self::$parties[$id]);
 				} else

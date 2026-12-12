@@ -138,7 +138,7 @@ abstract class SR_Elevator extends SR_Entrance
 			return $c . 'C' . abs($n);
 		} else
 		{
-			return sprintf('%s%02d', $c, $n+1);
+			return sprintf('%s%02d', $c, $n + 1);
 		}
 	}
 
@@ -154,18 +154,18 @@ abstract class SR_Elevator extends SR_Entrance
 			return -intval(substr($floor, 1), 10);
 		} else
 		{
-			return intval($floor, 10)-1;
+			return intval($floor, 10) - 1;
 		}
 	}
 
 	private function getElevatorNFromArg(SR_Player $player, $arg)
 	{
-		if (($arg[0]==='E') || ($arg[0]==='e') || ($arg==='0'))
+		if (($arg[0] === 'E') || ($arg[0] === 'e') || ($arg === '0'))
 		{
 			return 0;
 		}
 		$multi = 1;
-		if (($arg[0]==='C') || ($arg[0]==='c') || ($arg[0]==='-'))
+		if (($arg[0] === 'C') || ($arg[0] === 'c') || ($arg[0] === '-'))
 		{
 			$arg = substr($arg, 1);
 			$multi = -1;
@@ -174,7 +174,7 @@ abstract class SR_Elevator extends SR_Entrance
 		{
 			return false;
 		}
-		return $multi * (intval($arg, 10)-1);
+		return $multi * (intval($arg, 10) - 1);
 	}
 
 	private function hasElevatorPermN(SR_Player $player, $n)
@@ -200,7 +200,7 @@ abstract class SR_Elevator extends SR_Entrance
 			return 'E';
 		} elseif ($n > 0)
 		{
-			return sprintf('%02d', $n+1);
+			return sprintf('%02d', $n + 1);
 		} else
 		{
 			return sprintf('C%01d', abs($n));
@@ -258,7 +258,7 @@ abstract class SR_Elevator extends SR_Entrance
 	 */
 	public function on_up(SR_Player $player, array $args)
 	{
-		return $this->onElevate($player, $this->getElevatorN()+1, 'up');
+		return $this->onElevate($player, $this->getElevatorN() + 1, 'up');
 	}
 
 	/**
@@ -269,7 +269,7 @@ abstract class SR_Elevator extends SR_Entrance
 	 */
 	public function on_down(SR_Player $player, array $args)
 	{
-		return $this->onElevate($player, $this->getElevatorN()-1, 'down');
+		return $this->onElevate($player, $this->getElevatorN() - 1, 'down');
 	}
 
 	/**

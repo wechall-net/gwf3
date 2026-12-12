@@ -25,7 +25,7 @@ final class GWF_GDRect
 	{
 		#67UL 45UR
 		#01LL 23LR
-		return new GWF_GDRect($data[6], $data[1], $data[4]-$data[6], $data[1]-$data[7]);
+		return new GWF_GDRect($data[6], $data[1], $data[4] - $data[6], $data[1] - $data[7]);
 	}
 
 	public function toString()

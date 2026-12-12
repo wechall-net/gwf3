@@ -31,9 +31,9 @@ final class GWF_Guestbook extends GDO
 	{
 		return array(
 			'gb_id' => array(GDO::AUTO_INCREMENT),
-			'gb_uid' => array(GDO::UINT|GDO::INDEX, 0),
-			'gb_title' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 63),
-			'gb_descr' => array(GDO::MESSAGE|GDO::UTF8|GDO::CASE_I),
+			'gb_uid' => array(GDO::UINT | GDO::INDEX, 0),
+			'gb_title' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 63),
+			'gb_descr' => array(GDO::MESSAGE | GDO::UTF8 | GDO::CASE_I),
 			'gb_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'gb_options' => array(GDO::UINT, 0),
 		);

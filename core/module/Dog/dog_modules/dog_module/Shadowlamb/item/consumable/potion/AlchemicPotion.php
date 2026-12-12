@@ -16,18 +16,18 @@ final class Item_AlchemicPotion extends SR_Usable
 		$alc = $player->get('alchemy');
 
 		# 10 - 80 percent randomness
-		$randomness = (100 - ($wi + $alc*2 + $in + $ma));
+		$randomness = (100 - ($wi + $alc * 2 + $in + $ma));
 		$randomness = Common::clamp($randomness, 10, 80);
 		$randomness = Shadowfunc::diceFloat(10, $randomness) * 0.01;
 
 		# Dice!
-		$minlevel = round($level - ($level*$randomness), 1);
+		$minlevel = round($level - ($level * $randomness), 1);
 		$maxlevel = $level;
 		$level = Shadowfunc::diceFloat($minlevel, $maxlevel, 1);
 
 		$potion = SR_Item::createByName('AlchemicPotion');
 		$potion->addModifiers(array(
-			$spellname=>$level,
+			$spellname => $level,
 			'magic' => $player->getBase('magic'),
 			'intelligence' => $player->getBase('intelligence'),
 			'wisdom' => $player->getBase('wisdom'),
@@ -110,7 +110,7 @@ final class Item_AlchemicPotion extends SR_Usable
 		$dummy->setVar('sr4pl_magic', $mods['magic']);
 		$dummy->setVar('sr4pl_intelligence', $mods['intelligence']);
 		$dummy->setVar('sr4pl_wisdom', $mods['wisdom']);
-		$dummy->setSpellData(array($spellname=>$level));
+		$dummy->setSpellData(array($spellname => $level));
 		$dummy->modify();
 		$spell->setCaster($dummy);
 

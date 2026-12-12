@@ -23,8 +23,8 @@ final class Dog_NewsFeed extends GDO
 	{
 		return array(
 			'lnf_id' => array(GDO::AUTO_INCREMENT),
-			'lnf_name' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I|GDO::UNIQUE, GDO::NOT_NULL, 63),
-			'lnf_url' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL),
+			'lnf_name' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I | GDO::UNIQUE, GDO::NOT_NULL, 63),
+			'lnf_url' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL),
 			'lnf_options' => array(GDO::UINT, 0),
 			'lnf_lastdate' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 		);

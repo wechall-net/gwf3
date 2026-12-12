@@ -8,9 +8,9 @@ final class Slay_SongTag extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'sst_sid' => array(GDO::UINT|GDO::PRIMARY_KEY), # song id
-			'sst_tid' => array(GDO::UINT|GDO::PRIMARY_KEY), # tag id
-			'sst_count' => array(GDO::UINT|GDO::INDEX, 0),
+			'sst_sid' => array(GDO::UINT | GDO::PRIMARY_KEY), # song id
+			'sst_tid' => array(GDO::UINT | GDO::PRIMARY_KEY), # tag id
+			'sst_count' => array(GDO::UINT | GDO::INDEX, 0),
 			'sst_average' => array(GDO::UINT, 0), # between 0 and 10000
 
 			'tags' => array(GDO::JOIN, GDO::NULL, array('Slay_Tag', 'sst_tid', 'st_id')),
@@ -71,7 +71,7 @@ final class Slay_SongTag extends GDO
 			{
 				list($count, $tid) = $data;
 				$href = sprintf('/index.php?mo=Slaytags&me=Search&searchtag=%s&searchterm=&search=Search&by=ss_id&dir=ASC&page=1', $tid);
-				$cc .= sprintf(', <a href="%s">%s(%.02f%%)</a>', $href, $tname, $count/$taggers*100);
+				$cc .= sprintf(', <a href="%s">%s(%.02f%%)</a>', $href, $tname, $count / $taggers * 100);
 			}
 			$cc = substr($cc, 2);
 		}

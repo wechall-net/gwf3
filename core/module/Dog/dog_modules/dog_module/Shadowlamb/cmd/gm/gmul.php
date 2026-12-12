@@ -65,7 +65,7 @@ final class Shadowcmd_gmul extends Shadowcmd
 		$target->modify();
 
 		# Announce
-		return $player->message(sprintf('%s reverted %s back to level %s and got %s karma back.', $target->getName(), $field, $have_level-1, $karma_back));
+		return $player->message(sprintf('%s reverted %s back to level %s and got %s karma back.', $target->getName(), $field, $have_level - 1, $karma_back));
 	}
 }
 ?>

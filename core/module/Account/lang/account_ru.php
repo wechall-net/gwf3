@@ -63,7 +63,7 @@ $lang = array(
 	'cfg_show_gender' => 'Показывать выбор пола?',
 	'cfg_use_email' => 'Требовать email для изменения настроек аккаунта?',
 	'cfg_show_avatar' => 'Разрешить загрузку аватара?',
-	'cfg_show_checkboxes' =>'Показывать чекбоксы',
+	'cfg_show_checkboxes' => 'Показывать чекбоксы',
 
 	############################
 	# --- EMAIL BELOW HERE --- #

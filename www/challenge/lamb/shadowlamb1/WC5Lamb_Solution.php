@@ -8,7 +8,7 @@ final class WC5Lamb_Solution extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'csl_player' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I|GDO::PRIMARY_KEY, GDO::NOT_NULL, 63),
+			'csl_player' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I | GDO::PRIMARY_KEY, GDO::NOT_NULL, 63),
 			'csl_cnum' => array(GDO::UINT, GDO::NOT_NULL),
 			'csl_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 		);

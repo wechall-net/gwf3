@@ -76,14 +76,14 @@ final class WeChall_API_Bot extends GWF_Method
 
 		# Build rankup text.
 		if ($rank > 1) {
-			$user2 = WC_RegAt::getUserByGlobalRank($rank-1);
+			$user2 = WC_RegAt::getUserByGlobalRank($rank - 1);
 			$pointsNeeded = $user2->getVar('user_level') - $score + 1;
 			$rankuptxt = $username . ' needs ' . $pointsNeeded . ' points to rankup.';
 		} else {
 			$rankuptxt = 'Praise the Grand-Master.';
 		}
 
-		$infotxt = sprintf("$username is ranked $rank from $usercount, linked to $nSites sites with an average of %.02f%% solved. $username has a totalscore of $score. $rankuptxt", $average*100);
+		$infotxt = sprintf("$username is ranked $rank from $usercount, linked to $nSites sites with an average of %.02f%% solved. $username has a totalscore of $score. $rankuptxt", $average * 100);
 		return $infotxt;
 	}
 
@@ -299,7 +299,7 @@ final class WeChall_API_Bot extends GWF_Method
 		$score = (int)$result[0];
 
 		$maxscore = $site->getOnsiteScore();
-		$percent = $score/$maxscore*100;
+		$percent = $score / $maxscore * 100;
 
 		$msg_rank = $rank > 0 ? ' and claims rank ' . $rank : '';
 

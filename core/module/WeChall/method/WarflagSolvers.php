@@ -47,7 +47,7 @@ final class WeChall_WarflagSolvers extends GWF_Method
 			'site_quickjump' => $this->module->templateSiteQuickjump('boxdetail'),
 			'solvers' => $table->selectAll('*', $where, $orderby, $joins, $ipp, $from, GDO::ARRAY_A),
 			'flag' => $this->flag,
-			'rank' => $from+1,
+			'rank' => $from + 1,
 			'sort_url' => NULL,
 			'solvercount' => $nItems,
 			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . "index.php?mo=WeChall&me=WarflagSolvers&flag={$fid}&page=%PAGE%"),

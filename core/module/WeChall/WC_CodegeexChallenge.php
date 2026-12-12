@@ -48,7 +48,7 @@ final class WC_CodegeexChallenge
 			return $chall;
 		}
 		$i = strpos($cwd, '/challenge/');
-		$url = substr($cwd, $i+1) . 'index.php';
+		$url = substr($cwd, $i + 1) . 'index.php';
 		$score = self::parseScore($cwd);
 		$solution = self::parseSolution2($cwd);
 		return WC_Challenge::dummyChallenge($title, $score, $url, $solution, 0, self::getCreators($cwd), array('Training', 'CGX'));
@@ -362,7 +362,7 @@ EOF;
 
 	private function getSolverContent()
 	{
-		$rand = ((float)rand())*0.01+1.00; # Just to confuse some lamerz :P
+		$rand = ((float)rand()) * 0.01 + 1.00; # Just to confuse some lamerz :P
 		$here = WC_HTML::lang('click_here');
 		$indx = $this->challenge->getHREF();
 		$anch = "<a href=\"{$indx}?mark_solved={$rand}\">$here</a>";

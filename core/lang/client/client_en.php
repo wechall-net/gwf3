@@ -42,7 +42,7 @@ $lang = array(
 	'debian' => 'Debian',
 	'gentoo' => 'Gentoo',
 	'mint' => 'Linux-Mint',
-	'archlinux' =>'Archlinux',
+	'archlinux' => 'Archlinux',
 	'fedora' => 'Fedora',
 	'backtrack' => 'Backtrack',
 	'unix' => 'Unix',
@@ -59,7 +59,7 @@ $lang = array(
 	'symbian os' => 'Symbian OS',
 	'palm os' => 'Palm OS',
 	'playstation' => 'PlayStation Portable',
-	'os/2' =>'OS/2',
+	'os/2' => 'OS/2',
 
 	# Browser
 	'opera' => 'Opera',

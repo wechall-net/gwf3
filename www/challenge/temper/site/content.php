@@ -37,7 +37,7 @@ if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 6, 'challenge/temper/index.php', false);
 }
 
-Session::init('temper', GWF_DOMAIN, 60*60*24*7);
+Session::init('temper', GWF_DOMAIN, 60 * 60 * 24 * 7);
 Session::set('lastpage', 'content');
 
 if (!Session::instance())

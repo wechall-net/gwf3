@@ -10,7 +10,7 @@ final class Seattle_Store extends SR_Store
 	{
 		if ($this->isMaloisHere($player))
 		{
-			return array('talk'=>'Seattle_DElve2');
+			return array('talk' => 'Seattle_DElve2');
 		}
 		return parent::getNPCS($player);
 	}

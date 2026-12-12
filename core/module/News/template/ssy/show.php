@@ -2,7 +2,7 @@
 <?php echo SSYHTML::getBoxTitled($tLang->lang('title'), Module_Assessystem::getInstance()->lang('news_info')); ?>
 <?php
 if (count($tVars['news']) === 0) {
-	$tVars['news'] = array(array('news_id'=>'0', 'news_date'=>'', 'user_name' => '', 'newst_title' => $tLang->lang('title_no_news'), 'newst_message' => $tLang->lang('msg_no_news')));
+	$tVars['news'] = array(array('news_id' => '0', 'news_date' => '', 'user_name' => '', 'newst_title' => $tLang->lang('title_no_news'), 'newst_message' => $tLang->lang('msg_no_news')));
 }
 ?>
 <span class="t" style="">

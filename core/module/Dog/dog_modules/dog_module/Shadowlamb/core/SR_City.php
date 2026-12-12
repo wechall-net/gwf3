@@ -134,9 +134,9 @@ abstract class SR_City
 	{
 		$specials = array('nuyen', 'base_hp', 'base_mp', 'race', 'gender', 'distance');
 		if ((in_array($key, SR_Player::$ATTRIBUTE))
-			||(in_array($key, $specials))
-			||(in_array($key, SR_Player::$SKILL))
-			||(in_array($key, SR_Player::$KNOWLEDGE))
+			|| (in_array($key, $specials))
+			|| (in_array($key, SR_Player::$SKILL))
+			|| (in_array($key, SR_Player::$KNOWLEDGE))
 		)
 		{
 			return true;
@@ -376,7 +376,7 @@ abstract class SR_City
 			if ($leader->hasKnowledge('places', $n)) {
 				continue;
 			}
-			$perc = round($l->getFoundPercentage()*100);
+			$perc = round($l->getFoundPercentage() * 100);
 
 			if ($perc > 0)
 			{
@@ -569,7 +569,7 @@ abstract class SR_City
 		foreach ($this->npcs as $npc)
 		{
 			$npc instanceof SR_NPC;
-			if (($npc->getNPCLevel() <= $level) && ($npc->isNPCFriendly($party)===$friendly) && ($npc->canNPCMeet($party)))
+			if (($npc->getNPCLevel() <= $level) && ($npc->isNPCFriendly($party) === $friendly) && ($npc->canNPCMeet($party)))
 			{
 				$multi = $friendly === true ? 1 : 1;
 				$percent = round($npc->getNPCMeetPercent($party) * $multi * 100);
@@ -584,11 +584,11 @@ abstract class SR_City
 		{
 			$contact = false;
 
-			if (false !== ($npc = Shadowfunc::randomData($possible, $total, $x*100)))
+			if (false !== ($npc = Shadowfunc::randomData($possible, $total, $x * 100)))
 			{
 				$contact = true;
 				$npcs[] = $npc;
-				$x += 120 - Common::clamp($mc*10, 0, 50);
+				$x += 120 - Common::clamp($mc * 10, 0, 50);
 			}
 
 			if (count($npcs) >= ($this->maxEnemies($party)))
@@ -614,7 +614,7 @@ abstract class SR_City
 	private function maxEnemies(SR_Party $party)
 	{
 		$mc = $party->getMemberCount();
-		return Common::clamp(round($party->getSum('level', true)/14)+1, $mc, 9);
+		return Common::clamp(round($party->getSum('level', true) / 14) + 1, $mc, 9);
 	}
 }
 ?>

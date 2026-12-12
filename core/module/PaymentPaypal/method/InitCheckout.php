@@ -58,7 +58,7 @@ final class PaymentPaypal_InitCheckout extends GWF_Method
 		//		var_dump($resArray);
 
 		$ack = strtoupper($resArray["ACK"]);
-		if($ack=="SUCCESS")
+		if($ack == "SUCCESS")
 		{
 			// Redirect to paypal.com here
 			$token = urldecode($resArray["TOKEN"]);

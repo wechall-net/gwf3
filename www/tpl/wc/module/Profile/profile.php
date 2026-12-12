@@ -233,7 +233,7 @@ function wcProfileOwnLinks(GWF_User $user)
 		return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 	}
 	$links = array();
-	while (false !==($row = $db->fetchAssoc($result)))
+	while (false !== ($row = $db->fetchAssoc($result)))
 	{
 		$links[] = $linksT->createClass($row);
 	}
@@ -270,7 +270,7 @@ function wcProfileFavLinks(GWF_User $user)
 		return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 	}
 	$links = array();
-	while (false !==($row = $db->fetchAssoc($result)))
+	while (false !== ($row = $db->fetchAssoc($result)))
 	{
 		$links[] = $linksT->createClass($row);
 	}
@@ -333,7 +333,7 @@ function wcProfileGraphScore(GWF_User $user)
 
 function wcProfileGraph(GWF_User $user, $type)
 {
-	if ((false === ($tu = GWF_Session::getUser())) || ($tu->getLevel() === 0 || ($tu->getID()===$user->getID())))
+	if ((false === ($tu = GWF_Session::getUser())) || ($tu->getLevel() === 0 || ($tu->getID() === $user->getID())))
 	{
 		$href = GWF_WEB_ROOT . 'graph/wc_' . $type . '.' . $user->urlencode('user_name') . '.png';
 		$alt = WC_HTML::lang('alt_graph_' . $type, array($user->displayUsername()));

@@ -117,17 +117,17 @@ $onlinelist = GWF_Javascript::toJavascriptArray($convert);
 if (GWF_Browser::isGecko())
 {
 	$script_html = 'window.onload = function() { ';
-	$script_html.= sprintf('gwfchatInit(%d, %d, "%s", %d, %s);' . PHP_EOL, $tVars['maxmsg_pub'], $tVars['maxmsg_priv'], $tVars['nickname'], $tVars['peaktime'], $onlinelist);
-	$script_html.= sprintf('gwfchatInitPub(%s);' . PHP_EOL, $jsaPub);
-	$script_html.= sprintf('gwfchatInitPriv(%s);' . PHP_EOL, $jsaPriv);
-	$script_html.= '};';
+	$script_html .= sprintf('gwfchatInit(%d, %d, "%s", %d, %s);' . PHP_EOL, $tVars['maxmsg_pub'], $tVars['maxmsg_priv'], $tVars['nickname'], $tVars['peaktime'], $onlinelist);
+	$script_html .= sprintf('gwfchatInitPub(%s);' . PHP_EOL, $jsaPub);
+	$script_html .= sprintf('gwfchatInitPriv(%s);' . PHP_EOL, $jsaPriv);
+	$script_html .= '};';
 } else
 {
 	$script_html = 'window.onload = function() { ';
-	$script_html.= sprintf('gwfchatInitLaggy(%d, %d, "%s", %d, %s, %d);' . PHP_EOL, $tVars['maxmsg_pub'], $tVars['maxmsg_priv'], $tVars['nickname'], $tVars['peaktime'], $onlinelist, $tVars['lagtime']);
-	$script_html.= sprintf('gwfchatInitPub(%s);' . PHP_EOL, $jsaPub);
-	$script_html.= sprintf('gwfchatInitPriv(%s);' . PHP_EOL, $jsaPriv);
-	$script_html.= '};';
+	$script_html .= sprintf('gwfchatInitLaggy(%d, %d, "%s", %d, %s, %d);' . PHP_EOL, $tVars['maxmsg_pub'], $tVars['maxmsg_priv'], $tVars['nickname'], $tVars['peaktime'], $onlinelist, $tVars['lagtime']);
+	$script_html .= sprintf('gwfchatInitPub(%s);' . PHP_EOL, $jsaPub);
+	$script_html .= sprintf('gwfchatInitPriv(%s);' . PHP_EOL, $jsaPriv);
+	$script_html .= '};';
 }
 GWF_Website::addJavascriptInline($script_html);
 ?>

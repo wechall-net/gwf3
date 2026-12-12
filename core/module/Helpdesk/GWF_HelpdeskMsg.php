@@ -18,10 +18,10 @@ final class GWF_HelpdeskMsg extends GDO
 	{
 		return array(
 			'hdm_id' => array(GDO::AUTO_INCREMENT),
-			'hdm_tid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'hdm_uid' => array(GDO::OBJECT|GDO::INDEX, GDO::NOT_NULL, array('GWF_User', 'user_id', 'hdm_uid')),
+			'hdm_tid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'hdm_uid' => array(GDO::OBJECT | GDO::INDEX, GDO::NOT_NULL, array('GWF_User', 'user_id', 'hdm_uid')),
 			'hdm_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
-			'hdm_message' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL),
+			'hdm_message' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL),
 			'hdm_options' => array(GDO::UINT, 0),
 		);
 	}

@@ -5,7 +5,7 @@ final class Spell_tornado extends SR_OffensiveSpell
 	public function isOffensive() { return true; }
 	public function getHelp() { return 'Blow a party far away to increase their distances.'; }
 	public function getCastTime($level) { return 60; }
-	public function getRequirements() { return array('magic'=>5, 'whirlwind'=>3); }
+	public function getRequirements() { return array('magic' => 5, 'whirlwind' => 3); }
 	public function getRange() { return 32.0; }
 	public function getManaCost(SR_Player $player, $level)
 	{

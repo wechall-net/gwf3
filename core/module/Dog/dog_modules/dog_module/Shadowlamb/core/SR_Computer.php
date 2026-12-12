@@ -118,12 +118,12 @@ abstract class SR_Computer
 
 		$com = $player->get('computers');
 		$cyb = $cyberdeck->getCyberdeckLevel();
-		$atk = Shadowfunc::diceFloat(0, $com*2.0 + $cyb*2.0 + 2.0, 2);
+		$atk = Shadowfunc::diceFloat(0, $com * 2.0 + $cyb * 2.0 + 2.0, 2);
 
 		$com = $this->getComputerLevel($player);
-		$def = Shadowfunc::diceFloat(0, $com*3.2  + 3.0 , 2);
+		$def = Shadowfunc::diceFloat(0, $com * 3.2 + 3.0 , 2);
 
-		$hits = round(($atk-$def) * 10 - $this->getMinHits());
+		$hits = round(($atk - $def) * 10 - $this->getMinHits());
 
 		if ($hits > 0)
 		{

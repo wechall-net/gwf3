@@ -126,7 +126,7 @@ final class DOGMOD_Slapwarz extends Dog_Module
 	private function getRandomItem(array &$array)
 	{
 		shuffle($array);
-		return $array[rand(0, count($array)-1)];
+		return $array[rand(0, count($array) - 1)];
 	}
 
 	private function applyDamage($damage, $dmg)
@@ -154,7 +154,7 @@ final class DOGMOD_Slapwarz extends Dog_Module
 		$dmg = $item->getVar('lsi_damage');
 		$cnt_a = $item->getVar('lsi_count_a');
 		$cnt_as = $item->getVar('lsi_count_as');
-		$out = sprintf('%s is of type %s. Damage: %s. This item has been used %s times (%s / %s).', $item->getVar('lsi_name'), $item->getVar('lsi_type'), $dmg, $cnt_a+$cnt_as, $cnt_as, $cnt_a);
+		$out = sprintf('%s is of type %s. Damage: %s. This item has been used %s times (%s / %s).', $item->getVar('lsi_name'), $item->getVar('lsi_type'), $dmg, $cnt_a + $cnt_as, $cnt_as, $cnt_a);
 		$this->reply($out);
 	}
 
@@ -208,10 +208,10 @@ final class DOGMOD_Slapwarz extends Dog_Module
 			$user2->getName(),
 			$count1,
 			$dmg_deal,
-			$count1 == 0 ? 0 : $dmg_deal/$count1,
+			$count1 == 0 ? 0 : $dmg_deal / $count1,
 			$count2,
 			$dmg_take,
-			$count2 == 0 ? 0 : $dmg_take/$count2,
+			$count2 == 0 ? 0 : $dmg_take / $count2,
 			$malusmsg,
 			$score
 		);
@@ -253,7 +253,7 @@ final class DOGMOD_Slapwarz extends Dog_Module
 		$user = GWF_TABLE_PREFIX . 'dog_users';
 		$user2 = GWF_TABLE_PREFIX . 'dog_users';
 		$lsh = GWF_TABLE_PREFIX . 'dog_slap_history';
-		$limit = GDO::getLimit(1, Common::clamp(((int)$rank)-1, 0));
+		$limit = GDO::getLimit(1, Common::clamp(((int)$rank) - 1, 0));
 		$query = "SELECT u.user_name slapper, u2.user_name target, s.* FROM $lsh s JOIN $user u ON u.user_id=lsh_slapper JOIN $user2 u2 ON u2.user_id=lsh_target ORDER BY lsh_damage DESC $limit";
 
 		echo $query . PHP_EOL;

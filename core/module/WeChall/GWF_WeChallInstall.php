@@ -26,7 +26,7 @@ final class GWF_WeChallInstall
 			'wc_jpgraph' => array('/data/tools/code/JPGraph/jpgraph-3.0.7/src/', 'text', '0', '255'),
 			'wc_graph_w' => array('640', 'int', '1', '4096'),
 			'wc_graph_h' => array('480', 'int', '1', '2048'),
-			'wc_lpt' => array(GWF_Time::ONE_DAY*14, 'time', '0', GWF_Time::ONE_YEAR),
+			'wc_lpt' => array(GWF_Time::ONE_DAY * 14, 'time', '0', GWF_Time::ONE_YEAR),
 			'wc_sol_board' => array('0', 'script'),
 			'wc_site_board' => array('0', 'script'),
 			'wc_chall_board' => array('0', 'script'),
@@ -58,7 +58,7 @@ final class GWF_WeChallInstall
 
 		$t = $boards->escape(Module_WeChall::BOARD_CHALLS);
 		if (false === ($board = $boards->getBy('board_title', $t))) {
-			if (false === ($board = GWF_ForumBoard::createBoard(Module_WeChall::BOARD_CHALLS, Module_WeChall::BOARD_CHALLS_DESCR, 1, GWF_ForumBoard::GUEST_VIEW|GWF_ForumBoard::ALLOW_THREADS, 0))) {
+			if (false === ($board = GWF_ForumBoard::createBoard(Module_WeChall::BOARD_CHALLS, Module_WeChall::BOARD_CHALLS_DESCR, 1, GWF_ForumBoard::GUEST_VIEW | GWF_ForumBoard::ALLOW_THREADS, 0))) {
 				$back .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
@@ -67,7 +67,7 @@ final class GWF_WeChallInstall
 
 		$t = $boards->escape(Module_WeChall::BOARD_SOLUTIONS);
 		if (false === ($board = $boards->getBy('board_title', $t))) {
-			if (false === ($board = GWF_ForumBoard::createBoard(Module_WeChall::BOARD_SOLUTIONS, Module_WeChall::BOARD_SOLUTIONS_DESCR, 1, GWF_ForumBoard::GUEST_VIEW|GWF_ForumBoard::ALLOW_THREADS, 0))) {
+			if (false === ($board = GWF_ForumBoard::createBoard(Module_WeChall::BOARD_SOLUTIONS, Module_WeChall::BOARD_SOLUTIONS_DESCR, 1, GWF_ForumBoard::GUEST_VIEW | GWF_ForumBoard::ALLOW_THREADS, 0))) {
 				$back .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}
@@ -76,7 +76,7 @@ final class GWF_WeChallInstall
 
 		$t = $boards->escape(Module_WeChall::BOARD_SITES);
 		if (false === ($board = $boards->getBy('board_title', $t))) {
-			if (false === ($board = GWF_ForumBoard::createBoard(Module_WeChall::BOARD_SITES, Module_WeChall::BOARD_SITES_DESCR, 1, GWF_ForumBoard::GUEST_VIEW|GWF_ForumBoard::ALLOW_THREADS, 0))) {
+			if (false === ($board = GWF_ForumBoard::createBoard(Module_WeChall::BOARD_SITES, Module_WeChall::BOARD_SITES_DESCR, 1, GWF_ForumBoard::GUEST_VIEW | GWF_ForumBoard::ALLOW_THREADS, 0))) {
 				$back .= GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 			}
 		}

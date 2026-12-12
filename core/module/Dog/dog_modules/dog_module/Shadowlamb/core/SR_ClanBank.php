@@ -13,8 +13,8 @@ final class SR_ClanBank extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'sr4cb_cid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'sr4cb_iname' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I|GDO::PRIMARY_KEY, GDO::NOT_NULL, 255),
+			'sr4cb_cid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'sr4cb_iname' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_I | GDO::PRIMARY_KEY, GDO::NOT_NULL, 255),
 			'sr4cb_iamt' => array(GDO::UINT, 1),
 		);
 	}

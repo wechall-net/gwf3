@@ -23,9 +23,9 @@ final class GWF_VoteScore extends GDO #implements GDO_Sortable, GDO_Editable
 	{
 		return array(
 			'vs_id' => array(GDO::AUTO_INCREMENT),
-			'vs_name' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::UNIQUE, GDO::NOT_NULL, 63),
-			'vs_date' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, self::DATE_LEN),
-			'vs_expire_date' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, self::DATE_LEN),
+			'vs_name' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S | GDO::UNIQUE, GDO::NOT_NULL, 63),
+			'vs_date' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, self::DATE_LEN),
+			'vs_expire_date' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, self::DATE_LEN),
 			'vs_options' => array(GDO::UINT, 0),
 
 			'vs_min' => array(GDO::INT, GDO::NOT_NULL),

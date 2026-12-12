@@ -24,7 +24,7 @@ abstract class SR_Blacksmith extends SR_Store
 
 	public function calcUpgradePrice(SR_Player $player, $item_price)
 	{
-		return Shadowfunc::calcBuyPrice(($item_price*($this->getUpgradePercentPrice()/100))+$this->getUpgradePrice(), $player);
+		return Shadowfunc::calcBuyPrice(($item_price * ($this->getUpgradePercentPrice() / 100)) + $this->getUpgradePrice(), $player);
 	}
 
 	public function calcSimulationPrice(SR_Player $player, $item_price)
@@ -34,18 +34,18 @@ abstract class SR_Blacksmith extends SR_Store
 
 	public function calcBreakPrice(SR_Player $player, $item_price)
 	{
-		$price = ($item_price*($this->getBreakPercentPrice($player)/100)) + $this->getBreakPrice($player);
+		$price = ($item_price * ($this->getBreakPercentPrice($player) / 100)) + $this->getBreakPrice($player);
 		return Shadowfunc::calcBuyPrice($price, $player);
 	}
 
 	public function calcCleanPrice(SR_Player $player, $item_price)
 	{
-		return Shadowfunc::calcBuyPrice(($item_price*($this->getCleanPercentPrice($player)/100))+$this->getCleanPrice($player), $player);
+		return Shadowfunc::calcBuyPrice(($item_price * ($this->getCleanPercentPrice($player) / 100)) + $this->getCleanPrice($player), $player);
 	}
 
 	public function calcSplitPrice(SR_Player $player, $item_price)
 	{
-		return Shadowfunc::calcBuyPrice(($item_price*($this->getSplitPercentPrice($player)/100))+$this->getSplitPrice($player), $player);
+		return Shadowfunc::calcBuyPrice(($item_price * ($this->getSplitPercentPrice($player) / 100)) + $this->getSplitPrice($player), $player);
 	}
 
 	public function getUpgradeFailModifier() { return 3.0; }
@@ -237,7 +237,7 @@ abstract class SR_Blacksmith extends SR_Store
 			$luck = Common::clamp($luck, 0, 20);
 			$min_multi = 0.45 + $luck * 0.01;
 			$min = round($v * $min_multi, 1);
-			$max = round($v-0.1, 1);
+			$max = round($v - 0.1, 1);
 			$v = Shadowfunc::diceFloat($min, $max, 1);
 			//			$v -= 0.2;
 			if ($v <= 0.01) { continue; }
@@ -506,7 +506,7 @@ abstract class SR_Blacksmith extends SR_Store
 		$pid = $player->getID();
 		$itemname = $rune->getItemName();
 		$ditemname = $rune->displayFullName($player);
-		$confirmed = ((isset(self::$SPLIT_CONFIRM[$pid])) && (self::$SPLIT_CONFIRM[$pid]===$rune->getID()));
+		$confirmed = ((isset(self::$SPLIT_CONFIRM[$pid])) && (self::$SPLIT_CONFIRM[$pid] === $rune->getID()));
 		unset(self::$SPLIT_CONFIRM[$pid]);
 
 		if (!($rune instanceof SR_Rune))
@@ -548,7 +548,7 @@ abstract class SR_Blacksmith extends SR_Store
 		foreach ($mods as $k => $v)
 		{
 			$v /= 2;
-			$v += Shadowfunc::diceFloat(0.0, $v/2, 1);
+			$v += Shadowfunc::diceFloat(0.0, $v / 2, 1);
 			$v = round($v, 1);
 
 			if ($v >= 0.1)

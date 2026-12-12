@@ -40,7 +40,7 @@ final class Forum_EditAttach extends GWF_Method
 
 	private function formEdit()
 	{
-		$buttons = array('edit'=>$this->module->lang('btn_edit_attach'), 'delete'=>$this->module->lang('btn_del_attach'));
+		$buttons = array('edit' => $this->module->lang('btn_edit_attach'), 'delete' => $this->module->lang('btn_del_attach'));
 		$data = array();
 		$data['file']  = array(GWF_Form::FILE_OPT, '', $this->module->lang('th_attach_file'));
 		$data['guest_view'] = array(GWF_Form::CHECKBOX, $this->attach->isGuestView(), $this->module->lang('th_guest_view'));

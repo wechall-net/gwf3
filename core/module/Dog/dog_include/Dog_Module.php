@@ -178,8 +178,8 @@ abstract class Dog_Module
 		{
 			$privabc = $this->cutPrivABC($func);
 			if  ((Dog::hasPermission($serv, $chan, $user, $privabc[0], $privabc[1]))
-					&&($this->isEnabled($serv, $chan))
-					&&($this->isTriggerEnabled($serv, $chan, $trigger)))
+					&& ($this->isEnabled($serv, $chan))
+					&& ($this->isTriggerEnabled($serv, $chan, $trigger)))
 			{
 				if (!in_array($trigger, $back))
 				{
@@ -218,7 +218,7 @@ abstract class Dog_Module
 		{
 			$module instanceof Dog_Module;
 			if ((!strcasecmp($module->getName(), $mod_name))
-				||(!strcasecmp($module->displayName(), $mod_name)))
+				|| (!strcasecmp($module->displayName(), $mod_name)))
 			{
 				return $module;
 			}

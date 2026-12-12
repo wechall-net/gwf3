@@ -10,9 +10,9 @@ final class GWF_PMIgnore extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'pmi_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'pmi_uid_ignore' => array(GDO::OBJECT|GDO::PRIMARY_KEY, GDO::NOT_NULL, array('GWF_User', 'pmi_uid_ignore', 'user_id')),
-			'pmi_reason' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'pmi_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'pmi_uid_ignore' => array(GDO::OBJECT | GDO::PRIMARY_KEY, GDO::NOT_NULL, array('GWF_User', 'pmi_uid_ignore', 'user_id')),
+			'pmi_reason' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 
 			'pmi_user' => array(GDO::JOIN, 0, array('GWF_User', 'pmi_uid', 'user_id')),
 			'pmi_iuser' => array(GDO::JOIN, 0, array('GWF_User', 'pmi_uid_ignore', 'user_id')),

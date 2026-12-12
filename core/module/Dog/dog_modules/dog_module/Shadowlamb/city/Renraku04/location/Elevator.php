@@ -28,7 +28,7 @@ final class Renraku04_Elevator extends Renraku_Elevator
 			// 			$party->notice(sprintf('%s do(es) not have an ID4Card... You hear the alarm sound!', substr($errors, 2)));
 			if (false !== ($city = $this->getCityClass()))
 			{
-				$city->setAlert($party, GWF_Time::ONE_HOUR*2);
+				$city->setAlert($party, GWF_Time::ONE_HOUR * 2);
 			}
 		}
 	}

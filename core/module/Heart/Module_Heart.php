@@ -13,7 +13,7 @@ final class Module_Heart extends GWF_Module
 	public function onInstall($dropTables) { require_once 'GWF_HeartInstall.php'; GWF_HeartInstall::onInstall($this, $dropTables); }
 	public function onStartup()
 	{
-		$ms = (string)((GWF_ONLINE_TIMEOUT/2-1)*1000);
+		$ms = (string)((GWF_ONLINE_TIMEOUT / 2 - 1) * 1000);
 
 		GWF_Website::addJavascript(GWF_WEB_ROOT . 'js/module/Heart/hb.js');
 		GWF_Website::addJavascriptOnload(sprintf('setTimeout("gwf_heartbeat(%s);", %s);', $ms, $ms));
@@ -29,7 +29,7 @@ final class Module_Heart extends GWF_Module
 		}
 
 		$pc = $this->cfgPagecount();
-		$this->saveModuleVar('hb_pagecount', $pc+1);
+		$this->saveModuleVar('hb_pagecount', $pc + 1);
 	}
 
 	public function cfgPagecount() { return $this->getModuleVar('hb_pagecount', '0'); }

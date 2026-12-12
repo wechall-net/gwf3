@@ -15,7 +15,7 @@ $lang = array(
 
 	'content' => 'Benim adım %s ve ben doğrayın.',
 
-	'btn_go' =>'Ben hazırım. Benim sunucu kontrol edin .',
+	'btn_go' => 'Ben hazırım. Benim sunucu kontrol edin .',
 	'err_file_not_found' => 'Sizin web sunucusu görünüşte Internet\'ten erişilebilir değil.',
 	'err_wrong' => 'Dosyanızın içeriği (%3$s bytes)<br/>%1$s<br/>',
 	'İstediğiniz saparsa (%4$s bytes)<br/>%2$s<br/>Lütfen düzeltin!',

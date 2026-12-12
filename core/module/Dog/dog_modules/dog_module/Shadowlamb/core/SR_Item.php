@@ -84,15 +84,15 @@ class SR_Item extends GDO
 	{
 		return array(
 			'sr4it_id' => array(GDO::AUTO_INCREMENT),
-			'sr4it_uid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'sr4it_name' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 63),
+			'sr4it_uid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'sr4it_name' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 63),
 			'sr4it_ammo' => array(GDO::UINT, 0),
 			'sr4it_amount' => array(GDO::UINT, 1),
 			'sr4it_health' => array(GDO::UINT, 10000),
-			'sr4it_modifiers' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
+			'sr4it_modifiers' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S),
 			'sr4it_duration' => array(GDO::INT, -1), # sr time
-			'sr4it_position' => array(GDO::ENUM|GDO::INDEX, GDO::NULL, array_merge(array('delete', 'inventory', 'cyberware', 'mount_inv', 'bank'), array_values(SR_Player::$EQUIPMENT))),
-			'sr4it_microtime' => array(GDO::DECIMAL|GDO::INDEX, NULL, array(12, 6)),
+			'sr4it_position' => array(GDO::ENUM | GDO::INDEX, GDO::NULL, array_merge(array('delete', 'inventory', 'cyberware', 'mount_inv', 'bank'), array_values(SR_Player::$EQUIPMENT))),
+			'sr4it_microtime' => array(GDO::DECIMAL | GDO::INDEX, NULL, array(12, 6)),
 		);
 	}
 
@@ -224,11 +224,11 @@ class SR_Item extends GDO
 	{
 		return
 			((in_array($k, SR_Player::$ATTRIBUTE))
-			||(in_array($k, SR_Player::$SKILL))
-			||(in_array($k, SR_Player::$COMBAT_STATS))
-			||(in_array($k, SR_Player::$MAGIC_STATS))
-			||(in_array($k, SR_Player::$MOUNT_STATS))
-			||(SR_Spell::getSpell($k) !== false)
+			|| (in_array($k, SR_Player::$SKILL))
+			|| (in_array($k, SR_Player::$COMBAT_STATS))
+			|| (in_array($k, SR_Player::$MAGIC_STATS))
+			|| (in_array($k, SR_Player::$MOUNT_STATS))
+			|| (SR_Spell::getSpell($k) !== false)
 			);
 	}
 
@@ -412,7 +412,7 @@ class SR_Item extends GDO
 	public function getItemModifiersAndWeight(SR_Player $player)
 	{
 		$weight = $this->getItemWeightStacked();
-		$back = array_merge(array('weight'=> $weight), $this->getItemModifiers($player));
+		$back = array_merge(array('weight' => $weight), $this->getItemModifiers($player));
 		return $back;
 	}
 
@@ -663,7 +663,7 @@ class SR_Item extends GDO
 
 		$index = $owner->getInventory()->getGroupedIndex($this->getItemName());
 
-		return $index === false ? -1 : $index+1;
+		return $index === false ? -1 : $index + 1;
 	}
 
 	######################
@@ -798,7 +798,7 @@ class SR_Item extends GDO
 			return " \X02Broken!\X02";
 		} else
 		{
-			return sprintf(" \X02Best before\X02: %s.", GWF_Time::humanDuration($this->getDuration()-Shadowrun4::getTime()));
+			return sprintf(" \X02Best before\X02: %s.", GWF_Time::humanDuration($this->getDuration() - Shadowrun4::getTime()));
 		}
 	}
 
@@ -824,7 +824,7 @@ class SR_Item extends GDO
 
 		if (0 < ($d = $this->getDuration()))
 		{
-			return $this->saveVars(array('sr4it_duration' => $d+$by));
+			return $this->saveVars(array('sr4it_duration' => $d + $by));
 		}
 
 		return true;

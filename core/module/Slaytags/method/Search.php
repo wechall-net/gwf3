@@ -119,7 +119,7 @@ final class Slaytags_Search extends GWF_Method
 			'is_admin' => GWF_User::isStaffS(),
 			'headers' => $headers,
 			'singletag' => $tagname,
-			'no_match' => (count($matches)===0),
+			'no_match' => (count($matches) === 0),
 		);
 
 		return $this->module->template('search.tpl', $tVars);

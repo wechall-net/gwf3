@@ -79,7 +79,7 @@ abstract class SR_School extends SR_Store
 				return false;
 			}
 
-			$back = array_slice($fields, $arg-1, 1);
+			$back = array_slice($fields, $arg - 1, 1);
 			return $back[0];
 		}
 

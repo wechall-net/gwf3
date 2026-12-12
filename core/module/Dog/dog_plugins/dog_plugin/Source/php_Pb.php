@@ -26,9 +26,9 @@ if (!function_exists('fetchFunctionDescription'))
 
 		Dog_Log::debug('phpmanual: fetching ' . $func . ' info');
 
-		$res = GWF_HTTP::getFromUrl('http://' . ($language!='en'?$language . '.':'') . 'php.net/' . $func, false, 'LAST_LANG=' . $language);
+		$res = GWF_HTTP::getFromUrl('http://' . ($language != 'en'?$language . '.':'') . 'php.net/' . $func, false, 'LAST_LANG=' . $language);
 		if ($res === false) {
-			return 'Timeout on contacting ' . ($language!='en'?$language . '.':'') . 'php.net';
+			return 'Timeout on contacting ' . ($language != 'en'?$language . '.':'') . 'php.net';
 		}
 
 		if (preg_match('/<span class=\"refname\">(.*?)<\/span> &mdash; <span class=\"dc\-title\">(.*?)<\/span>/si', $res, $match)) {
@@ -39,16 +39,16 @@ if (!function_exists('fetchFunctionDescription'))
 			$decl = isset($descmatch[1])?strip_tags($descmatch[1]):$match[1];
 			$decl = html_entity_decode(str_replace(array("\n", "\r"), ' ', $decl));
 			$decl = str_replace($func, "\x02" . $func . "\x02", $decl);
-			$output =  $decl . ' - ' . html_entity_decode($match[2]) . ' ( http://' . ($language!='en'?$language . '.':'') . 'php.net/' . $func . ' )';
+			$output =  $decl . ' - ' . html_entity_decode($match[2]) . ' ( http://' . ($language != 'en'?$language . '.':'') . 'php.net/' . $func . ' )';
 		} else {    // if several possibilities
 			$output = '';
 
 			if (preg_match_all('/<a href=\"\/manual\/[a-z]+\/(?:.*?)\.php\">(?:<b>)?(.*?)(?:<\/b>)?<\/a><br/i', $res, $matches, PREG_SET_ORDER)) {
 				if ($redirects++ < 2) {
 					return fetchFunctionDescription($matches[0][1]); } else {
-						return $notfoundtext . ' http://' . ($language!='en'?$language . '.':'') . 'php.net/search.php?show=wholesite&pattern=' . $message; }
+						return $notfoundtext . ' http://' . ($language != 'en'?$language . '.':'') . 'php.net/search.php?show=wholesite&pattern=' . $message; }
 			} else {
-				$output = $notfoundtext . ' http://' . ($language!='en'?$language . '.':'') . 'php.net/search.php?show=wholesite&pattern=' . $func; }
+				$output = $notfoundtext . ' http://' . ($language != 'en'?$language . '.':'') . 'php.net/search.php?show=wholesite&pattern=' . $func; }
 		}
 
 		return $output;

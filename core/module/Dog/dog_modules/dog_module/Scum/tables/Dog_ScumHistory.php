@@ -10,12 +10,12 @@ final class Dog_ScumHistory extends GDO
 	{
 		return array(
 			'scumh_id' => array(GDO::AUTO_INCREMENT),
-			'scumh_server' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'scumh_channel' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'scumh_players' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I), # csv
-			'scumh_order' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I), # csv
-			'scumh_cards' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I), # ,sv ;sv
-			'scumh_winners' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'scumh_server' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'scumh_channel' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'scumh_players' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I), # csv
+			'scumh_order' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I), # csv
+			'scumh_cards' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I), # ,sv ;sv
+			'scumh_winners' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 		);
 	}
 }

@@ -190,7 +190,7 @@ final class WeChall_API_UserBanner extends GWF_Method
 
 	private function parsePos(&$format, &$i)
 	{
-		$j = $i+1;
+		$j = $i + 1;
 
 		if (!isset($format[$j]))
 		{

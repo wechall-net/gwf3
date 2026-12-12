@@ -40,7 +40,7 @@ abstract class SR_Arena extends SR_Store
 		foreach ($enemies as $data)
 		{
 			list($bit, $name, $text, $nuyen) = $data;
-			if (($bits & $bit)===0)
+			if (($bits & $bit) === 0)
 			{
 				return $this->onChallengeB($player, $bit, $name, $text, $nuyen);
 			}

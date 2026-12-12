@@ -14,12 +14,12 @@ function crackcha_reset(WC_Challenge $chall)
 
 function crackcha_increase_count()
 {
-	GWF_Session::set('WCC_CRACKCHA_COUNT', (GWF_Session::getOrDefault('WCC_CRACKCHA_COUNT', 0)+1));
+	GWF_Session::set('WCC_CRACKCHA_COUNT', (GWF_Session::getOrDefault('WCC_CRACKCHA_COUNT', 0) + 1));
 }
 
 function crackcha_increase_solved()
 {
-	GWF_Session::set('WCC_CRACKCHA_SOLVED', (GWF_Session::getOrDefault('WCC_CRACKCHA_SOLVED', 0)+1));
+	GWF_Session::set('WCC_CRACKCHA_SOLVED', (GWF_Session::getOrDefault('WCC_CRACKCHA_SOLVED', 0) + 1));
 }
 
 function crackcha_solved()

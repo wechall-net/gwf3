@@ -62,7 +62,7 @@ class DOGMOD_Translate extends Dog_Module
 
 	private function translate($sl, $tl, $message)
 	{
-		if (false === ($translation = self::googleTranslate($message, $sl, $tl, $sl=='auto')))
+		if (false === ($translation = self::googleTranslate($message, $sl, $tl, $sl == 'auto')))
 		{
 			$this->rply('weird');
 		} elseif ($sl === 'auto')

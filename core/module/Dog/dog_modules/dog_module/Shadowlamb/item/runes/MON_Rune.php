@@ -9,7 +9,7 @@ final class Item_Mon_Rune extends SR_Rune
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'essence'=>0.5,
+			'essence' => 0.5,
 		);
 	}
 }

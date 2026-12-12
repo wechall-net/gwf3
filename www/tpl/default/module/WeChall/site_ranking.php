@@ -69,7 +69,7 @@ foreach ($tVars['userdata'] as $user)
 	echo sprintf('<td>%s</td>', GWF_HTML::anchor($user->getProfileHREF(), $user->getVar('user_name')));
 	//	echo sprintf('<td class="gwf_num">%s</td>', $score);
 	echo sprintf('<td class="gwf_num">%s</td>', $user->getVar('regat_score'));
-	echo sprintf('<td class="gwf_num">%.02f%%</td>', $user->getVar('regat_solved')*100);
+	echo sprintf('<td class="gwf_num">%.02f%%</td>', $user->getVar('regat_solved') * 100);
 	echo '<td>';
 
 	echo $logo;
@@ -81,9 +81,9 @@ foreach ($tVars['userdata'] as $user)
 		$var = 'site_' . $sid2;
 		if ($user->hasVar($var)) {
 			$solved = $user->getVar($var);
-			$percent = round($solved*100,2);
+			$percent = round($solved * 100,2);
 			$txt = $username . $solvetext . $percent . '%' . $ontxt . $site->display('site_name');
-			echo $site->displayLogo(round(30*$solved+2), $txt, $solved>=1, 32, $username);
+			echo $site->displayLogo(round(30 * $solved + 2), $txt, $solved >= 1, 32, $username);
 		} else {
 			echo '<span class="stublogo"></span>';
 		}

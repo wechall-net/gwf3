@@ -78,7 +78,7 @@ final class Shadowcmd_lvlup extends Shadowcmd
 							// 							$n = $n.'K';
 						}
 					}
-					$s .= sprintf($format, $name, ($base+1), $n, $bold, $k, $could);
+					$s .= sprintf($format, $name, ($base + 1), $n, $bold, $k, $could);
 					// 					$s .= sprintf(', %s:%s(%s)', $name, ($base+1), $n);
 				}
 			}
@@ -145,11 +145,11 @@ final class Shadowcmd_lvlup extends Shadowcmd
 			return false;
 		}
 
-		$need = ($level+1) * $cost;
+		$need = ($level + 1) * $cost;
 
 		if ($need > $have)
 		{
-			$player->msg('1027', array($need, $f, $level, $level+1, $have));
+			$player->msg('1027', array($need, $f, $level, $level + 1, $have));
 			// 			$bot->reply(sprintf('You need %d karma to increase your base level for %s from %d to %d, but you only have %d karma.', $need, $f, $level, $level+1, $have));
 			return false;
 		}
@@ -168,7 +168,7 @@ final class Shadowcmd_lvlup extends Shadowcmd
 		}
 
 		// 		$player->modify();
-		return $player->msg('5061', array($need, $f, $level, $level+1));
+		return $player->msg('5061', array($need, $f, $level, $level + 1));
 		// 		return $bot->reply(sprintf('You used %d karma and leveled up your %s from %d to %d.', $need, $f, $level, $level+1));
 	}
 
@@ -226,7 +226,7 @@ final class Shadowcmd_lvlup extends Shadowcmd
 	public static function getKarmaCost($field, $level)
 	{
 		$cost = self::getKarmaCostFactor($field);
-		return ($level+1) * $cost;
+		return ($level + 1) * $cost;
 	}
 }
 ?>

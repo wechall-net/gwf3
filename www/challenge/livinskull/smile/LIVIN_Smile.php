@@ -11,8 +11,8 @@ final class LIVIN_Smile extends GDO
 	{
 		return array(
 			'lvs_id' => array(GDO::AUTO_INCREMENT),
-			'lvs_smiley' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
-			'lvs_path' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
+			'lvs_smiley' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_S),
+			'lvs_path' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_S),
 		);
 	}
 

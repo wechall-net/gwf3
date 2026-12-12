@@ -42,7 +42,7 @@ $worker = new Dog_WorkerThread();
 $worker->start();
 
 # Parent resources
-GWF_Log::init(false, GWF_Log::_DEFAULT-GWF_Log::BUFFERED, GWF_PATH . 'www/protected/logs/dog');
+GWF_Log::init(false, GWF_Log::_DEFAULT - GWF_Log::BUFFERED, GWF_PATH . 'www/protected/logs/dog');
 gdo_db();
 
 # Dog please

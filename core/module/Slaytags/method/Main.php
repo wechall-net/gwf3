@@ -14,7 +14,7 @@ final class Slaytags_Main extends GWF_Method
 		$now = Slay_PNow::getNowPlaying($this->module);
 		// 		var_dump($left);
 
-		GWF_Website::addJavascriptOnload("slayInitRedirect(" . (max($left+2, 5)) . ");");
+		GWF_Website::addJavascriptOnload("slayInitRedirect(" . (max($left + 2, 5)) . ");");
 
 		$tVars = array(
 			'href_history' => $this->module->getMethodURL('History', '&page=' . Slay_PlayHistory::getNumPages()),

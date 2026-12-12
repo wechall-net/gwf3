@@ -38,9 +38,9 @@ final class GWF_Color
 		$G1 = ($maxcolor & 0x0000ff00) >> 8;
 		$B1 = ($maxcolor & 0x000000ff);
 		#		$A2 = round(($A1-$A0) * $perc + $A0);
-		$R2 = round(($R1-$R0) * $perc + $R0);
-		$G2 = round(($G1-$G0) * $perc + $G0);
-		$B2 = round(($B1-$B0) * $perc + $B0);
+		$R2 = round(($R1 - $R0) * $perc + $R0);
+		$G2 = round(($G1 - $G0) * $perc + $G0);
+		$B2 = round(($B1 - $B0) * $perc + $B0);
 		return imagecolorallocate($image, $R2, $G2, $B2);
 	}
 
@@ -64,9 +64,9 @@ final class GWF_Color
 		$G1 = ($maxcolor & 0x0000ff00) >> 8;
 		$B1 = ($maxcolor & 0x000000ff);
 		#		$A2 = round(($A1-$A0) * $perc + $A0);
-		$R2 = round(($R1-$R0) * $perc + $R0);
-		$G2 = round(($G1-$G0) * $perc + $G0);
-		$B2 = round(($B1-$B0) * $perc + $B0);
+		$R2 = round(($R1 - $R0) * $perc + $R0);
+		$G2 = round(($G1 - $G0) * $perc + $G0);
+		$B2 = round(($B1 - $B0) * $perc + $B0);
 		return sprintf('%02X%02X%02X', $R2, $G2, $B2);
 	}
 }

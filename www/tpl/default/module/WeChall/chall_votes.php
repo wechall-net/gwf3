@@ -66,7 +66,7 @@ function wcChallVotes(WC_Challenge $chall, $section)
 		<th class="le"><?php echo $tLang->lang('th_edu')?></th>
 		<th class="le"><?php echo $tLang->lang('th_fun')?></th>
 	</tr>
-<?php for($i=0; $i<=11; $i++) { ?>
+<?php for($i=0; $i <= 11; $i++) { ?>
 	<?php echo GWF_Table::rowStart(); ?>
 		<?php echo sprintf('<th>%s</th>', $i === 11 ? $tLang->lang('th_avg') : $i); ?>
 		<?php echo sprintf('<td><div style="width: %s%%; background-color: #%s;">%s%% (%d votes)</div></td>', round($dif[$i][1]), WC_HTML::getColorForPercent($dif[$i][1]), $dif[$i][1], $dif[$i][0]); ?>

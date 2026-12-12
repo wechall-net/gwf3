@@ -67,7 +67,7 @@ final class Quest_Seattle_GJohnson3 extends SR_Quest
 				break;
 
 			case 'confirm':
-				$ny = Shadowfunc::displayNuyen(self::REWARD_NUYEN-200);
+				$ny = Shadowfunc::displayNuyen(self::REWARD_NUYEN - 200);
 				$npc->reply($this->lang('confirm', array($ny)));
 				// 				$npc->reply(sprintf('I will pay you %s for this run.', $ny));
 				break;

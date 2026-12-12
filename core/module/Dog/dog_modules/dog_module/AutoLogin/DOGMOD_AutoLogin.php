@@ -58,7 +58,7 @@ final class DOGMOD_AutoLogin extends Dog_Module
 					$nickname = $matches[1];
 					$status = (int)$matches[2];
 					if ((!$this->probingNickservStatus($server, $nickname, $status))
-						&&($status === 3))
+						&& ($status === 3))
 					{
 						if (false !== ($user = $server->getUserByName($nickname)))
 						{
@@ -83,7 +83,7 @@ final class DOGMOD_AutoLogin extends Dog_Module
 	private function probingNickservStatus(Dog_Server $server, $nickname, $status)
 	{
 		if (($nickname === $server->getNick()->getName())
-			&&(($status === 0) || ($status === 3)))
+			&& (($status === 0) || ($status === 3)))
 		{
 			$this->status[] = $server->getID();
 		}

@@ -159,7 +159,7 @@ class GWF_NaviInstall
 			//	'navi_position' => '0',
 			//	'navis_gid' => '', # create groupid for PageMenuNavigation?
 			//	'navis_count' => 0, # default
-			'navis_options' => GWF_Navigations::ENABLED|GWF_Navigations::NONPBSITE,
+			'navis_options' => GWF_Navigations::ENABLED | GWF_Navigations::NONPBSITE,
 		);
 
 		# Insert the new GWF_Navigations PageMenu row
@@ -182,7 +182,7 @@ class GWF_NaviInstall
 				//	'navis_position' => $count, # currently not existent # TODO: get old value
 				//	'navis_gid' => '', # create groupid for PageMenuNavigation?
 				//	'navis_count' => $count, # set later
-				'navis_options' => GWF_Navigations::ENABLED|GWF_Navigations::NONPBSITE,
+				'navis_options' => GWF_Navigations::ENABLED | GWF_Navigations::NONPBSITE,
 			);
 
 			# Insert the GWF_Navigations $modulename row

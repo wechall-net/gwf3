@@ -13,8 +13,8 @@ final class GWF_VoteScoreRow extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'vsr_vsid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'vsr_uid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
+			'vsr_vsid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'vsr_uid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
 			'vsr_ip' => GWF_IP6::gdoDefine(GWF_IP_QUICK, 0),
 			'vsr_time' => array(GDO::UINT, GDO::NOT_NULL),
 			'vsr_score' => array(GDO::INT, GDO::NOT_NULL),

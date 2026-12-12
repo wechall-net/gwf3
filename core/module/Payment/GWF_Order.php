@@ -25,10 +25,10 @@ final class GWF_Order extends GDO implements GWF_Sortable, GWF_Searchable
 		return array
 		(
 			'order_id' => array(GDO::AUTO_INCREMENT),
-			'order_token' => array(GDO::TOKEN|GDO::INDEX, GDO::NOT_NULL, self::TOKEN_LEN),
-			'order_xtoken' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S, GDO::NULL, self::XTOKEN_LEN),
-			'order_uid' => array(GDO::OBJECT|GDO::INDEX, GDO::NOT_NULL, array('GWF_User', 'order_uid', 'user_id')),
-			'order_cartid' => array(GDO::UINT|GDO::INDEX, 0),
+			'order_token' => array(GDO::TOKEN | GDO::INDEX, GDO::NOT_NULL, self::TOKEN_LEN),
+			'order_xtoken' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_S, GDO::NULL, self::XTOKEN_LEN),
+			'order_uid' => array(GDO::OBJECT | GDO::INDEX, GDO::NOT_NULL, array('GWF_User', 'order_uid', 'user_id')),
+			'order_cartid' => array(GDO::UINT | GDO::INDEX, 0),
 
 			'order_date_paid' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'order_date_ordered' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
@@ -38,19 +38,19 @@ final class GWF_Order extends GDO implements GWF_Sortable, GWF_Searchable
 			'order_price_total' => array(GDO::DECIMAL, GDO::NOT_NULL, array(9, 4)),
 			'order_currency' => array(GDO::TOKEN, GDO::NOT_NULL, 3),
 
-			'order_email' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, GDO::NOT_NULL, GWF_User::EMAIL_LENGTH),
-			'order_site' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, GDO::NOT_NULL, 16),
+			'order_email' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_I, GDO::NOT_NULL, GWF_User::EMAIL_LENGTH),
+			'order_site' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_I, GDO::NOT_NULL, 16),
 
-			'order_title' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'order_title_admin' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'order_descr' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'order_descr_admin' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'order_title' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'order_title_admin' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'order_descr' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'order_descr_admin' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 
 			'order_status' => array(GDO::ENUM, self::CREATED, array(self::CREATED, self::ORDERED, self::PAID, self::PROCESSED)),
 
 			'order_data' => array(GDO::BLOB),
 
-			'order_module' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 64),
+			'order_module' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 64),
 		);
 	}
 	###################
@@ -245,7 +245,7 @@ final class GWF_Order extends GDO implements GWF_Sortable, GWF_Searchable
 		do
 		{
 			$token = GWF_Random::randomKey(self::TOKEN_LEN);
-		} while (self::getByToken($token)!==false);
+		} while (self::getByToken($token) !== false);
 
 		return $token;
 	}

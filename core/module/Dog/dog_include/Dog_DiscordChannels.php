@@ -6,9 +6,9 @@ final class Dog_DiscordChannels extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'dc_name' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::PRIMARY_KEY, GDO::NOT_NULL, 63),
-			'dc_guild' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 24),
-			'dc_channel' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 24),
+			'dc_name' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S | GDO::PRIMARY_KEY, GDO::NOT_NULL, 63),
+			'dc_guild' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 24),
+			'dc_channel' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 24),
 		);
 	}
 

@@ -49,9 +49,9 @@ abstract class SR_Bank extends SR_Location
 		}
 
 		$nuyen = $player->getNuyen();
-		if ($nuyen < ($price+$sendmoney))
+		if ($nuyen < ($price + $sendmoney))
 		{
-			$player->msg('1100', array(Shadowfunc::displayNuyen($price), Shadowfunc::displayNuyen($nuyen-$sendmoney)));
+			$player->msg('1100', array(Shadowfunc::displayNuyen($price), Shadowfunc::displayNuyen($nuyen - $sendmoney)));
 			// 			return sprintf('You can not afford to use the bank. This cost %s and you only have %s to spare.', Shadowfunc::displayNuyen($price), Shadowfunc::displayNuyen($nuyen-$sendmoney));
 			return false;
 		}
@@ -296,7 +296,7 @@ abstract class SR_Bank extends SR_Location
 		}
 
 		$item_price = $this->calcPrice($player);
-		$max_price = ($to-$from+1) * $item_price;
+		$max_price = ($to - $from + 1) * $item_price;
 		$has_nuyen = $player->getNuyen();
 		if ($has_nuyen < $max_price)
 		{
@@ -304,7 +304,7 @@ abstract class SR_Bank extends SR_Location
 			return false;
 		}
 
-		$inv = $player->getInventory()->getItemsByGroupedIndex($from-1, $to);
+		$inv = $player->getInventory()->getItemsByGroupedIndex($from - 1, $to);
 
 		# Room in bank?
 		if ($player->getBank()->getMaxNumItems() !== false)
@@ -562,7 +562,7 @@ abstract class SR_Bank extends SR_Location
 		}
 
 		$item_price = $this->calcPrice($player);
-		$max_price = ($to-$from+1) * $item_price;
+		$max_price = ($to - $from + 1) * $item_price;
 		$has_nuyen = $player->getNuyen();
 		if ($has_nuyen < $max_price)
 		{
@@ -570,7 +570,7 @@ abstract class SR_Bank extends SR_Location
 			return false;
 		}
 
-		$inv = $player->getBank()->getItemsByGroupedIndex($from-1, $to);
+		$inv = $player->getBank()->getItemsByGroupedIndex($from - 1, $to);
 		$popped = 0;
 		$skipped = 0;
 		$price = 0;

@@ -38,7 +38,7 @@ final class GWF_Time
 	public static function getDate($len=14, $time=NULL)
 	{
 		if ($time === NULL) { $time = time(); }
-		$dates = array(4=>'Y', 6=>'Ym', 8=>'Ymd', 10=>'YmdH', 12=>'YmdHi', 14=>'YmdHis', 17=>'YmdHis000');
+		$dates = array(4 => 'Y', 6 => 'Ym', 8 => 'Ymd', 10 => 'YmdH', 12 => 'YmdHi', 14 => 'YmdHis', 17 => 'YmdHis000');
 		return date($dates[$len], $time);
 	}
 
@@ -62,7 +62,7 @@ final class GWF_Time
 	private static function getDateMM($microtime, $digits)
 	{
 		$time = (int)$microtime;
-		return self::getDate(14, $time) . substr(sprintf('%.0' . $digits . 'f', $microtime-$time), 2);
+		return self::getDate(14, $time) . substr(sprintf('%.0' . $digits . 'f', $microtime - $time), 2);
 	}
 
 	/**
@@ -77,7 +77,7 @@ final class GWF_Time
 
 	public static function rssTime($time=NULL)
 	{
-		return date('r', $time===NULL?time():$time);
+		return date('r', $time === NULL?time():$time);
 	}
 
 	###############
@@ -151,9 +151,9 @@ final class GWF_Time
 			case GWF_Date::LEN_MONTH:
 				$month = intval(substr($gwf_date, 4, 2), 10);
 				$replace['m'] = sprintf('%02d', $month);
-				$replace['M'] = $month_names[$month-1];
+				$replace['M'] = $month_names[$month - 1];
 				$replace['n'] = $month;
-				$replace['N'] = $m_names[$month-1];
+				$replace['N'] = $m_names[$month - 1];
 			case GWF_Date::LEN_YEAR:
 				$replace['Y'] = substr($gwf_date, 0, 4);
 				$replace['y'] = substr($gwf_date, 2, 2);
@@ -254,7 +254,7 @@ final class GWF_Time
 			$leap = 0;
 		}
 		$step3 = intval($y / 4);
-		$step4 = $months[$leap][$m-1];
+		$step4 = $months[$leap][$m - 1];
 		$sum = $step1 + $y + $step3 + $step4 + $d;
 		return $sum % 7;
 	}
@@ -278,7 +278,7 @@ final class GWF_Time
 			return true;
 		}
 
-		$convert = array('y'=>0, 'm'=>0, 'd'=>0, 'h'=>0, 'i'=>0, 's'=>0, 'ms'=>0, 'us'=>0, 'ns'=>0);
+		$convert = array('y' => 0, 'm' => 0, 'd' => 0, 'h' => 0, 'i' => 0, 's' => 0, 'ms' => 0, 'us' => 0, 'ns' => 0);
 
 		if ($length === NULL)
 		{
@@ -315,7 +315,7 @@ final class GWF_Time
 				if ($convert['m'] > 12 || $convert['m'] < 1) { return false; }
 			case 4:
 				$convert['y'] = intval(substr($date, 0, 4), 10);
-				if ($convert['y'] > date('Y')+$max_future_years) { return false; }
+				if ($convert['y'] > date('Y') + $max_future_years) { return false; }
 				return true;
 			default:
 				return false;
@@ -383,7 +383,7 @@ final class GWF_Time
 
 	public static function displayAgeTS($timestamp)
 	{
-		return self::humanDuration(time()-round($timestamp));
+		return self::humanDuration(time() - round($timestamp));
 	}
 
 	public static function displayAgeISO($gwf_date, $iso)
@@ -393,7 +393,7 @@ final class GWF_Time
 
 	public static function displayAgeTSISO($timestamp, $iso)
 	{
-		return self::humanDurationISO($iso, time()-round($timestamp));
+		return self::humanDurationISO($iso, time() - round($timestamp));
 	}
 
 	################
@@ -481,7 +481,7 @@ final class GWF_Time
 	 * */
 	public static function getTimeWeekStart()
 	{
-		return strtotime('previous monday', time()+self::ONE_DAY);
+		return strtotime('previous monday', time() + self::ONE_DAY);
 	}
 
 	/**

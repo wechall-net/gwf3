@@ -87,7 +87,7 @@ function wordpatValidatePattern($pattern) {
 
 	for ($i = 1; $i < $highest; $i++) {
 		$char1 = wordpatDecToDigit($i);
-		$char2 = wordpatDecToDigit($i+1);
+		$char2 = wordpatDecToDigit($i + 1);
 
 		if (strpos($pattern, "$char2") < strpos($pattern, "$char1")) {
 			return htmlDisplayError("Wrong order. try 123 instead of 321");
@@ -127,7 +127,7 @@ function wordpatMatch($pattern) {
 
 		if ($line == $match) {
 			$foundit = true;
-		} elseif ($line[0]>='0' && $line[0]<='9' && $foundit) {
+		} elseif ($line[0] >= '0' && $line[0] <= '9' && $foundit) {
 			break;
 		} elseif ($foundit) {
 			$results[] = $line;

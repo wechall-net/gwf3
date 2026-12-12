@@ -162,7 +162,7 @@ final class Dog
 	{
 		$id = $server->getID();
 		Dog_Log::debug(sprintf('addServer(%d)', $id));
-		$server->setConnectIn(count(self::$SERVERS)*self::CONNECT_WAIT+1);
+		$server->setConnectIn(count(self::$SERVERS) * self::CONNECT_WAIT + 1);
 
 		if (!isset(self::$SERVERS[$id]))
 		{

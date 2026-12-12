@@ -49,21 +49,21 @@ final class SR_Party extends GDO
 	{
 		return array(
 			'sr4pa_id' => array(GDO::AUTO_INCREMENT),
-			'sr4pa_name' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NULL, 63),
-			'sr4pa_members' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, '', 255),
+			'sr4pa_name' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, GDO::NULL, 63),
+			'sr4pa_members' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, '', 255),
 			'sr4pa_contact_eta' => array(GDO::UINT, 0),
 
 			'sr4pa_action' => array(GDO::ENUM, 'delete', self::$ACTIONS),
-			'sr4pa_target' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, NULL, 255),
+			'sr4pa_target' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, NULL, 255),
 			'sr4pa_eta' => array(GDO::UINT, 0),
 
 			'sr4pa_last_action' => array(GDO::ENUM, 'delete', self::$ACTIONS),
-			'sr4pa_last_target' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, NULL, 255),
+			'sr4pa_last_target' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, NULL, 255),
 			'sr4pa_last_eta' => array(GDO::UINT, 0),
 
 			'sr4pa_options' => array(GDO::UINT, 0),
-			'sr4pa_ban' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
-			'sr4pa_distance' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, '', 255),
+			'sr4pa_ban' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S),
+			'sr4pa_distance' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, '', 255),
 
 			'sr4pa_xp' => array(GDO::UINT, 0),
 			'sr4pa_xp_total' => array(GDO::UINT, 0),
@@ -81,7 +81,7 @@ final class SR_Party extends GDO
 
 	public function setContactEta($seconds)
 	{
-		return $this->saveVar('sr4pa_contact_eta', Shadowrun4::getTime()+$seconds);
+		return $this->saveVar('sr4pa_contact_eta', Shadowrun4::getTime() + $seconds);
 	}
 
 	###################
@@ -263,7 +263,7 @@ final class SR_Party extends GDO
 	public function getLastTarget() { return $this->getVar('sr4pa_last_target'); }
 	public function getETA() { return $this->getVar('sr4pa_eta'); }
 	public function getLastETA() { return (0 === ($last_eta = (int)$this->getVar('sr4pa_last_eta'))) ? 0 : $last_eta - $this->getETA() + Shadowrun4::getTime(); }
-	public function setETA($eta) { return $this->saveVar('sr4pa_eta', $eta+Shadowrun4::getTime()); }
+	public function setETA($eta) { return $this->saveVar('sr4pa_eta', $eta + Shadowrun4::getTime()); }
 
 	/**
 	 * @return SR_Player
@@ -756,8 +756,8 @@ final class SR_Party extends GDO
 		$td = $this->distance[$pid];
 		unset($this->members[$pid]);
 		unset($this->distance[$pid]);
-		$t1 = array($pid=>$player);
-		$t2 = array($pid=>$td);
+		$t1 = array($pid => $player);
+		$t2 = array($pid => $td);
 		foreach ($this->members as $pid2 => $member)
 		{
 			$t1[$pid2] = $member;
@@ -952,7 +952,7 @@ final class SR_Party extends GDO
 			$this->max_dist = 15.0;
 			// 			printf("SR_Party::setupMaxDist() with default%s.\n", $this->max_dist);
 		}
-		$this->max_dist = Common::clamp(round($this->max_dist/2, 1), 1.0, 99999.9);
+		$this->max_dist = Common::clamp(round($this->max_dist / 2, 1), 1.0, 99999.9);
 	}
 
 	##############
@@ -1391,7 +1391,7 @@ final class SR_Party extends GDO
 	{
 		$max = $this->max_dist;
 		$old = $this->distance[$pid];
-		$new_d = round(Common::clamp($old+$by, -$max, $max), 1);
+		$new_d = round(Common::clamp($old + $by, -$max, $max), 1);
 		$by = $new_d - $old;
 		$this->distance[$pid] = $new_d;
 		return $this->updateMembers();
@@ -1429,7 +1429,7 @@ final class SR_Party extends GDO
 		$back = 1000;
 		foreach ($ep->distance as $pid => $d2)
 		{
-			$d3 = abs($d1-$d2);
+			$d3 = abs($d1 - $d2);
 			if ($d3 < $back) {
 				$back = $d3;
 			}
@@ -1442,7 +1442,7 @@ final class SR_Party extends GDO
 	###############
 	public function displayETA()
 	{
-		$duration = $this->getETA()-Shadowrun4::getTime();
+		$duration = $this->getETA() - Shadowrun4::getTime();
 		return $duration <= 0 ? '0s' : GWF_Time::humanDuration($duration);
 	}
 
@@ -1455,7 +1455,7 @@ final class SR_Party extends GDO
 
 	public function displayContactETA()
 	{
-		$duration = $this->getVar('sr4pa_contact_eta')-Shadowrun4::getTime();
+		$duration = $this->getVar('sr4pa_contact_eta') - Shadowrun4::getTime();
 		return $duration <= 0 ? '0s' : GWF_Time::humanDuration($duration);
 	}
 
@@ -1723,8 +1723,8 @@ final class SR_Party extends GDO
 
 			$body = Common::clamp($player->getBase('body'), 1);
 			$magic = Common::clamp($player->getBase('magic'), 1);
-			$player->healHP($body/10);
-			$player->healMP($magic/10);
+			$player->healHP($body / 10);
+			$player->healMP($magic / 10);
 
 			SR_Feelings::sleep($player);
 
@@ -1838,17 +1838,17 @@ final class SR_Party extends GDO
 	public function savePartyLevel($level) { return $this->saveVar('sr4pa_level', $level); }
 	public function givePartyXP($xp)
 	{
-		$xp_gain = (int)round($xp*100);
+		$xp_gain = (int)round($xp * 100);
 
 		if ($xp_gain <= 0)
 		{
 			return true;
 		}
 
-		$xpl = self::XP_PER_LEVEL*100;
+		$xpl = self::XP_PER_LEVEL * 100;
 		$xp = $this->getVar('sr4pa_xp') + $xp_gain;
-		$data = array('sr4pa_xp_total'=>$this->getVar('sr4pa_xp_total')+$xp);
-		$gain = (int)($xp/$xpl);
+		$data = array('sr4pa_xp_total' => $this->getVar('sr4pa_xp_total') + $xp);
+		$gain = (int)($xp / $xpl);
 
 		if ($gain > 0)
 		{

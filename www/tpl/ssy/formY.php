@@ -43,7 +43,7 @@
 					break;
 
 				case GWF_Form::CHECKBOX:
-					printf('<tr><td>%s%s</td><td>%s</td><td><input type="checkbox" name="%s"%s value="" /></td></tr>' . PHP_EOL, $req, $data[2], $tt, $key, ($data[1]!==false?' checked="checked"':''));
+					printf('<tr><td>%s%s</td><td>%s</td><td><input type="checkbox" name="%s"%s value="" /></td></tr>' . PHP_EOL, $req, $data[2], $tt, $key, ($data[1] !== false?' checked="checked"':''));
 					break;
 
 				case GWF_Form::SUBMIT:

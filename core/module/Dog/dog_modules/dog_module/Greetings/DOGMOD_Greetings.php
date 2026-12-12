@@ -20,9 +20,9 @@ final class DOGMOD_Greetings extends Dog_Module
 		$cid = $channel->getID();
 
 		if ((Dog::isItself())
-			||(Dog_Greeting::hasBeenGreeted($user->getID(), $cid))
-			||(false === ($greeting = Dog_GreetMsg::getGreetMsg($server, $channel)))
-			||($greeting->isDisabled()))
+			|| (Dog_Greeting::hasBeenGreeted($user->getID(), $cid))
+			|| (false === ($greeting = Dog_GreetMsg::getGreetMsg($server, $channel)))
+			|| ($greeting->isDisabled()))
 		{
 			return;
 		}
@@ -121,7 +121,7 @@ final class DOGMOD_Greetings extends Dog_Module
 	private function showGreetMode(Dog_Channel $channel, Dog_GreetMsg $msg)
 	{
 		$c = $channel->displayLongName();
-		switch ($msg->getOptions()&Dog_GreetMsg::MODES)
+		switch ($msg->getOptions() & Dog_GreetMsg::MODES)
 		{
 			case Dog_GreetMsg::MODE_CHAN: return $this->rply('set_to_c', array($c));
 			case Dog_GreetMsg::MODE_NOTICE: return $this->rply('set_to_n', array($c));

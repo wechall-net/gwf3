@@ -49,10 +49,10 @@ final class GWF_VersionFiles extends GDO
 	{
 		return array(
 			'vsf_id' => array(GDO::AUTO_INCREMENT), // ID
-			'vsf_dir' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S|GDO::INDEX, GDO::NOT_NULL, 63),
-			'vsf_module' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S|GDO::INDEX, GDO::NOT_NULL, 63),
-			'vsf_design' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S|GDO::INDEX, GDO::NOT_NULL, 63),
-			'vsf_path' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S, GDO::NOT_NULL),
+			'vsf_dir' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S | GDO::INDEX, GDO::NOT_NULL, 63),
+			'vsf_module' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S | GDO::INDEX, GDO::NOT_NULL, 63),
+			'vsf_design' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S | GDO::INDEX, GDO::NOT_NULL, 63),
+			'vsf_path' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_S, GDO::NOT_NULL),
 			'vsf_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'vsf_size' => array(GDO::UINT, GDO::NOT_NULL),
 			'vsf_hash' => array(GDO::TOKEN, GDO::NOT_NULL, self::HASH_LEN),

@@ -202,7 +202,7 @@ abstract class GDO
 	{
 		$bits = (int)$bits;
 		$old = $this->getOptions();
-		return $enabled ? $old|$bits : $old&(~$bits);
+		return $enabled ? $old | $bits : $old & (~$bits);
 	}
 
 	############################
@@ -253,7 +253,7 @@ abstract class GDO
 		// 			$this->auto_col = false;
 		foreach ($this->getColumnDefcache() as $c => $d)
 		{
-			if (($d[0]&self::AUTO_INCREMENT) === self::AUTO_INCREMENT)
+			if (($d[0] & self::AUTO_INCREMENT) === self::AUTO_INCREMENT)
 			{
 				return $c; #$this->auto_col = $c;
 				// 					break;
@@ -272,7 +272,7 @@ abstract class GDO
 		$back = array();
 		foreach ($this->getColumnDefcache() as $c => $d)
 		{
-			if (($d[0]&self::PRIMARY_KEY) === self::PRIMARY_KEY)
+			if (($d[0] & self::PRIMARY_KEY) === self::PRIMARY_KEY)
 			{
 				// 					$this->primary_keys[] = $c;
 				$back[] = $c;
@@ -678,7 +678,7 @@ abstract class GDO
 		foreach ($this->getColumnDefcache() as $c => $d)
 		{
 			$gdo = $d[0];
-			if (($gdo&self::OBJECT) === self::OBJECT)
+			if (($gdo & self::OBJECT) === self::OBJECT)
 			{
 				// N.B.: This statement has issues! Poor statement...
 				// Class is created with all data from join,
@@ -689,7 +689,7 @@ abstract class GDO
 				// of the new class. Apparently, usages is
 				// currently such that this is not needed.
 				$class->setVar($c, new $d[2][0]($row));
-			} elseif (($gdo&self::GDO_ARRAY) === self::GDO_ARRAY)
+			} elseif (($gdo & self::GDO_ARRAY) === self::GDO_ARRAY)
 			{
 				$class->loadGDOArray($c, $d[2], $d[3]);
 			}
@@ -744,7 +744,7 @@ abstract class GDO
 		$con = array();
 		foreach ($this->getColumnDefcache() as $c => $d)
 		{
-			if (($d[0]&self::PRIMARY_KEY) === self::PRIMARY_KEY)
+			if (($d[0] & self::PRIMARY_KEY) === self::PRIMARY_KEY)
 			{
 				$con[] = sprintf("`%s`='%s'", $c, self::escape($this->getVar($c)));
 			}
@@ -996,7 +996,7 @@ abstract class GDO
 		$joins = array();
 		foreach ($this->getColumnDefcache() as $c => $d)
 		{
-			if (($d[0]&self::OBJECT) === self::OBJECT)
+			if (($d[0] & self::OBJECT) === self::OBJECT)
 			{
 				$joins[] = $c;
 			}
@@ -1014,7 +1014,7 @@ abstract class GDO
 		{
 			return false;
 		}
-		$this->setVar($var, $this->getVar($var)+$inc);
+		$this->setVar($var, $this->getVar($var) + $inc);
 		return true;
 	}
 

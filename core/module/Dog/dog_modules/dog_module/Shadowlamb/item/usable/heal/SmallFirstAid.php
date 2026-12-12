@@ -22,9 +22,9 @@ final class Item_SmallFirstAid extends SR_HealItem
 		}
 
 		$bio = $player->get('biotech');
-		$mingain = 30 + $bio*5;
-		$maxgain = 80 + $bio*10;
-		$gain = round(rand($mingain, $maxgain)/10, 2);
+		$mingain = 30 + $bio * 5;
+		$maxgain = 80 + $bio * 10;
+		$gain = round(rand($mingain, $maxgain) / 10, 2);
 		$gained = $target->healHP($gain);
 
 		$msg = sprintf(' %s.', Shadowfunc::displayHPGain($oldhp, $gained, $maxhp));

@@ -8,7 +8,7 @@ final class Module_Usergroups extends GWF_Module
 	public function onLoadLanguage() { return $this->loadLanguage('lang/ug'); }
 	public function getDefaultPriority() { return 60; }
 	public function getClasses() { return array('GWF_UsergroupsInvite', 'GWF_AvatarGallery'); }
-	public function getDependencies() { return array('Forum'=>1.00); }
+	public function getDependencies() { return array('Forum' => 1.00); }
 	public function getDefaultAutoLoad() { return false; }
 	##############
 	### Config ###

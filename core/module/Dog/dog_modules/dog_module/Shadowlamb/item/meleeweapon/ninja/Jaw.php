@@ -15,7 +15,7 @@ final class Item_Jaw extends SR_NinjaWeapon
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack'  => 8.0,
+			'attack' => 8.0,
 			'min_dmg' => 2.0,
 			'max_dmg' => 14.0,
 		);

@@ -21,7 +21,7 @@ if (false === strpos('&#+!', $argv[0][0]))
 		}
 
 		$modes = substr($argv[$arg++], 1);
-		for ($i=0; $i<strlen($modes); $i++)
+		for ($i=0; $i < strlen($modes); $i++)
 		{
 			$mode = $modes[$i];
 
@@ -32,7 +32,7 @@ if (false === strpos('&#+!', $argv[0][0]))
 					$nick = $argv[$arg++];
 					if (false !== ($user = $channel->getUserByName($nick)))
 					{
-						$channel->setUser($user, $mode, $sign==='+');
+						$channel->setUser($user, $mode, $sign === '+');
 					} else {
 						Dog_Log::warn("Unknown user $nick in $rawmsg");
 					}

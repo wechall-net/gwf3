@@ -49,7 +49,7 @@ final class PaymentPaypal_ConfirmCheckout2 extends GWF_Method
 		   */
 		$ack = strtoupper($resArray["ACK"]);
 
-		if($ack!="SUCCESS"){
+		if($ack != "SUCCESS"){
 			return Paypal_Util::paypalError($resArray);
 		}
 

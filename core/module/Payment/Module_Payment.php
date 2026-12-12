@@ -145,7 +145,7 @@ final class Module_Payment extends GWF_Module
 
 	public static function tinyform($name, $src, $action=true, $hidden='')
 	{
-		$action = $action===true?GWF_HTML::display($_SERVER['REQUEST_URI']):$action;
+		$action = $action === true?GWF_HTML::display($_SERVER['REQUEST_URI']):$action;
 		$inline = ' style="display:inline;" ';
 		return sprintf('<div' . $inline . '><form' . $inline . 'action="%s" method="post"><div' . $inline . '>%s<input' . $inline . 'type="image" name="%s" src="%s" /></div></form></div>', $action, $hidden, $name, GWF_WEB_ROOT . $src);
 	}

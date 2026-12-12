@@ -25,9 +25,9 @@ final class SR_Clan extends GDO
 	{
 		return array(
 			'sr4cl_id' => array(GDO::AUTO_INCREMENT),
-			'sr4cl_name' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I|GDO::UNIQUE, GDO::NOT_NULL, self::MAX_NAME_LEN),
+			'sr4cl_name' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I | GDO::UNIQUE, GDO::NOT_NULL, self::MAX_NAME_LEN),
 			'sr4cl_founder' => array(GDO::UINT, 0),
-			'sr4cl_slogan' => array(GDO::TEXT|GDO::CASE_I|GDO::UTF8),
+			'sr4cl_slogan' => array(GDO::TEXT | GDO::CASE_I | GDO::UTF8),
 			'sr4cl_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'sr4cl_members' => array(GDO::UINT, 0),
 			'sr4cl_max_members' => array(GDO::UINT, self::MIN_MEMBERCOUNT),
@@ -63,7 +63,7 @@ final class SR_Clan extends GDO
 	public function displayMaxNuyen() { return Shadowfunc::displayNuyen($this->getMaxNuyen()); }
 	public function displayStorage() { return Shadowfunc::displayWeight($this->getStorage()); }
 	public function displayMaxStorage() { return Shadowfunc::displayWeight($this->getMaxStorage()); }
-	public function canHoldMore($weight) { return ($this->getStorage()+$weight) <= $this->getMaxStorage(); }
+	public function canHoldMore($weight) { return ($this->getStorage() + $weight) <= $this->getMaxStorage(); }
 	/**
 	 * Get the leader of this clan.
 	 * @return SR_Player
@@ -206,21 +206,21 @@ final class SR_Clan extends GDO
 	public function addWealth($amt)
 	{
 		$old = $this->getMaxNuyen();
-		$new = Common::clamp($old+$amt, self::MIN_MONEY, self::MAX_MONEY);
+		$new = Common::clamp($old + $amt, self::MIN_MONEY, self::MAX_MONEY);
 		return $this->saveVar('sr4cl_max_money', $new);
 	}
 
 	public function addStorage($amt)
 	{
 		$old = $this->getMaxStorage();
-		$new = Common::clamp($old+$amt, self::MIN_STORAGE, self::MAX_STORAGE);
+		$new = Common::clamp($old + $amt, self::MIN_STORAGE, self::MAX_STORAGE);
 		return $this->saveVar('sr4cl_max_storage', $new);
 	}
 
 	public function addMembercount($amt)
 	{
 		$old = $this->getMaxMembercount();
-		$new = Common::clamp($old+$amt, self::MIN_MEMBERCOUNT, self::MAX_MEMBERCOUNT);
+		$new = Common::clamp($old + $amt, self::MIN_MEMBERCOUNT, self::MAX_MEMBERCOUNT);
 		return $this->saveVar('sr4cl_max_members', $new);
 	}
 

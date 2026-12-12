@@ -148,7 +148,7 @@ final class WeChall_Sidebar2 extends GWF_Method
 		while (false !== ($row = $db->fetchRow($result)))
 		{
 			$href = GWF_WEB_ROOT . 'profile/' . urlencode($row[1]);
-			$title = $this->module->lang('li_last_active', array(GWF_HTML::display($row[1]), round($row[3]*100, 2), GWF_HTML::display($row[4])));
+			$title = $this->module->lang('li_last_active', array(GWF_HTML::display($row[1]), round($row[3] * 100, 2), GWF_HTML::display($row[4])));
 			$box .= sprintf('<div><a href="%s" title="%s">%s</a></div>', $href, $title, GWF_HTML::display($row[1]));
 		}
 

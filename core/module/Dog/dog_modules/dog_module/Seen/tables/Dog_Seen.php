@@ -7,11 +7,11 @@ final class Dog_Seen extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'dogseen_uid' => array(GDO::UINT|GDO::PRIMARY_KEY),
+			'dogseen_uid' => array(GDO::UINT | GDO::PRIMARY_KEY),
 			'dogseen_cid' => array(GDO::UINT, 0),
-			'dogseen_event' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 16),
+			'dogseen_event' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 16),
 			'dogseen_time' => array(GDO::DATE, GDO::NOT_NULL, 14),
-			'dogseen_message' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'dogseen_message' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 
 			'users' => array(GDO::JOIN, GDO::NULL, array('Dog_User', 'dogseen_uid', 'user_id')),
 		);

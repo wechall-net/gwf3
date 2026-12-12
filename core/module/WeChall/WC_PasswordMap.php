@@ -15,8 +15,8 @@ final class WC_PasswordMap extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'pmap_uid' => array(GDO::UINT|GDO::PRIMARY_KEY),
-			'pmap_password' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 32),
+			'pmap_uid' => array(GDO::UINT | GDO::PRIMARY_KEY),
+			'pmap_password' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 32),
 		);
 	}
 

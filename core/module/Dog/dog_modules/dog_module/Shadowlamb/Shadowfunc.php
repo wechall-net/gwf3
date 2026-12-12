@@ -211,7 +211,7 @@ final class Shadowfunc
 			if (
 				(strtolower($target->getShortName()) === $n) # Exact Shortname (Moe)
 				||
-				(($shortcuts) && (strpos($name, $arg)!==false)) # Pattern match (izmo)
+				(($shortcuts) && (strpos($name, $arg) !== false)) # Pattern match (izmo)
 			) {
 				if (strpos($name, $n) !== false)
 				{
@@ -259,7 +259,7 @@ final class Shadowfunc
 	 */
 	public static function dicePercent($percent)
 	{
-		return self::dice(1000000, round($percent*10000));
+		return self::dice(1000000, round($percent * 10000));
 	}
 
 	/**
@@ -322,7 +322,7 @@ final class Shadowfunc
 			{
 				// 				$oops = rand(80, 190) / 10;
 				$oops = $player->getBase('level') * 0.1;
-				$oops = self::diceFloat(6.0+$oops, 9.0+$oops, 1);
+				$oops = self::diceFloat(6.0 + $oops, 9.0 + $oops, 1);
 			}
 		} else # NPC attacks ...
 		{
@@ -339,7 +339,7 @@ final class Shadowfunc
 			}
 		}
 		// 		$chances = (($atk*10 + $mindmg*5) / ($def*5 + $arm*2)) * $oops * 0.65;
-		$chances = (($atk*20 + $mindmg*50) / ($def*5 + $arm*2)) * $oops * 0.70;
+		$chances = (($atk * 20 + $mindmg * 50) / ($def * 5 + $arm * 2)) * $oops * 0.70;
 
 		// 		echo "OOOOOOOPS: $oops\n";
 
@@ -632,7 +632,7 @@ final class Shadowfunc
 						// 						$n = $n.'K';
 					}
 				}
-				$back .= sprintf($format, $field, ($base+1), $n, $bold, $k, $could);
+				$back .= sprintf($format, $field, ($base + 1), $n, $bold, $k, $could);
 				// 				$back .= sprintf(', %s:%s(%s)', $field, ($base+1), $n);
 			}
 		}
@@ -673,7 +673,7 @@ final class Shadowfunc
 		foreach ($sorted as $k => $data)
 		{
 			list($v, $t) = $data;
-			$back .= sprintf($format, $k, $v, GWF_Time::humanDuration($t-$t2));
+			$back .= sprintf($format, $k, $v, GWF_Time::humanDuration($t - $t2));
 			// 			$back .= sprintf(', %s:%s(%s)', $b.$k.$b, $v, GWF_Time::humanDuration($t-$t2));
 		}
 
@@ -791,7 +791,7 @@ final class Shadowfunc
 		$perc = 100 - $perc;
 		$perc /= 100;
 
-		return round($price*$perc, 2);
+		return round($price * $perc, 2);
 	}
 
 	public static function calcSellPrice($price, SR_Player $player)
@@ -804,7 +804,7 @@ final class Shadowfunc
 		$perc = 100 + ($ch * self::SELL_PERCENT_CHARISMA) + ($neg * self::SELL_PERCENT_NEGOTIATION);
 		$perc = Common::clamp($perc, 100, 200);
 		$perc /= 100;
-		return round($price*$perc, 2);
+		return round($price * $perc, 2);
 	}
 
 	###############
@@ -835,7 +835,7 @@ final class Shadowfunc
 	public static function displayWeight($weight)
 	{
 		return $weight > 1000 ?
-			Shadowrun4::lang('kg', array(round($weight/1000, 2))) :
+			Shadowrun4::lang('kg', array(round($weight / 1000, 2))) :
 			Shadowrun4::lang('g', array(round($weight)));
 	}
 
@@ -1025,7 +1025,7 @@ final class Shadowfunc
 			$chance /= 10;
 
 			# dropchance = base chance * funky stuff
-			$dc = round($item->getItemDropChance()*$chance);
+			$dc = round($item->getItemDropChance() * $chance);
 
 			# printf("You can loot a %s with %d chance.", $item->getItemName(), $dc);
 
@@ -1040,7 +1040,7 @@ final class Shadowfunc
 
 		# Produce loot. Raise chance_none a lot.
 		$back = array();
-		while (false !== ($loot = self::randLootItem($player, $level, $possible, $total, $total*$chance_none)))
+		while (false !== ($loot = self::randLootItem($player, $level, $possible, $total, $total * $chance_none)))
 		{
 			$back[] = $loot;
 
@@ -1184,7 +1184,7 @@ final class Shadowfunc
 	{
 		$x = $x2 - $x1;
 		$y = $y2 - $y1;
-		return sqrt($x*$x + $y*$y);
+		return sqrt($x * $x + $y * $y);
 	}
 
 	public static function longModifierToShort($mod)
@@ -1250,8 +1250,8 @@ final class Shadowfunc
 				$pxp = 0;
 				foreach ($p->getMembers() as $member)
 				{
-					$lxp = $xp/$mc;
-					$leveldiff = ($target->getBase('level')+1) / ($member->getBase('level')+1);
+					$lxp = $xp / $mc;
+					$leveldiff = ($target->getBase('level') + 1) / ($member->getBase('level') + 1);
 					$lxp *= $leveldiff;
 					$lxp = round(Common::clamp($lxp, 0.01), 2);
 					$pxp += $lxp;
@@ -1418,7 +1418,7 @@ final class Shadowfunc
 
 			$rindex = count($data) === 2 ? $index : $data[2];
 
-			$back .= sprintf($format, $rindex+1, $dname, $dcount, $dprice, $count, $price);
+			$back .= sprintf($format, $rindex + 1, $dname, $dcount, $dprice, $count, $price);
 
 			$index++;
 		}
@@ -1490,7 +1490,7 @@ final class Shadowfunc
 			$page = 1;
 		}
 
-		$start_index = ($page-1) * $ipp;
+		$start_index = ($page - 1) * $ipp;
 		$end_index = $start_index + $ipp;
 
 		if (!($items instanceof SR_Inventory))
@@ -1507,7 +1507,7 @@ final class Shadowfunc
 			}
 		}
 
-		$num_pages = (int)(($num_items+$ipp-1)/$ipp);
+		$num_pages = (int)(($num_items + $ipp - 1) / $ipp);
 
 		# Display page
 		if (count($items) === 0)

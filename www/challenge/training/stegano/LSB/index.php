@@ -98,10 +98,10 @@ function lsb_write_string_b($n, $image, $image2)
 		{
 			$p = imagecolorat($image2, $x, $y);
 			$p2 = imagecolorat($image, $x, $y);
-			if (($p&0x01)>0) {
-				$p3 = $p2&(~$bit);
+			if (($p & 0x01) > 0) {
+				$p3 = $p2 & (~$bit);
 			} else {
-				$p3 = $p2|$bit;
+				$p3 = $p2 | $bit;
 			}
 			imagesetpixel($image, $x, $y, $p3);
 		}

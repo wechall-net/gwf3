@@ -18,8 +18,8 @@ final class SR_KillProtect extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'sr4kp_killer' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'sr4kp_victim' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'sr4kp_killer' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'sr4kp_victim' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'sr4kp_srtime' => array(GDO::UINT, GDO::NOT_NULL),
 		);
 	}

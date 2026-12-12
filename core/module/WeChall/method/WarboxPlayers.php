@@ -53,7 +53,7 @@ final class WeChall_WarboxPlayers extends GWF_Method
 			'data' => $table->selectAll("user_name, user_countryid country, COUNT(*) solved, SUM(wf_score) score, SUM(wf_score)/{$this->box->getVar('wb_totalscore')}*100 percent, MAX(wf_solved_at) solvedate", $where, $orderby, $joins, $ipp, $from, GDO::ARRAY_A, 'user_name'),
 			'box' => $this->box,
 			'playercount' => $nItems,
-			'rank' => $from+1,
+			'rank' => $from + 1,
 			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'index.php?mo=WeChall&me=WarboxPlayers&boxid=' . $bid . '&page=%PAGE%'),
 		);
 		return $this->module->templatePHP('warbox_players.php', $tVars);

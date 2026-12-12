@@ -7,7 +7,7 @@ final class PT_IP extends GDO
 	{
 		return array(
 			'ptip_ip' => GWF_IP6::gdoDefine(GWF_IP_QUICK, GDO::NOT_NULL, GDO::PRIMARY_KEY),
-			'ptip_time' => array(GDO::DATE|GDO::PRIMARY_KEY, GDO::NOT_NULL, GWF_Date::LEN_HOUR),
+			'ptip_time' => array(GDO::DATE | GDO::PRIMARY_KEY, GDO::NOT_NULL, GWF_Date::LEN_HOUR),
 		);
 	}
 

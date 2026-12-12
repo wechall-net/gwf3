@@ -18,7 +18,7 @@ final class Module_Shoutbox extends GWF_Module
 			'sb_ipp' => array('25', 'int', 1, 512),
 			'sb_ippbox' => array('6', 'int', 1, 64),
 			'sb_maxlen' => array('196', 'int', 16, 1024),
-			'sb_timeout' => array('60', 'time', 0, GWF_Time::ONE_DAY*2),
+			'sb_timeout' => array('60', 'time', 0, GWF_Time::ONE_DAY * 2),
 			'sb_maxdayu' => array('12', 'int', 1, 1024),
 			'sb_maxdayg' => array('6', 'int', 1, 1024),
 			'sb_email_moderation' => array(true, 'bool'),

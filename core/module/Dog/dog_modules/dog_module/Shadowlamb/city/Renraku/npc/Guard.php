@@ -38,7 +38,7 @@ final class Renraku_Guard extends SR_TalkingNPC
 			'pistols' => rand(2, 3),
 			'strength' => rand(2, 3),
 			'quickness' => rand(2, 3),
-			'firearms'  => rand(2, 3),
+			'firearms' => rand(2, 3),
 			'distance' => rand(2, 6),
 			'sharpshooter' => rand(0, 2),
 			'nuyen' => rand(20, 40),

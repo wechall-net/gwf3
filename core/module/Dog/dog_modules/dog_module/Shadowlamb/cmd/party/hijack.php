@@ -60,7 +60,7 @@ final class Shadowcmd_hijack extends Shadowcmd
 			{
 				$victim instanceof SR_Player;
 				$mount = $victim->getMount();
-				$out .= sprintf($format, ($i+1), $victim->getName(), $mount->getName());
+				$out .= sprintf($format, ($i + 1), $victim->getName(), $mount->getName());
 				// 				$out .= sprintf(", \x02%s\x02-%s(%s)", ($i+1), $victim->getName(), $mount->getName());
 			}
 			return $player->msg('5130', array(ltrim($out, ',; ')));

@@ -15,7 +15,7 @@ final class GWF_AdminWebSpiders
 				return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
 			}
 		} else {
-			$sh = $hide|$spider;
+			$sh = $hide | $spider;
 			if (false === ($users->update("user_options=user_options-$hide", "user_options&$sh=$sh"))) {
 				return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);
 			}
@@ -82,7 +82,7 @@ final class GWF_AdminWebSpiders
 	{
 		$user = new GWF_User(array(
 			'user_id' => 0,
-			'user_options' => GWF_User::BOT|GWF_User::WEBSPIDER,
+			'user_options' => GWF_User::BOT | GWF_User::WEBSPIDER,
 			'user_name' => $botname,
 			'user_password' => GWF_Password::hashPasswordS('webspider'),
 			'user_regdate' => GWF_Time::getDate(GWF_Date::LEN_SECOND),
@@ -172,7 +172,7 @@ final class GWF_AdminWebSpiders
 	private static function convertToHex($ip)
 	{
 		$ip = GWF_Numeric::baseConvert($ip, 10, 16);
-		return str_repeat('0', 32-strlen($ip)) . $ip;
+		return str_repeat('0', 32 - strlen($ip)) . $ip;
 	}
 
 	private static function merge_ranges(array $ranged)

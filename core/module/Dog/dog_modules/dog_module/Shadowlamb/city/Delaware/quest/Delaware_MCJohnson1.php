@@ -40,9 +40,9 @@ final class Quest_Delaware_MCJohnson1 extends SR_Quest
 			return $this->onSolve($player);
 		} else
 		{
-			$nh = Common::clamp(self::KILLS_NEEDED-$kh, 0);
-			$ng = Common::clamp(self::KILLS_NEEDED-$kg, 0);
-			$ne = Common::clamp(self::KILLS_NEEDED-$ke, 0);
+			$nh = Common::clamp(self::KILLS_NEEDED - $kh, 0);
+			$ng = Common::clamp(self::KILLS_NEEDED - $kg, 0);
+			$ne = Common::clamp(self::KILLS_NEEDED - $ke, 0);
 			return $npc->reply($this->lang('more', array($nh, $ne, $ng)));
 			// 			return $npc->reply(sprintf('Please kill %d more Hipster, %d more Emo and %d more Goth, then we talk again.', $nh, $ne, $ng));
 		}

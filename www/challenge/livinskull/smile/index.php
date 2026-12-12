@@ -43,7 +43,7 @@ echo GWF_Box::box($chall->lang('info', array($url1, $url2, $url3, $url4, $url5))
 # -------------------------- #
 if (false !== ($file = Common::getGetString('highlight', false)))
 {
-	$files = array('smile'=>'smile.php', 'livin_smile'=>'LIVIN_Smile.php');
+	$files = array('smile' => 'smile.php', 'livin_smile' => 'LIVIN_Smile.php');
 	if (isset($files[$file]))
 	{
 		$content = file_get_contents("challenge/livinskull/smile/" . $files[$file]);

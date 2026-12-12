@@ -9,7 +9,7 @@ final class GWF_LoginHistory extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'loghis_uid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
+			'loghis_uid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
 			'loghis_time' => array(GDO::UINT, GDO::NOT_NULL),
 			'loghis_ip' => GWF_IP6::gdoDefine(GWF_IP_EXACT, GDO::NOT_NULL),
 		);

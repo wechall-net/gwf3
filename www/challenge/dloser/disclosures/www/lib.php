@@ -88,5 +88,5 @@ function dldc_is_logged_in()
 function dldc_is_admin()
 {
 	$user = dldc_user();
-	return $user && (stripos($user->getVar('username'), 'aDmIniSTRatOr') === 0) && (strlen($user->getVar('username')) ===  13);
+	return $user && (stripos($user->getVar('username'), 'aDmIniSTRatOr') === 0) && (strlen($user->getVar('username')) === 13);
 }

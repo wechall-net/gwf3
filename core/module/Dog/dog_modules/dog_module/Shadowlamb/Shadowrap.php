@@ -60,7 +60,7 @@ final class Shadowrap
 	public function replyTable(array $table, $langkey='5044')
 	{
 		$maxRowLabelWidth = 0;
-		$maxWidths = array(-1=>0);
+		$maxWidths = array(-1 => 0);
 
 		foreach($table as $key => $value)
 		{
@@ -68,7 +68,7 @@ final class Shadowrap
 			foreach ($value as $k => $v)
 			{
 				$charcounts = count_chars($v,0);
-				$vlen = strlen($v)-$charcounts[2];
+				$vlen = strlen($v) - $charcounts[2];
 
 				if(!array_key_exists($k,$maxWidths))
 				{
@@ -82,11 +82,11 @@ final class Shadowrap
 
 		foreach($table as $key => $value)
 		{
-			$s = sprintf('%-' . ($maxWidths[-1]+1) . 's',$key) ;
+			$s = sprintf('%-' . ($maxWidths[-1] + 1) . 's',$key) ;
 			foreach ($value as $k => $v)
 			{
 				$charcounts = count_chars($v,0);
-				$s .= sprintf('| %-' . ($maxWidths[$k]+1+$charcounts[2]) . 's', $v);
+				$s .= sprintf('| %-' . ($maxWidths[$k] + 1 + $charcounts[2]) . 's', $v);
 			}
 			$this->reply(Shadowrun4::lang($langkey, array($s)));
 			// 			$this->reply($s);

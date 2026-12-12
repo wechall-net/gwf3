@@ -11,11 +11,11 @@ final class Slay_Lyrics extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'ssl_sid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL), # song id
-			'ssl_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL), # user id
+			'ssl_sid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL), # song id
+			'ssl_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL), # user id
 			'ssl_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND), # Create date
 			'ssl_edit_date' => array(GDO::DATE, GDO::NULL, GWF_Date::LEN_SECOND), # Edit date
-			'ssl_lyrics' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'ssl_lyrics' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'ssl_options' => array(GDO::UINT, 0),
 
 			'user' => array(GDO::JOIN, GDO::NULL, array('GWF_User', 'ssl_uid', 'user_id')),

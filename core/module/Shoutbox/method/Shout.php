@@ -64,13 +64,13 @@ final class Shoutbox_Shout extends GWF_Method
 		$timeout = $this->module->cfgTimeout();
 		$last_date = $table->selectVar('MAX(shout_date)', "shout_uid=$uid AND shout_uname='$euname'");
 		$last_time = $last_date === NULL ? 0 : GWF_Time::getTimestamp($last_date);
-		$next_time = $last_time+$timeout;
-		if ($last_time+$timeout > time()) {
+		$next_time = $last_time + $timeout;
+		if ($last_time + $timeout > time()) {
 			return $this->module->error('err_flood_time', array(GWF_Time::humanDuration($next_time - time())));
 		}
 
 		# Check amount
-		$today = GWF_Time::getDate(GWF_Date::LEN_SECOND, time()-$timeout);
+		$today = GWF_Time::getDate(GWF_Date::LEN_SECOND, time() - $timeout);
 		$count = $table->countRows("shout_uid=$uid AND shout_date>='$today'");
 		if ($count >= $max) {
 			return $this->module->error('err_flood_limit', array($max));

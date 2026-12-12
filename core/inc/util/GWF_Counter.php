@@ -13,7 +13,7 @@ final class GWF_Counter extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'count_key' => array(GDO::PRIMARY_KEY|GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 63),
+			'count_key' => array(GDO::PRIMARY_KEY | GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 63),
 			'count_value' => array(GDO::UINT, 0),
 		);
 	}
@@ -28,7 +28,7 @@ final class GWF_Counter extends GDO
 	public static function getAndCount($key, $by=1)
 	{
 		if (false === ($row = self::table(__CLASS__)->getRow($key))) {
-			$row = new self(array('count_key'=>$key, 'count_value'=>$by));
+			$row = new self(array('count_key' => $key, 'count_value' => $by));
 			$row->insert();
 		} else {
 			$row->increase('count_value', $by);
@@ -59,7 +59,7 @@ final class GWF_Counter extends GDO
 	public static function increaseCount($key, $by=1)
 	{
 		if (false === ($row = self::table(__CLASS__)->getRow($key))) {
-			$row = new self(array('count_key'=>$key, 'count_value'=>$by));
+			$row = new self(array('count_key' => $key, 'count_value' => $by));
 			return $row->insert();
 		} else {
 			return $row->increase('count_value', $by);
@@ -74,7 +74,7 @@ final class GWF_Counter extends GDO
 	 */
 	public static function saveCounter($key, $value)
 	{
-		$row = new self(array('count_key'=>$key, 'count_value'=>$value));
+		$row = new self(array('count_key' => $key, 'count_value' => $value));
 		return $row->replace();
 	}
 }

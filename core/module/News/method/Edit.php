@@ -367,7 +367,7 @@ final class News_Edit extends GWF_Method
 			return $board;
 		}
 
-		$options = GWF_ForumBoard::GUEST_VIEW|GWF_ForumBoard::SCRIPT_LOCK;
+		$options = GWF_ForumBoard::GUEST_VIEW | GWF_ForumBoard::SCRIPT_LOCK;
 		return GWF_ForumBoard::createBoard($title, 'on ' . GWF_SITENAME, 1, $options, 0);
 	}
 

@@ -211,7 +211,7 @@ final class Common
 			return $default;
 		}
 		$len = mb_strlen($from);
-		return mb_substr($string, $pos+$len);
+		return mb_substr($string, $pos + $len);
 	}
 
 	/**
@@ -229,7 +229,7 @@ final class Common
 		{
 			return $msg;
 		}
-		return (false === ($pos = strrpos($msg, ' ', -(strlen($msg)-$limit)))) ? $msg : substr($msg, 0, $pos) . $append;
+		return (false === ($pos = strrpos($msg, ' ', -(strlen($msg) - $limit)))) ? $msg : substr($msg, 0, $pos) . $append;
 	}
 
 	/**

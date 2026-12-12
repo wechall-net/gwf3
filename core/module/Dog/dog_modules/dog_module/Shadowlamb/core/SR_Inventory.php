@@ -292,7 +292,7 @@ class SR_Inventory
 
 		if ($end === false)
 		{
-			$end = $start+1;
+			$end = $start + 1;
 		} elseif ($end > $num_items)
 		{
 			$end = $num_items;
@@ -300,7 +300,7 @@ class SR_Inventory
 
 		if ($pattern === null)
 		{
-			return array_slice($this->cached_grouped, $start, $end-$start); // deep copy
+			return array_slice($this->cached_grouped, $start, $end - $start); // deep copy
 		} else {
 			$result = array();
 			$num_items = 0;
@@ -476,7 +476,7 @@ class SR_Inventory
 	{
 		if (Common::isNumeric($str))
 		{
-			return $this->getItemByGroupedIndex(((int)$str)-1);
+			return $this->getItemByGroupedIndex(((int)$str) - 1);
 		} else {
 			return $this->getItemBySubstring($str, $requesting_player);
 		}

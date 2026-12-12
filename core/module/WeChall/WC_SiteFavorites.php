@@ -14,8 +14,8 @@ final class WC_SiteFavorites extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'sitefav_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'sitefav_sid' => array(GDO::OBJECT|GDO::PRIMARY_KEY, GDO::NOT_NULL, array('WC_Site', 'sitefav_sid', 'site_id')),
+			'sitefav_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'sitefav_sid' => array(GDO::OBJECT | GDO::PRIMARY_KEY, GDO::NOT_NULL, array('WC_Site', 'sitefav_sid', 'site_id')),
 		);
 	}
 

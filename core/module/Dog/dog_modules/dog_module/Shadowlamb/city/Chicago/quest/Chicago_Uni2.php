@@ -24,7 +24,7 @@ final class Quest_Chicago_Uni2 extends SR_Quest
 			return $this->onSolve($player);
 		} else
 		{
-			return $npc->reply(sprintf('We still need %d water bottles for our experiments.', $need-$have));
+			return $npc->reply(sprintf('We still need %d water bottles for our experiments.', $need - $have));
 		}
 	}
 
