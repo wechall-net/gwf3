@@ -1,8 +1,14 @@
 <?php
 final class WC_Crackcha extends GDO
 {
-	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX . 'wc_chall_crackcha'; }
+	public function getClassName()
+	{
+		return __CLASS__;
+	}
+	public function getTableName()
+	{
+		return GWF_TABLE_PREFIX . 'wc_chall_crackcha';
+	}
 	public function getColumnDefines()
 	{
 		return array(
@@ -19,7 +25,9 @@ final class WC_Crackcha extends GDO
 
 	public static function insertCrackord(WC_Challenge $chall, $uid, $start, $time, $solved, $count)
 	{
-		if ($count === 0) { return true; }
+		if ($count === 0) {
+			return true;
+		}
 
 		$failed = $count - $solved;
 		$rate = $count > 0 ? ($solved / $count * 100) : 0;

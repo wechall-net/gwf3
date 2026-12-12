@@ -5,8 +5,7 @@ define('NO_HEADER_PLEASE', true);
 require_once('challenge/html_head.php');
 GWF_Website::addCSS('some.css');
 echo $gwf->onDisplayHead();
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/illuminati/index.php');
 }
 $chall->showHeader();

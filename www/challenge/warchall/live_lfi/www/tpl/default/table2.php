@@ -12,8 +12,7 @@
 	} ?>
 	</tr>
 	<tr>
-	<?php foreach ($tVars['headers'] as $head)
-	{
+	<?php foreach ($tVars['headers'] as $head) {
 		echo sprintf('<th class="gwf_th%s">%s</th>', isset($head[5]) && $head[5] === true?'_sel':'', $head[0]);
 	}
 ?>
@@ -22,7 +21,8 @@
 <?php
 $even = 1;
 foreach ($tVars['data'] as $row) { ?> 
-<tr class="<?php echo sprintf('gwf_trd_%d', $even); $even = 1 - $even; ?>">
+<tr class="<?php echo sprintf('gwf_trd_%d', $even);
+	$even = 1 - $even; ?>">
 	<?php foreach ($row as $col) { ?>
 		<td><?php echo $col; ?></td>	
 	<?php } ?>

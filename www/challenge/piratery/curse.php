@@ -48,12 +48,10 @@ final class PirateryCurse
 	 */
 	public static function render()
 	{
-		if (false === ($curse = self::current()) || !isset(self::$FILES[$curse]))
-		{
+		if (false === ($curse = self::current()) || !isset(self::$FILES[$curse])) {
 			return;
 		}
-		foreach (self::$FILES[$curse] as $file)
-		{
+		foreach (self::$FILES[$curse] as $file) {
 			$href = GWF_WEB_ROOT . 'challenge/piratery/curse/' . $file;
 			echo substr($file, -4) === '.css'
 				? sprintf('<link rel="stylesheet" type="text/css" href="%s" />', $href) . PHP_EOL

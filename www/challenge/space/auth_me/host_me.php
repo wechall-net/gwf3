@@ -1,7 +1,6 @@
 <?php
 
-$challenge = function()
-{
+$challenge = function() {
 	return $_SERVER['HTTP_HOST'] === 'localhost';
 }
 

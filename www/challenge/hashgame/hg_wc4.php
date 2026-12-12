@@ -6,8 +6,7 @@ function hashgame_wc4_salt($len = 4)
 	$alpha = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 	$max = strlen($alpha) - 1;
 	$back = '';
-	for ($i = 0; $i < $len; $i++)
-	{
+	for ($i = 0; $i < $len; $i++) {
 		$back .= $alpha[rand(0, $max)];
 	}
 	return $back;

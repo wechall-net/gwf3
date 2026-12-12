@@ -1,4 +1,5 @@
-<?php $required = "(*)"; $cols = 3; ?>
+<?php $required = "(*)";
+$cols = 3; ?>
 
 <div class="gwf3_formY">
 	<form action="<?php echo $tVars['action']; ?>" method="<?php echo $tVars['method']; ?>" enctype="<?php echo $tVars['enctype']; ?>">
@@ -8,8 +9,7 @@
 		<?php foreach ($tVars['data'] as $key => $data) { ?>
 		<?php
 		$tt = '';
-			if (!empty($data[3]))
-			{
+			if (!empty($data[3])) {
 				$tt = GWF_Button::tooltip($data[3]);
 			}
 			#$data[4] === LEN??
@@ -19,8 +19,7 @@
 				$req = $required;
 			}
 
-			switch ($data[0])
-			{
+			switch ($data[0]) {
 				case GWF_Form::HIDDEN:
 					printf('<tr><td colspan="%s"><input type="hidden" name="%s" value="%s" /></td></tr>' . PHP_EOL, $cols, $key, $data[1]);
 					break;
@@ -67,19 +66,16 @@
 					break;
 
 				case GWF_Form::HEADLINE:
-					if (isset($data[2]))
-					{
+					if (isset($data[2])) {
 						printf('<tr><td>%s%s</td><td>%s</td><td>%s</td></tr>' . PHP_EOL, $req, $data[2], $tt, $data[1]);
-					} else
-					{
+					} else {
 						printf('<tr class="headline"><td colspan="%d">%s</td></tr>' . PHP_EOL, $cols, $data[1]);
 					}
 					break;
 
 				case GWF_Form::SUBMITS:
 					$buttons = '';
-					foreach ($data[1] as $submitsk => $submitsv)
-					{
+					foreach ($data[1] as $submitsk => $submitsv) {
 						$buttons .= sprintf('<input type="submit" name="%s" value="%s" />', $submitsk, $submitsv);
 					}
 					printf('<tr><td></td><td></td><td>%s</td></tr>' . PHP_EOL, $buttons);
@@ -113,5 +109,7 @@
 		</tbody>
 	</table>
 	</form>
-	<?php if (isset($have_required)) { echo GWF_HTML::lang('form_required', array('*')); } ?>
+	<?php if (isset($have_required)) {
+		echo GWF_HTML::lang('form_required', array('*'));
+	} ?>
 </div>

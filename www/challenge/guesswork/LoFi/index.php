@@ -14,11 +14,9 @@ $guesswork = WC_Challenge::getByTitle('Guesswork');
 $hrefGuesswork = '/challenge/guesswork/index.php';
 
 if ((false === ($user = GWF_Session::getUser())) ||
-	 (!WC_ChallSolved::hasSolved($user->getID(), $guesswork->getID())))
-{
+	 (!WC_ChallSolved::hasSolved($user->getID(), $guesswork->getID()))) {
 	echo GWF_HTML::error($chall->getTitle(), $chall->lang('err_guesswork', array($hrefGuesswork)));
-} else
-{
+} else {
 	if (false === ($mod_forum = GWF_Module::loadModuleDB('Forum', true, true))) {
 		echo GWF_HTML::err('ERR_MODULE_MISSING', 'Forum');
 	} else {

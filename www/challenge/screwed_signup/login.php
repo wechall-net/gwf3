@@ -11,8 +11,7 @@ $chall->showHeader();
 
 require_once('screwed_signup.include');
 
-if (isset($_POST['login']))
-{
+if (isset($_POST['login'])) {
 	screwed_signupLogin($chall);
 }
 

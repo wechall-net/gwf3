@@ -3,8 +3,7 @@ chdir('../../../');
 define('GWF_PAGE_TITLE', 'Choose your Path III');
 require_once('challenge/html_head.php');
 require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/warchall/choose_your_path3/index.php', false);
 }
 $chall->showHeader();

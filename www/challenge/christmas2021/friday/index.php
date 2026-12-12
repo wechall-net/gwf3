@@ -3,8 +3,7 @@ require 'form.php';
 chdir('../../../');
 define('GWF_PAGE_TITLE', '2021 Christmas Friday');
 require_once('challenge/html_head.php');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/christmas2021/friday/index.php', false);
 }
 $chall->showHeader();
@@ -17,14 +16,11 @@ echo "<!-- END OF CHALLENGE -->\n";
 
 $form = new Black_Friday_Form();
 
-if (isset($_POST['satisfy']))
-{
+if (isset($_POST['satisfy'])) {
 	$url = Common::getPostString('url');
-	if ($form->execute($url, $accepted))
-	{
+	if ($form->execute($url, $accepted)) {
 		$chall->onChallengeSolved();
-	} else
-	{
+	} else {
 		echo GWF_HTML::error('Friday', $chall->lang('err_friday'));
 	}
 }

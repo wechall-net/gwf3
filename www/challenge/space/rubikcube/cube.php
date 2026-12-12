@@ -7,7 +7,8 @@ final class Cube
 	//    [D]
 	const SOLVED_CUBE = '111111111222222222333333333444444444555555555666666666';
 
-	function __construct($cube, $moves=0) {
+	function __construct($cube, $moves=0)
+	{
 		$this->cube = $cube;
 		$this->moves = $moves;
 	}
@@ -47,7 +48,8 @@ final class Cube
 		}
 	}
 
-	public function isSolved() {
+	public function isSolved()
+	{
 		$a = array(substr($this->cube, 0, 9), substr($this->cube, 9, 9), substr($this->cube, 18, 9), substr($this->cube, 27, 9), substr($this->cube, 36, 9), substr($this->cube, 45, 9));
 		$b = array('111111111', '222222222', '333333333', '444444444', '555555555', '666666666');
 		sort($a);
@@ -55,7 +57,8 @@ final class Cube
 		return $a === $b;
 	}
 
-	private function _executeMove($move, $count) {
+	private function _executeMove($move, $count)
+	{
 		switch($move) {
 			case 'X':
 			case 'Y':
@@ -70,7 +73,8 @@ final class Cube
 		}
 	}
 
-	private function front() {
+	private function front()
+	{
 		$cube = $this->cube;
 
 		$moves = array(
@@ -95,14 +99,16 @@ final class Cube
 		$this->cube = $cube;
 	}
 
-	private function rotate($cube, $count=1) {
+	private function rotate($cube, $count=1)
+	{
 		for ($i=0; $i < $count; $i++) {
 			$cube = $this->_rotate($cube);
 		}
 		return $cube;
 	}
 
-	private function _rotate($ocube, $count=1) {
+	private function _rotate($ocube, $count=1)
+	{
 		$moves = array(
 			0 => 2,
 			2 => 8,
@@ -120,8 +126,8 @@ final class Cube
 		return $cube;
 	}
 
-	private function X() { // L' R M'
-		$this->cube =
+	private function X() // L' R M'
+	{$this->cube =
 			substr($this->cube, 2 * 9, 9) .
 			$this->rotate(substr($this->cube, 1 * 9, 9), 3) .
 			substr($this->cube, 5 * 9, 9) .
@@ -130,8 +136,8 @@ final class Cube
 			$this->rotate(substr($this->cube, 4 * 9, 9), 2);
 	}
 
-	private function Y() { // D' U E'
-		$this->cube =
+	private function Y() // D' U E'
+	{$this->cube =
 			$this->rotate(substr($this->cube, 0, 9), 1) .
 			substr($this->cube, 18, 9) .
 			substr($this->cube, 27, 9) .
@@ -140,7 +146,8 @@ final class Cube
 			$this->rotate(substr($this->cube, 45, 9), 3);
 	}
 
-	private function Z() {
+	private function Z()
+	{
 		$this->front();
 		$this->back();
 		$this->back();
@@ -148,7 +155,8 @@ final class Cube
 		$this->standing();
 	}
 
-	private function back() {
+	private function back()
+	{
 		$this->Y();
 		$this->Y();
 		$this->front();
@@ -156,7 +164,8 @@ final class Cube
 		$this->Y();
 	}
 
-	private function right() {
+	private function right()
+	{
 		$this->Y();
 		$this->front();
 		$this->Y();
@@ -164,7 +173,8 @@ final class Cube
 		$this->Y();
 	}
 
-	private function left() {
+	private function left()
+	{
 		$this->Y();
 		$this->Y();
 		$this->Y();
@@ -172,7 +182,8 @@ final class Cube
 		$this->Y();
 	}
 
-	private function up() {
+	private function up()
+	{
 		$this->X();
 		$this->X();
 		$this->X();
@@ -180,7 +191,8 @@ final class Cube
 		$this->X();
 	}
 
-	private function down() {
+	private function down()
+	{
 		$this->X();
 		$this->front();
 		$this->X();
@@ -188,7 +200,8 @@ final class Cube
 		$this->X();
 	}
 
-	private function middle() {
+	private function middle()
+	{
 		$this->left();
 		$this->left();
 		$this->left();
@@ -198,7 +211,8 @@ final class Cube
 		$this->X();
 	}
 
-	private function equatorial() {
+	private function equatorial()
+	{
 		$this->up();
 		$this->down();
 		$this->down();
@@ -208,7 +222,8 @@ final class Cube
 		$this->Y();
 	}
 
-	private function standing() {
+	private function standing()
+	{
 		$this->Y();
 		$this->middle();
 		$this->Y();
@@ -216,29 +231,37 @@ final class Cube
 		$this->Y();
 	}
 
-	public function __toString() {
+	public function __toString()
+	{
 		return self::smallCube($this->cube);
 		return self::cube2Text($this->cube, true);
 	}
 
-	public static function cube2Text($cubes, $ansi=false, $html=false) {
+	public static function cube2Text($cubes, $ansi=false, $html=false)
+	{
 		if ($ansi) {
 			$cube = array();
 			for ($i=0; $i < strlen($cubes); $i++) {
 				$cube[$i] = "\33[";
 				switch((int)(strpos(self::SOLVED_CUBE, $cubes[$i]) / 9)) {
 					case 0:
-						$cube[$i] .= '30;42'; break;  // Green
+						$cube[$i] .= '30;42';
+						break;  // Green
 					case 1:
-						$cube[$i] .= '30;41'; break;  // Red
+						$cube[$i] .= '30;41';
+						break;  // Red
 					case 2:
-						$cube[$i] .= '30;103'; break;  // Yellow
+						$cube[$i] .= '30;103';
+						break;  // Yellow
 					case 3:
-						$cube[$i] .= '30;43'; break;  // Orange
+						$cube[$i] .= '30;43';
+						break;  // Orange
 					case 4:
-						$cube[$i] .= '30;47'; break;  // White
+						$cube[$i] .= '30;47';
+						break;  // White
 					case 5:
-						$cube[$i] .= '30;44'; break;  // Blue
+						$cube[$i] .= '30;44';
+						break;  // Blue
 				}
 
 				$cube[$i] .= 'm';
@@ -291,23 +314,30 @@ final class Cube
 		return $str;
 	}
 
-	public static function smallCube($cubes) {
+	public static function smallCube($cubes)
+	{
 		$cube = array();
 		for ($i=0; $i < strlen($cubes); $i++) {
 			$cube[$i] = "\33[";
 			switch((int)(strpos(self::SOLVED_CUBE, $cubes[$i]) / 9)) {
 				case 0:
-					$cube[$i] .= '30;42'; break;  // Green
+					$cube[$i] .= '30;42';
+					break;  // Green
 				case 1:
-					$cube[$i] .= '30;41'; break;  // Red
+					$cube[$i] .= '30;41';
+					break;  // Red
 				case 2:
-					$cube[$i] .= '30;103'; break;  // Yellow
+					$cube[$i] .= '30;103';
+					break;  // Yellow
 				case 3:
-					$cube[$i] .= '30;43'; break;  // Orange
+					$cube[$i] .= '30;43';
+					break;  // Orange
 				case 4:
-					$cube[$i] .= '30;47'; break;  // White
+					$cube[$i] .= '30;47';
+					break;  // White
 				case 5:
-					$cube[$i] .= '30;44'; break;  // Blue
+					$cube[$i] .= '30;44';
+					break;  // Blue
 			}
 
 			$cube[$i] .= 'm';

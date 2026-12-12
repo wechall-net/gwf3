@@ -15,8 +15,7 @@ $url = "challenge/Mawekl/are_you_blind/index.php";
 $creators = "Mawekl";
 $tags = 'MySQL,Exploit';
 
-if (false === blightInstall())
-{
+if (false === blightInstall()) {
 	die('DB ERROR!');
 }
 

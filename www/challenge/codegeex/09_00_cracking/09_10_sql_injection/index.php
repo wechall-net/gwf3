@@ -22,8 +22,7 @@ $chall->showHeader();
 
 echo $cgx->getInfoBox();
 
-if ($cgx->hasVideo())
-{
+if ($cgx->hasVideo()) {
 	echo $cgx->getVideoBoxes();
 }
 

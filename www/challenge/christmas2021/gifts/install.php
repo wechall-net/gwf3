@@ -3,8 +3,7 @@ chdir("../../../");
 require_once("challenge/html_head.php");
 $title = '2021 Christmas Gifts';
 html_head("Install: $title");
-if (!GWF_User::isAdminS())
-{
+if (!GWF_User::isAdminS()) {
 	return htmlSendToLogin("Better be admin !");
 }
 $score = 4;

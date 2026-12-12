@@ -30,23 +30,20 @@ function utf8_stringCompare($a, $b)
 	# If length is not the same we can return false early.
 	$len_a = mb_strlen($a);
 	$len_b = mb_strlen($b);
-	if ($len_a !== $len_b)
-	{
+	if ($len_a !== $len_b) {
 		return false;
 	}
 
 	usleep(50000); # Training emulate sidechannel
 
 	# We have to check further!
-	for ($i = 0; $i < $len_a; $i++)
-	{
+	for ($i = 0; $i < $len_a; $i++) {
 		# Next char
 		$char_a = mb_substr($a, $i, 1);
 		$char_b = mb_substr($b, $i, 1);
 
 		# Compare
-		if ($char_a !== $char_b)
-		{
+		if ($char_a !== $char_b) {
 			return false; # Char $i mismatched
 		}
 

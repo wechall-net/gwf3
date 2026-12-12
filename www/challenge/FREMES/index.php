@@ -8,13 +8,10 @@ if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 }
 $chall->showHeader();
 
-if (false !== ($answer = Common::getPostString('answer', false)))
-{
-	if (false === ($key = GWF_Session::get('FREMEN_KEY', false)))
-	{
+if (false !== ($answer = Common::getPostString('answer', false))) {
+	if (false === ($key = GWF_Session::get('FREMEN_KEY', false))) {
 		echo GWF_HTML::error('Fremes', $chall->lang('err_try'));
-	} else
-	{
+	} else {
 		$solution = GWF_Numeric::baseConvert($key, 2, 16);
 		$slen = strlen($solution);
 		$wlen = 128 / 4;
@@ -23,11 +20,9 @@ if (false !== ($answer = Common::getPostString('answer', false)))
 
 		$answer = strtoupper($answer);
 		$solution = strtoupper($solution);
-		if (($answer === $solution) || (substr($answer, 2) === $solution))
-		{
+		if (($answer === $solution) || (substr($answer, 2) === $solution)) {
 			$chall->onChallengeSolved(GWF_Session::getUserID());
-		} else
-		{
+		} else {
 			echo WC_HTML::error('err_wrong');
 		}
 	}

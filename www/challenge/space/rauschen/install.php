@@ -5,8 +5,7 @@ require_once('challenge/html_head.php');
 define('GWF_PAGE_TITLE', 'Rauschen');
 $title = GWF_PAGE_TITLE;
 html_head("Install: $title");
-if (!GWF_User::isAdminS())
-{
+if (!GWF_User::isAdminS()) {
 	return htmlSendToLogin('Better be admin!');
 }
 $score = 2;

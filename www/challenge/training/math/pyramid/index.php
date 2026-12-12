@@ -81,8 +81,7 @@ function math_pyramid_check(WC_Challenge $chall, $formula, $maxlen, $precision=4
 	$back = GWF_HTML::message('Math Pyramid', $chall->lang('msg_formula', array(htmlspecialchars($fa))), false);
 
 	$correct = 0;
-	foreach ($tests as $a => $result)
-	{
+	foreach ($tests as $a => $result) {
 		$result2 = $eval->evaluate("f($a)");
 		$result = sprintf('%.0' . $precision . 'f', $result);
 		$result2 = sprintf('%.0' . $precision . 'f', $result2);

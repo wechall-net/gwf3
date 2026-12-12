@@ -9,12 +9,10 @@ function encrypt($input)
 {
 	return eval("return (('0x'.unpack('H*', '$input')) * 37 + 13);");
 }
-if (isset($_GET['encrypt']))
-{
+if (isset($_GET['encrypt'])) {
 	$encrypt = encrypt(addslashes(Common::getGetString('input')));
 	dldc_output("After encryption: $encrypt");
-	if ($encrypt === $CORRECT)
-	{
+	if ($encrypt === $CORRECT) {
 		dldc_challenge_solved('crypto101');
 	}
 }

@@ -10,10 +10,8 @@
 function blightDB()
 {
 	static $db;
-	if (!isset($db))
-	{
-		if (false === ($db = gdo_db_instance(BLIGHT_DBHOST, BLIGHT_USER, BLIGHT_PASS, BLIGHT_DB)))
-		{
+	if (!isset($db)) {
+		if (false === ($db = gdo_db_instance(BLIGHT_DBHOST, BLIGHT_USER, BLIGHT_PASS, BLIGHT_DB))) {
 			die('Cannot connect to db!');
 		}
 		$db->setVerbose(false);
@@ -51,8 +49,7 @@ function blightInstall()
 function blightVuln($password)
 {
 	# Do not mess with other sessions!
-	if ((strpos($password, '/*') !== false) || (stripos($password, 'blight') !== false))
-	{
+	if ((strpos($password, '/*') !== false) || (stripos($password, 'blight') !== false)) {
 		return false;
 	}
 
@@ -144,8 +141,7 @@ function blightGetHash()
 function blightInit()
 {
 	$attemp = blightAttemp();
-	if ($attemp < 0)
-	{
+	if ($attemp < 0) {
 		blightReset();
 	}
 }

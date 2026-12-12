@@ -13,8 +13,7 @@ $url = "challenge/training/encodings/url/saw_lotion.php?p=$solution&cid=52#passw
 $msg = $chall->lang('message', array($url));
 $message = '';
 $len = strlen($msg);
-for ($i = 0; $i < $len; $i++)
-{
+for ($i = 0; $i < $len; $i++) {
 	$message .= sprintf('%%%02X', ord($msg[$i]));
 }
 echo GWF_Box::box($chall->lang('info', array($message)), $chall->lang('title'));

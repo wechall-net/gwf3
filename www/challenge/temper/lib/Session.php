@@ -26,8 +26,7 @@ class Session
 	 */
 	public static function instance()
 	{
-		if ((!self::$INSTANCE) && (!self::$STARTED))
-		{
+		if ((!self::$INSTANCE) && (!self::$STARTED)) {
 			self::$INSTANCE = self::start();
 			self::$STARTED = true; # only one try
 		}
@@ -61,10 +60,8 @@ class Session
 
 	public static function set($key, $value)
 	{
-		if ($session = self::instance())
-		{
-			if (@$session->cookieData[$key] !== $value)
-			{
+		if ($session = self::instance()) {
+			if (@$session->cookieData[$key] !== $value) {
 				$session->cookieChanged = true;
 				$session->cookieData[$key] = $value;
 			}
@@ -73,10 +70,8 @@ class Session
 
 	public static function remove($key)
 	{
-		if ($session = self::instance())
-		{
-			if (isset($session->cookieData[$key]))
-			{
+		if ($session = self::instance()) {
+			if (isset($session->cookieData[$key])) {
 				$session->cookieChanged = true;
 				unset($session->cookieData[$key]);
 			}
@@ -85,8 +80,7 @@ class Session
 
 	public static function commit()
 	{
-		if (self::$INSTANCE)
-		{
+		if (self::$INSTANCE) {
 			self::$INSTANCE->setCookie();
 		}
 	}
@@ -107,10 +101,8 @@ class Session
 	private static function start($cookieValue=true, $cookieIP=true)
 	{
 		# Parse cookie value
-		if ($cookieValue === true)
-		{
-			if (!isset($_COOKIE[self::$COOKIE_NAME]))
-			{
+		if ($cookieValue === true) {
+			if (!isset($_COOKIE[self::$COOKIE_NAME])) {
 				self::setDummyCookie();
 				return false;
 			}
@@ -118,23 +110,19 @@ class Session
 		}
 
 		# Special first cookie
-		if ($cookieValue === self::DUMMY_COOKIE_CONTENT)
-		{
+		if ($cookieValue === self::DUMMY_COOKIE_CONTENT) {
 			$session = self::createSession($cookieIP);
 		}
 		# Try to reload
-		elseif ($session = self::reloadCookie($cookieValue, $cookieIP))
-		{
+		elseif ($session = self::reloadCookie($cookieValue, $cookieIP)) {
 			if ((!$session->ipCheck()) ||
-				(!$session->timeCheck()))
-			{
+				(!$session->timeCheck())) {
 				self::setDummyCookie();
 				return false;
 			}
 		}
 		# Set special first dummy cookie
-		else
-		{
+		else {
 			self::setDummyCookie();
 			return false;
 		}
@@ -144,17 +132,13 @@ class Session
 
 	public static function reloadCookie($cookieValue)
 	{
-		if ($decrypted = AES::decryptIV($cookieValue, TEMPER_SALT))
-		{
-			if ($decoded = zlib_decode($decrypted))
-			{
+		if ($decrypted = AES::decryptIV($cookieValue, TEMPER_SALT)) {
+			if ($decoded = zlib_decode($decrypted)) {
 				$sess = new self();
-				if ($sess->cookieData = json_decode(rtrim($decoded, "\x00"), true))
-				{
+				if ($sess->cookieData = json_decode(rtrim($decoded, "\x00"), true)) {
 					self::$INSTANCE = $sess;
 					return $sess;
-				} else
-				{
+				} else {
 					self::setDummyCookie();
 				}
 			}
@@ -164,8 +148,7 @@ class Session
 
 	public function ipCheck()
 	{
-		if ($ip = @$this->cookieData['lock_ip'])
-		{
+		if ($ip = @$this->cookieData['lock_ip']) {
 			return $ip === @$_SERVER['REMOTE_ADDR'];
 		}
 		return true;
@@ -173,10 +156,8 @@ class Session
 
 	public function timeCheck()
 	{
-		if ($time = self::get('sess_time', time()))
-		{
-			if (($time + self::$COOKIE_SECONDS) < time())
-			{
+		if ($time = self::get('sess_time', time())) {
+			if (($time + self::$COOKIE_SECONDS) < time()) {
 				return false;
 			}
 		}
@@ -185,16 +166,14 @@ class Session
 
 	private function setCookie()
 	{
-		if ($this->cookieChanged)
-		{
+		if ($this->cookieChanged) {
 			if (!setcookie(self::$COOKIE_NAME,
 				$this->cookieContent(),
 				time() + self::$COOKIE_SECONDS,
 				'/',
 				self::$COOKIE_DOMAIN,
 				self::cookieSecure(),
-				!self::$COOKIE_JS))
-			{
+				!self::$COOKIE_JS)) {
 				die('ERROR SETTING COOKIE!');
 			}
 			$this->cookieChanged = false;
@@ -203,8 +182,7 @@ class Session
 
 	public function cookieContent()
 	{
-		if (!$this->cookieData)
-		{
+		if (!$this->cookieData) {
 			$this->cookieData = array(
 				'sess_id' => microtime(true) . rand(1000, 9999),
 			);

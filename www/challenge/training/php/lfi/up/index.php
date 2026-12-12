@@ -1,7 +1,6 @@
 <?php
 # Higlighter Plain
-if (isset($_GET['show']) && $_GET['show'] === 'source')
-{
+if (isset($_GET['show']) && $_GET['show'] === 'source') {
 	header('Content-Type: text/plain; charset=utf8;');
 	echo file_get_contents('index.php');
 	die();
@@ -19,8 +18,7 @@ if (false === ($chall = WC_Challenge::getByTitle('Training: PHP LFI'))) {
 $chall->showHeader();
 
 # Highlighter BBCode
-if (isset($_GET['highlight']) && $_GET['highlight'] === 'christmas')
-{
+if (isset($_GET['highlight']) && $_GET['highlight'] === 'christmas') {
 	echo GWF_Message::display('[PHP]' . file_get_contents($_SERVER['SCRIPT_FILENAME']) . '[/PHP]');
 	require_once('challenge/html_foot.php');
 	return;
@@ -39,7 +37,9 @@ $url = 'index.php?file=';
 $ex = array('welcome', 'news', 'forums');
 $showsrc1 = 'index.php?show=source';
 $showsrc2 = 'index.php?highlight=christmas';
-foreach ($ex as $i => $e) { $ex[$i] = htmlspecialchars($url . $e); }
+foreach ($ex as $i => $e) {
+	$ex[$i] = htmlspecialchars($url . $e);
+}
 echo GWF_Box::box($chall->lang('info', array(GWF_Message::display('[PHP]' . $code . PHP_EOL . $code2 . '[/PHP]'), '../solution.php', $showsrc1, $showsrc2, $ex[0], $ex[1], $ex[2])), $chall->lang('title'));
 
 # Execute the code, using eval.
@@ -50,16 +50,19 @@ eval($code . $code_emulate_pnb); # eval the first line
 echo '<div class="box">' . PHP_EOL;
 echo '<div class="box_t">' . $chall->lang('example_title') . ' (' . htmlspecialchars($filename) . ')' . '</div>' . PHP_EOL;
 echo '<div class="box_c">' . PHP_EOL;
-if (lfiIsSafeDir($filename) === true) { eval($code2); } # Eval the second line, when safe.
-else { echo GWF_HTML::error('LFI', $chall->lang('err_basedir'), false); }
+if (lfiIsSafeDir($filename) === true) {
+	eval($code2);
+} # Eval the second line, when safe.
+else {
+	echo GWF_HTML::error('LFI', $chall->lang('err_basedir'), false);
+}
 echo '</div>' . PHP_EOL;
 echo '</div>' . PHP_EOL;
 GWF_Debug::setMailOnError(true);
 GWF_Debug::setDieOnError(true);
 
 # Show credits box
-if (false !== ($minus = GWF_User::getByName('minus')))
-{
+if (false !== ($minus = GWF_User::getByName('minus'))) {
 	echo GWF_Box::box($chall->lang('credits', array($minus->displayProfileLink())));
 }
 

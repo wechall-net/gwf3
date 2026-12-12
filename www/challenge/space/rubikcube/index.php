@@ -14,8 +14,7 @@ require_once('challenge/html_head.php');
 require_once 'challenge/space/rubikcube/cube.php';
 require_once 'challenge/space/rubikcube/api.php';
 
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/space/rubikcube/index.php', false);
 }
 

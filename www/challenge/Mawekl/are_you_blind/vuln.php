@@ -9,10 +9,8 @@
 function blightDB()
 {
 	static $db;
-	if (!isset($db))
-	{
-		if (false === ($db = gdo_db_instance(BLIGHT4_DBHOST, BLIGHT4_USER, BLIGHT4_PASS, BLIGHT4_DB)))
-		{
+	if (!isset($db)) {
+		if (false === ($db = gdo_db_instance(BLIGHT4_DBHOST, BLIGHT4_USER, BLIGHT4_PASS, BLIGHT4_DB))) {
 			die('Cannot connect to db!');
 		}
 		$db->setVerbose(false);
@@ -50,14 +48,12 @@ function blightInstall()
 function blightVuln(WC_Challenge $chall, $password, $attempt)
 {
 	# Do not mess with other sessions!
-	if ((strpos($password, '/*') !== false) || (stripos($password, 'blight') !== false))
-	{
+	if ((strpos($password, '/*') !== false) || (stripos($password, 'blight') !== false)) {
 		return $chall->lang('mawekl_blinds_you', array($attempt));
 	}
 
 	# And please, no timing attempts!
-	if ((stripos($password, 'benchmark') !== false) || (stripos($password, 'sleep') !== false))
-	{
+	if ((stripos($password, 'benchmark') !== false) || (stripos($password, 'sleep') !== false)) {
 		return $chall->lang('mawekl_blinds_you', array($attempt));
 	}
 
@@ -103,8 +99,7 @@ function blightSetAttempt($attempt)
  */
 function blightReset($consec=true)
 {
-	if ($consec)
-	{
+	if ($consec) {
 		# Reset consecutive success counter.
 		blightFailed();
 	}
@@ -129,8 +124,7 @@ function blightAttemp()
 	$db = blightDB();
 	$sessid = GWF_Session::getSessSID();
 	$query = "SELECT attemp FROM blight WHERE sessid=$sessid";
-	if (false === ($result = $db->queryFirst($query)))
-	{
+	if (false === ($result = $db->queryFirst($query))) {
 		return -1;
 	}
 	return (int)$result['attemp'];
@@ -148,8 +142,7 @@ function blightGetHash()
 	$db = blightDB();
 	$sessid = GWF_Session::getSessSID();
 	$query = "SELECT password FROM blight WHERE sessid=$sessid";
-	if (false === ($result = $db->queryFirst($query)))
-	{
+	if (false === ($result = $db->queryFirst($query))) {
 		return false;
 	}
 	return $result['password'];
@@ -162,8 +155,7 @@ function blightGetHash()
 function blightInit()
 {
 	$attemp = blightAttemp();
-	if ($attemp < 0)
-	{
+	if ($attemp < 0) {
 		blightReset(false);
 	}
 }
@@ -183,8 +175,7 @@ function blightSolved()
 
 	blightReset(false);
 
-	if ($solvecount >= BLIGHT4_CONSEC)
-	{
+	if ($solvecount >= BLIGHT4_CONSEC) {
 		GWF_Session::remove('BLIGHT4_CONSECUTIVE');
 		return true;
 	}
@@ -208,11 +199,9 @@ function blightFailed()
  */
 function blightTimeout()
 {
-	if (false === ($start = GWF_Session::getOrDefault('BLIGHT4_TIME_START', false)))
-	{
+	if (false === ($start = GWF_Session::getOrDefault('BLIGHT4_TIME_START', false))) {
 		return true;
-	} else
-	{
+	} else {
 		return (time() - $start) > BLIGHT4_TIME;
 	}
 }

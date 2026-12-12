@@ -4,8 +4,7 @@ define('GWF_PAGE_TITLE', 'Training: Net Ports');
 require_once('challenge/html_head.php'); # output start of website
 
 # Get the challenge
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/training/net/ports/index.php', false);
 }
 
@@ -14,8 +13,7 @@ $chall->showHeader();
 
 $PORT = 42;
 
-if ($_SERVER['REMOTE_PORT'] == $PORT)
-{
+if ($_SERVER['REMOTE_PORT'] == $PORT) {
 	$chall->onChallengeSolved();
 }
 

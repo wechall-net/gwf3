@@ -5,8 +5,7 @@ chdir('../../../');
 define('GWF_PAGE_TITLE', 'PHP 0819');
 require_once('challenge/html_head.php');
 
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/space/php0819/index.php', false);
 }
 
@@ -21,10 +20,8 @@ require_once 'challenge/space/php0819/php0819.php';
 
 echo GWF_Box::box($chall->lang('info', array(GWF_WEB_ROOT . 'profile/space')), $chall->lang('title'));
 
-if (isset($_GET['eval']))
-{
-	if (true === $challenge())
-	{
+if (isset($_GET['eval'])) {
+	if (true === $challenge()) {
 		$chall->onChallengeSolved(GWF_Session::getUserID());
 	}
 }

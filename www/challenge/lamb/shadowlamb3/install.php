@@ -13,8 +13,7 @@ $creators = "Gizmore";
 $tags = 'Fun';
 
 require_once 'challenge/lamb/shadowlamb1/WC5Lamb_Solution.php';
-if (false === GDO::table('WC5Lamb_Solution')->createTable(false))
-{
+if (false === GDO::table('WC5Lamb_Solution')->createTable(false)) {
 	die('Oops 0815!');
 }
 

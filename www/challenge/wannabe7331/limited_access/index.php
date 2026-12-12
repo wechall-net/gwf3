@@ -9,8 +9,7 @@ $chall->showHeader();
 
 echo GWF_Box::box($chall->lang('info', array('protected/protected.php', 'index.php?show=htaccess')), $chall->lang('title'));
 
-if (Common::getGet('show') !== false)
-{
+if (Common::getGet('show') !== false) {
 	$source =
 		'[CODE title=.htaccess]' .
 		file_get_contents('challenge/wannabe7331/limited_access/protected/.htaccess') .

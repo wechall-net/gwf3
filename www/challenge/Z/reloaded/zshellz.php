@@ -17,8 +17,7 @@ global $allowcmd;
 global $noresponse;
 
 $title = 'Z - Reloaded';
-if (false === ($chall = WC_Challenge::getByTitle($title)))
-{
+if (false === ($chall = WC_Challenge::getByTitle($title))) {
 	$chall = WC_Challenge::dummyChallenge($title, 6, '/challenge/Z/reloaded', false);
 }
 
@@ -44,14 +43,11 @@ zreload($level);
 function zreloadGetDebug()
 {
 	$data = GWF_Session::getSessData();
-	foreach ($data as $key => $value)
-	{
-		if (Common::strStartsWith($key, 'csrf'))
-		{
+	foreach ($data as $key => $value) {
+		if (Common::strStartsWith($key, 'csrf')) {
 			continue;
 		}
-		if (in_array($key, array('sess_expire', 'returnto', 'user')))
-		{
+		if (in_array($key, array('sess_expire', 'returnto', 'user'))) {
 			continue;
 		}
 		var_dump($key);
@@ -65,8 +61,7 @@ function zreloadShowShell($shellid, $narrator, $level, $onfocus=true)
 	global $prompt, $title;
 
 	$sn = 'zreload_shell_' . $shellid;
-	if (!GWF_Session::exists($sn))
-	{
+	if (!GWF_Session::exists($sn)) {
 		GWF_Session::set($sn, array());
 	}
 
@@ -107,8 +102,7 @@ input.focus();
 function zreloadPrintShell($shellid)
 {
 	$sn = 'zreload_shell_' . $shellid;
-	if (!GWF_Session::exists($sn))
-	{
+	if (!GWF_Session::exists($sn)) {
 		GWF_Session::set($sn, array());
 	}
 
@@ -116,8 +110,7 @@ function zreloadPrintShell($shellid)
 	GWF_Session::set($sn, array_slice($lines, -ZRELOAD_NUM_LINES));
 
 	$back = '';
-	foreach ($lines as $line)
-	{
+	foreach ($lines as $line) {
 		$back .= '<div>' . $line . '</div>';
 	}
 	return $back;
@@ -128,18 +121,15 @@ function zreload($level)
 {
 	# check level
 	$level = (int)$level;
-	if (!GWF_Session::exists('zreload'))
-	{
+	if (!GWF_Session::exists('zreload')) {
 		GWF_Session::set('zreload', 1);
 		$level = 1;
 	}
 	$sesslvl = GWF_Session::get('zreload');
-	if ($sesslvl != $level) # THE Levelid via POST is useless
-	{
+	if ($sesslvl != $level) { # THE Levelid via POST is useless
 		$level = (int)$sesslvl;
 	}
-	if ($level < 1)
-	{
+	if ($level < 1) {
 		$level = 1;
 	}
 
@@ -149,40 +139,33 @@ function zreload($level)
 	$noresponse = false;
 	$shellid = (int)Common::getPost('shellid');
 	#echo $shellid;
-	if ($shellid == 0)
-	{
+	if ($shellid == 0) {
 		$shellid = ZRELOAD_LOCALHOST;
 	}
 
-	if (!(array_key_exists($shellid, $zshellz)))
-	{
+	if (!(array_key_exists($shellid, $zshellz))) {
 		htmlDisplayError('Unknown Shell');
-	} else
-	{
-		if (false !== ($input = Common::getPostString('input', false)))
-		{
+	} else {
+		if (false !== ($input = Common::getPostString('input', false))) {
 			$input = preg_replace('/[ ]{2,}/', ' ', $input);
 		}
 
 		zreload_do_before_actions();
 
 		# append your input to level
-		if ($input !== false && $noresponse === false)
-		{
+		if ($input !== false && $noresponse === false) {
 			zreloadAppendToShell($shellid, $input, true);
 		}
 
 		$answers = zshellzAnswers($level);
 
-		if ($input !== false)
-		{
+		if ($input !== false) {
 			$solved = zreloadCheckInput($shellid, $input, $answers);
 		}
 
 		$level = GWF_Session::get('zreload');
 
-		if ($input && $solved)
-		{
+		if ($input && $solved) {
 			zreloadNextLevel($level);
 			$level++;
 		}
@@ -198,37 +181,48 @@ function zreloadNextLevel($oldLevel)
 	$oldLevel++;
 	GWF_Session::set('zreload', $oldLevel);
 	$actions = zshellzActionsAfter($oldLevel);
-	foreach ($actions as $action => $data)
-	{
+	foreach ($actions as $action => $data) {
 		zreloadAction($action, $data);
 	}
 	$actions = zshellzActionsBefore($oldLevel);
-	foreach ($actions as $action => $data)
-	{
+	foreach ($actions as $action => $data) {
 		zreloadAction($action, $data);
 	}
 }
 
 function zreloadAction($action, $data)
 {
-	switch ($action)
-	{
-		case ZRELOAD_CLEAR: zreloadClearShells(); break;
-		case ZRELOAD_LOCALHOST: zreloadAppendToShell(ZRELOAD_LOCALHOST, $data); break;
-		case ZRELOAD_REMOTE: zreloadAppendToShell(ZRELOAD_REMOTE, $data); break;
-		case ZRELOAD_MSSQL: zreloadAppendToShell(ZRELOAD_MSSQL, $data); break;
-		case ZRELOAD_SOLVED: global $chall; $chall->onChallengeSolved(GWF_Session::getUserID()); break;
-		case ZRELOAD_PROMPT: global $prompt; $prompt = $data; break;
-		case ZRELOAD_TITLE: global $title; $title = $data; break;
-		case ZRELOAD_NOCMD: global $allowcmd; $allowcmd = false; break;
-		case ZRELOAD_NO_RESPONSE: global $noresponse; $noresponse = true; break;
+	switch ($action) {
+		case ZRELOAD_CLEAR: zreloadClearShells();
+			break;
+		case ZRELOAD_LOCALHOST: zreloadAppendToShell(ZRELOAD_LOCALHOST, $data);
+			break;
+		case ZRELOAD_REMOTE: zreloadAppendToShell(ZRELOAD_REMOTE, $data);
+			break;
+		case ZRELOAD_MSSQL: zreloadAppendToShell(ZRELOAD_MSSQL, $data);
+			break;
+		case ZRELOAD_SOLVED: global $chall;
+			$chall->onChallengeSolved(GWF_Session::getUserID());
+			break;
+		case ZRELOAD_PROMPT: global $prompt;
+			$prompt = $data;
+			break;
+		case ZRELOAD_TITLE: global $title;
+			$title = $data;
+			break;
+		case ZRELOAD_NOCMD: global $allowcmd;
+			$allowcmd = false;
+			break;
+		case ZRELOAD_NO_RESPONSE: global $noresponse;
+			$noresponse = true;
+			break;
 	}
 }
 
-function zreloadGetShellConfig($shellid){
+function zreloadGetShellConfig($shellid)
+{
 	global $zshellz;
-	if (!isset($zshellz[$shellid]))
-	{
+	if (!isset($zshellz[$shellid])) {
 		htmlDisplayError('Unknown Shell ID in ' . __FILE__ . ' Line ' . __LINE__);
 		return array('ERR', 'ERR');
 	}
@@ -239,23 +233,20 @@ function zreloadAppendToShell($shellid, $input, $withPrompt=false, $withXSS=fals
 {
 	global $prompt, $noresponse;
 
-	if ($withPrompt)
-	{
+	if ($withPrompt) {
 		//		$shellcfg = zreloadGetShellConfig($shellid);
 		//		$prompt = $shellcfg[1];
 		$input = $prompt . ' ' . $input;
 	}
 
-	if (!$withXSS)
-	{
+	if (!$withXSS) {
 		$input = htmlspecialchars($input);
 		#		$input = nl2br($input);
 	}
 
 	$sessname = 'zreload_shell_' . $shellid;
 
-	if (!GWF_Session::exists($sessname))
-	{
+	if (!GWF_Session::exists($sessname)) {
 		GWF_Session::set($sessname, array());
 	}
 
@@ -290,8 +281,7 @@ function zreloadCheckInput($shellid, $input, array $answers)
 	$input_cmd = Common::substrUntil($input, ' ');
 	$function = 'zreload_func_' . $input_cmd;
 
-	foreach ($answers as $answer)
-	{
+	foreach ($answers as $answer) {
 		$answer_cmd = Common::substrUntil($answer, ' ');
 
 		# DBG
@@ -306,42 +296,31 @@ function zreloadCheckInput($shellid, $input, array $answers)
 		//			$input =strtolower($input);
 		//		}
 		//
-		if ($input === $answer)
-		{
+		if ($input === $answer) {
 			return true;
 		}
 	}
 
-	foreach ($answers as $answer)
-	{
-		if ($input === 'ssh -L 222:164.109.44.69:22 10.2.2.2' && $level === 9)
-		{
+	foreach ($answers as $answer) {
+		if ($input === 'ssh -L 222:164.109.44.69:22 10.2.2.2' && $level === 9) {
 			$output = 'Almost, but think again :-) Or read the manual.';
 			break;
-		} elseif ($input_cmd === $answer_cmd && $allowcmd)
-		{
+		} elseif ($input_cmd === $answer_cmd && $allowcmd) {
 			$output = 'Yes, you have to use ' . $answer_cmd . '.';
 			break;
-		} elseif (function_exists($function) && $allowcmd)
-		{
+		} elseif (function_exists($function) && $allowcmd) {
 			$output = call_user_func($function, $shellid, Common::substrFrom($input, ' '));
 			break;
-		} elseif ($input_cmd === '')
-		{
+		} elseif ($input_cmd === '') {
 			$output = '';
-		} elseif ($allowcmd)
-		{
+		} elseif ($allowcmd) {
 			$output = 'Unknown command: ' . htmlspecialchars($input_cmd);
-		} elseif ($noresponse)
-		{
+		} elseif ($noresponse) {
 			$output = 'Authentication failure.';
-		} else
-		{
-			if ($input_cmd === 'reset')
-			{
+		} else {
+			if ($input_cmd === 'reset') {
 				$output = zreload_func_reset($shellid, '');
-			} else
-			{
+			} else {
 				$output = 'Wrong.';
 			}
 		}
@@ -357,8 +336,7 @@ function zreloadCheckInput($shellid, $input, array $answers)
 ###########################
 function zreload_func_help($shellid, $args)
 {
-	if (false === ($chall = WC_Challenge::getByTitle('Z - Reloaded')))
-	{
+	if (false === ($chall = WC_Challenge::getByTitle('Z - Reloaded'))) {
 		$chall = WC_Challenge::dummyChallenge('Z - Reloaded', 6, '/challenge/Z/reloaded', false);
 	}
 	return $chall->lang('cmd_help');
@@ -381,8 +359,7 @@ function zreload_func_reset($shellid, $args)
 function zreload_func_ls($shellid, $args)
 {
 	$args = explode(' ', $args);
-	switch ($args[0])
-	{
+	switch ($args[0]) {
 		case '/': case '': return 'etc, bin, usr, root, pron, games';
 		case 'bin': case '/bin': return 'clear ls man reset';
 		case 'pron': case '/pron': return 'quangntenemy_vs_bbq.mpg unhandled_moarns.mp3 mutant_vampire_lesbians.avi';
@@ -394,8 +371,7 @@ function zreload_func_ls($shellid, $args)
 
 function zreload_func_man($shellid, $args)
 {
-	if ('' === ($args = trim($args)))
-	{
+	if ('' === ($args = trim($args))) {
 		zreloadAppendToShell($shellid, 'Try man google.', false, true);
 		return;
 	}
@@ -410,8 +386,7 @@ function zreload_do_before_actions()
 {
 	# Do action for level
 	$actions = zshellzActionsBefore(GWF_Session::get('zreload'));
-	foreach ($actions as $action => $data)
-	{
+	foreach ($actions as $action => $data) {
 		zreloadAction($action, $data);
 	}
 }

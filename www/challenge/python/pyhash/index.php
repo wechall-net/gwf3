@@ -4,20 +4,16 @@ chdir('../../../');
 define('GWF_PAGE_TITLE', "PyHash");
 require_once('challenge/html_head.php');
 require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 1, 'challenge/python/pyhash/index.php', $secret[1]);
 }
 
 $chall->showHeader();
 
-if (isset($_POST['answer']))
-{
-	if ($_POST['answer'] == $secret[0])
-	{
+if (isset($_POST['answer'])) {
+	if ($_POST['answer'] == $secret[0]) {
 		echo GWF_HTML::error($chall->getTitle(), $chall->lang('err_too_easy'));
-	} else
-	{
+	} else {
 		$chall->onCheckSolution();
 	}
 }

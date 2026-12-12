@@ -24,8 +24,7 @@ echo $pagemenu;
 echo GWF_Table::start('ranking_table');
 echo GWF_Table::displayHeaders1($headers, "?page=1&by=%BY%&dir=%DIR%");
 $result = $table->select('*', '', "$by $dir", null, $ipp, $from);
-while ($user = $table->fetch($result, GDO::ARRAY_O))
-{
+while ($user = $table->fetch($result, GDO::ARRAY_O)) {
 	$user instanceof DLDC_User;
 	echo GWF_Table::rowStart();
 	echo GWF_Table::column($user->getVar('level'), 'gwf_num');

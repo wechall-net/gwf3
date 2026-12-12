@@ -11,8 +11,7 @@ chdir("../../../");
 require_once("challenge/html_head.php");
 $title = '2013 New Years Special';
 html_head("Install: $title");
-if (!GWF_User::isAdminS())
-{
+if (!GWF_User::isAdminS()) {
 	return htmlSendToLogin("Better be admin !");
 }
 $solution = false;
@@ -23,8 +22,7 @@ $tags = 'Special,Crypto';
 
 WC_Challenge::installChallenge($title, $solution, $score, $url, $creators, $tags, true, WC_Challenge::CHALL_CASE_I);
 
-if (!($user = GWF_User::getByName('Rudolph2013')))
-{
+if (!($user = GWF_User::getByName('Rudolph2013'))) {
 	$user = new GWF_User(array(
 		'user_id' => '0',
 		'user_options' => GWF_User::BOT | GWF_User::MAIL_APPROVED | GWF_User::EMAIL_GPG,
@@ -34,14 +32,12 @@ if (!($user = GWF_User::getByName('Rudolph2013')))
 		'user_email' => 'rudolph2013@gizmore.org',
 	));
 	$user->insert();
-} else
-{
+} else {
 	$user->saveOption(GWF_User::EMAIL_GPG, true);
 }
 GWF_PublicKey::updateKey($user->getID(), $key1);
 
-if (!($user = GWF_User::getByName('Silvester2013')))
-{
+if (!($user = GWF_User::getByName('Silvester2013'))) {
 	$user = new GWF_User(array(
 		'user_id' => '0',
 		'user_options' => GWF_User::BOT | GWF_User::MAIL_APPROVED | GWF_User::EMAIL_GPG,
@@ -51,8 +47,7 @@ if (!($user = GWF_User::getByName('Silvester2013')))
 		'user_email' => 'silvester2013@gizmore.org',
 	));
 	$user->insert();
-} else
-{
+} else {
 	$user->saveOption(GWF_User::EMAIL_GPG, true);
 }
 GWF_PublicKey::updateKey($user->getID(), $key2);

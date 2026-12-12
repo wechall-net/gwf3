@@ -6,31 +6,27 @@
 
 require_once './shared.php';
 
-if (isset($_POST['upload']))
-{
+if (isset($_POST['upload'])) {
 	uploadFile($_FILES['mimefile']);
 }
 
 function uploadFile(array $file)
 {
-	if ($file['error'])
-	{
+	if ($file['error']) {
 		echo "Error " . html($file['error']) . " - Your upload failed!";
 		return false;
 	}
 
 	$mime = mime_content_type($file['tmp_name']);
 
-	if (strpos($mime, 'image') !== 0)
-	{
+	if (strpos($mime, 'image') !== 0) {
 		echo "Error 9 - Please upload only mime images!";
 		return false;
 	}
 
 	$data = file_get_contents($file['tmp_name']);
 
-	if (stripos($data, '<?php') !== false)
-	{
+	if (stripos($data, '<?php') !== false) {
 		echo "Error 10 - You are an evil hacker!"; # This does not seem to help :/
 		return false;
 	}
@@ -40,8 +36,7 @@ function uploadFile(array $file)
 
 	$path = 'upload/' . session_id() . '/' . $file['name'];
 
-	if (!rename($file['tmp_name'], $path))
-	{
+	if (!rename($file['tmp_name'], $path)) {
 		echo "Error 11 - Cannot move uploaded file.";
 		return false;
 	}

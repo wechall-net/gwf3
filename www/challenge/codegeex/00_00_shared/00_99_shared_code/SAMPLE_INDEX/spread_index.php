@@ -15,14 +15,12 @@ define('CGX_SAMPLE', __DIR__ . DIRECTORY_SEPARATOR);
 /**
  * Loop all codegeex files... slow?
  */
-GWF_File::filewalker('challenge/codegeex', function($entry, $fullpath, $args=NULL){
-	if (strpos($fullpath, '00_00') !== false)
-	{
+GWF_File::filewalker('challenge/codegeex', function($entry, $fullpath, $args=NULL) {
+	if (strpos($fullpath, '00_00') !== false) {
 		return; # ignore the /shared/ folder
 	}
 	if ($entry === 'index.php' ||
-		$entry === 'install.php')
-	{
+		$entry === 'install.php') {
 		echo "Replacing {$fullpath}\n";
 		copy(CGX_SAMPLE . $entry, $fullpath);
 	}

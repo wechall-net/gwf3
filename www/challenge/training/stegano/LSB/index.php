@@ -24,8 +24,7 @@ $href = 'http://wechall.blogspot.com/2007/11/steganabara-explained.html';
 $hidden_hint = sprintf('<p style="color: #eee;">Hidden Hint: %s</p>', $href);
 
 $thx = 'buttmonkey';
-if (false !== ($user = GWF_User::getByName($thx)))
-{
+if (false !== ($user = GWF_User::getByName($thx))) {
 	$thx = $user->displayProfileLink();
 }
 echo GWF_Box::box($chall->lang('info', array($hidden_hint, $thx)), $chall->lang('title'));
@@ -92,10 +91,8 @@ function lsb_write_string_b($n, $image, $image2)
 	$width = imagesx($image);
 	$height = imagesy($image);
 
-	for ($y = 0; $y < $height; $y++)
-	{
-		for ($x = 0; $x < $width; $x++)
-		{
+	for ($y = 0; $y < $height; $y++) {
+		for ($x = 0; $x < $width; $x++) {
 			$p = imagecolorat($image2, $x, $y);
 			$p2 = imagecolorat($image, $x, $y);
 			if (($p & 0x01) > 0) {

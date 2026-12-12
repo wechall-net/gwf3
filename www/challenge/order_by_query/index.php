@@ -28,8 +28,7 @@ htmlTitleBox($chall->lang('title'), $chall->lang('info', array('orderbyquery.inc
 require_once __DIR__ . '/secrets.php';
 require_once 'orderbyquery.include';
 
-if (false !== ($by = Common::getGet('by')))
-{
+if (false !== ($by = Common::getGet('by'))) {
 	addslash2_sort($by, Common::getGet('dir', 'DESC'));
 } elseif (false !== Common::getGet('highlight')) {
 	$msg = file_get_contents('challenge/order_by_query/orderbyquery.include');

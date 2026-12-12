@@ -2,8 +2,7 @@
 chdir('../../../');
 define('GWF_PAGE_TITLE', '2021 Christmas BiNgO');
 require_once('challenge/html_head.php');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/christmas2021/bingo/index.php', false);
 }
 $chall->showHeader();

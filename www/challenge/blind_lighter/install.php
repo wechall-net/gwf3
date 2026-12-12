@@ -15,8 +15,7 @@ $url = "challenge/blind_lighter/index.php";
 $creators = "kwisatz";
 $tags = 'MySQL,Exploit';
 
-if (false === blightInstall())
-{
+if (false === blightInstall()) {
 	die('DB ERROR!');
 }
 

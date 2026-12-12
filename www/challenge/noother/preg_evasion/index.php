@@ -10,33 +10,34 @@ $chall->showHeader();
 # -------------------------- #
 
 # Your Hacky CSRF protected form (It is just for preventing csrf Oo)
-final class NootherForm { public function validate_text($m,$v) { return false; } }
+final class NootherForm
+{
+	public function validate_text($m,$v)
+	{
+		return false;
+	}
+}
 $validator = new NootherForm();
 $form = the_form($chall, $validator);
 
 # Your sourcecode
-if (isset($_GET['source']))
-{
+if (isset($_GET['source'])) {
 	$code = file_get_contents('challenge/noother/preg_evasion/index.php');
 	echo GWF_Message::display('[code lang=php title=preg_evasion]' . $code . '[/code]');
 }
 
 # Your trigger
-if (isset($_POST['hackit']) && isset($_POST['text']) && is_string($_POST['text']))
-{
+if (isset($_POST['hackit']) && isset($_POST['text']) && is_string($_POST['text'])) {
 	if (false !== ($error = $form->validate(Module_WeChall::instance()))) {
 		echo $error;
-	} else
-	{
+	} else {
 		# Let's examine your POST
 		$text = $_POST['text'];
 
 		# Not Evil?
-		if (the_preg_match($chall, $text))
-		{
+		if (the_preg_match($chall, $text)) {
 			#But Evil?
-			if (the_strpos($chall, $text))
-			{
+			if (the_strpos($chall, $text)) {
 				# Try to get here!
 				$chall->onChallengeSolved(GWF_Session::getUserID());
 			}

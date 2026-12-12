@@ -17,8 +17,7 @@ $msg = $chall->lang('message', array($solution));
 
 $message = '';
 $len = strlen($msg);
-for ($i = 0; $i < $len; $i++)
-{
+for ($i = 0; $i < $len; $i++) {
 	$message .= ', ' . ord($msg[$i]);
 }
 $message = substr($message, 2);

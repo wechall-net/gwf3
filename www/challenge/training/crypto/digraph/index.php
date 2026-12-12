@@ -39,8 +39,7 @@ function crypto_dig1_encrypt($pt)
 	$map = array();
 	$ct = '';
 	$len = strlen($pt);
-	for ($i = 0; $i < $len; $i++)
-	{
+	for ($i = 0; $i < $len; $i++) {
 		$c = $pt[$i];
 		if ($c === ' ') {
 			$ct .= ' ';
@@ -56,11 +55,9 @@ function crypto_dig1_encrypt($pt)
 
 function crypto_dig1_map(array &$map, $c)
 {
-	while (true)
-	{
+	while (true) {
 		$m = GWF_Random::randomKey(2, 'abcdefghijklmnopqrstuvwxyz');
-		if (!in_array($m, $map))
-		{
+		if (!in_array($m, $map)) {
 			$map[$c] = $m;
 			break;
 		}

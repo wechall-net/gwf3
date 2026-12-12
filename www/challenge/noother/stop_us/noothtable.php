@@ -1,8 +1,14 @@
 <?php
 final class noothtable extends GDO
 {
-	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX . 'wcc_stop_us'; }
+	public function getClassName()
+	{
+		return __CLASS__;
+	}
+	public function getTableName()
+	{
+		return GWF_TABLE_PREFIX . 'wcc_stop_us';
+	}
 	public function getColumnDefines()
 	{
 		return array(
@@ -16,8 +22,7 @@ final class noothtable extends GDO
 
 	public static function initNoothworks($sid)
 	{
-		if (false === self::table(__CLASS__)->selectVar('1', "sid={$sid}"))
-		{
+		if (false === self::table(__CLASS__)->selectVar('1', "sid={$sid}")) {
 			return self::table(__CLASS__)->insertAssoc(array(
 				'sid' => $sid,
 				'money' => 0,

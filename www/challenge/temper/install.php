@@ -3,8 +3,7 @@ chdir("../../");
 require_once("challenge/html_head.php");
 $title = 'Temper';
 html_head("Install: $title");
-if (!GWF_User::isAdminS())
-{
+if (!GWF_User::isAdminS()) {
 	return htmlSendToLogin("Better be admin !");
 }
 $score = 6;

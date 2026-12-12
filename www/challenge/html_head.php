@@ -1,5 +1,7 @@
 <?php
-if(defined('WC_HTML_HEAD__DEFINED')) { return; }
+if(defined('WC_HTML_HEAD__DEFINED')) {
+	return;
+}
 
 $_GET['mo'] = 'WeChall';
 $_GET['me'] = 'null';
@@ -23,8 +25,7 @@ $gwf = new GWF3(dirname(dirname(__FILE__) . '../'), array(
 	'ignore_user_abort' => true, # Ignore abort and continue the script on browser kill?
 ));
 
-if (false === ($wechall = GWF_Module::loadModuleDB('WeChall', true, true)))
-{
+if (false === ($wechall = GWF_Module::loadModuleDB('WeChall', true, true))) {
 	die('GWF3/WC5 not installed?');
 }
 
@@ -43,8 +44,7 @@ GWF_Module::loadModuleDB('Forum', true);
 require_once GWF_CORE_PATH . 'module/WeChall/WC_ChallSolved.php';
 //GWF_ForumBoard::init(true);
 
-if (isset($_GET['ajax']))
-{
+if (isset($_GET['ajax'])) {
 	GWF_Website::plaintext();
 	return;
 }
@@ -53,8 +53,7 @@ $mb = (WC_HTML::wantFooter()) ? ' style="margin-bottom: -48px;"' : '';
 
 # HTML Header
 //echo GWF_Website::getPagehead();
-if (!defined('NO_HEADER_PLEASE'))
-{
+if (!defined('NO_HEADER_PLEASE')) {
 	#echo GWF_Doctype::getDoctype(GWF_DEFAULT_DOCTYPE);
 	echo $gwf->onDisplayHead(); # . '<div id="page_wrap">';
 }

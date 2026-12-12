@@ -1,6 +1,5 @@
 <?php
-if (isset($_POST['answer']) && is_string($_POST['answer']) && $_POST['answer'] === require_once './secret1.php')
-{
+if (isset($_POST['answer']) && is_string($_POST['answer']) && $_POST['answer'] === require_once './secret1.php') {
 	header('Location: stageTWO222.php');
 	die(0);
 }
@@ -9,28 +8,22 @@ chdir('../../../');
 define('GWF_PAGE_TITLE', '2013 New Years Special');
 require_once('challenge/html_head.php');
 require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/quangntenemy/2013NYS/index.php', false);
 }
 $chall->showHeader();
 
-if (!$bot = GWF_User::getByName('Rudolph2013'))
-{
+if (!$bot = GWF_User::getByName('Rudolph2013')) {
 	die('oops');
 }
-if (!$user = GWF_User::getStaticOrGuest())
-{
+if (!$user = GWF_User::getStaticOrGuest()) {
 	die('oops');
 }
 
-if (Common::getGetString('letterbox') === 'santa.php')
-{
-	if ('' === ($rec = $user->getValidMail()))
-	{
+if (Common::getGetString('letterbox') === 'santa.php') {
+	if ('' === ($rec = $user->getValidMail())) {
 		echo GWF_HTML::error('Happy Holidays', $chall->lang('err_no_mail'), false);
-	} else
-	{
+	} else {
 		$mail = new GWF_Mail();
 		$mail->setSender($bot->getValidMail());
 		$mail->setSenderName('Rudolph Northwood');

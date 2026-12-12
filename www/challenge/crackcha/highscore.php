@@ -39,8 +39,7 @@ echo $pagemenu;
 echo GWF_Table::start();
 echo GWF_Table::displayHeaders1($headers, sprintf('highscore.php?by=%%BY%%&dir=%%DIR%%&page=1'));
 $user = new GWF_User(false);
-while (false !== ($row = $table->fetch($result, GDO::ARRAY_A)))
-{
+while (false !== ($row = $table->fetch($result, GDO::ARRAY_A))) {
 	$user->setGDOData($row);
 	echo GWF_Table::rowStart();
 	echo sprintf('<td class="gwf_date">%s</td>', GWF_Time::displayDate($row['wccc_start'])) . PHP_EOL;

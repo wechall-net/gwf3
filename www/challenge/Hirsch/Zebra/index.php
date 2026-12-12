@@ -44,13 +44,10 @@ function hirsch_zebra_egg(WC_Challenge $chall)
 		'internet' => 'an internet. You won a Zebra ... and ... ',
 	);
 
-	if ('' !== ($answer = Common::getPostString('answer')))
-	{
+	if ('' !== ($answer = Common::getPostString('answer'))) {
 		$answer = strtolower($answer);
-		foreach ($eggs as $egg => $txt)
-		{
-			if (strpos($answer, $egg) !== false)
-			{
+		foreach ($eggs as $egg => $txt) {
+			if (strpos($answer, $egg) !== false) {
 				echo GWF_HTML::message('Zebra', $chall->lang('msg_egg', array(htmlspecialchars($txt))));
 				return true;
 			}

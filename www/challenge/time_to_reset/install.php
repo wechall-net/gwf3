@@ -14,8 +14,7 @@ $creators = "Gizmore";
 $tags = 'Exploit,Coding,PHP';
 
 require_once 'challenge/time_to_reset/TTR_Tokens.include';
-if (!GDO::table('TTR_Tokens')->createTable(true))
-{
+if (!GDO::table('TTR_Tokens')->createTable(true)) {
 	echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 	return;
 }

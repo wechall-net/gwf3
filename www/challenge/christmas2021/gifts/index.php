@@ -3,8 +3,7 @@ chdir('../../../');
 define('GWF_PAGE_TITLE', '2021 Christmas Gifts');
 require_once('challenge/html_head.php');
 require_once(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 4, 'challenge/christmas2021/gifts/index.php', false);
 }
 $chall->showHeader();
@@ -13,17 +12,13 @@ $solver = require 'packaging.php';
 
 echo GWF_Website::getDefaultOutput();
 
-if ($error = $chall->isAnswerBlocked(GWF_User::getStaticOrGuest()))
-{
+if ($error = $chall->isAnswerBlocked(GWF_User::getStaticOrGuest())) {
 	echo $error;
-} else
-{
+} else {
 	$answer = Common::getPostString('answer');
-	if ($solver($chall, $answer))
-	{
+	if ($solver($chall, $answer)) {
 		$chall->onChallengeSolved();
-	} elseif ($answer)
-	{
+	} elseif ($answer) {
 		echo Module_WeChall::instance()->error('err_wrong');
 	}
 }
