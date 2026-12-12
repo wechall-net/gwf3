@@ -62,7 +62,7 @@ if (!Session::instance())
     <link rel="stylesheet" href="site.css" />
   </head>
   <body>
-    <?php require 'nav.php';?>
+    <?php require 'nav.php'; ?>
     
     <?php if (Session::get('username', 'Guest') === 'System') : ?>
     <div>Super Secret Content!!!</div>

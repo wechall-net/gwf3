@@ -219,7 +219,7 @@ final class WC_Challenge extends GDO
 		{
 			if ($c !== '')
 			{
-				$creators[] = "<a href=\"" . GWF_WEB_ROOT . "profile/$c\">$c</a>";# GWF_HTML::anchor(GWF_WEB_ROOT.'profile/'.urlencode($c), $c);
+				$creators[] = "<a href=\"" . GWF_WEB_ROOT . "profile/$c\">$c</a>"; # GWF_HTML::anchor(GWF_WEB_ROOT.'profile/'.urlencode($c), $c);
 			}
 		}
 		return GWF_Array::implodeHuman($creators);
@@ -1032,7 +1032,7 @@ final class WC_Challenge extends GDO
 		}
 		if (false !== ($b = $this->getBoard())) {
 			$href = $b->getShowBoardHREF();
-			return "<a href=\"$href\" title=\"$help\"><img src=\"$icon\" alt=\"$alt\" title=\"$alt\" /></a>";#, $b->getShowBoardHREF(), $help, $icon, $alt, $alt);
+			return "<a href=\"$href\" title=\"$help\"><img src=\"$icon\" alt=\"$alt\" title=\"$alt\" /></a>"; #, $b->getShowBoardHREF(), $help, $icon, $alt, $alt);
 		}
 		return '';
 	}

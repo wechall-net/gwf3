@@ -84,7 +84,7 @@ final class GWF_Website
 	}
 
 	public static function addDefaultOutput($html) { self::$_output .= $html; }
-	public static function addJavascriptInline($script_html) { self::$_javascript_inline .= $script_html;} # Raw JavaScript
+	public static function addJavascriptInline($script_html) { self::$_javascript_inline .= $script_html; } # Raw JavaScript
 	public static function addJavascriptOnload($script_html) { self::$_javascript_onload .= $script_html; }
 	public static function addInlineCSS($css) { self::$_inline_css .= $css; }
 	public static function addMetaDescr($s) { self::$_meta['description'][1] .= $s; }

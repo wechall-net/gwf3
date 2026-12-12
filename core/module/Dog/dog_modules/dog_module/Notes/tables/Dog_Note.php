@@ -6,7 +6,7 @@ final class Dog_Note extends GDO
 	const TO_DELETED = 0x08;
 
 	const LIMIT_AMT = 4;     # 4 within
-	const LIMIT_TIME = 1;#7200; # 2 hours
+	const LIMIT_TIME = 1; #7200; # 2 hours
 
 	###########
 	### GDO ###

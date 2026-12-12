@@ -31,7 +31,7 @@ foreach ($tVars['groups'] as $group)
 	$in_grp = $user->isInGroupName($groupname);
 
 	if ($in_grp) {
-		$ugopt = $user->getUserGroupOptions($group->getID());#getGroupByName($groupname)->getInt('group_options');
+		$ugopt = $user->getUserGroupOptions($group->getID()); #getGroupByName($groupname)->getInt('group_options');
 		//		$ugopt = $user->getUserGroupOptions($groupname);
 	} else {
 		$ugopt = 0;

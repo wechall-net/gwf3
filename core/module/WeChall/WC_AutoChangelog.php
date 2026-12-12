@@ -24,7 +24,7 @@ final class WC_AutoChangelog
 		$svn = new GWF_SvnInfo;
 		$svn->setRepository('https://svn.gwf3.gizmore.org/GWF3');
 
-		$startrev = 422;//292;
+		$startrev = 422; //292;
 		$logs = $svn->getLog($startrev, $svn->getCurrentRevision());
 
 		# Known users and their WeChall profiles

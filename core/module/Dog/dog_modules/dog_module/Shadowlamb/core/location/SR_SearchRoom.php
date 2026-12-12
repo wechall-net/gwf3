@@ -20,7 +20,7 @@ abstract class SR_SearchRoom extends SR_Tower
 		$back = '';
 		if (count($this->getComputers()) > 0)
 		{
-			$back .= $player->lang('hlp_hack');# You can use a Cyberdeck here to hack into a computer.';
+			$back .= $player->lang('hlp_hack'); # You can use a Cyberdeck here to hack into a computer.';
 		}
 		if ($this->isSearchable())
 		{

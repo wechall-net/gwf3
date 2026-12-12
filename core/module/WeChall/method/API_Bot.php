@@ -194,7 +194,7 @@ final class WeChall_API_Bot extends GWF_Method
 		$onsiterank = $regat->getOnsiteRank();
 		$maxonsitescore = $site->getOnsiteScore();
 		$percent = $regat->getVar('regat_solved') * 100;
-		$points = $regat->getVar('regat_score');# $site->calcScore($regat);
+		$points = $regat->getVar('regat_score'); # $site->calcScore($regat);
 
 		if ($onsiterank < 1)
 		{

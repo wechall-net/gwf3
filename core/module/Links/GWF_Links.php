@@ -632,7 +632,7 @@ final class GWF_Links extends GDO #implements GDO_Searchable
 		//		$sum = $votes->getSum();
 		$clicks = $this->getVar('link_clicks');
 		$favcount = $this->getVar('link_favcount');
-		$popularity = 0;#round($avg * $clicks + $votecount + $* $avg + $favcount * $max * 2);
+		$popularity = 0; #round($avg * $clicks + $votecount + $* $avg + $favcount * $max * 2);
 		return $this->saveVar('link_popular', $popularity);
 	}
 

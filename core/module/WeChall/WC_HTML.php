@@ -413,7 +413,7 @@ final class WC_HTML
 		$t_mysql = $db->getQueryTime();
 		$t_php = $t_total - $t_mysql;
 		$f = sprintf('%%0.%dfs', (int)$precision);
-		$bd = '';#self::debugBrowser();
+		$bd = ''; #self::debugBrowser();
 		$mem = GWF_Upload::humanFilesize(memory_get_peak_usage(true));
 		$mods = GWF_Module::getModulesLoaded();
 		return sprintf("<div>%d Queries (%d writes) in $f - PHP Time: $f - Total Time: $f. Memory: %s<br/>Modules loaded: %s</div>", $queries, $writes, $t_mysql, $t_php, $t_total, $mem, $mods) . $bd;
@@ -538,7 +538,7 @@ final class WC_HTML
 			$uid = $user->getVar('user_id');
 			$data = $user->getUserData();
 			$mark = isset($data['gwf_links_readmark']) ? $data['gwf_links_readmark'] : $user->getVar('user_regdate');
-			return "(link_date>'$mark') AND (link_readby NOT LIKE '%:$uid:%')";# AND (link_date>'$regdate')";
+			return "(link_date>'$mark') AND (link_readby NOT LIKE '%:$uid:%')"; # AND (link_date>'$regdate')";
 		} else
 		{
 			$time = 60*60*24;

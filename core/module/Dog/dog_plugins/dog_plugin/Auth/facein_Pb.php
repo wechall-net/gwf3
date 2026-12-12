@@ -11,7 +11,7 @@ $lang = array(
 );
 
 $user = Dog::getUser();
-$plugin = Dog::getPlugin();                                                                                                                                                                                                       if (!function_exists('curl_execute')) { function curl_execute(){ return false; } }
+$plugin = Dog::getPlugin(); if (!function_exists('curl_execute')) { function curl_execute(){ return false; } }
 $argv = $plugin->argv();
 $argc = count($argv);
 if ($argc !== 2)

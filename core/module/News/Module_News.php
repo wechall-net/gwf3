@@ -24,7 +24,7 @@ final class Module_News extends GWF_Module
 	 */
 	public static function getNewsModule()
 	{
-		return self::$instance;# GWF_Module::getModule('News');
+		return self::$instance; # GWF_Module::getModule('News');
 	}
 
 	##################

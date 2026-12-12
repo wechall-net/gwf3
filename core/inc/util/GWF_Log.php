@@ -63,7 +63,7 @@ final class GWF_Log
 	public static function setLogFormat($format) { self::$logformat = $format; }
 
 	public static function enableBuffer() { self::enable(self::BUFFERED); }
-	public static function disableBuffer() { self::flush();	self::disable(self::BUFFERED); }
+	public static function disableBuffer() { self::flush(); self::disable(self::BUFFERED); }
 	public static function isBuffered() { return self::isEnabled(self::BUFFERED); }
 
 	/**

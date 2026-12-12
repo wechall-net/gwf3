@@ -554,7 +554,7 @@ class SR_Quest extends GDO
 
 		if ($player->getLangISO() !== 'bot')
 		{
-			$out = $nystr . $xpstr;#.$itemstr;
+			$out = $nystr . $xpstr; #.$itemstr;
 			if ($out !== '')
 			{
 				$player->msg('5240', substr($out, 2));

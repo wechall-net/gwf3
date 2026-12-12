@@ -5,7 +5,7 @@
  */
 abstract class GWF_Tree extends GDO
 {
-	public abstract function getColumnPrefix();# { return 'tree_'; }
+	public abstract function getColumnPrefix(); # { return 'tree_'; }
 
 	###########
 	### GDO ###

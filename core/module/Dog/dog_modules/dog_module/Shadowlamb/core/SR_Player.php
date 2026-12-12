@@ -255,9 +255,9 @@ class SR_Player extends GDO
 	public function isRunner() { return $this->isOptionEnabled(self::RUNNING_MODE); }
 	public function needsHeal() { return ($this->getHP() / $this->getMaxHP()) <= SR_NPC::NEED_HEAL_MULTI; }
 	public function needsEther() { return ($this->getMP() / $this->getMaxMP()) <= SR_NPC::NEED_ETHER_MULTI; }
-	public function canHack() { return (($this->getBase('computers') >= 0) && ($this->hasCyberdeck()) && ($this->hasHeadcomputer()));}
+	public function canHack() { return (($this->getBase('computers') >= 0) && ($this->hasCyberdeck()) && ($this->hasHeadcomputer())); }
 	public function isLocked() { return $this->isOptionEnabled(self::LOCKED); }
-	public function getX() { return $this->getEnum() * SR_Party::X_COORD_INC + SR_Party::X_COORD_INI;}
+	public function getX() { return $this->getEnum() * SR_Party::X_COORD_INC + SR_Party::X_COORD_INI; }
 	public function getY() { return $this->getDistance(); }
 	public function hasSolvedQuest($name) { return SR_Quest::getQuest($this, $name)->isDone($this); }
 	public function displayWeight() { return Shadowfunc::displayWeight($this->get('weight')); }

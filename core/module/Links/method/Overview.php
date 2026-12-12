@@ -106,7 +106,7 @@ final class Links_Overview extends GWF_Method
 			$mod_query = $links->getModQuery($this->user);
 			$member_query = $links->getMemberQuery($this->user);
 			$private_query = $links->getPrivateQuery($this->user);
-			$conditions = "($perm_query) AND ($tag_query) AND ($mod_query) AND ($member_query) AND ($private_query)";# AND (NOT $unread_query))";
+			$conditions = "($perm_query) AND ($tag_query) AND ($mod_query) AND ($member_query) AND ($private_query)"; # AND (NOT $unread_query))";
 		}
 
 		//		var_dump($conditions);

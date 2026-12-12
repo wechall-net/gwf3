@@ -378,7 +378,7 @@ final class GWF_InstallConfig
 
 			if ($section !== $current_section) {
 				$current_section = $section;
-				$color_toggle++;# = 1 - $color_toggle;
+				$color_toggle++; # = 1 - $color_toggle;
 				$back .= self::displayDivRow($color_toggle, $current_section);
 			}
 			$back .= self::displayRow($color_toggle, $var);

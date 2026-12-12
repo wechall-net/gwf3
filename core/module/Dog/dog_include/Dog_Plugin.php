@@ -86,7 +86,7 @@ final class Dog_Plugin
 	private $name;  # trigger name
 	private $priv;  # prlvhosafix
 	private $scope; # a=private, b=both, c=channel
-	private $defdis;# 1=defaultDisabled, 0=normal
+	private $defdis; # 1=defaultDisabled, 0=normal
 	private $path;  # file to include
 	private $trans; # lang file
 

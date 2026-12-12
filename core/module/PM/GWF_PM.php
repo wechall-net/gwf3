@@ -193,7 +193,7 @@ final class GWF_PM extends GDO # implements GDO_Searchable
 	public function getDeleteHREF($userid) { return GWF_WEB_ROOT . 'index.php?mo=PM&me=Delete&pmid=' . $this->getID() . '&uid=' . $userid . '&token=' . $this->getHashcode(); }
 	public function getRestoreHREF() { return GWF_WEB_ROOT . 'index.php?mo=PM&me=Trashcan&undelete=' . $this->getID(); }
 	public function getAutoFolderHREF() { return GWF_WEB_ROOT . 'index.php?mo=PM&me=AutoFolder&pmid=' . $this->getID(); }
-	public function getIgnoreHREF(GWF_User $user) { return GWF_WEB_ROOT . sprintf('pm/do/ignore/%d/%s', $user->getID(), $user->display('user_name'));  }
+	public function getIgnoreHREF(GWF_User $user) { return GWF_WEB_ROOT . sprintf('pm/do/ignore/%d/%s', $user->getID(), $user->display('user_name')); }
 	public function getTranslateHREF() { return GWF_WEB_ROOT . 'pm/show_translated/' . $this->getVar('pm_id') . '/' . $this->urlencodeSEO('pm_title'); }
 	###################
 	### Permissions ###

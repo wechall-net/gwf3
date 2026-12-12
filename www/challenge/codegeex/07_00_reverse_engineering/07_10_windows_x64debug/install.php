@@ -17,7 +17,7 @@ if (!GWF_User::isAdminS())
 $chall = $cgx->getChallenge();
 $title = $chall->getTitle();
 require_once("challenge/html_head.php");
-echo $gwf->onDisplayHead();# . '<div id="page_wrap">';
+echo $gwf->onDisplayHead(); # . '<div id="page_wrap">';
 $score = $cgx->getScore();
 // $solution = false;
 $url = $cgx->getChallenge()->getVar('chall_url');

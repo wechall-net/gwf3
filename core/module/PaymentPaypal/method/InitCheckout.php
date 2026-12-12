@@ -15,7 +15,7 @@ final class PaymentPaypal_InitCheckout extends GWF_Method
 		}
 
 		$gdo = $order->getOrderData();
-		$user = $order->getOrderUser();# GWF_User::getStaticOrGuest();
+		$user = $order->getOrderUser(); # GWF_User::getStaticOrGuest();
 
 		/* The servername and serverport tells PayPal where the buyer
 		   should be directed back to after authorizing payment.

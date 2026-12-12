@@ -80,7 +80,7 @@ abstract class SR_Elevator extends SR_Entrance
 	#############
 	public function getElevatorKey()
 	{
-		return 'SL_ELEV_' . $this->getElevatorCity();#.'_'.$this->getShortName();
+		return 'SL_ELEV_' . $this->getElevatorCity(); #.'_'.$this->getShortName();
 	}
 
 	public function getElevatorFlags(SR_Player $player)

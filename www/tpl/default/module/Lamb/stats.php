@@ -7,8 +7,8 @@ $hpm = $player->getMaxHP(); $mpm = $player->getMaxMP();
 <tr><td>LVL</td><td>HP</td><td>MP</td><td>ATT</td><td>DEF</td><td>MARM</td><td>FARM</td><td>NY</td><td>XP</td><td>KARMA</td><td>Weight</td><td>Max</td></tr>
 <tr>
 	<td><?php echo $player->getBase('level'); ?></td>
-	<td><?php echo sprintf('%s/%s', $hp, $hpm);?></td>
-	<td><?php echo sprintf('%s/%s', $mp, $mpm);?></td>
+	<td><?php echo sprintf('%s/%s', $hp, $hpm); ?></td>
+	<td><?php echo sprintf('%s/%s', $mp, $mpm); ?></td>
 	<td><?php echo $player->get('attack'); ?></td>
 	<td><?php echo $player->get('defense'); ?></td>
 	<td><?php echo $player->get('marm'); ?></td>

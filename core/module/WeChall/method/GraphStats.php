@@ -9,7 +9,7 @@
  */
 final class WeChall_GraphStats extends GWF_Method
 {
-	const MIN_WIDTH = 320;  const MIN_HEIGHT = 240;
+	const MIN_WIDTH = 320; const MIN_HEIGHT = 240;
 	const MAX_WIDTH = 1024; const MAX_HEIGHT = 768;
 
 	public function getHTAccess()

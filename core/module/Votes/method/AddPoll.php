@@ -80,7 +80,7 @@ final class Votes_AddPoll extends GWF_Method
 
 		if ($add_new === true)
 		{
-			$i++;# = (string)($i+1);
+			$i++; # = (string)($i+1);
 			$options[$i] = '';
 		}
 

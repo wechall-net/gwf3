@@ -26,7 +26,7 @@ final class GWF_Obfuscate
 
 	private static function placeUnicode($s)
 	{
-		for($i=0;$i<mb_strlen($s);$i++)
+		for($i=0; $i<mb_strlen($s); $i++)
 		{
 			$char = mb_substr($s, $i, 1);
 
