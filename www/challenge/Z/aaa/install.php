@@ -3,7 +3,8 @@ chdir("../../");
 require_once("challenge/html_head.php");
 html_head("[WeChall] Install Challenge AAA");
 if (!GWF_User::isAdminS()) {
-	return htmlSendToLogin("You need to be admin");;
+	return htmlSendToLogin("You need to be admin");
+	;
 }
 
 $title = "Anderson Application Auditing";

@@ -9,8 +9,7 @@ if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 }
 $chall->showHeader();
 
-if (strcasecmp(Common::getPost('answer'), 'username_password') === 0)
-{
+if (strcasecmp(Common::getPost('answer'), 'username_password') === 0) {
 	$count = GWF_Counter::getCount('WC_BSD_LH_DOLT');
 	if (false === GWF_Session::getOrDefault('WC_BSD_LH_DOLT', false)) {
 		$count++;

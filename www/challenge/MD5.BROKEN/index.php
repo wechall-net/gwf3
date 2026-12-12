@@ -4,18 +4,15 @@ chdir('../../');
 define('GWF_PAGE_TITLE', "MD5 Broken");
 require_once('challenge/html_head.php');
 require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 4, 'challenge/MD5.BROKEN/index.php', false);
 }
 $chall->showHeader();
 $user = GWF_User::getStaticOrGuest();
 require '../core/module/WeChall/WC_CryptoChall.php';
-if ($solution = GWF_Session::get('md5.broke.solution'))
-{
+if ($solution = GWF_Session::get('md5.broke.solution')) {
 	$hash = GWF_Session::get('md5.broke.hash');
-} else
-{
+} else {
 	$solution = WC_CryptoChall::generateSolution('MD5.BROKE#3', true, true, 7);
 	$hash = $scrambler($solution);
 	GWF_Session::set('md5.broke.solution', $solution);

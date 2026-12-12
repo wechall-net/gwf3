@@ -139,15 +139,13 @@
 					<div id="box_content">
 					<?php
 					# File Upload
-					if (isset($_FILES['file']) && is_array($_FILES['file']) && $_FILES['file']['size'] > 0)
-					{
+					if (isset($_FILES['file']) && is_array($_FILES['file']) && $_FILES['file']['size'] > 0) {
 						upload_please_by_file($_FILES['file']);
 					}
 # URL Upload
 $url = isset($_POST['url']) && is_string($_POST['url']) ? $_POST['url'] : '';
 $url = trim($url);
-if ($url !== '')
-{
+if ($url !== '') {
 	upload_please_by_url($url);
 }
 ?>
@@ -190,18 +188,15 @@ function htmlTitleBox($title, $text)
  */
 function upload_please_by_file(array $file)
 {
-	if ($file['error'] === 0 || $file['size'] > 0) # Is File?
-	{
+	if ($file['error'] === 0 || $file['size'] > 0) { # Is File?
 		// Thanks
 		upload_please_thx(file_get_contents($file['tmp_name']));
 
 		// Delete temp file
-		if (false === @unlink($file['tmp_name']))
-		{
+		if (false === @unlink($file['tmp_name'])) {
 			htmlDisplayError('Can not delete file. (should not see me)');
 		}
-	} else
-	{
+	} else {
 		htmlDisplayError('File is errorneous');
 	}
 }
@@ -213,22 +208,18 @@ function upload_please_by_file(array $file)
  */
 function upload_please_by_url($url)
 {
-	if (1 === preg_match('#^[a-z]{3,5}://#', $url)) # Is URL?
-	{
+	if (1 === preg_match('#^[a-z]{3,5}://#', $url)) { # Is URL?
 		$ch = curl_init($url);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
 		curl_setopt($ch, CURLOPT_FAILONERROR, true);
-		if (false === ($file_data = curl_exec($ch)))
-		{
+		if (false === ($file_data = curl_exec($ch))) {
 			htmlDisplayError('cURL failed.');
-		} else
-		{
+		} else {
 			// Thanks
 			upload_please_thx($file_data);
 		}
-	} else
-	{
+	} else {
 		htmlDisplayError('Your URL looks errorneous.');
 	}
 }

@@ -46,10 +46,8 @@ function salesman_on_submit_answer(WC_Challenge $chall)
 
 function salesman_check_answer(WC_Challenge $chall, $answer)
 {
-	if (salesman_has_problem() === true)
-	{
-		if(salesman_check_answer_B($chall, $answer) === true)
-		{
+	if (salesman_has_problem() === true) {
+		if(salesman_check_answer_B($chall, $answer) === true) {
 			$level = salesman_getLevel();
 			$level++;
 			if ($level > WCC_TR_CU_COUNT) {
@@ -78,8 +76,7 @@ function salesman_check_answer_B(WC_Challenge $chall, $answer)
 	// 		return true;
 	// 	}
 
-	if (0 === preg_match_all('/((\\d+)([A-Z]+))/i', $answer, $matches))
-	{
+	if (0 === preg_match_all('/((\\d+)([A-Z]+))/i', $answer, $matches)) {
 		echo $chall->lang('err_format') . PHP_EOL;
 		return false;
 	}
@@ -95,8 +92,7 @@ function salesman_check_answer_B(WC_Challenge $chall, $answer)
 	$amount = 0;
 	$stock = GWF_Session::getOrDefault('WCC_TR_CU_STOCK', 1);
 	$stocks = array();
-	for ($i = 0; $i < $len; $i++)
-	{
+	for ($i = 0; $i < $len; $i++) {
 		$name = $names[$i];
 		$amt = $amounts[$i];
 
@@ -171,8 +167,7 @@ function salesman_gen_problem(WC_Challenge $chall, array $list)
 	$count = salesman_itemcount();
 	$stock = array();
 	$price = 0;
-	for ($i = 0; $i < $count; $i++)
-	{
+	for ($i = 0; $i < $count; $i++) {
 		$keys = array_keys($list);
 		shuffle($keys);
 		$item = GWF_Random::arrayItem($keys);
@@ -185,8 +180,7 @@ function salesman_gen_problem(WC_Challenge $chall, array $list)
 		$price += $p;
 	}
 	$back = '';
-	foreach ($list as $k => $v)
-	{
+	foreach ($list as $k => $v) {
 		$back .= sprintf('%s=%s', $k, $v) . PHP_EOL;
 	}
 	$stock = max($stock);
@@ -238,8 +232,7 @@ function salesman_gen_pricelist(WC_Challenge $chall)
 
 	$list = array();
 
-	for ($i = 0; $i < $count; $i++)
-	{
+	for ($i = 0; $i < $count; $i++) {
 		$item = array_pop($product_names);
 		$list[$item] = rand(WCC_TR_CU_MIN_PRICE, WCC_TR_CU_MAX_PRICE);
 	}

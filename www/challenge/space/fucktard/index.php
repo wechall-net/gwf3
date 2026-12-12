@@ -5,17 +5,14 @@ define('GWF_PAGE_TITLE', 'Fu*ktard!');
 require_once('challenge/html_head.php');
 require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/space/fucktard/index.php', $solution);
 }
 
 $chall->showHeader();
-if (isset($_POST['answer']))
-{
+if (isset($_POST['answer'])) {
 	$answ = strtolower($_POST['answer']);
-	for ($i = 0; $i < 5; $i++)
-	{
+	for ($i = 0; $i < 5; $i++) {
 		$answ = hash('sha384', $answ);
 	}
 	$_POST['answer'] = $answ;

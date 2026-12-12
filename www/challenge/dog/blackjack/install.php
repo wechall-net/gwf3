@@ -13,8 +13,7 @@ $creators = "gizmore";
 $tags = 'Fun,Logic';
 
 require_once 'challenge/dog/shadowdogs1/WC5Dog_Solution.php';
-if (false === GDO::table('WC5Dog_Solution')->createTable(false))
-{
+if (false === GDO::table('WC5Dog_Solution')->createTable(false)) {
 	die('Oops 0815!');
 }
 

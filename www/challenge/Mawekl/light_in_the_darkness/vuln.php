@@ -9,10 +9,8 @@
 function blightDB()
 {
 	static $db;
-	if (!isset($db))
-	{
-		if (false === ($db = gdo_db_instance(BLIGHT3_DBHOST, BLIGHT3_USER, BLIGHT3_PASS, BLIGHT3_DB)))
-		{
+	if (!isset($db)) {
+		if (false === ($db = gdo_db_instance(BLIGHT3_DBHOST, BLIGHT3_USER, BLIGHT3_PASS, BLIGHT3_DB))) {
 			die('Cannot connect to db!');
 		}
 		$db->setVerbose(true); # ;)
@@ -50,8 +48,7 @@ function blightInstall()
 function blightVuln($password)
 {
 	# Do not mess with other sessions!
-	if ((strpos($password, '/*') !== false) || (stripos($password, 'blight') !== false))
-	{
+	if ((strpos($password, '/*') !== false) || (stripos($password, 'blight') !== false)) {
 		return false;
 	}
 
@@ -95,8 +92,7 @@ function blightSetAttempt($attempt)
  */
 function blightReset($consec=true)
 {
-	if ($consec)
-	{
+	if ($consec) {
 		# Reset consecutive success counter.
 		blightFailed();
 	}
@@ -121,8 +117,7 @@ function blightAttemp()
 	$db = blightDB();
 	$sessid = GWF_Session::getSessSID();
 	$query = "SELECT attemp FROM blight WHERE sessid=$sessid";
-	if (false === ($result = $db->queryFirst($query)))
-	{
+	if (false === ($result = $db->queryFirst($query))) {
 		return -1;
 	}
 	return (int)$result['attemp'];
@@ -140,8 +135,7 @@ function blightGetHash()
 	$db = blightDB();
 	$sessid = GWF_Session::getSessSID();
 	$query = "SELECT password FROM blight WHERE sessid=$sessid";
-	if (false === ($result = $db->queryFirst($query)))
-	{
+	if (false === ($result = $db->queryFirst($query))) {
 		return false;
 	}
 	return $result['password'];
@@ -154,8 +148,7 @@ function blightGetHash()
 function blightInit()
 {
 	$attemp = blightAttemp();
-	if ($attemp < 0)
-	{
+	if ($attemp < 0) {
 		blightReset(false);
 	}
 }
@@ -175,8 +168,7 @@ function blightSolved()
 
 	blightReset(false);
 
-	if ($solvecount >= BLIGHT3_CONSEC)
-	{
+	if ($solvecount >= BLIGHT3_CONSEC) {
 		GWF_Session::remove('BLIGHT3_CONSECUTIVE');
 		return true;
 	}
@@ -200,11 +192,9 @@ function blightFailed()
  */
 function blightTimeout()
 {
-	if (false === ($start = GWF_Session::getOrDefault('BLIGHT3_TIME_START', false)))
-	{
+	if (false === ($start = GWF_Session::getOrDefault('BLIGHT3_TIME_START', false))) {
 		return true;
-	} else
-	{
+	} else {
 		return (time() - $start) > BLIGHT3_TIME;
 	}
 }

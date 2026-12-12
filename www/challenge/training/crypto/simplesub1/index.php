@@ -36,8 +36,7 @@ function crypto_sub1_ciphertext(WC_Challenge $chall)
 	shuffle($chars2);
 
 	$map = array();
-	for ($i = 0; $i < 26; $i++)
-	{
+	for ($i = 0; $i < 26; $i++) {
 		$map[$chars1[$i]] = $chars2[$i];
 	}
 
@@ -54,8 +53,7 @@ function crypto_sub1_encrypt($pt, array $map)
 {
 	$ct = '';
 	$len = strlen($pt);
-	for ($i = 0; $i < $len; $i++)
-	{
+	for ($i = 0; $i < $len; $i++) {
 		$c = $pt[$i];
 		if ($c === ' ') {
 			$ct .= ' ';

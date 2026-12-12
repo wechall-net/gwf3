@@ -15,8 +15,7 @@ $url = "challenge/Mawekl/light_in_the_darkness/index.php";
 $creators = "Mawekl";
 $tags = 'MySQL,Exploit';
 
-if (false === blightInstall())
-{
+if (false === blightInstall()) {
 	die('DB ERROR!');
 }
 

@@ -5,17 +5,14 @@ chdir('../../../../../');
 define('GWF_PAGE_TITLE', 'Training: No DNS');
 require_once('challenge/html_head.php');
 require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 1, 'challenge/training/net/nodns/index.php', false);
 }
 $chall->showHeader();
 
-if ($_SERVER['HTTP_HOST'] === $domain)
-{
+if ($_SERVER['HTTP_HOST'] === $domain) {
 	$chall->onChallengeSolved();
-} else
-{
+} else {
 	echo GWF_HTML::error('No DNS',  $chall->lang('err_host', array($domain)));
 }
 

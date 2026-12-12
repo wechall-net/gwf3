@@ -2,8 +2,7 @@
 chdir("../../../../");
 require_once("challenge/html_head.php");
 html_head("Install Training: Register Globals");
-if (!GWF_User::isAdminS())
-{
+if (!GWF_User::isAdminS()) {
 	echo GWF_HTML::err('ERR_NO_PERMISSION');
 	$_GET['no_session'] = 1;
 	require_once("challenge/html_foot.php");
@@ -35,8 +34,7 @@ $users = array(
 	array('Lamb', 'Lamb', 0x666),
 );
 $db = gdo_db();
-foreach ($users as $i => $data)
-{
+foreach ($users as $i => $data) {
 	list($user, $pass, $level) = $data;
 	$user = $db->escape($user);
 	$pass = md5($pass);

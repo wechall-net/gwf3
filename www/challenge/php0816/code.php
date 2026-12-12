@@ -12,8 +12,7 @@ $highlights = array();
 /**
  * Parse the GET parameters.
  */
-foreach ($_GET as $key => $value)
-{
+foreach ($_GET as $key => $value) {
 	if ($key === 'src') {
 		php0816SetSourceFile($value);
 	} elseif ($key === 'mode') {
@@ -63,8 +62,7 @@ function php0816SetSourceFile($filename)
 	);
 
 	# Sanitize by whitelist
-	if (!in_array($filename, $whitelist, true))
-	{
+	if (!in_array($filename, $whitelist, true)) {
 		$_GET['src'] = false;
 	}
 }
@@ -77,10 +75,11 @@ function php0816SetSourceFile($filename)
 function php0816addHighlights($keywords)
 {
 	global $highlights;
-	if (!is_array($keywords)) { return true; }
+	if (!is_array($keywords)) {
+		return true;
+	}
 
-	foreach($keywords as $k)
-	{
+	foreach($keywords as $k) {
 		$highlights[] = $k;
 	}
 }
@@ -93,9 +92,9 @@ function php0816addHighlights($keywords)
  */
 function php0816execute($mode)
 {
-	switch($mode)
-	{
-		case 'hl': php0816Highlighter(); break;
+	switch($mode) {
+		case 'hl': php0816Highlighter();
+			break;
 	}
 }
 
@@ -111,16 +110,14 @@ function php0816Highlighter()
 	# SOMEONE SAID THIS WILL FIX IT, BUT PEOPLE CAN STILL SEE solution.php :(  #
 	$filename = str_replace(array('/', '\\', '..'), '', Common::getGet('src')); #
 
-	if (false === ($text = @file_get_contents($filename)))
-	{
+	if (false === ($text = @file_get_contents($filename))) {
 		echo '<div>File not Found: ' . htmlspecialchars($filename, ENT_QUOTES) . '</div>';
 		return false;
 	}
 
 	$text = htmlspecialchars($text, ENT_QUOTES);
 
-	foreach ($highlights as $highlight)
-	{
+	foreach ($highlights as $highlight) {
 		$stlye = 'color:#CD7F32; background-color:white; padding: 0 8px;';
 		$text = str_replace($highlight, '<b style="' . $stlye . '">' . $highlight . '</b>', $text);
 	}

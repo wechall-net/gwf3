@@ -11,8 +11,7 @@ $chall->showHeader();
 $SOLUTION = require_once 'challenge/training/crypto/gpg/secret.php';
 WC_CryptoChall::checkSolution($chall, $SOLUTION, true, false);
 
-if (false !== Common::getPost('send'))
-{
+if (false !== Common::getPost('send')) {
 	wccgpg_doit($chall, GWF_Session::getUser());
 }
 

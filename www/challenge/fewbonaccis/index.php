@@ -4,25 +4,23 @@ define('GWF_PAGE_TITLE', "Few Bonaccis");
 apache_setenv('no-gzip', 1);
 ini_set('zlib.output_compression', 'Off');
 #header('Connection: close');
-while (ob_get_level() > 0) { ob_end_clean(); }
+while (ob_get_level() > 0) {
+	ob_end_clean();
+}
 
 require_once('challenge/html_head.php');
 require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 1, 'challenge/fewbonaccis/index.php', false);
 }
 
 $chall->showHeader();
 
-if (isset($_POST['try']))
-{
+if (isset($_POST['try'])) {
 	require __DIR__ . '/try.php';
-	if (trying())
-	{
+	if (trying()) {
 		$chall->onChallengeSolved();
-	} else
-	{
+	} else {
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_wrong'));
 	}
 }

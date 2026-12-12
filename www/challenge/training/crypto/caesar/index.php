@@ -42,8 +42,7 @@ function crypto_caesar_1_encrypt($pt)
 	$ct = '';
 	$key = rand(1, 25);
 	$len = strlen($pt);
-	for ($i = 0; $i < $len; $i++)
-	{
+	for ($i = 0; $i < $len; $i++) {
 		$c = $pt[$i];
 		if ($c === ' ') {
 			$ct .= ' ';

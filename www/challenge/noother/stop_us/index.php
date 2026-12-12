@@ -1,12 +1,9 @@
 <?php
-if (isset($_GET['show']) && is_string($_GET['show']))
-{
-	if ($_GET['show'] === 'source')
-	{
+if (isset($_GET['show']) && is_string($_GET['show'])) {
+	if ($_GET['show'] === 'source') {
 		header('Content-Type: text/plain; charset=UTF-8;');
 		die(file_get_contents('nootherdomain.php'));
-	} elseif($_GET['show'] === 'noothtable')
-	{
+	} elseif($_GET['show'] === 'noothtable') {
 		header('Content-Type: text/plain; charset=UTF-8;');
 		die(file_get_contents('noothtable.php'));
 	}
@@ -27,13 +24,10 @@ $jjk = 'jjk';
 $dloser = 'dloser';
 echo GWF_Box::box($chall->lang('info', array('nootherdomain.php', $href1, $href2, $href3, $href4, $jjk, $dloser)), $chall->lang('title'));
 # -------------------------- #
-if (false !== ($file = Common::getGetString('highlight', false)))
-{
-	if ($file === 'noothtable')
-	{
+if (false !== ($file = Common::getGetString('highlight', false))) {
+	if ($file === 'noothtable') {
 		$file = 'noothtable.php';
-	} else
-	{
+	} else {
 		$file = 'nootherdomain.php';
 	}
 	$message = '[PHP title=' . $file . ']' . file_get_contents('challenge/noother/stop_us/' . $file) . '[/PHP]';

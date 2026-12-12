@@ -15,8 +15,7 @@ $module = Module_WeChall::instance();
 $forms = new WC_BaimForms($chall);
 $form = $forms->getFormAdmin($module);
 
-if (isset($_POST['btn']))
-{
+if (isset($_POST['btn'])) {
 	if (false !== ($error = $form->validate($module))) {
 		echo $error;
 	} else {

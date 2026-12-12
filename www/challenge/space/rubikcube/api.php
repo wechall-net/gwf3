@@ -13,8 +13,7 @@ final class CubeChallenge
 
 	public static function onMove()
 	{
-		if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-		{
+		if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 			$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/space/rubikcube/index.php', false);
 		}
 		$cube = new CubeChallenge($chall);
@@ -74,8 +73,7 @@ final class CubeChallenge
 	public function doMove($cube, $max=0)
 	{
 		$cube = new Cube($cube, $this->getMoves());
-		if (isset($_GET['move']))
-		{
+		if (isset($_GET['move'])) {
 			$cube->move((string)$_GET['move']);
 			unset($_GET['move']);
 			$this->setCube($cube->cube, $cube->getMoves());
@@ -109,8 +107,7 @@ final class CubeChallenge
 	{
 		$sessid = GWF_Session::getSessSID();
 		$query = "SELECT level FROM rubik WHERE sessid=$sessid";
-		if (false === ($result = $this->db->queryFirst($query)))
-		{
+		if (false === ($result = $this->db->queryFirst($query))) {
 			return 0;
 		}
 		return $result['level'];
@@ -158,8 +155,7 @@ final class CubeChallenge
 	{
 		$sessid = GWF_Session::getSessSID();
 		$query = "SELECT moves FROM rubik WHERE sessid=$sessid";
-		if (false === ($result = $this->db->queryFirst($query)))
-		{
+		if (false === ($result = $this->db->queryFirst($query))) {
 			return -1;
 		}
 		return (int)$result['moves'];
@@ -169,8 +165,7 @@ final class CubeChallenge
 	{
 		$sessid = GWF_Session::getSessSID();
 		$query = "SELECT cube FROM rubik WHERE sessid=$sessid";
-		if (false === ($result = gdo_db()->queryFirst($query)))
-		{
+		if (false === ($result = gdo_db()->queryFirst($query))) {
 			return false;
 		}
 		return $result['cube'];
@@ -204,8 +199,7 @@ if (!defined('GWF_PAGE_TITLE')) {
 
 	$message = CubeChallenge::onMove();
 	printf('<noscript id="cubestring">%s</noscript>', CubeChallenge::getCube());
-	if (is_string($message))
-	{
+	if (is_string($message)) {
 		echo $message . "\n";
 	}
 }

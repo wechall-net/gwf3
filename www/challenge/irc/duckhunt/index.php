@@ -3,8 +3,7 @@ chdir("../../../");
 define('GWF_PAGE_TITLE', 'IRC: Duckhunt');
 require_once('challenge/html_head.php');
 require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 1, 'challenge/irc/duckhunt/index.php', $solution);
 }
 $chall->showHeader();
@@ -15,17 +14,14 @@ function checkChallenge(WC_Challenge $chall)
 	$url = "https://irc.wechall.net/duck_hunt/level.php?username=" . $user->displayUsername();
 	$response = GWF_HTTP::getFromURL($url);
 	$json = json_decode($response, true);
-	if ($json['level'] >= 5)
-	{
+	if ($json['level'] >= 5) {
 		echo $chall->onChallengeSolved($user->getID());
-	} else
-	{
+	} else {
 		printf("<div class=gwf_box><pre>API Result From %s:\n%s</pre></div>\n", htmlspecialchars($url), htmlspecialchars($response));
 	}
 }
 
-if (count($_POST))
-{
+if (count($_POST)) {
 	checkChallenge($chall);
 	// 	$chall->onCheckSolution();
 }

@@ -3,7 +3,9 @@
  * noothworx proudly presents a secure shop for domain selling!
  */
 # Disable output buffering
-if (ob_get_level() > 0) { ob_end_clean(); }
+if (ob_get_level() > 0) {
+	ob_end_clean();
+}
 apache_setenv('no-gzip', 1);
 ini_set('zlib.output_compression', 0);
 
@@ -31,8 +33,7 @@ require_once 'challenge/noother/stop_us/noothtable.php';
 
 # Get challenge
 define('GWF_PAGE_TITLE', 'Stop us');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 3, 'challenge/noother/stop_us/index.php', false);
 }
 
@@ -60,10 +61,8 @@ noothtable::initNoothworks($sid); # init domain stuff.
 	<h1><a href="nootherdomain.php">noother-domains.com</a> (powered by <a href="/challenge/noother/stop_us/index.php">WeChall</a>)</h1>
 	
 <?php
-if (Common::getGetString('load') === 'balance')
-{
-	if (noother_timeout($sid) === false)
-	{
+if (Common::getGetString('load') === 'balance') {
+	if (noother_timeout($sid) === false) {
 		nooth_message('Checking your credit card ...');
 		nooth_message('Uploading $10.00 ...');
 		# +10 money and +1 funding
@@ -72,14 +71,11 @@ if (Common::getGetString('load') === 'balance')
 	}
 }
 
-if (Common::getGetString('purchase') === 'domain')
-{
-	if (noother_timeout($sid) === false)
-	{
+if (Common::getGetString('purchase') === 'domain') {
+	if (noother_timeout($sid) === false) {
 		nooth_message('Checking your balance ...');
 		nooth_message(sprintf('Your balance is $%.02f ...', noothtable::getMoney($sid)));
-		if (noothtable::getMoney($sid) >= $price)
-		{
+		if (noothtable::getMoney($sid) >= $price) {
 			nooth_message('Balance ok!');
 
 			# TODO: Do checks more checks!
@@ -87,8 +83,7 @@ if (Common::getGetString('purchase') === 'domain')
 			nooth_message('Domain is available ...');
 
 			# +1 domain
-			if (false === noothtable::purchaseDomain($sid))
-			{
+			if (false === noothtable::purchaseDomain($sid)) {
 				die('Hacking attempt!');
 			}
 			nooth_message('Purchasing ...');
@@ -103,15 +98,13 @@ if (Common::getGetString('purchase') === 'domain')
 			nooth_message('Purchased!');
 
 			# Something weird? Oo
-			if (noothtable::getFundings($sid) < noothtable::getDomains($sid))
-			{
+			if (noothtable::getFundings($sid) < noothtable::getDomains($sid)) {
 				GWF_Module::loadModuleDB('Forum', true, true);
 				# Get here, hacker!
 				$chall->onChallengeSolved(GWF_Session::getUserID());
 			}
 			nooth_message('Thank you for using noother-domains.com!');
-		} else
-		{
+		} else {
 			nooth_message('Insufficient funds!');
 		}
 	}
@@ -134,8 +127,7 @@ if (Common::getGetString('purchase') === 'domain')
 function noother_timeout($sid)
 {
 	$wait = noothtable::checkTimeout($sid, time());
-	if ($wait >= 0)
-	{
+	if ($wait >= 0) {
 		nooth_message(sprintf('Please wait %s until the next transaction.', GWF_Time::humanDuration(45)));
 		return true;
 	}

@@ -5,8 +5,14 @@
  */
 final class LIVIN_Smile extends GDO
 {
-	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return 'wcc_livin_smile'; }
+	public function getClassName()
+	{
+		return __CLASS__;
+	}
+	public function getTableName()
+	{
+		return 'wcc_livin_smile';
+	}
 	public function getColumnDefines()
 	{
 		return array(
@@ -35,12 +41,10 @@ final class LIVIN_Smile extends GDO
 		$paths = array();
 		$patterns = array();
 		$table = self::table(__CLASS__);
-		if (false === ($result = $table->select('lvs_path, lvs_smiley')))
-		{
+		if (false === ($result = $table->select('lvs_path, lvs_smiley'))) {
 			return "ERROR 0815!";
 		}
-		while (false !== ($row = $table->fetch($result, GDO::ARRAY_N)))
-		{
+		while (false !== ($row = $table->fetch($result, GDO::ARRAY_N))) {
 			$input .= $row[0];
 			$paths[] = $row[0];
 			$patterns[] = $row[1];
@@ -49,8 +53,7 @@ final class LIVIN_Smile extends GDO
 
 		$i = 0;
 		$output = $input;
-		foreach ($patterns as $pattern)
-		{
+		foreach ($patterns as $pattern) {
 			$output = self::replaceSmiley($pattern, $paths[$i++], $output);
 		}
 
@@ -71,8 +74,7 @@ final class LIVIN_Smile extends GDO
 		echo GWF_Box::box($text, $chall->lang('test_input'));
 
 		# Generate test output :)
-		if (NULL === ($out = self::replaceSmiley($smiley, $path, $text)))
-		{
+		if (NULL === ($out = self::replaceSmiley($smiley, $path, $text))) {
 			$back = false;
 			$out = $text;
 		}
@@ -85,8 +87,7 @@ final class LIVIN_Smile extends GDO
 
 	public static function imageExists($path)
 	{
-		if (0 === preg_match('/^<img src="([^"\'=\\(+:]+)" \\/>$/', $path, $matches))
-		{
+		if (0 === preg_match('/^<img src="([^"\'=\\(+:]+)" \\/>$/', $path, $matches)) {
 			return false;
 		}
 		$path = $matches[1];
@@ -108,8 +109,7 @@ final class LIVIN_Smile extends GDO
 	#############################
 	public static function getSolution()
 	{
-		if (false === ($solution = GWF_Session::getOrDefault('LIV_SMI_SOL')))
-		{
+		if (false === ($solution = GWF_Session::getOrDefault('LIV_SMI_SOL'))) {
 			return self::genSolution();
 		}
 		return $solution;

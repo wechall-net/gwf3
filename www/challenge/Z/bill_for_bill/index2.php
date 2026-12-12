@@ -2,8 +2,7 @@
 chdir('../../../');
 require_once 'challenge/gwf_include.php';
 // GWF_Website::init(getcwd());
-if (false === ($mod_wc = GWF_Module::loadModuleDB('WeChall', true, true)))
-{
+if (false === ($mod_wc = GWF_Module::loadModuleDB('WeChall', true, true))) {
 	die('OOOPS0815!');
 }
 if (false === ($chall = WC_Challenge::getByTitle("bill for Bill"))) {

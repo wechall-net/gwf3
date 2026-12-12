@@ -44,8 +44,7 @@ function bacon2_to_stream($hidden)
 	$back = '';
 	$a = ord('A');
 	$len = strlen($hidden);
-	for ($i = 0; $i < $len; $i++)
-	{
+	for ($i = 0; $i < $len; $i++) {
 		$c = ord($hidden[$i]) - $a;
 		$back .= sprintf('%05d', decbin($c));
 	}
@@ -62,19 +61,16 @@ function bacon2_encode(WC_Challenge $chall, $hidden)
 	$si = 0;
 	$pos = 0;
 
-	while ($si < $slen)
-	{
+	while ($si < $slen) {
 		if ($pos >= $mlen) {
 			return GWF_HTML::error('Bacon2', $chall->lang('err_carrier'), false);
 		}
 
 		# current char in carrier
 		$curr = $message[$pos];
-		if ($curr >= 'a' && $curr <= 'z')
-		{
+		if ($curr >= 'a' && $curr <= 'z') {
 			# what char do we need
-			switch ($hiddenstream[$si])
-			{
+			switch ($hiddenstream[$si]) {
 				case '0':
 					if ($curr >= 'n') { # we need a 0 but fail
 						$back .= $curr;

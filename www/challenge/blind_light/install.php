@@ -15,8 +15,7 @@ $url = "challenge/blind_light/index.php";
 $creators = "gizmore";
 $tags = 'MySQL,Exploit';
 
-if (false === blightInstall())
-{
+if (false === blightInstall()) {
 	die('DB ERROR!');
 }
 

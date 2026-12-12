@@ -18,8 +18,7 @@ echo GWF_Box::box($chall->lang('mission_i'), $chall->lang('mission_t'));
 
 echo '<div class="box box_c">' . PHP_EOL;
 $line = GWF_Session::getOrDefault('paranoid_line', 0);
-if (isset($_POST['submit']))
-{
+if (isset($_POST['submit'])) {
 	$send_captcha = strtoupper(Common::getPost('captcha', ''));
 	if ($send_captcha !== strtoupper($text[$line])) {
 		echo GWF_HTML::err('ERR_WRONG_CAPTCHA');

@@ -44,8 +44,7 @@ function foolsdayRequestChallenge()
 	GWF_Session::set('foolsday_timestamp', time() + FOOLSDAY_TIMEOUT);
 	//	GWF_Session::commit(); # we will die soon.
 	$question = '1';
-	foreach ($primes as $prime)
-	{
+	foreach ($primes as $prime) {
 		$question = bcmul($question, $prime);
 	}
 
@@ -65,8 +64,7 @@ function foolsdayGetPrime()
 function foolsdayGetPrimes($count)
 {
 	$primes = array();
-	for ($i = 0; $i < $count; $i++)
-	{
+	for ($i = 0; $i < $count; $i++) {
 		$primes[] = foolsdayGetPrime();
 	}
 	sort($primes);

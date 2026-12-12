@@ -10,8 +10,7 @@ $chall->showHeader();
 
 $level = GWF_Session::getOrDefault('WCC_T_REGEX', 1);
 
-if (false !== ($answer = Common::getPost('answer')))
-{
+if (false !== ($answer = Common::getPost('answer'))) {
 	$function = 'train_regex_level_' . $level;
 
 	# Users can cause errors... don`t die :) (thx busyr
@@ -21,8 +20,7 @@ if (false !== ($answer = Common::getPost('answer')))
 	GWF_Debug::setMailOnError(true);
 	GWF_Debug::setDieOnError(true);
 
-	if ($solved === true)
-	{
+	if ($solved === true) {
 		$level++;
 		$next_func = 'train_regex_level_' . $level;
 		if (!function_exists($next_func)) {
@@ -34,8 +32,7 @@ if (false !== ($answer = Common::getPost('answer')))
 		}
 
 		GWF_Session::set('WCC_T_REGEX', $level);
-	} else
-	{
+	} else {
 		echo GWF_HTML::error('WeChall', $chall->lang('err_wrong'), false);
 	}
 }
@@ -52,8 +49,7 @@ require_once('challenge/html_foot.php');
 ##########
 function train_regex_level_1(WC_Challenge $chall, $answer)
 {
-	if ($answer === '/^$/')
-	{
+	if ($answer === '/^$/') {
 		return true;
 		# It does match \n
 		echo GWF_HTML::error('WeChall', $chall->lang('err_matching', array('\\n')), false);
@@ -75,24 +71,19 @@ function train_regex_level_3(WC_Challenge $chall, $answer)
 	$samples_good = array('wechall.jpg', 'wechall.gif', 'wechall.tiff', 'wechall.bmp', 'wechall.png', 'wechall4.jpg', 'wechall4.gif', 'wechall4.tiff', 'wechall4.bmp', 'wechall4.png');
 	$samples_bad = array('wechall', 'wechall4', 'wechall3.png', 'wechall4.jpf', 'wechallpng', 'wechallxjpg', 'wechall.jpg ', ' wechall.jpg', 'mechall.jpg', 'meechll.jpg', 'wechall44.jpg', 'wecdfss.jpg');
 
-	foreach ($samples_good as $t)
-	{
-		if (!preg_match($answer, $t, $matches))
-		{
+	foreach ($samples_good as $t) {
+		if (!preg_match($answer, $t, $matches)) {
 			echo GWF_HTML::error('WeChall', $chall->lang('err_no_match', array($t)), false);
 			return false;
 		}
-		if (count($matches) !== 1)
-		{
+		if (count($matches) !== 1) {
 			echo GWF_HTML::error('WeChall', $chall->lang('err_capturing'), false);
 			return false;
 		}
 	}
 
-	foreach ($samples_bad as $t)
-	{
-		if (preg_match($answer, $t, $matches))
-		{
+	foreach ($samples_bad as $t) {
+		if (preg_match($answer, $t, $matches)) {
 			echo GWF_HTML::error('WeChall', $chall->lang('err_matching', array($t)), false);
 			return false;
 		}
@@ -112,27 +103,22 @@ function train_regex_level_4(WC_Challenge $chall, $answer)
 	$samples_good = array('wechall.jpg', 'wechall.gif', 'wechall.tiff', 'wechall.bmp', 'wechall.png', 'wechall4.jpg', 'wechall4.gif', 'wechall4.tiff', 'wechall4.bmp', 'wechall4.png');
 	$samples_bad = array('wechall', 'wechall4', 'wechall3.png', 'wechall4.jpf', 'wechallpng', 'wechallxjpg', 'wechall.jpg ', ' wechall.jpg', 'mechall.jpg', 'meechll.jpg', 'wechall44.jpg', 'wecdfss.jpg');
 
-	foreach ($samples_good as $t)
-	{
-		if (!preg_match($answer, $t, $matches))
-		{
+	foreach ($samples_good as $t) {
+		if (!preg_match($answer, $t, $matches)) {
 			echo GWF_HTML::error('WeChall', $chall->lang('err_no_match', array($t)), false);
 			return false;
 		}
 
 		$filename = Common::substrUntil($t, '.');
 
-		if ((count($matches) !== 2) || ($filename !== $matches[1]))
-		{
+		if ((count($matches) !== 2) || ($filename !== $matches[1])) {
 			echo GWF_HTML::error('WeChall', $chall->lang('err_not_capturing'), false);
 			return false;
 		}
 	}
 
-	foreach ($samples_bad as $t)
-	{
-		if (preg_match($answer, $t, $matches))
-		{
+	foreach ($samples_bad as $t) {
+		if (preg_match($answer, $t, $matches)) {
 			echo GWF_HTML::error('WeChall', $chall->lang('err_matching', array($t)), false);
 			return false;
 		}

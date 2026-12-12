@@ -13,8 +13,7 @@ $creators = "livinskull,Gizmore";
 $tags = 'Exploit,PHP';
 
 require_once 'challenge/livinskull/smile/LIVIN_Smile.php';
-if (false === GDO::table('LIVIN_Smile')->createTable(true))
-{
+if (false === GDO::table('LIVIN_Smile')->createTable(true)) {
 	die('Oops 0815!');
 }
 

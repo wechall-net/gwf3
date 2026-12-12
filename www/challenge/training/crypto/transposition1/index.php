@@ -43,8 +43,7 @@ function crypto_trans1_encrypt($pt)
 	}
 	$i = 0;
 	$ct = '';
-	while ($i < $len)
-	{
+	while ($i < $len) {
 		$ct .= $pt[$i + 1];
 		$ct .= $pt[$i];
 		$i += 2;

@@ -4,13 +4,10 @@ dldc_session_start();
 require 'header.php';
 
 $user = dldc_user();
-if (!$user)
-{
+if (!$user) {
 	dldc_error('Login required!');
-} else
-{
-	if (isset($_POST['update']))
-	{
+} else {
+	if (isset($_POST['update'])) {
 		dldc_update_profile($user, Common::getPostString('password_new'));
 	}
 	require 'profile_form.php';
@@ -24,14 +21,11 @@ function dldc_update_profile(DLDC_User $user, $password)
 		'firstname' => trim(Common::getPostString('firstname')),
 		'lastname' => trim(Common::getPostString('lastname')),
 	);
-	if (!empty($password))
-	{
-		if (!DLDC_User::login(dldc_username(), Common::getPostString('password_old')))
-		{
+	if (!empty($password)) {
+		if (!DLDC_User::login(dldc_username(), Common::getPostString('password_old'))) {
 			return dldc_error('You have to supply your current password to change it.');
 		}
-		if ($password !== Common::getPostString('password_retype'))
-		{
+		if ($password !== Common::getPostString('password_retype')) {
 			return dldc_error('You have to retype your new password correctly.');
 		}
 		$data['password'] = DLDC_User::hashPassword($password);

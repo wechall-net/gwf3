@@ -2,8 +2,7 @@
 chdir('../../');
 define('GWF_PAGE_TITLE', 'Are you serial');
 require_once('challenge/html_head.php');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/are_you_serial/index.php');
 }
 $chall->showHeader();
@@ -25,8 +24,7 @@ $a6 = codeanchor($files[5]);
 echo GWF_Box::box($chall->lang('info', array($a1, $a2, $a3, $a4, $a5, $a6, 'code.php')), $chall->lang('title'));
 # -------------------------- #
 $file = Common::getGetString('ShowSource', '');
-if (in_array($file, $files, true))
-{
+if (in_array($file, $files, true)) {
 	$path = 'challenge/are_you_serial/' . $file;
 	$message = sprintf('[PHP title=%s]%s[/PHP]', $file, file_get_contents($path));
 	echo GWF_Message::display($message);

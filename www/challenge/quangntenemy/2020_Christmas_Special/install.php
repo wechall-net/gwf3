@@ -4,8 +4,7 @@ chdir("../../../");
 require_once("challenge/html_head.php");
 $title = '2020 Christmas Special';
 html_head("Install: $title");
-if (!GWF_User::isAdminS())
-{
+if (!GWF_User::isAdminS()) {
 	return htmlSendToLogin("Better be admin !");
 }
 $score = 5;

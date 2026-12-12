@@ -85,13 +85,10 @@ function hashgame_check_answer(WC_Challenge $chall, $answer, array $list1, array
 	}
 
 	$correct = 0;
-	foreach ($answers as $word)
-	{
+	foreach ($answers as $word) {
 		$word = trim($word);
-		foreach ($solutions as $i => $solution)
-		{
-			if ($word === $solution)
-			{
+		foreach ($solutions as $i => $solution) {
+			if ($word === $solution) {
 				unset($solutions[$i]);
 				$correct++;
 				break;

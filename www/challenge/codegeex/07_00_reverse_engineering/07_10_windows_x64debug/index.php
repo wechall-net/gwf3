@@ -16,24 +16,18 @@ define('GWF_PAGE_TITLE', $chall->getTitle());
 /** @var $gwf GWF3 **/
 echo $gwf->onDisplayHead();
 $chall->showHeader();
-if ($prob)
-{
+if ($prob) {
 	$solution = $cgx->getSolution();
-	if (isset($_POST['answer']))
-	{
-		if (false !== ($error = $chall->isAnswerBlocked($user)))
-		{
+	if (isset($_POST['answer'])) {
+		if (false !== ($error = $chall->isAnswerBlocked($user))) {
 			echo $error;
-		} elseif (!strcasecmp($_POST['answer'], (string)$solution))
-		{
+		} elseif (!strcasecmp($_POST['answer'], (string)$solution)) {
 			$chall->onChallengeSolved($user->getID());
-		} else
-		{
+		} else {
 			echo WC_HTML::error('err_wrong');
 		}
 	}
-} else
-{
+} else {
 	$cgx->markAuxilarySolved();
 }
 
@@ -41,16 +35,14 @@ echo $cgx->getInfoBox();
 
 echo $cgx->getSolverBox();
 
-if ($prob)
-{
+if ($prob) {
 	echo $cgx->getProblemBox();
 	formSolutionbox($chall);
 }
 
 echo $cgx->getDraftBox();
 
-if ($cgx->hasVideo())
-{
+if ($cgx->hasVideo()) {
 	echo $cgx->getVideoBoxes();
 }
 

@@ -8,8 +8,7 @@ define('NO_HEADER_PLEASE', true);
 require_once('challenge/html_head.php');
 require(GWF_CORE_PATH . 'module/WeChall/WC_CodegeexChallenge.php');
 $cgx = WC_CodegeexChallenge::byCWD($challdir);
-if (!GWF_User::isAdminS())
-{
+if (!GWF_User::isAdminS()) {
 	return htmlSendToLogin("Better be admin !");
 }
 $chall = $cgx->getChallenge();

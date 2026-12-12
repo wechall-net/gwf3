@@ -3,8 +3,14 @@ require_once 'secret.php';
 
 final class WC5Lamb_Solution extends GDO
 {
-	public function getClassName() { return __CLASS__; }
-	public function getTableName() { return GWF_TABLE_PREFIX . 'chall_shadowlamb_1'; }
+	public function getClassName()
+	{
+		return __CLASS__;
+	}
+	public function getTableName()
+	{
+		return GWF_TABLE_PREFIX . 'chall_shadowlamb_1';
+	}
 	public function getColumnDefines()
 	{
 		return array(
@@ -34,33 +40,28 @@ final class WC5Lamb_Solution extends GDO
 	public static function validateSolution1($code, $uid)
 	{
 		$code = strtolower($code);
-		if (false === ($playername = Common::substrUntil($code, '!', false)))
-		{
+		if (false === ($playername = Common::substrUntil($code, '!', false))) {
 			return -1;
 		}
 
 		$solution = self::getSolution1($playername);
-		if ($code !== $solution)
-		{
+		if ($code !== $solution) {
 			return 0;
 		}
 
 		$table = GDO::table(__CLASS__);
 
 		$epname = GDO::escape($playername);
-		if (false !== ($row = $table->selectFirst('1', "csl_player='$epname' AND csl_cnum=1")))
-		{
+		if (false !== ($row = $table->selectFirst('1', "csl_player='$epname' AND csl_cnum=1"))) {
 			return -2;
 		}
 
-		if ($uid > 0)
-		{
+		if ($uid > 0) {
 			if (false === $table->insertAssoc(array(
 				'csl_player' => $playername,
 				'csl_cnum' => 1,
 				'csl_date' => GWF_Time::getDate(GWF_Date::LEN_SECOND),
-			)))
-			{
+			))) {
 				return -3;
 			}
 		}
@@ -76,22 +77,19 @@ final class WC5Lamb_Solution extends GDO
 	public static function validateSolution2($code)
 	{
 		$code = strtolower($code);
-		if (false === ($playername = Common::substrUntil($code, ':', false)))
-		{
+		if (false === ($playername = Common::substrUntil($code, ':', false))) {
 			return -1;
 		}
 
 		$solution = self::getSolution2($playername);
-		if ($code !== $solution)
-		{
+		if ($code !== $solution) {
 			return 0;
 		}
 
 		$table = GDO::table(__CLASS__);
 
 		$epname = GDO::escape($playername);
-		if (false !== ($row = $table->selectFirst('1', "csl_player='$epname' AND csl_cnum=2")))
-		{
+		if (false !== ($row = $table->selectFirst('1', "csl_player='$epname' AND csl_cnum=2"))) {
 			return -2;
 		}
 
@@ -99,8 +97,7 @@ final class WC5Lamb_Solution extends GDO
 			'csl_player' => $playername,
 			'csl_cnum' => 2,
 			'csl_date' => GWF_Time::getDate(GWF_Date::LEN_SECOND),
-		)))
-		{
+		))) {
 			return -3;
 		}
 
@@ -117,22 +114,19 @@ final class WC5Lamb_Solution extends GDO
 	public static function validateSolution3($code)
 	{
 		$code = strtolower($code);
-		if (false === ($playername = Common::substrUntil($code, '!', false)))
-		{
+		if (false === ($playername = Common::substrUntil($code, '!', false))) {
 			return -1;
 		}
 
 		$solution = self::getSolution3($playername);
-		if ($code !== $solution)
-		{
+		if ($code !== $solution) {
 			return 0;
 		}
 
 		$table = GDO::table(__CLASS__);
 
 		$epname = GDO::escape($playername);
-		if (false !== ($row = $table->selectFirst('1', "csl_player='$epname' AND csl_cnum=3")))
-		{
+		if (false !== ($row = $table->selectFirst('1', "csl_player='$epname' AND csl_cnum=3"))) {
 			return -2;
 		}
 
@@ -140,8 +134,7 @@ final class WC5Lamb_Solution extends GDO
 			'csl_player' => $playername,
 			'csl_cnum' => 3,
 			'csl_date' => GWF_Time::getDate(GWF_Date::LEN_SECOND),
-		)))
-		{
+		))) {
 			return -3;
 		}
 

@@ -9,10 +9,8 @@ if (false === ($chall = WC_Challenge::getByTitle("Towers of Hanoi"))) {
 }
 $chall->showHeader();
 
-if (isset($_GET['solution']))
-{
-	if (strtolower($_GET['solution']) === require __DIR__ . 'solution.php')
-	{
+if (isset($_GET['solution'])) {
+	if (strtolower($_GET['solution']) === require __DIR__ . 'solution.php') {
 		$chall->onChallengeSolved(GWF_Session::getUserID());
 	} else {
 		echo WC_HTML::error('err_wrong');

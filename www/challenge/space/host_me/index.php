@@ -5,8 +5,7 @@ chdir('../../../');
 define('GWF_PAGE_TITLE', 'HOST me');
 require_once('challenge/html_head.php');
 
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/space/host_me/index.php', false);
 }
 
@@ -24,8 +23,7 @@ echo GWF_Box::box($chall->lang('info', array($message, GWF_WEB_ROOT . 'profile/s
 
 GWF_Debug::setDieOnError(false);
 GWF_Debug::setMailOnError(false);
-if (true === $challenge())
-{
+if (true === $challenge()) {
 	$chall->onChallengeSolved(GWF_Session::getUserID());
 }
 GWF_Debug::setDieOnError(true);

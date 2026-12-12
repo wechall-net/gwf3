@@ -19,8 +19,7 @@ echo GWF_Box::box($chall->lang('info'), $chall->lang('title'));
 
 $hidden = bacon_prepare_hidden($chall);
 
-if (true === bacon_check_messages($chall, $hidden))
-{
+if (true === bacon_check_messages($chall, $hidden)) {
 	echo GWF_Box::box(bacon_encode($chall, $hidden), $chall->lang('msg_title'));
 }
 
@@ -45,11 +44,9 @@ function bacon_count_chars($s)
 {
 	$count = 0;
 	$len = strlen($s);
-	for ($i = 0; $i < $len; $i++)
-	{
+	for ($i = 0; $i < $len; $i++) {
 		$c = $s[$i];
-		if (($c >= 'A' && $c <= 'Z') || ($c >= 'a' && $c <= 'z'))
-		{
+		if (($c >= 'A' && $c <= 'Z') || ($c >= 'a' && $c <= 'z')) {
 			$count++;
 		}
 	}
@@ -75,14 +72,12 @@ function bacon_encode(WC_Challenge $chall, $hidden)
 	$len = strlen($hidden);
 	$pos = -1;
 	$a = ord('A');
-	for ($i = 0; $i < $len; $i++)
-	{
+	for ($i = 0; $i < $len; $i++) {
 		$c = ord($hidden[$i]);
 		$bin = decbin($c - $a);
 		$bin = sprintf('%05d', $bin);
 
-		for ($j = 0; $j < 5; $j++)
-		{
+		for ($j = 0; $j < 5; $j++) {
 			$pos = bacon_next_pos($message, $pos);
 			if ($bin[$j] === '1') {
 				$message[$pos] = strtoupper($message[$pos]);
@@ -93,8 +88,7 @@ function bacon_encode(WC_Challenge $chall, $hidden)
 	$pos++;
 
 	$len = strlen($message);
-	while ($pos < $len)
-	{
+	while ($pos < $len) {
 		$message[$pos] = strtoupper($message[$pos]);
 		$pos += 2;
 	}

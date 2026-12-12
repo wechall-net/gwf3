@@ -9,8 +9,7 @@ if (false === ($chall = WC_Challenge::getByTitle('PHP 0815'))) {
 
 $chall->showHeader();
 
-if (Common::getPost('cmd') === 'Fix It')
-{
+if (Common::getPost('cmd') === 'Fix It') {
 	if (php0815Check(Common::getPost('answer'), $chall)) {
 		php0815Solved($chall);
 	} else {

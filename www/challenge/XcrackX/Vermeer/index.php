@@ -136,8 +136,7 @@ function x169(WC_Challenge $chall)
 	$el = strlen($embed);
 	$ml = count($matrix);
 
-	if ($el > $ml)
-	{
+	if ($el > $ml) {
 		die('WHAT THE HACK!!!');
 	}
 
@@ -145,8 +144,7 @@ function x169(WC_Challenge $chall)
 
 	$i = 0;
 	$out = '';
-	foreach ($matrix as $m)
-	{
+	foreach ($matrix as $m) {
 		$out .= mb_substr($embed, $i, 1, 'UTF8');
 		//		$out .= substr($embed, $i, 1);
 		$out .= $m;

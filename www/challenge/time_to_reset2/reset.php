@@ -2,8 +2,7 @@
 chdir('../../');
 
 # Show source.
-if (isset($_GET['show']))
-{
+if (isset($_GET['show'])) {
 	header('Content-Type: text/plain');
 	die(file_get_contents('challenge/time_to_reset2/index.php'));
 }
@@ -13,8 +12,7 @@ require_once('challenge/html_head.php'); # output start of website
 require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 
 # Get the challenge
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 7, 'challenge/time_to_reset2/index.php', false);
 }
 
@@ -31,8 +29,7 @@ $chall->showHeader();
 $ttr = new TTR2_Form();
 $form = $ttr->getForm($chall);
 
-if (isset($_POST['reset']))
-{
+if (isset($_POST['reset'])) {
 	echo ttr2_request($chall, $form);
 }
 
@@ -53,8 +50,7 @@ function ttr2_random($len, $alpha='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRS
 {
 	$alphalen = strlen($alpha) - 1;
 	$key = '';
-	for($i = 0; $i < $len; $i++)
-	{
+	for($i = 0; $i < $len; $i++) {
 		$key .= $alpha[rand(0, $alphalen)];
 	}
 	return $key;
@@ -62,8 +58,7 @@ function ttr2_random($len, $alpha='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRS
 
 function ttr2_request(WC_Challenge $chall, GWF_Form $form)
 {
-	if (false !== ($errors = $form->validate($chall)))
-	{
+	if (false !== ($errors = $form->validate($chall))) {
 		return $errors;
 	}
 
@@ -72,14 +67,12 @@ function ttr2_request(WC_Challenge $chall, GWF_Form $form)
 	$email = $form->getVar('email');
 	$token = ttr2_random(16);
 
-	if (!TTR2_Tokens::insertToken($sid, $email, $token))
-	{
+	if (!TTR2_Tokens::insertToken($sid, $email, $token)) {
 		return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 	}
 
 	# If it's your own real mail, even send it for the lulz :)
-	if ($email === GWF_User::getStaticOrGuest()->getValidMail())
-	{
+	if ($email === GWF_User::getStaticOrGuest()->getValidMail()) {
 		ttr2_mail_me($chall, $email, $token);
 	}
 

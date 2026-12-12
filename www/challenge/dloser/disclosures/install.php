@@ -4,8 +4,7 @@ chdir("../../../");
 require_once("challenge/html_head.php");
 $title = 'Disclosures';
 html_head("Install: $title");
-if (!GWF_User::isAdminS())
-{
+if (!GWF_User::isAdminS()) {
 	return htmlSendToLogin("Better be admin !");
 }
 
@@ -34,8 +33,7 @@ $users = array(
 );
 $i = 0;
 GDO::table('DLDC_User')->createTable(true);
-foreach ($users as $username => $data)
-{
+foreach ($users as $username => $data) {
 	list($lastname, $firstname, $email, $password) = $data;
 	$user = DLDC_User::instance($username, $password, $email, $firstname, $lastname);
 	$minscore = $username === 'dloser' ? 90 : 0;

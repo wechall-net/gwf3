@@ -7,11 +7,13 @@ if (false === ($chall = WC_Challenge::getByTitle('Screwed Signup'))) {
 }
 $chall->showHeader();
 
-switch (Common::getGet('hl'))
-{
-	case 'src': $highlight = 'screwed_signup.include'; break;
-	case 'Login': $highlight = 'login.php'; break;
-	case 'Register': $highlight = 'register.php'; break;
+switch (Common::getGet('hl')) {
+	case 'src': $highlight = 'screwed_signup.include';
+		break;
+	case 'Login': $highlight = 'login.php';
+		break;
+	case 'Register': $highlight = 'register.php';
+		break;
 	default: break;
 }
 

@@ -4,20 +4,17 @@ define('WC_CYRM_TIMEOUT', 2.5);
 define('GWF_PAGE_TITLE', 'Can you read me');
 require_once("challenge/html_head.php");
 
-if (false === ($chall = WC_Challenge::getByTitle('Can you read me')))
-{
+if (false === ($chall = WC_Challenge::getByTitle('Can you read me'))) {
 	$chall = WC_Challenge::dummyChallenge('Can you read me');
 }
 
 $chall->showHeader();
 
 $solved = false;
-if (isset($_GET["solution"]))
-{
+if (isset($_GET["solution"])) {
 	$solved = checkSolution($chall);
 }
-if ($solved === true)
-{
+if ($solved === true) {
 	$chall->onChallengeSolved(GWF_Session::getUserID());
 }
 
@@ -36,21 +33,18 @@ require_once("challenge/html_foot.php");
 
 function checkSolution(WC_Challenge $chall)
 {
-	if (false === ($correct = GWF_Session::getOrDefault('cyrm_solution')))
-	{
+	if (false === ($correct = GWF_Session::getOrDefault('cyrm_solution'))) {
 		return htmlDisplayError($chall->lang('err_no_request'));
 	}
 
 	$timediff = microtime(true) - GWF_Session::get('cyrm_timeout');
 	$taken = sprintf('%.03fs', $timediff);
-	if ($correct !== ($answer = Common::getGetString('solution', '')))
-	{
+	if ($correct !== ($answer = Common::getGetString('solution', ''))) {
 		return htmlDisplayError($chall->lang('err_wrong', array(htmlspecialchars($answer, ENT_QUOTES), $correct, $taken)));
 	}
 
 	$maxtime = 2.5;
-	if ($timediff >= $maxtime)
-	{
+	if ($timediff >= $maxtime) {
 		return htmlDisplayError($chall->lang('err_slow', array($maxtime . 's', $taken)));
 	}
 

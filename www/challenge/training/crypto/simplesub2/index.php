@@ -30,15 +30,18 @@ function crypto_sub2_ciphertext(WC_Challenge $chall)
 
 	$solution = WC_CryptoChall::generateSolution($SOLUTION, true, true);
 	$chars1 = array();
-	for ($i = 0; $i < 256; $i++) { $chars1[] = chr($i); }
+	for ($i = 0; $i < 256; $i++) {
+		$chars1[] = chr($i);
+	}
 	$chars2 = array();
-	for ($i = 0; $i < 256; $i++) { $chars2[] = chr($i); }
+	for ($i = 0; $i < 256; $i++) {
+		$chars2[] = chr($i);
+	}
 	shuffle($chars1);
 	shuffle($chars2);
 
 	$map = array();
-	for ($i = 0; $i < 256; $i++)
-	{
+	for ($i = 0; $i < 256; $i++) {
 		$map[$chars1[$i]] = $chars2[$i];
 	}
 
@@ -51,8 +54,7 @@ function crypto_sub2_encrypt($pt, array $map)
 {
 	$ct = '';
 	$len = strlen($pt);
-	for ($i = 0; $i < $len; $i++)
-	{
+	for ($i = 0; $i < $len; $i++) {
 		$c = $pt[$i];
 		// 		if ($c === ' ') {
 		// 			$ct .= ' ';

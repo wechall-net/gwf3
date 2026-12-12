@@ -88,20 +88,17 @@ function crackcha_answer(WC_Challenge $chall)
 		return;
 	}
 
-	if ($answer === $solution)
-	{
+	if ($answer === $solution) {
 		crackcha_increase_solved();
 
 		echo $chall->lang('msg_success', array(GWF_Session::getOrDefault('WCC_CRACKCHA_SOLVED', 0), WCC_CRACKCHA_NEED));
 
-		if (crackcha_solved())
-		{
+		if (crackcha_solved()) {
 			GWF_Module::loadModuleDB('Forum', true, true);
 			Module_WeChall::includeForums();
 			$chall->onChallengeSolved(GWF_Session::getUserID());
 		}
-	} else
-	{
+	} else {
 		echo $chall->lang('msg_failed', array($answer, $solution));
 	}
 

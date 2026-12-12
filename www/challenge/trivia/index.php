@@ -39,17 +39,21 @@ switch (Common::getPost("cmd")) {
 			}
 		}
 		break;
-	default: Trivia::onLoose(); echo Trivia::getNextQuestion($chall); break;
+	default: Trivia::onLoose();
+		echo Trivia::getNextQuestion($chall);
+		break;
 }
 
 /*
  * ----- functions -----
  */
 
-class Trivia {
+class Trivia
+{
 	private static $questionDir = TRIVIA_QUESTION_DIR;
 
-	private static function getRandomFile() {
+	private static function getRandomFile()
+	{
 		if (false === ($dir = dir(self::$questionDir))) {
 			die("ERROR TRIVIA 1!");
 		}
@@ -71,14 +75,14 @@ class Trivia {
 	public static function init()
 	{
 		self::$tries = 0;
-		if (!GWF_Session::exists('trivia_question'))
-		{
+		if (!GWF_Session::exists('trivia_question')) {
 			GWF_Session::set('trivia_question', 1);
 			GWF_Session::set('trivia_question_hashes', array());
 		}
 	}
 
-	private static function getAllQuestions() {
+	private static function getAllQuestions()
+	{
 		if (false === ($dir = dir(self::$questionDir))) {
 			die("ERROR TRIVIA 2");
 		}
@@ -135,8 +139,7 @@ class Trivia {
 
 		$solutions = array();
 		//		$_SESSION["trivia_solution"] = array();
-		foreach ($data as $id => $answer)
-		{
+		foreach ($data as $id => $answer) {
 			$answer = trim($answer);
 			if ($answer === "") {
 				continue;
@@ -161,7 +164,8 @@ class Trivia {
 		return GWF_Box::box($chall->lang('box_info', array($timelimit, $category, $question, $hint, $form)), $chall->lang('box_title', array($questionNR)));
 	}
 
-	private static function getForm() {
+	private static function getForm()
+	{
 		return
 			"<form name='trivia' method='post'>" .
 			GWF_CSRF::hiddenForm('') .
@@ -172,7 +176,8 @@ class Trivia {
 			"<script>document.trivia.answer.focus();</script>";
 	}
 
-	private static function getHint($answer) {
+	private static function getHint($answer)
+	{
 		$blacklist = array(
 			"true", "false",
 			"yes", "no", "wrong", "never",
@@ -195,8 +200,7 @@ class Trivia {
 		// T***
 		// Ha*******
 
-		foreach ($words as $word)
-		{
+		foreach ($words as $word) {
 			//			$current = "";
 			//			var_dump($word);
 			$len = strlen($word);
@@ -239,7 +243,8 @@ class Trivia {
 		GWF_Session::set('trivia_question_hashes', array());
 	}
 
-	public static function checkAnswer(WC_Challenge $chall, $answer) {
+	public static function checkAnswer(WC_Challenge $chall, $answer)
+	{
 		//		if ($_SESSION["trivia_timeout"] < time()) {
 		if (GWF_Session::getOrDefault('trivia_timeout',0) < time()) {
 			self::onLoose();

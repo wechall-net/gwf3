@@ -16,22 +16,19 @@ $chall->showHeader();
 echo GWF_Box::box($chall->lang('mission_i', array('index.php?highlight=christmas')), $chall->lang('mission_t'));
 
 # Check your injection and fix the hole by silently applying htmlsepcialchars to the vuln input.
-if (phpself_checkit())
-{
+if (phpself_checkit()) {
 	$chall->onChallengeSolved(GWF_Session::getUserID());
 }
 
 # Show this file as highlighted sourcecode, if desired
-if ('christmas' === Common::getGetString('highlight'))
-{
+if ('christmas' === Common::getGetString('highlight')) {
 	$msg = file_get_contents('challenge/yourself_php/index.php');
 	$msg = '[' . 'code=php title=index.php]' . $msg . '[' . '/code]';
 	echo GWF_Box::box(GWF_Message::display($msg));
 }
 
 # __This is the challenge:
-if (isset($_POST['username']))
-{
+if (isset($_POST['username'])) {
 	echo GWF_Box::box(sprintf("Well done %s, you entered your username. But this is <b>not</b> what you need to do.", htmlspecialchars(Common::getPostString('username'))));
 }
 echo '<div class="box box_c">' . PHP_EOL;

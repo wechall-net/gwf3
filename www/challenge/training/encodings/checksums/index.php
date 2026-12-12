@@ -10,11 +10,9 @@ $chall->showHeader();
 
 require 'gan.frm.htm';
 
-if (isset($_POST['gan']))
-{
+if (isset($_POST['gan'])) {
 	$gan = checkGAN($_POST['gan']);
-	if ($gan)
-	{
+	if ($gan) {
 		$chall->onChallengeSolved();
 	}
 }

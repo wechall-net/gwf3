@@ -46,8 +46,7 @@ if ($do_highlight) {
 
 $username = 'Hacker';
 $user = GWF_User::getStaticOrGuest();
-if (!$user->isGuest())
-{
+if (!$user->isGuest()) {
 	$username = $user->displayUsername();
 }
 

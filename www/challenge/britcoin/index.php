@@ -3,8 +3,7 @@ require_once 'skein/skein_gwf3.php';
 chdir('../../');
 define('GWF_PAGE_TITLE', 'Britcoin');
 require_once('challenge/html_head.php');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 4, 'challenge/britcoin/index.php', false);
 }
 
@@ -15,24 +14,18 @@ $nonce_zero = GWF_Skein::hashString($payload);
 $payload = '<pre style="word-break:break-all; white-space:pre-wrap;">' . $payload . '</pre>';
 $difficultyString = '00000000';
 
-if (isset($_POST['answer']))
-{
+if (isset($_POST['answer'])) {
 	$nonce = strtoupper($_POST['answer']);
 
-	if (false !== ($error = $chall->isAnswerBlocked(GWF_User::getStaticOrGuest())))
-	{
+	if (false !== ($error = $chall->isAnswerBlocked(GWF_User::getStaticOrGuest()))) {
 		echo $error;
-	} elseif (!preg_match('#^[A-F0-9]{32}$#D', $nonce))
-	{
+	} elseif (!preg_match('#^[A-F0-9]{32}$#D', $nonce)) {
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_nonce_fmt'), false);
-	} else
-	{
+	} else {
 		$hash = GWF_Skein::hashString($nonce_zero . $nonce);
-		if (Common::startsWith($hash, $difficultyString))
-		{
+		if (Common::startsWith($hash, $difficultyString)) {
 			$chall->onChallengeSolved();
-		} else
-		{
+		} else {
 			echo GWF_HTML::message('Brithash', $chall->lang('msg_nice_nonce'));
 		}
 	}

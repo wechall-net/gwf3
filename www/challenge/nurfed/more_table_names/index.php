@@ -1,6 +1,5 @@
 <?php
-if (isset($_GET['show']))
-{
+if (isset($_GET['show'])) {
 	header('Content-Type: text/plain');
 	die(file_get_contents('challenge.php'));
 }
@@ -19,8 +18,7 @@ $chall->onCheckSolution();
 
 echo GWF_Box::box($chall->lang('mission_i', array('index.php?show=source', 'index.php?highlight=christmas', 'challenge.php')), $chall->lang('mission_t'));
 
-if (Common::getGetString('highlight') === 'christmas')
-{
+if (Common::getGetString('highlight') === 'christmas') {
 	echo GWF_Message::display('[php title=challenge.php]' . file_get_contents('challenge/nurfed/more_table_names/challenge.php') . '[/php]');
 }
 

@@ -1,8 +1,7 @@
 <?php
 
 # For testing, if you are too lazy to compile real skein
-if (!function_exists('skein_hash_hex'))
-{
+if (!function_exists('skein_hash_hex')) {
 	function skein_hash_hex($string)
 	{
 		return sha1($string);

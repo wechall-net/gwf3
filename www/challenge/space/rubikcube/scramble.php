@@ -21,8 +21,7 @@ final class Scrambler
 	private static function nextRand()
 	{
 		$rand = rand(1, 6);
-		while ($rand === self::$first && $rand % 3 === self::$last % 3 || $rand === self::$last)
-		{
+		while ($rand === self::$first && $rand % 3 === self::$last % 3 || $rand === self::$last) {
 			$rand = rand(1, 6);
 		}
 
@@ -31,7 +30,8 @@ final class Scrambler
 		return $rand;
 	}
 
-	public static function requiresMoves($x=20) {
+	public static function requiresMoves($x=20)
+	{
 		$filename = $x === 24 ? 'random24.txt' : 'random20.txt';
 		$f_contents = file("challenge/space/rubikcube/" . $filename);
 		$line = $f_contents[array_rand($f_contents)];

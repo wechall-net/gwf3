@@ -3,8 +3,7 @@
 function trying()
 {
 	$secrets = require __DIR__ . '/secret.php';
-	foreach ($secrets as $n => $fib)
-	{
+	foreach ($secrets as $n => $fib) {
 		$url = $_POST['host'] . $n;
 		echo "Trying $url<br/>\n";
 		flush();
@@ -12,18 +11,15 @@ function trying()
 		$result = trim(GWF_HTTP::getFromURL($url));
 		echo "Got " . htmlspecialchars($result) . "<br/>\n";
 		$b = microtime(true);
-		if (strlen($result) != 32)
-		{
+		if (strlen($result) != 32) {
 			echo "Not an MD5 Hash!<br/>\n";
 			return false;
 		}
-		if (strtolower($result) !== strtolower($fib))
-		{
+		if (strtolower($result) !== strtolower($fib)) {
 			echo "MD5 does not match!<br/>\n";
 			return false;
 		}
-		if (($b - $a) > 2.618)
-		{
+		if (($b - $a) > 2.618) {
 			echo "Too slow!<br/>\n";
 			return false;
 		}

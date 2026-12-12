@@ -7,11 +7,9 @@
 			<tr>
 <?php
 $no_head = array(GWF_Form::HIDDEN, GWF_Form::SUBMIT);
-foreach ($tVars['data'] as $key => $data)
-{
+foreach ($tVars['data'] as $key => $data) {
 	$text = '';
-	if (!in_array($data[0], $no_head, true))
-	{
+	if (!in_array($data[0], $no_head, true)) {
 		$text = isset($data[2]) ? $data[2] : '';
 	}
 	printf('<th>%s</th>', $text);
@@ -22,11 +20,9 @@ foreach ($tVars['data'] as $key => $data)
 		<tbody>
 			<tr>
 <?php
-foreach ($tVars['data'] as $key => $data)
-{
+foreach ($tVars['data'] as $key => $data) {
 	echo '<td>';
-	switch ($data[0])
-	{
+	switch ($data[0]) {
 		case GWF_Form::HIDDEN:
 			printf('<input type="hidden" name="%s" value="%s" />' . PHP_EOL, $key, $data[1]);
 			break;

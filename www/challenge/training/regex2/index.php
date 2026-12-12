@@ -1,7 +1,6 @@
 <?php
 # Show src
-if (isset($_GET['show']))
-{
+if (isset($_GET['show'])) {
 	# http://en.wikipedia.org/wiki/Quine_%28computing%29
 	header('Content-Type: text/plain');
 	die(file_get_contents('index.php'));
@@ -20,33 +19,28 @@ $chall->showHeader();
 echo GWF_Box::box($chall->lang('info', array('index.php?show=source', 'index.php?highlight=christmas')), $chall->lang('title'));
 
 # Show highlighted src
-if (isset($_GET['highlight']))
-{
+if (isset($_GET['highlight'])) {
 	$source = '[PHP title=regex2/index.php]' . file_get_contents('challenge/training/regex2/index.php') . '[/PHP]';
 	echo GWF_Box::box(GWF_Message::display($source, true, false));
 }
 
 # Submitted?
-if (isset($_POST['submit']))
-{
+if (isset($_POST['submit'])) {
 	# Check it!
 	$error = ludde_is_satisfied($chall);
 
 	# Oooops!
-	if ($error === true)
-	{
+	if ($error === true) {
 		$chall->onChallengeSolved(GWF_Session::getUserID());
 	}
 
 	# All normal and ok
-	elseif ($error === false)
-	{
+	elseif ($error === false) {
 		echo GWF_HTML::message(GWF_PAGE_TITLE, $chall->lang('msg_ok', array($_POST['username'])), false);
 	}
 
 	# Error!
-	else
-	{
+	else {
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $error, false);
 	}
 }
@@ -55,26 +49,22 @@ if (isset($_POST['submit']))
 function ludde_is_satisfied(WC_Challenge $chall)
 {
 	# Missing POST var?
-	if (!isset($_POST['username']))
-	{
+	if (!isset($_POST['username'])) {
 		return $chall->lang('err_missing_var');
 	}
 
 	# Submitted a string?
-	if (!is_string($_POST['username']))
-	{
+	if (!is_string($_POST['username'])) {
 		return $chall->lang('err_var_type');
 	}
 
 	# Valid username?
-	if (!preg_match('/^[a-zA-Z]{1,16}$/', $_POST['username']))
-	{
+	if (!preg_match('/^[a-zA-Z]{1,16}$/', $_POST['username'])) {
 		return $chall->lang('err_illegal_username', array(1, 16));
 	}
 
 	# WTF! WTF! WTF!
-	if (strlen($_POST['username']) > 16)
-	{
+	if (strlen($_POST['username']) > 16) {
 		return true;
 	}
 

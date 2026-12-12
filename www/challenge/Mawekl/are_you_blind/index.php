@@ -1,62 +1,49 @@
 <?php
 require_once 'settings.php';
 require_once 'vuln.php';
-if (isset($_GET['show']))
-{
+if (isset($_GET['show'])) {
 	header('Content-Type: text/plain');
 	die(file_get_contents('vuln.php'));
 }
 chdir('../../../');
 define('GWF_PAGE_TITLE', 'Are you blind?');
 require_once('challenge/html_head.php');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 6, 'challenge/Mawekl/are_you_blind/index.php', false);
 }
 $chall->showHeader();
 
-if (Common::getGetString('reset') === 'me')
-{
-	if (false !== ($solution = blightGetHash()))
-	{
+if (Common::getGetString('reset') === 'me') {
+	if (false !== ($solution = blightGetHash())) {
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('msg_old_pass', array($solution)));
 	}
 	blightReset(true);
 	echo GWF_HTML::message(GWF_PAGE_TITLE, $chall->lang('msg_reset'));
-} elseif (isset($_POST['mybutton']))
-{
+} elseif (isset($_POST['mybutton'])) {
 	blightInit();
 	$answer = Common::getPostString('thehash');
 	$solution = blightGetHash();
 	$attempt = blightAttemp();
 
-	if (!strcasecmp($answer, $solution))
-	{
-		if ($attempt > (BLIGHT4_ATTEMPS + 1))
-		{
+	if (!strcasecmp($answer, $solution)) {
+		if ($attempt > (BLIGHT4_ATTEMPS + 1)) {
 			echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_attemps', array($attempt, (BLIGHT4_ATTEMPS + 1))));
-		} elseif (blightTimeout())
-		{
+		} elseif (blightTimeout()) {
 			echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_too_slow'));
-		} else
-		{
-			if (blightSolved())
-			{
+		} else {
+			if (blightSolved()) {
 				$chall->onChallengeSolved(GWF_Session::getUserID());
-			} else
-			{
+			} else {
 				$have = GWF_Session::getOrDefault('BLIGHT4_CONSECUTIVE', '1');
 				$need = BLIGHT4_CONSEC - $have;
 				echo GWF_HTML::message(GWF_PAGE_TITLE, $chall->lang('msg_consec_success', array($need)));
 			}
 			blightReset(false);
 		}
-	} else
-	{
+	} else {
 		echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_wrong', array($attempt)));
 	}
-} elseif (isset($_POST['inject']))
-{
+} elseif (isset($_POST['inject'])) {
 	blightInit();
 	$password = Common::getPostString('injection');
 
@@ -83,8 +70,7 @@ $url3 = 'index.php?reset=me';
 
 $text = $chall->lang('info', array(BLIGHT4_ATTEMPS, BLIGHT4_CONSEC, $url1, $url2, $url3));
 htmlTitleBox($chall->lang('title'), $text);
-if (Common::getGetString('highlight') === 'christmas')
-{
+if (Common::getGetString('highlight') === 'christmas') {
 	echo GWF_Message::display('[php title=vuln.php]' . file_get_contents('challenge/Mawekl/are_you_blind/vuln.php') . '[/php]');
 }
 ?>

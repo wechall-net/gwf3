@@ -5,8 +5,7 @@ require_once("challenge/html_head.php");
 define('GWF_PAGE_TITLE', 'Choose your Path III');
 $title = GWF_PAGE_TITLE;
 html_head("Install: $title");
-if (!GWF_User::isAdminS())
-{
+if (!GWF_User::isAdminS()) {
 	return htmlSendToLogin("Better be admin!");
 }
 

@@ -13,8 +13,7 @@ $creators = "noother,gizmore";
 $tags = 'Exploit,PHP';
 
 require_once 'challenge/noother/stop_us/noothtable.php';
-if (false === GDO::table('noothtable')->createTable(true))
-{
+if (false === GDO::table('noothtable')->createTable(true)) {
 	die('ouch');
 }
 

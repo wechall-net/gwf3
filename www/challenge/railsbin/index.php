@@ -5,8 +5,7 @@ define('GWF_PAGE_TITLE', 'Railsbin');
 require_once('challenge/html_head.php'); # output start of website
 require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
 # get the challenge
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 5, 'challenge/railsbin/index.php', $solution);
 }
 # display the header

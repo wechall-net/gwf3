@@ -14,13 +14,10 @@ final class Black_Friday_Form
 	{
 		$response = self::post($url);
 		$code = Common::substrUntil($response, "\n");
-		if (Common::startsWith($code, $accepted))
-		{
+		if (Common::startsWith($code, $accepted)) {
 			return true;
-		} else
-		{
-			if ($code)
-			{
+		} else {
+			if ($code) {
 				echo GWF_HTML::error('Friday', $code);
 			}
 		}
@@ -29,8 +26,7 @@ final class Black_Friday_Form
 	public static function post($url)
 	{
 		# Clean URL
-		if (false === ($parts = parse_url($url)))
-		{
+		if (false === ($parts = parse_url($url))) {
 			return false;
 		}
 
@@ -42,8 +38,7 @@ final class Black_Friday_Form
 
 		curl_setopt($ch, CURLOPT_URL, $url);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-		if (isset($parts['scheme']) && ($parts['scheme'] === 'https'))
-		{
+		if (isset($parts['scheme']) && ($parts['scheme'] === 'https')) {
 			curl_setopt($ch, CURLOPT_SSL_VERIFYHOST,  0);
 			curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
 			curl_setopt($ch, CURLOPT_SSLVERSION, 1);
@@ -52,8 +47,7 @@ final class Black_Friday_Form
 		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'BUNNY');
 		curl_setopt($ch, CURLOPT_USERAGENT, GWF_HTTP::USERAGENT);
 
-		if (false === ($received = curl_exec($ch)))
-		{
+		if (false === ($received = curl_exec($ch))) {
 			echo GWF_HTML::error('GWF_HTTP', curl_errno($ch) . ' - ' . curl_error($ch));
 		}
 		curl_close($ch);

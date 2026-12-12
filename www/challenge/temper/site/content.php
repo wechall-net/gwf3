@@ -26,32 +26,27 @@ GWF_Debug::setMailOnError(false);
 $user = GWF_User::getStaticOrGuest();
 define('GWF_PAGE_TITLE', 'Temper');
 
-if (false === ($wechall = GWF_Module::loadModuleDB('WeChall', true, true)))
-{
+if (false === ($wechall = GWF_Module::loadModuleDB('WeChall', true, true))) {
 	die('GWF3/WC5 not installed?');
 }
 $wechall->includeClass('WC_Challenge');
 
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE)))
-{
+if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
 	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 6, 'challenge/temper/index.php', false);
 }
 
 Session::init('temper', GWF_DOMAIN, 60 * 60 * 24 * 7);
 Session::set('lastpage', 'content');
 
-if (!Session::instance())
-{
+if (!Session::instance()) {
 	$err = 'Please login prior to access content.';
-} elseif (Session::get('username') === 'System')
-{
+} elseif (Session::get('username') === 'System') {
 	ob_start();
 	GWF_Module::loadModuleDB('Forum', true);
 	$chall->onChallengeSolved($user->getID());
 	$content = ob_get_contents();
 	ob_end_clean();
-} else
-{
+} else {
 	$err = 'Content is restricted!';
 }
 ?>

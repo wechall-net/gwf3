@@ -6,11 +6,9 @@ function dldc_session_start()
 
 function dldc_die($message=0)
 {
-	try
-	{
+	try {
 		session_commit();
-	} catch(Exception $e)
-	{
+	} catch(Exception $e) {
 		# TODO: SESSIONS ARE WEIRD
 	}
 	dldc_restore_db();
@@ -53,13 +51,11 @@ function dldc_is_valid_password($password)
 
 function dldc_login($username, $password)
 {
-	if ($user = DLDC_User::login($username, $password))
-	{
+	if ($user = DLDC_User::login($username, $password)) {
 		$_SESSION['DLDC_USER'] = $user;
 		$_SESSION['DLDC_IS_ADMIN'] = dldc_is_admin();
 		return true;
-	} else
-	{
+	} else {
 		return false;
 	}
 }

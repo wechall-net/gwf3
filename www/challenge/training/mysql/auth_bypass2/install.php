@@ -2,8 +2,7 @@
 chdir("../../../../");
 require_once("challenge/html_head.php");
 html_head("Install Training: MySQL II");
-if (!GWF_User::isAdminS())
-{
+if (!GWF_User::isAdminS()) {
 	echo GWF_HTML::err('ERR_NO_PERMISSION');
 	$_GET['no_session'] = 1;
 	require_once("challenge/html_foot.php");
