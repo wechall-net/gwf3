@@ -99,13 +99,13 @@ $lang = array(
 	'df8' => 'D, M j, Y', # T, 9. jaanuar, 2009
 	'df10' => 'M d, Y - H:00', # 9. jaanuar, 2009 - 23:00
 	'df12' => 'M d, Y - H:i',  # 9. jaanuar, 2009 - 23:59
-	'df14' => 'M d, Y - H:i:s',# 9. jaanuar, 2009 - 23:59:59
+	'df14' => 'M d, Y - H:i:s', # 9. jaanuar, 2009 - 23:59:59
 
 	'datecache' => array(
-		array('Jan','Veb','Mär','Apr','MaI','Jun','Jul','Aug','Sep','Okt','Nov','Dets'),
-		array('Jaanuar','Veebruar','Märts','Aprill','Mai','Juuni','Juuli','August','September','Oktoober','November','Detsember'),
-		array('P','E','T','K','N','R','L'),
-		array('Pühapäev','Esmaspäev','Teisipäev','Kolmapäev','Neljapäev','Reede','Laupäev'),
+		array('Jan', 'Veb', 'Mär', 'Apr', 'MaI', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dets'),
+		array('Jaanuar', 'Veebruar', 'Märts', 'Aprill', 'Mai', 'Juuni', 'Juuli', 'August', 'September', 'Oktoober', 'November', 'Detsember'),
+		array('P', 'E', 'T', 'K', 'N', 'R', 'L'),
+		array('Pühapäev', 'Esmaspäev', 'Teisipäev', 'Kolmapäev', 'Neljapäev', 'Reede', 'Laupäev'),
 		array(4=>'Y', 6=>'M Y', 8=>'D, M j, Y', 10=>'M d, Y - H:00', 12=>'M d, Y - H:i', 14=>'M d, Y - H:i:s'),
 	),
 
@@ -190,7 +190,7 @@ $lang = array(
 	'bbspoiler_info' => 'Click for spoiler',
 
 	# 3.00 Filesize
-	'filesize' => array('B','KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'YB', 'ZB'),
+	'filesize' => array('B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'YB', 'ZB'),
 	'err_bb_level' => 'You need a userlevel of %s to see this content.',
 );
 

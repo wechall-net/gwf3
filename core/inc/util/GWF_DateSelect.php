@@ -57,7 +57,7 @@ final class GWF_DateSelect
 		}
 
 		$format = strtolower(GWF_HTML::lang('df' . $size));
-		$format = str_replace(array('n','j','l'), array('m','d','d'), $format);
+		$format = str_replace(array('n', 'j', 'l'), array('m', 'd', 'd'), $format);
 
 		$back = '';
 		if ($with_compare)

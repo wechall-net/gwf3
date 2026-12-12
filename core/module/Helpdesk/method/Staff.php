@@ -37,7 +37,7 @@ final class Helpdesk_Staff extends GWF_Method
 
 		$tVars = array(
 			'pagemenu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'index.php?mo=Heldpdesk&me=Staff&by=' . urlencode($by) . '&dir=' . urlencode($dir) . '&page=%PAGE%&mode=' . $mode),
-			'tickets' => $tickets->selectAll('t.*, creator.user_name creator_name, worker.user_name worker_name', $where, $orderby, array('worker','creator'), $limit, $from, GDO::ARRAY_O),
+			'tickets' => $tickets->selectAll('t.*, creator.user_name creator_name, worker.user_name worker_name', $where, $orderby, array('worker', 'creator'), $limit, $from, GDO::ARRAY_O),
 			'sort_url' => GWF_WEB_ROOT . 'index.php?mo=Helpdesk&me=Staff&by=%BY%&dir=%DIR%&mode=' . $mode,
 			'href_all' => $this->getMethodHREF('&mode=all'),
 			'href_own' => $this->getMethodHREF('&mode=own'),

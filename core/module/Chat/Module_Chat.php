@@ -27,7 +27,7 @@ final class Module_Chat extends GWF_Module
 	//		}
 	//	}
 
-	public function getClasses() { return array('GWF_ChatValidator','GWF_ChatMsg','GWF_ChatOnline'); }
+	public function getClasses() { return array('GWF_ChatValidator', 'GWF_ChatMsg', 'GWF_ChatOnline'); }
 
 	public function onInstall($dropTable)
 	{

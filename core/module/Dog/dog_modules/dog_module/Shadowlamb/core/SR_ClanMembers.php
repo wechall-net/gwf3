@@ -107,7 +107,7 @@ final class SR_ClanMembers extends GDO
 	 */
 	public static function removeMember($cid, $pid)
 	{
-		$row = new self(array('sr4cm_pid'=>$pid,'sr4cm_cid'=>$cid));
+		$row = new self(array('sr4cm_pid'=>$pid, 'sr4cm_cid'=>$cid));
 		return $row->delete();
 	}
 

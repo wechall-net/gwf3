@@ -99,14 +99,14 @@ $lang = array(
 	'df8' => 'D, j N, Y', # Tue, Jan 9, 2009
 	'df10' => 'd N Y - H:00', # Jan 09, 2009 - 23:00
 	'df12' => 'd N Y - H:i',  # Jan 09, 2009 - 23:59
-	'df14' => 'd N Y - H:i:s',# Jan 09, 2009 - 23:59:59
+	'df14' => 'd N Y - H:i:s', # Jan 09, 2009 - 23:59:59
 
 	# The data from the 5 sections above, merged for faster access.
 	'datecache' => array(
-		array('Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'),
-		array('Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'),
-		array('Dom','Lun','Mar','Mer','Gio','Ven','Sab'),
-		array('Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'),
+		array('Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'),
+		array('Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'),
+		array('Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'),
+		array('Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'),
 		array(4=>'Y', 6=>'M Y', 8=>'D, j N Y', 10=>'d N Y - H:00', 12=>'d N Y - H:i', 14=>'d N Y - H:i:s'),
 	),
 
@@ -191,7 +191,7 @@ $lang = array(
 	'bbspoiler_info' => 'Clicca per visualizzare lo spoiler',
 
 	# 3.00 Filesize
-	'filesize' => array('B ','KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'YB', 'ZB'),
+	'filesize' => array('B ', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'YB', 'ZB'),
 	'err_bb_level' => 'E\' richiesto un livello utente di %s per visualizzare questi contenuti.',
 );
 ?>

@@ -163,7 +163,7 @@ final class PageBuilder_Translate extends GWF_Method
 
 		if (false === $newpage->insert())
 		{
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
 		// 		if (false === GWF_PageGID::updateGIDs($newpage, $gstring))
@@ -173,12 +173,12 @@ final class PageBuilder_Translate extends GWF_Method
 
 		if (false === GWF_PageTags::updateTags($newpage, $tags, $form->getVar('lang')))
 		{
-			return GWF_HTML::err('ERR_DATABASE', array(__FILE__,__LINE__));
+			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
 		if (false === $this->module->writeHTA())
 		{
-			return GWF_HTML::err('ERR_GENERAL', array(__FILE__,__LINE__));
+			return GWF_HTML::err('ERR_GENERAL', array(__FILE__, __LINE__));
 		}
 
 		if ($this->locked_mode)
@@ -189,7 +189,7 @@ final class PageBuilder_Translate extends GWF_Method
 
 		if (false === GWF_PageHistory::push($newpage))
 		{
-			GWF_Error::err('ERR_DATABASE', array(__FILE__,__LINE__));
+			GWF_Error::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 
 		return $this->module->message('msg_trans');

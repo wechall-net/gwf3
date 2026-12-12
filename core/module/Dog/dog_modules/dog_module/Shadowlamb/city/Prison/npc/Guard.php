@@ -19,7 +19,7 @@ final class Prison_Guard extends SR_NPC
 			'shield' => 'KevlarShield',
 		);
 	}
-	public function getNPCInventory() { return array('Stimpatch','Ammo_11mm','Ammo_11mm','Ammo_11mm','Ammo_11mm'); }
+	public function getNPCInventory() { return array('Stimpatch', 'Ammo_11mm', 'Ammo_11mm', 'Ammo_11mm', 'Ammo_11mm'); }
 	public function getNPCModifiers() {
 		return array(
 			'race' => 'human',

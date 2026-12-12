@@ -10,7 +10,7 @@ final class Item_AresEleminator extends SR_SMG
 	public function getItemWeight() { return 2250; }
 	public function getItemPrice() { return 1400; }
 	public function getItemDescription() { return 'A solid sniper rifle produced by Ares. It\'s illegal in most areas.'; }
-	public function getItemRequirements() { return array('firearms'=>3,'smgs'=>2); }
+	public function getItemRequirements() { return array('firearms'=>3, 'smgs'=>2); }
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

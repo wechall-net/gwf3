@@ -9,10 +9,10 @@ final class Vegas_Citizen extends SR_HireNPC
 	{
 		return array(
 			'weapon' => array('AresViper'),
-			'armor' => array('LeatherVest','StuddedVest', 'KevlarVest'),
+			'armor' => array('LeatherVest', 'StuddedVest', 'KevlarVest'),
 			'legs' => array('Trousers', 'StuddedLegs', 'KevlarLegs'),
 			'helmet' => array('Cap'),
-			'boots' => array('Boots','ArmyBoots', 'KevlarBoots'),
+			'boots' => array('Boots', 'ArmyBoots', 'KevlarBoots'),
 		);
 	}
 	public function getNPCInventory() { return array('60xAmmo_9mm'); }

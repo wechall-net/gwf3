@@ -53,7 +53,7 @@ function identity_filter(WC_Challenge $chall)
 	}
 
 	$answer = $_POST['answer'];
-	$answer = str_replace(array(' ',','), '', $answer);
+	$answer = str_replace(array(' ', ','), '', $answer);
 	$answer = strtolower($answer);
 	$answer = str_replace('049', '0', $answer);
 

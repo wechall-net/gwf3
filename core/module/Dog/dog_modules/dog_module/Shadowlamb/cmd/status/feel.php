@@ -84,9 +84,9 @@ final class Shadowcmd_feel extends Shadowcmd
 		$red = GWF_IRCUtil::RED;
 		$bwn = GWF_IRCUtil::BROWN;
 
-		$b  = array(1111,$FAL,1111,$FAL,$FAL,$FAL,1111,$FAL,1111,1111);
-		$bg = array($wht,$wht,$wht,$wht,$wht,$wht,$wht,$wht,$wht,$wht);
-		$fg = array($red,$red,$ong,$ong,$bwn,$bwn,$blk,$blk,$grn,$grn);
+		$b  = array(1111, $FAL, 1111, $FAL, $FAL, $FAL, 1111, $FAL, 1111, 1111);
+		$bg = array($wht, $wht, $wht, $wht, $wht, $wht, $wht, $wht, $wht, $wht);
+		$fg = array($red, $red, $ong, $ong, $bwn, $bwn, $blk, $blk, $grn, $grn);
 
 		$feel = min(round(($member->get($field)/10000 + 1.0) / 3.0 * 10), 9);
 		return GWF_IRCUtil::boldcolor($sign . $feel, $b[$feel], $fg[$feel], $bg[$feel]);

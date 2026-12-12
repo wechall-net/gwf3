@@ -25,7 +25,7 @@ final class Item_TomsScroll3 extends SR_QuestItem
 	{
 		$pname = strtolower($player->getName());
 		$hash = substr(md5(md5(md5($pname) . LAMB_PASSWORD2)), 3, 16);
-		return str_replace(array('0','1','2','3','4','5','6','7','8','9'),  array('g','h','i','j','k','l','m','n','o','p'), $hash);
+		return str_replace(array('0', '1', '2', '3', '4', '5', '6', '7', '8', '9'),  array('g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p'), $hash);
 	}
 }
 ?>

@@ -490,7 +490,7 @@ final class Shadowhelp
 						//
 						'hotel_cmds' => 'Hotel commands',
 						array(
-							'sleep' => NULL,#'Location command. Usage: #sleep. In hotels you can sleep to recover your parties HP and MP. In some hotels this cost some nuyen.',
+							'sleep' => NULL, #'Location command. Usage: #sleep. In hotels you can sleep to recover your parties HP and MP. In some hotels this cost some nuyen.',
 						),
 
 						'dungeon_cmds' => 'Dungeon commands',

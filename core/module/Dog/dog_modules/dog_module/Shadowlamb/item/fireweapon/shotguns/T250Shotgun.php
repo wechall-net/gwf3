@@ -10,7 +10,7 @@ final class Item_T250Shotgun extends SR_Shotgun
 	public function getItemWeight() { return 1450; }
 	public function getItemPrice() { return 850; }
 	public function getItemDescription() { return 'A heavy shotgun. You could surely run amok in Element\'s school with it.'; }
-	public function getItemRequirements() { return array('firearms'=>3,'strength'=>2); }
+	public function getItemRequirements() { return array('firearms'=>3, 'strength'=>2); }
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

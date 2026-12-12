@@ -21,7 +21,7 @@ final class Redmond_Goblin extends SR_NPC
 	public function getNPCEquipment()
 	{
 		return array(
-			'weapon' => array('Knife','BaseballBat'),
+			'weapon' => array('Knife', 'BaseballBat'),
 			'armor' => 'LeatherVest',
 			'boots' => 'Sandals',
 			'helmet' => 'Cap',

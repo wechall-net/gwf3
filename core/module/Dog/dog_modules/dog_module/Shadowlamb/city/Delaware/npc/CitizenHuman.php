@@ -8,11 +8,11 @@ final class Delaware_CitizenHuman extends SR_HireNPC
 	public function getNPCEquipment()
 	{
 		return array(
-			'weapon' => array('LongSword','Knife','BroadSword'),
-			'armor' => array('LeatherVest','StuddedVest'),
+			'weapon' => array('LongSword', 'Knife', 'BroadSword'),
+			'armor' => array('LeatherVest', 'StuddedVest'),
 			'legs' => array('Trousers', 'StuddedLegs'),
 			'helmet' => array('Cap'),
-			'boots' => array('Boots','ArmyBoots'),
+			'boots' => array('Boots', 'ArmyBoots'),
 		);
 	}
 	public function getNPCInventory() { return array('Cake'); }

@@ -40,9 +40,9 @@ final class WC_Challenge extends GDO
 
 			# Score Votings
 			'chall_votecount' => array(GDO::UINT, 0),
-			'chall_dif' => array(GDO::DECIMAL, 5.0, array(5,4)),
-			'chall_edu' => array(GDO::DECIMAL, 5.0, array(5,4)),
-			'chall_fun' => array(GDO::DECIMAL, 5.0, array(5,4)),
+			'chall_dif' => array(GDO::DECIMAL, 5.0, array(5, 4)),
+			'chall_edu' => array(GDO::DECIMAL, 5.0, array(5, 4)),
+			'chall_fun' => array(GDO::DECIMAL, 5.0, array(5, 4)),
 			//			'chall_vote_dif' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'chall_vote_dif')),
 			//			'chall_vote_edu' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'chall_vote_edu')),
 			//			'chall_vote_fun' => array(GDO::OBJECT, GDO::NOT_NULL, array('GWF_VoteScore', 'chall_vote_fun')),

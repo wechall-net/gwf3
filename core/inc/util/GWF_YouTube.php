@@ -31,7 +31,7 @@ final class GWF_YouTube
 
 		$data['title'] = $video['snippet']['title'];
 		$duration = $video['contentDetails']['duration'];
-		$duration = str_replace(array('P','D','T','H','M','S'),array('','d','','h','i','s'),$duration);
+		$duration = str_replace(array('P', 'D', 'T', 'H', 'M', 'S'),array('', 'd', '', 'h', 'i', 's'),$duration);
 		$data['duration'] = GWF_TimeConvert::humanToSeconds($duration);
 		$data['views'] = $video['statistics']['viewCount'];
 		$data['likes'] = $video['statistics']['likeCount'];

@@ -8,7 +8,7 @@ echo $tVars['form'];
 if (count($tVars['ignores']) > 0)
 {
 	$headers = array(
-		array($tLang->lang('th_user_name')),#, 'user_name', 'ASC'),
+		array($tLang->lang('th_user_name')), #, 'user_name', 'ASC'),
 		array($tLang->lang('th_actions')),
 	);
 

@@ -40,7 +40,7 @@ final class GWF_Download extends GDO implements GWF_Orderable #implements GDO_Se
 			'dl_realname' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL),
 			'dl_descr' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL),
 			'dl_mime' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 32),
-			'dl_price' => array(GDO::DECIMAL, '0.0', array(5,2)),
+			'dl_price' => array(GDO::DECIMAL, '0.0', array(5, 2)),
 			'dl_options' => array(GDO::UINT, 0),
 			# Votes
 			'dl_voteid' => array(GDO::OBJECT, 0, array('GWF_VoteScore', 'dl_voteid', 'vs_id')),

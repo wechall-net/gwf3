@@ -71,7 +71,7 @@ abstract class SR_Elevator extends SR_Entrance
 	public function getFoundText(SR_Player $player) { return $player->lang('stub_found_elevator', array($this->getName(), $this->getElevatorMaxKG())); }
 	public function getEnterText(SR_Player $player) {  return $player->lang('stub_enter_elevator', array($this->getName(), $this->getElevatorMaxKG())); }
 	public function getHelpText(SR_Player $player) { return $player->lang('hlp_elevator'); }
-	public function getCommands(SR_Player $player) { return array('up','down','floor'); }
+	public function getCommands(SR_Player $player) { return array('up', 'down', 'floor'); }
 	public function onEnter(SR_Player $player) { return $this->onEnterSearchRoom($player); }
 	public function getExitLocation() { false; }
 

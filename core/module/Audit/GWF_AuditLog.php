@@ -5,7 +5,7 @@
  */
 final class GWF_AuditLog extends GDO
 {
-	public static $TYPES = array('script','time','input');
+	public static $TYPES = array('script', 'time', 'input');
 	###########
 	### GDO ###
 	###########

@@ -162,7 +162,7 @@ function wordpatComputePattern($string) {
 function wordpat_getLangSelect()
 {
 	$data = array();
-	$langs = array('en','fr','de');
+	$langs = array('en', 'fr', 'de');
 	foreach ($langs as $iso)
 	{
 		if (false === ($lang = GWF_Language::getByISO($iso))) {

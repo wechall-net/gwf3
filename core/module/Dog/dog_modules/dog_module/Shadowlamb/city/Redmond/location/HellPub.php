@@ -27,7 +27,7 @@ final class Redmond_HellPub extends SR_Store
 	public function getCommands(SR_Player $player)
 	{
 		# only view and buy
-		return array('view','viewi','buy');
+		return array('view', 'viewi', 'buy');
 	}
 }
 ?>

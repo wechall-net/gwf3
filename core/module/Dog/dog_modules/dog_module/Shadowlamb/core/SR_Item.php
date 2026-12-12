@@ -92,7 +92,7 @@ class SR_Item extends GDO
 			'sr4it_modifiers' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 			'sr4it_duration' => array(GDO::INT, -1), # sr time
 			'sr4it_position' => array(GDO::ENUM|GDO::INDEX, GDO::NULL, array_merge(array('delete', 'inventory', 'cyberware', 'mount_inv', 'bank'), array_values(SR_Player::$EQUIPMENT))),
-			'sr4it_microtime' => array(GDO::DECIMAL|GDO::INDEX, NULL, array(12,6)),
+			'sr4it_microtime' => array(GDO::DECIMAL|GDO::INDEX, NULL, array(12, 6)),
 		);
 	}
 

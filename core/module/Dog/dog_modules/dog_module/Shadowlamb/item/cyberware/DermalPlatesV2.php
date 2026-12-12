@@ -3,7 +3,7 @@ final class Item_DermalPlatesV2 extends SR_Cyberware
 {
 	public function getItemDescription() { return 'Improved duranium dermal plates, implanted under your skin, improve your armor(2).'; }
 	public function getItemPrice() { return 9000; }
-	public function getConflicts() { return array('DermalPlates','DermalPlatesV3'); }
+	public function getConflicts() { return array('DermalPlates', 'DermalPlatesV3'); }
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

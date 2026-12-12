@@ -78,7 +78,7 @@ final class Forum_EditPost extends GWF_Method
 			'smileys' => array(GWF_Form::CHECKBOX, false, $this->module->lang('th_smileys')),
 			'bbcode' => array(GWF_Form::CHECKBOX, false, $this->module->lang('th_bbcode')),
 			'unread' => array(GWF_Form::CHECKBOX, true, $this->module->lang('th_unread_again')),
-			'cmds' => array(GWF_Form::SUBMITS, $buttons,),
+			'cmds' => array(GWF_Form::SUBMITS, $buttons, ),
 		);
 		return new GWF_Form($this, $data);
 	}

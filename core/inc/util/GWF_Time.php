@@ -38,7 +38,7 @@ final class GWF_Time
 	public static function getDate($len=14, $time=NULL)
 	{
 		if ($time === NULL) { $time = time(); }
-		$dates = array(4=>'Y',6=>'Ym',8=>'Ymd',10=>'YmdH',12=>'YmdHi',14=>'YmdHis', 17=>'YmdHis000');
+		$dates = array(4=>'Y', 6=>'Ym', 8=>'Ymd', 10=>'YmdH', 12=>'YmdHi', 14=>'YmdHis', 17=>'YmdHis000');
 		return date($dates[$len], $time);
 	}
 
@@ -241,8 +241,8 @@ final class GWF_Time
 	 */
 	public static function computeWeekDay($gwf_date)
 	{
-		static $centurym4 = array(6,4,2,0);
-		static $months = array(array(0,3,3,6,1,4,6,2,5,0,3,5), array(6,2,3,6,1,4,6,2,5,0,3,5));
+		static $centurym4 = array(6, 4, 2, 0);
+		static $months = array(array(0, 3, 3, 6, 1, 4, 6, 2, 5, 0, 3, 5), array(6, 2, 3, 6, 1, 4, 6, 2, 5, 0, 3, 5));
 		$c = intval(substr($gwf_date, 0, 2));
 		$step1 = $centurym4[$c % 4];
 		$y = intval(substr($gwf_date, 2, 2), 10); // step2
@@ -278,7 +278,7 @@ final class GWF_Time
 			return true;
 		}
 
-		$convert = array('y'=>0,'m'=>0,'d'=>0,'h'=>0,'i'=>0,'s'=>0,'ms'=>0, 'us'=>0, 'ns'=>0);
+		$convert = array('y'=>0, 'm'=>0, 'd'=>0, 'h'=>0, 'i'=>0, 's'=>0, 'ms'=>0, 'us'=>0, 'ns'=>0);
 
 		if ($length === NULL)
 		{
@@ -404,7 +404,7 @@ final class GWF_Time
 	{
 		static $units = true;
 		if ($units === true) {
-			$units = array('s' => 60,'m' => 60,'h' => 24,'d' => 365,'y' => 1000000);
+			$units = array('s' => 60, 'm' => 60, 'h' => 24, 'd' => 365, 'y' => 1000000);
 		}
 		return self::humanDurationRaw($duration, $nUnits, $units);
 	}
@@ -491,6 +491,6 @@ final class GWF_Time
 	public static function getWeekdaysFromMo()
 	{
 		$l = GWF_HTML::getLang();
-		return array($l->lang('D1'),$l->lang('D2'),$l->lang('D3'),$l->lang('D4'),$l->lang('D5'),$l->lang('D6'),$l->lang('D0'));
+		return array($l->lang('D1'), $l->lang('D2'), $l->lang('D3'), $l->lang('D4'), $l->lang('D5'), $l->lang('D6'), $l->lang('D0'));
 	}
 }

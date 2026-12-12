@@ -21,7 +21,7 @@ final class Renraku04_Militia extends SR_NPC
 
 	public function getNPCCyberware()
 	{
-		return array('DermalPlates','WiredReflexes');
+		return array('DermalPlates', 'WiredReflexes');
 	}
 
 	public function getNPCModifiers() {

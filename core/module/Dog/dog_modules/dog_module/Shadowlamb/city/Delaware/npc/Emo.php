@@ -33,10 +33,10 @@ final class Delaware_Emo extends SR_NPC
 		return array(
 			'earring' => array('LO_Earring_of_strength:1'),
 			'weapon' => array('Fists'),
-			'armor' => array('LeatherVest','StuddedVest'),
-			'boots' => array('Boots','ArmyBoots'),
+			'armor' => array('LeatherVest', 'StuddedVest'),
+			'boots' => array('Boots', 'ArmyBoots'),
 			'helmet' => array('Cap', 'LeatherCap'),
-			'legs' => array('Trousers','Shorts'),
+			'legs' => array('Trousers', 'Shorts'),
 		);
 	}
 

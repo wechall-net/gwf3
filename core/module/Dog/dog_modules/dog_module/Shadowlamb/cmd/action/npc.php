@@ -4,7 +4,7 @@ final class Shadowcmd_npc extends Shadowcmd_gmd
 {
 	public static function isCombatCommand() { return true; }
 
-	public static $WHITELIST = array('u','ca','le','sell','buy','view','drop','eq','uq','x','fw','bw','#','i','q','ks','a','s','l');
+	public static $WHITELIST = array('u', 'ca', 'le', 'sell', 'buy', 'view', 'drop', 'eq', 'uq', 'x', 'fw', 'bw', '#', 'i', 'q', 'ks', 'a', 's', 'l');
 
 	public static function execute(SR_Player $player, array $args)
 	{

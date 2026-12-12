@@ -73,7 +73,7 @@ final class Download_Edit extends GWF_Method
 
 		$data['descr'] = array(GWF_Form::MESSAGE, $dl->getVar('dl_descr'), $this->module->lang('th_dl_descr'));
 
-		$data['buttons'] = array(GWF_Form::SUBMITS, array('edit'=>$this->module->lang('btn_edit'),'delete'=>$this->module->lang('btn_delete')));
+		$data['buttons'] = array(GWF_Form::SUBMITS, array('edit'=>$this->module->lang('btn_edit'), 'delete'=>$this->module->lang('btn_delete')));
 
 		return new GWF_Form($this, $data);
 	}

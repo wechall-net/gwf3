@@ -26,7 +26,7 @@ final class Prison_GrayOp extends SR_NPC
 			'shield' => 'KevlarShield',
 		);
 	}
-	public function getNPCInventory() { return array('Stimpatch','Ammo_11mm','Ammo_11mm','Ammo_11mm','Ammo_11mm'); }
+	public function getNPCInventory() { return array('Stimpatch', 'Ammo_11mm', 'Ammo_11mm', 'Ammo_11mm', 'Ammo_11mm'); }
 	public function getNPCModifiers() {
 		return array(
 			'race' => 'halfelve',

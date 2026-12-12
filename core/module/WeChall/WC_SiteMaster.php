@@ -24,7 +24,7 @@ final class WC_SiteMaster extends GDO
 			'sitemas_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'sitemas_firstdate' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'sitemas_startperc' => array(GDO::UINT, 0),
-			'sitemas_currperc' => array(GDO::DECIMAL, 0, array(1,8)),
+			'sitemas_currperc' => array(GDO::DECIMAL, 0, array(1, 8)),
 			'sitemas_options' => array(GDO::UINT, 0),
 		);
 	}

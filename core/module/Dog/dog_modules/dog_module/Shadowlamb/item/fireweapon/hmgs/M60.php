@@ -12,7 +12,7 @@ final class Item_M60 extends SR_HMG
 	public function getItemPrice() { return 8500; }
 	public function getItemDropChance() { return 5.0; }
 	public function getItemDescription() { return 'The M60 Heavy Machine gun. A gun like noother.'; }
-	public function getItemRequirements() { return array('firearms'=>4,'hmgs'=>2,'strength'=>6); }
+	public function getItemRequirements() { return array('firearms'=>4, 'hmgs'=>2, 'strength'=>6); }
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

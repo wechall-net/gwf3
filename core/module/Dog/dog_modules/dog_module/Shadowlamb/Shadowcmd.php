@@ -37,42 +37,42 @@ class Shadowcmd
 	################
 	### Triggers ###
 	################
-	public static $REALLY_HIDDEN = array('helo','ehlo','exx','redmond','aslset','dropkp','mounts','uid');
-	public static $CMDS_ALWAYS_CREATE = array('helo','ehlo','time','start','help','enable','disable','stats','players','parties','world','motd');
-	public static $CMDS_GM = array('gm','gmb','gmc','gmd','gmi','gml','gmlangfiles','gmload','gmloot','gmm','gmn','gmq','gms','gmsp','gmt','gmul','gmns','gmx');
-	public static $CMDS_ALWAYS = array('ccommands','status','attributes','skills','equipment','party','party_loot','inventory','cyberware','lvlup','effects','examine','exx','show','compare','known_knowledge','known_places','known_spells','known_words','quests','say','swap','swapkp');
-	public static $CMDS_ALWAYS_HIDDEN = array('uid','commands','reset','redmond','bounty','bounties','clan','sets','asl','aslset','nuyen','xp','karma','hp','mp','feel','weight','conditions','set_distance','running_mode','level','givekp','givekw','giveny','dropkp','mount','mounts','shout','whisper','whisper_back','clan_message','party_message','request_leader');
+	public static $REALLY_HIDDEN = array('helo', 'ehlo', 'exx', 'redmond', 'aslset', 'dropkp', 'mounts', 'uid');
+	public static $CMDS_ALWAYS_CREATE = array('helo', 'ehlo', 'time', 'start', 'help', 'enable', 'disable', 'stats', 'players', 'parties', 'world', 'motd');
+	public static $CMDS_GM = array('gm', 'gmb', 'gmc', 'gmd', 'gmi', 'gml', 'gmlangfiles', 'gmload', 'gmloot', 'gmm', 'gmn', 'gmq', 'gms', 'gmsp', 'gmt', 'gmul', 'gmns', 'gmx');
+	public static $CMDS_ALWAYS = array('ccommands', 'status', 'attributes', 'skills', 'equipment', 'party', 'party_loot', 'inventory', 'cyberware', 'lvlup', 'effects', 'examine', 'exx', 'show', 'compare', 'known_knowledge', 'known_places', 'known_spells', 'known_words', 'quests', 'say', 'swap', 'swapkp');
+	public static $CMDS_ALWAYS_HIDDEN = array('uid', 'commands', 'reset', 'redmond', 'bounty', 'bounties', 'clan', 'sets', 'asl', 'aslset', 'nuyen', 'xp', 'karma', 'hp', 'mp', 'feel', 'weight', 'conditions', 'set_distance', 'running_mode', 'level', 'givekp', 'givekw', 'giveny', 'dropkp', 'mount', 'mounts', 'shout', 'whisper', 'whisper_back', 'clan_message', 'party_message', 'request_leader');
 	public static $CMDS = array(
 		'delete' => array(),
 		'sleep' => array(),
-		'talk' => array('use','reload','equip','unequip','join','part','give','drop','cast','say'),
-		'fight' => array('flee','equip','unequip','give','idle','forward','backward','use','reload','cast','attack'),
-		'inside' => array('join','part','use','reload','cast','equip','unequip','give','drop','look','info'),
-		'outside' => array('join','part','use','reload','cast','equip','unequip','give','drop','look','info'),
-		'explore' => array('use','reload','cast','equip','unequip','part','give','drop'),
-		'goto' => array('use','reload','cast','equip','unequip','give','drop','part'),
-		'hunt' => array('use','reload','cast','equip','unequip','give','drop','part'),
-		'travel' => array('use','reload','cast','equip','unequip','give','drop'),
+		'talk' => array('use', 'reload', 'equip', 'unequip', 'join', 'part', 'give', 'drop', 'cast', 'say'),
+		'fight' => array('flee', 'equip', 'unequip', 'give', 'idle', 'forward', 'backward', 'use', 'reload', 'cast', 'attack'),
+		'inside' => array('join', 'part', 'use', 'reload', 'cast', 'equip', 'unequip', 'give', 'drop', 'look', 'info'),
+		'outside' => array('join', 'part', 'use', 'reload', 'cast', 'equip', 'unequip', 'give', 'drop', 'look', 'info'),
+		'explore' => array('use', 'reload', 'cast', 'equip', 'unequip', 'part', 'give', 'drop'),
+		'goto' => array('use', 'reload', 'cast', 'equip', 'unequip', 'give', 'drop', 'part'),
+		'hunt' => array('use', 'reload', 'cast', 'equip', 'unequip', 'give', 'drop', 'part'),
+		'travel' => array('use', 'reload', 'cast', 'equip', 'unequip', 'give', 'drop'),
 		'hijack' => array(),
 	);
-	public static $CMDS_LEADER_ALWAYS = array('leader','party_order','npc','ban','unban');
+	public static $CMDS_LEADER_ALWAYS = array('leader', 'party_order', 'npc', 'ban', 'unban');
 	public static $CMDS_LEADER = array(
 		'delete' => array(),
 		'sleep' => array('stop'),
-		'talk' => array('kick','fight','bye'),
+		'talk' => array('kick', 'fight', 'bye'),
 		'fight' => array(),
 		'inside' => array('kick'),
-		'outside' => array('goto','explore','hunt','kick'),
-		'explore' => array('goto','explore','hunt','kick','stop'),
-		'goto' => array('goto','explore','hunt','kick','stop'),
-		'hunt' => array('goto','explore','hunt','kick','stop'),
+		'outside' => array('goto', 'explore', 'hunt', 'kick'),
+		'explore' => array('goto', 'explore', 'hunt', 'kick', 'stop'),
+		'goto' => array('goto', 'explore', 'hunt', 'kick', 'stop'),
+		'hunt' => array('goto', 'explore', 'hunt', 'kick', 'stop'),
 		'travel' => array(),
 		'hijack' => array(),
 	);
 
 	# Bold overrides
 	private static $BOLD = array();
-	private static $NON_BOLD = array('exit','brew');
+	private static $NON_BOLD = array('exit', 'brew');
 
 	public static $CURRENT_PLAYER = NULL;
 

@@ -5,8 +5,8 @@
  */
 final class WC_CryptoChall
 {
-	private static $SEARCH = array('0','1','2','3','4','5','6','7','8','9');
-	private static $REPLACE = array('G','H','I','R','S','L','M','N','O','P');
+	private static $SEARCH = array('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+	private static $REPLACE = array('G', 'H', 'I', 'R', 'S', 'L', 'M', 'N', 'O', 'P');
 
 	public static function generateSolution($random, $letters_only=false, $lowercase=false, $length=12, $salt=NULL)
 	{
@@ -84,10 +84,10 @@ final class WC_CryptoChall
 		# Check if all needed letters occur in the plaintext.
 		if ($lowercase === true)
 		{
-			$need = array('a','b','c','d','e','f','g','h','i','r','s','l','m','n','o','p');
+			$need = array('a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'r', 's', 'l', 'm', 'n', 'o', 'p');
 		} else
 		{
-			$need = array('A','B','C','D','E','F','G','H','I','R','S','L','M','N','O','P');
+			$need = array('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'R', 'S', 'L', 'M', 'N', 'O', 'P');
 		}
 
 		foreach ($need as $c)

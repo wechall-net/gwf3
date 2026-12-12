@@ -88,7 +88,7 @@ final class GWF_File
 		$success = true;
 
 		# Does not work on basedir or even one up.
-		$failsafe = array('','/','.','./','..','../');
+		$failsafe = array('', '/', '.', './', '..', '../');
 		if (in_array($path, $failsafe, true)) { return false; }
 
 		if (false === ($dir = @dir($path)))

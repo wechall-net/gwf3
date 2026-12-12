@@ -1,7 +1,7 @@
 <?php
 final class Delaware_Dallas extends SR_Location
 {
-	public function getNPCS(SR_Player $player) { return array('ttb'=>'Delaware_DBarkeeper','ttj'=>'Delaware_DJohnson'); }
+	public function getNPCS(SR_Player $player) { return array('ttb'=>'Delaware_DBarkeeper', 'ttj'=>'Delaware_DJohnson'); }
 	public function getFoundPercentage() { return 80.00; }
 
 	// 	public function getFoundText(SR_Player $player) { return "You found a disco, the 'Dallas'. Quite some noise inside."; }

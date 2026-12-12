@@ -8,7 +8,7 @@ final class Forest_Ghoul extends SR_NPC
 	public function getNPCEquipment()
 	{
 		return array(
-			'weapon' => array('Flail','MorningStar'),
+			'weapon' => array('Flail', 'MorningStar'),
 			'armor' => 'ChainMail',
 			'helmet' => 'ChainHelmet',
 			'shield' => 'SmallShield',

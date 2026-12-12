@@ -37,7 +37,7 @@ class PC_RenrakuBOX3 extends SR_Computer
 
 final class Renraku_Room1 extends SR_SearchRoom
 {
-	public function getComputers() { return array('RenrakuBOX1','RenrakuBOX2','RenrakuBOX3'); }
+	public function getComputers() { return array('RenrakuBOX1', 'RenrakuBOX2', 'RenrakuBOX3'); }
 
 	public function isSearchable() { return true; }
 	public function getSearchLevel() { return 5; }

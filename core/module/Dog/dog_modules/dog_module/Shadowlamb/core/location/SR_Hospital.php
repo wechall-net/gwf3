@@ -11,7 +11,7 @@ abstract class SR_Hospital extends SR_Store
 	public function getSpellPrice($spellname=NULL) { return 3000; }
 	public function getRacePrice($race) { return $this->calcRacePrice($race); }
 
-	public static $SECTIONS = array('race','skill','gender','attribute','spell','knowledge');
+	public static $SECTIONS = array('race', 'skill', 'gender', 'attribute', 'spell', 'knowledge');
 
 	public function getRacePrices()
 	{
@@ -46,7 +46,7 @@ abstract class SR_Hospital extends SR_Store
 
 	# Location
 	public function getFoundPercentage() { return 85.00; }
-	public function getCommands(SR_Player $player) { return array('heal','view','viewi','implant','unplant','surgery'); }
+	public function getCommands(SR_Player $player) { return array('heal', 'view', 'viewi', 'implant', 'unplant', 'surgery'); }
 	public function getFoundText(SR_Player $player) { return $player->lang('stub_found_hospital'); }
 	public function getEnterText(SR_Player $player) { return $player->lang('stub_enter_hospital'); }
 	public function getHelpText(SR_Player $player) { return $player->lang('hlp_hospital'); }

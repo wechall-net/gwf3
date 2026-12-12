@@ -135,7 +135,7 @@ final class Account_Form extends GWF_Method
 		$data['divpw'] = array(GWF_Form::HEADLINE, $this->module->lang('th_change_pw', array( 'recovery')));
 
 		// BTN
-		$buttons = array('change'=>$this->module->lang('btn_submit'),'delete'=>$this->module->lang('btn_delete'));
+		$buttons = array('change'=>$this->module->lang('btn_submit'), 'delete'=>$this->module->lang('btn_delete'));
 		//		$data['change'] = array(GWF_Form::SUBMIT, $this->module->lang('btn_submit'), '');
 		$data['buttons'] = array(GWF_Form::SUBMITS, $buttons);
 		return new GWF_Form($this, $data);

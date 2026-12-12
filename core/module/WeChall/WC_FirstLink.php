@@ -12,7 +12,7 @@ final class WC_FirstLink extends GDO
 			'fili_uid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
 			'fili_username' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 63),
 			'fili_sitename' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 63),
-			'fili_percent' => array(GDO::DECIMAL|GDO::INDEX, GDO::NOT_NULL, array(3,2)),
+			'fili_percent' => array(GDO::DECIMAL|GDO::INDEX, GDO::NOT_NULL, array(3, 2)),
 		);
 	}
 

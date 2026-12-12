@@ -10,7 +10,7 @@ class Spell_teleportii extends Spell_teleport
 	public function isOffensive() { return false; }
 	public function getHelp() { return 'Teleport your party outside a known place in a known city, from a known place in a known city.'; }
 	public function getCastTime($level) { return 60; }
-	public function getRequirements() { return array('magic'=>6,'teleport'=>1); }
+	public function getRequirements() { return array('magic'=>6, 'teleport'=>1); }
 	public function getManaCost(SR_Player $player, $level)
 	{
 		$p = $player->getParty();

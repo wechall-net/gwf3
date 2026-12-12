@@ -38,7 +38,7 @@ class GWF3
 		require_once GWF_CORE_PATH . 'inc/util/Common.php';
 
 		# The GWF autoloader
-		spl_autoload_register(array(__CLASS__,'onAutoloadClass'));
+		spl_autoload_register(array(__CLASS__, 'onAutoloadClass'));
 	}
 
 	public static function onAutoloadClass($classname, $prefix='GWF_')

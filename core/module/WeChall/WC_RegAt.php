@@ -32,7 +32,7 @@ final class WC_RegAt extends GDO
 
 			# Cache Scoring v4, these values have been dropped from WC3, or are completely new.
 			# The regat row replaces the langid_totalscore table now.
-			'regat_solved' => array(GDO::DECIMAL, 0, array(1,8)),
+			'regat_solved' => array(GDO::DECIMAL, 0, array(1, 8)),
 			'regat_score' => array(GDO::UINT|GDO::INDEX, 0),
 			'regat_langid' => array(GDO::UINT|GDO::INDEX, 0),
 			'regat_tagbits' => array(GDO::UINT|GDO::INDEX, 0), # Query all overlapping tags very fast.

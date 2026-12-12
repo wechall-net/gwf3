@@ -7,11 +7,11 @@ final class Quest_Chicago_SaleSmith1 extends SR_Quest
 	public function getQuestName() { return 'Inventory'; }
 	public function getRewardXP() { return 3; }
 	public function getRewardNuyen() { return 0; }
-	public function getRewardItems() { return array('Holostick','Scanner_v4'); }
+	public function getRewardItems() { return array('Holostick', 'Scanner_v4'); }
 	public function getTheQuestData()
 	{
 		$data = $this->getQuestData();
-		return count($data) ? $data : array(0,self::NEED_SCAN1, 0,self::NEED_SCAN2, 0,self::NEED_CREDS);
+		return count($data) ? $data : array(0, self::NEED_SCAN1, 0, self::NEED_SCAN2, 0, self::NEED_CREDS);
 	}
 
 	public function getQuestDescription()
@@ -35,7 +35,7 @@ final class Quest_Chicago_SaleSmith1 extends SR_Quest
 
 		$have_after = $h1 + $h2 + $hc;
 
-		$this->saveQuestData(array($h1,$n1,$h2,$n2,$hc,$nc));
+		$this->saveQuestData(array($h1, $n1, $h2, $n2, $hc, $nc));
 
 		if ($have_after > $have_before)
 		{

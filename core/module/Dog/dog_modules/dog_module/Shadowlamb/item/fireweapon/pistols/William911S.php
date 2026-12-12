@@ -10,7 +10,7 @@ final class Item_William911S extends SR_Pistol
 	public function getItemWeight() { return 1450; }
 	public function getItemPrice() { return 1250; }
 	public function getItemDescription() { return 'A solid and accurate 11mm pistol. A bit pricey and not famous.'; }
-	public function getItemRequirements() { return array('firearms'=>3,'pistols'=>1); }
+	public function getItemRequirements() { return array('firearms'=>3, 'pistols'=>1); }
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

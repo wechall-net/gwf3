@@ -111,7 +111,7 @@ final class GWF_News extends GDO
 		$permquery = "news_options&$hidden=0";
 		$fields = " $langid browser_langid, news_id, IFNULL(t1.newst_title, t2.newst_title) newst_title, IFNULL(t1.newst_message, t2.newst_message) newst_message, user_name, news_date";
 		$where = "($catquery) AND ($permquery)";
-		$joins = array('t1','t2', 'news_userid');
+		$joins = array('t1', 't2', 'news_userid');
 		return self::table(__CLASS__)->selectAll($fields, $where, 'news_date DESC', $joins, $amount, $from);
 	}
 
@@ -126,7 +126,7 @@ final class GWF_News extends GDO
 		$fields = "news_id, IFNULL(t1.newst_title,t2.newst_title)";
 		$where = "(($catquery) AND ($permquery))";
 		$orderby = 'news_date DESC';
-		$joins = array('t1','t2');
+		$joins = array('t1', 't2');
 		return GDO::table(__CLASS__)->selectAll($fields, $where, $orderby, $joins, -1, -1, GDO::ARRAY_N);
 	}
 
@@ -293,7 +293,7 @@ final class GWF_News extends GDO
 
 	public function getTranslations()
 	{
-		return GDO::table('GWF_NewsTranslation')->selectArrayMap('newst_langid,newst_title,newst_message,news.*,user.*', 'newst_newsid=' . $this->getID(), 'newst_langid ASC', array('news','user'));
+		return GDO::table('GWF_NewsTranslation')->selectArrayMap('newst_langid,newst_title,newst_message,news.*,user.*', 'newst_newsid=' . $this->getID(), 'newst_langid ASC', array('news', 'user'));
 	}
 
 	public function getTranslateSelect()

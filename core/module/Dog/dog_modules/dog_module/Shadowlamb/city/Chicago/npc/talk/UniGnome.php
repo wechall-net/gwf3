@@ -4,7 +4,7 @@ final class Chicago_UniGnome extends SR_TalkingNPC
 	const TEMP_WORD = 'Seattle_LibGnome_TW';
 
 	public function getName() { return 'Yehremia'; }
-	public function getNPCQuests(SR_Player $player) { return array('Chicago_Uni1','Chicago_Uni2','Chicago_Uni3','Chicago_Uni4','Chicago_Uni5','Chicago_Uni6'); }
+	public function getNPCQuests(SR_Player $player) { return array('Chicago_Uni1', 'Chicago_Uni2', 'Chicago_Uni3', 'Chicago_Uni4', 'Chicago_Uni5', 'Chicago_Uni6'); }
 
 	public function onNPCTalk(SR_Player $player, $word, array $args)
 	{

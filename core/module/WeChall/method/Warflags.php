@@ -255,7 +255,7 @@ final class WeChall_Warflags extends GWF_Method
 			'wf_created_at' => array(GWF_Form::DATE, $this->flag->getVar('wf_created_at'), $this->l('th_wf_created_at'), '', 8),
 			'div' => array(GWF_Form::DIVIDER),
 			'wf_login' => array(GWF_Form::STRING, $this->flag->getVar('wf_login'), $this->l('th_wf_login')),
-			'password' => array(GWF_Form::STRING,'', $this->l('th_wf_flag')),
+			'password' => array(GWF_Form::STRING, '', $this->l('th_wf_flag')),
 			'edit' => array(GWF_Form::SUBMIT, $this->l('btn_edit_flag')),
 		);
 		return new GWF_Form($this, $data);

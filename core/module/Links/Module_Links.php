@@ -14,7 +14,7 @@ final class Module_Links extends GWF_Module
 	public function getAdminSectionURL() { return $this->getMethodURL('Staff'); }
 	public function getDependencies() { return array('Votes'=>1.00); }
 	public function onCronjob() { require_once 'GWF_LinksCronjob.php'; GWF_LinksCronjob::onCronjob($this); }
-	public function getClasses() { return array('GWF_Links','GWF_LinksFavorite','GWF_LinksTag','GWF_LinksTagMap','GWF_LinksValidator'); }
+	public function getClasses() { return array('GWF_Links', 'GWF_LinksFavorite', 'GWF_LinksTag', 'GWF_LinksTagMap', 'GWF_LinksValidator'); }
 	public function onInstall($dropTable) { require_once 'GWF_LinksInstall.php'; GWF_LinksInstall::onInstall($this, $dropTable); }
 	##############
 	### Config ###

@@ -17,7 +17,7 @@ final class Seattle_Cop extends SR_TalkingNPC
 		);
 	}
 
-	public function getNPCInventory() { return array('Stimpatch','Ammo_9mm','Ammo_9mm','Ammo_9mm','Ammo_9mm','Ammo_9mm','Ammo_9mm','Ammo_9mm','Ammo_9mm'); }
+	public function getNPCInventory() { return array('Stimpatch', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm', 'Ammo_9mm'); }
 
 	public function getNPCModifiers() {
 		return array(

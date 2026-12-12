@@ -100,14 +100,14 @@ $lang = array(
 	'df8' => 'D, M j, Y', # Tue, January 9, 2009
 	'df10' => 'M d, Y - H:00', # January 09, 2009 - 23:00
 	'df12' => 'M d, Y - H:i',  # January 09, 2009 - 23:59
-	'df14' => 'M d, Y - H:i:s',# January 09, 2009 - 23:59:59
+	'df14' => 'M d, Y - H:i:s', # January 09, 2009 - 23:59:59
 
 	# The data from the 5 sections above, merged for faster access.
 	'datecache' => array(
-		array('Led','Úno','Bře','Dub','Kvě','Čer','Čvc','Srp','Zář','Říj','Lis','Pro'),
-		array('Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec'),
-		array('Ne','Po','Út','St','Čt','Pá','So'),
-		array('Neděle','Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota'),
+		array('Led', 'Úno', 'Bře', 'Dub', 'Kvě', 'Čer', 'Čvc', 'Srp', 'Zář', 'Říj', 'Lis', 'Pro'),
+		array('Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'),
+		array('Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So'),
+		array('Neděle', 'Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota'),
 		array(4=>'Y', 6=>'M Y', 8=>'D, M j, Y', 10=>'M d, Y - H:00', 12=>'M d, Y - H:i', 14=>'M d, Y - H:i:s'),
 	),
 
@@ -192,7 +192,7 @@ $lang = array(
 	'bbspoiler_info' => 'Klikni pro spoiler',
 
 	# 3.00 Filesize
-	'filesize' => array('B','KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'YB', 'ZB'),
+	'filesize' => array('B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'YB', 'ZB'),
 	'err_bb_level' => 'You need a userlevel of %s to see this content.',
 );
 

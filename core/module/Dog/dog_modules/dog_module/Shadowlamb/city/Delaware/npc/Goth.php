@@ -33,10 +33,10 @@ final class Delaware_Goth extends SR_NPC
 		return array(
 			'amulet' => array('LO_Amulet_of_strength:1'),
 			'weapon' => array('SteelNunchaku'),
-			'armor' => array('LeatherVest','StuddedVest'),
-			'boots' => array('Boots','ArmyBoots'),
+			'armor' => array('LeatherVest', 'StuddedVest'),
+			'boots' => array('Boots', 'ArmyBoots'),
 			'helmet' => array('Cap', 'LeatherCap'),
-			'legs' => array('Trousers','Shorts'),
+			'legs' => array('Trousers', 'Shorts'),
 		);
 	}
 

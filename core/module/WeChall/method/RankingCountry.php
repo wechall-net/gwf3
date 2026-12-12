@@ -29,7 +29,7 @@ final class WeChall_RankingCountry extends GWF_Method
 
 	private function templateRanking()
 	{
-		$whitelist = array('countryname','totalscore','users','avg','top3','topuser','spc');
+		$whitelist = array('countryname', 'totalscore', 'users', 'avg', 'top3', 'topuser', 'spc');
 		$by = GDO::getWhitelistedByS(Common::getGet('by', 'avg'), $whitelist, 'avg');
 		$dir = GDO::getWhitelistedDirS(Common::getGet('dir', 'DESC'), 'DESC');
 

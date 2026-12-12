@@ -77,7 +77,7 @@ final class WeChall_RankingActive extends GWF_Method
 		if ($user === false || $user->isWebspider() || $user->isOptionEnabled(0x10000000)) {
 			return array(1, 1);
 		}
-		return array(1,1); # FIX SLOW
+		return array(1, 1); # FIX SLOW
 
 		// 		$rank = $this->calcExactRank($user);
 		// 		$page = GWF_PageMenu::getPageForPos($rank, $ipp);

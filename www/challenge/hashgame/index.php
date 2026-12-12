@@ -67,7 +67,7 @@ function sort_strlen($a, $b)
 function hashgame_longest_two(array $list)
 {
 	usort($list, 'sort_strlen');
-	return array(array_shift($list),array_shift($list));
+	return array(array_shift($list), array_shift($list));
 }
 
 function hashgame_check_answer(WC_Challenge $chall, $answer, array $list1, array $list2)
