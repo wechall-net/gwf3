@@ -36,7 +36,7 @@ foreach ($tVars['groups'] as $group)
 	} else {
 		$ugopt = 0;
 	}
-	if (($ugopt&(GWF_UserGroup::LEADER|GWF_UserGroup::CO_LEADER)) > 0) {
+	if (($ugopt & (GWF_UserGroup::LEADER | GWF_UserGroup::CO_LEADER)) > 0) {
 		$edit = GWF_Button::edit(GWF_WEB_ROOT . 'edit_usergroup/' . $group->getID() . '/' . $group->urlencodeSEO('group_name'));
 	} else {
 		$edit = '';

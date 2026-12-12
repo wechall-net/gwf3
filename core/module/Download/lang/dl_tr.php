@@ -44,7 +44,7 @@ $lang = array (
 	'th_vs_avg' => 'Oy ver',
 	'th_dl_expires' => 'Ishal dışarı',
 	'th_dl_expiretime' => 'Download geçerli %s için mi',
-	'th_paid_download' =>' Bir ödeme bu dosyayı indirmek için gerekli',
+	'th_paid_download' => ' Bir ödeme bu dosyayı indirmek için gerekli',
 	'th_token' => 'İndir Simgesi',
 
 	# Düğmeler

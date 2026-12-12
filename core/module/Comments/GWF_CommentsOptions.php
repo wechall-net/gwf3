@@ -10,7 +10,7 @@ final class GWF_CommentsOptions extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'cmto_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'cmto_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'cmto_vote_thx' => array(GDO::UINT, 0),
 			'cmto_vote_up' => array(GDO::UINT, 0),
 			'cmto_vote_down' => array(GDO::UINT, 0),

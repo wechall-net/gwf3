@@ -17,10 +17,10 @@ final class BAIM_MC extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'bmc_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'bmc_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'bmc_date' => array(GDO::DATE, GDO::NULL, GWF_Date::LEN_SECOND),
-			'bmc_token' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, self::TOKEN_LEN),
-			'bmc_mc' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NULL, 255),
+			'bmc_token' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, self::TOKEN_LEN),
+			'bmc_mc' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NULL, 255),
 			'bmc_expires' => array(GDO::DATE, GDO::NULL, GWF_Date::LEN_SECOND),
 			'bmc_options' => array(GDO::UINT, 0),
 		);
@@ -66,7 +66,7 @@ final class BAIM_MC extends GDO
 			return true;
 		}
 		$time = GWF_Time::getTimestamp($last_change);
-		return ($time+self::CHANGE_TIMEOUT) < time();
+		return ($time + self::CHANGE_TIMEOUT) < time();
 	}
 
 	public function displayNextChange()
@@ -127,7 +127,7 @@ final class BAIM_MC extends GDO
 		}
 
 		if (NULL === ($expire = $this->getVar('bmc_expires'))) {
-			$expire = GWF_Time::getDate(GWF_Date::LEN_SECOND, time()+self::DEMO_TIMEOUT);
+			$expire = GWF_Time::getDate(GWF_Date::LEN_SECOND, time() + self::DEMO_TIMEOUT);
 			$this->saveVar('bmc_expires', $expire);
 		}
 

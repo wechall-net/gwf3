@@ -8,9 +8,9 @@ final class GWF_DownloadToken extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'dlt_dlid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'dlt_uid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'dlt_token' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, self::TOKEN_LEN),
+			'dlt_dlid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'dlt_uid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'dlt_token' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, self::TOKEN_LEN),
 			'dlt_expires' => array(GDO::DATE, '', GWF_Date::LEN_SECOND),
 		);
 	}
@@ -36,7 +36,7 @@ final class GWF_DownloadToken extends GDO
 
 	public static function insertToken(Module_Download $module, GWF_Download $dl, $user, $token)
 	{
-		$expires = $dl->expires() ? GWF_Time::getDate(GWF_Date::LEN_SECOND, time()+$dl->getVar('dl_expire')) : '';
+		$expires = $dl->expires() ? GWF_Time::getDate(GWF_Date::LEN_SECOND, time() + $dl->getVar('dl_expire')) : '';
 
 		$row = new self(array(
 			'dlt_dlid' => $dl->getID(),

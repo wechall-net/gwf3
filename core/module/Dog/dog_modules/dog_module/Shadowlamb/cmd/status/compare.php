@@ -174,8 +174,8 @@ final class Shadowcmd_compare extends Shadowcmd
 			{
 				// 				$titles[] = Shadowfunc::longModifierToShort($v);
 				$titles[] = Shadowfunc::shortcutVariable($player, $v);
-				$item1V = ($item1ModA&&array_key_exists($v,$item1ModA))?$item1ModA[$v]:false;
-				$item2V = ($item2ModA&&array_key_exists($v,$item2ModA))?$item2ModA[$v]:false;
+				$item1V = ($item1ModA && array_key_exists($v,$item1ModA))?$item1ModA[$v]:false;
+				$item2V = ($item2ModA && array_key_exists($v,$item2ModA))?$item2ModA[$v]:false;
 
 				if($item1V && $item2V && ($item1V == $item2V))
 				{

@@ -58,7 +58,7 @@ final class WeChall_SiteDetails extends GWF_Method
 
 	private function getLatestPlayers($time, $siteid)
 	{
-		$cut = GWF_Time::getDate(GWF_Date::LEN_SECOND, time()-$time);
+		$cut = GWF_Time::getDate(GWF_Date::LEN_SECOND, time() - $time);
 		$siteid = (int)$siteid;
 		return GDO::table('WC_RegAt')->selectColumn('user_name', "regat_lastdate>'{$cut}' AND regat_sid={$siteid}", '', array('user'));
 	}

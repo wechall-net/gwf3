@@ -1,7 +1,7 @@
 <?php
 final class Seattle_Garage extends SR_Location
 {
-	public function getNPCS(SR_Player $player) { return array('ttb'=>'Seattle_GBarkeeper', 'ttj'=>'Seattle_GJohnson', 'tte'=>'Seattle_HireDecker'); }
+	public function getNPCS(SR_Player $player) { return array('ttb' => 'Seattle_GBarkeeper', 'ttj' => 'Seattle_GJohnson', 'tte' => 'Seattle_HireDecker'); }
 	public function getFoundPercentage() { return 40.00; }
 
 	// 	public function getFoundText(SR_Player $player) { return 'You found a small pub, called "The Garage".'; }

@@ -9,7 +9,7 @@ final class SR_NoShout extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'sr4ns_pid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'sr4ns_pid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'sr4ns_ends' => array(GDO::UINT, GDO::NOT_NULL),
 		);
 	}

@@ -24,7 +24,7 @@ final class Item_EE_Ring extends SR_Ring
 		$mods = parent::getItemModifiersB();
 		foreach ($mods as $k => $v)
 		{
-			$mods[$k] = floor($mods[$k]*2);
+			$mods[$k] = floor($mods[$k] * 2);
 		}
 		return $mods;
 	}

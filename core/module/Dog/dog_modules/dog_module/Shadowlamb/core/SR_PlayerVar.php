@@ -9,9 +9,9 @@ final class SR_PlayerVar extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'sr4pv_uid' => array(GDO::UINT|GDO::PRIMARY_KEY),
-			'sr4pv_key' => array(GDO::VARCHAR|GDO::PRIMARY_KEY|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 255),
-			'sr4pv_val' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S, GDO::NOT_NULL),
+			'sr4pv_uid' => array(GDO::UINT | GDO::PRIMARY_KEY),
+			'sr4pv_key' => array(GDO::VARCHAR | GDO::PRIMARY_KEY | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 255),
+			'sr4pv_val' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_S, GDO::NOT_NULL),
 		);
 	}
 
@@ -37,7 +37,7 @@ final class SR_PlayerVar extends GDO
 
 	public static function increaseVal(SR_Player $player, $key, $by)
 	{
-		return self::setVal($player, $key, self::getVal($player, $key)+$by);
+		return self::setVal($player, $key, self::getVal($player, $key) + $by);
 	}
 
 	public static function deletePlayer(SR_Player $player)

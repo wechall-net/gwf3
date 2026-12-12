@@ -11,7 +11,7 @@ if (false === ($chall = WC_Challenge::getByTitle($challname))) {
 	$chall = WC_Challenge::dummyChallenge($challname, 3, '/challenge/impossible/index.php');
 }
 
-if (Common::getGet('request')=='new_number') {
+if (Common::getGet('request') == 'new_number') {
 	die(foolsdayRequestChallenge());
 }
 
@@ -58,7 +58,7 @@ function foolsdayGetPrime()
 	if ($file === false) {
 		$file = file(FOOLSDAY_FILE);
 	}
-	$max = count($file)-2;
+	$max = count($file) - 2;
 	return trim($file[rand(2, $max)]);
 }
 

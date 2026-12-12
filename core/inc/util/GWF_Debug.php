@@ -332,7 +332,7 @@ final class GWF_Debug
 		{
 			list($func, $file, $line) = $imp;
 			$len = strlen($func);
-			$func .= str_repeat('.', $longest-$len);
+			$func .= str_repeat('.', $longest - $len);
 			$copy[] = sprintf('%s %s line %s.', $func, self::shortpath($file), $line);
 		}
 

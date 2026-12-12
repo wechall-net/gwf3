@@ -21,12 +21,12 @@ final class GWF_Comment extends GDO
 			'cmt_cid' => array(GDO::UINT, GDO::NOT_NULL), # comments id
 
 			'cmt_uid' => array(GDO::OBJECT, GDO::NULL, array('GWF_User', 'cmt_uid', 'user_id')), # poster
-			'cmt_username' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NULL),
-			'cmt_www' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NULL), # poster www
-			'cmt_mail' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NULL, array('GWF_User', 'cmt_uid', 'user_id')), # poster email
+			'cmt_username' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NULL),
+			'cmt_www' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NULL), # poster www
+			'cmt_mail' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NULL, array('GWF_User', 'cmt_uid', 'user_id')), # poster email
 
 			'cmt_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND), # post date
-			'cmt_message' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL), # message
+			'cmt_message' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL), # message
 			'cmt_options' => array(GDO::UINT, 0), # options
 
 			'cmt_thx' => array(GDO::UINT, 0),

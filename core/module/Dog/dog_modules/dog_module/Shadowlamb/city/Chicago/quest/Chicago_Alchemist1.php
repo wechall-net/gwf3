@@ -34,7 +34,7 @@ final class Quest_Chicago_Alchemist1 extends SR_Quest
 			$player->giveItems(array(SR_Item::createByName('WaterBottle', 4)));
 		} else
 		{
-			$npc->reply(sprintf('I still need %d Fairy Staffs for my experiments.', $need-$have));
+			$npc->reply(sprintf('I still need %d Fairy Staffs for my experiments.', $need - $have));
 		}
 	}
 

@@ -25,7 +25,7 @@ final class Delaware_Emo extends SR_NPC
 
 	public function getNPCSpells()
 	{
-		return array('calm'=>2);
+		return array('calm' => 2);
 	}
 
 	public function getNPCEquipment()

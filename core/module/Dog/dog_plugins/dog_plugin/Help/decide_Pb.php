@@ -57,5 +57,5 @@ if (count($data) === 1)
 }
 
 # Random
-Dog::reply($data[rand(0, count($data)-1)]);
+Dog::reply($data[rand(0, count($data) - 1)]);
 ?>

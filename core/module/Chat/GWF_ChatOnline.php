@@ -7,8 +7,8 @@ final class GWF_ChatOnline extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'chaton_sessid' => array(GDO::ASCII|GDO::CASE_S|GDO::VARCHAR|GDO::PRIMARY_KEY, true, 17),
-			'chaton_name' => array(GDO::UTF8|GDO::CASE_I|GDO::VARCHAR, true, 63),
+			'chaton_sessid' => array(GDO::ASCII | GDO::CASE_S | GDO::VARCHAR | GDO::PRIMARY_KEY, true, 17),
+			'chaton_name' => array(GDO::UTF8 | GDO::CASE_I | GDO::VARCHAR, true, 63),
 			'chaton_timejoin' => array(GDO::UINT, true), # join time.
 			'chaton_timeaccess' => array(GDO::UINT, true), # last access time.
 			'chaton_timeleft' => array(GDO::UINT, 0), # time when kicked.

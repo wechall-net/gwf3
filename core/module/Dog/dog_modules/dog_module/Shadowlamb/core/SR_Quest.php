@@ -76,12 +76,12 @@ class SR_Quest extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'sr4qu_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'sr4qu_name' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::PRIMARY_KEY, GDO::NOT_NULL, 255),
+			'sr4qu_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'sr4qu_name' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S | GDO::PRIMARY_KEY, GDO::NOT_NULL, 255),
 			'sr4qu_eta' => array(GDO::UINT, 0),
 			'sr4qu_date' => array(GDO::UINT, GDO::NOT_NULL),
 			'sr4qu_amount' => array(GDO::UINT, 0),
-			'sr4qu_data' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
+			'sr4qu_data' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S),
 			// 			'sr4qu_time' => array(GDO::UINT, 0),
 			'sr4qu_options' => array(GDO::UINT, 0),
 		);
@@ -97,7 +97,7 @@ class SR_Quest extends GDO
 	public function checkQuest(SR_NPC $npc, SR_Player $player) {}
 	public function getTempKey() { return 'SR4QT1_' . $this->getName(); }
 	public function getAmount() { return $this->getVar('sr4qu_amount'); }
-	public function getAmountPercent() { return round(100*$this->getAmount()/$this->getNeededAmount(), 2); }
+	public function getAmountPercent() { return round(100 * $this->getAmount() / $this->getNeededAmount(), 2); }
 	public function saveAmount($amt)
 	{
 		if (!$this->saveVar('sr4qu_amount', $amt))
@@ -112,7 +112,7 @@ class SR_Quest extends GDO
 
 		return true;
 	}
-	public function increaseAmount($by=1) { return $this->saveAmount($this->getAmount()+$by); }
+	public function increaseAmount($by=1) { return $this->saveAmount($this->getAmount() + $by); }
 	public function getNeededAmount() { return 0; }
 	public function onQuestSolve(SR_Player $player) {}
 	public function getQuestName() { return $this->lang('title'); }
@@ -327,7 +327,7 @@ class SR_Quest extends GDO
 		{
 			return false;
 		}
-		if (false === ($row = $table->selectFirst('*', "sr4qu_uid={$uid} AND sr4qu_options&{$bits_in}={$bits_out}", 'sr4qu_date ASC', NULL, GDO::ARRAY_A, $id-1)))
+		if (false === ($row = $table->selectFirst('*', "sr4qu_uid={$uid} AND sr4qu_options&{$bits_in}={$bits_out}", 'sr4qu_date ASC', NULL, GDO::ARRAY_A, $id - 1)))
 		{
 			return false;
 		}

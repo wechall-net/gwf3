@@ -117,7 +117,7 @@ final class Shadowcmd_goto extends Shadowcmd
 		{
 			return false;
 		}
-		return $places[$arg-1];
+		return $places[$arg - 1];
 	}
 
 	public static function getTLCByName(SR_Player $player, $arg)

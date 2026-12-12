@@ -15,10 +15,10 @@ abstract class GWF_Tree extends GDO
 		$pre = $this->getColumnPrefix();
 		return array(
 			$pre . 'tree_id' => array(GDO::AUTO_INCREMENT),
-			$pre . 'tree_key' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, GDO::NOT_NULL, 255),
-			$pre . 'tree_pid' => array(GDO::UINT|GDO::INDEX),
-			$pre . 'tree_left' => array(GDO::UINT|GDO::INDEX),
-			$pre . 'tree_right' => array(GDO::UINT|GDO::INDEX),
+			$pre . 'tree_key' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_I, GDO::NOT_NULL, 255),
+			$pre . 'tree_pid' => array(GDO::UINT | GDO::INDEX),
+			$pre . 'tree_left' => array(GDO::UINT | GDO::INDEX),
+			$pre . 'tree_right' => array(GDO::UINT | GDO::INDEX),
 		);
 	}
 	public function getIDColumn() { return $this->getColumnPrefix() . 'tree_id'; }
@@ -70,6 +70,6 @@ abstract class GWF_Tree extends GDO
 		$r = $this->getRightColumn();
 		$this->update("$l=$left, $r=$right", "$idc=$parent");
 
-		return $right+1;
+		return $right + 1;
 	}
 }

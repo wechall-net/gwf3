@@ -43,32 +43,32 @@ class WC_Site extends WC_SiteBase
 		return array(
 			'site_id' => array(GDO::AUTO_INCREMENT),
 
-			'site_status' => array(GDO::ENUM|GDO::INDEX, self::WANTED, self::$STATES),
+			'site_status' => array(GDO::ENUM | GDO::INDEX, self::WANTED, self::$STATES),
 
-			'site_name' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I|GDO::INDEX, GDO::NOT_NULL, 32),
-			'site_classname' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, GDO::NOT_NULL, 24),
+			'site_name' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I | GDO::INDEX, GDO::NOT_NULL, 32),
+			'site_classname' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_I, GDO::NOT_NULL, 24),
 			//			'site_description' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 4096),
 			'site_logo_v' => array(GDO::UINT, 0),
 
-			'site_country' => array(GDO::OBJECT|GDO::INDEX, 0, array('GWF_Country', 'site_country', 'country_id')),
-			'site_language' => array(GDO::OBJECT|GDO::INDEX, 0, array('GWF_Language', 'site_language', 'lang_id')),
+			'site_country' => array(GDO::OBJECT | GDO::INDEX, 0, array('GWF_Country', 'site_country', 'country_id')),
+			'site_language' => array(GDO::OBJECT | GDO::INDEX, 0, array('GWF_Language', 'site_language', 'lang_id')),
 
-			'site_joindate' => array(GDO::DATE|GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
+			'site_joindate' => array(GDO::DATE | GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'site_launchdate' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_DAY),
 
-			'site_authkey' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 32),
-			'site_xauthkey' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 32),
+			'site_authkey' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 32),
+			'site_xauthkey' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 32),
 
-			'site_irc' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 255),
-			'site_discord' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 255),
-			'site_telegram' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 255),
-			'site_signal' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 255),
-			'site_whatsapp' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 255),
+			'site_irc' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 255),
+			'site_discord' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 255),
+			'site_telegram' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 255),
+			'site_signal' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 255),
+			'site_whatsapp' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 255),
 
-			'site_url' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 255),
-			'site_url_mail' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 255),
-			'site_url_score' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 255),
-			'site_url_profile' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 255),
+			'site_url' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 255),
+			'site_url_mail' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 255),
+			'site_url_score' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 255),
+			'site_url_profile' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 255),
 
 			'site_score' => array(GDO::UINT, 0), # calced score
 			'site_basescore' => array(GDO::UINT, 10000),
@@ -88,15 +88,15 @@ class WC_Site extends WC_SiteBase
 
 			'site_visit_in' => array(GDO::UINT, 0), # How many visitors go that site
 			'site_visit_out' => array(GDO::UINT, 0), # How many visitors come from that site
-			'site_options' => array(GDO::UINT|GDO::INDEX, 0),
+			'site_options' => array(GDO::UINT | GDO::INDEX, 0),
 
 			'site_boardid' => array(GDO::UINT, 0), # Linked Forumboard
 			'site_threadid' => array(GDO::UINT, 0), # Linked Mainthread
 
-			'site_tags' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I), # Exploit,Crypto,
-			'site_tagbits' => array(GDO::UINT|GDO::INDEX, 0), #0x01a204b (Tags as bits)
+			'site_tags' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I), # Exploit,Crypto,
+			'site_tagbits' => array(GDO::UINT | GDO::INDEX, 0), #0x01a204b (Tags as bits)
 
-			'site_color' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, GDO::NULL, 6),
+			'site_color' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S, GDO::NULL, 6),
 
 			'site_spc' => array(GDO::UINT, 25),
 			'site_powarg' => array(GDO::UINT, 100),
@@ -464,13 +464,13 @@ class WC_Site extends WC_SiteBase
 
 	public function displayVoteValue($value)
 	{
-		$percent = ($value-1)*25;
+		$percent = ($value - 1) * 25;
 		return sprintf('<b style="color:#%s;">%.02f%%</b>', WC_HTML::getColorForPercent($percent), $percent);
 	}
 
 	public function displayAvg()
 	{
-		return sprintf('<b>%.02f%%</b>', $this->getVar('site_avg')*100);
+		return sprintf('<b>%.02f%%</b>', $this->getVar('site_avg') * 100);
 	}
 
 	public function displayDif()
@@ -529,7 +529,7 @@ class WC_Site extends WC_SiteBase
 		if ($pad === false) {
 			$pad = '';
 		} else {
-			$size = $size - ($size%2);
+			$size = $size - ($size % 2);
 			$padsize = intval(($pad - $size) / 2);
 			if ($glow !== '') {
 				$padsize -= 3;
@@ -573,7 +573,7 @@ class WC_Site extends WC_SiteBase
 	 */
 	public function displayLogoUN($username, $solved, $min=2, $max=32, $pad=false)
 	{
-		$percent = round($solved*100, 2);
+		$percent = round($solved * 100, 2);
 		$text = WC_HTML::lang('logo2_hover', array($username, $percent, $this->displayName()));
 		return $this->displayLogoUNT($username, $solved, $min, $max, $pad, $text);
 	}
@@ -590,8 +590,8 @@ class WC_Site extends WC_SiteBase
 	 */
 	public function displayLogoUNT($username, $solved, $min=2, $max=32, $pad=false, $text='Hello World!')
 	{
-		$size = round((($max-$min)*$solved)+$min);
-		return $this->displayLogo($size, $text, $solved>=1.0, $pad===false?false:$max, $username);
+		$size = round((($max - $min) * $solved) + $min);
+		return $this->displayLogo($size, $text, $solved >= 1.0, $pad === false?false:$max, $username);
 	}
 
 	public function displayStatus()
@@ -607,7 +607,7 @@ class WC_Site extends WC_SiteBase
 	 */
 	public function displayIcon($solved=1.0, $min=6, $max=24, $glow=false)
 	{
-		$size = $min + round(($max-$min)*$solved);
+		$size = $min + round(($max - $min) * $solved);
 		return $this->displayLogo($size, $this->displayName() . '&nbsp;Logo', $glow);
 	}
 
@@ -1101,7 +1101,7 @@ class WC_Site extends WC_SiteBase
 		}
 
 		// if onlink is false and we have a 0 score, do not update further.
-		if (($new_score != $regat->getOnsiteScore()) || ($onlink === true && $new_score==0)) {
+		if (($new_score != $regat->getOnsiteScore()) || ($onlink === true && $new_score == 0)) {
 			// do update events...
 			return $site->onUpdateUserB($user, $regat, $new_score, $recalc_scores, $onlink, $challs_solved, $before);
 		}
@@ -1235,7 +1235,7 @@ class WC_Site extends WC_SiteBase
 		$sitename = $this->getVar('site_name');
 		$maxscore = $this->getOnsiteScore();
 
-		if ($onlink && $new_score==0)
+		if ($onlink && $new_score == 0)
 		{
 			return sprintf('linked an account to %s.', $sitename);
 		} elseif ($onlink)
@@ -1380,7 +1380,7 @@ class WC_Site extends WC_SiteBase
 				$solved = 0;
 			} else
 			{
-				$solved = Common::pow($solved, (1+($powarg/$challcount)));
+				$solved = Common::pow($solved, (1 + ($powarg / $challcount)));
 			}
 		}
 

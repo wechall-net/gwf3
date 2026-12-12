@@ -1,7 +1,7 @@
 <?php
 final class Redmond_Subway extends SR_Subway
 {
-	public function getNPCS(SR_Player $player) { return array('talk'=>'Redmond_Passenger'); }
+	public function getNPCS(SR_Player $player) { return array('talk' => 'Redmond_Passenger'); }
 	public function getFoundPercentage() { return 100.00; }
 	// 	public function getFoundText(SR_Player $player) { return 'You found the Redmond subway. You can travel to other cities from here.'; }
 	// 	public function getEnterText(SR_Player $player) { return "You enter the Subway and move to the tracks. You see a train to Seattle, and a passenger."; }

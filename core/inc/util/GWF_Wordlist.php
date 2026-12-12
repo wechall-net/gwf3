@@ -24,7 +24,7 @@ class GWF_Wordlist
 
 		$back = array();
 		for ($i = 0; $i < $amount; $i++) {
-			$index = rand(0, count($words)-1);
+			$index = rand(0, count($words) - 1);
 
 			if (isset($back[$index])) {
 				$i--;

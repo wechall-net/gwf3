@@ -36,7 +36,7 @@ final class Seattle_Shamane extends SR_TalkingNPC
 				// 				$player->setTemp(self::TEMP_PISSED, $player->getTemp(self::TEMP_PISSED, 0)+1);
 				#break;
 			case 'blackmarket':
-				$player->setTemp(self::TEMP_PISSED, $player->getTemp(self::TEMP_PISSED, 0)+1);
+				$player->setTemp(self::TEMP_PISSED, $player->getTemp(self::TEMP_PISSED, 0) + 1);
 				return $this->rply($word);
 				#$msg = 'And now think about this, who needs a weapon when you can crush your enemy with your bare mind?';
 				// 				break;

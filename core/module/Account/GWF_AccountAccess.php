@@ -13,10 +13,10 @@ final class GWF_AccountAccess extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'accacc_uid'  => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'accacc_ua'   => array(GDO::CHAR|GDO::BINARY|GDO::CASE_S|GDO::PRIMARY_KEY, GDO::NULL, 16),
-			'accacc_ip'   => GWF_IP6::gdoDefine(GWF_IP_EXACT, GDO::NOT_NULL, GDO::PRIMARY_KEY),
-			'accacc_isp'  => array(GDO::CHAR|GDO::BINARY|GDO::CASE_S, GDO::NULL, 16),
+			'accacc_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'accacc_ua' => array(GDO::CHAR | GDO::BINARY | GDO::CASE_S | GDO::PRIMARY_KEY, GDO::NULL, 16),
+			'accacc_ip' => GWF_IP6::gdoDefine(GWF_IP_EXACT, GDO::NOT_NULL, GDO::PRIMARY_KEY),
+			'accacc_isp' => array(GDO::CHAR | GDO::BINARY | GDO::CASE_S, GDO::NULL, 16),
 			'accacc_time' => array(GDO::TIME, GDO::NOT_NULL),
 
 			'accacc_user' => array(GDO::JOIN, GDO::NULL, array('GWF_User', 'accacc_uid', 'user_id')),

@@ -550,7 +550,7 @@ abstract class SR_ClanHQ extends SR_Location
 
 		$max = $clan->getMaxNuyen();
 		$have = $clan->getNuyen();
-		$can = $max-$have;
+		$can = $max - $have;
 
 		if ($can === 0)
 		{

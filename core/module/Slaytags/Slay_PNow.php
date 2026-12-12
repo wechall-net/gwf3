@@ -159,7 +159,7 @@ final class Slay_PNow
 		{
 			$song->increase('ss_played', 1);
 			GWF_Settings::setSetting(self::NP_KEY, $song->getID());
-			GWF_Settings::setSetting(self::NP_NEXT_KEY, time()+$left+1);
+			GWF_Settings::setSetting(self::NP_NEXT_KEY, time() + $left + 1);
 		}
 
 		return $song;
@@ -188,7 +188,7 @@ final class Slay_PNow
 	public static function dummySong(Module_Slaytags $module, $error='GWFv3 ERROR', $timeout=60)
 	{
 		GWF_Settings::setSetting(self::NP_KEY, '0');
-		GWF_Settings::setSetting(self::NP_NEXT_KEY, time()+$timeout);
+		GWF_Settings::setSetting(self::NP_NEXT_KEY, time() + $timeout);
 
 		return new Slay_Song(array(
 			'ss_id' => -1,

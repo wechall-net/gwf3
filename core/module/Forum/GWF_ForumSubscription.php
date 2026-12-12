@@ -14,8 +14,8 @@ final class GWF_ForumSubscription extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'subscr_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, true),
-			'subscr_tid' => array(GDO::UINT|GDO::PRIMARY_KEY, true),
+			'subscr_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, true),
+			'subscr_tid' => array(GDO::UINT | GDO::PRIMARY_KEY, true),
 			'subscr_fopts' => array(GDO::OBJECT, GDO::NULL, array('GWF_ForumOptions', 'subscr_uid', 'fopt_uid')),
 
 			'threads' => array(GDO::JOIN, GDO::NULL, array('GWF_ForumThread', 'subscr_tid', 'thread_tid')),

@@ -12,7 +12,7 @@ final class WC_Warchall extends GDO
 		return array(
 			'wc_id' => array(GDO::AUTO_INCREMENT),
 			'wc_boxid' => array(GDO::UINT, GDO::NOT_NULL),
-			'wc_level' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, GDO::NOT_NULL, 63),
+			'wc_level' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S, GDO::NOT_NULL, 63),
 			'wc_score' => array(GDO::UMEDIUMINT, 1),
 
 			'wc_solvers' => array(GDO::UINT, 0),

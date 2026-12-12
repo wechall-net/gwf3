@@ -159,7 +159,7 @@ final class DOGMOD_Warfare extends Dog_Module
 	{
 		//		echo "Added new timer.\n";
 		//		Lamb::instance()->addTimer($server, array($this, 'scanTimer'), NULL, self::TIMEOUT+rand(2,5));
-		Lamb::instance()->addTimer(array($this, 'scanTimer'), self::TIMEOUT+rand(1,5), $server);
+		Lamb::instance()->addTimer(array($this, 'scanTimer'), self::TIMEOUT + rand(1,5), $server);
 	}
 
 	public function onAutoprobe(Dog_Server $server, Dog_User $user, $from, $origin, $message)
@@ -236,7 +236,7 @@ final class DOGMOD_Warfare extends Dog_Module
 	private function onNextPort(Dog_Server $server)
 	{
 		$this->curr_port++;
-		if (count(self::$PORTS)==$this->curr_port) {
+		if (count(self::$PORTS) == $this->curr_port) {
 			$this->onJobDone();
 		} else {
 			$port = self::$PORTS[$this->curr_port];

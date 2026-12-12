@@ -78,7 +78,7 @@ function bacon_encode(WC_Challenge $chall, $hidden)
 	for ($i = 0; $i < $len; $i++)
 	{
 		$c = ord($hidden[$i]);
-		$bin = decbin($c-$a);
+		$bin = decbin($c - $a);
 		$bin = sprintf('%05d', $bin);
 
 		for ($j = 0; $j < 5; $j++)

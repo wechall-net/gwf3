@@ -72,13 +72,13 @@ class SR_Player extends GDO
 	public static $REV_ALL = NULL; # see init
 	public static $CONDITIONS = array('frozen', 'sick', 'cold', 'alc', 'poisoned', 'caf', 'happy', 'weight');
 	public static $FEELINGS = array('food', 'water', 'sleepy', 'stomach');
-	public static $COMBAT_STATS = array('mxhp'=>'max_hp', 'mxmp'=>'max_mp', 'mxwe'=>'max_weight', 'atk'=>'attack', 'def'=>'defense', 'mndmg'=>'min_dmg', 'mxdmg'=>'max_dmg', 'marm'=>'marm', 'farm'=>'farm', 'att'=>'attack_time');
+	public static $COMBAT_STATS = array('mxhp' => 'max_hp', 'mxmp' => 'max_mp', 'mxwe' => 'max_weight', 'atk' => 'attack', 'def' => 'defense', 'mndmg' => 'min_dmg', 'mxdmg' => 'max_dmg', 'marm' => 'marm', 'farm' => 'farm', 'att' => 'attack_time');
 	public static $MAGIC_STATS = array();
-	public static $MOUNT_STATS = array('lock'=>'lock', 'tran'=>'transport', 'tune'=>'tuneup');
-	public static $ATTRIBUTE = array('bo'=>'body', 'ma'=>'magic', 'st'=>'strength', 'qu'=>'quickness', 'wi'=>'wisdom', 'in'=>'intelligence', 'ch'=>'charisma', 'lu'=>'luck', 're'=>'reputation', 'es'=>'essence');
-	public static $SKILL = array('mel'=>'melee', 'nin'=>'ninja', 'swo'=>'swordsman', 'vik'=>'viking', 'fir'=>'firearms', 'bow'=>'bows', 'pis'=>'pistols', 'sho'=>'shotguns', 'smg'=>'smgs', 'hmg'=>'hmgs', 'com'=>'computers', 'ele'=>'electronics', 'bio'=>'biotech', 'neg'=>'negotiation', 'sha'=>'sharpshooter', 'sea'=>'searching', 'loc'=>'lockpicking', 'thi'=>'thief', 'orca'=>'orcas', 'elep'=>'elephants', 'sat'=>'spellatk', 'sde'=>'spelldef', 'cas'=>'casting', 'alc'=>'alchemy');
-	public static $KNOWLEDGE = array('inc'=>'indian_culture', 'inl'=>'indian_language', 'mat'=>'math', 'cry'=>'crypto', 'ste'=>'stegano');
-	public static $EQUIPMENT = array('am'=>'amulet', 'ar'=>'armor', 'bo'=>'boots', 'ea'=>'earring', 'he'=>'helmet', 'le'=>'legs', 'ri'=>'ring', 'sh'=>'shield', 'we'=>'weapon', 'mo'=>'mount', 'gl'=>'gloves', 'be'=>'belt', 'pi'=>'piercing');
+	public static $MOUNT_STATS = array('lock' => 'lock', 'tran' => 'transport', 'tune' => 'tuneup');
+	public static $ATTRIBUTE = array('bo' => 'body', 'ma' => 'magic', 'st' => 'strength', 'qu' => 'quickness', 'wi' => 'wisdom', 'in' => 'intelligence', 'ch' => 'charisma', 'lu' => 'luck', 're' => 'reputation', 'es' => 'essence');
+	public static $SKILL = array('mel' => 'melee', 'nin' => 'ninja', 'swo' => 'swordsman', 'vik' => 'viking', 'fir' => 'firearms', 'bow' => 'bows', 'pis' => 'pistols', 'sho' => 'shotguns', 'smg' => 'smgs', 'hmg' => 'hmgs', 'com' => 'computers', 'ele' => 'electronics', 'bio' => 'biotech', 'neg' => 'negotiation', 'sha' => 'sharpshooter', 'sea' => 'searching', 'loc' => 'lockpicking', 'thi' => 'thief', 'orca' => 'orcas', 'elep' => 'elephants', 'sat' => 'spellatk', 'sde' => 'spelldef', 'cas' => 'casting', 'alc' => 'alchemy');
+	public static $KNOWLEDGE = array('inc' => 'indian_culture', 'inl' => 'indian_language', 'mat' => 'math', 'cry' => 'crypto', 'ste' => 'stegano');
+	public static $EQUIPMENT = array('am' => 'amulet', 'ar' => 'armor', 'bo' => 'boots', 'ea' => 'earring', 'he' => 'helmet', 'le' => 'legs', 'ri' => 'ring', 'sh' => 'shield', 'we' => 'weapon', 'mo' => 'mount', 'gl' => 'gloves', 'be' => 'belt', 'pi' => 'piercing');
 	public static $WORDS = array('Renraku', 'Hello', 'Yes', 'No', 'Shadowrun', 'Hire', 'Blackmarket', 'Cyberware', 'Magic', 'Redmond', 'Seattle', 'Delaware');
 	public static $NPC_RACES = array('droid', 'dragon', 'animal');
 
@@ -86,53 +86,53 @@ class SR_Player extends GDO
 	 * Bonus values for races.
 	 */
 	public static $RACE = array(
-		'fairy' =>     array('body'=>0, 'magic'=> 5, 'strength'=>-2, 'quickness'=>3, 'wisdom'=>4, 'intelligence'=>4, 'charisma'=> 4, 'attack'=>1, 'luck'=>3),
-		'elve' =>      array('body'=>1, 'magic'=> 4, 'strength'=>-1, 'quickness'=>3, 'wisdom'=>2, 'intelligence'=>3, 'charisma'=> 2, 'attack'=>2, 'bows'=>1),
-		'halfelve' =>  array('body'=>1, 'magic'=> 3, 'strength'=> 0, 'quickness'=>3, 'wisdom'=>2, 'intelligence'=>2, 'charisma'=> 2, 'attack'=>3, 'bows'=>2),
-		'vampire' =>   array('body'=>0, 'magic'=> 3, 'strength'=> 0, 'quickness'=>4, 'wisdom'=>2, 'intelligence'=>3, 'charisma'=> 1, 'attack'=>4),
-		'darkelve' =>  array('body'=>1, 'magic'=> 2, 'strength'=> 0, 'quickness'=>3, 'wisdom'=>2, 'intelligence'=>2, 'charisma'=> 2, 'attack'=>5, 'bows'=>2),
-		'woodelve' =>  array('body'=>1, 'magic'=> 1, 'strength'=> 0, 'quickness'=>3, 'wisdom'=>1, 'intelligence'=>2, 'charisma'=> 2, 'attack'=>6, 'bows'=>2),
-		'human' =>     array('body'=>2, 'magic'=> 0, 'strength'=> 0, 'quickness'=>3, 'wisdom'=>1, 'intelligence'=>2, 'charisma'=> 2, 'attack'=>7),
-		'gnome' =>     array('body'=>2, 'magic'=> 0, 'strength'=> 0, 'quickness'=>3, 'wisdom'=>1, 'intelligence'=>2, 'charisma'=> 1, 'attack'=>8, 'luck'=>1),
-		'dwarf' =>     array('body'=>3, 'magic'=> 0, 'strength'=> 1, 'quickness'=>2, 'wisdom'=>1, 'intelligence'=>2, 'charisma'=> 1, 'attack'=>9, 'luck'=>1),
-		'halfork' =>   array('body'=>3, 'magic'=>-1, 'strength'=> 1, 'quickness'=>2, 'wisdom'=>1, 'intelligence'=>2, 'charisma'=> 1, 'attack'=>10),
-		'halftroll' => array('body'=>3, 'magic'=>-2, 'strength'=> 2, 'quickness'=>2, 'wisdom'=>0, 'intelligence'=>1, 'charisma'=> 0, 'attack'=>11),
-		'ork' =>       array('body'=>4, 'magic'=>-3, 'strength'=> 3, 'quickness'=>1, 'wisdom'=>1, 'intelligence'=>1, 'charisma'=> 0, 'attack'=>12),
-		'troll' =>     array('body'=>4, 'magic'=>-4, 'strength'=> 4, 'quickness'=>0, 'wisdom'=>0, 'intelligence'=>0, 'charisma'=> 0, 'attack'=>13, 'essence'=>-0.2),
-		'gremlin' =>   array('body'=>4, 'magic'=>-5, 'strength'=> 3, 'quickness'=>1, 'wisdom'=>0, 'intelligence'=>0, 'charisma'=>-1, 'attack'=>14, 'reputation'=>2, 'essence'=>-0.5),
+		'fairy' => array('body' => 0, 'magic' => 5, 'strength' => -2, 'quickness' => 3, 'wisdom' => 4, 'intelligence' => 4, 'charisma' => 4, 'attack' => 1, 'luck' => 3),
+		'elve' => array('body' => 1, 'magic' => 4, 'strength' => -1, 'quickness' => 3, 'wisdom' => 2, 'intelligence' => 3, 'charisma' => 2, 'attack' => 2, 'bows' => 1),
+		'halfelve' => array('body' => 1, 'magic' => 3, 'strength' => 0, 'quickness' => 3, 'wisdom' => 2, 'intelligence' => 2, 'charisma' => 2, 'attack' => 3, 'bows' => 2),
+		'vampire' => array('body' => 0, 'magic' => 3, 'strength' => 0, 'quickness' => 4, 'wisdom' => 2, 'intelligence' => 3, 'charisma' => 1, 'attack' => 4),
+		'darkelve' => array('body' => 1, 'magic' => 2, 'strength' => 0, 'quickness' => 3, 'wisdom' => 2, 'intelligence' => 2, 'charisma' => 2, 'attack' => 5, 'bows' => 2),
+		'woodelve' => array('body' => 1, 'magic' => 1, 'strength' => 0, 'quickness' => 3, 'wisdom' => 1, 'intelligence' => 2, 'charisma' => 2, 'attack' => 6, 'bows' => 2),
+		'human' => array('body' => 2, 'magic' => 0, 'strength' => 0, 'quickness' => 3, 'wisdom' => 1, 'intelligence' => 2, 'charisma' => 2, 'attack' => 7),
+		'gnome' => array('body' => 2, 'magic' => 0, 'strength' => 0, 'quickness' => 3, 'wisdom' => 1, 'intelligence' => 2, 'charisma' => 1, 'attack' => 8, 'luck' => 1),
+		'dwarf' => array('body' => 3, 'magic' => 0, 'strength' => 1, 'quickness' => 2, 'wisdom' => 1, 'intelligence' => 2, 'charisma' => 1, 'attack' => 9, 'luck' => 1),
+		'halfork' => array('body' => 3, 'magic' => -1, 'strength' => 1, 'quickness' => 2, 'wisdom' => 1, 'intelligence' => 2, 'charisma' => 1, 'attack' => 10),
+		'halftroll' => array('body' => 3, 'magic' => -2, 'strength' => 2, 'quickness' => 2, 'wisdom' => 0, 'intelligence' => 1, 'charisma' => 0, 'attack' => 11),
+		'ork' => array('body' => 4, 'magic' => -3, 'strength' => 3, 'quickness' => 1, 'wisdom' => 1, 'intelligence' => 1, 'charisma' => 0, 'attack' => 12),
+		'troll' => array('body' => 4, 'magic' => -4, 'strength' => 4, 'quickness' => 0, 'wisdom' => 0, 'intelligence' => 0, 'charisma' => 0, 'attack' => 13, 'essence' => -0.2),
+		'gremlin' => array('body' => 4, 'magic' => -5, 'strength' => 3, 'quickness' => 1, 'wisdom' => 0, 'intelligence' => 0, 'charisma' => -1, 'attack' => 14, 'reputation' => 2, 'essence' => -0.5),
 		#NPC
-		'animal' =>    array('body'=>0, 'magic'=>0, 'strength'=> 0, 'quickness'=>0, 'wisdom'=>0, 'intelligence'=>0, 'charisma'=> 0, 'attack'=>5),
-		'droid' =>     array('body'=>0, 'magic'=>0, 'strength'=> 0, 'quickness'=>0, 'wisdom'=>0, 'intelligence'=>0, 'charisma'=>-3, 'attack'=>10, 'reputation'=>0, 'essence'=>0),
-		'dragon' =>    array('body'=>8, 'magic'=>8, 'strength'=> 8, 'quickness'=>0, 'wisdom'=>8, 'intelligence'=>8, 'charisma'=> 0, 'attack'=>15, 'reputation'=>12, 'essence'=>2),
+		'animal' => array('body' => 0, 'magic' => 0, 'strength' => 0, 'quickness' => 0, 'wisdom' => 0, 'intelligence' => 0, 'charisma' => 0, 'attack' => 5),
+		'droid' => array('body' => 0, 'magic' => 0, 'strength' => 0, 'quickness' => 0, 'wisdom' => 0, 'intelligence' => 0, 'charisma' => -3, 'attack' => 10, 'reputation' => 0, 'essence' => 0),
+		'dragon' => array('body' => 8, 'magic' => 8, 'strength' => 8, 'quickness' => 0, 'wisdom' => 8, 'intelligence' => 8, 'charisma' => 0, 'attack' => 15, 'reputation' => 12, 'essence' => 2),
 	);
 
 	/**
 	 * Base values for races.
 	 */
 	public static $RACE_BASE = array(
-		'fairy' =>     array('base_hp'=>3, 'base_mp'=>6, 'body'=>1, 'magic'=> 1, 'strength'=> 0, 'quickness'=>3, 'wisdom'=> 1, 'intelligence'=> 4, 'charisma'=> 3, 'luck'=>1, 'height'=>120, 'age'=>  20, 'bmi'=> 40), # fairy
-		'elve' =>      array('base_hp'=>4, 'base_mp'=>4, 'body'=>1, 'magic'=> 1, 'strength'=> 0, 'quickness'=>3, 'wisdom'=> 0, 'intelligence'=> 2, 'charisma'=> 1, 'luck'=>0, 'height'=>140, 'age'=>  32, 'bmi'=> 50), # elve
-		'halfelve' =>  array('base_hp'=>5, 'base_mp'=>2, 'body'=>1, 'magic'=>-1, 'strength'=> 1, 'quickness'=>2, 'wisdom'=> 0, 'intelligence'=> 1, 'charisma'=> 1, 'luck'=>0, 'height'=>160, 'age'=>  28, 'bmi'=> 60), # halfelve
-		'vampire' =>   array('base_hp'=>5, 'base_mp'=>3, 'body'=>0, 'magic'=> 1, 'strength'=> 2, 'quickness'=>2, 'wisdom'=> 0, 'intelligence'=> 2, 'charisma'=> 0, 'luck'=>0, 'height'=>185, 'age'=> 140, 'bmi'=> 70), # vampire
-		'darkelve' =>  array('base_hp'=>5, 'base_mp'=>1, 'body'=>1, 'magic'=>-1, 'strength'=> 2, 'quickness'=>2, 'wisdom'=> 0, 'intelligence'=> 1, 'charisma'=> 1, 'luck'=>0, 'height'=>170, 'age'=>  26, 'bmi'=> 70), # darkelve
-		'woodelve' =>  array('base_hp'=>5, 'base_mp'=>2, 'body'=>1, 'magic'=>-1, 'strength'=> 1, 'quickness'=>2, 'wisdom'=> 0, 'intelligence'=> 1, 'charisma'=> 1, 'luck'=>0, 'height'=>180, 'age'=>  24, 'bmi'=> 75), # woodelve
-		'human' =>     array('base_hp'=>6, 'base_mp'=>0, 'body'=>2, 'magic'=>-1, 'strength'=> 1, 'quickness'=>1, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>185, 'age'=>  30, 'bmi'=> 80), # human
-		'gnome' =>     array('base_hp'=>6, 'base_mp'=>0, 'body'=>2, 'magic'=>-1, 'strength'=> 1, 'quickness'=>1, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>130, 'age'=>  32, 'bmi'=> 55), # gnome
-		'dwarf' =>     array('base_hp'=>6, 'base_mp'=>0, 'body'=>2, 'magic'=>-1, 'strength'=> 1, 'quickness'=>1, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>145, 'age'=>  34, 'bmi'=> 65), # dwarf
-		'halfork' =>   array('base_hp'=>7, 'base_mp'=>-1, 'body'=>2, 'magic'=>-1, 'strength'=> 2, 'quickness'=>1, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>195, 'age'=>  24, 'bmi'=> 80), # halfork
-		'halftroll' => array('base_hp'=>8, 'base_mp'=>-2, 'body'=>3, 'magic'=>-1, 'strength'=> 2, 'quickness'=>0, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>200, 'age'=>  24, 'bmi'=> 90), # halftroll
-		'ork' =>       array('base_hp'=>9, 'base_mp'=>-3, 'body'=>3, 'magic'=>-2, 'strength'=> 3, 'quickness'=>0, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>205, 'age'=>  22, 'bmi'=>100), # ork
-		'troll' =>     array('base_hp'=>10, 'base_mp'=>-4, 'body'=>3, 'magic'=>-2, 'strength'=> 3, 'quickness'=>0, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>215, 'age'=>  18, 'bmi'=>110), # troll
-		'gremlin' =>   array('base_hp'=>11, 'base_mp'=>-6, 'body'=>1, 'magic'=>-3, 'strength'=> 0, 'quickness'=>2, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=> 50, 'age'=>   1, 'bmi'=> 10), # gremlin
+		'fairy' => array('base_hp' => 3, 'base_mp' => 6, 'body' => 1, 'magic' => 1, 'strength' => 0, 'quickness' => 3, 'wisdom' => 1, 'intelligence' => 4, 'charisma' => 3, 'luck' => 1, 'height' => 120, 'age' => 20, 'bmi' => 40), # fairy
+		'elve' => array('base_hp' => 4, 'base_mp' => 4, 'body' => 1, 'magic' => 1, 'strength' => 0, 'quickness' => 3, 'wisdom' => 0, 'intelligence' => 2, 'charisma' => 1, 'luck' => 0, 'height' => 140, 'age' => 32, 'bmi' => 50), # elve
+		'halfelve' => array('base_hp' => 5, 'base_mp' => 2, 'body' => 1, 'magic' => -1, 'strength' => 1, 'quickness' => 2, 'wisdom' => 0, 'intelligence' => 1, 'charisma' => 1, 'luck' => 0, 'height' => 160, 'age' => 28, 'bmi' => 60), # halfelve
+		'vampire' => array('base_hp' => 5, 'base_mp' => 3, 'body' => 0, 'magic' => 1, 'strength' => 2, 'quickness' => 2, 'wisdom' => 0, 'intelligence' => 2, 'charisma' => 0, 'luck' => 0, 'height' => 185, 'age' => 140, 'bmi' => 70), # vampire
+		'darkelve' => array('base_hp' => 5, 'base_mp' => 1, 'body' => 1, 'magic' => -1, 'strength' => 2, 'quickness' => 2, 'wisdom' => 0, 'intelligence' => 1, 'charisma' => 1, 'luck' => 0, 'height' => 170, 'age' => 26, 'bmi' => 70), # darkelve
+		'woodelve' => array('base_hp' => 5, 'base_mp' => 2, 'body' => 1, 'magic' => -1, 'strength' => 1, 'quickness' => 2, 'wisdom' => 0, 'intelligence' => 1, 'charisma' => 1, 'luck' => 0, 'height' => 180, 'age' => 24, 'bmi' => 75), # woodelve
+		'human' => array('base_hp' => 6, 'base_mp' => 0, 'body' => 2, 'magic' => -1, 'strength' => 1, 'quickness' => 1, 'wisdom' => 0, 'intelligence' => 0, 'charisma' => 0, 'luck' => 0, 'height' => 185, 'age' => 30, 'bmi' => 80), # human
+		'gnome' => array('base_hp' => 6, 'base_mp' => 0, 'body' => 2, 'magic' => -1, 'strength' => 1, 'quickness' => 1, 'wisdom' => 0, 'intelligence' => 0, 'charisma' => 0, 'luck' => 0, 'height' => 130, 'age' => 32, 'bmi' => 55), # gnome
+		'dwarf' => array('base_hp' => 6, 'base_mp' => 0, 'body' => 2, 'magic' => -1, 'strength' => 1, 'quickness' => 1, 'wisdom' => 0, 'intelligence' => 0, 'charisma' => 0, 'luck' => 0, 'height' => 145, 'age' => 34, 'bmi' => 65), # dwarf
+		'halfork' => array('base_hp' => 7, 'base_mp' => -1, 'body' => 2, 'magic' => -1, 'strength' => 2, 'quickness' => 1, 'wisdom' => 0, 'intelligence' => 0, 'charisma' => 0, 'luck' => 0, 'height' => 195, 'age' => 24, 'bmi' => 80), # halfork
+		'halftroll' => array('base_hp' => 8, 'base_mp' => -2, 'body' => 3, 'magic' => -1, 'strength' => 2, 'quickness' => 0, 'wisdom' => 0, 'intelligence' => 0, 'charisma' => 0, 'luck' => 0, 'height' => 200, 'age' => 24, 'bmi' => 90), # halftroll
+		'ork' => array('base_hp' => 9, 'base_mp' => -3, 'body' => 3, 'magic' => -2, 'strength' => 3, 'quickness' => 0, 'wisdom' => 0, 'intelligence' => 0, 'charisma' => 0, 'luck' => 0, 'height' => 205, 'age' => 22, 'bmi' => 100), # ork
+		'troll' => array('base_hp' => 10, 'base_mp' => -4, 'body' => 3, 'magic' => -2, 'strength' => 3, 'quickness' => 0, 'wisdom' => 0, 'intelligence' => 0, 'charisma' => 0, 'luck' => 0, 'height' => 215, 'age' => 18, 'bmi' => 110), # troll
+		'gremlin' => array('base_hp' => 11, 'base_mp' => -6, 'body' => 1, 'magic' => -3, 'strength' => 0, 'quickness' => 2, 'wisdom' => 0, 'intelligence' => 0, 'charisma' => 0, 'luck' => 0, 'height' => 50, 'age' => 1, 'bmi' => 10), # gremlin
 		#NPC
-		'animal' =>    array('base_hp'=>0, 'base_mp'=>0, 'body'=>0, 'magic'=> 0, 'strength'=> 0, 'quickness'=>0, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>160, 'age'=>   2, 'bmi'=> 70), # droid
-		'droid' =>     array('base_hp'=>0, 'base_mp'=>0, 'body'=>0, 'magic'=> 0, 'strength'=> 0, 'quickness'=>0, 'wisdom'=> 0, 'intelligence'=> 0, 'charisma'=> 0, 'luck'=>0, 'height'=>160, 'age'=>   2, 'bmi'=> 70), # droid
-		'dragon' =>    array('base_hp'=>0, 'base_mp'=>0, 'body'=>8, 'magic'=> 8, 'strength'=>12, 'quickness'=>3, 'wisdom'=>12, 'intelligence'=>12, 'charisma'=> 0, 'luck'=>0, 'height'=>500, 'age'=>6000, 'bmi'=>400), # dragon
+		'animal' => array('base_hp' => 0, 'base_mp' => 0, 'body' => 0, 'magic' => 0, 'strength' => 0, 'quickness' => 0, 'wisdom' => 0, 'intelligence' => 0, 'charisma' => 0, 'luck' => 0, 'height' => 160, 'age' => 2, 'bmi' => 70), # droid
+		'droid' => array('base_hp' => 0, 'base_mp' => 0, 'body' => 0, 'magic' => 0, 'strength' => 0, 'quickness' => 0, 'wisdom' => 0, 'intelligence' => 0, 'charisma' => 0, 'luck' => 0, 'height' => 160, 'age' => 2, 'bmi' => 70), # droid
+		'dragon' => array('base_hp' => 0, 'base_mp' => 0, 'body' => 8, 'magic' => 8, 'strength' => 12, 'quickness' => 3, 'wisdom' => 12, 'intelligence' => 12, 'charisma' => 0, 'luck' => 0, 'height' => 500, 'age' => 6000, 'bmi' => 400), # dragon
 	);
 
 	public static $GENDER = array(
-		'male' => array('strength'=>1, 'wisdom'=>1),
-		'female' => array('charisma'=>2, 'intelligence'=>1),
+		'male' => array('strength' => 1, 'wisdom' => 1),
+		'female' => array('charisma' => 2, 'intelligence' => 1),
 	);
 
 	###########
@@ -147,14 +147,14 @@ class SR_Player extends GDO
 			# ID
 			'sr4pl_id' => array(GDO::AUTO_INCREMENT),
 			// 			'sr4pl_uid' => array(GDO::OBJECT|GDO::INDEX, GDO::NULL, array('Dog_User', 'sr4pl_uid', 'user_id')),
-			'sr4pl_uid' => array(GDO::UINT|GDO::INDEX, GDO::NULL),
+			'sr4pl_uid' => array(GDO::UINT | GDO::INDEX, GDO::NULL),
 			'sr4pl_sid' => array(GDO::UINT, 0),
-			'sr4pl_partyid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'sr4pl_classname' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NULL, 63),
-			'sr4pl_name' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NULL, 63),
-			'sr4pl_title' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NULL, 63),
-			'sr4pl_race' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, 'human', 63),
-			'sr4pl_gender' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, 'male', 63),
+			'sr4pl_partyid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'sr4pl_classname' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NULL, 63),
+			'sr4pl_name' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, GDO::NULL, 63),
+			'sr4pl_title' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NULL, 63),
+			'sr4pl_race' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, 'human', 63),
+			'sr4pl_gender' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, 'male', 63),
 			'sr4pl_age' => array(GDO::UINT, GDO::NULL), # age in years
 			'sr4pl_bmi' => array(GDO::UINT, GDO::NULL), # own weight in gramm
 			'sr4pl_height' => array(GDO::UINT, GDO::NULL), # height in cm
@@ -182,20 +182,20 @@ class SR_Player extends GDO
 			'sr4pl_nuyen' => array(GDO::DECIMAL, 0.0, array(16, 2)),
 			'sr4pl_bank_nuyen' => array(GDO::DECIMAL, 0.0, array(16, 2)),
 			# Known
-			'sr4pl_known_words' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
-			'sr4pl_known_spells' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
-			'sr4pl_known_places' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
+			'sr4pl_known_words' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S),
+			'sr4pl_known_spells' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S),
+			'sr4pl_known_places' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S),
 			# Items
 			// 			'sr4pl_bank' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 			// 			'sr4pl_inventory' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 			// 			'sr4pl_mount_inv' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 			// 			'sr4pl_cyberware' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
 			# Effects
-			'sr4pl_effects' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
+			'sr4pl_effects' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S),
 			# Vars
-			'sr4pl_const_vars' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
-			'sr4pl_combat_ai' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
-			'sr4pl_game_ai' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
+			'sr4pl_const_vars' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S),
+			'sr4pl_combat_ai' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S),
+			'sr4pl_game_ai' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S),
 		);
 
 		foreach (self::$FEELINGS as $key) { $back['sr4pl_' . $key] = array(GDO::MEDIUMINT, 10000); }
@@ -235,8 +235,8 @@ class SR_Player extends GDO
 	public function isIdle() { return $this->getParty()->isIdle(); }
 	public function isInParty() { return $this->getParty()->getMemberCount() > 1; }
 	public function hasSkill($skill) { return $this->getBase($skill) > -1; }
-	public function isOverloadedHalf() { return $this->get('weight') >= ($this->get('max_weight')*1.0); }
-	public function isOverloadedFull() { return $this->get('weight') >= ($this->get('max_weight')*1.5); }
+	public function isOverloadedHalf() { return $this->get('weight') >= ($this->get('max_weight') * 1.0); }
+	public function isOverloadedFull() { return $this->get('weight') >= ($this->get('max_weight') * 1.5); }
 	public function hasFullHP() { return $this->getHP() >= $this->getMaxHP(); }
 	public function hasFullMP() { return $this->getMP() >= $this->getMaxMP(); }
 	public function hasFullHPMP() { return $this->hasFullHP() && $this->hasFullMP(); }
@@ -249,8 +249,8 @@ class SR_Player extends GDO
 	public function getDistance() { $p = $this->getParty(); return $p === false ? 0 : $p->getDistance($this); }
 	public function displayNuyen() { return Shadowfunc::displayNuyen($this->getNuyen()); }
 	public function displayBankNuyen() { return Shadowfunc::displayNuyen($this->getBankNuyen()); }
-	public function isDrunk() { return $this->get('alc') >= (0.8 + $this->getBase('body')*0.20); }
-	public function isCaffed() { return $this->get('caf') >= (1.4 + $this->getBase('body')*0.25); }
+	public function isDrunk() { return $this->get('alc') >= (0.8 + $this->getBase('body') * 0.20); }
+	public function isCaffed() { return $this->get('caf') >= (1.4 + $this->getBase('body') * 0.25); }
 	public function getMovePerSecond() { return 1.5 + $this->get('quickness') * 0.25 + Shadowfunc::diceFloat(-0.2,+0.2,1); }
 	public function isRunner() { return $this->isOptionEnabled(self::RUNNING_MODE); }
 	public function needsHeal() { return ($this->getHP() / $this->getMaxHP()) <= SR_NPC::NEED_HEAL_MULTI; }
@@ -388,7 +388,7 @@ class SR_Player extends GDO
 	public function setTemp($key, $value=1) { $this->sr4_temp_vars[$key] = $value; }
 	public function unsetTemp($key) { unset($this->sr4_temp_vars[$key]); }
 	public function unsetTemps($keys) { foreach ($keys as $key) { $this->unsetTemp($key); } }
-	public function increaseTemp($key, $by) { $this->setTemp($key, $this->getTemp($key,0)+$by); }
+	public function increaseTemp($key, $by) { $this->setTemp($key, $this->getTemp($key,0) + $by); }
 
 	##################
 	### Const vars ###
@@ -399,8 +399,8 @@ class SR_Player extends GDO
 	public function hasConst($key) { return isset($this->sr4_const_vars[$key]); }
 	public function setConst($key, $value) { $this->sr4_const_vars[$key] = $value; $this->updateConstVars(); }
 	public function unsetConst($key) { unset($this->sr4_const_vars[$key]); $this->updateConstVars(); }
-	public function increaseConst($key, $by) { $old = $this->hasConst($key) ? $this->getConst($key) : 0; $this->setConst($key, $old+$by); }
-	public function decreaseConst($key, $by) { $old = $this->hasConst($key) ? $this->getConst($key) : 0; $new = $old+$by; if ($new == 0) { $this->unsetConst($key); } else { $this->setConst($key, $new); } }
+	public function increaseConst($key, $by) { $old = $this->hasConst($key) ? $this->getConst($key) : 0; $this->setConst($key, $old + $by); }
+	public function decreaseConst($key, $by) { $old = $this->hasConst($key) ? $this->getConst($key) : 0; $new = $old + $by; if ($new == 0) { $this->unsetConst($key); } else { $this->setConst($key, $new); } }
 
 	###############
 	### AI vars ###
@@ -433,10 +433,10 @@ class SR_Player extends GDO
 		// 		$specials = array('nuyen', 'base_hp', 'base_mp', 'race', 'gender', 'distance');
 		if ((in_array($modifier, self::$ATTRIBUTE))
 // 			||(in_array($modifier, $specials))
-			||(in_array($modifier, self::$SKILL))
-			||(in_array($modifier, self::$KNOWLEDGE))
-			||(in_array($modifier, self::$COMBAT_STATS))
-			||(SR_Spell::getSpell($modifier)!==false)
+			|| (in_array($modifier, self::$SKILL))
+			|| (in_array($modifier, self::$KNOWLEDGE))
+			|| (in_array($modifier, self::$COMBAT_STATS))
+			|| (SR_Spell::getSpell($modifier) !== false)
 		)
 		{
 			return true;
@@ -539,7 +539,7 @@ class SR_Player extends GDO
 
 	public function initRaceGender()
 	{
-		foreach (SR_Item::mergeModifiers(self::$RACE_BASE[$this->getRace()], array('essence'=>6.0)) as $k => $v)
+		foreach (SR_Item::mergeModifiers(self::$RACE_BASE[$this->getRace()], array('essence' => 6.0)) as $k => $v)
 		{
 			// 			if ($k === 'bmi')
 			// 			{
@@ -845,7 +845,7 @@ class SR_Player extends GDO
 		$singleplayer = $party->getMemberCount() === 1;
 		$party->kickUser($this, true);
 		$oldlevel = $party->getPartyLevel();
-		$newlevel = (int)round($oldlevel/2);
+		$newlevel = (int)round($oldlevel / 2);
 		$new_party = SR_Party::createParty();
 		$new_party->addUser($this, true);
 		if ($singleplayer)
@@ -1061,7 +1061,7 @@ class SR_Player extends GDO
 			$this->sr4_data_modified['max_mp'] +=
 				 $this->get('magic') * $this->get('mp_per_magic') +
 				 $this->get('base_mp') + self::BASE_MP + # Race bonus
-				 ($this->get('casting')+1) * $this->get('mp_per_casting');
+				 ($this->get('casting') + 1) * $this->get('mp_per_casting');
 		} else
 		{
 			$basehp = self::BASE_HP_NPC;
@@ -1075,7 +1075,7 @@ class SR_Player extends GDO
 	private function modifyCombat()
 	{
 		$this->applyModifiers($this->getWeapon()->getItemModifiersW($this));
-		$this->sr4_data_modified['defense'] += round(($this->get('quickness')/4), 1);
+		$this->sr4_data_modified['defense'] += round(($this->get('quickness') / 4), 1);
 	}
 
 	private function initModifyArray(array $fields)
@@ -1280,7 +1280,7 @@ class SR_Player extends GDO
 
 	public function levelupField($field, $by=1)
 	{
-		return $this->levelupFieldTo($field, $this->getBase($field)+$by);
+		return $this->levelupFieldTo($field, $this->getBase($field) + $by);
 	}
 
 	public function levelupFieldTo($field, $value)
@@ -1325,7 +1325,7 @@ class SR_Player extends GDO
 		{
 			return false;
 		}
-		$back = array_slice(array_keys($spells), $n-1, 1);
+		$back = array_slice(array_keys($spells), $n - 1, 1);
 
 		$spell = SR_Spell::getSpell($back[0]);
 		$spell->setCaster($this);
@@ -1616,8 +1616,8 @@ class SR_Player extends GDO
 	{
 		$multi = $this->isFighting() ? 0.20 : 1.00;
 		$ma = $this->get('magic') * 5;
-		$ma += ($this->get('orcas')+1) * 20;
-		return round(self::MP_REFRESH_MULTI*$ma*$multi, 2);
+		$ma += ($this->get('orcas') + 1) * 20;
+		return round(self::MP_REFRESH_MULTI * $ma * $multi, 2);
 	}
 
 	public function refreshHPTimer()
@@ -1643,7 +1643,7 @@ class SR_Player extends GDO
 	public function getHPGain()
 	{
 		$multi = $this->isFighting() ? 0.20 : 1.00;
-		return round(self::HP_REFRESH_MULTI*$this->get('elephants')*$multi, 2);
+		return round(self::HP_REFRESH_MULTI * $this->get('elephants') * $multi, 2);
 	}
 
 	############
@@ -1686,17 +1686,17 @@ class SR_Player extends GDO
 
 	public function getBankItemByID($id)
 	{
-		return $this->sr4_bank->getItemByGroupedIndex(((int)$id)-1);
+		return $this->sr4_bank->getItemByGroupedIndex(((int)$id) - 1);
 	}
 
 	public function getMountInvItemByID($id)
 	{
-		return $this->sr4_mount_inv->getItemByGroupedIndex(((int)$id)-1);
+		return $this->sr4_mount_inv->getItemByGroupedIndex(((int)$id) - 1);
 	}
 
 	public function getItemByInvID($invid)
 	{
-		return $this->sr4_inventory->getItemByGroupedIndex(((int)$invid)-1);
+		return $this->sr4_inventory->getItemByGroupedIndex(((int)$invid) - 1);
 	}
 
 	public function getAllItems()
@@ -1721,7 +1721,7 @@ class SR_Player extends GDO
 	public function getInvItem($arg, $shortcuts=true, $verbose=true)
 	{
 		return is_numeric($arg)
-			? $this->sr4_inventory->getItemByGroupedIndex(((int)$arg)-1)
+			? $this->sr4_inventory->getItemByGroupedIndex(((int)$arg) - 1)
 			: $this->getInvItemByName($arg, $shortcuts, $verbose);
 	}
 
@@ -1766,12 +1766,12 @@ class SR_Player extends GDO
 
 	public function getInvItems($arg, $max=-1)
 	{
-		return $this->sr4_inventory->getItemsByItemName($arg,$max===-1?false:$max);
+		return $this->sr4_inventory->getItemsByItemName($arg,$max === -1?false:$max);
 	}
 
 	public function getMountItems($arg, $max=-1)
 	{
-		return $this->sr4_mount_inv->getItemsByItemName($arg,$max===-1?false:$max);
+		return $this->sr4_mount_inv->getItemsByItemName($arg,$max === -1?false:$max);
 	}
 
 	/**
@@ -1813,7 +1813,7 @@ class SR_Player extends GDO
 		{
 			if (($itemname > 0) && ($itemname <= count($items)))
 			{
-				$back = array_slice($items, $itemname-1, 1);
+				$back = array_slice($items, $itemname - 1, 1);
 				return $back[0];
 			}
 		}
@@ -2247,7 +2247,7 @@ class SR_Player extends GDO
 
 	public function alterField($field, $by)
 	{
-		return $this->updateField($field, $this->getBase($field)+$by);
+		return $this->updateField($field, $this->getBase($field) + $by);
 	}
 
 	###############
@@ -2265,7 +2265,7 @@ class SR_Player extends GDO
 		if ($id < 1 || $id > count($k)) {
 			return false;
 		}
-		return $k[$id-1];
+		return $k[$id - 1];
 	}
 
 	public function getKnowledgeByArg($field, $arg)
@@ -2290,7 +2290,7 @@ class SR_Player extends GDO
 
 	public function giveKnowledge($field, $knowledge, $announce=true)
 	{
-		static $txt = array('places'=>'location', 'words'=>'word');
+		static $txt = array('places' => 'location', 'words' => 'word');
 		$b = chr(2);
 		$args = func_get_args();
 		$field = array_shift($args);
@@ -2380,10 +2380,10 @@ class SR_Player extends GDO
 	{
 		$old = $this->getBase($field);
 		$max = $this->get('max_' . $field);
-		$new = round(Common::clamp($old+$gain, 0.0, $max), 2);
+		$new = round(Common::clamp($old + $gain, 0.0, $max), 2);
 		// 		$this->setOption(SR_Player::STATS_DIRTY, true);
 		$this->updateField($field, $new);
-		return $new-$old;
+		return $new - $old;
 	}
 
 	/**
@@ -2691,7 +2691,7 @@ class SR_Player extends GDO
 
 	public function getLootXP()
 	{
-		return round($this->getBase('strength')/2 + $this->getBase('quickness')/4 + 0.5, 1);
+		return round($this->getBase('strength') / 2 + $this->getBase('quickness') / 4 + 0.5, 1);
 	}
 
 	public function getLootNuyen()

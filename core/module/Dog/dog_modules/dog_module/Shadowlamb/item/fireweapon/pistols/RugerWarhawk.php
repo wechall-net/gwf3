@@ -10,7 +10,7 @@ final class Item_RugerWarhawk extends SR_Pistol
 	public function getItemWeight() { return 1550; }
 	public function getItemPrice() { return 950; }
 	public function getItemDescription() { return 'A big pistol with fat 11mm bullets. Does big holes even for small heads.'; }
-	public function getItemRequirements() { return array('firearms'=>3, 'pistols'=>2); }
+	public function getItemRequirements() { return array('firearms' => 3, 'pistols' => 2); }
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

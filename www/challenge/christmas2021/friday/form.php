@@ -36,7 +36,7 @@ final class Black_Friday_Form
 
 		$ch = curl_init();
 
-		curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTP|CURLPROTO_HTTPS);
+		curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
 
 		curl_setopt($ch, CURLOPT_COOKIEFILE, "");
 

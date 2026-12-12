@@ -10,8 +10,8 @@ final class GWF_LinksFavorite extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'lf_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'lf_lid' => array(GDO::OBJECT|GDO::PRIMARY_KEY, GDO::NOT_NULL, array('GWF_Links', 'lf_lid', 'link_id')),
+			'lf_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'lf_lid' => array(GDO::OBJECT | GDO::PRIMARY_KEY, GDO::NOT_NULL, array('GWF_Links', 'lf_lid', 'link_id')),
 		);
 	}
 	public function getLink()

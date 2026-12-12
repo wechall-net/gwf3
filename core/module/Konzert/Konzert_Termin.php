@@ -12,10 +12,10 @@ final class Konzert_Termin extends GDO
 			'kt_id' => array(GDO::AUTO_INCREMENT),
 			'kt_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_DAY),
 			'kt_time' => array(GDO::UINT, GDO::NOT_NULL),
-			'kt_city' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'kt_prog' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'kt_tickets' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'kt_location' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'kt_city' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'kt_prog' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'kt_tickets' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'kt_location' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'kt_options' => array(GDO::UINT, self::ENABLED),
 		);
 	}

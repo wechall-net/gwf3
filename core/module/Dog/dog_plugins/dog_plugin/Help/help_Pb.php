@@ -28,7 +28,7 @@ if (!function_exists('dogplug_help_all'))
 		$user = Dog::getUser();
 		$name = substr($entry, 0, -7);
 		if ((false !== ($plug = Dog_Plugin::getPlugWithPerms($serv, $chan, $user, $name)))
-			&&($plug->isEnabled($serv, $chan)))
+			&& ($plug->isEnabled($serv, $chan)))
 		{
 			$dir = substr($fullpath, $cutlen);
 			$dir = substr($dir, 0, strrpos($dir, '/'));
@@ -78,7 +78,7 @@ if ($argc === 0)
 	# Plugins
 	$out = '';
 	$plugdir = Dog_Plugin::getPlugDir();
-	GWF_File::filewalker($plugdir, 'dogplug_help_all', false, true, strlen($plugdir)+1);
+	GWF_File::filewalker($plugdir, 'dogplug_help_all', false, true, strlen($plugdir) + 1);
 	ksort($DPH_ALL);
 	foreach ($DPH_ALL as $folder => $commands)
 	{

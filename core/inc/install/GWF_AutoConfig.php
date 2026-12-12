@@ -12,7 +12,7 @@ final class GWF_AutoConfig
 
 		define('GWF_AUTO_CONFIG', true);
 
-		$self = substr($_SERVER['REQUEST_URI'], 0, strrpos($_SERVER['REQUEST_URI'], '/install/')+1);
+		$self = substr($_SERVER['REQUEST_URI'], 0, strrpos($_SERVER['REQUEST_URI'], '/install/') + 1);
 
 		define('GWF_DOMAIN', $_SERVER['HTTP_HOST']);
 		define('GWF_SITENAME', 'GWF');

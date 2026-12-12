@@ -10,7 +10,7 @@ final class Redmond_HellPub extends SR_Store
 	public function getEnterText(SR_Player $player) { return $this->lang($player, 'enter'); }
 	public function getHelpText(SR_Player $player) { return $this->lang($player, 'help'); }
 
-	public function getNPCS(SR_Player $player) { return array('ttb'=>'Redmond_Hellkeeper', 'ttp'=>'Redmond_Hellplayer', 'ttd'=>'Redmond_Helldrinker'); }
+	public function getNPCS(SR_Player $player) { return array('ttb' => 'Redmond_Hellkeeper', 'ttp' => 'Redmond_Hellplayer', 'ttd' => 'Redmond_Helldrinker'); }
 
 	/**
 	 * The Hells pub offers a moped, cool! 

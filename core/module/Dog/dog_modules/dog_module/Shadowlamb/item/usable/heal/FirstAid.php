@@ -20,8 +20,8 @@ final class Item_FirstAid extends SR_HealItem
 		}
 
 		$bio = $player->get('biotech');
-		$mingain = 50 + $bio*7;
-		$maxgain = 120 + $bio*12;
+		$mingain = 50 + $bio * 7;
+		$maxgain = 120 + $bio * 12;
 		$gain = round(rand($mingain, $maxgain) / 10, 2);
 		$gained = $target->healHP($gain);
 

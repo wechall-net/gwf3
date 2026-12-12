@@ -11,7 +11,7 @@ abstract class SR_Weapon extends SR_Equipment
 	public function isLoaded() { return true; }
 	public function isFullyLoaded() { return true; }
 	public function getWeaponDPS(SR_Player $p) { return 60 / $this->getAttackTime() * $this->getWeaponAvgDmg($p); }
-	public function getWeaponAvgDmg(SR_Player $p) { return round(0.5*($this->getItemModifier($p, 'mindmg') + $this->getItemModifier($p, 'maxdmg'))); }
+	public function getWeaponAvgDmg(SR_Player $p) { return round(0.5 * ($this->getItemModifier($p, 'mindmg') + $this->getItemModifier($p, 'maxdmg'))); }
 
 	public function getItemEquipTime() { return 30; }
 	public function getItemUnequipTime() { return 30; }
@@ -29,8 +29,8 @@ abstract class SR_Weapon extends SR_Equipment
 			return false;
 		}
 
-		$d = abs($player->getY()-$target->getY());
-		$d2 = Common::clamp($d-2, 0);
+		$d = abs($player->getY() - $target->getY());
+		$d2 = Common::clamp($d - 2, 0);
 
 		if ($d > $this->getItemRange())
 		{
@@ -57,7 +57,7 @@ abstract class SR_Weapon extends SR_Equipment
 		$mindmg = $player->get('min_dmg');
 		$maxdmg = $player->get('max_dmg');
 		$arm = $target->get($armor_type);
-		$atk = round(Common::clamp(($player->get('attack')-$d2*1.2), 1));
+		$atk = round(Common::clamp(($player->get('attack') - $d2 * 1.2), 1));
 		$def = $target->get('defense');
 		$hits = Shadowfunc::diceHits($mindmg, $arm, $atk, $def, $player, $target);
 
@@ -85,7 +85,7 @@ abstract class SR_Weapon extends SR_Equipment
 		$sharp = $player->getCritPermille();
 		if (rand(0, 1000) < $sharp)
 		{
-			$damage += Shadowfunc::diceFloat(1.0, $hits*0.1+1.0, 1);
+			$damage += Shadowfunc::diceFloat(1.0, $hits * 0.1 + 1.0, 1);
 			$crit = 1;
 			$bold = "\X02";
 		} else
@@ -136,14 +136,14 @@ abstract class SR_Weapon extends SR_Equipment
 		foreach ($p->getMembers() as $member)
 		{
 			$member instanceof SR_Player;
-			$lxp = $xp/$mc;
-			$leveldiff = ($tl+1) / ($member->getBase('level')+1);
+			$lxp = $xp / $mc;
+			$leveldiff = ($tl + 1) / ($member->getBase('level') + 1);
 			$lxp *= $leveldiff;
 			$lxp = round(Common::clamp($lxp, 0.01), 2);
 
 			$pxp += $lxp;
 			$xps[] = $lxp;
-			$lny = round($nuyen/$mc, 2);
+			$lny = round($nuyen / $mc, 2);
 			$member->giveNuyen($lny);
 			$member->msg('5234', array($pname, $tname, $iname, $damage, $busy, Shadowfunc::displayNuyen($lny), $lxp, $bold, $crit));
 			$member->giveXP($lxp);

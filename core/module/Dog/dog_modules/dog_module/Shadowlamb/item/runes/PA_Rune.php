@@ -8,7 +8,7 @@ final class Item_PA_Rune extends SR_Rune
 	public function getItemWeight() { return 250; }
 	public function getItemModifiersA(SR_Player $player)
 	{
-		return array('min_dmg'=>2, 'max_dmg'=>4);
+		return array('min_dmg' => 2, 'max_dmg' => 4);
 	}
 }
 ?>

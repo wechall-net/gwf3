@@ -10,7 +10,7 @@ class Spell_teleportiv extends Spell_teleportiii
 	public function isOffensive() { return false; }
 	public function getHelp() { return 'Teleport your party outside a known place.'; }
 	public function getCastTime($level) { return 60; }
-	public function getRequirements() { return array('teleportii'=>2); }
+	public function getRequirements() { return array('teleportii' => 2); }
 	public function getManaCost(SR_Player $player, $level)
 	{
 		$p = $player->getParty();

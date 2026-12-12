@@ -89,7 +89,7 @@ abstract class SR_Mount extends SR_Equipment
 		}
 		$mods = $this->getItemModifiersB();
 		$trans = isset($mods['transport']) ? $mods['transport'] : 0;
-		return $max + ($trans*1000);
+		return $max + ($trans * 1000);
 	}
 
 	public function getMountLockLevelB()

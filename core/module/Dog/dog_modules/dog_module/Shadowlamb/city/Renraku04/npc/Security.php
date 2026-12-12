@@ -33,7 +33,7 @@ final class Renraku04_Security extends SR_NPC
 			'pistols' => rand(6, 9),
 			'strength' => rand(4, 5),
 			'quickness' => rand(7, 10),
-			'firearms'  => rand(6, 9),
+			'firearms' => rand(6, 9),
 			'distance' => rand(20, 30),
 			'sharpshooter' => rand(12, 20),
 			'nuyen' => rand(30, 90),

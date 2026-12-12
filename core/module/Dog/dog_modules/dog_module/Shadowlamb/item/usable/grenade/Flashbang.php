@@ -27,7 +27,7 @@ final class Item_Flashbang extends SR_Grenade
 			list($pid, $d) = $data;
 			$target = $ep->getMemberByPID($pid);
 			$target instanceof SR_Player;
-			$a = $atk - ($d*$d) + rand(-1,2);
+			$a = $atk - ($d * $d) + rand(-1,2);
 
 			$a = Common::clamp($a, 0, $atk);
 			$def = $target->get('defense');
@@ -42,7 +42,7 @@ final class Item_Flashbang extends SR_Grenade
 				continue;
 			}
 
-			$dmg = round($mindmg + ($hits*0.1), 2);
+			$dmg = round($mindmg + ($hits * 0.1), 2);
 			$dmg = Common::clamp($dmg, $mindmg, $maxdmg);
 			$dmg -= $arm;
 
@@ -52,9 +52,9 @@ final class Item_Flashbang extends SR_Grenade
 			}
 
 			echo "Blinding the target with $hits hits ...\n";
-			for ($i = 0; $i<$hits; $i+=3)
+			for ($i = 0; $i < $hits; $i += 3)
 			{
-				$target->addEffects(new SR_Effect($i*10, array('attack'=>-0.15), SR_Effect::MODE_ONCE));
+				$target->addEffects(new SR_Effect($i * 10, array('attack' => -0.15), SR_Effect::MODE_ONCE));
 			}
 
 			$damage[$pid] = $dmg;

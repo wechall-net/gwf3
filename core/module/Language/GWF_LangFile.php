@@ -7,12 +7,12 @@ final class GWF_LangFile extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'lf_name' => array(self::VARCHAR|self::ASCII|self::CASE_I|self::PRIMARY_KEY, self::NOT_NULL, 255),
-			'lf_rev' => array(self::UINT|self::PRIMARY_KEY, self::NOT_NULL),
+			'lf_name' => array(self::VARCHAR | self::ASCII | self::CASE_I | self::PRIMARY_KEY, self::NOT_NULL, 255),
+			'lf_rev' => array(self::UINT | self::PRIMARY_KEY, self::NOT_NULL),
 			'lf_editor' => array(self::OBJECT, self::NOT_NULL, array('GWF_User', 'lf_editor', 'user_id')),
 			'lf_editat' => array(self::TIME),
 			'lf_size' => array(self::UINT, self::NOT_NULL),
-			'lf_data' => array(self::MESSAGE|self::UTF8|self::CASE_S, self::NOT_NULL),
+			'lf_data' => array(self::MESSAGE | self::UTF8 | self::CASE_S, self::NOT_NULL),
 		);
 	}
 

@@ -10,8 +10,8 @@ final class GWF_ForumVisitors extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'fowa_sess' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S|GDO::PRIMARY_KEY, true, GWF_Session::SESS_ENTROPY),
-			'fowa_time' => array(GDO::UINT|GDO::INDEX, true),
+			'fowa_sess' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S | GDO::PRIMARY_KEY, true, GWF_Session::SESS_ENTROPY),
+			'fowa_time' => array(GDO::UINT | GDO::INDEX, true),
 			'fowa_tid' => array(GDO::UINT, true),
 		);
 	}

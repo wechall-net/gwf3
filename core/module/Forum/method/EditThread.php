@@ -167,19 +167,19 @@ final class Forum_EditThread extends GWF_Method
 		}
 
 		// Sum counters
-		if (false === ($first->saveVar('thread_postcount', $first->getPostCount()+$last->getPostCount()))) {
+		if (false === ($first->saveVar('thread_postcount', $first->getPostCount() + $last->getPostCount()))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		if (false === ($first->saveVar('thread_viewcount', $first->getVar('thread_viewcount')+$last->getVar('thread_viewcount')))) {
+		if (false === ($first->saveVar('thread_viewcount', $first->getVar('thread_viewcount') + $last->getVar('thread_viewcount')))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		if (false === ($first->saveVar('thread_thanks', $first->getVar('thread_thanks')+$last->getVar('thread_thanks')))) {
+		if (false === ($first->saveVar('thread_thanks', $first->getVar('thread_thanks') + $last->getVar('thread_thanks')))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		if (false === ($first->saveVar('thread_votes_up', $first->getVar('thread_votes_up')+$last->getVar('thread_votes_up')))) {
+		if (false === ($first->saveVar('thread_votes_up', $first->getVar('thread_votes_up') + $last->getVar('thread_votes_up')))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
-		if (false === ($first->saveVar('thread_votes_down', $first->getVar('thread_votes_down')+$last->getVar('thread_votes_down')))) {
+		if (false === ($first->saveVar('thread_votes_down', $first->getVar('thread_votes_down') + $last->getVar('thread_votes_down')))) {
 			return GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 		}
 

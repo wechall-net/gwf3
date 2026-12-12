@@ -38,7 +38,7 @@ final class Module_Profile extends GWF_Module
 		if (($level >= $minpnts) && (0 < ($ppp = $this->cfgPntPOIs())))
 		{
 			$level -= $minpnts;
-			$allowed = intval($level/$ppp);
+			$allowed = intval($level / $ppp);
 		}
 		return Common::clamp($allowed, $this->cfgMinPOIs(), $this->cfgMaxPOIs());
 	}

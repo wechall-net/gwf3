@@ -9,7 +9,7 @@ final class SR_Stats extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'sr4st_pid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'sr4st_pid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'sr4st_commands' => array(GDO::UINT, 0),
 			'sr4st_killed' => array(GDO::UINT, 0),
 			'sr4st_died' => array(GDO::UINT, 0),

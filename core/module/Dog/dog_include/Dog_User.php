@@ -21,10 +21,10 @@ final class Dog_User extends GDO
 		return array(
 			'user_id' => array(GDO::AUTO_INCREMENT),
 			'user_guid' => array(GDO::UINT, GDO::NULL), # GwfUserID
-			'user_sid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'user_name' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 63),
-			'user_pass' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NULL, GWF_Password::HASHLEN),
-			'user_lang' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, 'en', 4),
+			'user_sid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'user_name' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 63),
+			'user_pass' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NULL, GWF_Password::HASHLEN),
+			'user_lang' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, 'en', 4),
 			'user_options' => array(GDO::UMEDIUMINT, 0xF00),
 		);
 	}

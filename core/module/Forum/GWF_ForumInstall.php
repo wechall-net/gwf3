@@ -151,7 +151,7 @@ final class GWF_ForumInstall
 		}
 
 		$descr = $module->langISO($iso, 'lang_board_descr', array($lang->getVar('lang_nativename')));
-		$options = GWF_ForumBoard::GUEST_VIEW|GWF_ForumBoard::ALLOW_THREADS;
+		$options = GWF_ForumBoard::GUEST_VIEW | GWF_ForumBoard::ALLOW_THREADS;
 
 		if (false === ($board = GWF_ForumBoard::createBoard($title, $descr, $parent, $options, 0))) {
 			return GWF_HTML::err('ERR_DATABASE', __FILE__, __LINE__);

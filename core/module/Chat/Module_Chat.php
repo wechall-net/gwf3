@@ -37,8 +37,8 @@ final class Module_Chat extends GWF_Module
 			'guest_private' => array(true, 'bool'),
 			'bbcode' => array(true, 'bool'),
 			'msg_len' => array('512', 'int', '16', '2048'),
-			'online_time' => array('20 seconds', 'time', '5', GWF_Time::ONE_DAY*2),
-			'message_peak' => array('1 minute', 'time', '5', GWF_Time::ONE_DAY*2),
+			'online_time' => array('20 seconds', 'time', '5', GWF_Time::ONE_DAY * 2),
+			'message_peak' => array('1 minute', 'time', '5', GWF_Time::ONE_DAY * 2),
 			'chat_lag_ping' => array('2', 'time', '1', '25'),
 			'chanmsg_per_page' => array(5, 'int', '1', '255'),
 			'privmsg_per_page' => array(5, 'int', '1', '255'),
@@ -210,7 +210,7 @@ final class Module_Chat extends GWF_Module
 		$backA = $msgs->selectAll('*', "chatmsg_to='$channel' AND chatmsg_time>$cut", 'chatmsg_time DESC'); #, 'chatmsg_time', 'DESC', $this->getChanmsgPerPage());
 		$countA = count($backA);
 		if ($countA < $min) {
-			$backB = $msgs->selectAll('*', "chatmsg_to='$channel'", 'chatmsg_time DESC', NULL, $min-$countA, $countA);
+			$backB = $msgs->selectAll('*', "chatmsg_to='$channel'", 'chatmsg_time DESC', NULL, $min - $countA, $countA);
 		} else {
 			$backB = array();
 		}
@@ -229,7 +229,7 @@ final class Module_Chat extends GWF_Module
 		$backA = $msgs->selectAll('*', "(((chatmsg_to='$nick') OR (chatmsg_from='$nick' AND chatmsg_to!='')) AND chatmsg_time>=$cut)", 'chatmsg_time DESC');
 		$countA = count($backA);
 		if ($countA < $min) {
-			$backB = $msgs->selectAll('*', "(chatmsg_to='$nick' OR (chatmsg_from='$nick' AND chatmsg_to!=''))", 'chatmsg_time DESC', NULL, $min-$countA, $countA);
+			$backB = $msgs->selectAll('*', "(chatmsg_to='$nick' OR (chatmsg_from='$nick' AND chatmsg_to!=''))", 'chatmsg_time DESC', NULL, $min - $countA, $countA);
 		} else {
 			$backB = array();
 		}

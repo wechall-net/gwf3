@@ -17,7 +17,7 @@ final class TrollHQ2_DiningRoom extends SR_SearchRoom
 			return parent::getSearchLoot($player);
 		}
 
-		SR_PlayerVar::setVal($player, 'TR_HQ2_DR', $amt+1);
+		SR_PlayerVar::setVal($player, 'TR_HQ2_DR', $amt + 1);
 		return array(SR_Item::createByName('LargeBeer'));
 	}
 }

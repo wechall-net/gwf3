@@ -25,7 +25,7 @@ final class Quest_Chicago_BlackSmith1 extends SR_Quest
 			return $this->onSolve($player);
 		} else
 		{
-			return $npc->reply(sprintf('Don\'t ask why, but i need %d more Ninja Sword(s).', $need-$have));
+			return $npc->reply(sprintf('Don\'t ask why, but i need %d more Ninja Sword(s).', $need - $have));
 		}
 	}
 

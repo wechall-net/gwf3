@@ -23,7 +23,7 @@ final class PM_Show extends GWF_Method
 
 		GWF_Website::setPageTitle($this->pm->display('pm_title'));
 
-		return $this->templateShow(Common::getGet('translate')!==false);
+		return $this->templateShow(Common::getGet('translate') !== false);
 	}
 
 	/**

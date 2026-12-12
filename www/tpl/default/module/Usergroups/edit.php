@@ -21,19 +21,19 @@ if (count($tVars['users']) > 0) {
 	<tr>
 		<td><a href="<?php echo $user->getProfileHREF(); ?>"><?php echo $username; ?></a></td>
 		
-		<?php if ($gd&GWF_UserGroup::CO_LEADER) { ?>
+		<?php if ($gd & GWF_UserGroup::CO_LEADER) { ?>
 		<td><input type="submit" name="unco[<?php echo $username; ?>]" value="<?php echo $unco; ?>" /></td>
 		<?php } else { ?>
 		<td><input type="submit" name="co[<?php echo $username; ?>]" value="<?php echo $co; ?>" /></td>
 		<?php } ?>
 		
-		<?php if ($gd&GWF_UserGroup::MODERATOR) { ?>
+		<?php if ($gd & GWF_UserGroup::MODERATOR) { ?>
 		<td><input type="submit" name="unmod[<?php echo $username; ?>]" value="<?php echo $unmod; ?>" /></td>
 		<?php } else { ?>
 		<td><input type="submit" name="mod[<?php echo $username; ?>]" value="<?php echo $mod; ?>" /></td>
 		<?php } ?>
 		
-		<?php if ($gd&GWF_UserGroup::HIDDEN) { ?>
+		<?php if ($gd & GWF_UserGroup::HIDDEN) { ?>
 		<td><input type="submit" name="unhide[<?php echo $username; ?>]" value="<?php echo $unhide; ?>" /></td>
 		<?php } else { ?>
 		<td><input type="submit" name="hide[<?php echo $username; ?>]" value="<?php echo $hide; ?>" /></td>

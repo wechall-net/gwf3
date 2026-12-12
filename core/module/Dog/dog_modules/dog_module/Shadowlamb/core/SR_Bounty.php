@@ -14,8 +14,8 @@ final class SR_Bounty extends GDO
 	{
 		return array(
 			'sr4bo_id' => array(GDO::AUTO_INCREMENT),
-			'sr4bo_boss' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'sr4bo_victim' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
+			'sr4bo_boss' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'sr4bo_victim' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
 			'sr4bo_bounty' => array(GDO::UINT, GDO::NOT_NULL),
 			'sr4bo_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'victim' => array(GDO::JOIN, 0, array('SR_Player', 'sr4bo_victim', 'sr4pl_id')),
@@ -87,7 +87,7 @@ final class SR_Bounty extends GDO
 		foreach ($bounties as $i => $data)
 		{
 			$ny = Shadowfunc::displayNuyen($data[1]);
-			$out .= sprintf($format, $i+1, $data[0], $ny);
+			$out .= sprintf($format, $i + 1, $data[0], $ny);
 			// 			$out .= sprintf(", \x02%s\X02-%s(%s)", $i+1, $data[0], $ny);
 		}
 

@@ -71,7 +71,7 @@ final class Dog_Plugin
 	public static function getPlugRec($entry, $fullpath, $name)
 	{
 		if (($entry[0] !== '_') # disabled
-			&&(Common::substrUntil($entry, '_', NULL, true) === $name))
+			&& (Common::substrUntil($entry, '_', NULL, true) === $name))
 		{
 			self::$PLUGIN[] = new Dog_Plugin($name, $fullpath, substr(Common::substrFrom($entry, '_', null, true), 0, -4));
 		}
@@ -152,7 +152,7 @@ final class Dog_Plugin
 			$this->trans = array();
 
 			if  ((false !== ($file = file_get_contents($this->path)))
-				&&(preg_match('/\\$lang *= *([^;]+)\);/i', $file, $match)))
+				&& (preg_match('/\\$lang *= *([^;]+)\);/i', $file, $match)))
 			{
 				$this->trans = eval("return {$match[1]});");
 			}

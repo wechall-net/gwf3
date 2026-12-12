@@ -49,7 +49,7 @@ function crypto_caesar_1_encrypt($pt)
 			$ct .= ' ';
 		} else {
 			$ord = ord($c) - $a;
-			$ct .= chr((($ord+$key)%26)+$a);
+			$ct .= chr((($ord + $key) % 26) + $a);
 		}
 	}
 	return $ct;

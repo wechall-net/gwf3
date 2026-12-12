@@ -6,7 +6,7 @@ final class Dog_SlapUser extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'slapu_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'slapu_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'slapu_malus' => array(GDO::UINT, 0),
 			'slapu_malus_c' => array(GDO::UINT, 0),
 		);

@@ -11,9 +11,9 @@ final class SR_Tell extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'sr4tl_pid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
+			'sr4tl_pid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
 			'sr4tl_time' => array(GDO::UINT, GDO::NOT_NULL),
-			'sr4tl_msg' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'sr4tl_msg' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 		);
 	}
 

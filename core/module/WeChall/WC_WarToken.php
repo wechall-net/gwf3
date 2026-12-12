@@ -6,8 +6,8 @@ final class WC_WarToken extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'wt_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'wt_token' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 35),
+			'wt_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'wt_token' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 35),
 			'wt_date' => array(GDO::DATE, GDO::NOT_NULL, 14),
 		);
 	}
@@ -36,7 +36,7 @@ final class WC_WarToken extends GDO
 		$back = '';
 		for ($i = 0; $i < 6; $i++)
 		{
-			$back .=  '-' . GWF_Random::randomKey(5, '0123456789ABCDEF');
+			$back .= '-' . GWF_Random::randomKey(5, '0123456789ABCDEF');
 		}
 		return substr($back, 1);
 	}

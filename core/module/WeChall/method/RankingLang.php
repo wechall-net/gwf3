@@ -102,7 +102,7 @@ final class WeChall_RankingLang extends GWF_Method
 
 		# Show template
 		$tVars = array(
-			'rank' => $from+1,
+			'rank' => $from + 1,
 			'hlrank' => $hl_rank,
 			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'lang_ranking/' . $iso . '/page-%PAGE%'),
 			'langname' => $lang->displayName(),
@@ -120,7 +120,7 @@ final class WeChall_RankingLang extends GWF_Method
 		# We want a specific page...
 		if (false !== ($page = Common::getGet('page'))) {
 			$page = (int)$page;
-			return array($page, ($page-1)*$ipp+1);
+			return array($page, ($page - 1) * $ipp + 1);
 		}
 
 		# Not logged in, so default is page1, rank1 (unless specified)
@@ -162,7 +162,7 @@ final class WeChall_RankingLang extends GWF_Method
 			$db->free($result);
 			return array(1, 1);
 		}
-		$rank = $db->numRows($result)+1;
+		$rank = $db->numRows($result) + 1;
 		$db->free($result);
 		//		$rank = intval($result['c'])+1;
 		$page = GWF_PageMenu::getPageForPos($rank, $ipp);

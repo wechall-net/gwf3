@@ -17,11 +17,11 @@ final class GWF_Newsletter extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'nl_email' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::PRIMARY_KEY, true, GWF_User::EMAIL_LENGTH),
-			'nl_userid' => array(GDO::INDEX|GDO::UINT, 0),
+			'nl_email' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S | GDO::PRIMARY_KEY, true, GWF_User::EMAIL_LENGTH),
+			'nl_userid' => array(GDO::INDEX | GDO::UINT, 0),
 			'nl_options' => array(GDO::UINT, self::WANT_TEXT),
-			'nl_unsign' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, true, 16),
-			'nl_langid' => array(GDO::INDEX|GDO::UINT, true),
+			'nl_unsign' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S, true, 16),
+			'nl_langid' => array(GDO::INDEX | GDO::UINT, true),
 			'nl_mailed_ids' => array(GDO::BLOB),
 		);
 	}

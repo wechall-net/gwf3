@@ -16,7 +16,7 @@ final class TrollCellar_Storage2 extends SR_SearchRoom
 		{
 			return parent::getSearchLoot($player);
 		}
-		SR_PlayerVar::setVal($player, 'TR_CE_2', $amt+1);
+		SR_PlayerVar::setVal($player, 'TR_CE_2', $amt + 1);
 		return array(SR_Item::createByName('SparklingWine'));
 	}
 }

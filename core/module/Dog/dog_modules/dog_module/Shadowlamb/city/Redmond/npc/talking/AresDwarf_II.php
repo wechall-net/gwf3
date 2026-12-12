@@ -76,7 +76,7 @@ final class Redmond_AresDwarf_II extends SR_TalkingNPC
 			$quest2->onSolve($player);
 		} else
 		{
-			$this->rply('more', array($need-$have));
+			$this->rply('more', array($need - $have));
 			// 			$this->reply(sprintf('Could you please bring me %d more scalps?', $need));
 		}
 		return true;

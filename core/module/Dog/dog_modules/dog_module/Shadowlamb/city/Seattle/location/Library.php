@@ -1,7 +1,7 @@
 <?php
 final class Seattle_Library extends SR_Location
 {
-	public function getNPCS(SR_Player $player) { return array('ttg'=>'Seattle_LibGnome'); }
+	public function getNPCS(SR_Player $player) { return array('ttg' => 'Seattle_LibGnome'); }
 	public function getFoundPercentage() { return 40.0; }
 
 	// 	public function getFoundText(SR_Player $player) { return 'It seems you found the local library... Booring!'; }

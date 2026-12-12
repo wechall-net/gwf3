@@ -13,7 +13,7 @@ final class Shadowcmd_reset extends Shadowcmd
 			return false;
 		}
 
-		if ((count($args)===1) && ($args[0]==='i_am_sure'))
+		if ((count($args) === 1) && ($args[0] === 'i_am_sure'))
 		{
 			self::deletePlayer($player);
 			$player->deletePlayer();

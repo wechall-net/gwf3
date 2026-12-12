@@ -84,7 +84,7 @@ final class GDO_DB_mysqli_STRUCT
 	private static function getColumnDefineB($tablename, $columname, array $define)
 	{
 		$type = $define[0];
-		$autoinc = (($type & GDO::AUTO_INCREMENT)===GDO::AUTO_INCREMENT) ? ' AUTO_INCREMENT' : '';
+		$autoinc = (($type & GDO::AUTO_INCREMENT) === GDO::AUTO_INCREMENT) ? ' AUTO_INCREMENT' : '';
 		$unique = $type & GDO::UNIQUE ? ' UNIQUE' : '';
 		$unsigned = '';
 		$charset = '';
@@ -120,27 +120,27 @@ final class GDO_DB_mysqli_STRUCT
 			{
 				$def = "VARCHAR($define[2])";
 			}
-		} elseif ($type&GDO::TEXT)
+		} elseif ($type & GDO::TEXT)
 		{
 			if ((false === ($charset = self::getCharsetDefine($type))))
 			{
 				die(sprintf(__FILE__ . ' : Table `%s` has no charset for column `%s`', $tablename, $columname) . PHP_EOL);
 			}
 			$def = self::getTextDefine($type);
-		} elseif ($type&GDO::ENUM)
+		} elseif ($type & GDO::ENUM)
 		{
-			if (!isset($define[2]) || !is_array($define[2]) || count($define[2])===0)
+			if (!isset($define[2]) || !is_array($define[2]) || count($define[2]) === 0)
 			{
 				die(sprintf(__FILE__ . ' : Table `%s` has no valid enums in column `%s`', $tablename, $columname) . PHP_EOL);
 			}
 			$def = self::getEnumDefine($type, $define[2]);
-		} elseif ($type&GDO::BLOB)
+		} elseif ($type & GDO::BLOB)
 		{
 			$def = self::getBlobDefine($type);
-		} elseif ($type&GDO::JOIN)
+		} elseif ($type & GDO::JOIN)
 		{
 			return false;
-		} elseif ($type&GDO::GDO_ARRAY)
+		} elseif ($type & GDO::GDO_ARRAY)
 		{
 			return false;
 		} else
@@ -169,7 +169,7 @@ final class GDO_DB_mysqli_STRUCT
 
 	private static function getDecimalDefine($valid)
 	{
-		$a = $valid[0]+$valid[1];
+		$a = $valid[0] + $valid[1];
 		$b = $valid[1];
 		return "DECIMAL($a,$b)";
 	}

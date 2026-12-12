@@ -5,7 +5,7 @@ final class Chicago_Alchemist_NPC extends SR_TalkingNPC
 
 	public function getNPCModifiers()
 	{
-		return array('race'=>'gnome');
+		return array('race' => 'gnome');
 	}
 
 	public function getNPCQuests(SR_Player $player) { return array('Chicago_Alchemist1'); }                                                                                                                                                                                                                                                                                                                                                                                                                private function onTellSecret(SR_Player $player) { $this->reply('Hehe sorry chummer, i was mean.'); $this->reply('Ugah didn´t finish the chapter, but i know his secrets :)'); $this->reply(trim(GWF_AES::decrypt4(base64_decode('vRcIykCR+83qOlyKMF64PHxuE5DpuOn45roxQNjjx+JW918wQmiDeqR64X/UuzGB7291YMG0Df3Ub31eAEiQ9QbB4rULyZD+C4ucY3sZ+9YIOL239I6bmOfPB3CjGMHe5z4df4o3TOAA5d18Q6YsSMVEBaTy2ZjHsDqVUaZ5sCzQpR3fYefCwXvT2C2CjIJ4GzrHC+EO7Tc8JwcBPMQT2g=='), LAMB_PASSWORD2, LAMB_PASSWORD2))); $this->reply('This is all i can do for your, k thx bye :)'); }

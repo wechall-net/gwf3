@@ -76,7 +76,7 @@ final class Shadowcmd_fight extends Shadowcmd
 
 		if (false !== ($time = SR_KillProtect::isKillProtectedParty($p, $ep)))
 		{
-			$wait = GWF_Time::humanDuration($time-Shadowrun4::getTime());
+			$wait = GWF_Time::humanDuration($time - Shadowrun4::getTime());
 			$player->msg('1060', array($wait));
 			// 			$player->message(sprintf('You cannot attack this party again. Please wait %s.', $wait));
 			return false;

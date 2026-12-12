@@ -19,7 +19,7 @@ function traditionalLoop(int $n)
 {
 	$sum = 0; # 80004f: XOR EDX,EDX (start:)  0x8x:
 	# MOV ECX, EAX
-	for ($i = $n; $i!=0; $i--)
+	for ($i = $n; $i != 0; $i--)
 	{
 		# LOOP:
 		# JZ ECX + 16  # (20 00 0C)

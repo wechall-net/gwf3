@@ -38,7 +38,7 @@ final class Votes_Button extends GWF_Method
 	private function imageButton()
 	{
 		$cs = $this->size;
-		$cx = $cy = round($this->size/2);
+		$cx = $cy = round($this->size / 2);
 		if (false === ($image = imagecreatetruecolor($cs, $cs))) { # FIXME: {gizmore} define in bootstrap? check if function exists?
 			return GWF_HTML::err('ERR_GENERAL', array( __FILE__, __LINE__));
 		}
@@ -48,7 +48,7 @@ final class Votes_Button extends GWF_Method
 		$color = $this->getColor($image);
 		$white = imagecolorallocate($image, 0xff, 0xff, 0xff);
 		imagefilledellipse($image, $cx, $cy, $cs, $cs, $white);
-		imagefilledellipse($image, $cx, $cy, $cs-1, $cs-1, $color);
+		imagefilledellipse($image, $cx, $cy, $cs - 1, $cs - 1, $color);
 
 		header('Content-Type: image/' . $this->ext);
 		switch ($this->ext)

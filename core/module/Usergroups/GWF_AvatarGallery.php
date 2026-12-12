@@ -10,7 +10,7 @@ final class GWF_AvatarGallery extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'ag_uid' => array(GDO::OBJECT|GDO::PRIMARY_KEY, GDO::NOT_NULL, array('GWF_User', 'ag_uid', 'user_id')),
+			'ag_uid' => array(GDO::OBJECT | GDO::PRIMARY_KEY, GDO::NOT_NULL, array('GWF_User', 'ag_uid', 'user_id')),
 			'ag_hits' => array(GDO::UINT, 0),
 			'ag_version' => array(GDO::UINT, 0),
 		);

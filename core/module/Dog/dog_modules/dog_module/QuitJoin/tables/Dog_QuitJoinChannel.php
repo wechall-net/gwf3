@@ -16,12 +16,12 @@ final class Dog_QuitJoinChannel extends Dog_QuitJoin
 	public function getColumnDefines()
 	{
 		return array(
-			'dqj_cid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'dqj_uid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'dqj_duration' => array(GDO::DECIMAL|GDO::INDEX, GDO::NOT_NULL, array(4, 4)),
+			'dqj_cid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'dqj_uid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'dqj_duration' => array(GDO::DECIMAL | GDO::INDEX, GDO::NOT_NULL, array(4, 4)),
 			'dqj_date_quit' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_MILLI),
 			'dqj_date_join' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_MILLI),
-			'dqj_options' => array(GDO::UINT|GDO::INDEX, 0),
+			'dqj_options' => array(GDO::UINT | GDO::INDEX, 0),
 		);
 	}
 

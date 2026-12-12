@@ -14,7 +14,7 @@ final class GWF_LinksTag extends GDO
 	{
 		return array(
 			'lt_id' => array(GDO::AUTO_INCREMENT),
-			'lt_name' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I|GDO::UNIQUE, true, 63),
+			'lt_name' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I | GDO::UNIQUE, true, 63),
 			'lt_count' => array(GDO::UINT, 1),
 			//			'ltmap' => array(GDO::JOIN, NULL, array('GWF_LinksTagMap', 'lt_id', 'ltm_ltid')),
 		);

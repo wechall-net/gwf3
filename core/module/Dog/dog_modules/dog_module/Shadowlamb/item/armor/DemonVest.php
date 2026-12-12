@@ -7,7 +7,7 @@ final class Item_DemonVest extends SR_Armor
 	public function getItemUsetime() { return 90; }
 	public function getItemDropChance() { return 20.0; }
 	public function getItemDescription() { return 'A dark glowing vest which looks dangerous. It looks like it bleeds.'; }
-	public function getItemRequirements() { return array('strength'=>2); }
+	public function getItemRequirements() { return array('strength' => 2); }
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(

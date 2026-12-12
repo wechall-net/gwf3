@@ -36,7 +36,7 @@ final class Quest_Chicago_Uni6 extends Quest_Delaware_Exams5
 			return $this->onSolve($player);
 		} else
 		{
-			return $npc->reply(sprintf('I still need %d fluid Auris for my experiments.', $need-$have));
+			return $npc->reply(sprintf('I still need %d fluid Auris for my experiments.', $need - $have));
 		}
 	}
 

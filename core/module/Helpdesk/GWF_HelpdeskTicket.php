@@ -20,11 +20,11 @@ final class GWF_HelpdeskTicket extends GDO
 	{
 		return array(
 			'hdt_id' => array(GDO::AUTO_INCREMENT),
-			'hdt_uid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'hdt_worker' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'hdt_date' => array(GDO::DATE|GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
-			'hdt_title' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 63),
-			'hdt_other' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL),
+			'hdt_uid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'hdt_worker' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'hdt_date' => array(GDO::DATE | GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
+			'hdt_title' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 63),
+			'hdt_other' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL),
 			'hdt_priority' => array(GDO::UINT, 0),
 			'hdt_status' => array(GDO::ENUM, 'open', array('open', 'working', 'solved', 'unsolved')),
 			'hdt_options' => array(GDO::UINT, 0),

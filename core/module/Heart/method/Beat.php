@@ -7,7 +7,7 @@ final class Heart_Beat extends GWF_Method
 		GWF3::setConfig('log_request', false);
 
 		$_GET['ajax'] = 1;
-		$cut = time()-GWF_ONLINE_TIMEOUT;
+		$cut = time() - GWF_ONLINE_TIMEOUT;
 		$user = new GWF_User();
 		$table = GDO::table('GWF_Session');
 		$profiles = '';

@@ -17,8 +17,8 @@ abstract class Dog_Conf extends GDO
 	{
 		return array(
 			$this->getConfColumnName() => $this->getConfColumnDefine(),
-			'conf_key' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::PRIMARY_KEY, GDO::NOT_NULL, 63),
-			'conf_value' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
+			'conf_key' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S | GDO::PRIMARY_KEY, GDO::NOT_NULL, 63),
+			'conf_value' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_S),
 		);
 	}
 
@@ -106,12 +106,12 @@ abstract class Dog_Conf extends GDO
 ######################
 abstract class Dog_ConfInteger extends Dog_Conf
 {
-	protected function getConfColumnDefine() { return array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL); }
+	protected function getConfColumnDefine() { return array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL); }
 }
 
 abstract class Dog_ConfText extends Dog_Conf
 {
-	protected function getConfColumnDefine() { return array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::PRIMARY_KEY, GDO::NOT_NULL, 63); }
+	protected function getConfColumnDefine() { return array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S | GDO::PRIMARY_KEY, GDO::NOT_NULL, 63); }
 }
 
 #####################

@@ -9,8 +9,8 @@ final class GWF_LinksTagMap extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'ltm_lid' => array(GDO::OBJECT|GDO::PRIMARY_KEY, GDO::NOT_NULL, array('GWF_Links', 't.ltm_lid', 'ltm_lid.link_id')),
-			'ltm_ltid' => array(GDO::OBJECT|GDO::PRIMARY_KEY, GDO::NOT_NULL, array('GWF_LinksTag', 't.ltm_ltid', 'ltm_ltid.lt_id')),
+			'ltm_lid' => array(GDO::OBJECT | GDO::PRIMARY_KEY, GDO::NOT_NULL, array('GWF_Links', 't.ltm_lid', 'ltm_lid.link_id')),
+			'ltm_ltid' => array(GDO::OBJECT | GDO::PRIMARY_KEY, GDO::NOT_NULL, array('GWF_LinksTag', 't.ltm_ltid', 'ltm_ltid.lt_id')),
 		);
 	}
 

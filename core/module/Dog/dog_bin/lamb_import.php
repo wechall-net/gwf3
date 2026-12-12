@@ -239,12 +239,12 @@ foreach ($servers->selectAll('*', '', '', NULL, -1, -1, GDO::ARRAY_O) as $server
 {
 	$server instanceof Dog_Server;
 	$host = $server->getHost();
-	$port = substr($host, strrpos($host, ':')+1);
+	$port = substr($host, strrpos($host, ':') + 1);
 	$host = substr($host, 0, strrpos($host, ':'));
 	$prot = Common::substrUntil($host, '://');
 	$ssl = $prot === 'ircs' ? true : false;
 	$host = Common::substrFrom($host, '://', $host);
-	$server->saveVars(array('serv_host'=>$host, 'serv_port' => $port));
+	$server->saveVars(array('serv_host' => $host, 'serv_port' => $port));
 	$server->saveOption(Dog_Server::SSL, $ssl);
 }
 

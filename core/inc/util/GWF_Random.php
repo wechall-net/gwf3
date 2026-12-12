@@ -70,7 +70,7 @@ final class GWF_Random
 		$BUFFER = substr($BUFFER, 4);
 
 		# Evenly distributed
-		return (int)($min + ($max-$min+1) * ($n/(self::RAND_MAX+1)));
+		return (int)($min + ($max - $min + 1) * ($n / (self::RAND_MAX + 1)));
 	}
 }
 ?>

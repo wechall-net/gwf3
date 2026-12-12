@@ -15,8 +15,8 @@ final class GWF_UserGroup extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'ug_userid' => array(GDO::UINT|GDO::PRIMARY_KEY, true),
-			'ug_groupid' => array(GDO::UINT|GDO::PRIMARY_KEY, true),
+			'ug_userid' => array(GDO::UINT | GDO::PRIMARY_KEY, true),
+			'ug_groupid' => array(GDO::UINT | GDO::PRIMARY_KEY, true),
 			'ug_options' => array(GDO::UINT, 0),
 			'user' => array(GDO::JOIN, 0, array('GWF_User', 'ug_userid', 'user_id')),
 			'group' => array(GDO::JOIN, 0, array('GWF_Group', 'ug_groupid', 'group_id')),

@@ -29,8 +29,8 @@ final class GWF_PolyROT
 				$back .= $message[$i];
 				continue;
 			}
-			$k = strpos($charset, $key[$i%$klen]);
-			$back .= $charset[($j+$k)%$clen];
+			$k = strpos($charset, $key[$i % $klen]);
+			$back .= $charset[($j + $k) % $clen];
 		}
 		return $back;
 	}
@@ -57,7 +57,7 @@ final class GWF_PolyROT
 				continue;
 			}
 
-			$k = strpos($charset, $key[$i%$klen]);
+			$k = strpos($charset, $key[$i % $klen]);
 			$j -= $k;
 			while ($j < 0)
 			{

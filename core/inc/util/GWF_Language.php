@@ -14,10 +14,10 @@ final class GWF_Language extends GDO
 	{
 		return array(
 			'lang_id' => array(GDO::AUTO_INCREMENT),
-			'lang_name' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, true, 64),
-			'lang_nativename' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, false, 64),
-			'lang_short' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S|GDO::INDEX, true, 3),
-			'lang_iso' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S|GDO::INDEX, true, 2),
+			'lang_name' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_I, true, 64),
+			'lang_nativename' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, false, 64),
+			'lang_short' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S | GDO::INDEX, true, 3),
+			'lang_iso' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S | GDO::INDEX, true, 2),
 			'lang_options' => array(GDO::UINT, 0),
 		);
 	}
@@ -102,7 +102,7 @@ final class GWF_Language extends GDO
 	############
 	private static $LANG = NULL;
 	private static $ISO = GWF_DEFAULT_LANG;
-	public static function getEnglish() { return new self(array('lang_id'=>'1', 'lang_name'=>'English', 'lang_nativename'=>'English', 'lang_short'=>'eng', 'lang_iso'=>'en', 'lang_options'=>'3')); }
+	public static function getEnglish() { return new self(array('lang_id' => '1', 'lang_name' => 'English', 'lang_nativename' => 'English', 'lang_short' => 'eng', 'lang_iso' => 'en', 'lang_options' => '3')); }
 	public static function getCurrentID() { return self::$LANG->getID(); }
 	public static function getCurrentISO() { return self::$ISO; }
 	public static function getCurrentLanguage() { return self::$LANG; }

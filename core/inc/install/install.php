@@ -46,7 +46,7 @@ GWF_Website::addCSS(GWF_WEB_ROOT . 'tpl/install/css/install.css');
 GWF_Website::addCSS(GWF_WEB_ROOT . 'tpl/install/css/design.css');
 GWF_Website::setPageTitle('GWF Install Wizard');
 $tVars = array(
-	'gwfpath'=> GWF_PATH,
+	'gwfpath' => GWF_PATH,
 	'gwfwebpath' => GWF_WWW_PATH,
 	'step' => GWF_STEP,
 	'il' => $il,

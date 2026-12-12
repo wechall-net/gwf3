@@ -26,7 +26,7 @@ final class TrollHQ_RoomA extends SR_SearchRoom
 		$party = $player->getParty();
 		$mc = $party->getMemberCount();
 		$min = Common::clamp($mc, 1, 4);
-		$max = Common::clamp($mc*2, $min, 8);
+		$max = Common::clamp($mc * 2, $min, 8);
 		$amt = rand($min, $max);
 		$imps = array();
 		for ($i = 0; $i < $amt; $i++)

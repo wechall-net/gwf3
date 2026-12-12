@@ -104,7 +104,7 @@ $lang = array(
 		array('Janar', 'Shkurt', 'Mars', 'Prill', 'Maj', 'Qershor', 'Korrik', 'Gusht', 'Shtator', 'Tetor', 'Nëntor', 'Dhjetor'),
 		array('die', 'hen', 'mar', 'mer', 'enj', 'pre', 'sht'),
 		array('E diel', 'E hënë', 'E martë', 'E mërkurë', 'E enjte', 'E premte', 'E shtunë'),
-		array(4=>'Y', 6=>'M Y', 8=>'D, j.N Y', 10=>'j. N Y H:00', 12=>'j. N Y H:i', 14=>'j. N Y H:i:s'),
+		array(4 => 'Y', 6 => 'M Y', 8 => 'D, j.N Y', 10 => 'j. N Y H:00', 12 => 'j. N Y H:i', 14 => 'j. N Y H:i:s'),
 	),
 
 	# GWF_Form

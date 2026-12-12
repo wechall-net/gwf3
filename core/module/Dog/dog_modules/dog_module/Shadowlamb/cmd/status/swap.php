@@ -13,7 +13,7 @@ final class Shadowcmd_swap extends Shadowcmd
 
 		if($ret < 0 && $ret > -3)
 		{
-			$player->msg('1020', array($args[-$ret-1]));
+			$player->msg('1020', array($args[-$ret - 1]));
 			return false;
 			// 			$bot->reply("You don\'t have " . $args[-$ret-1]);
 		} elseif($ret == -3)

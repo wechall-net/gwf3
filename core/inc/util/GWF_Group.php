@@ -34,11 +34,11 @@ final class GWF_Group extends GDO
 	{
 		return array(
 			'group_id' => array(GDO::AUTO_INCREMENT),
-			'group_name' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I|GDO::UNIQUE, GDO::NOT_NULL, self::NAME_LEN),
-			'group_options' => array(GDO::UINT, self::FULL|self::SCRIPT),
+			'group_name' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I | GDO::UNIQUE, GDO::NOT_NULL, self::NAME_LEN),
+			'group_options' => array(GDO::UINT, self::FULL | self::SCRIPT),
 			'group_lang' => array(GDO::UINT, 0), #, array('GWF_Language', 'group_lang')),
 			'group_country' => array(GDO::UINT, 0), #, array('GWF_Country', 'group_country')),
-			'group_founder' => array(GDO::OBJECT|GDO::INDEX, 0, array('GWF_User', 'group_founder', 'user_id')),
+			'group_founder' => array(GDO::OBJECT | GDO::INDEX, 0, array('GWF_User', 'group_founder', 'user_id')),
 			'group_memberc' => array(GDO::UINT, 0),
 			'group_bid' => array(GDO::UINT, 0), # BoardID(wtf)
 			'group_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
@@ -52,7 +52,7 @@ final class GWF_Group extends GDO
 	public function getFounderID() { return $this->getFounder()->getID(); }
 	public function getVisibleMode() { return $this->getVar('group_options') & self::VIEW_FLAGS; }
 	public function getJoinMode() { return $this->getVar('group_options') & self::JOIN_FLAGS; }
-	public function isAskToJoin() { return ($this->getJoinMode() & (self::MODERATE|self::FREE)) > 0; }
+	public function isAskToJoin() { return ($this->getJoinMode() & (self::MODERATE | self::FREE)) > 0; }
 	public function displayName() { return $this->display('group_name'); }
 
 	/**
@@ -65,7 +65,7 @@ final class GWF_Group extends GDO
 	# Display
 	public function displayJoinType(GWF_Module $module)
 	{
-		$flag = $this->getVar('group_options')&self::JOIN_FLAGS;
+		$flag = $this->getVar('group_options') & self::JOIN_FLAGS;
 		switch ($flag)
 		{
 			case self::FULL:
@@ -81,7 +81,7 @@ final class GWF_Group extends GDO
 
 	public function displayViewType(GWF_Module $module)
 	{
-		$flag = $this->getVar('group_options')&self::VIEW_FLAGS;
+		$flag = $this->getVar('group_options') & self::VIEW_FLAGS;
 		switch ($flag)
 		{
 			case self::VISIBLE:

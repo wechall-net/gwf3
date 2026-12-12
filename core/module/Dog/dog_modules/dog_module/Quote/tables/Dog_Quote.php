@@ -10,8 +10,8 @@ final class Dog_Quote extends GDO
 	{
 		return array(
 			'quot_id' => array(GDO::AUTO_INCREMENT),
-			'quot_text' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'quot_username' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, '', 64),
+			'quot_text' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'quot_username' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_I, '', 64),
 			'quot_rating' => array(GDO::INT, 0),
 			'quot_date' => array(GDO::DATE, GDO::NOT_NULL, 14),
 		);

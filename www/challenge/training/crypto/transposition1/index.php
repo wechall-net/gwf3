@@ -37,7 +37,7 @@ function crypto_trans1_ciphertext(WC_Challenge $chall)
 function crypto_trans1_encrypt($pt)
 {
 	$len = strlen($pt);
-	if (($len%2)==1) {
+	if (($len % 2) == 1) {
 		$pt .= 'X';
 		$len++;
 	}
@@ -45,7 +45,7 @@ function crypto_trans1_encrypt($pt)
 	$ct = '';
 	while ($i < $len)
 	{
-		$ct .= $pt[$i+1];
+		$ct .= $pt[$i + 1];
 		$ct .= $pt[$i];
 		$i += 2;
 	}

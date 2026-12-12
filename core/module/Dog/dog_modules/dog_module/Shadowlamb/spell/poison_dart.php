@@ -7,9 +7,9 @@ final class Spell_poison_dart extends SR_OffensiveSpell
 
 	public function getHelp() { return 'Poisons an enemy and does some instant damage.'; }
 
-	public function getRequirements() { return array('magic'=>3); }
+	public function getRequirements() { return array('magic' => 3); }
 
-	public function getCastTime($level) { return Common::clamp(30-$level, 20, 40); }
+	public function getCastTime($level) { return Common::clamp(30 - $level, 20, 40); }
 
 	public function getManaCost(SR_Player $player, $level)
 	{
@@ -20,11 +20,11 @@ final class Spell_poison_dart extends SR_OffensiveSpell
 	public function cast(SR_Player $player, SR_Player $target, $level, $hits, SR_Player $potion_player)
 	{
 		$wisdom = $potion_player->get('wisdom');
-		$damage = rand($level, $level+$wisdom+1);
+		$damage = rand($level, $level + $wisdom + 1);
 		$this->spellDamageSingleTarget($player, $target, $level, '10000', $damage);
 
-		$seconds = Common::clamp(90-$hits, 30, 90);
-		$amount = rand($level*2, $level*2+$hits/3);
+		$seconds = Common::clamp(90 - $hits, 30, 90);
+		$amount = rand($level * 2, $level * 2 + $hits / 3);
 		$per_sec = round($amount / $seconds, 2);
 		echo "Casting poison_dart with level $level and $hits hits. The target will loose $amount HP within $seconds seconds.\n";
 		$modifiers = array('hp' => -$per_sec);

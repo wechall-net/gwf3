@@ -143,7 +143,7 @@ final class VersionServer_Zipper extends GWF_Method
 		chdir(GWF_PATH);
 
 		$archivename = $this->getArchiveName();
-		if (false === ($archive->open($archivename, ZipArchive::CREATE|ZipArchive::CM_REDUCE_4))) {
+		if (false === ($archive->open($archivename, ZipArchive::CREATE | ZipArchive::CM_REDUCE_4))) {
 			return $this->module->error('err_zip', array(__FILE__, __LINE__));
 		}
 
@@ -375,7 +375,7 @@ final class VersionServer_Zipper extends GWF_Method
 			}
 
 			## TODO: REMOVE ME (Skip sensitive file)
-			elseif ($entry==='Convert.php') {
+			elseif ($entry === 'Convert.php') {
 				continue;
 			} elseif ($this->isFileWanted($entry)) { # Add a file.
 				if (false === $archive->addFile($fullpath)) {

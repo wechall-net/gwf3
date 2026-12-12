@@ -105,7 +105,7 @@ final class Admin_Module extends GWF_Method
 		$data['div2'] = array(GWF_Form::DIVIDER);
 
 		# Actions
-		$data['btns'] = array(GWF_Form::SUBMITS, array('update'=>$m->lang('btn_update'))); #, 'defaults'=>$m->lang('btn_defaults')));
+		$data['btns'] = array(GWF_Form::SUBMITS, array('update' => $m->lang('btn_update'))); #, 'defaults'=>$m->lang('btn_defaults')));
 		if ($mod->isEnabled())
 		{
 			$data['disable'] = array(GWF_Form::SUBMIT, $m->lang('btn_disable'), $m->lang('th_enabled'));
@@ -169,7 +169,7 @@ final class Admin_Module extends GWF_Method
 		switch ($def['mv_type'])
 		{
 			case 'bool':
-				return array(GWF_Form::CHECKBOX, $def['mv_val']==='1', $mod->lang($helpkey), $tooltip);
+				return array(GWF_Form::CHECKBOX, $def['mv_val'] === '1', $mod->lang($helpkey), $tooltip);
 			default:
 				return array(GWF_Form::STRING_NO_CHECK, $def['mv_value'], $mod->lang($helpkey), $tooltip);
 		}
@@ -362,7 +362,7 @@ final class Admin_Module extends GWF_Method
 			return $this->module->error('err_disable_core_module');
 		}
 
-		if (false === $this->mod->saveOption(GWF_Module::ENABLED, $enum==='enabled'))
+		if (false === $this->mod->saveOption(GWF_Module::ENABLED, $enum === 'enabled'))
 		{
 			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		}

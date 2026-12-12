@@ -30,11 +30,11 @@ final class Redmond_Teacher extends SR_TalkingNPC
 				return $this->rply($word);
 			case 'shadowrun':
 				$this->rply($word);
-				$player->setTemp(self::TEMP_PISSED, $player->getTemp(self::TEMP_PISSED, 0)+1);
+				$player->setTemp(self::TEMP_PISSED, $player->getTemp(self::TEMP_PISSED, 0) + 1);
 				return true;
 			case 'blackmarket':
 				$this->rply($word);
-				$player->setTemp(self::TEMP_PISSED, $player->getTemp(self::TEMP_PISSED, 0)+1);
+				$player->setTemp(self::TEMP_PISSED, $player->getTemp(self::TEMP_PISSED, 0) + 1);
 				return true;
 			default:
 				$this->rply('hello');

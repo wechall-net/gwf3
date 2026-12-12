@@ -10,7 +10,7 @@ final class SR_BountyHistory extends GDO
 	{
 		return array(
 			'sr4bh_id' => array(GDO::AUTO_INCREMENT),
-			'sr4bh_killer_id' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
+			'sr4bh_killer_id' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
 			'sr4bh_bounty_id' => array(GDO::UINT, GDO::NOT_NULL),
 			'sr4bh_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 		);

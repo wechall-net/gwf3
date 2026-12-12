@@ -227,7 +227,7 @@ final class GWF_ModuleLoader
 
 		while ($vdb < $vfs)
 		{
-			$vdb = round($vdb+0.01, 2);
+			$vdb = round($vdb + 0.01, 2);
 			$back .= self::upgradeModuleStep($module, $vdb);
 		}
 

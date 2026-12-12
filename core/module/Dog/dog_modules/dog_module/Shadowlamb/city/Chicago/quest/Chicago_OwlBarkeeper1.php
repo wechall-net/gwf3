@@ -25,7 +25,7 @@ final class Quest_Chicago_OwlBarkeeper1 extends SR_Quest
 			return $this->onSolve($player);
 		} else
 		{
-			return $npc->reply(sprintf('I still want %d cans of coke.', $need-$have));
+			return $npc->reply(sprintf('I still want %d cans of coke.', $need - $have));
 		}
 	}
 
@@ -34,7 +34,7 @@ final class Quest_Chicago_OwlBarkeeper1 extends SR_Quest
 		$need = $this->getNeededAmount();
 		$ny = $this->getRewardNuyen();
 		$dn = $this->displayRewardNuyen();
-		$dpb = Shadowfunc::displayNuyen($ny/$need);
+		$dpb = Shadowfunc::displayNuyen($ny / $need);
 
 		switch ($word)
 		{

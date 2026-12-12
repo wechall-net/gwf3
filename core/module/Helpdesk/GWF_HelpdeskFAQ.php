@@ -13,10 +13,10 @@ final class GWF_HelpdeskFAQ extends GDO
 	{
 		return array(
 			'hdf_id' => array(GDO::AUTO_INCREMENT),
-			'hdf_tid' => array(GDO::UINT|GDO::INDEX, 0),
-			'hdf_question' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'hdf_answer' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'hdf_langid' => array(GDO::UINT|GDO::INDEX, 0),
+			'hdf_tid' => array(GDO::UINT | GDO::INDEX, 0),
+			'hdf_question' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'hdf_answer' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'hdf_langid' => array(GDO::UINT | GDO::INDEX, 0),
 		);
 	}
 

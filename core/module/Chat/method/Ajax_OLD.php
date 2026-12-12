@@ -15,7 +15,7 @@ final class Chat_Ajax_OLD extends GWF_Method
 			return $this->onNewPrivmsg();
 		}
 		if (false !== ($timestamp = Common::getGet('newpubmsg'))) {
-			return $this->onNewPubmsg(intval($timestamp/1000));
+			return $this->onNewPubmsg(intval($timestamp / 1000));
 		}
 		if (false !== ($target = Common::getGet('postto'))) {
 			return $this->onPost(Common::getGet('nickname'), $target, Common::getGet('message'));

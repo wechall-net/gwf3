@@ -11,10 +11,10 @@ final class GWF_Client extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'vsc_uid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL), # userid for quick access
-			'vsc_token' => array(GDO::TOKEN|GDO::UNIQUE, GDO::NOT_NULL, self::TOKEN_LEN), # update token
-			'vsc_modules' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_I), # purchased modules (Account,Register,..)
-			'vsc_designs' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_I), # purchased designs (default,baim,wc,pt,q4blu)
+			'vsc_uid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL), # userid for quick access
+			'vsc_token' => array(GDO::TOKEN | GDO::UNIQUE, GDO::NOT_NULL, self::TOKEN_LEN), # update token
+			'vsc_modules' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_I), # purchased modules (Account,Register,..)
+			'vsc_designs' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_I), # purchased designs (default,baim,wc,pt,q4blu)
 		);
 	}
 

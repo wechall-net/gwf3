@@ -14,7 +14,7 @@ final class GWF_BlackMail extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'eb_domain' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'eb_domain' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 		);
 	}
 
@@ -38,6 +38,6 @@ final class GWF_BlackMail extends GDO
 		{
 			return true;
 		}
-		return self::table(__CLASS__)->insertAssoc(array('eb_domain'=>$domain), false);
+		return self::table(__CLASS__)->insertAssoc(array('eb_domain' => $domain), false);
 	}
 }

@@ -15,7 +15,7 @@ final class Seattle_Hotel extends SR_Hotel
 	public function getSleepPrice(SR_Player $player)
 	{
 		$nego = $player->get('negotiation');
-		return Common::clamp(40-$nego, 30, 40);
+		return Common::clamp(40 - $nego, 30, 40);
 	}
 }
 ?>

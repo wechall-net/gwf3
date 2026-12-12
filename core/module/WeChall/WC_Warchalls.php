@@ -10,8 +10,8 @@ final class WC_Warchalls extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'wc_wcid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'wc_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'wc_wcid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'wc_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'wc_solved_at' => array(GDO::DATE, GDO::NOT_NULL, 14),
 		);
 	}

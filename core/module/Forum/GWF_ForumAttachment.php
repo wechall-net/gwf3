@@ -21,14 +21,14 @@ final class GWF_ForumAttachment extends GDO
 	{
 		return array(
 			'fatt_aid' => array(GDO::AUTO_INCREMENT),
-			'fatt_uid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'fatt_pid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'fatt_mime' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 255),
+			'fatt_uid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'fatt_pid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'fatt_mime' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 255),
 			'fatt_size' => array(GDO::UINT, GDO::NOT_NULL),
 			'fatt_downloads' => array(GDO::UINT, 0),
-			'fatt_filename' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'fatt_filename' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'fatt_options' => array(GDO::UINT, 0),
-			'fatt_date' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S|GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
+			'fatt_date' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S | GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 		);
 	}
 

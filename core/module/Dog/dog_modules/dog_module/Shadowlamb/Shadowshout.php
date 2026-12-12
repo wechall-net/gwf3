@@ -71,7 +71,7 @@ final class Shadowshout
 		$range = self::MAX_DELAY - self::MIN_DELAY;
 		$tpl = $range / self::MAX_LEVEL;
 		$level = Common::clamp($player->getBase('level'), 0, self::MAX_LEVEL);
-		$delay = self::MIN_DELAY + $tpl * (self::MAX_LEVEL-$level);
+		$delay = self::MIN_DELAY + $tpl * (self::MAX_LEVEL - $level);
 		$last = $player->hasTemp(self::TEMP_KEY) ? $player->getTemp(self::TEMP_KEY) : 0;
 		$next = $last + $delay;
 		return $next - time();

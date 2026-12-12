@@ -26,7 +26,7 @@ if ($algo === '' || !in_array($algo, $algos))
 } else
 {
 	$data = hash($algo, 'abc', false);
-	$len = strlen($data)/2;
-	$plugin->rply('info', array($len*8, $len));
+	$len = strlen($data) / 2;
+	$plugin->rply('info', array($len * 8, $len));
 }
 ?>

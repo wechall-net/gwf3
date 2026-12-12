@@ -32,7 +32,7 @@ final class Shadowhelp
 
 	public static function getAllHelp($player=NULL)
 	{
-		$sell_rate = $player === NULL ? 10 : Shadowfunc::calcSellPrice(100/10, $player);
+		$sell_rate = $player === NULL ? 10 : Shadowfunc::calcSellPrice(100 / 10, $player);
 		$buy_rate = $player === NULL ? 100 : Shadowfunc::calcBuyPrice(100, $player);
 
 		# XP karma
@@ -52,9 +52,9 @@ final class Shadowhelp
 		$orca_gain = $player === NULL ? 0 : $player->getMPGain();
 		$orca_time = GWF_Time::humanDuration(SR_Player::MP_REFRESH_TIMER);
 
-		$crit = $player === NULL ? 0 : sprintf('%.01f', $player->getCritPermille()/10); # permille -> percent
+		$crit = $player === NULL ? 0 : sprintf('%.01f', $player->getCritPermille() / 10); # permille -> percent
 
-		$bad_karma = $player === NULL ? '' : sprintf(' Your current character has %.02f bad_karma.', $player->getBase('bad_karma')+SR_PlayerVar::getVal($player, '__SLBADKARMA', 0.00));
+		$bad_karma = $player === NULL ? '' : sprintf(' Your current character has %.02f bad_karma.', $player->getBase('bad_karma') + SR_PlayerVar::getVal($player, '__SLBADKARMA', 0.00));
 
 		$hjbk = SR_Mount::HIJACK_BAD_KARMA;
 
@@ -159,7 +159,7 @@ final class Shadowhelp
 							'gnome' => 'The gnome is a bit smaller than a halfork.' . self::helpRace('gnome'),
 							'dwarf' => 'The dwarf is a bit smaller than a gnome.' . self::helpRace('dwarf'),
 							'halfork' => 'The halfork is a bit dumb, but easy to play for beginners.' . self::helpRace('halfork'),
-							'halftroll'=> 'The halftroll is a bit dumb, but very easy to play for beginners.' . self::helpRace('halftroll'),
+							'halftroll' => 'The halftroll is a bit dumb, but very easy to play for beginners.' . self::helpRace('halftroll'),
 							'ork' => 'The ork is dumb and easy to play for beginners.' . self::helpRace('ork'),
 							'troll' => 'The population of trolls has increased by 140% in the last year.' . self::helpRace('troll'),
 							'gremlin' => 'The gremlin is not meant to be played because it cannot swim.' . self::helpRace('gremlin')
@@ -705,9 +705,9 @@ final class Shadowhelp
 			} elseif ((strtolower($key1) === $topic) && ($item1 !== NULL))
 			{
 				$item2 = '';
-				if ($i <($len-1))
+				if ($i < ($len - 1))
 				{
-					$item2 = array_slice($root, $i+1, 1, true);
+					$item2 = array_slice($root, $i + 1, 1, true);
 					$key2 = key($item2);
 					$item2 = $item2[$key2];
 				}

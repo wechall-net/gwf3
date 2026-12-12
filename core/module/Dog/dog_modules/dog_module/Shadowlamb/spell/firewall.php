@@ -5,13 +5,13 @@ final class Spell_firewall extends SR_OffensiveSpell
 
 	public function getHelp() { return 'Cast a firebolt against a line of enemies. Does some damage.'; }
 
-	public function getRequirements() { return array('fireball'=>2); }
+	public function getRequirements() { return array('fireball' => 2); }
 
-	public function getCastTime($level) { return Common::clamp(50-$level, 40, 52); }
+	public function getCastTime($level) { return Common::clamp(50 - $level, 40, 52); }
 
 	public function getManaCost(SR_Player $player, $level)
 	{
-		return 3 + ($level*0.7);
+		return 3 + ($level * 0.7);
 	}
 
 	public function cast(SR_Player $player, SR_Player $target, $level, $hits, SR_Player $potion_player)
@@ -21,13 +21,13 @@ final class Spell_firewall extends SR_OffensiveSpell
 		# Firebolt ads 0.20 per level
 		$firebolt = $potion_player->getSpell('firebolt');
 		$firebolt = $firebolt === false ? 0 : $firebolt->getLevel($potion_player);
-		$firebolt = round($firebolt/5, 1);
+		$firebolt = round($firebolt / 5, 1);
 		$level += $firebolt;
 
 		# Fireball ads 0.25 per level
 		$fireball = $potion_player->getSpell('fireball');
 		$fireball = $fireball === false ? 0 : $fireball->getLevel($potion_player);
-		$fireball = round($fireball/4, 1);
+		$fireball = round($fireball / 4, 1);
 		$level += $fireball;
 
 		$line = $target->getY();

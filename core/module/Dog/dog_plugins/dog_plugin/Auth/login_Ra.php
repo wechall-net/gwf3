@@ -41,7 +41,7 @@ if (count($argv) !== 1)
 } elseif (!$user->isRegistered())
 {
 	$plugin->rply('not_reg');
-} elseif (isset($DOG_RLOGIN_ATTEMPTS[$uid]) && ($DOG_RLOGIN_ATTEMPTS[$uid] > ($t-$wait)))
+} elseif (isset($DOG_RLOGIN_ATTEMPTS[$uid]) && ($DOG_RLOGIN_ATTEMPTS[$uid] > ($t - $wait)))
 {
 	$duration = round($wait - ($t - $DOG_RLOGIN_ATTEMPTS[$uid]) + 0.5);
 	$plugin->rply('wait', array(GWF_Time::humanDuration($duration)));

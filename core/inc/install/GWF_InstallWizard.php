@@ -196,7 +196,7 @@ final class GWF_InstallWizard
 			define('GWF_WIZARD_HAS_DB', true);
 		}
 
-		return self::wizard_bool($db!==false);
+		return self::wizard_bool($db !== false);
 	}
 
 	public static function wizard_test_db_2()
@@ -213,7 +213,7 @@ final class GWF_InstallWizard
 		{
 			define('GWF_WIZARD_HAS_DB', true);
 		}
-		return self::wizard_bool($db!==false);
+		return self::wizard_bool($db !== false);
 	}
 
 	public static function wizard_test_hta_sec()
@@ -462,7 +462,7 @@ final class GWF_InstallWizard
 			$disabled = $module->isCoreModule() ? ' disabled="disabled"' : '';
 			$name = $module->getName();
 			$style = $disabled === '' ? '' : 'font-style:italic;';
-			$style.= $checked === '' ? 'font-weight:bold;' : '';
+			$style .= $checked === '' ? 'font-weight:bold;' : '';
 			$back .= sprintf('<tr><td><input name="mod[%s]" type="checkbox"%s%s /></td><td style="%s">%s</td></tr>', $name, $checked, $disabled, $style, $name) . PHP_EOL;
 		}
 		$back .= '<tr><td colspan="2">Take care, because some Modules have Dependencies!</td></tr>';

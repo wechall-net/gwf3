@@ -51,7 +51,7 @@ final class WeChall_RankingTag extends GWF_Method
 		$page = Common::clamp($page, 1, $nPages);
 		$from = GWF_PageMenu::getFrom($page, $ipp);
 
-		$rank = ($page-1) * $ipp + 1;
+		$rank = ($page - 1) * $ipp + 1;
 
 		$data = $bit === 0 ? array() : $this->selectPage($bit, $from, $ipp);
 
@@ -78,7 +78,7 @@ final class WeChall_RankingTag extends GWF_Method
 	{
 		if ((false !== ($user = GWF_Session::getUser())) && (!$user->isWebspider()) && !$user->isOptionEnabled(0x10000000)) {
 			if (false !== ($page = Common::getGet('page'))) {
-				$hlrank = (($page-1)*$ipp) + 1;
+				$hlrank = (($page - 1) * $ipp) + 1;
 			} else {
 				//				$page = Common::getGet('page', 1);
 				$hlrank = $this->calcRank($user, $bit);

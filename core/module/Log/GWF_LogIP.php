@@ -17,9 +17,9 @@ final class GWF_LogIP extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'iplog_uid' => array(GDO::UINT|GDO::PRIMARY_KEY),
+			'iplog_uid' => array(GDO::UINT | GDO::PRIMARY_KEY),
 			'iplog_ip' => GWF_IP6::gdoDefine(GWF_IP_EXACT, GDO::NOT_NULL, GDO::PRIMARY_KEY),
-			'iplog_ua' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S|GDO::PRIMARY_KEY, GDO::NULL, self::UA_HASH_LEN),
+			'iplog_ua' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S | GDO::PRIMARY_KEY, GDO::NULL, self::UA_HASH_LEN),
 			'iplog_time' => array(GDO::TIME),
 		);
 	}

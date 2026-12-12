@@ -7,11 +7,11 @@ final class WC_MathChall extends GDO
 	{
 		return array(
 			'wmc_id' => array(GDO::AUTO_INCREMENT),
-			'wmc_cid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
+			'wmc_cid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
 			'wmc_uid' => array(GDO::OBJECT, 0, array('GWF_User', 'wmc_uid', 'user_id')),
-			'wmc_date' => array(GDO::DATE|GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
+			'wmc_date' => array(GDO::DATE | GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'wmc_length' => array(GDO::UINT, GDO::NOT_NULL),
-			'wmc_solution' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
+			'wmc_solution' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_S),
 		);
 	}
 

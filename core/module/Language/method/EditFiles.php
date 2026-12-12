@@ -64,7 +64,7 @@ final class Language_EditFiles extends GWF_Method
 			if (is_dir($fullpath))
 			{
 				$this->gatherFilesRec($fullpath);
-			} elseif (1===preg_match('/_([a-z]{2})\.php$/D', $entry, $matches))
+			} elseif (1 === preg_match('/_([a-z]{2})\.php$/D', $entry, $matches))
 			{
 				$iso = $matches[1];
 				$this->files[] = array($fullpath, $this->isBranched($fullpath), GWF_LangFile::getByPath($fullpath), $iso, $entry);
@@ -118,7 +118,7 @@ final class Language_EditFiles extends GWF_Method
 		$class = $file[2];
 		$data = array();
 		$data['text'] = array(GWF_Form::MESSAGE, $class->getVar('lf_data'), $this->module->lang('th_lf_data'));
-		$data['cmds'] = array(GWF_Form::SUBMITS, array('check_syntax'=>$this->module->lang('btn_chksyn'), 'save_file'=>$this->module->lang('btn_edit') ) );
+		$data['cmds'] = array(GWF_Form::SUBMITS, array('check_syntax' => $this->module->lang('btn_chksyn'), 'save_file' => $this->module->lang('btn_edit') ) );
 		return new GWF_Form($this, $data);
 	}
 }

@@ -14,20 +14,20 @@ final class WC_Warflag extends GDO
 	{
 		return array(
 			'wf_id' => array(GDO::AUTO_INCREMENT),
-			'wf_wbid' => array(GDO::UINT|GDO::INDEX),
+			'wf_wbid' => array(GDO::UINT | GDO::INDEX),
 
-			'wf_order' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'wf_cat' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::INDEX, '', 32, /*WC_SiteCats::MAX_LEN*/),
-			'wf_score' => array(GDO::UINT|GDO::INDEX, 1),
+			'wf_order' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'wf_cat' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S | GDO::INDEX, '', 32, /*WC_SiteCats::MAX_LEN*/),
+			'wf_score' => array(GDO::UINT | GDO::INDEX, 1),
 			'wf_solvers' => array(GDO::UINT, 0),
 
-			'wf_title' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, GDO::NOT_NULL, 64),
-			'wf_url' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, '', 255),
-			'wf_authors' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, '', 255),
+			'wf_title' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S, GDO::NOT_NULL, 64),
+			'wf_url' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S, '', 255),
+			'wf_authors' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S, '', 255),
 			'wf_status' => array(GDO::ENUM, 'up', self::$STATUS),
 
-			'wf_login' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, '', 255),
-			'wf_flag_enc' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NULL, GWF_Password::SHA1LEN),
+			'wf_login' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S, '', 255),
+			'wf_flag_enc' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NULL, GWF_Password::SHA1LEN),
 
 			'wf_created_at' => array(GDO::DATE, GDO::NOT_NULL, 14),
 			'wf_last_solved_at' => array(GDO::DATE, GDO::NULL, 14),

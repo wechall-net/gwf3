@@ -50,7 +50,7 @@ abstract class SR_Bazar extends SR_Location
 
 	public function getWTBSlots(SR_Player $player)
 	{
-		return ceil($this->getBazarSlots($player)/2);
+		return ceil($this->getBazarSlots($player) / 2);
 	}
 
 	public function getFoundText(SR_Player $player)
@@ -789,13 +789,13 @@ abstract class SR_Bazar extends SR_Location
 		}
 
 		$ps = SR_PlayerVar::getVal($player, '__BAZAAR_SLOTS', 0);
-		if (false === SR_PlayerVar::setVal($player, '__BAZAAR_SLOTS', $ps+1))
+		if (false === SR_PlayerVar::setVal($player, '__BAZAAR_SLOTS', $ps + 1))
 		{
 			$player->message('Database Error 1!');
 			return false;
 		}
 
-		$player->msg('5158', array(Shadowfunc::displayNuyen($price), $avail_slots+1));
+		$player->msg('5158', array(Shadowfunc::displayNuyen($price), $avail_slots + 1));
 		// 		return $player->message(sprintf('You pay the fee of %s and now have %s bazar slots.', Shadowfunc::displayNuyen($price), $avail_slots+1));
 	}
 
@@ -953,7 +953,7 @@ abstract class SR_Bazar extends SR_Location
 				$player->unsetTemp(self::TEMP_PAGE);
 			} else
 			{
-				$player->setTemp(self::TEMP_PAGE, $page+1);
+				$player->setTemp(self::TEMP_PAGE, $page + 1);
 			}
 		} else
 		{

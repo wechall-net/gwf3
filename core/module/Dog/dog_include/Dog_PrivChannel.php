@@ -6,8 +6,8 @@ final class Dog_PrivChannel extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'priv_cid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'priv_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'priv_cid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'priv_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'priv_privs' => array(GDO::UINT, GDO::NOT_NULL),
 		);
 	}

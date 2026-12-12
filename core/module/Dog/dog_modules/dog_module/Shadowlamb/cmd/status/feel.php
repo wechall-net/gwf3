@@ -38,7 +38,7 @@ final class Shadowcmd_feel extends Shadowcmd
 		$out = '';
 		foreach (SR_Player::$FEELINGS as $field)
 		{
-			$out .= sprintf(", %s(%.02f%%)", $field, $player->get($field)/100);
+			$out .= sprintf(", %s(%.02f%%)", $field, $player->get($field) / 100);
 		}
 		$out = ltrim($out, ',; ');
 		$player->msg('5313', array($out));
@@ -88,7 +88,7 @@ final class Shadowcmd_feel extends Shadowcmd
 		$bg = array($wht, $wht, $wht, $wht, $wht, $wht, $wht, $wht, $wht, $wht);
 		$fg = array($red, $red, $ong, $ong, $bwn, $bwn, $blk, $blk, $grn, $grn);
 
-		$feel = min(round(($member->get($field)/10000 + 1.0) / 3.0 * 10), 9);
+		$feel = min(round(($member->get($field) / 10000 + 1.0) / 3.0 * 10), 9);
 		return GWF_IRCUtil::boldcolor($sign . $feel, $b[$feel], $fg[$feel], $bg[$feel]);
 	}
 }

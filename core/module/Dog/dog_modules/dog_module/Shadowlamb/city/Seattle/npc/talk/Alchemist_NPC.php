@@ -5,7 +5,7 @@ final class Seattle_Alchemist_NPC extends SR_TalkingNPC
 
 	public function getNPCModifiers()
 	{
-		return array('race'=>'human');
+		return array('race' => 'human');
 	}
 
 	public function onNPCTalk(SR_Player $player, $word, array $args)

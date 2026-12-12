@@ -11,8 +11,8 @@ final class GWF_PageTagMap extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'ptm_pid' => array(GDO::UINT|GDO::PRIMARY_KEY),
-			'ptm_tid' => array(GDO::UINT|GDO::PRIMARY_KEY),
+			'ptm_pid' => array(GDO::UINT | GDO::PRIMARY_KEY),
+			'ptm_tid' => array(GDO::UINT | GDO::PRIMARY_KEY),
 		);
 	}
 

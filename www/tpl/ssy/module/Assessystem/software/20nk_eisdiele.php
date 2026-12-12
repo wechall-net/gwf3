@@ -8,7 +8,7 @@
 	<?php
 	$keys = $tLang->lang('soft_nachk3_k');
 $index = (int)Common::getGet('index', 0);
-$index = Common::clamp($index, 0, count($keys)-1);
+$index = Common::clamp($index, 0, count($keys) - 1);
 $body = $tLang->lang('soft_nachk3_b');
 foreach ($keys as $i => $txt)
 {

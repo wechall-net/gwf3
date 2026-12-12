@@ -13,10 +13,10 @@ final class Dog_SlapHistory extends GDO
 			//			'lsh_target' => array(GDO::OBJECT|GDO::INDEX, GDO::NOT_NULL, array('Dog_User', 'lsh_target')),
 
 			'lsh_id' => array(GDO::AUTO_INCREMENT),
-			'lsh_date' => array(GDO::DATE|GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
+			'lsh_date' => array(GDO::DATE | GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 
-			'lsh_slapper' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'lsh_target' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
+			'lsh_slapper' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'lsh_target' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
 
 			'lsh_adverb' => array(GDO::UINT, GDO::NOT_NULL),
 			'lsh_verb' => array(GDO::UINT, GDO::NOT_NULL),
@@ -54,7 +54,7 @@ final class Dog_SlapHistory extends GDO
 	{
 		echo "maySlapMore($slapper_id, $timeout, $allowed\n";
 		$slapper_id = (int)$slapper_id;
-		$timeout = GWF_Time::getDate(14, time()-$timeout);
+		$timeout = GWF_Time::getDate(14, time() - $timeout);
 		echo "maySlapMore($slapper_id, $timeout, $allowed\n";
 
 		# Config says true

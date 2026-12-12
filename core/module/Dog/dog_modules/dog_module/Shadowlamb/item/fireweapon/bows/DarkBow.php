@@ -9,7 +9,7 @@ final class Item_DarkBow extends SR_Bow
 	public function getItemPrice() { return 550; }
 	public function getItemDescription() { return 'A dark bow, made from the dark elves. It\'s a real weapon, nothing for kids.'; }
 
-	public function getItemRequirements() { return array('bows' => 1, 'strength'=>3); }
+	public function getItemRequirements() { return array('bows' => 1, 'strength' => 3); }
 
 	public function getItemModifiersA(SR_Player $player)
 	{

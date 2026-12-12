@@ -249,7 +249,7 @@ final class GWF_Log
 		{
 			$bool = true;
 			$bool = $bool && (false !== file_put_contents($filename, '<?php die(2); ?>' . PHP_EOL));
-			$bool = $bool && @chmod($filename, GWF_CHMOD&0666);
+			$bool = $bool && @chmod($filename, GWF_CHMOD & 0666);
 			if (false === $bool)
 			{
 				return new GWF_Exception(sprintf('Cannot create logfile "%s" in %s line %s.', $filename, __METHOD__, __LINE__), GWF_Exception::LOG);

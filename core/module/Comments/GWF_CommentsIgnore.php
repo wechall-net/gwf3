@@ -10,8 +10,8 @@ final class GWF_CommentsIgnore extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'cmti_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'cmti_ignore' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'cmti_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'cmti_ignore' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 		);
 	}
 }

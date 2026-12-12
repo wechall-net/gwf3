@@ -167,7 +167,7 @@ function zreload($level)
 		zreload_do_before_actions();
 
 		# append your input to level
-		if ($input !== false && $noresponse===false)
+		if ($input !== false && $noresponse === false)
 		{
 			zreloadAppendToShell($shellid, $input, true);
 		}

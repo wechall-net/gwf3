@@ -12,7 +12,7 @@ final class Dog_SlapItem extends GDO
 		return array(
 			'lsi_id' => array(GDO::AUTO_INCREMENT),
 			'lsi_type' => array(GDO::ENUM, GDO::NOT_NULL, self::$TYPES),
-			'lsi_name' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
+			'lsi_name' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_S),
 
 			'lsi_damage' => array(GDO::INT, GDO::NOT_NULL),
 

@@ -136,39 +136,39 @@ final class Dog_Var
 		{
 			if ('' === ($name = trim($csv[$i++])))
 			{
-				Dog_Log::critical(sprintf('Empty config name in %s:%s.', $i-1, $string));
+				Dog_Log::critical(sprintf('Empty config name in %s:%s.', $i - 1, $string));
 				return $back;
 			}
 
 			$scope = @substr(strtolower(trim($csv[$i++])), 0, 1);
 			if (strpos(self::SCOPES, $scope) === false)
 			{
-				Dog_Log::critical(sprintf('Invalid config scope "%s" in %s:%s.', $scope, $i-1, $string));
+				Dog_Log::critical(sprintf('Invalid config scope "%s" in %s:%s.', $scope, $i - 1, $string));
 				return $back;
 			}
 
 			$priv = @substr(strtolower(trim($csv[$i++])), 0, 1);
 			if (strpos(Dog_IRCPriv::allChars(), $priv) === false)
 			{
-				Dog_Log::critical(sprintf('Invalid config privilege "%s" in %s:%s.', $priv, $i-1, $string));
+				Dog_Log::critical(sprintf('Invalid config privilege "%s" in %s:%s.', $priv, $i - 1, $string));
 				return $back;
 			}
 
 			$type = @substr(strtolower(trim($csv[$i++])), 0, 1);
 			if (strpos(self::TYPES, $type) === false)
 			{
-				Dog_Log::critical(sprintf('Invalid config type "%s" in %s:%s.', $type, $i-1, $string));
+				Dog_Log::critical(sprintf('Invalid config type "%s" in %s:%s.', $type, $i - 1, $string));
 				return $back;
 			}
 
 			if ('' === ($default = trim($csv[$i++])))
 			{
-				Dog_Log::critical(sprintf('Empty default value in %s:%s.', $i-1, $string));
+				Dog_Log::critical(sprintf('Empty default value in %s:%s.', $i - 1, $string));
 				return $back;
 			}
 			if (!self::isValid($type, $default))
 			{
-				Dog_Log::critical(sprintf('Invalid default value in %s:%s.', $i-1, $string));
+				Dog_Log::critical(sprintf('Invalid default value in %s:%s.', $i - 1, $string));
 				return $back;
 			}
 
@@ -257,7 +257,7 @@ final class Dog_Var
 		{
 			$var instanceof Dog_Var;
 			if  ((!strcasecmp($varname, $var->getName()))
-				&&($var->inScope($scope)))
+				&& ($var->inScope($scope)))
 			{
 				return $var;
 			}

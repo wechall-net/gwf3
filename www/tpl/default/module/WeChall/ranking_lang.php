@@ -53,9 +53,9 @@ foreach ($tVars['users'] as $user)
 		$var = 'ss_' . $sid;
 		if ($user->hasVar($var)) {
 			$solved = $user->getVar($var);
-			$percent = round($solved*100,2);
+			$percent = round($solved * 100,2);
 			$txt = $username . $solvetext . $percent . '%' . $ontxt . $site->display('site_name');
-			echo $site->displayLogo(round(30*$solved+2), $txt, $solved>=1, 32, $username);
+			echo $site->displayLogo(round(30 * $solved + 2), $txt, $solved >= 1, 32, $username);
 		} else {
 			echo '<span class="stublogo"></span>';
 		}

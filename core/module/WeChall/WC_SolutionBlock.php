@@ -12,9 +12,9 @@ final class WC_SolutionBlock extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'wcsb_uid' => array(GDO::UINT|GDO::INDEX, 0),
+			'wcsb_uid' => array(GDO::UINT | GDO::INDEX, 0),
 			'wcsb_ip' => GWF_IP6::gdoDefine(GWF_IP6::BIN_32_128, GDO::NOT_NULL, GDO::INDEX),
-			'wcsb_time' => array(GDO::TIME|GDO::INDEX, GDO::NOT_NULL),
+			'wcsb_time' => array(GDO::TIME | GDO::INDEX, GDO::NOT_NULL),
 		);
 	}
 

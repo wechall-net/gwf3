@@ -11,7 +11,7 @@ class Shadowcmd_ban extends Shadowcmd
 		// 		$bot = Shadowrap::instance($player);
 		if (count($args) > 1)
 		{
-			$player->message(Shadowhelp::getHelp($player, $bool===true?'ban':'unban'));
+			$player->message(Shadowhelp::getHelp($player, $bool === true?'ban':'unban'));
 			// 			$bot->reply(Shadowhelp::getHelp($player, $bool===true?'ban':'unban'));
 			return false;
 		}

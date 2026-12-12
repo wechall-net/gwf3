@@ -34,13 +34,13 @@ abstract class SR_SecondHandStore extends SR_Store
 	public function addSecondHandItem(SR_Player $player, SR_Item $item, $price)
 	{
 		$items = $this->getStoreItems($player);
-		$items[] = array($item->getItemName(), 100.0, round($price*11.5, 2));
+		$items[] = array($item->getItemName(), 100.0, round($price * 11.5, 2));
 		//		shuffle($items);
 
 		$max = $this->getMaxItems();
 		$num = count($items);
 		if ($num > $max) {
-			$items = array_slice($items, $num-$max, $max);
+			$items = array_slice($items, $num - $max, $max);
 		}
 
 		return $this->saveStoreSettings($items);
@@ -74,7 +74,7 @@ abstract class SR_SecondHandStore extends SR_Store
 		{
 			if (!strcmp($data[0], $itemname))
 			{
-				return $id+1;
+				return $id + 1;
 			}
 		}
 		return false;
@@ -83,7 +83,7 @@ abstract class SR_SecondHandStore extends SR_Store
 	public function removeSecondHandItem(SR_Player $player, $id)
 	{
 		$items = $this->getStoreItems($player);
-		unset($items[$id-1]);
+		unset($items[$id - 1]);
 		return $this->saveStoreSettings($items);
 	}
 

@@ -32,9 +32,9 @@ if (Common::getGetString('reset') === 'me')
 
 	if (!strcasecmp($answer, $solution))
 	{
-		if ($attempt > (BLIGHT4_ATTEMPS+1))
+		if ($attempt > (BLIGHT4_ATTEMPS + 1))
 		{
-			echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_attemps', array($attempt, (BLIGHT4_ATTEMPS+1))));
+			echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_attemps', array($attempt, (BLIGHT4_ATTEMPS + 1))));
 		} elseif (blightTimeout())
 		{
 			echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_too_slow'));
@@ -60,7 +60,7 @@ if (Common::getGetString('reset') === 'me')
 	blightInit();
 	$password = Common::getPostString('injection');
 
-	$attempt = blightAttemp()+1;
+	$attempt = blightAttemp() + 1;
 	$success = blightVuln($chall, $password, $attempt);
 
 	echo GWF_HTML::message(GWF_PAGE_TITLE, $success);

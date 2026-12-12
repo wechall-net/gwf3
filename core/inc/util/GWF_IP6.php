@@ -183,13 +183,13 @@ final class GWF_IP6
 		switch ($type)
 		{
 			case self::HASH_64:
-				return GDO::BIGINT|GDO::UNSIGNED|$gdo_flags;
+				return GDO::BIGINT | GDO::UNSIGNED | $gdo_flags;
 
 			case self::BIN_32_128:
-				return GDO::VARCHAR|GDO::BINARY|$gdo_flags;
+				return GDO::VARCHAR | GDO::BINARY | $gdo_flags;
 
 			case self::UINT_32:
-				return GDO::UINT|$gdo_flags;
+				return GDO::UINT | $gdo_flags;
 
 			case self::INT_32:
 			case self::HASH_32_1:
@@ -197,19 +197,19 @@ final class GWF_IP6
 			case self::HASH_32_3:
 			case self::BIN_128:
 				//				return GDO::CHAR|GDO::ASCII|GDO::CASE_S|$gdo_flags;
-				return GDO::CHAR|GDO::BINARY|$gdo_flags;
+				return GDO::CHAR | GDO::BINARY | $gdo_flags;
 
 			case self::HEX_128:
-				return GDO::CHAR|GDO::ASCII|GDO::CASE_S|$gdo_flags;
+				return GDO::CHAR | GDO::ASCII | GDO::CASE_S | $gdo_flags;
 
 			case self::PACK_1:
 			case self::PACK_2:
 			case self::HEX_32_128:
 			case self::AS_IS:
-				return GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|$gdo_flags;
+				return GDO::VARCHAR | GDO::ASCII | GDO::CASE_S | $gdo_flags;
 
 			case self::UA_HASH:
-				return GDO::TOKEN|$gdo_flags;
+				return GDO::TOKEN | $gdo_flags;
 
 			default: echo GWF_HTML::err('ERR_PARAMETER', array(__FILE__, __LINE__, 'type')); return false;
 		}
@@ -290,7 +290,7 @@ final class GWF_IP6
 	{
 		$back = '';
 		$len = strlen($hex);
-		for ($i = 0; $i < $len; $i+=2)
+		for ($i = 0; $i < $len; $i += 2)
 		{
 			$back .= chr(hexdec(substr($hex, $i, 2)));
 		}
@@ -299,12 +299,12 @@ final class GWF_IP6
 
 	public static function dec2bin($dec, $bytes=4)
 	{
-		return self::hex2bin(substr(sprintf("%08x", $dec), 0, $bytes*2));
+		return self::hex2bin(substr(sprintf("%08x", $dec), 0, $bytes * 2));
 	}
 
 	public static function ip6toIP4($ip)
 	{
-		return substr($ip, strrpos($ip, ':')+1);
+		return substr($ip, strrpos($ip, ':') + 1);
 	}
 
 	public static function binFF($multi=4)
@@ -349,7 +349,7 @@ final class GWF_IP6
 
 	public static function ip4ToInt32Hash($ip)
 	{
-		return self::dec2bin(ip2long($ip)&0x7fffffff);
+		return self::dec2bin(ip2long($ip) & 0x7fffffff);
 	}
 
 	public static function ip6ToInt32Hash($ip, $msb)
@@ -430,7 +430,7 @@ final class GWF_IP6
 			return sprintf('UNKNOWN::IPv6::MD5::31bit'); #, self::bin2dec($data)&0x7fffffff);
 		} else
 		{
-			return sprintf('%d|%d.%d.%d.%d', ord($data[0]), ord($data[0])|0x80, ord($data[1]), ord($data[2]), ord($data[3]));
+			return sprintf('%d|%d.%d.%d.%d', ord($data[0]), ord($data[0]) | 0x80, ord($data[1]), ord($data[2]), ord($data[3]));
 		}
 	}
 
@@ -441,7 +441,7 @@ final class GWF_IP6
 			return sprintf('UNKNOWN::IPv6::MD5::31bit');
 		} else
 		{
-			return sprintf('%d|%d.%d.%d.%d', ord($data[1]), ord($data[0]), ord($data[1]), ord($data[2]), ord($data[3])|0x01);
+			return sprintf('%d|%d.%d.%d.%d', ord($data[1]), ord($data[0]), ord($data[1]), ord($data[2]), ord($data[3]) | 0x01);
 		}
 	}
 
@@ -480,7 +480,7 @@ if (!function_exists('inet_pton'))
 		# ipv6
 		elseif (strpos($ip, ':') !== false) {
 			$ip = explode(':', $ip);
-			$res = str_pad('', (4*(8-count($ip))), '0000', STR_PAD_LEFT);
+			$res = str_pad('', (4 * (8 - count($ip))), '0000', STR_PAD_LEFT);
 			foreach ($ip as $seg) {
 				$res .= str_pad($seg, 4, '0', STR_PAD_LEFT);
 			}

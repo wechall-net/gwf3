@@ -32,7 +32,7 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 		if (($height > 1) && ($height < 2))
 		{
 			// 			$player->message(sprintf('Auto corrected your height "%.03f" to "%dcm"', $height, round($height*100)));
-			$height = round($height*100);
+			$height = round($height * 100);
 		}
 
 		$errors = '';
@@ -72,10 +72,10 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 	{
 		$data = SR_Player::$RACE_BASE[$player->getRace()];
 		$rand = Shadowfunc::diceFloat(0.8, 1.2, 2);
-		$age = round($data['age']*$rand);
+		$age = round($data['age'] * $rand);
 		$age = Common::clamp($age, 18);
 		$rand = Shadowfunc::diceFloat(0.8, 1.2, 2);
-		$bmi = round($data['bmi']*$rand*1000);
+		$bmi = round($data['bmi'] * $rand * 1000);
 		$height = round($data['height'] * $rand);
 		return self::onASLSetCustom($player, $age, $bmi, $height);
 	}
@@ -97,9 +97,9 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 		}
 		$off = 0.50;
 		$a = $player->getRaceBaseVar('age');
-		$minage = round($a * (1-$off));
+		$minage = round($a * (1 - $off));
 		$minage = Common::clamp($minage, 18);
-		$maxage = round($a * (1+$off));
+		$maxage = round($a * (1 + $off));
 		if (($age > $maxage) || ($age < $minage))
 		{
 			return sprintf(' The age for a(n) %s should be between %d and %d years.', $player->getRace(), $minage, $maxage);
@@ -116,8 +116,8 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 		$offp = 0.14;
 		$offn = 0.18;
 		$h = $player->getRaceBaseVar('height');
-		$minh = round($h * (1-$offn));
-		$maxh = round($h * (1+$offp));
+		$minh = round($h * (1 - $offn));
+		$maxh = round($h * (1 + $offp));
 		if (($height < $minh) || ($height > $maxh))
 		{
 			return sprintf(' The height for a(n) %s should be between %d and %dcm.', $player->getRace(), $minh, $maxh);
@@ -140,8 +140,8 @@ final class Shadowcmd_aslset extends Shadowcmd_asl
 		$offp = 0.50;
 		$offn = 0.20;
 		$b = $player->getRaceBaseVar('bmi') * 1000;
-		$min = round($b * (1-$offn));
-		$max = round($b * (1+$offp));
+		$min = round($b * (1 - $offn));
+		$max = round($b * (1 + $offp));
 		if (($mass < $min) || ($mass > $max))
 		{
 			return sprintf(' The body mass for a(n) %s should be between %s and %s.', $player->getRace(), Shadowfunc::displayWeight($min), Shadowfunc::displayWeight($max));

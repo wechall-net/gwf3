@@ -54,8 +54,8 @@ class Shadowcmd_enable extends Shadowcmd
 			SR_Player::NOTICE => 'NOTICE',
 			SR_Player::PRIVMSG => 'PRIVMSG',
 		);
-		$bits = SR_Player::NOTICE|SR_Player::PRIVMSG;
-		if (($player->getOptions()&$bits) === $msgtype)
+		$bits = SR_Player::NOTICE | SR_Player::PRIVMSG;
+		if (($player->getOptions() & $bits) === $msgtype)
 		{
 			return $player->msg('5072', array($typetext[$msgtype]));
 			// 			Lamb::instance()->reply('Your Shadowlamb message type was already set to '.$typetext[$msgtype].'.');

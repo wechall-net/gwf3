@@ -73,9 +73,9 @@ final class PageBuilder_Admin extends GWF_Method
 		switch ($mode)
 		{
 			case self::SHOW_PUBLISHED:
-				return 'page_options&' . (GWF_Page::ENABLED|GWF_Page::LOCKED) . '=' . GWF_Page::ENABLED;
+				return 'page_options&' . (GWF_Page::ENABLED | GWF_Page::LOCKED) . '=' . GWF_Page::ENABLED;
 			case self::SHOW_DISABLED:
-				return 'page_options&' . (GWF_Page::ENABLED|GWF_Page::LOCKED) . '=0';
+				return 'page_options&' . (GWF_Page::ENABLED | GWF_Page::LOCKED) . '=0';
 			case self::SHOW_LOCKED:
 				return 'page_options&' . (GWF_Page::LOCKED);
 			case self::SHOW_REVS:

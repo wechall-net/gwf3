@@ -6,8 +6,8 @@ final class GWF_AuditMails extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'am_username' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I|GDO::PRIMARY_KEY, GDO::NOT_NULL, 63),
-			'am_email' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 255),
+			'am_username' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_I | GDO::PRIMARY_KEY, GDO::NOT_NULL, 63),
+			'am_email' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 255),
 		);
 	}
 

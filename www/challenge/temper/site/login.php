@@ -25,7 +25,7 @@ $user = GWF_User::getStaticOrGuest();
 
 GWF_Debug::setMailOnError(false);
 
-Session::init('temper', GWF_DOMAIN, 60*60*24*7);
+Session::init('temper', GWF_DOMAIN, 60 * 60 * 24 * 7);
 
 if (!Session::instance())
 {

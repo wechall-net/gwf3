@@ -182,9 +182,9 @@ final class GWF_FormGDO
 			if (strpos($c, '&&') !== false)
 			{
 				$pos = strpos($c, '&&');
-				$pos = strpos($c, '&', $pos+1);
+				$pos = strpos($c, '&', $pos + 1);
 				$colname = substr($c, 0, $pos);
-				$choice = substr($c, $pos+1);
+				$choice = substr($c, $pos + 1);
 				if (!isset($filtered[$c]))
 				{
 					$filtered[$colname] = array(GDO::ENUM, GDO::NULL, array());

@@ -23,11 +23,11 @@ final class Dog_Channel extends GDO
 		return array(
 			'chan_id' => array(GDO::AUTO_INCREMENT),
 			'chan_sid' => array(GDO::UMEDIUMINT, GDO::NOT_NULL),
-			'chan_name' => array(GDO::VARCHAR|GDO::BINARY|GDO::CASE_S, GDO::NOT_NULL, 64),
-			'chan_lang' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, 'en', 4),
-			'chan_pass' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, GDO::NULL, 64),
-			'chan_modes' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, '', 64),
-			'chan_triggers' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, NULL, 8),
+			'chan_name' => array(GDO::VARCHAR | GDO::BINARY | GDO::CASE_S, GDO::NOT_NULL, 64),
+			'chan_lang' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, 'en', 4),
+			'chan_pass' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S, GDO::NULL, 64),
+			'chan_modes' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, '', 64),
+			'chan_triggers' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, NULL, 8),
 			'chan_options' => array(GDO::UMEDIUMINT, self::DEFAULT_OPTIONS),
 		);
 	}

@@ -13,7 +13,7 @@ abstract class SR_Hotel extends SR_Location
 	{
 		$p = $this->getSleepPrice($player);
 		$n = $player->getParty()->getMemberCount();
-		return Shadowfunc::calcBuyPrice($n*$p, $player);
+		return Shadowfunc::calcBuyPrice($n * $p, $player);
 	}
 
 	public function getHelpText(SR_Player $player)

@@ -10,11 +10,11 @@ final class GWF_VoteMultiRow extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'vmr_vmid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'vmr_uid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
+			'vmr_vmid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'vmr_uid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
 			'vmr_ip' => GWF_IP6::gdoDefine(GWF_IP_QUICK, GDO::NULL, GDO::INDEX),
 			'vmr_time' => array(GDO::UINT, GDO::NOT_NULL),
-			'vmr_choices' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 255), # vmo_id:vmo_id
+			'vmr_choices' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 255), # vmo_id:vmo_id
 			'vmr_vm' => array(GDO::JOIN, NULL, array('GWF_VoteMulti', 'vmr_vmid', 'vm_id')),
 		);
 	}

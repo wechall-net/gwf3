@@ -19,8 +19,8 @@ final class GWF_Ban extends GDO
 	{
 		return array(
 			'ban_id' => array(GDO::AUTO_INCREMENT),
-			'ban_uid' => array(GDO::OBJECT|GDO::INDEX, GDO::NOT_NULL, array('GWF_User', 'ban_uid', 'user_id')),
-			'ban_msg' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'ban_uid' => array(GDO::OBJECT | GDO::INDEX, GDO::NOT_NULL, array('GWF_User', 'ban_uid', 'user_id')),
+			'ban_msg' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'ban_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'ban_ends' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'ban_options' => array(GDO::UINT, GDO::NOT_NULL),

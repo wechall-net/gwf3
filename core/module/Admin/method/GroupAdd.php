@@ -52,7 +52,7 @@ final class Admin_GroupAdd extends GWF_Method
 		$group = new GWF_Group(array(
 			'group_id' => 0,
 			'group_name' => $form->getVar('groupname'),
-			'group_options' => GWF_Group::FULL|GWF_Group::SCRIPT,
+			'group_options' => GWF_Group::FULL | GWF_Group::SCRIPT,
 			'group_lang' => 0,
 			'group_country' => 0,
 			'group_founder' => 0,

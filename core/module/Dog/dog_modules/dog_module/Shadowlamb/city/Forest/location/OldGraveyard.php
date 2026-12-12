@@ -58,7 +58,7 @@ final class Forest_OldGraveyard extends SR_Location
 		$party = $player->getParty();
 		$mc = $party->getMemberCount();
 		$this->partyMessage($player, 'dig1', array($player->getName()));
-		$amt = rand($mc+1, $mc+3);
+		$amt = rand($mc + 1, $mc + 3);
 		$amt = Common::clamp($amt, 1, SR_Party::MAX_MEMBERS);
 
 		$possible = array('Forest_Skeleton', 'Forest_Ghoul', 'Forest_Werewolf', 'Forest_ArchElve');

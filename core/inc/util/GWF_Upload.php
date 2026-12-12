@@ -14,7 +14,7 @@ final class GWF_Upload
 		{
 			while (!feof($fh))
 			{
-				echo fread($fh, 1024*1024);
+				echo fread($fh, 1024 * 1024);
 				if ($ob) {
 					ob_flush();
 				}
@@ -77,15 +77,15 @@ final class GWF_Upload
 		$units = array(
 			'B' => 1,
 			'KB' => $f,
-			'K'  => $f,
-			'MB' => $f*$f,
-			'M'  => $f*$f,
-			'GB' => $f*$f*$f,
-			'G'  => $f*$f*$f,
-			'TB' => $f*$f*$f*$f,
-			'T'  => $f*$f*$f*$f,
-			'PB' => $f*$f*$f*$f*$f,
-			'P'  => $f*$f*$f*$f*$f,
+			'K' => $f,
+			'MB' => $f * $f,
+			'M' => $f * $f,
+			'GB' => $f * $f * $f,
+			'G' => $f * $f * $f,
+			'TB' => $f * $f * $f * $f,
+			'T' => $f * $f * $f * $f,
+			'PB' => $f * $f * $f * $f * $f,
+			'P' => $f * $f * $f * $f * $f,
 		);
 		$bytes = floatval($human);
 		if (preg_match('#([KMGTP]?B?)$#siD', $human, $matches) && !empty($units[$matches[1]]))
@@ -177,7 +177,7 @@ final class GWF_Upload
 		if (false === ($pos = strrpos($filename, '/'))) {
 			return $filename;
 		}
-		return substr($filename, $pos+1);
+		return substr($filename, $pos + 1);
 	}
 
 	/**
@@ -326,6 +326,6 @@ final class GWF_Upload
 		}
 		return $i === 0
 			? sprintf("%s%s", $bytes, $txt[$i])
-			: sprintf("%.0{$digits}f%s", ($bytes+$rem/$factor), $txt[$i]);
+			: sprintf("%.0{$digits}f%s", ($bytes + $rem / $factor), $txt[$i]);
 	}
 }

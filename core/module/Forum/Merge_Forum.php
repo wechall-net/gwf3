@@ -86,7 +86,7 @@ final class Merge_Forum
 		while (false !== ($row = $boards->fetch($result, GDO::ARRAY_N)))
 		{
 			list($bid, $pid) = $row;
-			$pid = $db_offsets[$classname][(string)($pid-0x40000000)];
+			$pid = $db_offsets[$classname][(string)($pid - 0x40000000)];
 			$boards->update("board_pid=$pid", "board_bid=$bid");
 		}
 		$boards->free($result);

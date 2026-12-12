@@ -98,9 +98,9 @@ final class WeChall_RemoteUpdate extends GWF_Method
 			$width=max($width,strlen($string));
 		}
 		# Create image width dependent on width of the string
-		$width = imagefontwidth($font_size)*$width + 2*$padding;
+		$width = imagefontwidth($font_size) * $width + 2 * $padding;
 		// Set height to that of the font
-		$height = imagefontheight($font_size)*count($ts) + 2*$padding;
+		$height = imagefontheight($font_size) * count($ts) + 2 * $padding;
 		$el = imagefontheight($font_size);
 		// Create the image pallette
 		$img = imagecreatetruecolor($width, $height);
@@ -111,7 +111,7 @@ final class WeChall_RemoteUpdate extends GWF_Method
 		imagefill($img, 0, 0, $bg);
 		//border
 		if ($border) {
-			imagerectangle($img, 0, 0, $width-1, $height-1, $color);
+			imagerectangle($img, 0, 0, $width - 1, $height - 1, $color);
 		}
 		// draw lines of text
 		$yPos = $padding;

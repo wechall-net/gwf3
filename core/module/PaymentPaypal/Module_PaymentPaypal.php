@@ -19,12 +19,12 @@ final class Module_PaymentPaypal extends GWF_PaymentModule
 		return parent::onInstall($dropTable) .
 			GWF_ModuleLoader::installVars($this, array(
 				'PAYPAL_VERSION' => array('2.3', 'script'),
-				'PAYPAL_API_USERNAME'  => array('CBusch1980_api1.gmx.de', 'text', 8, 128),
-				'PAYPAL_API_PASSWORD'  => array('ECL83PUVR4CF2LU3', 'text', 16, 16),
+				'PAYPAL_API_USERNAME' => array('CBusch1980_api1.gmx.de', 'text', 8, 128),
+				'PAYPAL_API_PASSWORD' => array('ECL83PUVR4CF2LU3', 'text', 16, 16),
 				'PAYPAL_API_SIGNATURE' => array('An5ns1Kso7MWUdW4ErQKJJJ4qi4-AKKoQTrZVr51cIn6b.aMsI-4t2xg', 'text'),
-				'PAYPAL_API_ENDPOINT'  => array('https://api-3t.sandbox.paypal.com/nvp', 'text'),
-				'PAYPAL_URL'           => array('https://www.sandbox.paypal.com/webscr&cmd=_express-checkout&token=', 'text'),
-				'PAYPAL_USE_PROXY'  => array(false, 'bool'),
+				'PAYPAL_API_ENDPOINT' => array('https://api-3t.sandbox.paypal.com/nvp', 'text'),
+				'PAYPAL_URL' => array('https://www.sandbox.paypal.com/webscr&cmd=_express-checkout&token=', 'text'),
+				'PAYPAL_USE_PROXY' => array(false, 'bool'),
 				'PAYPAL_PROXY_HOST' => array('127.0.0.1', 'text'),
 				'PAYPAL_PROXY_PORT' => array('8080', 'int', 1, 65535),
 			));

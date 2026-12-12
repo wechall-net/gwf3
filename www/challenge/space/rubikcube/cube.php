@@ -65,7 +65,7 @@ final class Cube
 				$this->moves++;
 				break;
 		}
-		for ($i=0; $i<$count; $i++) {
+		for ($i=0; $i < $count; $i++) {
 			$this->$move();
 		}
 	}
@@ -224,7 +224,7 @@ final class Cube
 	public static function cube2Text($cubes, $ansi=false, $html=false) {
 		if ($ansi) {
 			$cube = array();
-			for ($i=0; $i<strlen($cubes); $i++) {
+			for ($i=0; $i < strlen($cubes); $i++) {
 				$cube[$i] = "\33[";
 				switch((int)(strpos(self::SOLVED_CUBE, $cubes[$i]) / 9)) {
 					case 0:
@@ -248,7 +248,7 @@ final class Cube
 			}
 		} elseif ($html) {
 			$cube = array();
-			for ($i=0; $i<strlen($cubes); $i++) {
+			for ($i=0; $i < strlen($cubes); $i++) {
 				$bg = array(
 					0 => 'green',
 					1 => 'red',
@@ -262,7 +262,7 @@ final class Cube
 			}
 		} else {
 			$cube = array();
-			for ($i=0; $i<strlen($cubes); $i++) {
+			for ($i=0; $i < strlen($cubes); $i++) {
 				$cube[$i] = sprintf(' %2s ', $cubes[$i]);
 			}
 		}
@@ -293,7 +293,7 @@ final class Cube
 
 	public static function smallCube($cubes) {
 		$cube = array();
-		for ($i=0; $i<strlen($cubes); $i++) {
+		for ($i=0; $i < strlen($cubes); $i++) {
 			$cube[$i] = "\33[";
 			switch((int)(strpos(self::SOLVED_CUBE, $cubes[$i]) / 9)) {
 				case 0:

@@ -26,10 +26,10 @@ final class GWF_ForumOptions extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'fopt_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, true),
-			'fopt_token' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, true, GWF_Random::TOKEN_LEN),
+			'fopt_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, true),
+			'fopt_token' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S, true, GWF_Random::TOKEN_LEN),
 			'fopt_subscr' => array(GDO::ENUM, self::SUBSCRIBE_NONE, self::$SUBSCR_MODES),
-			'fopt_signature' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'fopt_signature' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'fopt_options' => array(GDO::UINT, 0),
 			'fopt_thanks' => array(GDO::UINT, 0),
 			'fopt_upvotes' => array(GDO::UINT, 0),

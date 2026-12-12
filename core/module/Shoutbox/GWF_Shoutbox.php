@@ -14,10 +14,10 @@ final class GWF_Shoutbox extends GDO
 	{
 		return array(
 			'shout_id' => array(GDO::AUTO_INCREMENT),
-			'shout_uid' => array(GDO::OBJECT|GDO::INDEX, 0, array('GWF_User', 'shout_uid', 'user_id')),
+			'shout_uid' => array(GDO::OBJECT | GDO::INDEX, 0, array('GWF_User', 'shout_uid', 'user_id')),
 			'shout_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
-			'shout_uname' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'shout_message' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'shout_uname' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'shout_message' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 		);
 	}
 

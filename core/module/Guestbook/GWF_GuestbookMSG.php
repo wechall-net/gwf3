@@ -24,15 +24,15 @@ final class GWF_GuestbookMSG extends GDO
 	{
 		return array(
 			'gbm_id' => array(GDO::AUTO_INCREMENT),
-			'gbm_gbid' => array(GDO::UINT|GDO::INDEX, 0),
+			'gbm_gbid' => array(GDO::UINT | GDO::INDEX, 0),
 			'gbm_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'gbm_uid' => array(GDO::UINT, 0),
-			'gbm_url' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'gbm_email' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'gbm_url' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'gbm_email' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'gbm_options' => array(GDO::UINT, 0),
-			'gbm_username' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 63),
+			'gbm_username' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 63),
 			'gbm_message' => array(GDO::MESSAGE),
-			'gbm_replyto' => array(GDO::UINT|GDO::INDEX, 0),
+			'gbm_replyto' => array(GDO::UINT | GDO::INDEX, 0),
 		);
 	}
 

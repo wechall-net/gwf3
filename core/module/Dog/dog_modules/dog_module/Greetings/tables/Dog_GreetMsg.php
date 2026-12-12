@@ -17,8 +17,8 @@ final class Dog_GreetMsg extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'dgm_cid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'dgm_msg' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'dgm_cid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'dgm_msg' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'dgm_options' => array(GDO::UINT, 0),
 		);
 	}
@@ -28,7 +28,7 @@ final class Dog_GreetMsg extends GDO
 	############
 	public function getGreetMode()
 	{
-		return $this->getInt('dgm_options')&self::MODES;
+		return $this->getInt('dgm_options') & self::MODES;
 	}
 
 	public function setGreetMode($mode)
@@ -62,7 +62,7 @@ final class Dog_GreetMsg extends GDO
 		$msg = new self(array(
 			'dgm_cid' => $channel->getID(),
 			'dgm_msg' => $message,
-			'dgm_options' => self::ENABLED|self::MODE_CHAN,
+			'dgm_options' => self::ENABLED | self::MODE_CHAN,
 		));
 		return $msg->replace();
 	}

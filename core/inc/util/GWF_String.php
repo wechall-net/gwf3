@@ -30,7 +30,7 @@ final class GWF_String
 	 */
 	public static function isAlphaNum($c)
 	{
-		return ((($c>='a')&&($c<='z')) || (($c>='A')&&($c<='Z')) || (($c>='0')&&($c<='9')));
+		return ((($c >= 'a') && ($c <= 'z')) || (($c >= 'A') && ($c <= 'Z')) || (($c >= '0') && ($c <= '9')));
 	}
 
 	/**
@@ -42,7 +42,7 @@ final class GWF_String
 	{
 		$count = 0;
 		$offset = -1;
-		while (false !== ($offset = strpos($s, $c, $offset+1)))
+		while (false !== ($offset = strpos($s, $c, $offset + 1)))
 		{
 			$count++;
 		}
@@ -59,7 +59,7 @@ final class GWF_String
 	public static function strrchr($s, $c, $offset=0)
 	{
 		$len = strlen($s);
-		$i = Common::clamp((int)$offset, 0, $len-1);
+		$i = Common::clamp((int)$offset, 0, $len - 1);
 		while ($i >= 0)
 		{
 			if ($s[$i] === $c)

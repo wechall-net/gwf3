@@ -90,7 +90,7 @@ final class SR_BadKarma
 		{
 			# Save new int bad karma
 			$bk = $player->getBase('bad_karma');
-			$player->saveBase('bad_karma', $bk+$abk);
+			$player->saveBase('bad_karma', $bk + $abk);
 		}
 
 		# Announce

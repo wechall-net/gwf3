@@ -37,7 +37,7 @@ final class Item_FragGrenade extends SR_Grenade
 				continue;
 			}
 
-			$dmg = round($mindmg + ($hits/10), 2);
+			$dmg = round($mindmg + ($hits / 10), 2);
 			if ($dmg <= 0) {
 				continue;
 			}

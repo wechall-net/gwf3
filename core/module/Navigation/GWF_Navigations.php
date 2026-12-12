@@ -17,7 +17,7 @@ final class GWF_Navigations extends GDO
 	{
 		return array(
 			'navis_id' => array(GDO::AUTO_INCREMENT),
-			'navis_name' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::UNIQUE, GDO::NOT_NULL, 255), # navi_key
+			'navis_name' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S | GDO::UNIQUE, GDO::NOT_NULL, 255), # navi_key
 			'navis_pid' => array(GDO::UINT, GDO::NULL), # nested Navigations
 			//			'navis_position' => array(GDO::INT|GDO::INDEX, '0'), # if isSubNavi the position in the parent navigation//GDO::NULL ?
 			//			'navis_gid' => array(GDO::UINT, GDO::NULL), # allow moderate by groupid?

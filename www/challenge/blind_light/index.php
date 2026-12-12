@@ -28,9 +28,9 @@ if (Common::getGetString('reset') === 'me')
 
 	if (!strcasecmp($answer, $solution))
 	{
-		if ($attempt > (BLIGHT_ATTEMPS+1))
+		if ($attempt > (BLIGHT_ATTEMPS + 1))
 		{
-			echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_attempt', array($attempt, (BLIGHT_ATTEMPS+1))));
+			echo GWF_HTML::error(GWF_PAGE_TITLE, $chall->lang('err_attempt', array($attempt, (BLIGHT_ATTEMPS + 1))));
 		} else
 		{
 			$chall->onChallengeSolved(GWF_Session::getUserID());
@@ -45,7 +45,7 @@ if (Common::getGetString('reset') === 'me')
 	blightInit();
 	$password = Common::getPostString('injection');
 	$success = blightVuln($password);
-	$attempt = blightAttemp()+1;
+	$attempt = blightAttemp() + 1;
 
 	if ($success)
 	{

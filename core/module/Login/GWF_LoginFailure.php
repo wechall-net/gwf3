@@ -7,7 +7,7 @@ final class GWF_LoginFailure extends GDO
 	{
 		return array(
 			'logfail_ip' => GWF_IP6::gdoDefine(GWF_IP_EXACT, GDO::NOT_NULL, GDO::INDEX),
-			'logfail_uid' => array(GDO::UINT|GDO::INDEX, true),
+			'logfail_uid' => array(GDO::UINT | GDO::INDEX, true),
 			'logfail_time' => array(GDO::UINT, true),
 		);
 	}

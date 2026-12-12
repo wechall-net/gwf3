@@ -46,7 +46,7 @@ final class GWF_LinksCronjob extends GWF_Cronjob
 		{
 			self::notice("Checking $href ... UP");
 			$link->saveVar('link_downcount', 0);
-			$link->saveOption(GWF_Links::DOWN|GWF_Links::DEAD, false);
+			$link->saveOption(GWF_Links::DOWN | GWF_Links::DEAD, false);
 		} else
 		{
 			self::notice("Checking $href ... DOWN");

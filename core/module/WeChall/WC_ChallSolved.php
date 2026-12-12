@@ -18,8 +18,8 @@ final class WC_ChallSolved extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'csolve_uid' => array(GDO::UINT|GDO::PRIMARY_KEY),
-			'csolve_cid' => array(GDO::UINT|GDO::PRIMARY_KEY),
+			'csolve_uid' => array(GDO::UINT | GDO::PRIMARY_KEY),
+			'csolve_cid' => array(GDO::UINT | GDO::PRIMARY_KEY),
 			'csolve_date' => array(GDO::DATE, GDO::NULL, GWF_Date::LEN_SECOND),
 			'csolve_1st_look' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			'csolve_viewcount' => array(GDO::UINT, 0),

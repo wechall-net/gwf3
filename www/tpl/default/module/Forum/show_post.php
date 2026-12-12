@@ -9,7 +9,7 @@ $user = $post->getUser();
 $opts = $post->getUserOptions(true);
 $pid = (string)$post->getID();
 
-$trd = isset($trd) ? 1-$trd : 1;
+$trd = isset($trd) ? 1 - $trd : 1;
 $term = '';
 
 if (!is_array($tVars['term'])) {

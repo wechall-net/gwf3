@@ -6,9 +6,9 @@ final class Dog_IRCStats extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'dis_sid' => array(GDO::UINT|GDO::PRIMARY_KEY),
+			'dis_sid' => array(GDO::UINT | GDO::PRIMARY_KEY),
 			'dis_ip' => GWF_IP6::gdoDefine(GWF_IP6::AS_IS, GDO::NULL),
-			'dis_software' => array(GDO::VARCHAR|GDO::CASE_I|GDO::UTF8, GDO::NULL, 255),
+			'dis_software' => array(GDO::VARCHAR | GDO::CASE_I | GDO::UTF8, GDO::NULL, 255),
 			'dis_max_users' => array(GDO::UINT, 0),
 			'dis_max_chans' => array(GDO::UINT, 0),
 			'dis_created_at' => array(GDO::DATE, GDO::NULL, GWF_Date::LEN_SECOND),

@@ -107,7 +107,7 @@ $lang = array(
 		array('Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'),
 		array('Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'),
 		array('Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'),
-		array(4=>'Y', 6=>'M Y', 8=>'D, j N Y', 10=>'d N Y - H:00', 12=>'d N Y - H:i', 14=>'d N Y - H:i:s'),
+		array(4 => 'Y', 6 => 'M Y', 8 => 'D, j N Y', 10 => 'd N Y - H:00', 12 => 'd N Y - H:i', 14 => 'd N Y - H:i:s'),
 	),
 
 	# GWF_Form

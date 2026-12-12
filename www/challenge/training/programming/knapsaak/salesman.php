@@ -162,7 +162,7 @@ function salesman_check_answer_B(WC_Challenge $chall, $answer)
 function salesman_itemcount()
 {
 	$level = salesman_getLevel();
-	return WCC_TR_CU_ITEMS_BUY + (WCC_TR_CU_ITEMS_BUY_LEVEL*($level-1));
+	return WCC_TR_CU_ITEMS_BUY + (WCC_TR_CU_ITEMS_BUY_LEVEL * ($level - 1));
 }
 
 function salesman_gen_problem(WC_Challenge $chall, array $list)
@@ -232,7 +232,7 @@ function salesman_gen_pricelist(WC_Challenge $chall)
 		'Bacon',
 	);
 	$level = salesman_getLevel();
-	$count = WCC_TR_CU_ITEMS_MIN + (WCC_TR_CU_ITEMS_LEVEL*($level-1));
+	$count = WCC_TR_CU_ITEMS_MIN + (WCC_TR_CU_ITEMS_LEVEL * ($level - 1));
 
 	shuffle($product_names);
 

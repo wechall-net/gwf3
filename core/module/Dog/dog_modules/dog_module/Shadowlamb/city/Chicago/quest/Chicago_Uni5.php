@@ -24,7 +24,7 @@ final class Quest_Chicago_Uni5 extends SR_Quest
 			return $this->onSolve($player);
 		} else
 		{
-			return $npc->reply(sprintf('Can you bring %d more bacon?', $need-$have));
+			return $npc->reply(sprintf('Can you bring %d more bacon?', $need - $have));
 		}
 	}
 

@@ -5,7 +5,7 @@ final class Delaware_Alchemist_NPC extends SR_TalkingNPC
 
 	public function getNPCModifiers()
 	{
-		return array('race'=>'elve');
+		return array('race' => 'elve');
 	}
 
 	public function onNPCTalk(SR_Player $player, $word, array $args)

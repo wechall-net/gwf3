@@ -44,7 +44,7 @@ final class Quest_Seattle_Florist1 extends SR_Quest
 		{
 			default:
 				$t = $player->getTemp($temp, 0);
-				$player->setTemp($temp, $t+1);
+				$player->setTemp($temp, $t + 1);
 				echo "HERE $t\n";
 				switch ($t)
 				{

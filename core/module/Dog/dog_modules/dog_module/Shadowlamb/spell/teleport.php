@@ -9,7 +9,7 @@ class Spell_teleport extends SR_Spell
 	public function isOffensive() { return false; }
 	public function getHelp() { return 'Teleport your party outside a known place in the same city.'; }
 	public function getCastTime($level) { return 60; }
-	public function getRequirements() { return array('magic'=>5); }
+	public function getRequirements() { return array('magic' => 5); }
 	public function getManaCost(SR_Player $player, $level)
 	{
 		$p = $player->getParty();
@@ -177,7 +177,7 @@ class Spell_teleport extends SR_Spell
 		$es = $player->get('essence');
 		$al = $player->get('alchemy');
 		$wi = $player->get('wisdom');
-		$dices = $es*3 + $al*2 + $wi;
+		$dices = $es * 3 + $al * 2 + $wi;
 		$hit = Shadowfunc::dicePool($dices, $diff, $diff);
 
 		return $hit >= $hits;

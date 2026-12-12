@@ -42,7 +42,7 @@ final class TGC_Attack
 		$nounName = $noun[0];
 		$nounPower = $noun[1];
 
-		$power = round(1 * ($adverbPower/10.0) * ($verbPower/10.0) * ($adjectivePower/10.0) * ($nounPower/10.0));
+		$power = round(1 * ($adverbPower / 10.0) * ($verbPower / 10.0) * ($adjectivePower / 10.0) * ($nounPower / 10.0));
 
 		$crit = $this->isCriticalHit($a, $d);
 		if ($crit) {

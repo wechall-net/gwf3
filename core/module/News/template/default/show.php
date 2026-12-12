@@ -42,7 +42,7 @@ echo GWF_Table::display($headers, '', $data, 'date', 'DESC');
 foreach ($tVars['news'] as $news)
 {
 	?>
-<div class="gwf_newsbox_item gwf_tr_<?php $id=1-$id; echo $id; ?>">
+<div class="gwf_newsbox_item gwf_tr_<?php $id=1 - $id; echo $id; ?>">
 	<div><a name="newsid<?php echo $news['news_id']; ?>"></a></div>
 	
 	<div class="gwf_newsbox_title">

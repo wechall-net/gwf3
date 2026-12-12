@@ -10,8 +10,8 @@ final class GWF_PageGID extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'pgid_oid' => array(GDO::UINT|GDO::PRIMARY_KEY),
-			'pgid_gid' => array(GDO::UINT|GDO::PRIMARY_KEY),
+			'pgid_oid' => array(GDO::UINT | GDO::PRIMARY_KEY),
+			'pgid_gid' => array(GDO::UINT | GDO::PRIMARY_KEY),
 		);
 	}
 
@@ -32,7 +32,7 @@ final class GWF_PageGID extends GDO
 		$table = self::table(__CLASS__);
 		foreach ($groups as $gid)
 		{
-			if (false === $table->insertAssoc(array('pgid_oid'=>$oid, 'pgid_gid'=>$gid)))
+			if (false === $table->insertAssoc(array('pgid_oid' => $oid, 'pgid_gid' => $gid)))
 			{
 				return false;
 			}

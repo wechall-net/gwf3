@@ -40,7 +40,7 @@ final class Helpdesk_FAQEdit extends GWF_Method
 			'answer' => array(GWF_Form::MESSAGE, $faq->getVar('hdf_answer'), $this->module->lang('th_answer')),
 			'delete_confirm' => array(GWF_Form::CHECKBOX, false, $this->module->lang('th_confirm_del')),
 			'delete_confirm_v' => array(GWF_Form::VALIDATOR),
-			'add' => array(GWF_Form::SUBMITS, array('edit'=>$this->module->lang('btn_edit_faq'), 'delete'=>$this->module->lang('btn_rem_faq'))),
+			'add' => array(GWF_Form::SUBMITS, array('edit' => $this->module->lang('btn_edit_faq'), 'delete' => $this->module->lang('btn_rem_faq'))),
 		);
 		return new GWF_Form($this, $data);
 	}

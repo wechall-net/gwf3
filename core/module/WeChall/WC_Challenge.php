@@ -24,18 +24,18 @@ final class WC_Challenge extends GDO
 		return array(
 			# Keys
 			'chall_id' => array(GDO::AUTO_INCREMENT),
-			'chall_gid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'chall_creator' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S),
-			'chall_creator_name' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'chall_gid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'chall_creator' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S),
+			'chall_creator_name' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 
 			# The Challenge
-			'chall_url' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'chall_tags' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'chall_url' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'chall_tags' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'chall_score' => array(GDO::UINT, GDO::NOT_NULL),
-			'chall_title' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'chall_title' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'chall_views' => array(GDO::UINT, 0),
 			'chall_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
-			'chall_solution' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 32),
+			'chall_solution' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 32),
 			'chall_solvecount' => array(GDO::UINT, 0),
 
 			# Score Votings
@@ -51,8 +51,8 @@ final class WC_Challenge extends GDO
 			'chall_vote_fun' => array(GDO::UINT, 0),
 
 			# Forum Boards
-			'chall_board' => array(GDO::UINT|GDO::INDEX, 0),
-			'chall_sboard' => array(GDO::UINT|GDO::INDEX, 0),
+			'chall_board' => array(GDO::UINT | GDO::INDEX, 0),
+			'chall_sboard' => array(GDO::UINT | GDO::INDEX, 0),
 
 			'chall_options' => array(GDO::UINT, 0),
 
@@ -235,7 +235,7 @@ final class WC_Challenge extends GDO
 	public function displayVoteNumber($value, $reverse=false)
 	{
 		return sprintf('<b style="color:#%s;">%.02f</b>',
-			WC_HTML::getColorForPercent(($reverse ? (10-$value) : $value)*10),
+			WC_HTML::getColorForPercent(($reverse ? (10 - $value) : $value) * 10),
 			$value);
 	}
 
@@ -401,7 +401,7 @@ final class WC_Challenge extends GDO
 			'chall_title' => $title,
 			'chall_views' => 0,
 			'chall_date' => GWF_Time::getDate(GWF_Date::LEN_SECOND),
-			'chall_solution' => self::hashSolution($solution, ($options&self::CHALL_CASE_I)>0),
+			'chall_solution' => self::hashSolution($solution, ($options & self::CHALL_CASE_I) > 0),
 			'chall_solvecount' => 0,
 			'chall_dif' => 5.0,
 			'chall_edu' => 5.0,
@@ -438,7 +438,7 @@ final class WC_Challenge extends GDO
 			return 'xxxx';
 		}
 
-		if ($case_i===true) {
+		if ($case_i === true) {
 			$string = strtolower($string);
 		}
 
@@ -518,7 +518,7 @@ final class WC_Challenge extends GDO
 			$group = new GWF_Group(array(
 				'group_id' => 0,
 				'group_name' => $title,
-				'group_options' => GWF_Group::FULL|GWF_Group::SCRIPT,
+				'group_options' => GWF_Group::FULL | GWF_Group::SCRIPT,
 				'group_lang' => 0,
 				'group_country' => 0,
 				'group_founder' => 0,
@@ -556,7 +556,7 @@ final class WC_Challenge extends GDO
 					'Challenge: ' . $this->getTitle(),
 					$module->langAdmin('chall_help_desc', array($this->getTitle())),
 					$module->cfgChallengeBoardID(),
-					GWF_ForumBoard::ALLOW_THREADS|GWF_ForumBoard::GUEST_VIEW
+					GWF_ForumBoard::ALLOW_THREADS | GWF_ForumBoard::GUEST_VIEW
 				))) {
 					echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
 					$success = false;
@@ -569,7 +569,7 @@ final class WC_Challenge extends GDO
 					'Solution: ' . $this->getTitle(),
 					$module->langAdmin('chall_solution_desc', array($this->getTitle())),
 					$module->cfgSolutionBoardID(),
-					GWF_ForumBoard::ALLOW_THREADS|GWF_ForumBoard::GUEST_VIEW,
+					GWF_ForumBoard::ALLOW_THREADS | GWF_ForumBoard::GUEST_VIEW,
 					$group->getID()
 				))) {
 					echo GWF_HTML::err('ERR_DATABASE', array(__FILE__, __LINE__));
@@ -944,7 +944,7 @@ final class WC_Challenge extends GDO
 			'chall_title' => $title,
 			'chall_views' => 0,
 			'chall_date' => GWF_Time::getDate(GWF_Date::LEN_SECOND),
-			'chall_solution' => self::hashSolution($solution, ($options&self::CHALL_CASE_I)>0),
+			'chall_solution' => self::hashSolution($solution, ($options & self::CHALL_CASE_I) > 0),
 			'chall_solvecount' => 0,
 			'chall_vote_dif' => false,
 			'chall_vote_edu' => false,

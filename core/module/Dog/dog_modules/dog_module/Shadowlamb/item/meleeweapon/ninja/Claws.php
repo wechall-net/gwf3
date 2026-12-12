@@ -15,7 +15,7 @@ final class Item_Claws extends SR_NinjaWeapon
 	public function getItemModifiersA(SR_Player $player)
 	{
 		return array(
-			'attack'  => 6.0,
+			'attack' => 6.0,
 			'min_dmg' => 1.0,
 			'max_dmg' => 12.0,
 		);

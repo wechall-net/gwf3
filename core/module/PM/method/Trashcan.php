@@ -29,7 +29,7 @@ final class PM_Trashcan extends GWF_Method
 			return $this->onRestore(Common::getPost('pm')) . $this->trashcan();
 		}
 		if (false !== ($pmid = Common::getGet('undelete'))) {
-			return $this->onRestore(array($pmid=>'on')) . $this->trashcan();
+			return $this->onRestore(array($pmid => 'on')) . $this->trashcan();
 		}
 
 		return $this->trashcan();
@@ -141,7 +141,7 @@ final class PM_Trashcan extends GWF_Method
 		//			return GWF_HTML::err('ERR_DATABASE', array( __FILE__, __LINE__));
 		//		}
 		$deleted = $pms->affectedRows($result);
-		return $this->module->message('msg_empty', array($deleted, $deleted, $deleted-$deleted));
+		return $this->module->message('msg_empty', array($deleted, $deleted, $deleted - $deleted));
 	}
 }
 

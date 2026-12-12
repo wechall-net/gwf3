@@ -16,7 +16,7 @@ final class GWF_GDColor
 		if ($len === 3)
 		{
 			$col2 = '';
-			for ($i=0; $i<3; $i++) { $c = $col[$i]; $col2 .= $c; $col2 .= $c; }
+			for ($i=0; $i < 3; $i++) { $c = $col[$i]; $col2 .= $c; $col2 .= $c; }
 			$len = 6;
 			$col = $col2;
 		}

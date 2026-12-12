@@ -18,7 +18,7 @@ final class GWF_Comments extends GDO
 	{
 		return array(
 			'cmts_id' => array(GDO::AUTO_INCREMENT), # comments id
-			'cmts_key' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::UNIQUE, GDO::NOT_NULL, 255), # the real id
+			'cmts_key' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S | GDO::UNIQUE, GDO::NOT_NULL, 255), # the real id
 			'cmts_uid' => array(GDO::UINT, GDO::NULL), # allow moderate by userid
 			'cmts_gid' => array(GDO::UINT, GDO::NULL), # allow moderate by groupid
 			'cmts_count' => array(GDO::UINT, 0),

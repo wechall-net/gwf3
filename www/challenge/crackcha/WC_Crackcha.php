@@ -22,7 +22,7 @@ final class WC_Crackcha extends GDO
 		if ($count === 0) { return true; }
 
 		$failed = $count - $solved;
-		$rate = $count > 0 ? ($solved/$count*100) : 0;
+		$rate = $count > 0 ? ($solved / $count * 100) : 0;
 		$entry = new self(array(
 			'wccc_id' => 0,
 			'wccc_uid' => $uid,

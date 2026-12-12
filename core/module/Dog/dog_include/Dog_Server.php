@@ -53,12 +53,12 @@ final class Dog_Server extends GDO
 	{
 		return array(
 			'serv_id' => array(GDO::AUTO_INCREMENT),
-			'serv_host' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 127),
+			'serv_host' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 127),
 			'serv_port' => array(GDO::UMEDIUMINT, '6667'),
-			'serv_lang' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, 'en', 4),
-			'serv_usermodes' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, '', 63),
-			'serv_chanmodes' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, '', 63),
-			'serv_triggers' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, NULL, 8),
+			'serv_lang' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, 'en', 4),
+			'serv_usermodes' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, '', 63),
+			'serv_chanmodes' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, '', 63),
+			'serv_triggers' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, NULL, 8),
 			'serv_options' => array(GDO::UINT, self::DEFAULT_OPTIONS),
 		);
 	}

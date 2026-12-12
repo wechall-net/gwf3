@@ -48,7 +48,7 @@ final class Quest_Chicago_SaleSmith1 extends SR_Quest
 			$this->onSolve($player);
 		} else
 		{
-			$npc->reply(sprintf('Please bring me also %d ScannerV1, %d ScannerV2, %d Credstick(s).', ($n1-$h1), ($n2-$h2), ($nc-$hc)));
+			$npc->reply(sprintf('Please bring me also %d ScannerV1, %d ScannerV2, %d Credstick(s).', ($n1 - $h1), ($n2 - $h2), ($nc - $hc)));
 		}
 	}
 

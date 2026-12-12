@@ -25,18 +25,18 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 	{
 		return array(
 			'post_pid' => array(GDO::AUTO_INCREMENT),
-			'post_tid' => array(GDO::UINT|GDO::INDEX, true),
-			'post_gid' => array(GDO::UINT|GDO::INDEX, true),
-			'post_uid' => array(GDO::OBJECT|GDO::INDEX, true, array('GWF_User', 'post_uid', 'user_id')),
+			'post_tid' => array(GDO::UINT | GDO::INDEX, true),
+			'post_gid' => array(GDO::UINT | GDO::INDEX, true),
+			'post_uid' => array(GDO::OBJECT | GDO::INDEX, true, array('GWF_User', 'post_uid', 'user_id')),
 
 			# Post
-			'post_date' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S|GDO::INDEX, true, GWF_Date::LEN_SECOND),
-			'post_title' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, true),
-			'post_message' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, true),
+			'post_date' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S | GDO::INDEX, true, GWF_Date::LEN_SECOND),
+			'post_title' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, true),
+			'post_message' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, true),
 			# Edited
 			'post_euid' => array(GDO::UINT, 0),
-			'post_eusername' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, '', GWF_User::USERNAME_LENGTH),
-			'post_edate' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, '', GWF_Date::LEN_SECOND),
+			'post_eusername' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, '', GWF_User::USERNAME_LENGTH),
+			'post_edate' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S, '', GWF_Date::LEN_SECOND),
 			# Thanks
 			'post_thanks' => array(GDO::UINT, 0),
 			'post_thanks_by' => array(GDO::BLOB),
@@ -140,7 +140,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 
 	public function getMessage($no_check=false)
 	{
-		if ($no_check===false && $this->isInModeration() && !GWF_User::isInGroupS('moderator'))
+		if ($no_check === false && $this->isInModeration() && !GWF_User::isInGroupS('moderator'))
 		{
 			return '[IN MODERATION]';
 		}
@@ -387,7 +387,7 @@ final class GWF_ForumPost extends GDO # implements GDO_Searchable
 			return false;
 		}
 
-		if (($ugo &(GWF_UserGroup::MODERATOR|GWF_UserGroup::CO_LEADER|GWF_UserGroup::LEADER)) > 0)
+		if (($ugo & (GWF_UserGroup::MODERATOR | GWF_UserGroup::CO_LEADER | GWF_UserGroup::LEADER)) > 0)
 		{
 			return true;
 		}

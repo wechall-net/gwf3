@@ -44,7 +44,7 @@ final class Module_WeChall extends GWF_Module
 	public function cfgJPGraphDir() { return $this->getModuleVar('wc_jpgraph', '/data/tools/code/JPGraph/jpgraph-3.0.7/src/'); }
 	public function cfgGraphWidth() { return $this->getModuleVar('wc_graph_w', 640); }
 	public function cfgGraphHeight() { return $this->getModuleVar('wc_graph_h', 480); }
-	public function cfgLastPlayersTime() { return $this->getModuleVar('wc_lpt', GWF_Time::ONE_DAY*14); }
+	public function cfgLastPlayersTime() { return $this->getModuleVar('wc_lpt', GWF_Time::ONE_DAY * 14); }
 	public function cfgWarboxURL() { return $this->getModuleVar('wc_warbox_url', 'warbox.wechall.net'); }
 	public function cfgWarboxPort() { return $this->getModuleVarInt('wc_warbox_port', 1336, 1, 65535); }
 	public function cfgWarboxHost() { return Common::getHostname($this->cfgWarboxURL()); }
@@ -94,7 +94,7 @@ final class Module_WeChall extends GWF_Module
 
 		$this->onLoadLanguage();
 
-		if (Common::getGet('mo')!=='WeChall') {
+		if (Common::getGet('mo') !== 'WeChall') {
 			$this->onInclude();
 		}
 
@@ -478,7 +478,7 @@ final class Module_WeChall extends GWF_Module
 			$mark = intval($row[1]);
 			$total = intval($row[2]);
 			$anchor = sprintf('[url=%s]%s[/url]', htmlspecialchars($row[3]), htmlspecialchars($row[0]));
-			$text .= $this->lang('cnews_item', array($total-$mark, $anchor, $total)) . PHP_EOL;
+			$text .= $this->lang('cnews_item', array($total - $mark, $anchor, $total)) . PHP_EOL;
 		}
 
 		$db->free($result);

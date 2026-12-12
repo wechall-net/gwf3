@@ -22,7 +22,7 @@ final class Delaware_Priest extends SR_TalkingNPC
 
 	private function calcPrice(SR_Player $player, $badkarma)
 	{
-		$price = ($badkarma+1) * 4000;
+		$price = ($badkarma + 1) * 4000;
 		return Shadowfunc::calcBuyPrice($price, $player);
 	}
 
@@ -56,7 +56,7 @@ final class Delaware_Priest extends SR_TalkingNPC
 			// 			return $this->reply(sprintf('My son, it would cost %s to forgive your sins, but you have only %s.', $dp, $dn));
 		}
 		$player->giveNuyen(-$price);
-		$dl = Shadowfunc::displayNuyen($nuyen-$price);
+		$dl = Shadowfunc::displayNuyen($nuyen - $price);
 		$player->message($this->langNPC('pay', array($dp, $dl)));
 		// 		$player->message("You pay the price of {$dp} and have {$dl} left.");
 		$player->alterField('bad_karma', -1);

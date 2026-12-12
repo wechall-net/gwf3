@@ -34,7 +34,7 @@ abstract class SR_Alchemist extends SR_Store
 		{
 			if (($arg > 0) && ($arg <= count($recipes)))
 			{
-				return $recipes[$arg-1];
+				return $recipes[$arg - 1];
 			}
 		} else
 		{

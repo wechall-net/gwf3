@@ -67,7 +67,7 @@ final class Baim_Hook_Dl
 
 	private static function getIniContent(BAIM_MC $row)
 	{
-		return Module_BAIM::getInstance()->lang('key.dat', array($row->getVar('bmc_uid')+1000, $row->getVar('bmc_token')));
+		return Module_BAIM::getInstance()->lang('key.dat', array($row->getVar('bmc_uid') + 1000, $row->getVar('bmc_token')));
 	}
 
 	private static function getReleaseNotes(BAIM_MC $row)

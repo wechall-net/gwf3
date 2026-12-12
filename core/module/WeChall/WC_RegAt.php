@@ -18,27 +18,27 @@ final class WC_RegAt extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'regat_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'regat_sid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'regat_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'regat_sid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 
-			'regat_onsitename' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, GDO::NOT_NULL, 63),
-			'regat_onsitescore' => array(GDO::UINT|GDO::INDEX, 0),
+			'regat_onsitename' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S, GDO::NOT_NULL, 63),
+			'regat_onsitescore' => array(GDO::UINT | GDO::INDEX, 0),
 
 			'regat_challcount' => array(GDO::UINT, 0),
 			'regat_challsolved' => array(GDO::INT, -1),
-			'regat_options' => array(GDO::UINT|GDO::INDEX, 0),
-			'regat_lastdate' => array(GDO::DATE|GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
-			'regat_linkdate' => array(GDO::DATE|GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_DAY),
+			'regat_options' => array(GDO::UINT | GDO::INDEX, 0),
+			'regat_lastdate' => array(GDO::DATE | GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
+			'regat_linkdate' => array(GDO::DATE | GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_DAY),
 
 			# Cache Scoring v4, these values have been dropped from WC3, or are completely new.
 			# The regat row replaces the langid_totalscore table now.
 			'regat_solved' => array(GDO::DECIMAL, 0, array(1, 8)),
-			'regat_score' => array(GDO::UINT|GDO::INDEX, 0),
-			'regat_langid' => array(GDO::UINT|GDO::INDEX, 0),
-			'regat_tagbits' => array(GDO::UINT|GDO::INDEX, 0), # Query all overlapping tags very fast.
+			'regat_score' => array(GDO::UINT | GDO::INDEX, 0),
+			'regat_langid' => array(GDO::UINT | GDO::INDEX, 0),
+			'regat_tagbits' => array(GDO::UINT | GDO::INDEX, 0), # Query all overlapping tags very fast.
 
 			# v4.2
-			'regat_onsiterank' => array(GDO::UINT|GDO::INDEX, 0),
+			'regat_onsiterank' => array(GDO::UINT | GDO::INDEX, 0),
 
 			# v5.0
 			'site' => array(GDO::JOIN, NULL, array('WC_Site', 'regat_sid', 'site_id')),
@@ -372,7 +372,7 @@ final class WC_RegAt extends GDO
 			return false;
 		}
 		$where = $respect_nonrank ? 'user_options&0x10000000=0' : '';
-		$users = GDO::table('GWF_User')->selectObjects("*", $where, 'user_level DESC', 1, $rank-1);
+		$users = GDO::table('GWF_User')->selectObjects("*", $where, 'user_level DESC', 1, $rank - 1);
 		if (count($users) === 1) {
 			return $users[0];
 		} else {
@@ -395,7 +395,7 @@ final class WC_RegAt extends GDO
 		}
 
 		$table = GDO::table('WC_RegAt');
-		if (false === ($regats = $table->selectObjects('*', "regat_sid=$siteid AND regat_options&4=0", 'regat_solved DESC, regat_uid ASC', 1, $rank-1))) {
+		if (false === ($regats = $table->selectObjects('*', "regat_sid=$siteid AND regat_options&4=0", 'regat_solved DESC, regat_uid ASC', 1, $rank - 1))) {
 			return false;
 		}
 		if (count($regats) === 1) {

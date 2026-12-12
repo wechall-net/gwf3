@@ -24,8 +24,8 @@ final class Dog_Init
 
 		Dog_Timer::init(self::getSleepMillis());
 
-		Dog_Timer::addTimer(array(__CLASS__, 'initTimers'), NULL, count(Dog::getServers())*Dog::CONNECT_WAIT+1, false);
-		Dog_Timer::addTimer(array('Dog', 'botReady'), NULL, count(Dog::getServers())*Dog::CONNECT_WAIT+2, false);
+		Dog_Timer::addTimer(array(__CLASS__, 'initTimers'), NULL, count(Dog::getServers()) * Dog::CONNECT_WAIT + 1, false);
+		Dog_Timer::addTimer(array('Dog', 'botReady'), NULL, count(Dog::getServers()) * Dog::CONNECT_WAIT + 2, false);
 
 		self::$STARTUP_TIME = microtime(true);
 

@@ -13,8 +13,8 @@ final class WC_SiteAdmin extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'siteadmin_uid' => array(GDO::OBJECT|GDO::PRIMARY_KEY, GDO::NOT_NULL, array('GWF_User', 'siteadmin_uid', 'user_id')),
-			'siteadmin_sid' => array(GDO::UINT|GDO::PRIMARY_KEY),
+			'siteadmin_uid' => array(GDO::OBJECT | GDO::PRIMARY_KEY, GDO::NOT_NULL, array('GWF_User', 'siteadmin_uid', 'user_id')),
+			'siteadmin_sid' => array(GDO::UINT | GDO::PRIMARY_KEY),
 		);
 	}
 

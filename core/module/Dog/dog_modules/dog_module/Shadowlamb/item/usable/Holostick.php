@@ -182,8 +182,8 @@ class Item_Holostick extends Item_Credstick
 
 	protected function calcItemPushPrice(SR_Player $player, $have_amt, $have_worth, $have_weight)
 	{
-		$price = self::PRICE_PER_KG * ($have_weight/1000);
-		$price += self::PRICE_PER_KNY * ($have_worth/1000);
+		$price = self::PRICE_PER_KG * ($have_weight / 1000);
+		$price += self::PRICE_PER_KNY * ($have_worth / 1000);
 		$price += self::PRICE_PER_TRANSACTION;
 		return round($price, 2);
 	}

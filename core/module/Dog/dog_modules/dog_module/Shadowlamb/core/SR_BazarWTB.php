@@ -10,8 +10,8 @@ final class SR_BazarWTB extends GDO
 	{
 		return array(
 			'sr4bb_id' => array(GDO::AUTO_INCREMENT),
-			'sr4bb_pname' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I|GDO::INDEX, GDO::NOT_NULL, 63),
-			'sr4bb_iname' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'sr4bb_pname' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I | GDO::INDEX, GDO::NOT_NULL, 63),
+			'sr4bb_iname' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'sr4bb_price' => array(GDO::UINT, GDO::NOT_NULL),
 			'sr4bb_iamt' => array(GDO::UINT, 1),
 		);

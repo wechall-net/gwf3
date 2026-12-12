@@ -9,8 +9,8 @@ final class Dog_PG extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'lpg_uid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'lpg_time' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
+			'lpg_uid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'lpg_time' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
 		);
 	}
 

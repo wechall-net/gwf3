@@ -9,6 +9,6 @@ final class SR_DummyPlayer extends SR_Player
 	public function __construct($data)
 	{
 		parent::__construct($data);
-		self::$dog_user = new Dog_User(array('user_sid'=>'0', 'user_name'=>'__FAKE__', 'user_lang'=>'en'));
+		self::$dog_user = new Dog_User(array('user_sid' => '0', 'user_name' => '__FAKE__', 'user_lang' => 'en'));
 	}
 }

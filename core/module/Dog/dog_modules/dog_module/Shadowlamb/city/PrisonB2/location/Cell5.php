@@ -28,7 +28,7 @@ final class PrisonB2_Cell5 extends SR_SearchRoom
 	{
 		if ($this->isMaloisHere($player))
 		{
-			return array('talk'=>'PrisonB2_Malois');
+			return array('talk' => 'PrisonB2_Malois');
 		} else
 		{
 			return array();

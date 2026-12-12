@@ -17,9 +17,9 @@ final class GWF_IP2Country extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'ip2c_start' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'ip2c_end' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'ip2c_cid' => array(GDO::UINT| GDO::NOT_NULL),
+			'ip2c_start' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'ip2c_end' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'ip2c_cid' => array(GDO::UINT | GDO::NOT_NULL),
 		);
 	}
 

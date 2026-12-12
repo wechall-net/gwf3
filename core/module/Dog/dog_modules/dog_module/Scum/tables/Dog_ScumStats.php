@@ -9,7 +9,7 @@ final class Dog_ScumStats extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'scums_userid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'scums_userid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'scums_games' => array(GDO::UINT, 0),
 			'scums_won' => array(GDO::UINT, 0),
 			'scums_score' => array(GDO::UINT, 0),

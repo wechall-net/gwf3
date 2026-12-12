@@ -52,7 +52,7 @@ final class WeChall_SiteRankings extends GWF_Method
 			'site' => $site,
 			'sites' => $site->getSimilarSites(),
 			'site_quickjump' => $this->module->templateSiteQuickjumpRanking(),
-			'rank' => $from+1,
+			'rank' => $from + 1,
 			'page_menu' => GWF_PageMenu::display($page, $nPages, GWF_WEB_ROOT . 'site/ranking/for/' . $site->getID() . '/' . $site->urlencodeSEO('site_name') . '/page-%PAGE%'),
 			'page_title' => $title,
 		);

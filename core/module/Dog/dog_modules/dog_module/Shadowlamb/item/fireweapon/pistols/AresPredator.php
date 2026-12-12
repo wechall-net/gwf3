@@ -12,7 +12,7 @@ final class Item_AresPredator extends SR_Pistol
 	public function getItemPrice() { return 550; }
 	public function getItemDescription() { return 'The famous "Ares Predator(tm)".'; }
 
-	public function getItemRequirements() { return array('firearms'=>0); }
+	public function getItemRequirements() { return array('firearms' => 0); }
 
 	public function getItemModifiersA(SR_Player $player)
 	{

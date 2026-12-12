@@ -19,7 +19,7 @@ final class Quest_Delaware_DallasJ3 extends SR_Quest
 			return $this->onSolve($player);
 		} else
 		{
-			return $npc->reply($this->lang('more', array($need-$have)));
+			return $npc->reply($this->lang('more', array($need - $have)));
 			// 			return $npc->reply(sprintf('Please kill %d more Trolls.', $need-$have));
 		}
 	}

@@ -11,8 +11,8 @@ final class GWF_AuditAddUser extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'username' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::PRIMARY_KEY, 32),
-			'password' => array(GDO::TEXT|GDO::ASCII|GDO::CASE_S, GDO::NULL),
+			'username' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::PRIMARY_KEY, 32),
+			'password' => array(GDO::TEXT | GDO::ASCII | GDO::CASE_S, GDO::NULL),
 		);
 	}
 }

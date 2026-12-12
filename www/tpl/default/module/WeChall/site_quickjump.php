@@ -147,11 +147,11 @@ switch(Common::getGetString('me'))
 
 echo '&nbsp;|&nbsp;' . PHP_EOL;
 
-echo WC_HTML::button('btn_all_sites', GWF_WEB_ROOT . 'all_sites', $which==='5');
-echo WC_HTML::button('btn_active_sites', GWF_WEB_ROOT . 'active_sites', $which==='1');
-echo WC_HTML::button('btn_graveyard', GWF_WEB_ROOT . 'graveyard', $which==='2');
-echo WC_HTML::button('btn_not_ranked', GWF_WEB_ROOT . 'not_ranked', $which==='4');
-echo WC_HTML::button('btn_coming_soon', GWF_WEB_ROOT . 'coming_soon', $which==='3');
+echo WC_HTML::button('btn_all_sites', GWF_WEB_ROOT . 'all_sites', $which === '5');
+echo WC_HTML::button('btn_active_sites', GWF_WEB_ROOT . 'active_sites', $which === '1');
+echo WC_HTML::button('btn_graveyard', GWF_WEB_ROOT . 'graveyard', $which === '2');
+echo WC_HTML::button('btn_not_ranked', GWF_WEB_ROOT . 'not_ranked', $which === '4');
+echo WC_HTML::button('btn_coming_soon', GWF_WEB_ROOT . 'coming_soon', $which === '3');
 
 $user = GWF_User::getStaticOrGuest();
 if (WC_SiteAdmin::isSiteAdmin($user->getID()))

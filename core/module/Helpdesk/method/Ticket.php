@@ -215,12 +215,12 @@ final class Helpdesk_Ticket extends GWF_Method
 
 		if ($add > 0)
 		{
-			if ($old+$add > 20) {
+			if ($old + $add > 20) {
 				return $this->module->error('err_priority', array(0, 20));
 			}
 		} else
 		{
-			if ($old+$add < 0) {
+			if ($old + $add < 0) {
 				return $this->module->error('err_priority', array(0, 20));
 			}
 		}

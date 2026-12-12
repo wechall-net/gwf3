@@ -11,8 +11,8 @@ final class GWF_PMFolder extends GDO
 	{
 		return array(
 			'pmf_id' => array(GDO::AUTO_INCREMENT),
-			'pmf_uid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
-			'pmf_name' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, true, 63),
+			'pmf_uid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
+			'pmf_name' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, true, 63),
 			'pmf_count' => array(GDO::UINT, 0),
 		);
 	}
@@ -148,11 +148,11 @@ final class GWF_PMFolder extends GDO
 	{
 		$folders = self::getFolders($user->getID());
 		$back = sprintf('<select name="%s">', $name);
-		$back .= sprintf('<option value="0"%s>%s</option>', GWF_HTML::selected($selected==='0'), $module->lang('sel_folder'));
+		$back .= sprintf('<option value="0"%s>%s</option>', GWF_HTML::selected($selected === '0'), $module->lang('sel_folder'));
 		foreach ($folders as $folder)
 		{
 			$fid = $folder->getVar('pmf_id');
-			$back .= sprintf('<option value="%s"%s>%s</option>', $fid, GWF_HTML::selected($selected===$fid), $folder->display('pmf_name'));
+			$back .= sprintf('<option value="%s"%s>%s</option>', $fid, GWF_HTML::selected($selected === $fid), $folder->display('pmf_name'));
 		}
 		$back .= '</select>';
 		return $back;

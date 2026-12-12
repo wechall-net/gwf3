@@ -11,11 +11,11 @@ final class GWF_ForumPostHistory extends GDO
 	{
 		return array(
 			'fph_id' => array(GDO::AUTO_INCREMENT),
-			'fph_pid' => array(GDO::UINT|GDO::INDEX, true),
+			'fph_pid' => array(GDO::UINT | GDO::INDEX, true),
 			'fph_euid' => array(GDO::UINT, true),
 			'fph_gid' => array(GDO::UINT, true),
-			'fph_date' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, true, GWF_Date::LEN_SECOND),
-			'fph_message' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'fph_date' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S, true, GWF_Date::LEN_SECOND),
+			'fph_message' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'fph_options' => array(GDO::UINT, 0),
 		);
 	}

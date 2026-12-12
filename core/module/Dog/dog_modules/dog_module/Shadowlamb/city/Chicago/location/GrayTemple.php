@@ -20,18 +20,18 @@ final class Chicago_GrayTemple extends SR_School
 	{
 		$p = $player->getTemp(Seattle_Shamane::TEMP_PISSED, 0) * 250;
 		return array(
-			array('berzerk', 3500+$p),
-			array('blow', 2500+$p),
+			array('berzerk', 3500 + $p),
+			array('blow', 2500 + $p),
 			//W			array('bunny', 2500+$p),
 			//W			array('calm', 2500+$p),
-			array('chameleon', 3500+$p),
+			array('chameleon', 3500 + $p),
 			//B			array('fireball', 4500+$p),
 			//B			array('firebolt', 2500+$p),
 			//B			array('firewall', 8500+$p),
 			//B			array('flu', 2000+$p),
-			array('freeze', 4500+$p),
-			array('goliath', 3500+$p),
-			array('hawkeye', 3500+$p),
+			array('freeze', 4500 + $p),
+			array('goliath', 3500 + $p),
+			array('hawkeye', 3500 + $p),
 			//W			array('heal', 4500+$p),
 			// 			array('magicarp', 19500+$p),
 			//B			array('poison_dart', 4000+$p),
@@ -41,7 +41,7 @@ final class Chicago_GrayTemple extends SR_School
 			// 			array('teleportiii', 500000+$p),
 			// 			array('teleportiv', 5000000+$p),
 			// 			array('tornado', 17000+$p),
-			array('turtle', 6500+$p),
+			array('turtle', 6500 + $p),
 			// 			array('vulcano', 25000+$p),
 			// 			array('whirlwind', 9500+$p),
 		);

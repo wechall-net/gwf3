@@ -10,7 +10,7 @@ final class Scrambler
 	public static function getScrambled($length=35)
 	{
 		$scramble = '';
-		for ($i=0; $i<$length; $i++) {
+		for ($i=0; $i < $length; $i++) {
 			$scramble .= self::$moves[self::nextRand()];
 			$scramble .= self::$amount[rand(1, 4)];
 			$scramble .= ' ';

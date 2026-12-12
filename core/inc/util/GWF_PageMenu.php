@@ -12,7 +12,7 @@ final class GWF_PageMenu
 	 */
 	public static function getFrom($page, $rowsPerPage)
 	{
-		$back = ((int)$page-1) * $rowsPerPage;
+		$back = ((int)$page - 1) * $rowsPerPage;
 		return Common::clamp($back, 0);
 	}
 
@@ -24,7 +24,7 @@ final class GWF_PageMenu
 	 */
 	public static function getPageForPos($pos, $ipp)
 	{
-		return (int)((($pos-1)/((int)$ipp)) + 1);
+		return (int)((($pos - 1) / ((int)$ipp)) + 1);
 	}
 
 	public static function getPageFor(GDO $gdo, $condition, $orderby, $ipp, $joins=NULL)
@@ -40,7 +40,7 @@ final class GWF_PageMenu
 	 */
 	public static function getPagecount($itemsPerPage, $numItems)
 	{
-		return max(array(intval((($numItems-1) / $itemsPerPage)+1), 1));
+		return max(array(intval((($numItems - 1) / $itemsPerPage) + 1), 1));
 	}
 
 	/**
@@ -75,12 +75,12 @@ final class GWF_PageMenu
 			$end = $nPages;
 		}
 
-		for ($i = $page+1; $i <= $end; $i++)
+		for ($i = $page + 1; $i <= $end; $i++)
 		{
 			$pages[$i] = " href=\"" . self::replaceHref($href, $i) . "\"";
 		}
-		if ($end+1 < $nPages) {
-			$pages[$nPages-1] = false;
+		if ($end + 1 < $nPages) {
+			$pages[$nPages - 1] = false;
 		}
 
 		$pages[$nPages] = " href=\"" . self::replaceHref($href, $nPages) . "\"";
@@ -154,7 +154,7 @@ final class GWF_PageMenu
 		if ($page < 2) {
 			return '';
 		}
-		return sprintf('<a href="%s">%s</a>', self::replaceHref($pagemenuHREF, $page-1), GWF_HTML::lang('pagemenu_prev'));
+		return sprintf('<a href="%s">%s</a>', self::replaceHref($pagemenuHREF, $page - 1), GWF_HTML::lang('pagemenu_prev'));
 	}
 
 	public static function nextPage($page, $nPages, $pagemenuHREF)
@@ -162,6 +162,6 @@ final class GWF_PageMenu
 		if ($page >= $nPages) {
 			return '';
 		}
-		return sprintf('<a href="%s">%s</a>', self::replaceHref($pagemenuHREF, $page+1), GWF_HTML::lang('pagemenu_next'));
+		return sprintf('<a href="%s">%s</a>', self::replaceHref($pagemenuHREF, $page + 1), GWF_HTML::lang('pagemenu_next'));
 	}
 }

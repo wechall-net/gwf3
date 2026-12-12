@@ -11,9 +11,9 @@ final class WC_SiteCats extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'sitecat_name' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::PRIMARY_KEY, GDO::NOT_NULL, self::MAX_LEN),
-			'sitecat_sid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'sitecat_bit' => array(GDO::UINT|GDO::INDEX, 0),
+			'sitecat_name' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S | GDO::PRIMARY_KEY, GDO::NOT_NULL, self::MAX_LEN),
+			'sitecat_sid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'sitecat_bit' => array(GDO::UINT | GDO::INDEX, 0),
 		);
 	}
 

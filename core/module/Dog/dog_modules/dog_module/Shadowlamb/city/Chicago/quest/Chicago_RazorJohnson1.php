@@ -26,7 +26,7 @@ final class Quest_Chicago_RazorJohnson1 extends SR_Quest
 			return $this->onSolve($player);
 		} else
 		{
-			return $npc->reply(sprintf('We could still need %d ElectricPart(s).', $need-$have));
+			return $npc->reply(sprintf('We could still need %d ElectricPart(s).', $need - $have));
 		}
 	}
 

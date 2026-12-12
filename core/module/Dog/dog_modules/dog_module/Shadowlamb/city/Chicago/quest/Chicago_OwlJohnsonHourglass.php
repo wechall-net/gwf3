@@ -24,7 +24,7 @@ final class Quest_Chicago_OwlJohnsonHourglass extends SR_Quest
 			return $this->onSolve($player);
 		} else
 		{
-			return $npc->reply(sprintf('Sup chipper?', $need-$have));
+			return $npc->reply(sprintf('Sup chipper?', $need - $have));
 		}
 	}
 

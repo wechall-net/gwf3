@@ -1,7 +1,7 @@
 <?php
 final class Seattle_Subway extends SR_Subway
 {
-	public function getNPCS(SR_Player $player) { return array('talk'=>'Seattle_Passenger'); }
+	public function getNPCS(SR_Player $player) { return array('talk' => 'Seattle_Passenger'); }
 	public function getFoundPercentage() { return 100.00; }
 
 	// 	public function getFoundText(SR_Player $player) { return 'You found the Seattle subway. You can travel to other cities from here.'; }

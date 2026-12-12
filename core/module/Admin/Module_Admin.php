@@ -54,7 +54,7 @@ final class Module_Admin extends GWF_Module
 	### Superuser Password ###
 	##########################
 	public function isSuperuser() { return GWF_Session::getOrDefault(self::SUPERHASH_SESS, 0) > time(); }
-	public function onEnteredHash() { GWF_Session::set(self::SUPERHASH_SESS, time()+$this->cfgSuperTime()); }
+	public function onEnteredHash() { GWF_Session::set(self::SUPERHASH_SESS, time() + $this->cfgSuperTime()); }
 	private function checkSuperuserPassword()
 	{
 		if ($this->cfgHasPassword())

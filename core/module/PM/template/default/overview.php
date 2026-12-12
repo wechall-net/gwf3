@@ -41,7 +41,7 @@ $headers = array(
 			$reply = GWF_Button::reply($pm->getReplyHREF(), $tLang->lang('btn_reply'));
 			$fromid = $pm->getFromID();
 			$toid = $pm->getToID();
-			$own = $fromid===$toid ? GWF_Session::getUser()->displayProfileLink() : '';
+			$own = $fromid === $toid ? GWF_Session::getUser()->displayProfileLink() : '';
 			$href = $pm->getDisplayHREF();
 			$html_class = $pm->getHTMLClass();
 			$icon = sprintf('<a href="%s" class="gwf_pm_icon %s" title="%s" ></a>', $href, $html_class, $tLang->lang($html_class));

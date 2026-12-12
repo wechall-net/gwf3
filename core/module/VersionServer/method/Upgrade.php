@@ -84,7 +84,7 @@ final class VersionServer_Upgrade extends GWF_Method
 		# Create ZIP
 		$archive = new GWF_ZipArchive();
 		$archivename = sprintf('extra/temp/upgrade_%s_%s.zip', $this->client->getVar('vsc_uid'), $this->datestamp);
-		if (false === ($archive->open($archivename, ZipArchive::CREATE|ZipArchive::CM_REDUCE_4))) {
+		if (false === ($archive->open($archivename, ZipArchive::CREATE | ZipArchive::CM_REDUCE_4))) {
 			fclose($fhManifest);
 			return $this->module->error('err_zip', __FILE__, __LINE__);
 		}

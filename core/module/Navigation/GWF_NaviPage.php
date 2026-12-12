@@ -11,22 +11,22 @@ final class GWF_NaviPage extends GDO
 	{
 		return array(
 			'page_id' => array(GDO::AUTO_INCREMENT),
-			'page_otherid' => array(GDO::UINT|GDO::INDEX, 0),
-			'page_lang' => array(GDO::UINT|GDO::INDEX, 0),
+			'page_otherid' => array(GDO::UINT | GDO::INDEX, 0),
+			'page_lang' => array(GDO::UINT | GDO::INDEX, 0),
 			//			'page_author' => array(GDO::UINT, 0),
 			//			'page_author_name' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 63),
-			'page_groups' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
+			'page_groups' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_S),
 			//			'page_create_date' => array(GDO::DATE|GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			//			'page_date' => array(GDO::DATE|GDO::INDEX, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
 			//			'page_time' => array(GDO::UINT, GDO::NOT_NULL),
-			'page_url' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'page_title' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'page_url' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'page_title' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'page_cat' => array(GDO::UINT, 0),
 			//			'page_meta_tags' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'page_meta_desc' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'page_meta_desc' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			//			'page_content' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
 			'page_views' => array(GDO::UINT, 0), // activated for statistics
-			'page_options' => array(GDO::UINT|GDO::INDEX, 0),
+			'page_options' => array(GDO::UINT | GDO::INDEX, 0),
 			//			'page_menu_pos' => array(GDO::INT|GDO::INDEX, -1),
 		);
 	}

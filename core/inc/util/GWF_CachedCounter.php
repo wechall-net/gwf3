@@ -15,7 +15,7 @@ final class GWF_CachedCounter extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'count_key' => array(GDO::PRIMARY_KEY|GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 63),
+			'count_key' => array(GDO::PRIMARY_KEY | GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 63),
 			'count_value' => array(GDO::UINT, 0),
 		);
 	}

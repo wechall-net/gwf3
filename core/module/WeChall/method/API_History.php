@@ -165,8 +165,8 @@ final class WeChall_API_History extends GWF_Method
 			$entry[5] . '::' .
 			$entry[6] . '::' .
 			$entry[7] . '::' .
-			sprintf('%.02f%%', $entry[8]/100) . '::' .
-			sprintf('%.02f%%', $entry[9]/100) . '::' .
+			sprintf('%.02f%%', $entry[8] / 100) . '::' .
+			sprintf('%.02f%%', $entry[9] / 100) . '::' .
 			$entry[10] . '::' .
 			$entry[11] . "\n";
 	}

@@ -20,7 +20,7 @@ abstract class GWF_PaymentModule extends GWF_Module
 	##################
 	//	public function getDefaultAutoLoad() { return true; }
 	public function getDefaultPriority() { return GWF_Module::DEFAULT_PRIORITY + 1; } # Start at least one later
-	public function getDependencies() { return array('Payment'=>1.00); }
+	public function getDependencies() { return array('Payment' => 1.00); }
 	public function onInstall($dropTable)
 	{
 		return

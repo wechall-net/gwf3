@@ -58,7 +58,7 @@ final class WeChall_RankingActive extends GWF_Method
 		$userdata = $this->selectUsers($ipp, $from);
 
 		$tVars = array(
-			'rank' => $from+1,
+			'rank' => $from + 1,
 			'highlight_rank' => 1,
 			'sites' => $this->getSites(),
 			'userdata' => $userdata,

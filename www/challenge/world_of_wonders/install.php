@@ -17,7 +17,7 @@ $url = 'challenge/world_of_wonders/index.php';
 $creators = 'Gizmore';
 $tags = 'Fun,Stegano';
 $verbose = true;
-$options = WC_Challenge::CASE_I|WC_Challenge::NO_SPACES|WC_Challenge::HASHED_PASSWORD;
+$options = WC_Challenge::CASE_I | WC_Challenge::NO_SPACES | WC_Challenge::HASHED_PASSWORD;
 
 WC_Challenge::installChallenge($title, $solution, $score, $url, $creators, $tags, $verbose, $options);
 

@@ -26,14 +26,14 @@ final class GWF_ForumBoard extends GDO
 	{
 		return array(
 			'board_bid' => array(GDO::AUTO_INCREMENT), // Board ID
-			'board_pid' => array(GDO::INT|GDO::UNSIGNED|GDO::INDEX, 0), // Parent ID
-			'board_gid' => array(GDO::INT|GDO::UNSIGNED, 0), // Group ID
+			'board_pid' => array(GDO::INT | GDO::UNSIGNED | GDO::INDEX, 0), // Parent ID
+			'board_gid' => array(GDO::INT | GDO::UNSIGNED, 0), // Group ID
 
 			'board_pos' => array(GDO::UINT, GDO::NULL), // Position/order
 			'board_options' => array(GDO::UINT, 0),
 
-			'board_title' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, true),
-			'board_descr' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, true),
+			'board_title' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, true),
+			'board_descr' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, true),
 
 			'board_postcount' => array(GDO::UINT, 0),
 			'board_threadcount' => array(GDO::UINT, 0),
@@ -125,9 +125,9 @@ final class GWF_ForumBoard extends GDO
 	public static function init($with_permission=true, $flush_cache=false)
 	{
 		static $inited = false;
-		if ($flush_cache===true || $inited===false) {
+		if ($flush_cache === true || $inited === false) {
 			$boards = self::table(__CLASS__);
-			$permquery = $with_permission===true ? self::getPermQuery() : '';
+			$permquery = $with_permission === true ? self::getPermQuery() : '';
 			$bby = Common::getGet('bby', 'board_pos');
 			$bdir = Common::getGet('bdir', 'ASC');
 			$orderby = $boards->getMultiOrderby($bby, $bdir);

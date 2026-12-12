@@ -19,7 +19,7 @@ final class SERIAL_LoginForm
 
 		$_COOKIE['serial_user'] = $serial;
 
-		setcookie('serial_user', $serial, time()+31536000, GWF_WEB_ROOT_NO_LANG, GWF_DOMAIN, false, true);
+		setcookie('serial_user', $serial, time() + 31536000, GWF_WEB_ROOT_NO_LANG, GWF_DOMAIN, false, true);
 	}
 }
 ?>

@@ -20,13 +20,13 @@ final class Module_Register extends GWF_Module
 			'auto_login' => array(true, 'bool'),
 			'country_select' => array(false, 'bool'),
 			'min_age' => array('0', 'int', '0', '42'),
-			'ip_usetime' => array('1 seconds', 'time', '0', 60*60*24*365),
+			'ip_usetime' => array('1 seconds', 'time', '0', 60 * 60 * 24 * 365),
 			'force_tos' => array(true, 'bool'),
 			'captcha' => array(false, 'bool'),
 			'email_twice' => array(false, 'bool'),
 			'plaintextpass' => array(false, 'bool'),
 			'activation_pp' => array('50', 'int', '1', '250'),
-			'ua_threshold' => array('24 hours', 'time', 60*15, 60*60*24*7),
+			'ua_threshold' => array('24 hours', 'time', 60 * 15, 60 * 60 * 24 * 7),
 			'reg_toslink' => array(GWF_WEB_ROOT . 'tos', 'text', 0 , 512),
 			'reg_detect_country' => array(true, 'bool'),
 			//			'signup_moderation' => array(false, 'bool'),
@@ -52,7 +52,7 @@ final class Module_Register extends GWF_Module
 	{
 		$duration = $this->getIPTimeout();
 		$users = GDO::table('GWF_User');
-		$cut = GWF_Time::getDate(GWF_Date::LEN_SECOND, time()-$duration);
+		$cut = GWF_Time::getDate(GWF_Date::LEN_SECOND, time() - $duration);
 		$ip = $users->escape(GWF_IP6::getIP(GWF_IP_EXACT));
 		return $users->selectFirst('1',"user_regip='$ip' AND user_regdate>'$cut'") !== false;
 	}

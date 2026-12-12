@@ -15,7 +15,7 @@ final class Quest_Redmond_Shrine extends SR_Quest
 			$this->onSolve($player);
 		} else
 		{
-			$player->message($this->lang('more', array($need-$have)));
+			$player->message($this->lang('more', array($need - $have)));
 			// 			$player->message(sprintf('Hello my friend. Please bring us %d more WoodNunchaku.', $need-$have));
 		}
 	}

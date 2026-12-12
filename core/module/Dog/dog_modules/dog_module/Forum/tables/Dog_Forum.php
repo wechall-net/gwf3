@@ -10,9 +10,9 @@ final class Dog_Forum extends GDO
 	{
 		return array(
 			'df_id' => array(GDO::AUTO_INCREMENT),
-			'df_url' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 255),
+			'df_url' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 255),
 			'df_date' => array(GDO::DATE, GDO::NULL, GWF_Date::LEN_SECOND),
-			'df_title' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, 24),
+			'df_title' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, 24),
 			'df_last' => array(GDO::UINT, 0),
 			'df_options' => array(GDO::UINT, 0),
 		);

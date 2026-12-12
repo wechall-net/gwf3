@@ -32,15 +32,15 @@ final class GWF_VoteMulti extends GDO
 	{
 		return array(
 			'vm_id' => array(GDO::AUTO_INCREMENT),
-			'vm_uid' => array(GDO::UINT|GDO::INDEX),
+			'vm_uid' => array(GDO::UINT | GDO::INDEX),
 
-			'vm_gid' => array(GDO::UINT|GDO::INDEX),
-			'vm_level' => array(GDO::UINT|GDO::INDEX),
+			'vm_gid' => array(GDO::UINT | GDO::INDEX),
+			'vm_level' => array(GDO::UINT | GDO::INDEX),
 
 			'vm_date' => array(GDO::DATE, GDO::NOT_NULL, self::DATE_LEN),
 			//			'vm_expiredate' => array(GDO::DATE, GDO::NOT_NULL, self::DATE_LEN),
 			'vm_name' => array(GDO::TOKEN, GDO::NOT_NULL, 63),
-			'vm_title' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'vm_title' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'vm_options' => array(GDO::UINT, 0),
 
 			# The choices as array
@@ -78,7 +78,7 @@ final class GWF_VoteMulti extends GDO
 	###############
 	public function canSeeOutcome($user)
 	{
-		switch ($this->getOptions()&self::VIEW_FLAGS)
+		switch ($this->getOptions() & self::VIEW_FLAGS)
 		{
 			case self::SHOW_RESULT_NEVER: return false;
 			case self::SHOW_RESULT_VOTED: return $this->hasVoted($user);
@@ -257,7 +257,7 @@ final class GWF_VoteMulti extends GDO
 			$count = 1;
 		} else {
 			if (1 === preg_match('/^_(?:x|y)_.+_(\\d+)$/D', $name, $matches)) {
-				$count = $matches[1]+1;
+				$count = $matches[1] + 1;
 			} else {
 				$count = 1;
 			}

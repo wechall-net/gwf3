@@ -16,11 +16,11 @@ final class Dog_News extends GDO
 	{
 		return array(
 			'ln_id' => array(GDO::AUTO_INCREMENT),
-			'ln_fid' => array(GDO::UINT|GDO::INDEX, GDO::NOT_NULL),
+			'ln_fid' => array(GDO::UINT | GDO::INDEX, GDO::NOT_NULL),
 			'ln_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND),
-			'ln_title' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
-			'ln_url' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'ln_descr' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
+			'ln_title' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_S),
+			'ln_url' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'ln_descr' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
 			'ln_options' => array(GDO::UINT, 0),
 		);
 	}

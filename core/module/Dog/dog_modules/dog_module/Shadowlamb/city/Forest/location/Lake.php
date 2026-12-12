@@ -55,7 +55,7 @@ final class Forest_Lake extends SR_SearchRoom
 	{
 		$p = $player->getParty();
 		$mc = $p->getMemberCount();
-		return Common::clamp(rand(2, 3+$mc), 2, 8);
+		return Common::clamp(rand(2, 3 + $mc), 2, 8);
 	}
 
 	private function onSparkleItem(SR_Player $player)

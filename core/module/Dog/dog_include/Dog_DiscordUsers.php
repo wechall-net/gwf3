@@ -7,8 +7,8 @@ final class Dog_DiscordUsers extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'du_name' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::PRIMARY_KEY, GDO::NOT_NULL, 63),
-			'du_guid' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S, GDO::NOT_NULL, 24),
+			'du_name' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S | GDO::PRIMARY_KEY, GDO::NOT_NULL, 63),
+			'du_guid' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S, GDO::NOT_NULL, 24),
 		);
 	}
 

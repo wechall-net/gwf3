@@ -37,7 +37,7 @@ final class PaymentPaypal_ConfirmCheckout extends GWF_Method
 		$resArray = Paypal_Util::hash_call('GetExpressCheckoutDetails', $nvpstr);
 
 		$ack = strtoupper($resArray["ACK"]);
-		if($ack=="SUCCESS")
+		if($ack == "SUCCESS")
 		{
 			$order->saveVar('order_xtoken', serialize($resArray));
 			$module2 = $order->getOrderModule();

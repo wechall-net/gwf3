@@ -17,9 +17,9 @@ final class GWF_News extends GDO
 	{
 		return array(
 			'news_id' => array(GDO::AUTO_INCREMENT),
-			'news_date' => array(GDO::CHAR|GDO::ASCII|GDO::CASE_S, '200912312359', GWF_NEWS_DATE_LEN),
-			'news_catid' => array(GDO::INT|GDO::INDEX|GDO::UNSIGNED, 0, 11),
-			'news_userid' => array(GDO::OBJECT|GDO::INDEX, 0, array('GWF_User', 'news_userid', 'user_id')),
+			'news_date' => array(GDO::CHAR | GDO::ASCII | GDO::CASE_S, '200912312359', GWF_NEWS_DATE_LEN),
+			'news_catid' => array(GDO::INT | GDO::INDEX | GDO::UNSIGNED, 0, 11),
+			'news_userid' => array(GDO::OBJECT | GDO::INDEX, 0, array('GWF_User', 'news_userid', 'user_id')),
 			'news_readby' => array(GDO::BLOB),
 			'news_options' => array(GDO::UINT, 0),
 			# Joins

@@ -8,8 +8,8 @@ final class Hangman_Words extends GDO
 	{
 		return array(
 			'hangman_id' => array(GDO::AUTO_INCREMENT),
-			'hangman_text' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'hangman_iso' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_S|GDO::INDEX, 'en', 4),
+			'hangman_text' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'hangman_iso' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_S | GDO::INDEX, 'en', 4),
 			//			'hangman_rating' => array(GDO::INT, 0),
 			//			'hangman_date' => array(GDO::DATE, GDO::NOT_NULL, 14),
 		);

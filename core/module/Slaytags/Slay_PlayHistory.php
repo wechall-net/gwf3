@@ -9,7 +9,7 @@ final class Slay_PlayHistory extends GDO
 	{
 		return array(
 			'sph_id' => array(GDO::AUTO_INCREMENT),
-			'sph_sid' => array(GDO::UINT|GDO::INDEX, 0), # song id
+			'sph_sid' => array(GDO::UINT | GDO::INDEX, 0), # song id
 			'sph_date' => array(GDO::DATE, GDO::NOT_NULL, GWF_Date::LEN_SECOND), # Play date
 
 			'songs' => array(GDO::JOIN, GDO::NULL, array('Slay_Song', 'sph_sid', 'ss_id')),
@@ -44,7 +44,7 @@ final class Slay_PlayHistory extends GDO
 			return true;
 		}
 
-		$date = GWF_Time::getDate(GWF_Date::LEN_SECOND, $time_end-$song->getVar('ss_duration'));
+		$date = GWF_Time::getDate(GWF_Date::LEN_SECOND, $time_end - $song->getVar('ss_duration'));
 
 		if (false === $song->saveVar('ss_last_played', $date))
 		{

@@ -14,14 +14,14 @@ final class GWF_AuditLog extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'al_id' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'al_eusername' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, GDO::NOT_NULL, 63),
-			'al_username' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, GDO::NOT_NULL, 63),
+			'al_id' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'al_eusername' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S, GDO::NOT_NULL, 63),
+			'al_username' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S, GDO::NOT_NULL, 63),
 			'al_type' => array(GDO::ENUM, GDO::NOT_NULL, self::$TYPES),
 			'al_time_start' => array(GDO::UINT, GDO::NOT_NULL),
 			'al_time_end' => array(GDO::UINT, GDO::NULL),
-			'al_rand' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, GDO::NOT_NULL, 16),
-			'al_data' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I, GDO::NULL),
+			'al_rand' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S, GDO::NOT_NULL, 16),
+			'al_data' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I, GDO::NULL),
 		);
 	}
 

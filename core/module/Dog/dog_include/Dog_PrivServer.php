@@ -11,8 +11,8 @@ final class Dog_PrivServer extends GDO
 	public function getColumnDefines()
 	{
 		return array(
-			'priv_sid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
-			'priv_uid' => array(GDO::UINT|GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'priv_sid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
+			'priv_uid' => array(GDO::UINT | GDO::PRIMARY_KEY, GDO::NOT_NULL),
 			'priv_privs' => array(GDO::UINT, GDO::NOT_NULL),
 		);
 	}

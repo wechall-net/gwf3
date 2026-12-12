@@ -13,7 +13,7 @@ final class Dog_WorkerThread
 	const REPLY = 1;
 	const TYPE_OFFSET = 2;
 	private static $TYPES = array('call', 'exec', 'include', 'eval');
-	private static function type($msgtype) { return self::$TYPES[$msgtype-self::TYPE_OFFSET]; }
+	private static function type($msgtype) { return self::$TYPES[$msgtype - self::TYPE_OFFSET]; }
 	private static function msgtype($type) { return array_search($type, self::$TYPES, true) + self::TYPE_OFFSET; }
 
 	// Do we use fork or sync?
@@ -285,7 +285,7 @@ final class Dog_WorkerThread
 		}
 		// 		chdir('../../../');
 
-		GWF_Log::init(false, GWF_Log::_DEFAULT-GWF_Log::BUFFERED, GWF_PATH . 'www/protected/logs/dog/worker');
+		GWF_Log::init(false, GWF_Log::_DEFAULT - GWF_Log::BUFFERED, GWF_PATH . 'www/protected/logs/dog/worker');
 		GWF_Log::logCron('--================--');
 		GWF_Log::logCron('-= Worker started =-');
 		GWF_Log::logCron('--================--');

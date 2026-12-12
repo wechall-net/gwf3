@@ -43,7 +43,7 @@ final class GWF_Callback
 		if (is_string($callback))
 		{
 			return "{$exists}function $callback()";
-		} elseif ((is_array($callback)) && (count($callback)===2) && (is_string($callback[1])))
+		} elseif ((is_array($callback)) && (count($callback) === 2) && (is_string($callback[1])))
 		{
 			if (is_object($callback[0]))
 			{

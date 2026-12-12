@@ -16,10 +16,10 @@ final class Dog_Repo extends GDO
 		return array(
 			'repo_id' => array(GDO::AUTO_INCREMENT),
 			'repo_type' => array(GDO::ENUM, GDO::NOT_NULL, self::$TYPES),
-			'repo_name' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NOT_NULL, self::NAME_MAXLEN),
-			'repo_url' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_I),
-			'repo_user' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NULL, 63),
-			'repo_pass' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, GDO::NULL, 63),
+			'repo_name' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, GDO::NOT_NULL, self::NAME_MAXLEN),
+			'repo_url' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_I),
+			'repo_user' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, GDO::NULL, 63),
+			'repo_pass' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, GDO::NULL, 63),
 			'repo_options' => array(GDO::UINT, 0),
 		);
 	}

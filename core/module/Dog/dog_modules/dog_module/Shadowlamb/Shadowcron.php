@@ -28,7 +28,7 @@ final class Shadowcron
 		}
 		$parties->free($result);
 		$after = $parties->countRows();
-		printf("I removed %s parties from the database and %s are left.\n", $before-$after, $after);
+		printf("I removed %s parties from the database and %s are left.\n", $before - $after, $after);
 	}
 
 	private static function cleanupPlayers()
@@ -59,7 +59,7 @@ final class Shadowcron
 		}
 		$players->free($result);
 		$after = $players->countRows();
-		printf("I removed %s players from the database and %s are left.\n", $before-$after, $after);
+		printf("I removed %s players from the database and %s are left.\n", $before - $after, $after);
 	}
 
 	private static function cleanupItems()
@@ -83,7 +83,7 @@ final class Shadowcron
 		}
 		$items->free($result);
 		$after = $items->countRows();
-		printf("I removed %s items from the database and %s are left.\n", $before-$after, $after);
+		printf("I removed %s items from the database and %s are left.\n", $before - $after, $after);
 	}
 }
 ?>

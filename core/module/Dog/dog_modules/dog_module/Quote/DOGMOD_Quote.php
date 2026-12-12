@@ -30,7 +30,7 @@ final class DOGMOD_Quote extends Dog_Module
 				$channel instanceof Dog_Channel;
 
 				if ((!$this->isEnabled($server, $channel))
-					||(($minutes = $this->getConfig('rand_quote', 'c')) <= 0))
+					|| (($minutes = $this->getConfig('rand_quote', 'c')) <= 0))
 				{
 					continue;
 				}

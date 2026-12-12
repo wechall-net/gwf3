@@ -19,7 +19,7 @@ final class GWF_PMInstall
 			'pm_welcome' => array(true, 'bool'),
 			'pm_sig_len' => array('255', 'int', 0, '65535'),
 			'pm_msg_len' => array('2048', 'int', 1, '65535'),
-			'pm_fname_len' => array(GWF_User::USERNAME_LENGTH+4, 'int', GWF_User::USERNAME_LENGTH, '96'),
+			'pm_fname_len' => array(GWF_User::USERNAME_LENGTH + 4, 'int', GWF_User::USERNAME_LENGTH, '96'),
 			'pm_title_len' => array('64', 'int', 1, '1024'),
 			'pm_delete' => array(true, 'bool'),
 			'pm_own_bot' => array(false, 'bool'),

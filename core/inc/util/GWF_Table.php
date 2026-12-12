@@ -52,7 +52,7 @@ final class GWF_Table
 		foreach ($headers as $h)
 		{
 			$back .= '<th>' . PHP_EOL;
-			if (!is_array($h) || !isset($h[0]) || $h[0]==='') {
+			if (!is_array($h) || !isset($h[0]) || $h[0] === '') {
 				$back .= '</th>' . PHP_EOL;
 				continue;
 			}
@@ -139,7 +139,7 @@ final class GWF_Table
 		{
 			if (isset($header[1]) && $sortURL !== '')
 			{
-				if($header[1]===false) {
+				if($header[1] === false) {
 					continue;
 				}
 				$curV = array_key_exists($header[1], $cur) ? $cur[$header[1]] : '';

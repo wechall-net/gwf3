@@ -16,21 +16,21 @@ final class WC_Warbox extends GDO
 			'wb_id' => array(GDO::AUTO_INCREMENT),
 			'wb_sid' => array(GDO::UINT, GDO::NOT_NULL),
 
-			'wb_name' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I|GDO::UNIQUE, '', 31),
+			'wb_name' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I | GDO::UNIQUE, '', 31),
 			'wb_challs' => array(GDO::MEDIUMINT, 0), # Sum of
 			'wb_levels' => array(GDO::MEDIUMINT, 0), # ssh and
 			'wb_flags' => array(GDO::MEDIUMINT, 0),  # flags
 			'wb_players' => array(GDO::UINT, 0),
 			'wb_totalscore' => array(GDO::UINT, 0),
 			'wb_port' => array(GDO::UMEDIUMINT, 113),
-			'wb_host' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, GDO::NOT_NULL, 255),
-			'wb_user' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_I, '',  63),
-			'wb_pass' => array(GDO::VARCHAR|GDO::UTF8|GDO::CASE_S, '',  63),
-			'wb_weburl' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
-			'wb_ip' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, '',  63),
-			'wb_ip2' => array(GDO::VARCHAR|GDO::ASCII|GDO::CASE_I, '',  63),
-			'wb_whitelist' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
-			'wb_blacklist' => array(GDO::TEXT|GDO::UTF8|GDO::CASE_S),
+			'wb_host' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S, GDO::NOT_NULL, 255),
+			'wb_user' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_I, '',  63),
+			'wb_pass' => array(GDO::VARCHAR | GDO::UTF8 | GDO::CASE_S, '',  63),
+			'wb_weburl' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_S),
+			'wb_ip' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_I, '',  63),
+			'wb_ip2' => array(GDO::VARCHAR | GDO::ASCII | GDO::CASE_I, '',  63),
+			'wb_whitelist' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_S),
+			'wb_blacklist' => array(GDO::TEXT | GDO::UTF8 | GDO::CASE_S),
 			'wb_launched_at' => array(GDO::DATE, GDO::NULL, GWF_Date::LEN_DAY),
 
 			'wb_created_at' => array(GDO::DATE, GDO::NULL, GWF_Date::LEN_SECOND),

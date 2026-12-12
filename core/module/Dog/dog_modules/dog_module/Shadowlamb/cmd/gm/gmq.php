@@ -107,7 +107,7 @@ final class Shadowcmd_gmq extends Shadowcmd
 		# Not amount or data --> set status
 
 		$old = $quest->getOptions();
-		$new = $args[2]*1; # XXX ugly conversion to int (allowing "0x...")
+		$new = $args[2] * 1; # XXX ugly conversion to int (allowing "0x...")
 
 		$quest->saveOption(-1,false); # first clear all bits
 		$quest->saveOption($new);
