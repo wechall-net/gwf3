@@ -49,8 +49,6 @@ if (isset($_GET['ajax'])) {
 	return;
 }
 
-$mb = (WC_HTML::wantFooter()) ? ' style="margin-bottom: -48px;"' : '';
-
 # HTML Header
 //echo GWF_Website::getPagehead();
 if (!defined('NO_HEADER_PLEASE')) {
