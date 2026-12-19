@@ -98,13 +98,13 @@ Sum:    €  272,00
 Goal:   €  726,00
 </pre>
 
-<pre>Donations 2026:    6 donation
-Sum:    €  558,69
+<pre>Donations 2026:    9 donation
+Sum:    €  883,69
 Goal:   €  726,00
 </pre>
 
-<pre>Totals:           56 donations
-Sum:    € 3491,06
+<pre>Totals:           59 donations
+Sum:    € 3816,06 + [€5,00 * months of lordOric]
 Goal:   € 3396,00
 </pre>
 
@@ -188,7 +188,9 @@ Goal:   € 3396,00
 <li><span class="dodate">1.Nov.2026</span> – <em>&quot;I encourage you to experience as many wargames as possible, whether they are classic, mid-generation, or modern platforms.&quot;</em> – <a class="donor" href="/profile/rayaseiren">rayaseiren</a></li>
 <li><span class="dodate">3.Nov.2026</span> – <em>&quot;137 more to create some momentum!&quot;</em> – <a class="donor" href="/profile/Hertz">Hertz</a></li>
 <li><span class="dodate">7.Nov.2026</span> – <em>&quot;cheers to the maintainers!&quot;</em> – <a class="donor" href="/profile/wekito">wekito</a></li>
-</ol>
+<li><span class="dodate">1.Dec.2026</span> – <em>&quot;A small contribution, a great joy from sisyang&quot;</em> – <a class="donor" href="/profile/sisyang">sisyang</a></li></ol>
+<li><span class="dodate">3.Dec.2026</span> – <em>&quot;&quot;</em> – <a class="donor" href="/profile/HyperWichtel">HyperWichtel</a></li>
+<li><span class="dodate">4.Dec.2026</span> – <em>&quot;When you love life, life loves you back.&quot;</em> – <a class="donor" href="/profile/Hertz">Hertz</a></li>
 </div>
 
 <div class="box">
