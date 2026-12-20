@@ -7,7 +7,9 @@ solution: false
 translations:
   en:
     title: Rubik's Cube
-    info_html: '{user:space} wonders if {user:alucardo} can solve the famous rubik cube!<br/>{cube}Make sure to login before solving ;-)<br/>'
+    info_html: |-
+      {user:space} wonders if {user:alucardo} can solve the famous rubik cube!<br/>
+      {cube}Make sure to login before solving ;-)<br/>
     moves: This was your {moves} move.
     level1: Can you solve the famous rubik cube?
     level2_moves: |-
@@ -23,4 +25,6 @@ translations:
       Wow, you solved the special cube.
       I dont want to get on your nurfes but can you solve it again?
     congrats: Congratulations, you solved the challenge.
-    credits_html: Thanks go out to Diego Ferreiro Val, the inventor of <a href="https://github.com/diervo/html5rubik" rel="noreferrer nofollow">the underlying HTML 5 Rubik library</a>.
+    credits_html: |-
+      Thanks go out to Diego Ferreiro Val,
+      the inventor of <a href="https://github.com/diervo/html5rubik" rel="noreferrer nofollow">the underlying HTML 5 Rubik library</a>.

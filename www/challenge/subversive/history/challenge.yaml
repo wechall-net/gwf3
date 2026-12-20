@@ -23,7 +23,7 @@ translations:
       Combine them without any separator.<br/><br/>
       Good luck on your research!<br/>
       {user:space} and {user:gizmore}
-    credits_html:
+    credits_html: |-
       Greets to {user:kwisatz}.
       Thank you for motivation :)
   de:
@@ -37,7 +37,7 @@ translations:
       Kombiniere beide ohne Trennzeichen.<br/><br/>
       Viel Erfolg bei Deinen Nachforschungen!<br/>
       {user:space} und {user:gizmore}
-    credits_html:
+    credits_html: |-
       Gruß an {user:kwisatz}.
       Danke für Deine Motivation :)
   fr:
@@ -51,7 +51,7 @@ translations:
       Combinez-les sans séparateurs.<br/><br/>
       Bonne chance!<br/>
       {user:space} et {user:gizmore}
-    credits_html:
+    credits_html: |-
       Greets à {user:kwisatz}.
       Merci pour la motivation :)
   it:
@@ -65,6 +65,6 @@ translations:
       Combinale senza alcun separatore.<br/><br/>
       Buona fortuna nella tua ricerca!<br/>
       {user:space} e {user:gizmore}
-    credits_html:
+    credits_html: |-
       Un ringraziamento a {user:kwisatz}.
       Grazie per la motivazione :)

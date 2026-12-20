@@ -5,7 +5,8 @@ tags: [Programming, JavaScript]
 solution: false
 solution_box: false
 placeholders:
-  applet_html: '<div style="margin: 10px 20px;"><applet code="Tower.class" archive="hanoi2.jar" width="800" height="450"><p>Your Browser does not support Java-Applets.</p></applet></div>'
+  applet_html: '<div style="margin: 10px 20px;"><applet code="Tower.class" archive="hanoi2.jar" width="800" height="450"><p>Your
+    Browser does not support Java-Applets.</p></applet></div>'
 translations:
   de:
     info_html: |-
