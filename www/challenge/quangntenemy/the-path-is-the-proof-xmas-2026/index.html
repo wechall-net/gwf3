@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Path Is The Proof - Christmas Edition</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #071a33;
+            color: #f1f5f9;
+            line-height: 1.65;
+        }
+
+        header {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 28px 20px 0;
+            text-align: center;
+        }
+
+        header img {
+            width: 100%;
+            border-radius: 16px;
+            border: 4px solid #d4af60;
+            display: block;
+        }
+
+        .kicker {
+            color: #f5c96a;
+            font-weight: bold;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            font-size: 13px;
+            margin: 22px 0 6px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 38px;
+            line-height: 1.15;
+            margin: 0 0 8px;
+        }
+
+        .book {
+            color: #b8cce0;
+            font-style: italic;
+            margin: 0 0 28px;
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 20px 48px;
+        }
+
+        section {
+            background: #102744;
+            border: 1px solid #294765;
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin: 18px 0;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+        }
+
+        h2 {
+            color: #f5c96a;
+            margin: 0 0 12px;
+            font-size: 24px;
+        }
+
+        .dialogue p {
+            margin: 6px 0;
+        }
+
+        .dialogue b {
+            color: #f5c96a;
+        }
+
+        code {
+            background: #203b5b;
+            color: #f5d98b;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-family: ui-monospace, Menlo, monospace;
+        }
+
+        pre {
+            background: #061426;
+            color: #fde68a;
+            padding: 16px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-size: 16px;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        a {
+            color: #8bd5ff;
+            text-decoration: underline;
+        }
+
+        a:hover {
+            color: #f5c96a;
+        }
+
+        ul {
+            margin: 8px 0;
+            padding-left: 22px;
+        }
+
+        .note {
+            background: #263b52;
+            border: 1px dashed #e3b85c;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        footer {
+            text-align: center;
+            color: #9bb0c8;
+            font-size: 13px;
+            padding: 0 20px 24px;
+        }
+
+        /* Snowfall effect */
+        .snow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -30px;
+            color: #ffffff;
+            text-shadow: 0 0 5px rgba(160, 210, 255, 0.8);
+            animation: snowfall linear infinite;
+            user-select: none;
+            will-change: transform;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translate3d(0, -30px, 0) rotate(0deg);
+            }
+            100% {
+                transform: translate3d(80px, 110vh, 0) rotate(360deg);
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 30px;
+            }
+
+            section {
+                padding: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake {
+                animation: none;
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Snowfall -->
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<header>
+    <img src="wechall-xmas-2026.png"
+         alt="Christmas market square with a giant wreath, looping ribbons, a tortoise in a Santa hat, and a reader with an open book">
+
+    <div class="kicker">A WeChall Christmas Challenge</div>
+    <h1>The Path Is The Proof</h1>
+    <p class="book">Brouwer, Martin-Löf, Voevodsky</p>
+</header>
+
+<main>
+    <section>
+        <h2>Story</h2>
+
+        <div class="dialogue">
+            <p>The snow had been falling over the old Institute of WeChall since sunset.</p>
+
+            <p>Inside, the Christmas tree stood in the middle of the library. Its lights were dim, the fire was almost out, and a magnificent wreath hung above the fireplace.</p>
+
+            <p>But something was wrong.</p>
+
+            <p>Every year, a mysterious stranger left a Christmas message beneath the tree. Nobody had ever managed to read it before Christmas morning. This year, however, the gift was missing.</p>
+
+            <p>In its place sat a small wooden box. On its lid, someone had carved a circle...</p>
+
+            <p><b>gizmore:</b> tehron! Come quickly! I think I've found the present!</p>
+
+            <p><b>tehron:</b> You have found a circle, gizmore. Those are not particularly rare in our uniculous library.</p>
+
+            <p><b>gizmore:</b> Look closer! There are paths drawn on it. Some go around once, others several times. Some seem to wander in all sorts of directions.</p>
+
+            <p><b>tehron:</b> A present cannot be <i>written</i> on a circle, gizmore. A circle has no letters.</p>
+
+            <p><b>tehron:</b> Ah. Du liest nicht die Schleife. Du liest <i>wie oft sie sich windet</i>.</p>
+
+            <p><b>rayaseiren:</b> 고리 하나, 고리 둘... I have no use for proof relevance. A loop is a loop.</p>
+
+            <p><b>gizmore:</b> Wait. Some loops are written as steps. Some as words. Some as numbers.</p>
+
+            <p><b>tehron:</b> And?</p>
+
+            <p><b>gizmore:</b> They look different!</p>
+
+            <p><b>tehron:</b> Fascinating! If two types are equivalent, they are equal.</p>
+
+            <p><b>gizmore:</b> So I may treat them as the same?</p>
+
+            <p><b>tehron:</b> That is the whole book, gizmore. aHR0c HM6Ly 9lbi5 3aWtp cGVka WEub3 JnL3d pa2kv Umllb WFubl 9oeXB vdGhl c2lz=</p>
+
+            <!-- NB2HI4DTHIXS653XO4XGC3LBPJXW4LTDN5WS6ZDQF4YTANRWGY2DONZQGQ====== -->
+
+            <p>The mysterious stranger left a file under the tree:
+                <a href="loops.json">loops.json</a>.
+                It is wrapped in three kinds of paper - that is the whole puzzle.
+            </p>
+
+            <p>Suddenly, sleigh bells rang outside.</p>
+
+            <p><b>Santa:</b> Ho ho ho! Every loop is a present, and every present hides a number. Follow the path, count its turns, and don't be fooled by the wrapping! Merry Christmas!</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    We wish you a Merry Christmas and a Happy New Year!
+</footer>
+
+<script>
+    // Generate 60 snowflakes
+    const snow = document.getElementById('snow');
+
+    for (let i = 0; i < 60; i++) {
+        const flake = document.createElement('span');
+
+        flake.className = 'snowflake';
+        flake.textContent = ['❄', '❅', '❆'][
+            Math.floor(Math.random() * 3)
+            ];
+
+        flake.style.left = Math.random() * 100 + '%';
+        flake.style.fontSize = (10 + Math.random() * 16) + 'px';
+        flake.style.opacity = 0.3 + Math.random() * 0.6;
+        flake.style.animationDuration = (7 + Math.random() * 12) + 's';
+        flake.style.animationDelay = -(Math.random() * 20) + 's';
+
+        snow.appendChild(flake);
+    }
+</script>
+
+</body>
+</html>
