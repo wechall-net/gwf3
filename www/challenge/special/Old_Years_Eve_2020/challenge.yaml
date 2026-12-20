@@ -19,9 +19,8 @@ translations:
       Please <a href="file">examine it</a> for any data you can find.<br/>
       <br/>
       Good Luck!<br/>
-    credits_html:
-      Big thanks to Dr_Blutig for implementing the challenge.<br/>
-      <br/>
+    credits_html: |-
+      Big thanks to Dr_Blutig for implementing the challenge.<br/> <br/>
       We all wish you a Happy New Year 2020!
   de:
     title: Altjahrestag 2020
@@ -36,7 +35,6 @@ translations:
       Bitte <a href="file">untersuche diese</a> auf jede Art von Daten die Du finden kannst.<br/>
       <br/>
       Viel Glück!<br/>
-    credits_html:
-      Vielen Dank an Dr_Blutig für das Implementieren dieser Challenge.<br/>
-      <br/>
+    credits_html: |-
+      Vielen Dank an Dr_Blutig für das Implementieren dieser Challenge.<br/> <br/>
       Wir wünschen Euch ein Frohes neues Jahr 2020=>2021!

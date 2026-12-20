@@ -16,8 +16,7 @@ translations:
       I hope this info is enough.<br/>
       <br/>
       - {user:gizmore}
-    credits_html:
-      Shouts go out to the wechall admins; {user:dloser}, {user:tehron} and {user:livinskull} :)
+    credits_html: Shouts go out to the wechall admins; {user:dloser}, {user:tehron} and {user:livinskull} :)
     err_host: You have to make a request to &quot;{host}&quot;.
   de:
     title: No DNS
@@ -29,6 +28,5 @@ translations:
       Ich hoffe diese Informationen sind ausreichend.<br/>
       <br/>
       - {user:gizmore}
-    credits_html:
-      Vielen Dank an die WeChall Admins; {user:dloser}, {user:tehron} and {user:livinskull} :)
+    credits_html: Vielen Dank an die WeChall Admins; {user:dloser}, {user:tehron} and {user:livinskull} :)
     err_host: Du musst eine Anfrage an &quot;{host}&quot; senden.
