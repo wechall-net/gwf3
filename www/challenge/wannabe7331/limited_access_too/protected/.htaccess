@@ -1,4 +1,4 @@
-AuthUserFile .htpasswd
+AuthUserFile /var/www/wechall/www/challenge/wannabe7331/limited_access_too/protected/.htpasswd
 AuthGroupFile /dev/null
 AuthName "Authorization Required for the Limited Access Too Challenge"
 AuthType Basic
