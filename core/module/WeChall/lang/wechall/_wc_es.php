@@ -152,6 +152,9 @@ $lang = array(
 	'tt_challs_from' => '%s %s retos aportados por %s',
 
 	# Form Titles
+	'source_code_hint' => 'El código fuente relevante está disponible para este desafío.',
+	'source_code_title' => 'Código fuente',
+	'source_code_raw' => 'Texto sin formato',
 	'ft_solution' => 'Tu solución para %s',
 	'ft_edit_chall' => 'Editar este reto',
 	'ft_link_site' => 'Vincular un sitio a tu cuenta',

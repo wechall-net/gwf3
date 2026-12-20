@@ -1,6 +1,6 @@
 <?php
 
-require_once('scramble.php');
+require_once __DIR__ . '/scramble.php';
 
 final class CubeChallenge
 {
@@ -11,11 +11,8 @@ final class CubeChallenge
 		$this->level = $this->getLevel();
 	}
 
-	public static function onMove()
+	public static function onMove($chall)
 	{
-		if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
-			$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/space/rubikcube/index.php', false);
-		}
 		$cube = new CubeChallenge($chall);
 		$level = $cube->level;
 		$msg = '';
@@ -32,7 +29,7 @@ final class CubeChallenge
 		}
 		$moves = $cube->getMoves();
 		if ($moves > 0) {
-			$msg .= ' ' . $chall->lang('moves', array($moves));
+			$msg .= ' ' . $chall->trans('moves', array('moves' => $moves));
 		}
 		return $msg;
 	}
@@ -48,10 +45,10 @@ final class CubeChallenge
 		if (!$cube) {
 			$this->initCube();
 			$this->setCube(self::createRandom(), 0);
-			return $this->chall->lang('level1');
+			return $this->chall->trans('level1');
 		}
 		$msg = $this->doMove($cube);
-		return $msg ? $msg : $this->chall->lang('level1');
+		return $msg ? $msg : $this->chall->trans('level1');
 	}
 
 	public function level2()
@@ -60,14 +57,14 @@ final class CubeChallenge
 		$cube = $this->getCube();
 		if (!$cube) {
 			$this->setCube(self::createRandom($moves), 0);
-			return $this->chall->lang('level2', array($moves));
+			return $this->chall->trans('level2', array('moves' => $moves));
 		}
 		if (false === ($msg = $this->doMove($cube, $moves))) {
 			$this->resetCube();
 			$this->setCube(self::createRandom($moves), 0);
-			return $this->chall->lang('level2_moves', array($moves)) . $this->_resetScript();
+			return $this->chall->trans('level2_moves', array('moves' => $moves)) . $this->_resetScript();
 		}
-		return $msg ? $msg : $this->chall->lang('level2', array($moves));
+		return $msg ? $msg : $this->chall->trans('level2', array('moves' => $moves));
 	}
 
 	public function doMove($cube, $max=0)
@@ -100,7 +97,7 @@ final class CubeChallenge
 	{
 		$this->chall->onChallengeSolved();
 		$this->removeCube();
-		return $this->chall->lang('congrats');
+		return $this->chall->trans('congrats');
 	}
 
 	public function getLevel()
@@ -190,14 +187,17 @@ final class CubeChallenge
 	}
 }
 
-if (!defined('GWF_PAGE_TITLE')) {
+if (!defined('GWF_PAGE_TITLE') && !defined('WC_RUBIKCUBE_CLASS_ONLY')) {
 	define('GWF_PAGE_TITLE', "Rubik's Cube");
 	$_GET['ajax'] = '1';
 	require_once 'cube.php';
 	chdir('../../../');
 	require_once('challenge/html_head.php');
 
-	$message = CubeChallenge::onMove();
+	if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
+		$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/space/rubikcube/index.php', false);
+	}
+	$message = CubeChallenge::onMove($chall);
 	printf('<noscript id="cubestring">%s</noscript>', CubeChallenge::getCube());
 	if (is_string($message)) {
 		echo $message . "\n";

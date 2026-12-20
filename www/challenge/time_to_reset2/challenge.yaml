@@ -1,0 +1,37 @@
+id: time_to_reset2
+title: Time to Reset II
+score: 7
+creators: [Gizmore, noother]
+tags: [Exploit, Coding, PHP]
+solution: false
+source_code:
+  reset:
+    file: reset.php
+    title: reset.php
+    raw_source: true
+translations:
+  en:
+    title: Time to Reset - II
+    info_html: |-
+      As announced, this is a sequel to the TTR challenge.<br/>
+      {user:noother} has proven that it is solveable, and an awesome exploit.
+      Again you have to submit the password reset token for the user admin@wechall.net<br/>
+      Please note that your tokens are bound to your session.<br/>
+      <br/>
+      Thanks go to {user:noother} for proving that stuff can still be owned in creative ways :)<br/>
+      <br/>
+      Good Luck!<br/>
+    err_email: Your email looks invalid.
+    ft_reset: Request a Password reset
+    th_email: Your email
+    btn_reset: Reset
+    mail_subj: 'TTR2: Reset the password'
+    mail_body: |-
+      Dear User,
+
+      You requested a password reset token, and it is: {reset_token}
+
+      Cheers!
+      Lamb3
+    msg_mail_sent: We probably have sent an email to you.
+    msg_reset_own: Woho, you have somehow gathered the reset token for {solution}!

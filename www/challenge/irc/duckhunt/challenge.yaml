@@ -1,0 +1,40 @@
+id: irc.duckhunt
+title: 'IRC: Duckhunt'
+score: 2
+creators: [gizmore]
+tags: [Fun]
+solution: false
+solution_box: false
+boxes: [check_api]
+placeholders:
+  url: https://en.wikipedia.org/wiki/Wikipedia:IRC
+  channel_url: ircs://irc.wechall.net:6697/#duckhunt
+  check_api_form_html: <form method="post"><div><input type="submit" name="CheckAPI" value="{check_api_button}" /></div></form>
+translations:
+  de:
+    title: 'IRC: Entenjagd'
+    info_html: |-
+      Hallo!<br/>
+      <br/>
+      <a href="{url}">IRC</a> ist nicht tot.<br/>
+      Beweise die These in dem Du Level 5 in <a href="{channel_url}">#duckhunt</a> erreichst.<br/>
+      Dein Nickname sollte deinem WeChall(tm) username entsprechen.<br/>
+      Falls nicht musst Du dich an einen Admin wenden.<br/>
+      <br/>
+      - {user:gizmore}
+    credits_html: Vielen Dank an {user:tehron}, {user:jjk} und {user:dianshi} :)
+  en:
+    title: 'IRC: Duck Hunt'
+    info_html: |-
+      Hello!<br/>
+      <br/>
+      <a href="{url}">IRC</a> is not dead.<br/>
+      Prove this theorem by reaching level 5 in <a href="{channel_url}">#duckhunt</a>.<br/>
+      Your nickname should match your wechall username.
+      If not you will have to contact an admin.<br/>
+      <br/>
+      - {user:gizmore}
+    credits_html: '!bang shouts to {user:tehron}, {user:jjk} and {user:dianshi} :)'
+    check_api_title: Check Duck Hunt level
+    check_api_button: Check API
+    check_api_content_html: '{check_api_form}'

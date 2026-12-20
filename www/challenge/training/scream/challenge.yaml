@@ -1,0 +1,30 @@
+id: training.scream
+title: Scream!
+score: 3
+creators: [gizmore]
+tags: [Crypto]
+solution: false
+crypto_check:
+  letters_only: true
+  uppercase_answer: true
+translations:
+  en:
+    title: Scream
+    info_html: |-
+      Hello {username},<br/>
+      <br/>
+      This is a training challenge for simple substitution with an additional problem.<br/>
+      The glyphs used all look alike a bit to confuse you.<br/>
+      Punctuation has been removed.<br/>
+      The text is in english.<br/>
+      <br/>
+      I bet you will get it and know what to do with this:<br/>
+      <br/>
+      <p style="word-wrap: break-word;">{ciphertext}</p>
+      <br/>
+      <br/>
+      Good Luck!<br/>
+      - {user:gizmore}<br/>
+      <br/>
+      Note: The challenge solution is bound to your WeChall session id.<br/>
+    err_wrong: Aaaaaaaaaaaah!!!!

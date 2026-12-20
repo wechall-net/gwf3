@@ -49,20 +49,20 @@ function blightVuln(WC_Challenge $chall, $password, $attempt)
 {
 	# Do not mess with other sessions!
 	if ((strpos($password, '/*') !== false) || (stripos($password, 'blight') !== false)) {
-		return $chall->lang('mawekl_blinds_you', array($attempt));
+		return $chall->trans('mawekl_blinds_you', array('attempt' => $attempt));
 	}
 
 	# And please, no timing attempts!
 	if ((stripos($password, 'benchmark') !== false) || (stripos($password, 'sleep') !== false)) {
-		return $chall->lang('mawekl_blinds_you', array($attempt));
+		return $chall->trans('mawekl_blinds_you', array('attempt' => $attempt));
 	}
 
 	$db = blightDB();
 	$sessid = GWF_Session::getSessSID();
 	$query = "SELECT 1 FROM (SELECT password FROM blight WHERE sessid=$sessid) b WHERE password='$password'";
 	return $db->queryFirst($query) ?
-		$chall->lang('mawekl_blinds_you', array($attempt)) :
-		$chall->lang('mawekl_blinds_you', array($attempt)) ;
+		$chall->trans('mawekl_blinds_you', array('attempt' => $attempt)) :
+		$chall->trans('mawekl_blinds_you', array('attempt' => $attempt)) ;
 }
 
 #####################

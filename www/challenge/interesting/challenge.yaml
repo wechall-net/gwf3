@@ -1,0 +1,29 @@
+id: interesting
+title: Interesting
+score: 2
+creators: [Gizmore]
+tags: [Fun, Exploit]
+solution: false
+placeholders:
+  url: '{GWF_WEB_ROOT}places'
+translations:
+  de:
+    title: Interessant
+    info_html: |-
+      Hallo Hacker,<br/>
+      <br/>
+      Ich habe für euch ein kleines Ostergeschenk programmiert: <a href="{url}">Hackerspace</a>.<br/>
+      Deine Aufgabe ist es {count} Ostereier auf der Karte zu finden, die {user:EasterBunny} für Dich versteckt hat.<br/>
+      <br/>
+      Viel Spaß!
+  en:
+    title: Interesting
+    bunny: EasterBunny
+    info_html: |-
+      Hello Hacker,<br/>
+      <br/>
+      As an easter present i have coded up a new feature <a href="{url}">Hackerspace</a>.<br/>
+      Your mission is to find the {count} eastereggs on the map which where hid by the {user:EasterBunny} and send them sorted by name,
+      separated by comma.<br/>
+      <br/>
+      Good Luck!

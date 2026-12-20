@@ -1,0 +1,23 @@
+id: space.host_me
+title: HOST me
+score: 4
+creators: [space]
+tags: [PHP, HTTP]
+solution: false
+solution_box: false
+source_box: false
+source_code:
+  source:
+    file: host_me.php
+    title: host_me.php
+    language: php
+translations:
+  en:
+    title: HOST me
+    info_html: |-
+      One of our coworkers has put code in the admin panel, which blocked access for all the staff.<br/>
+      {{source:host_me.php|php}}
+      Fun Fact: There is even a virtualhost named <i>localhost</i>, which probably does not make it easier.<br/>
+      It seems like we need to reinstall the box, unless you can access this page with the correct constraints.<br/>
+      <br/>
+      Good Luck!

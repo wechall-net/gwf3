@@ -1,0 +1,24 @@
+id: dog.shadowdogs1
+title: Shadowdogs - Chapter I
+score: 1
+creators: [gizmore]
+tags: [Fun]
+solution: false
+translations:
+  en:
+    title: Shadowdogs - Chapter I
+    info_html: |-
+      DejaVu!<br/>
+      Ugah made sequel.<br/>
+      Game about game.<br/>
+      <br/>
+      https://github.com/{user:gizmore}/pygdo-shadowdogs<br/>
+      <br/>
+      Enjoy!
+    msg_right: |-
+      Ugah says right.
+      You passed challenge.
+    err_wrong_0: Ugah says wrong.
+    err_wrong_-1: Ugah sad.
+    err_wrong_-2: Ugah angry!
+    err_wrong_-3: Ugah screwed!

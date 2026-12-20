@@ -1,10 +1,10 @@
 <?php
 
-function trying()
+function trying($host)
 {
 	$secrets = require __DIR__ . '/secret.php';
 	foreach ($secrets as $n => $fib) {
-		$url = $_POST['host'] . $n;
+		$url = $host . $n;
 		echo "Trying $url<br/>\n";
 		flush();
 		$a = microtime(true);

@@ -74,8 +74,6 @@ www/tpl/tamagochi/bower_components
 /www/challenge/EvilSeed/
 /www/challenge/FREMES/fremes.php
 /www/challenge/FreeArtMan/
-/www/challenge/MD5.SALT/index.php
-/www/challenge/MD5.SALT/install.php
 /www/challenge/Z/CCCP/description.txt.unused
 /www/challenge/Z/aaa/[l-z]*
 /www/challenge/Z/bill_for_bill/S*
@@ -108,12 +106,10 @@ www/tpl/tamagochi/bower_components
 /www/challenge/fixus/login.php
 /www/challenge/gizcrypt/index.php
 /www/challenge/gizmore/ankapaint/
-/www/challenge/guesswork/index.php
 /www/challenge/hashgame/passwords.php
 /www/challenge/hsec/
 /www/challenge/htmlspecialchars/common_getget.php
 /www/challenge/htmlspecialchars/common_getpost.php
-/www/challenge/htmlspecialchars/index.php
 /www/challenge/identity/stalking/somework.and.some.bravery.php
 /www/challenge/illuminati/*.ttf
 /www/challenge/impossible/pr1mMmezz
@@ -129,7 +125,6 @@ www/tpl/tamagochi/bower_components
 /www/challenge/livinskull/smile/smiles/
 /www/challenge/quangcurrency/buy.php
 /www/challenge/quangcurrency/click.php
-/www/challenge/quangcurrency/index.php
 /www/challenge/quangcurrency/install.php
 /www/challenge/quangcurrency/qcy.php
 /www/challenge/quangcurrency/reset.php

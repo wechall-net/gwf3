@@ -1,0 +1,34 @@
+id: tbs.revival
+title: Tribal Revival
+score: 5
+creators: [gizmore]
+tags: [Encoding, Crypto, Special]
+solution:
+  type: callback
+translations:
+  en:
+    title: TBS Revival
+    info_html: |-
+      Hello {username},<br/>
+      <br/>
+      Challenge sites come and challenge sites go.
+      And wechall is in business since 2008.<br/>
+      <br/>
+      Before that, the first site i played was
+      <a href="http://bright-shadows.net">TBS</a>,
+      and it was an awesome time.<br/>
+      <br/>
+      We are trying to revive the site
+      and I made a tribute challenge for it.<br/>
+      <br/>
+      Can you combine the two streams to reveal the secret message?<br/>
+      <br/>
+      <pre>
+      {carrier}
+      {encoded}
+      </pre>
+      <br/>
+      The solution is bound to your session.<br/>
+      <br/>
+      - {user:gizmore}
+    err_wrong: '{alerted_person} has been alerted and is on his way to the party.'

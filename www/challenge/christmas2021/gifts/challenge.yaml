@@ -1,0 +1,36 @@
+id: christmas2021.gifts
+title: 2021 Christmas Gifts
+score: 2
+creators: [gizmore]
+tags: [Coding]
+solution:
+  type: callback
+placeholders:
+  url: https://www.kvirc.net/
+  script_url: https://www.kvirc.net/doc/doc_language_index_all.html
+translations:
+  de:
+    title: Weihnachtsgeschenke 2021
+    info_html: |-
+      Um es kurz zu machen... ich hab' Mist gebaut und bekomme dieses Jahr wohl keine Weihnachtsgeschenke.<br/>
+      Kannst Du mir was schenken? Ein <a href="{url}">kvirc</a> <a href="{script_url}">Script</a> das eine Nachricht an alle Kanäle sendet?<br/>
+      <br/>
+      Schmeiss den Code einfach in die Solutionbox.
+      Ich sag schonmal Danke!<br/>
+      - {user:gizmore}
+    err_santa: |-
+      Mach' ma' hinne.
+      Noch {timeout} Tage bis Weihnachten.
+      Kann doch nicht so schwer sein!
+  en:
+    title: 2021 Christmas Gifts
+    info_html: |-
+      Long Story Short, i think i messed up life and will get no christmas gifts this year.<br/>
+      Maybe you could make me a gift? A <a href="{url}">kvirc</a> <a href="{script_url}">script</a> that sends a message to all channels?<br/>
+      <br/>
+      Just put all the code in the solutionbox.
+      Thanks mate!<br/>
+      - {user:gizmore}
+    err_santa: |-
+      Please hurry, it's {timeout} days until christmas.
+      Can't be that hard!

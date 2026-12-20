@@ -1,0 +1,75 @@
+id: training.crypto.digraph
+title: 'Training: Crypto - Digraphs'
+score: 2
+creators: [Gizmore]
+tags: [Crypto, Training]
+solution:
+  type: require
+  path: secret.php
+crypto_check:
+  letters_only: true
+  lowercase: true
+translations:
+  de:
+    title: Crypto - Digraphen
+    info_html: |-
+      Dieses mal benutze ich eine Digraphen Schematik um einen Buchstaben durch zwei Zeichen zu verschlüsseln.<br/>
+      Mit nur 26 verschiedenen Buchstaben kann ich bis zu 26*26 verschiedene Zeichen verschlüsseln.<br/>
+      Das grosse Problem ist wieder mal den Schlüssel auszutauschen,
+      aber in dieser Übung kannst du sowieso leicht ohne einen Schlüssel oder Hinweis knacken.<br/>
+      Die Nachricht ist in Deutsch, mit korrekter Groß- und Kleinschreibung sowie Interpunktion.
+      Umlaute sind in ihrer Langform dargestellt, zB. ae.
+      Es kommt kein Zeilenumbruch vor.<br/>
+      <br/>
+      Viel Erfolg!
+    plaintext: |-
+      Glueckwunsch und Applaus.
+      Du hast die Nachricht erfolgreich entschluesselt und die Aufgabe gemeistert.
+      Das war nicht allzuschwer, oder? Gute Arbeit.
+      Gib dies als Loesung ein: {solution}.
+  en:
+    title: Crypto - Digraphs
+    info_html: |-
+      This time I am using a digraph crypto scheme to encrypt one letter into two characters.<br/>
+      With only 26 different letters I am able to encrypt up to 26*26 different characters.<br/>
+      The big problem again is sharing the key, but the cipher is easily broken anyway.<br/>
+      The message is in the current language, is written with correct case and punctuation.
+      There are no line breaks.<br/>
+      <br/>
+      Good luck!
+    plaintext: |-
+      Congratulations.
+      You decrypted this message successfully.
+      Was not too difficult either, was it? Well, good job.
+      Enter this keyword as solution: {solution}.
+  fr:
+    title: Crypto - Digraphes
+    info_html: |-
+      Cette fois, j'utilise un chiffrement à digramme pour crypter une lettre par deux caractères.<br/>
+      Avec seulement 26 lettres differentes, je suis capable de crypter jusqu'à 26*26 caractères differents.<br/>
+      Le plus gros problèm est encore le partage de la clef, mais le chiffrement est facilement crackable de toute façon.<br/>
+      Le message est en français,
+      il est écrit avec une casse et une ponctuation correcte.Les accents ont été remplacé par des voyelles normales.
+      Il n'y a pas de caractères de fin de ligne.<br/>
+      <br/>
+      Bonne chance!
+    plaintext: |-
+      Felicitations.
+      Vous avez dechiffre ce message avec succes.
+      Ce ne fut pas trop difficile finallement? Bien jouer, bon travail.
+      Entrer ce mot clef comme solution: {solution}.
+  it:
+    title: Crypto - Digraphs
+    info_html: |-
+      Questa volta stò utilizzando uno sistema di crittazione a digrammi per trasformare una lettera in due caratteri.<br/>
+      Con sole 26 lettere sono in grado di crittare fino a 26*26 caratteri.<br/>
+      Il grosso problema è ancora legato alla comunicazione della chiave ma il cifrario è facilmente decifrabile.<br/>
+      Il messaggio è nel linguaggio corrente, con maiuscole e punteggiatura adeguata.
+      Il testo non va a capo.<br/>
+      <br/>
+      Buona fortuna!
+    plaintext: |-
+      Congratulazioni.
+      Hai decrittato questo messaggio con successo.
+      Tutt'altro che difficile, no? Bene, buon lavoro.
+      Qualcosa mi dice che ti serve questa stringa: {solution}.

@@ -151,6 +151,9 @@ $lang = array(
 	'tt_challs_from' => '%s %s Rejtvény %s hozzájárulásával',
 
 	# Form Titles
+	'source_code_hint' => 'A vonatkozó forráskód ehhez a kihíváshoz érhető el.',
+	'source_code_title' => 'Forráskód',
+	'source_code_raw' => 'Nyers szöveg',
 	'ft_solution' => 'A te megoldásod %s',
 	'ft_edit_chall' => 'Rejtvény szerkesztése',
 	'ft_link_site' => 'kapcsolj egy oldalt a profilodhoz',

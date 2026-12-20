@@ -1,0 +1,178 @@
+id: training.encodings.bacon
+title: 'Training: Baconian'
+score: 2
+creators: [Gizmore]
+tags: [Encoding, Crypto, Training]
+solution:
+  type: require
+  path: secret.php
+crypto_check:
+  letters_only: true
+  uppercase_answer: true
+translations:
+  de:
+    title: Kodierung - Baconian
+    info_html: |-
+      In diesem Challenge musst Du eine versteckte Nachricht in einer anderen aufstöbern.<br/>
+      Es ist bekannt das die Nachricht mittels <a href="http://en.wikipedia.org/wiki/Bacon%27s_cipher">Bacon cipher</a> versteckt ist.<br/><br/>
+      Wieder einmal ändert sich die Lösung für jede Sitzung und besteht aus 12 Buchstaben.<br/><br/>
+      Viel Spaß!
+    msg_title: Die Nachricht
+    message: |-
+      Bacon's cipher or the Baconian cipher is a method of steganography (a method of hiding a secret message as opposed to a true cipher) devised by Francis Bacon.
+      A message is concealed in the presentation of text, rather than its content.
+      To encode a message, each letter of the plaintext is replaced by a group of five of the letters 'A' or 'B'.
+      This replacement is done according to the alphabet of the Baconian cipher, shown below.
+      Note: A second version of Bacon's cipher uses a unique code for each letter.
+      In other words, I and J each has its own pattern.
+      The writer must make use of two different typefaces for this cipher.
+      After preparing a false message with the same number of letters as all of the As and Bs in the real,
+      secret message,
+      two typefaces are chosen,
+      one to represent As and the other Bs.
+      Then each letter of the false message must be presented in the appropriate typeface,
+      according to whether it stands for an A or a B.
+      To decode the message, the reverse method is applied.
+      Each 'typeface 1' letter in the false message is replaced with an A and each 'typeface 2' letter is replaced with a B.
+      The Baconian alphabet is then used to recover the original message.
+      Any method of writing the message that allows two distinct representations for each character can be used for the Bacon Cipher.
+      Bacon himself prepared a Biliteral Alphabet[2] for handwritten capital and small letters with each having two alternative forms,
+      one to be used as A and the other as B.
+      This was published as an illustrated plate in his De Augmentis Scientiarum (The Advancement of Learning).
+      Because any message of the right length can be used to carry the encoding,
+      the secret message is effectively hidden in plain sight.
+      The false message can be on any topic and thus can distract a person seeking to find the real message.
+    hidden: Sehr gut gemacht mein aufstrebender Hacker deine Loesung lautet {solution}
+  en:
+    title: Encodings - Baconian
+    info_html: |-
+      In this training challenge you have to reveal a hidden message inside another message.<br/>
+      It is known that the message is hidden via <a href="http://en.wikipedia.org/wiki/Bacon%27s_cipher">Bacon cipher</a>.<br/><br/>
+      Again the solution changes for every session and consists of 12 random characters.<br/><br/>
+      Enjoy!
+    msg_title: The Message
+    message: |-
+      Bacon's cipher or the Baconian cipher is a method of steganography (a method of hiding a secret message as opposed to a true cipher) devised by Francis Bacon.
+      A message is concealed in the presentation of text, rather than its content.
+      To encode a message, each letter of the plaintext is replaced by a group of five of the letters 'A' or 'B'.
+      This replacement is done according to the alphabet of the Baconian cipher, shown below.
+      Note: A second version of Bacon's cipher uses a unique code for each letter.
+      In other words, I and J each has its own pattern.
+      The writer must make use of two different typefaces for this cipher.
+      After preparing a false message with the same number of letters as all of the As and Bs in the real,
+      secret message,
+      two typefaces are chosen,
+      one to represent As and the other Bs.
+      Then each letter of the false message must be presented in the appropriate typeface,
+      according to whether it stands for an A or a B.
+      To decode the message, the reverse method is applied.
+      Each 'typeface 1' letter in the false message is replaced with an A and each 'typeface 2' letter is replaced with a B.
+      The Baconian alphabet is then used to recover the original message.
+      Any method of writing the message that allows two distinct representations for each character can be used for the Bacon Cipher.
+      Bacon himself prepared a Biliteral Alphabet[2] for handwritten capital and small letters with each having two alternative forms,
+      one to be used as A and the other as B.
+      This was published as an illustrated plate in his De Augmentis Scientiarum (The Advancement of Learning).
+      Because any message of the right length can be used to carry the encoding,
+      the secret message is effectively hidden in plain sight.
+      The false message can be on any topic and thus can distract a person seeking to find the real message.
+    hidden: Very well done fellow hacker the secret keyword is {solution}
+  es:
+    title: Codificaciones - Baconian
+    info_html: |-
+      En este reto de entrenamiento tienes que encontrar el mensaje oculto dentro de otro mensaje.<br/>
+      Se sabe que el mensaje se oculta via <a href="http://en.wikipedia.org/wiki/Bacon%27s_cipher">cifrado de Bacon (Bacon cipher)</a>.<br/><br/>
+      Una vez más la solucción cambia para cada sesión y consiste en 12 caracteres aleatorios.<br/><br/>
+      ¡Disfruta!
+    msg_title: El mensaje
+    message: |-
+      Bacon's cipher or the Baconian cipher is a method of steganography (a method of hiding a secret message as opposed to a true cipher) devised by Francis Bacon.
+      A message is concealed in the presentation of text, rather than its content.
+      To encode a message, each letter of the plaintext is replaced by a group of five of the letters 'A' or 'B'.
+      This replacement is done according to the alphabet of the Baconian cipher, shown below.
+      Note: A second version of Bacon's cipher uses a unique code for each letter.
+      In other words, I and J each has its own pattern.
+      The writer must make use of two different typefaces for this cipher.
+      After preparing a false message with the same number of letters as all of the As and Bs in the real,
+      secret message,
+      two typefaces are chosen,
+      one to represent As and the other Bs.
+      Then each letter of the false message must be presented in the appropriate typeface,
+      according to whether it stands for an A or a B.
+      To decode the message, the reverse method is applied.
+      Each 'typeface 1' letter in the false message is replaced with an A and each 'typeface 2' letter is replaced with a B.
+      The Baconian alphabet is then used to recover the original message.
+      Any method of writing the message that allows two distinct representations for each character can be used for the Bacon Cipher.
+      Bacon himself prepared a Biliteral Alphabet[2] for handwritten capital and small letters with each having two alternative forms,
+      one to be used as A and the other as B.
+      This was published as an illustrated plate in his De Augmentis Scientiarum (The Advancement of Learning).
+      Because any message of the right length can be used to carry the encoding,
+      the secret message is effectively hidden in plain sight.
+      The false message can be on any topic and thus can distract a person seeking to find the real message.
+    hidden: Muy bien hecho amigo hacker la palabra clave secreta es {solution}
+  fr:
+    title: Encodings - Baconian
+    info_html: |-
+      Dans ce challenge d'entraînement vous avez à révéler un message caché à l'intérieur d'un autre message.<br/>
+      C'est un fait connu que le message est caché via <a href="http://www.apprendre-en-ligne.net/crypto/stegano/bilitere.html">le chiffre de Bacon</a>.<br/><br/>
+      Encore une fois la solution change pour chaque session et est une chaîne de 12 caractères aléatoires.<br/><br/>
+      Enjoy!
+    msg_title: Le Message
+    message: |-
+      Bacon's cipher or the Baconian cipher is a method of steganography (a method of hiding a secret message as opposed to a true cipher) devised by Francis Bacon.
+      A message is concealed in the presentation of text, rather than its content.
+      To encode a message, each letter of the plaintext is replaced by a group of five of the letters 'A' or 'B'.
+      This replacement is done according to the alphabet of the Baconian cipher, shown below.
+      Note: A second version of Bacon's cipher uses a unique code for each letter.
+      In other words, I and J each has its own pattern.
+      The writer must make use of two different typefaces for this cipher.
+      After preparing a false message with the same number of letters as all of the As and Bs in the real,
+      secret message,
+      two typefaces are chosen,
+      one to represent As and the other Bs.
+      Then each letter of the false message must be presented in the appropriate typeface,
+      according to whether it stands for an A or a B.
+      To decode the message, the reverse method is applied.
+      Each 'typeface 1' letter in the false message is replaced with an A and each 'typeface 2' letter is replaced with a B.
+      The Baconian alphabet is then used to recover the original message.
+      Any method of writing the message that allows two distinct representations for each character can be used for the Bacon Cipher.
+      Bacon himself prepared a Biliteral Alphabet[2] for handwritten capital and small letters with each having two alternative forms,
+      one to be used as A and the other as B.
+      This was published as an illustrated plate in his De Augmentis Scientiarum (The Advancement of Learning).
+      Because any message of the right length can be used to carry the encoding,
+      the secret message is effectively hidden in plain sight.
+      The false message can be on any topic and thus can distract a person seeking to find the real message.
+    hidden: Bon travail ami hackeur le mot de validation secret est {solution}
+  it:
+    title: Codifiche - Baconiano
+    info_html: |-
+      In questa sfida di allenamento, il tuo obiettivo è rivelare il messaggio nascosto in un altro messaggio.<br/>
+      Sappiamo che il messaggio è nascosto tramite il <a href="http://en.wikipedia.org/wiki/Bacon%27s_cipher">cifrario di Bacon</a> (link in inglese).<br/><br/>
+      Come al solito, la soluzione cambia ad ogni sessione e consiste in 12 caratteri casuali.<br/><br/>
+      Enjoy!
+    msg_title: Il messaggio
+    message: |-
+      Il cifrario di Bacon è un metodo steganografico (un metodo di nascondere un messaggio a differenza di crittarlo) ideato da Francis Bacon.
+      Un messaggio è nascosto nella presentazione del testo, invece che nel suo contenuto.
+      Per codificare un messaggio, ogni lettera del test è rimpiazzata da un gruppo di cinque lettere 'A' o 'B'.
+      Questo rimpiazzo è fatto sulla base dell'alfabeto del cifrario, mostrato qui sotto.
+      Nota: Una seconda versione del cifrario di Bacon utilizza un codice unico per ogni lettera.
+      In altre parole, I e J hanno un loro pattern specifico.
+      Lo scrittore deve utilizzare due font diversi per questo cifrario.
+      Dopo aver preparato un falso messaggio con lo stesso numero di lettere A e B nel vero messaggio segreto,
+      due font diversi sono scelti,
+      uno per rappresentare le A,
+      l'altro per le B.
+      Quindi ogni lettera del falso messagio deve essere presentata con il font appropriato,
+      a seconda del fatto che rappresenti un A o una B.
+      Per decodificare il messaggio si applica il metodo inverso.
+      Ogni lettera con il primo font nel falso messagigo è rimpiazzata con una A ed ogni lettera con il secondo font è rimpiazzata con una B.
+      Dopodichè si utilizza l'alfabeto baconiano per recuperare il messaggio originale.
+      Qualsiasi metodo di scrittura del messaggio che permette due distinte rappresentazioni per ogni carattere può essere usato per il cifrario di Bacon.
+      Francis Bacon ha preparato lui stesso un alfabeto Bilaterale[2] per lettere maiuscole e minuscole scritte a mano aventi due forme alternative,
+      una da usare per le A,
+      l'altra per le B.
+      Questo è stato pubblicato come una tavola illustrata nel suo De Augmentis Scientiarum (L'avanzamento del sapere).
+      Siccome qualsiasi messaggio della lunghezza giusta può essere utilizzato per nascondervi il messaggio,
+      quest'ultimo è realmente nascosto in piena vista.
+      Il falso messaggio può riguardare qualsiasi cosa e quindi può ingannare una persona che stesse cercando il vero messaggio.
+    hidden: Ben fatto compagno hacker ecco la soluzione {solution}

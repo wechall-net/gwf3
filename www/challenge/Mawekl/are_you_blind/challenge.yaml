@@ -1,0 +1,65 @@
+id: Mawekl.are_you_blind
+title: Are you blind?
+score: 6
+creators: [Mawekl]
+tags: [MySQL, Exploit]
+solution: false
+auto_check: false
+solution_box: true
+check_output: render
+solution_form:
+  field: thehash
+  submit_field: mybutton
+  csrf: false
+  validate_answer: false
+  answer_label: th_thehash
+  submit_label: btn_submit
+placeholders:
+  reset_url: index.php?reset=me
+source_code:
+  source:
+    file: vuln.php
+    title: vuln.php
+    raw_source: true
+translations:
+  en:
+    title: Are you blind?
+    info_html: |-
+      This challenge is another sequel to the &quot;Blinded by the light&quot; challenge.<br/>
+      Again your mission is to extract an md5 password hash out of the database.<br/>
+      This time your limit for this blind sql injection are {attempts} queries.<br/>
+      Also you have to accomplish this task {consecutive} times consecutively, to prove you have solved the challenge.<br/>
+      To restart the challenge, you can <a href="{reset_url}">execute a reset</a>.<br/>
+      <br/>
+      Thanks to {user:Mawekl} for his motivation!<br/>
+      <br/>
+      Good luck!
+    msg_reset: Your password has been scrambled for security reasons.
+    msg_logged_in: |-
+      Welcome back, user.
+      You would now be logged in after {attempts} attempts.
+    msg_consec_success: |-
+      Wow, you were able to retrieve the correct hash within the constraints.
+      You need {count} more consecutive success to solve the challenge.
+    msg_old_pass: |-
+      We are sorry to hear you give up that quickly.
+      To help you a bit here is your last hash: {solution}.
+    err_too_slow: |-
+      You were too slow in this round.
+      You can go faster.
+    err_login: |-
+      Your password is wrong, user.
+      This was your {password}. attempt!
+    err_attempt: |-
+      We are sorry but it took you {timeout} attempts to retrieve the hash.
+      The limit is {attempts}.
+    err_wrong: |-
+      Your answer is wrong.
+      This was your {answer}. attempt!
+    th_injection: Password
+    th_thehash: Solution
+    btn_inject: Inject
+    btn_submit: Enter
+    mawekl_blinds_you: |-
+      {user:Mawekl} casts Sunburst on you.
+      This was your {attempt} attempt.

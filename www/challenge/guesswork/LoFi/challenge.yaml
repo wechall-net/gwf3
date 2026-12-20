@@ -1,0 +1,24 @@
+id: guesswork.LoFi
+title: LoFi
+score: 2
+url: challenge/guesswork/LoFi/index.php
+creators: [Gizmore]
+tags: [Special]
+placeholders:
+  url: /challenge/guesswork/index.php
+solution:
+  type: require
+  path: solution.php
+translations:
+  en:
+    info_html: |-
+      Solve the <a href="{url}">Guesswork</a> challenge first to unlock this special challenge.
+      Once unlocked, follow the discussion below.
+    msg_title: Internet Throttled
+    err_guesswork_html: Please solve the <a href="{url}">guesswork challenge</a> first.
+    msg_wechall_html: My Internet got throttled and i cannot hear any music anymore.
+    msg_gizmore_html: |-
+      Well, maybe crack [url]{url}[/url] and get lo fi
+
+      It is similiar to guesswork.
+      - gizmore

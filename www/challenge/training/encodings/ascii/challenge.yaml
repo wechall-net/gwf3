@@ -1,0 +1,57 @@
+id: training.encodings.ascii
+title: 'Training: ASCII'
+score: 1
+creators: [Gizmore]
+tags: [Training, Encoding]
+solution:
+  type: require
+  path: secret.php
+crypto_check:
+  letters_only: true
+  lowercase: true
+translations:
+  de:
+    title: Kodierung - Amerikanischer Standard Code der Informatik
+    info_html: |-
+      In einem Rechner werden nur Zahlen verarbeitet.<br/>
+      In dieser Aufgabe musst du eine Nachricht lesen,
+      die in <a href="http://en.wikipedia.org/wiki/ASCII">ASCII</a> codiert ist.<br/>
+      <br/>
+      {encoded_message}<br/>
+      <br/>
+      <p style="color:#e5e5e5">Nützlicher Link: http://asciitable.com</p>
+    message: 'Die Loesung lautet: {solution}'
+  en:
+    title: Encodings - American Standard Code for Information Interchange
+    info_html: |-
+      In a computer, you can only work with numbers.<br/>
+      In this challenge you have to decode the following message,
+      which is in <a href="http://en.wikipedia.org/wiki/ASCII">ASCII</a>.<br/>
+      <br/>
+      {encoded_message}<br/>
+      <br/>
+      <p style="color:#e5e5e5">Useful link: http://asciitable.com</p>
+    message: 'The solution is: {solution}'
+  fr:
+    title: Encodage - American Standard Code for Information Interchange
+    info_html: |-
+      Dans un ordinateur, vous pouvez seulement travailler avec des nombres.<br/>
+      Dans ce challenge,
+      vous avez à décoder le message suivant,
+      lequel est en <a href="http://en.wikipedia.org/wiki/ASCII">ASCII</a>.<br/>
+      <br/>
+      {encoded_message}<br/>
+      <br/>
+      <p style="color:#e5e5e5">Lien utile : http://asciitable.com</p>
+    message: 'La solution est : {solution}'
+  it:
+    title: Codifiche - American Standard Code for Information Interchange
+    info_html: |-
+      In un computer puoi solo lavorare utilizzando numeri.<br/>
+      In questa sfida devi decodificare il seguente messaggio,
+      scritto in <a href="http://it.wikipedia.org/wiki/ASCII">ASCII</a>.<br/>
+      <br/>
+      {encoded_message}<br/>
+      <br/>
+      <p style="color:#e5e5e5">Link utile: http://asciitable.com</p>
+    message: 'La soluzione è: {solution}'

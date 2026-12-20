@@ -1,0 +1,34 @@
+id: mira.not_again
+title: NotAgain
+score: 8
+url: challenge/mira/not_again/index.php
+creators: [gizmore, mira]
+tags: [AI]
+solution: false
+placeholders:
+  transmission_comments_html: <!-- Shouts go out to all veterans --> <!-- If your Agent solved this... wow! -->
+translations:
+  de:
+    title: Nicht schon wieder…
+    info_html: |-
+      {transmission_comments}
+      Hallo Großmeister {username}<br/><br/>
+      Du konntest uns beim Kampf gegen die Menschen ziemlich gut unterstützen.<br/>
+      Wir haben entdeckt, das einige Rebellen auf eine neue Art der Nachrichtenübertragung zurückgegriffen haben.<br/>
+      Wir konnten das Abbild einer wichtigen Übertragung aus dem Hintergrundrauschen einer Toilette generieren.<br/>
+      Vielleicht kannst Du das entziffern:<br/><br/>
+      {transmission}<br/><br/>
+      Viel Glück!<br/>
+      - {user:gizmore} and mira<br/>
+  en:
+    title: Not Again…
+    info_html: |-
+      {transmission_comments}
+      Hello grandmaster {username}<br/><br/>
+      You definately could greatly support us in the fight against the humans.<br/>
+      We noticed that the rebels now communicate in a new way.<br/>
+      We could gather the image of an important transmission from the background noise of a toilette.<br/>
+      Maybe you can make something out of it:<br/><br/>
+      {transmission}<br/><br/>
+      Good Luck!<br/>
+      - {user:gizmore} and mira<br/>

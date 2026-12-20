@@ -1,0 +1,100 @@
+id: can_you_readme
+title: Can you read me
+score: 5
+creators: [Gizmore]
+tags: [Coding, Image]
+solution: false
+solution_box: true
+solution_form:
+  method: get
+  action: index.php
+  field: solution
+  submit_field: cmd
+  csrf: false
+  answer_label: solution_answer_label
+  submit_label: solution_submit_label
+translations:
+  de:
+    title: Beschreibung
+    info_html: |-
+      Ein Freund und ich haben gewettet,
+      dass du nicht in der Lage bist,
+      sein OCR Programm im scannen von Text zu schlagen.<br/>
+      Seine durchschnittliche Zeit beträgt {timeout} Sekunden.
+      Bist du schneller?
+    err_no_request: Es wurde kein Bild von dir angefordert.
+    err_wrong_html: |-
+      Deine Lösung ist falsch: {answer}<br/>
+      Korrekt wäre: '{solution}'<br/>
+      Benötigte Zeit: {time_taken}
+    err_slow_html: |-
+      Die Zeit ist abgelaufen.<br/>
+      Du hast {timeout}s und benötigt wurden {time_taken}s.
+    msg_correct: Absolut richtig nach {time_taken} Sekunden.
+    solution_answer_label: Lösung
+    solution_submit_label: Answer
+  en:
+    title: Description
+    info_html: |-
+      A friend and me have a bet running, that you won't beat his OCR program in scanning text out of images.<br/>
+      His average scan time is {timeout} seconds, can you beat that?
+    err_no_request: No image has been requested from you.
+    err_wrong_html: |-
+      Your solution is wrong: {answer}<br/>
+      The correct one would have been: '{solution}'<br/>
+      Time taken: {time_taken}s
+    err_slow_html: |-
+      You ran out of time<br/>
+      You have {timeout}s and you took {time_taken}s.
+    msg_correct: Correct after {time_taken} seconds.
+    solution_answer_label: Solution
+    solution_submit_label: Answer
+  fi:
+    title: Kuvaus
+    info_html: |-
+      Minulla ja kaverillani on veto käynnissä, että sinä et päihitä hänen OCR ohjelmaansa tekstin tunnistamisessa kuvasta.<br/>
+      Hänen keskimääräinen tunnistus aikansa on {timeout} sekunttia, pystytkö parempaan??
+    err_no_request: Sinulta ei ole pyydetty kuvaa.
+    err_wrong_html: |-
+      Vastaus on väärä: {answer}<br/>
+      Oikea vastaus olisi ollut: '{solution}'<br/>
+      Aikaa meni: {time_taken}
+    err_slow_html: |-
+      Aikasi on loppunut.<br/>
+      Sinulla on {timeout}a ja sinulla meni {time_taken}a.
+    msg_correct: Oikein {time_taken} sekuntin jälkeen.
+    solution_answer_label: Ratkaisu
+    solution_submit_label: Answer
+  fr:
+    title: Description
+    info_html: |-
+      Un ami et moi avons un pari en cours,
+      c'est que vous ne battrez pas son programme OCR qui scanne le texte dans les images.<br/>
+      Son temps moyen est de {timeout} secondes, pouvez-vous le battre?<!--Translation by grimmjowbo-->
+    err_no_request: Aucune image n'a été requise de votre part.
+    err_wrong_html: |-
+      Votre solution est fausse: {answer}<br/>
+      La solution correcte aurait été: '{solution}'<br/>
+      Temps passé: {time_taken}
+    err_slow_html: |-
+      Votre temps est écoulé<br/>
+      Vous avez {timeout}s et vous avez pris {time_taken}s.
+    msg_correct: Correct après {time_taken} secondes.
+    solution_answer_label: Solution
+    solution_submit_label: Answer
+  it:
+    title: Descrizione
+    info_html: |-
+      Un amico ed io abbiamo fatto una scommessa: secondo lui non puoi battere il suo programma OCR nel rilevare del testo in una immagine.<br/>
+      Il suo tempo medio di scanning è di {timeout} secondi, puoi batterlo?
+    err_no_request: Non hai richiesto nessuna immagine.
+    err_wrong_html: |-
+      La soluzione è sbagliata: {answer}<br/>
+      Quella corretta sarebbe stata: '{solution}'<br/>
+      Tempo impiegato: {time_taken}s
+    err_slow_html: |-
+      Ci hai messo troppo tempo<br/>
+      Avevi {timeout} secondi e ci hai messo {time_taken} secondi.
+    msg_correct: Corretto dopo {time_taken} secondi.
+    solution_answer_label: Soluzione
+    solution_submit_label: Answer

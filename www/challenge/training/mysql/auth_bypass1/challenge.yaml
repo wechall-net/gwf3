@@ -1,0 +1,48 @@
+id: training.mysql.auth_bypass1
+title: 'Training: MySQL I'
+score: 2
+creators: [Gizmore]
+tags: [MySQL, Exploit, Training]
+solution: false
+source_code:
+  source:
+    file: login.php
+    raw_source: true
+translations:
+  en:
+    title: MySQL Authentication Bypass - The classic
+    info_html: |-
+      This one is the classic mysql injection challenge.<br/>
+      Your mission is easy: Login yourself as admin.<br/>
+      Again you are given the sourcecode.<br/><br/>
+      Enjoy!
+    username: Username
+    password: Password
+    btn_login: Login
+    login_title: Login
+    err_unknown: This username:password combination is unknown.
+    msg_welcome_back: Welcome back, {username}!
+  fr:
+    title: MySQL Authentication Bypass - Le classique
+    info_html: |-
+      Celui-ci est le challenge classique d'injection mysql.<br/>
+      Votre mission est simple: connectez-vous en tant qu'admin.<br/><br/>
+      Enjoy!
+    username: Username
+    password: Password
+    btn_login: Login
+    login_title: Login
+    err_unknown: Le couple username:password est inconnu.
+    msg_welcome_back: Bon retour, {username}!
+  it:
+    title: Bypass Autenticazione MySQL - Caso classico
+    info_html: |-
+      Questa è una delle classiche sfide di SQL Injection su un database MySQL.<br/>
+      La tua missione è semplice: effettua il login come admin.<br/><br/>
+      Buon divertimento!
+    username: Nome utente
+    password: Password
+    btn_login: Login
+    login_title: Login
+    err_unknown: La combinazione nome utente:password è sconosciuta.
+    msg_welcome_back: Bentornato, {username}!

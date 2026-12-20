@@ -1,0 +1,12 @@
+title: Count, don't wonder
+score: 6
+creators: [galen]
+tags: [Stegano]
+solution:
+  type: require
+  path: solution.php
+translations:
+  en:
+    info_html: '{image:bytes.jpg}'
+    image_title: bytes.jpg
+    image_alt: bytes.jpg

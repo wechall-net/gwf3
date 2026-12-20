@@ -1,0 +1,28 @@
+id: training.timing1
+title: 'Training: Time is of the Essence'
+score: 4
+creators: [Gizmore]
+tags: [Training, Programming, Exploit]
+solution: false
+source_code:
+  source:
+    file: vulnerable.php
+    title: timing1/vulnerable.php
+    raw_source: true
+placeholders:
+  url: index.php?show=source
+  source_url: index.php?highlight=christmas
+translations:
+  en:
+    title: Time is of the Essence
+    info_html: |-
+      From time to time, a sidechannel vulnerability pops up in various applications.<br/>
+      Most of them use timing as the sidechannel to reveal something.<br/>
+      In this training challenge you have to exploit a simple password comparison.<br/>
+      I have added sleeps to make the challenge solveable more easily.
+      If you think it would be solveable without the sleeps, contact me.<br/>
+      <br/>
+      <br/>
+      Thanks go to {user:tehron} and {user:livinskull} for testing the challenge.<br/>
+      <br/>
+      Good luck!

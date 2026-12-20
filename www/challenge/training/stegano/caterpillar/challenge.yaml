@@ -1,0 +1,62 @@
+id: training.stegano.caterpillar
+title: 'Training: Caterpillar'
+score: 2
+solution:
+  type: require
+  path: solution.php
+translations:
+  en:
+    title: Caterpillar
+    info_html: |-
+      I have drawn a picture of an caterpillar and hid some text in it.<br/>
+      I am sure you can figure it out, as it is not too hard :)<br/>
+      <br/>
+      {image:caterpillar.png}
+      <br/>
+      Happy Challenging!
+    image_title: My perfectly drawn image of a caterpillar
+    image_alt: The Caterpillar
+  de:
+    title: Raupe
+    info_html: |-
+      Ich habe eine Raupe gemalt und einen kurzen Text darin versteckt.<br/>
+      Ich bin sicher du kannst diesen herausfinden, ist auch nicht allzuschwer :)<br/>
+      <br/>
+      {image:caterpillar.png}
+      <br/>
+      Viel Spass!
+    image_title: Meine perfekt-gezeichnete Raupe
+    image_alt: Die Raupe
+  es:
+    title: Oruga
+    info_html: |-
+      He hecho un dibujo de una Oruga y he escondido algun texto en el.<br/>
+      Estoy seguro que puedes resolverlo, ya que no es muy difícil :)<br/>
+      <br/>
+      {image:caterpillar.png}
+      <br/>
+      ¡Buena suerte!
+    image_title: Mi imagen perfectamente dibujada de una Oruga
+    image_alt: La Oruga
+  fr:
+    title: Chenille
+    info_html: |-
+      J'ai dessiné une chenille et j'ai caché du texte dans ce dessin.<br/>
+      Je suis sûr que tu peux le trouver vu que ce n'est pas très difficile :)<br/>
+      <br/>
+      {image:caterpillar.png}
+      <br/>
+      Bon défi!
+    image_title: Mon parfait dessin de le chenille
+    image_alt: Le chenille
+  it:
+    title: Caterpillar
+    info_html: |-
+      Ho creato l'immagine di un bruco ed ho nascosto del testo in essa.<br/>
+      I am sure you can figure it out, as it is not too hard :)<br/>
+      <br/>
+      {image:caterpillar.png}
+      <br/>
+      Buon divertimento!
+    image_title: La mia perfetta immagine di un bruco
+    image_alt: Il bruco

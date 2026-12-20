@@ -2,8 +2,7 @@
 #########################
 ### ALL VULNERABLE?!? ###
 #########################
-$answer = (string)@$_POST['answer'];
-$password = require 'password.php';
+$password = require __DIR__ . '/password.php';
 
 # Check password
 return utf8_stringCompare($password, $answer);

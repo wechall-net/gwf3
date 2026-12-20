@@ -1,53 +1,40 @@
 <?php
-chdir("../../");
+require_once dirname(__DIR__) . '/WCChallenge.php';
 define('WC_CYRM_TIMEOUT', 2.5);
-define('GWF_PAGE_TITLE', 'Can you read me');
-require_once("challenge/html_head.php");
 
-if (false === ($chall = WC_Challenge::getByTitle('Can you read me'))) {
-	$chall = WC_Challenge::dummyChallenge('Can you read me');
-}
-
-$chall->showHeader();
-
-$solved = false;
-if (isset($_GET["solution"])) {
-	$solved = checkSolution($chall);
-}
-if ($solved === true) {
-	$chall->onChallengeSolved(GWF_Session::getUserID());
-}
-
-htmlTitleBox($chall->lang('title'), $chall->lang('info', array(WC_CYRM_TIMEOUT)));
-?>
-<div class="box box_c">
-<img src='gimme.php'><br/>
-<form action='index.php' method='get'>
-<input type='text' name='solution' value='' />
-<input type="submit" name="cmd" value="Answer" />
-</form>
-</div>
-<?php
-echo $chall->copyrightFooter();
-require_once("challenge/html_foot.php");
-
-function checkSolution(WC_Challenge $chall)
+function canYouReadMeCheckSolution($answer, WC_Challenge $chall)
 {
 	if (false === ($correct = GWF_Session::getOrDefault('cyrm_solution'))) {
-		return htmlDisplayError($chall->lang('err_no_request'));
+		echo GWF_HTML::error('WeChall', $chall->trans('err_no_request'));
+		return null;
 	}
 
 	$timediff = microtime(true) - GWF_Session::get('cyrm_timeout');
 	$taken = sprintf('%.03fs', $timediff);
-	if ($correct !== ($answer = Common::getGetString('solution', ''))) {
-		return htmlDisplayError($chall->lang('err_wrong', array(htmlspecialchars($answer, ENT_QUOTES), $correct, $taken)));
+	if ($correct !== $answer) {
+		echo GWF_HTML::error('WeChall', $chall->trans('err_wrong', array(
+			'answer' => $answer,
+			'solution' => $correct,
+			'time_taken' => $taken,
+		)));
+		return null;
 	}
 
-	$maxtime = 2.5;
-	if ($timediff >= $maxtime) {
-		return htmlDisplayError($chall->lang('err_slow', array($maxtime . 's', $taken)));
+	if ($timediff >= WC_CYRM_TIMEOUT) {
+		echo GWF_HTML::error('WeChall', $chall->trans('err_slow', array('timeout' => WC_CYRM_TIMEOUT . 's', 'time_taken' => $taken)));
+		return null;
 	}
-
-	return htmlDisplayMessage($chall->lang('msg_correct', array($taken)));
+	echo GWF_HTML::message('WeChall', $chall->trans('msg_correct', array('time_taken' => $taken)));
+	return true;
 }
-?>
+
+WCChallenge::run(__DIR__, array('timeout' => WC_CYRM_TIMEOUT), array(
+	'check' => function($answer, $chall) {
+		return canYouReadMeCheckSolution($answer, $chall);
+	},
+	'render' => function() {
+		echo '<div class="box box_c">' . PHP_EOL;
+		echo '<img src="gimme.php" /><br/>' . PHP_EOL;
+		echo '</div>' . PHP_EOL;
+	},
+));

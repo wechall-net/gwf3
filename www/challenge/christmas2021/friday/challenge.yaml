@@ -1,0 +1,33 @@
+id: christmas2021.friday
+title: 2021 Christmas Friday
+score: 3
+creators: [gizmore]
+tags: [Coding]
+solution: false
+solution_box: true
+check_output: render
+solution_form:
+  field: url
+  submit_field: satisfy
+  validate_answer: false
+  answer_label: url_label
+  submit_label: satisfy_label
+  title: form_title
+placeholders:
+  response_status: HTTP/1.1 202 BunnyAccepted
+translations:
+  en:
+    title: 2021 Christmas Friday
+    form_title: Black Friday
+    url_label: HTTP URL
+    satisfy_label: satisfy
+    info_html: |-
+      The christmas sales are going up, and we have won a special customer.<br/>
+      Our new client wants an <a href="https://en.wikipedia.org/wiki/Httpd">httpd</a>, but with a custom <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods">http method</a>.<br/>
+      Basically you have to implement the "BUNNY" method which has to result in a &quot;{response_status}&quot; response.<br/>
+      Our agents say this will calm down the easter bunny.<br/>
+      <br/>
+      To prove your work, the below form can check your httpd.<br/>
+      <br/>
+      We wish you a merry Christmas 2021!<br/>
+    err_friday: The first friday in December turns out black.

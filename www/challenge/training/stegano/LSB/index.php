@@ -1,41 +1,15 @@
 <?php
+require_once dirname(__DIR__, 3) . '/WCChallenge.php';
 define('LSB_IMAGE_PATH', 'challenge/training/stegano/LSB/gizmore2.png');
-chdir('../../../../');
-define('GWF_PAGE_TITLE', 'Training: LSB');
-require_once 'challenge/html_head.php';
-require_once GWF_CORE_PATH . 'module/WeChall/WC_CryptoChall.php';
-require_once GWF_CORE_PATH . 'module/WeChall/solutionbox.php';
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
-	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, '/challenge/training/stegano/LSB/index.php', false);
-}
-$chall->showHeader();
-
-if (isset($_POST['answer']) && is_string($_POST['answer'])) {
-	$_POST['answer'] = strtoupper($_POST['answer']);
-}
-$SOLUTION = require_once 'challenge/training/stegano/LSB/secret.php';
-WC_CryptoChall::checkSolution($chall, $SOLUTION, true, false);
-
-$solution = WC_CryptoChall::generateSolution($SOLUTION, true, false);
-
-$path = lsb_gen_image($solution);
-
-$href = 'http://wechall.blogspot.com/2007/11/steganabara-explained.html';
-$hidden_hint = sprintf('<p style="color: #eee;">Hidden Hint: %s</p>', $href);
-
-$thx = 'buttmonkey';
-if (false !== ($user = GWF_User::getByName($thx))) {
-	$thx = $user->displayProfileLink();
-}
-echo GWF_Box::box($chall->lang('info', array($hidden_hint, $thx)), $chall->lang('title'));
-
-$title = $chall->lang('img_title');
-$htmlimg = sprintf('<img src="%s%s" alt="%s" title="%s" width="480" height="212" />', GWF_WEB_ROOT, $path, $title, $title);
-echo GWF_Box::box($htmlimg, $title);
-
-formSolutionbox($chall);
-echo $chall->copyrightFooter();
-require_once('challenge/html_foot.php');
+WCChallenge::run(__DIR__, array(
+), array(
+	'render' => function($chall) {
+		$path = lsb_gen_image(WCChallenge::$cryptoSolution);
+		$title = $chall->trans('img_title');
+		$htmlimg = sprintf('<img src="%s%s" alt="%s" title="%s" width="480" height="212" />', GWF_WEB_ROOT, $path, $title, $title);
+		echo GWF_Box::box($htmlimg, $title);
+	},
+));
 
 function lsb_gen_image($solution)
 {
@@ -48,12 +22,12 @@ function lsb_gen_image($solution)
 	}
 
 	lsb_write_string($image, 0, $solution);
-	//	lsb_write_string($image, 1, $solution);
-	//	lsb_write_string($image, 2, $solution);
+	// lsb_write_string($image, 1, $solution);
+	// lsb_write_string($image, 2, $solution);
 
 	$sessid = GWF_Session::getSessID();
 	$out_path = "challenge/training/stegano/LSB/temp/{$sessid}.png";
-	// 	$out_path = 'dbimg/lsb/'.$sessid.'.png';
+	// $out_path = 'dbimg/lsb/'.$sessid.'.png';
 
 	imagepng($image, $out_path);
 
@@ -66,6 +40,7 @@ function lsb_write_string($image, $n, $solution)
 {
 	$width = imagesx($image);
 	$height = imagesy($image);
+
 	$font = GWF_PATH . 'extra/font/teen.ttf';
 	$black = imagecolorallocate($image, 0, 0, 0);
 	$white = imagecolorallocate($image, 255, 255, 255);
@@ -74,7 +49,7 @@ function lsb_write_string($image, $n, $solution)
 	imagefilledrectangle($image2, 0, 0, $width, $height, $white);
 	imagettftext($image2, 24, 10, 100, 100, $black, $font, $solution);
 	lsb_write_string_b($n, $image, $image2);
-	//	imagepng($image2, "dbimg/lsb/$n.png");
+	// imagepng($image2, "dbimg/lsb/$n.png");
 	imagedestroy($image2);
 }
 
@@ -90,7 +65,6 @@ function lsb_write_string_b($n, $image, $image2)
 	$bit = 1 << $bit;
 	$width = imagesx($image);
 	$height = imagesy($image);
-
 	for ($y = 0; $y < $height; $y++) {
 		for ($x = 0; $x < $width; $x++) {
 			$p = imagecolorat($image2, $x, $y);
@@ -104,5 +78,3 @@ function lsb_write_string_b($n, $image, $image2)
 		}
 	}
 }
-
-?>

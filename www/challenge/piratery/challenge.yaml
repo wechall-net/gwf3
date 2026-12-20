@@ -1,0 +1,28 @@
+id: piratery
+title: Piratery
+score: 5
+creators: [pouniok]
+tags: [Stegano, Fun]
+solution: false
+solution_box: false
+placeholders:
+  map_html: <div class="piratery_scroll"><link rel="stylesheet" type="text/css" href="piratery.css" /><p><img src="piratery.png"
+    alt="{title}" class="piratery_img" /></p></div>
+translations:
+  en:
+    title: Piratery
+    info_html: |-
+      During the age of piratery, a well known pirate amassed so much treasures that everybody was after.<br/>
+      <br/>
+      But the pirate was cunning; he hid his treasure and left only an obscure clue.<br/>
+      <br/>
+      Here is the map he left behind :<br/><br/>
+      {map}
+    back: Back to the map
+    back_chest: Back to the chest
+    err_no_chest: You did not find the chest yet.
+    curse_cast: 'The lock does not move... and a curse has been cast upon you: {curse}!'
+    curse_darkness: the darkness of the abyss
+    curse_slippery: the slippery lock
+    curse_mirror: the mirror of the deep
+    curse_parrot: the scream of the parrot

@@ -1,0 +1,79 @@
+id: letterworm
+title: Letterworm
+score: 6
+creators: [Gizmore]
+tags: [Coding]
+solution: false
+solution_box: true
+solution_form:
+  method: get
+  action: index.php
+  field: solution
+  submit_field: submit
+  csrf: false
+  answer_label: solution_answer_label
+  submit_label: solution_submit_label
+translations:
+  de:
+    title: Buchstabenwurm
+    info_html: |-
+      Das Lettergrid ist  zurück, infiziert mit einem bösen Wurm.<br/>
+      Dieses mal kann sich die Richtung innerhalb eines einzigen Wortes ändern (ZickZack).<br/>
+      Denkst du, du kannst die versteckten Worte immer noch innerhalb des Zeitlimits finden?<br/>
+      Sende deine Lösung geordnet nach den Positionen der Anfangsbuchstaben, durch Komma getrennt.<br/>
+      Kein Wort erscheint mehrmals im gleichen Gitter.
+      Alle Wörter haben mindestens sechs Buchstaben.<br/>
+    err_no_req: Es wurde kein Gitter von dir angefordert.
+    err_wrong_html: |-
+      Deine Lösung ist falsch: {answer}<br/>
+      Richtig gewesen wäre: {solution}<br/>
+      Zeit benötigt: {elapsed}.
+      Zeitlimit: {timeout} Sekunden.
+    err_slow_html: |-
+      Die Zeit ist abgelaufen.<br/>
+      Das Limit sind {timeout} Sekunden und du hast {elapsed} gebraucht.
+    msg_correct: Richtig nach {elapsed} Sekunden.
+    solution_answer_label: Lösung
+    solution_submit_label: Absenden
+  en:
+    title: Letterworm
+    info_html: |-
+      The lettergrid is back, infected by an evil worm.<br/>
+      This time the words change their direction within a single word (like zigzag).<br/>
+      Do you think you can still find the hidden words in time?<br/>
+      Submit your solution ordered by the position of the starting letters, separated by comma.<br/>
+      No word appears twice in the same grid.
+      All words have a minimum length of 6 characters.<br/>
+    err_no_req: No grid has been requested by you.
+    err_wrong_html: |-
+      Your solution is wrong: {answer}<br/>
+      Correct would have been: {solution}<br/>
+      Time taken: {elapsed} seconds.
+      Time limit: {timeout} seconds.
+    err_slow_html: |-
+      Your time had been running out<br/>
+      You have {timeout}s and you needed {elapsed}.
+    msg_correct: Correct after {elapsed} seconds.
+    solution_answer_label: Solution
+    solution_submit_label: Submit
+  it:
+    title: Letterworm
+    info_html: |-
+      La griglia di lettere è tornare, infettada da un verme maligno.<br/>
+      Questa  volta le parole cambiano direzione, a zigzag.<br/>
+      Pensi di poter trovare le parole nascoste in tempo?<br/>
+      Ordina le parole trovate in base alla prima lettera della parola ed inviale separate da virgole.<br/>
+      Nessuna parola appare due volte nella stessa griglia.
+      Tutte le parole hanno lunghezza minima di 6 caratteri.<br/>
+    err_no_req: Devi prima richeidere una griglia e poi inviare la soluzione.
+    err_wrong_html: |-
+      La tua soluzione è sbagliata: {answer}<br/>
+      La risposta corretta sarebbe stata: {solution}<br/>
+      Tempo impiegato: {elapsed}.
+      Tempo limite: {timeout} secondi.
+    err_slow_html: |-
+      Ci hai messo troppo tempo.<br/>
+      Il tempo limite è {timeout} secondi e tu ci hai messo {elapsed}.
+    msg_correct: Corretto dopo {elapsed} secondi.
+    solution_answer_label: Soluzione
+    solution_submit_label: Invia

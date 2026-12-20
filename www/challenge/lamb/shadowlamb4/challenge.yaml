@@ -1,0 +1,25 @@
+id: lamb.shadowlamb4
+title: Shadowlamb - Chapter IV
+score: 5
+url: challenge/lamb/shadowlamb4/index.php
+creators: [Gizmore]
+tags: [Fun, Stegano]
+solution: false
+crypto_check:
+  letters_only: true
+  lowercase: true
+  length: 16
+  salt: ''
+translations:
+  en:
+    title: Shadowlamb - Chapter IV (Surveilance)
+    info_html: |-
+      Ugah said to Alchemist me bring him scrolls.
+      Brings scrolls to Chicago Alchemist!
+      I have no time.
+      I Must go now!<br/>
+      <br/>
+      This time you have to figure out everything on your own.<br/>
+      Ingame code you see is code in use!<br/>
+      <br/>
+      {user:gizmore}

@@ -1,0 +1,214 @@
+title: GizCrypt
+score: 6
+solution: false
+creators: [Gizmore]
+tags: [Crypto]
+source_code:
+  source:
+    root: core
+    file: inc/util/GWF_Crypt.php
+    title: GWF_Crypt.php
+    raw_source: false
+placeholders:
+  style: 'font-family: monospace; font-size: 14px; margin: 8px;'
+  download_url: index.php?download=file
+translations:
+  de:
+    title: Gizmore Verschlüsselung
+    info_html: |-
+      Ich habe eine symmetrische Verschlüsselung erstellt um eine weitere Schicht der Sicherheit oder Verschleierung zu meinen Projekten hinzuzufügen.<br/>
+      Kannst du mir helfen und prüfen ob man diese leicht knacken kann, sogar wenn der Schlüssel geheim ist?<br/>
+      <br/>
+      <br/>
+      Um zu beweisen das man die Verschlüsselung leicht knacken kann, musst du die folgende Nachricht entschlüsseln.<br/>
+      Die gesamte Nachricht ist lesbar und in Deutsch.<br/>
+      Es sind keine Zeilenumbrüche vorhanden, aber korrekte Punktuation und Umlaute.<br/>
+      Ein Wort existiert nicht: Deine zufällige Lösung,
+      welche aus 12 zufälligen Hexadezimalzeichen besteht (A-Z sind Großbuchstaben).<br/>
+      <br/>
+      <pre style="{style}">
+      {ciphertext}
+      </pre>
+      Du kannst die Verschlüsselte Nachricht auch <a href="{download_url}">als Datei herunterladen</a>.<br/>
+      <br/>
+      Zusätzlicher Hinweis: Der geheime Schlüssel ist 11 Zeichen lang, und besteht nur aus den Zeichen a-z und A-Z.<br/>
+      Vielen Dank an {user:Edge} und {user:Stack} für euer Feedback und das Testen der Challenge.<br/>
+    message_html: |-
+      Hallo.
+      Anscheinend kannst du diese Nachricht lesen.
+      Das ist fantastisch!
+      Es wäre nett, wenn du uns deinen Lösungsweg in den Lösungen des Forums mitteilen würdest.
+      Oh, ich habe fast vergessen dir deine Lösung zu verraten: {password}.
+      Falls du mit deinen Versuchen diesen Text zu entschlüsseln keinen Erfolg hast benötigst du vielleicht einen längeren Text.
+      Dies ist das Ende der Nachricht.
+    title_src_html: Quelltext von <b>&quot;{source}&quot;</b>
+  en:
+    title: Gizmore Encryption
+    info_html: |-
+      I created an symmetric encryption to add a layer of security or obfuscation to my projects.<br/>
+      Can you help me and find out if it`s easily broken, even when the key is secret?<br/>
+      <br/>
+      <br/>
+      To prove that it`s easily broken, you have to decipher the following message.<br/>
+      The whole plaintext is readable and in the current language.<br/>
+      There are no line breaks, but correct punctuation.<br/>
+      There is one word that does not exist: your random solution, which is 12 random chars in uppercase HEX.<br/>
+      <br/>
+      <pre style="{style}">
+      {ciphertext}
+      </pre>
+      You can also <a href="{download_url}">download the ciphertext as a file</a>.<br/>
+      <br/>
+      Additional hint: The secret key is 11 chars long, and contains only a-zA-Z.<br/>
+      Thanks go out to {user:Edge} and {user:Stack} for their feedback and testing the challenge.<br/>
+    message_html: |-
+      Hello, It seems like you are able to read this text.
+      This is amazing!
+      It would be cool if you can leave a message in the solution forums, telling us how you solved it.
+      Oh, I almost forgot to tell you the password: {password}.
+      In case you are still trying and have no luck, you maybe need some more ciphertext.
+      This is the end of the message.
+    title_src_html: Sourcecode of <b>&quot;{source}&quot;</b>
+  fi:
+    title: Gizmore Encryption
+    info_html: |-
+      Olen luonut symmetrisen salauksen lisätäkseni suojausta tai obfuscation minun hankkeisiini.<br/>
+      Voitteko auttaa minua ja selvittää, jos se on helposti rikottavissa, vaikka avain on salainen?<br/>
+      <br/>
+      <br/>
+      Osoittaaksesi, että koodi on helposti rikottavissa, täytyy sinun tulkita seuraava viesti.<br/>
+      Koko leipäteksti on luettavissa sen hetkisellä kielellä.<br/>
+      Siinä ei ole rivinvaihtoja, mutta oikeat välimerkit.<br/>
+      On yksi sana,
+      jota ei ole olemassa: satunnainen ratkaisusi,
+      joka on 12 satunnaista merkkiä pitkä ja isoilla HEX merkeillä.<br/>
+      <br/>
+      <pre style="{style}">
+      {ciphertext}
+      </pre>
+      Voit myös <a href="{download_url}"> ladata salatun tekstin tiedostona</a>.<br/>
+      <br/>
+      Lisä vihje: salainen avain on 11 merkkiä pitkä, ja sisältää vain A-Z a-z.<br/>
+      Kiitos {user:Edge}:lle ja {user:Stack}:lle heidän palautteestaan ja haasteen testaamisesta.<br/>
+    message_html: |-
+      Hei, vaikuttaa siltä, että voit lukea tämän tekstin.
+      Tämä on uskomatonta!
+      Olisi mahtavaa, jos voisit jättää viestin ratkaisu foorumeilla, jossa kerrot miten olet ratkaissut sen.
+      Oh, melkein unohdin kertoa salasanan: {password}.
+      Jos olet vielä yrität tuloksetta, tarvitset ehkä lisää salattua tekstiä.
+      Viesti loppuu tähän.
+    title_src_html: <b>&quot;{source}&quot;</b>:n lähdekoodi
+  fr:
+    title: Gizmore Encryption
+    info_html: |-
+      J'ai créé un chiffrement symétrique pour ajouter une couche de sécurité à l'obfuscation de mes projets.<br/>
+      Pouvez-vous m'aider et vérifier si c'est facilement cassable, même si la clé est secrète ?<br/>
+      <br/>
+      <br/>
+      Pour prouver que c'est facilement cassable, vous devez déchiffrer le message suivant.<br/>
+      L'ensemble du texte est lisible en français.<br/>
+      Il n'y a pas de saut de ligne, mais la ponctuation est correcte.<br/>
+      Il y a un mot qui n'existe pas : la solution aléatoire, sous forme de 12 caractères hexadécimaux en majuscules.<br/>
+      <br/>
+      <pre style="{style}">
+      {ciphertext}
+      </pre>
+      Vous pouvez aussi <a href="{download_url}">télécharger le texte chiffré sous forme de fichier</a>.<br/>
+      <br/>
+      Indice supplémentaire : la clé secrète fait 11 caractères, et contient seulement [a-zA-Z].<br/>
+      Merci à {user:Edge} et {user:Stack} pour leurs tests et retours sur le challenge.<br/>
+    message_html: |-
+      Bonjour, il paraît que vous êtes capable de lire ce texte.
+      C'est étonnant !
+      Ce serait bien si vous pouviez laisser un message dans le forum des solutions, nous disant comment vous l'avez résolu.
+      Oh, j ai oublié de vous donner le mot de passe : {password}.
+      Dans le cas ou vous essayez encore et que vous n'avez pas de chance,
+      vous avez peut-être besoin de plus de texte chiffré, donc ce texte est là pour ça.
+      Merci à grimmjowbo pour la traduction.
+    title_src_html: Code source de <b>&quot;{source}&quot;</b>
+  hu:
+    title: Gizmore-féle rejtjelező
+    info_html: |-
+      Készítettem egy új szimmetrikus rejtjelezőt annak érdekében,
+      hogy egy újabb réteg biztonságot (vagy zagyvásítást) tegyek a projektjeimre.<br/>
+      Segítenél kérlek, hogy megtaláljam a rejtjelező hibáját, akkor is, ha a titkos kulcs nem ismert?<br/>
+      <br/>
+      <br/>
+      Ha feltörted, bizonyítékul fejtsd vissza az alábbi üzenetet.<br/>
+      A teljes nyílt szöveg értelmes, a felhasználó nyelvén írt szöveg.<br/>
+      Sortörés nincs, csak normális tagolás (pont, vessző).<br/>
+      Az egyetlen szó, ami nem a felhazsnáló nyelvén íródott: a véletlen megoldás,
+      ami 12 hosszú véletlen nagybetűs hexadecimális karaktersorozat.<br/>
+      <br/>
+      <pre style="{style}">
+      {ciphertext}
+      </pre>
+      Itt <a href="{download_url}">tölthető le a rejtjelezett állomány</a>.<br/>
+      <br/>
+      Plusz segítség: A titkos kulcs 11 hosszú, és az a-zA-Z tartományból lett kiválasztva.<br/>
+      {user:Edge} és {user:Stack} segített a tesztelésben, ezért köszönet illeti meg őket.<br/>
+    message_html: |-
+      Hello, úgy néz ki el tudod olvasni ezt a szöveget.
+      Ez hihetetlen!
+      Jó lenne, ha hagynál egy üzenetet a megoldások szekióban, ahol leírnád, hogyan oldottad meg a feladatot.
+      Ja, és majdnem elfelejtettem a jelszót: {password}.
+      Abban az esetben,
+      ha még mindig próbálkozol,
+      de nem sikerült lefordítani,
+      lehet hogy szükséged van további rejtjelezett szövegre.
+      Itt az üzenet vége.
+    title_src_html: Forráskód <b>&quot;{source}&quot;</b>
+  it:
+    title: Crittazione Gizmore
+    info_html: |-
+      Ho creato un metodo di crittazione simmetrico per aggiungere un livello di sicurezza o offuscazione ai miei progetti.<br/>
+      Puoi aiutarmi e verificare se è facilmente decrittabile, anche quando la chiave è simmetrica?<br/>
+      <br/>
+      <br/>
+      Per provare che è facilmente decrittabile, devi decrittare il seguente messaggio.<br/>
+      L'intero testo in chiaro è leggibile ed in italiano.<br/>
+      Non ci sono interruzioni di linea, ma probabilmente ci sarà della punteggiatura.<br/>
+      C'è una parola che non esiste: la tua soluzione casuale, che è composta da 12 cifre esadecimali maiuscole.<br/>
+      <br/>
+      <pre style="{style}">
+      {ciphertext}
+      </pre>
+      Puoi anche <a href="{download_url}">scaricare il testo cifrato come file</a>.<br/>
+      <br/>
+      Aiuto addizionale: la chiave segreta è lunga 11 caratteri e contiene solo le lettere a-zA-Z.<br/>
+      Grazie a {user:Edge} e {user:Stack} per il feedback ed il testing della sfida.<br/>
+    message_html: |-
+      Ciao, sembra che tu sia in grado di leggere questo testo.
+      Questo è fantastico!
+      Sarebbe bello se tu potessi lasciare un messaggio nella sezione delle soluzioni, dicendoci come hai fatto a risolverla.
+      Oh, quasi dimenticavo di dirti la tua password: {password}.
+      Nel caso in cui stai ancora cercando di risolvere la sfida senza successo, ecco ancora un pò di testo cifrato.
+      Questa è la fine del messaggio.
+    title_src_html: Codice sorgente di <b>&quot;{source}&quot;</b>
+  pl:
+    title: Szyfrowanie Gizmorea
+    info_html: |-
+      Stworzyłem symetryczny algorytm szyfrowania, aby dodać warstwę ochronną/mylącą do moich projektów.<br/>
+      Czy możecie pomóc mi sprawdzić czy algorytm jest łatwy do złamania, nawet jeżeli klucz nie jest jawny?<br/>
+      <br/>
+      <br/>
+      Aby udowodnić, że algorytm jest złamany musicie odszyfrować podaną wiadomość.<br/>
+      Treść wiadomości jest przetłumaczona na wybrany język.<br/>
+      Nie ma w niej znaków nowej linii ale interpunkcja jest poprawna.<br/>
+      Jest jedno słowo które nie istnieje: wasze hasło, które składa się z 12 wielkich znaków hexadecymalnych<br/>
+      <br/>
+      <pre style="{style}">
+       {ciphertext}
+      </pre>
+       Możecie także <a href="{download_url}">pobrać</a> zaszyfrowaną wiadomość jako plik.<br/>
+      <br/>
+      Dodatkowa podpowiedź: Klucz ma 11 znaków które mogą być następujące a-zA-Z.<br/>
+      Podziękowania należą się {user:Edge}, oraz {user:Stack} za ich wsparcie i testowanie zadania.<br/>
+    message_html: |-
+      Witam, wyglada na to, ze jestes w stanie odczytac wiadomosc.
+      To niesamowite!
+      Bylbym wdzieczny jesli moglbys napisac na forum jak tego dokonales.
+      Oh, prawie zapomnialem przekazac Ci haslo: {password}.
+      Jezeli nadal bezskutecznie probujesz, byc moze potrzebujesz wiecej szyfru.
+      Tutaj konczy sie wiadomosc.
+    title_src_html: Kod źródłowy <b>&quot;{source}&quot;</b>

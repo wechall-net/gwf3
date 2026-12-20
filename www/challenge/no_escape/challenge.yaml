@@ -1,0 +1,65 @@
+id: no_escape
+title: No Escape
+score: 3
+creators: [Gizmore]
+tags: [Exploit, PHP, MySQL]
+solution: false
+solution_box: false
+source_code:
+  source:
+    file: code.include
+translations:
+  de:
+    title: Kein Escape
+    info_html: |-
+      Gizmores kleine Software Firma blüht und wurde beauftragt,
+      das Online Wahl-Script für die nächsten Präsidentschafts-Wahlen zu verfassen.<br/>
+      Das Script befindet sich zur Zeit in der Alpha-Phase, und wir würden gerne wissen ob es sicher ist.<br/>
+      Um das Gegenteil zu beweisen, setze den Votecounter für einen Kandidaten auf 111.
+      Bei 100 habe ich ein Reset eingebaut.<br/><br/>
+      Viel Erfolg!
+    th_name: Kandidat
+    th_count: Stimmen
+    th_vote: Wählen!
+    btn_vote: Stimme für {candidate}
+    info_best: Sieht so aus als ob {candidate} das Rennen macht.
+  en:
+    title: No Escape
+    info_html: |-
+      The small {user:gizmore} software company is expanding,
+      and got contracted to create the new online votings for presidential election in 2025.<br/>
+      The current script is in alpha phase, and we`d like to know if it`s safe.<br/>
+      To prove me wrong you have to set the vote count for at least one of the candidates to 111.
+      There is a reset at 100.<br/><br/>
+      Good Luck!
+    th_name: Candidate
+    th_count: Votecount
+    th_vote: Vote!
+    btn_vote: Vote for {candidate}
+    info_best: Looks like {candidate} is winning the election.
+  fr:
+    title: No Escape
+    info_html: |-
+      La petite société Gizmore Software est en pleine expansion et s'est engagé à créer un système de vote en ligne pour l'élection du nouveau président en 2025.<br/>
+      Le script actuel est en phase alpha, et nous voudrions savoir s'il est sûr.<br/>
+      Pour me prouver le contraire, vous devez mettre à 111 le décompte des voix d'au moins un candidat.
+      Il y a une remise à zéro à 100.<br/><br/>
+      Bonne chance!
+    th_name: Candidat
+    th_count: Décompte des voix
+    th_vote: Votez!
+    btn_vote: Votez pour {candidate}
+    info_best: Il apparait que {candidate} est en train de gagner l'élection.
+  it:
+    title: No Escape
+    info_html: |-
+      La piccola compagnia di software di {user:gizmore} si sta espandendo ed è stata incaricata di creare un nuovo sistema di voto online per le elezioni presidenziali del 2025.<br/>
+      Lo script corrente è ancora nella fase alpha, e vorremmo sapere se è sicuro.<br/>
+      Per dimostrare che non lo è, devi impostare il conto voti di almeno uno dei candidati a 111.
+      C'è un reset a 100.<br/><br/>
+      Buona fortuna!
+    th_name: Candidato
+    th_count: Conto voti
+    th_vote: Vota!
+    btn_vote: Vota per {candidate}
+    info_best: Sembra che {candidate} stia vincendo le elezioni.

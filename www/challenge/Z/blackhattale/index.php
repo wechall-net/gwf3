@@ -1,38 +1,33 @@
 <?php
+require_once dirname(__DIR__, 2) . '/WCChallenge.php';
+require_once __DIR__ . '/secrets.php';
 
-chdir("../../../");
-require_once("challenge/gwf_include.php");
-$levels = require_once __DIR__ . '/levels.php';
-if ($levels[0]['key'] === ($key = Common::getGet('key'))) {
-	GWF_Website::redirect(GWF_WEB_ROOT . $levels[0]['url']);
-	die();
+if (blackhat_has_key()) {
+	define('NO_HEADER_PLEASE', true);
 }
 
-define('GWF_PAGE_TITLE', 'A Black Hats Tale');
-require_once("challenge/html_head.php");
-
-if (false === ($chall = WC_Challenge::getByTitle("A Black Hats Tale"))) {
-	$chall = WC_Challenge::dummyChallenge("A Black Hats Tale");
-}
-
-?>
-<?php echo $chall->showHeader(); ?>
-
-<?php
-if ($key !== false) {
-	echo GWF_HTML::error('Black Hat Tale', $chall->lang('bad'));
-}
-
-echo GWF_Box::box($chall->lang('info', array('wpa_psk.cap')));
-?>
+WCChallenge::run(__DIR__, array(), array(
+	'before_header' => function() {
+		if (blackhat_has_key()) {
+			GWF_Website::redirect(GWF_WEB_ROOT . BLACKHAT_LOGIN_URL);
+			die();
+		}
+	},
+	'request' => function($chall) {
+		if (Common::getGet('key') !== false) {
+			echo GWF_HTML::error('Black Hat Tale', $chall->trans('bad'));
+		}
+		return array('handled' => true);
+	},
+	'render' => function($chall) {
+		?>
 <div>
 <form action="index.php" method="get">
-<?php echo $chall->lang('input'); ?>:
+<?php echo $chall->trans('input'); ?>:
 <INPUT TYPE="text" size=20 NAME="key">
 <INPUT TYPE="submit" VALUE="submit" name="submit">
 </form>
 </div>
-<?php
-echo $chall->copyrightFooter();
-require_once("challenge/html_foot.php");
-?>
+        <?php
+	},
+));

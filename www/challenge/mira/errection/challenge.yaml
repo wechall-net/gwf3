@@ -1,0 +1,47 @@
+id: mira.errection
+title: Errection
+score: 2
+url: challenge/mira/errection/index.php
+creators: [gizmore, mira]
+tags: [AI]
+solution: false
+placeholders:
+  hidden_link_html: <!-- DEDICATED TO https://www.youtube.com/watch?v=yYMQpDCVYBo -->
+translations:
+  de:
+    title: Errection
+    info_html: |-
+      Liebe Lösenden,<br/>
+      <br/>
+      Wir haben einem ausserirdischen Eindringling einen Brief abgenommen,
+      der sich in einem unserer WeChall Schul- und Fürsorgezentren aufgehalten hat,<br/>
+      aber unsere Agenten können die Nachricht nicht entschlüsseln.<br/>
+      <br/>
+      Kannst Du helfen?<br/>
+      <br/>
+      *SIGNED*<br/>
+      ###HQ1_LivingRoom gizmore{wc} $ack<br/>
+      <br/>
+      Die Nachricht:<br/>
+      <br/>
+      {message}<br/>
+      <br/>
+      {hidden_link}
+  en:
+    title: Errection
+    info_html: |-
+      Dear solver,<br/>
+      <br/>
+      We found a letter from an alien intruder in one of our WC school and shelter headquarters,<br/>
+      but our agents cannot decipher it.<br/>
+      <br/>
+      Can you help us?<br/>
+      <br/>
+      *SIGNED*<br/>
+      ###HQ1_LivingRoom gizmore{wc} $ack<br/>
+      <br/>
+      The Message:<br/>
+      <br/>
+      {message}<br/>
+      <br/>
+      {hidden_link}

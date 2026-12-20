@@ -1,8 +1,7 @@
 <?php
 // closure, because of namespace!
-$challenge = function() {
-	$f = Common::getGetString('eval');
-	$f = str_replace(array('`', '$', '*', '#', ':', '\\', '"', "'", '(', ')', '.', '>'), '', $f);
+$challenge = function($answer) {
+	$f = str_replace(array('`', '$', '*', '#', ':', '\\', '"', "'", '(', ')', '.', '>'), '', $answer);
 
 	if((strlen($f) > 13) || (false !== stripos($f, 'return'))) {
 		die('sorry, not allowed!');

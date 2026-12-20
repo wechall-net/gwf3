@@ -11,7 +11,7 @@ $chall->showHeader();
 
 WC_CryptoChall::checkSolution($chall, 'ThisStringIsOutdated...WhoKnowsMySecrets?', true, true, 16, '');
 
-echo GWF_Box::box($chall->lang('info'), $chall->lang('title'));
+echo GWF_Box::box($chall->trans('info'), $chall->trans('title'));
 echo formSolutionbox($chall);
 echo $chall->copyrightFooter();
 require_once('challenge/html_foot.php');

@@ -1,0 +1,40 @@
+id: quangntenemy.2013NYS
+title: 2013 New Years Special
+score: 8
+creators: [quangntenemy]
+tags: [Special, Crypto]
+solution: false
+auto_check: false
+placeholders:
+  url: ?letterbox=santa.php
+translations:
+  en:
+    err_no_mail: Sadly you need to login, so we know where to send emails to.
+    msg_mail_sent: We have sent mail to Rudolph, Santa, Sylvester and {email}.
+    p1_subj: Merry Christmas
+    p1_body: Wow such mail, very present, such gifted!
+    p2_subj: Happy New Year!
+    p2_body_html: |-
+      Dear Challenger,<br/>
+      <br/>
+      We hope you enjoyed this challenge as much as we did during the creation.<br/>
+      You can download the gpgsay generator after entering the solution: {solution}.<br/>
+      <br/>
+      We wish you all Happy Challenging!<br/>
+      {user:quangntenemy} &amp; {user:gizmore}<br/>
+    title: 2013 New Year Special
+    info_html: |-
+      Hello {username}<br/>
+      <br/>
+      {user:quangntenemy} proudly presents:<br/>
+      The 2013 NewYears special challenge.<br/>
+      <br/>
+      Your mission is to figure out something of the mails from Santa and Rudolph.<br/>
+      The Public Keys attached are copies of their recipients.<br/>
+      <br/>
+      <a href="{url}">Happy Holidays....</a><br/>
+    title2: 2013 New Year Special - Part II
+    info2_html: |-
+      Hello again, {username}<br/>
+      <br/>
+      <a href="{url}">We wish you a merry christmas...</a><br/>

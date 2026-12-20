@@ -1,0 +1,33 @@
+id: training.php.experience
+title: Experience
+score: 6
+creators: [Gizmore]
+tags: [MySQL, PHP, Exploit]
+solution: false
+placeholders:
+  easy_hint_html: <span style="color:#fff;">{hint}</span>
+translations:
+  de:
+    title: Erfahrung
+    guest: Häcker
+    hint_html: |-
+      Du benötigst ein wenig Hintergrundwissen über Apache, PHP und SEO um diese deutsche Seite anzugreifen.<br/>
+      Versuche die Listenausgabe ein wenig aufzubereiten um beliebige Daten vom MySQL Server zu lesen.
+    info_html: |-
+      Ich grüße Dich, {username}!<br/>
+      <br/>
+      Schau Dir mal unsere neue SEO freundliche Seite über wissenschafftliche Arbeiten an.<br/>
+      {easy_hint}<br/>
+      {user:gizmore} + {user:kalle}
+  en:
+    title: Experience
+    guest: hacker
+    hint_html: |-
+      You need some common sense and knowledge about Apache, PHP and SEO to attack this german essay site.<br/>
+      Try to customize your view on the table to read arbitrary data from the MySQL Database.
+    info_html: |-
+      Greetings {username},<br/>
+      <br/>
+      Take a look at our super SEO friendly list of scientific esseys.<br/>
+      {easy_hint}<br/>
+      {user:gizmore} + {user:kalle}

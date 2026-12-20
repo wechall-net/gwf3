@@ -1,0 +1,134 @@
+title: htmlspecialchars
+score: 3
+solution: false
+solution_box: false
+creators: [Kender, Gizmore]
+tags: [Exploit, XSS, PHP]
+placeholders:
+  url: common_getpost.php
+  post_url: http://no2.php.net/manual/en/reserved.variables.post.php
+  stripslashes_url: http://no2.php.net/manual/en/function.stripslashes.php
+  magic_quotes_url: http://no2.php.net/manual/en/function.get-magic-quotes-gpc.php
+  htmlspecialchars_url: http://no2.php.net/manual/en/function.htmlspecialchars.php
+translations:
+  de:
+    title: Deine Aufgabe...
+    info_html: |-
+      Ist diese Zeile Code zu reparieren, welche eine XSS Schwachstelle enthält:<br/>
+      {vulnerable_code}<br/>
+      <a href="{url}">Common::getPost</a> gibt nur einen string aus den <a href="{post_url}">$_POST Variablen</a> zurück,
+      und wendet <a href="{stripslashes_url}">stripslashes()</a> darauf an,
+      falls <a href="{magic_quotes_url}">magic_quotes_gpc()</a> aktiviert ist.<br/>
+      Du kannst <a href="{url}">Common::getPost</a> ignorieren,
+      und es durch $_POST['input'] ersetzen,
+      und davon ausgehen,
+      dass <a href="{magic_quotes_url}">magic_quotes_gpc()</a> deaktiviert ist.<br/><br/>
+      Unter dem Eingabekasten findest du den Ausgabekasten, um deine Angriffe zu testen.<br/>
+      Du wirst eh versagen,
+      da ich <a href="{htmlspecialchars_url}">htmlspecialchars()</a> verwendet habe,
+      um XSS Angriffen vorzubeugen.<br/><br/>
+      <i>{user:gizmore} - 23.
+      März 2009</i><br/>
+    input_title: Eingabekasten
+    input_label: 'Input:'
+    exploit_label: Exploit It
+    output_title: Ausgabekasten
+    click_me: Klick mich
+    output_info_html: |-
+      Hier ist die Ausgabe für deine Eingabe:<br/>
+      {output}
+    solve_note: Die Lösung ist die selbe Zeile Code, aber mit einer einfachen Ergänzung um es gegen XSS abzusichern.
+    fun_msg_1: |-
+      Ja!
+      Du hast es repariert!
+    fun_msg_2: 'Nein, mal im ernst: Vielleicht solltest du die Zeile ändern bevor du deine Antwort absendest.'
+    msg_close: Du scheinst nahe an der Lösung zu sein. :)
+    err_wrong: |-
+      Nein, das sieht Falsch aus.
+      Versuche vielleicht etwas leichteres um das Script abzusichern.
+  en:
+    title: Your mission...
+    info_html: |-
+      Is to exploit this line of code, which is vulnerable to XSS:<br/>
+      {vulnerable_code}<br/>
+      <a href="{url}">Common::getPost</a> only fetches a string from the <a href="{post_url}">$_POST variables</a> and applies <a href="{stripslashes_url}">stripslashes()</a>, in case <a href="{magic_quotes_url}">magic_quotes_gpc()</a> are enabled.<br/>
+      You can ignore <a href="{url}">Common::getPost</a> completely,
+      replace it by $_POST['input'], and assume <a href="{magic_quotes_url}">magic_quotes_gpc()</a> are disabled.<br/><br/>
+      Below the input box is the output of the script, to test your attacks.<br/>
+      You will fail anyway, because I used <a href="{htmlspecialchars_url}">htmlspecialchars()</a> to prevent XSS.<br/><br/>
+      <i>Gizmore - March, 23th 2009</i><br/>
+    input_title: Input box
+    input_label: 'Input:'
+    exploit_label: Exploit It
+    output_title: Your output
+    click_me: Click me
+    output_info_html: |-
+      Here is the output of your input:<br/>
+      Use the form above, to exploit the link.<br/>
+      {output}
+    solve_note: Your solution is the same line of code, but with an easy fix for it.
+    fun_msg_1: Yeah! you fixed it!
+    fun_msg_2: No, seriously, maybe alter the line of code before pressing submit.
+    msg_close: You seem to be very close :)
+    err_wrong: |-
+      No, your solution seems wrong.
+      Try some easier way to fix it.
+  fi:
+    title: Tehtäväsi...
+    info_html: |-
+      On hyödyntää tätä koodi riviä, joka on altis XSS:lle:<br/>
+      {vulnerable_code}<br/>
+      <a href="{url}">Common::getPost</a> vain hakee merkkijonon <a href="{post_url}">$_POST muuttujat</a>, jotka koskevat <a href="{stripslashes_url}">stripslashes()</a>, siinä tapauksessa,
+      että <a href="{magic_quotes_url}">magic_quotes_gpc()</a> ovat mahdollistettu.<br/>
+      Voit ohittaa <a href="{url}">Common::getPost</a> kokonaan,
+      korvaat $_POST['input'], Olettaen että <a href="{magic_quotes_url}">magic_quotes_gpc()</a> on estetty.<br/><br/>
+      Syötelaatikon alla on koodin syöte, testataksesi hyökkäyksiäsi.<br/>
+      Sinä kuitenkin epäonnistut jokatapauksessa,
+      koska käytin <a href="{htmlspecialchars_url}">htmlspecialchars()</a> estääkseni XSS:n.<br/><br/>
+      <i>{user:gizmore} - March, 23th 2009</i><br/>
+    input_title: Input box
+    input_label: 'Input:'
+    exploit_label: Exploit It
+    output_title: Your output
+    click_me: Click me
+    output_info_html: |-
+      Here is the output of your input:<br/>
+      Use the form above, to exploit the link.<br/>
+      {output}
+    solve_note: Your solution is the same line of code, but with an easy fix for it.
+    fun_msg_1: Yeah! olet korjannut sen!
+    fun_msg_2: No, seriously, maybe alter the line of code before pressing submit.
+    msg_close: Sinä näytät olevan hyvin lähellä :)
+    err_wrong: |-
+      Ei, ratkaisu vaikuttaa väärältä.
+      Kokeile jotakin helpompaa tapaa korjata se.
+  it:
+    title: La tua missione...
+    info_html: |-
+      E' quella di sfruttare questa linea di codice, che è vulnerabile a XSS:<br/>
+      {vulnerable_code}<br/>
+      <a href="{url}">Common::getPost</a> recupera una stringa dalle <a href="{post_url}">variabili $_POST</a> e applica <a href="{stripslashes_url}">stripslashes()</a>, nel caso in cui <a href="{magic_quotes_url}">magic_quotes_gpc()</a> fosse attivato.<br/>
+      Puoi ignorare <a href="{url}">Common::getPost</a> completamente,
+      rimpiazzandolo con by $_POST['input'], e assumere che <a href="{magic_quotes_url}">magic_quotes_gpc()</a> sia disattivato.<br/><br/>
+      Qui sotto la casella di input viene riportato l'output dello script, per testare i tuoi attacchi.<br/>
+      Fallirai lo stesso,
+      poichè ho utilizzato <a href="{htmlspecialchars_url}">htmlspecialchars()</a> per prevenire un attacco XSS.<br/><br/>
+      <i>Gizmore - March, 23th 2009</i><br/>
+    input_title: Casella di input
+    input_label: 'Input:'
+    exploit_label: Sfruttalo
+    output_title: Il tuo output
+    click_me: Cliccami
+    output_info_html: |-
+      Qui c'è l'output del tuo input:<br/>
+      Usa il form sovrastante per sfruttare il link.<br/>
+      {output}
+    solve_note: La tua soluzione è la stessa linea di codice, ma con un semplice rimedio per prevenire l'attacco.
+    fun_msg_1: |-
+      Si!
+      L'hai aggiustata!
+    fun_msg_2: No, veramente, fai qualche modifica al codice prima di cliccare invio.
+    msg_close: Sembri molto vicino :)
+    err_wrong: |-
+      No, la soluzione sembra sbagliata.
+      Prova qualche rimedio più semplice.

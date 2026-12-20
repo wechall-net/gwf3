@@ -1,0 +1,51 @@
+title: Towers of Hanoi
+score: 3
+creators: [Z]
+tags: [Programming, JavaScript]
+solution: false
+solution_box: false
+placeholders:
+  applet_html: '<div style="margin: 10px 20px;"><applet code="Tower.class" archive="hanoi2.jar" width="800" height="450"><p>Your Browser does not support Java-Applets.</p></applet></div>'
+translations:
+  de:
+    info_html: |-
+      <div>Deine Aufgabe ist es den linken Stapel nach rechts zu verschieben.
+      Die Regeln sind weit verbreitet:</div>
+      <br/>
+      <ul style="margin-left:30px; list-style: circle;">
+      <li>Nur eine Scheibe kann pro Spielzug bewegt werden.</li>
+      <li>Jeder Zug beinhaltet das abheben einer obersten Scheibe und das auflegen dieser auf einen anderen Stapel.</li>
+      <li>Keine Scheibe darf auf eine kleinere Scheibe gelegt werden.</li>
+      </ul>
+      <br/>
+      <div>Um zu beweisen das du ein Genie bist, und ein Meister der Maus, hast du nur 60 Sekunden Zeit.</div>
+      {applet}
+  en:
+    info_html: |-
+      <div>Your mission is to move the stack from the left peg to the right peg.
+      The rules are well known:</div>
+      <br/>
+      <ul style="margin-left:30px; list-style: circle;">
+      <li>Only one disk may be moved at a time.</li>
+      <li>Each move consists of taking the upper disk from one of the pegs and sliding it onto another rod,
+      on top of the other disks that may already be present on that rod.</li>
+      <li>No disk may be placed on top of a smaller disk.</li>
+      </ul>
+      <br/>
+      <div>And finally to prove that you are a genius and a master of mouse handling,
+      you have a timelimit of 60 seconds.</div>
+      {applet}
+  it:
+    info_html: |-
+      <div>La tua missione è quella di muovere la pila dal supporto di sinistra a quello di destra.
+      Le regole sono note:</div>
+      <br/>
+      <ul style="margin-left:30px; list-style: circle;">
+      <li>Si può muovere solo un dischetto alla volta.</li>
+      <li>Ogni mossa consiste nel prendere un disco in cima ad una delle pile ed inserirlo in cima ad un altra pila,
+      in cime agli altri dischetti che sono eventualmente già presenti.</li>
+      <li>Nessun disco può essere posizionato al di soprà di un disco più piccolo.</li>
+      </ul>
+      <br/>
+      <div>Ed infine, per provare che tu sei un genio e un maestro col mouse, hai un massimo di 60 secondi.</div>
+      {applet}

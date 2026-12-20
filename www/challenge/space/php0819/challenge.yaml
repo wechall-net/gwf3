@@ -1,0 +1,28 @@
+id: space.php0819
+title: PHP 0819
+score: 3
+url: challenge/space/php0819/index.php
+creators: [space]
+tags: [PHP]
+solution: false
+solution_box: true
+source_code:
+  source:
+    file: php0819.php
+    title: php0819.php
+source_default: source
+translations:
+  en:
+    title: PHP 0819
+    info_html: |-
+      {user:space} created another mini challenge.<br/>
+      Can you fulfil the constraints?<br/>
+      <br/>
+      Happy Challenging!
+  it:
+    title: PHP 0819
+    info_html: |-
+      {user:space} ha creato un altra mini-sfida.<br/>
+      Puoi rispettare i limiti?<br/>
+      <br/>
+      Buon divertimento!

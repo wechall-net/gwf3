@@ -1,0 +1,41 @@
+id: training.stegano.LSB
+title: 'Training: LSB'
+score: 2
+creators: [Gizmore]
+tags: [Stegano, Image, Training]
+solution:
+  type: require
+  path: secret.php
+crypto_check:
+  letters_only: true
+  uppercase_answer: true
+placeholders:
+  answer_html: '<p style="color: #eee;">Hidden Hint: http://wechall.blogspot.com/2007/11/steganabara-explained.html</p>'
+translations:
+  en:
+    title: 'Training: LSB - The least significant bit'
+    info_html: |-
+      This is a very simple, yet spectacular trick.<br/>
+      Can you see the hidden solution?<br/><br/>
+      Note: The solution is bound to your session ID and consists of twelve letters.<br/><br/>
+      {answer}<br/>
+      Thanks go out to {user:buttmonkey} for creating the image :)
+    img_title: The carrier image
+  fr:
+    title: 'Training: LSB - The least significant bit'
+    info_html: |-
+      C'est un truc très simple, mais spectaculaire.<br/>
+      Pouvez-vous voir la solution cachée?<br/><br/>
+      Note: La solution est lié à votre ID de session et est une chaîne de 12 lettres.<br/><br/>
+      {answer}<br/>
+      Merci à {user:buttmonkey} pour la création de l'image :)
+    img_title: L'image porteuse
+  it:
+    title: LSB - Il bit meno significativo
+    info_html: |-
+      Questo è un trucchetto molto semplice, ma nondimeno impressionante.<br/>
+      Puoi vedere la soluzione nascosta?<br/><br/>
+      Nota: La soluzione è legata alla tua sessione e consiste di dodice lettere.<br/><br/>
+      {answer}<br/>
+      Grazie a {user:buttmonkey} per la creazione dell'immagine :)
+    img_title: L'immagine portante

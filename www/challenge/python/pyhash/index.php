@@ -1,28 +1,15 @@
 <?php
-$secret = require 'secret.php';
-chdir('../../../');
-define('GWF_PAGE_TITLE', "PyHash");
-require_once('challenge/html_head.php');
-require(GWF_CORE_PATH . 'module/WeChall/solutionbox.php');
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
-	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 1, 'challenge/python/pyhash/index.php', $secret[1]);
-}
-
-$chall->showHeader();
-
-if (isset($_POST['answer'])) {
-	if ($_POST['answer'] == $secret[0]) {
-		echo GWF_HTML::error($chall->getTitle(), $chall->lang('err_too_easy'));
-	} else {
-		$chall->onCheckSolution();
-	}
-}
-
-$user = GWF_User::getStaticOrGuest();
-$name = $user->isGuest() ? 'hacker' : $user->displayUsername();
-$info = $chall->lang('info', array($name));
-$title = $chall->lang('title');
-echo GWF_Box::box($info, $title);
-formSolutionbox($chall);
-echo $chall->copyrightFooter();
-require_once('challenge/html_foot.php');
+require_once dirname(__DIR__, 2) . '/WCChallenge.php';
+WCChallenge::run(__DIR__, array(), array(
+	'request' => function($chall, $answer) {
+		if ($answer === null) {
+			return null;
+		}
+		$secret = require __DIR__ . '/secret.php';
+		if ($answer == $secret[0]) {
+			echo GWF_HTML::error($chall->getTitle(), $chall->trans('err_too_easy'));
+			return array('handled' => true);
+		}
+		return null;
+	},
+));

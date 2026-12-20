@@ -1,0 +1,54 @@
+id: training.regex2
+title: 'Training: RegexMini'
+score: 4
+creators: [ludde]
+tags: [Training, Regex]
+solution: false
+solution_box: true
+check_output: render
+solution_form:
+  field: username
+  submit_field: submit
+  csrf: false
+  validate_answer: false
+  answer_label: username
+  submit_label: submit
+source_code:
+  source:
+    file: index.php
+    raw_source: true
+translations:
+  en:
+    title: Regex Mini
+    info_html: |-
+      We are trying hard to make a secure site.<br/>
+      So far, we got a secure definition of a username.<br/>
+      Unless you prove otherwise.<br/>
+      <br/>
+      <br/>
+      &copy;Softworx(tm) 2011
+    username: Username
+    submit: Submit
+    err_missing_var: 'A POST variable is missing: username.'
+    err_var_type: 'A POST variable has not the expected type of string: username.'
+    err_illegal_username: |-
+      Your submitted username is illegal.
+      It has to be between {min_length} and {max_length} characters in length.
+    msg_ok: Welcome back to our secure site, {username}!
+  it:
+    title: Regex Mini
+    info_html: |-
+      Stiamo cercando di creare un sito sicuro.<br/>
+      Finora abbiamo una definizione sicura dei nomi utente possibili.<br/>
+      A meno che non ci dimostri il contrario.<br/>
+      <br/>
+      <br/>
+      &copy;Softworx(tm) 2011
+    username: Nome utente
+    submit: Invia
+    err_missing_var: 'Manca una variabile POST: username.'
+    err_var_type: 'Una variabile POST non è del tipo stringa richiesto: username.'
+    err_illegal_username: |-
+      Il nome utente inviato è illegale.
+      Deve avere una lunghezza compresa tra {min_length} e {max_length} caratteri.
+    msg_ok: Bentornato sul nostro sito sicuro, {username}!

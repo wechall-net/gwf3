@@ -1,57 +1,6 @@
 <?php
-# Change dir to web root
-chdir('../../../../');
-define('GWF_PAGE_TITLE', 'Training: Math Pyramid');
-require_once('challenge/html_head.php');
-require_once GWF_CORE_PATH . 'inc/3p/EvalMath.php';
-if (false === ($chall = WC_Challenge::getByTitle(GWF_PAGE_TITLE))) {
-	$chall = WC_Challenge::dummyChallenge(GWF_PAGE_TITLE, 2, 'challenge/training/math/pyramid/index.php', false);
-}
-$chall->showHeader();
+require_once dirname(__DIR__, 3) . '/WCChallenge.php';
 
-$maxlen = GWF_Settings::getSetting('WC_MATH_PYRAMID', 1000);
-
-$img = sprintf('<img src="%schallenge/training/math/pyramid/pyramid.png" title="pyramid.png" alt="pyramid.png" />', GWF_WEB_ROOT);
-
-# credits
-if (false !== ($momo = GWF_User::getByName('momo'))) {
-	$c1 = $momo->displayProfileLink();
-} else {
-	$c1 = '<b>Momo</b>';
-}
-if (false !== ($jinx = GWF_User::getByName('Jinx'))) {
-	$c2 = $jinx->displayProfileLink();
-} else {
-	$c2 = '<b>Jinx</b>';
-}
-if (false !== ($paipai = GWF_User::getByName('paipai'))) {
-	$c3 = $paipai->displayProfileLink();
-} else {
-	$c3 = '<b>paipai</b>';
-}
-$c4 = '<b>Miles Kaufmann</b>';
-
-echo GWF_Box::box($chall->lang('info', array($maxlen, $img, $c1, $c2, $c3, $c4)), $chall->lang('title'));
-
-if (WC_ChallSolved::hasSolved(GWF_Session::getUserID(), $chall->getID())) {
-	require_once GWF_CORE_PATH . 'module/WeChall/WC_MathChall.php';
-	echo GWF_Box::box(WC_HTML::lang('msg_wmc_solved', array($chall->display('chall_title'), WC_MathChall::getLimitedHREF($chall, 0))));
-}
-
-if ('' !== ($formula = Common::getPostString('formula'))) {
-	math_pyramid_check($chall, $formula, $maxlen);
-}
-?>
-<div class="box box_c">
-<form action="index.php" method="post">
-<div><?php echo $chall->lang('th_formula'); ?>: <input type="text" name="formula" value="<?php echo htmlspecialchars($formula); ?>" /> <input type="submit" name="btn" value="<?php echo $chall->lang('btn_go'); ?>" /></div>
-</form>
-</div>
-<?php
-echo $chall->copyrightFooter();
-require_once('challenge/html_foot.php');
-?>
-<?php
 function math_pyramid_check(WC_Challenge $chall, $formula, $maxlen, $precision=4)
 {
 	error_reporting(E_ERROR);
@@ -71,14 +20,14 @@ function math_pyramid_check(WC_Challenge $chall, $formula, $maxlen, $precision=4
 	$eval = new EvalMath();
 	$fa = "f(a) = $formula";
 	if (false === $eval->evaluate($fa)) {
-		echo GWF_HTML::error('Math Pyramid', $chall->lang('err_formula', array(htmlspecialchars($fa))));
+		echo GWF_HTML::error('Math Pyramid', $chall->trans('err_formula', array('formula' => $fa)));
 		return false;
 	}
 
 	GWF_Debug::setDieOnError(true);
 	GWF_Debug::setMailOnError(true);
 
-	$back = GWF_HTML::message('Math Pyramid', $chall->lang('msg_formula', array(htmlspecialchars($fa))), false);
+	$back = GWF_HTML::message('Math Pyramid', $chall->trans('msg_formula', array('formula' => $fa)), false);
 
 	$correct = 0;
 	foreach ($tests as $a => $result) {
@@ -86,10 +35,10 @@ function math_pyramid_check(WC_Challenge $chall, $formula, $maxlen, $precision=4
 		$result = sprintf('%.0' . $precision . 'f', $result);
 		$result2 = sprintf('%.0' . $precision . 'f', $result2);
 		if ($result === $result2) {
-			$back .= GWF_HTML::message('Math Pyramid', $chall->lang('msg_correct', array($a, $result2, $result)), false);
+			$back .= GWF_HTML::message('Math Pyramid', $chall->trans('msg_correct', array('input' => $a, 'calculated' => $result2, 'expected' => $result)), false);
 			$correct++;
 		} else {
-			$back .= GWF_HTML::error('Math Pyramid', $chall->lang('err_wrong', array($a, $result2, $result)), false);
+			$back .= GWF_HTML::error('Math Pyramid', $chall->trans('err_wrong', array('input' => $a, 'calculated' => $result2, 'expected' => $result)), false);
 		}
 	}
 
@@ -102,19 +51,43 @@ function math_pyramid_check(WC_Challenge $chall, $formula, $maxlen, $precision=4
 		}
 	}
 
-	# Check Len
 	if ($len > $maxlen) {
-		$back .= GWF_HTML::error('Math Pyramid', $chall->lang('err_too_long', array($len, $maxlen)), false);
+		$back .= GWF_HTML::error('Math Pyramid', $chall->trans('err_too_long', array('length' => $len, 'max_length' => $maxlen)), false);
 	}
 
 	echo $back;
 
 	if (($correct === count($tests)) && ($len <= $maxlen)) {
 		if ($len < $maxlen) {
-			echo GWF_HTML::message('Math Pyramid', $chall->lang('msg_new_record', array($len, $maxlen)), false);
+			echo GWF_HTML::message('Math Pyramid', $chall->trans('msg_new_record', array('length' => $len, 'max_length' => $maxlen)), false);
 			GWF_Settings::setSetting('WC_MATH_PYRAMID', $len);
 		}
 		$chall->onChallengeSolved(GWF_Session::getUserID());
 	}
 }
-?>
+
+WCChallenge::run(__DIR__, array(
+	'solution' => function() { return GWF_Settings::getSetting('WC_MATH_PYRAMID', 1000); },
+), array(
+	'render' => function($chall) {
+		require_once GWF_CORE_PATH . 'inc/3p/EvalMath.php';
+
+		$maxlen = GWF_Settings::getSetting('WC_MATH_PYRAMID', 1000);
+
+		if (WC_ChallSolved::hasSolved(GWF_Session::getUserID(), $chall->getID())) {
+			require_once GWF_CORE_PATH . 'module/WeChall/WC_MathChall.php';
+			echo GWF_Box::box(WC_HTML::lang('msg_wmc_solved', array($chall->display('chall_title'), WC_MathChall::getLimitedHREF($chall, 0))));
+		}
+
+		if ('' !== ($formula = Common::getPostString('formula'))) {
+			math_pyramid_check($chall, $formula, $maxlen);
+		}
+		?>
+        <div class="box box_c">
+        <form action="index.php" method="post">
+        <div><?php echo $chall->trans('th_formula'); ?>: <input type="text" name="formula" value="<?php echo htmlspecialchars($formula, ENT_QUOTES); ?>" /> <input type="submit" name="btn" value="<?php echo $chall->trans('btn_go'); ?>" /></div>
+        </form>
+        </div>
+        <?php
+	},
+));

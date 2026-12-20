@@ -42,19 +42,19 @@ function auth2_onLogin(WC_Challenge $chall, $username, $password)
 	$query = "SELECT * FROM users WHERE username='$username'";
 
 	if (false === ($result = $db->queryFirst($query))) {
-		echo GWF_HTML::error('Auth2', $chall->lang('err_unknown'), false);
+		echo GWF_HTML::error('Auth2', $chall->trans('err_unknown'), false);
 		return false;
 	}
 
 	#############################
 	### This is the new check ###
 	if ($result['password'] !== $password) {
-		echo GWF_HTML::error('Auth2', $chall->lang('err_password'), false);
+		echo GWF_HTML::error('Auth2', $chall->trans('err_password'), false);
 		return false;
 	} #  End of the new code  ###
 	#############################
 
-	echo GWF_HTML::message('Auth2', $chall->lang('msg_welcome_back', array(htmlspecialchars($result['username']))), false);
+	echo GWF_HTML::message('Auth2', $chall->trans('msg_welcome_back', array('username' => $result['username'])), false);
 
 	if (strtolower($result['username']) === 'admin') {
 		$chall->onChallengeSolved(GWF_Session::getUserID());
@@ -66,16 +66,16 @@ function auth2_onLogin(WC_Challenge $chall, $username, $password)
 <form action="index.php" method="post">
 <table>
 <tr>
-	<td><?php echo $chall->lang('username'); ?>:</td>
+	<td><?php echo $chall->trans('username'); ?>:</td>
 	<td><input type="text" name="username" value="" /></td>
 </tr>
 <tr>
-	<td><?php echo $chall->lang('password'); ?>:</td>
+	<td><?php echo $chall->trans('password'); ?>:</td>
 	<td><input type="password" name="password" value="" /></td>
 </tr>
 <tr>
 	<td></td>
-	<td><input type="submit" name="login" value="<?php echo $chall->lang('btn_login'); ?>" /></td>
+	<td><input type="submit" name="login" value="<?php echo $chall->trans('btn_login'); ?>" /></td>
 </tr>
 </table>
 </form>

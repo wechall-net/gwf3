@@ -1,0 +1,60 @@
+id: lamb.shadowlamb2
+title: Shadowlamb - Chapter II
+score: 3
+creators: [Gizmore]
+tags: [Fun]
+solution: false
+placeholders:
+  url: client.php
+translations:
+  de:
+    title: Shadowlamb - Kapitel II
+    info_html: |-
+      Ugah Quest gemacht.
+      Jetzt Crypto und Schwer.
+      Du lösen RottenHome Crypto in Seattle.
+      Du weisst wie geht.<br/>
+      <br/>
+      Bitte gebe Deinen Hash so ein: Nikckname:HASH.<br/>
+      Beispiel: {username}{14}:abcdef1234567890<br/>
+    msg_right: |-
+      Ugah beeindruckt.
+      Du Aufgabe geschafft.
+    err_wrong_0: Ugah sagt Falsch.
+    err_wrong_-1: Ugah traurig.
+    err_wrong_-2: Ugah wütent!
+    err_wrong_-3: Ugah fertig!
+  en:
+    title: Shadowlamb - Chapter II
+    info_html: |-
+      Ugah made quest.
+      Now crypto and harder game.
+      You solve RottenHome crypto in Seattle.
+      You know how to play.<br/>
+      <br/>
+      Please enter your hash like this: playername:hash.<br/>
+      Example: {username}{14}:abcdef1234567890<br/>
+    msg_right: |-
+      Ugah is amazed.
+      You passed challenge.
+    err_wrong_0: Ugah says wrong.
+    err_wrong_-1: Ugah sad.
+    err_wrong_-2: Ugah angry!
+    err_wrong_-3: Ugah screwed!
+  it:
+    title: Shadowlamb - Capitolo II
+    info_html: |-
+      Ugah fatto quest.
+      Ora crittogramma e gioco difficile.
+      Tu finisci crittogramma RottenHome a Seattle.
+      Tu sa come giocare.<br/>
+      <br/>
+      Inserisci l'hash in questo modo: nomegiocatore:hash.<br/>
+      Esempio: {username}{14}:abcdef1234567890<br/>
+    msg_right: |-
+      Ugah dice giusto.
+      Tu passato sfida.
+    err_wrong_0: Ugah dice sbagliato.
+    err_wrong_-1: Ugah triste.
+    err_wrong_-2: Ugah arrabbiato!
+    err_wrong_-3: Ugah incavolato!

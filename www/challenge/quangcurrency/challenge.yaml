@@ -1,0 +1,132 @@
+title: Quangcurrency
+score: 4
+solution: false
+auto_check: false
+solution_box: false
+creators: [quangntenemy, Gizmore]
+tags: [Exploit, PHP]
+placeholders:
+  url: buy.php
+  click_url: click.php
+  reset_url: reset.php
+  stats_url: stats.php
+translations:
+  de:
+    nav_main: Aufgabe
+    nav_buy: Kaufen
+    nav_click: Klicken
+    nav_stats: Kontostand
+    nav_reset: Zurücksetzen
+    err_login: Für dieses Challenge müssen Sie angemeldet sein.
+    title: Beschreibung
+    reset_info: |-
+      Dein Konto wurde zurückgesetzt.
+      Versuche es erneut!
+    stats_title: Dein Konto
+    stats_info_html: |-
+      Geld auf dem Konto: {money}<br/>
+      Ausgeführte Klicks: {clicks}<br/>
+      Gekaufte Items: {items}
+    err_money: Du hast nicht genug Geld auf deinem Konto.
+    msg_buy: |-
+      Danke für deinen Einkauf.
+      Du hast jetzt {item_count} Items.
+    msg_solved_html: |-
+      Was zum Teufel?!?  Wie hast du 10 Items gekauft?!<br/>
+      Naja, Du hast die Challenge gelöst und dein Konto wurde zurückgesetzt.
+    err_max_clicks: |-
+      Du hast die maximale Anzahl von {max_clicks} Klicks erreicht.
+      Setze dein Konto zurück.
+    msg_click_1: Klick wird validiert...
+    msg_click_2: Tageslimit ist in Ordnung...
+    msg_click_3: Timeout wird geprüft...
+    msg_clicked: |-
+      Danke für deinen Klick.
+      Du erhältst {credit} Cent!
+    info_html: |-
+      Ihre Aufgabe ist es, 10 Items <a href="{url}">zu erwerben</a>, aber Ihr Kontostand lässt dies nicht zu.<br/>
+      Wenn Sie <a href="{click_url}">hier klicken</a> erhalten sie einen Cent für den Klick,
+      aber sie dürfen nur 50 mal klicken.<br/>
+      Wenn Sie <a href="{reset_url}">hier klicken</a> wird Ihr Konto zurückgesetzt.<br/>
+      Sie können sich <a href="{stats_url}">Ihr Konto hier ansehen</a>.<br/><br/>
+      Viel Erfolg!
+  en:
+    nav_main: Mission
+    nav_buy: Buy
+    nav_click: Click
+    nav_stats: Stats
+    nav_reset: Reset
+    err_login: You need to login to try this challenge.
+    title: Description
+    reset_info: |-
+      Your stats have been reset.
+      Try again!
+    stats_title: Your stats
+    stats_info_html: |-
+      Money in account: {money}<br/>
+      Total clicks made: {clicks}<br/>
+      Items purchased: {items}
+    err_money: You do not have enough money in your account.
+    msg_buy: |-
+      Thank you for your purchase.
+      You now have {item_count} items in your stock.
+    msg_solved_html: |-
+      What the hack?!
+      How did you get 10 items?!<br/>
+      You solved the challenge and your stats got reset.
+    err_max_clicks: |-
+      You reached the maximum of {max_clicks} clicks.
+      Please reset your stats.
+    msg_click_1: Validating your click...
+    msg_click_2: Limits for today ok...
+    msg_click_3: Checking timeout...
+    msg_clicked: |-
+      Thank you for your click.
+      We rewarded you {credit} credit(s)!
+    info_html: |-
+      Your mission is to <a href="{url}">purchase</a> 10 items, but you have not enough money to do so.<br/>
+      When clicking <a href="{click_url}">this link</a> you will get 1 cent for clicking it,
+      but you can only click 50 times.<br/>
+      When clicking <a href="{reset_url}">this link</a> your stats will reset.<br/>
+      Navigate <a href="{stats_url}">here to see your stats</a>.<br/><br/>
+      Good luck.
+  it:
+    nav_main: Missione
+    nav_buy: Compra
+    nav_click: Clicca
+    nav_stats: Statistiche
+    nav_reset: Ricomincia
+    err_login: Devi connetterti per poter provare a risolvere questa sfida.
+    title: Descrizione
+    reset_info: |-
+      Le tue statistiche sono state azzerate.
+      Riprova!
+    stats_title: Le tue statistiche
+    stats_info_html: |-
+      Denaro nel conto: {money}<br/>
+      Click totali: {clicks}<br/>
+      Oggetti acquistati: {items}
+    info_html: |-
+      La tua missione è <a href="{url}">comprare</a> 10 oggetti, ma non hai abbastanza soldi per fare ciò.<br/>
+      Quando clicchi su <a href="{click_url}">questo link</a> riceverai un centesimo per aver cliccato,
+      ma puoi cliccare solo 50 volte.<br/>
+      Quando clicchi su <a href="{reset_url}">questo link</a> la sfida verrà resettata.<br/>
+      Visita <a href="{stats_url}">questa pagina per visualizzare le tua statistiche</a>.<br/><br/>
+      Buona fortuna.
+    err_money: Non hai abbastanza soldi nel tuo account.
+    msg_buy: |-
+      Grazie per il tuo acquisto.
+      Ora hai {item_count} oggetti nel tuo portafoglio.
+    msg_solved_html: |-
+      Come diamine...?!
+      Come hai fatto a comprare 10 oggetti?!<br/>
+      Comunque... hai risolto la sfida e le tue statistiche sono state resettate.
+    err_max_clicks: |-
+      Hai raggiunto il massimo numero di click possibili ({max_clicks}).
+      Ti preghiamo di resettare le tue statistiche.
+    msg_click_1: Validazione del click...
+    msg_click_2: Limite giornaliero ok...
+    msg_click_3: Controllo timeout...
+    msg_clicked: |-
+      Grazie per il tuo click.
+      Ti abbiamo ricompensato con {credit} centesimi!

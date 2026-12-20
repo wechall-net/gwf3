@@ -127,7 +127,7 @@ class LivinForm
 		$efp = htmlspecialchars($fullpath);
 		$rule = htmlspecialchars("<img src=\"/{$efp}\" />");
 
-		return GWF_HTML::message('Smile', $chall->lang('msg_uploaded', array($rule)));
+		return GWF_HTML::message('Smile', $chall->lang('msg_uploaded', array('replacement' => $rule)));
 	}
 
 	public function onAdd(WC_Challenge $chall)

@@ -1,0 +1,77 @@
+title: 'Training: Programming 1'
+score: 2
+solution_box: true
+solution_form:
+  method: get
+  action: index.php
+  field: answer
+  submit_field: submit
+  csrf: false
+  answer_label: answer_label
+  submit_label: submit_label
+solution:
+  type: require
+  path: solution.php
+creators: [Gizmore]
+tags: [Training, Programming]
+placeholders:
+  url: index.php?action=request&ajax=1
+  timeout: 1.337
+translations:
+  de:
+    info_html: |-
+      Wenn du <a href="{url}">diesen Link besuchst</a> erhälst du eine Nachricht.<br/>
+      Sende die gleiche Nachricht an {message}.<br/>
+      Dein Zeitlimit beträgt {timeout} Sekunden.
+    err_login: Bitte melde Dich mit deinem Cookie im HTTP-Header an.
+    err_no_answer: 'Bitte sende Deine Antwort mittels GET Parameter: ?answer=.'
+    err_no_request: Es wurde Dir noch keine Nachricht gesendet.
+    err_wrong: Deine Antwort({answer}) ist nicht identisch mit der ursprünglichen Nachricht({message}).
+    err_timeout: Du hast das Zeitlimit überschritten. (Du hast {timeout} von {max_time} Sekunden benötigt).
+    msg_correct: Deine Antwort ist richtig.
+  en:
+    answer_label: Answer
+    submit_label: Submit
+    info_html: |-
+      When you visit <a href="{url}">this link</a> you receive a message.<br/>
+      Submit the same message back to {message}<br/>
+      Your timelimit is {timeout} seconds
+    err_login: Please login by sending your cookies in the HTTP Header.
+    err_no_answer: Please submit your answer by HTTP GET paramater ?answer=.
+    err_no_request: There has been no string requested by you.
+    err_wrong: Your answer ({answer}) differs from the solution ({message}).
+    err_timeout: You timed out. (needed {timeout} of max {max_time} seconds).
+    msg_correct: Your answer was correct.
+  fi:
+    info_html: |-
+      Kun vierailet <a href="{url}">tässä linkissä</a> Saat viestin.<br/>
+      Lähetä sama viesti takaisin {message}<br/>
+      Aikarajasi on {timeout} sekunttia
+    err_login: Kirjaudu lähettämällä evästeet HTTP Header:iin.
+    err_no_answer: Lähetä vastauksesi HTTP GET paramater ?answer=.
+    err_no_request: Ei ole merkkijono pyytänyt sinua.
+    err_wrong: Vastauksesi ({answer}) poikkeaa ratkaisusta({message}).
+    err_timeout: Sinulta loppui aika. (Tarvitsit {timeout} sekunttia, maksimi olisi ollut {max_time} sekunttia).
+    msg_correct: Vastauksesi oli oikein.
+  fr:
+    info_html: |-
+      Quand vous visitez <a href="{url}">ce lien</a> vous recevez un message.<br/>
+      Renvoyez ce même message à {message}<br/>
+      Votre limite de temps est {timeout} seconds
+    err_login: Please login by sending your cookies in the HTTP Header.
+    err_no_answer: Please submit your answer by HTTP GET paramater ?answer=.
+    err_no_request: There has been no string requested by you.
+    err_wrong: Your answer ({answer}) differs from the solution ({message}).
+    err_timeout: You timed out. (needed {timeout} of max {max_time} seconds).
+    msg_correct: Votre réponse était correcte.
+  it:
+    info_html: |-
+      Quando visiti <a href="{url}">questo link</a> riceverai un messaggio.<br/>
+      Invia lo stesso messaggio a {message}<br/>
+      Il tempo limite è di {timeout} secondi
+    err_login: Per favore, effettua il login inviando il cookie di autenticazione nell'header HTTP.
+    err_no_answer: Per favore, invia la tua risposta tramite il parametro HTTP GET ?answer=.
+    err_no_request: Non hai richiesto alcuna stringa.
+    err_wrong: La tua risposta ({answer}) differisce dalla soluzione ({message}).
+    err_timeout: Ci hai messo troppo tempo. (hai impiegato {timeout} ma il massimo consentito è di {max_time} secondi).
+    msg_correct: La tua risposta è corretta.

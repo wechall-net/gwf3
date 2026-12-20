@@ -1,0 +1,22 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+        files: ^www/challenge/(?:.*/)?challenge\.yaml$
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 0.40.0
+    hooks:
+      - id: check-jsonschema
+        files: ^www/challenge/(?:.*/)?challenge\.yaml$
+        args:
+          - --schemafile
+          - www/challenge/challenge.schema.json
+  - repo: local
+    hooks:
+      - id: challenge-yaml-validation
+        name: Validate and format challenge YAML
+        entry: python3 tools/format_challenge_yaml.py --check
+        language: system
+        files: ^www/challenge/(?:.*/)?challenge\.yaml$
+        pass_filenames: false

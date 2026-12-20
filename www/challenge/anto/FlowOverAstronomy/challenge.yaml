@@ -1,0 +1,120 @@
+title: Flow Over Astronomy
+score: 3
+solution:
+  type: require
+  path: solution.php
+solution_box: true
+solution_form:
+  method: get
+  action: index.php
+  field: answer
+  submit_field: action
+  csrf: false
+  maxlength: 32
+  answer_label: solution_label
+  submit_label: submit_label
+info_box: false
+creators: [anto]
+translations:
+  de:
+    err_timeout_html: |-
+      Deine Zeit ist abgelaufen.<br/>
+      Benötigte Zeit: {time_taken} Sekunden.
+    err_no_question: Dir wurde keine Aufgabe zu diesem Challenge gestellt.
+    err_wrong_html: |-
+      Falsch.
+      Die richtige Antwort wäre<br/>
+      {solution}<br/>
+      gewesen.
+    task: Deine Aufgabe
+    solution_label: Antwort
+    submit_label: Submit
+    info_html: |-
+      Die Aufgabe ist einfach.
+      Berechne einfach den unteren Ausdruck und gebe das Ergebnis in der Lösungs-Basis an.<br/>
+      Bitte benutze für deine Berechnungen den gegebenen Zeichensatz.<br/>
+      Der normale Hexadezimal Zeichensatz ist z.B. 0123456789ABCDEF.
+      Die hier verwendeten charsets sind case-sensitive.<br/>
+      Basis N bedeuted das die ersten N Zeichen des Zeichensatzes benutzt werden.<br/>
+    problem_html: |-
+      Zeichensatz: {charset}<br/>
+      Eingangs Basis: {input_base}<br/>
+      Lösungs Basis: {solution_base}<br/>
+      Zeitlimit: {timelimit} Sekunden<br/>
+    params: Parameter
+    equation: Ausdruck
+  en:
+    err_timeout_html: |-
+      Your time had run out.<br/>
+      Time taken: {time_taken} seconds.
+    err_no_question: There has been no question asked to you.
+    err_wrong: |-
+      Wrong.
+      Correct would have been {solution}.
+    task: The task
+    solution_label: Answer
+    submit_label: Submit
+    info_html: |-
+      Your task is simple.
+      Just compute the equation and submit the result as number in the solution-base.<br/>
+      Please use the provided charset for your computations.<br/>
+      For example, the uppercase hex charset is 0123456789ABCDEF.
+      The charsets here are case-sensitive.<br/>
+      Base N means the base is using the first N chars from the charset.<br/>
+    problem_html: |-
+      Charset: {charset}<br/>
+      Input Base: {input_base}<br/>
+      Solution Base: {solution_base}<br/>
+      Timelimit: {timelimit} seconds<br/>
+    params: Parameters
+    equation: Equation
+  fi:
+    err_timeout_html: |-
+      Aikasi on loppunut.<br/>
+      Aikaa meni: {time_taken} sekunttia.
+    err_no_question: Sinulta ei ole kysytty kysymystä.
+    err_wrong: |-
+      Väärin.
+      Oikea vastaus olisi ollut {solution}.
+    task: Tehtävä
+    solution_label: Vastaus
+    submit_label: Submit
+    info_html: |-
+      Tehtäväsi on yksinkertainen.
+      Laske vain yhtälö, ja lisää vastauksesi numeroina "vastaus kanta" kohtaan.<br/>
+      Käytä vain annettua merkistöä laskuissa.<br/>
+      Esimerkiksi, kapitaalinen hex merkistö on 0123456789ABCDEF.
+      Tämä merkistö on merkkikokoriippuvainen.<br/>
+      Kanta N tarkoittaa, että kanta käyttää ensimmäistä N merkkiä merkistöstä.<br/>
+    problem_html: |-
+      Merkistö: {charset}<br/>
+      Syöttö kanta: {input_base}<br/>
+      Vastaus kanta: {solution_base}<br/>
+      Aikaraja: {timelimit} sekunttia<br/>
+    params: Parameters
+    equation: Equation
+  it:
+    err_timeout_html: |-
+      Tempo scaduto.<br/>
+      Tempo impiegato: {time_taken} secondi.
+    err_no_question: Non ti è stata rivolta alcuna domanda.
+    err_wrong: |-
+      Sbagliato.
+      La risposta corretta è {solution}.
+    task: Il compito
+    solution_label: Risposta
+    submit_label: Submit
+    info_html: |-
+      Il tuo compito è semplice.
+      Computa l'equazione e invia il risultato come numero nella base della soluzione.<br/>
+      Per favore, usa il charset fornito per i tuoi calcoli.<br/>
+      Per esempio, il charset esadecimale maiuscolo è 0123456789ABCDEF.
+      I vari charset differenziano maiuscole e minuscole.<br/>
+      Base N significa che la base usa i primi N caratteri del charset.<br/>
+    problem_html: |-
+      Charset: {charset}<br/>
+      Base dell'input: {input_base}<br/>
+      Base della soluzione: {solution_base}<br/>
+      Tempo limite: {timelimit} secondi<br/>
+    params: Parametri
+    equation: Equazione
