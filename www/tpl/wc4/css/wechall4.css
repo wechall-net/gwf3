@@ -903,9 +903,10 @@ textarea {
 
 .wc_source_files {
 	display: flex;
-	flex-direction: column;
-	gap: 0.6em;
+	flex-wrap: wrap;
+	gap: 0.6em 1em;
 	margin: 0.75em 0;
+	padding: 0;
 	list-style: none;
 }
 .wc_source_file {

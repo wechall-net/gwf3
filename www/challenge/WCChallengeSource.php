@@ -64,6 +64,22 @@ final class WCChallengeSource
 		}
 
 		$buttons = array();
+		$sourceCount = 0;
+		foreach ($definition['source_code'] as $name => $source) {
+			if ($name === 'default') {
+				continue;
+			}
+			$entry = is_string($source) ? array('file' => $source) : $source;
+			if (is_array($entry) && isset($entry['file'])) {
+				$sourceCount++;
+			}
+		}
+		$showingOnlyDefaultSource = $sourceCount === 1
+			&& isset($definition['source_default'])
+			&& $sourceRequest !== null
+			&& !$sourceRequest[1]
+			&& !isset($_GET['show'])
+			&& !isset($_GET['highlight']);
 		$baseUrl = isset($definition['url'])
 			? GWF_WEB_ROOT . ltrim($definition['url'], '/')
 			: GWF_WEB_ROOT . 'challenge/' . implode('/', array_map('rawurlencode', explode('/', $challengePath))) . '/index.php';
@@ -80,7 +96,7 @@ final class WCChallengeSource
 			$linkHighlight = $baseUrl . $separator . 'highlight=' . rawurlencode($name);
 			$highlight = !isset($entry['highlight']) || $entry['highlight'];
 			$actions = '';
-			if ($highlight) {
+			if ($highlight && !$showingOnlyDefaultSource) {
 				$selected = $sourceRequest !== null && !$sourceRequest[1] && $sourceRequest[0] === $entry;
 				$actions .= GWF_Button::generic($title, $linkHighlight, 'generic', '', $selected);
 			}
