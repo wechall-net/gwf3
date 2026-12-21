@@ -5,9 +5,11 @@ solution:
   path: solution.php
 creators: [quangntenemy]
 tags: [Java, Special]
+boxes: [applet]
 translations:
   en:
     title: QMine
+    applet_title: Show applet
     info_html: |-
       The tiger tamer &quot;{user:quangntenemy}&quot; has created a java challenge for us.<br/>
       Quangster is known for his java knowledge and i am happy he releases a challenge here :)<br/>
