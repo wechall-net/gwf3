@@ -26,7 +26,6 @@ translations:
       ... is to login as Admin.<br/>
       Not needed are the {login_file} and {register_file} scripts.
     account_links_title: Account actions
-    account_links_content_html: <div><a href="{register_file}">Register</a></div><div><a href="{login_file}">Login</a></div>
     login_title: Screwed Signup - Login
     login_info: Welcome, guest, please login.
     register_title: Screwed Signup - Registration
@@ -44,7 +43,6 @@ translations:
       ... ist es Dich mit Admin-Rechten anzumelden.<br/>
       Du benötigst nicht die Quelltexte von {login_file} und {register_file}.
     account_links_title: Aktionen
-    account_links_content_html: <div><a href="{register_file}">Registrieren</a></div><div><a href="{login_file}">Anmelden</a></div>
     login_title: Screwed Signup - Anmeldung
     login_info: |-
       Willkommen, Gast.
@@ -66,7 +64,6 @@ translations:
       ... è di accedere come Admin.<br/>
       Non ti serviranno gli script di {login_file} e di {register_file}.
     account_links_title: Azioni account
-    account_links_content_html: <div><a href="{register_file}">Registrati</a></div><div><a href="{login_file}">Login</a></div>
     login_title: Registrazione maldestra - Login
     login_info: Benveuto, guest, ti pregiamo di effettuare il login.
     register_title: Registrazione maldestra - Registrazione
