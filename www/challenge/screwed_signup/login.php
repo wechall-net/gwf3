@@ -1,12 +1,6 @@
 <?php
-chdir('../../');
-define('GWF_PAGE_TITLE', 'Screwed Signup - Login');
-require_once('challenge/html_head.php');
-
-if (false === ($chall = WC_Challenge::getByTitle('Screwed Signup'))) {
-	$chall = WC_Challenge::dummyChallenge('Screwed Signup', 7, 'challenge/screwed_signup/index.php', false);
-}
-
+require_once dirname(__DIR__) . '/WCChallenge.php';
+$chall = WCChallenge::load(__DIR__);
 $chall->showHeader();
 
 require_once('screwed_signup.include');
@@ -17,7 +11,7 @@ if (isset($_POST['login'])) {
 
 ?>
 
-<div class="box box_c"><a href="register.php"><?php echo $chall->trans('btn_register'); ?></a></div>
+<?php screwed_signupNavigation($chall, 'register.php', 'btn_register'); ?>
 
 <?php htmlTitleBox($chall->trans('login_title'), $chall->trans('login_info')); ?>
 

@@ -30,6 +30,11 @@ function screwed_signupCreateUserTable()
 	$db->queryWrite($query);
 }
 
+function screwed_signupNavigation(WC_Challenge $chall, $page, $label)
+{
+	echo GWF_Button::wrap(GWF_Button::generic($chall->trans($label), $page));
+}
+
 function screwed_signupLogin()
 {
 	$username = Common::getPostString('username');
@@ -108,7 +113,7 @@ function screwed_signupRegister()
 	$db->queryWrite($query);
 
 	htmlDisplayMessage('You have been registered successfully.');
-	echo '<div><a href="login.php">Go to Login</a></div>';
+	echo GWF_Button::wrap(GWF_Button::generic('Go to Login', 'login.php'));
 }
 
 ?>
