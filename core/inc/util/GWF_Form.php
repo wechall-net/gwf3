@@ -52,6 +52,8 @@ class GWF_Form
 	//	const HIDDEN_NO_CHECK = 26;
 	const HTML = 27;
 	const ENUM = 28; # array(array(key,value),array(key,value),...)
+	const TEXTAREA = 29;
+	const TEXTAREA_NO_CHECK = 30;
 	// 	const ENUM_ASSOC = 29;
 
 	# CSRF protection levels.

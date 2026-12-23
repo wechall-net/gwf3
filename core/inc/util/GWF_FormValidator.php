@@ -9,6 +9,7 @@ final class GWF_FormValidator
 		GWF_Form::CHECKBOX,
 		GWF_Form::SSTRING,
 		GWF_Form::STRING_NO_CHECK,
+		GWF_Form::TEXTAREA_NO_CHECK,
 		GWF_Form::DIVIDER,
 		GWF_Form::HEADLINE,
 		GWF_Form::FILE_OPT,

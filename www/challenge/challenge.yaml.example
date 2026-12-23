@@ -89,6 +89,7 @@ placeholders:
 #   field: answer             # answer (default) or a custom answer field
 #   value: ''                 # optional initial value for the field
 #   submit_field: solve       # solve (default)
+#   type: textarea            # text (default) or textarea
 #   csrf: true                # false disables GWF_Form CSRF token handling
 #   validate_answer: true     # false permits blank values for action-style forms
 #   maxlength: 32             # optional solution field maxlength
