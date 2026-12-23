@@ -1,0 +1,39 @@
+id: mawekl.securitytraps.cpp_trap_14_trap_14
+title: 'C++ Trap #14 - Trap #14'
+score: 5
+creators: [Mawekl]
+tags: [Coding, Programming, Exploit]
+solution: false
+solution_form:
+  type: textarea
+source_code:
+  code.c:
+    file: code.c
+    title: code.c
+    raw_source: true
+    language: C++
+source_default: code.c
+input_maxlength: 11
+translations:
+  en:
+    title: 'C++ Trap #14 - Trap #14'
+    info: |-
+      Your main objective is to call the victory function.
+      You must put your code:
+      - Max 11 chars.
+      - One line only; no newlines.
+      - Printable ASCII only.
+      - {err_forbidden}
+      - At most 1 semicolon(s).
+      - The challenge is simulated.
+    err_forbidden: 'You can''t use: "main", "victory", "asm", "%", "*", "_", "#", "/", "\"", "''", "popen", "system", "exec".'
+    err_maxlength: |-
+      Your submission is too long.
+      Maximum: 11 characters.
+    err_newline: Only one line is allowed.
+    err_nonascii: Only printable ASCII characters are allowed (newlines are allowed when specified).
+    err_semicolons: You can use at most 1 semicolon(s).
+    credits: |-
+      Originally created by {user:Mawekl} for {site:ST}.
+      This is a community reconstruction of a historic SecurityTraps challenge for WeChall, not an original server backup.
+      All credit for the original challenge concept goes to Mawekl and SecurityTraps.
