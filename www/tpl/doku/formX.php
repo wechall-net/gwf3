@@ -35,6 +35,10 @@ foreach ($tVars['data'] as $key => $data)
 		case GWF_Form::STRING_NO_CHECK:
 			printf('<input type="text" name="%s" value="%s" />' . PHP_EOL, $key, $data[1]);
 			break;
+		case GWF_Form::TEXTAREA:
+		case GWF_Form::TEXTAREA_NO_CHECK:
+			printf('<textarea name="%s" rows="6" cols="60" style="max-width:100%%;box-sizing:border-box;">%s</textarea>' . PHP_EOL, htmlspecialchars($key), $data[1]);
+			break;
 		case GWF_Form::PASSWORD:
 			printf('<input type="password" name="%s" value="" />' . PHP_EOL, $key);
 			break;

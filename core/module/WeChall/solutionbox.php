@@ -27,6 +27,9 @@ function formSolutionboxForm(WC_Challenge $chall, array $options=array())
 	$submitTitle = isset($options['submit_label']) ? $chall->trans($options['submit_label']) : WC_HTML::lang('btn_solve');
 	$answerType = isset($options['validate_answer']) && !$options['validate_answer']
 		? GWF_Form::STRING_NO_CHECK : GWF_Form::STRING;
+	if (isset($options['type']) && $options['type'] === 'textarea') {
+		$answerType = $answerType === GWF_Form::STRING_NO_CHECK ? GWF_Form::TEXTAREA_NO_CHECK : GWF_Form::TEXTAREA;
+	}
 	$value = isset($options['value']) ? $options['value'] : '';
 	$data = array(
 		$field => array($answerType, $value, $answerTitle, '', isset($options['maxlength']) ? $options['maxlength'] : 0),

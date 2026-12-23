@@ -147,6 +147,11 @@
         "field": {"type": "string", "minLength": 1},
         "value": {"type": ["string", "number", "boolean"]},
         "submit_field": {"type": "string", "minLength": 1},
+        "type": {
+          "type": "string",
+          "enum": ["text", "textarea"],
+          "description": "Render the solution field as a single-line text input (default) or a textarea."
+        },
         "csrf": {"type": "boolean"},
         "validate_answer": {"type": "boolean", "description": "Validate the answer field as a normal required form field; false permits a form submission whose button triggers a separate action without an answer."},
         "maxlength": {"type": "integer", "minimum": 0},

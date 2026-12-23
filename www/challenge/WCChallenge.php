@@ -324,12 +324,14 @@ final class WCChallenge
 			'method' => 'post',
 			'field' => 'answer',
 			'submit_field' => 'solve',
+			'type' => 'text',
 			'csrf' => true,
 			'validate_answer' => true,
 		);
 		if (!in_array($options['method'], array('post', 'get'), true)
 			|| !is_string($options['field']) || $options['field'] === ''
 			|| !is_string($options['submit_field']) || $options['submit_field'] === ''
+			|| !in_array($options['type'], array('text', 'textarea'), true)
 			|| !is_bool($options['csrf'])
 			|| !is_bool($options['validate_answer'])
 			|| (isset($options['value']) && !is_scalar($options['value']))) {
