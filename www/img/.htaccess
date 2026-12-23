@@ -1,3 +1,4 @@
+Options -Indexes
 RewriteEngine On
 RewriteRule ^(.*/country)/Afghanistan(.png|/)?$ $1/100
 RewriteRule ^(.*/country)/Aland\s?Islands(.png|/)?$ $1/301
