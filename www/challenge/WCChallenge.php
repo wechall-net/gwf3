@@ -420,6 +420,9 @@ final class WCChallenge
 		$this->placeholders = self::normalizeHTMLPlaceholders($this->placeholders);
 		$this->placeholders = self::expandStaticPlaceholderTranslations($this->placeholders, $this->translations);
 		$this->chall->showHeader();
+		if (isset(self::$definition['warning'])) {
+			echo self::$definition['warning'];
+		}
 		return true;
 	}
 
@@ -719,6 +722,9 @@ final class WCChallenge
 	{
 		$chall = $this->chall;
 		$definition = self::$definition;
+		if (isset($definition['warning'])) {
+			echo $definition['warning'];
+		}
 		$maxlength = isset($definition['input_maxlength']) ? $definition['input_maxlength'] : 0;
 		if (!isset($definition['solution_box']) || $definition['solution_box']) {
 			formSolutionbox($chall, $maxlength, self::solutionFormOptions($definition));
