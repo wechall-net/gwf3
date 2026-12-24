@@ -1,0 +1,18 @@
+id: quangntenemy.the_path_is_the_proof
+title: The Path is the Proof
+score: 3
+creators: [quangntenemy]
+tags: [Special, Crypto]
+solution:
+  type: callback
+info_box: false
+translations:
+  en:
+    title: The Path is the Proof
+    first_html: |-
+      Christmas Special 2026 by {user:quangntenemy}.<br/>
+      <a href="index.html" target="_blank" rel="noopener">Start your Christmas Quest</a>!
+    second_html: |-
+      Part 1 only unlocked the second stage!<br/>
+      <a href="index.php?gift=story" target="_blank" rel="noopener">Open Part 2</a><br/>
+      Enter the second message below to solve the challenge. <a href="index.html" target="_blank" rel="noopener">Revisit Part 1</a>

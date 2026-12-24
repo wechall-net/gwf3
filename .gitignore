@@ -14,6 +14,7 @@
 /core/module/Assessystem
 
 # GWF3
+/vendor/
 /www/dbimg
 /extra/temp
 /www/.htaccess

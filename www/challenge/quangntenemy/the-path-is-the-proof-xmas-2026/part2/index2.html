@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Path Is The Proof - Part II: The Box Within</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; background: #071a33; color: #f1f5f9; line-height: 1.65; }
+  header { max-width: 860px; margin: 0 auto; padding: 28px 20px 0; text-align: center; }
+  header img { width: 100%; border-radius: 16px; border: 4px solid #d4af60; display: block; }
+  .kicker { color: #f5c96a; font-weight: bold; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; margin: 22px 0 6px; }
+  h1 { color: #ffffff; font-size: 38px; line-height: 1.15; margin: 0 0 8px; }
+  .book { color: #b8cce0; font-style: italic; margin: 0 0 28px; }
+  main { max-width: 860px; margin: 0 auto; padding: 0 20px 48px; }
+  section { background: #102744; border: 1px solid #294765; border-radius: 14px; padding: 22px 24px; margin: 18px 0; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); }
+  h2 { color: #f5c96a; margin: 0 0 12px; font-size: 24px; }
+  .dialogue p { margin: 6px 0; }
+  .dialogue b { color: #f5c96a; }
+  code { background: #203b5b; color: #f5d98b; padding: 2px 7px; border-radius: 6px; font-family: ui-monospace, Menlo, monospace; }
+  pre { background: #061426; color: #fde68a; padding: 16px; border-radius: 10px; overflow-x: auto; font-size: 16px; }
+  pre code { background: none; padding: 0; color: inherit; }
+  a { color: #8bd5ff; text-decoration: underline; }
+  a:hover { color: #f5c96a; }
+  ul { margin: 8px 0; padding-left: 22px; }
+  .note { background: #263b52; border: 1px dashed #e3b85c; border-radius: 10px; padding: 14px 16px; }
+  footer { text-align: center; color: #9bb0c8; font-size: 13px; padding: 0 20px 24px; }
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
+  .snowflake { position: absolute; top: -30px; color: #ffffff; text-shadow: 0 0 5px rgba(160, 210, 255, 0.8); animation: snowfall linear infinite; user-select: none; will-change: transform; }
+  @keyframes snowfall { 0% { transform: translate3d(0, -30px, 0) rotate(0deg); } 100% { transform: translate3d(80px, 110vh, 0) rotate(360deg); } }
+  @media (max-width: 600px) { h1 { font-size: 30px; } section { padding: 18px; } }
+  @media (prefers-reduced-motion: reduce) { .snowflake { animation: none; display: none; } }
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<header>
+  <img src="index.php?gift=image" alt="A wooden gift box with two intertwined glowing circles forming a figure-eight, ribbons tracing paths around both loops, in a snowy Christmas market">
+  <div class="kicker">A WeChall Christmas Challenge — Part II</div>
+  <h1>The Path Is The Proof</h1>
+  <p class="book">The Box Within</p>
+</header>
+<main>
+  <section>
+    <h2>Story</h2>
+    <div class="dialogue">
+      <p>The flag from Part I opened the wooden box.</p>
+      <p>Inside there was no message. Inside there was another box.</p>
+      <p>This one had two circles engraved on its lid, joined at a single point. Underneath, in handwriting, was a note:</p>
+      <div class="note">
+        <p>You have learned to count the turns. But counting is not always enough.</p>
+        <p>Two journeys may visit the same places, make the same number of turns, and yet tell entirely different stories.</p>
+        <p>This time, don't just count. Remember the order.</p>
+        <p>A step and its undoing are no journey at all.</p>
+        <p>The first loop is nothing. The second loop is something.</p>
+        <p>Each letter unlocks the next. The first was unlocked by what opened the first box.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Your Task</h2>
+    <p>Recover the message from <a href="index.php?gift=paths">paths.json</a>.</p>
+    <p><i>The order is the proof.</i></p>
+  </section>
+</main>
+<footer>We wish you a Merry Christmas and a Happy New Year!</footer>
+<script>
+  const snow = document.getElementById('snow');
+  for (let i = 0; i < 60; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'snowflake';
+    flake.textContent = ['❄', '❅', '❆'][Math.floor(Math.random() * 3)];
+    flake.style.left = Math.random() * 100 + '%';
+    flake.style.fontSize = (10 + Math.random() * 16) + 'px';
+    flake.style.opacity = 0.3 + Math.random() * 0.6;
+    flake.style.animationDuration = (7 + Math.random() * 12) + 's';
+    flake.style.animationDelay = -(Math.random() * 20) + 's';
+    snow.appendChild(flake);
+  }
+</script>
+</body>
+</html>
