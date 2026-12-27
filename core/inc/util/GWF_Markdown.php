@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../3p/ParsedownCheckbox.php';
+require_once GWF_PATH . 'vendor/autoload.php';
 
 final class GWF_Markdown extends ParsedownCheckbox
 {
