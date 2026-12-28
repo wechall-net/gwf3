@@ -213,17 +213,13 @@ class GWF_Message {
 	 */
 	public static function display($message, $allowBB=true, $allowSmiley=true, $allowIMG=false, array $highlight=array())
 	{
-		if (!$allowBB) {
-			$message = sprintf('[noparse]%s[/noparse]', $message);
-		}
-
 		self::init($allowSmiley, $highlight);
 
 		//		ubbsetsmileys(self::$bbSmileys, GWF_WEB_ROOT.self::bbSmileyPath(), $allowIMG, $allowSmiley);
 
 		//		self::$parser->setHighlight($highlight);
 
-		return GWF_BBCode::decode($message);
+		return GWF_BBCode::decode($message, $allowBB);
 		//		return GWF_BB3::decode($message);
 		//		return self::$parser->parse($message);
 	}

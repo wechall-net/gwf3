@@ -69,7 +69,7 @@ final class GWF_BBCode
 	####################
 	### Decoder Main ###
 	####################
-	public static function decode($message)
+	public static function decode($message, $allow_bb)
 	{
 		$stack = $curr = new GWF_BBCodeItem();
 		$t = '';
@@ -117,6 +117,13 @@ final class GWF_BBCode
 				$curr->addTextChild(substr($message, $i, $read_len));
 				$i += $read_len;
 			}
+		}
+
+		if (!$allow_bb) {
+			$bb = new GWF_BBCodeItem();
+			$bb->setTag('noparse');
+			$bb->addChild($stack);
+			$stack = $bb;
 		}
 
 		return $stack->render();
