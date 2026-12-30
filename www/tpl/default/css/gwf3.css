@@ -64,7 +64,7 @@ ul, ol { list-style: none; }
 }
 .gwf_btn_sel {
 	border-width: 2px;
-	border-color: #006;
+	border-color: var(--gwf-color-button-selected-border, #006);
 }
 
 .gwf_btn_add { background: url(../../../img/default/add.png); }
@@ -134,7 +134,7 @@ ul, ol { list-style: none; }
 .gwf_hl {
 	font-weight: bold;
 	font-style: italic;
-	background: #ffb;
+	background: var(--gwf-color-search-highlight-bg, #ffb);
 }
 code, .mono {
 	font-family: monospace;
@@ -148,7 +148,7 @@ code, .mono {
 }
 .gwf_attachment {
 	padding: 2px;
-	border: 1px solid #000;
+	border: 1px solid var(--gwf-color-attachment-border, #000);
 }
 
 /** Textarea **/
@@ -199,7 +199,7 @@ ul.gwf_warnings {
 	line-height: 18px;
 	padding: 10px;
 	border-radius: 15px;
-	border: thin solid #700;
+	border: thin solid var(--gwf-color-notification-border, #700);
 }
 
 ul li span.gwf_errors_t,
@@ -209,10 +209,10 @@ ul li span.gwf_messages_t {
 	display: block; /** title to 100% width **/
 /*	line-height: 30px; from old, übernehmen?*/
 	padding: 5px 20px;
-/*	border: 1px solid #700; add a border?*/
+/*	border: 1px solid var(--gwf-color-notification-border, #700); add a border?*/
 	border-top-right-radius: 15px;
 	border-top-left-radius: 15px;
-/*	text-align: center; * does not look very well*/ 
+/*	text-align: center; * does not look very well*/
 	margin: 5px 0;
 }
 
@@ -225,13 +225,13 @@ ul.gwf_messages li {
 }
 
 /** backgrounds */
-li span.gwf_errors_t { background-color: #f66 !important; }
-li span.gwf_criticals_t { background-color: #f66 !important; }
-li span.gwf_warnings_t { background-color: #f66 !important; }
-li span.gwf_messages_t { background-color: #6f6 !important }
+li span.gwf_errors_t { background-color: var(--gwf-color-error-heading-bg, #f66) !important; }
+li span.gwf_criticals_t { background-color: var(--gwf-color-error-heading-bg, #f66) !important; }
+li span.gwf_warnings_t { background-color: var(--gwf-color-error-heading-bg, #f66) !important; }
+li span.gwf_messages_t { background-color: var(--gwf-color-success-heading-bg, #6f6) !important }
 
-ul.gwf_messages { background-color: #3f3; }
-ul.gwf_errors { background-color: #f33; }
+ul.gwf_messages { background-color: var(--gwf-color-success-bg, #3f3); }
+ul.gwf_errors { background-color: var(--gwf-color-error-bg, #f33); }
 
 ul.gwf_errors li span.gwf_errors_t {
 	background: url(../../../img/default/cross_shield_2.png) left center no-repeat;
@@ -251,14 +251,14 @@ div.gwf_messages {
 	-webkit-border-radius: 15px;
 	-moz-border-radius: 15px;
 	border-radius: 15px;
-	border: 1px solid #700;
+	border: 1px solid var(--gwf-color-notification-border, #700);
 }
 
 div.gwf_errors {
-	background-color: #f33;
+	background-color: var(--gwf-color-error-bg, #f33);
 }
 div.gwf_messages {
-	background-color: #3f3;
+	background-color: var(--gwf-color-success-bg, #3f3);
 }
 div.gwf_errors span.gwf_err_t,
 div.gwf_messages span.gwf_msg_t {
@@ -271,13 +271,13 @@ div.gwf_messages span.gwf_msg_t {
 	-webkit-border-radius: 15px;
 	-moz-border-radius: 15px;
 	border-radius: 15px;
-	border: 1px solid #700;
+	border: 1px solid var(--gwf-color-notification-border, #700);
 }
 div.gwf_errors span.gwf_err_t {
-	background-color: #f66;
+	background-color: var(--gwf-color-error-heading-bg, #f66);
 }
 div.gwf_messages span.gwf_msg_t {
-	background-color: #6f6;
+	background-color: var(--gwf-color-success-heading-bg, #6f6);
 }
 div.gwf_errors ul, div.gwf_messages ul {
 	margin-top: -5px;
@@ -432,10 +432,10 @@ del {
 	border: 0;
 	border-top-style: solid;
 	border-top-width: 1px;
-	border-color: #dcdcde;
+	border-color: var(--gwf-color-markdown-border, #dcdcde);
 }
 .markdown code {
-	background-color: #ececef;
+	background-color: var(--gwf-color-markdown-code-bg, #ececef);
 	padding: 2px 4px;
 	border-radius: 0.25rem;
 }
@@ -446,7 +446,7 @@ del {
 .markdown blockquote {
 	border-left-width: 4px;
 	border-left-style: solid;
-	border-color: #dcdcde;
+	border-color: var(--gwf-color-markdown-border, #dcdcde);
 	padding: 8px 0px 8px 16px
 }
 .markdown blockquote p {
@@ -459,7 +459,7 @@ del {
 span.gfw_vote_dot {
 	height: 16px;
 	width: 16px;
-	background-color: #fff;
+	background-color: var(--gwf-color-vote-dot-bg, #fff);
 	border-radius: 50%;
 	display: inline-block;
 }
